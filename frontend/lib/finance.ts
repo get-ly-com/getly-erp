@@ -27,41 +27,7 @@ export const tone = (value: number) => (value > 0 ? 'up' : value < 0 ? 'down' : 
 
 // Portfolio is live: see lib/portfolio.ts and the treasury.portfolio database function.
 
-// ---------- Risk ----------
-
-export const LIMITS = [
-  { name: '1-day VaR (95%)', current: 2450000, limit: 2500000, kind: 'money' as const },
-  { name: 'Margin used', current: 425000, limit: 500000, kind: 'money' as const },
-  { name: 'Leverage', current: 1.15, limit: 2.0, kind: 'times' as const },
-  { name: 'Single-name concentration', current: 28.5, limit: 30, kind: 'pct' as const },
-  { name: 'Counterparty exposure', current: 85300000, limit: 100000000, kind: 'money' as const },
-  { name: 'Illiquid assets', current: 45, limit: 60, kind: 'pct' as const }
-];
-
-export const RISK_BY_TYPE = [
-  { type: 'Market risk', value: 1850000, pct: 45 },
-  { type: 'Credit risk', value: 950000, pct: 23 },
-  { type: 'Liquidity risk', value: 680000, pct: 16 },
-  { type: 'Operational risk', value: 520000, pct: 12 }
-];
-
-export const ALERTS = [
-  { id: 1, severity: 'Critical', message: 'Concentration risk is at 95% of its limit', action: 'Trim the AAPL position by 5%', time: '2 min ago' },
-  { id: 2, severity: 'High', message: '1-day VaR is close to its limit', action: 'Consider reducing gross exposure', time: '5 min ago' },
-  { id: 3, severity: 'Medium', message: 'Exposure to one counterparty is at 85%', action: 'Keep an eye on that counterparty', time: '15 min ago' }
-];
-
-export const SCENARIOS = [
-  { name: 'Base case', change: 0 },
-  { name: 'Rates +2%', change: -3.5 },
-  { name: 'Rates -2%', change: 3.2 },
-  { name: 'Volatility +50%', change: -8.5 },
-  { name: 'Credit spreads +100bp', change: -4.2 },
-  { name: '2008-style crash', change: -18.5 }
-];
-export const SCENARIO_BOOK = 100000000;
-
-export const DAILY_RETURNS = [0.012, -0.008, 0.015, -0.005, 0.02, -0.01, 0.018, -0.012, 0.006, 0.009, -0.004, 0.011, -0.015, 0.007, 0.013, -0.006, 0.004, -0.009, 0.016, 0.002];
+// Risk is live: see lib/risk.ts and the treasury.risk_overview database function.
 
 // Treasury is live: see lib/treasury.ts and the treasury.overview database function.
 
