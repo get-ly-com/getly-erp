@@ -39,43 +39,6 @@ export const priceChange = (duration: number, convexity: number, bp: number) => 
   return (-duration * dy + 0.5 * convexity * 100 * dy * dy) * 100;
 };
 
-// ---------- Attribution (Brinson-Fachler) ----------
-
-export const ATTRIBUTION = {
-  total: 2.45, benchmark: 1.85, alpha: 0.6, allocation: 0.25, selection: 0.35,
-  sectors: [
-    { name: 'Technology', wt: 35, benchWt: 30, rtn: 3.2, benchRtn: 2.8, allocation: 0.16, selection: 0.12, total: 0.28 },
-    { name: 'Financials', wt: 14, benchWt: 15, rtn: 2.1, benchRtn: 1.9, allocation: -0.02, selection: 0.04, total: 0.02 },
-    { name: 'Healthcare', wt: 13, benchWt: 12, rtn: 1.8, benchRtn: 1.5, allocation: 0.02, selection: 0.04, total: 0.06 },
-    { name: 'Industrials', wt: 10, benchWt: 11, rtn: 2.5, benchRtn: 2.3, allocation: -0.03, selection: 0.03, total: 0 },
-    { name: 'Consumer', wt: 9, benchWt: 12, rtn: 1.2, benchRtn: 1.4, allocation: -0.09, selection: -0.05, total: -0.14 },
-    { name: 'Energy', wt: 5, benchWt: 8, rtn: 3.5, benchRtn: 3.0, allocation: -0.09, selection: 0.15, total: 0.06 },
-    { name: 'Other', wt: 14, benchWt: 12, rtn: 1.5, benchRtn: 1.2, allocation: 0.04, selection: 0.02, total: 0.06 }
-  ]
-};
-
-export const ASSET_ATTRIBUTION = [
-  { asset: 'US equities', weight: 60, rtn: 2.8, benchmark: 2.3, effect: 0.3 },
-  { asset: 'Fixed income', weight: 30, rtn: 1.2, benchmark: 1.0, effect: 0.06 },
-  { asset: 'Alternatives', weight: 10, rtn: 3.5, benchmark: 2.8, effect: 0.07 }
-];
-
-export const CONTRIBUTORS = [
-  { holding: 'NVIDIA', weight: 8, rtn: 12.5, contribution: 1.0 },
-  { holding: 'Microsoft', weight: 6, rtn: 8.3, contribution: 0.5 },
-  { holding: 'Apple', weight: 7, rtn: 5.2, contribution: 0.36 },
-  { holding: 'Tesla', weight: 5, rtn: -3.2, contribution: -0.16 }
-];
-
-export const CUMULATIVE = [
-  { period: 'Jan', portfolio: 2.1, benchmark: 1.5 },
-  { period: 'Feb', portfolio: 4.2, benchmark: 3.1 },
-  { period: 'Mar', portfolio: 6.5, benchmark: 4.8 },
-  { period: 'Apr', portfolio: 7.9, benchmark: 6.0 },
-  { period: 'May', portfolio: 10.4, benchmark: 7.8 },
-  { period: 'Jun', portfolio: 12.2, benchmark: 9.1 }
-];
-
 // ---------- Risk maths ----------
 
 const sorted = (values: number[]) => [...values].sort((a, b) => a - b);
