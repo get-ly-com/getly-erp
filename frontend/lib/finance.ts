@@ -119,37 +119,7 @@ export const SCENARIO_BOOK = 100000000;
 
 export const DAILY_RETURNS = [0.012, -0.008, 0.015, -0.005, 0.02, -0.01, 0.018, -0.012, 0.006, 0.009, -0.004, 0.011, -0.015, 0.007, 0.013, -0.006, 0.004, -0.009, 0.016, 0.002];
 
-// ---------- Treasury ----------
-
-export const CASH = [
-  { currency: 'USD', balance: 125500000, usdRate: 1, yield: 5.25 },
-  { currency: 'EUR', balance: 45300000, usdRate: 1.085, yield: 4.15 },
-  { currency: 'GBP', balance: 32100000, usdRate: 1.265, yield: 5.75 },
-  { currency: 'JPY', balance: 8900000000, usdRate: 0.00685, yield: 0.1 },
-  { currency: 'CHF', balance: 18500000, usdRate: 1.13, yield: 1.85 }
-];
-
-export const FORECAST = [
-  { day: 'Today', inflows: 45000000, outflows: 32000000 },
-  { day: 'Tomorrow', inflows: 28000000, outflows: 52000000 },
-  { day: 'Wednesday', inflows: 65000000, outflows: 38000000 },
-  { day: 'Thursday', inflows: 35000000, outflows: 45000000 },
-  { day: 'Friday', inflows: 72000000, outflows: 55000000 }
-];
-export const OPENING_CASH = 300500000;
-
-export const DEBT = [
-  { instrument: 'Commercial paper', amount: 500000000, maturity: '2027-01-15', rate: 4.85 },
-  { instrument: '2-year notes', amount: 750000000, maturity: '2028-06-30', rate: 4.45 },
-  { instrument: '5-year bonds', amount: 1200000000, maturity: '2031-03-15', rate: 4.2 },
-  { instrument: '10-year bonds', amount: 800000000, maturity: '2036-09-01', rate: 4.15 }
-];
-
-export const FX = [
-  { pair: 'EUR/USD', position: 45300000, rate: 1.085, hedged: 60, pnl: 185000 },
-  { pair: 'GBP/USD', position: 32100000, rate: 1.265, hedged: 45, pnl: -125000 },
-  { pair: 'JPY/USD', position: -8900000000, rate: 0.00685, hedged: 80, pnl: 245000 }
-];
+// Treasury is live: see lib/treasury.ts and the treasury.overview database function.
 
 // ---------- Fixed income ----------
 

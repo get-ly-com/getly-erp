@@ -81,3 +81,27 @@
 
 .clickRow { cursor: pointer; }
 .selectedRow td { background: var(--accent-soft); }
+
+/* Live data note and the forecast chart */
+.live { background: var(--good-soft, color-mix(in srgb, var(--good) 12%, transparent)); color: var(--text-2); }
+.liveDot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 25%, transparent); }
+.forecast { width: 100%; height: auto; display: block; }
+.forecast .bal { fill: none; stroke: var(--series-1); stroke-width: 2.5; }
+.forecast .balDot { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.forecast .balDot.low { stroke: var(--danger); fill: var(--danger); }
+.forecast .floor { stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.forecast .grid { stroke: var(--border); stroke-width: 1; }
+.forecast .inBar { fill: var(--good); opacity: 0.75; }
+.forecast .outBar { fill: var(--danger); opacity: 0.6; }
+.forecast text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.forecast .floorLabel { fill: var(--danger); font-weight: 600; }
+.lowRow td { background: color-mix(in srgb, var(--danger) 8%, transparent); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-sm); color: var(--text-2); cursor: pointer; }
+.toggle input { accent-color: var(--accent); }
+.spark { display: inline-block; vertical-align: middle; }
+.spark polyline { fill: none; stroke-width: 1.5; }
+.source { font-size: var(--text-xs); color: var(--muted); margin: var(--s-3) 0 0; }
+.flowList { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: var(--text-sm); }
+.flowList li { display: flex; justify-content: space-between; gap: 12px; }
+.rowActions { display: flex; gap: 6px; justify-content: flex-end; }

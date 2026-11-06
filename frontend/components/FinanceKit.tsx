@@ -5,7 +5,8 @@ import { tone } from '@/lib/finance';
 import s from '@/styles/finance.module.css';
 
 // Shared layout for the Finance pages: section links, title, and the demo-data note
-export function FinancePage({ title, line, actions, children }: { title: string; line: string; actions?: ReactNode; children: ReactNode }) {
+// live: the page shows the company's own figures, so the demo note is replaced by where they come from
+export function FinancePage({ title, line, actions, live, children }: { title: string; line: string; actions?: ReactNode; live?: ReactNode; children: ReactNode }) {
   return (
     <div className="stack">
       <FinanceNav />
@@ -16,7 +17,9 @@ export function FinancePage({ title, line, actions, children }: { title: string;
         </div>
         {actions}
       </div>
-      <div className={s.demo}><Icon name="info" size={16} /> Demo book. Figures are sample data so you can try the screens.</div>
+      {live
+        ? <div className={`${s.demo} ${s.live}`}><span className={s.liveDot} aria-hidden /> {live}</div>
+        : <div className={s.demo}><Icon name="info" size={16} /> Demo book. Figures are sample data so you can try the screens.</div>}
       {children}
     </div>
   );
