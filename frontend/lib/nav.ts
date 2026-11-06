@@ -18,7 +18,7 @@ import { SECTIONS as FIELD } from '@/components/FieldNav';
 import { SECTIONS as DOCS } from '@/components/DocsNav';
 import { SECTIONS as SCHEDULER } from '@/components/SchedulerNav';
 import { SECTIONS as SOCIAL } from '@/components/SocialNav';
-import { SECTIONS as FINANCE } from '@/components/FinanceNav';
+import { GROUPS as FINANCE } from '@/components/FinanceNav';
 
 export type Section = { name: string; path: string };
 export type SectionGroup = { name: string; sections: Section[] };
@@ -44,7 +44,7 @@ const P = {
   chat: { key: 'chat', name: 'Chat', path: '/saas/chat', icon: 'chat', key2: 'l', sections: CHAT, words: 'live chat inbox support tickets' },
   social: { key: 'social', name: 'Social', path: '/saas/social', icon: 'social', key2: 'p', sections: SOCIAL, words: 'posts marketing' },
   accounting: { key: 'accounting', name: 'Accounting', path: '/saas/accounting', icon: 'accounting', key2: 'a', groups: ACCOUNTING, words: 'money books invoices finance' },
-  finance: { key: 'finance', name: 'Finance', path: '/saas/finance', icon: 'finance', key2: 'e', sections: FINANCE, words: 'capital markets trading portfolio risk treasury derivatives options bonds fixed income attribution var greeks fx' },
+  finance: { key: 'finance', name: 'Finance', path: '/saas/finance', icon: 'finance', key2: 'e', groups: FINANCE, words: 'cash flow forecast runway command centre get paid overdue idle cash capital markets trading portfolio risk treasury derivatives options bonds fixed income attribution var greeks fx' },
   inventory: { key: 'inventory', name: 'Inventory', path: '/saas/inventory', icon: 'inventory', key2: 'i', sections: INVENTORY, words: 'stock items products' },
   projects: { key: 'projects', name: 'Projects', path: '/saas/projects', icon: 'projects', key2: 'j', sections: PROJECTS, words: 'tasks board kanban timesheet time tracking billable hours jobs' },
   docs: { key: 'docs', name: 'Documents', path: '/saas/docs', icon: 'docs', key2: 'o', sections: DOCS, words: 'files folders knowledge base wiki e-sign signature contracts' },

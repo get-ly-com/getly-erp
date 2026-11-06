@@ -1,23 +1,51 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
-export const SECTIONS = [
-  { name: 'Trading desk', path: '/saas/finance' },
-  { name: 'Portfolio', path: '/saas/finance/portfolio' },
-  { name: 'Risk', path: '/saas/finance/risk' },
-  { name: 'Treasury', path: '/saas/finance/treasury' },
-  { name: 'Derivatives', path: '/saas/finance/derivatives' },
-  { name: 'Fixed income', path: '/saas/finance/fixed-income' },
-  { name: 'Attribution', path: '/saas/finance/attribution' }
+// Grouped the way a finance team works: run the money day to day, invest what isn't needed,
+// then check risk and how the investments did. Small businesses live in the first group;
+// larger companies use all three.
+export const GROUPS = [
+  {
+    name: 'Run',
+    sections: [
+      { name: 'Command centre', path: '/saas/finance' },
+      { name: 'Cash and treasury', path: '/saas/finance/treasury' }
+    ]
+  },
+  {
+    name: 'Invest',
+    sections: [
+      { name: 'Portfolio', path: '/saas/finance/portfolio' },
+      { name: 'Trading desk', path: '/saas/finance/desk' },
+      { name: 'Fixed income', path: '/saas/finance/fixed-income' },
+      { name: 'Derivatives', path: '/saas/finance/derivatives' }
+    ]
+  },
+  {
+    name: 'Control',
+    sections: [
+      { name: 'Risk', path: '/saas/finance/risk' },
+      { name: 'Attribution', path: '/saas/finance/attribution' }
+    ]
+  }
 ];
 
 export default function FinanceNav() {
   const { pathname } = useRouter();
+  const current = GROUPS.find(({ sections }) => sections.some(({ path }) => path === pathname)) || GROUPS[0];
+
   return (
-    <nav className="subnav">
-      {SECTIONS.map(({ name, path }) => (
-        <Link key={path} href={path} className={pathname === path ? 'active' : ''}>{name}</Link>
-      ))}
-    </nav>
+    <div>
+      <nav className="subnav groups" aria-label="Finance areas">
+        {GROUPS.map((group) => (
+          <Link key={group.name} href={group.sections[0].path} className={group === current ? 'active' : ''}>{group.name}</Link>
+        ))}
+      </nav>
+      <nav className="subnav" aria-label={current.name}>
+        {current.sections.map(({ name, path }) => (
+          <Link key={path} href={path} className={pathname === path ? 'active' : ''}>{name}</Link>
+        ))}
+      </nav>
+    </div>
   );
 }

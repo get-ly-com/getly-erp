@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { useRouter } from 'next/router';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Meter, Signed, Stat, Tabs } from '@/components/FinanceKit';
 import EmptyState from '@/components/EmptyState';
@@ -39,7 +40,7 @@ function PortfolioApp() {
   const [rf, setRf] = useState<number | null>(null);
   const [priced, setPriced] = useState(false);
   const [error, setError] = useState('');
-  const [trading, setTrading] = useState<{ symbol?: string; side?: 'buy' | 'sell' } | null>(null);
+  const [trading, setTrading] = useState<{ symbol?: string; side?: 'buy' | 'sell'; amount?: number } | null>(null);
   const [targeting, setTargeting] = useState(false);
 
   const load = useCallback(async () => {
@@ -59,6 +60,19 @@ function PortfolioApp() {
     }
   }, []);
   useEffect(() => { load(); }, [load]);
+
+  // ?buy=SGOV&amount=10000 (from the command centre) opens the trade form ready to go
+  const router = useRouter();
+  const [opened, setOpened] = useState(false);
+  useEffect(() => {
+    if (opened || !router.isReady || !data || !priced || !canEdit) return;
+    const buy = String(router.query.buy || '').toUpperCase();
+    if (/^[A-Z0-9.\-^=]{1,15}$/.test(buy)) {
+      setTrading({ symbol: buy, side: 'buy', amount: Number(router.query.amount) || undefined });
+      router.replace('/saas/finance/portfolio', undefined, { shallow: true });
+    }
+    setOpened(true);
+  }, [router, data, priced, canEdit, opened]);
 
   const a = useMemo(() => (data && priced ? analyse(data, quotes, rf) : null), [data, quotes, rf, priced]);
 
@@ -341,11 +355,15 @@ function TradesView({ data, canEdit, reload }: { data: PortfolioData; canEdit: b
 }
 
 function TradeForm({ data, preset, quotes, onClose, onSaved }: {
-  data: PortfolioData; preset: { symbol?: string; side?: 'buy' | 'sell' }; quotes: Record<string, Quote>; onClose: () => void; onSaved: () => void;
+  data: PortfolioData; preset: { symbol?: string; side?: 'buy' | 'sell'; amount?: number }; quotes: Record<string, Quote>; onClose: () => void; onSaved: () => void;
 }) {
   const known = data.positions.find((p) => p.symbol === preset.symbol);
+  const presetQuote = preset.symbol ? quotes[preset.symbol] : undefined;
   const [form, setForm] = useState({
-    symbol: preset.symbol || '', side: preset.side || 'buy', quantity: '', price: preset.symbol && quotes[preset.symbol] ? quotes[preset.symbol].price.toFixed(2) : '',
+    symbol: preset.symbol || '', side: preset.side || 'buy',
+    // An amount of money to invest becomes whole shares at today's price
+    quantity: preset.amount && presetQuote ? String(Math.floor(preset.amount / presetQuote.price)) : '',
+    price: presetQuote ? presetQuote.price.toFixed(2) : '',
     fees: '0', trade_date: data.as_of, asset_class: (known?.asset_class || 'equity') as AssetClass, note: ''
   });
   const [lookup, setLookup] = useState<Quote | null>(preset.symbol ? quotes[preset.symbol] || null : null);
