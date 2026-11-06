@@ -52,6 +52,7 @@ function CommandApp() {
   const [overview, setOverview] = useState<Overview | null>(null);
   const [portfolio, setPortfolio] = useState<PortfolioData | null>(null);
   const [market, setMarket] = useState<Market | null>(null);
+  const [remindersOn, setRemindersOn] = useState<boolean | null>(null);
   const [error, setError] = useState('');
 
   const load = useCallback(async () => {
@@ -63,6 +64,7 @@ function CommandApp() {
       ]);
       setCentre(cc); setOverview(ov); setPortfolio(pf); setError('');
       fetch(`/api/finance/market?base=${cc.base}`).then((r) => r.json()).then(setMarket).catch(() => setMarket(null));
+      rpc<any>('accounting', 'reminder_overview').then((ro) => setRemindersOn(Boolean(ro?.settings?.enabled))).catch(() => setRemindersOn(null));
     } catch (err: any) {
       setError(err.message);
     }
@@ -72,7 +74,7 @@ function CommandApp() {
   const sofr = market?.sofr?.rate ?? null;
   const tbill = market?.curve?.points.find((p) => p.tenor === '3M')?.yld ?? null;
   const weeks = useMemo(() => (overview ? forecast(overview, sofr, true) : []), [overview, sofr]);
-  const m = useMemo(() => (centre && overview ? measure({ centre, overview, weeks, portfolio, tbill, sofr }) : null), [centre, overview, weeks, portfolio, tbill, sofr]);
+  const m = useMemo(() => (centre && overview ? measure({ centre, overview, weeks, portfolio, tbill, sofr, remindersOn }) : null), [centre, overview, weeks, portfolio, tbill, sofr, remindersOn]);
 
   if (error) {
     return <FinancePage title={TITLE} line={LINE}><div className="card"><EmptyState icon="error" title="The command centre didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></FinancePage>;
@@ -180,7 +182,7 @@ function CommandApp() {
           </dl>
         </Card>
 
-        <Card title="Who owes you" aside={<Link href="/saas/accounting/follow-ups">Follow-ups</Link>}>
+        <Card title="Who owes you" aside={<Link href="/saas/accounting/reminders">{remindersOn ? 'Reminders are on' : 'Automatic reminders'}</Link>}>
           {centre.late_customers.length === 0
             ? <EmptyState compact tone="done" icon="check" title="Nobody is overdue" line={`${money(Number(centre.ar_open), base)} is owed and none of it is late.`} />
             : (

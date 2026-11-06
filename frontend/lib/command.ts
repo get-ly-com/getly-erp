@@ -35,9 +35,10 @@ export type Action = {
   value: number; per: 'year' | 'now' | null; how: string; cta?: { label: string; href: string };
 };
 
-export type Inputs = { centre: Centre; overview: Overview; weeks: Week[]; portfolio: PortfolioData | null; tbill: number | null; sofr: number | null };
+// remindersOn: whether automatic payment reminders are switched on (null when unknown)
+export type Inputs = { centre: Centre; overview: Overview; weeks: Week[]; portfolio: PortfolioData | null; tbill: number | null; sofr: number | null; remindersOn?: boolean | null };
 
-export function measure({ centre: c, overview: o, weeks, portfolio, tbill, sofr }: Inputs) {
+export function measure({ centre: c, overview: o, weeks, portfolio, tbill, sofr, remindersOn = null }: Inputs) {
   const cash = o.cash.reduce((s, a) => s + Number(a.balance), 0);
   const monthlyCosts = Number(c.expenses_12m) / 12;
   const runway = monthlyCosts > 0 ? cash / monthlyCosts : null;
@@ -115,9 +116,9 @@ export function measure({ centre: c, overview: o, weeks, portfolio, tbill, sofr 
     actions.push({
       key: 'overdue', tone: 'warn', value: Number(c.ar_overdue), per: 'now',
       title: `Collect ${money(Number(c.ar_overdue), c.base)} that customers owe and is overdue`,
-      line: `${c.ar_overdue_count} ${c.ar_overdue_count === 1 ? 'invoice' : 'invoices'}${c.late_customers[0] ? `, the largest from ${c.late_customers[0].party}` : ''}. A reminder today is the cheapest money you will get.`,
+      line: `${c.ar_overdue_count} ${c.ar_overdue_count === 1 ? 'invoice' : 'invoices'}${c.late_customers[0] ? `, the largest from ${c.late_customers[0].party}` : ''}. ${remindersOn ? 'Automatic reminders are on, so they’re being chased for you.' : 'Turn on automatic reminders and they’re chased for you from now on.'}`,
       how: 'Open invoices past their due date, in your base currency.',
-      cta: { label: 'Send reminders', href: '/saas/accounting/follow-ups' }
+      cta: { label: remindersOn ? 'See reminders' : 'Turn on reminders', href: '/saas/accounting/reminders' }
     });
   }
 
@@ -166,9 +167,9 @@ export function measure({ centre: c, overview: o, weeks, portfolio, tbill, sofr 
     actions.push({
       key: 'dso', tone: 'info', value: freed, per: 'now',
       title: `Get paid ${Math.round(dso - 30)} days sooner to free ${money(freed, c.base)}`,
-      line: `Customers take about ${Math.round(dso)} days. Pay-now links on invoices, deposits on big orders and automatic reminders bring that toward 30.`,
+      line: `Customers take about ${Math.round(dso)} days. ${remindersOn ? 'Reminders are on; pay-now links and deposits on big orders bring it down further.' : 'Automatic reminders before and after the due date, with a pay-now link, bring that toward 30.'}`,
       how: 'Cash tied up in unpaid invoices beyond 30 days of sales: (days to get paid − 30) ÷ 365 × sales over 12 months.',
-      cta: { label: 'Invoices', href: '/saas/accounting' }
+      cta: { label: remindersOn ? 'Invoices' : 'Set up reminders', href: remindersOn ? '/saas/accounting' : '/saas/accounting/reminders' }
     });
   }
 
