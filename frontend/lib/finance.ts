@@ -227,21 +227,3 @@ export const binomial = ({ S, K, T, r, sigma, type }: OptionInput, steps = 100, 
   }
   return { price: values[0], u, d, p };
 };
-
-export const EXOTICS = [
-  { name: 'Up-and-out barrier', type: 'Call', terms: 'Barrier 160', premium: 8.25, delta: 0.58 },
-  { name: 'Asian (average price)', type: 'Call', terms: 'Strike 150', premium: 6.5, delta: 0.52 },
-  { name: 'Lookback', type: 'Call', terms: 'Floating, min 140', premium: 12.8, delta: 0.72 },
-  { name: 'Swaption 1Y x 5Y', type: 'Payer', terms: 'Strike 2.50%', premium: 0.125, delta: 0.45 }
-];
-
-export const VOL_SURFACE = {
-  tenors: ['1M', '3M', '6M', '12M'],
-  rows: [
-    { strike: '80%', vols: [0.38, 0.33, 0.29, 0.26] },
-    { strike: '90%', vols: [0.32, 0.28, 0.25, 0.23] },
-    { strike: '100%', vols: [0.25, 0.23, 0.22, 0.21] },
-    { strike: '110%', vols: [0.28, 0.26, 0.24, 0.23] },
-    { strike: '120%', vols: [0.33, 0.3, 0.27, 0.25] }
-  ]
-};
