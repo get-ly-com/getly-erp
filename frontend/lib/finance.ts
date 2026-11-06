@@ -44,44 +44,7 @@ export const ORDERS: Order[] = [
 
 export const DESK_RISK = { var1d: 2450000, margin: 425000, leverage: 1.15, concentration: 28.5, beta: 1.08, slippage: -15000, commission: -8500 };
 
-// ---------- Portfolio ----------
-
-export const PORTFOLIO = {
-  value: 25450000, dayChange: 312500, ytdChange: 2154300, benchmark: 'S&P 500',
-  benchmarkReturn: 18.5, portfolioReturn: 22.3, alpha: 3.8, beta: 1.12, sharpe: 2.15, maxDrawdown: -8.5, volatility: 14.2
-};
-
-export const ALLOCATIONS = [
-  { name: 'Equities', value: 18815000, pct: 73.9, target: 70 },
-  { name: 'Fixed income', value: 4590000, pct: 18.0, target: 20 },
-  { name: 'Alternatives', value: 1530000, pct: 6.0, target: 8 },
-  { name: 'Cash', value: 515000, pct: 2.1, target: 2 }
-];
-
-export const HOLDINGS = [
-  { symbol: 'AAPL', name: 'Apple', weight: 12.5, price: 178.45, change: 2.3, sector: 'Technology' },
-  { symbol: 'MSFT', name: 'Microsoft', weight: 10.2, price: 425.8, change: 1.8, sector: 'Technology' },
-  { symbol: 'JPM', name: 'JPMorgan Chase', weight: 8.1, price: 195.3, change: -0.5, sector: 'Financials' },
-  { symbol: 'NVDA', name: 'NVIDIA', weight: 7.8, price: 875.5, change: 5.2, sector: 'Technology' },
-  { symbol: 'TSM', name: 'Taiwan Semiconductor', weight: 6.4, price: 92.15, change: 3.1, sector: 'Technology' }
-];
-
-export const SECTORS = [
-  { sector: 'Technology', value: 8925000, pct: 35, target: 30 },
-  { sector: 'Financials', value: 3636000, pct: 14.3, target: 15 },
-  { sector: 'Healthcare', value: 3309000, pct: 13, target: 12 },
-  { sector: 'Industrials', value: 2545000, pct: 10, target: 10 },
-  { sector: 'Utilities', value: 1527000, pct: 6, target: 8 },
-  { sector: 'Other', value: 5408000, pct: 21.7, target: 25 }
-];
-
-export const PERFORMANCE = [
-  { period: '1M', portfolio: 4.2, benchmark: 2.8 },
-  { period: '3M', portfolio: 8.5, benchmark: 6.2 },
-  { period: '6M', portfolio: 15.3, benchmark: 12.1 },
-  { period: 'YTD', portfolio: 22.3, benchmark: 18.5 },
-  { period: '1Y', portfolio: 28.7, benchmark: 24.3 }
-];
+// Portfolio is live: see lib/portfolio.ts and the treasury.portfolio database function.
 
 // ---------- Risk ----------
 
