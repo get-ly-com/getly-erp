@@ -1,7 +1,8 @@
 import { isProjectsPath, projectsRequest } from './projectsApi';
 import { getSupabase } from './supabase';
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+// In the browser, API calls go to this same site (next.config.js passes /api on to the gateway)
+const BASE_URL = typeof window === 'undefined' ? process.env.NEXT_PUBLIC_API_BASE_URL : '';
 
 export class ApiError extends Error {
   status: number;

@@ -103,8 +103,9 @@ export function useLookups(): Lookups {
 
   const reload = useCallback(async () => {
     const [i, l, c] = await Promise.all([
-      api.get('/api/inventory/items').catch(() => []),
-      api.get('/api/inventory/locations').catch(() => []),
+      // If the gateway can't be reached, read the same lists straight from the database
+      api.get('/api/inventory/items').catch(() => rows('inventory', 'items', (q) => q.order('name')).catch(() => [])),
+      api.get('/api/inventory/locations').catch(() => rows('inventory', 'locations', (q) => q.order('name')).catch(() => [])),
       rows('mfg', 'work_centres', (q) => q.order('name')).catch(() => [])
     ]);
     setItems(Array.isArray(i) ? i : []);
