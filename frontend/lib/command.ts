@@ -124,7 +124,8 @@ export function measure({ centre: c, overview: o, weeks, portfolio, tbill, sofr 
   if (overdueBills.length) {
     const amount = overdueBills.reduce((s, i) => s + Number(i.base_open), 0);
     actions.push({
-      key: 'bills', tone: 'warn', value: amount, per: 'now',
+      // Paying is a cost, not a gain, so it ranks by urgency rather than size
+      key: 'bills', tone: 'warn', value: 0, per: 'now',
       title: `Pay ${overdueBills.length} overdue ${overdueBills.length === 1 ? 'bill' : 'bills'} (${money(amount, c.base)})`,
       line: 'Late payments cost fees and goodwill with suppliers, and your cash forecast already allows for paying them.',
       how: 'Open bills past their due date.',

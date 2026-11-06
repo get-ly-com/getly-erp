@@ -113,7 +113,7 @@ function CommandApp() {
 
   const healthTone = m.health >= 75 ? c.good : m.health >= 50 ? c.warn : c.danger;
   const worth = m.actions.filter((a) => a.per === 'year').reduce((sum, a) => sum + a.value, 0);
-  const now = m.actions.filter((a) => a.per === 'now' && a.key !== 'dso' && a.key !== 'shortfall').reduce((sum, a) => sum + a.value, 0);
+  const now = m.actions.filter((a) => a.key === 'overdue').reduce((sum, a) => sum + a.value, 0);
 
   return (
     <FinancePage title={TITLE} line={LINE} actions={actions} live={live}>
@@ -123,7 +123,7 @@ function CommandApp() {
           note={m.lowWeek ? `Week of ${shortDay(m.lowWeek.start)} · minimum ${money(Number(overview.min_cash), base)}` : undefined} />
         <Stat label="Days to get paid" value={m.dso !== null ? `${Math.round(m.dso)} days` : '-'}
           note={centre.avg_days_to_pay !== null ? `Paid invoices took ${Math.round(Number(centre.avg_days_to_pay))} days on average` : 'No paid invoices yet'} />
-        <Stat label="On the table" value={money(worth, base)} valueTone={worth > 0 ? 1 : undefined} note={`a year from the actions below${now ? `, plus ${money(now, base)} to collect or pay now` : ''}`} />
+        <Stat label="On the table" value={money(worth, base)} valueTone={worth > 0 ? 1 : undefined} note={`a year from the actions below${now ? `, plus ${money(now, base)} overdue to collect now` : ''}`} />
       </div>
 
       <div className={c.top}>
