@@ -19,6 +19,7 @@ export default function Portfolio() {
 type View = 'overview' | 'holdings' | 'performance' | 'trades';
 
 const pct = (v: number, digits = 1, sign = false) => `${sign && v > 0 ? '+' : ''}${v.toFixed(digits)}%`;
+const lower = (label: string) => label.charAt(0).toLowerCase() + label.slice(1);
 const LINE = 'Your investments at live prices, allocation against target, and risk and return against a benchmark.';
 
 const fetchQuotes = async (symbols: string[]) => {
@@ -135,7 +136,7 @@ function PortfolioApp() {
                     <dl className={s.kv}>
                       {a.allocation.filter((x) => Math.abs(x.drift) >= 1).sort((x, y) => Math.abs(y.trade) - Math.abs(x.trade)).map((x) => (
                         <div key={x.asset_class}>
-                          <dt>{x.trade > 0 ? 'Buy' : 'Sell'} {CLASS_LABEL[x.asset_class].toLowerCase()} <span className="muted small">{pct(x.drift, 1, true)} off target</span></dt>
+                          <dt>{x.trade > 0 ? 'Buy' : 'Sell'} {lower(CLASS_LABEL[x.asset_class])} <span className="muted small">{pct(x.drift, 1, true)} off target</span></dt>
                           <dd><Signed value={x.trade}>{money(Math.abs(x.trade), base)}</Signed></dd>
                         </div>
                       ))}
@@ -188,7 +189,7 @@ function HoldingsTable({ rows, base, full, canEdit, reload, onTrade }: {
   const setClass = (symbol: string, cls: AssetClass) => run(async () => {
     try {
       await rpc('treasury', 'set_asset_class', { p_symbol: symbol, p_class: cls });
-      toast.success(`${symbol} moved to ${CLASS_LABEL[cls].toLowerCase()}`);
+      toast.success(`${symbol} moved to ${lower(CLASS_LABEL[cls])}`);
       reload();
     } catch (err: any) { toast.error('It wasn’t changed', { detail: err.message }); }
   });
