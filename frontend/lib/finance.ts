@@ -23,26 +23,7 @@ export const signedBig = (value: number, digits = 2) => `${value > 0 ? '+' : ''}
 
 export const tone = (value: number) => (value > 0 ? 'up' : value < 0 ? 'down' : 'flat');
 
-// ---------- Trading desk ----------
-
-export type Position = { symbol: string; name: string; qty: number; avgPrice: number; price: number; execution: number };
-
-export const POSITIONS: Position[] = [
-  { symbol: 'AAPL', name: 'Apple', qty: 50000, avgPrice: 175.23, price: 178.45, execution: 98.5 },
-  { symbol: 'MSFT', name: 'Microsoft', qty: 30000, avgPrice: 420.15, price: 425.8, execution: 99.2 },
-  { symbol: 'TSLA', name: 'Tesla', qty: 20000, avgPrice: 245.6, price: 242.15, execution: 97.3 },
-  { symbol: 'GOOGL', name: 'Alphabet', qty: 15000, avgPrice: 140.25, price: 142.9, execution: 98.8 }
-];
-
-export type Order = { id: number; symbol: string; side: 'Buy' | 'Sell'; qty: number; limit: number; filled: number; avgFill: number | null; status: 'new' | 'partial' | 'filled'; urgency: 'High' | 'Medium' | 'Low' };
-
-export const ORDERS: Order[] = [
-  { id: 101, symbol: 'SPY', side: 'Buy', qty: 25000, limit: 450.25, filled: 18750, avgFill: 450.18, status: 'partial', urgency: 'Medium' },
-  { id: 102, symbol: 'IVV', side: 'Sell', qty: 15000, limit: 450.5, filled: 15000, avgFill: 450.52, status: 'filled', urgency: 'Low' },
-  { id: 103, symbol: 'RSP', side: 'Buy', qty: 10000, limit: 135.75, filled: 0, avgFill: null, status: 'new', urgency: 'High' }
-];
-
-export const DESK_RISK = { var1d: 2450000, margin: 425000, leverage: 1.15, concentration: 28.5, beta: 1.08, slippage: -15000, commission: -8500 };
+// Trading desk is live: see pages/saas/finance/index.tsx and the treasury.desk database functions.
 
 // Portfolio is live: see lib/portfolio.ts and the treasury.portfolio database function.
 
