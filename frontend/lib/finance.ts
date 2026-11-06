@@ -31,33 +31,7 @@ export const tone = (value: number) => (value > 0 ? 'up' : value < 0 ? 'down' : 
 
 // Treasury is live: see lib/treasury.ts and the treasury.overview database function.
 
-// ---------- Fixed income ----------
-
-export const BONDS = [
-  { name: '10Y US Treasury', coupon: 4.25, maturity: '2034-11-15', price: 98.5, yld: 4.45, duration: 8.2, convexity: 0.68, oas: 0, rating: 'AAA' },
-  { name: 'Apple corporate', coupon: 3.75, maturity: '2027-05-20', price: 101.2, yld: 3.15, duration: 1.8, convexity: 0.15, oas: 45, rating: 'AA+' },
-  { name: 'JPMorgan senior', coupon: 4.5, maturity: '2029-03-15', price: 102.8, yld: 3.85, duration: 3.5, convexity: 0.28, oas: 85, rating: 'A+' },
-  { name: 'Ford high yield', coupon: 5.75, maturity: '2027-06-01', price: 97.3, yld: 6.45, duration: 2.9, convexity: 0.22, oas: 285, rating: 'BB' },
-  { name: 'EU sovereign 5Y', coupon: 3.5, maturity: '2029-01-10', price: 100.15, yld: 3.4, duration: 4.2, convexity: 0.35, oas: 25, rating: 'AA' }
-];
-
-export const CURVE = [
-  { tenor: '1Y', yld: 3.85, change: -0.05 },
-  { tenor: '2Y', yld: 4.05, change: -0.08 },
-  { tenor: '3Y', yld: 4.15, change: -0.1 },
-  { tenor: '5Y', yld: 4.3, change: -0.12 },
-  { tenor: '10Y', yld: 4.45, change: -0.15 },
-  { tenor: '30Y', yld: 4.55, change: -0.18 }
-];
-
-export const SPREADS = [
-  { sector: 'US Treasury', oas: 0, change: 0 },
-  { sector: 'Financials', oas: 65, change: 3 },
-  { sector: 'Technology', oas: 95, change: -5 },
-  { sector: 'Healthcare', oas: 78, change: 2 },
-  { sector: 'Industrials', oas: 110, change: 8 },
-  { sector: 'High yield', oas: 350, change: 25 }
-];
+// Fixed income is live: see lib/bonds.ts and the treasury.bond_overview database function.
 
 // Price change for a parallel yield move, with the convexity adjustment
 export const priceChange = (duration: number, convexity: number, bp: number) => {
