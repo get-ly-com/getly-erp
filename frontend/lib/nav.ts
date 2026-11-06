@@ -9,6 +9,13 @@ import { SECTIONS as HR } from '@/components/HrNav';
 import { SECTIONS as INTEGRATIONS } from '@/components/IntegrationsNav';
 import { SECTIONS as INVENTORY } from '@/components/InventoryNav';
 import { SECTIONS as PROJECTS } from '@/components/ProjectsNav';
+import { SECTIONS as MANUFACTURING } from '@/components/ManufacturingNav';
+import { SECTIONS as IOT } from '@/components/IotNav';
+import { SECTIONS as WORKFORCE } from '@/components/WorkforceNav';
+import { SECTIONS as DISCUSS } from '@/components/DiscussNav';
+import { SECTIONS as SUBSCRIPTIONS } from '@/components/SubscriptionsNav';
+import { SECTIONS as FIELD } from '@/components/FieldNav';
+import { SECTIONS as DOCS } from '@/components/DocsNav';
 import { SECTIONS as SCHEDULER } from '@/components/SchedulerNav';
 import { SECTIONS as SOCIAL } from '@/components/SocialNav';
 
@@ -38,6 +45,13 @@ const P = {
   accounting: { key: 'accounting', name: 'Accounting', path: '/saas/accounting', icon: 'accounting', key2: 'a', groups: ACCOUNTING, words: 'money books invoices finance' },
   inventory: { key: 'inventory', name: 'Inventory', path: '/saas/inventory', icon: 'inventory', key2: 'i', sections: INVENTORY, words: 'stock items products' },
   projects: { key: 'projects', name: 'Projects', path: '/saas/projects', icon: 'projects', key2: 'j', sections: PROJECTS, words: 'tasks board kanban timesheet time tracking billable hours jobs' },
+  docs: { key: 'docs', name: 'Documents', path: '/saas/docs', icon: 'docs', key2: 'o', sections: DOCS, words: 'files folders knowledge base wiki e-sign signature contracts' },
+  field: { key: 'field', name: 'Field service', path: '/saas/field', icon: 'field', key2: 'f', sections: FIELD, words: 'jobs dispatch technicians visits repairs service calls' },
+  subscriptions: { key: 'subscriptions', name: 'Subscriptions', path: '/saas/subscriptions', icon: 'subscriptions', key2: 'r', sections: SUBSCRIPTIONS, words: 'recurring billing mrr plans rentals churn' },
+  discuss: { key: 'discuss', name: 'Team chat', path: '/saas/discuss', icon: 'discuss', key2: 'k', sections: DISCUSS, words: 'messages channels team slack dm' },
+  workforce: { key: 'workforce', name: 'Hiring', path: '/saas/workforce', icon: 'workforce', key2: 'w', sections: WORKFORCE, words: 'recruitment candidates contractors freelancers jobs agency' },
+  iot: { key: 'iot', name: 'Devices', path: '/saas/iot', icon: 'iot', key2: 'v', sections: IOT, words: 'iot sensors temperature alerts fleet tracking' },
+  manufacturing: { key: 'manufacturing', name: 'Manufacturing', path: '/saas/manufacturing', icon: 'manufacturing', key2: 'y', sections: MANUFACTURING, words: 'production bill of materials bom work orders quality maintenance mrp' },
   hr: { key: 'hr', name: 'HR', path: '/saas/hr', icon: 'hr', key2: 'h', sections: HR, words: 'people staff employees' },
   scheduler: { key: 'scheduler', name: 'Scheduler', path: '/saas/scheduler', icon: 'scheduler', key2: 's', sections: SCHEDULER, words: 'bookings calendar appointments' },
   meetings: { key: 'meetings', name: 'Meetings', path: '/saas/video', icon: 'meetings', key2: 'm', words: 'video calls' },
@@ -51,9 +65,10 @@ const P = {
 export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: '', items: [TODAY, P.assistant, P.brain] },
   { label: 'Sales', items: [P.crm, P.chat, P.social] },
-  { label: 'Money', items: [P.accounting, P.inventory] },
-  { label: 'People', items: [P.hr, P.projects, P.scheduler, P.meetings] },
-  { label: 'Workspace', items: [P.analytics, P.integrations, P.import] }
+  { label: 'Money', items: [P.accounting, P.inventory, P.subscriptions] },
+  { label: 'Operations', items: [P.projects, P.field, P.manufacturing, P.iot] },
+  { label: 'People', items: [P.hr, P.workforce, P.scheduler, P.meetings] },
+  { label: 'Workspace', items: [P.discuss, P.docs, P.analytics, P.integrations, P.import] }
 ];
 
 // Pinned to the bottom of the sidebar

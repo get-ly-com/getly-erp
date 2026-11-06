@@ -1,0 +1,61 @@
+import { ClipboardEvent, forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { cleanHtml } from '@/components/DocsUi';
+import d from '@/styles/docs.module.css';
+
+// A small writing area for knowledge base pages: headings, bold, lists, quotes and links.
+// What it gives back is cleaned again before it is saved and when it is shown.
+
+export type EditorHandle = { html: () => string; focus: () => void };
+
+const TOOLS: { label: string; title: string; run: () => void; style?: any }[] = [
+  { label: 'H2', title: 'Heading', run: () => document.execCommand('formatBlock', false, 'h2') },
+  { label: 'H3', title: 'Small heading', run: () => document.execCommand('formatBlock', false, 'h3') },
+  { label: '¶', title: 'Normal text', run: () => document.execCommand('formatBlock', false, 'p') },
+  { label: 'B', title: 'Bold', run: () => document.execCommand('bold'), style: { fontWeight: 700 } },
+  { label: 'I', title: 'Italic', run: () => document.execCommand('italic'), style: { fontStyle: 'italic' } },
+  { label: '• List', title: 'Bulleted list', run: () => document.execCommand('insertUnorderedList') },
+  { label: '1. List', title: 'Numbered list', run: () => document.execCommand('insertOrderedList') },
+  { label: '“ Quote', title: 'Quote', run: () => document.execCommand('formatBlock', false, 'blockquote') },
+  {
+    label: 'Link', title: 'Add a link', run: () => {
+      const url = window.prompt('Link address (starts with https://)');
+      if (url && /^(https?:|mailto:)/i.test(url.trim())) document.execCommand('createLink', false, url.trim());
+    }
+  }
+];
+
+const DocsEditor = forwardRef<EditorHandle, { initial: string; label: string }>(function DocsEditor({ initial, label }, ref) {
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (box.current) box.current.innerHTML = cleanHtml(initial) || '<p><br></p>';
+  }, []);
+
+  useImperativeHandle(ref, () => ({
+    html: () => cleanHtml(box.current?.innerHTML || '').replace(/^<p><br><\/p>$/, ''),
+    focus: () => box.current?.focus()
+  }));
+
+  // Pasted text keeps its words, not the formatting of the place it came from
+  const onPaste = (event: ClipboardEvent<HTMLDivElement>) => {
+    const html = event.clipboardData.getData('text/html');
+    event.preventDefault();
+    if (html) document.execCommand('insertHTML', false, cleanHtml(html));
+    else document.execCommand('insertText', false, event.clipboardData.getData('text/plain'));
+  };
+
+  return (
+    <div className={d.editorWrap}>
+      <div className={d.editorBar} role="toolbar" aria-label="Formatting">
+        {TOOLS.map((tool) => (
+          <button key={tool.label} type="button" title={tool.title} aria-label={tool.title} style={tool.style}
+            onMouseDown={(e) => { e.preventDefault(); tool.run(); }}>{tool.label}</button>
+        ))}
+      </div>
+      <div ref={box} className={`${d.prose} ${d.editor}`} contentEditable suppressContentEditableWarning role="textbox"
+        aria-multiline="true" aria-label={label} tabIndex={0} onPaste={onPaste} />
+    </div>
+  );
+});
+
+export default DocsEditor;

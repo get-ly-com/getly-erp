@@ -1,0 +1,25 @@
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+
+export const SECTIONS = [
+  { name: 'Orders', path: '/saas/manufacturing' },
+  { name: 'Planning', path: '/saas/manufacturing/planning' },
+  { name: 'Bills of materials', path: '/saas/manufacturing/boms' },
+  { name: 'Work centres', path: '/saas/manufacturing/work-centres' },
+  { name: 'Quality', path: '/saas/manufacturing/quality' },
+  { name: 'Maintenance', path: '/saas/manufacturing/maintenance' },
+  { name: 'Repairs', path: '/saas/manufacturing/repairs' }
+];
+
+export default function ManufacturingNav() {
+  const { pathname } = useRouter();
+  // An order's own page belongs to the order list
+  const current = pathname === '/saas/manufacturing/orders/[id]' ? '/saas/manufacturing' : pathname;
+  return (
+    <nav className="subnav" aria-label="Manufacturing">
+      {SECTIONS.map(({ name, path }) => (
+        <Link key={path} href={path} className={current === path ? 'active' : ''} aria-current={current === path ? 'page' : undefined}>{name}</Link>
+      ))}
+    </nav>
+  );
+}

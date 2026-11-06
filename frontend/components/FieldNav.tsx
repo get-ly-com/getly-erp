@@ -1,0 +1,24 @@
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+
+export const SECTIONS = [
+  { name: 'Jobs', path: '/saas/field' },
+  { name: 'Dispatch', path: '/saas/field/dispatch' },
+  { name: 'My day', path: '/saas/field/my-jobs' },
+  { name: 'Agreements', path: '/saas/field/agreements' },
+  { name: 'Reports', path: '/saas/field/reports' },
+  { name: 'Settings', path: '/saas/field/settings' }
+];
+
+export default function FieldNav() {
+  const { pathname } = useRouter();
+  // A job's own page belongs to the job list
+  const current = pathname === '/saas/field/jobs/[id]' ? '/saas/field' : pathname;
+  return (
+    <nav className="subnav" aria-label="Field service">
+      {SECTIONS.map(({ name, path }) => (
+        <Link key={path} href={path} className={current === path ? 'active' : ''} aria-current={current === path ? 'page' : undefined}>{name}</Link>
+      ))}
+    </nav>
+  );
+}

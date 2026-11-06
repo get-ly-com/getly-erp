@@ -1,0 +1,24 @@
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+
+export const SECTIONS = [
+  { name: 'Overview', path: '/saas/subscriptions' },
+  { name: 'Subscriptions', path: '/saas/subscriptions/list' },
+  { name: 'Plans', path: '/saas/subscriptions/plans' },
+  { name: 'Rentals', path: '/saas/subscriptions/rentals' },
+  { name: 'Rental items', path: '/saas/subscriptions/items' },
+  { name: 'Settings', path: '/saas/subscriptions/settings' }
+];
+
+export default function SubscriptionsNav() {
+  const { pathname } = useRouter();
+  // A subscription's own page belongs to the list
+  const current = pathname === '/saas/subscriptions/[id]' ? '/saas/subscriptions/list' : pathname;
+  return (
+    <nav className="subnav" aria-label="Subscriptions">
+      {SECTIONS.map(({ name, path }) => (
+        <Link key={path} href={path} className={current === path ? 'active' : ''} aria-current={current === path ? 'page' : undefined}>{name}</Link>
+      ))}
+    </nav>
+  );
+}

@@ -105,7 +105,7 @@ a.tile:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md);
   transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
 }
 .card:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
-.card:focus-within { box-shadow: 0 0 0 3px var(--ring); }
+.card:focus-within { box-shadow: var(--ring); }
 .card.isLate { box-shadow: inset 3px 0 0 var(--danger), var(--shadow-xs); }
 .card.isDone .cardTitle { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--faint); }
 .cardTitle {
@@ -140,7 +140,7 @@ a.tile:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md);
 .row:last-child { border-bottom: 0; }
 .row:hover { background: var(--surface-2); }
 .rowTitle { all: unset; cursor: pointer; font-weight: 550; color: var(--text); overflow-wrap: anywhere; }
-.rowTitle:focus-visible { box-shadow: 0 0 0 3px var(--ring); border-radius: var(--r-xs); }
+.rowTitle:focus-visible { box-shadow: var(--ring); border-radius: var(--r-xs); }
 
 /* ---------- Task drawer ---------- */
 
