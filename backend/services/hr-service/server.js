@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const { createClient } = require('@supabase/supabase-js');
 const holidays = require('./holidays');
+const projectsRouter = require('./projects');
 
 const app = express();
 const PORT = process.env.PORT || 3007;
@@ -138,6 +139,9 @@ app.use((req, res, next) => {
   req.db = supabaseFor(req.headers.authorization);
   next();
 });
+
+// Projects, sent here by the gateway from /api/projects
+app.use('/projects', projectsRouter({ sendError }));
 
 app.get('/overview', callHr('overview', () => ({})));
 app.get('/me', callHr('me', () => ({})));

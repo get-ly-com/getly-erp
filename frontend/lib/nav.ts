@@ -8,6 +8,7 @@ import { SECTIONS as CRM } from '@/components/CrmNav';
 import { SECTIONS as HR } from '@/components/HrNav';
 import { SECTIONS as INTEGRATIONS } from '@/components/IntegrationsNav';
 import { SECTIONS as INVENTORY } from '@/components/InventoryNav';
+import { SECTIONS as PROJECTS } from '@/components/ProjectsNav';
 import { SECTIONS as SCHEDULER } from '@/components/SchedulerNav';
 import { SECTIONS as SOCIAL } from '@/components/SocialNav';
 
@@ -36,6 +37,7 @@ const P = {
   social: { key: 'social', name: 'Social', path: '/saas/social', icon: 'social', key2: 'p', sections: SOCIAL, words: 'posts marketing' },
   accounting: { key: 'accounting', name: 'Accounting', path: '/saas/accounting', icon: 'accounting', key2: 'a', groups: ACCOUNTING, words: 'money books invoices finance' },
   inventory: { key: 'inventory', name: 'Inventory', path: '/saas/inventory', icon: 'inventory', key2: 'i', sections: INVENTORY, words: 'stock items products' },
+  projects: { key: 'projects', name: 'Projects', path: '/saas/projects', icon: 'projects', key2: 'j', sections: PROJECTS, words: 'tasks board kanban timesheet time tracking billable hours jobs' },
   hr: { key: 'hr', name: 'HR', path: '/saas/hr', icon: 'hr', key2: 'h', sections: HR, words: 'people staff employees' },
   scheduler: { key: 'scheduler', name: 'Scheduler', path: '/saas/scheduler', icon: 'scheduler', key2: 's', sections: SCHEDULER, words: 'bookings calendar appointments' },
   meetings: { key: 'meetings', name: 'Meetings', path: '/saas/video', icon: 'meetings', key2: 'm', words: 'video calls' },
@@ -50,7 +52,7 @@ export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: '', items: [TODAY, P.assistant, P.brain] },
   { label: 'Sales', items: [P.crm, P.chat, P.social] },
   { label: 'Money', items: [P.accounting, P.inventory] },
-  { label: 'People', items: [P.hr, P.scheduler, P.meetings] },
+  { label: 'People', items: [P.hr, P.projects, P.scheduler, P.meetings] },
   { label: 'Workspace', items: [P.analytics, P.integrations, P.import] }
 ];
 
@@ -78,7 +80,8 @@ const DETAIL: [string, string][] = [
   ['/saas/hr/employee/', '/saas/hr'],
   ['/saas/hr/payroll/', '/saas/hr/payroll'],
   ['/saas/hr/payslip/', '/saas/hr/payroll'],
-  ['/saas/inventory/counts/', '/saas/inventory/counts']
+  ['/saas/inventory/counts/', '/saas/inventory/counts'],
+  ['/saas/projects/', '/saas/projects']
 ];
 
 export const sectionFor = (pathname: string, product?: NavProduct): Section | undefined => {
@@ -128,6 +131,7 @@ export const QUICK_ACTIONS: QuickAction[] = [
   { id: 'new:booking', title: 'New booking', path: '/saas/scheduler?new=1', icon: 'scheduler', keys: ['n', 'b'] },
   { id: 'new:lead', title: 'New lead', path: '/saas/crm/leads?new=1', icon: 'lead', keys: ['n', 'l'] },
   { id: 'new:deal', title: 'New deal', path: '/saas/crm/pipeline?new=1', icon: 'deal', keys: ['n', 'd'] },
+  { id: 'new:project', title: 'New project', path: '/saas/projects?new=1', icon: 'projects', keys: ['n', 'j'] },
   { id: 'new:item', title: 'New item', path: '/saas/inventory?new=1', icon: 'item', keys: ['n', 't'] }
 ];
 

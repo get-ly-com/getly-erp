@@ -765,6 +765,8 @@ const serviceRoutes = [
   { path: '/api/video', service: 'video-service', port: 3005 },
   { path: '/api/scheduler', service: 'scheduler-service', port: 3006 },
   { path: '/api/hr', service: 'hr-service', port: 3007 },
+  // Projects run inside the HR service, under its /projects routes
+  { path: '/api/projects', service: 'hr-service', port: 3007, prefix: '/projects' },
   { path: '/api/social-media', service: 'social-media-service', port: 3008 },
   { path: '/api/analytics', service: 'analytics-service', port: 3010 },
   { path: '/api/integration', service: 'integration-service', port: 3011 },
@@ -782,13 +784,13 @@ const serviceAgent = new http.Agent({ keepAlive: true, maxSockets: 50 });
 
 // Setup proxies
 serviceRoutes.forEach((route) => {
-  const { path, service } = route;
+  const { path, service, prefix = '' } = route;
   const serviceUrl = serviceUrlOf(route);
 
   app.use(path, requireUser, requireTenant, httpProxy(serviceUrl, {
     // Bank and contact imports can be up to 2 MB
     limit: '2mb',
-    proxyReqPathResolver: (req) => req.url,
+    proxyReqPathResolver: (req) => `${prefix}${req.url === '/' ? '' : req.url}` || '/',
     proxyReqOptDecorator: (proxyReqOpts, req) => {
       proxyReqOpts.headers['x-tenant-id'] = req.tenantId;
       proxyReqOpts.agent = serviceAgent;
