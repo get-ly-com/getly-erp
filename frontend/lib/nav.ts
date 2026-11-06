@@ -18,6 +18,7 @@ import { SECTIONS as FIELD } from '@/components/FieldNav';
 import { SECTIONS as DOCS } from '@/components/DocsNav';
 import { SECTIONS as SCHEDULER } from '@/components/SchedulerNav';
 import { SECTIONS as SOCIAL } from '@/components/SocialNav';
+import { SECTIONS as FINANCE } from '@/components/FinanceNav';
 
 export type Section = { name: string; path: string };
 export type SectionGroup = { name: string; sections: Section[] };
@@ -43,6 +44,7 @@ const P = {
   chat: { key: 'chat', name: 'Chat', path: '/saas/chat', icon: 'chat', key2: 'l', sections: CHAT, words: 'live chat inbox support tickets' },
   social: { key: 'social', name: 'Social', path: '/saas/social', icon: 'social', key2: 'p', sections: SOCIAL, words: 'posts marketing' },
   accounting: { key: 'accounting', name: 'Accounting', path: '/saas/accounting', icon: 'accounting', key2: 'a', groups: ACCOUNTING, words: 'money books invoices finance' },
+  finance: { key: 'finance', name: 'Finance', path: '/saas/finance', icon: 'finance', key2: 'e', sections: FINANCE, words: 'capital markets trading portfolio risk treasury derivatives options bonds fixed income attribution var greeks fx' },
   inventory: { key: 'inventory', name: 'Inventory', path: '/saas/inventory', icon: 'inventory', key2: 'i', sections: INVENTORY, words: 'stock items products' },
   projects: { key: 'projects', name: 'Projects', path: '/saas/projects', icon: 'projects', key2: 'j', sections: PROJECTS, words: 'tasks board kanban timesheet time tracking billable hours jobs' },
   docs: { key: 'docs', name: 'Documents', path: '/saas/docs', icon: 'docs', key2: 'o', sections: DOCS, words: 'files folders knowledge base wiki e-sign signature contracts' },
@@ -65,7 +67,7 @@ const P = {
 export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: '', items: [TODAY, P.assistant, P.brain] },
   { label: 'Sales', items: [P.crm, P.chat, P.social] },
-  { label: 'Money', items: [P.accounting, P.inventory, P.subscriptions] },
+  { label: 'Money', items: [P.accounting, P.finance, P.inventory, P.subscriptions] },
   { label: 'Operations', items: [P.projects, P.field, P.manufacturing, P.iot] },
   { label: 'People', items: [P.hr, P.workforce, P.scheduler, P.meetings] },
   { label: 'Workspace', items: [P.discuss, P.docs, P.analytics, P.integrations, P.import] }
