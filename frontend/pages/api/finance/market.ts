@@ -57,11 +57,23 @@ async function curve(): Promise<Curve> {
   throw new Error('no curve');
 }
 
+// The New York Fed publishes SOFR; FRED republishes the same figure and is the backup when the
+// Fed's API is down. FRED is fetched without a browser User-Agent, which it can stall on.
 async function sofr() {
-  const data = await (await get('https://markets.newyorkfed.org/api/rates/secured/sofr/last/1.json')).json();
-  const row = data?.refRates?.[0];
-  if (!row) throw new Error('no SOFR');
-  return { rate: Number(row.percentRate), date: row.effectiveDate as string };
+  try {
+    const data = await (await get('https://markets.newyorkfed.org/api/rates/secured/sofr/last/1.json')).json();
+    const row = data?.refRates?.[0];
+    if (row) return { rate: Number(row.percentRate), date: row.effectiveDate as string, source: 'New York Fed' };
+  } catch {
+    // fall through to FRED
+  }
+  const from = new Date(Date.now() - 20 * 86400000).toISOString().slice(0, 10);
+  const response = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=${from}`, { signal: AbortSignal.timeout(8000) });
+  if (!response.ok) throw new Error(String(response.status));
+  const rows = (await response.text()).trim().split(/\r?\n/).slice(1).map((l) => l.split(',')).filter(([, v]) => Number.isFinite(Number(v)) && v !== '');
+  const last = rows[rows.length - 1];
+  if (!last) throw new Error('no SOFR');
+  return { rate: Number(last[1]), date: last[0], source: 'FRED' };
 }
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {

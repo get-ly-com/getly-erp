@@ -1,6 +1,5 @@
 import { ReactNode } from 'react';
 import FinanceNav from '@/components/FinanceNav';
-import Icon from '@/components/Icon';
 import { tone } from '@/lib/finance';
 import s from '@/styles/finance.module.css';
 

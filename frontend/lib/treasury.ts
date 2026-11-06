@@ -20,7 +20,7 @@ export type Overview = {
 export type Market = {
   fx: { base: string; date: string; from: string; rates: Record<string, number>; change30: Record<string, number>; history: Record<string, number[]> } | null;
   curve: { date: string; points: { tenor: string; yld: number; change: number }[] } | null;
-  sofr: { rate: number; date: string } | null;
+  sofr: { rate: number; date: string; source?: string } | null;
   errors: string[];
   fetched_at: string;
 };

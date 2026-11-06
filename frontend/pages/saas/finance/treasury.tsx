@@ -368,7 +368,7 @@ function DebtView({ data, sofr, reload }: { data: Overview; sofr: number | null;
   return (
     <>
       <div className={s.toolbar}>
-        <span className="muted small">{sofr !== null ? `SOFR today ${sofr.toFixed(2)}% (New York Fed). Floating rates update with it.` : 'Waiting for today’s SOFR.'}</span>
+        <span className="muted small">{sofr !== null ? `SOFR today ${sofr.toFixed(2)}%. Floating rates update with it.` : 'Waiting for today’s SOFR.'}</span>
         {canEdit && <button className="primary" onClick={() => setEditing('new')}><Icon name="plus" size={16} /> Add loan or credit line</button>}
       </div>
 
@@ -580,7 +580,7 @@ function FxView({ data, market, fx, reload }: { data: Overview; market: Market |
 
         <Card title="US Treasury yield curve" aside={market?.curve ? `US Treasury, ${shortDay(market.curve.date)}` : undefined}>
           {market?.curve ? <YieldCurve points={market.curve.points} /> : <p className="muted">{market ? 'Treasury yields aren’t available right now.' : 'Loading yields…'}</p>}
-          {market?.sofr && <p className={s.source}>SOFR {market.sofr.rate.toFixed(2)}% on {shortDay(market.sofr.date)}, from the New York Fed.</p>}
+          {market?.sofr && <p className={s.source}>SOFR {market.sofr.rate.toFixed(2)}% on {shortDay(market.sofr.date)}, from {market.sofr.source || 'the New York Fed'}.</p>}
         </Card>
       </div>
 
