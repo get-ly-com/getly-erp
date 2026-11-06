@@ -17,9 +17,7 @@ export function FinancePage({ title, line, actions, live, children }: { title: s
         </div>
         {actions}
       </div>
-      {live
-        ? <div className={`${s.demo} ${s.live}`}><span className={s.liveDot} aria-hidden /> {live}</div>
-        : <div className={s.demo}><Icon name="info" size={16} /> Demo book. Figures are sample data so you can try the screens.</div>}
+      {live && <div className={`${s.demo} ${s.live}`}><span className={s.liveDot} aria-hidden /> {live}</div>}
       {children}
     </div>
   );
