@@ -1,3 +1,4 @@
+import { isProjectsPath, projectsRequest } from './projectsApi';
 import { getSupabase } from './supabase';
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -40,7 +41,29 @@ export const openCompany = (id: string) => {
   window.location.assign('/saas/today');
 };
 
-const request = async (method: string, path: string, body?: unknown) => {
+// The company the gateway would pick, for calls answered by the database directly
+let tenantLookup: Promise<string> | null = null;
+const currentTenant = async (): Promise<string> => {
+  if (company) return company;
+  if (!tenantLookup) {
+    tenantLookup = request('GET', '/api/me').then((me) => me?.tenant?.id || '').catch((err) => {
+      tenantLookup = null;
+      throw err;
+    });
+  }
+  return tenantLookup;
+};
+
+const request = async (method: string, path: string, body?: unknown): Promise<any> => {
+  if (isProjectsPath(path)) {
+    try {
+      const tenant = await currentTenant();
+      if (!tenant) throw new ApiError('Create a company first', 403);
+      return await projectsRequest(method, path, body, tenant);
+    } catch (err: any) {
+      throw err instanceof ApiError ? err : new ApiError(err?.message || 'Something went wrong. Please try again.', err?.status || 400);
+    }
+  }
   const { data } = await getSupabase().auth.getSession();
 
   const response = await fetch(`${BASE_URL}${path}`, {
