@@ -66,15 +66,36 @@ const request = async (method: string, path: string, body?: unknown): Promise<an
   }
   const { data } = await getSupabase().auth.getSession();
 
-  const response = await fetch(`${BASE_URL}${path}`, {
+  const send = () => fetch(`${BASE_URL}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${data.session?.access_token}`,
       ...(company ? { 'X-Company': company } : {}),
       ...(body === undefined ? {} : { 'Content-Type': 'application/json' })
     },
-    body: body === undefined ? undefined : JSON.stringify(body)
+    body: body === undefined ? undefined : JSON.stringify(body),
+    // A request stuck on a bad connection gives up, so it can be tried again
+    signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(method === 'GET' ? 12000 : 30000) : undefined
   });
+
+  // Reads are tried up to three times when the connection drops or the server is briefly away.
+  // Saves are sent once, so a slow network can never post the same thing twice.
+  let response: Response | undefined;
+  const tries = method === 'GET' ? 3 : 1;
+  for (let attempt = 1; attempt <= tries; attempt += 1) {
+    try {
+      response = await send();
+      if (method !== 'GET' || ![502, 503, 504].includes(response.status) || attempt === tries) break;
+    } catch (err) {
+      if (attempt === tries) {
+        throw new ApiError(method === 'GET'
+          ? 'We can’t reach Get-ly right now. Check your connection and try again.'
+          : 'That may not have saved because the connection dropped. Check your connection, then look before trying again.', 0);
+      }
+    }
+    await new Promise((resolve) => setTimeout(resolve, attempt * 700));
+  }
+  if (!response) throw new ApiError('Something went wrong. Please try again.', 0);
 
   const payload = await response.json().catch(() => null);
   if (!response.ok) {
