@@ -2228,19 +2228,23 @@ RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''
 AS $$
 DECLARE
   shift INT := current_date - NEW.snapshot_date;
-  months INT := round((current_date - NEW.snapshot_date) / 30.4375);
+  n_months INT := round((current_date - NEW.snapshot_date) / 30.4375);
   ts UUID[] := demo.demo_tenants();
 BEGIN
   IF NEW.last_reset_at IS NOT DISTINCT FROM OLD.last_reset_at OR NEW.snapshot_date IS NULL THEN RETURN NEW; END IF;
-  UPDATE planning.versions SET start_month = (date_trunc('month', start_month - shift) + make_interval(months => months))::date
+  UPDATE planning.versions SET start_month = (date_trunc('month', start_month - shift) + make_interval(months => n_months))::date
     WHERE tenant_id = ANY(ts);
-  UPDATE planning.lines SET month = (date_trunc('month', month - shift) + make_interval(months => months))::date
+  UPDATE planning.lines SET month = (date_trunc('month', month - shift) + make_interval(months => n_months))::date
     WHERE tenant_id = ANY(ts);
-  UPDATE planning.headcount SET start_month = (date_trunc('month', start_month - shift) + make_interval(months => months))::date,
-    end_month = (date_trunc('month', end_month - shift) + make_interval(months => months))::date
+  UPDATE planning.headcount SET start_month = (date_trunc('month', start_month - shift) + make_interval(months => n_months))::date,
+    end_month = (date_trunc('month', end_month - shift) + make_interval(months => n_months))::date
     WHERE tenant_id = ANY(ts);
-  UPDATE planning.history SET month = (date_trunc('month', month - shift) + make_interval(months => months))::date
+  UPDATE planning.history SET month = (date_trunc('month', month - shift) + make_interval(months => n_months))::date
     WHERE tenant_id = ANY(ts);
+  RETURN NEW;
+-- A problem here must never stop the demo reset itself
+EXCEPTION WHEN OTHERS THEN
+  RAISE WARNING 'Planning months were not realigned after the demo reset: %', SQLERRM;
   RETURN NEW;
 END;
 $$;
