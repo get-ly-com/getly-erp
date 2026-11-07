@@ -7,7 +7,10 @@ export const SECTIONS = [
   { name: 'Dashboard', path: '/saas/analytics' },
   { name: 'Reports', path: '/saas/analytics/reports' },
   { name: 'Goals', path: '/saas/analytics/goals' },
-  { name: 'History', path: '/saas/analytics/history' }
+  { name: 'History', path: '/saas/analytics/history' },
+  { name: 'Plans', path: '/saas/analytics/plans' },
+  { name: 'Variance', path: '/saas/analytics/variance' },
+  { name: 'Forecast', path: '/saas/analytics/forecast' }
 ];
 
 export default function AnalyticsNav() {
@@ -15,7 +18,7 @@ export default function AnalyticsNav() {
   return (
     <nav className="subnav">
       {SECTIONS.map(({ name, path }) => (
-        <Link key={path} href={path} className={pathname === path ? 'active' : ''}>{name}</Link>
+        <Link key={path} href={path} className={pathname === path || (path !== '/saas/analytics' && pathname.startsWith(`${path}/`)) ? 'active' : ''}>{name}</Link>
       ))}
     </nav>
   );

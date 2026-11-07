@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -160,11 +161,14 @@ function Brain() {
           <h1 className={s.title}><span className={s.titleMark} aria-hidden="true"><Icon name="brain" size={20} /></span>Brain</h1>
           <p className="muted">Ideas for growing the business, based on your own numbers. Nothing happens until you approve.</p>
         </div>
-        {canThink && (
-          <button type="button" className={`primary ${thinking.busy ? s.thinkingButton : ''}`} onClick={think} disabled={thinking.busy || resting}>
-            <Icon name="sparkle" size={16} />{thinking.busy ? 'Thinking…' : 'Think now'}
-          </button>
-        )}
+        <div className="row-actions">
+          <Link href="/saas/brain/agents" className="button">Agents</Link>
+          {canThink && (
+            <button type="button" className={`primary ${thinking.busy ? s.thinkingButton : ''}`} onClick={think} disabled={thinking.busy || resting}>
+              <Icon name="sparkle" size={16} />{thinking.busy ? 'Thinking…' : 'Think now'}
+            </button>
+          )}
+        </div>
       </header>
 
       {restNote && <p className={s.rest}><Icon name="clock" size={15} />{restNote} The Brain also checks your business every morning on its own.</p>}

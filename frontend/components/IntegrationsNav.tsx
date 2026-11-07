@@ -9,6 +9,8 @@ import { toast } from '@/components/Toast';
 
 export const SECTIONS = [
   { name: 'Webhooks', path: '/saas/integrations' },
+  { name: 'Connectors', path: '/saas/integrations/connectors' },
+  { name: 'Import wizard', path: '/saas/integrations/import' },
   { name: 'Incoming webhooks', path: '/saas/integrations/inbound' },
   { name: 'API keys', path: '/saas/integrations/keys' },
   { name: 'API guide', path: '/saas/integrations/api' },
