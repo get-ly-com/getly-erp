@@ -39,6 +39,8 @@ export type NavProduct = {
   sections?: Section[];
   // Extra words the command palette matches
   words?: string;
+  // Module status: live, beta, or coming
+  status?: 'live' | 'beta' | 'coming';
 };
 
 export const TODAY: NavProduct = { key: 'today', name: 'Today', path: '/saas/today', icon: 'today', key2: 't', words: 'home start dashboard' };
@@ -73,17 +75,38 @@ const P = {
   travel: { key: 'travel', name: 'Travel', path: '/saas/travel', icon: 'travel', sections: TRAVEL, words: 'trips travel policy per diem hotel flights booking expenses' },
   governance: { key: 'governance', name: 'Governance', path: '/saas/governance', icon: 'governance', key2: 'd', groups: GOVERNANCE, words: 'compliance soc 2 iso 27001 gdpr pdpl controls evidence policies audit findings auditor board directors shareholders entities minutes resolutions statutory filings esg carbon emissions sustainability' },
   mobile: { key: 'mobile', name: 'Mobile app', path: '/saas/mobile', icon: 'monitor', words: 'install offline push notifications phone' },
-  team: { key: 'team', name: 'Team and settings', path: '/saas/team', icon: 'settings', key2: 'u', words: 'members invite roles company' }
+  team: { key: 'team', name: 'Team and settings', path: '/saas/team', icon: 'settings', key2: 'u', words: 'members invite roles company' },
+
+  // BETA/Partly Built (10 modules)
+  procurement: { key: 'procurement', name: 'Procurement', path: '/saas/procurement', icon: 'inventory', status: 'beta', words: 'purchase requests suppliers quotes purchase orders sourcing' },
+  supply_chain: { key: 'supply_chain', name: 'Supply Chain', path: '/saas/supply-chain', icon: 'inventory', status: 'beta', words: 'logistics demand forecast suppliers fulfillment' },
+  forecasting: { key: 'forecasting', name: 'Forecasting', path: '/saas/forecasting', icon: 'analytics', status: 'beta', words: 'what-if scenarios financial planning cash runway' },
+  contracts: { key: 'contracts', name: 'Contracts', path: '/saas/contracts', icon: 'docs', status: 'beta', words: 'agreements legal renewal obligations terms' },
+  tax: { key: 'tax', name: 'Tax', path: '/saas/tax', icon: 'finance', status: 'beta', words: 'tax return filing compliance gst vat' },
+
+  // COMING SOON (12 modules)
+  partners_portal: { key: 'partners_portal', name: 'Partner Portal', path: '/saas/partners-portal', icon: 'partners', status: 'coming', words: 'channel resellers partner management' },
+  learning: { key: 'learning', name: 'Learning', path: '/saas/learning', icon: 'docs', status: 'coming', words: 'training courses education compliance' },
+  ecommerce: { key: 'ecommerce', name: 'E-commerce', path: '/saas/ecommerce', icon: 'shop', status: 'coming', words: 'online store catalog products checkout' },
+  pos: { key: 'pos', name: 'POS', path: '/saas/pos', icon: 'shop', status: 'coming', words: 'point of sale register cash drawer' },
+  marketplace: { key: 'marketplace', name: 'Marketplace', path: '/saas/marketplace', icon: 'shop', status: 'coming', words: 'vendors sellers products commission' },
+  sustainability: { key: 'sustainability', name: 'Sustainability', path: '/saas/sustainability', icon: 'governance', status: 'coming', words: 'esg carbon emissions climate' },
+  audit: { key: 'audit', name: 'Audit', path: '/saas/audit', icon: 'governance', status: 'coming', words: 'audit trail compliance testing' },
+  planning: { key: 'planning', name: 'Planning', path: '/saas/planning', icon: 'analytics', status: 'coming', words: 'budget forecast scenario planning' },
+  compliance: { key: 'compliance', name: 'Compliance', path: '/saas/compliance', icon: 'governance', status: 'coming', words: 'regulations policies controls standards' },
+  scenarios: { key: 'scenarios', name: 'Scenario Planning', path: '/saas/scenario-planning', icon: 'analytics', status: 'live', words: 'what-if modeling financial scenarios' }
 } satisfies Record<string, NavProduct>;
 
 // The sidebar, top to bottom. A group with no label sits at the top.
 export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: '', items: [TODAY, P.assistant, P.brain] },
-  { label: 'Sales', items: [P.crm, P.shop, P.marketing, P.partners, P.chat, P.social] },
-  { label: 'Money', items: [P.accounting, P.finance, P.revenue, P.inventory, P.subscriptions] },
-  { label: 'Operations', items: [P.projects, P.field, P.manufacturing, P.iot] },
-  { label: 'People', items: [P.hr, P.workforce, P.travel, P.scheduler, P.meetings] },
-  { label: 'Workspace', items: [P.discuss, P.docs, P.governance, P.analytics, P.integrations, P.import, P.mobile] }
+  { label: 'Sales', items: [P.crm, P.shop, P.marketing, P.partners, P.chat, P.social, P.ecommerce, P.pos, P.marketplace] },
+  { label: 'Money', items: [P.accounting, P.finance, P.revenue, P.inventory, P.subscriptions, P.procurement, P.supply_chain, P.tax] },
+  { label: 'Operations', items: [P.projects, P.field, P.manufacturing, P.iot, P.contracts] },
+  { label: 'People', items: [P.hr, P.workforce, P.travel, P.scheduler, P.meetings, P.learning] },
+  { label: 'Insights', items: [P.analytics, P.forecasting, P.planning, P.scenarios] },
+  { label: 'Governance', items: [P.governance, P.compliance, P.audit, P.sustainability] },
+  { label: 'Workspace', items: [P.discuss, P.docs, P.integrations, P.import, P.mobile, P.partners_portal] }
 ];
 
 // Pinned to the bottom of the sidebar
