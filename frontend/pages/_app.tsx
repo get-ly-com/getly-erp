@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import { watchInstallPrompt } from '@/components/InstallAppButton';
 import { ToastProvider } from '@/components/Toast';
+import { startOfflineSync } from '@/lib/offline';
 import { watchSystemTheme } from '@/lib/theme';
 import '@/styles/globals.css';
 
@@ -46,6 +47,8 @@ export default function App({ Component, pageProps }: AppProps) {
   useEffect(() => {
     watchInstallPrompt();
     watchSystemTheme();
+    // Clock-ins and field updates made with no signal are sent when the connection is back
+    startOfflineSync();
     // Only the live site gets the offline cache; in development it would hide code changes
     if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});

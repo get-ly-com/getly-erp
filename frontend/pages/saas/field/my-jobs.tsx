@@ -9,6 +9,8 @@ import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { today } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import OfflineBar from '@/components/OfflineBar';
+import { isOffline, recall, remember, runOrQueue } from '@/lib/offline';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/field.module.css';
 
@@ -28,14 +30,38 @@ function MyJobsApp() {
   const [complete, setComplete] = useState<any>(null);
   const { busy, run } = useSubmit();
 
+  const [savedAt, setSavedAt] = useState<number | null>(null);
+
   const load = async (day = date) => {
     try {
-      setData(await rpc('field', 'my_jobs', { p_date: day }));
+      const fresh = await rpc('field', 'my_jobs', { p_date: day });
+      setData(fresh);
+      remember(`field-my-jobs:${day}`, fresh);
+      setSavedAt(null);
       setError('');
     } catch (err: any) {
+      // No signal: the day as it was last seen, so the job buttons still work
+      const cached = recall(`field-my-jobs:${day}`);
+      if (isOffline() && cached) {
+        setData(cached.value);
+        setSavedAt(cached.at);
+        setError('');
+        return;
+      }
       setError(err.message);
     }
   };
+
+  // A step saved on the device shows straight away, and in the copy kept for offline
+  const markLocal = (jobId: string, status: string) => {
+    setData((now: any) => {
+      if (!now) return now;
+      const next = { ...now, jobs: now.jobs.map((j: any) => (j.id === jobId ? { ...j, status, arrived_at: status === 'on_site' ? new Date().toISOString() : j.arrived_at } : j)) };
+      remember(`field-my-jobs:${date}`, next);
+      return next;
+    });
+  };
+  const afterStep = (job: any) => (result: any) => (result?.queued ? markLocal(job.id, result.status) : load());
 
   useEffect(() => {
     setData(null);
@@ -44,9 +70,9 @@ function MyJobsApp() {
 
   const arrive = (job: any) => run(async () => {
     try {
-      await rpc('field', 'set_status', { p_job: job.id, p_status: 'on_site', p_data: {} });
-      toast.success('Marked as arrived', { detail: `${job.number} ${job.customer_name}` });
-      await load();
+      const sent = await runOrQueue('job', { p_job: job.id, p_status: 'on_site', p_data: {} }, `Arrived at ${job.number}`);
+      toast.success('Marked as arrived', { detail: sent.queued ? 'Saved on this device. It sends when you’re back online.' : `${job.number} ${job.customer_name}` });
+      if (sent.queued) markLocal(job.id, 'on_site'); else await load();
     } catch (err: any) {
       toast.error('Couldn’t mark as arrived', { detail: err.message });
     }
@@ -76,6 +102,7 @@ function MyJobsApp() {
       </div>
 
       {error && <p className="error">{error}</p>}
+      <OfflineBar saved={savedAt} />
 
       {!data ? (error ? null : <div style={{ display: 'grid', gap: 12 }} aria-hidden="true">{[0, 1].map((n) => <Skeleton key={n} height={180} radius={12} />)}</div>) : !tech ? (
         <div className="card">
@@ -131,8 +158,8 @@ function MyJobsApp() {
         </div>
       )}
 
-      {travel && <TravelModal job={travel} onClose={() => setTravel(null)} onSaved={() => load()} />}
-      {complete && <CompleteModal job={complete} onClose={() => setComplete(null)} onSaved={() => load()} />}
+      {travel && <TravelModal offline job={travel} onClose={() => setTravel(null)} onSaved={afterStep(travel)} />}
+      {complete && <CompleteModal offline job={complete} onClose={() => setComplete(null)} onSaved={afterStep(complete)} />}
     </div>
   );
 }

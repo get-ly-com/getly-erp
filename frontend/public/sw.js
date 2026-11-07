@@ -1,8 +1,10 @@
 /* Get-ly service worker, written by hand.
    - Next's build files (/_next/static/*) and the app shell are served from the cache first.
    - Pages go to the network first and fall back to the last copy, then to the offline page.
-   - API calls, Next data requests and anything on another site are never touched or cached. */
-const VERSION = 'v2';
+   - API calls, Next data requests and anything on another site are never touched or cached.
+   - Push notifications (approvals and alerts) are shown here, and a tap opens the right page.
+   - When the connection comes back, open pages are told to send their offline updates. */
+const VERSION = 'v3';
 const SHELL_CACHE = `getly-shell-${VERSION}`;
 const STATIC_CACHE = `getly-static-${VERSION}`;
 const PAGE_CACHE = `getly-pages-${VERSION}`;
@@ -97,4 +99,53 @@ self.addEventListener('fetch', (event) => {
   if (SHELL.includes(url.pathname)) {
     event.respondWith(cacheFirst(request, SHELL_CACHE));
   }
+});
+
+// Web Push: the payload is { title, body, link, tag } from /api/push/dispatch
+self.addEventListener('push', (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (err) {
+    data = { body: event.data ? event.data.text() : '' };
+  }
+  const title = data.title || 'Get-ly';
+  event.waitUntil(self.registration.showNotification(title, {
+    body: data.body || '',
+    icon: '/icons/icon-192.png',
+    badge: '/icons/icon-192.png',
+    tag: data.tag || undefined,
+    data: { link: typeof data.link === 'string' ? data.link : '/saas/today' }
+  }));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  let target = new URL('/saas/today', self.location.origin);
+  try {
+    const link = new URL((event.notification.data && event.notification.data.link) || '/saas/today', self.location.origin);
+    // Only ever open a page of this app
+    if (link.origin === self.location.origin) target = link;
+  } catch (err) {
+    // Keep the default
+  }
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      for (const client of list) {
+        if (client.url.startsWith(self.location.origin) && 'focus' in client) {
+          return client.focus().then((focused) => (focused && 'navigate' in focused ? focused.navigate(target.href) : focused));
+        }
+      }
+      return self.clients.openWindow(target.href);
+    })
+  );
+});
+
+// Background sync: the browser says the connection is back, so pages send what is waiting
+self.addEventListener('sync', (event) => {
+  if (event.tag !== 'getly-offline') return;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+      .then((list) => list.forEach((client) => client.postMessage({ type: 'getly-sync' })))
+  );
 });
