@@ -1,0 +1,200 @@
+import Link from 'next/link';
+import { FormEvent, useEffect, useState } from 'react';
+import { PageHead } from '@/components/AccountingKit';
+import AppShell from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
+import InventoryNav from '@/components/InventoryNav';
+import Modal from '@/components/Modal';
+import { call, ops, qty, useProcure } from '@/components/OpsKit';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
+import { toast } from '@/components/Toast';
+import { api, formatDate, money, today } from '@/lib/api';
+import useSubmit from '@/lib/useSubmit';
+
+export default function Receiving() {
+  return <AppShell><ReceivingApp /></AppShell>;
+}
+
+function ReceivingApp() {
+  const { data, error, reload } = useProcure<any>('receiving_overview');
+  const [places, setPlaces] = useState<any[]>([]);
+  const [receiving, setReceiving] = useState<any>(null);
+
+  useEffect(() => {
+    api.get('/api/inventory/locations').then((rows) => setPlaces(rows.filter((p: any) => p.active))).catch(() => setPlaces([]));
+  }, []);
+
+  const orders: any[] = data?.orders || [];
+  const late = orders.filter((order) => order.late).length;
+
+  return (
+    <div className="stack">
+      <PageHead title="Goods in" line="Record what arrives against its purchase order, even a part delivery. Stock goes on the shelf straight away." />
+      <InventoryNav />
+      {error && <p className="error">{error}</p>}
+
+      {!data ? <SkeletonStats count={3} /> : (
+        <div className="stats">
+          <div className="card"><div className="stat-label">Orders to receive</div><div className="stat-value">{orders.length}</div><div className="muted">{orders.filter((o) => o.partly).length} part delivered</div></div>
+          <div className="card"><div className="stat-label">Late</div><div className={`stat-value ${late ? ops.bad : ''}`}>{late}</div><div className="muted">past the expected date</div></div>
+          <Link className="card stat-link" href="/saas/inventory/matching">
+            <div className="stat-label">Received, not billed yet</div><div className="stat-value">{money(data.grni)}</div><div className="muted">on account 2150</div>
+          </Link>
+        </div>
+      )}
+
+      <p className="muted small">
+        Goods that arrive are valued at the order price until the bill comes in (account 2150 Goods Received Not Billed). When the bill is approved,
+        the stock takes the price on the bill, so it is never counted twice. Rejected units don't go into stock and count against the supplier's quality score.
+      </p>
+
+      {!data ? <SkeletonTable rows={4} columns={6} /> : orders.length === 0 ? (
+        <div className="card">
+          <EmptyState tone="done" icon="inventory" title="Nothing on its way" line="Every approved order has arrived. New orders show here once they're approved."
+            action={{ label: 'See purchase requests', href: '/saas/inventory/requests' }} />
+        </div>
+      ) : (
+        <div className="card table-wrap">
+          <table>
+            <thead><tr><th>Order</th><th>Supplier</th><th>Expected</th><th>Still to come</th><th /></tr></thead>
+            <tbody>
+              {orders.map((order) => {
+                const left = order.lines.filter((line: any) => Number(line.outstanding) > 0);
+                return (
+                  <tr key={order.id}>
+                    <td><span className={ops.title}>{order.po_number}</span><span className={ops.sub}>ordered {formatDate(order.order_date)}</span></td>
+                    <td>{order.vendor}</td>
+                    <td>
+                      {order.expected_date ? formatDate(order.expected_date) : <span className="muted">Not set</span>}
+                      {order.late && <span className="badge overdue" style={{ marginLeft: 6 }}>Late</span>}
+                    </td>
+                    <td className="wrap small">{left.map((line: any) => `${qty(line.outstanding)} × ${line.description}`).join(', ')}
+                      {order.partly && <span className={ops.sub}>Part delivered</span>}</td>
+                    <td><div className="row-actions"><button className="primary small" onClick={() => setReceiving(order)}>Receive</button></div></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <h2>Recent deliveries</h2>
+      <div className="card table-wrap">
+        <table>
+          <thead><tr><th>Receipt</th><th>Date</th><th>Order</th><th>Supplier</th><th>Where</th><th>What came</th></tr></thead>
+          <tbody>
+            {(data?.receipts || []).length === 0 && <tr><td colSpan={6} className="empty">No deliveries recorded yet</td></tr>}
+            {(data?.receipts || []).map((row: any) => (
+              <tr key={row.id}>
+                <td><span className={ops.ref}>{row.number}</span>{row.delivery_ref && <span className={ops.sub}>Note {row.delivery_ref}</span>}</td>
+                <td>{formatDate(row.received_on)}</td>
+                <td>{row.po_number}</td>
+                <td>{row.vendor}</td>
+                <td>{row.location}</td>
+                <td className="wrap small">
+                  {row.lines.map((line: any, i: number) => (
+                    <div key={i}>
+                      {qty(line.quantity)} × {line.description}{line.bin && <> in <span className={ops.bin}>{line.bin}</span></>}
+                      {Number(line.rejected) > 0 && <span className={ops.bad}> ({qty(line.rejected)} rejected{line.reason ? `: ${line.reason}` : ''})</span>}
+                    </div>
+                  ))}
+                  {row.notes && <span className={ops.sub}>{row.notes}</span>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {receiving && (
+        <ReceiveForm order={receiving} places={places} bins={data?.bins || []} onClose={() => setReceiving(null)}
+          onDone={async (result) => { setReceiving(null); await reload(); toast.success(`${result.number} recorded`, { detail: `Goods for ${result.po_number} are in stock` }); }} />
+      )}
+    </div>
+  );
+}
+
+function ReceiveForm({ order, places, bins, onClose, onDone }: { order: any; places: any[]; bins: any[]; onClose: () => void; onDone: (result: any) => void }) {
+  const main = places.find((p) => p.is_main)?.id || places[0]?.id || '';
+  const [place, setPlace] = useState(main);
+  const [date, setDate] = useState(today());
+  const [ref, setRef] = useState('');
+  const [notes, setNotes] = useState('');
+  const [lines, setLines] = useState<any[]>(order.lines.map((line: any) => ({
+    ...line, arriving: '', rejected: '', reason: '', bin_id: line.home_bin || ''
+  })));
+  const [error, setError] = useState('');
+  const { busy, run } = useSubmit();
+  const placeBins = bins.filter((bin) => bin.location_id === place);
+  const set = (index: number, changes: any) => setLines(lines.map((line, i) => (i === index ? { ...line, ...changes } : line)));
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    run(async () => {
+      try {
+        onDone(await call('receive', { p_po: order.id, p_data: {
+          location_id: place, received_on: date, delivery_ref: ref, notes,
+          lines: lines.map((line) => ({ po_line: line.po_line, quantity: line.arriving || '0', rejected: line.rejected || '0', reject_reason: line.reason, bin_id: placeBins.some((b) => b.id === line.bin_id) ? line.bin_id : '' }))
+        } }));
+      } catch (err: any) {
+        setError(err.message);
+      }
+    });
+  };
+
+  return (
+    <Modal title={`Receive ${order.po_number} from ${order.vendor}`} onClose={onClose}>
+      <form onSubmit={submit}>
+        <div className="form-grid">
+          <label>Arrived at
+            <select value={place} onChange={(e) => setPlace(e.target.value)}>
+              {places.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+            </select>
+          </label>
+          <label>Date<input type="date" required max={today()} min={order.order_date} value={date} onChange={(e) => setDate(e.target.value)} /></label>
+          <label>Delivery note<input maxLength={60} placeholder="Optional" value={ref} onChange={(e) => setRef(e.target.value)} /></label>
+        </div>
+        <div className={ops.spread} style={{ margin: 'var(--s-3) 0 var(--s-2)' }}>
+          <span className="muted small">Enter what arrived. Leave a line blank if none of it came.</span>
+          <button type="button" className="small" onClick={() => setLines(lines.map((line) => ({ ...line, arriving: String(Number(line.outstanding)) })))}>Everything arrived</button>
+        </div>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Item</th><th className="num">Ordered</th><th className="num">Still to come</th><th className="num">Arrived</th><th className="num">Rejected</th><th>Bin</th></tr></thead>
+            <tbody>
+              {lines.map((line, index) => (
+                <tr key={line.po_line}>
+                  <td className="wrap">{line.description}{Number(line.received) > 0 && <span className={ops.sub}>{qty(line.received)} came before</span>}</td>
+                  <td className="num">{qty(line.quantity)}</td>
+                  <td className="num">{qty(line.outstanding)}</td>
+                  <td className="num"><input aria-label={`Arrived of ${line.description}`} className={ops.pickInput} type="number" min="0" step={line.item_id ? '1' : '0.01'}
+                    value={line.arriving} onChange={(e) => set(index, { arriving: e.target.value })} /></td>
+                  <td className="num">
+                    <input aria-label={`Rejected of ${line.description}`} className={ops.pickInput} type="number" min="0" step={line.item_id ? '1' : '0.01'}
+                      value={line.rejected} onChange={(e) => set(index, { rejected: e.target.value })} />
+                    {Number(line.rejected) > 0 && <input aria-label="Why rejected" placeholder="Why?" maxLength={200} style={{ marginTop: 4, width: 120 }} value={line.reason} onChange={(e) => set(index, { reason: e.target.value })} />}
+                  </td>
+                  <td>
+                    {line.item_id ? (
+                      <select aria-label={`Bin for ${line.description}`} value={line.bin_id} onChange={(e) => set(index, { bin_id: e.target.value })}>
+                        <option value="">No bin</option>
+                        {placeBins.map((bin) => <option key={bin.id} value={bin.id}>{bin.code}</option>)}
+                      </select>
+                    ) : <span className="muted small">Not stock</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <label>Notes<input maxLength={500} placeholder="Damage, late driver, anything worth keeping" value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
+        {error && <p className="error">{error}</p>}
+        <div className="form-actions">
+          <button className="primary" disabled={busy}>Record delivery</button>
+          <button type="button" onClick={onClose}>Cancel</button>
+        </div>
+      </form>
+    </Modal>
+  );
+}

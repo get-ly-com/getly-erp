@@ -2,29 +2,67 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import styles from '@/styles/inventory.module.css';
 
-export const SECTIONS = [
-  { name: 'Items', path: '/saas/inventory' },
-  { name: 'Warehouses', path: '/saas/inventory/locations' },
-  { name: 'Stock counts', path: '/saas/inventory/counts' },
-  { name: 'Reorder', path: '/saas/inventory/reorder' },
-  { name: 'Stock value', path: '/saas/inventory/valuation' },
-  { name: 'Profit by product', path: '/saas/inventory/profit' }
+// Inventory is grouped, like Accounting: stock, buying, shipping and planning
+export const GROUPS = [
+  {
+    name: 'Stock',
+    sections: [
+      { name: 'Items', path: '/saas/inventory' },
+      { name: 'Warehouses', path: '/saas/inventory/locations' },
+      { name: 'Bins and cycle counts', path: '/saas/inventory/bins' },
+      { name: 'Stock counts', path: '/saas/inventory/counts' },
+      { name: 'Stock value', path: '/saas/inventory/valuation' },
+      { name: 'Profit by product', path: '/saas/inventory/profit' }
+    ]
+  },
+  {
+    name: 'Buying',
+    sections: [
+      { name: 'Purchase requests', path: '/saas/inventory/requests' },
+      { name: 'Quotes', path: '/saas/inventory/quotes' },
+      { name: 'Goods in', path: '/saas/inventory/receiving' },
+      { name: 'Three-way match', path: '/saas/inventory/matching' },
+      { name: 'Suppliers', path: '/saas/inventory/suppliers' }
+    ]
+  },
+  {
+    name: 'Shipping',
+    sections: [
+      { name: 'Pick, pack and ship', path: '/saas/inventory/shipping' }
+    ]
+  },
+  {
+    name: 'Planning',
+    sections: [
+      { name: 'Demand forecast', path: '/saas/inventory/forecast' },
+      { name: 'Replenishment plan', path: '/saas/inventory/replenishment' },
+      { name: 'Reorder', path: '/saas/inventory/reorder' }
+    ]
+  }
 ];
+
+// Every section in one list, for anything that still reads them flat
+export const SECTIONS = GROUPS.flatMap(({ sections }) => sections);
+
+const matches = (pathname: string, path: string) =>
+  pathname === path || (path !== '/saas/inventory' && pathname.startsWith(`${path}/`));
 
 export default function InventoryNav() {
   const { pathname } = useRouter();
+  const current = GROUPS.find(({ sections }) => sections.some(({ path }) => matches(pathname, path))) || GROUPS[0];
   return (
-    <nav className="subnav">
-      {SECTIONS.map(({ name, path }) => (
-        <Link
-          key={path}
-          href={path}
-          className={pathname === path || (path !== '/saas/inventory' && pathname.startsWith(`${path}/`)) ? 'active' : ''}
-        >
-          {name}
-        </Link>
-      ))}
-    </nav>
+    <div>
+      <nav className="subnav groups" aria-label="Inventory areas">
+        {GROUPS.map((group) => (
+          <Link key={group.name} href={group.sections[0].path} className={group === current ? 'active' : ''}>{group.name}</Link>
+        ))}
+      </nav>
+      <nav className="subnav" aria-label={current.name}>
+        {current.sections.map(({ name, path }) => (
+          <Link key={path} href={path} className={matches(pathname, path) ? 'active' : ''}>{name}</Link>
+        ))}
+      </nav>
+    </div>
   );
 }
 
