@@ -3,6 +3,7 @@ import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
 import { api, today } from '@/lib/api';
 import { currentTenantId, rpc } from '@/lib/db';
+import { runOrQueue } from '@/lib/offline';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import fs from '@/styles/field.module.css';
@@ -430,7 +431,9 @@ export function ScheduleModal({ job, technicians, date, techId, time, onClose, o
 }
 
 // "On my way", with a rough arrival time the customer can be told
-export function TravelModal({ job, onClose, onSaved }: { job: any; onClose: () => void; onSaved: (result: any) => void }) {
+// offline: from My day, where the step is kept on the device with no signal and sent later.
+// onSaved then gets { queued: true, status } (or { status }) instead of the full job.
+export function TravelModal({ job, onClose, onSaved, offline }: { job: any; onClose: () => void; onSaved: (result: any) => void; offline?: boolean }) {
   const [eta, setEta] = useState('20');
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
@@ -438,6 +441,13 @@ export function TravelModal({ job, onClose, onSaved }: { job: any; onClose: () =
     event.preventDefault();
     return run(async () => {
       try {
+        if (offline) {
+          const sent = await runOrQueue('job', { p_job: job.id, p_status: 'travelling', p_data: { eta_minutes: eta } }, `On my way to ${job.number}`);
+          toast.success('On your way', { detail: sent.queued ? 'Saved on this device. It sends when you’re back online.' : eta ? `Arriving in about ${eta} minutes` : job.title });
+          await onSaved({ queued: sent.queued, status: 'travelling' });
+          onClose();
+          return;
+        }
         const result = await rpc('field', 'set_status', { p_job: job.id, p_status: 'travelling', p_data: { eta_minutes: eta } });
         toast.success('On your way', { detail: eta ? `Arriving in about ${eta} minutes` : job.title });
         await onSaved(result);
@@ -471,7 +481,7 @@ export function TravelModal({ job, onClose, onSaved }: { job: any; onClose: () =
 }
 
 // Close the visit: time spent, what was done, and whether someone needs to come back
-export function CompleteModal({ job, onClose, onSaved }: { job: any; onClose: () => void; onSaved: (result: any) => void }) {
+export function CompleteModal({ job, onClose, onSaved, offline }: { job: any; onClose: () => void; onSaved: (result: any) => void; offline?: boolean }) {
   const sinceArrival = job.arrived_at ? Math.max(1, Math.ceil((Date.now() - new Date(job.arrived_at).getTime()) / 60000)) : null;
   const [form, setForm] = useState({
     labour_minutes: String(job.labour_minutes ?? sinceArrival ?? job.estimated_minutes ?? 60),
@@ -486,6 +496,16 @@ export function CompleteModal({ job, onClose, onSaved }: { job: any; onClose: ()
     event.preventDefault();
     return run(async () => {
       try {
+        if (offline) {
+          const sent = await runOrQueue('job', { p_job: job.id, p_status: 'completed', p_data: form }, `Complete ${job.number}`);
+          const r = sent.result || {};
+          toast.success(form.needs_return ? 'Job completed, return visit added' : 'Job completed', {
+            detail: sent.queued ? 'Saved on this device. It sends when you’re back online.' : r.invoice ? `Invoice ${r.invoice.number} drafted` : r.invoice_note || undefined
+          });
+          await onSaved({ queued: sent.queued, status: 'completed' });
+          onClose();
+          return;
+        }
         const result = await rpc('field', 'set_status', { p_job: job.id, p_status: 'completed', p_data: form });
         const invoice = result.invoice ? `Invoice ${result.invoice.number} drafted` : result.invoice_note || undefined;
         toast.success(form.needs_return ? 'Job completed, return visit added' : 'Job completed', { detail: invoice });

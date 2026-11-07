@@ -9,6 +9,8 @@ import Icon from '@/components/Icon';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, today } from '@/lib/api';
+import OfflineBar from '@/components/OfflineBar';
+import { isOffline, recall, remember, runOrQueue } from '@/lib/offline';
 import styles from '@/styles/hr.module.css';
 
 export default function Attendance() {
@@ -27,6 +29,7 @@ function AttendanceApp() {
   const [pin, setPin] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [savedAt, setSavedAt] = useState<number | null>(null);
   // The last clock in or out, shown as a green confirmation by the button
   const [stamp, setStamp] = useState<{ text: string; key: number } | null>(null);
   const to = addDays(from, 6);
@@ -43,10 +46,21 @@ function AttendanceApp() {
         api.get(`/api/hr/attendance/summary?from=${from}&to=${to}`)
       ]);
       setMe(mine);
+      remember('hr-attendance-me', mine);
+      setSavedAt(null);
       setSummary(people);
       await loadEntries();
       setError('');
     } catch (err: any) {
+      // No signal: show the last copy so the clock button still works
+      const cached = recall('hr-attendance-me');
+      if (isOffline() && cached) {
+        setMe(cached.value);
+        setSavedAt(cached.at);
+        setSummary((now) => now || []);
+        setError('');
+        return;
+      }
       setError(err.message);
     }
   };
@@ -62,14 +76,31 @@ function AttendanceApp() {
       await load();
       if (done) toast.success(done.title, { detail: done.detail });
     } catch (err: any) {
-      toast.error('That did not go through', { detail: err.message });
+      if (err?.message !== '__queued__') toast.error('That did not go through', { detail: err.message });
     } finally {
       setBusy(false);
     }
   };
 
+  // Works with no signal: the clock-in is kept on this device with the time it was made,
+  // and sent (once) when the connection is back
   const clock = () => act(async () => {
-    const result = await api.post('/api/hr/attendance/clock', { tz: timeZone() });
+    const action = me?.clocked_in_since ? 'out' : 'in';
+    const sent = await runOrQueue('clock', { p_action: action, p_tz: timeZone() }, action === 'in' ? 'Clock in' : 'Clock out');
+    if (sent.queued) {
+      const now = new Date().toISOString();
+      const next = { ...me, clocked_in_since: action === 'in' ? now : null };
+      setMe(next);
+      remember('hr-attendance-me', next);
+      setStamp({ text: `${action === 'in' ? 'Clocked in' : 'Clocked out'} at ${timeOf(now)}`, key: Date.now() });
+      toast.info(`${action === 'in' ? 'Clocked in' : 'Clocked out'} at ${timeOf(now)}`, { detail: 'Saved on this device. It sends when you’re back online.' });
+      throw new Error('__queued__');
+    }
+    const result = sent.result;
+    if (result?.already) {
+      toast.info(action === 'in' ? 'You were already clocked in' : 'You were already clocked out');
+      return;
+    }
     const at = timeOf(result.at);
     if (result.status === 'in') {
       setStamp({ text: `Clocked in at ${at}`, key: Date.now() });
@@ -117,6 +148,7 @@ function AttendanceApp() {
         </div>
       </div>
       {error && <p className="error">{error}</p>}
+      <OfflineBar saved={savedAt} />
 
       {!me && !error && (
         <div className="card" aria-hidden="true">

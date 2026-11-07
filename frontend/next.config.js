@@ -9,9 +9,12 @@ const nextConfig = {
   // The browser calls /api/... on this same site and Vercel passes it on to the gateway.
   // One host for the browser means no cross-site requests, and people whose network can't
   // reach the gateway directly still get through.
+  // A fallback rewrite runs only when no file or dynamic route here matches, so the app's own API
+  // routes (including dynamic ones like /api/m/[token]) answer first and everything else still
+  // goes to the gateway.
   async rewrites() {
     const gateway = (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');
-    return [{ source: '/api/:path*', destination: `${gateway}/api/:path*` }];
+    return { beforeFiles: [], afterFiles: [], fallback: [{ source: '/api/:path*', destination: `${gateway}/api/:path*` }] };
   },
   async headers() {
     return [
