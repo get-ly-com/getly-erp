@@ -67,7 +67,11 @@ const PATHS: Record<string, string> = {
   workforce: 'M4 8a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M4 13h16M11 13v2h2v-2',
   iot: 'M8 12h8v8H8zM5 7.5a10 10 0 0 1 14 0M8.2 10a5.5 5.5 0 0 1 7.6 0M12 16h.01',
   manufacturing: 'M3 21V10l5 3V10l5 3V10l5 3V4h3v17zM7 17h2M12 17h2M17 17h2',
-  finance: 'M3 20h18M5 16l4-5 3.5 3L19 6M15 6h4v4'
+  finance: 'M3 20h18M5 16l4-5 3.5 3L19 6M15 6h4v4',
+  shop: 'M6 7h12l-1 13H7L6 7zM9 7a3 3 0 0 1 6 0',
+  partners: 'M8 11a3 3 0 1 0 0-6a3 3 0 1 0 0 6zM16 11a3 3 0 1 0 0-6a3 3 0 1 0 0 6zM2.5 19c.5-3 2.8-5 5.5-5 1.6 0 3 .6 4 1.7 1-1.1 2.4-1.7 4-1.7 2.7 0 5 2 5.5 5',
+  governance: 'M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3zM9 12l2 2 4-4',
+  travel: 'M2.5 19h19M3 13.5l3 1 3.5-1.5L6 6.5l2-.8 6.5 5.4 4.2-1.8c1-.4 2.1 0 2.4.8.3.9-.2 1.8-1.1 2.2L9 16.5c-1.3.5-2.7.4-3.9-.3L3 15z'
 };
 
 export type IconName = keyof typeof PATHS | string;

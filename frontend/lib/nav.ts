@@ -7,7 +7,7 @@ import { SECTIONS as CHAT } from '@/components/ChatNav';
 import { SECTIONS as CRM } from '@/components/CrmNav';
 import { SECTIONS as HR } from '@/components/HrNav';
 import { SECTIONS as INTEGRATIONS } from '@/components/IntegrationsNav';
-import { SECTIONS as INVENTORY } from '@/components/InventoryNav';
+import { GROUPS as INVENTORY } from '@/components/InventoryNav';
 import { SECTIONS as PROJECTS } from '@/components/ProjectsNav';
 import { SECTIONS as MANUFACTURING } from '@/components/ManufacturingNav';
 import { SECTIONS as IOT } from '@/components/IotNav';
@@ -19,6 +19,12 @@ import { SECTIONS as DOCS } from '@/components/DocsNav';
 import { SECTIONS as SCHEDULER } from '@/components/SchedulerNav';
 import { SECTIONS as SOCIAL } from '@/components/SocialNav';
 import { GROUPS as FINANCE } from '@/components/FinanceNav';
+import { SECTIONS as SHOP } from '@/components/ShopNav';
+import { SECTIONS as PARTNERS } from '@/components/PartnersNav';
+import { GROUPS as GOVERNANCE } from '@/components/GovernanceNav';
+import { SECTIONS as MARKETING } from '@/components/MarketingNav';
+import { SECTIONS as REVENUE } from '@/components/RevenueNav';
+import { SECTIONS as TRAVEL } from '@/components/TravelNav';
 
 export type Section = { name: string; path: string };
 export type SectionGroup = { name: string; sections: Section[] };
@@ -39,13 +45,13 @@ export const TODAY: NavProduct = { key: 'today', name: 'Today', path: '/saas/tod
 
 const P = {
   assistant: { key: 'assistant', name: 'Assistant', path: '/saas/assistant', icon: 'assistant', key2: 'q', words: 'ai ask help to do' },
-  brain: { key: 'brain', name: 'Brain', path: '/saas/brain', icon: 'brain', key2: 'b', words: 'ai ideas advice suggestions approve forecast what if mcp' },
+  brain: { key: 'brain', name: 'Brain', path: '/saas/brain', icon: 'brain', key2: 'b', sections: [{ name: 'Ideas', path: '/saas/brain' }, { name: 'Agents', path: '/saas/brain/agents' }], words: 'ai ideas advice suggestions approve forecast what if mcp agents collections purchasing close approvals' },
   crm: { key: 'crm', name: 'CRM', path: '/saas/crm', icon: 'crm', key2: 'c', sections: CRM, words: 'sales customers contacts deals' },
   chat: { key: 'chat', name: 'Chat', path: '/saas/chat', icon: 'chat', key2: 'l', sections: CHAT, words: 'live chat inbox support tickets' },
   social: { key: 'social', name: 'Social', path: '/saas/social', icon: 'social', key2: 'p', sections: SOCIAL, words: 'posts marketing' },
   accounting: { key: 'accounting', name: 'Accounting', path: '/saas/accounting', icon: 'accounting', key2: 'a', groups: ACCOUNTING, words: 'money books invoices finance' },
   finance: { key: 'finance', name: 'Finance', path: '/saas/finance', icon: 'finance', key2: 'e', groups: FINANCE, words: 'cash flow forecast runway command centre get paid overdue idle cash capital markets trading portfolio risk treasury derivatives options bonds fixed income attribution var greeks fx' },
-  inventory: { key: 'inventory', name: 'Inventory', path: '/saas/inventory', icon: 'inventory', key2: 'i', sections: INVENTORY, words: 'stock items products' },
+  inventory: { key: 'inventory', name: 'Inventory', path: '/saas/inventory', icon: 'inventory', key2: 'i', groups: INVENTORY, words: 'stock items products purchase requests rfq quotes receiving three way match bins pick pack ship forecast replenishment suppliers' },
   projects: { key: 'projects', name: 'Projects', path: '/saas/projects', icon: 'projects', key2: 'j', sections: PROJECTS, words: 'tasks board kanban timesheet time tracking billable hours jobs' },
   docs: { key: 'docs', name: 'Documents', path: '/saas/docs', icon: 'docs', key2: 'o', sections: DOCS, words: 'files folders knowledge base wiki e-sign signature contracts' },
   field: { key: 'field', name: 'Field service', path: '/saas/field', icon: 'field', key2: 'f', sections: FIELD, words: 'jobs dispatch technicians visits repairs service calls' },
@@ -60,17 +66,24 @@ const P = {
   analytics: { key: 'analytics', name: 'Analytics', path: '/saas/analytics', icon: 'analytics', key2: 'n', sections: ANALYTICS, words: 'numbers reports insights' },
   integrations: { key: 'integrations', name: 'Integrations', path: '/saas/integrations', icon: 'integrations', key2: 'x', sections: INTEGRATIONS, words: 'api webhooks keys connect' },
   import: { key: 'import', name: 'Import', path: '/saas/import', icon: 'import', words: 'csv upload spreadsheet' },
+  shop: { key: 'shop', name: 'Shop', path: '/saas/shop', icon: 'shop', key2: 'z', sections: SHOP, words: 'ecommerce online store storefront pos point of sale register till checkout orders cash drawer loyalty' },
+  marketing: { key: 'marketing', name: 'Marketing', path: '/saas/marketing', icon: 'social', sections: MARKETING, words: 'email campaigns newsletter landing pages attribution roi utm unsubscribe portal' },
+  partners: { key: 'partners', name: 'Partners', path: '/saas/partners', icon: 'partners', sections: PARTNERS, words: 'channel resellers referral agency commission deal registration marketplace sellers payouts gmv apps add-ons integrations' },
+  revenue: { key: 'revenue', name: 'Revenue', path: '/saas/revenue', icon: 'money', sections: REVENUE, words: 'asc 606 ifrs 15 revenue recognition deferred revenue ssp allocation waterfall orders usage' },
+  travel: { key: 'travel', name: 'Travel', path: '/saas/travel', icon: 'travel', sections: TRAVEL, words: 'trips travel policy per diem hotel flights booking expenses' },
+  governance: { key: 'governance', name: 'Governance', path: '/saas/governance', icon: 'governance', key2: 'd', groups: GOVERNANCE, words: 'compliance soc 2 iso 27001 gdpr pdpl controls evidence policies audit findings auditor board directors shareholders entities minutes resolutions statutory filings esg carbon emissions sustainability' },
+  mobile: { key: 'mobile', name: 'Mobile app', path: '/saas/mobile', icon: 'monitor', words: 'install offline push notifications phone' },
   team: { key: 'team', name: 'Team and settings', path: '/saas/team', icon: 'settings', key2: 'u', words: 'members invite roles company' }
 } satisfies Record<string, NavProduct>;
 
 // The sidebar, top to bottom. A group with no label sits at the top.
 export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: '', items: [TODAY, P.assistant, P.brain] },
-  { label: 'Sales', items: [P.crm, P.chat, P.social] },
-  { label: 'Money', items: [P.accounting, P.finance, P.inventory, P.subscriptions] },
+  { label: 'Sales', items: [P.crm, P.shop, P.marketing, P.partners, P.chat, P.social] },
+  { label: 'Money', items: [P.accounting, P.finance, P.revenue, P.inventory, P.subscriptions] },
   { label: 'Operations', items: [P.projects, P.field, P.manufacturing, P.iot] },
-  { label: 'People', items: [P.hr, P.workforce, P.scheduler, P.meetings] },
-  { label: 'Workspace', items: [P.discuss, P.docs, P.analytics, P.integrations, P.import] }
+  { label: 'People', items: [P.hr, P.workforce, P.travel, P.scheduler, P.meetings] },
+  { label: 'Workspace', items: [P.discuss, P.docs, P.governance, P.analytics, P.integrations, P.import, P.mobile] }
 ];
 
 // Pinned to the bottom of the sidebar
@@ -98,7 +111,9 @@ const DETAIL: [string, string][] = [
   ['/saas/hr/payroll/', '/saas/hr/payroll'],
   ['/saas/hr/payslip/', '/saas/hr/payroll'],
   ['/saas/inventory/counts/', '/saas/inventory/counts'],
-  ['/saas/projects/', '/saas/projects']
+  ['/saas/projects/', '/saas/projects'],
+  ['/saas/revenue/contracts/', '/saas/revenue'],
+  ['/saas/travel/trips/', '/saas/travel']
 ];
 
 export const sectionFor = (pathname: string, product?: NavProduct): Section | undefined => {

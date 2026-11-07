@@ -27,6 +27,8 @@ export const GROUPS = [
     sections: [
       { name: 'Banking', path: '/saas/accounting/banking' },
       { name: 'Tax', path: '/saas/accounting/taxes' },
+      { name: 'Tax returns', path: '/saas/accounting/tax-returns' },
+      { name: 'E-invoicing', path: '/saas/accounting/e-invoicing' },
       { name: 'Currencies', path: '/saas/accounting/currencies' }
     ]
   },
