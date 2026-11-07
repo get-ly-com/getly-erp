@@ -11,6 +11,7 @@ export const SECTIONS = [
   { name: 'Contacts', path: '/saas/crm/contacts' },
   { name: 'Companies', path: '/saas/crm/companies' },
   { name: 'Quotes', path: '/saas/crm/quotes' },
+  { name: 'Pricing', path: '/saas/crm/pricing' },
   { name: 'Activities', path: '/saas/crm/tasks' },
   { name: 'Reports', path: '/saas/crm/reports' },
   { name: 'Duplicates', path: '/saas/crm/duplicates' },

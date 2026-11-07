@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import CrmNav from '@/components/CrmNav';
 import QuoteForm from '@/components/QuoteForm';
+import QuotePricing from '@/components/QuotePricing';
 import { api, formatDate, money, queryId } from '@/lib/api';
 import { quoteBadge, quoteLabel } from '../quotes';
 import useSubmit from '@/lib/useSubmit';
@@ -113,6 +114,8 @@ function QuoteApp() {
               )}
             </div>
           )}
+
+          <QuotePricing quote={quote} onChanged={load} />
 
           <div className="card document">
             <div className="document-head">

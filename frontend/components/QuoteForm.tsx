@@ -1,6 +1,9 @@
 import { FormEvent, useEffect, useState } from 'react';
 import Modal from '@/components/Modal';
+import { toast } from '@/components/Toast';
 import { api, money, today } from '@/lib/api';
+import { rpc } from '@/lib/db';
+import { pct } from '@/lib/revenue';
 import useSubmit from '@/lib/useSubmit';
 
 const blankLine = { item_id: '', description: '', quantity: '1', unit_price: '', discount: '0', tax_rate_id: '' };
@@ -26,6 +29,10 @@ export default function QuoteForm({ initial, onClose, onSaved }: { initial?: any
   const [contacts, setContacts] = useState<any[]>([]);
   const [companies, setCompanies] = useState<any[]>([]);
   const [error, setError] = useState('');
+  // Price books and rules (Pricing in the CRM). The database checks them again when the quote is sent.
+  const [books, setBooks] = useState<any[]>([]);
+  const [book, setBook] = useState('');
+  const [ruleNotes, setRuleNotes] = useState<Record<number, string>>({});
   const set = (field: string, value: unknown) => setForm((current: any) => ({ ...current, [field]: value }));
 
   useEffect(() => {
@@ -42,7 +49,36 @@ export default function QuoteForm({ initial, onClose, onSaved }: { initial?: any
         setCompanies(companyRows);
       })
       .catch((err) => setError(err.message));
+    rpc<any>('revenue', 'pricing_overview')
+      .then((data) => setBooks((data.books || []).filter((b: any) => b.is_active)))
+      .catch(() => setBooks([]));
+    if (form.id) rpc<any>('revenue', 'quote_overview', { p_quote: form.id }).then((o) => setBook(o?.check?.book_id || '')).catch(() => undefined);
   }, []);
+
+  const applyPricing = async () => {
+    try {
+      const result = await rpc<any>('revenue', 'price_preview', {
+        p_book: book || null, p_company: form.company_id || null, p_contact: form.contact_id || null,
+        p_lines: form.line_items.map((line: any) => ({ ...line, quantity: Number(line.quantity) || 0 }))
+      });
+      if (!result.book_id) {
+        toast.info('No price book to use', { detail: 'Add one under CRM, Pricing.' });
+        return;
+      }
+      const notes: Record<number, string> = {};
+      set('line_items', form.line_items.map((line: any, i: number) => {
+        const priced = result.lines[i];
+        if (!priced || priced.list_price === null) return line;
+        notes[i] = priced.rule ? `${priced.rule}: ${pct(priced.rule_discount)} off${priced.floor_held ? ', held at the floor price' : ''}` : 'List price';
+        return { ...line, unit_price: String(priced.list_price), discount: String(Number(priced.rule_discount)) };
+      }));
+      setRuleNotes(notes);
+      setBook(result.book_id);
+      toast.success('Prices applied', { detail: `${result.book_name}${result.group ? `, ${result.group} group` : ''}` });
+    } catch (err: any) {
+      setError(err.message);
+    }
+  };
 
   const setLine = (index: number, changes: any) =>
     set('line_items', form.line_items.map((line: any, i: number) => (i === index ? { ...line, ...changes } : line)));
@@ -70,6 +106,8 @@ export default function QuoteForm({ initial, onClose, onSaved }: { initial?: any
       const { id, deal_id, contact_id, company_id, issue_date, valid_until, due_days, notes, line_items } = form;
       try {
         const saved = await api.post('/api/crm/quotes', { id, deal_id, contact_id, company_id, issue_date, valid_until, due_days, notes, line_items });
+        const quoteId = typeof saved === 'string' ? saved : saved?.id;
+        if (book && quoteId) await rpc('revenue', 'set_quote_book', { p_quote: quoteId, p_book: book }).catch(() => undefined);
         await onSaved(saved);
         onClose();
       } catch (err: any) {
@@ -121,11 +159,23 @@ export default function QuoteForm({ initial, onClose, onSaved }: { initial?: any
                 </select>
                 <button type="button" aria-label="Remove line" disabled={form.line_items.length === 1} onClick={() => set('line_items', form.line_items.filter((_: any, i: number) => i !== index))}>×</button>
               </div>
+              {ruleNotes[index] && <p className="muted small">{ruleNotes[index]}</p>}
               {short(line) && <p className="late">Only {short(line).quantity} in stock. The invoice can't be posted until stock is added.</p>}
             </div>
           ))}
         </div>
-        <button type="button" onClick={() => set('line_items', [...form.line_items, blankLine])}>Add line</button>
+        <div className="row-actions">
+          <button type="button" onClick={() => set('line_items', [...form.line_items, blankLine])}>Add line</button>
+          {books.length > 0 && (
+            <>
+              <select aria-label="Price book" value={book} onChange={(e) => setBook(e.target.value)}>
+                <option value="">Customer's price book</option>
+                {books.map((b) => <option key={b.id} value={b.id}>{b.name} ({b.currency})</option>)}
+              </select>
+              <button type="button" onClick={applyPricing}>Apply prices and rules</button>
+            </>
+          )}
+        </div>
         <p>Subtotal {money(subtotal)} · Tax {money(tax)} · Total: <strong>{money(subtotal + tax)}</strong></p>
         <label>Notes for the customer<textarea rows={2} value={form.notes || ''} onChange={(e) => set('notes', e.target.value)} /></label>
         {error && <p className="error">{error}</p>}
