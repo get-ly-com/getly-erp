@@ -6,6 +6,7 @@ import HrNav from '@/components/HrNav';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
 import { api, formatDate, money, queryId } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import styles from '@/styles/hr.module.css';
 
 export default function PayslipPage() {
@@ -16,10 +17,13 @@ function PayslipApp() {
   const router = useRouter();
   const id = queryId(router.query.id);
   const [slip, setSlip] = useState<any>(null);
+  const [detail, setDetail] = useState<any>(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
     if (id) api.get(`/api/hr/payslips/${id}`).then(setSlip).catch((err) => setError(err.message));
+    // The rule pack breakdown, when the person is on one
+    if (id) rpc('hr', 'payslip_detail', { p_line: id }).then(setDetail).catch(() => setDetail(null));
   }, [id]);
 
   if (!slip) {
@@ -41,12 +45,16 @@ function PayslipApp() {
 
   const { line, run, employee, company, currency } = slip;
   const cash = (value: any) => money(value, currency || undefined);
-  const earnings = [
+  const items: any[] = detail?.items || [];
+  const pick = (...kinds: string[]) => items.filter((item) => kinds.includes(item.kind)).map((item) => ({
+    label: item.rate !== null && item.rate !== undefined ? `${item.label} (${Number(item.rate)}%)` : item.label, value: item.amount }));
+  const fromPack = items.length > 0;
+  const earnings = fromPack ? pick('earning') : [
     { label: line.pay_type === 'hourly' ? `Hours: ${line.hours} at ${cash(line.rate)}` : 'Salary', value: line.base_pay },
     ...(Number(line.unpaid_deduction) ? [{ label: `Unpaid leave (${Number(line.unpaid_days)} days)`, value: -line.unpaid_deduction }] : []),
     ...(Number(line.additions) ? [{ label: 'Additions', value: line.additions }] : [])
   ];
-  const taken = [
+  const taken = fromPack ? pick('tax', 'employee', 'other') : [
     { label: 'Income tax', value: line.income_tax },
     { label: 'Employee contributions', value: line.employee_contributions },
     ...(Number(line.other_deductions) ? [{ label: 'Other deductions', value: line.other_deductions }] : [])
@@ -111,7 +119,14 @@ function PayslipApp() {
         </div>
 
         <footer className={styles.slipFoot}>
-          Paid by the employer on top: {cash(line.employer_contributions)} in contributions.
+          Paid by the employer on top: {cash(line.employer_contributions)} in contributions{fromPack && pick('employer').length > 0
+            ? ` (${pick('employer').map((row) => `${row.label} ${cash(row.value)}`).join(', ')})` : ''}.
+          {detail?.pack && <div style={{ marginTop: 6 }}>Worked out with the {detail.pack.name} rules. Amounts in {currency || detail.pack.currency}.</div>}
+          {detail?.national_id && <div style={{ marginTop: 6 }}>ID number: {detail.national_id}</div>}
+          {pick('info').filter((row) => Number(row.value) !== 0).map((row) => (
+            <div key={row.label} style={{ marginTop: 6 }}>{row.label}: {cash(row.value)}</div>
+          ))}
+          {pick('info').filter((row) => Number(row.value) === 0).map((row) => <div key={row.label} style={{ marginTop: 6 }}>{row.label}</div>)}
           {line.note && <div style={{ marginTop: 6, color: 'var(--text-2)' }}>{line.note}</div>}
         </footer>
       </article>
