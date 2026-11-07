@@ -1,0 +1,450 @@
+import Link from 'next/link';
+import { FormEvent, KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import AppShell, { useAccount } from '@/components/AppShell';
+import { ScanWithCamera } from '@/components/BarcodeScanner';
+import { celebrate } from '@/components/Celebrate';
+import EmptyState from '@/components/EmptyState';
+import Icon from '@/components/Icon';
+import Modal from '@/components/Modal';
+import ShopNav, { amount, cents, printReceipt } from '@/components/ShopNav';
+import { SkeletonTable } from '@/components/Skeleton';
+import { toast } from '@/components/Toast';
+import { rpc } from '@/lib/db';
+import useSubmit from '@/lib/useSubmit';
+import s from '@/styles/shop.module.css';
+
+export default function ShopRegister() {
+  return <AppShell><RegisterApp /></AppShell>;
+}
+
+type Item = { id: string; name: string; sku?: string; barcode?: string; price: number; quantity: number; unit?: string; tax_rate: number };
+type Line = { item: Item; quantity: number; discount: string };
+type Mode = 'cash' | 'card' | 'split';
+
+// Same rounding as the invoice: tax per line, the discount's tax rounded on its own
+const lineMaths = (line: Line) => {
+  const gross = cents(line.quantity * Number(line.item.price));
+  const discount = Math.min(Math.max(cents(Number(line.discount) || 0), 0), gross);
+  const rate = Number(line.item.tax_rate) || 0;
+  const tax = cents(gross * rate / 100) - cents(discount * rate / 100);
+  return { gross, discount, net: cents(gross - discount), tax: cents(tax), total: cents(gross - discount + tax) };
+};
+
+function RegisterApp() {
+  const account = useAccount();
+  const canEdit = !!account?.canEdit;
+  const [data, setData] = useState<any>(null);
+  const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
+  const [cart, setCart] = useState<Line[]>([]);
+  const [customer, setCustomer] = useState<any>(null);
+  const [redeem, setRedeem] = useState('');
+  const [mode, setMode] = useState<Mode>('cash');
+  const [tendered, setTendered] = useState('');
+  const [cardPart, setCardPart] = useState('');
+  const [problem, setProblem] = useState('');
+  const [done, setDone] = useState<any>(null);
+  const [allPct, setAllPct] = useState('');
+  const searchBox = useRef<HTMLInputElement>(null);
+  const { busy, run } = useSubmit();
+
+  const load = useCallback(async () => {
+    try {
+      setData(await rpc('commerce', 'register_data'));
+      setError('');
+    } catch (err: any) {
+      setError(err.message);
+    }
+  }, []);
+  useEffect(() => { load(); }, [load]);
+
+  const cur = data?.currency;
+  const items: Item[] = data?.items || [];
+  const loyalty = data?.loyalty || { points_per_unit: 0, point_value: 0.01 };
+
+  const matches = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const list = q ? items.filter((i) => `${i.name} ${i.sku || ''} ${i.barcode || ''}`.toLowerCase().includes(q)) : items;
+    return list.slice(0, 60);
+  }, [items, search]);
+
+  const inCart = (id: string) => cart.filter((l) => l.item.id === id).reduce((sum, l) => sum + l.quantity, 0);
+
+  const add = (item: Item) => {
+    setProblem('');
+    if (inCart(item.id) + 1 > Number(item.quantity)) {
+      toast.error('Not enough stock', { detail: `Only ${item.quantity} of ${item.name} in stock` });
+      return;
+    }
+    setCart((current) => {
+      const at = current.findIndex((l) => l.item.id === item.id);
+      if (at >= 0) return current.map((l, i) => (i === at ? { ...l, quantity: l.quantity + 1 } : l));
+      return [...current, { item, quantity: 1, discount: '' }];
+    });
+  };
+
+  const byCode = (code: string) => {
+    const value = code.trim().toLowerCase();
+    if (!value) return null;
+    return items.find((i) => (i.barcode || '').toLowerCase() === value) || items.find((i) => (i.sku || '').toLowerCase() === value) || null;
+  };
+
+  const onSearchKey = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    const exact = byCode(search);
+    const pick = exact || (matches.length === 1 ? matches[0] : null);
+    if (pick) {
+      add(pick);
+      setSearch('');
+    } else if (search.trim()) {
+      toast.info('No single match', { detail: 'Pick the product from the list, or check the barcode' });
+    }
+  };
+
+  const onScan = (code: string) => {
+    const found = byCode(code);
+    if (found) add(found);
+    else toast.error('Barcode not found', { detail: `${code} isn’t on any item in Inventory` });
+  };
+
+  const setQty = (index: number, value: number) => {
+    setCart((current) => current.map((l, i) => {
+      if (i !== index) return l;
+      const max = Number(l.item.quantity);
+      return { ...l, quantity: Math.max(1, Math.min(999, max, Math.round(value) || 1)) };
+    }));
+  };
+
+  const maths = cart.map(lineMaths);
+  const subtotal = cents(maths.reduce((sum, m) => sum + m.net, 0));
+  const discount = cents(maths.reduce((sum, m) => sum + m.discount, 0));
+  const tax = cents(maths.reduce((sum, m) => sum + m.tax, 0));
+  const total = cents(subtotal + tax);
+  const redeemPoints = Math.max(0, Math.floor(Number(redeem) || 0));
+  const pointsValue = cents(redeemPoints * Number(loyalty.point_value));
+  const due = cents(Math.max(0, total - pointsValue));
+  const cardAmount = mode === 'card' ? due : mode === 'split' ? Math.min(cents(Number(cardPart) || 0), due) : 0;
+  const cashNeeded = cents(due - cardAmount);
+  const cashTaken = cents(Number(tendered) || 0);
+  const change = cashNeeded > 0 && cashTaken >= cashNeeded ? cents(cashTaken - cashNeeded) : 0;
+  const short = cashNeeded > 0 ? cents(Math.max(0, cashNeeded - cashTaken)) : 0;
+  const pointsProblem = redeemPoints > 0 && (!customer ? 'Choose a customer to use points' : redeemPoints > Number(customer.points) ? `${customer.name} has ${customer.points} points` : pointsValue > total ? 'Those points are worth more than the sale' : '');
+  const ready = cart.length > 0 && !pointsProblem && short === 0;
+
+  const applyAll = () => {
+    const pct = Math.min(100, Math.max(0, Number(allPct) || 0));
+    setCart((current) => current.map((l) => ({ ...l, discount: pct ? String(cents(cents(l.quantity * Number(l.item.price)) * pct / 100)) : '' })));
+  };
+
+  const quickCash = useMemo(() => {
+    if (cashNeeded <= 0) return [];
+    const options = new Set<number>([cashNeeded]);
+    [5, 10, 20, 50, 100].forEach((step) => options.add(Math.ceil(cashNeeded / step) * step));
+    return Array.from(options).sort((a, b) => a - b).slice(0, 5);
+  }, [cashNeeded]);
+
+  const reset = () => {
+    setCart([]); setCustomer(null); setRedeem(''); setTendered(''); setCardPart(''); setMode('cash'); setProblem(''); setAllPct('');
+  };
+
+  const sell = () => run(async () => {
+    setProblem('');
+    const payments: any[] = [];
+    if (cardAmount > 0) payments.push({ method: 'card', amount: cardAmount });
+    if (cashNeeded > 0) payments.push({ method: 'cash', tendered: cashTaken });
+    try {
+      const result = await rpc('commerce', 'register_sale', {
+        p_data: {
+          lines: cart.map((l) => ({ item_id: l.item.id, quantity: l.quantity, discount: lineMaths(l).discount })),
+          customer_id: customer?.id || null, redeem_points: redeemPoints, payments
+        }
+      });
+      setDone(result);
+      reset();
+      celebrate({});
+      load();
+    } catch (err: any) {
+      setProblem(err.message);
+    }
+  });
+
+  const head = (
+    <div className="page-head">
+      <div>
+        <h1>Register</h1>
+        <p className="muted">Scan or search, take the money, print the receipt. <span className={s.reader}>Card reader: not connected</span></p>
+      </div>
+      {data?.shift && <Link href="/saas/shop/shifts" className="button">Close register</Link>}
+    </div>
+  );
+
+  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="The register didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (!data) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={6} columns={3} /></div>;
+  if (!data.shift) return <div className="stack"><ShopNav />{head}<OpenShift canEdit={canEdit} currency={cur} onOpened={load} /></div>;
+
+  return (
+    <div className="stack">
+      <ShopNav />
+      {head}
+      <div className={s.register}>
+        <section className="card">
+          <div className={s.searchRow}>
+            <input ref={searchBox} autoFocus type="search" value={search} onChange={(e) => setSearch(e.target.value)} onKeyDown={onSearchKey}
+              placeholder="Scan a barcode or type a name, then press Enter" aria-label="Find a product" />
+            <ScanWithCamera onCode={onScan} label="Camera" />
+          </div>
+          {items.length === 0 ? (
+            <EmptyState compact icon="inventory" title="No items to sell" line="Add items with a price in Inventory and they show up here." action={{ label: 'Go to Inventory', href: '/saas/inventory' }} />
+          ) : matches.length === 0 ? <p className="empty">Nothing matches “{search}”.</p> : (
+            <div className={s.tiles}>
+              {matches.map((item) => {
+                const left = Number(item.quantity) - inCart(item.id);
+                return (
+                  <button key={item.id} type="button" className={`${s.tile} always`} disabled={!canEdit || left <= 0} onClick={() => add(item)}>
+                    <strong>{item.name}</strong>
+                    <span className={s.price}>{amount(item.price, cur)}</span>
+                    <small>{left <= 0 ? 'Out of stock' : `${left} in stock`}{item.sku ? ` · ${item.sku}` : ''}</small>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        <aside className={`card ${s.cart}`} aria-label="Sale">
+          <CustomerPicker customer={customer} onPick={(c) => { setCustomer(c); setRedeem(''); }} loyaltyOn={Number(loyalty.points_per_unit) > 0} canEdit={canEdit} />
+
+          {cart.length === 0 ? <p className="muted" style={{ margin: 0 }}>Scan or tap a product to start a sale.</p> : (
+            <ul className={s.cartLines}>
+              {cart.map((line, index) => {
+                const m = maths[index];
+                return (
+                  <li key={line.item.id} className={s.cartLine}>
+                    <strong>{line.item.name}</strong>
+                    <span className={s.num}>{amount(m.net, cur)}</span>
+                    <div className={s.lineTools}>
+                      <span className={s.qty}>
+                        <button type="button" className="always" aria-label="One less" onClick={() => (line.quantity === 1 ? setCart(cart.filter((_, i) => i !== index)) : setQty(index, line.quantity - 1))}>−</button>
+                        <input type="number" min={1} max={line.item.quantity} value={line.quantity} onChange={(e) => setQty(index, Number(e.target.value))} aria-label={`Quantity of ${line.item.name}`} />
+                        <button type="button" className="always" aria-label="One more" disabled={line.quantity >= Number(line.item.quantity)} onClick={() => setQty(index, line.quantity + 1)}>+</button>
+                      </span>
+                      <span className="muted">@ {amount(line.item.price, cur)}</span>
+                      <label className={s.inlineCheck}>Discount
+                        <input type="number" min="0" step="0.01" max={m.gross} value={line.discount} placeholder="0.00"
+                          onChange={(e) => setCart(cart.map((l, i) => (i === index ? { ...l, discount: e.target.value } : l)))} aria-label={`Discount on ${line.item.name}`} />
+                      </label>
+                      <button type="button" className="ghost small always" onClick={() => setCart(cart.filter((_, i) => i !== index))} aria-label={`Remove ${line.item.name}`}><Icon name="x" size={14} /></button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+
+          {cart.length > 0 && (
+            <>
+              <div className={s.lineTools}>
+                <label className={s.inlineCheck}>Discount the whole sale
+                  <input type="number" min="0" max="100" step="1" value={allPct} onChange={(e) => setAllPct(e.target.value)} placeholder="%" aria-label="Discount percent for every line" />
+                </label>
+                <button type="button" className="small always" onClick={applyAll}>Apply</button>
+              </div>
+
+              {customer && Number(loyalty.points_per_unit) > 0 && Number(customer.points) > 0 && (
+                <label className={s.inlineCheck}>Use points
+                  <input type="number" min="0" max={customer.points} step="1" value={redeem} onChange={(e) => setRedeem(e.target.value)} placeholder="0" style={{ width: 90 }} />
+                  <span className="muted small">of {customer.points}, each worth {amount(loyalty.point_value, cur)}</span>
+                </label>
+              )}
+
+              <div className={s.totals}>
+                <div><span>Subtotal{discount > 0 ? ` (after ${amount(discount, cur)} off)` : ''}</span><span>{amount(subtotal, cur)}</span></div>
+                <div><span>Tax</span><span>{amount(tax, cur)}</span></div>
+                {pointsValue > 0 && <div><span>Points ({redeemPoints})</span><span>−{amount(pointsValue, cur)}</span></div>}
+                <div className={s.grand}><span>To pay</span><span>{amount(due, cur)}</span></div>
+              </div>
+              {pointsProblem && <p className="error">{pointsProblem}</p>}
+
+              {due > 0 && (
+                <>
+                  <div className="tabs" role="tablist" aria-label="How they pay">
+                    {(['cash', 'card', 'split'] as Mode[]).map((key) => (
+                      <button key={key} type="button" className={`always ${mode === key ? 'active' : ''}`} onClick={() => setMode(key)}>
+                        {key === 'cash' ? 'Cash' : key === 'card' ? 'Card' : 'Card and cash'}
+                      </button>
+                    ))}
+                  </div>
+                  <div className={s.tenders}>
+                    {mode !== 'cash' && (
+                      <p className="muted small" style={{ margin: 0 }}>Card reader: not connected. Take the card on your own terminal, then record it here.</p>
+                    )}
+                    {mode === 'split' && (
+                      <label className={s.tender}>On card<input type="number" min="0" step="0.01" max={due} value={cardPart} onChange={(e) => setCardPart(e.target.value)} placeholder="0.00" /><span /></label>
+                    )}
+                    {cashNeeded > 0 && (
+                      <>
+                        <label className={s.tender}>Cash taken<input type="number" min="0" step="0.01" value={tendered} onChange={(e) => setTendered(e.target.value)} placeholder={cashNeeded.toFixed(2)} /><span className="muted small">needs {amount(cashNeeded, cur)}</span></label>
+                        <div className={s.quick}>
+                          {quickCash.map((value) => <button key={value} type="button" className="always" onClick={() => setTendered(value.toFixed(2))}>{value === cashNeeded ? 'Exact' : amount(value, cur)}</button>)}
+                        </div>
+                      </>
+                    )}
+                    {change > 0 && <div className={s.change}><span>Change to give</span><span>{amount(change, cur)}</span></div>}
+                    {short > 0 && cashTaken > 0 && <div className={s.due}><span>Still to take</span><span>{amount(short, cur)}</span></div>}
+                  </div>
+                </>
+              )}
+
+              {problem && <p className="error">{problem}</p>}
+              {canEdit && (
+                <div className="form-actions">
+                  <button type="button" className="primary" disabled={!ready || busy} onClick={sell}>
+                    {due === 0 ? 'Complete sale' : mode === 'card' ? `Record card payment of ${amount(due, cur)}` : `Take ${amount(due, cur)}`}
+                  </button>
+                  <button type="button" onClick={reset}>Clear</button>
+                </div>
+              )}
+            </>
+          )}
+        </aside>
+      </div>
+
+      {done && <SaleDone sale={done} currency={cur} onClose={() => { setDone(null); searchBox.current?.focus(); }} />}
+    </div>
+  );
+}
+
+function OpenShift({ canEdit, currency, onOpened }: { canEdit: boolean; currency: string; onOpened: () => void }) {
+  const [float, setFloat] = useState('100');
+  const [error, setError] = useState('');
+  const { busy, run } = useSubmit();
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    return run(async () => {
+      try {
+        await rpc('commerce', 'open_shift', { p_float: Number(float) || 0, p_register: null });
+        toast.success('Register open', { detail: `Starting with ${amount(Number(float) || 0, currency)} in the drawer` });
+        await onOpened();
+      } catch (err: any) {
+        setError(err.message);
+      }
+    });
+  };
+  if (!canEdit) return <div className="card"><EmptyState icon="money" title="The register is closed" line="Someone who can edit this company needs to open it with the cash in the drawer." /></div>;
+  return (
+    <form className="card" onSubmit={submit} style={{ maxWidth: 480 }}>
+      <h3 className={s.title}>Open the register</h3>
+      <p className="muted">Count the cash in the drawer before the first sale. At the end of the day you count it again and we show if it is over or short.</p>
+      <div className="form-grid">
+        <label>Cash in the drawer ({currency})<input type="number" min="0" max="999999" step="0.01" required value={float} onChange={(e) => setFloat(e.target.value)} autoFocus /></label>
+      </div>
+      {error && <p className="error">{error}</p>}
+      <div className="form-actions"><button className="primary" disabled={busy}>Open register</button></div>
+    </form>
+  );
+}
+
+function CustomerPicker({ customer, onPick, loyaltyOn, canEdit }: { customer: any; onPick: (c: any) => void; loyaltyOn: boolean; canEdit: boolean }) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [found, setFound] = useState<any[] | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', phone: '' });
+  const [error, setError] = useState('');
+  const { busy, run } = useSubmit();
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const timer = window.setTimeout(() => {
+      rpc('commerce', 'find_customers', { p_search: query || null }).then(setFound).catch(() => setFound([]));
+    }, 200);
+    return () => window.clearTimeout(timer);
+  }, [open, query]);
+
+  const add = (event: FormEvent) => {
+    event.preventDefault();
+    return run(async () => {
+      try {
+        const made = await rpc('commerce', 'add_customer', { p_name: form.name, p_email: form.email || null, p_phone: form.phone || null });
+        onPick(made);
+        setOpen(false); setAdding(false); setForm({ name: '', email: '', phone: '' });
+      } catch (err: any) {
+        setError(err.message);
+      }
+    });
+  };
+
+  return (
+    <div>
+      <div className={s.customerPick}>
+        <span>{customer ? <><strong>{customer.name}</strong>{loyaltyOn && <span className="muted small"> · {customer.points} points</span>}</> : <span className="muted">Walk-in customer</span>}</span>
+        <span style={{ display: 'flex', gap: 6 }}>
+          {customer && <button type="button" className="small ghost always" onClick={() => onPick(null)}>Remove</button>}
+          <button type="button" className="small always" onClick={() => setOpen(true)}>{customer ? 'Change' : 'Add customer'}</button>
+        </span>
+      </div>
+      {open && (
+        <Modal title="Choose a customer" onClose={() => setOpen(false)}>
+          {!adding ? (
+            <>
+              <input type="search" autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Name, email or phone" aria-label="Find a customer" style={{ width: '100%' }} />
+              {found === null ? <p className="muted">Looking…</p> : found.length === 0 ? <p className="muted">No customers match.</p> : (
+                <ul className={s.found}>
+                  {found.map((c) => (
+                    <li key={c.id}><button type="button" className="always" onClick={() => { onPick(c); setOpen(false); }}>
+                      <span>{c.name}<span className="muted small"> {c.email || c.phone || ''}</span></span>{loyaltyOn && <span className="chip">{c.points} pts</span>}
+                    </button></li>
+                  ))}
+                </ul>
+              )}
+              <div className="form-actions">
+                {canEdit && <button type="button" onClick={() => { setAdding(true); setForm({ ...form, name: query }); }}>New customer</button>}
+                <button type="button" onClick={() => setOpen(false)}>Cancel</button>
+              </div>
+            </>
+          ) : (
+            <form onSubmit={add}>
+              <div className="form-grid">
+                <label style={{ gridColumn: '1 / -1' }}>Name<input required maxLength={120} autoFocus value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
+                <label>Email<input type="email" maxLength={254} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
+                <label>Phone<input type="tel" maxLength={40} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></label>
+              </div>
+              {error && <p className="error">{error}</p>}
+              <div className="form-actions">
+                <button className="primary" disabled={busy}>Add customer</button>
+                <button type="button" onClick={() => setAdding(false)}>Back</button>
+              </div>
+            </form>
+          )}
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+function SaleDone({ sale, currency, onClose }: { sale: any; currency: string; onClose: () => void }) {
+  const { busy, run } = useSubmit();
+  const print = () => run(async () => {
+    try {
+      const detail = await rpc('commerce', 'get_order', { p_order: sale.id });
+      if (!printReceipt(detail)) toast.error('The receipt window was blocked', { detail: 'Allow pop-ups for this site, then try again' });
+    } catch (err: any) {
+      toast.error('Receipt didn’t load', { detail: err.message });
+    }
+  });
+  return (
+    <Modal title={`Sale #${sale.number} done`} onClose={onClose}>
+      <div className={s.totals}>
+        <div><span>Paid</span><span>{amount(sale.due, currency)}</span></div>
+        {Number(sale.change) > 0 && <div className={s.grand}><span>Change to give</span><span>{amount(sale.change, currency)}</span></div>}
+        {Number(sale.points_earned) > 0 && <div><span>Points earned</span><span>{sale.points_earned}</span></div>}
+        <div><span>Invoice</span><span>{sale.invoice_number}</span></div>
+      </div>
+      <div className="form-actions">
+        <button className="primary always" autoFocus onClick={onClose}>New sale</button>
+        <button className="always" disabled={busy} onClick={print}>Print receipt</button>
+      </div>
+    </Modal>
+  );
+}
