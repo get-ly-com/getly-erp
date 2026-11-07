@@ -1,0 +1,331 @@
+import Link from 'next/link';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import AppShell, { useAccount } from '@/components/AppShell';
+import { celebrate } from '@/components/Celebrate';
+import EmptyState from '@/components/EmptyState';
+import Icon from '@/components/Icon';
+import { Card } from '@/components/PlanningKit';
+import Skeleton from '@/components/Skeleton';
+import { toast } from '@/components/Toast';
+import { Centre, measure } from '@/lib/command';
+import { rpc } from '@/lib/db';
+import { money } from '@/lib/planning';
+import { PortfolioData } from '@/lib/portfolio';
+import { Market, Overview, forecast } from '@/lib/treasury';
+import useSubmit from '@/lib/useSubmit';
+import p from '@/styles/planning.module.css';
+
+// Agents prepare work; people decide. Each run writes a proposal. Nothing happens until an owner
+// or admin approves it, unless the company turns on auto-run for collections or purchasing with a
+// limit. Every step (run, approval, change, result) is kept in the audit trail below.
+
+export default function AgentsPage() {
+  return <AppShell><Agents /></AppShell>;
+}
+
+type AgentKey = 'collections' | 'purchasing' | 'close' | 'cash';
+type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
+type Proposal = {
+  id: string; agent: AgentKey; title: string; summary: string; items: any[]; total: number; currency: string | null;
+  status: 'pending' | 'approved' | 'rejected' | 'done' | 'failed' | 'expired'; created_at: string; created_by_email: string | null;
+  decided_by_email: string | null; decided_at: string | null; decision_note: string | null; skipped: string[]; auto: boolean; result: any;
+};
+type Data = {
+  role: string; base: string; email_connected: boolean; is_demo: boolean; settings: Setting[]; proposals: Proposal[];
+  audit: { id: string; proposal_id: string | null; agent: AgentKey; at: string; actor_email: string | null; action: string; detail: any }[];
+};
+
+const AGENTS: Record<AgentKey, { name: string; icon: string; line: string; auto: boolean; limitLabel?: string }> = {
+  collections: { name: 'Collections', icon: 'invoice', line: 'Drafts a reminder for each overdue invoice, in your follow-up wording, with the right step for how late it is.', auto: true, limitLabel: 'Most reminders per run' },
+  purchasing: { name: 'Purchasing', icon: 'inventory', line: 'Turns items at their reorder point into draft purchase orders, one per supplier, at the last price paid.', auto: true, limitLabel: 'Most to spend per run' },
+  close: { name: 'Month-end close', icon: 'accounting', line: 'Lists bank lines that aren’t matched, drafts that aren’t posted and expense claims that aren’t paid.', auto: false },
+  cash: { name: 'Spare cash', icon: 'money', line: 'Proposes putting cash the 13-week forecast never needs to work, using the command centre’s own numbers. You place any order yourself.', auto: false }
+};
+
+const STATUS_PILL: Record<Proposal['status'], string> = { pending: 'pending', approved: 'approved', done: 'paid', rejected: 'rejected', failed: 'failed', expired: 'expired' };
+const STATUS_TEXT: Record<Proposal['status'], string> = { pending: 'Waiting for you', approved: 'Approved', done: 'Done', rejected: 'Turned down', failed: 'Didn’t work', expired: 'Replaced' };
+const ACTION_TEXT: Record<string, string> = {
+  proposed: 'Prepared a proposal', ran: 'Ran and found nothing', approved: 'Approved', rejected: 'Turned down', done: 'Carried out',
+  failed: 'Couldn’t carry it out', replaced: 'Replaced by a newer run', settings: 'Settings changed', 'supplier chosen': 'Chose a supplier'
+};
+const when = (v: string) => new Date(v).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+
+function Agents() {
+  const account = useAccount();
+  const manager = account?.role === 'owner' || account?.role === 'admin';
+  const canRun = account?.canEdit !== false;
+  const [data, setData] = useState<Data | null>(null);
+  const [error, setError] = useState('');
+  const [vendors, setVendors] = useState<{ id: string; name: string }[]>([]);
+  const busy = useSubmit();
+
+  const load = useCallback(async () => {
+    try { setData(await rpc<Data>('planning', 'agents_overview')); setError(''); }
+    catch (err: any) { setError(err.message); }
+  }, []);
+  useEffect(() => {
+    if (!account?.tenantId) return;
+    load();
+    rpc<any[]>('accounting', 'vendor_list').then((list) => setVendors((list || []).filter((v) => v.is_active !== false))).catch(() => setVendors([]));
+  }, [account?.tenantId, load]);
+
+  const runCash = async () => {
+    const [centre, overview, portfolio] = await Promise.all([
+      rpc<Centre>('treasury', 'command_centre'),
+      rpc<Overview>('treasury', 'overview'),
+      rpc<PortfolioData>('treasury', 'portfolio').catch(() => null)
+    ]);
+    const market: Market | null = await fetch(`/api/finance/market?base=${centre.base}`).then((r) => r.json()).catch(() => null);
+    const sofr = market?.sofr?.rate ?? null;
+    const tbill = market?.curve?.points.find((x) => x.tenor === '3M')?.yld ?? null;
+    const weeks = forecast(overview, sofr, true);
+    const m = measure({ centre, overview, weeks, portfolio, tbill, sofr });
+    if (m.idle <= 100) return { found: 0, message: 'The 13-week forecast needs all the cash above your minimum, so there is nothing spare to move.' };
+    if (tbill === null) throw new Error('Today’s T-bill rate couldn’t be read, so the proposal would have no rate. Try again in a minute.');
+    await rpc('planning', 'propose_cash', { p_idle: Math.floor(m.idle), p_rate: tbill, p_detail: { lowest: m.low, minimum: Number(overview.min_cash), cash: m.cash } });
+    return { found: 1 };
+  };
+
+  const run = (agent: AgentKey) => busy.run(async () => {
+    try {
+      const result: any = agent === 'cash' ? await runCash() : await rpc('planning', 'run_agent', { p_agent: agent });
+      if (result.found) toast.success(`${AGENTS[agent].name} agent has a proposal for you`, { detail: 'Check it below before anything happens.' });
+      else toast.info('Nothing to do', { detail: result.message || 'The agent found nothing that needs you right now.' });
+      await load();
+    } catch (err: any) { toast.error('The agent didn’t run', { detail: err.message }); }
+  });
+
+  if (error) return <div className="stack"><div className="card"><EmptyState icon="error" title="Agents didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+
+  const pending = (data?.proposals || []).filter((x) => x.status === 'pending');
+  const past = (data?.proposals || []).filter((x) => x.status !== 'pending');
+  const base = data?.base || 'USD';
+
+  return (
+    <div className="stack">
+      <div className="page-head">
+        <div>
+          <p className="muted small" style={{ margin: 0 }}><Link href="/saas/brain">Brain</Link></p>
+          <h1>Agents</h1>
+          <p className="muted">They prepare the routine work. You approve it. Nothing is sent, ordered or moved until you do.</p>
+        </div>
+      </div>
+
+      {data && !manager && <p className="notice" style={{ margin: 0 }}>Only owners and admins can approve. You can run the agents and read every proposal.</p>}
+      {data?.is_demo && <p className="muted small" style={{ margin: 0 }}>In the demo nothing is emailed: approving reminders logs the follow-ups so you can see what would happen.</p>}
+
+      <div className={p.agents}>
+        {(Object.keys(AGENTS) as AgentKey[]).map((key) => {
+          const a = AGENTS[key];
+          const s = data?.settings.find((x) => x.agent === key);
+          return (
+            <section key={key} className={`card ${p.agent}`}>
+              <h3><Icon name={a.icon} size={16} />{a.name}</h3>
+              <p className="muted small" style={{ margin: 0 }}>{a.line}</p>
+              {!data ? <Skeleton width="60%" height={12} /> : (
+                <>
+                  <p className="small" style={{ margin: 0 }}>
+                    {s?.last_run ? `Last ran ${when(s.last_run)}` : 'Not run yet'}
+                    {s?.auto_run && <> · <span className="badge active">Runs on its own each morning</span></>}
+                    {s && !s.enabled && <> · <span className="badge inactive">Switched off</span></>}
+                  </p>
+                  <div className={p.agentFoot}>
+                    {canRun && <button className="small" disabled={busy.busy || (s && !s.enabled)} onClick={() => run(key)}>Run now</button>}
+                    {manager && s && <AgentSettings setting={s} info={a} base={base} onSaved={load} />}
+                  </div>
+                </>
+              )}
+            </section>
+          );
+        })}
+      </div>
+
+      <Card title="Waiting for approval" aside={pending.length ? `${pending.length} ${pending.length === 1 ? 'proposal' : 'proposals'}` : undefined}>
+        {!data && <Skeleton height={80} />}
+        {data && pending.length === 0 && <EmptyState compact tone="done" icon="inbox" title="Nothing waiting" line="Every proposal has been decided. Run an agent when you want a fresh look." />}
+        <div className="stack">
+          {pending.map((x) => <ProposalView key={x.id} proposal={x} base={base} manager={manager} vendors={vendors} emailConnected={data!.email_connected} isDemo={data!.is_demo} onChanged={load} />)}
+        </div>
+      </Card>
+
+      {past.length > 0 && (
+        <Card title="Decided" aside="Last 90 days">
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Proposal</th><th>Agent</th><th>Result</th><th>Decided</th></tr></thead>
+              <tbody>
+                {past.map((x) => (
+                  <tr key={x.id}>
+                    <td className="wrap">{x.title}{x.auto && <span className="chip">Auto-run</span>}</td>
+                    <td>{AGENTS[x.agent].name}</td>
+                    <td className="wrap"><span className={`badge ${STATUS_PILL[x.status]}`}>{STATUS_TEXT[x.status]}</span> <span className="muted small">{x.result?.message || x.result?.error || x.decision_note || ''}</span></td>
+                    <td className="muted small">{x.decided_at ? `${when(x.decided_at)}${x.decided_by_email ? ` by ${x.decided_by_email}` : ''}` : when(x.created_at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      )}
+
+      <Card title="Audit trail" aside="Every run, decision and change">
+        {!data ? <Skeleton height={60} /> : data.audit.length === 0 ? <p className="muted" style={{ margin: 0 }}>Nothing yet.</p> : (
+          <ul className={p.timeline}>
+            {data.audit.map((e) => (
+              <li key={e.id}>
+                <span className="muted small">{when(e.at)}</span>
+                <span>
+                  <b>{AGENTS[e.agent]?.name || e.agent}</b>: {ACTION_TEXT[e.action] || e.action}
+                  {e.actor_email ? <span className="muted"> by {e.actor_email}</span> : <span className="muted"> by the agent</span>}
+                  {e.detail?.note && <span className="muted">: “{e.detail.note}”</span>}
+                  {e.detail?.message && <span className="muted">: {e.detail.message}</span>}
+                  {e.detail?.error && <span className="muted">: {e.detail.error}</span>}
+                  {e.detail?.supplier && <span className="muted">: {e.detail.supplier} for {e.detail.item}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+    </div>
+  );
+}
+
+function AgentSettings({ setting, info, base, onSaved }: { setting: Setting; info: (typeof AGENTS)[AgentKey]; base: string; onSaved: () => void }) {
+  const [open, setOpen] = useState(false);
+  const [enabled, setEnabled] = useState(setting.enabled);
+  const [auto, setAuto] = useState(setting.auto_run);
+  const [limit, setLimit] = useState(setting.spend_limit === null ? '' : String(setting.spend_limit));
+  const saving = useSubmit();
+  if (!open) return <button className="small ghost" onClick={() => setOpen(true)}>Settings</button>;
+  const save = () => saving.run(async () => {
+    try {
+      await rpc('planning', 'save_agent_settings', { p_agent: setting.agent, p_enabled: enabled, p_auto_run: auto, p_limit: limit === '' ? null : Number(limit) });
+      toast.success('Saved', { detail: auto ? 'It runs each morning and approves within your limit, as you.' : undefined });
+      setOpen(false); onSaved();
+    } catch (err: any) { toast.error('Not saved', { detail: err.message }); }
+  });
+  return (
+    <div className="stack" style={{ width: '100%', gap: 8 }}>
+      <label className="small" style={{ display: 'flex', gap: 6 }}><input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} />Switched on</label>
+      {info.auto && (
+        <>
+          <label className="small" style={{ display: 'flex', gap: 6 }}><input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} />Run each morning and approve on its own, within the limit</label>
+          <label className="small">{info.limitLabel}{setting.agent === 'purchasing' ? ` (${base})` : ''}<input inputMode="decimal" value={limit} onChange={(e) => setLimit(e.target.value)} /></label>
+          {auto && <p className="muted small" style={{ margin: 0 }}>Anything over the limit still waits for a person. Approvals made on their own are recorded as made for you.</p>}
+        </>
+      )}
+      <div className="row-actions"><button className="small primary" disabled={saving.busy} onClick={save}>Save</button><button className="small ghost" onClick={() => setOpen(false)}>Cancel</button></div>
+    </div>
+  );
+}
+
+function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isDemo, onChanged }: {
+  proposal: Proposal; base: string; manager: boolean; vendors: { id: string; name: string }[]; emailConnected: boolean; isDemo: boolean; onChanged: () => void;
+}) {
+  const [skip, setSkip] = useState<string[]>([]);
+  const [note, setNote] = useState('');
+  const busy = useSubmit();
+  const currency = x.currency || base;
+  const total = useMemo(() => x.items.filter((i) => !skip.includes(i.key) && (x.agent !== 'purchasing' || i.vendor_id)).reduce((s, i) => s + Number(i.base_amount ?? i.amount ?? 0), 0), [x, skip]);
+
+  const decide = (approve: boolean, from?: HTMLElement | null) => busy.run(async () => {
+    try {
+      const r = await rpc<any>('planning', 'decide_agent', { p_proposal: x.id, p_approve: approve, p_note: note || null, p_skip: skip });
+      if (!approve) toast.info('Turned down', { detail: 'Your reason is kept in the audit trail.' });
+      else if (r.status === 'done') { toast.success('Approved and done', { detail: r.result?.message }); celebrate({ from: from || undefined }); }
+      else toast.error('Approved, but it couldn’t be carried out', { detail: r.result?.error });
+      onChanged();
+    } catch (err: any) { toast.error('Not decided', { detail: err.message }); }
+  });
+
+  const chooseVendor = (key: string, vendor: string) => busy.run(async () => {
+    try { await rpc('planning', 'set_proposal_vendor', { p_proposal: x.id, p_key: key, p_vendor: vendor }); onChanged(); }
+    catch (err: any) { toast.error('Supplier not set', { detail: err.message }); }
+  });
+
+  return (
+    <div className={`card ${p.proposal}`} style={{ boxShadow: 'none' }}>
+      <div className={p.proposalHead}>
+        <div>
+          <h3>{x.title}</h3>
+          <p className="muted small" style={{ margin: '2px 0 0' }}>{AGENTS[x.agent].name} agent · {when(x.created_at)}{x.created_by_email ? `, run by ${x.created_by_email}` : ''}</p>
+        </div>
+        {x.agent !== 'close' && <strong className="num">{money(x.agent === 'cash' ? x.total : total, currency)}</strong>}
+      </div>
+      <p className="small" style={{ margin: 0 }}>{x.summary}</p>
+      {x.agent === 'collections' && <p className="muted small" style={{ margin: 0 }}>{emailConnected && !isDemo ? 'Approving sends these by email.' : `Email ${isDemo ? 'is off in the demo' : 'isn’t connected'}, so approving logs a follow-up for each customer and sends nothing.`}</p>}
+
+      {x.agent !== 'cash' && (
+        <ul className={p.itemList}>
+          {x.items.map((i) => {
+            const skipped = skip.includes(i.key);
+            return (
+              <li key={i.key} className={skipped ? p.skipped : ''}>
+                {manager ? <input type="checkbox" checked={!skipped} aria-label="Include" onChange={(e) => setSkip((s) => (e.target.checked ? s.filter((k) => k !== i.key) : [...s, i.key]))} /> : <span />}
+                <div>
+                  {x.agent === 'collections' && (
+                    <>
+                      <strong>{i.number}</strong> · {i.customer} · {i.days_late} days late <span className="chip">{i.level}</span>
+                      <div className="muted small">{i.email ? `To ${i.email}` : i.warning}</div>
+                      <details><summary>See the reminder</summary><pre>{`Subject: ${i.subject}\n\n${i.body}`}</pre></details>
+                    </>
+                  )}
+                  {x.agent === 'purchasing' && (
+                    <>
+                      <strong>{i.name}</strong> <span className="muted small">{i.sku}</span>
+                      <div className="muted small">{i.on_hand} in stock, reorder at {i.reorder_level}{Number(i.on_order) ? `, ${i.on_order} on order` : ''}. Order {i.quantity} at {money(i.unit_price, currency, 2)}.</div>
+                      {i.vendor_id ? <div className="small">From {i.vendor}</div> : (
+                        <div className="small">
+                          <span className={p.warn}>{i.warning}</span>{' '}
+                          {manager && vendors.length > 0 && (
+                            <select aria-label={`Supplier for ${i.name}`} defaultValue="" disabled={busy.busy} onChange={(e) => e.target.value && chooseVendor(i.key, e.target.value)}>
+                              <option value="">Choose a supplier</option>
+                              {vendors.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
+                            </select>
+                          )}
+                        </div>
+                      )}
+                    </>
+                  )}
+                  {x.agent === 'close' && (
+                    <>
+                      <strong>{i.label}</strong> · {i.detail}
+                      <div className="muted small">{i.date ? new Date(`${String(i.date).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''}</div>
+                    </>
+                  )}
+                </div>
+                <div style={{ textAlign: 'right' }}>
+                  {i.amount !== undefined && <span className="num small">{money(i.base_amount ?? i.amount, currency, x.agent === 'close' ? 2 : 0)}</span>}
+                  {x.agent === 'close' && i.link && <div><Link className="small" href={i.link}>Open</Link></div>}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {x.agent === 'cash' && x.items[0] && (
+        <dl className={p.kv}>
+          <div><dt>Spare cash to put to work</dt><dd>{money(x.items[0].amount, currency)}</dd></div>
+          <div><dt>Rate today (3-month T-bills)</dt><dd>{Number(x.items[0].rate).toFixed(2)}%</dd></div>
+          <div><dt>Earns about</dt><dd>{money(x.items[0].per_year, currency)} a year</dd></div>
+          <div><dt>Cash in the bank</dt><dd>{money(x.items[0].cash_in_bank, currency)}</dd></div>
+        </dl>
+      )}
+
+      {manager ? (
+        <div className="stack" style={{ gap: 8 }}>
+          <label className="small">Note for the audit trail (optional)<input maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder={x.agent === 'cash' ? 'Why now, or why not' : 'Anything the team should know'} /></label>
+          <div className="row-actions">
+            <button className="primary" disabled={busy.busy || (x.agent !== 'cash' && skip.length === x.items.length)} onClick={(e) => decide(true, e.currentTarget)}>
+              {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'close' ? 'Accept the checklist' : 'Approve'}
+            </button>
+            <button disabled={busy.busy} onClick={() => decide(false)}>Turn down</button>
+            {skip.length > 0 && <span className="muted small">{skip.length} left out</span>}
+          </div>
+          {x.agent === 'cash' && x.items[0]?.link && <p className="muted small" style={{ margin: 0 }}>After approving, <Link href={x.items[0].link}>place the order in Portfolio</Link>. Get-ly never moves money on its own.</p>}
+        </div>
+      ) : <p className="muted small" style={{ margin: 0 }}>Waiting for an owner or admin.</p>}
+    </div>
+  );
+}

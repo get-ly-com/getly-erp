@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import BrainAsk from '@/components/BrainAsk';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
@@ -93,6 +94,12 @@ function AssistantPage() {
         </div>
         <button onClick={load} disabled={loading}>{loading ? 'Checking…' : 'Check again'}</button>
       </div>
+
+      <BrainAsk />
+
+      <p className="muted small" style={{ margin: 0 }}>
+        Agents prepare reminders, purchase orders, the month-end checklist and spare-cash moves for you to approve. <Link href="/saas/brain/agents">See agents</Link>
+      </p>
 
       <Ask />
 
@@ -199,8 +206,8 @@ function Ask() {
       <div className={s.askHead}>
         <span className={s.spark} aria-hidden="true"><Icon name="assistant" size={18} /></span>
         <div>
-          <h2 id="ask-title">Ask about your business</h2>
-          <p className="muted">Answers come only from your company&apos;s own numbers for this month and last month.</p>
+          <h2 id="ask-title">Explain my month</h2>
+          <p className="muted">A written summary of this month against last month, from your own numbers. Needs the AI assistant switched on.</p>
         </div>
       </div>
 
@@ -246,7 +253,7 @@ function Ask() {
       )}
 
       <form onSubmit={submit} className={s.composer}>
-        <label className="sr-only" htmlFor="ask-box">Your question</label>
+        <label className="sr-only" htmlFor="ask-box">Your question about this month</label>
         <textarea
           id="ask-box"
           rows={2}
