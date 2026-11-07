@@ -8,15 +8,27 @@ export const SECTIONS = [
   { name: 'Attendance', path: '/saas/hr/attendance' },
   { name: 'Expenses', path: '/saas/hr/expenses' },
   { name: 'Payroll', path: '/saas/hr/payroll' },
+  { name: 'Payroll rules', path: '/saas/hr/payroll-rules' },
+  { name: 'Recruitment', path: '/saas/hr/recruitment' },
+  { name: 'Learning', path: '/saas/hr/learning' },
   { name: 'Settings', path: '/saas/hr/settings' }
 ];
 
+// A record's own page belongs to its section, for example a job to Recruitment
+const sectionOf = (pathname: string) => {
+  if (pathname.startsWith('/saas/hr/recruitment')) return '/saas/hr/recruitment';
+  if (pathname.startsWith('/saas/hr/learning')) return '/saas/hr/learning';
+  if (pathname.startsWith('/saas/hr/payroll/') || pathname.startsWith('/saas/hr/payslip')) return '/saas/hr/payroll';
+  return pathname;
+};
+
 export default function HrNav() {
   const { pathname } = useRouter();
+  const current = sectionOf(pathname);
   return (
     <nav className="subnav">
       {SECTIONS.map(({ name, path }) => (
-        <Link key={path} href={path} className={pathname === path ? 'active' : ''}>{name}</Link>
+        <Link key={path} href={path} className={current === path ? 'active' : ''}>{name}</Link>
       ))}
     </nav>
   );

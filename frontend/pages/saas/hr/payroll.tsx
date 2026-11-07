@@ -52,7 +52,10 @@ function PayrollApp() {
           <h1>Payroll</h1>
           <p className="muted">Each month: work out pay, approve it, then mark it paid.</p>
         </div>
-        <button className="primary" onClick={() => setCreating(true)}>New pay run</button>
+        <div className="row-actions">
+          <Link href="/saas/hr/payroll-rules" className="button">Payroll rules</Link>
+          <button className="primary" onClick={() => setCreating(true)}>New pay run</button>
+        </div>
       </div>
       {error && <p className="error">{error}</p>}
 
