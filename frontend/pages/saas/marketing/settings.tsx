@@ -22,7 +22,7 @@ type Data = {
 function SettingsApp() {
   const account = useAccount();
   const [data, setData] = useState<Data | null>(null);
-  const [form, setForm] = useState({ from_name: '', reply_to: '', physical_address: '', daily_limit: '500', button_color: '#5145e5' });
+  const [form, setForm] = useState({ from_name: '', reply_to: '', physical_address: '', daily_limit: '500', button_color: '#16140f' });
   const [error, setError] = useState('');
   const [saveError, setSaveError] = useState('');
   const { busy, run } = useSubmit();
