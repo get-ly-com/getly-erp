@@ -101,6 +101,15 @@ app.post('/api-keys/scoped', call('make_api_key', (req) => ({
   p_name: text(req.body.name, 80).trim(),
   p_scope: req.body.scope === 'write' ? 'write' : 'read'
 }), 201));
+// Usage billing: this month's metered calls and charges, and the company's spend limit
+app.get('/api-billing', call('api_billing_overview', () => ({})));
+app.put('/api-billing', call('set_api_billing', (req) => {
+  const cents = req.body.spend_limit_cents;
+  return {
+    p_limit_cents: cents === null || cents === '' || cents === undefined ? null : Math.round(Number(cents)),
+    p_alert_percent: Math.min(Math.max(Math.round(Number(req.body.alert_percent) || 80), 1), 100)
+  };
+}));
 app.get('/api-keys/:id/requests', call('api_key_log', (req) => ({ p_key: id(req.params.id, 'API key') })));
 
 // Incoming webhooks: secret addresses other tools post leads to. The address comes back once.

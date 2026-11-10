@@ -328,6 +328,18 @@ app.post('/api/forms/:key', formLimit, express.json({ limit: '16kb' }), async (r
     next();
   };
 
+  // Usage billing: a company over its monthly spend limit gets 402 until it raises the limit.
+  // If the check itself fails the call goes through (metering still counts it).
+  const underSpendLimit = async (req, res, next) => {
+    try {
+      const { data, error } = await publicDb().schema('integrations').rpc('api_allowed', { p_key: req.apiKey });
+      if (!error && data && data.allowed === false) return res.status(402).json({ error: data.error });
+    } catch (error) {
+      console.error('[public api spend]', error.message);
+    }
+    next();
+  };
+
   // A body that isn't valid JSON gets a plain answer instead of the general error page
   const readBody = (parser, message) => (req, res, next) =>
     parser(req, res, (error) => (error ? res.status(400).json({ error: message }) : next()));
@@ -350,7 +362,7 @@ app.post('/api/forms/:key', formLimit, express.json({ limit: '16kb' }), async (r
 
   const whole = (value, fallback) => (/^\d{1,7}$/.test(value || '') ? Number(value) : fallback);
 
-  app.get('/api/v1/:resource', perAddress, requireApiKey, perKey, async (req, res) => {
+  app.get('/api/v1/:resource', perAddress, requireApiKey, underSpendLimit, perKey, async (req, res) => {
     sendApi(res, await publicDb().schema('integrations').rpc('api_list', {
       p_key: req.apiKey,
       p_resource: req.params.resource,
@@ -359,7 +371,7 @@ app.post('/api/forms/:key', formLimit, express.json({ limit: '16kb' }), async (r
     }));
   });
 
-  app.get('/api/v1/:resource/:id', perAddress, requireApiKey, perKey, async (req, res) => {
+  app.get('/api/v1/:resource/:id', perAddress, requireApiKey, underSpendLimit, perKey, async (req, res) => {
     if (!API_ID.test(req.params.id)) return res.status(404).json({ error: 'Not found' });
     sendApi(res, await publicDb().schema('integrations').rpc('api_get', {
       p_key: req.apiKey,
@@ -370,7 +382,7 @@ app.post('/api/forms/:key', formLimit, express.json({ limit: '16kb' }), async (r
 
   // Adds a contact or a lead. 201 when it is new; 200 with the existing record when the email
   // was already there (an open lead gets a note instead of a duplicate).
-  app.post('/api/v1/:resource', perAddress, requireApiKey, perKey, writesPerKey, jsonBody, async (req, res) => {
+  app.post('/api/v1/:resource', perAddress, requireApiKey, underSpendLimit, perKey, writesPerKey, jsonBody, async (req, res) => {
     if (!API_WRITABLE.includes(req.params.resource)) {
       return res.status(405).json({ error: 'You can add contacts and leads. Everything else is read-only.' });
     }

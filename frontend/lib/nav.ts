@@ -72,6 +72,7 @@ const P = {
   meetings: { key: 'meetings', name: 'Meetings', path: '/saas/video', icon: 'meetings', key2: 'm', words: 'video calls' },
   analytics: { key: 'analytics', name: 'Analytics', path: '/saas/analytics', icon: 'analytics', key2: 'n', sections: ANALYTICS, words: 'numbers reports insights' },
   integrations: { key: 'integrations', name: 'Integrations', path: '/saas/integrations', icon: 'integrations', key2: 'x', sections: INTEGRATIONS, words: 'api webhooks keys connect' },
+  developer_api: { key: 'developer_api', name: 'Developer API', path: '/saas/api', icon: 'integrations', words: 'api keys usage billing pay as you go developers metered charges spend limit' },
   import: { key: 'import', name: 'Import', path: '/saas/import', icon: 'import', words: 'csv upload spreadsheet' },
   shop: { key: 'shop', name: 'Shop', path: '/saas/shop', icon: 'shop', key2: 'z', sections: SHOP, words: 'ecommerce online store storefront pos point of sale register till checkout orders cash drawer loyalty' },
   marketing: { key: 'marketing', name: 'Marketing', path: '/saas/marketing', icon: 'social', sections: MARKETING, words: 'email campaigns newsletter landing pages attribution roi utm unsubscribe portal' },
@@ -111,7 +112,7 @@ export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: 'People', items: [P.hr, P.compensation, P.workforce, P.travel, P.scheduler, P.meetings, P.learning] },
   { label: 'Insights', items: [P.analytics, P.forecasting, P.planning, P.scenarios] },
   { label: 'Governance', items: [P.governance, P.compliance, P.audit, P.sustainability] },
-  { label: 'Workspace', items: [P.discuss, P.docs, P.integrations, P.import, P.mobile, P.partners_portal] }
+  { label: 'Workspace', items: [P.discuss, P.docs, P.integrations, P.developer_api, P.import, P.mobile, P.partners_portal] }
 ];
 
 // Pinned to the bottom of the sidebar
