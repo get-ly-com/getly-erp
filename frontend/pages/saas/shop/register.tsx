@@ -48,6 +48,7 @@ function RegisterApp() {
   const [cardPart, setCardPart] = useState('');
   const [problem, setProblem] = useState('');
   const [done, setDone] = useState<any>(null);
+  const [gift, setGift] = useState<GiftApplied | null>(null);
   const [allPct, setAllPct] = useState('');
   const searchBox = useRef<HTMLInputElement>(null);
   const { busy, run } = useSubmit();
@@ -165,7 +166,9 @@ function RegisterApp() {
   const total = cents(subtotal + tax);
   const redeemPoints = Math.max(0, Math.floor(Number(redeem) || 0));
   const pointsValue = cents(redeemPoints * Number(loyalty.point_value));
-  const due = cents(Math.max(0, total - pointsValue));
+  const dueBeforeGift = cents(Math.max(0, total - pointsValue));
+  const giftUsed = gift ? cents(Math.max(0, Math.min(Number(gift.use) || 0, gift.balance, dueBeforeGift))) : 0;
+  const due = cents(dueBeforeGift - giftUsed);
   const cardAmount = mode === 'card' ? due : mode === 'split' ? Math.min(cents(Number(cardPart) || 0), due) : 0;
   const cashNeeded = cents(due - cardAmount);
   const cashTaken = cents(Number(tendered) || 0);
@@ -187,7 +190,7 @@ function RegisterApp() {
   }, [cashNeeded]);
 
   const reset = () => {
-    setCart([]); setCustomer(null); setRedeem(''); setTendered(''); setCardPart(''); setMode('cash'); setProblem(''); setAllPct('');
+    setCart([]); setCustomer(null); setRedeem(''); setTendered(''); setCardPart(''); setMode('cash'); setProblem(''); setAllPct(''); setGift(null);
   };
 
   const posCharge = async (body: Record<string, unknown>) => {
@@ -228,6 +231,7 @@ function RegisterApp() {
     };
     const id = newSaleId();
     const keepOffline = async () => {
+      if (giftUsed > 0) { setProblem('Gift cards need a connection. Take cash, or wait until you are back online.'); return; }
       if (cardAmount > 0) { setProblem('Card payments need a connection. Take cash, or wait until you are back online.'); return; }
       queueSale({ id, tenant: await currentTenantId(), data: saleData, at: new Date().toISOString(), total });
       setDone({ offline: true, number: 'offline', due: total, change: Math.max(0, cents(cashTaken - total)), points_earned: 0 });
@@ -244,7 +248,9 @@ function RegisterApp() {
       if (!cardPayment) { setProblem('The card payment did not go through, so the sale was not rung up.'); return; }
     }
     try {
-      const result: any = await rpc('commerce', 'register_sale_once', { p_client_id: id, p_data: saleData, p_rung_at: new Date().toISOString() });
+      const result: any = giftUsed > 0
+        ? await rpc('commerce', 'register_gift_card_sale', { p_data: { ...saleData, gift_code: gift!.code, gift_amount: giftUsed } })
+        : await rpc('commerce', 'register_sale_once', { p_client_id: id, p_data: saleData, p_rung_at: new Date().toISOString() });
       if (cardPayment && result?.id) rpc('commerce', 'link_card_payment', { p_payment: cardPayment.id, p_order: result.id }).catch(() => null);
       setDone(result);
       reset();
@@ -362,10 +368,13 @@ function RegisterApp() {
                 </label>
               )}
 
+              {canEdit && <GiftCardBox gift={gift} onChange={setGift} maxUse={dueBeforeGift} currency={cur} />}
+
               <div className={s.totals}>
                 <div><span>Subtotal{discount > 0 ? ` (after ${amount(discount, cur)} off)` : ''}</span><span>{amount(subtotal, cur)}</span></div>
                 <div><span>Tax</span><span>{amount(tax, cur)}</span></div>
                 {pointsValue > 0 && <div><span>Points ({redeemPoints})</span><span>−{amount(pointsValue, cur)}</span></div>}
+                {giftUsed > 0 && <div><span>Gift card</span><span>−{amount(giftUsed, cur)}</span></div>}
                 <div className={s.grand}><span>To pay</span><span>{amount(due, cur)}</span></div>
               </div>
               {pointsProblem && <p className="error">{pointsProblem}</p>}
@@ -601,5 +610,56 @@ function SaleDone({ sale, currency, onClose }: { sale: any; currency: string; on
         <button className="always" disabled={busy} onClick={print}>Print receipt</button>
       </div>
     </Modal>
+  );
+}
+
+// Gift card at checkout: look the code up, show what is left, take up to the amount due
+type GiftApplied = { code: string; balance: number; use: string };
+
+function GiftCardBox({ gift, onChange, maxUse, currency }: { gift: GiftApplied | null; onChange: (g: GiftApplied | null) => void; maxUse: number; currency: string }) {
+  const [code, setCode] = useState('');
+  const [problem, setProblem] = useState('');
+  const [looking, setLooking] = useState(false);
+
+  const lookUp = async () => {
+    if (!code.trim()) return;
+    setProblem(''); setLooking(true);
+    try {
+      const card: any = await rpc('commerce', 'gift_card_balance', { p_code: code });
+      if (card.status !== 'active') setProblem(card.status === 'expired' ? 'That gift card has expired' : card.status === 'used' ? 'That gift card has nothing left on it' : 'That gift card was cancelled');
+      else if (Number(card.current_balance) <= 0) setProblem('That gift card has nothing left on it');
+      else {
+        const balance = Number(card.current_balance);
+        onChange({ code: card.code, balance, use: Math.min(balance, maxUse).toFixed(2) });
+        setCode('');
+      }
+    } catch (err: any) {
+      setProblem(err.message);
+    } finally {
+      setLooking(false);
+    }
+  };
+
+  if (gift) {
+    return (
+      <div className={s.inlineCheck}>
+        <span>Gift card ••{gift.code.slice(-4)}</span>
+        <input type="number" min="0.01" step="0.01" max={Math.min(gift.balance, maxUse)} value={gift.use}
+          onChange={(e) => onChange({ ...gift, use: e.target.value })} aria-label="Amount to take off the gift card" style={{ width: 100 }} />
+        <span className="muted small">of {amount(gift.balance, currency)} left</span>
+        <button type="button" className="ghost small always" onClick={() => onChange(null)} aria-label="Remove gift card"><Icon name="x" size={14} /></button>
+      </div>
+    );
+  }
+  return (
+    <>
+      <div className={s.inlineCheck}>
+        <span>Gift card</span>
+        <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Enter or scan code" autoComplete="off" aria-label="Gift card code" style={{ width: 170 }}
+          onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); lookUp(); } }} />
+        <button type="button" className="small always" onClick={lookUp} disabled={looking || !code.trim()}>Apply</button>
+      </div>
+      {problem && <p className="error">{problem}</p>}
+    </>
   );
 }
