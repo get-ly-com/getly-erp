@@ -1253,6 +1253,69 @@ app.post('/currencies/rates', async (req, res) => {
   }
 });
 
+// Period end: IFRS 9 expected credit losses and IAS 21 foreign currency revaluation
+app.get('/period-end', async (req, res) => {
+  try {
+    const asOf = parseDate(req.query.as_of, 'a date');
+    const db = ledger(req);
+    const [ecl, fx, eclRuns, fxRuns] = await Promise.all([
+      db.rpc('ecl_preview', { p_tenant: req.tenantId, p_as_of: asOf }),
+      db.rpc('fx_revaluation_preview', { p_tenant: req.tenantId, p_as_of: asOf }),
+      db.from('ecl_runs').select('as_of, required_allowance, previous_allowance, entry_id, created_at')
+        .eq('tenant_id', req.tenantId).order('created_at', { ascending: false }).limit(10),
+      db.from('fx_revaluations').select('as_of, receivable_change, payable_change, entry_id, created_at')
+        .eq('tenant_id', req.tenantId).order('as_of', { ascending: false }).limit(10)
+    ]);
+    for (const result of [ecl, fx, eclRuns, fxRuns]) if (result.error) throw result.error;
+    res.json({ as_of: asOf, ecl: ecl.data, fx: fx.data, ecl_runs: eclRuns.data, fx_runs: fxRuns.data });
+  } catch (error) {
+    sendError(res, error);
+  }
+});
+
+app.put('/period-end/ecl-rates', async (req, res) => {
+  try {
+    const rates = Array.isArray(req.body.rates) ? req.body.rates : [];
+    const clean = rates.map((row) => {
+      const days = Number.parseInt(row.min_days, 10);
+      const rate = toNumber(row.rate_percent) / 100;
+      if (!(days >= 0)) throw new Error('Days past due must be 0 or more');
+      if (!(rate >= 0 && rate <= 1)) throw new Error('Loss rates must be between 0% and 100%');
+      return { min_days: days, label: String(row.label || '').slice(0, 80), rate };
+    });
+    if (new Set(clean.map((row) => row.min_days)).size !== clean.length) throw new Error('Each band needs a different starting day');
+    const { error } = await ledger(req).rpc('save_ecl_rates', { p_tenant: req.tenantId, p_rates: clean });
+    if (error) throw error;
+    res.json({ success: true });
+  } catch (error) {
+    sendError(res, error);
+  }
+});
+
+app.post('/period-end/ecl', async (req, res) => {
+  try {
+    const { data, error } = await ledger(req).rpc('run_ecl', {
+      p_tenant: req.tenantId, p_as_of: parseDate(req.body.as_of, 'a date')
+    });
+    if (error) throw error;
+    res.status(201).json({ entry_id: data });
+  } catch (error) {
+    sendError(res, error);
+  }
+});
+
+app.post('/period-end/fx', async (req, res) => {
+  try {
+    const { data, error } = await ledger(req).rpc('run_fx_revaluation', {
+      p_tenant: req.tenantId, p_as_of: parseDate(req.body.as_of, 'a date')
+    });
+    if (error) throw error;
+    res.status(201).json({ entry_id: data });
+  } catch (error) {
+    sendError(res, error);
+  }
+});
+
 app.put('/currencies/base', async (req, res) => {
   try {
     const { error } = await ledger(req).rpc('set_base_currency', {

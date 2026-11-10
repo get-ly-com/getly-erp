@@ -53,6 +53,7 @@ export const GROUPS = [
     name: 'Reports and controls',
     sections: [
       { name: 'Reports', path: '/saas/accounting/reports' },
+      { name: 'Period end', path: '/saas/accounting/period-end' },
       { name: 'Company group', path: '/saas/accounting/group' },
       { name: 'Controls', path: '/saas/accounting/controls' }
     ]
