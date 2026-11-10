@@ -4,6 +4,7 @@ import { KeyboardEvent, ReactNode, useCallback, useEffect, useLayoutEffect, useM
 import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
+import { HuddleButton, HuddleCard, useHuddles } from '@/components/Huddle';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { Avatar } from '@/components/ProjectForms';
@@ -493,6 +494,7 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
   const canManage = channel.my_role === 'admin' || isAdmin;
   const list = stream?.list || [];
   const prefix = channel.kind === 'channel' ? '#' : '';
+  const huddles = useHuddles(channel.id, me);
 
   const onScroll = () => {
     const el = scroller.current;
@@ -570,6 +572,7 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
           )}
         </div>
         <div className={s.convActions}>
+          <HuddleButton huddles={huddles} disabled={!!channel.archived} />
           <button type="button" className="ghost small" onClick={onDetails} aria-label={`${channel.member_count} members. Open details`}>
             <Glyph name="people" size={15} /> {channel.member_count}
           </button>
@@ -613,7 +616,7 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
                   {m.id === firstUnread && <div className={s.newLine} role="separator" aria-label="New messages"><span>New</span></div>}
                   {m.kind === 'system' ? (
                     <div className={s.system}><strong>{nameOf(people, m.user_id)}</strong> {m.body} · <time dateTime={m.created_at} title={fullTime(m.created_at)}>{timeLabel(m.created_at)}</time></div>
-                  ) : (
+                  ) : (<>
                     <MessageRow
                       message={m}
                       grouped={!!grouped}
@@ -633,7 +636,8 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
                       onDelete={() => setConfirmDelete(m)}
                       onRetry={() => onRetry(m)}
                     />
-                  )}
+                    {huddles.byMessage.get(m.id) && <HuddleCard huddle={huddles.byMessage.get(m.id)!} huddles={huddles} nameOf={(id) => nameOf(people, id)} />}
+                  </>)}
                 </div>
               );
             })}
