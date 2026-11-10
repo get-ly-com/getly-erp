@@ -51,6 +51,7 @@ const P = {
   assistant: { key: 'assistant', name: 'Assistant', path: '/saas/assistant', icon: 'assistant', key2: 'q', words: 'ai ask help to do' },
   brain: { key: 'brain', name: 'Brain', path: '/saas/brain', icon: 'brain', key2: 'b', sections: [{ name: 'Ideas', path: '/saas/brain' }, { name: 'Agents', path: '/saas/brain/agents' }], words: 'ai ideas advice suggestions approve forecast what if mcp agents collections purchasing close approvals' },
   crm: { key: 'crm', name: 'CRM', path: '/saas/crm', icon: 'crm', key2: 'c', sections: CRM, words: 'sales customers contacts deals' },
+  discovery: { key: 'discovery', name: 'Discovery', path: '/saas/discovery', icon: 'search', words: 'prospects find companies leads prospecting icp ideal customer buying signals outbound' },
   chat: { key: 'chat', name: 'Chat', path: '/saas/chat', icon: 'chat', key2: 'l', sections: CHAT, words: 'live chat inbox support tickets' },
   social: { key: 'social', name: 'Social', path: '/saas/social', icon: 'social', key2: 'p', sections: SOCIAL, words: 'posts marketing' },
   accounting: { key: 'accounting', name: 'Accounting', path: '/saas/accounting', icon: 'accounting', key2: 'a', groups: ACCOUNTING, words: 'money books invoices finance' },
@@ -100,7 +101,7 @@ const P = {
 // The sidebar, top to bottom. A group with no label sits at the top.
 export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: '', items: [TODAY, P.assistant, P.brain] },
-  { label: 'Sales', items: [P.crm, P.shop, P.marketing, P.partners, P.chat, P.social, P.ecommerce, P.pos, P.marketplace] },
+  { label: 'Sales', items: [P.crm, P.discovery, P.shop, P.marketing, P.partners, P.chat, P.social, P.ecommerce, P.pos, P.marketplace] },
   { label: 'Money', items: [P.accounting, P.finance, P.revenue, P.inventory, P.subscriptions, P.procurement, P.supply_chain, P.tax] },
   { label: 'Operations', items: [P.projects, P.field, P.manufacturing, P.iot, P.contracts] },
   { label: 'People', items: [P.hr, P.workforce, P.travel, P.scheduler, P.meetings, P.learning] },
