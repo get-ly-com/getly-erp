@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
+import { PartnerLeadCard } from '@/components/PartnerLeadShare';
 import CrmNav from '@/components/CrmNav';
 import { TagChips, useTags } from '@/components/Tags';
 import { useTeam } from '@/components/CrmForms';
@@ -23,6 +24,7 @@ function LeadApp() {
   const router = useRouter();
   const id = queryId(router.query.id);
   const members = useTeam();
+  const account = useAccount();
   const [lead, setLead] = useState<any>(null);
   const [matches, setMatches] = useState<any>({ contacts: [], leads: [] });
   const [error, setError] = useState('');
@@ -148,6 +150,8 @@ function LeadApp() {
               />
             )}
           </div>
+
+          <PartnerLeadCard leadId={lead.id} open={!!open} canEdit={!!account?.canEdit} />
 
           {open && matches.contacts.length + matches.leads.length > 0 && (
             <div className="card table-wrap">

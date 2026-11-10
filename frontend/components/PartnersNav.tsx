@@ -5,6 +5,7 @@ export const SECTIONS = [
   { name: 'Overview', path: '/saas/partners' },
   { name: 'Partners', path: '/saas/partners/list' },
   { name: 'Deal registrations', path: '/saas/partners/registrations' },
+  { name: 'Share leads', path: '/saas/partners/leads' },
   { name: 'Commissions', path: '/saas/partners/commissions' },
   { name: 'Sellers', path: '/saas/partners/sellers' },
   { name: 'Marketplace orders', path: '/saas/partners/orders' },
