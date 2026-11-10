@@ -20,7 +20,7 @@ export default function Banking() {
 function BankingApp() {
   const [accounts, setAccounts] = useState<any[]>([]);
   const [accountId, setAccountId] = useState('');
-  const [tab, setTab] = useState<'lines' | 'reconcile' | 'rules'>('lines');
+  const [tab, setTab] = useState<'lines' | 'reconcile' | 'rules' | 'feeds'>('lines');
   const [error, setError] = useState('');
   const [ready, setReady] = useState(false);
 
@@ -56,12 +56,13 @@ function BankingApp() {
         <button className={tab === 'lines' ? 'active' : ''} onClick={() => setTab('lines')}>Statement lines</button>
         <button className={tab === 'reconcile' ? 'active' : ''} onClick={() => setTab('reconcile')}>Reconcile</button>
         <button className={tab === 'rules' ? 'active' : ''} onClick={() => setTab('rules')}>Rules</button>
+        <button className={tab === 'feeds' ? 'active' : ''} onClick={() => setTab('feeds')}>Bank feeds</button>
       </div>
 
       {error && <p className="error">{error}</p>}
 
       {!ready && <SkeletonTable rows={6} columns={4} />}
-      {ready && !accountId && tab !== 'rules' && (
+      {ready && !accountId && tab !== 'rules' && tab !== 'feeds' && (
         <div className="card">
           <EmptyState
             icon="bank"
@@ -74,6 +75,7 @@ function BankingApp() {
       {accountId && tab === 'lines' && <StatementLines key={accountId} accountId={accountId} accounts={accounts} />}
       {accountId && tab === 'reconcile' && <Reconcile key={accountId} accountId={accountId} />}
       {tab === 'rules' && <Rules accounts={accounts} />}
+      {tab === 'feeds' && <Feeds onSynced={(id) => { if (id) setAccountId(id); setTab('lines'); }} />}
     </div>
   );
 }
@@ -667,5 +669,166 @@ function RuleForm({ initial, accounts, onClose, onSaved }: { initial: any; accou
         </div>
       </form>
     </Modal>
+  );
+}
+
+// Calls this site's banking routes as the signed-in person
+async function bankingRoute<T = any>(path: string, body: Record<string, unknown> = {}): Promise<T> {
+  const [{ data }, tenant] = await Promise.all([getSupabase().auth.getSession(), currentTenantId()]);
+  const response = await fetch(`/api/banking/${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token || ''}` },
+    body: JSON.stringify({ tenant, ...body })
+  }).catch(() => { throw new ApiError('We can’t reach Get-ly right now. Check your connection and try again.', 0); });
+  const json = await response.json().catch(() => null);
+  if (!response.ok) throw new ApiError(json?.error || 'That didn’t work. Please try again.', response.status);
+  return json as T;
+}
+
+const LEAN_SCRIPT = 'https://cdn.leantech.me/link/loader/prod/sa/latest/lean-link-loader.min.js';
+const loadLean = () => new Promise<any>((resolve, reject) => {
+  const w = window as any;
+  if (w.Lean) return resolve(w.Lean);
+  const tag = document.createElement('script');
+  tag.src = LEAN_SCRIPT;
+  tag.async = true;
+  tag.onload = () => (w.Lean ? resolve(w.Lean) : reject(new Error('Lean didn’t load')));
+  tag.onerror = () => reject(new Error('Lean’s connect screen couldn’t load. Check your connection and try again.'));
+  document.head.appendChild(tag);
+});
+
+function Feeds({ onSynced }: { onSynced: (accountId?: string) => void }) {
+  const account = useAccount();
+  const manager = account?.role === 'owner' || account?.role === 'admin';
+  const [data, setData] = useState<any>(null);
+  const [error, setError] = useState('');
+  const { busy, run } = useSubmit();
+
+  const load = async () => {
+    try { setData(await rpc('accounting', 'feed_overview')); setError(''); }
+    catch (err: any) { setError(err.message); }
+  };
+  useEffect(() => { load(); loadLean().catch(() => null); }, []);
+
+  const connect = () => run(async () => {
+    try {
+      const [Lean, start] = await Promise.all([loadLean(), bankingRoute<any>('lean/start')]);
+      await new Promise<void>((resolve) => {
+        Lean.connect({
+          app_token: start.app_token,
+          customer_id: start.customer_id,
+          access_token: start.access_token,
+          permissions: ['identity', 'accounts', 'balance', 'transactions'],
+          account_type: 'BUSINESS',
+          sandbox: start.sandbox,
+          callback: async ({ status, message }: { status: string; message?: string }) => {
+            try {
+              if (status === 'SUCCESS') {
+                const { saved } = await bankingRoute<{ saved: number }>('lean/finish');
+                toast.success('Bank connected', { detail: saved ? `${saved} ${saved === 1 ? 'account' : 'accounts'} found. Choose where each one goes in your books.` : 'Choose where each account goes in your books.' });
+                await load();
+              } else if (status !== 'CANCELLED') {
+                toast.error('The bank didn’t connect', { detail: message || status });
+              }
+            } catch (err: any) {
+              toast.error('The bank connected, but its accounts couldn’t be read', { detail: err.message });
+            } finally {
+              resolve();
+            }
+          }
+        });
+      });
+    } catch (err: any) {
+      toast.error('Couldn’t open the bank connection', { detail: err.message });
+    }
+  });
+
+  const link = (feed: any, accountId: string) => run(async () => {
+    try { await rpc('accounting', 'link_feed_account', { p_feed: feed.id, p_account: accountId || null }); await load(); }
+    catch (err: any) { toast.error('Not linked', { detail: err.message }); }
+  });
+
+  const remove = (feed: any) => run(async () => {
+    if (!window.confirm(`Stop syncing ${feed.bank_name} ${feed.account_name}? Lines already imported stay in your books.`)) return;
+    try { await rpc('accounting', 'remove_feed', { p_feed: feed.id }); await load(); }
+    catch (err: any) { toast.error('Not removed', { detail: err.message }); }
+  });
+
+  const sync = (feed?: any) => run(async () => {
+    try {
+      const result = await bankingRoute<any>('lean/sync', { feed: feed?.id || null });
+      await load();
+      if (result.failed) toast.error(`${result.failed} ${result.failed === 1 ? 'account' : 'accounts'} didn’t sync`, { detail: 'See the message next to each account.' });
+      if (result.added) {
+        toast.success(`${result.added} new ${result.added === 1 ? 'line' : 'lines'} from the bank`, {
+          detail: 'They are in Statement lines, ready to match. Try “Suggest matches with AI”.',
+          action: { label: 'Open', onClick: () => onSynced(feed?.account_id) }
+        });
+      } else if (!result.failed) toast.info('Up to date', { detail: 'There was nothing new from the bank.' });
+    } catch (err: any) {
+      toast.error('Sync didn’t work', { detail: err.message });
+    }
+  });
+
+  if (error) return <p className="error">{error}</p>;
+  if (!data) return <SkeletonTable rows={3} columns={4} />;
+  const linked = data.feeds.filter((f: any) => f.account_id && f.status === 'connected');
+
+  return (
+    <>
+      <div className="page-head">
+        <span className="muted">Statement lines arrive straight from your bank through Lean open banking, regulated by SAMA. Get-ly never sees your bank login.</span>
+        <div className="row-actions">
+          {linked.length > 0 && <button disabled={busy} onClick={() => sync()}>Sync all now</button>}
+          {manager && <button className="primary" disabled={busy} onClick={connect}>Connect a bank</button>}
+        </div>
+      </div>
+      {!manager && <p className="notice">Only owners and admins can connect banks. Anyone who can edit can sync.</p>}
+      {data.feeds.length === 0 ? (
+        <div className="card">
+          <EmptyState icon="bank" title="No bank connected yet"
+            line="Connect your bank once and new transactions arrive by themselves. No more downloading CSV statements."
+            action={manager ? { label: 'Connect a bank', onClick: connect } : undefined} />
+        </div>
+      ) : (
+        <div className="card table-wrap">
+          <table>
+            <thead><tr><th>Bank account</th><th>Goes to</th><th>Last sync</th><th /></tr></thead>
+            <tbody>
+              {data.feeds.map((f: any) => (
+                <tr key={f.id}>
+                  <td>
+                    <strong>{f.bank_name}</strong> · {f.account_name} {f.account_hint}
+                    {f.currency && <span className={styles.rowSub}>{f.currency}</span>}
+                  </td>
+                  <td>
+                    {manager ? (
+                      <select aria-label={`Ledger account for ${f.account_name}`} value={f.account_id || ''} disabled={busy} onChange={(e) => link(f, e.target.value)}>
+                        <option value="">Not linked yet</option>
+                        {data.cash_accounts.map((a: any) => <option key={a.id} value={a.id}>{a.label}</option>)}
+                      </select>
+                    ) : (f.account_label || <span className="muted">Not linked yet</span>)}
+                  </td>
+                  <td className="small">
+                    {f.status === 'reconnect' ? <span className="badge overdue">Reconnect needed</span>
+                      : f.last_error ? <span className="badge failed">Didn’t sync</span>
+                      : f.last_sync_at ? formatDate(f.last_sync_at) : <span className="muted">Not yet</span>}
+                    {f.last_error && <span className={styles.rowSub}>{f.last_error}</span>}
+                    {!f.last_error && f.last_result && <span className={styles.rowSub}>{f.last_result.added} new of {f.last_result.received}</span>}
+                  </td>
+                  <td>
+                    <div className="row-actions">
+                      {f.account_id && f.status === 'connected' && <button className="small" disabled={busy} onClick={() => sync(f)}>Sync</button>}
+                      {f.status === 'reconnect' && manager && <button className="small primary" disabled={busy} onClick={connect}>Reconnect</button>}
+                      {manager && <button className="small ghost" disabled={busy} onClick={() => remove(f)}>Remove</button>}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </>
   );
 }
