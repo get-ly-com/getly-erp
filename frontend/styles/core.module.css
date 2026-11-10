@@ -48,3 +48,10 @@
 .actionList { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .actionList li { display: grid; grid-template-columns: auto minmax(0, 1fr) 150px 170px auto; gap: 8px; align-items: center; }
 @media (max-width: 640px) { .actionList li { grid-template-columns: auto minmax(0, 1fr); } }
+
+/* Supplier quote portal (public) */
+.portal { max-width: 880px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.portal h1 { margin: 4px 0; text-wrap: balance; }
+.aiDraft { border: 1px dashed var(--border); border-radius: var(--r-md, 8px); padding: 10px 12px; }
+.aiDraft summary { cursor: pointer; }
+.aiDraft[open] summary { margin-bottom: var(--s-2); }

@@ -1,7 +1,8 @@
 import { FormEvent, useEffect, useState } from 'react';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
-import { rpc } from '@/lib/db';
+import { currentTenantId, rpc } from '@/lib/db';
+import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/core.module.css';
 
@@ -15,6 +16,54 @@ export default function MeetingOutcome({ meeting, onClose }: { meeting: { id: st
   const [actions, setActions] = useState<Action[] | null>(null);
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
+  const [transcript, setTranscript] = useState('');
+  const [drafting, setDrafting] = useState('');
+
+  // Sends the request as the signed-in person; the routes check the company themselves
+  const post = async (path: string, body: Record<string, unknown>) => {
+    const [{ data }, tenant] = await Promise.all([getSupabase().auth.getSession(), currentTenantId()]);
+    const response = await fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token || ''}` },
+      body: JSON.stringify({ tenant, ...body })
+    });
+    const json = await response.json().catch(() => null);
+    if (!response.ok) throw new Error(json?.error || 'That didn’t work. Please try again.');
+    return json;
+  };
+
+  // Recording -> text (Deepgram, per minute) -> notes and actions (Claude, per use). Nothing is saved until Save.
+  const transcribe = async (file: File) => {
+    setError('');
+    if (file.size > 500 * 1024 * 1024) { setError('Recordings can be up to 500 MB'); return; }
+    try {
+      setDrafting('Uploading the recording…');
+      const tenant = await currentTenantId();
+      const path = `${tenant}/${meeting.id}/${Date.now()}-${file.name.replace(/[^A-Za-z0-9._-]/g, '_').slice(-80)}`;
+      const { error: upload } = await getSupabase().storage.from('meeting-audio').upload(path, file, { contentType: file.type || 'audio/mpeg' });
+      if (upload) throw new Error(upload.message);
+      setDrafting('Turning speech into text…');
+      const result = await post('/api/meetings/transcribe', { path });
+      setTranscript(result.transcript);
+      toast.success('Transcript ready', { detail: result.minutes ? `${result.minutes} minutes of audio. The recording was deleted; only the text is kept.` : undefined });
+    } catch (err: any) { setError(err.message); }
+    finally { setDrafting(''); }
+  };
+
+  const draft = async () => {
+    setError('');
+    try {
+      setDrafting('Writing up the notes and actions…');
+      const result = await post('/api/meetings/summarise', { meeting: meeting.id, transcript, contacts: meeting.contacts.map((c) => c.name) });
+      const byName = new Map(meeting.contacts.map((c) => [c.name, c.id]));
+      setNotes((current) => (current.trim() ? `${current.trim()}
+
+${result.notes}` : result.notes).slice(0, 2000));
+      setActions((list) => [...(list || []), ...result.actions.map((a: any) => ({ title: a.title, due_on: a.due_on || '', contact_id: byName.get(a.contact) || '', done: false }))]);
+      toast.success(`Draft ready: ${result.actions.length} ${result.actions.length === 1 ? 'action' : 'actions'}`, { detail: 'Check them, then press Save.' });
+    } catch (err: any) { setError(err.message); }
+    finally { setDrafting(''); }
+  };
 
   useEffect(() => {
     rpc<any>('scheduler', 'list_meeting_actions', { p_meeting: meeting.id })
@@ -46,6 +95,20 @@ export default function MeetingOutcome({ meeting, onClose }: { meeting: { id: st
     <Modal title={`Notes and actions: ${meeting.title}`} onClose={onClose}>
       <form className="stack" onSubmit={save}>
         {error && <p className="error">{error}</p>}
+        <details className={styles.aiDraft}>
+          <summary><strong>Draft with AI</strong> <span className="muted small">from a recording or a transcript</span></summary>
+          <div className="stack">
+            <label htmlFor="meeting-audio">Upload a recording <span className="muted small">(MP3, M4A, WAV, WebM or MP4, up to 500 MB)</span></label>
+            <input id="meeting-audio" type="file" accept="audio/*,video/mp4,video/webm" disabled={!!drafting} onChange={(e) => { const f = e.target.files?.[0]; if (f) transcribe(f); e.target.value = ''; }} />
+            <label htmlFor="meeting-transcript">Or paste the transcript</label>
+            <textarea id="meeting-transcript" rows={5} value={transcript} onChange={(e) => setTranscript(e.target.value)} placeholder="Paste a transcript from Zoom, Teams, Meet or any notetaker" />
+            <div className={styles.actions}>
+              <button type="button" className="small primary" disabled={!!drafting || transcript.trim().length < 40} onClick={draft}>Write notes and actions</button>
+              {drafting && <span className="muted small" role="status">{drafting}</span>}
+            </div>
+            <p className="muted small">Pay per use: speech-to-text is charged per minute of audio and the write-up per use, with no monthly fee. The recording is deleted as soon as it has been turned into text.</p>
+          </div>
+        </details>
         <label htmlFor="meeting-notes">Notes</label>
         <textarea id="meeting-notes" rows={5} maxLength={2000} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="What was discussed and decided" />
         <div>

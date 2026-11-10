@@ -100,6 +100,16 @@ function QuotesApp() {
   );
 }
 
+// A private link for one supplier: they open it without an account and type their own prices
+async function copySupplierLink(rfq: any, vendor: any) {
+  try {
+    const token = await call('supplier_link', { p_rfq: rfq.id, p_vendor: vendor.vendor_id });
+    const link = `${window.location.origin}/supplier/${token}`;
+    try { await navigator.clipboard.writeText(link); toast.success('Supplier link copied', { detail: `Send it to ${vendor.vendor}. Their quote shows up here when they send it.` }); }
+    catch { window.prompt(`Send this link to ${vendor.vendor}`, link); }
+  } catch (err: any) { toast.error('Couldn’t make the link', { detail: err.message }); }
+}
+
 function RfqCard({ rfq, highlight, onEnter, onAward, onAdd, onCancel }: {
   rfq: any; highlight: boolean; onEnter: (vendor: any) => void; onAward: (vendor: any) => void; onAdd: () => void; onCancel: () => void;
 }) {
@@ -197,6 +207,7 @@ function RfqCard({ rfq, highlight, onEnter, onAward, onAdd, onCancel }: {
                 {rfq.vendors.map((v: any) => (
                   <td key={v.vendor_id}>
                     <div className="row-actions" style={{ justifyContent: 'flex-end' }}>
+                      <button className="small ghost" title="A private link the supplier can open without an account to send their prices" onClick={() => copySupplierLink(rfq, v)}>Copy supplier link</button>
                       <button className="small" onClick={() => onEnter(v)}>{v.quote ? 'Change' : 'Enter quote'}</button>
                       {v.quote?.complete && !v.quote.expired && <button className="small primary" onClick={() => onAward(v)}>Award</button>}
                     </div>

@@ -9,7 +9,8 @@ import Modal from '@/components/Modal';
 import ShopNav, { amount, cents, printReceipt } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import { rpc } from '@/lib/db';
+import { currentTenantId, rpc } from '@/lib/db';
+import { QueuedSale, cacheRegister, cachedRegister, dropSale, flushSales, isNetworkError, newSaleId, queueSale, queuedSales } from '@/lib/offlineSales';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
 
@@ -48,15 +49,48 @@ function RegisterApp() {
   const searchBox = useRef<HTMLInputElement>(null);
   const { busy, run } = useSubmit();
 
+  const [waiting, setWaiting] = useState<QueuedSale[]>([]);
+  const [offline, setOffline] = useState(false);
   const load = useCallback(async () => {
+    const tenant = await currentTenantId().catch(() => '');
     try {
-      setData(await rpc('commerce', 'register_data'));
+      const fresh = await rpc('commerce', 'register_data');
+      setData(fresh);
+      if (tenant) cacheRegister(tenant, fresh);
+      setOffline(false);
       setError('');
     } catch (err: any) {
-      setError(err.message);
+      // No connection: open the till from the last copy kept on this device
+      const saved = tenant && isNetworkError(err) ? cachedRegister(tenant) : null;
+      if (saved) { setData(saved); setOffline(true); setError(''); } else setError(err.message);
     }
   }, []);
   useEffect(() => { load(); }, [load]);
+
+  // Sales taken offline go up as soon as the connection is back
+  useEffect(() => {
+    const refresh = () => currentTenantId().then((t) => setWaiting(queuedSales(t))).catch(() => setWaiting(queuedSales()));
+    const send = async () => {
+      setOffline(navigator.onLine === false);
+      if (navigator.onLine === false) return;
+      const { sent } = await flushSales();
+      refresh();
+      if (sent) { toast.success(`${sent} offline ${sent === 1 ? 'sale' : 'sales'} sent`, { detail: 'They are in Orders and the books now.' }); load(); }
+    };
+    const goneOffline = () => setOffline(true);
+    refresh();
+    send();
+    const timer = window.setInterval(send, 30000);
+    window.addEventListener('online', send);
+    window.addEventListener('offline', goneOffline);
+    window.addEventListener('getly-offline-sales', refresh);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('online', send);
+      window.removeEventListener('offline', goneOffline);
+      window.removeEventListener('getly-offline-sales', refresh);
+    };
+  }, [load]);
 
   const cur = data?.currency;
   const items: Item[] = data?.items || [];
@@ -153,19 +187,28 @@ function RegisterApp() {
     const payments: any[] = [];
     if (cardAmount > 0) payments.push({ method: 'card', amount: cardAmount });
     if (cashNeeded > 0) payments.push({ method: 'cash', tendered: cashTaken });
+    const saleData = {
+      lines: cart.map((l) => ({ item_id: l.item.id, quantity: l.quantity, discount: lineMaths(l).discount })),
+      customer_id: customer?.id || null, redeem_points: redeemPoints, payments
+    };
+    const id = newSaleId();
+    const keepOffline = async () => {
+      if (cardAmount > 0) { setProblem('Card payments need a connection. Take cash, or wait until you are back online.'); return; }
+      queueSale({ id, tenant: await currentTenantId(), data: saleData, at: new Date().toISOString(), total });
+      setDone({ offline: true, number: 'offline', due: total, change: Math.max(0, cents(cashTaken - total)), points_earned: 0 });
+      reset();
+      setOffline(true);
+    };
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { await keepOffline(); return; }
     try {
-      const result = await rpc('commerce', 'register_sale', {
-        p_data: {
-          lines: cart.map((l) => ({ item_id: l.item.id, quantity: l.quantity, discount: lineMaths(l).discount })),
-          customer_id: customer?.id || null, redeem_points: redeemPoints, payments
-        }
-      });
+      const result = await rpc('commerce', 'register_sale_once', { p_client_id: id, p_data: saleData, p_rung_at: new Date().toISOString() });
       setDone(result);
       reset();
       celebrate({});
       load();
     } catch (err: any) {
-      setProblem(err.message);
+      if (isNetworkError(err)) await keepOffline();
+      else setProblem(err.message);
     }
   });
 
@@ -173,7 +216,7 @@ function RegisterApp() {
     <div className="page-head">
       <div>
         <h1>Register</h1>
-        <p className="muted">Scan or search, take the money, print the receipt. <span className={s.reader}>Card reader: not connected</span></p>
+        <p className="muted">Scan or search, take the money, print the receipt. Keeps selling when the internet drops. <span className={s.reader}>Card reader: not connected</span></p>
       </div>
       {data?.shift && <Link href="/saas/shop/shifts" className="button">Close register</Link>}
     </div>
@@ -183,10 +226,27 @@ function RegisterApp() {
   if (!data) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={6} columns={3} /></div>;
   if (!data.shift) return <div className="stack"><ShopNav />{head}<OpenShift canEdit={canEdit} currency={cur} onOpened={load} /></div>;
 
+  const offlineBar = (offline || waiting.length > 0) && (
+    <div className="card" role="status">
+      <strong>{offline ? 'Offline: sales are kept on this device' : `${waiting.length} offline ${waiting.length === 1 ? 'sale' : 'sales'} waiting to send`}</strong>
+      <p className="muted small">
+        {waiting.length > 0 ? `${waiting.length} waiting, ${amount(waiting.reduce((n, w) => n + Number(w.total || 0), 0), cur)} in total. ` : ''}
+        They send by themselves when the connection is back. Cash only while offline. Don’t clear this browser’s data until they have gone.
+      </p>
+      {waiting.filter((w) => w.problem).map((w) => (
+        <p key={w.id} className="error small">
+          Sale from {new Date(w.at).toLocaleString()} ({amount(w.total, cur)}) was refused: {w.problem}{' '}
+          <button className="small ghost" onClick={() => { if (window.confirm('Remove this sale from the waiting list? It will not be recorded.')) dropSale(w.id); }}>Remove</button>
+        </p>
+      ))}
+    </div>
+  );
+
   return (
     <div className="stack">
       <ShopNav />
       {head}
+      {offlineBar}
       <div className={s.register}>
         <section className="card">
           <div className={s.searchRow}>
@@ -433,6 +493,16 @@ function SaleDone({ sale, currency, onClose }: { sale: any; currency: string; on
       toast.error('Receipt didn’t load', { detail: err.message });
     }
   });
+  if (sale.offline) return (
+    <Modal title="Sale saved offline" onClose={onClose}>
+      <div className={s.totals}>
+        <div><span>Paid</span><span>{amount(sale.due, currency)}</span></div>
+        {Number(sale.change) > 0 && <div className={s.grand}><span>Change to give</span><span>{amount(sale.change, currency)}</span></div>}
+      </div>
+      <p className="muted small">It gets its sale number and invoice when the connection is back, and the receipt can be printed from Orders then.</p>
+      <div className="form-actions"><button className="primary always" autoFocus onClick={onClose}>New sale</button></div>
+    </Modal>
+  );
   return (
     <Modal title={`Sale #${sale.number} done`} onClose={onClose}>
       <div className={s.totals}>
