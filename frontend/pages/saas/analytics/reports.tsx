@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AnalyticsNav, { HBarChart, PERIODS, monthName, periodDates } from '@/components/AnalyticsNav';
 import AppShell from '@/components/AppShell';
+import Link from 'next/link';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
@@ -175,6 +176,8 @@ function ReportBuilder() {
           <p className="muted">Pick what to look at, how to group it and what to add up. Save a report to come back to it; everyone in the company can open saved reports.</p>
         </div>
         <div className="row-actions">
+          <Link href="/saas/analytics/dashboards" className="button">Dashboards</Link>
+          <Link href="/saas/analytics/schedules" className="button">Email on a schedule</Link>
           {result && <button onClick={download}>Download CSV</button>}
           {canSave && openReport?.can_change && <button onClick={() => setSaving('update')}>Save changes</button>}
           {canSave && <button className="primary" onClick={() => setSaving('new')}>{openReport ? 'Save as new' : 'Save report'}</button>}
