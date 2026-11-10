@@ -10,8 +10,12 @@ import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 
-// Discovery finds companies showing a buying signal in public feeds, scores them against your
-// ideal customer, and sends the ones you pick to CRM leads. Nothing is emailed from here.
+// Discovery finds companies showing a buying signal in public feeds and, with Research, on the public
+// web (Claude with Anthropic's web search and fetch tools, see /api/discovery/research). It scores
+// them against your ideal customer and sends the ones you pick to CRM leads. Nothing is emailed from here.
+// Research rules: public pages only (robots.txt respected by the web tools), never LinkedIn or Facebook,
+// B2B company information only, no personal emails, every claim linked to its source, and the
+// search and spend caps are enforced by the database.
 
 export default function DiscoveryPage() {
   return <AppShell><Discovery /></AppShell>;
@@ -32,6 +36,28 @@ type Data = {
   prospects: Prospect[];
   counts: { new: number; scored: number; hot: number; added: number; dismissed: number };
 };
+
+type Evidence = { claim: string; url: string; title: string | null; fetched_at: string };
+type Extra = {
+  domain: string | null; country: string | null; city: string | null; industry: string | null; size_hint: string | null; opener: string | null;
+  watched: boolean; new_signal: boolean; last_checked_at: string | null; in_crm: 'company' | 'contact' | 'lead' | null; researched: boolean; evidence: Evidence[];
+};
+type Run = {
+  id: string; mode: 'research' | 'watch'; trigger: 'manual' | 'nightly'; status: 'running' | 'done' | 'failed' | 'skipped'; queries: string[];
+  max_searches: number; searches_used: number; fetches_used: number; cost_estimate: number; found: number; added: number; merged: number;
+  in_crm: number; dropped: number; error: string | null; started_at: string; finished_at: string | null;
+};
+type ResearchSettings = { countries: string[]; languages: string[]; daily_search_cap: number; monthly_spend_cap: number; run_searches: number; nightly: boolean };
+type Research = {
+  demo: boolean; settings: ResearchSettings;
+  budget: { daily_search_cap: number; searches_today: number; monthly_spend_cap: number; spent_this_month: number; run_searches: number; searches_left: number };
+  runs: Run[]; prospects: Record<string, Extra>; sequences: { id: string; name: string }[];
+};
+
+const RULES = 'Research reads public web pages only, through Anthropic’s web tools, which respect robots.txt. It never uses LinkedIn or Facebook, collects business information only (no personal emails), and links every claim to its source. Your search and spend caps are always enforced.';
+const CRM_LABEL: Record<string, string> = { company: 'Already in CRM', contact: 'Already in CRM (contact)', lead: 'Already a lead' };
+const money = (v: number) => `$${Number(v || 0).toFixed(2)}`;
+const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u.slice(0, 30); } };
 
 const SUGGESTED = [
   { name: 'Show HN launches', kind: 'rss' as const, url: 'https://hnrss.org/show', line: 'New products founders just launched on Hacker News' },
@@ -58,12 +84,17 @@ function Discovery() {
   const canEdit = account?.canEdit !== false;
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
-  const [tab, setTab] = useState<'prospects' | 'sources' | 'ideal'>('prospects');
+  const [tab, setTab] = useState<'prospects' | 'research' | 'sources' | 'ideal'>('prospects');
+  const [research, setResearch] = useState<Research | null>(null);
+  const [researching, setResearching] = useState(false);
   const [show, setShow] = useState<'hot' | 'all' | 'added'>('all');
   const busy = useSubmit();
 
   const load = useCallback(async () => {
-    try { setData(await rpc<Data>('discovery', 'overview')); setError(''); }
+    try {
+      const [d, r] = await Promise.all([rpc<Data>('discovery', 'overview'), rpc<Research>('discovery', 'research_overview').catch(() => null)]);
+      setData(d); setResearch(r); setError('');
+    }
     catch (err: any) { setError(err.message); }
   }, []);
   useEffect(() => { if (account?.tenantId) load(); }, [account?.tenantId, load]);
@@ -111,6 +142,38 @@ function Discovery() {
     } catch (err: any) { toast.error('Not added', { detail: err.message }); }
   });
 
+  const runResearch = (mode: 'research' | 'watch' = 'research') => busy.run(async () => {
+    if (!data?.profile?.ideal_customer) { toast.info('Describe your ideal customer first', { detail: 'Research uses it to decide what to look for.' }); setTab('ideal'); return; }
+    if (research?.demo) { toast.info('Research is switched off in the demo company', { detail: 'In your own company, this searches the public web for real prospects.' }); return; }
+    setResearching(true);
+    try {
+      const r = await route<any>('research', { mode });
+      if (r.skipped) toast.info('Nothing searched', { detail: r.message });
+      else if (r.added || r.merged) toast.success(mode === 'watch' ? `${r.merged} watched ${r.merged === 1 ? 'company has' : 'companies have'} news` : `${r.added} new ${r.added === 1 ? 'company' : 'companies'} found`, {
+        detail: `${r.searches} ${r.searches === 1 ? 'search' : 'searches'}, about ${money(r.cost)}.${r.in_crm ? ` ${r.in_crm} already in CRM.` : ''}`
+      });
+      else toast.info(mode === 'watch' ? 'No news on your watch list' : 'No new companies this time', { detail: `${r.searches} searches, about ${money(r.cost)}. Try widening your ideal customer or countries.` });
+    } catch (err: any) { toast.error('Research didn’t finish', { detail: err.message }); }
+    finally { setResearching(false); await load(); }
+  });
+
+  const toggleWatch = (p: Prospect, on: boolean) => busy.run(async () => {
+    try {
+      await rpc('discovery', 'set_watch', { p_prospect: p.id, p_on: on });
+      toast.success(on ? `Watching ${p.company}` : `Stopped watching ${p.company}`, { detail: on ? 'The nightly run checks it for new signals.' : undefined });
+      await load();
+    } catch (err: any) { toast.error('Not changed', { detail: err.message }); }
+  });
+
+  const toSequence = (p: Prospect, sequence: string) => busy.run(async () => {
+    if (!sequence) return;
+    try {
+      const r = await rpc<{ added: number; skipped: { name: string; reason: string }[] }>('discovery', 'prospect_to_sequence', { p_prospect: p.id, p_sequence: sequence });
+      if (r.added) toast.success(`${r.added} ${r.added === 1 ? 'person' : 'people'} from ${p.company} added to the sequence`);
+      else toast.info('No one was added', { detail: r.skipped?.[0] ? `${r.skipped[0].name || 'Someone'}: ${r.skipped[0].reason}` : undefined });
+    } catch (err: any) { toast.error('Not added', { detail: err.message }); }
+  });
+
   const dismiss = (p: Prospect) => busy.run(async () => {
     try { await rpc('discovery', 'dismiss', { p_prospect: p.id }); await load(); }
     catch (err: any) { toast.error('Not dismissed', { detail: err.message }); }
@@ -129,7 +192,10 @@ function Discovery() {
         {canEdit && (
           <div className="row-actions">
             <Link className="button" href="/saas/discovery/contacts">Find people</Link>
-            <button className="primary" disabled={busy.busy || !data} onClick={pullAll}>Find companies now</button>
+            <button disabled={busy.busy || !data} onClick={pullAll}>Read feeds</button>
+            <button className="primary" disabled={busy.busy || !data} onClick={() => runResearch('research')} title={RULES}>
+              {researching ? 'Researching…' : 'Research now'}
+            </button>
           </div>
         )}
       </div>
@@ -138,11 +204,13 @@ function Discovery() {
         <div className="card"><div className="stat-label">Hot (score {min}+)</div><div className="stat-value">{data ? data.counts.hot : '·'}</div></div>
         <div className="card"><div className="stat-label">Waiting to be scored</div><div className="stat-value">{data ? data.counts.new : '·'}</div></div>
         <div className="card"><div className="stat-label">Sent to CRM</div><div className="stat-value">{data ? data.counts.added : '·'}</div></div>
-        <div className="card"><div className="stat-label">Sources</div><div className="stat-value">{data ? data.sources.filter((s) => s.active).length : '·'}</div></div>
+        <div className="card"><div className="stat-label">Research this month</div><div className="stat-value">{research ? money(research.budget.spent_this_month) : '·'}</div>
+          {research && <div className="muted small">of {money(research.budget.monthly_spend_cap)} · {research.budget.searches_today}/{research.budget.daily_search_cap} searches today</div>}</div>
       </div>
 
       <div className="tabs" role="tablist">
         <button className={tab === 'prospects' ? 'active' : ''} onClick={() => setTab('prospects')}>Prospects</button>
+        <button className={tab === 'research' ? 'active' : ''} onClick={() => setTab('research')}>Research</button>
         <button className={tab === 'sources' ? 'active' : ''} onClick={() => setTab('sources')}>Sources</button>
         <button className={tab === 'ideal' ? 'active' : ''} onClick={() => setTab('ideal')}>Ideal customer</button>
       </div>
@@ -160,23 +228,38 @@ function Discovery() {
             {canEdit && data.counts.new > 0 && <button className="small" disabled={busy.busy} onClick={score}>Score {data.counts.new} new</button>}
           </span>
         }>
+          {researching && <p className="notice" style={{ marginTop: 0 }}>Research is searching the public web. This usually takes one to three minutes.</p>}
           {list.length === 0 ? (
             <EmptyState compact icon="lead" title={show === 'added' ? 'Nothing sent to CRM yet' : 'No prospects to review'}
-              line={data.sources.length ? 'Press “Find companies now” to read your sources.' : 'Add a source so Discovery has somewhere to look.'}
-              action={data.sources.length ? undefined : { label: 'Add a source', onClick: () => setTab('sources') }} />
+              line={show === 'added' ? 'Prospects you send to CRM show here.' : 'Press “Research now” to search the public web for companies like your ideal customer, or read your feeds.'}
+              action={show === 'added' || !canEdit ? undefined : { label: 'Research now', onClick: () => runResearch('research') }} />
           ) : (
             <div className="table-wrap">
               <table>
                 <thead><tr><th>Company</th><th>Signal</th><th className="num">Fit</th><th /></tr></thead>
                 <tbody>
-                  {list.map((p) => (
+                  {list.map((p) => { const x = research?.prospects[p.id]; return (
                     <tr key={p.id}>
                       <td>
                         <strong>{p.company}</strong>
+                        {x?.new_signal && <> <span className="badge approved">New since last week</span></>}
+                        {x?.in_crm && <> <span className="badge pending" title="Matched by website, email domain or name">{CRM_LABEL[x.in_crm]}</span></>}
+                        {x?.watched && <> <span className="badge">Watching</span></>}
                         {p.website && <div className="small"><a href={p.website} target="_blank" rel="noopener noreferrer nofollow">{p.website.replace(/^https?:\/\//, '').slice(0, 48)}</a></div>}
-                        <div className="muted small">{p.source || 'Feed'} · {when(p.created_at)}</div>
+                        {x && (x.industry || x.country || x.size_hint) && <div className="muted small">{[x.industry, [x.city, x.country].filter(Boolean).join(', '), x.size_hint].filter(Boolean).join(' · ')}</div>}
+                        <div className="muted small">{p.source || (x?.researched ? 'Research' : 'Feed')} · {when(p.created_at)}</div>
                       </td>
-                      <td className="wrap small">{p.signal}{p.reason && <div className="muted">{p.reason}</div>}</td>
+                      <td className="wrap small">
+                        {x?.evidence?.length ? (
+                          <div className="stack" style={{ gap: 4 }}>
+                            {x.evidence.slice(0, 4).map((e, i) => (
+                              <div key={i}>{e.claim} <a className="badge" href={e.url} target="_blank" rel="noopener noreferrer nofollow" title={e.title || e.url}>{hostOf(e.url)}</a></div>
+                            ))}
+                          </div>
+                        ) : p.signal}
+                        {p.reason && <div className="muted">{p.reason}</div>}
+                        {x?.opener && <div style={{ marginTop: 4 }}><span className="muted">Opener:</span> “{x.opener}”</div>}
+                      </td>
                       <td className="num">
                         {p.score === null ? <span className="badge">Not scored</span> : <span className={`badge ${p.score >= min ? 'approved' : p.score >= 40 ? 'pending' : 'inactive'}`}>{p.score}</span>}
                       </td>
@@ -185,16 +268,23 @@ function Discovery() {
                           p.lead_id && <Link className="button small" href={`/saas/crm/lead/${p.lead_id}`}>Open lead</Link>
                         ) : canEdit && (
                           <>
-                            <button className="small primary" disabled={busy.busy} onClick={() => addToCrm(p)}>Add to CRM</button>
+                            {!x?.in_crm && <button className="small primary" disabled={busy.busy} onClick={() => addToCrm(p)}>Add to CRM</button>}
                             <button className="small ghost" disabled={busy.busy} onClick={() => dismiss(p)}>Not a fit</button>
                           </>
                         )}
                         {p.website && (
                           <Link className="button small ghost" href={`/saas/discovery/contacts?domain=${encodeURIComponent(p.website.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0])}&prospect=${p.id}`}>Find people</Link>
                         )}
+                        {canEdit && x && <button className="small ghost" disabled={busy.busy} onClick={() => toggleWatch(p, !x.watched)}>{x.watched ? 'Stop watching' : 'Watch'}</button>}
+                        {canEdit && !!research?.sequences.length && (
+                          <select aria-label={`Add ${p.company} to a sequence`} className="small" value="" disabled={busy.busy} onChange={(e) => toSequence(p, e.target.value)}>
+                            <option value="">Add to sequence…</option>
+                            {research.sequences.map((q) => <option key={q.id} value={q.id}>{q.name}</option>)}
+                          </select>
+                        )}
                       </td>
                     </tr>
-                  ))}
+                  ); })}
                 </tbody>
               </table>
             </div>
@@ -202,6 +292,9 @@ function Discovery() {
         </Card>
       )}
 
+      {data && tab === 'research' && (research
+        ? <ResearchTab research={research} manager={manager} canEdit={canEdit} busy={busy.busy} onRun={runResearch} onSaved={load} />
+        : <Card title="Research"><EmptyState compact icon="error" title="Research didn’t load" line="Try again in a moment." action={{ label: 'Try again', onClick: load }} /></Card>)}
       {data && tab === 'sources' && <Sources data={data} manager={manager} onChanged={load} />}
       {data && tab === 'ideal' && <Ideal data={data} canEdit={canEdit} onSaved={() => { load(); setTab(data.sources.length ? 'prospects' : 'sources'); }} />}
     </div>
@@ -331,6 +424,86 @@ function Sources({ data, manager, onChanged }: { data: Data; manager: boolean; o
           </div>
         </Card>
       )}
+    </>
+  );
+}
+
+function ResearchTab({ research, manager, canEdit, busy, onRun, onSaved }: {
+  research: Research; manager: boolean; canEdit: boolean; busy: boolean; onRun: (mode: 'research' | 'watch') => void; onSaved: () => void;
+}) {
+  const st = research.settings;
+  const [countries, setCountries] = useState(st.countries.join(', '));
+  const [languages, setLanguages] = useState(st.languages.join(', '));
+  const [daily, setDaily] = useState(String(st.daily_search_cap));
+  const [monthly, setMonthly] = useState(String(st.monthly_spend_cap));
+  const [perRun, setPerRun] = useState(String(st.run_searches));
+  const [nightly, setNightly] = useState(st.nightly);
+  const saving = useSubmit();
+  const watching = Object.values(research.prospects).filter((p) => p.watched).length;
+  const list = (v: string) => v.split(',').map((x) => x.trim()).filter(Boolean);
+
+  const save = () => saving.run(async () => {
+    try {
+      await rpc('discovery', 'save_research_settings', { p_data: {
+        countries: list(countries), languages: list(languages), daily_search_cap: daily || '0', monthly_spend_cap: monthly || '0', run_searches: perRun || '1', nightly
+      } });
+      toast.success('Research settings saved', { detail: nightly ? 'Research runs by itself every night.' : undefined });
+      onSaved();
+    } catch (err: any) { toast.error('Not saved', { detail: err.message }); }
+  });
+
+  return (
+    <>
+      <Card title="Research on the public web" aside={research.demo ? 'Off in the demo company' : `${research.budget.searches_left} searches left today`}>
+        <p className="muted" style={{ marginTop: 0 }}>{RULES}</p>
+        {research.demo && <p className="notice">This is the demo company, so research doesn’t search the web here. In your own company it finds real prospects.</p>}
+        {canEdit && (
+          <div className="row-actions">
+            <button className="primary" disabled={busy || research.demo} onClick={() => onRun('research')}>Research now</button>
+            <button disabled={busy || research.demo || !watching} onClick={() => onRun('watch')}>Check {watching} watched {watching === 1 ? 'company' : 'companies'}</button>
+          </div>
+        )}
+      </Card>
+
+      <Card title="Where to look and how much to spend" aside={manager ? undefined : 'Only owners and admins can change these'}>
+        <div className="form-grid">
+          <label>Countries<input value={countries} disabled={!manager} onChange={(e) => setCountries(e.target.value)} placeholder="UAE, Saudi Arabia, Pakistan" /></label>
+          <label>Languages<input value={languages} disabled={!manager} onChange={(e) => setLanguages(e.target.value)} placeholder="English, Arabic" /></label>
+          <label>Searches per run<input inputMode="numeric" value={perRun} disabled={!manager} onChange={(e) => setPerRun(e.target.value.replace(/\D/g, '').slice(0, 2))} /></label>
+          <label>Searches a day, at most<input inputMode="numeric" value={daily} disabled={!manager} onChange={(e) => setDaily(e.target.value.replace(/\D/g, '').slice(0, 3))} /></label>
+          <label>Spend a month, at most ($)<input inputMode="decimal" value={monthly} disabled={!manager} onChange={(e) => setMonthly(e.target.value.replace(/[^\d.]/g, '').slice(0, 7))} /></label>
+          <label className="check"><input type="checkbox" checked={nightly} disabled={!manager} onChange={(e) => setNightly(e.target.checked)} /> Run every night, and re-check watched companies</label>
+        </div>
+        <p className="muted small">Each search costs about $0.01, plus the pages Claude reads. A run stops before it can go over your caps. This month: {money(research.budget.spent_this_month)} of {money(research.budget.monthly_spend_cap)}.</p>
+        {manager && <div className="form-actions"><button className="primary" disabled={saving.busy} onClick={save}>Save</button></div>}
+      </Card>
+
+      <Card title="Run history" aside="Last 25 runs">
+        {research.runs.length === 0 ? <EmptyState compact icon="search" title="No research yet" line="Press “Research now” to run the first one." /> : (
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>When</th><th>Run</th><th>Searches</th><th>Result</th><th className="num">Cost</th></tr></thead>
+              <tbody>
+                {research.runs.map((r) => (
+                  <tr key={r.id}>
+                    <td className="small">{when(r.started_at)}</td>
+                    <td className="small">{r.mode === 'watch' ? 'Watch list' : 'Research'} · {r.trigger === 'nightly' ? 'Nightly' : 'By hand'}
+                      {r.queries?.length > 0 && <div className="muted small" title={r.queries.join('\n')}>{r.queries.slice(0, 2).join(' · ')}{r.queries.length > 2 ? ` +${r.queries.length - 2}` : ''}</div>}</td>
+                    <td className="small">{r.searches_used} of {r.max_searches}{r.fetches_used ? ` · ${r.fetches_used} pages read` : ''}</td>
+                    <td className="small">
+                      {r.status === 'running' ? <span className="badge pending">Running</span>
+                        : r.status === 'failed' ? <><span className="badge failed">Didn’t finish</span>{r.error && <div className="muted small">{r.error}</div>}</>
+                          : r.status === 'skipped' ? <><span className="badge inactive">Skipped</span>{r.error && <div className="muted small">{r.error}</div>}</>
+                            : <>{r.added} new{r.merged ? `, ${r.merged} updated` : ''}{r.in_crm ? `, ${r.in_crm} already in CRM` : ''}{r.dropped ? <span className="muted"> · {r.dropped} dropped without a source</span> : ''}</>}
+                    </td>
+                    <td className="num">{money(r.cost_estimate)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Card>
     </>
   );
 }
