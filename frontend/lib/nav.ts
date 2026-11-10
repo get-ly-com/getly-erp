@@ -25,6 +25,7 @@ import { GROUPS as GOVERNANCE } from '@/components/GovernanceNav';
 import { SECTIONS as MARKETING } from '@/components/MarketingNav';
 import { SECTIONS as REVENUE } from '@/components/RevenueNav';
 import { SECTIONS as TRAVEL } from '@/components/TravelNav';
+import { SECTIONS as SPEND } from '@/components/SpendNav';
 
 export type Section = { name: string; path: string };
 export type SectionGroup = { name: string; sections: Section[] };
@@ -75,6 +76,7 @@ const P = {
   marketing: { key: 'marketing', name: 'Marketing', path: '/saas/marketing', icon: 'social', sections: MARKETING, words: 'email campaigns newsletter landing pages attribution roi utm unsubscribe portal' },
   partners: { key: 'partners', name: 'Partners', path: '/saas/partners', icon: 'partners', sections: PARTNERS, words: 'channel resellers referral agency commission deal registration marketplace sellers payouts gmv apps add-ons integrations' },
   revenue: { key: 'revenue', name: 'Revenue', path: '/saas/revenue', icon: 'money', sections: REVENUE, words: 'asc 606 ifrs 15 revenue recognition deferred revenue ssp allocation waterfall orders usage' },
+  spend: { key: 'spend', name: 'Spend', path: '/saas/spend', icon: 'money', sections: SPEND, words: 'company cards corporate card statements card transactions employee advances float petty cash spend management' },
   travel: { key: 'travel', name: 'Travel', path: '/saas/travel', icon: 'travel', sections: TRAVEL, words: 'trips travel policy per diem hotel flights booking expenses' },
   governance: { key: 'governance', name: 'Governance', path: '/saas/governance', icon: 'governance', key2: 'd', groups: GOVERNANCE, words: 'compliance soc 2 iso 27001 gdpr pdpl controls evidence policies audit findings auditor board directors shareholders entities minutes resolutions statutory filings esg carbon emissions sustainability' },
   mobile: { key: 'mobile', name: 'Mobile app', path: '/saas/mobile', icon: 'monitor', words: 'install offline push notifications phone' },
@@ -102,7 +104,7 @@ const P = {
 export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: '', items: [TODAY, P.assistant, P.brain] },
   { label: 'Sales', items: [P.crm, P.discovery, P.shop, P.marketing, P.partners, P.chat, P.social, P.ecommerce, P.pos, P.marketplace] },
-  { label: 'Money', items: [P.accounting, P.finance, P.revenue, P.inventory, P.subscriptions, P.procurement, P.supply_chain, P.tax] },
+  { label: 'Money', items: [P.accounting, P.finance, P.revenue, P.spend, P.inventory, P.subscriptions, P.procurement, P.supply_chain, P.tax] },
   { label: 'Operations', items: [P.projects, P.field, P.manufacturing, P.iot, P.contracts] },
   { label: 'People', items: [P.hr, P.workforce, P.travel, P.scheduler, P.meetings, P.learning] },
   { label: 'Insights', items: [P.analytics, P.forecasting, P.planning, P.scenarios] },

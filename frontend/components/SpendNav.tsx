@@ -1,0 +1,19 @@
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+
+export const SECTIONS = [
+  { name: 'Cards', path: '/saas/spend' },
+  { name: 'Transactions', path: '/saas/spend/transactions' },
+  { name: 'Advances', path: '/saas/spend/advances' }
+];
+
+export default function SpendNav() {
+  const { pathname } = useRouter();
+  return (
+    <nav className="subnav" aria-label="Spend">
+      {SECTIONS.map(({ name, path }) => (
+        <Link key={path} href={path} className={pathname === path ? 'active' : ''} aria-current={pathname === path ? 'page' : undefined}>{name}</Link>
+      ))}
+    </nav>
+  );
+}
