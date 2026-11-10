@@ -128,6 +128,7 @@ function Discovery() {
         </div>
         {canEdit && (
           <div className="row-actions">
+            <Link className="button" href="/saas/discovery/contacts">Find people</Link>
             <button className="primary" disabled={busy.busy || !data} onClick={pullAll}>Find companies now</button>
           </div>
         )}
@@ -187,6 +188,9 @@ function Discovery() {
                             <button className="small primary" disabled={busy.busy} onClick={() => addToCrm(p)}>Add to CRM</button>
                             <button className="small ghost" disabled={busy.busy} onClick={() => dismiss(p)}>Not a fit</button>
                           </>
+                        )}
+                        {p.website && (
+                          <Link className="button small ghost" href={`/saas/discovery/contacts?domain=${encodeURIComponent(p.website.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0])}&prospect=${p.id}`}>Find people</Link>
                         )}
                       </td>
                     </tr>

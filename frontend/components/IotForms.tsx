@@ -164,11 +164,15 @@ export function KeyModal({ deviceName, secret, onClose }: { deviceName: string; 
 }
 
 // The rule builder. Reads as a sentence: "When Walk-in fridge temperature goes above 5 °C for 10 minutes".
-export function RuleForm({ rule, devices, deviceId, maintenanceReady, onClose, onSaved }: {
+const GEO_KINDS = ['geofence_exit', 'geofence_enter', 'speed'];
+
+export function RuleForm({ rule, devices, deviceId, maintenanceReady, geofences = [], fieldReady, onClose, onSaved }: {
   rule?: any;
   devices: any[];
   deviceId?: string;
   maintenanceReady?: boolean;
+  geofences?: any[];
+  fieldReady?: boolean;
   onClose: () => void;
   onSaved: () => void;
 }) {
@@ -185,6 +189,9 @@ export function RuleForm({ rule, devices, deviceId, maintenanceReady, onClose, o
     notify: rule ? rule.notify !== false : true,
     create_task: !!rule?.create_task,
     create_maintenance: !!rule?.create_maintenance,
+    create_field_job: !!rule?.create_field_job,
+    geofence_id: rule?.geofence_id || geofences[0]?.id || '',
+    speed_limit: blank(rule?.speed_limit ?? 90),
     enabled: rule ? rule.enabled !== false : true
   });
   const [named, setNamed] = useState(!!rule);
@@ -203,9 +210,13 @@ export function RuleForm({ rule, devices, deviceId, maintenanceReady, onClose, o
   const suggested = useMemo(() => {
     if (!device) return '';
     if (form.kind === 'offline') return `${device.name} stopped reporting`;
+    const fence = geofences.find((g) => g.id === form.geofence_id);
+    if (form.kind === 'geofence_exit') return fence ? `${device.name} left ${fence.name}` : '';
+    if (form.kind === 'geofence_enter') return fence ? `${device.name} entered ${fence.name}` : '';
+    if (form.kind === 'speed') return `${device.name} over ${form.speed_limit || '…'} km/h`;
     if (!form.metric) return '';
     return `${device.name} ${metricLabel(form.metric).toLowerCase()} too ${form.op === 'below' ? 'low' : 'high'}`;
-  }, [device, form.kind, form.metric, form.op]);
+  }, [device, form.kind, form.metric, form.op, form.geofence_id, form.speed_limit]);
   useEffect(() => {
     if (!named) set('name', suggested.slice(0, 80));
   }, [suggested]);
@@ -222,15 +233,30 @@ export function RuleForm({ rule, devices, deviceId, maintenanceReady, onClose, o
           notify: form.notify,
           create_task: form.create_task,
           create_maintenance: form.create_maintenance,
+          create_field_job: form.create_field_job,
           enabled: form.enabled
         };
-        if (form.kind === 'threshold') {
+        if (GEO_KINDS.includes(form.kind)) {
+          if (form.kind === 'speed') {
+            if (!Number.isFinite(Number(form.speed_limit)) || Number(form.speed_limit) <= 0) throw new Error('Enter the speed limit in km/h');
+            data.speed_limit = Number(form.speed_limit);
+          } else {
+            if (!form.geofence_id) throw new Error('Add an area on the Map page first');
+            data.geofence_id = form.geofence_id;
+          }
+          await rpc('iot', 'save_geo_rule', { p_rule: rule?.id || null, p_data: data });
+        } else if (form.kind === 'threshold') {
           if (form.threshold.trim() === '' || !Number.isFinite(Number(form.threshold))) throw new Error('Enter the limit as a number');
           Object.assign(data, { metric: form.metric, op: form.op, threshold: Number(form.threshold), for_minutes: Number(form.for_minutes || 0) });
         } else {
           Object.assign(data, { offline_minutes: Number(form.offline_minutes) });
         }
-        await rpc('iot', 'save_rule', { p_rule: rule?.id || null, p_data: data });
+        if (!GEO_KINDS.includes(form.kind)) {
+          const saved = await rpc<any>('iot', 'save_rule', { p_rule: rule?.id || null, p_data: data });
+          if (form.create_field_job || rule?.create_field_job) {
+            await rpc('iot', 'set_rule_field_job', { p_rule: saved?.id || rule?.id, p_on: form.create_field_job });
+          }
+        }
         toast.success(rule ? 'Rule saved' : 'Rule added', {
           detail: rule ? 'Any open alert from the old version was closed.' : 'It is checked every minute.'
         });
@@ -241,7 +267,8 @@ export function RuleForm({ rule, devices, deviceId, maintenanceReady, onClose, o
     });
   };
 
-  const preview = ruleSentence({ ...form, threshold: form.threshold === '' ? '…' : form.threshold }, unit);
+  const preview = ruleSentence({ ...form, threshold: form.threshold === '' ? '…' : form.threshold,
+    geofence_name: geofences.find((g) => g.id === form.geofence_id)?.name }, unit);
 
   return (
     <Modal title={rule ? 'Edit rule' : 'New rule'} onClose={onClose}>
@@ -260,10 +287,34 @@ export function RuleForm({ rule, devices, deviceId, maintenanceReady, onClose, o
               <div className={s.segmented} role="group" aria-label="Watch">
                 <button type="button" aria-pressed={form.kind === 'threshold'} onClick={() => set('kind', 'threshold')}>A reading</button>
                 <button type="button" aria-pressed={form.kind === 'offline'} onClick={() => set('kind', 'offline')}>Goes quiet</button>
+                <button type="button" aria-pressed={form.kind === 'geofence_exit'} onClick={() => set('kind', 'geofence_exit')}>Leaves an area</button>
+                <button type="button" aria-pressed={form.kind === 'geofence_enter'} onClick={() => set('kind', 'geofence_enter')}>Enters an area</button>
+                <button type="button" aria-pressed={form.kind === 'speed'} onClick={() => set('kind', 'speed')}>Over speed</button>
               </div>
             </div>
 
-            {form.kind === 'threshold' ? (
+            {form.kind === 'geofence_exit' || form.kind === 'geofence_enter' ? (
+              geofences.length ? (
+                <div className={s.builder}>
+                  <span className={s.builderWord}>{form.kind === 'geofence_exit' ? 'leaves' : 'enters'}</span>
+                  <label className={s.builderField}><span className="sr-only">Area</span>
+                    <select aria-label="Area" value={form.geofence_id} onChange={(e) => set('geofence_id', e.target.value)}>
+                      {geofences.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+                    </select>
+                  </label>
+                </div>
+              ) : (
+                <p className="muted" style={{ marginTop: 6 }}>No areas yet. Draw one on the <a href="/saas/iot/map">Map</a> page first, like your depot or a customer site.</p>
+              )
+            ) : form.kind === 'speed' ? (
+              <div className={s.builder}>
+                <span className={s.builderWord}>goes faster than</span>
+                <label className={`${s.builderField} ${s.builderNumber}`}><span className="sr-only">Speed limit</span>
+                  <input aria-label="Speed limit" type="number" min={1} max={2000} step="any" required value={form.speed_limit} onChange={(e) => set('speed_limit', e.target.value)} />
+                  <span className={s.unit}>km/h</span>
+                </label>
+              </div>
+            ) : form.kind === 'threshold' ? (
               <div className={s.builder}>
                 <label className={s.builderField}><span className="sr-only">Metric</span>
                   <input aria-label="Metric" list="iot-metrics" required maxLength={40} placeholder="temperature" value={form.metric}
@@ -296,6 +347,9 @@ export function RuleForm({ rule, devices, deviceId, maintenanceReady, onClose, o
                 </label>
               </div>
             )}
+            {GEO_KINDS.includes(form.kind) && (
+              <p className="muted" style={{ marginTop: 6 }}>The device sends its position as readings named lat and lng{form.kind === 'speed' ? ', and speed in km/h' : ''}. Checked as each one arrives.</p>
+            )}
             {form.kind === 'threshold' && metrics.length === 0 && (
               <p className="muted" style={{ marginTop: 6 }}>This device has not sent anything yet. Type the metric name it will send, like temperature.</p>
             )}
@@ -311,6 +365,9 @@ export function RuleForm({ rule, devices, deviceId, maintenanceReady, onClose, o
             <label className="check"><input type="checkbox" checked={form.create_task} onChange={(e) => set('create_task', e.target.checked)} /> Add a follow-up task in CRM</label>
             {maintenanceReady && (
               <label className="check"><input type="checkbox" checked={form.create_maintenance} onChange={(e) => set('create_maintenance', e.target.checked)} /> Ask for maintenance on the linked equipment</label>
+            )}
+            {fieldReady && (
+              <label className="check"><input type="checkbox" checked={form.create_field_job} onChange={(e) => set('create_field_job', e.target.checked)} /> Create a field service job to send someone out</label>
             )}
             {rule && <label className="check"><input type="checkbox" checked={form.enabled} onChange={(e) => set('enabled', e.target.checked)} /> Rule is on</label>}
           </>

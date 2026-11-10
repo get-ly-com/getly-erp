@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Icon from '@/components/Icon';
 import { AlertStatus, PracticeTag, ago, dateTime, metricLabel } from '@/components/IotKit';
 import { toast } from '@/components/Toast';
@@ -16,6 +16,15 @@ export default function AlertList({ alerts, canAct, onChanged, showDevice = true
   now?: number;
 }) {
   const [busy, setBusy] = useState<string | null>(null);
+  // Position and field job details live beside the alert (iot.alerts_extra)
+  const [extra, setExtra] = useState<Record<string, any>>({});
+  const ids = alerts.map((a) => a.id).join(',');
+  useEffect(() => {
+    if (!alerts.length) return;
+    rpc<any[]>('iot', 'alerts_extra')
+      .then((list) => setExtra(Object.fromEntries((list || []).map((x) => [x.id, x]))))
+      .catch(() => setExtra({}));
+  }, [ids]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const act = async (alert: any, action: 'acknowledge_alert' | 'resolve_alert') => {
     if (busy) return;
@@ -60,6 +69,14 @@ export default function AlertList({ alerts, canAct, onChanged, showDevice = true
               {alert.follow_up === 'task' && <Link href="/saas/crm/tasks"><Icon name="check" size={13} />CRM task added</Link>}
               {alert.follow_up === 'maintenance' && <span><Icon name="settings" size={13} />Maintenance requested</span>}
               {alert.follow_up_note && <span className={s.alertNote}>{alert.follow_up_note}</span>}
+              {extra[alert.id]?.field_job_id && (
+                <Link href={`/saas/field/jobs/${extra[alert.id].field_job_id}`}><Icon name="settings" size={13} />Field job created</Link>
+              )}
+              {extra[alert.id]?.field_job_note && <span className={s.alertNote}>{extra[alert.id].field_job_note}</span>}
+              {extra[alert.id]?.lat != null && (
+                <a href={`https://www.openstreetmap.org/?mlat=${extra[alert.id].lat}&mlon=${extra[alert.id].lng}#map=16/${extra[alert.id].lat}/${extra[alert.id].lng}`}
+                  target="_blank" rel="noopener noreferrer">Where it happened</a>
+              )}
             </div>
           </div>
           {canAct && alert.status !== 'resolved' && (

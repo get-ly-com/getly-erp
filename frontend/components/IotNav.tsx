@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 export const SECTIONS = [
   { name: 'Overview', path: '/saas/iot' },
   { name: 'Devices', path: '/saas/iot/devices' },
+  { name: 'Map', path: '/saas/iot/map' },
   { name: 'Rules', path: '/saas/iot/rules' },
   { name: 'Alerts', path: '/saas/iot/alerts' }
 ];
