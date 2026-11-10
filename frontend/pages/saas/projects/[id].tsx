@@ -7,6 +7,7 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { Avatar, Avatars, BILLING_LABELS, BudgetMeter, Health, PRIORITY_LABELS, PriorityFlag, ProjectForm, ProjectStatus, TimeStatus, stageTone } from '@/components/ProjectForms';
 import ProjectsNav from '@/components/ProjectsNav';
+import ProjectTimeline from '@/components/ProjectTimeline';
 import { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, queryId, today } from '@/lib/api';
@@ -24,7 +25,7 @@ function ProjectApp() {
   const [detail, setDetail] = useState<any>(null);
   const [people, setPeople] = useState<any[]>([]);
   const [error, setError] = useState('');
-  const [view, setView] = useState<'board' | 'list' | 'billing'>('board');
+  const [view, setView] = useState<'board' | 'list' | 'timeline' | 'billing'>('board');
   const [editing, setEditing] = useState(false);
   const [openTask, setOpenTask] = useState<string | null>(null);
 
@@ -123,6 +124,7 @@ function ProjectApp() {
         <div className={s.segmented} role="group" aria-label="View">
           <button type="button" aria-pressed={view === 'board'} onClick={() => setView('board')}><Icon name="projects" size={14} /> Board</button>
           <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}><Icon name="menu" size={14} /> List</button>
+          <button type="button" aria-pressed={view === 'timeline'} onClick={() => setView('timeline')}><Icon name="scheduler" size={14} /> Timeline</button>
           <button type="button" aria-pressed={view === 'billing'} onClick={() => setView('billing')}><Icon name="invoice" size={14} /> Time and billing</button>
         </div>
         <span className={s.toolbarEnd}>{stats.tasks_done || 0} of {stats.tasks_total || 0} tasks done</span>
@@ -132,6 +134,8 @@ function ProjectApp() {
 
       {view === 'billing' ? (
         <Billing detail={detail} onChanged={load} />
+      ) : view === 'timeline' ? (
+        <ProjectTimeline stages={sortedStages} tasks={tasks} milestones={detail.milestones || []} editable={!!editable} names={names} onOpen={setOpenTask} onChanged={load} />
       ) : (
         <Board stages={sortedStages} tasks={tasks} projectId={project.id} editable={!!editable} names={names} list={view === 'list'} onChanged={load} onOpen={setOpenTask} />
       )}
