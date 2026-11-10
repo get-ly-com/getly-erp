@@ -50,8 +50,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   let raw: Buffer;
   try { raw = await rawBody(req); } catch { return res.status(413).send('Too large'); }
 
-  const db = userClient('').schema('spend');
-  const { data: secret, error: secretError } = await db.rpc('issuing_webhook_secret', { p_key: key, p_tenant: tenant });
+  const db = userClient(''); // public wrappers (migration 156): anon has no access to the spend schema
+  const { data: secret, error: secretError } = await db.rpc('spend_issuing_webhook_secret', { p_key: key, p_tenant: tenant });
   if (secretError) return res.status(502).send('Try again');
   if (!secret) return res.status(404).send('Not found');
 
@@ -64,7 +64,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   if (event?.type === 'issuing_authorization.request') {
     const facts = authorizationFacts(obj);
-    const { data, error } = await db.rpc('issuing_decide', { p_key: key, p_tenant: tenant, p_data: facts });
+    const { data, error } = await db.rpc('spend_issuing_decide', { p_key: key, p_tenant: tenant, p_data: facts });
     // If our own check fails we decline: a card should never spend without the policy check
     const approved = !error && data?.approved === true;
     res.setHeader('Stripe-Version', STRIPE_VERSION);
@@ -73,7 +73,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   if (event?.type === 'issuing_transaction.created') {
-    const { error } = await db.rpc('issuing_record_txn', { p_key: key, p_tenant: tenant, p_data: transactionFacts(obj) });
+    const { error } = await db.rpc('spend_issuing_record_txn', { p_key: key, p_tenant: tenant, p_data: transactionFacts(obj) });
     if (error) return res.status(500).send('Try again');  // Stripe retries
     return res.status(200).json({ received: true });
   }
