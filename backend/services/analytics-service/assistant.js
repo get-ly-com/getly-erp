@@ -181,7 +181,7 @@ const gatherActions = async (req) => {
 };
 
 // ---- Claude ----
-const MODEL = () => process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5';
+const MODEL = () => process.env.ANTHROPIC_MODEL || 'claude-haiku-4-5';
 const callClaude = (body) => claude(body, { model: MODEL(), label: 'Assistant' });
 
 // ---- Ask ----

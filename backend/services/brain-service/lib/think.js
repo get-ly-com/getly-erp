@@ -10,7 +10,7 @@ const { checkIdea, numbersIn, CATEGORIES, AI_METRICS } = require('./ideas');
 
 const THINK_EVERY_MINUTES = 10;
 const MAX_AI_IDEAS = 5;
-const MODEL = () => process.env.BRAIN_MODEL || 'claude-sonnet-5-5';
+const MODEL = () => process.env.BRAIN_MODEL || 'claude-haiku-4-5';
 
 // Payroll totals are only for owners and admins, and ideas can be read by everyone in the company,
 // so the Brain never sees them.

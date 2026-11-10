@@ -2,7 +2,7 @@
 // from ANTHROPIC_API_KEY on this server, a refused request can fall back on Anthropic's side, and a
 // 400 for an optional setting is tried once more without it. Only the status is ever logged.
 
-export const MODEL = () => process.env.INTELLIGENCE_MODEL || 'claude-opus-5-5';
+export const MODEL = () => process.env.INTELLIGENCE_MODEL || 'claude-haiku-4-5';
 export const aiConnected = () => Boolean(process.env.ANTHROPIC_API_KEY);
 
 const FALLBACK_MODELS = /^claude-(sonnet-5-5|opus-5-5|opus-5|fable-5-1)$/;
@@ -17,6 +17,12 @@ export async function claude(body: Record<string, any>, plain = false): Promise<
   const payload: Record<string, any> = { model, ...body };
   if (fallback) payload.fallbacks = 'default';
   if (plain) delete payload.output_config;
+  // Haiku 4.5 rejects effort but supports structured output, so only effort is dropped
+  if (/^claude-haiku-4-5/.test(model) && payload.output_config) {
+    const { effort, ...rest } = payload.output_config;
+    payload.output_config = rest;
+    if (!Object.keys(rest).length) delete payload.output_config;
+  }
   const response = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {

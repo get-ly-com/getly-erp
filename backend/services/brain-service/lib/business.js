@@ -286,6 +286,11 @@ const callClaude = async (body, { model, label = 'Assistant', timeoutMs = 60000,
     const { output_config, ...rest } = body;
     body = rest;
   }
+  // Haiku 4.5 rejects effort but supports structured output, so only effort is dropped
+  if (/^claude-haiku-4-5/.test(model) && body.output_config) {
+    const { effort, ...config } = body.output_config;
+    body = Object.keys(config).length ? { ...body, output_config: config } : (({ output_config, ...rest }) => rest)(body);
+  }
 
   let response;
   try {
