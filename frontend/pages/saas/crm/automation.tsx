@@ -106,7 +106,7 @@ function AutomationApp() {
                       {eventFor(rule.event)?.name}
                       {rule.event === 'deal_stage' && !rule.stage_id && <span className="late"> (its stage was deleted)</span>}
                     </td>
-                    <td>{Array.from(new Set(rule.actions.map((action: any) => ACTION_NAMES[action.type]))).join(', ')}</td>
+                    <td className="wrap">{Array.from(new Set(rule.actions.map((action: any) => ACTION_NAMES[action.type]))).join(', ')}{rule.conditions && <span className="badge"> {rule.else_actions?.length ? 'if / otherwise' : 'with conditions'}</span>}</td>
                     <td>{rule.last_run ? formatDate(rule.last_run) : 'Not yet'}</td>
                     <td className="num">{rule.runs_30}{Number(rule.failed_30) > 0 && <span className="late"> ({rule.failed_30} failed)</span>}</td>
                     <td>
