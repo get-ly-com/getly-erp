@@ -9,6 +9,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
 import useSubmit from '@/lib/useSubmit';
+import { ALL_ACTIONS, LEVEL_INFO, Level, MODULES, Risk, earnedLevel } from '@/lib/autonomy';
 
 // Earned Autonomy. An agent doesn't get auto-run because someone flips a switch: it earns it.
 // Every proposal a person approves untouched builds trust; every edit, skip or rejection costs it.
@@ -161,6 +162,8 @@ function Autopilot() {
         </p>
       )}
 
+      {data && <ModuleMap rows={rows} />}
+
       <Card title="How trust works">
         <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
           <li>Approved untouched = full credit. Approved with items skipped or a note = half credit. Turned down or failed = none.</li>
@@ -180,5 +183,67 @@ function Stat({ label, value }: { label: string; value: string | null }) {
       <p className="muted small" style={{ margin: 0 }}>{label}</p>
       {value === null ? <Skeleton width="50%" height={22} /> : <p style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>{value}</p>}
     </section>
+  );
+}
+
+const RISK_BADGE: Record<Risk, string> = { low: 'active', medium: 'approved', high: 'pending', critical: 'rejected' };
+
+function ModuleMap({ rows }: { rows: Row[] }) {
+  const [mod, setMod] = useState('all');
+  const [risk, setRisk] = useState<'all' | Risk>('all');
+  const list = MODULES.filter((m) => mod === 'all' || m.key === mod)
+    .map((m) => ({ ...m, actions: m.actions.filter((x) => risk === 'all' || x.risk === risk) }))
+    .filter((m) => m.actions.length);
+  const count = (r: Risk) => ALL_ACTIONS.filter((x) => x.risk === r).length;
+  const full = ALL_ACTIONS.filter((x) => x.ceiling === 5).length;
+  return (
+    <>
+      <Card title="The ladder" aside="Every level is earned, and every step up needs your approval">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8 }}>
+          {([0, 1, 2, 3, 4, 5] as Level[]).map((l) => (
+            <div key={l} className="card" style={{ padding: 10 }}>
+              <strong className="small">{LEVEL_INFO[l].name}</strong>
+              <p className="muted small" style={{ margin: '4px 0' }}>{LEVEL_INFO[l].line}</p>
+              {l >= 2 && <p className="small" style={{ margin: 0 }}>Trust {LEVEL_INFO[l].trust}+ · {LEVEL_INFO[l].decisions}+ decisions · {LEVEL_INFO[l].streak} clean in a row</p>}
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      <Card title="Autonomy map: every module" aside={`${ALL_ACTIONS.length} actions in ${MODULES.length} modules · ${full} can reach full autopilot · ${count('critical')} always need a person`}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
+          <select value={mod} onChange={(e) => setMod(e.target.value)}>
+            <option value="all">All modules</option>
+            {MODULES.map((m) => <option key={m.key} value={m.key}>{m.name}</option>)}
+          </select>
+          <select value={risk} onChange={(e) => setRisk(e.target.value as any)}>
+            <option value="all">Any risk</option>
+            {(['low', 'medium', 'high', 'critical'] as Risk[]).map((r) => <option key={r} value={r}>{r[0].toUpperCase() + r.slice(1)} risk ({count(r)})</option>)}
+          </select>
+        </div>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Module</th><th>Action</th><th>Risk</th><th>Highest level allowed</th><th>Earned now</th><th>Guardrail</th></tr></thead>
+            <tbody>
+              {list.flatMap((m) => m.actions.map((x, i) => {
+                const r = x.live ? rows.find((y) => y.key === x.live) : undefined;
+                const earned = r ? (r.s?.auto_run ? Math.max(3, earnedLevel(x.ceiling, r.trust, r.decided, r.streak)) : earnedLevel(x.ceiling, r.trust, r.decided, r.streak)) as Level : null;
+                return (
+                  <tr key={x.id}>
+                    <td>{i === 0 ? <Link href={m.path}><strong>{m.name}</strong></Link> : ''}</td>
+                    <td>{x.name}</td>
+                    <td><span className={`badge ${RISK_BADGE[x.risk]}`}>{x.risk}</span></td>
+                    <td className="small">{LEVEL_INFO[x.ceiling].name}</td>
+                    <td className="small">{earned !== null ? <strong>{LEVEL_INFO[Math.min(earned, x.ceiling) as Level].name}</strong> : <span className="muted">Agent coming</span>}</td>
+                    <td className="muted small">{x.guard}</td>
+                  </tr>
+                );
+              }))}
+            </tbody>
+          </table>
+        </div>
+        <p className="muted small" style={{ margin: '8px 0 0' }}>Risk sets a hard cap no one can override: low up to L5, medium L4, high L3, critical L1. Money out, legal filings, signing, people decisions and access grants always stay with a person.</p>
+      </Card>
+    </>
   );
 }
