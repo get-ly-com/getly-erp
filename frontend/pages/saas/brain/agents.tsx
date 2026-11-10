@@ -140,6 +140,8 @@ function Agents() {
         })}
       </div>
 
+      {data && <Performance data={data} />}
+
       <Card title="Waiting for approval" aside={pending.length ? `${pending.length} ${pending.length === 1 ? 'proposal' : 'proposals'}` : undefined}>
         {!data && <Skeleton height={80} />}
         {data && pending.length === 0 && <EmptyState compact tone="done" icon="inbox" title="Nothing waiting" line="Every proposal has been decided. Run an agent when you want a fresh look." />}
@@ -188,6 +190,69 @@ function Agents() {
         )}
       </Card>
     </div>
+  );
+}
+
+type Alert = { key: string; tone: 'warn' | 'danger' | 'info'; title: string; agent: string; at: string | null };
+
+function Performance({ data }: { data: Data }) {
+  const rows = (Object.keys(AGENTS) as AgentKey[]).map((key) => {
+    const s = data.settings.find((x) => x.agent === key);
+    const mine = data.proposals.filter((x) => x.agent === key);
+    const runs = data.audit.filter((e) => e.agent === key && (e.action === 'proposed' || e.action === 'ran')).length;
+    const decided = mine.filter((x) => ['approved', 'done', 'failed', 'rejected'].includes(x.status));
+    const yes = decided.filter((x) => x.status !== 'rejected').length;
+    const last = mine.filter((x) => x.decided_at).sort((a, b) => b.decided_at!.localeCompare(a.decided_at!))[0];
+    return { key, s, runs, pending: mine.filter((x) => x.status === 'pending').length, rate: decided.length ? Math.round((yes / decided.length) * 100) : null, last };
+  });
+
+  const alerts: Alert[] = [];
+  for (const r of rows) {
+    const name = AGENTS[r.key].name;
+    if (r.s && !r.s.enabled) alerts.push({ key: `${r.key}-off`, tone: 'info', title: `${name} agent is switched off`, agent: name, at: null });
+    else if (!r.s?.last_run) alerts.push({ key: `${r.key}-never`, tone: 'info', title: `${name} agent hasn’t run yet`, agent: name, at: null });
+    if (r.pending) alerts.push({ key: `${r.key}-pending`, tone: 'warn', title: `${name}: ${r.pending} ${r.pending === 1 ? 'proposal' : 'proposals'} waiting for approval`, agent: name, at: r.s?.last_run || null });
+    if (r.rate !== null && r.rate < 50) alerts.push({ key: `${r.key}-rate`, tone: 'warn', title: `${name}: only ${r.rate}% of proposals approved`, agent: name, at: null });
+  }
+  for (const x of data.proposals.filter((p) => p.status === 'failed').slice(0, 3)) {
+    alerts.push({ key: x.id, tone: 'danger', title: `${AGENTS[x.agent].name}: ${x.title} couldn’t be carried out`, agent: AGENTS[x.agent].name, at: x.decided_at });
+  }
+
+  return (
+    <>
+      <Card title="Performance" aside="From the proposals and audit trail on this page">
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Agent</th><th>Last run</th><th className="num">Runs</th><th className="num">Waiting</th><th className="num">Approval rate</th><th>Last decision</th></tr></thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.key}>
+                  <td><strong>{AGENTS[r.key].name}</strong></td>
+                  <td className="muted small">{r.s?.last_run ? when(r.s.last_run) : 'Not run yet'}</td>
+                  <td className="num">{r.runs}</td>
+                  <td className="num">{r.pending}</td>
+                  <td className="num">{r.rate === null ? '—' : `${r.rate}%`}</td>
+                  <td>{r.last ? <span className={`badge ${STATUS_PILL[r.last.status]}`}>{STATUS_TEXT[r.last.status]}</span> : <span className="muted small">None yet</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+
+      <Card title="Recent alerts" aside={alerts.length ? `${alerts.length}` : undefined}>
+        {alerts.length === 0 ? <EmptyState compact tone="done" icon="inbox" title="All clear" line="Every agent is on, running and keeping up." /> : (
+          <div className="stack" style={{ gap: 8 }}>
+            {alerts.map((a) => (
+              <p key={a.key} className={a.tone === 'info' ? 'notice' : 'error'} style={{ margin: 0, ...(a.tone === 'warn' ? { background: 'var(--warn-soft)', color: 'var(--text)' } : {}) }}>
+                <strong>{a.title}</strong>
+                <span className="muted small" style={{ display: 'block' }}>Agent: {a.agent}{a.at ? ` · ${when(a.at)}` : ''}</span>
+              </p>
+            ))}
+          </div>
+        )}
+      </Card>
+    </>
   );
 }
 
