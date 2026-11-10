@@ -5,6 +5,7 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import InventoryNav, { StockBar, stockLevel } from '@/components/InventoryNav';
+import LotsPanel from '@/components/LotsPanel';
 import Modal from '@/components/Modal';
 import Skeleton, { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -311,12 +312,13 @@ function InventoryApp() {
 function ItemDetails({ item, places, suppliers }: { item: any; places: any[]; suppliers: any[] }) {
   const [rows, setRows] = useState<any[] | null>(null);
   const [error, setError] = useState('');
+  const [moved, setMoved] = useState(0);
 
   useEffect(() => {
     setRows(null);
     setError('');
     api.get(`/api/inventory/items/${item.id}/movements`).then(setRows).catch((err) => setError(err.message));
-  }, [item.id]);
+  }, [item.id, moved]);
 
   const state = stockLevel(item);
   const held = places.filter((row) => levelAt(item, row.id) > 0);
@@ -362,6 +364,8 @@ function ItemDetails({ item, places, suppliers }: { item: any; places: any[]; su
           )}
         </>
       )}
+
+      <LotsPanel item={item} places={places} onChanged={() => setMoved((n) => n + 1)} />
 
       <h3 className={styles.section}>Stock changes</h3>
       {error && <p className="error">{error}</p>}
