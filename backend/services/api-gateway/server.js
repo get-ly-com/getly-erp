@@ -741,6 +741,23 @@ app.post('/api/book/:key', bookingLimit, express.json({ limit: '16kb' }), async 
     }
   };
 
+  // Developer API billing: Stripe's webhook for saved cards and monthly API invoices
+  app.post('/api/api-billing/webhook', payHookLimit, express.raw({ type: '*/*', limit: '1mb' }), async (req, res) => {
+    const host = process.env.NODE_ENV === 'production' ? 'integration-service.railway.internal' : 'localhost';
+    try {
+      const response = await fetch(`http://${host}:3011/public/stripe-webhook`, {
+        method: 'POST',
+        headers: { 'Content-Type': req.headers['content-type'] || 'application/json', 'Stripe-Signature': String(req.headers['stripe-signature'] || '') },
+        body: Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0),
+        signal: AbortSignal.timeout(20000)
+      });
+      res.status(response.status).json((await response.json().catch(() => null)) || {});
+    } catch (error) {
+      console.error('[ERROR] integration-service (api billing webhook):', error.message);
+      res.status(503).json({ error: 'Not available' });
+    }
+  });
+
   app.post('/api/pay/webhook', payHookLimit, express.raw({ type: '*/*', limit: '1mb' }), (req, res) =>
     forward(res, 'webhook', {
       method: 'POST',

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -25,13 +26,23 @@ function Console() {
   const [tab, setTab] = useState<Tab>('overview');
   const [overview, setOverview] = useState<any>(null);
   const [billing, setBilling] = useState<any>(null);
+  const [payment, setPayment] = useState<any>(null);
   const [error, setError] = useState('');
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!router.isReady) return;
+    if (router.query.tab === 'billing') setTab('billing');
+    if (router.query.card === 'added') toast.success('Card saved', { detail: 'API usage past the free tier will be charged to it monthly.' });
+  }, [router.isReady]);
 
   const load = async () => {
     try {
-      const [o, b] = await Promise.all([api.get('/api/integration/overview'), api.get('/api/integration/api-billing').catch(() => null)]);
+      const [o, b, p] = await Promise.all([api.get('/api/integration/overview'), api.get('/api/integration/api-billing').catch(() => null),
+        api.get('/api/integration/api-billing/payment').catch(() => null)]);
       setOverview(o);
       setBilling(b);
+      setPayment(p);
       setError('');
     } catch (err: any) {
       setError(err.message);
@@ -65,7 +76,7 @@ function Console() {
       </div>
       {tab === 'overview' && <Usage billing={billing} />}
       {tab === 'keys' && <Keys overview={overview} billing={billing} reload={load} setError={setError} />}
-      {tab === 'billing' && <BillingTab billing={billing} reload={load} setError={setError} />}
+      {tab === 'billing' && <BillingTab billing={billing} payment={payment} reload={load} setError={setError} />}
       {tab === 'quickstart' && <Quickstart />}
     </div>
   );
@@ -198,12 +209,21 @@ function Keys({ overview, billing, reload, setError }: { overview: any; billing:
   );
 }
 
-function BillingTab({ billing, reload, setError }: { billing: any; reload: () => Promise<void>; setError: (e: string) => void }) {
+function BillingTab({ billing, payment, reload, setError }: { billing: any; payment: any; reload: () => Promise<void>; setError: (e: string) => void }) {
   const [limit, setLimit] = useState(billing?.spend_limit_cents == null ? '' : String(billing.spend_limit_cents / 100));
   const [alert, setAlert] = useState(String(billing?.alert_percent ?? 80));
   const { busy, run } = useSubmit();
   if (!billing) return <p className="muted">Billing isn’t available yet. Try again in a moment.</p>;
   const p = billing.prices;
+  const charges: any[] = payment?.charges || [];
+  const chargeOf = (month: string) => charges.find((c) => String(c.month).slice(0, 10) === String(month).slice(0, 10));
+
+  const goStripe = (path: string) => run(async () => {
+    try {
+      const { url } = await api.post(path, {});
+      window.location.href = url;
+    } catch (err: any) { setError(err.message); }
+  });
 
   const save = (event: FormEvent) => {
     event.preventDefault();
@@ -219,6 +239,26 @@ function BillingTab({ billing, reload, setError }: { billing: any; reload: () =>
   return (
     <>
       <div className="card">
+        <div className={s.section}>
+          <div className={s.sectionText}><h2>Payment method</h2><p>Usage past the free tier is charged to this card on the 1st of each month. Cards are stored by Stripe, never by Get-ly.</p></div>
+          <div className={s.sectionBody}>
+            {payment?.card ? (
+              <div className={s.row}>
+                <Icon name="money" size={18} />
+                <div className={s.rowText}><strong style={{ textTransform: 'capitalize' }}>{payment.card.brand} •••• {payment.card.last4}</strong><span>Expires {payment.card.exp}</span></div>
+                <div className={s.rowActions}>
+                  <button className="small" disabled={busy} onClick={() => goStripe('/api/integration/api-billing/portal')}>Manage in Stripe</button>
+                  <button className="small ghost" disabled={busy} onClick={() => goStripe('/api/integration/api-billing/card')}>Replace card</button>
+                </div>
+              </div>
+            ) : payment?.ready ? (
+              <div><button className="primary" disabled={busy} onClick={() => goStripe('/api/integration/api-billing/card')}><Icon name="plus" size={16} />Add a card</button></div>
+            ) : (
+              <p className="muted">Card payments are being switched on. Until then, API usage is free.</p>
+            )}
+            {charges.some((c) => c.status === 'failed') && <p className="error">Your last API bill couldn’t be charged, so the API is paused. Replace the card to retry.</p>}
+          </div>
+        </div>
         <div className={s.section}>
           <div className={s.sectionText}><h2>Pricing</h2><p>Pay as you go. No monthly fee, no commitment. Refused calls (4xx, 5xx) are never charged.</p></div>
           <div className="table-wrap">
@@ -250,7 +290,7 @@ function BillingTab({ billing, reload, setError }: { billing: any; reload: () =>
             <tr><td><strong>{monthName(billing.month.start)}</strong></td><td className="num">{n(billing.month.reads)}</td><td className="num">{n(billing.month.writes)}</td><td className="num">{usd(billing.month.cost_cents)}</td><td><span className="badge">Current</span></td></tr>
             {billing.invoices.map((i: any) => (
               <tr key={i.month}><td>{monthName(i.month)}</td><td className="num">{n(i.reads)}</td><td className="num">{n(i.writes)}</td><td className="num">{usd(i.cost_cents)}</td>
-                <td>{Number(i.cost_cents) === 0 ? <span className="badge active">Free</span> : <span className="badge">Billed</span>}</td></tr>
+                <td><ChargeStatus cost={i.cost_cents} charge={chargeOf(i.month)} /></td></tr>
             ))}
           </tbody>
         </table>
@@ -268,5 +308,18 @@ function Quickstart() {
       <CodeBlock value={`const res = await fetch('https://api.get-ly.com/api/v1/leads', {\n  method: 'POST',\n  headers: { Authorization: 'Bearer ' + process.env.GETLY_API_KEY, 'Content-Type': 'application/json' },\n  body: JSON.stringify({ name: 'Ada Lovelace', email: 'ada@example.com' })\n});`} />
       <p className="muted">Full reference, errors and rate limits: <a href="https://api.get-ly.com" target="_blank" rel="noreferrer">api.get-ly.com</a> · <Link href="/saas/integrations/api">in-app guide</Link></p>
     </div>
+  );
+}
+
+function ChargeStatus({ cost, charge }: { cost: any; charge: any }) {
+  if (Number(cost) === 0) return <span className="badge active">Free</span>;
+  if (!charge) return <span className="badge">Due</span>;
+  const label = { paid: 'Paid', failed: 'Failed', pending: 'Processing', waived: 'Waived' }[charge.status as string] || charge.status;
+  const tone = charge.status === 'paid' ? 'active' : charge.status === 'failed' ? 'failed' : '';
+  return (
+    <>
+      <span className={`badge ${tone}`} title={charge.error || ''}>{label}</span>
+      {charge.hosted_invoice_url && <a style={{ marginLeft: 8 }} href={charge.hosted_invoice_url} target="_blank" rel="noreferrer">Invoice</a>}
+    </>
   );
 }
