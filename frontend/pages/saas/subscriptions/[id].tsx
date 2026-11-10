@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
+import Modal from '@/components/Modal';
 import { SkeletonStats } from '@/components/Skeleton';
 import {
   CancelForm, ChangePlanForm, EditSubscriptionForm, InvoiceStatus, PauseForm, REASONS, RUNNING, SubscriptionStatus, UsageForm, every, schedule
@@ -35,7 +36,9 @@ const EVENTS: Record<string, [string, string]> = {
   changed: ['Plans changed', 'info'],
   invoiced: ['Invoiced', 'info'],
   past_due: ['Marked past due', 'bad'],
-  recovered: ['Paid up again', 'good']
+  recovered: ['Paid up again', 'good'],
+  coupon_applied: ['Coupon added', 'good'],
+  coupon_removed: ['Coupon removed', 'warn']
 };
 
 const ACTOR: Record<string, string> = { team: 'by your team', customer: 'by the customer', billing: 'automatically' };
@@ -46,6 +49,8 @@ function eventLine(event: any, currency: string) {
   const d = event.detail || {};
   if (d.reason) return `${REASONS[d.reason] || d.reason}${d.note ? `: “${d.note}”` : ''}`;
   if (d.note) return d.note;
+  if (d.code) return d.name ? `${d.code} · ${d.name}` : d.code;
+  if (Number(d.discount) > 0) return `${money(d.discount, currency)} discount${d.invoice_number ? ` · invoice ${d.invoice_number}` : ''}`;
   if (event.kind === 'trial_started' && d.trial_days) return `${d.trial_days} days`;
   if (d.ends_on) return `Ends ${formatDate(d.ends_on)}`;
   if (d.next_billing_date) return `Next bill ${formatDate(d.next_billing_date)}`;
@@ -61,13 +66,19 @@ function SubscriptionApp() {
   const canEdit = useAccount()?.canEdit;
   const [detail, setDetail] = useState<any>(null);
   const [error, setError] = useState('');
-  const [open, setOpen] = useState<'' | 'edit' | 'change' | 'cancel' | 'pause' | 'usage'>('');
+  const [open, setOpen] = useState<'' | 'edit' | 'change' | 'cancel' | 'pause' | 'usage' | 'coupon'>('');
+  const [coupon, setCoupon] = useState<any>(null);
   const { busy, run } = useSubmit();
 
   const load = async () => {
     if (!subId) return;
     try {
-      setDetail(await rpc('billing', 'subscription_detail', { p_sub: subId }));
+      const [d, c] = await Promise.all([
+        rpc('billing', 'subscription_detail', { p_sub: subId }),
+        rpc('billing', 'subscription_coupon', { p_sub: subId }).catch(() => null)
+      ]);
+      setDetail(d);
+      setCoupon(c);
       setError('');
     } catch (err: any) {
       setError(err.message);
@@ -100,6 +111,18 @@ function SubscriptionApp() {
   const owed = invoices.filter((row) => ['sent', 'partial'].includes(row.status)).reduce((sum, row) => sum + Number(row.balance || 0), 0);
   const unbilled = addons.reduce((sum, row) => sum + Number(row.unbilled || 0) * Number(row.price || 0), 0);
   const isDue = running && sub.next_billing_date <= today();
+  const discount = coupon?.active;
+  const mrrAfter = Number(coupon?.mrr_after_discount ?? sub.mrr);
+
+  const removeCoupon = () => run(async () => {
+    try {
+      await rpc('billing', 'remove_coupon', { p_sub: sub.id });
+      toast.success('Coupon removed', { detail: 'Bills go back to the full price from the next one.' });
+      await load();
+    } catch (err: any) {
+      toast.error('That didn’t work', { detail: err.message });
+    }
+  });
 
   const act = (name: string, title: string, detailText: string) => run(async () => {
     try {
@@ -163,7 +186,7 @@ function SubscriptionApp() {
         <div className={s.tile}>
           <span className={s.tileLabel}>Each {every(sub.interval_unit, sub.interval_count)}</span>
           <span className={s.tileValue}>{money(sub.period_amount, cur)}</span>
-          <span className={s.tileNote}>{Number(sub.mrr) ? `${money(sub.mrr)} a month in recurring revenue` : 'Not counted in MRR right now'}</span>
+          <span className={s.tileNote}>{Number(sub.mrr) ? `${money(sub.mrr)} a month in recurring revenue${discount && mrrAfter < Number(sub.mrr) ? ` · ${money(mrrAfter)} after the discount` : ''}` : 'Not counted in MRR right now'}</span>
         </div>
         <div className={`${s.tile} ${isDue ? s.tileWarn : ''}`}>
           <span className={s.tileLabel}>Next bill</span>
@@ -204,8 +227,22 @@ function SubscriptionApp() {
                     </tr>
                   ))}
                   <tr><td colSpan={3}><strong>Each {every(sub.interval_unit, sub.interval_count)}</strong></td><td className="num"><strong>{money(sub.period_amount, cur)}</strong></td></tr>
+                  {discount && Number(discount.next_bill_discount) > 0 && (
+                    <tr><td colSpan={3}>Discount on the next bill ({discount.code})</td><td className="num">−{money(discount.next_bill_discount, cur)}</td></tr>
+                  )}
                 </tbody>
               </table>
+            </div>
+            <div className={s.panelHead}>
+              {discount ? (
+                <span className="chip"><Icon name="money" size={14} /> {discount.code}: {discount.label} · {discount.remaining == null ? 'every bill' : `${discount.remaining} bill${discount.remaining === 1 ? '' : 's'} left`}{discount.periods_applied > 0 ? ` · used on ${discount.periods_applied} so far` : ''}</span>
+              ) : <span className="muted small">No coupon on this subscription.</span>}
+              {canEdit && !ended && (
+                <span style={{ display: 'flex', gap: 8 }}>
+                  {discount && <button type="button" className="small ghost" disabled={busy} onClick={removeCoupon}>Remove coupon</button>}
+                  <button type="button" className="small" onClick={() => setOpen('coupon')}>{discount ? 'Change coupon' : 'Apply coupon'}</button>
+                </span>
+              )}
             </div>
           </section>
 
@@ -308,7 +345,56 @@ function SubscriptionApp() {
       {open === 'change' && <ChangePlanForm sub={sub} onClose={() => setOpen('')} onSaved={load} />}
       {open === 'cancel' && <CancelForm sub={sub} onClose={() => setOpen('')} onSaved={load} />}
       {open === 'pause' && <PauseForm sub={sub} onClose={() => setOpen('')} onSaved={load} />}
+      {open === 'coupon' && <ApplyCouponForm sub={sub} onClose={() => setOpen('')} onSaved={load} />}
       {open === 'usage' && <UsageForm sub={sub} addons={addons} onClose={() => setOpen('')} onSaved={load} />}
     </div>
+  );
+}
+
+function ApplyCouponForm({ sub, onClose, onSaved }: { sub: any; onClose: () => void; onSaved: () => void }) {
+  const [code, setCode] = useState('');
+  const [coupons, setCoupons] = useState<any[]>([]);
+  const [error, setError] = useState('');
+  const { busy, run } = useSubmit();
+
+  useEffect(() => {
+    rpc<any[]>('billing', 'list_coupons')
+      .then((rows) => setCoupons((rows || []).filter((c) => c.is_active && (c.discount_type === 'percent' || c.currency === sub.currency))))
+      .catch(() => undefined);
+  }, []);
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    return run(async () => {
+      try {
+        const result: any = await rpc('billing', 'apply_coupon', { p_sub: sub.id, p_code: code });
+        toast.success('Coupon added', { detail: `${result?.active?.label || 'The discount'} comes off ${sub.customer_name}’s next bill.` });
+        await onSaved();
+        onClose();
+      } catch (err: any) {
+        setError(err.message);
+      }
+    });
+  };
+
+  return (
+    <Modal title="Apply coupon" onClose={onClose}>
+      <form onSubmit={submit}>
+        <div className="form-grid">
+          <label style={{ gridColumn: '1 / -1' }}>Coupon code
+            <input required list="coupon-codes" maxLength={40} value={code} onChange={(e) => setCode(e.target.value.toUpperCase().replace(/\s/g, ''))} placeholder="WELCOME10" />
+            <datalist id="coupon-codes">
+              {coupons.map((c) => <option key={c.id} value={c.code}>{c.name} · {c.label}</option>)}
+            </datalist>
+          </label>
+        </div>
+        <p className="muted">A subscription has one coupon at a time, so this replaces any coupon it has now. Make codes on the <Link href="/saas/subscriptions/coupons">Coupons</Link> page.</p>
+        {error && <p className="error">{error}</p>}
+        <div className="form-actions">
+          <button disabled={busy || !code} className="primary">Apply</button>
+          <button type="button" onClick={onClose}>Cancel</button>
+        </div>
+      </form>
+    </Modal>
   );
 }
