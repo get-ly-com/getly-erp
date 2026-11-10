@@ -15,7 +15,8 @@ export default function Provisions() {
 
 type Movement = { kind: string; amount: number; date: string; note: string | null };
 type Provision = { id: string; name: string; category: string; recognised: boolean; estimate: number; expected_settlement: string | null;
-  basis: string; status: string; balance: number; current: boolean; movements: Movement[] };
+  basis: string; status: string; balance: number; current: boolean; movements: Movement[];
+  discount_rate: number | null; unwind_due: number | null };
 type Option = { id: string; name: string };
 type Data = { provisions: Provision[]; expense_accounts: Option[]; cash_accounts: Option[]; default_expense: string };
 
@@ -28,7 +29,33 @@ function ProvisionsApp() {
   const [form, setForm] = useState<null | { name: string; category: string; recognised: boolean; amount: string; date: string; account: string; settle: string; basis: string }>(null);
   const [move, setMove] = useState<null | { p: Provision; kind: string; amount: string; date: string; cash: string; note: string }>(null);
   const [error, setError] = useState('');
+  const [unwindTo, setUnwindTo] = useState(today());
   const { busy, run } = useSubmit();
+
+  const setRate = (p: Provision) => {
+    const answer = window.prompt(`Discount rate for ${p.name} (% a year, blank for none)`, p.discount_rate === null ? '' : String(Number(p.discount_rate)));
+    if (answer === null) return;
+    return run(async () => {
+      try {
+        await rpc('accounting', 'set_provision_discount_rate', { p_provision: p.id, p_rate: answer.trim() === '' ? null : Number(answer) });
+        toast.success(answer.trim() === '' ? 'Discount rate removed' : `Discount rate set to ${Number(answer)}%`);
+        await load();
+      } catch (err: any) {
+        setError(err.message);
+      }
+    });
+  };
+
+  const unwindAll = () => run(async () => {
+    try {
+      const result = await rpc<{ total: number; posted: unknown[] }>('accounting', 'run_provision_unwinding', { p_date: unwindTo, p_provision: null });
+      toast.success(result.posted.length ? `Unwinding posted: ${money(result.total)}` : 'Nothing to unwind',
+        { detail: result.posted.length ? `${result.posted.length} provisions, charged to Interest Expense` : undefined });
+      await load();
+    } catch (err: any) {
+      setError(err.message);
+    }
+  });
 
   const load = async () => {
     try {
@@ -92,7 +119,8 @@ function ProvisionsApp() {
 
   const row = (p: Provision) => (
     <tr key={p.id} className={p.status === 'open' ? '' : 'muted'}>
-      <td><strong>{p.name}</strong> <span className="muted">{CATEGORY[p.category]}</span><div className="muted">{p.basis}</div></td>
+      <td><strong>{p.name}</strong> <span className="muted">{CATEGORY[p.category]}</span><div className="muted">{p.basis}</div>
+        {p.recognised && p.discount_rate !== null && <div className="muted">Discounted at {Number(p.discount_rate)}%{Number(p.unwind_due) > 0 && `, ${money(Number(p.unwind_due))} unwinding due to today`}</div>}</td>
       <td>{p.expected_settlement ? formatDate(p.expected_settlement) : '—'}</td>
       <td className="num">{p.recognised ? money(p.balance) : <span className="muted">est. {money(p.estimate)}</span>}</td>
       <td className="muted">{p.movements.map((m, i) => <div key={i}>{formatDate(m.date)} {MOVE[m.kind]} {money(m.amount)}</div>)}</td>
@@ -103,6 +131,7 @@ function ProvisionsApp() {
             <button type="button" className="ghost small" onClick={() => startMove(p, 'increase')}>Increase</button>
             <button type="button" className="ghost small" onClick={() => startMove(p, 'release')}>Release</button>
             <button type="button" className="ghost small" onClick={() => startMove(p, 'unwind')}>Unwind</button>
+            <button type="button" className="ghost small" disabled={busy} onClick={() => setRate(p)}>Rate</button>
           </>
         ) : <button type="button" className="ghost small" onClick={() => startMove(p, 'recognise')}>Recognise</button>)}
       </td>
@@ -120,6 +149,13 @@ function ProvisionsApp() {
 
       <div className="card">
         <p>Provisions <strong>{money(total)}</strong> (current {money(current)}, non-current {money(total - current)}) · contingent liabilities disclosed <strong>{contingent.length}</strong>, estimated {money(contingent.reduce((s, p) => s + Number(p.estimate), 0))}</p>
+        {recognised.some((p) => p.discount_rate !== null) && (
+          <div className="report-filters">
+            <label>Unwind discounts to<input type="date" max={today()} value={unwindTo} onChange={(e) => setUnwindTo(e.target.value)} /></label>
+            <button className="primary small" disabled={busy} onClick={unwindAll}>Post unwinding</button>
+            <span className="muted">Balance × rate × days / 365 since the last unwind or recognition, for every discounted provision.</span>
+          </div>
+        )}
       </div>
 
       {form && (

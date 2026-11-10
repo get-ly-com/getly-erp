@@ -15,10 +15,16 @@ export default function Leases() {
 
 type Lease = { id: string; name: string; lessor: string | null; start_date: string; end_date: string; term_months: number;
   payment: number; timing: string; annual_rate: number; liability: number; rou_asset: number; status: string;
-  posted: number; due: number; liability_now: number; carrying_rou: number; current_liability: number };
+  posted: number; due: number; liability_now: number; carrying_rou: number; current_liability: number;
+  periods: number; remaining: number; terminated: boolean };
+type Modification = { id: string; kind: string; date: string; old_payment: number; new_payment: number | null; old_rate: number;
+  new_rate: number | null; old_remaining: number; new_remaining: number | null; liability_before: number; liability_after: number;
+  rou_adjustment: number; gain_loss: number; settlement: number; note: string | null };
+type Change = { lease: Lease; kind: 'modify' | 'terminate'; date: string; payment: string; months: string; rate: string;
+  settlement: string; account: string; note: string };
 type Period = { period_no: number; period_end: string; payment_date: string; opening: number; interest: number;
   payment: number; closing: number; depreciation: number; posted: boolean };
-type Data = { leases: Lease[]; schedule: Period[]; cash_accounts: { id: string; name: string }[] };
+type Data = { leases: Lease[]; schedule: Period[]; modifications: Modification[]; cash_accounts: { id: string; name: string }[] };
 
 const BLANK = { name: '', lessor: '', start: today(), months: '36', payment: '', timing: 'advance', rate: '', costs: '0', account: '' };
 
@@ -35,6 +41,7 @@ function LeasesApp() {
   const [open, setOpen] = useState('');
   const [form, setForm] = useState<typeof BLANK | null>(null);
   const [through, setThrough] = useState(today());
+  const [change, setChange] = useState<Change | null>(null);
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
 
@@ -93,6 +100,39 @@ function LeasesApp() {
         toast.success('Lease deleted');
         setOpen('');
         await load('');
+      } catch (err: any) {
+        setError(err.message);
+      }
+    });
+  };
+
+  const startChange = (l: Lease, kind: 'modify' | 'terminate') => setChange({
+    lease: l, kind, date: today(), payment: String(l.payment), months: String(l.remaining), rate: String(Number(l.annual_rate)),
+    settlement: '0', account: data?.cash_accounts[0]?.id || '', note: ''
+  });
+
+  const saveChange = (event: FormEvent) => {
+    event.preventDefault();
+    if (!change) return;
+    return run(async () => {
+      try {
+        if (change.kind === 'modify') {
+          const result = await rpc<any>('accounting', 'modify_lease', {
+            p_lease: change.lease.id, p_date: change.date, p_payment: Number(change.payment), p_remaining_months: Number(change.months),
+            p_annual_rate: Number(change.rate || 0), p_note: change.note
+          });
+          toast.success('Lease remeasured', { detail: `Liability ${money(result.liability_before)} to ${money(result.liability_after)}${Number(result.gain) ? `, ${money(result.gain)} to Gain or Loss` : ''}` });
+        } else {
+          const result = await rpc<any>('accounting', 'terminate_lease', {
+            p_lease: change.lease.id, p_date: change.date, p_settlement: Number(change.settlement || 0),
+            p_pay_account: change.account || null, p_note: change.note
+          });
+          toast.success('Lease terminated', { detail: `${Number(result.gain) >= 0 ? 'Gain' : 'Loss'} of ${money(Math.abs(Number(result.gain)))} to Gain or Loss` });
+        }
+        const id = change.lease.id;
+        setChange(null);
+        setOpen(id);
+        await load(id);
       } catch (err: any) {
         setError(err.message);
       }
@@ -165,6 +205,44 @@ function LeasesApp() {
         </form>
       )}
 
+      {change && (
+        <form className="card" onSubmit={saveChange}>
+          <h2>{change.kind === 'modify' ? 'Modify' : 'Terminate'}: {change.lease.name}</h2>
+          <p className="muted">Liability now {money(change.lease.liability_now)} · right-of-use asset {money(change.lease.carrying_rou)} · {change.lease.remaining} months left. Post every month ending on or before the date first.</p>
+          <div className="form-grid">
+            <label>{change.kind === 'modify' ? 'Effective date' : 'Termination date'}<input required type="date" max={today()} value={change.date} onChange={(e) => setChange({ ...change, date: e.target.value })} /></label>
+            {change.kind === 'modify' ? (
+              <>
+                <label>New monthly payment<input required type="number" min="0.01" step="0.01" value={change.payment} onChange={(e) => setChange({ ...change, payment: e.target.value })} /></label>
+                <label>Remaining months<input required type="number" min="1" max="600" value={change.months} onChange={(e) => setChange({ ...change, months: e.target.value })} /></label>
+                <label>Revised discount rate (% a year)<input required type="number" min="0" max="50" step="0.01" value={change.rate} onChange={(e) => setChange({ ...change, rate: e.target.value })} /></label>
+              </>
+            ) : (
+              <>
+                <label>Termination payment<input type="number" min="0" step="0.01" value={change.settlement} onChange={(e) => setChange({ ...change, settlement: e.target.value })} /></label>
+                {Number(change.settlement) > 0 && (
+                  <label>Paid from
+                    <select required value={change.account} onChange={(e) => setChange({ ...change, account: e.target.value })}>
+                      {data.cash_accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+                    </select>
+                  </label>
+                )}
+              </>
+            )}
+            <label>Note<input maxLength={500} value={change.note} onChange={(e) => setChange({ ...change, note: e.target.value })} /></label>
+          </div>
+          <p className="muted">
+            {change.kind === 'modify'
+              ? <>New liability {money(Math.round(presentValue(Number(change.payment), Number(change.months), Number(change.rate || 0), change.lease.timing) * 100) / 100)}. The difference adjusts the right-of-use asset; any decrease beyond its carrying amount goes to Gain or Loss. Unposted months are replaced by a new schedule.</>
+              : <>The remaining liability and right-of-use asset are removed. Gain or loss {money(Number(change.lease.liability_now) - Number(change.lease.carrying_rou) - Number(change.settlement || 0))}.</>}
+          </p>
+          <div className="form-actions">
+            <button type="button" onClick={() => setChange(null)}>Cancel</button>
+            <button className="primary" disabled={busy}>{change.kind === 'modify' ? 'Remeasure lease' : 'Terminate lease'}</button>
+          </div>
+        </form>
+      )}
+
       <div className="card table-wrap">
         {data.leases.length === 0 ? (
           <EmptyState compact icon="money" title="No leases yet" line="Add office, vehicle or equipment leases longer than 12 months." />
@@ -180,14 +258,46 @@ function LeasesApp() {
                   <td className="num">{Number(l.annual_rate)}%</td>
                   <td className="num">{money(l.liability_now)}</td>
                   <td className="num">{money(l.carrying_rou)}</td>
-                  <td>{l.posted} of {l.term_months}{l.due > 0 && <span className="error"> · {l.due} due</span>}</td>
-                  <td className="num">{l.posted === 0 && <button type="button" className="ghost small" disabled={busy} onClick={() => remove(l)}>Delete</button>}</td>
+                  <td>{l.terminated ? 'Terminated · ' : ''}{l.posted} of {l.periods || l.term_months}{l.due > 0 && <span className="error"> · {l.due} due</span>}</td>
+                  <td className="num">
+                    {l.posted === 0 && <button type="button" className="ghost small" disabled={busy} onClick={() => remove(l)}>Delete</button>}
+                    {l.status === 'active' && l.posted > 0 && l.remaining > 0 && (
+                      <>
+                        <button type="button" className="ghost small" onClick={() => startChange(l, 'modify')}>Modify</button>
+                        <button type="button" className="ghost small" onClick={() => startChange(l, 'terminate')}>Terminate</button>
+                      </>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         )}
       </div>
+
+      {open && (data.modifications || []).length > 0 && (
+        <div className="card table-wrap">
+          <h2>Modifications</h2>
+          <table>
+            <thead><tr><th>Date</th><th>Change</th><th className="num">Liability before</th><th className="num">Liability after</th><th className="num">ROU adjustment</th><th className="num">Gain or loss</th></tr></thead>
+            <tbody>
+              {data.modifications.map((m) => (
+                <tr key={m.id}>
+                  <td>{formatDate(m.date)}</td>
+                  <td>{m.kind === 'terminate'
+                    ? <>Early termination{Number(m.settlement) > 0 && `, paid ${money(m.settlement)}`}</>
+                    : <>Payment {money(m.old_payment)} to {money(m.new_payment ?? m.old_payment)}, {m.old_remaining} to {m.new_remaining} months, rate {Number(m.old_rate)}% to {Number(m.new_rate)}%</>}
+                    {m.note && <span className="muted"> {m.note}</span>}</td>
+                  <td className="num">{money(m.liability_before)}</td>
+                  <td className="num">{money(m.liability_after)}</td>
+                  <td className="num">{money(m.rou_adjustment)}</td>
+                  <td className="num">{money(m.gain_loss)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
 
       {open && data.schedule.length > 0 && (
         <div className="card table-wrap">

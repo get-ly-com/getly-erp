@@ -7,7 +7,12 @@ import EmptyState from '@/components/EmptyState';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+
+type BankRow = { account_id: string; name: string; currency: string | null; foreign_balance: number | null;
+  closing_rate: number | null; gl_balance: number; restated: number | null; change: number | null };
+type BankData = { accounts: BankRow[]; runs: { as_of: string; total_change: number }[]; base_currency: string };
 
 type Band = { min_days: number; label: string; rate_percent: string };
 
@@ -43,9 +48,52 @@ function PeriodEndApp() {
     }
   };
 
+  const [bank, setBank] = useState<BankData | null>(null);
+  const [bankInput, setBankInput] = useState<Record<string, { currency: string; balance: string }>>({});
+
+  const loadBank = async (date = asOf) => {
+    try {
+      const result = await rpc<BankData>('accounting', 'fx_bank_revaluation_preview', { p_as_of: date });
+      setBank(result);
+      setBankInput(Object.fromEntries(result.accounts.map((a) => [a.account_id,
+        { currency: a.currency || '', balance: a.foreign_balance === null ? '' : String(a.foreign_balance) }])));
+    } catch (err: any) {
+      setError(err.message);
+    }
+  };
+
   useEffect(() => {
     load(asOf);
+    loadBank(asOf);
   }, [asOf]);
+
+  const saveBankRow = (row: BankRow) => run(async () => {
+    const input = bankInput[row.account_id] || { currency: '', balance: '' };
+    try {
+      if ((input.currency.trim().toUpperCase() || null) !== row.currency) {
+        await rpc('accounting', 'set_cash_account_currency', { p_account: row.account_id, p_currency: input.currency || null });
+      }
+      if (input.currency.trim() && input.currency.trim().toUpperCase() !== bank?.base_currency) {
+        await rpc('accounting', 'set_cash_foreign_balance', { p_account: row.account_id, p_as_of: asOf,
+          p_balance: input.balance.trim() === '' ? null : Number(input.balance) });
+      }
+      toast.success(`${row.name} saved`);
+      await loadBank();
+    } catch (err: any) {
+      setError(err.message);
+    }
+  });
+
+  const runBankFx = () => run(async () => {
+    try {
+      const id = await rpc<string | null>('accounting', 'run_fx_bank_revaluation', { p_as_of: asOf });
+      toast.success(id ? 'Bank revaluation posted' : 'Bank balances already at the closing rate',
+        { detail: id ? `Posted at ${formatDate(asOf)} and reversed the next day` : undefined });
+      await loadBank();
+    } catch (err: any) {
+      setError(err.message);
+    }
+  });
 
   const runEcl = () => run(async () => {
     try {
@@ -147,6 +195,43 @@ function PeriodEndApp() {
           </button>
         </div>
       </div>
+
+      {bank && bank.accounts.length > 0 && (
+        <div className="card table-wrap">
+          <h2>Foreign currency bank accounts</h2>
+          <p className="muted">Give a bank account its currency, enter its balance in that currency at {formatDate(asOf)} (from the statement), and post. The balance is restated at the closing rate against the ledger in {bank.base_currency}; the difference goes to Unrealised Exchange Gain or Loss and is reversed the next day.</p>
+          <table>
+            <thead><tr><th>Account</th><th>Currency</th><th className="num">Balance in currency</th><th className="num">Closing rate</th><th className="num">Ledger</th><th className="num">Restated</th><th className="num">Gain or loss</th><th /></tr></thead>
+            <tbody>
+              {bank.accounts.map((row) => {
+                const input = bankInput[row.account_id] || { currency: '', balance: '' };
+                return (
+                  <tr key={row.account_id}>
+                    <td>{row.name}</td>
+                    <td><input aria-label={`Currency for ${row.name}`} maxLength={3} style={{ width: 64 }} placeholder={bank.base_currency} value={input.currency}
+                      onChange={(e) => setBankInput({ ...bankInput, [row.account_id]: { ...input, currency: e.target.value.toUpperCase() } })} /></td>
+                    <td className="num"><input aria-label={`Balance for ${row.name}`} type="number" step="0.01" style={{ width: 120 }} disabled={!input.currency} value={input.balance}
+                      onChange={(e) => setBankInput({ ...bankInput, [row.account_id]: { ...input, balance: e.target.value } })} /></td>
+                    <td className="num">{row.closing_rate === null ? (row.currency ? <span className="error">none</span> : '—') : Number(row.closing_rate)}</td>
+                    <td className="num">{money(row.gl_balance)}</td>
+                    <td className="num">{row.restated === null ? '—' : money(row.restated)}</td>
+                    <td className="num">{row.change === null ? '—' : money(row.change)}</td>
+                    <td className="num"><button type="button" className="ghost small" disabled={busy} onClick={() => saveBankRow(row)}>Save</button></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <div className="form-actions">
+            <button className="primary" disabled={busy || bank.runs.some((r) => r.as_of === asOf) || !bank.accounts.some((a) => a.currency)} onClick={runBankFx}>
+              {bank.runs.some((r) => r.as_of === asOf) ? 'Bank accounts already revalued for this date' : 'Post bank revaluation'}
+            </button>
+          </div>
+          {bank.runs.length > 0 && (
+            <p className="muted">Earlier runs: {bank.runs.slice(0, 6).map((r) => `${formatDate(r.as_of)} ${money(r.total_change)}`).join(' · ')}</p>
+          )}
+        </div>
+      )}
 
       <div className="card table-wrap">
         <h2>Expected credit losses</h2>

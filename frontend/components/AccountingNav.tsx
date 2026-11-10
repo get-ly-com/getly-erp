@@ -36,6 +36,7 @@ export const GROUPS = [
     name: 'Assets and planning',
     sections: [
       { name: 'Fixed assets', path: '/saas/accounting/assets' },
+      { name: 'Intangibles', path: '/saas/accounting/intangibles' },
       { name: 'Leases', path: '/saas/accounting/leases' },
       { name: 'Impairment', path: '/saas/accounting/impairment' },
       { name: 'Provisions', path: '/saas/accounting/provisions' },
@@ -50,6 +51,18 @@ export const GROUPS = [
       { name: 'Journal', path: '/saas/accounting/journal' },
       { name: 'General ledger', path: '/saas/accounting/ledger' },
       { name: 'Trial balance', path: '/saas/accounting/trial-balance' }
+    ]
+  },
+  {
+    name: 'IFRS reporting',
+    sections: [
+      { name: 'Income tax', path: '/saas/accounting/income-tax' },
+      { name: 'Equity and OCI', path: '/saas/accounting/equity' },
+      { name: 'Employee benefits', path: '/saas/accounting/employee-benefits' },
+      { name: 'Hedges', path: '/saas/accounting/hedges' },
+      { name: 'Group reporting and EPS', path: '/saas/accounting/group-reporting' },
+      { name: 'Operating segments', path: '/saas/accounting/segments' },
+      { name: 'Related parties', path: '/saas/accounting/related-parties' }
     ]
   },
   {
