@@ -17,7 +17,7 @@ const KNOWN = {
   SG: [9, 'SGD'], ZA: [15, 'ZAR'], EG: [14, 'EGP'], TR: [20, 'TRY'], JP: [10, 'JPY'], US: [null, 'USD'],
 };
 const TYPE_BY_IFRS = c => c < '2000' ? ['asset'] : c < '3000' ? ['liability'] : c < '4000' ? ['equity']
-  : (c === '4000' || c === '7100') ? ['revenue'] : ['expense'];
+  : c === '4000' ? ['revenue'] : c === '7100' ? ['revenue','expense'] : ['expense'];
 
 const isDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s + 'T00:00:00Z'))
   && new Date(s + 'T00:00:00Z').toISOString().slice(0, 10) === s;

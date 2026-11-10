@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "country": "LV",
+  "name": "Latvia",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "EUR",
+    "languages": [
+      "lv",
+      "en",
+      "ru"
+    ],
+    "date_format": "DD.MM.YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Europe/Riga"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1110",
+      "name": "Cash at bank (EUR)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1120",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Input VAT and prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventories",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1800",
+      "name": "Accumulated depreciation and amortisation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued liabilities",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Social security and income tax payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Output VAT payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provisions",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and social security expense",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs (interest)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "PVN",
+      "name": "Pievienotās vērtības nodoklis (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 21,
+          "from": "2012-07-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 12,
+          "from": "2012-07-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 5,
+          "from": "2012-07-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2012-07-01"
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": "2012-07-01"
+        }
+      ],
+      "registration_threshold": 40000,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": true
+    }
+  ],
+  "withholding": [
+    {
+      "service": "dividends_to_non_residents",
+      "rate": 20,
+      "note": "Standard rate; treaty reductions may apply"
+    },
+    {
+      "service": "interest_to_non_residents",
+      "rate": 20,
+      "note": "Verify exemptions and treaty relief"
+    },
+    {
+      "service": "royalties_to_non_residents",
+      "rate": 20,
+      "note": "Verify exemptions and treaty relief"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 20,
+    "threshold": null,
+    "note": "Distributed-profit regime: 20% on gross distributed profit (rate 20/80 of net dividend). Undistributed profit exempt. Verify for 2026 changes."
+  },
+  "einvoicing": {
+    "mandate": "planned",
+    "system": "Latvian e-invoicing (EDS) via VID",
+    "format": "EN 16931 / Peppol BIS",
+    "from": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller name and address",
+    "seller VAT number",
+    "buyer name and address",
+    "buyer VAT number for B2B",
+    "invoice serial number and date",
+    "description and quantity of goods or services",
+    "taxable value per VAT rate",
+    "VAT rate and amount"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Valsts sociālās apdrošināšanas obligātās iemaksas (VSAOI)",
+        "employer_pct": 23.59,
+        "employee_pct": 10.5
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "Personal income tax (progressive, approx. 20%/23%/31% bands; verify 2026 rates)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-05-04",
+      "name": "Restoration of Independence Day"
+    },
+    {
+      "date": "2027-06-24",
+      "name": "Midsummer Eve (Līgo)"
+    },
+    {
+      "date": "2027-06-25",
+      "name": "Midsummer Day (Jāņi)"
+    },
+    {
+      "date": "2027-11-18",
+      "name": "Proclamation of the Republic of Latvia"
+    },
+    {
+      "date": "2027-12-24",
+      "name": "Christmas Eve"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-31",
+      "name": "New Year's Eve"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "ISO 20022 pain.001",
+      "SEPA credit transfer XML"
+    ],
+    "iban": true
+  },
+  "sources": [
+    "https://www.vid.gov.lv",
+    "https://www.likumi.lv",
+    "https://www.lb.lv"
+  ],
+  "verify_notes": [
+    "Standard VAT 21% since 2025-01-01 (raised from 21%? verify: Latvia raised standard rate from 21% to 21%/23% in 2025 proposal; confirm current rate as of 2026-11-10).",
+    "Reduced VAT rates 12% and 5% and their 'from' dates unverified; 'exempt' rate left null.",
+    "VAT registration threshold EUR 40,000 and monthly filing frequency unverified.",
+    "Corporate income tax: distributed-profit model (20% on gross distribution); verify 2026 rate changes and any threshold.",
+    "Payroll: employer/employee social security and personal income tax bands unverified for 2026; end-of-service not applicable (null).",
+    "E-invoicing mandate timing unknown; EDS/Peppol B2B obligations not confirmed.",
+    "Holidays: Easter (Good Friday) and Whit Monday omitted as lunar; 2027 dates for Midsummer and Republic Proclamation fixed by law but verify observance rules.",
+    "Local currency: EUR (adopted 2014); COA codes are illustrative, not official Latvian plan of accounts."
+  ]
+}

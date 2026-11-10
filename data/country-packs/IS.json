@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "country": "IS",
+  "name": "Iceland",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "ISK",
+    "languages": [
+      "is",
+      "en"
+    ],
+    "date_format": "DD.MM.YYYY",
+    "number_format": "1.234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Atlantic/Reykjavik"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1000",
+      "name": "Bank accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1010",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Input VAT receivable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1580",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1800",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Payroll payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Social security payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Output VAT payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provisions",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Interest and other income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VSK",
+      "name": "Virðisaukaskattur (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 24,
+          "from": "2016-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 11,
+          "from": "1993-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "1993-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "1993-01-01"
+        }
+      ],
+      "registration_threshold": 2000000,
+      "filing_frequency": null,
+      "reverse_charge_b2b": true
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Dividends to non-residents",
+      "rate": null,
+      "note": "Verify rate and treaty relief"
+    },
+    {
+      "service": "Interest to non-residents",
+      "rate": null,
+      "note": "Verify"
+    },
+    {
+      "service": "Royalties to non-residents",
+      "rate": null,
+      "note": "Verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 20,
+    "threshold": null,
+    "note": "Verify current rate for 2026 income year"
+  },
+  "einvoicing": {
+    "mandate": "planned",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller name and kennitala/VAT number",
+    "buyer identification",
+    "invoice date and sequential number",
+    "description, quantity, price",
+    "VAT rate and VAT amount"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Employer social security contribution (tryggingagjald)",
+        "employer_pct": null,
+        "employee_pct": 0
+      },
+      {
+        "name": "Pension fund contribution (mandatory)",
+        "employer_pct": 11.5,
+        "employee_pct": 4
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "Progressive municipal and state income tax, PAYE"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-06-17",
+      "name": "National Day"
+    },
+    {
+      "date": "2027-12-24",
+      "name": "Christmas Eve (half day, from 12:00)"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Second Day of Christmas"
+    },
+    {
+      "date": "2027-12-31",
+      "name": "New Year's Eve (half day, from 12:00)"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": true
+  },
+  "sources": [
+    "https://www.skatturinn.is",
+    "https://www.stjornarradid.is",
+    "https://www.althingi.is"
+  ],
+  "verify_notes": [
+    "Iceland VAT (VSK) standard 24% since 2016-01-01 (raised from 25.5%); verify earlier history before using older rates. Reduced 11% covers food, books, hotel/accommodation (verify scope); verify whether any other reduced category applies.",
+    "VAT registration threshold ISK 2,000,000 is unverified; check Skatturinn.",
+    "Corporate income tax 20% believed current; verify, and check any threshold (null).",
+    "Employer tryggingagjald rate is unknown here (null); it is set by the state and varies by region; verify.",
+    "Mandatory pension contributions 11.5% employer / 4% employee are the standard split; verify current minimum.",
+    "End-of-service: not applicable as a separate scheme in Iceland; left null, verify.",
+    "Holidays: 2027-06-17 National Day; Maundy Thursday, Good Friday, Easter Monday, Ascension, Whit Monday are lunar and omitted; Verslunarmannahelgi (first Monday of August) is a bank holiday not fixed-date and omitted.",
+    "E-invoicing mandate status, system, and format unknown for Iceland; set to planned with nulls pending verification. Withholding rates left null; verify."
+  ]
+}

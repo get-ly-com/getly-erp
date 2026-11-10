@@ -1,11 +1,371 @@
 [
   {
+    "country": "AD",
+    "name": "Andorra",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 4.5,
+    "einvoicing_mandate": "planned"
+  },
+  {
     "country": "AE",
     "name": "United Arab Emirates",
     "status": "starter",
     "currency": "AED",
     "vat_standard_rate": 5,
     "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "AF",
+    "name": "Afghanistan",
+    "status": "starter",
+    "currency": "AFN",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "AG",
+    "name": "Antigua and Barbuda",
+    "status": "starter",
+    "currency": "XCD",
+    "vat_standard_rate": 17,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "AL",
+    "name": "Albania",
+    "status": "starter",
+    "currency": "ALL",
+    "vat_standard_rate": 20,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "AM",
+    "name": "Armenia",
+    "status": "starter",
+    "currency": "AMD",
+    "vat_standard_rate": 20,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "AO",
+    "name": "Angola",
+    "status": "starter",
+    "currency": "AOA",
+    "vat_standard_rate": 14,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "AR",
+    "name": "Argentina",
+    "status": "starter",
+    "currency": "ARS",
+    "vat_standard_rate": 21,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "AT",
+    "name": "Austria",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 20,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "AU",
+    "name": "Australia",
+    "status": "starter",
+    "currency": "AUD",
+    "vat_standard_rate": 10,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "AW",
+    "name": "Aruba",
+    "status": "starter",
+    "currency": "AWG",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "AZ",
+    "name": "Azerbaijan",
+    "status": "starter",
+    "currency": "AZN",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "BA",
+    "name": "Bosnia and Herzegovina",
+    "status": "starter",
+    "currency": "BAM",
+    "vat_standard_rate": 17,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "BB",
+    "name": "Barbados",
+    "status": "starter",
+    "currency": "BBD",
+    "vat_standard_rate": 17.5,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "BD",
+    "name": "Bangladesh",
+    "status": "starter",
+    "currency": "BDT",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "BE",
+    "name": "Belgium",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 21,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "BF",
+    "name": "Burkina Faso",
+    "status": "starter",
+    "currency": "XOF",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "BG",
+    "name": "Bulgaria",
+    "status": "starter",
+    "currency": "BGN",
+    "vat_standard_rate": 20,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "BH",
+    "name": "Bahrain",
+    "status": "starter",
+    "currency": "BHD",
+    "vat_standard_rate": 10,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "BI",
+    "name": "Burundi",
+    "status": "starter",
+    "currency": "BIF",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "BJ",
+    "name": "Benin",
+    "status": "starter",
+    "currency": "XOF",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "BM",
+    "name": "Bermuda",
+    "status": "starter",
+    "currency": "BMD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "BN",
+    "name": "Brunei",
+    "status": "starter",
+    "currency": "BND",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "BO",
+    "name": "Bolivia",
+    "status": "starter",
+    "currency": "BOB",
+    "vat_standard_rate": 13,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "BR",
+    "name": "Brazil",
+    "status": "starter",
+    "currency": "BRL",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "BS",
+    "name": "Bahamas",
+    "status": "starter",
+    "currency": "BSD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "BT",
+    "name": "Bhutan",
+    "status": "starter",
+    "currency": "BTN",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "BW",
+    "name": "Botswana",
+    "status": "starter",
+    "currency": "BWP",
+    "vat_standard_rate": 14,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "BY",
+    "name": "Belarus",
+    "status": "starter",
+    "currency": "BYN",
+    "vat_standard_rate": 20,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "BZ",
+    "name": "Belize",
+    "status": "starter",
+    "currency": "BZD",
+    "vat_standard_rate": 12.5,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "CA",
+    "name": "Canada",
+    "status": "starter",
+    "currency": "CAD",
+    "vat_standard_rate": 5,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "CD",
+    "name": "DR Congo",
+    "status": "starter",
+    "currency": "CDF",
+    "vat_standard_rate": 16,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "CF",
+    "name": "Central African Republic",
+    "status": "starter",
+    "currency": "XAF",
+    "vat_standard_rate": 19,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "CG",
+    "name": "Congo",
+    "status": "starter",
+    "currency": "XAF",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "CH",
+    "name": "Switzerland",
+    "status": "starter",
+    "currency": "CHF",
+    "vat_standard_rate": 8.1,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "CI",
+    "name": "Cote d'Ivoire",
+    "status": "starter",
+    "currency": "XOF",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "CL",
+    "name": "Chile",
+    "status": "starter",
+    "currency": "CLP",
+    "vat_standard_rate": 19,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "CM",
+    "name": "Cameroon",
+    "status": "starter",
+    "currency": "XAF",
+    "vat_standard_rate": 19.25,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "CN",
+    "name": "China",
+    "status": "starter",
+    "currency": "CNY",
+    "vat_standard_rate": 13,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "CO",
+    "name": "Colombia",
+    "status": "starter",
+    "currency": "COP",
+    "vat_standard_rate": 19,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "CR",
+    "name": "Costa Rica",
+    "status": "starter",
+    "currency": "CRC",
+    "vat_standard_rate": 13,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "CU",
+    "name": "Cuba",
+    "status": "starter",
+    "currency": "CUP",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "CV",
+    "name": "Cabo Verde",
+    "status": "starter",
+    "currency": "CVE",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "CW",
+    "name": "Curacao",
+    "status": "starter",
+    "currency": "ANG",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "CY",
+    "name": "Cyprus",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 19,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "CZ",
+    "name": "Czechia",
+    "status": "starter",
+    "currency": "CZK",
+    "vat_standard_rate": 21,
+    "einvoicing_mandate": "none"
   },
   {
     "country": "DE",
@@ -16,8 +376,320 @@
     "einvoicing_mandate": "phased"
   },
   {
+    "country": "DJ",
+    "name": "Djibouti",
+    "status": "starter",
+    "currency": "DJF",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "DK",
+    "name": "Denmark",
+    "status": "starter",
+    "currency": "DKK",
+    "vat_standard_rate": 25,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "DM",
+    "name": "Dominica",
+    "status": "starter",
+    "currency": "XCD",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "DO",
+    "name": "Dominican Republic",
+    "status": "starter",
+    "currency": "DOP",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "DZ",
+    "name": "Algeria",
+    "status": "starter",
+    "currency": "DZD",
+    "vat_standard_rate": 19,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "EC",
+    "name": "Ecuador",
+    "status": "starter",
+    "currency": "USD",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "EE",
+    "name": "Estonia",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 24,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "EG",
+    "name": "Egypt",
+    "status": "starter",
+    "currency": "EGP",
+    "vat_standard_rate": 14,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "ER",
+    "name": "Eritrea",
+    "status": "starter",
+    "currency": "ERN",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "ES",
+    "name": "Spain",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 21,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "ET",
+    "name": "Ethiopia",
+    "status": "starter",
+    "currency": "ETB",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "FI",
+    "name": "Finland",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 25.5,
+    "einvoicing_mandate": null
+  },
+  {
+    "country": "FJ",
+    "name": "Fiji",
+    "status": "starter",
+    "currency": "FJD",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "FM",
+    "name": "Micronesia",
+    "status": "starter",
+    "currency": "USD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "FO",
+    "name": "Faroe Islands",
+    "status": "starter",
+    "currency": "DKK",
+    "vat_standard_rate": 25,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "FR",
+    "name": "France",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 20,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "GA",
+    "name": "Gabon",
+    "status": "starter",
+    "currency": "XAF",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "unknown"
+  },
+  {
     "country": "GB",
     "name": "United Kingdom",
+    "status": "starter",
+    "currency": "GBP",
+    "vat_standard_rate": 20,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "GD",
+    "name": "Grenada",
+    "status": "starter",
+    "currency": "XCD",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "GE",
+    "name": "Georgia",
+    "status": "starter",
+    "currency": "GEL",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "GG",
+    "name": "Guernsey",
+    "status": "starter",
+    "currency": "GBP",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "GH",
+    "name": "Ghana",
+    "status": "starter",
+    "currency": "GHS",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "GI",
+    "name": "Gibraltar",
+    "status": "starter",
+    "currency": "GBP",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "GL",
+    "name": "Greenland",
+    "status": "starter",
+    "currency": "DKK",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "GM",
+    "name": "Gambia",
+    "status": "starter",
+    "currency": "GMD",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "GN",
+    "name": "Guinea",
+    "status": "starter",
+    "currency": "GNF",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "GQ",
+    "name": "Equatorial Guinea",
+    "status": "starter",
+    "currency": "XAF",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "GR",
+    "name": "Greece",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 24,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "GT",
+    "name": "Guatemala",
+    "status": "starter",
+    "currency": "GTQ",
+    "vat_standard_rate": 12,
+    "einvoicing_mandate": null
+  },
+  {
+    "country": "GW",
+    "name": "Guinea-Bissau",
+    "status": "starter",
+    "currency": "XOF",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "GY",
+    "name": "Guyana",
+    "status": "starter",
+    "currency": "GYD",
+    "vat_standard_rate": 14,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "HK",
+    "name": "Hong Kong",
+    "status": "starter",
+    "currency": "HKD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "HN",
+    "name": "Honduras",
+    "status": "starter",
+    "currency": "HNL",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "HR",
+    "name": "Croatia",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 25,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "HT",
+    "name": "Haiti",
+    "status": "starter",
+    "currency": "HTG",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "HU",
+    "name": "Hungary",
+    "status": "starter",
+    "currency": "HUF",
+    "vat_standard_rate": 27,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "ID",
+    "name": "Indonesia",
+    "status": "starter",
+    "currency": "IDR",
+    "vat_standard_rate": 12,
+    "einvoicing_mandate": null
+  },
+  {
+    "country": "IE",
+    "name": "Ireland",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 23,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "IL",
+    "name": "Israel",
+    "status": "starter",
+    "currency": "ILS",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "IM",
+    "name": "Isle of Man",
     "status": "starter",
     "currency": "GBP",
     "vat_standard_rate": 20,
@@ -32,10 +704,626 @@
     "einvoicing_mandate": "live"
   },
   {
+    "country": "IQ",
+    "name": "Iraq",
+    "status": "starter",
+    "currency": "IQD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "IR",
+    "name": "Iran",
+    "status": "starter",
+    "currency": "IRR",
+    "vat_standard_rate": 10,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "IS",
+    "name": "Iceland",
+    "status": "starter",
+    "currency": "ISK",
+    "vat_standard_rate": 24,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "IT",
+    "name": "Italy",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 22,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "JE",
+    "name": "Jersey",
+    "status": "starter",
+    "currency": "GBP",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "JM",
+    "name": "Jamaica",
+    "status": "starter",
+    "currency": "JMD",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "JO",
+    "name": "Jordan",
+    "status": "starter",
+    "currency": "JOD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "JP",
+    "name": "Japan",
+    "status": "starter",
+    "currency": "JPY",
+    "vat_standard_rate": 10,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "KE",
+    "name": "Kenya",
+    "status": "starter",
+    "currency": "KES",
+    "vat_standard_rate": 16,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "KG",
+    "name": "Kyrgyzstan",
+    "status": "starter",
+    "currency": "KGS",
+    "vat_standard_rate": 12,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "KH",
+    "name": "Cambodia",
+    "status": "starter",
+    "currency": "KHR",
+    "vat_standard_rate": 10,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "KI",
+    "name": "Kiribati",
+    "status": "starter",
+    "currency": "AUD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "KM",
+    "name": "Comoros",
+    "status": "starter",
+    "currency": "KMF",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "KN",
+    "name": "Saint Kitts and Nevis",
+    "status": "starter",
+    "currency": "XCD",
+    "vat_standard_rate": 17.5,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "KP",
+    "name": "North Korea",
+    "status": "starter",
+    "currency": "KPW",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "KR",
+    "name": "South Korea",
+    "status": "starter",
+    "currency": "KRW",
+    "vat_standard_rate": 10,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "KW",
+    "name": "Kuwait",
+    "status": "starter",
+    "currency": "KWD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "KY",
+    "name": "Cayman Islands",
+    "status": "starter",
+    "currency": "KYD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "KZ",
+    "name": "Kazakhstan",
+    "status": "starter",
+    "currency": "KZT",
+    "vat_standard_rate": 12,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "LA",
+    "name": "Laos",
+    "status": "starter",
+    "currency": "LAK",
+    "vat_standard_rate": 10,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "LB",
+    "name": "Lebanon",
+    "status": "starter",
+    "currency": "LBP",
+    "vat_standard_rate": 11,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "LC",
+    "name": "Saint Lucia",
+    "status": "starter",
+    "currency": "XCD",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "LI",
+    "name": "Liechtenstein",
+    "status": "starter",
+    "currency": "CHF",
+    "vat_standard_rate": 8.1,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "LK",
+    "name": "Sri Lanka",
+    "status": "starter",
+    "currency": "LKR",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "LR",
+    "name": "Liberia",
+    "status": "starter",
+    "currency": "LRD",
+    "vat_standard_rate": 10,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "LS",
+    "name": "Lesotho",
+    "status": "starter",
+    "currency": "LSL",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "LT",
+    "name": "Lithuania",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 21,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "LU",
+    "name": "Luxembourg",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 17,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "LV",
+    "name": "Latvia",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 21,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "LY",
+    "name": "Libya",
+    "status": "starter",
+    "currency": "LYD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "MA",
+    "name": "Morocco",
+    "status": "starter",
+    "currency": "MAD",
+    "vat_standard_rate": 20,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "MC",
+    "name": "Monaco",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 20,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "MD",
+    "name": "Moldova",
+    "status": "starter",
+    "currency": "MDL",
+    "vat_standard_rate": 20,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "ME",
+    "name": "Montenegro",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 21,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "MG",
+    "name": "Madagascar",
+    "status": "starter",
+    "currency": "MGA",
+    "vat_standard_rate": 20,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "MH",
+    "name": "Marshall Islands",
+    "status": "starter",
+    "currency": "USD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "MK",
+    "name": "North Macedonia",
+    "status": "starter",
+    "currency": "MKD",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "ML",
+    "name": "Mali",
+    "status": "starter",
+    "currency": "XOF",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "MM",
+    "name": "Myanmar",
+    "status": "starter",
+    "currency": "MMK",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "MN",
+    "name": "Mongolia",
+    "status": "starter",
+    "currency": "MNT",
+    "vat_standard_rate": 10,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "MO",
+    "name": "Macao",
+    "status": "starter",
+    "currency": "MOP",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "MR",
+    "name": "Mauritania",
+    "status": "starter",
+    "currency": "MRU",
+    "vat_standard_rate": 16,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "MT",
+    "name": "Malta",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "MU",
+    "name": "Mauritius",
+    "status": "starter",
+    "currency": "MUR",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "MV",
+    "name": "Maldives",
+    "status": "starter",
+    "currency": "MVR",
+    "vat_standard_rate": 8,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "MW",
+    "name": "Malawi",
+    "status": "starter",
+    "currency": "MWK",
+    "vat_standard_rate": 16.5,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "MX",
+    "name": "Mexico",
+    "status": "starter",
+    "currency": "MXN",
+    "vat_standard_rate": 16,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "MY",
+    "name": "Malaysia",
+    "status": "starter",
+    "currency": "MYR",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "MZ",
+    "name": "Mozambique",
+    "status": "starter",
+    "currency": "MZN",
+    "vat_standard_rate": 16,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "NA",
+    "name": "Namibia",
+    "status": "starter",
+    "currency": "NAD",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "NC",
+    "name": "New Caledonia",
+    "status": "starter",
+    "currency": "XPF",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "NE",
+    "name": "Niger",
+    "status": "starter",
+    "currency": "XOF",
+    "vat_standard_rate": 19,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "NG",
+    "name": "Nigeria",
+    "status": "starter",
+    "currency": "NGN",
+    "vat_standard_rate": 7.5,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "NI",
+    "name": "Nicaragua",
+    "status": "starter",
+    "currency": "NIO",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "NL",
+    "name": "Netherlands",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 21,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "NO",
+    "name": "Norway",
+    "status": "starter",
+    "currency": "NOK",
+    "vat_standard_rate": 25,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "NP",
+    "name": "Nepal",
+    "status": "starter",
+    "currency": "NPR",
+    "vat_standard_rate": 13,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "NR",
+    "name": "Nauru",
+    "status": "starter",
+    "currency": "AUD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "NZ",
+    "name": "New Zealand",
+    "status": "starter",
+    "currency": "NZD",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "OM",
+    "name": "Oman",
+    "status": "starter",
+    "currency": "OMR",
+    "vat_standard_rate": 5,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "PA",
+    "name": "Panama",
+    "status": "starter",
+    "currency": "USD",
+    "vat_standard_rate": 7,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "PE",
+    "name": "Peru",
+    "status": "starter",
+    "currency": "PEN",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "PF",
+    "name": "French Polynesia",
+    "status": "starter",
+    "currency": "XPF",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "PG",
+    "name": "Papua New Guinea",
+    "status": "starter",
+    "currency": "PGK",
+    "vat_standard_rate": 10,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "PH",
+    "name": "Philippines",
+    "status": "starter",
+    "currency": "PHP",
+    "vat_standard_rate": 12,
+    "einvoicing_mandate": "phased"
+  },
+  {
     "country": "PK",
     "name": "Pakistan",
     "status": "starter",
     "currency": "PKR",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "PL",
+    "name": "Poland",
+    "status": "starter",
+    "currency": "PLN",
+    "vat_standard_rate": 23,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "PR",
+    "name": "Puerto Rico",
+    "status": "starter",
+    "currency": "USD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "PS",
+    "name": "Palestine",
+    "status": "starter",
+    "currency": "ILS",
+    "vat_standard_rate": 16,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "PT",
+    "name": "Portugal",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 23,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "PW",
+    "name": "Palau",
+    "status": "starter",
+    "currency": "USD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "PY",
+    "name": "Paraguay",
+    "status": "starter",
+    "currency": "PYG",
+    "vat_standard_rate": 10,
+    "einvoicing_mandate": null
+  },
+  {
+    "country": "QA",
+    "name": "Qatar",
+    "status": "starter",
+    "currency": "QAR",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "RE",
+    "name": "Reunion",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 8.5,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "RO",
+    "name": "Romania",
+    "status": "starter",
+    "currency": "RON",
+    "vat_standard_rate": 21,
+    "einvoicing_mandate": null
+  },
+  {
+    "country": "RS",
+    "name": "Serbia",
+    "status": "starter",
+    "currency": "RSD",
+    "vat_standard_rate": 20,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "RU",
+    "name": "Russia",
+    "status": "starter",
+    "currency": "RUB",
+    "vat_standard_rate": 22,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "RW",
+    "name": "Rwanda",
+    "status": "starter",
+    "currency": "RWF",
     "vat_standard_rate": 18,
     "einvoicing_mandate": "phased"
   },
@@ -48,11 +1336,379 @@
     "einvoicing_mandate": "live"
   },
   {
+    "country": "SB",
+    "name": "Solomon Islands",
+    "status": "starter",
+    "currency": "SBD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "SC",
+    "name": "Seychelles",
+    "status": "starter",
+    "currency": "SCR",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "SD",
+    "name": "Sudan",
+    "status": "starter",
+    "currency": "SDG",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "SE",
+    "name": "Sweden",
+    "status": "starter",
+    "currency": "SEK",
+    "vat_standard_rate": 25,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "SG",
+    "name": "Singapore",
+    "status": "starter",
+    "currency": "SGD",
+    "vat_standard_rate": 9,
+    "einvoicing_mandate": null
+  },
+  {
+    "country": "SI",
+    "name": "Slovenia",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 22,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "SK",
+    "name": "Slovakia",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 23,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "SL",
+    "name": "Sierra Leone",
+    "status": "starter",
+    "currency": "SLE",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "SM",
+    "name": "San Marino",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "SN",
+    "name": "Senegal",
+    "status": "starter",
+    "currency": "XOF",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "SO",
+    "name": "Somalia",
+    "status": "starter",
+    "currency": "SOS",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "SR",
+    "name": "Suriname",
+    "status": "starter",
+    "currency": "SRD",
+    "vat_standard_rate": 10,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "SS",
+    "name": "South Sudan",
+    "status": "starter",
+    "currency": "SSP",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "ST",
+    "name": "Sao Tome and Principe",
+    "status": "starter",
+    "currency": "STN",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "SV",
+    "name": "El Salvador",
+    "status": "starter",
+    "currency": "USD",
+    "vat_standard_rate": 13,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "SY",
+    "name": "Syria",
+    "status": "starter",
+    "currency": "SYP",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "SZ",
+    "name": "Eswatini",
+    "status": "starter",
+    "currency": "SZL",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "TD",
+    "name": "Chad",
+    "status": "starter",
+    "currency": "XAF",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "TG",
+    "name": "Togo",
+    "status": "starter",
+    "currency": "XOF",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "TH",
+    "name": "Thailand",
+    "status": "starter",
+    "currency": "THB",
+    "vat_standard_rate": 7,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "TJ",
+    "name": "Tajikistan",
+    "status": "starter",
+    "currency": "TJS",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "TL",
+    "name": "Timor-Leste",
+    "status": "starter",
+    "currency": "USD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "TM",
+    "name": "Turkmenistan",
+    "status": "starter",
+    "currency": "TMT",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "TN",
+    "name": "Tunisia",
+    "status": "starter",
+    "currency": "TND",
+    "vat_standard_rate": 19,
+    "einvoicing_mandate": "planned"
+  },
+  {
+    "country": "TO",
+    "name": "Tonga",
+    "status": "starter",
+    "currency": "TOP",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "TR",
+    "name": "Turkey",
+    "status": "starter",
+    "currency": "TRY",
+    "vat_standard_rate": 20,
+    "einvoicing_mandate": null
+  },
+  {
+    "country": "TT",
+    "name": "Trinidad and Tobago",
+    "status": "starter",
+    "currency": "TTD",
+    "vat_standard_rate": 12.5,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "TV",
+    "name": "Tuvalu",
+    "status": "starter",
+    "currency": "AUD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "TW",
+    "name": "Taiwan",
+    "status": "starter",
+    "currency": "TWD",
+    "vat_standard_rate": 5,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "TZ",
+    "name": "Tanzania",
+    "status": "starter",
+    "currency": "TZS",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "UA",
+    "name": "Ukraine",
+    "status": "starter",
+    "currency": "UAH",
+    "vat_standard_rate": 20,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "UG",
+    "name": "Uganda",
+    "status": "starter",
+    "currency": "UGX",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "phased"
+  },
+  {
     "country": "US",
     "name": "United States",
     "status": "starter",
     "currency": "USD",
     "vat_standard_rate": null,
     "einvoicing_mandate": "none"
+  },
+  {
+    "country": "UY",
+    "name": "Uruguay",
+    "status": "starter",
+    "currency": "UYU",
+    "vat_standard_rate": 22,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "UZ",
+    "name": "Uzbekistan",
+    "status": "starter",
+    "currency": "UZS",
+    "vat_standard_rate": 12,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "VA",
+    "name": "Holy See",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 22,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "VC",
+    "name": "Saint Vincent and the Grenadines",
+    "status": "starter",
+    "currency": "XCD",
+    "vat_standard_rate": 13,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "VE",
+    "name": "Venezuela",
+    "status": "starter",
+    "currency": "VES",
+    "vat_standard_rate": 16,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "VG",
+    "name": "British Virgin Islands",
+    "status": "starter",
+    "currency": "USD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "VN",
+    "name": "Vietnam",
+    "status": "starter",
+    "currency": "VND",
+    "vat_standard_rate": 10,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "VU",
+    "name": "Vanuatu",
+    "status": "starter",
+    "currency": "VUV",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "WS",
+    "name": "Samoa",
+    "status": "starter",
+    "currency": "WST",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "XK",
+    "name": "Kosovo",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "YE",
+    "name": "Yemen",
+    "status": "starter",
+    "currency": "YER",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "ZA",
+    "name": "South Africa",
+    "status": "starter",
+    "currency": "ZAR",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "ZM",
+    "name": "Zambia",
+    "status": "starter",
+    "currency": "ZMW",
+    "vat_standard_rate": 16,
+    "einvoicing_mandate": "unknown"
+  },
+  {
+    "country": "ZW",
+    "name": "Zimbabwe",
+    "status": "starter",
+    "currency": "ZWG",
+    "vat_standard_rate": 15.5,
+    "einvoicing_mandate": "unknown"
   }
 ]
