@@ -1,11 +1,13 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import IssueCardModal from '@/components/IssueCardModal';
 import { SkeletonTable } from '@/components/Skeleton';
 import SpendNav from '@/components/SpendNav';
 import { toast } from '@/components/Toast';
 import { money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { partnerPost } from '@/lib/partnerApi';
 import { Card, useSpend } from '@/lib/spend';
 import useSubmit from '@/lib/useSubmit';
 
@@ -21,6 +23,23 @@ function Cards() {
   const [paying, setPaying] = useState<Card | null>(null);
   const [pay, setPay] = useState({ amount: '', date: today(), from: '', note: '' });
   const { busy, run } = useSubmit();
+  const [issuing, setIssuing] = useState(false);
+  const [issued, setIssued] = useState<Record<string, Issued>>({});
+  const loadIssued = useCallback(() => {
+    rpc<Issued[]>('spend', 'issued_cards').then((list) => setIssued(Object.fromEntries(list.map((c) => [c.id, c])))).catch(() => undefined);
+  }, []);
+  useEffect(() => { loadIssued(); }, [loadIssued]);
+
+  // Freeze, unfreeze or cancel a Stripe-issued card
+  const setIssuedStatus = (card: Card, status: 'active' | 'inactive' | 'canceled') => run(async () => {
+    if (status === 'canceled' && !window.confirm(`Cancel ${card.name} ••${card.last4} for good? It can’t be turned back on.`)) return;
+    try {
+      await partnerPost('/api/spend/issuing', { action: 'status', card: card.id, status });
+      toast.success(status === 'active' ? 'Card unfrozen' : status === 'inactive' ? 'Card frozen' : 'Card cancelled');
+      await load();
+      loadIssued();
+    } catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
+  });
 
   const save = (event: FormEvent) => {
     event.preventDefault();
@@ -82,7 +101,10 @@ function Cards() {
           <h1>Company cards</h1>
           <p className="muted">Each card's spending posts to its card account when you review it. Paying the bill clears the balance.</p>
         </div>
-        <button className="primary" onClick={() => setForm({ ...BLANK, employee_id: data.employees[0]?.id || '' })}>Add card</button>
+        <div className="row-actions">
+          <button onClick={() => setIssuing(true)} disabled={data.employees.length === 0}>Issue virtual card</button>
+          <button className="primary" onClick={() => setForm({ ...BLANK, employee_id: data.employees[0]?.id || '' })}>Add card</button>
+        </div>
       </div>
 
       {error && <p className="error">{error}</p>}
@@ -116,6 +138,8 @@ function Cards() {
         </form>
       )}
 
+      {issuing && <IssueCardModal employees={data.employees} onClose={() => setIssuing(false)} onIssued={() => { load(); loadIssued(); }} />}
+
       {paying && (
         <form className="card" onSubmit={payCard}>
           <h2>Pay {paying.name} ••{paying.last4}</h2>
@@ -147,15 +171,23 @@ function Cards() {
             <tbody>
               {data.cards.map((c) => (
                 <tr key={c.id} className={c.is_active ? '' : 'muted'}>
-                  <td>{c.name} <span className="muted">{c.network} ••{c.last4}</span>{!c.is_active && ' (off)'}</td>
+                  <td>{c.name} <span className="muted">{c.network} ••{c.last4}</span>{!c.is_active && !issued[c.id] && ' (off)'}
+                    {issued[c.id] && <IssuedLine card={issued[c.id]} />}</td>
                   <td>{c.holder}</td>
                   <td className="num">{c.to_review}</td>
                   <td className="num">{money(c.posted - c.paid)}</td>
                   <td className="num">{c.card_limit ? money(c.card_limit) : '—'}</td>
                   <td className="num">
                     <button type="button" className="ghost small" onClick={() => { setPaying(c); setPay({ amount: String(Math.max(c.posted - c.paid, 0) || ''), date: today(), from: data.cash_accounts[0]?.id || '', note: '' }); }}>Pay</button>
+                    {issued[c.id] && issued[c.id].provider_status !== 'canceled' && <>
+                      <button type="button" className="ghost small" disabled={busy} onClick={() => setIssuedStatus(c, issued[c.id].provider_status === 'active' ? 'inactive' : 'active')}>{issued[c.id].provider_status === 'active' ? 'Freeze' : 'Unfreeze'}</button>
+                      <button type="button" className="ghost small" disabled title="Showing the full number needs Stripe’s secure card display, which isn’t built yet">Reveal (not built yet)</button>
+                      <button type="button" className="ghost small" disabled={busy} onClick={() => setIssuedStatus(c, 'canceled')}>Cancel card</button>
+                    </>}
+                    {!issued[c.id] && <>
                     <button type="button" className="ghost small" onClick={() => setForm({ id: c.id, employee_id: c.employee_id, name: c.name, last4: c.last4, network: c.network, card_limit: c.card_limit ? String(c.card_limit) : '' })}>Edit</button>
                     <button type="button" className="ghost small" disabled={busy} onClick={() => setActive(c, !c.is_active)}>{c.is_active ? 'Turn off' : 'Turn on'}</button>
+                    </>}
                   </td>
                 </tr>
               ))}
@@ -163,6 +195,22 @@ function Cards() {
           </table>
         )}
       </div>
+    </div>
+  );
+}
+
+type Issued = { id: string; provider_status: 'active' | 'inactive' | 'canceled'; provider_mode: 'test' | 'live'; exp_month: number | null; exp_year: number | null;
+  per_txn_limit: number | null; monthly_limit: number | null; policy: string | null; spent_this_month: number };
+
+function IssuedLine({ card }: { card: Issued }) {
+  const label = card.provider_status === 'active' ? 'Active' : card.provider_status === 'inactive' ? 'Frozen' : 'Cancelled';
+  return (
+    <div className="muted small">
+      Virtual, Stripe{card.provider_mode === 'test' ? ' test' : ''} · <span className={`badge ${card.provider_status === 'active' ? 'approved' : card.provider_status === 'inactive' ? 'pending' : 'rejected'}`}>{label}</span>
+      {card.exp_month && card.exp_year ? ` · expires ${String(card.exp_month).padStart(2, '0')}/${String(card.exp_year).slice(-2)}` : ''}
+      {card.per_txn_limit ? ` · ${money(card.per_txn_limit)} a purchase` : ''}
+      {card.monthly_limit ? ` · ${money(card.spent_this_month)} of ${money(card.monthly_limit)} this month` : ''}
+      {card.policy ? ` · ${card.policy}` : ''}
     </div>
   );
 }

@@ -3,7 +3,8 @@ import { useRouter } from 'next/router';
 
 export const SECTIONS = [
   { name: 'Trips', path: '/saas/travel' },
-  { name: 'Travel policy', path: '/saas/travel/policy' }
+  { name: 'Travel policy', path: '/saas/travel/policy' },
+  { name: 'Booking partner', path: '/saas/travel/booking' }
 ];
 
 export default function TravelNav() {
