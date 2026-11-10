@@ -19,7 +19,12 @@ const call = async (name: string, args: Record<string, unknown>) => {
   return data as any;
 };
 
-type Product = { id: string; name: string; price: number; unit?: string; photo_url?: string; description?: string; available: number; tax_rate: number };
+type Variant = { id: string; title: string; option1: string | null; option2: string | null; option3: string | null; price: number; available: number };
+type Product = {
+  id: string; name: string; price: number; unit?: string; photo_url?: string; description?: string; available: number; tax_rate: number;
+  options?: { name: string; values: string[] }[] | null; variants?: Variant[] | null;
+};
+type Applied = { code: string; subtotal: number; discount: number; tax: number; shipping: number; shipping_saved: number; total: number };
 type CartLine = { id: string; quantity: number };
 type Step = 'shop' | 'checkout' | 'done';
 
@@ -40,6 +45,11 @@ export default function Storefront() {
   const [error, setError] = useState('');
   const [done, setDone] = useState<any>(null);
   const { busy, run } = useSubmit();
+  const [codeInput, setCodeInput] = useState('');
+  const [applied, setApplied] = useState<Applied | null>(null);
+  const [codeError, setCodeError] = useState('');
+  const [checking, setChecking] = useState(false);
+  const [picked, setPicked] = useState<Record<string, string[]>>({});
   const cartKey = `shop-cart:${slug}`;
 
   const load = useCallback(async () => {
@@ -72,7 +82,18 @@ export default function Storefront() {
   };
 
   const products: Product[] = shop?.products || [];
-  const byId = useMemo(() => new Map(products.map((p) => [p.id, p])), [products]);
+  // A variant is bought as its own item, so the cart holds variant ids next to plain product ids
+  const byId = useMemo(() => {
+    const map = new Map<string, Product>();
+    for (const p of products) {
+      if (p.variants?.length) {
+        for (const v of p.variants) map.set(v.id, { ...p, id: v.id, name: `${p.name} - ${v.title}`, price: v.price, available: v.available, options: null, variants: null });
+      } else {
+        map.set(p.id, p);
+      }
+    }
+    return map;
+  }, [products]);
   // Only lines for products still on sale, and never more than is in stock
   const lines = cart.map((l) => ({ line: l, product: byId.get(l.id) })).filter((x): x is { line: CartLine; product: Product } => !!x.product)
     .map(({ line, product }) => ({ product, quantity: Math.min(line.quantity, product.available) })).filter((x) => x.quantity > 0);
@@ -80,7 +101,8 @@ export default function Storefront() {
   const subtotal = cents(lines.reduce((sum, l) => sum + cents(l.quantity * Number(l.product.price)), 0));
   const tax = cents(lines.reduce((sum, l) => sum + cents(cents(l.quantity * Number(l.product.price)) * Number(l.product.tax_rate) / 100), 0));
   const shipping = !lines.length ? 0 : shop?.free_shipping_over && subtotal >= Number(shop.free_shipping_over) ? 0 : Number(shop?.shipping_fee || 0);
-  const total = cents(subtotal + tax + shipping);
+  const plainTotal = cents(subtotal + tax + shipping);
+  const total = applied ? Number(applied.total) : plainTotal;
   const count = lines.reduce((sum, l) => sum + l.quantity, 0);
   const cur = shop?.currency;
 
@@ -95,6 +117,29 @@ export default function Storefront() {
     saveCart(q ? cart.map((l) => (l.id === id ? { ...l, quantity: q } : l)) : cart.filter((l) => l.id !== id));
   };
 
+  const cartSig = lines.map((l) => `${l.product.id}:${l.quantity}:${l.product.price}`).join('|');
+  const checkCode = async (code: string) => {
+    if (!code.trim()) return;
+    setChecking(true);
+    setCodeError('');
+    try {
+      const result = await call('shop_check_discount', {
+        p_slug: slug,
+        p_data: { code: code.trim(), email: form.email, lines: lines.map((l) => ({ item_id: l.product.id, quantity: l.quantity, price: l.product.price })) }
+      });
+      setApplied(result);
+    } catch (err: any) {
+      setApplied(null);
+      setCodeError(err.message);
+    } finally {
+      setChecking(false);
+    }
+  };
+  useEffect(() => {
+    if (applied && lines.length) checkCode(applied.code);
+    if (!lines.length) setApplied(null);
+  }, [cartSig]);
+
   const set = (key: string, value: string) => setForm((current) => ({ ...current, [key]: value }));
 
   const submit = (event: FormEvent) => {
@@ -104,9 +149,11 @@ export default function Storefront() {
       try {
         const result = await call('shop_checkout', {
           p_slug: slug,
-          p_data: { ...form, expected_total: total, lines: lines.map((l) => ({ item_id: l.product.id, quantity: l.quantity, price: l.product.price })) }
+          p_data: { ...form, discount_code: applied?.code || null, expected_total: total, lines: lines.map((l) => ({ item_id: l.product.id, quantity: l.quantity, price: l.product.price })) }
         });
         saveCart([]);
+        setApplied(null);
+        setCodeInput('');
         if (result.pay_token) {
           window.location.assign(`/pay/${result.pay_token}`);
           return;
@@ -117,7 +164,8 @@ export default function Storefront() {
         window.scrollTo({ top: 0 });
       } catch (err: any) {
         setError(err.message);
-        // Prices or stock may have changed: show the shop as it is now
+        // Prices, stock or the code may have changed: show the shop as it is now
+        setApplied(null);
         await load();
       }
     });
@@ -161,7 +209,7 @@ export default function Storefront() {
           <div className={`card ${s.done}`}>
             <Icon name="paid" size={32} />
             <h1 style={{ margin: 0 }}>Thank you, your order #{done.number} is in</h1>
-            <p className="muted" style={{ margin: 0 }}>We have your order for {amount(done.total, done.currency)}. Keep the order number for any questions{shop.contact_email ? <>, or write to <a href={`mailto:${shop.contact_email}`}>{shop.contact_email}</a></> : ''}.</p>
+            <p className="muted" style={{ margin: 0 }}>We have your order for {amount(done.total, done.currency)}{done.discount_code && Number(done.discount) > 0 ? `, with ${amount(done.discount, done.currency)} off from ${done.discount_code}` : ''}. Keep the order number for any questions{shop.contact_email ? <>, or write to <a href={`mailto:${shop.contact_email}`}>{shop.contact_email}</a></> : ''}.</p>
             {done.payment_method === 'bank_transfer' && (
               <>
                 <strong>Please pay {amount(done.total, done.currency)} by bank transfer</strong>
@@ -215,10 +263,29 @@ export default function Storefront() {
                   ))}
                 </ul>
               )}
+              {(shop.has_codes || applied) && lines.length > 0 && (
+                <div style={{ marginTop: 12 }}>
+                  {applied ? (
+                    <p className="small" style={{ margin: 0, display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}>
+                      <span>Code <strong>{applied.code}</strong> is on</span>
+                      <button type="button" className="small" onClick={() => { setApplied(null); setCodeInput(''); }}>Remove</button>
+                    </p>
+                  ) : (
+                    <div style={{ display: 'flex', gap: 8 }}>
+                      <input aria-label="Discount code" placeholder="Discount code" maxLength={32} value={codeInput}
+                        onChange={(e) => { setCodeInput(e.target.value.toUpperCase()); setCodeError(''); }}
+                        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); checkCode(codeInput); } }} style={{ flex: 1, minWidth: 0 }} />
+                      <button type="button" disabled={checking || !codeInput.trim()} onClick={() => checkCode(codeInput)}>Apply</button>
+                    </div>
+                  )}
+                  {codeError && <p className="error small" style={{ margin: '6px 0 0' }}>{codeError}</p>}
+                </div>
+              )}
               <div className={s.totals} style={{ marginTop: 12 }}>
                 <div><span>Subtotal</span><span>{amount(subtotal, cur)}</span></div>
-                <div><span>Shipping</span><span>{shipping ? amount(shipping, cur) : 'Free'}</span></div>
-                <div><span>Tax</span><span>{amount(tax, cur)}</span></div>
+                {applied && Number(applied.discount) > 0 && <div><span>Discount ({applied.code})</span><span>-{amount(applied.discount, cur)}</span></div>}
+                <div><span>Shipping</span><span>{(applied ? Number(applied.shipping) : shipping) ? amount(applied ? applied.shipping : shipping, cur) : 'Free'}</span></div>
+                <div><span>Tax</span><span>{amount(applied ? applied.tax : tax, cur)}</span></div>
                 <div className={s.grand}><span>Total</span><span>{amount(total, cur)}</span></div>
               </div>
               {error && <p className="error">{error}</p>}
@@ -247,6 +314,9 @@ export default function Storefront() {
             ) : (
               <div className={s.products}>
                 {products.map((p) => {
+                  if (p.variants?.length) return <VariantCard key={p.id} product={p} currency={cur} picked={picked[p.id]} lines={lines}
+                    onPick={(values) => setPicked((current) => ({ ...current, [p.id]: values }))}
+                    onAdd={(id) => { const v = byId.get(id); if (v) add(v); }} onQty={setQty} />;
                   const have = lines.find((l) => l.product.id === p.id)?.quantity || 0;
                   return (
                     <article key={p.id} className={s.product}>
@@ -277,5 +347,57 @@ export default function Storefront() {
         )}
       </main>
     </div>
+  );
+}
+
+// A product with options: pick each option, then add that exact variant
+function VariantCard({ product, currency, picked, lines, onPick, onAdd, onQty }: {
+  product: Product; currency?: string; picked?: string[]; lines: { product: Product; quantity: number }[];
+  onPick: (values: string[]) => void; onAdd: (id: string) => void; onQty: (id: string, quantity: number) => void;
+}) {
+  const options = product.options || [];
+  const variants = product.variants || [];
+  // Start on the first variant that is in stock
+  const first = variants.find((v) => v.available > 0) || variants[0];
+  const chosen = picked || [first?.option1, first?.option2, first?.option3].slice(0, options.length).map((v) => v || '');
+  const match = variants.find((v) => options.every((_, i) => ([v.option1, v.option2, v.option3][i] || '') === chosen[i]));
+  const have = match ? lines.find((l) => l.product.id === match.id)?.quantity || 0 : 0;
+  const prices = variants.map((v) => Number(v.price));
+  const from = Math.min(...prices) !== Math.max(...prices);
+
+  return (
+    <article className={s.product}>
+      <div className={s.photo}>{product.photo_url ? <img src={product.photo_url} alt={product.name} loading="lazy" referrerPolicy="no-referrer" /> : <Icon name="item" size={32} />}</div>
+      <div className={s.productBody}>
+        <h2>{product.name}</h2>
+        {product.description && <p>{product.description}</p>}
+        {options.map((o, i) => (
+          <label key={o.name} className="small">{o.name}
+            <select value={chosen[i] || ''} onChange={(e) => onPick(chosen.map((c, n) => (n === i ? e.target.value : c)))}>
+              {o.values.map((value) => {
+                const any = variants.some((v) => ([v.option1, v.option2, v.option3][i] || '') === value
+                  && options.every((_, n) => n === i || ([v.option1, v.option2, v.option3][n] || '') === chosen[n]) && v.available > 0);
+                return <option key={value} value={value}>{value}{any ? '' : ' (sold out)'}</option>;
+              })}
+            </select>
+          </label>
+        ))}
+        {!match ? <span className={s.stockNote}>This mix isn’t available</span>
+          : match.available <= 0 ? <span className={s.stockNote}>Sold out</span>
+          : match.available <= 5 && <span className={s.stockNote}>Only {match.available} left</span>}
+        <div className={s.productFoot}>
+          <strong>{match ? amount(match.price, currency) : `${from ? 'From ' : ''}${amount(product.price, currency)}`}</strong>
+          {match && have > 0 ? (
+            <span className={s.qty}>
+              <button type="button" aria-label={`One less ${product.name}`} onClick={() => onQty(match.id, have - 1)}>−</button>
+              <input type="number" min={0} max={match.available} value={have} onChange={(e) => onQty(match.id, Number(e.target.value))} aria-label={`Quantity of ${product.name}`} />
+              <button type="button" aria-label={`One more ${product.name}`} disabled={have >= match.available} onClick={() => onQty(match.id, have + 1)}>+</button>
+            </span>
+          ) : (
+            <button type="button" className="primary" disabled={!match || match.available <= 0} onClick={() => match && onAdd(match.id)}>Add to cart</button>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }
