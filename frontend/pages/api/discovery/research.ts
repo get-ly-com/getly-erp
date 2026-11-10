@@ -28,7 +28,7 @@ import { sameSecret, serverKey } from '@/lib/waServer';
 
 export const config = { maxDuration: 300 };
 
-const MODEL = () => process.env.DISCOVERY_MODEL || 'claude-opus-5-5';
+const MODEL = () => process.env.DISCOVERY_MODEL || 'claude-sonnet-5-5';
 const BLOCKED = ['linkedin.com', 'facebook.com', 'fb.com', 'instagram.com'];
 const BLOCKED_RE = /(^|\.)(linkedin\.com|facebook\.com|fb\.com|instagram\.com)$/i;
 const EMAIL_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;

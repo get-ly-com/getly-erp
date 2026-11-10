@@ -191,6 +191,7 @@ function Discovery() {
         </div>
         {canEdit && (
           <div className="row-actions">
+            <Link className="button" href="/saas/discovery/sources">Sources</Link>
             <Link className="button" href="/saas/discovery/contacts">Find people</Link>
             <button disabled={busy.busy || !data} onClick={pullAll}>Read feeds</button>
             <button className="primary" disabled={busy.busy || !data} onClick={() => runResearch('research')} title={RULES}>
