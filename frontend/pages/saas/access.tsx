@@ -220,7 +220,7 @@ function RolesTab({ data, run, busy }: Ctx) {
     try {
       const s = await accessApi.suggest(title);
       setDraft({ ...s, grants: s.grants || [], fields: s.fields || [] });
-      toast.success('Draft ready', { detail: `${(s.grants || []).length} permissions. Check them, then save.` });
+      toast.success('Draft ready', { detail: `${(s.grants || []).length} permissions${(s as any).ai ? ' (drafted by AI)' : ''}. Check them, then save.` });
     } catch (err: any) { toast.error(err.message); }
   };
 
