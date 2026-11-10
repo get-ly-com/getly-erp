@@ -97,6 +97,8 @@ export default function PartnerPortal() {
                 </div>
               </section>
 
+              <LeadsForYou token={token} company={info.company} />
+
               {info.can_register ? <RegisterDeal token={token} days={info.protection_days} company={info.company} onDone={load} /> : (
                 <section className={s.portalSection}><p className="notice" style={{ margin: 0 }}>Registering new deals is paused for your account. Please contact {info.company}.</p></section>
               )}
@@ -224,6 +226,129 @@ function RegisterDeal({ token, days, company, onDone }: { token: string; days: n
           </div>
         </form>
       )}
+    </section>
+  );
+}
+
+const LEAD_STATUS: Record<string, [string, string]> = {
+  offered: ['pending', 'Waiting for you'],
+  accepted: ['approved', 'You’re working it'],
+  won: ['won', 'Won'],
+  lost: ['lost', 'Lost']
+};
+
+const hoursLeft = (until: string) => {
+  const ms = new Date(until).getTime() - Date.now();
+  if (ms <= 0) return 'Time is up';
+  const hours = Math.round(ms / 3600000);
+  if (hours < 1) return 'Answer within the hour';
+  if (hours < 48) return `Answer within ${hours} ${hours === 1 ? 'hour' : 'hours'}`;
+  return `Answer within ${Math.round(hours / 24)} days`;
+};
+
+function LeadsForYou({ token, company }: { token: string; company: string }) {
+  const [leads, setLeads] = useState<any[] | null>(null);
+  const [error, setError] = useState('');
+  const [declining, setDeclining] = useState<string | null>(null);
+  const [updating, setUpdating] = useState<string | null>(null);
+  const [text, setText] = useState('');
+  const { busy, run } = useSubmit();
+
+  const load = async () => {
+    try {
+      setLeads(await call<any[]>('portal_leads', { p_token: token }));
+    } catch {
+      setLeads([]);
+    }
+  };
+  useEffect(() => { load(); }, [token]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const act = (fn: () => Promise<unknown>) => run(async () => {
+    try {
+      await fn();
+      setDeclining(null);
+      setUpdating(null);
+      setText('');
+      setError('');
+      await load();
+    } catch (err: any) {
+      setError(err.message);
+      await load();
+    }
+  });
+  const respond = (id: string, accept: boolean) => act(() => call('portal_lead_respond', { p_token: token, p_share: id, p_accept: accept, p_reason: accept ? null : text }));
+  const post = (id: string, status: string | null) => act(() => call('portal_lead_update', { p_token: token, p_share: id, p_status: status, p_note: text }));
+
+  if (!leads || leads.length === 0) return null;
+  const waiting = leads.filter((l) => l.status === 'offered').length;
+
+  return (
+    <section className={s.portalSection}>
+      <h2>Leads for you{waiting > 0 && <> <span className="count-pill">{waiting}</span></>}</h2>
+      <p className="muted" style={{ margin: 0 }}>{company} would like you to follow up these customers. Accept to see their contact details, or decline so they can go to someone else.</p>
+      {error && <p className="error">{error}</p>}
+      <div style={{ display: 'grid', gap: 12 }}>
+        {leads.map((l) => {
+          const [tone, label] = LEAD_STATUS[l.status] || ['', l.status];
+          return (
+            <div key={l.id} className="card" style={{ margin: 0 }}>
+              <div className={s.cardHead} style={{ marginBottom: 4 }}>
+                <div>
+                  <strong>{l.name}</strong>{l.company_name && <span className={s.sub}> · {l.company_name}</span>}
+                  {l.job_title && <div className={s.sub}>{l.job_title}</div>}
+                </div>
+                <span className={`badge ${tone}`}>{label}</span>
+              </div>
+              {l.notes && <p style={{ margin: '4px 0' }}>{l.notes}</p>}
+              {(l.email || l.phone) && (
+                <p className={s.sub} style={{ margin: '4px 0' }}>
+                  {l.email && <a href={`mailto:${l.email}`}>{l.email}</a>}{l.email && l.phone ? ' · ' : ''}{l.phone && <a href={`tel:${l.phone}`}>{l.phone}</a>}
+                </p>
+              )}
+              <div className={s.sub}>Offered {formatDate(l.offered_at)}{l.status === 'offered' ? ` · ${hoursLeft(l.respond_by)}` : ''}</div>
+
+              {l.status === 'offered' && declining !== l.id && (
+                <div className="form-actions">
+                  <button className="primary" disabled={busy} onClick={() => respond(l.id, true)}>Accept</button>
+                  <button disabled={busy} onClick={() => { setDeclining(l.id); setText(''); }}>Decline</button>
+                </div>
+              )}
+              {declining === l.id && (
+                <form onSubmit={(e: FormEvent) => { e.preventDefault(); respond(l.id, false); }}>
+                  <label style={{ display: 'grid', gap: 6, marginTop: 8 }}>Why not? (optional)<input maxLength={500} value={text} onChange={(e) => setText(e.target.value)} /></label>
+                  <div className="form-actions">
+                    <button className="danger" disabled={busy}>Decline lead</button>
+                    <button type="button" onClick={() => setDeclining(null)}>Cancel</button>
+                  </div>
+                </form>
+              )}
+
+              {l.status === 'accepted' && updating !== l.id && (
+                <div className="form-actions"><button className="primary" onClick={() => { setUpdating(l.id); setText(''); }}>Post an update</button></div>
+              )}
+              {updating === l.id && (
+                <form onSubmit={(e: FormEvent) => { e.preventDefault(); post(l.id, null); }}>
+                  <label style={{ display: 'grid', gap: 6, marginTop: 8 }}>What’s happened?<textarea rows={3} maxLength={2000} value={text} onChange={(e) => setText(e.target.value)} placeholder="For example: Called them, demo booked for Friday" /></label>
+                  <div className="form-actions">
+                    <button className="primary" disabled={busy || !text.trim()}>Send update</button>
+                    <button type="button" disabled={busy} onClick={() => post(l.id, 'won')}>Mark won</button>
+                    <button type="button" disabled={busy} onClick={() => post(l.id, 'lost')}>Mark lost</button>
+                    <button type="button" onClick={() => setUpdating(null)}>Cancel</button>
+                  </div>
+                </form>
+              )}
+
+              {(l.updates || []).length > 0 && (
+                <ul className={s.sub} style={{ margin: '8px 0 0', paddingLeft: 18 }}>
+                  {l.updates.map((u: any, i: number) => (
+                    <li key={i}>{formatDate(u.created_at)}: {u.body || LEAD_STATUS[u.status]?.[1] || (u.status === 'declined' ? 'Declined' : '')}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          );
+        })}
+      </div>
     </section>
   );
 }

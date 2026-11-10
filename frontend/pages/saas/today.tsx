@@ -9,6 +9,7 @@ import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { money, today } from '@/lib/api';
 import { cachedGet } from '@/lib/cache';
+import { rpc } from '@/lib/db';
 import { change, compactMoney, count, monthRange, plural } from '@/lib/format';
 import { hideSetup, useSetup } from '@/lib/setup';
 import { store } from '@/lib/ui';
@@ -65,6 +66,11 @@ function TodayPage() {
   const invoices = useSource<any[]>('/api/accounting/invoices');
   const away = useSource<any[]>(`/api/hr/leave/out?from=${day}&to=${day}`);
   const setup = useSetup(tenant || undefined);
+  const marks = useMarks(tenant);
+  const inbox = useInbox(tenant);
+  const [focus, setFocus] = useState(false);
+  useEffect(() => { if (tenant) setFocus(store.get<boolean>(focusKey(tenant), false)); }, [tenant]);
+  const toggleFocus = () => { const next = !focus; setFocus(next); store.set(focusKey(tenant), next); };
 
   const name = account ? firstName(account.me.user.email) : '';
   const dateLine = now ? now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) : '';
@@ -75,13 +81,24 @@ function TodayPage() {
       <header className="today-head">
         <p className="eyebrow">{dateLine || ' '}</p>
         <h1 className="greeting">{greeting}{name ? `, ${name}` : ''}</h1>
+        <button type="button" className={`small always ${focus ? 'primary' : 'ghost'}`} aria-pressed={focus} onClick={toggleFocus}
+          title="Show only the three things that matter most" style={{ marginTop: 8 }}>
+          <Icon name="star" size={14} /> {focus ? 'Focus on: top 3 only' : 'Focus'}
+        </button>
       </header>
 
+      {focus ? (
+        <div className="today-main" style={{ maxWidth: 760 }}>
+          <FocusCard feed={feed} inbox={inbox} marks={marks} setup={setup} tenant={tenant} onExit={toggleFocus} />
+        </div>
+      ) : (
+      <>
       <WorkflowStrip leads={leads} dashboard={dashboard} quotes={quotes} invoices={invoices} from={from} />
 
       <div className="today-grid">
         <div className="today-main">
-          <ToDo feed={feed} tenant={tenant} setup={setup} />
+          <Approvals inbox={inbox} marks={marks} />
+          <ToDo feed={feed} tenant={tenant} setup={setup} marks={marks} />
           <GettingStarted tenant={tenant} setup={setup} />
         </div>
         <aside className="today-side" aria-label="Business performance">
@@ -89,6 +106,8 @@ function TodayPage() {
           <Performance dashboard={dashboard} away={away} />
         </aside>
       </div>
+      </>
+      )}
     </div>
   );
 }
@@ -181,7 +200,7 @@ const cheeredKey = (tenant: string, day: string) => `getly:caught-up:${tenant}:$
 
 type Row = { id: string; kind: string; title: string; detail: string; link: string; linkLabel: string; minutes: number };
 
-function ToDo({ feed, tenant, setup }: { feed: Source<Feed>; tenant: string; setup: ReturnType<typeof useSetup> }) {
+function ToDo({ feed, tenant, setup, marks }: { feed: Source<Feed>; tenant: string; setup: ReturnType<typeof useSetup>; marks: Marks }) {
   const day = today();
   const [done, setDone] = useState<string[]>([]);
   const [checking, setChecking] = useState<string[]>([]);
@@ -197,18 +216,9 @@ function ToDo({ feed, tenant, setup }: { feed: Source<Feed>; tenant: string; set
     store.set(doneKey(tenant, day), list);
   };
 
-  const nextStep = setup.steps.find((step) => !step.done);
-  const rows: Row[] = [
-    ...(feed.data?.actions || []).map((action) => ({
-      id: action.id, kind: action.kind, title: action.title, detail: action.detail, link: action.link,
-      linkLabel: action.link_label, minutes: MINUTES[action.kind] || 2
-    })),
-    ...(nextStep && !setup.hidden ? [{
-      id: `setup:${nextStep.key}`, kind: 'setup', title: nextStep.title, detail: nextStep.line, link: nextStep.href,
-      linkLabel: 'Start', minutes: nextStep.minutes
-    }] : [])
-  ];
-  const open = rows.filter((row) => !done.includes(row.id));
+  const rows = todoRows(feed, setup);
+  const open = marks.arrange(rows.filter((row) => !done.includes(row.id)), (row) => `todo:${row.id}`);
+  const snoozedCount = rows.filter((row) => !done.includes(row.id) && marks.isSnoozed(`todo:${row.id}`)).length;
   const ready = feed.state !== 'loading';
   const caughtUp = ready && feed.state === 'ok' && !feed.data?.note && open.length === 0;
 
@@ -277,6 +287,7 @@ function ToDo({ feed, tenant, setup }: { feed: Source<Feed>; tenant: string; set
                   <span>{row.detail}</span>
                 </Link>
                 <span className="todo-meta">
+                  <ItemControls itemKey={`todo:${row.id}`} title={row.title} marks={marks} />
                   <span className="chip" title={KIND_LABELS[row.kind]}>{row.minutes === 1 ? '1 minute' : `${row.minutes} minutes`}</span>
                   <Link href={row.link} className="button ghost small todo-go">{row.linkLabel}<Icon name="arrow-right" size={14} /></Link>
                 </span>
@@ -297,9 +308,252 @@ function ToDo({ feed, tenant, setup }: { feed: Source<Feed>; tenant: string; set
         />
       )}
 
+      {snoozedCount > 0 && <SnoozedNote count={snoozedCount} onShow={() => marks.wakeAll(rows.map((row) => `todo:${row.id}`))} />}
+
       {feed.data?.unavailable && feed.data.unavailable.length > 0 && (
         <p className="muted small">We couldn&apos;t check {feed.data.unavailable.join(', ')} just now.</p>
       )}
+    </section>
+  );
+}
+
+// ---- Snooze, pin and focus ----
+
+const focusKey = (tenant: string) => `getly:today-focus:${tenant}`;
+
+function todoRows(feed: Source<Feed>, setup: ReturnType<typeof useSetup>): Row[] {
+  const nextStep = setup.steps.find((step) => !step.done);
+  return [
+    ...(feed.data?.actions || []).map((action) => ({
+      id: action.id, kind: action.kind, title: action.title, detail: action.detail, link: action.link,
+      linkLabel: action.link_label, minutes: MINUTES[action.kind] || 2
+    })),
+    ...(nextStep && !setup.hidden ? [{
+      id: `setup:${nextStep.key}`, kind: 'setup', title: nextStep.title, detail: nextStep.line, link: nextStep.href,
+      linkLabel: 'Start', minutes: nextStep.minutes
+    }] : [])
+  ];
+}
+
+type Mark = { key: string; snoozed_until: string | null; pinned: boolean };
+type Marks = {
+  ready: boolean;
+  isPinned: (key: string) => boolean;
+  isSnoozed: (key: string) => boolean;
+  arrange: <T>(rows: T[], keyOf: (row: T) => string) => T[];
+  pin: (key: string, pinned: boolean) => void;
+  snooze: (key: string, until: Date, title: string) => void;
+  wakeAll: (keys: string[]) => void;
+};
+
+// Snoozes and pins are saved per person, so they follow you to any device
+function useMarks(tenant: string): Marks {
+  const [list, setList] = useState<Mark[]>([]);
+  const [ready, setReady] = useState(false);
+  const load = () => rpc<Mark[]>('core', 'today_marks').then((rows) => { setList(rows || []); setReady(true); }).catch(() => setReady(true));
+  useEffect(() => { if (tenant) load(); }, [tenant]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const find = (key: string) => list.find((m) => m.key === key);
+  const isPinned = (key: string) => !!find(key)?.pinned;
+  const isSnoozed = (key: string) => {
+    const until = find(key)?.snoozed_until;
+    return !!until && new Date(until).getTime() > Date.now();
+  };
+  const save = async (key: string, args: { p_until?: string | null; p_pin?: boolean | null; p_clear?: boolean }, next: Mark[]) => {
+    const before = list;
+    setList(next);
+    try {
+      await rpc('core', 'today_mark', { p_key: key, p_until: null, p_pin: null, p_clear: false, ...args });
+    } catch (err: any) {
+      setList(before);
+      toast.error(err.message);
+      throw err;
+    }
+  };
+  const upsert = (key: string, change: Partial<Mark>) => {
+    const current = find(key) || { key, snoozed_until: null, pinned: false };
+    return [...list.filter((m) => m.key !== key), { ...current, ...change }];
+  };
+  return {
+    ready,
+    isPinned,
+    isSnoozed,
+    arrange: (rows, keyOf) => {
+      const shown = rows.filter((row) => !isSnoozed(keyOf(row)));
+      return [...shown.filter((row) => isPinned(keyOf(row))), ...shown.filter((row) => !isPinned(keyOf(row)))];
+    },
+    pin: (key, pinned) => { save(key, { p_pin: pinned }, upsert(key, { pinned })).catch(() => undefined); },
+    snooze: (key, until, title) => {
+      save(key, { p_until: until.toISOString() }, upsert(key, { snoozed_until: until.toISOString() }))
+        .then(() => toast.success('Snoozed', {
+          detail: `"${title}" comes back ${until.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}.`,
+          action: { label: 'Undo', onClick: () => { save(key, { p_clear: true }, upsert(key, { snoozed_until: null })).catch(() => undefined); } }
+        }))
+        .catch(() => undefined);
+    },
+    wakeAll: (keys) => {
+      const sleeping = keys.filter(isSnoozed);
+      setList(list.map((m) => (sleeping.includes(m.key) ? { ...m, snoozed_until: null } : m)));
+      Promise.all(sleeping.map((key) => rpc('core', 'today_mark', { p_key: key, p_until: null, p_pin: null, p_clear: true })))
+        .catch(() => { toast.error('We couldn’t bring everything back. Try again.'); load(); });
+    }
+  };
+}
+
+const SNOOZES: { label: string; at: () => Date }[] = [
+  { label: 'Later today', at: () => new Date(Date.now() + 3 * 3600000) },
+  { label: 'Tomorrow', at: () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); return d; } },
+  { label: 'Next week', at: () => { const d = new Date(); d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7)); d.setHours(9, 0, 0, 0); return d; } }
+];
+
+function ItemControls({ itemKey, title, marks }: { itemKey: string; title: string; marks: Marks }) {
+  const pinned = marks.isPinned(itemKey);
+  return (
+    <>
+      <button type="button" className="ghost small always" aria-pressed={pinned}
+        aria-label={pinned ? `Unpin "${title}"` : `Pin "${title}" to the top`} title={pinned ? 'Unpin' : 'Pin to top'}
+        onClick={() => marks.pin(itemKey, !pinned)} style={pinned ? { color: 'var(--accent)' } : undefined}>
+        <Icon name="star" size={14} />
+      </button>
+      <select aria-label={`Snooze "${title}"`} title="Snooze" value=""
+        onChange={(e) => { const option = SNOOZES[Number(e.target.value)]; if (option) marks.snooze(itemKey, option.at(), title); }}
+        style={{ width: 'auto', minWidth: 0, padding: '2px 6px', fontSize: 12 }}>
+        <option value="" disabled>Snooze</option>
+        {SNOOZES.map((option, n) => <option key={option.label} value={n}>{option.label}</option>)}
+      </select>
+    </>
+  );
+}
+
+function SnoozedNote({ count: n, onShow }: { count: number; onShow: () => void }) {
+  return (
+    <p className="muted small" style={{ marginBottom: 0 }}>
+      {plural(n, 'item')} snoozed.{' '}
+      <button type="button" className="always" onClick={onShow} style={{ padding: 0, background: 'none', border: 0, color: 'var(--accent)', cursor: 'pointer', font: 'inherit' }}>
+        Bring {n === 1 ? 'it' : 'them'} back now
+      </button>
+    </p>
+  );
+}
+
+type Approval = { key: string; kind: string; title: string; detail: string; link: string; since: string; amount: number | null };
+type Inbox = Source<{ items: Approval[]; skipped: string[] }>;
+
+const APPROVAL_LABELS: Record<string, string> = {
+  leave: 'Leave', expense: 'Expense', bill: 'Bill', purchase_order: 'Purchase order', purchase_request: 'Purchase request',
+  timesheet: 'Timesheet', job_request: 'Contractor', project_time: 'Project time'
+};
+const APPROVAL_ICONS: Record<string, string> = {
+  leave: 'leave', expense: 'money', bill: 'invoice', purchase_order: 'item', purchase_request: 'inventory',
+  timesheet: 'clock', job_request: 'workforce', project_time: 'projects'
+};
+
+function useInbox(tenant: string): Inbox {
+  const [source, setSource] = useState<Inbox>({ data: null, state: 'loading' });
+  useEffect(() => {
+    if (!tenant) return;
+    let current = true;
+    rpc<any>('core', 'approvals_inbox')
+      .then((data) => current && setSource({ data, state: 'ok' }))
+      .catch(() => current && setSource({ data: null, state: 'error' }));
+    return () => { current = false; };
+  }, [tenant]);
+  return source;
+}
+
+const waited = (since: string) => {
+  const days = Math.floor((Date.now() - new Date(since).getTime()) / 86400000);
+  return days <= 0 ? 'Today' : days === 1 ? 'Waiting 1 day' : `Waiting ${days} days`;
+};
+
+function ApprovalRow({ item, marks }: { item: Approval; marks: Marks }) {
+  const amount = item.amount !== null && item.amount !== undefined ? money(item.amount) : '';
+  return (
+    <li className="todo-row">
+      <span className="todo-icon" aria-hidden="true"><Icon name={APPROVAL_ICONS[item.kind] || 'check'} size={16} /></span>
+      <Link href={item.link} className="todo-text">
+        <strong>{item.title}</strong>
+        <span>{[APPROVAL_LABELS[item.kind], item.detail, amount].filter(Boolean).join(' · ')}</span>
+      </Link>
+      <span className="todo-meta">
+        <ItemControls itemKey={item.key} title={item.title} marks={marks} />
+        {item.since && <span className="chip">{waited(item.since)}</span>}
+        <Link href={item.link} className="button ghost small todo-go">Decide<Icon name="arrow-right" size={14} /></Link>
+      </span>
+    </li>
+  );
+}
+
+// One place for every decision waiting on you, from every app
+function Approvals({ inbox, marks }: { inbox: Inbox; marks: Marks }) {
+  if (inbox.state !== 'ok' || !inbox.data) return null;
+  const all = inbox.data.items || [];
+  if (all.length === 0) return null;
+  const shown = marks.arrange(all, (item) => item.key);
+  const snoozed = all.filter((item) => marks.isSnoozed(item.key)).length;
+  return (
+    <section className="card todo" aria-labelledby="approvals-title">
+      <div className="section-head">
+        <div>
+          <h2 id="approvals-title">Waiting for your approval</h2>
+          <p className="muted">Leave, expenses, bills, orders and timesheets from every app, oldest first.</p>
+        </div>
+        {shown.length > 0 && <span className="count-pill">{shown.length}</span>}
+      </div>
+      {shown.length > 0
+        ? <ul className="todo-list">{shown.map((item) => <ApprovalRow key={item.key} item={item} marks={marks} />)}</ul>
+        : <p className="muted">Everything here is snoozed for now.</p>}
+      {snoozed > 0 && <SnoozedNote count={snoozed} onShow={() => marks.wakeAll(all.map((item) => item.key))} />}
+      {inbox.data.skipped?.length > 0 && <p className="muted small">We couldn&apos;t check {inbox.data.skipped.join(', ')} just now.</p>}
+    </section>
+  );
+}
+
+// Focus: just the three things that matter most. Pinned first, then approvals, then the to-do list.
+function FocusCard({ feed, inbox, marks, setup, tenant, onExit }: {
+  feed: Source<Feed>; inbox: Inbox; marks: Marks; setup: ReturnType<typeof useSetup>; tenant: string; onExit: () => void;
+}) {
+  const done = tenant ? store.get<string[]>(doneKey(tenant, today()), []) : [];
+  type Pick = { key: string; approval?: Approval; row?: Row };
+  const picks: Pick[] = [
+    ...(inbox.data?.items || []).map((approval) => ({ key: approval.key, approval })),
+    ...todoRows(feed, setup).filter((row) => !done.includes(row.id)).map((row) => ({ key: `todo:${row.id}`, row }))
+  ];
+  const ordered = marks.arrange(picks, (pick) => pick.key);
+  const top = ordered.slice(0, 3);
+  const loading = feed.state === 'loading' || inbox.state === 'loading';
+  const rest = ordered.length - top.length;
+
+  return (
+    <section className="card todo" aria-labelledby="focus-title">
+      <div className="section-head">
+        <div>
+          <h2 id="focus-title">Your top 3</h2>
+          <p className="muted">Pinned things first, then decisions people are waiting on, then the rest. Everything else is hidden until you leave focus.</p>
+        </div>
+        <button type="button" className="ghost small always" onClick={onExit}>Show everything</button>
+      </div>
+      {loading && <div className="todo-list" aria-busy="true">{[0, 1, 2].map((n) => <div className="todo-row" key={n}><Skeleton width="70%" height={13} /></div>)}</div>}
+      {!loading && top.length === 0 && (
+        <EmptyState tone="done" icon="inbox" compact title="Nothing needs you right now" line="Enjoy the quiet, or leave focus to see everything." />
+      )}
+      {!loading && top.length > 0 && (
+        <ul className="todo-list">
+          {top.map((pick) => (pick.approval
+            ? <ApprovalRow key={pick.key} item={pick.approval} marks={marks} />
+            : pick.row && (
+              <li key={pick.key} className="todo-row">
+                <span className="todo-icon" aria-hidden="true"><Icon name={KIND_ICONS[pick.row.kind] || 'sparkle'} size={16} /></span>
+                <Link href={pick.row.link} className="todo-text"><strong>{pick.row.title}</strong><span>{pick.row.detail}</span></Link>
+                <span className="todo-meta">
+                  <ItemControls itemKey={pick.key} title={pick.row.title} marks={marks} />
+                  <Link href={pick.row.link} className="button ghost small todo-go">{pick.row.linkLabel}<Icon name="arrow-right" size={14} /></Link>
+                </span>
+              </li>
+            )))}
+        </ul>
+      )}
+      {!loading && rest > 0 && <p className="muted small">{plural(rest, 'more thing')} waiting after these.</p>}
     </section>
   );
 }
