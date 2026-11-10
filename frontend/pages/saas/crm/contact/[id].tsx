@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
+import AddToSequence from '@/components/AddToSequence';
 import AppShell from '@/components/AppShell';
 import Billing from '@/components/Billing';
 import CrmNav from '@/components/CrmNav';
@@ -31,6 +32,7 @@ function ContactApp() {
   const tags = useTags();
   const [editing, setEditing] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [sequencing, setSequencing] = useState(false);
 
   const load = async () => {
     try {
@@ -89,6 +91,7 @@ function ContactApp() {
                   <a className="button" href={whatsappLink(contact.phone)} target="_blank" rel="noopener noreferrer"
                     title="Opens a WhatsApp chat with this number"><CrmIcon name="whatsapp" />Send on WhatsApp</a>
                 )}
+                <button onClick={() => setSequencing(true)}>Add to sequence</button>
                 <button onClick={() => setEditing(true)}>Edit</button>
                 <button disabled={busy} className="danger ghost" onClick={remove}>Delete</button>
                 <button className="primary" onClick={() => setAdding(true)}>New deal</button>
@@ -120,6 +123,7 @@ function ContactApp() {
           <RecordTimeline kind="contact" id={contact.id} name={contact.name} />
           <Timeline links={{ contact_id: contact.id }} />
           {editing && <ContactForm initial={contact} onClose={() => setEditing(false)} onSaved={async () => { toast.success('Saved'); await load(); }} />}
+          {sequencing && <AddToSequence contactId={contact.id} onClose={() => setSequencing(false)} />}
           {adding && <DealForm initial={{ contact_id: contact.id }} onClose={() => setAdding(false)} onSaved={async () => { toast.success('Deal added'); await load(); }} />}
         </>
       )}
