@@ -7,6 +7,7 @@ import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, today } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { store } from '@/lib/ui';
 import s from '@/styles/assistant.module.css';
@@ -159,6 +160,15 @@ function AssistantPage() {
 }
 
 type Turn = { question: string; text: string };
+type ThreadSummary = { id: string; title: string; created_at: string; updated_at: string; turns: number };
+type ThreadFull = { id: string; title: string; turns: { question: string; answer: string }[] };
+
+const when = (iso: string) => {
+  const d = new Date(iso);
+  return d.toDateString() === new Date().toDateString()
+    ? d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+    : d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+};
 
 function Ask() {
   const [question, setQuestion] = useState('');
@@ -167,6 +177,75 @@ function Ask() {
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
   const end = useRef<HTMLDivElement>(null);
+  const [threadId, setThreadId] = useState<string | null>(null);
+  const [threads, setThreads] = useState<ThreadSummary[] | null>(null);
+  const [historyError, setHistoryError] = useState('');
+  const [opening, setOpening] = useState('');
+  const [confirming, setConfirming] = useState('');
+  const [renaming, setRenaming] = useState<{ id: string; title: string } | null>(null);
+
+  const loadThreads = async () => {
+    try {
+      setThreads(await rpc<ThreadSummary[]>('core', 'assistant_list_threads'));
+      setHistoryError('');
+    } catch (err: any) {
+      setHistoryError(err.message);
+      setThreads((list) => list || []);
+    }
+  };
+
+  useEffect(() => {
+    loadThreads();
+  }, []);
+
+  const openThread = async (id: string) => {
+    if (busy || id === threadId) return;
+    setOpening(id);
+    try {
+      const thread = await rpc<ThreadFull>('core', 'assistant_get_thread', { p_thread: id });
+      setTurns(thread.turns.map((turn) => ({ question: turn.question, text: turn.answer })));
+      setThreadId(thread.id);
+      setError('');
+    } catch (err: any) {
+      toast.error('We could not open that conversation', { detail: err.message });
+    } finally {
+      setOpening('');
+    }
+  };
+
+  const startNew = () => {
+    setThreadId(null);
+    setTurns([]);
+    setQuestion('');
+    setError('');
+  };
+
+  const remove = async (id: string) => {
+    try {
+      await rpc('core', 'assistant_delete_thread', { p_thread: id });
+      setThreads((list) => (list || []).filter((t) => t.id !== id));
+      if (id === threadId) startNew();
+      toast.success('Conversation deleted');
+    } catch (err: any) {
+      toast.error('We could not delete that conversation', { detail: err.message });
+    } finally {
+      setConfirming('');
+    }
+  };
+
+  const rename = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!renaming) return;
+    const title = renaming.title.trim();
+    if (!title) return;
+    try {
+      await rpc('core', 'assistant_rename_thread', { p_thread: renaming.id, p_title: title });
+      setThreads((list) => (list || []).map((t) => (t.id === renaming.id ? { ...t, title } : t)));
+      setRenaming(null);
+    } catch (err: any) {
+      toast.error('We could not rename that conversation', { detail: err.message });
+    }
+  };
 
   const ask = (text: string, shown = text) => run(async () => {
     setError('');
@@ -175,6 +254,13 @@ function Ask() {
       const result = await api.post('/api/analytics/assistant/ask', { question: text });
       setTurns((list) => [...list, { question: shown, text: result.answer }]);
       if (text === question.trim()) setQuestion('');
+      try {
+        const id = await rpc<string>('core', 'assistant_save_turn', { p_question: shown, p_answer: String(result.answer ?? ''), p_thread: threadId });
+        setThreadId(id);
+        loadThreads();
+      } catch (err: any) {
+        toast.error('We could not save this answer', { detail: err.message });
+      }
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -274,6 +360,72 @@ function Ask() {
         </div>
       </form>
       {error && <p className="error" style={{ margin: '0 var(--s-5) var(--s-5)' }}>{error}</p>}
+
+      <div className={s.history}>
+        <div className={s.historyHead}>
+          <div>
+            <h3 id="history-title">Recent conversations</h3>
+            <p className="muted small">Saved for you only. Nobody else in your company can see them.</p>
+          </div>
+          <button type="button" className="ghost small always" disabled={busy || (!threadId && turns.length === 0)} onClick={startNew}>
+            <Icon name="plus" size={14} />New conversation
+          </button>
+        </div>
+        {historyError && <p className="muted small" style={{ margin: 0 }}>We couldn&apos;t load your saved conversations just now.</p>}
+        {threads === null && (
+          <div className={s.historyList} aria-busy="true">
+            {[0, 1, 2].map((n) => <Skeleton key={n} width={`${70 - n * 12}%`} height={13} />)}
+          </div>
+        )}
+        {threads && threads.length === 0 && !historyError && (
+          <p className="muted small" style={{ margin: 0 }}>Your questions and answers are saved here, so you can come back to them later.</p>
+        )}
+        {threads && threads.length > 0 && (
+          <ul className={s.historyList} aria-labelledby="history-title">
+            {threads.map((thread) => {
+              const active = thread.id === threadId;
+              if (confirming === thread.id) {
+                return (
+                  <li key={thread.id} className={`${s.historyRow} ${s.confirm}`}>
+                    <span>Delete &ldquo;{thread.title}&rdquo;? This can&apos;t be undone.</span>
+                    <span className="row-actions">
+                      <button type="button" className="danger small always" onClick={() => remove(thread.id)}>Delete</button>
+                      <button type="button" className="ghost small always" onClick={() => setConfirming('')}>Keep it</button>
+                    </span>
+                  </li>
+                );
+              }
+              if (renaming?.id === thread.id) {
+                return (
+                  <li key={thread.id} className={s.historyRow}>
+                    <form onSubmit={rename} className={s.renameForm}>
+                      <label className="sr-only" htmlFor={`rename-${thread.id}`}>Conversation name</label>
+                      <input id={`rename-${thread.id}`} autoFocus maxLength={120} value={renaming.title}
+                        onChange={(e) => setRenaming({ id: thread.id, title: e.target.value })}
+                        onKeyDown={(e) => { if (e.key === 'Escape') setRenaming(null); }} />
+                      <button className="primary small always" disabled={!renaming.title.trim()}>Save</button>
+                      <button type="button" className="ghost small always" onClick={() => setRenaming(null)}>Cancel</button>
+                    </form>
+                  </li>
+                );
+              }
+              return (
+                <li key={thread.id} className={`${s.historyRow} ${active ? s.active : ''}`}>
+                  <button type="button" className={`${s.historyOpen} always`} disabled={busy || !!opening}
+                    aria-current={active ? 'true' : undefined} onClick={() => openThread(thread.id)}>
+                    <strong>{thread.title}</strong>
+                    <span>{opening === thread.id ? 'Opening…' : `${thread.turns} ${thread.turns === 1 ? 'question' : 'questions'} · ${when(thread.updated_at)}`}</span>
+                  </button>
+                  <span className={s.historyTools}>
+                    <button type="button" className="ghost small always" aria-label={`Rename "${thread.title}"`} onClick={() => setRenaming({ id: thread.id, title: thread.title })}>Rename</button>
+                    <button type="button" className="ghost small always" aria-label={`Delete "${thread.title}"`} onClick={() => setConfirming(thread.id)}>Delete</button>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
     </section>
   );
 }

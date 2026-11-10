@@ -42,6 +42,28 @@
 .composerFoot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px 8px 14px; }
 .count { font-size: var(--text-xs); color: var(--faint); font-variant-numeric: tabular-nums; }
 
+/* Saved conversations, under the ask box */
+.history { border-top: 1px solid var(--border); padding: var(--s-4) var(--s-5) var(--s-5); display: grid; gap: 10px; }
+.historyHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.historyHead h3 { margin: 0 0 2px; }
+.historyHead p { margin: 0; }
+.historyList { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.historyRow { display: flex; align-items: center; gap: 8px; border-radius: var(--r-md); padding-right: 4px; }
+.historyRow:hover { background: var(--surface-2); }
+.active, .active:hover { background: var(--accent-soft); }
+.historyOpen {
+  flex: 1; min-width: 0; display: grid; gap: 1px; text-align: left; background: transparent; border: 0; box-shadow: none;
+  padding: 6px 10px; min-height: 0; color: var(--text); font-weight: 400;
+}
+.historyOpen:hover { background: transparent; }
+.historyOpen strong { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.historyOpen span { font-size: var(--text-xs); color: var(--muted); }
+.historyTools { display: flex; gap: 2px; opacity: 0.55; transition: opacity var(--dur-1); }
+.historyRow:hover .historyTools, .historyRow:focus-within .historyTools { opacity: 1; }
+.confirm { justify-content: space-between; flex-wrap: wrap; padding: 8px 10px; background: var(--surface-2); font-size: var(--text-sm); }
+.renameForm { flex: 1; display: flex; gap: 6px; align-items: center; padding: 4px 6px; }
+.renameForm input { flex: 1; min-width: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   .question, .answerRow { animation: none; }
   .dots i { animation: none; opacity: 0.6; }
