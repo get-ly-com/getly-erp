@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 
-// POST /api/meetings/transcribe  { tenant, path }
+// POST /api/meetings/transcribe  { tenant, path, keep? }
 // Turns a meeting recording into text with Deepgram, which charges per minute of audio and has
 // no monthly fee. The browser uploads the file to the private meeting-audio bucket first (one folder
 // per company, guarded by storage policies); this route makes a short-lived link to it as the signed-in
@@ -29,8 +29,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       body: JSON.stringify({ url: signed.signedUrl })
     });
     const json: any = await response.json().catch(() => null);
-    // The recording is not kept, whatever happened
-    await db.storage.from('meeting-audio').remove([path]).catch(() => null);
+    // The recording is not kept, whatever happened, unless the person chose to keep it on the meeting
+    if (req.body?.keep !== true) await db.storage.from('meeting-audio').remove([path]).catch(() => null);
     if (!response.ok) {
       if (response.status === 401 || response.status === 403) throw new RouteError('The speech-to-text key on this server needs replacing', 503);
       if (response.status === 402) throw new RouteError('The speech-to-text account is out of credit', 503);

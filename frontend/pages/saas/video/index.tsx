@@ -163,6 +163,7 @@ function MeetingsApp() {
                         <button type="button" className="ghost small danger" disabled={busy} onClick={() => cancel(meeting)}>Cancel</button>
                       </>
                     )}
+                    <button type="button" className="small always" onClick={() => setOutcome({ ...meeting, record: true })} title="Record the call from this browser, then get a transcript and notes"><Icon name="meetings" size={14} />Record</button>
                     <button type="button" className="small always" onClick={() => setOutcome(meeting)}><Icon name="docs" size={14} />Notes and actions</button>
                     <button type="button" className="small always" onClick={() => copyLink(meeting)} aria-live="polite">
                       <Icon name={copied === meeting.id ? 'check' : 'copy'} size={14} />{copied === meeting.id ? 'Copied' : 'Copy link'}
@@ -178,7 +179,7 @@ function MeetingsApp() {
 
       <p className="muted small">Calls run on Jitsi Meet, a free video service. Anyone with a meeting&apos;s link can join, so share it only with the people you invite. Video bookings from <Link href="/saas/scheduler">Scheduler</Link> show here too.</p>
 
-      {outcome && <MeetingOutcome meeting={outcome} onClose={() => setOutcome(null)} />}
+      {outcome && <MeetingOutcome meeting={outcome} record={!!outcome.record} onClose={() => setOutcome(null)} />}
       {editing && setup && <MeetingForm initial={editing} timeZone={setup.settings.time_zone} onClose={() => setEditing(null)} onSaved={load} />}
     </div>
   );
