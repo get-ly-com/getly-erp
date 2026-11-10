@@ -8,6 +8,7 @@ import { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import TravelNav from '@/components/TravelNav';
 import TripForm, { EstimateBox, type Estimate } from '@/components/TripForm';
+import TripBookingPanel from '@/components/TripBookingPanel';
 import { queryId } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { CLASS_LABEL, TRIP_STATUS, cur, day, errorText, pill } from '@/lib/revenue';
@@ -149,6 +150,8 @@ function TripApp() {
           )}
         </section>
       </div>
+
+      <TripBookingPanel trip={t} traveller={data.employee.name} canBook={doer} onBooked={load} />
 
       <section className="card">
         <div className={r.between}>
