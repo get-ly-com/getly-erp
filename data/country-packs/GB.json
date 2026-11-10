@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "country": "GB",
+  "name": "United Kingdom",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "GBP",
+    "languages": [
+      "en",
+      "cy",
+      "gd"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "04-06",
+    "week_start": "monday",
+    "timezone": "Europe/London"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": "permitted",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1000",
+      "name": "Cash at bank",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1010",
+      "name": "Petty cash",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Trade debtors",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1160",
+      "name": "VAT recoverable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1200",
+      "name": "Stock",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Tangible fixed assets - cost",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1590",
+      "name": "Accumulated depreciation - tangible fixed assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets - cost/amortisation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2100",
+      "name": "Trade creditors",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2150",
+      "name": "Accruals",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2200",
+      "name": "VAT liability (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2210",
+      "name": "PAYE and NIC payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2220",
+      "name": "Net wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2230",
+      "name": "Pension contributions payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2240",
+      "name": "Corporation tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2300",
+      "name": "Bank loans - current",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2310",
+      "name": "Other creditors - current",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2400",
+      "name": "Bank loans - non-current",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2500",
+      "name": "Deferred tax provision",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3000",
+      "name": "Called up share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3100",
+      "name": "Profit and loss account (retained earnings)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales - standard rated",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Sales - zero rated",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4200",
+      "name": "Other income",
+      "type": "revenue",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Wages and salaries",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7000",
+      "name": "Interest payable and similar charges",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Corporation tax charge",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax",
+      "kind": "vat",
+      "filing_frequency": "quarterly",
+      "registration_threshold": 90000,
+      "reverse_charge_b2b": false,
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 20,
+          "from": "2011-01-04"
+        },
+        {
+          "category": "reduced",
+          "rate": 5,
+          "from": "2011-01-04"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2011-01-04"
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": "2011-01-04"
+        },
+        {
+          "category": "standard",
+          "rate": 17.5,
+          "from": "2008-12-01"
+        }
+      ]
+    }
+  ],
+  "withholding": [
+    {
+      "service": "construction_subcontractor_cis",
+      "rate": 20,
+      "note": "CIS deduction by contractor; 30% if subcontractor unregistered; 0% if gross-payment status"
+    },
+    {
+      "service": "royalties_non_resident",
+      "rate": 20,
+      "note": "Basic rate; treaty relief may reduce; verify"
+    },
+    {
+      "service": "interest_non_resident",
+      "rate": 20,
+      "note": "Basic rate; treaty relief may reduce; verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 25,
+    "threshold": 50000,
+    "note": "Main rate 25% for profits above 250,000; small profits rate 19% up to 50,000; marginal relief between 50,000 and 250,000. Threshold field holds lower limit."
+  },
+  "einvoicing": {
+    "mandate": "none",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "supplier name and address",
+    "VAT registration number",
+    "invoice date",
+    "unique sequential invoice number",
+    "description of goods or services",
+    "quantity and unit price",
+    "rate of VAT and VAT amount per rate",
+    "total excluding VAT",
+    "total including VAT",
+    "customer name and address for invoices over 250 GBP (simplified invoices allowed up to 250 GBP)"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Employer NIC (Class 1 secondary)",
+        "employer_pct": 15,
+        "employee_pct": null
+      },
+      {
+        "name": "Employee NIC (Class 1 primary)",
+        "employer_pct": null,
+        "employee_pct": 8
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "PAYE (income tax withheld via RTI; rates 20/40/45 bands)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-28",
+      "name": "Boxing Day (substitute day, observed)"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "BACS Standard 18",
+      "Faster Payments",
+      "CHAPS",
+      "ISO 20022 pain.001 (SEPA not applicable; UK domestic)"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.gov.uk/vat-rates",
+    "https://www.gov.uk/corporation-tax-rates",
+    "https://www.gov.uk/bank-holidays",
+    "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2025-to-2026",
+    "https://www.gov.uk/guidance/making-tax-digital-for-vat"
+  ],
+  "verify_notes": [
+    "Holidays: 2027-12-28 is Boxing Day substitute (26 Dec 2027 is a Sunday); 2027-01-01 is a Friday. Confirm against gov.uk bank holidays; Scotland/NI have extra days (e.g. St Andrew's Day, St Patrick's Day) omitted.",
+    "Employer NIC rate 15% and secondary threshold changed from April 2025; employee 8% main primary rate may change for 2026/27 and later; verify current rates and the 2026-27 thresholds.",
+    "VAT standard rate 20% from 2011-01-04; 17.5% from 2008-12-01 is a historic rate; 'exempt' has no rate (null) as it is not a percentage.",
+    "VAT registration threshold 90,000 GBP is current as of 2024 but may change; verify.",
+    "Corporation tax: marginal relief applies between 50,000 and 250,000; the threshold field holds the lower limit only.",
+    "Making Tax Digital for VAT (digital records and API filing) is mandatory; e-invoicing mandate not in place in UK, status 'none' but verify any future plans.",
+    "End of service: not applicable in UK (null); statutory redundancy pay is not a provision, so left null.",
+    "Chart of accounts is a starter sample; codes are illustrative, not an official statutory chart. Also the CIS and non-resident withholding rates should be checked against HMRC guidance.",
+    "Payroll pension auto-enrolment contributions (min 3% employer / 5% employee on qualifying earnings) not captured in social_security; verify.",
+    "Fiscal year: UK companies may choose any 12-month accounting period; 06-04 is the tax year start used by individuals, not a company requirement."
+  ]
+}

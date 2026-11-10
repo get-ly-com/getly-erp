@@ -35,6 +35,7 @@ export const GROUPS = [
       { name: 'Tax engine', path: '/saas/accounting/tax-engine' },
       { name: 'Withholding and 1099', path: '/saas/accounting/withholding' },
       { name: 'E-invoicing', path: '/saas/accounting/e-invoicing' },
+      { name: 'E-invoicing gateway', path: '/saas/accounting/einvoice-gateway' },
       { name: 'Currencies', path: '/saas/accounting/currencies' }
     ]
   },

@@ -1,0 +1,58 @@
+[
+  {
+    "country": "AE",
+    "name": "United Arab Emirates",
+    "status": "starter",
+    "currency": "AED",
+    "vat_standard_rate": 5,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "DE",
+    "name": "Germany",
+    "status": "starter",
+    "currency": "EUR",
+    "vat_standard_rate": 19,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "GB",
+    "name": "United Kingdom",
+    "status": "starter",
+    "currency": "GBP",
+    "vat_standard_rate": 20,
+    "einvoicing_mandate": "none"
+  },
+  {
+    "country": "IN",
+    "name": "India",
+    "status": "starter",
+    "currency": "INR",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "PK",
+    "name": "Pakistan",
+    "status": "starter",
+    "currency": "PKR",
+    "vat_standard_rate": 18,
+    "einvoicing_mandate": "phased"
+  },
+  {
+    "country": "SA",
+    "name": "Saudi Arabia",
+    "status": "starter",
+    "currency": "SAR",
+    "vat_standard_rate": 15,
+    "einvoicing_mandate": "live"
+  },
+  {
+    "country": "US",
+    "name": "United States",
+    "status": "starter",
+    "currency": "USD",
+    "vat_standard_rate": null,
+    "einvoicing_mandate": "none"
+  }
+]
