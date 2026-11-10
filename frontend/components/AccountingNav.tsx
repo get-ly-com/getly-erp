@@ -36,6 +36,7 @@ export const GROUPS = [
     name: 'Assets and planning',
     sections: [
       { name: 'Fixed assets', path: '/saas/accounting/assets' },
+      { name: 'Leases', path: '/saas/accounting/leases' },
       { name: 'Budgets', path: '/saas/accounting/budgets' },
       { name: 'Cost centers', path: '/saas/accounting/cost-centers' }
     ]

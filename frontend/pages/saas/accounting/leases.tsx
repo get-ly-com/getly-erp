@@ -1,0 +1,216 @@
+import { FormEvent, useCallback, useEffect, useState } from 'react';
+import AccountingNav from '@/components/AccountingNav';
+import { PageHead } from '@/components/AccountingKit';
+import AppShell from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
+import { SkeletonTable } from '@/components/Skeleton';
+import { toast } from '@/components/Toast';
+import { formatDate, money, today } from '@/lib/api';
+import { rpc } from '@/lib/db';
+import useSubmit from '@/lib/useSubmit';
+
+export default function Leases() {
+  return <AppShell><LeasesApp /></AppShell>;
+}
+
+type Lease = { id: string; name: string; lessor: string | null; start_date: string; end_date: string; term_months: number;
+  payment: number; timing: string; annual_rate: number; liability: number; rou_asset: number; status: string;
+  posted: number; due: number; liability_now: number; carrying_rou: number; current_liability: number };
+type Period = { period_no: number; period_end: string; payment_date: string; opening: number; interest: number;
+  payment: number; closing: number; depreciation: number; posted: boolean };
+type Data = { leases: Lease[]; schedule: Period[]; cash_accounts: { id: string; name: string }[] };
+
+const BLANK = { name: '', lessor: '', start: today(), months: '36', payment: '', timing: 'advance', rate: '', costs: '0', account: '' };
+
+// Same formula as the database, so the form can show the liability before saving
+const presentValue = (payment: number, months: number, rate: number, timing: string) => {
+  if (!payment || !months) return 0;
+  if (!rate) return payment * months;
+  const r = rate / 1200;
+  return payment * (1 - (1 + r) ** -months) / r * (timing === 'advance' ? 1 + r : 1);
+};
+
+function LeasesApp() {
+  const [data, setData] = useState<Data | null>(null);
+  const [open, setOpen] = useState('');
+  const [form, setForm] = useState<typeof BLANK | null>(null);
+  const [through, setThrough] = useState(today());
+  const [error, setError] = useState('');
+  const { busy, run } = useSubmit();
+
+  const load = useCallback(async (id = open) => {
+    try {
+      setData(await rpc<Data>('accounting', 'lease_overview', { p_lease: id || null }));
+      setError('');
+    } catch (err: any) {
+      setError(err.message);
+    }
+  }, [open]);
+
+  useEffect(() => { load(); }, []);
+
+  const show = (id: string) => {
+    const next = open === id ? '' : id;
+    setOpen(next);
+    load(next);
+  };
+
+  const create = (event: FormEvent) => {
+    event.preventDefault();
+    if (!form) return;
+    return run(async () => {
+      try {
+        const id = await rpc<string>('accounting', 'create_lease', {
+          p_name: form.name, p_lessor: form.lessor, p_start: form.start, p_months: Number(form.months),
+          p_payment: Number(form.payment), p_timing: form.timing, p_annual_rate: Number(form.rate || 0),
+          p_direct_costs: Number(form.costs || 0), p_pay_account: form.account, p_note: null
+        });
+        toast.success('Lease recorded', { detail: 'Right-of-use asset and lease liability posted at commencement' });
+        setForm(null);
+        setOpen(id);
+        await load(id);
+      } catch (err: any) {
+        setError(err.message);
+      }
+    });
+  };
+
+  const post = () => run(async () => {
+    try {
+      const n = await rpc<number>('accounting', 'run_leases', { p_through: through });
+      toast.success(n ? `${n} lease months posted` : 'Nothing due', { detail: n ? 'Interest, payments and depreciation are in the ledger' : undefined });
+      await load();
+    } catch (err: any) {
+      setError(err.message);
+    }
+  });
+
+  const remove = (l: Lease) => {
+    if (!window.confirm(`Delete ${l.name}? Its commencement entry is reversed.`)) return;
+    return run(async () => {
+      try {
+        await rpc('accounting', 'delete_lease', { p_lease: l.id });
+        toast.success('Lease deleted');
+        setOpen('');
+        await load('');
+      } catch (err: any) {
+        setError(err.message);
+      }
+    });
+  };
+
+  if (!data) {
+    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={6} />}</div>;
+  }
+
+  const active = data.leases.filter((l) => l.status === 'active');
+  const totalLiab = active.reduce((s, l) => s + Number(l.liability_now), 0);
+  const currentLiab = active.reduce((s, l) => s + Number(l.current_liability), 0);
+  const totalRou = active.reduce((s, l) => s + Number(l.carrying_rou), 0);
+  const due = data.leases.reduce((s, l) => s + Number(l.due), 0);
+  const pv = form ? presentValue(Number(form.payment), Number(form.months), Number(form.rate || 0), form.timing) : 0;
+
+  return (
+    <div className="stack">
+      <AccountingNav />
+      <PageHead title="Leases" line="IFRS 16: each lease is a right-of-use asset and a lease liability, unwound monthly with interest and depreciation.">
+        <button className="primary" onClick={() => setForm({ ...BLANK, account: data.cash_accounts[0]?.id || '' })}>Add lease</button>
+      </PageHead>
+
+      {error && <p className="error">{error}</p>}
+
+      <div className="card">
+        <p>
+          Lease liabilities <strong>{money(totalLiab)}</strong> (current {money(currentLiab)}, non-current {money(totalLiab - currentLiab)})
+          {' · '}right-of-use assets <strong>{money(totalRou)}</strong>
+          {due > 0 && <> · <strong>{due}</strong> months waiting to post</>}
+        </p>
+        <div className="report-filters">
+          <label>Post months ending on or before<input type="date" max={today()} value={through} onChange={(e) => setThrough(e.target.value)} /></label>
+          <button className="primary small" disabled={busy || data.leases.length === 0} onClick={post}>Post lease months</button>
+        </div>
+      </div>
+
+      {form && (
+        <form className="card" onSubmit={create}>
+          <h2>Add a lease</h2>
+          <div className="form-grid">
+            <label>Name<input required maxLength={120} placeholder="Head office" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
+            <label>Lessor<input maxLength={120} value={form.lessor} onChange={(e) => setForm({ ...form, lessor: e.target.value })} /></label>
+            <label>Commencement date<input required type="date" value={form.start} onChange={(e) => setForm({ ...form, start: e.target.value })} /></label>
+            <label>Term (months)<input required type="number" min="13" max="600" value={form.months} onChange={(e) => setForm({ ...form, months: e.target.value })} /></label>
+            <label>Monthly payment<input required type="number" min="0.01" step="0.01" value={form.payment} onChange={(e) => setForm({ ...form, payment: e.target.value })} /></label>
+            <label>Paid
+              <select value={form.timing} onChange={(e) => setForm({ ...form, timing: e.target.value })}>
+                <option value="advance">At the start of each month</option><option value="arrears">At the end of each month</option>
+              </select>
+            </label>
+            <label>Discount rate (% a year)<input required type="number" min="0" max="50" step="0.01" placeholder="Incremental borrowing rate" value={form.rate} onChange={(e) => setForm({ ...form, rate: e.target.value })} /></label>
+            <label>Initial direct costs<input type="number" min="0" step="0.01" value={form.costs} onChange={(e) => setForm({ ...form, costs: e.target.value })} /></label>
+            <label>Paid from
+              <select required value={form.account} onChange={(e) => setForm({ ...form, account: e.target.value })}>
+                <option value="">Choose an account</option>
+                {data.cash_accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+              </select>
+            </label>
+          </div>
+          <p className="muted">
+            Lease liability {money(Math.round(pv * 100) / 100)} · right-of-use asset {money(Math.round((pv + Number(form.costs || 0)) * 100) / 100)}.
+            Use the rate implicit in the lease if you know it, otherwise your incremental borrowing rate. Leases of 12 months or less can be expensed instead.
+          </p>
+          <div className="form-actions">
+            <button type="button" onClick={() => setForm(null)}>Cancel</button>
+            <button className="primary" disabled={busy}>Record lease</button>
+          </div>
+        </form>
+      )}
+
+      <div className="card table-wrap">
+        {data.leases.length === 0 ? (
+          <EmptyState compact icon="money" title="No leases yet" line="Add office, vehicle or equipment leases longer than 12 months." />
+        ) : (
+          <table>
+            <thead><tr><th>Lease</th><th>Term</th><th className="num">Payment</th><th className="num">Rate</th><th className="num">Liability now</th><th className="num">ROU asset now</th><th>Posted</th><th /></tr></thead>
+            <tbody>
+              {data.leases.map((l) => (
+                <tr key={l.id} className={l.status === 'active' ? '' : 'muted'}>
+                  <td><button type="button" className="link" onClick={() => show(l.id)}>{l.name}</button>{l.lessor && <span className="muted"> {l.lessor}</span>}</td>
+                  <td>{formatDate(l.start_date)} – {formatDate(l.end_date)}</td>
+                  <td className="num">{money(l.payment)}</td>
+                  <td className="num">{Number(l.annual_rate)}%</td>
+                  <td className="num">{money(l.liability_now)}</td>
+                  <td className="num">{money(l.carrying_rou)}</td>
+                  <td>{l.posted} of {l.term_months}{l.due > 0 && <span className="error"> · {l.due} due</span>}</td>
+                  <td className="num">{l.posted === 0 && <button type="button" className="ghost small" disabled={busy} onClick={() => remove(l)}>Delete</button>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+
+      {open && data.schedule.length > 0 && (
+        <div className="card table-wrap">
+          <h2>Schedule: {data.leases.find((l) => l.id === open)?.name}</h2>
+          <table>
+            <thead><tr><th>Month</th><th>Ends</th><th className="num">Opening</th><th className="num">Interest</th><th className="num">Payment</th><th className="num">Closing</th><th className="num">Depreciation</th><th>Status</th></tr></thead>
+            <tbody>
+              {data.schedule.map((p) => (
+                <tr key={p.period_no}>
+                  <td>{p.period_no}</td>
+                  <td>{formatDate(p.period_end)}</td>
+                  <td className="num">{money(p.opening)}</td>
+                  <td className="num">{money(p.interest)}</td>
+                  <td className="num">{money(p.payment)}</td>
+                  <td className="num">{money(p.closing)}</td>
+                  <td className="num">{money(p.depreciation)}</td>
+                  <td>{p.posted ? 'Posted' : p.period_end <= today() ? 'Due' : ''}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
