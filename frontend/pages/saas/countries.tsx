@@ -18,7 +18,8 @@ type Pack = {
   tax_name: string | null; tax_standard: number | null; tax_reduced: number[]; tax_note: string | null;
   fiscal_year_start: string; week_starts: number; weekend: number[]; date_format: string; phone_prefix: string | null;
   checked_on: string; active: boolean; is_home: boolean;
-  coverage: { einvoice: boolean; payroll: boolean; tax: boolean; per_diem: boolean };
+  tax_return_every: string | null; tax_return_due_days: number | null;
+  coverage: { einvoice: boolean; payroll: boolean; tax: boolean; per_diem: boolean; tax_dates?: boolean };
 };
 
 const DAYS = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -30,8 +31,10 @@ const COVER: { key: keyof Pack['coverage']; label: string; href: string }[] = [
   { key: 'tax', label: 'Tax rules', href: '/saas/accounting/tax-engine' },
   { key: 'einvoice', label: 'E-invoicing', href: '/saas/accounting/e-invoicing' },
   { key: 'payroll', label: 'Payroll rules', href: '/saas/hr/payroll-rules' },
-  { key: 'per_diem', label: 'Per diems', href: '/saas/travel/policy' }
+  { key: 'per_diem', label: 'Per diems', href: '/saas/travel/policy' },
+  { key: 'tax_dates', label: 'Tax return dates', href: '/saas/governance/dates' }
 ];
+const EVERY: Record<string, string> = { month: 'Monthly', two_months: 'Every two months', quarter: 'Quarterly', year: 'Yearly' };
 
 const yearStart = (mmdd: string) => {
   const [m, d] = mmdd.split('-').map(Number);
@@ -66,6 +69,14 @@ function CountriesApp() {
     } catch (err: any) { toast.error('Couldn’t change countries', { detail: err.message }); }
   });
 
+  const addDates = () => run(async () => {
+    try {
+      const added = await rpc<number>('core', 'add_tax_dates', { p_count: 4 });
+      toast.success(added ? `${added} tax return dates added` : 'Your tax return dates are already up to date', { detail: added ? 'They are on Governance > Key dates, with a reminder 14 days before each one.' : undefined });
+      await load();
+    } catch (err: any) { toast.error('Couldn’t add tax dates', { detail: err.message }); }
+  });
+
   const mine = (packs || []).filter((p) => p.active);
   const regions = Array.from(new Set((packs || []).map((p) => p.region)));
   const view = (packs || [])
@@ -92,6 +103,18 @@ function CountriesApp() {
             <div className="card"><span className="stat-label">Still to set up</span><span className="stat-value">{gaps}</span><span className="muted">Tax, e-invoicing, payroll or per diems</span></div>
             <div className="card"><span className="stat-label">Countries with a pack</span><span className="stat-value">{packs.length}</span><span className="muted">More are added each release</span></div>
           </div>
+
+          {canChange && mine.some((p) => p.tax_return_every) && (
+            <div className="card">
+              <div className={styles.head}>
+                <div>
+                  <h2>Tax filing calendar</h2>
+                  <p className="muted small">Put the next four sales tax returns for every country you trade in onto Key dates, with a reminder 14 days before each one. Run it again any time; it never adds a date twice.</p>
+                </div>
+                <button className="primary" disabled={busy} onClick={addDates}>Add tax return dates</button>
+              </div>
+            </div>
+          )}
 
           <div className={styles.filters}>
             <label className="sr-only" htmlFor="country-search">Find a country</label>
@@ -120,6 +143,7 @@ function CountriesApp() {
                   {pack.is_home && <span className="badge approved">Home country</span>}
                   <dl className={styles.facts}>
                     <dt>Sales tax</dt><dd>{rate(pack)}</dd>
+                    {pack.tax_return_every && <><dt>Tax returns</dt><dd>{EVERY[pack.tax_return_every]}, due {pack.tax_return_due_days} days after the period</dd></>}
                     <dt>Fiscal year</dt><dd>Starts {yearStart(pack.fiscal_year_start)}</dd>
                     <dt>Week</dt><dd>Starts {DAYS[pack.week_starts]}, weekend {pack.weekend.map((d) => SHORT[d]).join(' and ')}</dd>
                     <dt>Dates</dt><dd>{pack.date_format}</dd>

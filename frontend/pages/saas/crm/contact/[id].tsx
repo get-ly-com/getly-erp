@@ -10,6 +10,7 @@ import { CustomValues } from '@/components/CustomFields';
 import { CrmIcon, RecordHeader, RecordSkeleton } from '@/components/CrmRecord';
 import EmptyState from '@/components/EmptyState';
 import { toast } from '@/components/Toast';
+import NextActions from '@/components/NextActions';
 import RecordTimeline from '@/components/RecordTimeline';
 import Timeline from '@/components/Timeline';
 import { api, money, queryId } from '@/lib/api';
@@ -94,6 +95,7 @@ function ContactApp() {
               </>
             )}
           />
+          <NextActions kind="contact" id={contact.id} />
           {contact.notes && <div className="card wrap">{contact.notes}</div>}
           <CustomValues entity="contact" values={contact.custom} />
           <div className="card table-wrap">

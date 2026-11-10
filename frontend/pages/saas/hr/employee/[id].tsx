@@ -5,6 +5,7 @@ import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import { Avatar, Balances, EMPLOYMENT_TYPES, EmployeeForm, LEAVE_WORDS, LeaveForm, PersonCell, employeeForm, fullName, leaveBadge, leaveDates } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
+import NextActions from '@/components/NextActions';
 import RecordTimeline from '@/components/RecordTimeline';
 import { EmployeeChecklists } from '@/components/HrWork';
 import Icon from '@/components/Icon';
@@ -163,6 +164,7 @@ function EmployeeApp() {
         ))}
       </div>
 
+      {(manager || isMe) && shown === 'overview' && <NextActions kind="employee" id={person.id} />}
       {shown === 'activity' && <RecordTimeline kind="employee" id={person.id} name={fullName(person)} />}
       {shown === 'overview' && (
         <>

@@ -3,6 +3,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
+import MeetingOutcome from '@/components/MeetingOutcome';
 import Modal from '@/components/Modal';
 import { dayLabel } from '@/components/SchedulerNav';
 import Skeleton from '@/components/Skeleton';
@@ -21,6 +22,7 @@ function MeetingsApp() {
   const [editing, setEditing] = useState<any>(null);
   const [error, setError] = useState('');
   const [copied, setCopied] = useState('');
+  const [outcome, setOutcome] = useState<any>(null);
 
   const load = async () => {
     try {
@@ -161,6 +163,7 @@ function MeetingsApp() {
                         <button type="button" className="ghost small danger" disabled={busy} onClick={() => cancel(meeting)}>Cancel</button>
                       </>
                     )}
+                    <button type="button" className="small always" onClick={() => setOutcome(meeting)}><Icon name="docs" size={14} />Notes and actions</button>
                     <button type="button" className="small always" onClick={() => copyLink(meeting)} aria-live="polite">
                       <Icon name={copied === meeting.id ? 'check' : 'copy'} size={14} />{copied === meeting.id ? 'Copied' : 'Copy link'}
                     </button>
@@ -175,6 +178,7 @@ function MeetingsApp() {
 
       <p className="muted small">Calls run on Jitsi Meet, a free video service. Anyone with a meeting&apos;s link can join, so share it only with the people you invite. Video bookings from <Link href="/saas/scheduler">Scheduler</Link> show here too.</p>
 
+      {outcome && <MeetingOutcome meeting={outcome} onClose={() => setOutcome(null)} />}
       {editing && setup && <MeetingForm initial={editing} timeZone={setup.settings.time_zone} onClose={() => setEditing(null)} onSaved={load} />}
     </div>
   );
