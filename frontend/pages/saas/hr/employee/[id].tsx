@@ -12,6 +12,9 @@ import Icon from '@/components/Icon';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, queryId, today } from '@/lib/api';
+import { rpc } from '@/lib/db';
+import Modal from '@/components/Modal';
+import peopleStyles from '@/styles/people.module.css';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/hr.module.css';
@@ -20,7 +23,7 @@ export default function EmployeePage() {
   return <AppShell><EmployeeApp /></AppShell>;
 }
 
-type Tab = 'overview' | 'activity' | 'leave' | 'pay' | 'checklists' | 'documents';
+type Tab = 'overview' | 'activity' | 'leave' | 'pay' | 'goals' | 'checklists' | 'documents';
 
 function EmployeeApp() {
   const router = useRouter();
@@ -57,6 +60,10 @@ function EmployeeApp() {
   useEffect(() => {
     load();
   }, [id]);
+
+  useEffect(() => {
+    if (router.query.tab === 'goals') setTab('goals');
+  }, [router.query.tab]);
 
   const { busy, run: once } = useSubmit();
   const remove = () => once(async () => {
@@ -126,6 +133,7 @@ function EmployeeApp() {
     ...(manager || isMe ? [{ id: 'activity' as Tab, label: 'Across all apps' }] : []),
     ...(person.balances ? [{ id: 'leave' as Tab, label: 'Leave', count: waiting || undefined }] : []),
     ...(payroll ? [{ id: 'pay' as Tab, label: 'Pay' }] : []),
+    ...(manager || isMe ? [{ id: 'goals' as Tab, label: 'Goals' }] : []),
     { id: 'checklists', label: 'Checklists' },
     ...(manager || isMe ? [{ id: 'documents' as Tab, label: 'Documents' }] : [])
   ];
@@ -283,6 +291,8 @@ function EmployeeApp() {
       {shown === 'checklists' && (
         <EmployeeChecklists employee={person} manager={manager} isMe={isMe} isTheirManager={Boolean(myId) && person.manager_id === myId} />
       )}
+
+      {shown === 'goals' && (manager || isMe) && <EmployeeGoals employee={person} />}
 
       {shown === 'documents' && (manager || isMe) && <EmployeeDocuments employee={person} manager={manager} />}
 
@@ -473,5 +483,215 @@ function EmployeeDocuments({ employee, manager }: { employee: any; manager: bool
         </form>
       )}
     </div>
+  );
+}
+
+// Goals and check-ins. Owners and admins, or the person themself, can see and update them.
+const GOAL_STATES: Record<string, { label: string; badge: string }> = {
+  on_track: { label: 'On track', badge: 'active' },
+  at_risk: { label: 'At risk', badge: 'pending' },
+  off_track: { label: 'Off track', badge: 'overdue' },
+  done: { label: 'Done', badge: 'done' }
+};
+const CONFIDENCE: Record<number, string> = { 1: 'Very unlikely', 2: 'Unlikely', 3: 'Not sure', 4: 'Likely', 5: 'Very likely' };
+const amount = (value: any, unit?: string) => `${Number(value).toLocaleString()}${unit ? ` ${unit}` : ''}`;
+const blankGoal = { title: '', measure: '', start_value: '0', target_value: '100', unit: '', due_date: '', weight: '1', status: 'on_track' };
+
+function EmployeeGoals({ employee }: { employee: any }) {
+  const [goals, setGoals] = useState<any[] | null>(null);
+  const [error, setError] = useState('');
+  const [editing, setEditing] = useState<any>(null);
+  const [checking, setChecking] = useState<any>(null);
+  const [open, setOpen] = useState('');
+  const { busy, run } = useSubmit();
+
+  const load = async () => {
+    try {
+      setGoals(await rpc('hr', 'goals_list', { p_employee: employee.id }));
+      setError('');
+    } catch (err: any) {
+      setError(err.message);
+    }
+  };
+  useEffect(() => {
+    load();
+  }, [employee.id]);
+
+  const remove = (goal: any) => run(async () => {
+    if (!window.confirm(`Delete the goal "${goal.title}" and its check-ins? This can't be undone.`)) return;
+    try {
+      await rpc('hr', 'goal_delete', { p_goal: goal.id });
+      await load();
+      toast.success('Goal deleted');
+    } catch (err: any) {
+      toast.error('Could not delete the goal', { detail: err.message });
+    }
+  });
+
+  if (error && !goals) return <p className="error">{error}</p>;
+  if (!goals) return <SkeletonTable rows={3} columns={3} />;
+
+  return (
+    <div className="stack">
+      <div className="page-head">
+        <div>
+          <h2>Goals</h2>
+          <p className="muted">What {employee.first_name || 'this person'} is working toward, and how it is going.</p>
+        </div>
+        <button className="primary always" onClick={() => setEditing({ ...blankGoal })}>New goal</button>
+      </div>
+
+      {goals.length === 0 ? (
+        <div className="card"><EmptyState icon="check" title="No goals yet" line="Add a goal with a target, then check in as progress is made." /></div>
+      ) : goals.map((goal) => {
+        const state = GOAL_STATES[goal.status] || GOAL_STATES.on_track;
+        return (
+          <div key={goal.id} className="card stack">
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'flex-start' }}>
+              <div>
+                <strong>{goal.title}</strong> <span className={`badge ${state.badge}`}>{state.label}</span>
+                {goal.measure && <div className="muted small">{goal.measure}</div>}
+                <div className="muted small">
+                  {goal.due_date ? `Due ${formatDate(goal.due_date)}` : 'No due date'}{goal.weight > 1 ? ` · weight ${goal.weight}` : ''}
+                </div>
+              </div>
+              <div className="row-actions">
+                {goal.status !== 'done' && <button className="small primary always" onClick={() => setChecking(goal)}>Check in</button>}
+                <button className="small always" onClick={() => setEditing({
+                  ...goal, start_value: String(goal.start_value), target_value: String(goal.target_value), weight: String(goal.weight),
+                  measure: goal.measure || '', unit: goal.unit || '', due_date: goal.due_date || ''
+                })}>Edit</button>
+                <button className="small danger always" disabled={busy} onClick={() => remove(goal)}>Delete</button>
+              </div>
+            </div>
+            <div>
+              <div className={peopleStyles.progress} aria-label={`${Math.round(goal.progress)}% of the way there`}><span style={{ width: `${goal.progress}%` }} /></div>
+              <div className="muted small">
+                {amount(goal.current_value, goal.unit)} of {amount(goal.target_value, goal.unit)} · {Math.round(goal.progress)}%
+                {Number(goal.start_value) !== 0 && ` (started at ${amount(goal.start_value, goal.unit)})`}
+              </div>
+            </div>
+            {goal.checkins.length > 0 && (
+              <div>
+                <button type="button" className="small always" onClick={() => setOpen(open === goal.id ? '' : goal.id)}>
+                  {open === goal.id ? 'Hide' : 'Show'} check-ins ({goal.checkins.length})
+                </button>
+                {open === goal.id && (
+                  <div className="table-wrap" style={{ marginTop: 8 }}>
+                    <table>
+                      <thead><tr><th>When</th><th>Value</th><th>Confidence</th><th>Note</th></tr></thead>
+                      <tbody>
+                        {goal.checkins.map((row: any) => (
+                          <tr key={row.id}>
+                            <td>{formatDate(row.created_at)}</td>
+                            <td>{amount(row.value, goal.unit)}</td>
+                            <td>{row.confidence ? `${row.confidence}/5 · ${CONFIDENCE[row.confidence]}` : 'Not given'}</td>
+                            <td className="wrap">{row.note || ''}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        );
+      })}
+
+      {editing && (
+        <GoalForm employeeId={employee.id} initial={editing} onClose={() => setEditing(null)}
+          onSaved={async () => { setEditing(null); await load(); toast.success('Goal saved'); }} />
+      )}
+      {checking && (
+        <CheckInForm goal={checking} onClose={() => setChecking(null)}
+          onSaved={async (result: any) => {
+            setChecking(null);
+            await load();
+            toast.success('Check-in saved', { detail: `${GOAL_STATES[result.status]?.label || 'Updated'} · ${Math.round(result.progress)}% of the way there.` });
+          }} />
+      )}
+    </div>
+  );
+}
+
+function GoalForm({ employeeId, initial, onClose, onSaved }: { employeeId: string; initial: any; onClose: () => void; onSaved: () => void }) {
+  const [form, setForm] = useState<any>(initial);
+  const [error, setError] = useState('');
+  const { busy, run } = useSubmit();
+  const set = (key: string) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm({ ...form, [key]: event.target.value });
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    run(async () => {
+      try {
+        const { checkins, progress, ...data } = form;
+        await rpc('hr', 'goal_save', { p_data: { ...data, employee_id: employeeId } });
+        onSaved();
+      } catch (err: any) {
+        setError(err.message);
+      }
+    });
+  };
+  return (
+    <Modal title={initial.id ? 'Edit goal' : 'New goal'} onClose={onClose}>
+      <form onSubmit={submit}>
+        <label>Goal<input required maxLength={200} value={form.title} onChange={set('title')} placeholder="For example, close 10 new deals" /></label>
+        <label style={{ marginTop: 12 }}>How it is measured<input maxLength={300} value={form.measure} onChange={set('measure')} placeholder="For example, signed contracts in the CRM" /></label>
+        <div className="form-grid" style={{ marginTop: 12 }}>
+          <label>Starts at<input type="number" step="any" required value={form.start_value} onChange={set('start_value')} /></label>
+          <label>Target<input type="number" step="any" required value={form.target_value} onChange={set('target_value')} /></label>
+          <label>Unit<input maxLength={30} value={form.unit} onChange={set('unit')} placeholder="deals, %, hours" /></label>
+          <label>Due<input type="date" value={form.due_date} onChange={set('due_date')} /></label>
+          <label>Weight<input type="number" min="1" max="100" value={form.weight} onChange={set('weight')} /></label>
+          {initial.id && (
+            <label>Status<select value={form.status} onChange={set('status')}>
+              {Object.entries(GOAL_STATES).map(([key, row]) => <option key={key} value={key}>{row.label}</option>)}
+            </select></label>
+          )}
+        </div>
+        {error && <p className="error">{error}</p>}
+        <div className="form-actions">
+          <button className="primary" disabled={busy}>{initial.id ? 'Save' : 'Add goal'}</button>
+          <button type="button" onClick={onClose}>Cancel</button>
+        </div>
+      </form>
+    </Modal>
+  );
+}
+
+function CheckInForm({ goal, onClose, onSaved }: { goal: any; onClose: () => void; onSaved: (result: any) => void }) {
+  const [value, setValue] = useState(String(goal.current_value));
+  const [note, setNote] = useState('');
+  const [confidence, setConfidence] = useState('4');
+  const [error, setError] = useState('');
+  const { busy, run } = useSubmit();
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    run(async () => {
+      try {
+        onSaved(await rpc('hr', 'goal_checkin', { p_goal: goal.id, p_data: { value, note, confidence } }));
+      } catch (err: any) {
+        setError(err.message);
+      }
+    });
+  };
+  return (
+    <Modal title={`Check in: ${goal.title}`} onClose={onClose}>
+      <form onSubmit={submit}>
+        <div className="form-grid">
+          <label>Where it is now{goal.unit ? ` (${goal.unit})` : ''}<input type="number" step="any" required value={value} onChange={(e) => setValue(e.target.value)} /></label>
+          <label>How likely is the target?<select value={confidence} onChange={(e) => setConfidence(e.target.value)}>
+            {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} · {CONFIDENCE[n]}</option>)}
+          </select></label>
+        </div>
+        <label style={{ marginTop: 12 }}>Note<textarea rows={3} maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} placeholder="What moved, and what is in the way" /></label>
+        <p className="muted small">The target is {amount(goal.target_value, goal.unit)}. Reaching it marks the goal done.</p>
+        {error && <p className="error">{error}</p>}
+        <div className="form-actions">
+          <button className="primary" disabled={busy}>Save check-in</button>
+          <button type="button" onClick={onClose}>Cancel</button>
+        </div>
+      </form>
+    </Modal>
   );
 }
