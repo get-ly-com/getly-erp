@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
+import AbTestCard, { AbTest } from '@/components/AbTestCard';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -65,6 +66,8 @@ function CampaignApp() {
   const [dirty, setDirty] = useState(false);
   const [error, setError] = useState('');
   const [scheduling, setScheduling] = useState(false);
+  const [ab, setAb] = useState<AbTest | null>(null);
+  const [abKey, setAbKey] = useState(0);
   const { busy, run } = useSubmit();
 
   const load = useCallback(async () => {
@@ -178,6 +181,9 @@ function CampaignApp() {
             <BlockEditor blocks={form.blocks} disabled={!editable} onChange={(blocks) => set({ blocks })} />
           </section>
 
+          <AbTestCard campaignId={c.id} subjectA={form.subject} blocksA={form.blocks} canEdit={canEdit} refreshKey={abKey} onState={setAb}
+            editor={(blocks, onChange) => <BlockEditor blocks={blocks} disabled={!editable} onChange={onChange} />} />
+
           <AudienceCard form={form} tags={detail.tags} disabled={!editable} onChange={(audience) => set({ audience })} />
 
           <section className="card">
@@ -199,7 +205,8 @@ function CampaignApp() {
         </div>
       </div>
 
-      {scheduling && <ScheduleModal detail={detail} form={form} dirty={dirty} save={save} onClose={() => setScheduling(false)} onDone={load} />}
+      {scheduling && <ScheduleModal detail={detail} form={form} dirty={dirty} save={save} ab={!!ab?.enabled && (ab.stage === 'ready' || ab.stage === 'waiting')}
+        onClose={() => setScheduling(false)} onDone={() => { load(); setAbKey((n) => n + 1); }} />}
     </div>
   );
 }
@@ -395,8 +402,8 @@ function Results({ detail }: { detail: Detail }) {
 
 const localInput = (date: Date) => new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
-function ScheduleModal({ detail, form, dirty, save, onClose, onDone }: {
-  detail: Detail; form: Form; dirty: boolean; save: (quiet?: boolean) => Promise<boolean>; onClose: () => void; onDone: () => void;
+function ScheduleModal({ detail, form, dirty, save, ab, onClose, onDone }: {
+  detail: Detail; form: Form; dirty: boolean; save: (quiet?: boolean) => Promise<boolean>; ab?: boolean; onClose: () => void; onDone: () => void;
 }) {
   const [when, setWhen] = useState<'now' | 'later'>(detail.campaign.scheduled_at ? 'later' : 'now');
   const [at, setAt] = useState(() => localInput(detail.campaign.scheduled_at ? new Date(detail.campaign.scheduled_at) : new Date(Date.now() + 3600 * 1000)));
@@ -409,10 +416,15 @@ function ScheduleModal({ detail, form, dirty, save, onClose, onDone }: {
       setError('');
       if (dirty && !(await save(true))) return;
       try {
-        const result = await rpc<{ scheduled_at: string; reach: number }>('marketing', 'schedule_campaign', {
-          p_id: detail.campaign.id, p_at: when === 'now' ? null : new Date(at).toISOString()
+        const p_at = when === 'now' ? null : new Date(at).toISOString();
+        const result = ab
+          ? await rpc<{ scheduled_at: string; reach: number; test_size: number }>('marketing', 'ab_schedule', { p_campaign: detail.campaign.id, p_at })
+          : await rpc<{ scheduled_at: string; reach: number; test_size?: number }>('marketing', 'schedule_campaign', { p_id: detail.campaign.id, p_at });
+        toast.success(ab ? 'A/B test scheduled' : when === 'now' ? 'Sending now' : 'Scheduled', {
+          detail: ab
+            ? `${result.test_size} of ${result.reach} people get version A or B ${when === 'now' ? 'within a minute' : dateTimeText(result.scheduled_at)}. The winner goes to the rest.`
+            : `${result.reach} ${result.reach === 1 ? 'person' : 'people'}, ${when === 'now' ? 'starting within a minute' : dateTimeText(result.scheduled_at)}.`
         });
-        toast.success(when === 'now' ? 'Sending now' : 'Scheduled', { detail: `${result.reach} ${result.reach === 1 ? 'person' : 'people'}, ${when === 'now' ? 'starting within a minute' : dateTimeText(result.scheduled_at)}.` });
         onClose();
         onDone();
       } catch (err: any) { setError(err.message); }
@@ -432,7 +444,7 @@ function ScheduleModal({ detail, form, dirty, save, onClose, onDone }: {
         </ul>
         {error && <p className="error">{error}</p>}
         <div className="form-actions">
-          <button className="primary" disabled={busy}>{when === 'now' ? 'Send now' : 'Schedule'}</button>
+          <button className="primary" disabled={busy}>{ab ? (when === 'now' ? 'Start the test now' : 'Schedule the test') : when === 'now' ? 'Send now' : 'Schedule'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

@@ -6,6 +6,7 @@ import { useRouter } from 'next/router';
 export const SECTIONS = [
   { name: 'Campaigns', path: '/saas/marketing' },
   { name: 'WhatsApp', path: '/saas/marketing/whatsapp' },
+  { name: 'SMS', path: '/saas/marketing/sms' },
   { name: 'Landing pages', path: '/saas/marketing/pages' },
   { name: 'Attribution', path: '/saas/marketing/attribution' },
   { name: 'Unsubscribes', path: '/saas/marketing/audience' },
