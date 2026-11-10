@@ -18,6 +18,7 @@ export const GROUPS = [
     name: 'Purchases',
     sections: [
       { name: 'Bills', path: '/saas/accounting/bills' },
+      { name: 'Bill inbox', path: '/saas/accounting/bill-inbox' },
       { name: 'Bill approvals', path: '/saas/accounting/bill-approvals' },
       { name: 'Payment runs', path: '/saas/accounting/payment-runs' },
       { name: 'Purchase orders', path: '/saas/accounting/purchase-orders' },
@@ -28,8 +29,11 @@ export const GROUPS = [
     name: 'Banking and tax',
     sections: [
       { name: 'Banking', path: '/saas/accounting/banking' },
+      { name: 'Bank feeds', path: '/saas/accounting/bank-feeds' },
       { name: 'Tax', path: '/saas/accounting/taxes' },
       { name: 'Tax returns', path: '/saas/accounting/tax-returns' },
+      { name: 'Tax engine', path: '/saas/accounting/tax-engine' },
+      { name: 'Withholding and 1099', path: '/saas/accounting/withholding' },
       { name: 'E-invoicing', path: '/saas/accounting/e-invoicing' },
       { name: 'Currencies', path: '/saas/accounting/currencies' }
     ]
@@ -44,6 +48,8 @@ export const GROUPS = [
       { name: 'Provisions', path: '/saas/accounting/provisions' },
       { name: 'Prepayments and accruals', path: '/saas/accounting/prepayments' },
       { name: 'Budgets', path: '/saas/accounting/budgets' },
+      { name: 'Planning', path: '/saas/accounting/planning' },
+      { name: 'Allocations', path: '/saas/accounting/allocations' },
       { name: 'Cost centers', path: '/saas/accounting/cost-centers' }
     ]
   },
@@ -53,7 +59,8 @@ export const GROUPS = [
       { name: 'Chart of accounts', path: '/saas/accounting/accounts' },
       { name: 'Journal', path: '/saas/accounting/journal' },
       { name: 'General ledger', path: '/saas/accounting/ledger' },
-      { name: 'Trial balance', path: '/saas/accounting/trial-balance' }
+      { name: 'Trial balance', path: '/saas/accounting/trial-balance' },
+      { name: 'Books', path: '/saas/accounting/books' }
     ]
   },
   {
@@ -68,7 +75,8 @@ export const GROUPS = [
       { name: 'Group reporting and EPS', path: '/saas/accounting/group-reporting' },
       { name: 'Operating segments', path: '/saas/accounting/segments' },
       { name: 'Related parties', path: '/saas/accounting/related-parties' },
-      { name: 'Disclosure notes', path: '/saas/accounting/disclosures' }
+      { name: 'Disclosure notes', path: '/saas/accounting/disclosures' },
+      { name: 'iXBRL filing', path: '/saas/accounting/ixbrl' }
     ]
   },
   {
@@ -78,7 +86,9 @@ export const GROUPS = [
       { name: 'Month-end close', path: '/saas/accounting/close' },
       { name: 'Period end', path: '/saas/accounting/period-end' },
       { name: 'Company group', path: '/saas/accounting/group' },
-      { name: 'Controls', path: '/saas/accounting/controls' }
+      { name: 'Controls', path: '/saas/accounting/controls' },
+      { name: 'Segregation of duties', path: '/saas/accounting/sod' },
+      { name: 'Anomalies', path: '/saas/accounting/anomalies' }
     ]
   }
 ];

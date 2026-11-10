@@ -1965,6 +1965,9 @@ app.delete('/bank/rules/:id', (req, res) => callLedger(req, res, 'delete_bank_ru
   p_id: requireId(req.params.id, 'a rule')
 })));
 
+require('./bank-feeds')(app, { ledger, sendError, UUID });
+require('./bill-capture')(app, { sendError, UUID });
+
 // Error handler
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
