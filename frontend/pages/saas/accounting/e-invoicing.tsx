@@ -15,6 +15,7 @@ import { currentTenantId, rpc } from '@/lib/db';
 import { CATEGORIES, categoryName, docStatus, DocStatus, ENVIRONMENTS, EXEMPTIONS, ID_SCHEMES, KIND } from '@/lib/einvoice';
 import { qrSvgPath } from '@/lib/qr';
 import useSubmit from '@/lib/useSubmit';
+import { linesForBooks, readZatcaXml, ZatcaDoc } from '@/lib/zatcaRead';
 import e from '@/styles/einvoice.module.css';
 
 export default function EInvoicing() {
@@ -40,7 +41,7 @@ type Data = {
   events: { id: string; step: string; ok: boolean; message: string; created_at: string }[];
 };
 
-type Tab = 'invoices' | 'setup' | 'details' | 'countries';
+type Tab = 'invoices' | 'imported' | 'setup' | 'details' | 'countries';
 const when = (v: string | null | undefined) => (v ? new Date(v).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '');
 
 function EInvoicingApp() {
@@ -51,10 +52,18 @@ function EInvoicingApp() {
   const [error, setError] = useState('');
   const [tab, setTab] = useState<Tab | null>(null);
   const [open, setOpen] = useState<string | null>(null);
+  const [imported, setImported] = useState<Imported[]>([]);
 
   const load = useCallback(async () => {
     try {
-      const next = await rpc<Data>('einvoice', 'overview');
+      const [next, recorded] = await Promise.all([
+        rpc<Data>('einvoice', 'overview'),
+        rpc<Imported[]>('einvoice', 'imports_list').catch(() => [] as Imported[])
+      ]);
+      // Documents recorded from InvoiceQ were already cleared there, so they never wait to be sent
+      const done = new Set(recorded.map((d) => d.invoice_id).filter(Boolean));
+      next.pending = next.pending.filter((x) => !(x.source_type === 'invoice' && done.has(x.source_id)));
+      setImported(recorded);
       setData(next);
       setError('');
       setTab((t) => t || (next.profile?.status === 'active' ? 'invoices' : 'setup'));
@@ -63,7 +72,7 @@ function EInvoicingApp() {
   useEffect(() => { load(); }, [load]);
   useEffect(() => {
     const q = router.query.tab;
-    if (q === 'invoices' || q === 'setup' || q === 'details' || q === 'countries') setTab(q);
+    if (q === 'invoices' || q === 'imported' || q === 'setup' || q === 'details' || q === 'countries') setTab(q);
   }, [router.query.tab]);
 
   const head = <PageHead title="E-invoicing" line="Send invoices to the tax authority the way the law asks: signed, numbered in an unbroken chain, with a QR code. Saudi Arabia (ZATCA) works today; more countries are on the way." />;
@@ -82,12 +91,13 @@ function EInvoicingApp() {
       {p && p.environment !== 'production' && !data.is_demo && <p className="notice">You’re connected to ZATCA’s {env?.label.toLowerCase()}. Nothing here counts for tax until you switch to production.</p>}
 
       <div className="tabs" role="tablist">
-        {([['invoices', 'Invoices'], ['setup', 'Setup'], ['details', 'Tax rates and customers'], ['countries', 'Countries']] as [Tab, string][]).map(([id, label]) => (
+        {([['invoices', 'Invoices'], ['imported', 'From InvoiceQ'], ['setup', 'Setup'], ['details', 'Tax rates and customers'], ['countries', 'Countries']] as [Tab, string][]).map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} className={`${tab === id ? 'active' : ''} always`} onClick={() => setTab(id)}>{label}</button>
         ))}
       </div>
 
       {tab === 'invoices' && <InvoicesTab data={data} canEdit={canEdit} onOpen={setOpen} reload={load} goSetup={() => setTab('setup')} />}
+      {tab === 'imported' && <ImportTab imported={imported} canEdit={canEdit} reload={load} />}
       {tab === 'setup' && <SetupTab data={data} canEdit={canEdit && account?.isManager !== false} reload={load} />}
       {tab === 'details' && <DetailsTab data={data} canEdit={canEdit} reload={load} />}
       {tab === 'countries' && <CountriesTab schemes={data.schemes} />}
@@ -712,3 +722,133 @@ function CountriesTab({ schemes }: { schemes: Scheme[] }) {
     </section>
   );
 }
+
+// ---------- From InvoiceQ ----------
+
+type Imported = { id: string; kind: string; flow: string | null; number: string; issue_date: string; buyer_name: string | null; total: number; vat: number; invoice_id: string | null; uuid: string };
+type Staged = { file: string; xml: string; doc: ZatcaDoc | null; error?: string; check?: any; result?: any };
+
+function ImportTab({ imported, canEdit, reload }: { imported: Imported[]; canEdit: boolean; reload: () => void }) {
+  const [staged, setStaged] = useState<Staged[]>([]);
+  const { busy, run } = useSubmit();
+
+  const payload = (doc: ZatcaDoc) => ({ ...doc, lines: linesForBooks(doc) });
+
+  const choose = (files: FileList | null) => run(async () => {
+    if (!files?.length) return;
+    const read: Staged[] = [];
+    for (const f of Array.from(files).slice(0, 200)) {
+      const xml = await f.text();
+      try { read.push({ file: f.name, xml, doc: readZatcaXml(xml, 'invoiceq') }); }
+      catch (err: any) { read.push({ file: f.name, xml, doc: null, error: err.message }); }
+    }
+    // Invoices before the credit notes that refer to them
+    read.sort((a, b) => (a.doc?.kind === 'credit' ? 1 : 0) - (b.doc?.kind === 'credit' ? 1 : 0) || (a.doc?.issue_date || '').localeCompare(b.doc?.issue_date || ''));
+    for (const s of read) {
+      if (!s.doc) continue;
+      try { s.check = await rpc('einvoice', 'import_zatca', { p_doc: payload(s.doc), p_xml: s.xml, p_dry: true }); }
+      catch (err: any) { s.check = { status: 'failed', message: err.message }; }
+    }
+    setStaged(read);
+  });
+
+  const ready = staged.filter((s) => s.doc && ['ready'].includes(s.check?.status));
+  // A credit note whose invoice is in this same batch shows "import the original first" in the preview
+  const waiting = staged.filter((s) => s.doc?.kind === 'credit' && s.check?.status === 'failed' && /original invoice/.test(s.check?.message || '')
+    && staged.some((o) => o.doc?.kind !== 'credit' && o.doc?.number === s.doc?.billing_reference && o.check?.status === 'ready'));
+
+  const record = () => run(async () => {
+    let done = 0; let failed = 0;
+    for (const s of [...ready, ...waiting]) {
+      try {
+        s.result = await rpc('einvoice', 'import_zatca', { p_doc: payload(s.doc!), p_xml: s.xml, p_dry: false });
+        if (s.result.status === 'recorded') done++; else failed++;
+      } catch (err: any) { s.result = { status: 'failed', message: err.message }; failed++; }
+    }
+    setStaged([...staged]);
+    if (done) toast.success(`${done} ${done === 1 ? 'document' : 'documents'} recorded in the books`, { detail: 'Each one is posted to sales, VAT and receivables, and can’t be sent to ZATCA twice.' });
+    if (failed) toast.error(`${failed} not recorded`, { detail: 'See the reason next to each file.' });
+    reload();
+  });
+
+  const statusOf = (s: Staged) => {
+    const r = s.result || s.check;
+    if (s.error) return <><span className="badge failed">Can’t read</span><span className="muted small" style={{ display: 'block' }}>{s.error}</span></>;
+    if (!r) return null;
+    if (r.status === 'recorded') return <span className="badge paid">Recorded</span>;
+    if (r.status === 'ready') return <><span className="badge approved">Ready</span>{r.new_customer && <span className="muted small" style={{ display: 'block' }}>Adds customer {r.customer}</span>}{r.against && <span className="muted small" style={{ display: 'block' }}>Against {r.against}</span>}</>;
+    if (r.status === 'duplicate') return <span className="badge inactive">Already recorded</span>;
+    if (waiting.includes(s)) return <><span className="badge pending">After its invoice</span><span className="muted small" style={{ display: 'block' }}>Recorded right after {s.doc?.billing_reference}</span></>;
+    return <><span className="badge failed">Won’t record</span><span className="muted small" style={{ display: 'block' }}>{r.message}</span></>;
+  };
+
+  return (
+    <div className="stack">
+      <div className="card">
+        <h3 style={{ marginTop: 0 }}>Record invoices issued in InvoiceQ</h3>
+        <p className="muted" style={{ marginTop: 0 }}>
+          In InvoiceQ, download the cleared ZATCA XML of your invoices, credit notes and debit notes, then choose the files here.
+          Get-ly checks each one, shows what it will post, and records it in your books with its own number. Nothing is sent to ZATCA again.
+        </p>
+        {canEdit && (
+          <label className="button primary" style={{ display: 'inline-flex', cursor: 'pointer' }}>
+            Choose XML files
+            <input type="file" accept=".xml,text/xml,application/xml" multiple hidden disabled={busy} onChange={(ev) => { choose(ev.target.files); ev.target.value = ''; }} />
+          </label>
+        )}
+      </div>
+
+      {staged.length > 0 && (
+        <div className="card table-wrap">
+          <h2>Check before recording <span className="muted small">{ready.length + waiting.length} of {staged.length} ready</span></h2>
+          <table>
+            <thead><tr><th>Document</th><th>Buyer</th><th>Date</th><th className="num">VAT</th><th className="num">Total</th><th>Result</th></tr></thead>
+            <tbody>
+              {staged.map((s, i) => (
+                <tr key={i}>
+                  <td>{s.doc ? <><strong>{s.doc.number}</strong> <span className="muted small">{KIND_LABEL[s.doc.kind]}{s.doc.flow ? ` · ${s.doc.flow === 'standard' ? 'B2B' : 'B2C'}` : ''}</span></> : s.file}</td>
+                  <td className="wrap">{s.doc?.buyer_name || (s.doc?.flow === 'simplified' ? 'Cash customer' : '')}{s.doc?.buyer_vat && <span className="muted small" style={{ display: 'block' }}>VAT {s.doc.buyer_vat}</span>}</td>
+                  <td>{s.doc?.issue_date ? formatDate(s.doc.issue_date) : ''}</td>
+                  <td className="num">{s.doc && <Amount value={s.doc.vat_total} />}</td>
+                  <td className="num">{s.doc && <Amount value={s.doc.total_incl} />}</td>
+                  <td>{statusOf(s)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {canEdit && (
+            <div className="form-actions">
+              <button className="primary" disabled={busy || ready.length + waiting.length === 0 || staged.every((s) => s.result)} onClick={record}>
+                Record {ready.length + waiting.length} in the books
+              </button>
+              <button className="ghost" disabled={busy} onClick={() => setStaged([])}>Clear</button>
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="card table-wrap">
+        <h2>Recorded from InvoiceQ</h2>
+        {imported.length === 0 ? <EmptyState compact icon="invoice" title="Nothing recorded yet" line="Choose your InvoiceQ XML files above to bring them into your books." /> : (
+          <table>
+            <thead><tr><th>Document</th><th>Buyer</th><th>Date</th><th className="num">VAT</th><th className="num">Total</th><th /></tr></thead>
+            <tbody>
+              {imported.map((d) => (
+                <tr key={d.id}>
+                  <td><strong>{d.number}</strong> <span className="muted small">{KIND_LABEL[d.kind] || d.kind}</span></td>
+                  <td className="wrap">{d.buyer_name}</td>
+                  <td>{formatDate(d.issue_date)}</td>
+                  <td className="num"><Amount value={d.vat} /></td>
+                  <td className="num"><Amount value={d.total} /></td>
+                  <td>{d.invoice_id && <Link className="small" href={`/saas/accounting/invoice/${d.invoice_id}`}>Open invoice</Link>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const KIND_LABEL: Record<string, string> = { invoice: 'Invoice', credit: 'Credit note', debit: 'Debit note' };
