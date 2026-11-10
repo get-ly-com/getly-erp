@@ -16,6 +16,7 @@ type Action = { id: string; kind: string; title: string; detail: string; link: s
 type Feed = { actions: Action[]; note?: string; unavailable?: string[] };
 
 const MAX_QUESTION = 500;
+const HISTORY_TURNS = 6;
 const EXPLAIN_MONTH = 'Explain my month so far in plain words: how sales, money in and out, and profit compare with last month, what stands out, and the two or three things I should do next.';
 const SUGGESTIONS = ['Did we sell more than last month?', 'Who owes us the most?', 'What did we spend the most on?'];
 
@@ -251,7 +252,9 @@ function Ask() {
     setError('');
     setPending(shown);
     try {
-      const result = await api.post('/api/analytics/assistant/ask', { question: text });
+      // The last few turns of this conversation, so follow-ups like "and last month?" make sense
+      const history = turns.slice(-HISTORY_TURNS).map((turn) => ({ question: turn.question.slice(0, MAX_QUESTION), answer: turn.text.slice(0, 1500) }));
+      const result = await api.post('/api/analytics/assistant/ask', history.length ? { question: text, history } : { question: text });
       setTurns((list) => [...list, { question: shown, text: result.answer }]);
       if (text === question.trim()) setQuestion('');
       try {

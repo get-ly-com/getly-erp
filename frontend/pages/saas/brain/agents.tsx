@@ -34,6 +34,13 @@ type Data = {
   role: string; base: string; email_connected: boolean; is_demo: boolean; settings: Setting[]; proposals: Proposal[];
   audit: { id: string; proposal_id: string | null; agent: AgentKey; at: string; actor_email: string | null; action: string; detail: any }[];
 };
+type Policy = {
+  agent: AgentKey; mode: 'off' | 'suggest' | 'auto'; auto_approve_below: number | null; daily_action_cap: number | null;
+  daily_spend_cap: number | null; paused: boolean; updated_at: string; updated_by_email: string | null;
+};
+type Block = { id: string; agent: AgentKey; proposal_id: string | null; rule: string; message: string; detail: any; at: string };
+type Limits = { policies: Policy[]; blocks: Block[] };
+const MODE_TEXT: Record<Policy['mode'], string> = { off: 'Off', suggest: 'Suggest only', auto: 'Auto below an amount' };
 
 const AGENTS: Record<AgentKey, { name: string; icon: string; line: string; auto: boolean; limitLabel?: string }> = {
   collections: { name: 'Collections', icon: 'invoice', line: 'Drafts a reminder for each overdue invoice, in your follow-up wording, with the right step for how late it is.', auto: true, limitLabel: 'Most reminders per run' },
@@ -46,7 +53,7 @@ const STATUS_PILL: Record<Proposal['status'], string> = { pending: 'pending', ap
 const STATUS_TEXT: Record<Proposal['status'], string> = { pending: 'Waiting for you', approved: 'Approved', done: 'Done', rejected: 'Turned down', failed: 'Didn’t work', expired: 'Replaced' };
 const ACTION_TEXT: Record<string, string> = {
   proposed: 'Prepared a proposal', ran: 'Ran and found nothing', approved: 'Approved', rejected: 'Turned down', done: 'Carried out',
-  failed: 'Couldn’t carry it out', replaced: 'Replaced by a newer run', settings: 'Settings changed', 'supplier chosen': 'Chose a supplier'
+  failed: 'Couldn’t carry it out', replaced: 'Replaced by a newer run', settings: 'Settings changed', limits: 'Limits changed', 'supplier chosen': 'Chose a supplier'
 };
 const when = (v: string) => new Date(v).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 
@@ -57,11 +64,14 @@ function Agents() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
   const [vendors, setVendors] = useState<{ id: string; name: string }[]>([]);
+  const [limits, setLimits] = useState<Limits | null>(null);
   const busy = useSubmit();
 
   const load = useCallback(async () => {
     try { setData(await rpc<Data>('planning', 'agents_overview')); setError(''); }
     catch (err: any) { setError(err.message); }
+    // Limits are extra: if they can't be read the agents still work as before
+    rpc<Limits>('brain', 'agent_policies_list').then(setLimits).catch(() => setLimits({ policies: [], blocks: [] }));
   }, []);
   useEffect(() => {
     if (!account?.tenantId) return;
@@ -90,7 +100,7 @@ function Agents() {
     try {
       const result: any = agent === 'cash' ? await runCash() : await rpc('planning', 'run_agent', { p_agent: agent });
       if (result.found) toast.success(`${AGENTS[agent].name} agent has a proposal for you`, { detail: 'Check it below before anything happens.' });
-      else toast.info('Nothing to do', { detail: result.message || 'The agent found nothing that needs you right now.' });
+      else toast.info(result.message ? 'The agent didn’t run' : 'Nothing to do', { detail: result.message || 'The agent found nothing that needs you right now.' });
       await load();
     } catch (err: any) { toast.error('The agent didn’t run', { detail: err.message }); }
   });
@@ -118,6 +128,8 @@ function Agents() {
         {(Object.keys(AGENTS) as AgentKey[]).map((key) => {
           const a = AGENTS[key];
           const s = data?.settings.find((x) => x.agent === key);
+          const pol = limits?.policies.find((x) => x.agent === key);
+          const stopped = !!pol && (pol.paused || pol.mode === 'off');
           return (
             <section key={key} className={`card ${p.agent}`}>
               <h3><Icon name={a.icon} size={16} />{a.name}</h3>
@@ -128,10 +140,13 @@ function Agents() {
                     {s?.last_run ? `Last ran ${when(s.last_run)}` : 'Not run yet'}
                     {s?.auto_run && <> · <span className="badge active">Runs on its own each morning</span></>}
                     {s && !s.enabled && <> · <span className="badge inactive">Switched off</span></>}
+                    {pol?.paused && <> · <span className="badge inactive">Paused</span></>}
                   </p>
+                  {pol && <p className="muted small" style={{ margin: 0 }}>Limits: {limitLine(pol, base)}</p>}
                   <div className={p.agentFoot}>
-                    {canRun && <button className="small" disabled={busy.busy || (s && !s.enabled)} onClick={() => run(key)}>Run now</button>}
+                    {canRun && <button className="small" disabled={busy.busy || (s && !s.enabled) || stopped} onClick={() => run(key)}>Run now</button>}
                     {manager && s && <AgentSettings setting={s} info={a} base={base} onSaved={load} />}
+                    {manager && limits && <AgentLimits key={pol?.updated_at || 'new'} agent={key} policy={pol} base={base} onSaved={load} />}
                   </div>
                 </>
               )}
@@ -167,6 +182,19 @@ function Agents() {
               </tbody>
             </table>
           </div>
+        </Card>
+      )}
+
+      {limits && limits.blocks.length > 0 && (
+        <Card title="Held back by a limit" aside="Last 50">
+          <ul className={p.timeline}>
+            {limits.blocks.map((b) => (
+              <li key={b.id}>
+                <span className="muted small">{when(b.at)}</span>
+                <span><b>{AGENTS[b.agent]?.name || b.agent}</b>: {b.message}{blockDetail(b, base)}</span>
+              </li>
+            ))}
+          </ul>
         </Card>
       )}
 
@@ -256,6 +284,74 @@ function Performance({ data }: { data: Data }) {
   );
 }
 
+function limitLine(pol: Policy, base: string) {
+  const parts = [pol.mode === 'auto' && pol.auto_approve_below !== null ? `approves on its own below ${money(pol.auto_approve_below, base)}` : MODE_TEXT[pol.mode].toLowerCase()];
+  if (pol.mode === 'auto' && pol.daily_action_cap !== null) parts.push(`up to ${pol.daily_action_cap} items a day`);
+  if (pol.mode === 'auto' && pol.daily_spend_cap !== null) parts.push(`up to ${money(pol.daily_spend_cap, base)} a day`);
+  return parts.join(', ');
+}
+
+function blockDetail(b: Block, base: string) {
+  const d = b.detail || {};
+  if (b.rule === 'over_amount') return <span className="muted"> ({money(Number(d.total || 0), base)}, limit {money(Number(d.limit || 0), base)})</span>;
+  if (b.rule === 'action_cap') return <span className="muted"> ({d.today} done today, {d.this_run} more, limit {d.limit})</span>;
+  if (b.rule === 'spend_cap') return <span className="muted"> ({money(Number(d.today || 0), base)} today plus {money(Number(d.this_run || 0), base)}, limit {money(Number(d.limit || 0), base)})</span>;
+  return null;
+}
+
+const numberOrNull = (v: string) => (v.trim() === '' ? null : Number(v));
+
+function AgentLimits({ agent, policy, base, onSaved }: { agent: AgentKey; policy?: Policy; base: string; onSaved: () => void }) {
+  const canAuto = AGENTS[agent].auto;
+  const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<Policy['mode']>(policy?.mode || 'suggest');
+  const [below, setBelow] = useState(policy?.auto_approve_below == null ? '' : String(policy.auto_approve_below));
+  const [actions, setActions] = useState(policy?.daily_action_cap == null ? '' : String(policy.daily_action_cap));
+  const [spend, setSpend] = useState(policy?.daily_spend_cap == null ? '' : String(policy.daily_spend_cap));
+  const [paused, setPaused] = useState(policy?.paused || false);
+  const saving = useSubmit();
+  if (!open) return <button className="small ghost" onClick={() => setOpen(true)}>Limits</button>;
+
+  const save = () => saving.run(async () => {
+    const nums = [below, actions, spend].map(numberOrNull);
+    if (nums.some((n) => n !== null && (!Number.isFinite(n) || n < 0))) {
+      toast.error('Not saved', { detail: 'Use plain numbers of zero or more.' });
+      return;
+    }
+    const auto = mode === 'auto';
+    try {
+      await rpc('brain', 'save_agent_policy', {
+        p_agent: agent, p_mode: mode, p_auto_approve_below: auto ? nums[0] : null,
+        p_daily_action_cap: auto && nums[1] !== null ? Math.floor(nums[1]) : null, p_daily_spend_cap: auto ? nums[2] : null, p_paused: paused
+      });
+      toast.success('Limits saved', { detail: paused ? 'The agent is paused until you resume it.' : auto ? 'Anything over a limit waits for a person.' : undefined });
+      setOpen(false); onSaved();
+    } catch (err: any) { toast.error('Not saved', { detail: err.message }); }
+  });
+
+  return (
+    <div className="stack" style={{ width: '100%', gap: 8 }}>
+      <label className="small">How much it may do on its own
+        <select value={mode} onChange={(e) => setMode(e.target.value as Policy['mode'])}>
+          <option value="off">Off: never runs</option>
+          <option value="suggest">Suggest only: a person approves everything</option>
+          {canAuto && <option value="auto">Auto below an amount</option>}
+        </select>
+      </label>
+      {mode === 'auto' && (
+        <>
+          <label className="small">Approve on its own when the total is below ({base})<input inputMode="decimal" value={below} onChange={(e) => setBelow(e.target.value)} /></label>
+          <label className="small">Most items it may carry out on its own each day<input inputMode="numeric" value={actions} onChange={(e) => setActions(e.target.value)} placeholder="No limit" /></label>
+          <label className="small">Most value it may approve on its own each day ({base})<input inputMode="decimal" value={spend} onChange={(e) => setSpend(e.target.value)} placeholder="No limit" /></label>
+        </>
+      )}
+      <label className="small" style={{ display: 'flex', gap: 6 }}><input type="checkbox" checked={paused} onChange={(e) => setPaused(e.target.checked)} />Pause: don’t run and don’t carry out anything it prepared</label>
+      <p className="muted small" style={{ margin: 0 }}>Once saved, these limits take over from the auto-run setting. Anything held back waits for approval and is listed under “Held back by a limit”.</p>
+      <div className="row-actions"><button className="small primary" disabled={saving.busy} onClick={save}>Save limits</button><button className="small ghost" onClick={() => setOpen(false)}>Cancel</button></div>
+    </div>
+  );
+}
+
 function AgentSettings({ setting, info, base, onSaved }: { setting: Setting; info: (typeof AGENTS)[AgentKey]; base: string; onSaved: () => void }) {
   const [open, setOpen] = useState(false);
   const [enabled, setEnabled] = useState(setting.enabled);
@@ -298,6 +394,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
     try {
       const r = await rpc<any>('planning', 'decide_agent', { p_proposal: x.id, p_approve: approve, p_note: note || null, p_skip: skip });
       if (!approve) toast.info('Turned down', { detail: 'Your reason is kept in the audit trail.' });
+      else if (r.status === 'blocked') toast.info('Held back by a limit', { detail: r.result?.error });
       else if (r.status === 'done') { toast.success('Approved and done', { detail: r.result?.message }); celebrate({ from: from || undefined }); }
       else toast.error('Approved, but it couldn’t be carried out', { detail: r.result?.error });
       onChanged();
