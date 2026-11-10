@@ -41,6 +41,8 @@ export type NavProduct = {
   words?: string;
   // Module status: live, beta, or coming
   status?: 'live' | 'beta' | 'coming';
+  // A shortcut to pages another product owns; those pages keep their home product's breadcrumb and sections
+  alias?: boolean;
 };
 
 export const TODAY: NavProduct = { key: 'today', name: 'Today', path: '/saas/today', icon: 'today', key2: 't', words: 'home start dashboard' };
@@ -77,24 +79,22 @@ const P = {
   mobile: { key: 'mobile', name: 'Mobile app', path: '/saas/mobile', icon: 'monitor', words: 'install offline push notifications phone' },
   team: { key: 'team', name: 'Team and settings', path: '/saas/team', icon: 'settings', key2: 'u', words: 'members invite roles company' },
 
-  // BETA/Partly Built (10 modules)
-  procurement: { key: 'procurement', name: 'Procurement', path: '/saas/procurement', icon: 'inventory', status: 'beta', words: 'purchase requests suppliers quotes purchase orders sourcing' },
-  supply_chain: { key: 'supply_chain', name: 'Supply Chain', path: '/saas/supply-chain', icon: 'inventory', status: 'beta', words: 'logistics demand forecast suppliers fulfillment' },
-  forecasting: { key: 'forecasting', name: 'Forecasting', path: '/saas/forecasting', icon: 'analytics', status: 'beta', words: 'what-if scenarios financial planning cash runway' },
-  contracts: { key: 'contracts', name: 'Contracts', path: '/saas/contracts', icon: 'docs', status: 'beta', words: 'agreements legal renewal obligations terms' },
-  tax: { key: 'tax', name: 'Tax', path: '/saas/tax', icon: 'finance', status: 'beta', words: 'tax return filing compliance gst vat' },
-
-  // COMING SOON (12 modules)
-  partners_portal: { key: 'partners_portal', name: 'Partner Portal', path: '/saas/partners-portal', icon: 'partners', status: 'coming', words: 'channel resellers partner management' },
-  learning: { key: 'learning', name: 'Learning', path: '/saas/learning', icon: 'docs', status: 'coming', words: 'training courses education compliance' },
-  ecommerce: { key: 'ecommerce', name: 'E-commerce', path: '/saas/ecommerce', icon: 'shop', status: 'coming', words: 'online store catalog products checkout' },
-  pos: { key: 'pos', name: 'POS', path: '/saas/pos', icon: 'shop', status: 'coming', words: 'point of sale register cash drawer' },
-  marketplace: { key: 'marketplace', name: 'Marketplace', path: '/saas/marketplace', icon: 'shop', status: 'coming', words: 'vendors sellers products commission' },
-  sustainability: { key: 'sustainability', name: 'Sustainability', path: '/saas/sustainability', icon: 'governance', status: 'coming', words: 'esg carbon emissions climate' },
-  audit: { key: 'audit', name: 'Audit', path: '/saas/audit', icon: 'governance', status: 'coming', words: 'audit trail compliance testing' },
-  planning: { key: 'planning', name: 'Planning', path: '/saas/planning', icon: 'analytics', status: 'coming', words: 'budget forecast scenario planning' },
-  compliance: { key: 'compliance', name: 'Compliance', path: '/saas/compliance', icon: 'governance', status: 'coming', words: 'regulations policies controls standards' },
-  scenarios: { key: 'scenarios', name: 'Scenario Planning', path: '/saas/scenario-planning', icon: 'analytics', status: 'live', words: 'what-if modeling financial scenarios' }
+  // Shortcuts: each opens the product that already does this job
+  procurement: { key: 'procurement', name: 'Procurement', path: '/saas/inventory/requests', icon: 'inventory', alias: true, words: 'purchase requests suppliers quotes purchase orders sourcing rfq' },
+  supply_chain: { key: 'supply_chain', name: 'Supply Chain', path: '/saas/inventory/replenishment', icon: 'inventory', alias: true, words: 'logistics demand forecast replenishment reorder fulfillment' },
+  forecasting: { key: 'forecasting', name: 'Forecasting', path: '/saas/analytics/forecast', icon: 'analytics', alias: true, words: 'forecast revenue cash runway projections' },
+  contracts: { key: 'contracts', name: 'Contracts', path: '/saas/docs/contracts', icon: 'docs', alias: true, words: 'agreements legal renewal obligations terms clauses' },
+  tax: { key: 'tax', name: 'Tax', path: '/saas/accounting/taxes', icon: 'finance', alias: true, words: 'tax return filing compliance gst vat' },
+  partners_portal: { key: 'partners_portal', name: 'Partner Portal', path: '/saas/partners', icon: 'partners', alias: true, words: 'channel resellers partner management' },
+  learning: { key: 'learning', name: 'Learning', path: '/saas/hr/learning', icon: 'docs', alias: true, words: 'training courses education certificates' },
+  ecommerce: { key: 'ecommerce', name: 'E-commerce', path: '/saas/shop/products', icon: 'shop', alias: true, words: 'online store catalog products checkout' },
+  pos: { key: 'pos', name: 'POS', path: '/saas/shop/register', icon: 'shop', alias: true, words: 'point of sale register cash drawer till' },
+  marketplace: { key: 'marketplace', name: 'Marketplace', path: '/saas/partners/sellers', icon: 'shop', alias: true, words: 'vendors sellers products commission payouts' },
+  sustainability: { key: 'sustainability', name: 'Sustainability', path: '/saas/governance/carbon', icon: 'governance', alias: true, words: 'esg carbon emissions climate' },
+  audit: { key: 'audit', name: 'Audit', path: '/saas/governance/audits', icon: 'governance', alias: true, words: 'audit trail findings auditor' },
+  planning: { key: 'planning', name: 'Planning', path: '/saas/accounting/budgets', icon: 'analytics', alias: true, words: 'budget plan variance' },
+  compliance: { key: 'compliance', name: 'Compliance', path: '/saas/governance/compliance', icon: 'governance', alias: true, words: 'regulations policies controls frameworks soc 2 iso' },
+  scenarios: { key: 'scenarios', name: 'Scenario Planning', path: '/saas/analytics/plans', icon: 'analytics', alias: true, words: 'what-if modeling financial scenarios' }
 } satisfies Record<string, NavProduct>;
 
 // The sidebar, top to bottom. A group with no label sits at the top.
@@ -119,7 +119,7 @@ export const sectionsOf = (product: NavProduct): Section[] =>
 
 export const productFor = (pathname: string): NavProduct | undefined =>
   ALL_PRODUCTS
-    .filter(({ path }) => pathname === path || pathname.startsWith(`${path}/`))
+    .filter(({ path, alias }) => !alias && (pathname === path || pathname.startsWith(`${path}/`)))
     .sort((a, b) => b.path.length - a.path.length)[0];
 
 // Record pages belong to the list they were opened from
