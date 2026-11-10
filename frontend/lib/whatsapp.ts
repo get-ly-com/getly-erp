@@ -45,3 +45,25 @@ export const invoiceWhatsAppText = ({ name, number, total, due, link, company }:
 
 export const invoiceWhatsAppLink = (phone: string | null | undefined, invoice: Parameters<typeof invoiceWhatsAppText>[0]) =>
   whatsappLink(phone, invoiceWhatsAppText(invoice));
+
+// Field service customer alerts: "on my way", "arrived" and "job done, please rate us"
+export type FieldAlertKind = 'on_my_way' | 'arrived' | 'done';
+
+export const fieldAlertText = (kind: FieldAlertKind, { name, company, technician, eta, link }: {
+  name?: string | null; company?: string | null; technician?: string | null; eta?: string | null; link?: string | null;
+}) => {
+  const hi = `Hi${firstName(name) ? ` ${firstName(name)}` : ''},`;
+  const who = technician ? `${technician} from ${company || 'our team'}` : (company ? `${company}` : 'your technician');
+  if (kind === 'on_my_way') {
+    return [`${hi} ${who} is on the way${eta ? ` and should arrive at about ${eta}` : ''}.`, link ? `You can follow the visit here: ${link}` : ''].filter(Boolean).join('\n\n');
+  }
+  if (kind === 'arrived') return `${hi} ${who} has arrived and is at your door.`;
+  return [`${hi} the job is done. Thank you for choosing ${company || 'us'}!`,
+    link ? `How did we do? It takes ten seconds to rate us: ${link}` : 'We would love to hear how we did.'].join('\n\n');
+};
+
+export const FIELD_ALERT_SUBJECT: Record<FieldAlertKind, string> = {
+  on_my_way: 'Your technician is on the way',
+  arrived: 'Your technician has arrived',
+  done: 'Your job is done – how did we do?'
+};

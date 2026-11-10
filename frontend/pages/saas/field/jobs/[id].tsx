@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { ChangeEvent, FormEvent, PointerEvent, useEffect, useRef, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import FieldAlerts from '@/components/FieldAlerts';
 import FieldNav from '@/components/FieldNav';
 import {
   CancelModal, CompleteModal, GLYPHS, Glyph, JobForm, JobStatus, Priority, STATUS_LABELS, STATUS_TONE, ScheduleModal, SlaPill, Skills, TravelModal,
@@ -127,6 +128,7 @@ function JobApp() {
 
       <div className={s.layout}>
         <div className={s.col}>
+          <FieldAlerts job={job} canEdit={canEdit} />
           <WorkPanel job={job} editable={canEdit && job.status !== 'cancelled'} onSaved={take} />
           <PartsPanel job={job} editable={editable} locations={overview?.locations || []} onSaved={take} />
           <PhotosPanel job={job} editable={canEdit && job.status !== 'cancelled'} onSaved={take} />
