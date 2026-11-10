@@ -6,6 +6,7 @@ export const SECTIONS = [
   { name: 'Register', path: '/saas/shop/register' },
   { name: 'Orders', path: '/saas/shop/orders' },
   { name: 'Products', path: '/saas/shop/products' },
+  { name: 'Gift cards', path: '/saas/shop/gift-cards' },
   { name: 'Cash drawer', path: '/saas/shop/shifts' },
   { name: 'Settings', path: '/saas/shop/settings' }
 ];
@@ -38,7 +39,7 @@ export const PAY_METHOD: Record<string, string> = {
   register: 'In store'
 };
 
-export const TENDER: Record<string, string> = { cash: 'Cash', card: 'Card', bank: 'Bank transfer', online: 'Card online' };
+export const TENDER: Record<string, string> = { cash: 'Cash', card: 'Card', bank: 'Bank transfer', online: 'Card online', gift_card: 'Gift card' };
 
 export const StatusBadge = ({ status }: { status: string }) => {
   const [tone, label] = ORDER_STATUS[status] || ['', status];
