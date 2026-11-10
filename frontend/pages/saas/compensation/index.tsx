@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import CompBenchmarks from '@/components/CompBenchmarks';
 import CompNav from '@/components/CompNav';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -164,6 +165,8 @@ function PayBands() {
         )}
         <p className="muted">Pay comes from each employee's HR record. "In band" shows where pay sits between the minimum (0%) and maximum (100%).</p>
       </div>
+
+      <CompBenchmarks canEdit={data.can_edit} />
     </div>
   );
 }
