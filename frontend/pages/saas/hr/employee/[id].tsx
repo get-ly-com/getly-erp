@@ -5,6 +5,7 @@ import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import { Avatar, Balances, EMPLOYMENT_TYPES, EmployeeForm, LEAVE_WORDS, LeaveForm, PersonCell, employeeForm, fullName, leaveBadge, leaveDates } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
+import RecordTimeline from '@/components/RecordTimeline';
 import { EmployeeChecklists } from '@/components/HrWork';
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
@@ -18,7 +19,7 @@ export default function EmployeePage() {
   return <AppShell><EmployeeApp /></AppShell>;
 }
 
-type Tab = 'overview' | 'leave' | 'pay' | 'checklists' | 'documents';
+type Tab = 'overview' | 'activity' | 'leave' | 'pay' | 'checklists' | 'documents';
 
 function EmployeeApp() {
   const router = useRouter();
@@ -121,6 +122,7 @@ function EmployeeApp() {
 
   const tabs: { id: Tab; label: string; count?: number }[] = [
     { id: 'overview', label: 'Overview' },
+    ...(manager || isMe ? [{ id: 'activity' as Tab, label: 'Across all apps' }] : []),
     ...(person.balances ? [{ id: 'leave' as Tab, label: 'Leave', count: waiting || undefined }] : []),
     ...(payroll ? [{ id: 'pay' as Tab, label: 'Pay' }] : []),
     { id: 'checklists', label: 'Checklists' },
@@ -161,6 +163,7 @@ function EmployeeApp() {
         ))}
       </div>
 
+      {shown === 'activity' && <RecordTimeline kind="employee" id={person.id} name={fullName(person)} />}
       {shown === 'overview' && (
         <>
           <div className="card">

@@ -83,6 +83,7 @@ const P = {
   travel: { key: 'travel', name: 'Travel', path: '/saas/travel', icon: 'travel', sections: TRAVEL, words: 'trips travel policy per diem hotel flights booking expenses' },
   governance: { key: 'governance', name: 'Governance', path: '/saas/governance', icon: 'governance', key2: 'd', groups: GOVERNANCE, words: 'compliance soc 2 iso 27001 gdpr pdpl controls evidence policies audit findings auditor board directors shareholders entities minutes resolutions statutory filings esg carbon emissions sustainability' },
   mobile: { key: 'mobile', name: 'Mobile app', path: '/saas/mobile', icon: 'monitor', words: 'install offline push notifications phone' },
+  countries: { key: 'countries', name: 'Countries', path: '/saas/countries', icon: 'governance', words: 'country packs local rules vat gst sales tax currency fiscal year weekend date format localisation localization e-invoicing payroll per diem' },
   team: { key: 'team', name: 'Team and settings', path: '/saas/team', icon: 'settings', key2: 'u', words: 'members invite roles company' },
 
   // Shortcuts: each opens the product that already does this job
@@ -112,7 +113,7 @@ export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: 'People', items: [P.hr, P.compensation, P.workforce, P.travel, P.scheduler, P.meetings, P.learning] },
   { label: 'Insights', items: [P.analytics, P.forecasting, P.planning, P.scenarios] },
   { label: 'Governance', items: [P.governance, P.compliance, P.audit, P.sustainability] },
-  { label: 'Workspace', items: [P.discuss, P.docs, P.integrations, P.developer_api, P.import, P.mobile, P.partners_portal] }
+  { label: 'Workspace', items: [P.discuss, P.docs, P.integrations, P.developer_api, P.import, P.countries, P.mobile, P.partners_portal] }
 ];
 
 // Pinned to the bottom of the sidebar
