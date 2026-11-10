@@ -40,7 +40,11 @@ export default function Login() {
     } else {
       const { error } = await auth.signInWithPassword({ email, password });
       if (error) setError(error.message);
-      else router.push('/saas/today');
+      else {
+        // Someone with two-factor on is asked for their code next
+        const { data: level } = await auth.mfa.getAuthenticatorAssuranceLevel();
+        router.push(level?.nextLevel === 'aal2' && level.currentLevel !== 'aal2' ? '/mfa?next=%2Fsaas%2Ftoday' : '/saas/today');
+      }
     }
 
     setBusy(false);

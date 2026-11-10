@@ -223,7 +223,12 @@ function PayoutForm({ data, onClose, onSaved }: { data: any; onClose: () => void
       try {
         const result: any = await rpc('market', 'run_payouts', { p_until: until });
         if (result.payouts) toast.success(`${result.payouts} ${result.payouts === 1 ? 'payout' : 'payouts'} made`, { detail: `Draft bills for ${cash(result.total)} are waiting in Accounting` });
-        else toast.info('Nothing to pay out', { detail: 'No paid orders up to that date are waiting' });
+        else toast.info('Nothing to pay out', { detail: result.held?.length ? 'Only sellers who are verified can be paid out' : 'No paid orders up to that date are waiting' });
+        if (result.held?.length) {
+          toast.info(`${result.held.length} ${result.held.length === 1 ? 'seller is' : 'sellers are'} on hold`, {
+            detail: `Not verified yet: ${result.held.map((h: any) => h.name).join(', ')}. Verify them in Sellers to pay them.`
+          });
+        }
         await onSaved();
         onClose();
       } catch (err: any) {
@@ -236,7 +241,7 @@ function PayoutForm({ data, onClose, onSaved }: { data: any; onClose: () => void
       <form onSubmit={submit}>
         <p className="muted" style={{ marginTop: 0 }}>Each seller with a balance gets one payout for paid orders up to the date you choose, and a draft bill in Accounting to approve and pay.</p>
         <div className={s.rows}>
-          {owed.map((x: any) => <div key={x.id} className={s.row}><span>{x.name}</span><strong className={s.num}>{cash(x.balance, data.currency)}</strong></div>)}
+          {owed.map((x: any) => <div key={x.id} className={s.row}><span>{x.name}{x.kyc_status !== 'verified' && <span className="muted small"> · on hold, not verified</span>}</span><strong className={s.num}>{cash(x.balance, data.currency)}</strong></div>)}
         </div>
         <label style={{ display: 'grid', gap: 6, marginTop: 12 }}>Orders paid up to<input type="date" required max={today()} value={until} onChange={(e) => setUntil(e.target.value)} /></label>
         {!data.payout_account_id && <p className="notice">Choose the expense account for payouts in <Link href="/saas/partners/settings">Partners settings</Link> first.</p>}

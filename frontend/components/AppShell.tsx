@@ -36,6 +36,27 @@ const COLLAPSED_KEY = 'getly:sidebar-collapsed';
 const initials = (text: string) =>
   text.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join('') || '?';
 
+// Checked on each full load. A failed check lets the page show: the database rule
+// (public.security_mfa_ok) is there for functions that must insist.
+let twoFactorReason = '';
+const needsTwoFactor = async (tenantId: string) => {
+  try {
+    const supabase = getSupabase();
+    const { data: level } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (level?.currentLevel === 'aal2') return false;
+    twoFactorReason = '';
+    if (level?.nextLevel === 'aal2') return true;
+    const { data } = await supabase.rpc('security_status', { p_tenant: tenantId });
+    if ((data as any)?.required) {
+      twoFactorReason = '&reason=required';
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+};
+
 const ROLE_NAMES: Record<string, string> = { owner: 'Owner', admin: 'Admin', member: 'Member', viewer: 'Viewer' };
 
 export default function AppShell({ children }: { children: ReactNode }) {
@@ -75,6 +96,12 @@ export default function AppShell({ children }: { children: ReactNode }) {
           ? early
           : await api.get('/api/accounting/currencies').catch(() => null);
         if (currencies) setBaseCurrency(currencies.base);
+        // Two-factor: a sign-in that still owes its code, or a company that asks everyone for one,
+        // goes to /mfa (outside the shell, so it is always reachable and nobody is locked out)
+        if (await needsTwoFactor(account.tenant.id)) {
+          cached = null;
+          return router.replace(`/mfa?next=${encodeURIComponent(router.asPath)}${twoFactorReason}`);
+        }
         cached = { userId: data.session.user.id, me: account };
         setMe(account);
       } catch (err: any) {
