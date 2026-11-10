@@ -86,6 +86,9 @@ export const dateTime = (value: string | null | undefined) =>
 
 // What a rule watches, said as a sentence
 export const ruleSentence = (rule: any, unit?: string | null) => {
+  if (rule.kind === 'geofence_exit') return `Leaves ${rule.geofence_name || 'an area'}`;
+  if (rule.kind === 'geofence_enter') return `Enters ${rule.geofence_name || 'an area'}`;
+  if (rule.kind === 'speed') return `Goes faster than ${rule.speed_limit ?? '…'} km/h`;
   if (rule.kind === 'offline') {
     const minutes = Number(rule.offline_minutes) || 0;
     return `Sends nothing for ${minutes >= 60 && minutes % 60 === 0 ? `${minutes / 60} h` : `${minutes} min`}`;

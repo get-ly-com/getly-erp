@@ -29,9 +29,12 @@ function IotRulesApp() {
 
   const load = async () => {
     try {
-      const [info, list] = await Promise.all([rpc('iot', 'overview'), rpc('iot', 'rules_list')]);
-      setOverview(info);
-      setRules(list || []);
+      const [info, list, extra, map] = await Promise.all([
+        rpc('iot', 'overview'), rpc('iot', 'rules_list'), rpc<any[]>('iot', 'rules_extra'), rpc<any>('iot', 'map')
+      ]);
+      const more = new Map((extra || []).map((x: any) => [x.id, x]));
+      setOverview({ ...info, geofences: map?.geofences || [], field_ready: !!map?.field_ready });
+      setRules((list || []).map((r: any) => ({ ...r, ...(more.get(r.id) || {}) })));
       setError('');
     } catch (err: any) {
       setError(err.message);
@@ -136,7 +139,8 @@ function IotRulesApp() {
                       {rule.notify && <span><Icon name="bell" size={12} /> Notify</span>}
                       {rule.create_task && <span><Icon name="check" size={12} /> CRM task</span>}
                       {rule.create_maintenance && <span><Icon name="settings" size={12} /> Maintenance</span>}
-                      {!rule.notify && !rule.create_task && !rule.create_maintenance && <span className="muted">Alert only</span>}
+                      {rule.create_field_job && <span><Icon name="settings" size={12} /> Field job</span>}
+                      {!rule.notify && !rule.create_task && !rule.create_maintenance && !rule.create_field_job && <span className="muted">Alert only</span>}
                     </span>
                   </td>
                   <td>{rule.last_checked_at ? ago(rule.last_checked_at, now) : <span className="muted">Not yet</span>}</td>
@@ -161,7 +165,7 @@ function IotRulesApp() {
 
       {open && overview && (
         <RuleForm rule={open.id ? open : undefined} deviceId={open.device_id} devices={devices}
-          maintenanceReady={!!overview.maintenance_ready}
+          maintenanceReady={!!overview.maintenance_ready} geofences={overview.geofences} fieldReady={overview.field_ready}
           onClose={() => setOpen(null)} onSaved={() => { setOpen(null); load(); }} />
       )}
     </div>
