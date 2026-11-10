@@ -1,0 +1,47 @@
+import { rpc } from './db';
+
+// Access Brain (supabase-migration-127). Every rule lives in the database; these are thin calls.
+const call = <T = any>(name: string, params: Record<string, unknown> = {}) => rpc<T>('public', name, params);
+
+export type Grant = { key: string; effect: 'allow' | 'deny'; scope: string; conditions?: Record<string, unknown> };
+export type FieldRule = { module: string; field: string; mode: 'hide' | 'mask' | 'read' };
+export type RoleDraft = {
+  id?: string; name: string; description?: string; tier: string; inherits_from?: string | null;
+  mfa_required?: boolean; grants: Grant[]; fields: FieldRule[];
+};
+
+export const accessApi = {
+  overview: () => call('access_overview'),
+  me: () => call('access_me'),
+  can: (key: string) => call<boolean>('access_can', { p_key: key }),
+  explain: (user: string, key: string) => call('access_explain', { p_user: user, p_key: key }),
+  viewAs: (user: string) => call<any[]>('access_view_as', { p_user: user }),
+  saveRole: (role: RoleDraft) => call<string>('access_save_role', { p_role: role }),
+  deleteRole: (id: string) => call('access_delete_role', { p_role: id }),
+  assign: (user: string, role: string, until: string | null, remove = false) =>
+    call('access_assign', { p_user: user, p_role: role, p_until: until || null, p_remove: remove }),
+  override: (user: string, key: string, effect: 'allow' | 'deny' | null, reason?: string, expires?: string | null) =>
+    call('access_set_override', { p_user: user, p_key: key, p_effect: effect, p_reason: reason || null, p_expires: expires || null }),
+  savePolicy: (p: Record<string, unknown>) => call('access_save_policy', { p }),
+  saveSod: (a: string, b: string, name: string, severity: string, mode: string, remove = false) =>
+    call('access_save_sod', { p_a: a, p_b: b, p_name: name, p_severity: severity, p_mode: mode, p_remove: remove }),
+  request: (key: string, hours: number, reason: string) => call('access_request', { p_key: key, p_hours: hours, p_reason: reason }),
+  decide: (id: string, approve: boolean) => call('access_decide_request', { p_id: id, p_approve: approve }),
+  delegate: (to: string, ends: string, reason: string) => call('access_delegate', { p_to: to, p_ends: ends, p_reason: reason || null }),
+  revokeDelegation: (id: string) => call('access_revoke_delegation', { p_id: id }),
+  breakGlass: (reason: string, minutes: number) => call('access_break_glass', { p_reason: reason, p_minutes: minutes }),
+  closeBreakGlass: (id: string) => call('access_close_break_glass', { p_id: id }),
+  advisor: () => call<any[]>('access_advisor'),
+  suggest: (title: string) => call<RoleDraft>('access_suggest_role', { p_title: title }),
+  installTemplate: (industry: string) => call<number>('access_install_template', { p_industry: industry }),
+  startReview: (name: string) => call('access_start_review', { p_name: name }),
+  reviewDecide: (review: string, user: string, decision: 'keep' | 'revoke') =>
+    call('access_review_decide', { p_review: review, p_user: user, p_decision: decision })
+};
+
+export const TIERS = [
+  ['super_admin', 'Super admin'], ['admin', 'Admin'], ['manager', 'Manager'],
+  ['staff', 'Staff'], ['external', 'External'], ['agent', 'API / AI agent']
+] as const;
+export const SCOPES = ['own', 'team', 'branch', 'company', 'group'];
+export const ACTIONS = ['view', 'create', 'edit', 'delete', 'approve', 'export', 'manage'];
