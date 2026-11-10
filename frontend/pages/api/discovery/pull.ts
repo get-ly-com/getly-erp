@@ -13,6 +13,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     limit(`pull:${subOf(token) || token.slice(-16)}`, 30);
     const source = await dcall<any>(db, 'get_source', { p_tenant: tenant, p_source: sourceId });
     if (!source.active) throw new RouteError('This source is paused');
+    if (source.kind === 'agent') throw new RouteError('This is a discovery agent. It runs by itself once a day.');
     try {
       const { text } = await fetchPublic(source.url);
       const items = source.kind === 'json' ? parseJson(text, source.items_path, source.fields || {}, source.name) : parseRss(text, source.name);

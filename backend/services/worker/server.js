@@ -107,6 +107,50 @@ if (brainJob.on) {
   console.log('Business Brain daily run is off: set BRAIN_JOB_SECRET (16+ characters) to turn it on');
 }
 
+// ---- Discovery agents: once a day ----
+// Asks discovery-service to run every discovery agent (Claude web search for real prospects that fit
+// the ideal customer; people review them on the Discovery page). It runs at DISCOVERY_DAILY_HOUR_UTC
+// (default 8). Without DISCOVERY_JOB_SECRET (same value as on discovery-service, 16+ chars) it is off.
+const discoveryUrl = (process.env.DISCOVERY_SERVICE_URL
+  || `http://${process.env.NODE_ENV === 'production' ? 'discovery-service.railway.internal' : 'localhost'}:3014`).replace(/\/+$/, '');
+const discoverySecret = process.env.DISCOVERY_JOB_SECRET || '';
+const discoveryHour = Math.min(Math.max(Number.parseInt(process.env.DISCOVERY_DAILY_HOUR_UTC || '8', 10) || 0, 0), 23);
+const discoveryJob = { on: Boolean(discoveryUrl && discoverySecret.length >= 16), last_run_at: null, last_result: null, last_error: null, next_run_at: null };
+
+const runDiscovery = async () => {
+  discoveryJob.last_run_at = new Date().toISOString();
+  discoveryJob.next_run_at = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  try {
+    const response = await fetch(`${discoveryUrl}/internal/run/all`, {
+      method: 'POST',
+      headers: { 'x-discovery-secret': discoverySecret, 'content-type': 'application/json' },
+      body: '{}',
+      signal: AbortSignal.timeout(30 * 1000)
+    });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(body.error || `Discovery service answered ${response.status}`);
+    discoveryJob.last_result = body;
+    discoveryJob.last_error = null;
+    console.log(`Discovery agents daily run: started ${(body.started || []).length}`);
+  } catch (error) {
+    discoveryJob.last_error = error.name === 'TimeoutError' ? 'Timed out' : error.message;
+    console.error('Discovery agents daily run failed:', discoveryJob.last_error);
+  }
+};
+
+if (discoveryJob.on) {
+  const now = new Date();
+  const next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), discoveryHour, 0, 0));
+  if (next <= now) next.setUTCDate(next.getUTCDate() + 1);
+  discoveryJob.next_run_at = next.toISOString();
+  setTimeout(() => {
+    runDiscovery();
+    setInterval(runDiscovery, 24 * 60 * 60 * 1000);
+  }, next - now);
+} else {
+  console.log('Discovery agents daily run is off: set DISCOVERY_JOB_SECRET (16+ characters) to turn it on');
+}
+
 app.get('/health', (req, res) => res.json({
   status: 'ok',
   service: 'worker',
@@ -126,6 +170,14 @@ app.get('/health', (req, res) => res.json({
     last_run_at: brainJob.last_run_at,
     last_result: brainJob.last_result,
     last_error: brainJob.last_error
+  },
+  discovery_agents: {
+    on: discoveryJob.on,
+    daily_at_utc: `${String(discoveryHour).padStart(2, '0')}:00`,
+    next_run_at: discoveryJob.next_run_at,
+    last_run_at: discoveryJob.last_run_at,
+    last_result: discoveryJob.last_result,
+    last_error: discoveryJob.last_error
   }
 }));
 
