@@ -40,11 +40,11 @@ const RESOURCES = [
 const ERRORS = [
   ['200 / 201', 'Worked. 201 when a new record was created.'],
   ['401', 'Missing, wrong or revoked key.'],
-  ['402', 'Your company hit its monthly spend limit. Raise it in the dashboard.'],
+  ['402', 'Payment needed (paid plans, coming soon).'],
   ['403', 'Read-only key tried to write.'],
   ['404', 'Unknown resource or record.'],
   ['422', 'Fields failed validation; the message says which.'],
-  ['429', 'Rate limited: 60 calls a minute per key. Back off and retry.']
+  ['429', 'Rate limited (60 calls a minute per key) or the free monthly limit is used up.']
 ];
 
 export default function Developers() {
@@ -57,7 +57,7 @@ export default function Developers() {
     <div className={s.page}>
       <Head>
         <title>Get-ly API for developers</title>
-        <meta name="description" content="Build on Get-ly. REST API for CRM, invoices, deals and stock. Pay as you go: 10,000 free calls a month." />
+        <meta name="description" content="Build on Get-ly. REST API for CRM, invoices, deals and stock. Free during beta: 10,000 reads and 1,000 writes a month." />
       </Head>
       <header className={s.top}>
         <a className={s.brand} href="/">Get-ly <span>API</span></a>
@@ -92,15 +92,15 @@ export default function Developers() {
         <div className={s.grid3}>
           <div className={s.tile}><h3>1. Create a key</h3><p>Sign in at app.get-ly.com → Developer API → API keys. Pick read-only or read and write.</p></div>
           <div className={s.tile}><h3>2. Call the API</h3><p>Send <code>Authorization: Bearer gk_…</code> to <code>{BASE}</code>. Responses are JSON with paging.</p></div>
-          <div className={s.tile}><h3>3. Watch usage</h3><p>See calls, charges and per-key usage live. Set a monthly spend limit so you're never surprised.</p></div>
+          <div className={s.tile}><h3>3. Watch usage</h3><p>See calls, charges and per-key usage live. See how much of your free monthly limit is left.</p></div>
         </div>
       </section>
 
       <section className={s.section} id="pricing">
-        <h2>Pay as you go</h2>
-        <p className={s.lead}>No monthly fee, no contract. Free tier every month. Failed calls are never charged.</p>
+        <h2>Free during beta</h2>
+        <p className={s.lead}>The API is free right now, up to the monthly limits below. Pay-as-you-go pricing for higher volume is coming soon, and nobody is charged without notice.</p>
         <div className={s.price}>
-          <div className={s.priceRow}><span>Call type</span><span>Free every month</span><span>After that</span></div>
+          <div className={s.priceRow}><span>Call type</span><span>Free every month</span><span>Pay as you go (soon)</span></div>
           <div className={s.priceRow}><span>Read (GET)</span><strong>{PRICES.freeReads.toLocaleString()}</strong><strong>${PRICES.read.toFixed(2)} <small>/ 1,000</small></strong></div>
           <div className={s.priceRow}><span>Write (POST)</span><strong>{PRICES.freeWrites.toLocaleString()}</strong><strong>${PRICES.write.toFixed(2)} <small>/ 1,000</small></strong></div>
           <div className={s.priceRow}><span>Enterprise volume</span><span>Custom</span><span><a href="mailto:sales@get-ly.com">Talk to sales</a></span></div>

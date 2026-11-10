@@ -85,6 +85,7 @@ const P = {
   mobile: { key: 'mobile', name: 'Mobile app', path: '/saas/mobile', icon: 'monitor', words: 'install offline push notifications phone' },
   countries: { key: 'countries', name: 'Countries', path: '/saas/countries', icon: 'governance', words: 'country packs local rules vat gst sales tax currency fiscal year weekend date format localisation localization e-invoicing payroll per diem' },
   setup: { key: 'setup', name: 'Setup', path: '/saas/setup', icon: 'settings', sections: [{ name: 'Get started', path: '/saas/setup' }, { name: 'Import data', path: '/saas/setup/import' }, { name: 'Country and industry packs', path: '/saas/setup/packs' }], words: 'onboarding wizard get started country pack industry pack implementation migrate import quickbooks xero tally sage opening balances' },
+  access: { key: 'access', name: 'Access', path: '/saas/access', icon: 'governance', words: 'permissions roles super admin rbac security segregation of duties sod break glass delegation access review mfa field security' },
   team: { key: 'team', name: 'Team and settings', path: '/saas/team', icon: 'settings', key2: 'u', words: 'members invite roles company' },
 
   // Shortcuts: each opens the product that already does this job
@@ -118,7 +119,7 @@ export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
 ];
 
 // Pinned to the bottom of the sidebar
-export const NAV_FOOT: NavProduct[] = [P.team];
+export const NAV_FOOT: NavProduct[] = [P.access, P.team];
 
 export const ALL_PRODUCTS: NavProduct[] = [...NAV_GROUPS.flatMap(({ items }) => items), ...NAV_FOOT];
 
