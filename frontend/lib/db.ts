@@ -21,10 +21,21 @@ export const currentTenantId = async (): Promise<string> => {
   return tenant;
 };
 
+// A refusal from the Access layer ("Your access does not include crm.delete") is reported once so it shows in
+// the Access log. Fire and forget: reporting must never break or slow the screen.
+const reportDenied = (error: any) => {
+  const key = /does not include ([a-z_]+\.[a-z_]+)/.exec(String(error?.message || ''))?.[1];
+  if (!key) return;
+  currentTenantId()
+    .then((tenantId) => tenantId && getSupabase().schema('public').rpc('access_log_denied', { p_tenant: tenantId, p_key: key }))
+    .catch(() => undefined);
+};
+
 const friendly = (error: any) => {
   const code = error?.code || '';
+  if (code === '42501') reportDenied(error);
   if (code === 'P0001') return new ApiError(error.message, 400);
-  if (code === '42501') return new ApiError('You don’t have access to that', 403);
+  if (code === '42501') return new ApiError(/does not include/.test(String(error?.message || '')) ? error.message : 'You don’t have access to that', 403);
   if (code === '22P02') return new ApiError('Not found', 404);
   if (code === '23505') return new ApiError('That is already used', 409);
   if (code === '23503') return new ApiError('This is in use, so it can’t be deleted', 409);
