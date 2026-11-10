@@ -5,6 +5,7 @@ import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import HrNav from '@/components/HrNav';
 import { CourseForm } from '@/components/LearningForms';
+import ScormUpload from '@/components/ScormUpload';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
@@ -25,6 +26,7 @@ function LearningApp() {
   const [error, setError] = useState('');
   const [tab, setTab] = useState<Tab>('mine');
   const [adding, setAdding] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   const load = async () => {
     try {
@@ -55,7 +57,12 @@ function LearningApp() {
           <h1>Learning</h1>
           <p className="muted">Training courses, who has done them, and certificates that need renewing.</p>
         </div>
-        {manager && <button className="primary" onClick={() => setAdding(true)}>New course</button>}
+        {manager && (
+          <div className="row-actions">
+            <button onClick={() => setUploading(true)}>Upload SCORM course</button>
+            <button className="primary" onClick={() => setAdding(true)}>New course</button>
+          </div>
+        )}
       </div>
 
       {!data ? <><SkeletonStats count={4} /><SkeletonTable rows={4} columns={4} /></> : (
@@ -83,6 +90,7 @@ function LearningApp() {
         </>
       )}
 
+      {uploading && <ScormUpload onClose={() => setUploading(false)} onDone={(course) => router.push(`/saas/hr/learning/scorm/${course.course_id}`)} />}
       {adding && <CourseForm onClose={() => setAdding(false)} onSaved={(course) => router.push(`/saas/hr/learning/${course.id}`)} />}
     </div>
   );
