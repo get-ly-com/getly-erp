@@ -8,6 +8,7 @@ import SocialNav from '@/components/SocialNav';
 import { PLATFORMS, PlatformMark } from '@/components/SocialForms';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
+import { socialApi } from '@/lib/socialApi';
 import useSubmit from '@/lib/useSubmit';
 
 export default function SocialInbox() {
@@ -24,20 +25,27 @@ const ago = (value: string) => {
 };
 const platformName = (id?: string | null) => (id ? PLATFORMS[id]?.name || id : '');
 
-// One inbox for what people say to the company on its social accounts. Each item is logged here
-// (pasted in from the network), then assigned, answered and marked done. Replies are posted on the
-// network itself: the accounts here keep no sign-in, so the reply is copied and the post opened.
+// One inbox for what people say to the company on its social accounts. Comments on connected
+// accounts arrive by themselves (api/social/sync, every 15 minutes) and replies to them post through
+// the network (api/social/reply). Anything else is pasted in by hand, and its reply is copied and
+// the post opened, as before.
 function Inbox() {
   const [filters, setFilters] = useState({ status: 'open', assigned: '', platform: '', account_id: '', search: '' });
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
   const [replying, setReplying] = useState<any>(null);
+  const [sync, setSync] = useState<any>(null);
   const { busy, run } = useSubmit();
 
   const load = async () => {
     try {
-      setData(await rpc('social', 'inbox', { p_filters: filters }));
+      const [inbox, info] = await Promise.all([
+        rpc('social', 'inbox', { p_filters: filters }),
+        rpc('social', 'inbox_sync_info', {}).catch(() => null)
+      ]);
+      setData(inbox);
+      setSync(info);
       setError('');
     } catch (err: any) {
       setError(err.message);
@@ -143,6 +151,8 @@ function Inbox() {
             {item.platform && <PlatformMark platform={item.platform} />}
             <strong>{item.author_name}</strong>
             <span className="badge">{KINDS[item.kind] || item.kind}</span>
+            {sync?.items?.[item.id]?.synced && <span className="badge info" title="Brought in from the network automatically">Synced</span>}
+            {sync?.items?.[item.id]?.reply_error && <span className="badge failed" title={sync.items[item.id].reply_error}>Reply didn’t send</span>}
             <span className="muted">{item.handle ? `on ${item.handle}` : ''}{item.post_title ? ` · ${item.post_title}` : ''} · {ago(item.received_at)}</span>
             {item.status === 'done' && <span className="badge done">Done</span>}
           </header>
@@ -176,7 +186,7 @@ function Inbox() {
       ))}
 
       {adding && data && <AddModal accounts={data.accounts} posts={data.posts} onClose={() => setAdding(false)} onSaved={async () => { setAdding(false); await load(); }} />}
-      {replying && <ReplyModal item={replying} onClose={() => setReplying(null)} onSaved={async () => { setReplying(null); await load(); }} />}
+      {replying && <ReplyModal item={replying} sync={sync?.items?.[replying.id]} onClose={() => setReplying(null)} onSaved={async () => { setReplying(null); await load(); }} />}
     </div>
   );
 }
@@ -234,7 +244,9 @@ function AddModal({ accounts, posts, onClose, onSaved }: { accounts: any[]; post
   );
 }
 
-function ReplyModal({ item, onClose, onSaved }: { item: any; onClose: () => void; onSaved: () => Promise<void> }) {
+function ReplyModal({ item, sync, onClose, onSaved }: { item: any; sync?: any; onClose: () => void; onSaved: () => Promise<void> }) {
+  // Synced from a connected account: the reply posts through the network. Otherwise copy and open.
+  const direct = Boolean(sync?.can_reply);
   const [text, setText] = useState(item.reply_text || '');
   const [markDone, setMarkDone] = useState(true);
   const [error, setError] = useState('');
@@ -244,6 +256,12 @@ function ReplyModal({ item, onClose, onSaved }: { item: any; onClose: () => void
     event.preventDefault();
     return run(async () => {
       try {
+        if (direct) {
+          await socialApi('reply', { item: item.id, text, done: markDone });
+          toast.success(`Reply posted on ${platformName(item.platform) || 'the network'}`);
+          await onSaved();
+          return;
+        }
         try { await navigator.clipboard.writeText(text); } catch { /* the reply is still saved */ }
         await rpc('social', 'inbox_update', { p_item: item.id, p_data: { reply_text: text, ...(markDone ? { done: true } : {}) } });
         if (target) window.open(target, '_blank', 'noopener,noreferrer');
@@ -263,11 +281,15 @@ function ReplyModal({ item, onClose, onSaved }: { item: any; onClose: () => void
           <input type="checkbox" checked={markDone} onChange={(e) => setMarkDone(e.target.checked)} style={{ width: 'auto' }} /> Mark as done
         </label>
         <p className="muted" style={{ fontSize: 'var(--text-sm)' }}>
-          Your accounts here don’t hold a sign-in, so the reply is copied and {target ? `the post opens on ${platformName(item.platform) || 'the network'}` : 'kept here'} for you to paste and post.
+          {direct
+            ? `This came in from your connected ${platformName(item.platform) || 'account'}, so the reply is posted there straight away.`
+            : sync?.synced && sync?.connection !== 'connected'
+              ? 'This account needs reconnecting on the Accounts page to reply from here. For now the reply is copied and the post opened for you to paste.'
+              : `This account isn’t connected, so the reply is copied and ${target ? `the post opens on ${platformName(item.platform) || 'the network'}` : 'kept here'} for you to paste and post.`}
         </p>
         {error && <p className="error">{error}</p>}
         <div className="form-actions">
-          <button className="primary" disabled={busy || !text.trim()}>{target ? 'Copy and open the post' : 'Save reply'}</button>
+          <button className="primary" disabled={busy || !text.trim()}>{direct ? 'Post reply' : target ? 'Copy and open the post' : 'Save reply'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
