@@ -1,4 +1,5 @@
 import { ApiError, savedCompanyId, api } from './api';
+import { applyFieldRules } from './fieldRules';
 import { getSupabase } from './supabase';
 
 // Calls a database function as the signed-in user, for apps whose rules all live in the
@@ -45,16 +46,18 @@ const friendly = (error: any) => {
 
 // withTenant false is for the few functions that take no p_tenant
 export async function rpc<T = any>(schema: string, name: string, params: Record<string, unknown> = {}, withTenant = true): Promise<T> {
-  const args = withTenant ? { p_tenant: await currentTenantId(), ...params } : params;
+  const tenantId = withTenant ? await currentTenantId() : '';
+  const args = withTenant ? { p_tenant: tenantId, ...params } : params;
   const { data, error } = await getSupabase().schema(schema).rpc(name, args);
   if (error) throw friendly(error);
-  return (data ?? { success: true }) as T;
+  return (await applyFieldRules(schema, tenantId, data ?? { success: true })) as T;
 }
 
 // Reads rows the user may see (tables are protected by row level security)
 export async function rows<T = any>(schema: string, table: string, build?: (query: any) => any): Promise<T[]> {
-  const base = getSupabase().schema(schema).from(table).select('*').eq('tenant_id', await currentTenantId());
+  const tenantId = await currentTenantId();
+  const base = getSupabase().schema(schema).from(table).select('*').eq('tenant_id', tenantId);
   const { data, error } = await (build ? build(base) : base);
   if (error) throw friendly(error);
-  return (data || []) as T[];
+  return (await applyFieldRules(schema, tenantId, data || [])) as T[];
 }

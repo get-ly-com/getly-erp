@@ -462,7 +462,7 @@ function ControlsTab({ data, run, busy }: Ctx) {
   const [policy, setPolicy] = useState({
     work_hours_from: pol.work_hours_from ?? '', work_hours_to: pol.work_hours_to ?? '', timezone: pol.timezone || 'Asia/Karachi',
     ip_allow: (pol.ip_allow || []).join(', '), session_minutes: pol.session_minutes || 720, export_alert_per_hour: pol.export_alert_per_hour || 20,
-    mfa_tiers: pol.mfa_tiers || ['super_admin', 'admin']
+    mfa_tiers: pol.mfa_tiers || ['super_admin', 'admin'], mfa_enforced: !!pol.mfa_enforced
   });
   const keys = data.catalogue.map((p: any) => p.key);
 
@@ -558,6 +558,10 @@ function ControlsTab({ data, run, busy }: Ctx) {
               <label>Alert after exports per hour<input type="number" min={1} value={policy.export_alert_per_hour} onChange={(e) => setPolicy({ ...policy, export_alert_per_hour: Number(e.target.value) })} /></label>
               <label>Allowed IP addresses<input placeholder="Empty = any" value={policy.ip_allow} onChange={(e) => setPolicy({ ...policy, ip_allow: e.target.value })} /></label>
             </div>
+            <p className="muted">
+              Owners are never blocked by the address list or work hours, so a wrong setting can always be fixed. Addresses can be
+              single (203.0.113.7) or ranges (203.0.113.0/24).
+            </p>
             <div className={a.pills}>
               Two-step sign-in for:
               {TIERS.map(([k, l]) => (
@@ -567,9 +571,15 @@ function ControlsTab({ data, run, busy }: Ctx) {
                 </label>
               ))}
             </div>
+            {data.my_role === 'owner' && (
+              <label style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <input type="checkbox" checked={policy.mfa_enforced} onChange={(e) => setPolicy({ ...policy, mfa_enforced: e.target.checked })} />
+                Enforce two-step sign-in now (people in the chosen levels, or holding a role that requires it, are blocked until they verify on the <a href="/saas/security">Security page</a>; owners who have not set it up are exempt)
+              </label>
+            )}
             <div className="form-actions">
               <button className="primary" disabled={busy} onClick={() => run(() => accessApi.savePolicy({
-                ...policy, ip_allow: policy.ip_allow.split(',').map((s: string) => s.trim()).filter(Boolean)
+                ...policy, ...(data.my_role === 'owner' ? {} : { mfa_enforced: undefined }), ip_allow: policy.ip_allow.split(',').map((s: string) => s.trim()).filter(Boolean)
               }), 'Policy saved')}>Save policy</button>
               {data.my_role === 'owner' && (
                 <button className="ghost danger" disabled={busy}
