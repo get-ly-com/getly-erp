@@ -26,6 +26,7 @@ import { SECTIONS as MARKETING } from '@/components/MarketingNav';
 import { SECTIONS as REVENUE } from '@/components/RevenueNav';
 import { SECTIONS as TRAVEL } from '@/components/TravelNav';
 import { SECTIONS as SPEND } from '@/components/SpendNav';
+import { SECTIONS as COMP } from '@/components/CompNav';
 
 export type Section = { name: string; path: string };
 export type SectionGroup = { name: string; sections: Section[] };
@@ -77,6 +78,7 @@ const P = {
   partners: { key: 'partners', name: 'Partners', path: '/saas/partners', icon: 'partners', sections: PARTNERS, words: 'channel resellers referral agency commission deal registration marketplace sellers payouts gmv apps add-ons integrations' },
   revenue: { key: 'revenue', name: 'Revenue', path: '/saas/revenue', icon: 'money', sections: REVENUE, words: 'asc 606 ifrs 15 revenue recognition deferred revenue ssp allocation waterfall orders usage' },
   spend: { key: 'spend', name: 'Spend', path: '/saas/spend', icon: 'money', sections: SPEND, words: 'company cards corporate card statements card transactions employee advances float petty cash spend management' },
+  compensation: { key: 'compensation', name: 'Compensation', path: '/saas/compensation', icon: 'money', sections: COMP, words: 'pay bands grades salary ranges compa ratio equity options rsu vesting benefits health pension total rewards' },
   travel: { key: 'travel', name: 'Travel', path: '/saas/travel', icon: 'travel', sections: TRAVEL, words: 'trips travel policy per diem hotel flights booking expenses' },
   governance: { key: 'governance', name: 'Governance', path: '/saas/governance', icon: 'governance', key2: 'd', groups: GOVERNANCE, words: 'compliance soc 2 iso 27001 gdpr pdpl controls evidence policies audit findings auditor board directors shareholders entities minutes resolutions statutory filings esg carbon emissions sustainability' },
   mobile: { key: 'mobile', name: 'Mobile app', path: '/saas/mobile', icon: 'monitor', words: 'install offline push notifications phone' },
@@ -106,7 +108,7 @@ export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: 'Sales', items: [P.crm, P.discovery, P.shop, P.marketing, P.partners, P.chat, P.social, P.ecommerce, P.pos, P.marketplace] },
   { label: 'Money', items: [P.accounting, P.finance, P.revenue, P.spend, P.inventory, P.subscriptions, P.procurement, P.supply_chain, P.tax] },
   { label: 'Operations', items: [P.projects, P.field, P.manufacturing, P.iot, P.contracts] },
-  { label: 'People', items: [P.hr, P.workforce, P.travel, P.scheduler, P.meetings, P.learning] },
+  { label: 'People', items: [P.hr, P.compensation, P.workforce, P.travel, P.scheduler, P.meetings, P.learning] },
   { label: 'Insights', items: [P.analytics, P.forecasting, P.planning, P.scenarios] },
   { label: 'Governance', items: [P.governance, P.compliance, P.audit, P.sustainability] },
   { label: 'Workspace', items: [P.discuss, P.docs, P.integrations, P.import, P.mobile, P.partners_portal] }
