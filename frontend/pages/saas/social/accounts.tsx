@@ -4,6 +4,7 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
+import SocialConnect from '@/components/SocialConnect';
 import SocialNav from '@/components/SocialNav';
 import { PLATFORMS, PlatformMark } from '@/components/SocialForms';
 import { toast } from '@/components/Toast';
@@ -61,8 +62,9 @@ function Accounts() {
         </div>
         {canEdit && <button className="primary" onClick={() => setEditing({ ...EMPTY })}><Icon name="plus" size={16} />Add account</button>}
       </div>
-      <p className="notice" style={{ margin: 0 }}>Never enter passwords here. You sign in on each platform yourself when you post.</p>
+      <p className="notice" style={{ margin: 0 }}>Never enter passwords here. To post for you, an account is connected by signing in on the network itself.</p>
       {error && <p className="error">{error}</p>}
+      <SocialConnect onChange={load} />
 
       {accounts === null && <SkeletonTable rows={3} columns={5} />}
       {accounts?.length === 0 && (

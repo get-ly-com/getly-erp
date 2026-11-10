@@ -4,7 +4,8 @@ import { useRouter } from 'next/router';
 export const SECTIONS = [
   { name: 'Cards', path: '/saas/spend' },
   { name: 'Transactions', path: '/saas/spend/transactions' },
-  { name: 'Advances', path: '/saas/spend/advances' }
+  { name: 'Advances', path: '/saas/spend/advances' },
+  { name: 'Card issuing', path: '/saas/spend/issuing' }
 ];
 
 export default function SpendNav() {

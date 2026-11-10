@@ -26,7 +26,7 @@ const nextConfig = {
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' }
+          { key: 'Permissions-Policy', value: 'camera=(self), microphone=(self), display-capture=(self), geolocation=()' }
         ]
       },
       {
@@ -39,8 +39,9 @@ const nextConfig = {
       },
       {
         // The app can't be shown inside another site's frame. The public chat, booking and web
-        // form pages are meant to be embedded on companies' own websites, so they stay framable.
-        source: '/((?!chat/|book/|form/).*)',
+        // form pages are meant to be embedded on companies' own websites, so they stay framable. SCORM course
+        // files (/api/scorm/) set their own headers allowing only this site to frame them.
+        source: '/((?!chat/|book/|form/|api/scorm/).*)',
         headers: [
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" }

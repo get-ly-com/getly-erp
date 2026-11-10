@@ -30,6 +30,11 @@ function TakeApp() {
     if (!id) return;
     try {
       const next = await rpc('learning', 'take', { p_assignment: id });
+      // SCORM courses have no lessons here; they play on their own page
+      if (!next.lessons.length && !keepStep) {
+        const scorm = await rpc('learning', 'scorm_launch', { p_id: id }).catch(() => null);
+        if (scorm) { router.replace(`/saas/hr/learning/scorm/${id}`); return; }
+      }
       setData(next);
       if (!keepStep) {
         const firstOpen = next.lessons.findIndex((lesson: any) => !lesson.done);
