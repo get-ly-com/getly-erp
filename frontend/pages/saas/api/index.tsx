@@ -70,25 +70,44 @@ function Console() {
       <div className="tabs" role="tablist">
         {(['overview', 'keys', 'billing', 'quickstart'] as Tab[]).map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
-            {{ overview: 'Usage', keys: 'API keys', billing: 'Billing & limits', quickstart: 'Quickstart' }[t]}
+            {{ overview: 'Usage', keys: 'API keys', billing: payment?.billing_live ? 'Billing & limits' : 'Plan & limits', quickstart: 'Quickstart' }[t]}
           </button>
         ))}
       </div>
-      {tab === 'overview' && <Usage billing={billing} />}
+      {tab === 'overview' && <Usage billing={billing} live={Boolean(payment?.billing_live)} />}
       {tab === 'keys' && <Keys overview={overview} billing={billing} reload={load} setError={setError} />}
-      {tab === 'billing' && <BillingTab billing={billing} payment={payment} reload={load} setError={setError} />}
+      {tab === 'billing' && !payment?.billing_live && <FreePlan billing={billing} />}
+      {tab === 'billing' && payment?.billing_live && <BillingTab billing={billing} payment={payment} reload={load} setError={setError} />}
       {tab === 'quickstart' && <Quickstart />}
     </div>
   );
 }
 
-function Usage({ billing }: { billing: any }) {
+function Usage({ billing, live }: { billing: any; live: boolean }) {
   if (!billing) return <p className="muted">Usage isn’t available yet. Try again in a moment.</p>;
   const m = billing.month;
   const p = billing.prices;
   const cap = billing.spend_limit_cents;
   const max = Math.max(1, ...billing.daily.map((d: any) => Number(d.reads) + Number(d.writes) + Number(d.refused)));
   const freeReadsLeft = Math.max(p.free_reads - Number(m.reads), 0);
+  if (!live) {
+    const bar = (used: number, cap: number) => (
+      <div style={{ height: 6, borderRadius: 3, background: 'var(--sunken)', marginTop: 8 }}>
+        <div style={{ width: `${Math.min(100, (used / cap) * 100)}%`, height: '100%', borderRadius: 3, background: used >= cap ? 'var(--danger)' : 'var(--accent)' }} />
+      </div>
+    );
+    return (
+      <>
+        <p className="notice">Free plan (beta). The API is free up to the monthly limits below. Paid usage-based plans are coming, and you will be told before anything is charged.</p>
+        <div className="stats">
+          <div className="card"><span className="stat-label muted">Reads this month</span><span className="stat-value">{n(m.reads)} <small className="muted">/ {n(p.free_reads)}</small></span>{bar(Number(m.reads), p.free_reads)}</div>
+          <div className="card"><span className="stat-label muted">Writes this month</span><span className="stat-value">{n(m.writes)} <small className="muted">/ {n(p.free_writes)}</small></span>{bar(Number(m.writes), p.free_writes)}</div>
+          <div className="card"><span className="stat-label muted">Refused calls</span><span className="stat-value">{n(m.refused)}</span><span className="muted">Limits reset on the 1st (UTC)</span></div>
+        </div>
+        <DailyChart billing={billing} max={max} />
+      </>
+    );
+  }
   return (
     <>
       <div className="stats">
@@ -321,5 +340,53 @@ function ChargeStatus({ cost, charge }: { cost: any; charge: any }) {
       <span className={`badge ${tone}`} title={charge.error || ''}>{label}</span>
       {charge.hosted_invoice_url && <a style={{ marginLeft: 8 }} href={charge.hosted_invoice_url} target="_blank" rel="noreferrer">Invoice</a>}
     </>
+  );
+}
+
+function DailyChart({ billing, max }: { billing: any; max: number }) {
+  return (
+    <div className="card">
+      <h2>Calls, last 30 days</h2>
+      <div role="img" aria-label="Daily API calls for the last 30 days" style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 160, marginTop: 12 }}>
+        {billing.daily.map((d: any) => {
+          const ok = Number(d.reads) + Number(d.writes);
+          const bad = Number(d.refused);
+          return (
+            <div key={d.day} title={`${d.day}: ${n(d.reads)} reads, ${n(d.writes)} writes, ${n(bad)} refused`}
+              style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', height: '100%' }}>
+              <div style={{ height: `${(bad / max) * 100}%`, background: 'var(--danger)', borderRadius: '3px 3px 0 0', opacity: 0.7 }} />
+              <div style={{ height: `${(ok / max) * 100}%`, minHeight: ok ? 2 : 0, background: 'var(--accent)', borderRadius: bad ? 0 : '3px 3px 0 0' }} />
+            </div>
+          );
+        })}
+      </div>
+      <p className="muted small" style={{ marginBottom: 0 }}>Successful calls in colour, refused calls in red. Times are UTC.</p>
+    </div>
+  );
+}
+
+function FreePlan({ billing }: { billing: any }) {
+  if (!billing) return <p className="muted">Plan details are not available yet. Try again in a moment.</p>;
+  const p = billing.prices;
+  return (
+    <div className="card">
+      <div className={s.section}>
+        <div className={s.sectionText}><h2>Free plan (beta)</h2><p>No card needed and nothing is charged. When a limit is reached, calls get 429 until the 1st of next month (UTC).</p></div>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Limit</th><th className="num">Free plan</th></tr></thead>
+            <tbody>
+              <tr><td>Reads (GET) per month</td><td className="num">{n(p.free_reads)}</td></tr>
+              <tr><td>Writes (POST) per month</td><td className="num">{n(p.free_writes)}</td></tr>
+              <tr><td>Calls per minute, per key</td><td className="num">60</td></tr>
+              <tr><td>Active keys per company</td><td className="num">20</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div className={s.section}>
+        <div className={s.sectionText}><h2>Coming soon: pay as you go</h2><p>The same free allowance every month, then {usd(p.read_cents_per_1000)} per 1,000 reads and {usd(p.write_cents_per_1000)} per 1,000 writes. Need higher limits now? <a href="mailto:developers@get-ly.com">developers@get-ly.com</a></p></div>
+      </div>
+    </div>
   );
 }

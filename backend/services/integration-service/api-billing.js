@@ -195,8 +195,10 @@ const runCharges = async () => {
   if (!ready() || running) return;
   running = true;
   try {
+    const { data: config } = await serviceDb().from('api_billing_config').select('card_required, billing_live').maybeSingle();
+    // Free mode: nobody is charged
+    if (!config?.billing_live) return;
     const due = (await rpc('api_charges_due', {})) || [];
-    const { data: config } = await serviceDb().from('api_billing_config').select('card_required').maybeSingle();
     for (const bill of due) {
       const month = String(bill.month).slice(0, 10);
       const tag = `${bill.tenant_id}-${month}`;

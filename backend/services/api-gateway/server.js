@@ -328,12 +328,13 @@ app.post('/api/forms/:key', formLimit, express.json({ limit: '16kb' }), async (r
     next();
   };
 
-  // Usage billing: a company over its monthly spend limit gets 402 until it raises the limit.
+  // Free mode: the monthly allowance is a hard cap (429). Paid mode: over the spend limit or an
+  // unpaid bill gets 402.
   // If the check itself fails the call goes through (metering still counts it).
   const underSpendLimit = async (req, res, next) => {
     try {
-      const { data, error } = await publicDb().schema('integrations').rpc('api_allowed', { p_key: req.apiKey });
-      if (!error && data && data.allowed === false) return res.status(402).json({ error: data.error });
+      const { data, error } = await publicDb().schema('integrations').rpc('api_allowed', { p_key: req.apiKey, p_method: req.method });
+      if (!error && data && data.allowed === false) return res.status(data.status === 429 ? 429 : 402).json({ error: data.error });
     } catch (error) {
       console.error('[public api spend]', error.message);
     }
