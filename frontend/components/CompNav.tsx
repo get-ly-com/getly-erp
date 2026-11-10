@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 
 export const SECTIONS = [
   { name: 'Pay bands', path: '/saas/compensation' },
+  { name: 'Review cycles', path: '/saas/compensation/reviews' },
   { name: 'Equity', path: '/saas/compensation/equity' },
   { name: 'Benefits', path: '/saas/compensation/benefits' }
 ];
