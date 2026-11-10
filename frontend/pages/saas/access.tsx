@@ -13,7 +13,7 @@ export default function Access() {
   return <AppShell><AccessApp /></AppShell>;
 }
 
-const TABS = [['brain', 'Brain'], ['roles', 'Roles'], ['people', 'People'], ['controls', 'Controls'], ['reviews', 'Reviews'], ['log', 'Log']] as const;
+const TABS = [['brain', 'Brain'], ['roles', 'Roles'], ['people', 'People'], ['teams', 'Teams'], ['controls', 'Controls'], ['reviews', 'Reviews'], ['log', 'Log']] as const;
 type Tab = typeof TABS[number][0];
 
 function AccessApp() {
@@ -73,6 +73,7 @@ function AccessApp() {
       {tab === 'brain' && <BrainTab {...ctx} />}
       {tab === 'roles' && <RolesTab {...ctx} />}
       {tab === 'people' && <PeopleTab {...ctx} />}
+      {tab === 'teams' && <TeamsTab {...ctx} />}
       {tab === 'controls' && <ControlsTab {...ctx} />}
       {tab === 'reviews' && <ReviewsTab {...ctx} />}
       {tab === 'log' && <LogTab {...ctx} />}
@@ -655,6 +656,68 @@ function LogTab({ data }: Ctx) {
           </tbody>
         </table>
       </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ Teams: branches and teams for team / branch reach
+function TeamsTab({ data, run, busy }: Ctx) {
+  const [org, setOrg] = useState<any>(null);
+  const [name, setName] = useState('');
+  const [kind, setKind] = useState<'branch' | 'team'>('team');
+  const [parent, setParent] = useState('');
+  const load = () => accessApi.org().then(setOrg).catch((err) => toast.error(err.message));
+  useEffect(() => { load(); }, []);
+  const act = (action: () => Promise<unknown>, done: string) => run(async () => { await action(); await load(); }, done);
+  if (!org) return <Skeleton width="100%" height={120} />;
+  const branches = org.units.filter((u: any) => u.kind === 'branch');
+  const email = (id: string) => data.members.find((m: any) => m.user_id === id)?.email || id;
+
+  return (
+    <div className="card">
+      <div className={a.section}>
+        <h2>Branches and teams</h2>
+        <p className="muted">
+          A role with reach <strong>team</strong> sees records owned by people in their team; <strong>branch</strong> adds everyone in the
+          branch and its teams; <strong>own</strong> is just their own. Owners and admins always see everything. Applies to reading records
+          that have an owner (deals, leads, contacts and similar).
+        </p>
+        <div className={a.row}>
+          <label>Name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="Karachi, Sales A…" /></label>
+          <label>Type<select value={kind} onChange={(e) => { setKind(e.target.value as any); setParent(''); }}><option value="team">Team</option><option value="branch">Branch</option></select></label>
+          {kind === 'team' && (
+            <label>Inside branch<select value={parent} onChange={(e) => setParent(e.target.value)}>
+              <option value="">None</option>{branches.map((b: any) => <option key={b.id} value={b.id}>{b.name}</option>)}
+            </select></label>
+          )}
+          <button className="primary" disabled={busy || !name.trim()} onClick={() => act(async () => { await accessApi.saveUnit(null, name, kind, kind === 'team' ? parent || null : null); setName(''); }, 'Saved')}>Add</button>
+        </div>
+      </div>
+      {org.units.length === 0 && <p className="muted">Nothing yet. Add a branch or team, then choose who belongs to it.</p>}
+      {org.units.map((u: any) => (
+        <div key={u.id} className={a.section}>
+          <h2>{u.name} <span className="badge">{u.kind}</span>{u.parent_id && <span className="muted"> in {branches.find((b: any) => b.id === u.parent_id)?.name}</span>}</h2>
+          <div className={a.pills}>
+            {u.members.length === 0 && <span className="muted">No one yet</span>}
+            {u.members.map((id: string) => (
+              <span key={id} className="chip">{email(id)}
+                <button className="ghost small" aria-label={`Remove ${email(id)}`} disabled={busy}
+                  onClick={() => act(() => accessApi.setMembers(u.id, u.members.filter((x: string) => x !== id)), 'Updated')}>×</button>
+              </span>
+            ))}
+          </div>
+          <div className={a.row}>
+            <label>Add a person
+              <select value="" onChange={(e) => e.target.value && act(() => accessApi.setMembers(u.id, [...u.members, e.target.value]), 'Added')}>
+                <option value="">Choose…</option>
+                {data.members.filter((m: any) => !u.members.includes(m.user_id)).map((m: any) => <option key={m.user_id} value={m.user_id}>{m.email}</option>)}
+              </select>
+            </label>
+            <button className="ghost danger" disabled={busy}
+              onClick={() => window.confirm(`Delete ${u.name}? People stay in the company; only the grouping is removed.`) && act(() => accessApi.deleteUnit(u.id), 'Deleted')}>Delete {u.kind}</button>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

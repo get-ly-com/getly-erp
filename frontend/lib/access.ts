@@ -45,6 +45,11 @@ export const accessApi = {
     if (!response.ok) throw new Error(json?.error || 'Could not draft that role');
     return json;
   },
+  org: () => call<{ units: { id: string; name: string; kind: 'branch' | 'team'; parent_id: string | null; members: string[] }[] }>('access_org'),
+  saveUnit: (id: string | null, name: string, kind: 'branch' | 'team', parent: string | null) =>
+    call<string>('access_org_save_unit', { p_id: id, p_name: name, p_kind: kind, p_parent: parent }),
+  deleteUnit: (id: string) => call('access_org_delete_unit', { p_id: id }),
+  setMembers: (unit: string, users: string[]) => call('access_org_set_members', { p_unit: unit, p_users: users }),
   installTemplate: (industry: string) => call<number>('access_install_template', { p_industry: industry }),
   startReview: (name: string) => call('access_start_review', { p_name: name }),
   reviewDecide: (review: string, user: string, decision: 'keep' | 'revoke') =>
