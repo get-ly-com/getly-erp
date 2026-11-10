@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { FormEvent, ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
 import { celebrate } from '@/components/Celebrate';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
@@ -27,6 +27,9 @@ type Product = {
 type Applied = { code: string; subtotal: number; discount: number; tax: number; shipping: number; shipping_saved: number; total: number };
 type CartLine = { id: string; quantity: number };
 type Step = 'shop' | 'checkout' | 'done';
+type ShopReview = { id: string; item_id: string; rating: number; title: string | null; body: string | null; author: string; verified: boolean; reply: string | null; created_at: string };
+type Reviews = { summary: Record<string, { average: number; count: number }>; reviews: ShopReview[] };
+const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 const PAY_LABEL: Record<string, [string, string]> = {
   card_online: ['Pay by card now', 'You go to a secure card payment page next'],
@@ -51,6 +54,11 @@ export default function Storefront() {
   const [checking, setChecking] = useState(false);
   const [picked, setPicked] = useState<Record<string, string[]>>({});
   const cartKey = `shop-cart:${slug}`;
+  const tokenKey = `shop-cart-token:${slug}`;
+  const [remind, setRemind] = useState(false);
+  const [cartToken, setCartToken] = useState('');
+  const [reviews, setReviews] = useState<Reviews | null>(null);
+  const [reviewsFor, setReviewsFor] = useState<Product | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -73,7 +81,26 @@ export default function Storefront() {
       return;
     }
     setCart(store.get<CartLine[]>(cartKey, []).filter((l) => l && typeof l.id === 'string' && Number(l.quantity) > 0));
-    load();
+    const savedToken = store.get<string>(tokenKey, '');
+    if (savedToken) { setCartToken(savedToken); setRemind(true); }
+    load().then((info) => {
+      if (!info) return;
+      call('shop_reviews', { p_slug: slug }).then(setReviews).catch(() => setReviews(null));
+      // The link in a cart reminder email puts the saved cart back
+      const link = typeof router.query.cart === 'string' ? router.query.cart : '';
+      if (/^[0-9a-f]{32}$/.test(link)) {
+        call('shop_restore_cart', { p_slug: slug, p_token: link }).then((saved) => {
+          if (saved?.lines?.length) {
+            saveCart(saved.lines.map((l: any) => ({ id: String(l.item_id), quantity: Number(l.quantity) })));
+            setForm((current) => ({ ...current, email: current.email || saved.email || '', name: current.name || saved.name || '' }));
+            setCartToken(saved.token);
+            store.set(tokenKey, saved.token);
+            setRemind(true);
+            setStep('checkout');
+          }
+        }).catch(() => undefined).finally(() => { router.replace(`/shop/${slug}`, undefined, { shallow: true }); });
+      }
+    });
   }, [router.isReady, slug]);
 
   const saveCart = (next: CartLine[]) => {
@@ -140,6 +167,26 @@ export default function Storefront() {
     if (!lines.length) setApplied(null);
   }, [cartSig]);
 
+  // With the shopper's OK, keep a copy of the cart so we can email them a link back to it
+  const lineSig = lines.map((l) => `${l.product.id}:${l.quantity}`).join('|');
+  useEffect(() => {
+    if (step !== 'checkout' || !slug) return undefined;
+    const email = form.email.trim();
+    if (remind && (!EMAIL.test(email) || !lines.length)) return undefined;
+    if (!remind && !cartToken) return undefined;
+    const timer = setTimeout(() => {
+      call('shop_save_cart', {
+        p_slug: slug,
+        p_data: { token: cartToken || null, email, name: form.name, consent: remind, lines: lines.map((l) => ({ item_id: l.product.id, quantity: l.quantity })) }
+      }).then((saved) => {
+        const next = saved?.token || '';
+        setCartToken(next);
+        store.set(tokenKey, next);
+      }).catch(() => undefined);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [step, remind, form.email, form.name, lineSig]);
+
   const set = (key: string, value: string) => setForm((current) => ({ ...current, [key]: value }));
 
   const submit = (event: FormEvent) => {
@@ -152,6 +199,8 @@ export default function Storefront() {
           p_data: { ...form, discount_code: applied?.code || null, expected_total: total, lines: lines.map((l) => ({ item_id: l.product.id, quantity: l.quantity, price: l.product.price })) }
         });
         saveCart([]);
+        setCartToken('');
+        store.set(tokenKey, '');
         setApplied(null);
         setCodeInput('');
         if (result.pay_token) {
@@ -227,7 +276,12 @@ export default function Storefront() {
                 <h2 className={s.title}>Where should we send it?</h2>
                 <div className="form-grid">
                   <label>Full name<input required maxLength={120} autoComplete="name" value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
-                  <label>Email<input required type="email" maxLength={254} autoComplete="email" value={form.email} onChange={(e) => set('email', e.target.value)} /></label>
+                  <label>Email<input required type="email" maxLength={254} autoComplete="email" value={form.email} onChange={(e) => set('email', e.target.value)} />
+                    <span style={{ display: 'flex', gap: 6, alignItems: 'flex-start', fontWeight: 400 }} className="small muted">
+                      <input type="checkbox" checked={remind} onChange={(e) => setRemind(e.target.checked)} style={{ width: 'auto', marginTop: 2 }} aria-label="Email me a link to my cart if I don’t finish" />
+                      Email me a link to my cart if I don’t finish
+                    </span>
+                  </label>
                   <label>Phone<input type="tel" maxLength={40} autoComplete="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="Optional" /></label>
                   <label style={{ gridColumn: '1 / -1' }}>Street address<input required maxLength={200} autoComplete="address-line1" value={form.address_line1} onChange={(e) => set('address_line1', e.target.value)} /></label>
                   <label style={{ gridColumn: '1 / -1' }}>Apartment, suite or floor<input maxLength={200} autoComplete="address-line2" value={form.address_line2} onChange={(e) => set('address_line2', e.target.value)} placeholder="Optional" /></label>
@@ -315,6 +369,7 @@ export default function Storefront() {
               <div className={s.products}>
                 {products.map((p) => {
                   if (p.variants?.length) return <VariantCard key={p.id} product={p} currency={cur} picked={picked[p.id]} lines={lines}
+                    rating={<Rating summary={reviews?.summary[p.id]} onOpen={() => setReviewsFor(p)} />}
                     onPick={(values) => setPicked((current) => ({ ...current, [p.id]: values }))}
                     onAdd={(id) => { const v = byId.get(id); if (v) add(v); }} onQty={setQty} />;
                   const have = lines.find((l) => l.product.id === p.id)?.quantity || 0;
@@ -323,6 +378,7 @@ export default function Storefront() {
                       <div className={s.photo}>{p.photo_url ? <img src={p.photo_url} alt={p.name} loading="lazy" referrerPolicy="no-referrer" /> : <Icon name="item" size={32} />}</div>
                       <div className={s.productBody}>
                         <h2>{p.name}</h2>
+                        <Rating summary={reviews?.summary[p.id]} onOpen={() => setReviewsFor(p)} />
                         {p.description && <p>{p.description}</p>}
                         {p.available <= 0 ? <span className={s.stockNote}>Sold out</span> : p.available <= 5 && <span className={s.stockNote}>Only {p.available} left</span>}
                         <div className={s.productFoot}>
@@ -346,13 +402,61 @@ export default function Storefront() {
           </>
         )}
       </main>
+      {reviewsFor && <ReviewsPanel product={reviewsFor} summary={reviews?.summary[reviewsFor.id]} list={(reviews?.reviews || []).filter((r) => r.item_id === reviewsFor.id)} onClose={() => setReviewsFor(null)} />}
+    </div>
+  );
+}
+
+const StarRow = ({ value }: { value: number }) => (
+  <span aria-hidden="true" style={{ color: '#d99a00', letterSpacing: 1 }}>{'★★★★★'.slice(0, Math.round(value))}<span style={{ color: '#c9c9cf' }}>{'★★★★★'.slice(Math.round(value))}</span></span>
+);
+
+// Average stars under a product name; opens the reviews
+function Rating({ summary, onOpen }: { summary?: { average: number; count: number }; onOpen: () => void }) {
+  if (!summary?.count) return null;
+  return (
+    <button type="button" onClick={onOpen} style={{ all: 'unset', cursor: 'pointer', display: 'inline-flex', gap: 6, alignItems: 'center', fontSize: 13 }}
+      aria-label={`Rated ${summary.average} out of 5 from ${summary.count} ${summary.count === 1 ? 'review' : 'reviews'}. Read the reviews`}>
+      <StarRow value={summary.average} /> <span className="muted">{Number(summary.average).toFixed(1)} ({summary.count})</span>
+    </button>
+  );
+}
+
+function ReviewsPanel({ product, summary, list, onClose }: { product: Product; summary?: { average: number; count: number }; list: ShopReview[]; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  return (
+    <div role="dialog" aria-modal="true" aria-label={`Reviews of ${product.name}`} onClick={onClose}
+      style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.45)', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: '6vh 16px', zIndex: 50, overflow: 'auto' }}>
+      <div className="card" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 560, width: '100%' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'flex-start' }}>
+          <div>
+            <h2 style={{ margin: 0 }}>{product.name}</h2>
+            {summary && <p style={{ margin: '4px 0 0' }}><StarRow value={summary.average} /> {Number(summary.average).toFixed(1)} out of 5 · {summary.count} {summary.count === 1 ? 'review' : 'reviews'}</p>}
+          </div>
+          <button type="button" onClick={onClose}>Close</button>
+        </div>
+        <ul style={{ listStyle: 'none', padding: 0, margin: '16px 0 0', display: 'grid', gap: 16 }}>
+          {list.map((r) => (
+            <li key={r.id} style={{ borderTop: '1px solid var(--border, #e4e4e8)', paddingTop: 12 }}>
+              <StarRow value={r.rating} />{r.title && <strong> {r.title}</strong>}
+              {r.body && <p style={{ margin: '6px 0', whiteSpace: 'pre-line' }}>{r.body}</p>}
+              <p className="muted small" style={{ margin: 0 }}>{r.author}{r.verified ? ' · Verified buyer' : ''} · {new Date(r.created_at).toLocaleDateString()}</p>
+              {r.reply && <p className="small" style={{ margin: '6px 0 0', paddingLeft: 10, borderLeft: '3px solid var(--border, #e4e4e8)' }}><strong>Reply from the shop:</strong> {r.reply}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
 
 // A product with options: pick each option, then add that exact variant
-function VariantCard({ product, currency, picked, lines, onPick, onAdd, onQty }: {
-  product: Product; currency?: string; picked?: string[]; lines: { product: Product; quantity: number }[];
+function VariantCard({ product, currency, picked, lines, rating, onPick, onAdd, onQty }: {
+  product: Product; currency?: string; picked?: string[]; lines: { product: Product; quantity: number }[]; rating?: ReactNode;
   onPick: (values: string[]) => void; onAdd: (id: string) => void; onQty: (id: string, quantity: number) => void;
 }) {
   const options = product.options || [];
@@ -370,6 +474,7 @@ function VariantCard({ product, currency, picked, lines, onPick, onAdd, onQty }:
       <div className={s.photo}>{product.photo_url ? <img src={product.photo_url} alt={product.name} loading="lazy" referrerPolicy="no-referrer" /> : <Icon name="item" size={32} />}</div>
       <div className={s.productBody}>
         <h2>{product.name}</h2>
+        {rating}
         {product.description && <p>{product.description}</p>}
         {options.map((o, i) => (
           <label key={o.name} className="small">{o.name}

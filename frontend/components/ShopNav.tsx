@@ -8,6 +8,7 @@ export const SECTIONS = [
   { name: 'Products', path: '/saas/shop/products' },
   { name: 'Discounts', path: '/saas/shop/discounts' },
   { name: 'Gift cards', path: '/saas/shop/gift-cards' },
+  { name: 'Abandoned carts', path: '/saas/shop/abandoned' }, { name: 'Reviews', path: '/saas/shop/reviews' },
   { name: 'Cash drawer', path: '/saas/shop/shifts' },
   { name: 'Settings', path: '/saas/shop/settings' }
 ];
