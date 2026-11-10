@@ -51,7 +51,7 @@ export const TODAY: NavProduct = { key: 'today', name: 'Today', path: '/saas/tod
 
 const P = {
   assistant: { key: 'assistant', name: 'Assistant', path: '/saas/assistant', icon: 'assistant', key2: 'q', words: 'ai ask help to do' },
-  brain: { key: 'brain', name: 'Brain', path: '/saas/brain', icon: 'brain', key2: 'b', sections: [{ name: 'Ideas', path: '/saas/brain' }, { name: 'Agents', path: '/saas/brain/agents' }], words: 'ai ideas advice suggestions approve forecast what if mcp agents collections purchasing close approvals' },
+  brain: { key: 'brain', name: 'Brain', path: '/saas/brain', icon: 'brain', key2: 'b', sections: [{ name: 'Ideas', path: '/saas/brain' }, { name: 'Agents', path: '/saas/brain/agents' }, { name: 'Autopilot', path: '/saas/brain/autopilot' }], words: 'ai ideas advice suggestions approve forecast what if mcp agents autopilot autonomy trust collections purchasing close approvals' },
   crm: { key: 'crm', name: 'CRM', path: '/saas/crm', icon: 'crm', key2: 'c', sections: CRM, words: 'sales customers contacts deals' },
   discovery: { key: 'discovery', name: 'Discovery', path: '/saas/discovery', icon: 'search', words: 'prospects find companies leads prospecting icp ideal customer buying signals outbound' },
   chat: { key: 'chat', name: 'Chat', path: '/saas/chat', icon: 'chat', key2: 'l', sections: CHAT, words: 'live chat inbox support tickets' },
@@ -84,6 +84,7 @@ const P = {
   governance: { key: 'governance', name: 'Governance', path: '/saas/governance', icon: 'governance', key2: 'd', groups: GOVERNANCE, words: 'compliance soc 2 iso 27001 gdpr pdpl controls evidence policies audit findings auditor board directors shareholders entities minutes resolutions statutory filings esg carbon emissions sustainability' },
   mobile: { key: 'mobile', name: 'Mobile app', path: '/saas/mobile', icon: 'monitor', words: 'install offline push notifications phone' },
   countries: { key: 'countries', name: 'Countries', path: '/saas/countries', icon: 'governance', words: 'country packs local rules vat gst sales tax currency fiscal year weekend date format localisation localization e-invoicing payroll per diem' },
+  setup: { key: 'setup', name: 'Setup', path: '/saas/setup', icon: 'settings', sections: [{ name: 'Get started', path: '/saas/setup' }, { name: 'Import data', path: '/saas/setup/import' }, { name: 'Country and industry packs', path: '/saas/setup/packs' }], words: 'onboarding wizard get started country pack industry pack implementation migrate import quickbooks xero tally sage opening balances' },
   team: { key: 'team', name: 'Team and settings', path: '/saas/team', icon: 'settings', key2: 'u', words: 'members invite roles company' },
 
   // Shortcuts: each opens the product that already does this job
@@ -99,7 +100,7 @@ const P = {
   marketplace: { key: 'marketplace', name: 'Marketplace', path: '/saas/partners/sellers', icon: 'shop', alias: true, words: 'vendors sellers products commission payouts' },
   sustainability: { key: 'sustainability', name: 'Sustainability', path: '/saas/governance/carbon', icon: 'governance', alias: true, words: 'esg carbon emissions climate' },
   audit: { key: 'audit', name: 'Audit', path: '/saas/governance/audits', icon: 'governance', alias: true, words: 'audit trail findings auditor' },
-  planning: { key: 'planning', name: 'Planning', path: '/saas/accounting/budgets', icon: 'analytics', alias: true, words: 'budget plan variance' },
+  planning: { key: 'planning', name: 'Planning', path: '/saas/accounting/planning', icon: 'analytics', alias: true, words: 'budget plan variance fp&a drivers scenarios rolling forecast' },
   compliance: { key: 'compliance', name: 'Compliance', path: '/saas/governance/compliance', icon: 'governance', alias: true, words: 'regulations policies controls frameworks soc 2 iso' },
   scenarios: { key: 'scenarios', name: 'Scenario Planning', path: '/saas/analytics/plans', icon: 'analytics', alias: true, words: 'what-if modeling financial scenarios' }
 } satisfies Record<string, NavProduct>;
@@ -113,7 +114,7 @@ export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: 'People', items: [P.hr, P.compensation, P.workforce, P.travel, P.scheduler, P.meetings, P.learning] },
   { label: 'Insights', items: [P.analytics, P.forecasting, P.planning, P.scenarios] },
   { label: 'Governance', items: [P.governance, P.compliance, P.audit, P.sustainability] },
-  { label: 'Workspace', items: [P.discuss, P.docs, P.integrations, P.developer_api, P.import, P.countries, P.mobile, P.partners_portal] }
+  { label: 'Workspace', items: [P.setup, P.discuss, P.docs, P.integrations, P.developer_api, P.import, P.countries, P.mobile, P.partners_portal] }
 ];
 
 // Pinned to the bottom of the sidebar

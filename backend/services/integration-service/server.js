@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const { createClient } = require('@supabase/supabase-js');
+const apiBilling = require('./api-billing');
 
 const app = express();
 const PORT = process.env.PORT || 3011;
@@ -65,6 +66,9 @@ const call = (name, params, status = 200) => async (req, res) => {
   }
 };
 
+// Stripe's webhook needs the raw body and has no signed-in user
+apiBilling.webhookRoute(app);
+
 app.use(express.json({ limit: '32kb' }));
 app.get('/health', (req, res) => res.json({ status: 'ok', service: 'integration-service' }));
 
@@ -79,6 +83,9 @@ app.use((req, res, next) => {
 });
 
 app.get('/overview', call('overview', () => ({})));
+
+// Developer API card and monthly charges (Stripe)
+apiBilling.tenantRoutes(app);
 
 // Webhooks. A new webhook's signing secret comes back once, in the reply to the POST.
 app.post('/webhooks', call('save_webhook', (req) => ({ p_webhook: null, ...webhookFields(req.body) }), 201));
@@ -144,4 +151,7 @@ app.use((err, req, res, next) => {
 
 process.on('unhandledRejection', (reason) => console.error('Unhandled rejection:', reason));
 
-app.listen(PORT, () => console.log(`Integration Service on ${PORT}`));
+app.listen(PORT, () => {
+  console.log(`Integration Service on ${PORT}`);
+  apiBilling.startCharger();
+});

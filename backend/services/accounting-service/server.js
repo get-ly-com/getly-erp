@@ -287,6 +287,7 @@ app.post('/public/pay/:token', async (req, res) => {
   }
 });
 // ---- End of online payments, public part ----
+require('./einvoice')(app, { sendError, UUID, supabaseFor });
 
 // Bank statement imports can be a few thousand lines
 app.use(express.json({ limit: '2mb' }));
@@ -1967,6 +1968,7 @@ app.delete('/bank/rules/:id', (req, res) => callLedger(req, res, 'delete_bank_ru
 
 require('./bank-feeds')(app, { ledger, sendError, UUID });
 require('./bill-capture')(app, { sendError, UUID });
+require('./migration-import')(app, { sendError });
 
 // Error handler
 app.use((err, req, res, next) => {
