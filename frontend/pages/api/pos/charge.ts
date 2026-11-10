@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { BUILT_IN, checkPayment, startPayment } from '@/lib/payAdapters';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 
 // POST /api/pos/charge
@@ -76,9 +77,13 @@ const providerError = (name: string, r: { status: number; json: any }) => {
   return new RouteError(`${name} said: ${typeof msg === 'string' ? msg.slice(0, 200) : `error ${r.status}`}`, 502);
 };
 
-async function start(ctx: any, amount: number, reference: string, origin: string) {
+async function start(ctx: any, amount: number, reference: string, origin: string, phone?: string) {
   const currency = String(ctx.currency || 'USD').toUpperCase();
   const description = `${ctx.company || 'Shop'} sale ${reference}`.slice(0, 120);
+  if (BUILT_IN.has(ctx.provider)) {
+    if (!ctx.secret) throw new RouteError('Add the provider key in Shop settings first');
+    return startPayment(ctx, { amount, currency, reference, description, origin, phone });
+  }
   if (ctx.provider === 'test') {
     const declined = Math.round(amount * 100) % 100 === 13;
     return { status: (declined ? 'declined' : 'approved') as Status, provider_ref: `test_${Date.now().toString(36)}`, pay_url: null, detail: declined ? 'Test decline (amount ending in .13)' : 'Approved by the test simulator' };
@@ -127,6 +132,7 @@ async function start(ctx: any, amount: number, reference: string, origin: string
 }
 
 async function check(ctx: any, ref: string) {
+  if (BUILT_IN.has(ctx.provider)) return checkPayment(ctx, ref);
   if (ctx.provider === 'test') return { status: 'approved' as Status, detail: null };
   if (ctx.provider === 'stripe') {
     const r = await providerFetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(ref)}`, { headers: { Authorization: `Bearer ${ctx.secret}` } });
@@ -162,7 +168,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       const reference = String(req.body?.reference || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60);
       if (!(amount > 0) || amount > 10000000) throw new RouteError('Enter the card amount');
       if (reference.length < 8) throw new RouteError('This sale has no reference');
-      const out = await start(ctx, amount, reference, origin);
+      const out = await start(ctx, amount, reference, origin, typeof req.body?.phone === 'string' ? req.body.phone : undefined);
       const row = await rpc<any>(db, 'card_payment_record', { p_key: key, p_tenant: tenant, p_id: null, p_data: {
         provider: ctx.provider === 'custom' ? (ctx.partner || 'custom') : ctx.provider, mode: ctx.mode, amount, currency: ctx.currency, reference, ...out
       } });

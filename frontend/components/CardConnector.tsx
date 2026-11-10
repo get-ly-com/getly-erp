@@ -20,13 +20,16 @@ const METHOD: Record<string, string> = { card_present: 'card reader', pay_link: 
 export default function CardConnector({ canManage }: { canManage: boolean }) {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
-  const [form, setForm] = useState({ provider: 'test', partner: '', mode: 'test' as 'test' | 'live', key_id: '', create_url: '', status_url: '', auth_header: 'Authorization', secret: '' });
+  const [form, setForm] = useState({ provider: 'test', partner: '', mode: 'test' as 'test' | 'live', key_id: '', create_url: '', status_url: '', auth_header: 'Authorization', secret: '',
+    email: '', consumer_key: '', shortcode: '', kind: 'paybill', party_b: '', passkey: '', merchant_code: '', merchant_account: '', live_prefix: '' });
   const { busy, run } = useSubmit();
 
   const load = () => rpc<Data>('commerce', 'card_connector').then((d) => {
     setData(d);
     const c = d.connector;
-    if (c) setForm({ provider: c.provider, partner: c.partner || '', mode: c.mode, key_id: c.config.key_id || '', create_url: c.config.create_url || '', status_url: c.config.status_url || '', auth_header: c.config.auth_header || 'Authorization', secret: '' });
+    if (c) setForm({ provider: c.provider, partner: c.partner || '', mode: c.mode, key_id: c.config.key_id || '', create_url: c.config.create_url || '', status_url: c.config.status_url || '', auth_header: c.config.auth_header || 'Authorization', secret: '',
+      email: c.config.email || '', consumer_key: c.config.consumer_key || '', shortcode: c.config.shortcode || '', kind: c.config.kind || 'paybill', party_b: c.config.party_b || '', passkey: '',
+      merchant_code: c.config.merchant_code || '', merchant_account: c.config.merchant_account || '', live_prefix: c.config.live_prefix || '' });
   }).catch((err) => setError(err.message));
   useEffect(() => { load(); }, []);
 
@@ -36,20 +39,30 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
     return data.partners.filter((p) => p.countries.some((c) => mine.has(c)));
   }, [data]);
 
-  const choose = (p: Partner) => setForm((f) => ({ ...f, provider: p.adapter, partner: p.adapter === 'custom' ? p.code : '', secret: '' }));
+  const choose = (p: Partner) => setForm((f) => ({ ...f, provider: p.adapter, partner: p.adapter === 'custom' ? p.code : '', secret: '', passkey: '' }));
 
   const save = (event: FormEvent) => {
     event.preventDefault();
     run(async () => {
       try {
-        const config = form.provider === 'razorpay' ? { key_id: form.key_id.trim() }
-          : form.provider === 'custom' ? { create_url: form.create_url.trim(), status_url: form.status_url.trim(), auth_header: form.auth_header.trim() || 'Authorization' } : {};
+        const config: Record<string, string> = form.provider === 'razorpay' ? { key_id: form.key_id.trim() }
+          : form.provider === 'custom' ? { create_url: form.create_url.trim(), status_url: form.status_url.trim(), auth_header: form.auth_header.trim() || 'Authorization' }
+          : form.provider === 'paystack' || form.provider === 'flutterwave' ? { email: form.email.trim() }
+          : form.provider === 'mpesa' ? { consumer_key: form.consumer_key.trim(), shortcode: form.shortcode.trim(), kind: form.kind, ...(form.party_b.trim() ? { party_b: form.party_b.trim() } : {}) }
+          : form.provider === 'sumup' ? { merchant_code: form.merchant_code.trim() }
+          : form.provider === 'adyen' ? { merchant_account: form.merchant_account.trim(), ...(form.live_prefix.trim() ? { live_prefix: form.live_prefix.trim() } : {}) } : {};
+        // M-Pesa keeps two secrets together; both are needed whenever one changes
+        let secret: string | null = form.secret ? form.secret : null;
+        if (form.provider === 'mpesa' && (form.secret || form.passkey)) {
+          if (!form.secret || !form.passkey) throw new Error('Enter both the consumer secret and the passkey');
+          secret = JSON.stringify({ consumer_secret: form.secret, passkey: form.passkey });
+        }
         await rpc('commerce', 'save_card_connector', {
           p_provider: form.provider, p_mode: form.provider === 'test' ? 'test' : form.mode, p_config: config,
-          p_secret: form.secret ? form.secret : null, p_partner: form.provider === 'custom' && form.partner ? form.partner : null, p_active: true
+          p_secret: secret, p_partner: form.provider === 'custom' && form.partner ? form.partner : null, p_active: true
         });
         toast.success('Card payments saved', { detail: form.provider === 'test' ? 'The till now runs card payments through the test simulator.' : `The till now takes card payments in ${form.mode} mode.` });
-        setForm((f) => ({ ...f, secret: '' }));
+        setForm((f) => ({ ...f, secret: '', passkey: '' }));
         load();
       } catch (err: any) { toast.error('Couldn’t save card payments', { detail: err.message }); }
     });
@@ -89,7 +102,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
               <li key={p.code}>
                 <div>
                   <a href={p.website} target="_blank" rel="noopener noreferrer"><strong>{p.name}</strong></a>
-                  <span className="muted small">{p.methods.map((m) => METHOD[m] || m).join(', ')}{p.adapter !== 'custom' ? ' · built in' : ' · connect with your own API'}</span>
+                  <span className="muted small">{p.methods.map((m) => METHOD[m] || m).join(', ')}{p.adapter !== 'custom' ? ' · built in, paste your keys' : ' · connect with your own API'}</span>
                 </div>
                 {canManage && <button type="button" className="small" onClick={() => choose(p)}>Use</button>}
               </li>
@@ -107,6 +120,14 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
                 <option value="test">Test simulator (no account needed)</option>
                 <option value="stripe">Stripe</option>
                 <option value="razorpay">Razorpay</option>
+                <option value="paystack">Paystack</option>
+                <option value="flutterwave">Flutterwave</option>
+                <option value="mpesa">M-Pesa (Daraja)</option>
+                <option value="mercadopago">Mercado Pago</option>
+                <option value="xendit">Xendit</option>
+                <option value="moyasar">Moyasar</option>
+                <option value="sumup">SumUp</option>
+                <option value="adyen">Adyen</option>
                 <option value="custom">Your own API (any aggregator or bank)</option>
               </select>
             </label>
@@ -126,6 +147,23 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
                 </select>
               </label>
             )}
+            {(form.provider === 'paystack' || form.provider === 'flutterwave') && <label>Email for receipts<input id="card-email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>}
+            {form.provider === 'mpesa' && (
+              <>
+                <label>Consumer key<input id="card-consumer-key" value={form.consumer_key} onChange={(e) => setForm({ ...form, consumer_key: e.target.value })} /></label>
+                <label>Paybill or till<select id="card-kind" value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}><option value="paybill">Paybill</option><option value="till">Till (Buy Goods)</option></select></label>
+                <label>Business shortcode<input id="card-shortcode" inputMode="numeric" placeholder={form.mode === 'test' ? '174379' : ''} value={form.shortcode} onChange={(e) => setForm({ ...form, shortcode: e.target.value })} /></label>
+                {form.kind === 'till' && <label>Till number (if different)<input id="card-party-b" inputMode="numeric" value={form.party_b} onChange={(e) => setForm({ ...form, party_b: e.target.value })} /></label>}
+                <label>Passkey<input id="card-passkey" type="password" autoComplete="off" placeholder={c?.has_secret && c.provider === 'mpesa' ? 'Saved. Type both to replace' : ''} value={form.passkey} onChange={(e) => setForm({ ...form, passkey: e.target.value })} /></label>
+              </>
+            )}
+            {form.provider === 'sumup' && <label>Merchant code<input id="card-merchant-code" value={form.merchant_code} onChange={(e) => setForm({ ...form, merchant_code: e.target.value })} /></label>}
+            {form.provider === 'adyen' && (
+              <>
+                <label>Merchant account<input id="card-merchant-account" value={form.merchant_account} onChange={(e) => setForm({ ...form, merchant_account: e.target.value })} /></label>
+                {form.mode === 'live' && <label>Live URL prefix<input id="card-live-prefix" value={form.live_prefix} onChange={(e) => setForm({ ...form, live_prefix: e.target.value })} /></label>}
+              </>
+            )}
             {form.provider === 'razorpay' && <label>Key id<input id="card-key-id" placeholder={`rzp_${form.mode}_…`} value={form.key_id} onChange={(e) => setForm({ ...form, key_id: e.target.value })} /></label>}
             {form.provider === 'custom' && (
               <>
@@ -135,7 +173,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
               </>
             )}
             {needsSecret && (
-              <label>{form.provider === 'custom' ? 'Auth header value' : 'Secret key'}
+              <label>{form.provider === 'custom' ? 'Auth header value' : form.provider === 'mpesa' ? 'Consumer secret' : form.provider === 'mercadopago' ? 'Access token' : form.provider === 'sumup' || form.provider === 'adyen' ? 'API key' : 'Secret key'}
                 <input id="card-secret" type="password" autoComplete="off" placeholder={c?.has_secret && c.provider === form.provider ? 'Saved. Type a new one to replace it' : form.provider === 'stripe' ? `sk_${form.mode}_…` : ''}
                   value={form.secret} onChange={(e) => setForm({ ...form, secret: e.target.value })} />
               </label>

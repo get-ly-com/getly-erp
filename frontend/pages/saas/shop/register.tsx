@@ -54,7 +54,7 @@ function RegisterApp() {
 
   const [waiting, setWaiting] = useState<QueuedSale[]>([]);
   const [cardOn, setCardOn] = useState<{ provider: string; mode: string } | null>(null);
-  const [paying, setPaying] = useState<{ id: string; amount: number; pay_url: string | null; resolve: (ok: { id: string } | null) => void } | null>(null);
+  const [paying, setPaying] = useState<{ id: string; amount: number; pay_url: string | null; detail?: string | null; resolve: (ok: { id: string } | null) => void } | null>(null);
   useEffect(() => {
     rpc<any>('commerce', 'card_connector').then((d) => setCardOn(d?.connector?.is_active ? { provider: d.connector.provider, mode: d.connector.mode } : null)).catch(() => setCardOn(null));
   }, []);
@@ -204,11 +204,16 @@ function RegisterApp() {
 
   // Starts the charge, shows the QR when the provider gives a pay link, and waits for the answer
   const chargeCard = async (amountDue: number, reference: string): Promise<{ id: string } | null> => {
-    const started = await posCharge({ action: 'start', amount: amountDue, reference });
+    let phone: string | undefined;
+    if (cardOn?.provider === 'mpesa') {
+      phone = window.prompt('Customer M-Pesa phone number', '') || '';
+      if (!phone.trim()) return null;
+    }
+    const started = await posCharge({ action: 'start', amount: amountDue, reference, phone });
     if (started.status === 'approved') return { id: started.id };
     if (started.status !== 'pending') throw new Error(started.detail || `The card payment was ${started.status}`);
     return new Promise((resolve) => {
-      setPaying({ id: started.id, amount: amountDue, pay_url: started.pay_url, resolve });
+      setPaying({ id: started.id, amount: amountDue, pay_url: started.pay_url, detail: started.detail, resolve });
     });
   };
 
@@ -524,9 +529,9 @@ function CustomerPicker({ customer, onPick, loyaltyOn, canEdit }: { customer: an
   );
 }
 
-function CardPaying({ payment, currency, check, onFinish }: { payment: { id: string; amount: number; pay_url: string | null }; currency: string; check: (id: string) => Promise<any>; onFinish: (ok: boolean) => void }) {
+function CardPaying({ payment, currency, check, onFinish }: { payment: { id: string; amount: number; pay_url: string | null; detail?: string | null }; currency: string; check: (id: string) => Promise<any>; onFinish: (ok: boolean) => void }) {
   const [status, setStatus] = useState('pending');
-  const [detail, setDetail] = useState('');
+  const [detail, setDetail] = useState(payment.detail || '');
   const qr = useMemo(() => { try { return payment.pay_url ? qrSvgPath(payment.pay_url) : null; } catch { return null; } }, [payment.pay_url]);
   useEffect(() => {
     let live = true;
@@ -553,7 +558,7 @@ function CardPaying({ payment, currency, check, onFinish }: { payment: { id: str
             <p>Ask the customer to scan this and pay on their phone.</p>
           </>
         )}
-        {status === 'pending' && !qr && <p>Waiting for the customer to pay on the terminal.</p>}
+        {status === 'pending' && !qr && <p>{payment.detail ? 'Waiting for the customer to approve on their phone.' : 'Waiting for the customer to pay on the terminal.'}</p>}
         {status === 'pending' && <p className="muted small" role="status">Checking every few seconds. The sale is rung up as soon as the payment is approved.</p>}
         {status !== 'pending' && <p className="error">The payment was {status}{detail ? `: ${detail}` : ''}.</p>}
         {detail && status === 'pending' && <p className="muted small">{detail}</p>}
