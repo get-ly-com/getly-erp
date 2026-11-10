@@ -8,29 +8,30 @@
 
 /* 1. Tokens ---------------------------------------------------------------- */
 :root {
-  /* Neutrals, with a slight cool violet bias so greys sit well next to the accent */
-  --bg: #f7f7f9;
+  /* Neutrals, with a warm paper bias to match the Getly brand (ink, paper, signal yellow) */
+  --bg: #f7f5ef;
   --surface: #ffffff;
-  --surface-2: #fafafb;
-  --sunken: #f1f1f4;
-  --sidebar: #fbfbfc;
-  --hover: #f3f3f6;
-  --border: #e6e6eb;
-  --border-strong: #d4d4dc;
-  --text: #17171c;
-  --text-2: #3f3f4a;
-  --muted: #6b6b7a;
-  --faint: #9a9aa8;
+  --surface-2: #fcfbf7;
+  --sunken: #f0ede4;
+  --sidebar: #faf8f2;
+  --hover: #f2efe6;
+  --border: #e7e2d6;
+  --border-strong: #d6cfbf;
+  --text: #16140f;
+  --text-2: #4a463c;
+  --muted: #6b6556;
+  --faint: #9b9483;
 
-  /* One confident accent. --link is the accent as text, tuned for contrast. */
-  --accent: #5145e5;
-  --accent-hover: #4538d6;
-  --accent-press: #3a2ec2;
+  /* Getly brand: ink buttons, signal yellow for highlights. Links are ink and underlined in text. */
+  --accent: #16140f;
+  --accent-hover: #2e2a20;
+  --accent-press: #000000;
   --accent-text: #ffffff;
-  --accent-soft: #f0effe;
-  --accent-soft-strong: #dedbfc;
-  --link: #4b3fdc;
-  --link-hover: #3a2ec2;
+  --accent-soft: #fff7cc;
+  --accent-soft-strong: #ffe98a;
+  --link: #16140f;
+  --link-hover: #000000;
+  --signal: #ffe14d;
 
   /* Meaning */
   --good: #13805b;
@@ -43,18 +44,18 @@
   --info-soft: var(--accent-soft);
 
   /* Charts */
-  --series-1: #5145e5;
-  --series-2: #eb6834;
+  --series-1: #16140f;
+  --series-2: #e0a800;
 
   /* Workflow strip, one hue per stage from first contact to cash */
-  --stage-1: #8b84f0;
-  --stage-2: #5145e5;
+  --stage-1: #b9b09a;
+  --stage-2: #16140f;
   --stage-3: #d08a1a;
   --stage-4: #e0663a;
   --stage-5: #13805b;
 
   /* Focus ring */
-  --ring: 0 0 0 3px rgba(81, 69, 229, 0.28);
+  --ring: 0 0 0 3px rgba(22, 20, 15, 0.28), 0 0 0 5px rgba(255, 225, 77, 0.7);
   --ring-danger: 0 0 0 3px rgba(200, 55, 47, 0.22);
 
   /* Elevation */
@@ -120,40 +121,41 @@
 
 /* Dark: chosen in the theme menu, or following the system when no choice was made */
 :root[data-theme="dark"] {
-  --bg: #0f0f13;
-  --surface: #16161c;
-  --surface-2: #1a1a21;
-  --sunken: #121217;
-  --sidebar: #121217;
-  --hover: #1f1f27;
-  --border: #272730;
-  --border-strong: #363641;
-  --text: #ececf1;
-  --text-2: #c4c4cf;
-  --muted: #9494a4;
-  --faint: #6c6c7b;
-  --accent: #6c63f6;
-  --accent-hover: #7a72ff;
-  --accent-press: #5d54e6;
-  --accent-text: #ffffff;
-  --accent-soft: #1f1d38;
-  --accent-soft-strong: #2c2950;
-  --link: #a6a0ff;
-  --link-hover: #c3bfff;
+  --bg: #100f0b;
+  --surface: #17150f;
+  --surface-2: #1c1a13;
+  --sunken: #12110c;
+  --sidebar: #12110c;
+  --hover: #221f17;
+  --border: #2d2a21;
+  --border-strong: #3d392d;
+  --text: #f3efe4;
+  --text-2: #cfc9b8;
+  --muted: #a39c89;
+  --faint: #736d5d;
+  --accent: #ffe14d;
+  --accent-hover: #ffe873;
+  --accent-press: #f2d12e;
+  --accent-text: #16140f;
+  --accent-soft: #2a2510;
+  --accent-soft-strong: #3d3514;
+  --link: #ffe14d;
+  --link-hover: #fff0a0;
+  --signal: #ffe14d;
   --good: #45c992;
   --good-soft: #13281f;
   --warn: #f0b354;
   --warn-soft: #2b2111;
   --danger: #ff7a70;
   --danger-soft: #331715;
-  --series-1: #8b84ff;
+  --series-1: #ffe14d;
   --series-2: #f07a49;
-  --stage-1: #a6a0ff;
-  --stage-2: #7a72ff;
+  --stage-1: #8a8370;
+  --stage-2: #ffe14d;
   --stage-3: #f0b354;
   --stage-4: #f07a49;
   --stage-5: #45c992;
-  --ring: 0 0 0 3px rgba(122, 114, 255, 0.4);
+  --ring: 0 0 0 3px rgba(255, 225, 77, 0.45);
   --ring-danger: 0 0 0 3px rgba(255, 122, 112, 0.3);
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.02);
@@ -167,11 +169,11 @@
 /* Without JavaScript the theme script can't run, so follow the system directly */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #0f0f13; --surface: #16161c; --surface-2: #1a1a21; --sunken: #121217; --sidebar: #121217; --hover: #1f1f27;
-    --border: #272730; --border-strong: #363641; --text: #ececf1; --text-2: #c4c4cf; --muted: #9494a4; --faint: #6c6c7b;
-    --accent: #6c63f6; --accent-hover: #7a72ff; --accent-press: #5d54e6; --accent-soft: #1f1d38; --accent-soft-strong: #2c2950; --link: #a6a0ff; --link-hover: #c3bfff;
+    --bg: #100f0b; --surface: #17150f; --surface-2: #1c1a13; --sunken: #12110c; --sidebar: #12110c; --hover: #221f17;
+    --border: #2d2a21; --border-strong: #3d392d; --text: #f3efe4; --text-2: #cfc9b8; --muted: #a39c89; --faint: #736d5d;
+    --accent: #ffe14d; --accent-hover: #ffe873; --accent-press: #f2d12e; --accent-text: #16140f; --accent-soft: #2a2510; --accent-soft-strong: #3d3514; --link: #ffe14d; --link-hover: #fff0a0; --signal: #ffe14d;
     --good: #45c992; --good-soft: #13281f; --warn: #f0b354; --warn-soft: #2b2111; --danger: #ff7a70; --danger-soft: #331715;
-    --series-1: #8b84ff; --series-2: #f07a49; --scrim: rgba(0, 0, 0, 0.6);
+    --series-1: #ffe14d; --series-2: #f07a49; --scrim: rgba(0, 0, 0, 0.6);
     color-scheme: dark;
   }
 }
@@ -196,6 +198,7 @@ body {
 
 a { color: var(--link); text-decoration: none; transition: color var(--dur-1) var(--ease-out); }
 a:hover { color: var(--link-hover); }
+main p a:not([class]), main td a:not([class]), main li a:not([class]), main small a:not([class]) { text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 h1, h2, h3 { color: var(--text); letter-spacing: -0.012em; line-height: var(--leading-tight); }
 h1 { font-size: var(--text-2xl); font-weight: 650; margin: 0; letter-spacing: -0.02em; }
@@ -735,7 +738,7 @@ th.num { text-align: right; }
 }
 
 /* Chat: public visitor page (also shown inside an iframe) */
-.chat-public { --chat-colour: #5145e5; max-width: 480px; margin: 0 auto; padding: 24px 16px; }
+.chat-public { --chat-colour: #16140f; max-width: 480px; margin: 0 auto; padding: 24px 16px; }
 .chat-public.embedded { max-width: none; padding: 0; height: 100vh; }
 .chat-window { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--r-xl); background: var(--surface); overflow: hidden; height: min(640px, calc(100vh - 48px)); box-shadow: var(--shadow-lg); }
 .chat-public.embedded .chat-window { height: 100vh; border: 0; border-radius: 0; box-shadow: none; }

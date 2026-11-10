@@ -15,7 +15,7 @@ const reducedMotion = () =>
 const palette = () => {
   const style = getComputedStyle(document.documentElement);
   const read = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback;
-  return [read('--accent', '#5145e5'), read('--good', '#12805c'), read('--warn', '#f0b354'), read('--series-2', '#eb6834'), read('--accent-soft-strong', '#c9c5fb')];
+  return [read('--accent', '#16140f'), read('--good', '#12805c'), read('--warn', '#f0b354'), read('--series-2', '#eb6834'), read('--accent-soft-strong', '#ffe98a')];
 };
 
 let running = false;
