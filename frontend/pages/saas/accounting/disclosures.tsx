@@ -1,0 +1,187 @@
+import { useCallback, useEffect, useState } from 'react';
+import AccountingNav from '@/components/AccountingNav';
+import AppShell from '@/components/AppShell';
+import { SkeletonTable } from '@/components/Skeleton';
+import { toast } from '@/components/Toast';
+import { formatDate, money, today } from '@/lib/api';
+import { rpc } from '@/lib/db';
+import useSubmit from '@/lib/useSubmit';
+
+export default function Disclosures() {
+  return <AppShell><Notes /></AppShell>;
+}
+
+type Line = { category: string; line: string; amount: number };
+type Data = {
+  as_of: string; currency: string;
+  categories: { assets: Line[]; liabilities: Line[] };
+  credit_risk: { gross_receivables: number; allowance: number; max_exposure: number;
+    matrix: { label: string; rate: number; exposure: number; allowance: number }[];
+    movement: { opening: number; charged: number; closing: number } };
+  liquidity_risk: {
+    payables: { overdue: number; within_30: number; days_31_90: number; days_91_365: number; over_1_year: number; total: number };
+    leases: { within_1_year: number; years_1_5: number; over_5_years: number; undiscounted: number; carrying: number } };
+  currency_risk: { currency: string; receivable: number; payable: number; receivable_base: number; payable_base: number;
+    net_base: number; sensitivity_10pct: number }[];
+  hedging: { cash_flow: number; fair_value: number; reserve: number; derivative_assets: number; derivative_liabilities: number };
+  texts: Record<string, string>;
+};
+
+const TEXTS: { key: string; title: string; hint: string }[] = [
+  { key: 'policies', title: 'Accounting policies for financial instruments', hint: 'How you classify and measure financial assets and liabilities.' },
+  { key: 'credit_risk', title: 'Credit risk management', hint: 'How you vet customers, set credit limits and chase overdue balances.' },
+  { key: 'liquidity_risk', title: 'Liquidity risk management', hint: 'How you make sure you can pay what you owe when it falls due.' },
+  { key: 'market_risk', title: 'Market risk management', hint: 'Currency and interest rate exposures, and how you hedge them.' },
+  { key: 'fair_value', title: 'Fair value', hint: 'Whether carrying amounts approximate fair value, and the fair value hierarchy level used.' },
+  { key: 'capital', title: 'Capital management', hint: 'What you treat as capital and how you manage it (IAS 1.134).' }
+];
+
+function Total({ lines }: { lines: Line[] }) {
+  return <tr><td><strong>Total</strong></td><td /><td className="num"><strong>{money(lines.reduce((s, l) => s + Number(l.amount), 0))}</strong></td></tr>;
+}
+
+function Notes() {
+  const [asOf, setAsOf] = useState(today());
+  const [data, setData] = useState<Data | null>(null);
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [error, setError] = useState('');
+  const { busy, run } = useSubmit();
+
+  const load = useCallback(async () => {
+    try {
+      const d = await rpc<Data>('accounting', 'ifrs7_disclosures', { p_as_of: asOf });
+      setData(d);
+      setDrafts(d.texts || {});
+      setError('');
+    } catch (err: any) {
+      setError(err.message);
+    }
+  }, [asOf]);
+
+  useEffect(() => { load(); }, [load]);
+
+  const save = (key: string) => run(async () => {
+    try {
+      await rpc('accounting', 'save_disclosure_text', { p_key: key, p_body: drafts[key] || '' });
+      toast.success('Note saved');
+      await load();
+    } catch (err: any) {
+      setError(err.message);
+    }
+  });
+
+  if (!data) {
+    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={8} columns={4} />}</div>;
+  }
+
+  const { credit_risk: cr, liquidity_risk: lr, hedging: h } = data;
+
+  return (
+    <div className="stack">
+      <AccountingNav />
+      <div className="page-head">
+        <div>
+          <h1>Disclosure notes</h1>
+          <p className="muted">IFRS 7: financial instruments, credit, liquidity and market risk, built from your ledger as at {formatDate(data.as_of)}. Amounts in {data.currency}.</p>
+        </div>
+        <div className="actions">
+          <label>As at <input type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} /></label>
+          <button type="button" className="ghost" onClick={() => window.print()}>Print</button>
+        </div>
+      </div>
+
+      {error && <p className="error">{error}</p>}
+
+      <div className="card table-wrap">
+        <h2>1. Categories of financial instruments</h2>
+        <table>
+          <thead><tr><th>Financial assets</th><th>Category</th><th className="num">Carrying amount</th></tr></thead>
+          <tbody>
+            {data.categories.assets.map((l) => <tr key={l.line}><td>{l.line}</td><td className="muted">{l.category}</td><td className="num">{money(l.amount)}</td></tr>)}
+            <Total lines={data.categories.assets} />
+          </tbody>
+        </table>
+        <table>
+          <thead><tr><th>Financial liabilities</th><th>Category</th><th className="num">Carrying amount</th></tr></thead>
+          <tbody>
+            {data.categories.liabilities.map((l) => <tr key={l.line}><td>{l.line}</td><td className="muted">{l.category}</td><td className="num">{money(l.amount)}</td></tr>)}
+            <Total lines={data.categories.liabilities} />
+          </tbody>
+        </table>
+      </div>
+
+      <div className="card table-wrap">
+        <h2>2. Credit risk</h2>
+        <p>Maximum exposure to credit risk: <strong>{money(cr.max_exposure)}</strong> (cash, net receivables, group balances and derivative assets).</p>
+        {cr.matrix.length > 0 ? (
+          <table>
+            <thead><tr><th>Trade receivables (simplified approach)</th><th className="num">Loss rate</th><th className="num">Gross amount</th><th className="num">Loss allowance</th></tr></thead>
+            <tbody>
+              {cr.matrix.map((m) => <tr key={m.label}><td>{m.label}</td><td className="num">{(Number(m.rate) * 100).toFixed(2)}%</td><td className="num">{money(m.exposure)}</td><td className="num">{money(m.allowance)}</td></tr>)}
+            </tbody>
+          </table>
+        ) : <p className="muted">No ECL rates set yet. Set them on the Period end page.</p>}
+        <table>
+          <thead><tr><th>Loss allowance movement</th><th className="num">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Opening balance (start of year)</td><td className="num">{money(cr.movement.opening)}</td></tr>
+            <tr><td>Charged / (released) in the year</td><td className="num">{money(cr.movement.charged)}</td></tr>
+            <tr><td><strong>Closing balance</strong></td><td className="num"><strong>{money(cr.movement.closing)}</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div className="card table-wrap">
+        <h2>3. Liquidity risk</h2>
+        <p className="muted">Contractual maturities. Lease amounts are undiscounted, so they differ from the carrying amount.</p>
+        <table>
+          <thead><tr><th /><th className="num">Overdue</th><th className="num">Within 30 days</th><th className="num">31 to 90 days</th><th className="num">91 days to 1 year</th><th className="num">Over 1 year</th><th className="num">Total</th></tr></thead>
+          <tbody>
+            <tr><td>Trade payables</td><td className="num">{money(lr.payables.overdue)}</td><td className="num">{money(lr.payables.within_30)}</td>
+              <td className="num">{money(lr.payables.days_31_90)}</td><td className="num">{money(lr.payables.days_91_365)}</td>
+              <td className="num">{money(lr.payables.over_1_year)}</td><td className="num">{money(lr.payables.total)}</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <thead><tr><th /><th className="num">Within 1 year</th><th className="num">1 to 5 years</th><th className="num">Over 5 years</th><th className="num">Undiscounted total</th><th className="num">Carrying amount</th></tr></thead>
+          <tbody>
+            <tr><td>Lease liabilities</td><td className="num">{money(lr.leases.within_1_year)}</td><td className="num">{money(lr.leases.years_1_5)}</td>
+              <td className="num">{money(lr.leases.over_5_years)}</td><td className="num">{money(lr.leases.undiscounted)}</td><td className="num">{money(lr.leases.carrying)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div className="card table-wrap">
+        <h2>4. Currency risk</h2>
+        {data.currency_risk.length === 0 ? <p className="muted">No open foreign currency receivables or payables at this date.</p> : (
+          <table>
+            <thead><tr><th>Currency</th><th className="num">Receivables</th><th className="num">Payables</th><th className="num">Net exposure ({data.currency})</th><th className="num">Effect of a 10% move</th></tr></thead>
+            <tbody>
+              {data.currency_risk.map((c) => (
+                <tr key={c.currency}><td>{c.currency}</td><td className="num">{money(c.receivable)}</td><td className="num">{money(c.payable)}</td>
+                  <td className="num">{money(c.net_base)}</td><td className="num">±{money(Math.abs(c.sensitivity_10pct))}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+
+      <div className="card">
+        <h2>5. Hedge accounting</h2>
+        <p>{h.cash_flow} cash flow hedges and {h.fair_value} fair value hedges designated. Cash flow hedge reserve: <strong>{money(h.reserve)}</strong>.
+          Derivative assets {money(h.derivative_assets)}, derivative liabilities {money(h.derivative_liabilities)}.</p>
+      </div>
+
+      <div className="card stack">
+        <h2>6. Narrative notes</h2>
+        {TEXTS.map((t) => (
+          <label key={t.key}>
+            <strong>{t.title}</strong> <span className="muted">{t.hint}</span>
+            <textarea rows={4} maxLength={8000} value={drafts[t.key] || ''} onChange={(e) => setDrafts({ ...drafts, [t.key]: e.target.value })} />
+            <button type="button" className="ghost small" disabled={busy || (drafts[t.key] || '') === (data.texts[t.key] || '')} onClick={() => save(t.key)}>Save</button>
+          </label>
+        ))}
+      </div>
+    </div>
+  );
+}

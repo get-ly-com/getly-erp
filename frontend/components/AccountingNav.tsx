@@ -62,7 +62,8 @@ export const GROUPS = [
       { name: 'Hedges', path: '/saas/accounting/hedges' },
       { name: 'Group reporting and EPS', path: '/saas/accounting/group-reporting' },
       { name: 'Operating segments', path: '/saas/accounting/segments' },
-      { name: 'Related parties', path: '/saas/accounting/related-parties' }
+      { name: 'Related parties', path: '/saas/accounting/related-parties' },
+      { name: 'Disclosure notes', path: '/saas/accounting/disclosures' }
     ]
   },
   {
