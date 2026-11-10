@@ -14,11 +14,15 @@ export default function EmployeeBenefits() {
 }
 
 type Valuation = { id: string; date: string; discount_rate: number; opening: number; service_cost: number; interest_cost: number;
-  benefits_paid: number; remeasurement: number; closing: number; source: string; note: string | null; reversed: boolean };
+  benefits_paid: number; plan_benefits_paid: number; remeasurement: number; closing: number; source: string; note: string | null; reversed: boolean };
+type Movement = { id: string; date: string; discount_rate: number; opening: number; contributions: number; interest_income: number;
+  benefits_paid: number; remeasurement: number; closing: number; note: string | null; reversed: boolean };
 type Plan = { id: string; name: string; plan_type: string; discount_rate: number; salary_growth: number; opening_obligation: number;
-  opening_date: string; notes: string | null; status: string; obligation: number; valuations: Valuation[] };
+  opening_date: string; notes: string | null; status: string; obligation: number; plan_assets: number; net_liability: number;
+  asset_ceiling: number | null; ceiling_effect: number; valuations: Valuation[]; asset_movements: Movement[] };
 type Option = { id: string; name: string };
-type Data = { plans: Plan[]; ledger_obligation: number; hr_provision: number; cash_accounts: Option[]; source_accounts: Option[]; default_source: string | null };
+type PaForm = { p: Plan; date: string; contrib: string; cash: string; interest: string; paid: string; closing: string; note: string };
+type Data = { plans: Plan[]; ledger_obligation: number; ledger_plan_assets: number; hr_provision: number; cash_accounts: Option[]; source_accounts: Option[]; default_source: string | null };
 type EstimateRow = { employee_id: string; name: string; start_date: string; years: number; monthly_basic: number; accrued: number; obligation: number; service_cost: number };
 type Estimate = { as_of: string; factor: number; accrued: number; obligation: number; service_cost: number; employees: EstimateRow[] };
 
@@ -29,6 +33,8 @@ function EmployeeBenefitsApp() {
   const [form, setForm] = useState<null | { name: string; type: string; rate: string; growth: string; opening: string; date: string; account: string; notes: string }>(null);
   const [val, setVal] = useState<null | { p: Plan; date: string; service: string; interest: string; paid: string; cash: string; closing: string; source: string; note: string }>(null);
   const [est, setEst] = useState<null | { p: Plan; days: string; years: string; asOf: string; result: Estimate | null }>(null);
+  const [pa, setPa] = useState<PaForm | null>(null);
+  const [ceiling, setCeiling] = useState<null | { p: Plan; value: string }>(null);
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
 
@@ -91,6 +97,51 @@ function EmployeeBenefitsApp() {
     }
   });
 
+  const savePa = (event: FormEvent) => {
+    event.preventDefault();
+    if (!pa) return;
+    return run(async () => {
+      try {
+        await rpc('accounting', 'record_plan_assets', {
+          p_plan: pa.p.id, p_date: pa.date, p_contributions: Number(pa.contrib || 0),
+          p_cash_account: Number(pa.contrib || 0) > 0 ? pa.cash : null, p_interest: pa.interest === '' ? null : Number(pa.interest),
+          p_benefits_paid: Number(pa.paid || 0), p_closing_fv: Number(pa.closing), p_note: pa.note
+        });
+        toast.success('Plan assets posted', { detail: `Closing fair value ${money(Number(pa.closing))}` });
+        setPa(null);
+        await load();
+      } catch (err: any) {
+        setError(err.message);
+      }
+    });
+  };
+
+  const reversePa = (m: Movement) => run(async () => {
+    if (!window.confirm(`Reverse the plan asset record dated ${formatDate(m.date)}? A mirror entry is posted today.`)) return;
+    try {
+      await rpc('accounting', 'reverse_plan_assets', { p_movement: m.id, p_date: today() });
+      toast.success('Plan asset record reversed');
+      await load();
+    } catch (err: any) {
+      setError(err.message);
+    }
+  });
+
+  const saveCeiling = (event: FormEvent) => {
+    event.preventDefault();
+    if (!ceiling) return;
+    return run(async () => {
+      try {
+        await rpc('accounting', 'set_asset_ceiling', { p_plan: ceiling.p.id, p_ceiling: ceiling.value === '' ? null : Number(ceiling.value) });
+        toast.success('Asset ceiling saved');
+        setCeiling(null);
+        await load();
+      } catch (err: any) {
+        setError(err.message);
+      }
+    });
+  };
+
   const runEstimate = (event: FormEvent) => {
     event.preventDefault();
     if (!est) return;
@@ -122,6 +173,15 @@ function EmployeeBenefitsApp() {
 
   const active = data.plans.filter((p) => p.status === 'active');
   const total = active.reduce((s, p) => s + Number(p.obligation), 0);
+  const assets = active.reduce((s, p) => s + Number(p.plan_assets), 0);
+
+  // Live preview of the plan asset roll-forward.
+  const paPreview = pa && (() => {
+    const opening = Number(pa.p.plan_assets);
+    const interest = pa.interest === '' ? Math.round(opening * Number(pa.p.discount_rate)) / 100 : Number(pa.interest);
+    const before = opening + Number(pa.contrib || 0) + interest - Number(pa.paid || 0);
+    return { opening, interest, before, rem: pa.closing === '' ? null : Number(pa.closing) - before };
+  })();
 
   const startVal = (p: Plan) => setVal({ p, date: today(), service: '', interest: '', paid: '', cash: data.cash_accounts[0]?.id || '',
     closing: '', source: 'actuary', note: '' });
@@ -145,6 +205,10 @@ function EmployeeBenefitsApp() {
 
       <div className="card">
         <p>Defined benefit obligation <strong>{money(total)}</strong> across {active.length} plan{active.length === 1 ? '' : 's'} · ledger 2900 {money(data.ledger_obligation)}</p>
+        {(assets !== 0 || Number(data.ledger_plan_assets) !== 0) && (
+          <p>Plan assets <strong>{money(assets)}</strong> · ledger 2910 {money(data.ledger_plan_assets)} · net defined benefit liability <strong>{money(total - assets)}</strong></p>
+        )}
+        <p className="muted">2910 Plan Assets is a contra account to 2900: the obligation stays gross in 2900 and 2900 + 2910 together are the net defined benefit liability (IAS 19.63).</p>
         {Number(data.hr_provision) !== 0 && (
           <p className="muted">HR payroll also accrues {money(data.hr_provision)} in 2450 End of Service Provision. When this plan takes over that obligation, bring 2450 in as the plan's opening obligation so it is not counted twice.</p>
         )}
@@ -249,6 +313,52 @@ function EmployeeBenefitsApp() {
         </form>
       )}
 
+      {pa && paPreview && (
+        <form className="card" onSubmit={savePa}>
+          <h2>Plan assets: {pa.p.name}</h2>
+          <p className="muted">Opening fair value {money(paPreview.opening)}. Interest income is the opening fair value × the {pa.p.discount_rate}% discount rate and goes to 7200 as part of net interest; the rest of the return goes to 3300 Other Reserves (OCI).</p>
+          <div className="form-grid">
+            <label>Date<input required type="date" max={today()} value={pa.date} onChange={(e) => setPa({ ...pa, date: e.target.value })} /></label>
+            <label>Employer contributions<input type="number" min="0" step="0.01" value={pa.contrib} onChange={(e) => setPa({ ...pa, contrib: e.target.value })} /></label>
+            {Number(pa.contrib || 0) > 0 && (
+              <label>Paid from
+                <select required value={pa.cash} onChange={(e) => setPa({ ...pa, cash: e.target.value })}>
+                  {data.cash_accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+                </select>
+              </label>
+            )}
+            <label>Interest income<input type="number" min="0" step="0.01" placeholder={`${money(paPreview.interest)} at ${pa.p.discount_rate}%`} value={pa.interest} onChange={(e) => setPa({ ...pa, interest: e.target.value })} /></label>
+            <label>Benefits paid by the plan<input type="number" min="0" step="0.01" value={pa.paid} onChange={(e) => setPa({ ...pa, paid: e.target.value })} /></label>
+            <label>Closing fair value<input required type="number" min="0" step="0.01" value={pa.closing} onChange={(e) => setPa({ ...pa, closing: e.target.value })} /></label>
+            <label>Note<input maxLength={500} value={pa.note} onChange={(e) => setPa({ ...pa, note: e.target.value })} /></label>
+          </div>
+          <p className="muted">
+            Before remeasurement {money(paPreview.before)}.
+            {paPreview.rem !== null && (paPreview.rem > 0 ? ` Return above interest ${money(paPreview.rem)}: Cr 3300 (OCI).`
+              : paPreview.rem < 0 ? ` Return below interest ${money(-paPreview.rem)}: Dr 3300 (OCI).` : ' No remeasurement.')}
+            {Number(pa.paid || 0) > 0 && ' Benefits paid by the plan reduce both the obligation (Dr 2900) and the plan assets (Cr 2910); record them before the year-end valuation.'}
+          </p>
+          <div className="form-actions">
+            <button type="button" onClick={() => setPa(null)}>Cancel</button>
+            <button className="primary" disabled={busy}>Post</button>
+          </div>
+        </form>
+      )}
+
+      {ceiling && (
+        <form className="card" onSubmit={saveCeiling}>
+          <h2>Asset ceiling: {ceiling.p.name}</h2>
+          <p className="muted">IAS 19.64: a surplus (plan assets above the obligation) is recognised only up to the present value of refunds or reductions in future contributions. Leave blank for no ceiling. The ceiling effect is shown, not posted.</p>
+          <div className="form-grid">
+            <label>Asset ceiling<input type="number" min="0" step="0.01" value={ceiling.value} onChange={(e) => setCeiling({ ...ceiling, value: e.target.value })} /></label>
+          </div>
+          <div className="form-actions">
+            <button type="button" onClick={() => setCeiling(null)}>Cancel</button>
+            <button className="primary" disabled={busy}>Save</button>
+          </div>
+        </form>
+      )}
+
       {data.plans.length === 0 ? (
         <div className="card"><EmptyState compact icon="money" title="No benefit plans" line="Add your end-of-service gratuity or pension plan to book the IAS 19 obligation." /></div>
       ) : data.plans.map((p) => {
@@ -257,8 +367,18 @@ function EmployeeBenefitsApp() {
           <div key={p.id} className="card table-wrap">
             <h2>{p.name} <span className="muted">{TYPE[p.plan_type]}</span></h2>
             <p>Obligation <strong>{money(p.obligation)}</strong> · discount rate {p.discount_rate}% · salary growth {p.salary_growth}% · opened {formatDate(p.opening_date)} at {money(p.opening_obligation)}</p>
+            {p.plan_type !== 'end_of_service' && (
+              <p>Plan assets <strong>{money(p.plan_assets)}</strong> · net defined benefit {Number(p.net_liability) >= 0 ? 'liability' : 'asset'} <strong>{money(Math.abs(Number(p.net_liability)))}</strong>
+                {p.asset_ceiling !== null && <> · asset ceiling {money(p.asset_ceiling)}</>}
+                {Number(p.ceiling_effect) > 0 && <span className="error"> · surplus above the ceiling {money(p.ceiling_effect)}: recognise the net asset at {money(Number(p.asset_ceiling))}</span>}
+              </p>
+            )}
             {p.status === 'active' && (
               <div className="form-actions">
+                {p.plan_type !== 'end_of_service' && <>
+                  <button type="button" className="ghost small" onClick={() => setPa({ p, date: today(), contrib: '', cash: data.cash_accounts[0]?.id || '', interest: '', paid: '', closing: '', note: '' })}>Record plan assets</button>
+                  <button type="button" className="ghost small" onClick={() => setCeiling({ p, value: p.asset_ceiling === null ? '' : String(p.asset_ceiling) })}>Asset ceiling</button>
+                </>}
                 <button type="button" className="ghost small" onClick={() => setEst({ p, days: '30', years: '5', asOf: today(), result: null })}>Estimate from HR</button>
                 <button type="button" className="ghost small" onClick={() => startVal(p)}>Record valuation</button>
               </div>
@@ -273,11 +393,29 @@ function EmployeeBenefitsApp() {
                     <td className="num">{money(v.opening)}</td>
                     <td className="num">{money(v.service_cost)}</td>
                     <td className="num">{money(v.interest_cost)} <span className="muted">{v.discount_rate}%</span></td>
-                    <td className="num">({money(v.benefits_paid)})</td>
+                    <td className="num">({money(Number(v.benefits_paid) + Number(v.plan_benefits_paid || 0))}){Number(v.plan_benefits_paid) > 0 && <div className="muted">{money(v.plan_benefits_paid)} by the plan</div>}</td>
                     <td className="num">{Number(v.remeasurement) >= 0 ? money(v.remeasurement) : `(${money(-v.remeasurement)})`}</td>
                     <td className="num"><strong>{money(v.closing)}</strong></td>
                     <td>{v.reversed ? 'Reversed' : v.source === 'actuary' ? 'Actuary' : 'Estimate'}</td>
                     <td className="num">{!v.reversed && live[0]?.id === v.id && <button type="button" className="ghost small" disabled={busy} onClick={() => reverse(v)}>Reverse</button>}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            )}
+            {p.asset_movements.length > 0 && (
+              <table>
+                <thead><tr><th>Plan assets</th><th className="num">Opening</th><th className="num">Contributions</th><th className="num">Interest income</th>
+                  <th className="num">Benefits paid</th><th className="num">Return excl. interest</th><th className="num">Closing</th><th /></tr></thead>
+                <tbody>{p.asset_movements.map((m, idx) => (
+                  <tr key={m.id} className={m.reversed ? 'muted' : ''}>
+                    <td>{formatDate(m.date)}{m.reversed && ' · reversed'}{m.note && <div className="muted">{m.note}</div>}</td>
+                    <td className="num">{money(m.opening)}</td>
+                    <td className="num">{money(m.contributions)}</td>
+                    <td className="num">{money(m.interest_income)} <span className="muted">{m.discount_rate}%</span></td>
+                    <td className="num">({money(m.benefits_paid)})</td>
+                    <td className="num">{Number(m.remeasurement) >= 0 ? money(m.remeasurement) : `(${money(-m.remeasurement)})`}</td>
+                    <td className="num"><strong>{money(m.closing)}</strong></td>
+                    <td className="num">{!m.reversed && p.asset_movements.findIndex((x) => !x.reversed) === idx && <button type="button" className="ghost small" disabled={busy} onClick={() => reversePa(m)}>Reverse</button>}</td>
                   </tr>
                 ))}</tbody>
               </table>

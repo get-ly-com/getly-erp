@@ -18,6 +18,8 @@ export const GROUPS = [
     name: 'Purchases',
     sections: [
       { name: 'Bills', path: '/saas/accounting/bills' },
+      { name: 'Bill approvals', path: '/saas/accounting/bill-approvals' },
+      { name: 'Payment runs', path: '/saas/accounting/payment-runs' },
       { name: 'Purchase orders', path: '/saas/accounting/purchase-orders' },
       { name: 'Vendors', path: '/saas/accounting/vendors' }
     ]
@@ -40,6 +42,7 @@ export const GROUPS = [
       { name: 'Leases', path: '/saas/accounting/leases' },
       { name: 'Impairment', path: '/saas/accounting/impairment' },
       { name: 'Provisions', path: '/saas/accounting/provisions' },
+      { name: 'Prepayments and accruals', path: '/saas/accounting/prepayments' },
       { name: 'Budgets', path: '/saas/accounting/budgets' },
       { name: 'Cost centers', path: '/saas/accounting/cost-centers' }
     ]
@@ -60,6 +63,8 @@ export const GROUPS = [
       { name: 'Equity and OCI', path: '/saas/accounting/equity' },
       { name: 'Employee benefits', path: '/saas/accounting/employee-benefits' },
       { name: 'Hedges', path: '/saas/accounting/hedges' },
+      { name: 'Cash flow', path: '/saas/accounting/cash-flow' },
+      { name: 'Consolidation', path: '/saas/accounting/consolidation' },
       { name: 'Group reporting and EPS', path: '/saas/accounting/group-reporting' },
       { name: 'Operating segments', path: '/saas/accounting/segments' },
       { name: 'Related parties', path: '/saas/accounting/related-parties' },
@@ -70,6 +75,7 @@ export const GROUPS = [
     name: 'Reports and controls',
     sections: [
       { name: 'Reports', path: '/saas/accounting/reports' },
+      { name: 'Month-end close', path: '/saas/accounting/close' },
       { name: 'Period end', path: '/saas/accounting/period-end' },
       { name: 'Company group', path: '/saas/accounting/group' },
       { name: 'Controls', path: '/saas/accounting/controls' }

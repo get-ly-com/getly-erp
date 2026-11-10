@@ -14,7 +14,7 @@ export default function Hedges() {
 }
 
 type Event = { kind: string; date: string; instrument_fv: number | null; hedged_change: number | null; instrument_delta: number;
-  hedged_delta: number; oci: number; ineffective: number; offset_ratio: number | null; note: string | null };
+  hedged_delta: number; oci: number; ineffective: number; offset_ratio: number | null; ratio_before: number | null; ratio_after: number | null; note: string | null };
 type Relationship = { id: string; name: string; hedge_type: string; hedged_item: string; instrument: string; treasury_hedge: string | null;
   hedge_ratio: number; risk_objective: string; designation_date: string; hedged_item_account: string | null; status: string;
   discontinued_on: string | null; discontinue_reason: string | null; instrument_fv: number; hedged_change: number; reserve: number;
@@ -24,10 +24,10 @@ type Data = { relationships: Relationship[]; treasury_hedges: Option[]; balance_
   totals: { derivative_assets: number; derivative_liabilities: number; reserve: number; net_gain: number } };
 
 const TYPE: Record<string, string> = { cash_flow: 'Cash flow hedge', fair_value: 'Fair value hedge' };
-const KIND: Record<string, string> = { remeasure: 'Remeasured', reclassify: 'Reserve reclassified', discontinue: 'Discontinued' };
+const KIND: Record<string, string> = { remeasure: 'Remeasured', reclassify: 'Reserve reclassified', discontinue: 'Discontinued', rebalance: 'Rebalanced' };
 
 type Designate = { name: string; type: string; item: string; instrument: string; treasury: string; ratio: string; objective: string; date: string; account: string };
-type Action = { r: Relationship; kind: 'remeasure' | 'reclassify' | 'discontinue'; date: string; fv: string; hedged: string; amount: string; account: string; note: string; now: boolean };
+type Action = { r: Relationship; kind: 'remeasure' | 'reclassify' | 'discontinue' | 'rebalance'; date: string; fv: string; hedged: string; ratio: string; amount: string; account: string; note: string; now: boolean };
 
 function HedgesApp() {
   const [data, setData] = useState<Data | null>(null);
@@ -77,6 +77,13 @@ function HedgesApp() {
           });
           toast.success('Remeasured', { detail: act.r.hedge_type === 'cash_flow'
             ? `OCI ${money(res.oci)}, ineffective ${money(res.ineffective)}` : `Net to profit or loss ${money(res.ineffective)}` });
+        } else if (act.kind === 'rebalance') {
+          const res = await rpc<{ remeasurement: { oci: number; ineffective: number } | null }>('accounting', 'rebalance_hedge', {
+            p_relationship: act.r.id, p_date: act.date, p_new_ratio: Number(act.ratio), p_instrument_fv: Number(act.fv),
+            p_hedged_change: Number(act.hedged), p_note: act.note
+          });
+          toast.success(`Hedge ratio changed to ${Number(act.ratio)}`, { detail: res.remeasurement
+            ? `Remeasured first: ineffective ${money(res.remeasurement.ineffective)}` : 'No change in fair values since the last measurement' });
         } else if (act.kind === 'reclassify') {
           await rpc('accounting', 'reclassify_hedge_reserve', {
             p_relationship: act.r.id, p_amount: Number(act.amount), p_date: act.date, p_pl_account: act.account, p_note: act.note
@@ -101,7 +108,7 @@ function HedgesApp() {
   }
 
   const start = (r: Relationship, kind: Action['kind']) =>
-    setAct({ r, kind, date: today(), fv: kind === 'remeasure' ? String(r.instrument_fv) : '', hedged: kind === 'remeasure' ? String(r.hedged_change) : '',
+    setAct({ r, kind, date: today(), fv: kind === 'remeasure' || kind === 'rebalance' ? String(r.instrument_fv) : '', hedged: kind === 'remeasure' || kind === 'rebalance' ? String(r.hedged_change) : '', ratio: String(Number(r.hedge_ratio)),
       amount: kind === 'reclassify' ? String(Math.abs(Number(r.reserve))) : '', account: data.pl_accounts[0]?.id || '', note: '', now: false });
 
   const card = (r: Relationship) => (
@@ -119,6 +126,7 @@ function HedgesApp() {
       </p>
       <div className="form-actions">
         {r.status === 'active' && <button type="button" className="ghost small" onClick={() => start(r, 'remeasure')}>Remeasure</button>}
+        {r.status === 'active' && <button type="button" className="ghost small" onClick={() => start(r, 'rebalance')}>Rebalance</button>}
         {r.hedge_type === 'cash_flow' && Number(r.reserve) !== 0 && <button type="button" className="ghost small" onClick={() => start(r, 'reclassify')}>Reclassify reserve</button>}
         {r.status === 'active' && <button type="button" className="ghost small" onClick={() => start(r, 'discontinue')}>Discontinue</button>}
       </div>
@@ -134,7 +142,7 @@ function HedgesApp() {
               <td className="num">{e.offset_ratio == null ? '—' : `${(Number(e.offset_ratio) * 100).toFixed(1)}%`}</td>
               <td className="num">{Number(e.oci) ? money(e.oci) : '—'}</td>
               <td className="num">{Number(e.ineffective) ? money(e.ineffective) : '—'}</td>
-              <td className="muted">{e.note}</td>
+              <td className="muted">{e.kind === 'rebalance' && `Ratio ${Number(e.ratio_before)} → ${Number(e.ratio_after)}. `}{e.note}</td>
             </tr>
           ))}</tbody>
         </table>
@@ -194,10 +202,11 @@ function HedgesApp() {
 
       {act && (
         <form className="card" onSubmit={save}>
-          <h2>{act.kind === 'remeasure' ? 'Remeasure' : act.kind === 'reclassify' ? 'Reclassify reserve' : 'Discontinue'}: {act.r.name}</h2>
+          <h2>{act.kind === 'remeasure' ? 'Remeasure' : act.kind === 'rebalance' ? 'Rebalance' : act.kind === 'reclassify' ? 'Reclassify reserve' : 'Discontinue'}: {act.r.name}</h2>
           <div className="form-grid">
             <label>Date<input required type="date" max={today()} value={act.date} onChange={(e) => setAct({ ...act, date: e.target.value })} /></label>
-            {act.kind === 'remeasure' && <>
+            {act.kind === 'rebalance' && <label>New hedge ratio<input required type="number" min="0.0001" step="0.0001" value={act.ratio} onChange={(e) => setAct({ ...act, ratio: e.target.value })} /></label>}
+            {(act.kind === 'remeasure' || act.kind === 'rebalance') && <>
               <label>Instrument fair value now<input required type="number" step="0.01" value={act.fv} onChange={(e) => setAct({ ...act, fv: e.target.value })} /></label>
               <label>Cumulative change in hedged item since designation<input required type="number" step="0.01" value={act.hedged} onChange={(e) => setAct({ ...act, hedged: e.target.value })} /></label>
             </>}
@@ -223,6 +232,7 @@ function HedgesApp() {
             {act.kind === 'remeasure' && (act.r.hedge_type === 'cash_flow'
               ? 'The derivative moves to its new fair value. The effective part (the lower of the cumulative instrument and hedged item changes) goes to the cash flow hedge reserve; the rest goes to profit or loss. Only the change since the last measurement is posted.'
               : 'The derivative moves to its new fair value through profit or loss, and the hedged item is adjusted for its fair value change through profit or loss. Only the change since the last measurement is posted.')}
+            {act.kind === 'rebalance' && `IFRS 9 rebalancing: the relationship continues with the new ratio (now ${Number(act.r.hedge_ratio)}). The fair values at this date are remeasured first, so ineffectiveness up to now is recognised before the ratio changes. From now on, enter the hedged item change for the rebalanced quantity.`}
             {act.kind === 'reclassify' && `Reserve ${money(act.r.reserve)}. Move the part that relates to the transaction now affecting profit.`}
             {act.kind === 'discontinue' && 'Hedge accounting stops from this date. The derivative stays on the books at its last fair value.'}
           </p>

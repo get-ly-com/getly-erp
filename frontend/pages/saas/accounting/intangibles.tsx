@@ -17,7 +17,7 @@ type Test = { date: string; carrying: number; recoverable: number; loss: number 
 type Intangible = { id: string; name: string; kind: string; cost: number; residual: number; life_months: number | null;
   start_date: string; end_date: string | null; status: string; last_tested: string | null; disposed_on: string | null;
   proceeds: number | null; amortised: number; impaired: number; carrying: number; months_posted: number; months_due: number;
-  test_due: boolean; tests: Test[] };
+  test_due: boolean; tests: Test[]; criteria_met_date: string | null; expensed_cost: number };
 type Option = { id: string; name: string };
 type Data = { intangibles: Intangible[]; cash_accounts: Option[]; credit_accounts: Option[] };
 
@@ -33,7 +33,7 @@ const CRITERIA: [string, string][] = [
 ];
 
 type Form = { name: string; kind: string; cost: string; residual: string; indefinite: boolean; life: string; start: string;
-  account: string; note: string; criteria: Record<string, boolean> };
+  account: string; note: string; criteria: Record<string, boolean>; split: boolean; metDate: string; before: string };
 
 function IntangiblesApp() {
   const [data, setData] = useState<Data | null>(null);
@@ -61,6 +61,17 @@ function IntangiblesApp() {
     if (!form) return;
     return run(async () => {
       try {
+        if (form.kind === 'development' && allMet(form) && form.split) {
+          await rpc('accounting', 'create_development_split', {
+            p_name: form.name, p_criteria_met_date: form.metDate, p_cost_before: Number(form.before || 0), p_cost_after: Number(form.cost),
+            p_residual: Number(form.residual || 0), p_life_months: form.indefinite ? null : Number(form.life), p_start: form.start,
+            p_credit_account: form.account, p_criteria: form.criteria, p_note: form.note
+          });
+          toast.success('Development project split', { detail: `${money(Number(form.before || 0))} expensed to Research Expense, ${money(Number(form.cost))} capitalised` });
+          setForm(null);
+          await load();
+          return;
+        }
         await rpc('accounting', 'create_intangible', {
           p_name: form.name, p_kind: form.kind, p_cost: Number(form.cost), p_residual: Number(form.residual || 0),
           p_life_months: form.indefinite ? null : Number(form.life), p_start: form.start, p_credit_account: form.account,
@@ -132,7 +143,7 @@ function IntangiblesApp() {
       <AccountingNav />
       <PageHead title="Intangible assets" line="IAS 38: software, licences, patents, brands and qualifying development costs. Finite-life assets are amortised straight-line; indefinite-life assets are tested for impairment every year.">
         <button className="primary" onClick={() => setForm({ name: '', kind: 'software', cost: '', residual: '0', indefinite: false, life: '36',
-          start: today(), account: data.credit_accounts[0]?.id || '', note: '', criteria: {} })}>Add</button>
+          start: today(), account: data.credit_accounts[0]?.id || '', note: '', criteria: {}, split: false, metDate: today(), before: '0' })}>Add</button>
       </PageHead>
 
       {error && <p className="error">{error}</p>}
@@ -158,7 +169,7 @@ function IntangiblesApp() {
                 {Object.entries(KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </label>
-            <label>Cost<input required type="number" min="0.01" step="0.01" value={form.cost} onChange={(e) => setForm({ ...form, cost: e.target.value })} /></label>
+            <label>{form.kind === 'development' && allMet(form) && form.split ? 'Costs from the criteria date (capitalised)' : 'Cost'}<input required type="number" min="0.01" step="0.01" value={form.cost} onChange={(e) => setForm({ ...form, cost: e.target.value })} /></label>
             <label>Residual value<input type="number" min="0" step="0.01" value={form.residual} onChange={(e) => setForm({ ...form, residual: e.target.value })} /></label>
             <label>Useful life
               <select value={form.indefinite ? 'indefinite' : 'finite'} onChange={(e) => setForm({ ...form, indefinite: e.target.value === 'indefinite' })}>
@@ -182,8 +193,18 @@ function IntangiblesApp() {
                 <label key={k}><input type="checkbox" checked={!!form.criteria[k]}
                   onChange={(e) => setForm({ ...form, criteria: { ...form.criteria, [k]: e.target.checked } })} /> {label}</label>
               ))}
-              <p className="muted">{allMet(form) ? 'All criteria met: the cost is capitalised as an intangible asset.'
-                : 'Not all criteria are met: the cost is expensed to Research Expense.'}</p>
+              {allMet(form) && (
+                <div className="form-grid">
+                  <label><span><input type="checkbox" checked={form.split} onChange={(e) => setForm({ ...form, split: e.target.checked })} /> The criteria were only met part-way through the project</span></label>
+                  {form.split && <>
+                    <label>Date all six criteria were met<input required type="date" max={form.start} value={form.metDate} onChange={(e) => setForm({ ...form, metDate: e.target.value })} /></label>
+                    <label>Costs before that date (expensed)<input required type="number" min="0" step="0.01" value={form.before} onChange={(e) => setForm({ ...form, before: e.target.value })} /></label>
+                  </>}
+                </div>
+              )}
+              <p className="muted">{!allMet(form) ? 'Not all criteria are met: the cost is expensed to Research Expense.'
+                : form.split ? 'IAS 38.65: only costs incurred from the date the criteria were met are capitalised; earlier costs stay in Research Expense and are not reinstated.'
+                : 'All criteria met: the cost is capitalised as an intangible asset.'}</p>
             </div>
           )}
           <div className="form-actions">
@@ -229,6 +250,7 @@ function IntangiblesApp() {
             <tbody>{held.map((a) => (
               <tr key={a.id}>
                 <td><strong>{a.name}</strong> <span className="muted">{KIND[a.kind]}</span>
+                  {a.criteria_met_date && <div className="muted">Criteria met {formatDate(a.criteria_met_date)}{Number(a.expensed_cost) > 0 ? ` · ${money(a.expensed_cost)} expensed before` : ''}</div>}
                   <div className="muted">From {formatDate(a.start_date)}{a.test_due ? ' · impairment test due' : a.last_tested ? ` · tested ${formatDate(a.last_tested)}` : ''}</div></td>
                 <td>{a.life_months ? <>{a.life_months} months<div className="muted">to {formatDate(a.end_date!)} · {a.months_posted}/{a.life_months} posted</div></> : 'Indefinite'}</td>
                 <td className="num">{money(a.cost)}</td>

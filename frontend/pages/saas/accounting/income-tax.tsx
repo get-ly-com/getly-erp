@@ -16,6 +16,7 @@ export default function IncomeTax() {
 type Period = { id: string; start: string; end: string; runs: number; note: string | null; rate: number;
   profit_before_tax: number; non_deductible: number; exempt_income: number; taxable_profit: number; current_tax: number;
   ledger_profit_now: number; tax_at_rate: number; non_deductible_effect: number; exempt_effect: number; loss_effect: number;
+  loss_incurred: number; losses_utilised: number; loss_unrelieved_effect: number; loss_utilised_effect: number; other_effect: number;
   deferred_tax: number; effective_rate: number | null; total_effective_rate: number | null };
 type Payment = { id: string; amount: number; date: string; note: string | null; account: string };
 type Difference = { id: string; name: string; kind: 'asset' | 'liability'; carrying_amount: number; tax_base: number; as_at: string;
@@ -23,9 +24,15 @@ type Difference = { id: string; name: string; kind: 'asset' | 'liability'; carry
 type Suggestion = { asset_id: string; name: string; book_value: number };
 type Run = { id: string; date: string; rate: number; taxable_total: number; deductible_total: number; dtl: number; dta: number;
   dta_unrecognised: number; dta_probable: boolean; expense: number; posted: boolean };
+type Loss = { id: string; source: 'period' | 'manual'; year: number; incurred_on: string; amount: number; utilised: number;
+  remaining: number; expiry_date: string | null; expired: boolean; note: string | null };
+type LossRun = { id: string; date: string; rate: number; unused_losses: number; dta_full: number; dta: number; probable: boolean;
+  expense: number; posted: boolean };
 type Option = { id: string; name: string };
-type Data = { rate: number | null; balances: { payable: number; dta: number; dtl: number }; periods: Period[]; payments: Payment[];
-  differences: Difference[]; asset_suggestions: Suggestion[]; runs: Run[]; cash_accounts: Option[] };
+type Data = { rate: number | null; loss_carry_years: number | null;
+  balances: { payable: number; dta: number; dta_losses: number; dtl: number; unused_losses: number }; periods: Period[]; payments: Payment[];
+  differences: Difference[]; asset_suggestions: Suggestion[]; runs: Run[]; tax_losses: Loss[]; loss_runs: LossRun[]; cash_accounts: Option[] };
+type LossForm = { id: string | null; source: 'period' | 'manual'; year: string; amount: string; expiry: string; note: string };
 type DiffForm = { id: string | null; name: string; kind: string; carrying: string; base: string; as_at: string; asset: string | null };
 
 const yearStart = () => `${today().slice(0, 4)}-01-01`;
@@ -39,6 +46,9 @@ function IncomeTaxApp() {
   const [pay, setPay] = useState<null | { amount: string; date: string; cash: string; note: string }>(null);
   const [diff, setDiff] = useState<DiffForm | null>(null);
   const [dt, setDt] = useState({ date: today(), probable: false });
+  const [carry, setCarry] = useState('');
+  const [loss, setLoss] = useState<LossForm | null>(null);
+  const [ldt, setLdt] = useState({ date: today(), probable: false });
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -46,6 +56,7 @@ function IncomeTaxApp() {
       const d = await rpc<Data>('accounting', 'income_tax_overview');
       setData(d);
       setRate(d.rate === null ? '' : String(Number(d.rate)));
+      setCarry(d.loss_carry_years === null || d.loss_carry_years === undefined ? '' : String(d.loss_carry_years));
       setError('');
     } catch (err: any) {
       setError(err.message);
@@ -114,6 +125,38 @@ function IncomeTaxApp() {
     });
   };
 
+  const saveCarry = (event: FormEvent) => {
+    event.preventDefault();
+    return act(async () => {
+      await rpc('accounting', 'set_tax_loss_carry_years', { p_years: carry === '' ? null : Number(carry) });
+      toast.success(carry === '' ? 'Tax losses never expire' : `Tax losses expire after ${carry} years`);
+    });
+  };
+
+  const saveLoss = (event: FormEvent) => {
+    event.preventDefault();
+    if (!loss) return;
+    return act(async () => {
+      await rpc('accounting', 'save_tax_loss', { p_id: loss.id, p_year: Number(loss.year), p_amount: Number(loss.amount),
+        p_expiry: loss.expiry || null, p_note: loss.note });
+      toast.success('Tax loss saved');
+      setLoss(null);
+    });
+  };
+
+  const removeLoss = (l: Loss) => act(async () => {
+    await rpc('accounting', 'remove_tax_loss', { p_id: l.id });
+    toast.success(`Removed the ${l.year} loss`);
+  });
+
+  const runLossDta = (event: FormEvent) => {
+    event.preventDefault();
+    return act(async () => {
+      await rpc('accounting', 'run_tax_loss_dta', { p_date: ldt.date, p_probable: ldt.probable });
+      toast.success('Deferred tax on losses updated', { detail: 'Deferred Tax Asset moved through Income Tax Expense' });
+    });
+  };
+
   if (!data) {
     return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
@@ -131,7 +174,7 @@ function IncomeTaxApp() {
       {error && <p className="error">{error}</p>}
 
       <div className="card">
-        <p>Income tax payable <strong>{money(data.balances.payable)}</strong> · deferred tax asset <strong>{money(data.balances.dta)}</strong> · deferred tax liability <strong>{money(data.balances.dtl)}</strong></p>
+        <p>Income tax payable <strong>{money(data.balances.payable)}</strong> · deferred tax asset <strong>{money(data.balances.dta)}</strong>{Number(data.balances.dta_losses) !== 0 && <> (on tax losses {money(data.balances.dta_losses)})</>} · deferred tax liability <strong>{money(data.balances.dtl)}</strong></p>
       </div>
 
       <form className="card" onSubmit={saveRate}>
@@ -188,7 +231,9 @@ function IncomeTaxApp() {
             <tr><td>Tax at {Number(latest.rate)}%</td><td className="num">{money(latest.tax_at_rate)}</td></tr>
             <tr><td>Non-deductible expenses ({money(latest.non_deductible)})</td><td className="num">{money(latest.non_deductible_effect)}</td></tr>
             <tr><td>Exempt income ({money(latest.exempt_income)})</td><td className="num">{money(latest.exempt_effect)}</td></tr>
-            {Number(latest.loss_effect) !== 0 && <tr><td>Tax loss, no tax payable</td><td className="num">{money(latest.loss_effect)}</td></tr>}
+            {Number(latest.loss_unrelieved_effect) !== 0 && <tr><td>Tax loss for the period ({money(latest.loss_incurred)}) carried forward</td><td className="num">{money(latest.loss_unrelieved_effect)}</td></tr>}
+            {Number(latest.loss_utilised_effect) !== 0 && <tr><td>Earlier tax losses used ({money(latest.losses_utilised)})</td><td className="num">{money(latest.loss_utilised_effect)}</td></tr>}
+            {Number(latest.other_effect) !== 0 && <tr><td>Rounding and other</td><td className="num">{money(latest.other_effect)}</td></tr>}
             <tr><td><strong>Current tax expense</strong></td><td className="num"><strong>{money(latest.current_tax)}</strong></td></tr>
             <tr><td>Effective rate (current tax)</td><td className="num">{pct(latest.effective_rate)}</td></tr>
             <tr><td>Deferred tax in the period</td><td className="num">{money(latest.deferred_tax)}</td></tr>
@@ -199,6 +244,82 @@ function IncomeTaxApp() {
           )}
         </div>
       )}
+
+      <div className="card table-wrap">
+        <h2>Tax losses</h2>
+        <p className="muted">A period with a taxable loss pays no tax and adds the loss here. Later profits use losses first, oldest first, skipping any that have expired by the period end. Unused losses now: <strong>{money(data.balances.unused_losses)}</strong>.</p>
+        <form onSubmit={saveCarry}>
+          <div className="form-grid">
+            <label>Losses carry forward for (years, blank = no limit)<input type="number" min="1" max="100" step="1" value={carry} onChange={(e) => setCarry(e.target.value)} /></label>
+          </div>
+          <div className="form-actions">
+            <button type="button" className="ghost" onClick={() => setLoss({ id: null, source: 'manual', year: String(Number(today().slice(0, 4)) - 1), amount: '', expiry: '', note: '' })}>Add brought-forward loss</button>
+            <button className="primary" disabled={busy || r === null}>{r === null ? 'Set a rate first' : 'Save carry-forward period'}</button>
+          </div>
+        </form>
+        {loss && (
+          <form onSubmit={saveLoss}>
+            <div className="form-grid">
+              <label>Year incurred<input required type="number" min="1900" max={today().slice(0, 4)} disabled={loss.source === 'period'} value={loss.year} onChange={(e) => setLoss({ ...loss, year: e.target.value })} /></label>
+              <label>Loss amount<input required type="number" min="0.01" step="0.01" disabled={loss.source === 'period'} value={loss.amount} onChange={(e) => setLoss({ ...loss, amount: e.target.value })} /></label>
+              <label>Expires on<input type="date" value={loss.expiry} onChange={(e) => setLoss({ ...loss, expiry: e.target.value })} /></label>
+              <label>Note<input maxLength={500} value={loss.note} onChange={(e) => setLoss({ ...loss, note: e.target.value })} /></label>
+            </div>
+            <div className="form-actions">
+              <button type="button" onClick={() => setLoss(null)}>Cancel</button>
+              <button className="primary" disabled={busy}>Save loss</button>
+            </div>
+          </form>
+        )}
+        {data.tax_losses.length === 0 ? (
+          <p className="muted">No tax losses.</p>
+        ) : (
+          <table>
+            <thead><tr><th>Year</th><th className="num">Loss</th><th className="num">Used</th><th className="num">Remaining</th><th>Expires</th><th /></tr></thead>
+            <tbody>
+              {data.tax_losses.map((l) => (
+                <tr key={l.id}>
+                  <td>{l.year} <span className="muted">{l.source === 'manual' ? 'brought forward' : `period to ${formatDate(l.incurred_on)}`}</span>{l.note && <div className="muted">{l.note}</div>}</td>
+                  <td className="num">{money(l.amount)}</td>
+                  <td className="num">{money(l.utilised)}</td>
+                  <td className="num">{money(l.remaining)}</td>
+                  <td>{l.expiry_date ? formatDate(l.expiry_date) : 'Never'}{l.expired && <span className="error"> expired</span>}</td>
+                  <td className="num">
+                    <button type="button" className="ghost small" onClick={() => setLoss({ id: l.id, source: l.source, year: String(l.year), amount: String(l.amount), expiry: l.expiry_date || '', note: l.note || '' })}>Edit</button>
+                    {l.source === 'manual' && Number(l.utilised) === 0 && <button type="button" className="ghost small" onClick={() => removeLoss(l)}>Remove</button>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        <form onSubmit={runLossDta}>
+          <h3>Deferred tax asset on unused losses</h3>
+          <p className="muted">
+            {r !== null && <>Unused losses {money(data.balances.unused_losses)} → asset {money(data.balances.unused_losses * r / 100)}. </>}
+            Recognised now {money(data.balances.dta_losses)}. Recognise it only if future taxable profit is probable (IAS 12.34).
+          </p>
+          <div className="form-grid">
+            <label>As at<input required type="date" max={today()} value={ldt.date} onChange={(e) => setLdt({ ...ldt, date: e.target.value })} /></label>
+            <label><span><input type="checkbox" checked={ldt.probable} onChange={(e) => setLdt({ ...ldt, probable: e.target.checked })} /> Future taxable profit is probable, so recognise the deferred tax asset on losses</span></label>
+          </div>
+          <div className="form-actions"><button className="primary" disabled={busy || r === null}>Run deferred tax on losses</button></div>
+        </form>
+        {data.loss_runs.length > 0 && (
+          <table>
+            <thead><tr><th>Loss DTA run</th><th className="num">Unused losses</th><th className="num">Asset</th><th className="num">Not recognised</th><th className="num">Expense (credit)</th></tr></thead>
+            <tbody>{data.loss_runs.map((x) => (
+              <tr key={x.id}>
+                <td>{formatDate(x.date)} at {Number(x.rate)}% {!x.posted && <span className="muted">no change</span>}</td>
+                <td className="num">{money(x.unused_losses)}</td>
+                <td className="num">{money(x.dta)}</td>
+                <td className="num">{Number(x.dta_full) - Number(x.dta) ? money(Number(x.dta_full) - Number(x.dta)) : '—'}</td>
+                <td className="num">{money(x.expense)}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        )}
+      </div>
 
       <div className="card table-wrap">
         <h2>Temporary differences</h2>
@@ -282,12 +403,13 @@ function IncomeTaxApp() {
           <>
             {data.periods.length > 0 && (
               <table>
-                <thead><tr><th>Current tax period</th><th className="num">Profit before tax</th><th className="num">Taxable profit</th><th className="num">Rate</th><th className="num">Tax</th><th className="num">Effective</th></tr></thead>
+                <thead><tr><th>Current tax period</th><th className="num">Profit before tax</th><th className="num">Taxable profit</th><th className="num">Losses used</th><th className="num">Rate</th><th className="num">Tax</th><th className="num">Effective</th></tr></thead>
                 <tbody>{data.periods.map((p) => (
                   <tr key={p.id}>
                     <td>{formatDate(p.start)} to {formatDate(p.end)} {p.runs > 1 && <span className="muted">run {p.runs} times</span>}{p.note && <div className="muted">{p.note}</div>}</td>
                     <td className="num">{money(p.profit_before_tax)}</td>
                     <td className="num">{money(p.taxable_profit)}</td>
+                    <td className="num">{Number(p.losses_utilised) ? money(p.losses_utilised) : '—'}</td>
                     <td className="num">{Number(p.rate)}%</td>
                     <td className="num">{money(p.current_tax)}</td>
                     <td className="num">{pct(p.effective_rate)}</td>

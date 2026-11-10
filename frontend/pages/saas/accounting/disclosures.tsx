@@ -20,7 +20,12 @@ type Data = {
     movement: { opening: number; charged: number; closing: number } };
   liquidity_risk: {
     payables: { overdue: number; within_30: number; days_31_90: number; days_91_365: number; over_1_year: number; total: number };
-    leases: { within_1_year: number; years_1_5: number; over_5_years: number; undiscounted: number; carrying: number } };
+    leases: { within_1_year: number; years_1_5: number; over_5_years: number; undiscounted: number; carrying: number };
+    borrowings?: { within_1_year: number; years_1_5: number; over_5_years: number; undiscounted: number; carrying: number } };
+  treasury?: { source: string; bonds_carrying: number; borrowings_carrying: number; floating_borrowings: number; rate_sensitivity_100bp: number;
+    bond_maturities: { within_1_year: number; years_1_5: number; over_5_years: number };
+    bonds: { id: string; name: string; issuer_type: string; rating: string | null; face: number; coupon: number; maturity: string; cost: number; carrying: number }[];
+    facilities: { id: string; lender: string; kind: string; rate_type: string; rate: number; maturity: string | null; carrying: number; bucket: string; interest_to_maturity: number }[] };
   currency_risk: { currency: string; receivable: number; payable: number; receivable_base: number; payable_base: number;
     net_base: number; sensitivity_10pct: number }[];
   hedging: { cash_flow: number; fair_value: number; reserve: number; derivative_assets: number; derivative_liabilities: number };
@@ -74,7 +79,7 @@ function Notes() {
     return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={8} columns={4} />}</div>;
   }
 
-  const { credit_risk: cr, liquidity_risk: lr, hedging: h } = data;
+  const { credit_risk: cr, liquidity_risk: lr, hedging: h, treasury: tr } = data;
 
   return (
     <div className="stack">
@@ -112,7 +117,7 @@ function Notes() {
 
       <div className="card table-wrap">
         <h2>2. Credit risk</h2>
-        <p>Maximum exposure to credit risk: <strong>{money(cr.max_exposure)}</strong> (cash, net receivables, group balances and derivative assets).</p>
+        <p>Maximum exposure to credit risk: <strong>{money(cr.max_exposure)}</strong> (cash, net receivables, group balances, bond investments and derivative assets).</p>
         {cr.matrix.length > 0 ? (
           <table>
             <thead><tr><th>Trade receivables (simplified approach)</th><th className="num">Loss rate</th><th className="num">Gross amount</th><th className="num">Loss allowance</th></tr></thead>
@@ -147,9 +152,41 @@ function Notes() {
           <tbody>
             <tr><td>Lease liabilities</td><td className="num">{money(lr.leases.within_1_year)}</td><td className="num">{money(lr.leases.years_1_5)}</td>
               <td className="num">{money(lr.leases.over_5_years)}</td><td className="num">{money(lr.leases.undiscounted)}</td><td className="num">{money(lr.leases.carrying)}</td></tr>
+            {lr.borrowings && Number(lr.borrowings.carrying) !== 0 && (
+              <tr><td>Borrowings <span className="muted">principal and interest</span></td><td className="num">{money(lr.borrowings.within_1_year)}</td><td className="num">{money(lr.borrowings.years_1_5)}</td>
+                <td className="num">{money(lr.borrowings.over_5_years)}</td><td className="num">{money(lr.borrowings.undiscounted)}</td><td className="num">{money(lr.borrowings.carrying)}</td></tr>
+            )}
           </tbody>
         </table>
       </div>
+
+      {tr && (tr.bonds.length > 0 || tr.facilities.length > 0) && (
+        <div className="card table-wrap">
+          <h2>Treasury bonds and borrowings</h2>
+          <p className="muted">From the treasury register, not the ledger. Bonds are held at amortised cost (premium or discount spread straight-line to maturity); borrowings are financial liabilities at amortised cost (the drawn amount). Lease facilities are in lease liabilities above. Lines with no maturity date are treated as repayable within a year.</p>
+          {tr.bonds.length > 0 && (
+            <table>
+              <thead><tr><th>Bond investment</th><th>Maturity</th><th className="num">Face</th><th className="num">Cost</th><th className="num">Amortised cost</th></tr></thead>
+              <tbody>
+                {tr.bonds.map((b) => <tr key={b.id}><td>{b.name} <span className="muted">{b.issuer_type}{b.rating ? ` · ${b.rating}` : ''} · {Number(b.coupon)}%</span></td><td>{formatDate(b.maturity)}</td>
+                  <td className="num">{money(b.face)}</td><td className="num">{money(b.cost)}</td><td className="num">{money(b.carrying)}</td></tr>)}
+                <tr><td><strong>Total</strong> <span className="muted">within 1 year {money(tr.bond_maturities.within_1_year)} · 1 to 5 years {money(tr.bond_maturities.years_1_5)} · over 5 years {money(tr.bond_maturities.over_5_years)}</span></td><td /><td /><td /><td className="num"><strong>{money(tr.bonds_carrying)}</strong></td></tr>
+              </tbody>
+            </table>
+          )}
+          {tr.facilities.length > 0 && (
+            <table>
+              <thead><tr><th>Borrowing</th><th>Rate</th><th>Maturity</th><th className="num">Carrying amount</th><th className="num">Interest to maturity</th></tr></thead>
+              <tbody>
+                {tr.facilities.map((f) => <tr key={f.id}><td>{f.lender} <span className="muted">{f.kind.replace('_', ' ')}</span></td><td>{Number(f.rate)}% {f.rate_type}</td>
+                  <td>{f.maturity ? formatDate(f.maturity) : 'On demand'}</td><td className="num">{money(f.carrying)}</td><td className="num">{money(f.interest_to_maturity)}</td></tr>)}
+                <tr><td><strong>Total</strong></td><td /><td /><td className="num"><strong>{money(tr.borrowings_carrying)}</strong></td><td /></tr>
+              </tbody>
+            </table>
+          )}
+          {Number(tr.floating_borrowings) > 0 && <p>Interest rate risk: floating-rate borrowings {money(tr.floating_borrowings)}; a 1 percentage point rise in rates costs about {money(tr.rate_sensitivity_100bp)} a year.</p>}
+        </div>
+      )}
 
       <div className="card table-wrap">
         <h2>4. Currency risk</h2>
