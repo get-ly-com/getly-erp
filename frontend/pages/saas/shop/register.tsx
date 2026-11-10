@@ -10,8 +10,11 @@ import ShopNav, { amount, cents, printReceipt } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { currentTenantId, rpc } from '@/lib/db';
+import { qrSvgPath } from '@/lib/qr';
+import { getSupabase } from '@/lib/supabase';
 import { QueuedSale, cacheRegister, cachedRegister, dropSale, flushSales, isNetworkError, newSaleId, queueSale, queuedSales } from '@/lib/offlineSales';
 import useSubmit from '@/lib/useSubmit';
+import core from '@/styles/core.module.css';
 import s from '@/styles/shop.module.css';
 
 export default function ShopRegister() {
@@ -50,6 +53,11 @@ function RegisterApp() {
   const { busy, run } = useSubmit();
 
   const [waiting, setWaiting] = useState<QueuedSale[]>([]);
+  const [cardOn, setCardOn] = useState<{ provider: string; mode: string } | null>(null);
+  const [paying, setPaying] = useState<{ id: string; amount: number; pay_url: string | null; resolve: (ok: { id: string } | null) => void } | null>(null);
+  useEffect(() => {
+    rpc<any>('commerce', 'card_connector').then((d) => setCardOn(d?.connector?.is_active ? { provider: d.connector.provider, mode: d.connector.mode } : null)).catch(() => setCardOn(null));
+  }, []);
   const [offline, setOffline] = useState(false);
   const load = useCallback(async () => {
     const tenant = await currentTenantId().catch(() => '');
@@ -182,6 +190,28 @@ function RegisterApp() {
     setCart([]); setCustomer(null); setRedeem(''); setTendered(''); setCardPart(''); setMode('cash'); setProblem(''); setAllPct('');
   };
 
+  const posCharge = async (body: Record<string, unknown>) => {
+    const [{ data: session }, tenant] = await Promise.all([getSupabase().auth.getSession(), currentTenantId()]);
+    const response = await fetch('/api/pos/charge', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.session?.access_token || ''}` },
+      body: JSON.stringify({ tenant, ...body })
+    });
+    const json = await response.json().catch(() => null);
+    if (!response.ok) throw new Error(json?.error || 'The card payment did not start. Please try again.');
+    return json;
+  };
+
+  // Starts the charge, shows the QR when the provider gives a pay link, and waits for the answer
+  const chargeCard = async (amountDue: number, reference: string): Promise<{ id: string } | null> => {
+    const started = await posCharge({ action: 'start', amount: amountDue, reference });
+    if (started.status === 'approved') return { id: started.id };
+    if (started.status !== 'pending') throw new Error(started.detail || `The card payment was ${started.status}`);
+    return new Promise((resolve) => {
+      setPaying({ id: started.id, amount: amountDue, pay_url: started.pay_url, resolve });
+    });
+  };
+
   const sell = () => run(async () => {
     setProblem('');
     const payments: any[] = [];
@@ -200,8 +230,17 @@ function RegisterApp() {
       setOffline(true);
     };
     if (typeof navigator !== 'undefined' && navigator.onLine === false) { await keepOffline(); return; }
+    // With a card provider connected, the card part is charged first; the sale is rung up only once it is approved
+    let cardPayment: { id: string } | null = null;
+    if (cardOn && cardAmount > 0) {
+      try {
+        cardPayment = await chargeCard(cardAmount, id);
+      } catch (err: any) { setProblem(err.message); return; }
+      if (!cardPayment) { setProblem('The card payment did not go through, so the sale was not rung up.'); return; }
+    }
     try {
-      const result = await rpc('commerce', 'register_sale_once', { p_client_id: id, p_data: saleData, p_rung_at: new Date().toISOString() });
+      const result: any = await rpc('commerce', 'register_sale_once', { p_client_id: id, p_data: saleData, p_rung_at: new Date().toISOString() });
+      if (cardPayment && result?.id) rpc('commerce', 'link_card_payment', { p_payment: cardPayment.id, p_order: result.id }).catch(() => null);
       setDone(result);
       reset();
       celebrate({});
@@ -216,7 +255,7 @@ function RegisterApp() {
     <div className="page-head">
       <div>
         <h1>Register</h1>
-        <p className="muted">Scan or search, take the money, print the receipt. Keeps selling when the internet drops. <span className={s.reader}>Card reader: not connected</span></p>
+        <p className="muted">Scan or search, take the money, print the receipt. Keeps selling when the internet drops. <span className={s.reader}>{cardOn ? `Card payments: on${cardOn.mode === 'test' ? ' (test mode)' : ''}` : 'Card payments: recorded by hand'}</span></p>
       </div>
       {data?.shift && <Link href="/saas/shop/shifts" className="button">Close register</Link>}
     </div>
@@ -370,6 +409,8 @@ function RegisterApp() {
         </aside>
       </div>
 
+      {paying && <CardPaying payment={paying} currency={cur} check={(pid) => posCharge({ action: 'status', id: pid })}
+        onFinish={(ok) => { const finish = paying.resolve; const pid = paying.id; setPaying(null); finish(ok ? { id: pid } : null); }} />}
       {done && <SaleDone sale={done} currency={cur} onClose={() => { setDone(null); searchBox.current?.focus(); }} />}
     </div>
   );
@@ -480,6 +521,45 @@ function CustomerPicker({ customer, onPick, loyaltyOn, canEdit }: { customer: an
         </Modal>
       )}
     </div>
+  );
+}
+
+function CardPaying({ payment, currency, check, onFinish }: { payment: { id: string; amount: number; pay_url: string | null }; currency: string; check: (id: string) => Promise<any>; onFinish: (ok: boolean) => void }) {
+  const [status, setStatus] = useState('pending');
+  const [detail, setDetail] = useState('');
+  const qr = useMemo(() => { try { return payment.pay_url ? qrSvgPath(payment.pay_url) : null; } catch { return null; } }, [payment.pay_url]);
+  useEffect(() => {
+    let live = true;
+    let timer = 0;
+    const tick = async () => {
+      try {
+        const r = await check(payment.id);
+        if (!live) return;
+        setStatus(r.status);
+        if (r.status === 'approved') { onFinish(true); return; }
+        if (r.status !== 'pending') { setDetail(r.detail || ''); return; }
+      } catch (err: any) { if (live) setDetail(err.message); }
+      if (live) timer = window.setTimeout(tick, 3000);
+    };
+    timer = window.setTimeout(tick, 2500);
+    return () => { live = false; window.clearTimeout(timer); };
+  }, [payment.id]);
+  return (
+    <Modal title={`Card payment: ${amount(payment.amount, currency)}`} onClose={() => onFinish(false)}>
+      <div className={core.payQr}>
+        {status === 'pending' && qr && (
+          <>
+            <svg viewBox={`0 0 ${qr.size} ${qr.size}`} role="img" aria-label="QR code to pay" shapeRendering="crispEdges"><path d={qr.path} fill="#000" /></svg>
+            <p>Ask the customer to scan this and pay on their phone.</p>
+          </>
+        )}
+        {status === 'pending' && !qr && <p>Waiting for the customer to pay on the terminal.</p>}
+        {status === 'pending' && <p className="muted small" role="status">Checking every few seconds. The sale is rung up as soon as the payment is approved.</p>}
+        {status !== 'pending' && <p className="error">The payment was {status}{detail ? `: ${detail}` : ''}.</p>}
+        {detail && status === 'pending' && <p className="muted small">{detail}</p>}
+      </div>
+      <div className="form-actions"><button type="button" onClick={() => onFinish(false)}>{status === 'pending' ? 'Cancel card payment' : 'Close'}</button></div>
+    </Modal>
   );
 }
 

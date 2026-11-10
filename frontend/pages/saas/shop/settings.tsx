@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import CardConnector from '@/components/CardConnector';
 import EmptyState from '@/components/EmptyState';
 import ShopNav from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -141,7 +142,7 @@ function SettingsApp() {
               <label>Cash goes into<select value={form.cash_account_id} onChange={(e) => set('cash_account_id', e.target.value)}>{accountOptions}</select></label>
               <label>Card payments go into<select value={form.card_account_id} onChange={(e) => set('card_account_id', e.target.value)}>{accountOptions}</select></label>
               <label>Bank transfers go into<select value={form.bank_account_id} onChange={(e) => set('bank_account_id', e.target.value)}>{accountOptions}</select></label>
-              <p className="muted small" style={{ gridColumn: '1 / -1', margin: 0 }}>Card reader: not connected. Card payments at the register are recorded by hand after the customer pays on your own terminal.</p>
+              <p className="muted small" style={{ gridColumn: '1 / -1', margin: 0 }}>Card payments at the till are set up below. Without a provider they are recorded by hand after the customer pays on your own terminal.</p>
             </div>
           </section>
 
@@ -164,6 +165,7 @@ function SettingsApp() {
         {problem && <p className="error">{problem}</p>}
         {canEdit && <div className="form-actions"><button className="primary" disabled={busy}>Save settings</button></div>}
       </form>
+      <CardConnector canManage={!!account?.isManager} />
     </div>
   );
 }

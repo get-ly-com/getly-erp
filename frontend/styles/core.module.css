@@ -55,3 +55,10 @@
 .aiDraft { border: 1px dashed var(--border); border-radius: var(--r-md, 8px); padding: 10px 12px; }
 .aiDraft summary { cursor: pointer; }
 .aiDraft[open] summary { margin-bottom: var(--s-2); }
+
+/* Card payment partners */
+.partners { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.partners li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-md, 8px); }
+.partners li > div { display: grid; gap: 2px; min-width: 0; }
+.payQr { display: grid; justify-items: center; gap: var(--s-3); text-align: center; }
+.payQr svg { width: min(260px, 70vw); height: auto; background: #fff; padding: 10px; border-radius: 8px; }
