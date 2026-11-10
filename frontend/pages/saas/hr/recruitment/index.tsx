@@ -68,12 +68,12 @@ function RecruitmentApp() {
           <h1>Recruitment</h1>
           <p className="muted">Post jobs, take applications on your careers page, and move people from applied to hired.</p>
         </div>
-        {manager && (
-          <div className="row-actions">
-            <button onClick={() => setCareers(true)}>Careers page</button>
-            <button className="primary" onClick={() => setAdding(true)}>New job</button>
-          </div>
-        )}
+        <div className="row-actions">
+          <Link className="button" href="/saas/hr/recruitment/referrals">Referrals</Link>
+          {manager && <Link className="button" href="/saas/hr/recruitment/reports">Reports</Link>}
+          {manager && <button onClick={() => setCareers(true)}>Careers page</button>}
+          {manager && <button className="primary" onClick={() => setAdding(true)}>New job</button>}
+        </div>
       </div>
 
       {!data ? <><SkeletonStats count={3} /><SkeletonTable rows={4} columns={5} /></> : (
