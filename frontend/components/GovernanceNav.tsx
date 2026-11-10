@@ -13,7 +13,8 @@ export const GROUPS = [
     sections: [
       { name: 'Frameworks', path: '/saas/governance/compliance' },
       { name: 'Controls and evidence', path: '/saas/governance/controls' },
-      { name: 'Policies', path: '/saas/governance/policies' }
+      { name: 'Policies', path: '/saas/governance/policies' },
+      { name: 'Privacy requests', path: '/saas/governance/privacy' }
     ]
   },
   {
