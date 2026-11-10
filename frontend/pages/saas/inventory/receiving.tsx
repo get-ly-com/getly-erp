@@ -9,6 +9,7 @@ import { call, ops, qty, useProcure } from '@/components/OpsKit';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 
 export default function Receiving() {
@@ -19,6 +20,11 @@ function ReceivingApp() {
   const { data, error, reload } = useProcure<any>('receiving_overview');
   const [places, setPlaces] = useState<any[]>([]);
   const [receiving, setReceiving] = useState<any>(null);
+  const [lotItems, setLotItems] = useState<string[]>([]);
+
+  useEffect(() => {
+    rpc<string[]>('inventory', 'lot_items').then((ids) => setLotItems(ids || [])).catch(() => setLotItems([]));
+  }, []);
 
   useEffect(() => {
     api.get('/api/inventory/locations').then((rows) => setPlaces(rows.filter((p: any) => p.active))).catch(() => setPlaces([]));
@@ -108,22 +114,24 @@ function ReceivingApp() {
       </div>
 
       {receiving && (
-        <ReceiveForm order={receiving} places={places} bins={data?.bins || []} onClose={() => setReceiving(null)}
+        <ReceiveForm order={receiving} places={places} lotItems={lotItems} bins={data?.bins || []} onClose={() => setReceiving(null)}
           onDone={async (result) => { setReceiving(null); await reload(); toast.success(`${result.number} recorded`, { detail: `Goods for ${result.po_number} are in stock` }); }} />
       )}
     </div>
   );
 }
 
-function ReceiveForm({ order, places, bins, onClose, onDone }: { order: any; places: any[]; bins: any[]; onClose: () => void; onDone: (result: any) => void }) {
+function ReceiveForm({ order, places, bins, lotItems, onClose, onDone }: { order: any; places: any[]; bins: any[]; lotItems: string[]; onClose: () => void; onDone: (result: any) => void }) {
   const main = places.find((p) => p.is_main)?.id || places[0]?.id || '';
   const [place, setPlace] = useState(main);
   const [date, setDate] = useState(today());
   const [ref, setRef] = useState('');
   const [notes, setNotes] = useState('');
   const [lines, setLines] = useState<any[]>(order.lines.map((line: any) => ({
-    ...line, arriving: '', rejected: '', reason: '', bin_id: line.home_bin || ''
+    ...line, arriving: '', rejected: '', reason: '', bin_id: line.home_bin || '', lot_number: '', expiry_date: ''
   })));
+  const tracks = (line: any) => !!line.item_id && lotItems.includes(line.item_id);
+  const anyLots = lines.some(tracks);
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
   const placeBins = bins.filter((bin) => bin.location_id === place);
@@ -133,10 +141,13 @@ function ReceiveForm({ order, places, bins, onClose, onDone }: { order: any; pla
     event.preventDefault();
     run(async () => {
       try {
-        onDone(await call('receive', { p_po: order.id, p_data: {
+        const p_data = {
           location_id: place, received_on: date, delivery_ref: ref, notes,
-          lines: lines.map((line) => ({ po_line: line.po_line, quantity: line.arriving || '0', rejected: line.rejected || '0', reject_reason: line.reason, bin_id: placeBins.some((b) => b.id === line.bin_id) ? line.bin_id : '' }))
-        } }));
+          lines: lines.map((line) => ({ po_line: line.po_line, quantity: line.arriving || '0', rejected: line.rejected || '0', reject_reason: line.reason, bin_id: placeBins.some((b) => b.id === line.bin_id) ? line.bin_id : '',
+            ...(tracks(line) ? { lot_number: line.lot_number, expiry_date: line.expiry_date } : {}) }))
+        };
+        // Items that track lots go through the lot-aware receive; everything else is received exactly as before
+        onDone(anyLots ? await rpc('inventory', 'receive_with_lots', { p_po: order.id, p_data }) : await call('receive', { p_po: order.id, p_data }));
       } catch (err: any) {
         setError(err.message);
       }
@@ -161,7 +172,7 @@ function ReceiveForm({ order, places, bins, onClose, onDone }: { order: any; pla
         </div>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Item</th><th className="num">Ordered</th><th className="num">Still to come</th><th className="num">Arrived</th><th className="num">Rejected</th><th>Bin</th></tr></thead>
+            <thead><tr><th>Item</th><th className="num">Ordered</th><th className="num">Still to come</th><th className="num">Arrived</th><th className="num">Rejected</th><th>Bin</th>{anyLots && <th>Lot and expiry</th>}</tr></thead>
             <tbody>
               {lines.map((line, index) => (
                 <tr key={line.po_line}>
@@ -183,6 +194,18 @@ function ReceiveForm({ order, places, bins, onClose, onDone }: { order: any; pla
                       </select>
                     ) : <span className="muted small">Not stock</span>}
                   </td>
+                  {anyLots && (
+                    <td>
+                      {tracks(line) ? (
+                        <div style={{ display: 'grid', gap: 4 }}>
+                          <input aria-label={`Lot number for ${line.description}`} placeholder="Lot number" maxLength={60} style={{ width: 130 }}
+                            required={Number(line.arriving || 0) - Number(line.rejected || 0) > 0} value={line.lot_number} onChange={(e) => set(index, { lot_number: e.target.value })} />
+                          <input aria-label={`Expiry date for ${line.description}`} type="date" title="Expiry date (optional)" style={{ width: 130 }}
+                            value={line.expiry_date} onChange={(e) => set(index, { expiry_date: e.target.value })} />
+                        </div>
+                      ) : <span className="muted small">No lots</span>}
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

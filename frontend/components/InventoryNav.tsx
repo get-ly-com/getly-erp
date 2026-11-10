@@ -11,6 +11,7 @@ export const GROUPS = [
       { name: 'Warehouses', path: '/saas/inventory/locations' },
       { name: 'Bins and cycle counts', path: '/saas/inventory/bins' },
       { name: 'Stock counts', path: '/saas/inventory/counts' },
+      { name: 'Expiry dates', path: '/saas/inventory/expiry' },
       { name: 'Stock value', path: '/saas/inventory/valuation' },
       { name: 'Net realisable value', path: '/saas/inventory/nrv' },
       { name: 'Profit by product', path: '/saas/inventory/profit' }
