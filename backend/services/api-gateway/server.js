@@ -21,7 +21,7 @@ app.set('trust proxy', 1);
 
 // Middleware
 app.use(helmet());
-app.use(cors({ origin: allowedOrigins, allowedHeaders: ['Authorization', 'Content-Type', 'X-Company'] }));
+app.use(cors({ origin: allowedOrigins, allowedHeaders: ['Authorization', 'Content-Type', 'X-Company', 'Idempotency-Key'], exposedHeaders: ['Idempotent-Replayed'] }));
 // Secret links (incoming webhooks, calendar feeds, visitors' booking links) must never reach the logs
 const SECRET_PATHS = /^(\/api\/hooks\/in\/|\/api\/book\/feed\/|\/api\/book\/cancel\/|\/api\/pay\/)[^/?]+/;
 // WhatsApp's verify handshake carries the verify token in the query, so the whole address is hidden
@@ -389,11 +389,23 @@ app.post('/api/forms/:key', formLimit, express.json({ limit: '16kb' }), async (r
     }
     const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : null;
     if (!body) return res.status(422).json({ error: 'Send the fields as a JSON object' });
-    sendWrite(res, await publicDb().schema('integrations').rpc('api_create', {
+    // Idempotency-Key: the same key sent again within 24 hours gets the first answer back
+    // (with Idempotent-Replayed: true) instead of a second record.
+    const idem = req.get('Idempotency-Key');
+    if (idem !== undefined && !/^[A-Za-z0-9_\-:.]{1,255}$/.test(idem)) {
+      return res.status(422).json({ error: 'Idempotency-Key can be up to 255 letters, numbers, dashes, underscores, dots or colons' });
+    }
+    const answer = await publicDb().schema('integrations').rpc('api_create_once', {
       p_key: req.apiKey,
       p_resource: req.params.resource,
-      p_data: body
-    }), (data) => data?.created);
+      p_data: body,
+      p_idem: idem || null
+    });
+    if (!answer.error && answer.data) {
+      if (answer.data.replayed) res.set('Idempotent-Replayed', 'true');
+      answer.data = answer.data.response;
+    }
+    sendWrite(res, answer, (data) => data?.created);
   });
 
   app.all('/api/v1/*', perAddress, (req, res) =>
