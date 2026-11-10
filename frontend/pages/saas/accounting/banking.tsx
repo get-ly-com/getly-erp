@@ -8,7 +8,9 @@ import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import { api, formatDate, money, today } from '@/lib/api';
+import { api, ApiError, formatDate, money, today } from '@/lib/api';
+import { currentTenantId, rpc } from '@/lib/db';
+import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 
 export default function Banking() {
@@ -87,6 +89,7 @@ function StatementLines({ accountId, accounts }: { accountId: string; accounts: 
   const [importing, setImporting] = useState(false);
   const [posting, setPosting] = useState<any>(null);
   const [ruleHits, setRuleHits] = useState<Record<string, any>>({});
+  const [suggestions, setSuggestions] = useState<any[]>([]);
   const head = useRef<HTMLDivElement>(null);
 
   const load = async () => {
@@ -97,6 +100,7 @@ function StatementLines({ accountId, accounts }: { accountId: string; accounts: 
       ]);
       setLines(lineRows);
       setRuleHits(Object.fromEntries(hits.map((hit: any) => [hit.line_id, hit])));
+      setSuggestions(await rpc<any[]>('accounting', 'bank_suggestions_for', { p_account: accountId }).catch(() => []));
       setError('');
       return lineRows as any[];
     } catch (err: any) {
@@ -144,6 +148,31 @@ function StatementLines({ accountId, accounts }: { accountId: string; accounts: 
     () => run(() => api.post(`/api/accounting/bank/lines/${line.id}/ignore`, { ignored: false }), 'Line restored')
   );
 
+  const suggest = () => once(async () => {
+    try {
+      const [{ data }, tenant] = await Promise.all([getSupabase().auth.getSession(), currentTenantId()]);
+      const response = await fetch('/api/banking/suggest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token || ''}` },
+        body: JSON.stringify({ tenant, account: accountId })
+      });
+      const json = await response.json().catch(() => null);
+      if (!response.ok) throw new ApiError(json?.error || 'That didn’t work. Please try again.', response.status);
+      await load();
+      if (!json.looked_at) toast.info('Nothing for AI to look at', { detail: 'Every unmatched line already has a match, a rule or a suggestion.' });
+      else toast.success(`${json.suggested} ${json.suggested === 1 ? 'suggestion' : 'suggestions'} ready`, {
+        detail: `AI looked at ${json.looked_at} ${json.looked_at === 1 ? 'line' : 'lines'}. Nothing is posted until you accept.`
+      });
+    } catch (err: any) {
+      toast.error('AI matching didn’t work', { detail: err.message });
+    }
+  });
+  const decide = (suggestion: any, accept: boolean) => run(
+    () => rpc('accounting', accept ? 'accept_bank_suggestion' : 'reject_bank_suggestion', { p_suggestion: suggestion.id }),
+    accept ? 'Done' : undefined,
+    accept ? `${money(suggestion.amount)} is now ${suggestion.kind === 'account' ? `posted to ${suggestion.target}` : `paid against ${suggestion.target}`}.` : undefined
+  );
+
   const toReview = unmatchedIn(lines);
   const hitCount = Object.keys(ruleHits).length;
 
@@ -173,11 +202,43 @@ function StatementLines({ accountId, accounts }: { accountId: string; accounts: 
               }
             }}>Post {hitCount} with rules</button>
           )}
+          {canEdit && toReview > 0 && <button disabled={busy} onClick={suggest}>Suggest matches with AI</button>}
           <button className="primary" onClick={() => setImporting(true)}>Import statement</button>
         </div>
       </div>
 
       {error && <p className="error">{error}</p>}
+
+      {suggestions.length > 0 && (
+        <div className="card table-wrap">
+          <h2>AI suggestions <span className="muted small">Check each one. Nothing is posted until you accept.</span></h2>
+          <table>
+            <thead><tr><th>Date</th><th>Statement line</th><th className="num">Amount</th><th>Suggestion</th><th className="num">Sure</th><th /></tr></thead>
+            <tbody>
+              {suggestions.map((s) => (
+                <tr key={s.id}>
+                  <td>{formatDate(s.line_date)}</td>
+                  <td className="wrap">{s.description}</td>
+                  <td className="num"><Amount value={s.amount} /></td>
+                  <td className="wrap">
+                    {s.kind === 'account' ? 'Post to ' : 'Payment of '}<strong>{s.target}</strong>
+                    {s.reason && <span className={styles.rowSub}>{s.reason}</span>}
+                  </td>
+                  <td className="num"><span className={`badge ${s.confidence >= 85 ? 'approved' : s.confidence >= 60 ? 'pending' : 'draft'}`}>{s.confidence}%</span></td>
+                  <td>
+                    {canEdit && (
+                      <div className="row-actions">
+                        <button className="small primary" disabled={busy} onClick={() => decide(s, true)}>Accept</button>
+                        <button className="small ghost" disabled={busy} onClick={() => decide(s, false)}>Reject</button>
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
 
       {loading ? <SkeletonTable rows={6} columns={4} /> : lines.length === 0 ? (
         <div className="card">
