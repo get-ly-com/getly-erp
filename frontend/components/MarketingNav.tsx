@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
-// Marketing: email campaigns, landing pages, attribution and the customer portal.
+// Marketing: email and WhatsApp campaigns, landing pages, attribution and the customer portal.
 // lib/nav.ts can list SECTIONS like any other product.
 export const SECTIONS = [
   { name: 'Campaigns', path: '/saas/marketing' },
+  { name: 'WhatsApp', path: '/saas/marketing/whatsapp' },
   { name: 'Landing pages', path: '/saas/marketing/pages' },
   { name: 'Attribution', path: '/saas/marketing/attribution' },
   { name: 'Unsubscribes', path: '/saas/marketing/audience' },
@@ -17,7 +18,8 @@ export default function MarketingNav() {
   const active = (path: string) =>
     pathname === path
     || (path === '/saas/marketing' && pathname.startsWith('/saas/marketing/campaign'))
-    || (path === '/saas/marketing/pages' && pathname.startsWith('/saas/marketing/page/'));
+    || (path === '/saas/marketing/pages' && pathname.startsWith('/saas/marketing/page/'))
+    || (path === '/saas/marketing/whatsapp' && pathname.startsWith('/saas/marketing/whatsapp/'));
   return (
     <nav className="subnav">
       {SECTIONS.map(({ name, path }) => (
