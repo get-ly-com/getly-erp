@@ -10,6 +10,7 @@ import { CustomValues } from '@/components/CustomFields';
 import { CrmIcon, RecordHeader, RecordSkeleton } from '@/components/CrmRecord';
 import EmptyState from '@/components/EmptyState';
 import { toast } from '@/components/Toast';
+import RecordTimeline from '@/components/RecordTimeline';
 import Timeline from '@/components/Timeline';
 import { api, money, queryId } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
@@ -114,6 +115,7 @@ function ContactApp() {
             </table>
           </div>
           <Billing query={`contact_id=${contact.id}`} />
+          <RecordTimeline kind="contact" id={contact.id} name={contact.name} />
           <Timeline links={{ contact_id: contact.id }} />
           {editing && <ContactForm initial={contact} onClose={() => setEditing(false)} onSaved={async () => { toast.success('Saved'); await load(); }} />}
           {adding && <DealForm initial={{ contact_id: contact.id }} onClose={() => setAdding(false)} onSaved={async () => { toast.success('Deal added'); await load(); }} />}
