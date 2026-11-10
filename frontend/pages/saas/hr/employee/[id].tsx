@@ -8,6 +8,7 @@ import HrNav from '@/components/HrNav';
 import NextActions from '@/components/NextActions';
 import RecordTimeline from '@/components/RecordTimeline';
 import { EmployeeChecklists } from '@/components/HrWork';
+import EmployeeOffboarding from '@/components/HrOffboarding';
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -23,7 +24,7 @@ export default function EmployeePage() {
   return <AppShell><EmployeeApp /></AppShell>;
 }
 
-type Tab = 'overview' | 'activity' | 'leave' | 'pay' | 'goals' | 'checklists' | 'documents';
+type Tab = 'overview' | 'activity' | 'leave' | 'pay' | 'goals' | 'checklists' | 'offboarding' | 'documents';
 
 function EmployeeApp() {
   const router = useRouter();
@@ -135,6 +136,7 @@ function EmployeeApp() {
     ...(payroll ? [{ id: 'pay' as Tab, label: 'Pay' }] : []),
     ...(manager || isMe ? [{ id: 'goals' as Tab, label: 'Goals' }] : []),
     { id: 'checklists', label: 'Checklists' },
+    ...(manager ? [{ id: 'offboarding' as Tab, label: 'Offboarding' }] : []),
     ...(manager || isMe ? [{ id: 'documents' as Tab, label: 'Documents' }] : [])
   ];
   const shown = tabs.some((row) => row.id === tab) ? tab : 'overview';
@@ -291,6 +293,8 @@ function EmployeeApp() {
       {shown === 'checklists' && (
         <EmployeeChecklists employee={person} manager={manager} isMe={isMe} isTheirManager={Boolean(myId) && person.manager_id === myId} />
       )}
+
+      {shown === 'offboarding' && manager && <EmployeeOffboarding employee={person} onChanged={load} />}
 
       {shown === 'goals' && (manager || isMe) && <EmployeeGoals employee={person} />}
 
