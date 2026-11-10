@@ -204,13 +204,13 @@ function ModuleMap({ rows }: { rows: Row[] }) {
             <div key={l} className="card" style={{ padding: 10 }}>
               <strong className="small">{LEVEL_INFO[l].name}</strong>
               <p className="muted small" style={{ margin: '4px 0' }}>{LEVEL_INFO[l].line}</p>
-              {l >= 2 && <p className="small" style={{ margin: 0 }}>Trust {LEVEL_INFO[l].trust}+ · {LEVEL_INFO[l].decisions}+ decisions · {LEVEL_INFO[l].streak} clean in a row</p>}
+              {l >= 2 && <p className="small" style={{ margin: 0 }}>Trust {LEVEL_INFO[l].trust}+ Â· {LEVEL_INFO[l].decisions}+ decisions Â· {LEVEL_INFO[l].streak} clean in a row</p>}
             </div>
           ))}
         </div>
       </Card>
 
-      <Card title="Autonomy map: every module" aside={`${ALL_ACTIONS.length} actions in ${MODULES.length} modules · ${full} can reach full autopilot · ${count('critical')} always need a person`}>
+      <Card title="Autonomy map: every module" aside={`${ALL_ACTIONS.length} actions in ${MODULES.length} modules Â· ${full} can reach full autopilot Â· ${count('critical')} always need a person`}>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
           <select value={mod} onChange={(e) => setMod(e.target.value)}>
             <option value="all">All modules</option>
