@@ -91,7 +91,10 @@ function TeamApp() {
           <h1>Team</h1>
           <p className="muted">Who can use {team.members.length === 1 ? 'your company' : `your company, ${team.members.length} people`}, and what each person can do.</p>
         </div>
-        <Link className="button" href="/saas/import"><Icon name="import" size={16} />Move your data in</Link>
+        <div className="row-actions">
+          <Link className="button" href="/saas/security"><Icon name="settings" size={16} />Security</Link>
+          <Link className="button" href="/saas/import"><Icon name="import" size={16} />Move your data in</Link>
+        </div>
       </div>
 
       {error && <p className="error">{error}</p>}

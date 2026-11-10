@@ -1,11 +1,13 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { Badge, Failed, Loading, PartnersPage, Stat, StripeNote, cash, pct, useData } from '@/components/PartnersKit';
 import { toast } from '@/components/Toast';
+import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { getSupabase } from '@/lib/supabase';
 import { count } from '@/lib/format';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/partners.module.css';
@@ -15,6 +17,12 @@ export default function Sellers() {
 }
 
 const blank = (value: any) => (value === null || value === undefined ? '' : String(value));
+const KYC: Record<string, [string, string]> = {
+  unverified: ['', 'Not verified'], pending: ['pending', 'Waiting for review'], verified: ['approved', 'Verified'], rejected: ['rejected', 'Rejected']
+};
+const DOC_KINDS: Record<string, string> = {
+  registration: 'Company registration', id: 'ID of owner or director', address: 'Proof of address', bank: 'Bank statement', tax: 'Tax number', other: 'Other'
+};
 const METHODS: Record<string, string> = { bank_transfer: 'Bank transfer', paypal: 'PayPal', cheque: 'Cheque', other: 'Other' };
 
 function SellersApp() {
@@ -23,6 +31,7 @@ function SellersApp() {
   const { data, error, load } = useData<any>('market', 'seller_data');
   const [seller, setSeller] = useState<any | null>(null);
   const [listing, setListing] = useState<any | null>(null);
+  const [kyc, setKyc] = useState<any | null>(null);
 
   const line = 'The businesses selling through your marketplace: onboarding, fees, listings and what you owe them.';
   const add = <button className="primary" onClick={() => setSeller({})}><Icon name="plus" size={16} /> Add seller</button>;
@@ -50,7 +59,7 @@ function SellersApp() {
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Seller</th><th>Onboarding</th><th className="num">Fee</th><th className="num">Listings</th><th className="num">Sales</th><th className="num">Balance</th><th className="num">Paid out</th><th /></tr></thead>
+            <thead><tr><th>Seller</th><th>Onboarding</th><th>Verification</th><th className="num">Fee</th><th className="num">Listings</th><th className="num">Sales</th><th className="num">Balance</th><th className="num">Paid out</th><th /></tr></thead>
             <tbody>
               {sellers.map((x) => {
                 const steps = [x.details_done, x.agreement_signed, x.payout_ready];
@@ -66,6 +75,10 @@ function SellersApp() {
                       )}
                       {x.status !== 'onboarding' && x.payout_method && <div className={s.sub}>{METHODS[x.payout_method]}{x.payout_note ? `: ${x.payout_note}` : ''}</div>}
                     </td>
+                    <td>
+                      <Badge status={KYC[x.kyc_status]?.[0] || ''} label={KYC[x.kyc_status]?.[1] || 'Not verified'} />
+                      <div className={s.sub}>{x.kyc_status === 'verified' ? 'Can be paid out' : 'Payouts held'}{Number(x.documents) ? ` · ${x.documents} ${Number(x.documents) === 1 ? 'document' : 'documents'}` : ''}</div>
+                    </td>
                     <td className="num">{pct(x.fee_pct)}</td>
                     <td className="num">{x.live_listings} live<div className={s.sub}>{x.listings} in all</div></td>
                     <td className="num">{cash(x.gmv, cur)}<div className={s.sub}>{cash(x.fees, cur)} fees</div></td>
@@ -75,6 +88,7 @@ function SellersApp() {
                       {canEdit && (
                         <div className="row-actions">
                           {x.status === 'active' && <button className="small" onClick={() => setListing({ seller_id: x.id })}>Add listing</button>}
+                          <button className="small" onClick={() => setKyc(x)}>Verify</button>
                           <button className="small" onClick={() => setSeller(x)}>Edit</button>
                         </div>
                       )}
@@ -113,6 +127,7 @@ function SellersApp() {
       )}
 
       {seller && <SellerForm seller={seller.id ? seller : null} defaultFee={data.default_fee_pct} onClose={() => setSeller(null)} onSaved={load} />}
+      {kyc && <KycPanel seller={kyc} tenantId={account?.tenantId || ''} canEdit={canEdit} isManager={!!account?.isManager} onClose={() => setKyc(null)} onSaved={load} />}
       {listing && <ListingForm listing={listing} sellers={sellers.filter((x) => x.status !== 'removed')} onClose={() => setListing(null)} onSaved={load} />}
     </PartnersPage>
   );
@@ -234,6 +249,126 @@ function ListingForm({ listing, sellers, onClose, onSaved }: { listing: any; sel
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
+    </Modal>
+  );
+}
+
+// Verification (KYC): documents go to the private "seller-kyc" bucket under <company>/<seller>/, and an owner
+// or admin marks the seller verified or rejected with a note. Only verified sellers are paid out.
+function KycPanel({ seller, tenantId, canEdit, isManager, onClose, onSaved }: { seller: any; tenantId: string; canEdit: boolean; isManager: boolean; onClose: () => void; onSaved: () => void }) {
+  const [info, setInfo] = useState<any | null>(null);
+  const [kind, setKind] = useState('registration');
+  const [note, setNote] = useState('');
+  const [error, setError] = useState('');
+  const { busy, run } = useSubmit();
+
+  const load = async () => {
+    try {
+      const data = await rpc<any>('market', 'seller_kyc', { p_seller: seller.id });
+      setInfo(data);
+      setNote(data.kyc_note || '');
+    } catch (err: any) { setError(err.message); }
+  };
+  useEffect(() => { load(); }, [seller.id]);
+
+  const act = (action: () => Promise<unknown>) => run(async () => {
+    try {
+      setError('');
+      await action();
+      await load();
+      await onSaved();
+    } catch (err: any) { setError(err.message); }
+  });
+
+  const upload = (file: File) => act(async () => {
+    if (file.size > 20 * 1024 * 1024) throw new Error('Files can be up to 20 MB');
+    const safe = file.name.replace(/[^A-Za-z0-9._-]+/g, '-').slice(-80) || 'document';
+    const path = `${tenantId}/${seller.id}/${Date.now()}-${safe}`;
+    const { error: e } = await getSupabase().storage.from('seller-kyc').upload(path, file, { contentType: file.type, upsert: false });
+    if (e) throw new Error(/mime|type/i.test(e.message) ? 'Upload a PDF or a photo (JPG, PNG, WebP or HEIC)' : e.message);
+    await rpc('market', 'add_seller_document', { p_seller: seller.id, p_data: { file_path: path, file_name: file.name, kind, size_bytes: file.size } });
+    toast.success('Document added', { detail: file.name });
+  });
+
+  const open = async (doc: any) => {
+    const { data, error: e } = await getSupabase().storage.from('seller-kyc').createSignedUrl(doc.file_path, 300);
+    if (e || !data) return setError(e?.message || 'That file couldn’t be opened');
+    window.open(data.signedUrl, '_blank', 'noopener');
+  };
+
+  const remove = (doc: any) => {
+    if (!window.confirm(`Remove ${doc.file_name}?`)) return;
+    act(async () => {
+      const path = await rpc<string>('market', 'remove_seller_document', { p_document: doc.id });
+      await getSupabase().storage.from('seller-kyc').remove([path]).catch(() => undefined);
+    });
+  };
+
+  const DONE: Record<string, string> = { pending: 'Sent for review', verified: 'Seller verified', rejected: 'Verification rejected', unverified: 'Set back to not verified' };
+  const decide = (status: string) => act(async () => {
+    await rpc('market', 'set_seller_kyc', { p_seller: seller.id, p_status: status, p_note: note });
+    toast.success(DONE[status] || 'Saved', { detail: status === 'verified' ? `${seller.name} can be paid out now` : undefined });
+  });
+
+  const status = info?.kyc_status || seller.kyc_status || 'unverified';
+  return (
+    <Modal title={`Verify ${seller.name}`} onClose={onClose}>
+      <div className="stack">
+        <p className="muted" style={{ margin: 0 }}>Check who the seller is before paying them. Payouts are held until a seller is verified.</p>
+        <div>
+          <Badge status={KYC[status]?.[0] || ''} label={KYC[status]?.[1]} />
+          {info?.kyc_reviewed_at && (status === 'verified' || status === 'rejected') && (
+            <span className="muted small"> by {info.reviewer || 'a reviewer'} on {formatDate(info.kyc_reviewed_at)}</span>
+          )}
+        </div>
+
+        {!info ? <p className="muted">Loading…</p> : info.documents.length === 0 ? (
+          <p className="muted small">No documents yet. Add a company registration, an ID for the owner, and a recent bank statement.</p>
+        ) : (
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Document</th><th>Type</th><th>Added</th><th /></tr></thead>
+              <tbody>
+                {info.documents.map((d: any) => (
+                  <tr key={d.id}>
+                    <td><button className="link" onClick={() => open(d)}>{d.file_name}</button></td>
+                    <td>{DOC_KINDS[d.kind] || d.kind}</td>
+                    <td>{formatDate(d.created_at)}</td>
+                    <td>{canEdit && <button className="ghost small danger" disabled={busy} onClick={() => remove(d)}>Remove</button>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {canEdit && (
+          <div className="form-grid">
+            <label>Type of document
+              <select value={kind} onChange={(e) => setKind(e.target.value)}>
+                {Object.entries(DOC_KINDS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </label>
+            <label>File (PDF or photo, up to 20 MB)
+              <input type="file" disabled={busy} accept="application/pdf,image/jpeg,image/png,image/webp,image/heic"
+                onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ''; }} />
+            </label>
+            <label style={{ gridColumn: '1 / -1' }}>Reviewer notes
+              <textarea rows={2} maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} placeholder="What was checked, or what the seller needs to fix" />
+            </label>
+          </div>
+        )}
+
+        {error && <p className="error">{error}</p>}
+        <div className="form-actions">
+          {canEdit && status !== 'pending' && status !== 'verified' && <button disabled={busy} onClick={() => decide('pending')}>Send for review</button>}
+          {isManager && status !== 'verified' && <button className="primary" disabled={busy} onClick={() => decide('verified')}>Mark verified</button>}
+          {isManager && status !== 'rejected' && <button className="danger" disabled={busy} onClick={() => decide('rejected')}>Reject</button>}
+          {isManager && status === 'verified' && <button disabled={busy} onClick={() => decide('unverified')}>Withdraw verification</button>}
+          <button type="button" onClick={onClose}>Close</button>
+        </div>
+        {!isManager && <p className="muted small" style={{ margin: 0 }}>Owners and admins verify or reject sellers.</p>}
+      </div>
     </Modal>
   );
 }

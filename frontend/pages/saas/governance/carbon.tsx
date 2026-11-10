@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -50,13 +51,14 @@ function CarbonApp() {
   return (
     <GovPage title={TITLE} line={LINE} actions={<>
       <select aria-label="Year" value={year} onChange={(e) => setYear(Number(e.target.value))}>{data.years.map((y) => <option key={y} value={y}>{y}</option>)}</select>
+      <Link className="button" href="/saas/governance/supplier-emissions">Supplier figures</Link>
       {canEdit && <button className="primary" onClick={() => { setTab('activity'); setActivity('new'); }}>Add fuel or electricity</button>}
     </>}>
       <div className="stats">
         <Stat label={`Total ${year}${isPartial ? ' so far' : ''}`} value={co2(t.all)} note={change === null ? 'CO2 equivalent' : `${change > 0 ? 'Up' : 'Down'} ${Math.abs(change).toFixed(0)}% on all of ${year - 1}`} tone={change === null ? undefined : change > 0 ? 'bad' : 'good'} />
         <Stat label="Scope 1, fuel you burn" value={co2(t.s1)} note={data.last_year.s1 ? `${co2(data.last_year.s1)} in ${year - 1}` : 'Vans, heating'} />
         <Stat label="Scope 2, electricity" value={co2(t.s2)} note={data.last_year.s2 ? `${co2(data.last_year.s2)} in ${year - 1}` : 'Location-based'} />
-        <Stat label="Scope 3, what you buy" value={co2(t.s3)} note={`From ${money(data.spend_counted, data.base)} of bills and expenses`} />
+        <Stat label="Scope 3, what you buy" value={co2(t.s3)} note={<>From {money(data.spend_counted, data.base)} of bills and expenses, plus <Link href="/saas/governance/supplier-emissions">supplier figures</Link></>} />
       </div>
 
       <div className={g.grid2}>
