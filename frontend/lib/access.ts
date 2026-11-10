@@ -1,4 +1,5 @@
-import { rpc } from './db';
+import { currentTenantId, rpc } from './db';
+import { getSupabase } from './supabase';
 
 // Access Brain (supabase-migration-127). Every rule lives in the database; these are thin calls.
 const call = <T = any>(name: string, params: Record<string, unknown> = {}) => rpc<T>('public', name, params);
@@ -32,7 +33,18 @@ export const accessApi = {
   breakGlass: (reason: string, minutes: number) => call('access_break_glass', { p_reason: reason, p_minutes: minutes }),
   closeBreakGlass: (id: string) => call('access_close_break_glass', { p_id: id }),
   advisor: () => call<any[]>('access_advisor'),
-  suggest: (title: string) => call<RoleDraft>('access_suggest_role', { p_title: title }),
+  // AI draft from a server route (falls back to the built-in keyword draft there); checked against the real permission list
+  suggest: async (title: string): Promise<RoleDraft & { ai?: boolean }> => {
+    const [{ data }, tenant] = await Promise.all([getSupabase().auth.getSession(), currentTenantId()]);
+    const response = await fetch('/api/access/suggest-role', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token || ''}` },
+      body: JSON.stringify({ tenant, title })
+    });
+    const json = await response.json().catch(() => null);
+    if (!response.ok) throw new Error(json?.error || 'Could not draft that role');
+    return json;
+  },
   installTemplate: (industry: string) => call<number>('access_install_template', { p_industry: industry }),
   startReview: (name: string) => call('access_start_review', { p_name: name }),
   reviewDecide: (review: string, user: string, decision: 'keep' | 'revoke') =>
