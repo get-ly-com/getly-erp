@@ -6,7 +6,7 @@ guilt copy or hidden costs).
 
 ## Principles
 
-- **Calm by default.** Near-white surfaces, quiet borders, one accent (indigo `--accent`). Colour means something: green good, amber needs attention, red wrong.
+- **Calm by default.** Near-white surfaces, quiet borders, one accent (`--accent`: ink in light, signal yellow in dark). Full reference: docs/DESIGN-SYSTEM.md and the live page /saas/design. Colour means something: green good, amber needs attention, red wrong.
 - **Numbers line up.** Every number uses tabular figures (`td`, `.num`, `.stat-value` already do). Right-align money columns with `.num`.
 - **Fast feels instant.** No spinners for things under a second. Use skeletons shaped like the real content. Animations are 90 to 240ms, and everything respects reduced motion.
 - **Celebrate real wins only.** An invoice paid, inbox zero, setup finished. Never a routine save.
