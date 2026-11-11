@@ -1,4 +1,4 @@
--- PROPOSED, NOT APPLIED (needs owner approval): close internal SECURITY DEFINER helpers
+-- APPLIED 2026-11-11 with owner approval: close internal SECURITY DEFINER helpers
 -- that are executable by PUBLIC (so by anon and every signed-in user of any company).
 -- None are called from the frontend or from any non-definer function (checked 2026-11-11).
 --   spend.system_account   -> anyone can insert accounts into any company's chart of accounts
