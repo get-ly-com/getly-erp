@@ -6,7 +6,8 @@ export const SECTIONS = [
   { name: 'My tasks', path: '/saas/projects/my-tasks' },
   { name: 'Timesheet', path: '/saas/projects/timesheet' },
   { name: 'Workload', path: '/saas/projects/workload' },
-  { name: 'Approvals', path: '/saas/projects/approvals' }
+  { name: 'Approvals', path: '/saas/projects/approvals' },
+  { name: 'Contracts', path: '/saas/projects/contracts' }
 ];
 
 export default function ProjectsNav() {
