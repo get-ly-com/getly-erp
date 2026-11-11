@@ -6,6 +6,8 @@ export const SECTIONS = [
   { name: 'Estimates', path: '/saas/field/estimates' },
   { name: 'Dispatch', path: '/saas/field/dispatch' },
   { name: 'My day', path: '/saas/field/my-jobs' },
+  { name: 'Proof of delivery', path: '/saas/field/deliver' },
+  { name: 'Vehicles', path: '/saas/field/vehicles' },
   { name: 'Agreements', path: '/saas/field/agreements' },
   { name: 'Reports', path: '/saas/field/reports' },
   { name: 'Settings', path: '/saas/field/settings' }
