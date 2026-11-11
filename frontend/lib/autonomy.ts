@@ -22,7 +22,7 @@ export const RISK_CAP: Record<Risk, Level> = { low: 5, medium: 4, high: 3, criti
 export type Action = {
   id: string; name: string; risk: Risk; ceiling: Level; guard: string;
   // Live means a running agent exists today and its level comes from real decisions
-  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'close' | 'cash';
+  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'close' | 'cash';
 };
 export type ModuleAutonomy = { key: string; name: string; path: string; actions: Action[] };
 
@@ -92,7 +92,7 @@ export const MODULES: ModuleAutonomy[] = [
   ]},
   { key: 'spend', name: 'Spend', path: '/saas/spend', actions: [
     a('expense.check', 'Check expense claims against policy', 'low', 5, 'Flags only'),
-    a('expense.approve', 'Approve in-policy expense claims', 'medium', 4, 'Receipt matched; under limit'),
+    a('expense.approve', 'Approve in-policy expense claims', 'medium', 4, 'Only claims passing every policy, receipt, duplicate and usual-amount check; approved as you through the normal manager rules', 'expenses'),
     a('card.freeze', 'Freeze a card on suspected fraud', 'medium', 4, 'Owner told at once; one-click unfreeze')
   ]},
   { key: 'travel', name: 'Travel', path: '/saas/travel', actions: [

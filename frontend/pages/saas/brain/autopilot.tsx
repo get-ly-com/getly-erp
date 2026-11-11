@@ -23,7 +23,7 @@ export default function AutopilotPage() {
   return <AppShell><Autopilot /></AppShell>;
 }
 
-type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'close' | 'cash';
+type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'close' | 'cash';
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
   id: string; agent: AgentKey; title: string; total: number; items: any[]; status: string; created_at: string;
@@ -37,6 +37,7 @@ const NAMES: Record<AgentKey, { name: string; icon: string; canAuto: boolean }> 
   banking: { name: 'Bank matching', icon: 'finance', canAuto: true },
   triage: { name: 'Ticket triage', icon: 'chat', canAuto: true },
   bills: { name: 'Supplier bills', icon: 'invoice', canAuto: true },
+  expenses: { name: 'Expense claims', icon: 'money', canAuto: false },
   close: { name: 'Month-end close', icon: 'accounting', canAuto: false },
   cash: { name: 'Spare cash', icon: 'money', canAuto: false }
 };
@@ -262,6 +263,7 @@ type LearnData = { lessons: Lesson[]; reasons: Record<string, number>; outcomes:
 const REASONS: Record<string, string> = { wrong_timing: 'Wrong timing', wrong_amount: 'Wrong amount', wrong_items: 'Wrong customers or items', not_needed: 'Not needed', other: 'Something else' };
 const lessonText = (l: Lesson) => {
   if (l.kind === 'skip') {
+    if (l.agent === 'expenses') return `Don’t propose claims from ${l.subject_label || 'this person'}: you skipped them ${l.hits} times`;
     if (l.agent === 'bills') return `Don’t make bills for ${l.subject_label || 'this supplier'} on its own: you skipped them ${l.hits} times`;
     if (l.agent === 'triage') return `Don’t triage tickets from ${l.subject_label || 'this customer'}: you skipped them ${l.hits} times`;
     if (l.agent === 'banking') return `Don’t auto-match ${l.subject_label || 'this bank line'}: you skipped it ${l.hits} times`;
