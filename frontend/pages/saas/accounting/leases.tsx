@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
@@ -244,7 +245,7 @@ function LeasesApp() {
         </form>
       )}
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         {data.leases.length === 0 ? (
           <EmptyState compact icon="money" title="No leases yet" line="Add office, vehicle or equipment leases longer than 12 months." />
         ) : (
@@ -259,7 +260,7 @@ function LeasesApp() {
                   <td className="num">{Number(l.annual_rate)}%</td>
                   <td className="num">{money(l.liability_now)}</td>
                   <td className="num">{money(l.carrying_rou)}</td>
-                  <td>{l.terminated ? 'Terminated · ' : ''}{l.posted} of {l.periods || l.term_months}{l.due > 0 && <span className="error"> · {l.due} due</span>}</td>
+                  <td>{l.terminated ? 'Terminated · ' : ''}{l.posted} of {l.periods || l.term_months}{l.due > 0 && <FieldError> · {l.due} due</FieldError>}</td>
                   <td className="num">
                     {l.posted === 0 && <button type="button" className="ghost small" disabled={busy} onClick={() => remove(l)}>Delete</button>}
                     {l.status === 'active' && l.posted > 0 && l.remaining > 0 && (

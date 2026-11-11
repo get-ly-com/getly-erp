@@ -78,6 +78,7 @@ function RevenueApp() {
     <div className="stack">
       <RevenueNav />
       {head}
+      <p className="sr-only" role="status" aria-live="polite">{data.contracts.length} revenue {data.contracts.length === 1 ? 'contract' : 'contracts'}, {cur(sum('due_to_post'), data.base_currency)} ready to post{busy ? '. Posting earned revenue' : ''}</p>
 
       <div className="stats">
         <div className="card"><div className="stat-label">Contract value</div><div className="stat-value">{cur(sum('transaction_price'), data.base_currency)}</div><span className="muted">{base.length} {base.length === 1 ? 'contract' : 'contracts'} in {data.base_currency}</span></div>
@@ -110,7 +111,9 @@ function RevenueApp() {
                 const [cls, label] = pill(RC_STATUS, c.status);
                 const share = Number(c.transaction_price) ? Math.min(100, (Number(c.earned) / Number(c.transaction_price)) * 100) : 0;
                 return (
-                  <tr key={c.id} onClick={() => setPeek(c)} style={{ cursor: 'pointer' }}>
+                  <tr key={c.id} onClick={(ev) => { if (!(ev.target as HTMLElement).closest('a,button,input,select')) setPeek(c); }}
+                    onKeyDown={(ev) => { if (ev.target === ev.currentTarget && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); setPeek(c); } }}
+                    tabIndex={0} aria-label={`Open ${rcLabel(c.number)} details`} style={{ cursor: 'pointer' }}>
                     <td><Link href={`/saas/revenue/contracts/${c.id}`} onClick={(e) => e.stopPropagation()}><strong>{rcLabel(c.number)}</strong></Link><div className="muted small">{c.name}</div></td>
                     <td className="wrap">{c.customer}</td>
                     <td>{day(c.start_date)}</td>

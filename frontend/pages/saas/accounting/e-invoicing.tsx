@@ -5,6 +5,7 @@ import AccountingNav from '@/components/AccountingNav';
 import { Amount, DrawerActions, DrawerHero, DrawerSection, Facts, FilterPills, PageHead, rowOpener } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import { celebrate } from '@/components/Celebrate';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -88,7 +89,7 @@ function EInvoicingApp() {
       <AccountingNav />
       {head}
       {data.is_demo && <p className="notice">This is the demo company, so nothing is ever sent to ZATCA. Documents are signed with a demo certificate so you can see the XML and QR code. The VAT number is a test one.</p>}
-      {!data.server_ready && !data.is_demo && <p className="error">E-invoicing isn’t switched on for this server yet. An administrator needs to add the server key (see the setup notes).</p>}
+      {!data.server_ready && !data.is_demo && <FieldError block>E-invoicing isn’t switched on for this server yet. An administrator needs to add the server key (see the setup notes).</FieldError>}
       {p && p.environment !== 'production' && !data.is_demo && <p className="notice">You’re connected to ZATCA’s {env?.label.toLowerCase()}. Nothing here counts for tax until you switch to production.</p>}
 
       <div className="tabs" role="tablist">

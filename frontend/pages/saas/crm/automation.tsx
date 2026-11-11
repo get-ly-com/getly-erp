@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import AutomationForm, { Starters, blankRule, eventFor } from '@/components/AutomationForm';
 import CrmNav from '@/components/CrmNav';
+import Drawer from '@/components/Drawer';
+import { Facts, rowOpener } from '@/components/AccountingKit';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -21,6 +23,7 @@ export default function Automation() {
 function AutomationApp() {
   const [data, setData] = useState<any>(null);
   const [editing, setEditing] = useState<any>(null);
+  const [openId, setOpenId] = useState<string | null>(null);
   const [error, setError] = useState('');
   // Finished actions show as a toast
   const setNotice = (message: string) => { if (message) toast.success(message.replace(/\.$/, '')); };
@@ -92,7 +95,7 @@ function AutomationApp() {
             <Starters onChoose={setEditing} />
           </div>
 
-          <div className="card table-wrap">
+          <div className="card table-wrap" aria-live="polite">
             <table>
               <thead><tr><th>Rule</th><th>When</th><th>Does</th><th>Last ran</th><th className="num">30 days</th><th /></tr></thead>
               <tbody>
@@ -101,7 +104,7 @@ function AutomationApp() {
                     action={{ label: 'New rule', onClick: () => setEditing(blankRule) }} /></td></tr>
                 )}
                 {data.rules.map((rule: any) => (
-                  <tr key={rule.id}>
+                  <tr key={rule.id} {...rowOpener(() => setOpenId(rule.id))} aria-label={`Open rule ${rule.name}`}>
                     <td className="wrap">{rule.name}{!rule.enabled && <span className="badge"> off</span>}</td>
                     <td className="wrap">
                       {eventFor(rule.event)?.name}
@@ -140,7 +143,7 @@ function AutomationApp() {
             <table>
               <thead><tr><th>Rule</th><th>Record</th><th>Result</th><th>When</th></tr></thead>
               <tbody>
-                {data.runs.length === 0 && <tr><td colSpan={4} className="empty">Nothing has run yet</td></tr>}
+                {data.runs.length === 0 && <tr><td colSpan={4}><EmptyState compact icon="inbox" title="Nothing has run yet" line="When a rule matches a record, what it did shows here." /></td></tr>}
                 {data.runs.map((item: any) => (
                   <tr key={item.id}>
                     <td className="wrap">{item.rule_name}</td>
@@ -154,6 +157,44 @@ function AutomationApp() {
           </div>
         </>
       )}
+
+      {(() => {
+        const rule = data?.rules.find((item: any) => item.id === openId);
+        const runs = rule ? data.runs.filter((item: any) => item.rule_name === rule.name).slice(0, 5) : [];
+        return (
+          <Drawer open={!!rule} title={rule?.name || ''} subtitle={rule ? eventFor(rule.event)?.name : ''} onClose={() => setOpenId(null)}
+            footer={rule && (
+              <div className="row-actions">
+                <button disabled={busy} onClick={() => run(() => api.post(`/api/crm/automations/${rule.id}/enabled`, { enabled: !rule.enabled }))}>{rule.enabled ? 'Turn off' : 'Turn on'}</button>
+                <button className="primary" onClick={() => { setOpenId(null); setEditing(rule); }}>Edit rule</button>
+              </div>
+            )}>
+            {rule && (
+              <div className="stack">
+                <Facts items={[
+                  ['Status', rule.enabled ? 'On' : 'Off'],
+                  ['Does', Array.from(new Set(rule.actions.map((action: any) => ACTION_NAMES[action.type]))).join(', ') || '—'],
+                  ['Conditions', rule.conditions ? (rule.else_actions?.length ? 'If / otherwise' : 'Yes') : 'None'],
+                  ['Last ran', rule.last_run ? formatDate(rule.last_run) : 'Not yet'],
+                  ['Runs in 30 days', `${rule.runs_30}${Number(rule.failed_30) > 0 ? `, ${rule.failed_30} failed` : ''}`]
+                ]} />
+                <h3>Recent runs</h3>
+                {runs.length === 0 ? <EmptyState compact icon="inbox" title="No runs yet" line="This rule has not matched a record lately." /> : (
+                  <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                    {runs.map((item: any) => (
+                      <li key={item.id}>
+                        {item.link ? <Link href={item.link}>{item.record_name}</Link> : item.record_name}
+                        {' '}<span className={`badge ${statusBadge[item.status]}`}>{statusName[item.status]}</span>
+                        <span className="muted"> {formatDate(item.created_at)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </Drawer>
+        );
+      })()}
 
       {editing && <AutomationForm initial={editing} onClose={() => setEditing(null)} onSaved={load} />}
     </div>

@@ -113,7 +113,7 @@ function HedgesApp() {
       amount: kind === 'reclassify' ? String(Math.abs(Number(r.reserve))) : '', account: data.pl_accounts[0]?.id || '', note: '', now: false });
 
   const card = (r: Relationship) => (
-    <div key={r.id} className="card table-wrap">
+    <div key={r.id} className="card table-wrap" aria-live="polite">
       <h2>{r.name} <span className="muted">{TYPE[r.hedge_type]}{r.status === 'discontinued' ? ` · discontinued ${formatDate(r.discontinued_on!)}` : ''}</span></h2>
       <p className="muted">
         Hedged item: {r.hedged_item}{r.hedged_item_account ? ` (${r.hedged_item_account})` : ''} · Instrument: {r.instrument}

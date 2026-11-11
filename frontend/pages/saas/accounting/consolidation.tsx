@@ -3,6 +3,7 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -237,7 +238,7 @@ function ConsolidationApp() {
                   <tbody>
                     {sheet.intercompany_charges.map((c) => (
                       <tr key={c.id}>
-                        <td>{formatDate(c.date)}</td><td>{name(c.from)}</td><td>{name(c.to)}</td><td>{c.memo}{!c.matched && <span className="error"> (account not found)</span>}</td>
+                        <td>{formatDate(c.date)}</td><td>{name(c.from)}</td><td>{name(c.to)}</td><td>{c.memo}{!c.matched && <FieldError> (account not found)</FieldError>}</td>
                         <td className="num">{m(c.sale)}</td><td className="num">{m(c.purchase)}</td><td className="num">{m(c.difference)}</td>
                       </tr>
                     ))}

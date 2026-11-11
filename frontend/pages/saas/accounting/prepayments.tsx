@@ -201,7 +201,7 @@ function PrepaymentsApp() {
             </form>
           )}
 
-          <div className="card table-wrap">
+          <div className="card table-wrap" aria-live="polite">
             <h2>Prepayments</h2>
             {data.prepayments.length === 0 ? (
               <EmptyState compact icon="money" title="No prepayments" line="Insurance, rent or subscriptions paid in advance show here." />

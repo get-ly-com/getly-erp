@@ -157,7 +157,7 @@ function PaymentRunsApp() {
         </div>
       )}
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>Runs</h2>
         {data.runs.length === 0 ? (
           <EmptyState compact icon="money" title="No payment runs yet" line="Create a run to pay a batch of approved bills." />

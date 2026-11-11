@@ -5,6 +5,7 @@ import {
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -353,8 +354,8 @@ function Adjustments({ book, accounts, reload }: { book: Book; accounts: Account
         </table>
         <div className="report-filters">
           <button className="btn" onClick={() => setLines([...lines, { account: '', debit: '', credit: '' }])}>Add a line</button>
-          <button className="btn primary" disabled={busy || dr === 0 || dr !== cr} onClick={post}>Post adjustment</button>
-          {dr !== cr && <span className="error">Debits and credits must be equal</span>}
+          <button className="btn primary" disabled={busy || dr === 0 || dr !== cr} aria-describedby={dr !== cr ? 'books-balance-error' : undefined} onClick={post}>Post adjustment</button>
+          {dr !== cr && <FieldError id="books-balance-error" alert>Debits and credits must be equal</FieldError>}
         </div>
       </div>
 

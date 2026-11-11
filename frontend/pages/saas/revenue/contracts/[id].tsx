@@ -111,6 +111,7 @@ function ContractApp() {
           </div>
         )}
       </div>
+      <p className="sr-only" role="status" aria-live="polite">{busy ? 'Saving' : `${data.obligations.length} ${data.obligations.length === 1 ? 'obligation' : 'obligations'}, ${cur(earned, c.currency)} earned and posted${dueNow ? `, ${cur(dueNow, c.currency)} ready to post` : ''}`}</p>
 
       <div className="stats">
         <div className="card"><div className="stat-label">Transaction price</div><div className="stat-value">{cur(c.transaction_price, c.currency)}</div><span className="muted">Starts {day(c.start_date)}</span></div>

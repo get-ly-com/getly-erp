@@ -95,7 +95,7 @@ function Sod() {
       </div>
 
       {tab === 'matrix' && (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <h2>Duties matrix</h2>
           <p className="muted">Ticks start from each person&apos;s role (owners and admins can do everything; accountants everything except approvals, lock dates and write-offs; viewers nothing). A change you make here is marked with *. Untick and tick again to set a duty explicitly; use Reset to go back to the role default.</p>
           <table>

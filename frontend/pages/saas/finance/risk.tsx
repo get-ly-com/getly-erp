@@ -127,6 +127,7 @@ function RiskApp() {
 
   return (
     <FinancePage title="Risk" line={LINE} actions={actions} live={live}>
+      <p className="sr-only" role="status" aria-live="polite">{open.length} open {open.length === 1 ? 'alert' : 'alerts'}{open.length ? `, ${open.filter((x) => x.severity === 'breach').length} over a limit` : ''}</p>
       <div className="stats">
         <Stat label="1-day value at risk" value={hasHistory ? money(var95.hist, base) : '-'}
           valueTone={varCheck.status === 'breach' ? -1 : undefined}

@@ -122,6 +122,7 @@ function CommandApp() {
 
   return (
     <FinancePage title={TITLE} line={LINE} actions={actions} live={live}>
+      <p className="sr-only" role="status" aria-live="polite">{`Finance health ${m.health} out of 100, ${m.actions.length} ${m.actions.length === 1 ? 'action' : 'actions'} suggested`}</p>
       <div className="stats">
         <Stat label="Cash in the bank" value={money(m.cash, base)} note={m.runway !== null ? `${m.runway.toFixed(1)} months of costs` : 'No costs recorded yet'} />
         <Stat label="Lowest point, next 13 weeks" value={money(m.low, base)} valueTone={m.low < Number(overview.min_cash) ? -1 : undefined}

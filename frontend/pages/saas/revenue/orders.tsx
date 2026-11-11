@@ -58,6 +58,7 @@ function OrdersApp() {
     <div className="stack">
       <RevenueNav />
       {head}
+      <p className="sr-only" role="status" aria-live="polite">{orders.length} {orders.length === 1 ? 'order' : 'orders'}, {orders.filter((o) => o.status === 'open').length} open</p>
       {orders.length === 0 ? (
         <div className="card"><EmptyState icon="quote" title="No orders yet" line="Open a sent quote and choose Accept as an order." action={{ label: 'Go to quotes', href: '/saas/crm/quotes' }} /></div>
       ) : (

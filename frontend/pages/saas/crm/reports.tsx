@@ -98,6 +98,7 @@ function ReportsApp() {
       <p className="muted">Up to a year at a time. Dates follow UTC. Open pipeline and overdue tasks are as of now.</p>
 
       <ErrorNotice message={error} onRetry={() => { setError(''); setAttempt((n) => n + 1); }} />
+      <p className="sr-only" role="status" aria-live="polite">{data ? 'Reports loaded' : ''}</p>
 
       {!data && !error && <><SkeletonStats count={4} /><SkeletonTable rows={5} columns={7} /></>}
 

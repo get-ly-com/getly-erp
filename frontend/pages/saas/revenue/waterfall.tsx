@@ -83,6 +83,7 @@ function WaterfallApp() {
       <RevenueNav />
       {head}
       {filters}
+      <p className="sr-only" role="status" aria-live="polite">{rows.length} {rows.length === 1 ? 'month' : 'months'} in {currency}, {cur(rows.reduce((s, x) => s + Number(x.earned), 0), currency)} earned across {contracts.length} {contracts.length === 1 ? 'contract' : 'contracts'}</p>
       {rows.length === 0 ? (
         <div className="card"><EmptyState icon="clock" title="Nothing to show yet" line="Start a revenue contract and its schedule appears here." action={{ label: 'Revenue contracts', href: '/saas/revenue' }} /></div>
       ) : (
@@ -93,7 +94,7 @@ function WaterfallApp() {
               <div className={r.legend}><span><i className={r.swPosted} />Posted</span><span><i className={r.swScheduled} />Scheduled</span></div>
             </div>
             <div className={r.scroll}>
-              <div className={r.chart} role="img" aria-label="Revenue earned each month, posted and scheduled">
+              <div className={r.chart} role="img" aria-label={`Revenue earned each month in ${currency}: ${rows.map((x) => `${month(x.month)} ${cur(x.earned, currency)}, ${cur(x.posted, currency)} posted`).join('; ')}`}>
                 {rows.map((x) => (
                   <div key={x.month} className={r.col} title={`${month(x.month)}: ${cur(x.earned, currency)} earned, ${cur(x.posted, currency)} posted`}>
                     <div className={r.stackbar}>

@@ -3,6 +3,7 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -180,7 +181,7 @@ function GroupReportingApp() {
               ))}
             </tbody>
           </table>
-          {!nci.balanced && <p className="error">The consolidated balance sheet does not balance at this date. Check the group report.</p>}
+          {!nci.balanced && <FieldError block>The consolidated balance sheet does not balance at this date. Check the group report.</FieldError>}
         </div>
       )}
 

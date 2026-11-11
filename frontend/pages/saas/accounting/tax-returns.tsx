@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
@@ -278,7 +279,7 @@ function ReturnView({ id, canEdit, isManager, onBack, onChanged }: { id: string;
             {r.changed_since_filing ? <span className="small">Since filing, entries in this period changed the VAT by <Amount value={r.changed_since_filing} currency={c} />. Put that in the corrections box of your next return.</span> : null}
           </div>
         )}
-        {f.needs_rate && <p className="error">Your books are in {f.base_currency}, and ZATCA needs riyals. Set the riyal exchange rate on the returns list, and the amounts below convert.</p>}
+        {f.needs_rate && <FieldError block>Your books are in {f.base_currency}, and ZATCA needs riyals. Set the riyal exchange rate on the returns list, and the amounts below convert.</FieldError>}
         {f.factor !== 1 && <p className="muted small">Converted from {f.base_currency} at {Number(f.factor)} riyals each.</p>}
         {f.ledger.difference !== 0 && <p className="notice">The boxes and the VAT account differ by <Amount value={f.ledger.difference} currency={c} /> for this period, usually from rounding or a document changed after posting. Check the lines below.</p>}
 

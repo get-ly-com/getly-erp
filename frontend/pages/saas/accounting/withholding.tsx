@@ -1,6 +1,7 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import AccountingNav from '@/components/AccountingNav';
 import { FilterPills, PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -147,7 +148,7 @@ function PayBill({ data, canEdit, onDone }: { data: Overview; canEdit: boolean; 
           <div className="form-actions"><button className="primary" disabled={busy}>Pay</button></div>
         </form>
       )}
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>Withholding history</h2>
         {data.deductions.length === 0 ? <EmptyState compact icon="money" title="Nothing withheld yet" line="Tax withheld from vendor payments shows here." /> : (
           <table>
@@ -419,7 +420,7 @@ function Report1099() {
           <thead><tr><th>Vendor</th><th>TIN</th><th>Form</th><th className="num">Paid</th><th className="num">Withheld</th><th className="num">Total</th><th>Status</th></tr></thead>
           <tbody>{rows.map((r) => (
             <tr key={r.name}>
-              <td>{r.name}</td><td>{r.tin || <span className="error">Missing</span>}</td><td>1099-{r.form} box {r.box}</td>
+              <td>{r.name}</td><td>{r.tin || <FieldError>Missing</FieldError>}</td><td>1099-{r.form} box {r.box}</td>
               <td className="num">{money(r.paid)}</td><td className="num">{money(r.withheld)}</td><td className="num">{money(r.total)}</td>
               <td>{r.reportable ? (r.missing_tin ? 'Reportable, get TIN' : 'Reportable') : 'Under $600'}</td>
             </tr>

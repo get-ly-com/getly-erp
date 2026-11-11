@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
@@ -94,10 +95,10 @@ function SegmentsApp() {
         <p>
           Reportable segments carry <strong>{pct(data.reportable_coverage_pct)}</strong> of revenue ({money(data.reportable_revenue)} of {money(data.total.revenue)}).
           {' '}{data.reconciled ? <span className="muted">Segments plus unallocated reconcile to the P&amp;L profit of {money(data.pl_profit)}.</span>
-            : <span className="error">Does not reconcile to the P&amp;L profit of {money(data.pl_profit)}.</span>}
+            : <FieldError>Does not reconcile to the P&amp;L profit of {money(data.pl_profit)}.</FieldError>}
         </p>
         {data.coverage_warning && (
-          <p className="error">Reportable segments cover less than 75% of external revenue. IFRS 8.15: identify more reportable segments (or map more cost centres) until they reach 75%.</p>
+          <FieldError block>Reportable segments cover less than 75% of external revenue. IFRS 8.15: identify more reportable segments (or map more cost centres) until they reach 75%.</FieldError>
         )}
       </div>
 
@@ -131,7 +132,7 @@ function SegmentsApp() {
             action={{ label: 'Add segment', onClick: () => setForm({ id: null, name: '', centers: [] }) }} />
         </div>
       ) : (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <table>
             <thead>
               <tr><th>Segment</th><th className="num">Revenue</th><th className="num">Expenses</th><th className="num">Profit</th><th className="num">Assets</th>

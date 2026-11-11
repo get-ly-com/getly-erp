@@ -3,6 +3,7 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead, StatusPill } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -225,7 +226,7 @@ function BillApprovalsApp() {
               ))}</tbody>
             </table>
           )}
-          {match.m.exceptions.map((e, i) => <p key={i} className="error">{e.message}</p>)}
+          {match.m.exceptions.map((e, i) => <FieldError key={i} block>{e.message}</FieldError>)}
           <div className="form-actions"><button onClick={() => setMatch(null)}>Close</button></div>
         </div>
       )}

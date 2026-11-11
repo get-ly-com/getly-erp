@@ -86,7 +86,7 @@ function ImpairmentApp() {
         </form>
       )}
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         {data.assets.length === 0 ? (
           <EmptyState compact icon="money" title="No active assets" line="Add assets on Fixed assets first." />
         ) : (

@@ -112,7 +112,8 @@ function PricingApp() {
                 <thead><tr><th>Name</th><th>Currency</th><th>For</th><th className="num">Prices</th></tr></thead>
                 <tbody>
                   {data.books.map((b) => (
-                    <tr key={b.id} className={b.id === bookId ? r.current : ''} onClick={() => setBookId(b.id)} style={{ cursor: 'pointer' }}>
+                    <tr key={b.id} className={b.id === bookId ? r.current : ''} onClick={() => setBookId(b.id)} style={{ cursor: 'pointer' }} tabIndex={0} aria-label={`Show prices in ${b.name}`} aria-current={b.id === bookId ? 'true' : undefined}
+                      onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setBookId(b.id); } }}>
                       <td><strong>{b.name}</strong>{!b.is_active && <> <span className="badge inactive">Off</span></>}</td>
                       <td>{b.currency}</td>
                       <td>{b.is_default ? <span className="badge new">Default</span> : b.group_name || 'Chosen on the quote'}</td>

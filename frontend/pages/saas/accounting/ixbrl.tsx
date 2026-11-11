@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -135,7 +136,7 @@ function Report() {
       <div className="card">
         <h2>Validation</h2>
         {data.issues.length === 0 && <p>No problems found. The report is ready to download.</p>}
-        {errors.length > 0 && <><h3>Must fix ({errors.length})</h3><ul>{errors.map((i, n) => <li key={n} className="error">{i.message}</li>)}</ul></>}
+        {errors.length > 0 && <><h3>Must fix ({errors.length})</h3><ul>{errors.map((i, n) => <li key={n}><FieldError alert>{i.message}</FieldError></li>)}</ul></>}
         {warnings.length > 0 && <><h3>Check ({warnings.length})</h3><ul>{warnings.map((i, n) => <li key={n}>{i.message}</li>)}</ul></>}
       </div>
 
@@ -158,7 +159,7 @@ function Report() {
                     {data.concepts.map((c) => <option key={c.concept} value={c.concept}>{c.label} ({c.balance})</option>)}
                     <option value="ifrs-full:None">Do not tag</option>
                   </select>
-                  {!a.concept && (a.balance !== 0 || a.movement !== 0) && <span className="error"> Untagged</span>}
+                  {!a.concept && (a.balance !== 0 || a.movement !== 0) && <FieldError> Untagged</FieldError>}
                 </td>
                 <td className="muted">{a.suggested?.replace('ifrs-full:', '') || 'None'}</td>
               </tr>
@@ -173,7 +174,7 @@ function Report() {
         {form.framework === 'esef'
           ? <p className="muted">For ESEF, the filing is a zipped report package: a folder named after the LEI and period containing META-INF/reportPackage.json and reports/&lt;file&gt;.xhtml. National regulators also expect your own extension taxonomy and anchoring for any extension concepts, and the package must be signed if your regulator requires it. This report uses base IFRS concepts only.</p>
           : <p className="muted">For HMRC and Companies House, submit the single .xhtml file. UK filings normally also tag entity details with the FRC taxonomy (bus: concepts); add those in your filing software if required.</p>}
-        {errors.length > 0 && <p className="error">Fix the problems in the validation panel before filing. You can still download a draft.</p>}
+        {errors.length > 0 && <FieldError block>Fix the problems in the validation panel before filing. You can still download a draft.</FieldError>}
         <div className="actions">
           <button type="button" onClick={downloadXhtml}>Download .xhtml</button>
           {form.framework === 'esef' && <button type="button" className="ghost" onClick={downloadZip}>Download ESEF package (.zip)</button>}

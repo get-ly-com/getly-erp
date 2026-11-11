@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import { useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
@@ -163,7 +164,7 @@ function PeriodEndApp() {
         <p className="muted">Steps: save closing rates on <Link href="/saas/accounting/currencies">Currencies</Link>, revalue, update the allowance, then set the lock date on <Link href="/saas/accounting/controls">Controls</Link>.</p>
       </div>
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>Foreign currency revaluation</h2>
         <p className="muted">Open invoices and bills in other currencies, restated at the closing rate. The difference goes to Unrealised Exchange Gain or Loss and is reversed the next day.</p>
         {fx.length === 0 ? (
@@ -213,7 +214,7 @@ function PeriodEndApp() {
                       onChange={(e) => setBankInput({ ...bankInput, [row.account_id]: { ...input, currency: e.target.value.toUpperCase() } })} /></td>
                     <td className="num"><input aria-label={`Balance for ${row.name}`} type="number" step="0.01" style={{ width: 120 }} disabled={!input.currency} value={input.balance}
                       onChange={(e) => setBankInput({ ...bankInput, [row.account_id]: { ...input, balance: e.target.value } })} /></td>
-                    <td className="num">{row.closing_rate === null ? (row.currency ? <span className="error">none</span> : '—') : Number(row.closing_rate)}</td>
+                    <td className="num">{row.closing_rate === null ? (row.currency ? <FieldError>none</FieldError> : '—') : Number(row.closing_rate)}</td>
                     <td className="num">{money(row.gl_balance)}</td>
                     <td className="num">{row.restated === null ? '—' : money(row.restated)}</td>
                     <td className="num">{row.change === null ? '—' : money(row.change)}</td>

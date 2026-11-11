@@ -224,7 +224,7 @@ function ProvisionsApp() {
         </form>
       )}
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>Provisions</h2>
         {recognised.length === 0 ? (
           <EmptyState compact icon="money" title="No open provisions" line="Warranties, legal claims and restructurings you expect to pay show here." />

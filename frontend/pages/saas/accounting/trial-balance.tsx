@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import {
   PageHead, Statement, StatementEmpty, StatementHeading, StatementLine, StatementSpacer, StatementTotal, StatusPill, styles
 } from '@/components/AccountingKit';
@@ -70,7 +71,7 @@ function TrialBalanceApp() {
       <ErrorNotice message={error} />
 
       {loading ? <SkeletonTable rows={10} columns={3} /> : (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <div className={styles.statementHead}>
             <div>
               <h2>Trial balance</h2>
@@ -86,9 +87,9 @@ function TrialBalanceApp() {
             <StatementTotal grand label="Total" values={[totalOf(balances, 'debitBalance'), totalOf(balances, 'creditBalance')]} />
           </Statement>
           {!balanced && (
-            <p className="error" style={{ marginTop: 12 }}>
+            <FieldError block>
               Debits and credits differ by {Math.abs(totalOf(balances, 'debitBalance') - totalOf(balances, 'creditBalance')).toFixed(2)}. Check the journal for an entry that does not balance.
-            </p>
+            </FieldError>
           )}
         </div>
       )}

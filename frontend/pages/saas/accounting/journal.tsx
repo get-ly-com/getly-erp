@@ -83,7 +83,7 @@ function JournalApp() {
             action={canEdit ? { label: 'New journal entry', onClick: () => setCreating(true) } : undefined} />
         </div>
       ) : (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <table>
             <thead>
               <tr><th>#</th><th>Date</th><th>Description</th><th>Account</th><th className="num">Debit</th><th className="num">Credit</th><th /></tr>

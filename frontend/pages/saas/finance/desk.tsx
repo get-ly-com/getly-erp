@@ -278,6 +278,7 @@ function DeskApp() {
 
   return (
     <FinancePage title={TITLE} line={LINE} actions={actions} live={liveLine}>
+      <p className="sr-only" role="status" aria-live="polite">{held} {held === 1 ? 'holding' : 'holdings'}, {openOrders.length} open {openOrders.length === 1 ? 'order' : 'orders'}{paused ? ', prices paused' : ''}</p>
       <div className="stats">
         <Stat label={sameDay ? 'P&L today' : 'P&L, last session'} value={signedMoney(totalToday, base)} valueTone={totalToday} note={`${pct(bookPct)} on the book`} />
         <Stat label="Book value" value={money(a.total, base)} note={`${held} ${held === 1 ? 'holding' : 'holdings'} at live prices`} />
@@ -398,7 +399,7 @@ function Waterfall({ items, total, base }: { items: { symbol: string; value: num
   const bw = Math.min(56, slot * 0.6);
 
   return (
-    <svg className={d.waterfall} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Today’s P&L by holding">
+    <svg className={d.waterfall} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Today’s P&L by holding: ${bars.map((b) => `${b.symbol} ${b.value >= 0 ? '+' : '-'}${Math.abs(b.value).toFixed(2)}`).join(', ')}`}>
       <line className={d.axis} x1={pad.l} x2={W - pad.r} y1={y(0)} y2={y(0)} />
       {bars.map((b, i) => {
         const cx = pad.l + slot * i + slot / 2;

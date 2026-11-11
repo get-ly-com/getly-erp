@@ -74,6 +74,15 @@ The only error box (ErrorRetry and LoadError were merged into it). `role="alert"
 ```
 Props: `message?: string | null`, `onRetry?: () => void`, `title?: string`.
 
+### FieldError (`components/FieldError.tsx`)
+Inline validation or status text next to a field, row or total. ErrorNotice is for load or action failures with a retry; FieldError is for inline validation. Pass `alert` only for a validation failure the user must fix (adds `role="alert"`); plain status flags ("Missing", "overdue") leave it off. Give it an `id` and point the input or button at it with `aria-describedby`. Never write `className="error"` by hand for inline text.
+```tsx
+<button disabled={dr !== cr} aria-describedby={dr !== cr ? 'balance-error' : undefined}>Post</button>
+{dr !== cr && <FieldError id="balance-error" alert>Debits and credits must be equal</FieldError>}
+<FieldError block>Yearly impairment test due</FieldError>
+```
+Props: `children`, `id?: string`, `alert?: boolean`, `block?: boolean` (renders a `p` line instead of an inline `span`).
+
 ### EmptyState (`components/EmptyState.tsx`)
 ```tsx
 <EmptyState icon="invoice" title="No invoices yet" line="Send your first one in under a minute."

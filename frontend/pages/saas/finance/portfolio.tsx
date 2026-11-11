@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Meter, Signed, Stat, Tabs } from '@/components/FinanceKit';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
@@ -115,6 +116,7 @@ function PortfolioApp() {
 
   return (
     <FinancePage title="Portfolio" line={LINE} actions={actions} live={live}>
+      <p className="sr-only" role="status" aria-live="polite">{held} {held === 1 ? 'holding' : 'holdings'}, portfolio value {money(a.total, base)}</p>
       <div className="stats">
         <Stat label="Portfolio value" value={money(a.total, base)} note={<Signed value={a.dayChange}>{a.dayChange >= 0 ? '+' : '-'}{money(Math.abs(a.dayChange), base)} today</Signed>} />
         <Stat label="Total gain" value={money(a.unrealised + a.realised, base)} valueTone={a.unrealised + a.realised}
@@ -201,6 +203,7 @@ function HoldingsTable({ rows, base, full, canEdit, reload, onTrade }: {
   rows: Analysis['rows']; base: string; full: boolean; canEdit: boolean; reload: () => void; onTrade: (t: { symbol: string; side: 'buy' | 'sell' }) => void;
 }) {
   const { busy, run } = useSubmit();
+  const [peek, setPeek] = useState<Analysis['rows'][number] | null>(null);
   const setClass = (symbol: string, cls: AssetClass) => run(async () => {
     try {
       await rpc('treasury', 'set_asset_class', { p_symbol: symbol, p_class: cls });
@@ -221,7 +224,9 @@ function HoldingsTable({ rows, base, full, canEdit, reload, onTrade }: {
         </thead>
         <tbody>
           {rows.map((h) => (
-            <tr key={h.symbol}>
+            <tr key={h.symbol} className={s.clickRow} onClick={(ev) => { if (!(ev.target as HTMLElement).closest('a,button,input,select')) setPeek(h); }}
+              onKeyDown={(ev) => { if (ev.target === ev.currentTarget && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); setPeek(h); } }}
+              tabIndex={0} aria-label={`Open ${h.symbol} details`}>
               <td><strong>{h.symbol}</strong> <span className="muted small">{h.name}</span>{!full && <div className="muted small">{CLASS_LABEL[h.asset_class]}</div>}</td>
               {full && (
                 <td>
@@ -251,6 +256,23 @@ function HoldingsTable({ rows, base, full, canEdit, reload, onTrade }: {
           ))}
         </tbody>
       </table>
+      <Drawer open={!!peek} title={peek?.symbol || ''} subtitle={peek?.name} onClose={() => setPeek(null)}
+        footer={peek && canEdit ? <><button className="primary" onClick={() => { onTrade({ symbol: peek.symbol, side: 'buy' }); setPeek(null); }}>Buy</button><button onClick={() => { onTrade({ symbol: peek.symbol, side: 'sell' }); setPeek(null); }}>Sell</button></> : undefined}>
+        {peek && (
+          <dl className={s.kv}>
+            <div><dt>Asset class</dt><dd>{CLASS_LABEL[peek.asset_class]}</dd></div>
+            <div><dt>Shares</dt><dd>{peek.quantity.toLocaleString('en-US', { maximumFractionDigits: 4 })}</dd></div>
+            <div><dt>Average cost</dt><dd>{peek.avg_cost ? money(Number(peek.avg_cost), base, 2) : '-'}</dd></div>
+            <div><dt>Price</dt><dd>{peek.price !== null ? money(peek.price, base, 2) : 'At cost'}</dd></div>
+            <div><dt>Value</dt><dd>{money(peek.value, base)} ({peek.weight.toFixed(1)}% of the portfolio)</dd></div>
+            <div><dt>Today</dt><dd><Signed value={peek.dayPct}>{pct(peek.dayPct, 2, true)}</Signed></dd></div>
+            <div><dt>Gain</dt><dd><Signed value={peek.unrealised}>{peek.unrealised >= 0 ? '+' : '-'}{money(Math.abs(peek.unrealised), base)}</Signed> ({pct(peek.unrealisedPct, 1, true)})</dd></div>
+            <div><dt>1 year</dt><dd>{peek.ret1y !== null ? pct(peek.ret1y, 1, true) : '-'}</dd></div>
+            <div><dt>Volatility</dt><dd>{peek.vol !== null ? pct(peek.vol) : '-'}</dd></div>
+            <div><dt>Beta</dt><dd>{peek.beta !== null ? peek.beta.toFixed(2) : '-'}</dd></div>
+          </dl>
+        )}
+      </Drawer>
     </div>
   );
 }

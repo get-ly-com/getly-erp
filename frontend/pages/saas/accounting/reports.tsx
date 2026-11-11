@@ -98,7 +98,7 @@ function ReportsApp() {
 
       <ErrorNotice message={error} />
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <div className={styles.statementHead}>
           <div>
             <h2>{company ? `${company} · ` : ''}{report.name}{cashBasis && ' (cash basis)'}</h2>

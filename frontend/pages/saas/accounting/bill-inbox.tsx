@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money } from '@/lib/api';
@@ -178,7 +179,7 @@ function Inbox() {
                   <td>{i.bill_number || '—'}</td>
                   <td>{i.bill_date ? formatDate(i.bill_date) : '—'}</td>
                   <td className="num">{amountOf(i.total, i.currency)}</td>
-                  <td>{LABEL[i.status]}{i.duplicate && i.status !== 'created' && i.status !== 'rejected' && <strong className="error"> · possible duplicate</strong>}</td>
+                  <td>{LABEL[i.status]}{i.duplicate && i.status !== 'created' && i.status !== 'rejected' && <FieldError> · possible duplicate</FieldError>}</td>
                 </tr>
               ))}
             </tbody>

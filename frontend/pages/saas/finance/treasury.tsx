@@ -79,6 +79,7 @@ function TreasuryApp() {
 
   return (
     <FinancePage title="Treasury" line="Cash, the next 13 weeks, borrowing and currency risk, from your own books." live={live}>
+      <p className="sr-only" role="status" aria-live="polite">{data.cash.length} cash {data.cash.length === 1 ? 'account' : 'accounts'}, {data.facilities.length} {data.facilities.length === 1 ? 'loan' : 'loans'}, cash in the bank {money(cash, base)}</p>
       <div className="stats">
         <Stat label="Cash in the bank" value={money(cash, base)} note={`Ledger balance, ${data.cash.length} ${data.cash.length === 1 ? 'account' : 'accounts'}`} />
         <Stat label="Available liquidity" value={money(cash + undrawn, base)} note={undrawn ? `Includes ${money(undrawn, base)} undrawn on credit lines` : 'Cash only. No credit lines set up'} />
@@ -609,7 +610,7 @@ function YieldCurve({ points }: { points: { tenor: string; yld: number; change: 
   const ticks = Array.from({ length: 4 }, (_, i) => lo + ((hi - lo) * i) / 3);
   return (
     <>
-      <svg className={s.curve} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="US Treasury yields by maturity">
+      <svg className={s.curve} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`US Treasury yields by maturity: ${points.map((p) => `${p.tenor} ${p.yld.toFixed(2)}%`).join(', ')}`}>
         {ticks.map((t) => <g key={t}><line className={s.grid} x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} /><text x={pad.l - 6} y={y(t) + 4} textAnchor="end">{t.toFixed(2)}%</text></g>)}
         <path className={s.area} d={`${line} L${x(points.length - 1)},${H - pad.b} L${x(0)},${H - pad.b} Z`} />
         <path className={s.line} d={line} />
