@@ -223,7 +223,7 @@ function ReceiveForm({ order, places, bins, lotItems, onClose, onDone }: { order
           </table>
         </div>
         <label>Notes<input maxLength={500} placeholder="Damage, late driver, anything worth keeping" value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Record delivery</button>
           <button type="button" onClick={onClose}>Cancel</button>

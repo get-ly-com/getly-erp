@@ -101,7 +101,7 @@ function OrderApp() {
     return (
       <div className="stack">
         <ManufacturingNav />
-        {error ? <p className="error" role="alert">{error}</p> : <><SkeletonStats count={4} /><SkeletonTable rows={3} columns={4} /></>}
+        {error ? <ErrorNotice message={error} onRetry={() => load()} /> : <><SkeletonStats count={4} /><SkeletonTable rows={3} columns={4} /></>}
       </div>
     );
   }

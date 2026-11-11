@@ -65,7 +65,7 @@ function CountSheetApp() {
     return (
       <div className="stack">
         <InventoryNav />
-        {error ? <p className="error">{error}</p> : (
+        {error ? <ErrorNotice message={error} onRetry={() => load()} /> : (
           <div className="stack" role="status" aria-label="Loading">
             <Skeleton width={280} height={26} />
             <SkeletonStats count={4} />

@@ -711,8 +711,8 @@ function OrderForm({ data, preset, live, onClose, onSaved }: {
           <label style={{ gridColumn: '1 / -1' }}>Note<input maxLength={300} value={form.note} onChange={(e) => set('note', e.target.value)} placeholder="Optional" /></label>
         </div>
 
-        {form.side === 'sell' && symbol && heldQty <= 0 && <p className="error">The company doesn’t hold {symbol}, so there is nothing to sell.</p>}
-        {form.side === 'sell' && heldQty > 0 && qty > heldQty && <p className="error">You hold {shares(heldQty)} {symbol}, so you can’t sell {shares(qty)}.</p>}
+        {form.side === 'sell' && symbol && heldQty <= 0 && <ErrorNotice message={`The company doesn’t hold ${symbol}, so there is nothing to sell.`} />}
+        {form.side === 'sell' && heldQty > 0 && qty > heldQty && <ErrorNotice message={`You hold ${shares(heldQty)} ${symbol}, so you can’t sell ${shares(qty)}.`} />}
         {form.order_type === 'market' && quote && !quote.open && <p className="muted small">The market is closed, so this is recorded at the last price.</p>}
         {crosses && <p className="muted small">The live price is already past this limit, so it fills on the next price check while the market is open.</p>}
         {form.order_type === 'limit' && <p className="muted small">The order stays open until the price reaches the limit during market hours, or until you cancel it.</p>}

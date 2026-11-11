@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -21,7 +22,7 @@ function SlipApp() {
     if (id) call('pick_list', { p_id: id }).then(setList).catch((err) => setError(err.message));
   }, [id]);
 
-  if (!list) return error ? <p className="error">{error}</p> : <SkeletonPage />;
+  if (!list) return error ? <ErrorNotice message={error} /> : <SkeletonPage />;
   const byId = Object.fromEntries(list.lines.map((line: any) => [line.id, line]));
   const weight = list.cartons.reduce((sum: number, c: any) => sum + Number(c.weight_kg), 0);
 

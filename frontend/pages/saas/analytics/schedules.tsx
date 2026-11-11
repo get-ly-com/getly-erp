@@ -109,7 +109,7 @@ function SchedulesApp() {
         </div>
       </div>
       {error && <ErrorNotice message={error} onRetry={() => { load(); }} />}
-      {data && !data.email_ready && <p className="notice">Email sending isn’t switched on for Get-ly yet, so schedules will be logged as not sent until it is.</p>}
+      {data && !data.email_ready && <p className="notice" role="status" aria-live="polite">Email sending isn’t switched on for Get-ly yet, so schedules will be logged as not sent until it is.</p>}
 
       {!data ? (error ? null : <SkeletonTable rows={3} columns={5} />) : data.schedules.length === 0 ? (
         <div className="card">
@@ -270,7 +270,7 @@ function ScheduleForm({ data, schedule, preset, onClose, onSaved }: {
           <p className="muted small">Only people in this company can get it. The numbers are what you can see, so check before sending payroll to the whole team.</p>
         </fieldset>
         {schedule && <label className="check"><input type="checkbox" checked={form.active} onChange={(e) => set({ active: e.target.checked })} /> Keep sending (untick to pause)</label>}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button type="button" onClick={onClose}>Cancel</button>
           <button className="primary" disabled={busy || nothing}>{busy ? 'Saving…' : 'Save schedule'}</button>
@@ -288,7 +288,7 @@ function RunHistory({ schedule, onClose }: { schedule: Schedule; onClose: () => 
   }, [schedule.id]);
   return (
     <Modal title={`Sends of ${schedule.name}`} onClose={onClose}>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {!runs ? (error ? null : <SkeletonTable rows={3} columns={3} />) : runs.length === 0 ? (
         <EmptyState compact icon="inbox" title="Nothing sent yet" line={schedule.next_run_at ? `The first one goes ${when(schedule.next_run_at)}.` : undefined} />
       ) : (

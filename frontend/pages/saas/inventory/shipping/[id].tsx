@@ -36,7 +36,7 @@ function PickListApp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
-  if (!list) return <div className="stack"><InventoryNav />{error ? <p className="error">{error}</p> : <SkeletonPage />}</div>;
+  if (!list) return <div className="stack"><InventoryNav />{error ? <ErrorNotice message={error} onRetry={() => load()} /> : <SkeletonPage />}</div>;
 
   const cancel = async () => {
     if (!window.confirm(`Cancel ${list.number}? ${list.source_ref} goes back to the waiting list.`)) return;
@@ -128,7 +128,7 @@ function PickSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
       {lines.some((line) => line.from !== line.location_id) && (
         <p className="muted small">Picking from another place moves the stock there to where the invoice took it, when you ship. Value and the books don't change.</p>
       )}
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} />
       <div className="form-actions">
         <button className="primary" disabled={busy} onClick={() => save(true)}>Picked everything</button>
         <button disabled={busy} onClick={() => save(false)}>Save picks</button>
@@ -205,7 +205,7 @@ function PackSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
       {cartons.length > 0 && remaining.length > 0 && (
         <p className="muted small">Still to pack: {remaining.map((line: any) => `${qty(Number(line.picked) - packed(line.id))} × ${line.description}`).join(', ')}</p>
       )}
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} />
       <div className="form-actions">
         <button className="primary" disabled={busy || cartons.length === 0 || remaining.length > 0} onClick={() => save(true)}>Mark packed</button>
         <button disabled={busy || cartons.length === 0} onClick={() => save(false)}>Save cartons</button>
@@ -267,7 +267,7 @@ function ShipSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
           <label>Tracking number<input maxLength={100} value={form.tracking_number} onChange={(e) => setForm({ ...form, tracking_number: e.target.value })} /></label>
           <label>Ship date<input type="date" required value={form.shipped_on} onChange={(e) => setForm({ ...form, shipped_on: e.target.value })} /></label>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Mark shipped</button></div>
       </form>
     </section>

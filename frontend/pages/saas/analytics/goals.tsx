@@ -101,8 +101,8 @@ function GoalsApp() {
           {!isThisMonth && <button className="small" onClick={() => setMonth(firstOfMonth())}>This month</button>}
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
-      {notice && <p className="notice">{notice}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
+      {notice && <p className="notice" role="status" aria-live="polite">{notice}</p>}
 
       {data.goals.length === 0 && data.can_edit && (
         <div className="card">

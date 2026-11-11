@@ -390,7 +390,7 @@ function ApplyCouponForm({ sub, onClose, onSaved }: { sub: any; onClose: () => v
           </label>
         </div>
         <p className="muted">A subscription has one coupon at a time, so this replaces any coupon it has now. Make codes on the <Link href="/saas/subscriptions/coupons">Coupons</Link> page.</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy || !code} className="primary">Apply</button>
           <button type="button" onClick={onClose}>Cancel</button>

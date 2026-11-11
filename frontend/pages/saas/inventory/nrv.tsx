@@ -70,7 +70,7 @@ function Nrv() {
   };
 
   if (!data) {
-    return <div className="stack"><InventoryNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={6} columns={6} />}</div>;
+    return <div className="stack"><InventoryNav />{error ? <ErrorNotice message={error} onRetry={() => load()} /> : <SkeletonTable rows={6} columns={6} />}</div>;
   }
 
   const below = data.items.filter((i) => i.shortfall > 0);

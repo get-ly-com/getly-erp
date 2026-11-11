@@ -193,7 +193,7 @@ function Reviews() {
                 const dirty = !!edits[p.id];
                 return (
                   <tr key={p.id}>
-                    <td>{p.name}{p.last_error && <div className="error small" role="alert">{p.last_error}</div>}</td>
+                    <td>{p.name}{p.last_error && <ErrorNotice message={p.last_error} />}</td>
                     <td className="num">{money(p.current_amount, cur)}{p.pay_type === 'hourly' && '/h'}</td>
                     <td className="num">{p.compa_before === null ? '—' : Number(p.compa_before).toFixed(2)}</td>
                     <td>

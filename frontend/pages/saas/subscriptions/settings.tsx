@@ -81,7 +81,7 @@ function SettingsApp() {
               <div><dt>Home currency</dt><dd>{settings.base_currency}</dd></div>
               {Number(settings.mrr_milestone) > 0 && <div><dt>Last MRR milestone celebrated</dt><dd>{money(settings.mrr_milestone, settings.base_currency)}</dd></div>}
             </dl>
-            {error && <p className="error">{error}</p>}
+            <ErrorNotice message={error} />
             {isManager ? (
               <div className="form-actions" style={{ marginTop: 0 }}>
                 <button disabled={busy} className="primary">Save settings</button>

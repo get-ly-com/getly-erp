@@ -163,7 +163,7 @@ function CouponForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => 
           <label>Can be added until (optional)<input type="date" value={form.valid_until} onChange={set('valid_until')} /></label>
         </div>
         <p className="muted">The discount shows on each invoice as its own line, and tax is worked out on the lower amount.</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Create coupon</button>
           <button type="button" onClick={onClose}>Cancel</button>

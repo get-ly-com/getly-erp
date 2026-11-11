@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { CodeBlock, IntegrationsLoading, OnlyManagers, ShowOnce, dateTime } from '@/components/IntegrationsNav';
@@ -60,13 +61,13 @@ function Console() {
     </div>
   );
 
-  if (!overview) return <div className="stack">{head}{error ? <p className="error">{error}</p> : <IntegrationsLoading />}</div>;
+  if (!overview) return <div className="stack">{head}{error ? <ErrorNotice message={error} onRetry={() => load()} /> : <IntegrationsLoading />}</div>;
   if (!overview.is_manager) return <div className="stack">{head}<OnlyManagers /></div>;
 
   return (
     <div className="stack">
       {head}
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
       <div className="tabs" role="tablist">
         {(['overview', 'keys', 'billing', 'quickstart'] as Tab[]).map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
@@ -118,14 +119,14 @@ function Usage({ billing, live }: { billing: any; live: boolean }) {
       </div>
       <div className="card">
         <h2>Calls, last 30 days</h2>
-        <div role="img" aria-label="Daily API calls for the last 30 days" style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 160, marginTop: 12 }}>
+        <div role="img" aria-label={`Daily API calls for the last 30 days: ${n(billing.daily.reduce((t: number, d: any) => t + Number(d.reads) + Number(d.writes), 0))} billable, ${n(billing.daily.reduce((t: number, d: any) => t + Number(d.refused), 0))} refused`} style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 160, marginTop: 12 }}>
           {billing.daily.map((d: any) => {
             const ok = Number(d.reads) + Number(d.writes);
             const bad = Number(d.refused);
             return (
               <div key={d.day} title={`${d.day}: ${n(d.reads)} reads, ${n(d.writes)} writes, ${n(bad)} refused`}
                 style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', height: '100%' }}>
-                <div style={{ height: `${(bad / max) * 100}%`, background: 'var(--danger, #d4554a)', borderRadius: '3px 3px 0 0', opacity: 0.7 }} />
+                <div style={{ height: `${(bad / max) * 100}%`, background: 'var(--danger)', borderRadius: '3px 3px 0 0', opacity: 0.7 }} />
                 <div style={{ height: `${(ok / max) * 100}%`, minHeight: ok ? 2 : 0, background: 'var(--accent)', borderRadius: bad ? 0 : '3px 3px 0 0' }} />
               </div>
             );
@@ -347,7 +348,7 @@ function DailyChart({ billing, max }: { billing: any; max: number }) {
   return (
     <div className="card">
       <h2>Calls, last 30 days</h2>
-      <div role="img" aria-label="Daily API calls for the last 30 days" style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 160, marginTop: 12 }}>
+      <div role="img" aria-label={`Daily API calls for the last 30 days: ${n(billing.daily.reduce((t: number, d: any) => t + Number(d.reads) + Number(d.writes), 0))} billable, ${n(billing.daily.reduce((t: number, d: any) => t + Number(d.refused), 0))} refused`} style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 160, marginTop: 12 }}>
         {billing.daily.map((d: any) => {
           const ok = Number(d.reads) + Number(d.writes);
           const bad = Number(d.refused);

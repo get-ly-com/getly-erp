@@ -265,7 +265,7 @@ function MiniForecast({ weeks, floor, base }: { weeks: ReturnType<typeof forecas
   const y = (v: number) => pad + (1 - (v - lo) / (hi - lo || 1)) * (H - pad * 2);
   const path = weeks.map((w, i) => `${i ? 'L' : 'M'}${x(i)},${y(w.closing)}`).join(' ');
   return (
-    <svg className={c.mini} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Closing cash for the next 13 weeks">
+    <svg className={c.mini} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Closing cash for the next ${weeks.length} weeks: from ${money(weeks[0].closing, base)} to ${money(weeks[weeks.length - 1].closing, base)}, lowest ${money(Math.min(...weeks.map((w) => w.closing)), base)}`}>
       <path className={c.area} d={`${path} L${x(weeks.length - 1)},${H - pad} L${x(0)},${H - pad} Z`} />
       {floor > 0 && <line className={c.floor} x1={pad} x2={W - pad} y1={y(floor)} y2={y(floor)} />}
       <path className={c.line} d={path} />

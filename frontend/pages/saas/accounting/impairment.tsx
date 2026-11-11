@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -53,7 +54,7 @@ function ImpairmentApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
   const gap = form ? Number(form.asset.carrying) - Number(form.recoverable || 0) : 0;
@@ -63,7 +64,7 @@ function ImpairmentApp() {
       <AccountingNav />
       <PageHead title="Impairment" line="IAS 36: when there's a sign an asset is worth less (damage, falling prices, lower use), compare its carrying amount with its recoverable amount." />
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
 
       {form && (
         <form className="card" onSubmit={save}>

@@ -315,7 +315,7 @@ function DocumentDrawer({ id, isDemo, canEdit, onClose, reload }: { id: string |
           {qr && (
             <DrawerSection title="QR code">
               <div className={e.qr}>
-                <svg viewBox={`0 0 ${qr.size} ${qr.size}`} role="img" aria-label={`QR code for ${doc.number}`} shapeRendering="crispEdges"><path d={qr.path} fill="#000" /></svg>
+                <svg viewBox={`0 0 ${qr.size} ${qr.size}`} role="img" aria-label={`QR code for ${doc.number}`} shapeRendering="crispEdges"><path d={qr.path} fill="var(--text)" /></svg>
               </div>
               <p className="muted small">Print this on the invoice. It holds the seller, VAT number, time, totals, the invoice hash and the signature, as ZATCA requires.</p>
             </DrawerSection>

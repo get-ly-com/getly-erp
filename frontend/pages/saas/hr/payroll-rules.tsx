@@ -157,7 +157,7 @@ function RulesApp() {
         <button className="primary" onClick={() => setAdding(true)}>Add a country</button>
       </div>
 
-      <p className="notice">
+      <p className="notice" role="status" aria-live="polite">
         These rules are a starting point, taken from official sources on 7 November 2026. Laws and rates change, and some cases are not
         built in (cumulative UK tax, Scottish rates, student loans, US state rules, GOSI special cases). Check each pack with your accountant
         or the official source before you pay anyone, then mark it as checked. Filing is done on the government portals; Payroll gives you the totals.

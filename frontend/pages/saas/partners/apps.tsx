@@ -64,6 +64,7 @@ function AppsApp() {
         ))}
       </div>
 
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} apps shown</p>
       {shown.length === 0 ? (
         <div className="card"><EmptyState icon="integrations" title="Nothing switched on yet" line="Pick an app below to get started." action={{ label: 'Show all apps', onClick: () => setFilter('all') }} /></div>
       ) : (

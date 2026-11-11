@@ -94,8 +94,8 @@ function ReportsApp() {
                     <tr key={s.stage}>
                       <td><strong>{s.label}</strong></td>
                       <td style={{ width: '35%' }}>
-                        <div style={{ background: 'var(--line, #e5e5e5)', borderRadius: 4, height: 8 }}>
-                          <div style={{ width: `${(Number(s.entered || 0) / maxEntered) * 100}%`, background: 'var(--accent, #2f6f4f)', height: 8, borderRadius: 4 }} />
+                        <div style={{ background: 'var(--line)', borderRadius: 4, height: 8 }}>
+                          <div style={{ width: `${(Number(s.entered || 0) / maxEntered) * 100}%`, background: 'var(--accent)', height: 8, borderRadius: 4 }} />
                         </div>
                       </td>
                       <td className="num">{s.entered || 0}</td>

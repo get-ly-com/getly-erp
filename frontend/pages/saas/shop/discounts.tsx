@@ -230,7 +230,7 @@ function CodeForm({ code, products, currency, onClose, onSaved }: { code: any; p
           )}
           <label style={{ gridColumn: '1 / -1' }}>Note<input maxLength={200} value={form.note} onChange={(e) => set('note', e.target.value)} placeholder="Only you see this" /></label>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{code.id ? 'Save' : 'Make code'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

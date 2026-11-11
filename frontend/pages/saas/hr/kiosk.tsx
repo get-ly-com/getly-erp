@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { hoursText, timeOf, timeZone } from '@/components/HrWork';
 import Icon from '@/components/Icon';
+import ErrorNotice from '@/components/ErrorNotice';
 import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import { getSupabase } from '@/lib/supabase';
@@ -126,7 +127,7 @@ export default function Kiosk() {
         {step === 'pin' && (
           <button type="button" className="always" onClick={() => { setStep('number'); setPin(''); }}>Not you? Start again</button>
         )}
-        {message && !message.good && <p className="error kiosk-message" role="status">{message.text}</p>}
+        {message && !message.good && <ErrorNotice message={message.text} />}
       </form>
       )}
       <p className="muted kiosk-foot">Forgot your PIN? Set a new one on the Attendance page, or ask your manager. <Link href="/saas/hr/attendance">Leave the kiosk</Link></p>

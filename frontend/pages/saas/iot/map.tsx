@@ -143,7 +143,7 @@ function IotMapApp() {
                 line="Have a tracker send readings named lat and lng (and speed in km/h if it knows it). They show up here as soon as they arrive." />
             ) : (
               <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of devices and areas" onClick={pick}
-                style={{ width: '100%', height: 'auto', display: 'block', background: 'var(--surface-2, #eef2f6)', cursor: manager ? 'crosshair' : 'default' }}>
+                style={{ width: '100%', height: 'auto', display: 'block', background: 'var(--surface-2)', cursor: manager ? 'crosshair' : 'default' }}>
                 <defs>
                   <pattern id="iot-grid" width="50" height="50" patternUnits="userSpaceOnUse">
                     <path d="M 50 0 L 0 0 0 50" fill="none" stroke="currentColor" strokeOpacity="0.08" />
@@ -153,13 +153,13 @@ function IotMapApp() {
                 {fences.map((g) => g.shape === 'circle' ? (
                   <g key={g.id}>
                     <circle cx={px(g.center_lng)} cy={py(g.center_lat)} r={Math.max(3, metresToWorld(g.radius_m, g.center_lat) * view.scale)}
-                      fill="var(--accent, #2563eb)" fillOpacity="0.1" stroke="var(--accent, #2563eb)" strokeDasharray="6 4" />
+                      fill="var(--accent)" fillOpacity="0.1" stroke="var(--accent)" strokeDasharray="6 4" />
                     <text x={px(g.center_lng)} y={py(g.center_lat)} textAnchor="middle" fontSize="13" fill="currentColor" opacity="0.7">{g.name}</text>
                   </g>
                 ) : (
                   <g key={g.id}>
                     <polygon points={(g.polygon || []).map((p: number[]) => `${px(p[1])},${py(p[0])}`).join(' ')}
-                      fill="var(--accent, #2563eb)" fillOpacity="0.1" stroke="var(--accent, #2563eb)" strokeDasharray="6 4" />
+                      fill="var(--accent)" fillOpacity="0.1" stroke="var(--accent)" strokeDasharray="6 4" />
                     <text x={px(g.polygon[0][1])} y={py(g.polygon[0][0]) - 6} fontSize="13" fill="currentColor" opacity="0.7">{g.name}</text>
                   </g>
                 ))}
@@ -168,8 +168,8 @@ function IotMapApp() {
                     onMouseEnter={() => setPicked(d.id)} onMouseLeave={() => setPicked(null)}>
                     <title>{`${d.name}${d.speed != null ? ` · ${Math.round(d.speed)} km/h` : ''} · open in OpenStreetMap`}</title>
                     <circle cx={px(d.lng)} cy={py(d.lat)} r={picked === d.id ? 10 : 7}
-                      fill={d.open_alerts > 0 ? 'var(--danger, #dc2626)' : d.status === 'online' ? 'var(--success, #16a34a)' : '#94a3b8'}
-                      stroke="#fff" strokeWidth="2" />
+                      fill={d.open_alerts > 0 ? 'var(--danger)' : d.status === 'online' ? 'var(--success)' : 'var(--muted)'}
+                      stroke="var(--surface)" strokeWidth="2" />
                     <text x={px(d.lng) + 12} y={py(d.lat) + 4} fontSize="14" fontWeight="600" fill="currentColor">{d.name}</text>
                   </a>
                 ))}

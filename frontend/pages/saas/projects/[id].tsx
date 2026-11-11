@@ -49,7 +49,7 @@ function ProjectApp() {
     return (
       <div className="stack">
         <ProjectsNav />
-        {error ? <p className="error">{error}</p> : <SkeletonStats count={4} />}
+        {error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonStats count={4} />}
       </div>
     );
   }
@@ -373,7 +373,7 @@ function TaskDrawer({ taskId, stages, people, editable, onClose, onChanged }: {
 
   return (
     <Drawer open={!!taskId} title={task?.title || 'Task'} subtitle={task?.project_name} onClose={onClose}>
-      {!task || !form ? (error ? <p className="error">{error}</p> : <SkeletonText lines={3} />) : (
+      {!task || !form ? (error ? <ErrorNotice message={error} onRetry={() => { if (taskId) load(taskId); }} /> : <SkeletonText lines={3} />) : (
         <div className="stack">
           <form onSubmit={save}>
             <fieldset disabled={!editable || busy} style={{ border: 0, padding: 0, margin: 0 }}>
@@ -436,7 +436,7 @@ function TaskDrawer({ taskId, stages, people, editable, onClose, onChanged }: {
             </fieldset>
           </form>
 
-          {error && <p className="error" role="alert">{error}</p>}
+          <ErrorNotice message={error} />
 
           {editable && (
             <section className={s.section}>
@@ -532,7 +532,7 @@ function Billing({ detail, onChanged }: { detail: any; onChanged: () => Promise<
 
   return (
     <div className="stack">
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
       <div className="stats">
         <div className="card"><span className="stat-label">{project.billing_type === 'fixed' ? 'Fixed price' : 'Value of time'}</span><span className="stat-value">{money(revenue)}</span></div>
         <div className="card"><span className="stat-label">Invoiced so far</span><span className="stat-value">{money(stats.invoiced)}</span></div>

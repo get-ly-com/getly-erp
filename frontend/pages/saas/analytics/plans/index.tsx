@@ -137,6 +137,7 @@ function Plans() {
 
       {compared && compared.versions.length > 0 && (
         <Card title="Compare plans" aside="Profit each month">
+          <p className="sr-only">{compared.versions.map((v) => `${v.name}: profit ${compact((v.months || []).reduce((s, m) => s + Number(m.profit || 0), 0), base)} in total.`).join(" ")}</p>
           <LineChart title="Profit each month for the plans being compared" months={months}
             series={compared.versions.map((v, i) => ({
               key: v.id, label: v.name, className: `${p.lineActual} ${classes[i % 4]}`,

@@ -277,7 +277,7 @@ function QuoteForm({ rfq, vendor, onClose, onSaved }: { rfq: any; vendor: any; o
         </div>
         <p className={ops.right}>Total <strong>{money(total)}</strong> before tax</p>
         <label>Notes<textarea rows={2} maxLength={1000} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Conditions, minimums, delivery terms" /></label>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save quote</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -315,7 +315,7 @@ function AwardForm({ rfq, vendor, onClose, onDone }: { rfq: any; vendor: any; on
         <div className="form-grid" style={{ marginTop: 'var(--s-3)' }}>
           <label>Expected by<input type="date" value={expected} onChange={(e) => setExpected(e.target.value)} /></label>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Award and make the order</button>
           <button type="button" onClick={onClose}>Cancel</button>

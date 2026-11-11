@@ -280,7 +280,7 @@ function ForecastChart({ weeks, floor, base, chosen, onChoose }: { weeks: Week[]
   const bw = Math.min(14, slot * 0.28);
 
   return (
-    <svg className={s.forecast} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Closing cash for each of the next 13 weeks">
+    <svg className={s.forecast} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Closing cash for each of the next ${weeks.length} weeks: from ${money(weeks[0]?.closing ?? 0, base)} to ${money(weeks[weeks.length - 1]?.closing ?? 0, base)}, lowest ${money(Math.min(...weeks.map((w) => w.closing)), base)}${weeks.some((w) => w.closing < floor) ? ', below your minimum' : ''}`}>
       {ticks.map((t) => (
         <g key={t}>
           <line className={s.grid} x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} />

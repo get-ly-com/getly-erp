@@ -178,7 +178,7 @@ function Report() {
           {form.framework === 'esef' && <button type="button" className="ghost" onClick={downloadZip}>Download ESEF package (.zip)</button>}
           <button type="button" className="ghost" onClick={() => setPreview(!preview)}>{preview ? 'Hide preview' : 'Show preview'}</button>
         </div>
-        {preview && <iframe title="iXBRL preview" srcDoc={xhtml} sandbox="" style={{ width: '100%', height: 600, border: '1px solid #ddd', background: '#fff' }} />}
+        {preview && <iframe title="iXBRL preview" srcDoc={xhtml} sandbox="" style={{ width: '100%', height: 600, border: '1px solid var(--border)', background: 'var(--surface)' }} />}
       </div>
     </div>
   );

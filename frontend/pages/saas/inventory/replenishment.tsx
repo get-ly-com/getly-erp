@@ -230,7 +230,7 @@ function ItemPlanForm({ item, vendors, defaults, onSaved }: { item: any; vendors
         <label>Comes in packs of<input type="number" min="1" value={form.pack_size} onChange={(e) => setForm({ ...form, pack_size: e.target.value })} /></label>
       </div>
       <p className="muted small">The economic order quantity balances the cost of placing an order against the cost of holding stock, so it orders less often in bigger lots.</p>
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} />
       <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div>
     </form>
   );
@@ -270,7 +270,7 @@ function SettingsForm({ settings, onClose, onSaved }: { settings: any; onClose: 
           <label>Pick invoices from the last (days)<input type="number" min="1" max="365" value={form.pick_days} onChange={(e) => setForm({ ...form, pick_days: e.target.value })} /></label>
         </div>
         <p className="muted small">A higher service level keeps more safety stock: 95% means about one month in 20 might run short before the order arrives; 99% about one in 100.</p>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save settings</button>
           <button type="button" onClick={onClose}>Cancel</button>

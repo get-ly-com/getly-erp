@@ -305,7 +305,7 @@ function GrowthChart({ points, benchmark }: { points: { date: string; port: numb
   const months = points.map((p, i) => ({ i, m: p.date.slice(0, 7) })).filter((p, i, arr) => i === 0 || p.m !== arr[i - 1].m);
   const last = points[points.length - 1];
   return (
-    <svg className={s.curve} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Portfolio growth against ${benchmark}`}>
+    <svg className={s.curve} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Portfolio growth against ${benchmark}: portfolio ${(last.port - 100).toFixed(1)}%, ${benchmark} ${(last.bench - 100).toFixed(1)}% since ${points[0].date}`}>
       {ticks.map((t) => <g key={t}><line className={s.grid} x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} /><text x={pad.l - 6} y={y(t) + 4} textAnchor="end">{t.toFixed(0)}</text></g>)}
       {months.filter((_, i) => i % 2 === 0).map((m) => <text key={m.m} x={x(m.i)} y={H - 8} textAnchor="middle">{new Date(`${m.m}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })}</text>)}
       <line className={s.grid} x1={pad.l} x2={W - pad.r} y1={y(100)} y2={y(100)} strokeDasharray="4 4" />

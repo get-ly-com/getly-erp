@@ -175,7 +175,7 @@ function DiscoveryContacts() {
             Connected to Hunter · {connector.searches} searches and {connector.verifications} email checks so far
             {connector.can_manage && <> · <button type="button" className="ghost small" onClick={disconnect} disabled={busy.busy}>Disconnect</button></>}
           </p>
-          {connector.last_error && <p className="error">Last lookup: {connector.last_error}</p>}
+          {connector.last_error && <ErrorNotice message={`Last lookup: ${connector.last_error}`} />}
           {targets.length > 0 && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
               <span className="muted">Your prospects:</span>

@@ -131,7 +131,7 @@ function StartForm({ places, categories, onClose }: { places: any[]; categories:
           </label>
           <label>Note<input maxLength={500} placeholder="Optional, e.g. Year end" value={note} onChange={(e) => setNote(e.target.value)} /></label>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Start</button>
           <button type="button" onClick={onClose}>Cancel</button>

@@ -113,7 +113,7 @@ function DiscoverySources() {
                         {!def.verified && <> <span className="badge new" title={def.verifyNote}>Unverified</span></>}
                         <div className="muted">{def.finds}</div>
                         {!def.verified && def.verifyNote && <div className="muted" style={{ fontSize: 12 }}>{def.verifyNote}</div>}
-                        {row?.last_error && <div className="error">Last run: {row.last_error}</div>}
+                        {row?.last_error && <ErrorNotice message={`Last run: ${row.last_error}`} />}
                       </td>
                       <td><span className={`badge ${COST[def.cost][0]}`}>{COST[def.cost][1]}</span><div className="muted" style={{ fontSize: 12 }}>{def.costNote}</div></td>
                       <td>{row ? `${row.used_today} of ${row.daily_cap}` : <span className="muted">Not set up</span>}</td>

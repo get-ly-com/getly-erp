@@ -363,7 +363,7 @@ function Ask() {
           </span>
         </div>
       </form>
-      {error && <p className="error" style={{ margin: '0 var(--s-5) var(--s-5)' }}>{error}</p>}
+      {error && <div style={{ margin: '0 var(--s-5) var(--s-5)' }}><ErrorNotice message={error} /></div>}
 
       <div className={s.history}>
         <div className={s.historyHead}>

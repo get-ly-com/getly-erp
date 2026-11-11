@@ -248,8 +248,8 @@ function ReportBuilder() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
-      {notice && <p className="notice">{notice}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
+      {notice && <p className="notice" role="status" aria-live="polite">{notice}</p>}
 
       {result && table && (
         <>
@@ -266,6 +266,7 @@ function ReportBuilder() {
 
           {spec.chart === 'bar' && (
             <div className="card">
+              <p className="sr-only">{(() => { const rows = result.by_month ? table.monthTotals.map((m) => ({ label: monthName(m.month), value: Number(m.value || 0) })) : table.groups.map((g) => ({ label: g.label, value: Number(g.value || 0) })); if (!rows.length) return "No data to chart."; const top = rows.reduce((b, r) => (r.value > b.value ? r : b), rows[0]); return `${rows.length} bars. Highest is ${top.label} at ${format(top.value)}.`; })()}</p>
               {result.by_month ? (
                 <HBarChart title={`${result.measure} by month`} series={[result.measure]} format={(value) => format(value)}
                   rows={table.monthTotals.map((m) => ({ label: monthName(m.month), values: [Number(m.value || 0)] }))} />

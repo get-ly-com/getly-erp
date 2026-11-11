@@ -279,7 +279,7 @@ function ScormApp() {
       {finished && !data.preview && <p className="notice">This training is finished. You can go through the course again, but it won&apos;t change your result.</p>}
       {ready ? (
         <iframe key={frameKey} title={data.course.title} src={data.launch_url}
-          style={{ width: '100%', height: '78vh', border: '1px solid var(--border, #ddd)', borderRadius: 8, background: '#fff' }}
+          style={{ width: '100%', height: '78vh', border: '1px solid var(--border)', borderRadius: 8, background: 'var(--surface)' }}
           allow="fullscreen; autoplay" allowFullScreen />
       ) : <Skeleton height={420} />}
       <p className="muted small">Your place, score and progress are saved as you go. Close the course with its own exit button when you can, so the time you spent is recorded.</p>

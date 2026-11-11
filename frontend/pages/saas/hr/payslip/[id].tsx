@@ -77,7 +77,7 @@ function PayslipApp() {
         </div>
       </div>
       {run.status === 'draft' && <p className="muted no-print"><span className="badge pending">Draft</span> This pay run is still a draft, so the payslip may change.</p>}
-      {run.status === 'void' && <p className="error">This pay run was voided.</p>}
+      {run.status === 'void' && <ErrorNotice message="This pay run was voided." />}
 
       <article className={`card ${styles.slip}`} aria-label="Payslip">
         <header className={styles.slipHead}>

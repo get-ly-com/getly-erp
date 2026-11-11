@@ -211,7 +211,7 @@ function AddBins({ location, onClose, onSaved }: { location: any; onClose: () =>
         <label>Bin codes<textarea required rows={3} placeholder="A-01, A-02, A-03" value={codes} onChange={(e) => setCodes(e.target.value)} /></label>
         <label>Zone<input maxLength={40} placeholder="Optional, e.g. Cold room" value={zone} onChange={(e) => setZone(e.target.value)} /></label>
         <p className="muted small">Separate codes with commas or new lines. Codes already here are skipped.</p>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Add bins</button>
           <button type="button" onClick={onClose}>Cancel</button>

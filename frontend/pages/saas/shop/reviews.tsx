@@ -230,7 +230,7 @@ function AddReview({ products, onClose, onSaved }: { products: Data['products'];
             <span className="muted small">Marks it as a verified buyer if that order has the product</span>
           </label>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Add review</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

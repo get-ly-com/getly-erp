@@ -106,7 +106,7 @@ function TermsForm({ row, onClose, onSaved }: { row: any; onClose: () => void; o
         </div>
         <label>Notes<input maxLength={500} placeholder="Delivery days, minimum order, contact" value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
         <p className="muted small">The replenishment plan uses this to work out safety stock and when to reorder. Leave it blank to use what deliveries show, or the company default.</p>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

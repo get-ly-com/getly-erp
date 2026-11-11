@@ -163,7 +163,7 @@ function SettingsApp() {
           </section>
         </fieldset>
 
-        {problem && <p className="error" role="alert">{problem}</p>}
+        <ErrorNotice message={problem} />
         {canEdit && <div className="form-actions"><button className="primary" disabled={busy}>Save settings</button></div>}
       </form>
       <CardConnector canManage={!!account?.isManager} />

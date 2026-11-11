@@ -69,6 +69,12 @@ function daysAgo(n: number) {
   return d.toISOString().slice(0, 10);
 }
 
+function benfordSummary(data: Benford) {
+  if (!data.digits.length) return 'No amounts to compare.';
+  const worst = data.digits.reduce((a, d) => Math.abs(Number(d.observed_pct) - Number(d.expected_pct)) > Math.abs(Number(a.observed_pct) - Number(a.expected_pct)) ? d : a);
+  return `${data.n} amounts. Biggest gap at digit ${worst.digit}: ${(Number(worst.observed_pct) * 100).toFixed(1)}% actual against ${(Number(worst.expected_pct) * 100).toFixed(1)}% expected.`;
+}
+
 function BenfordChart({ data }: { data: Benford }) {
   const w = 460, h = 200, pad = 28;
   const max = Math.max(0.35, ...data.digits.map((d) => Math.max(Number(d.observed_pct), Number(d.expected_pct))));
@@ -76,7 +82,7 @@ function BenfordChart({ data }: { data: Benford }) {
   const y = (v: number) => h - pad - (v / max) * (h - pad * 2);
   const expectedPath = data.digits.map((d, i) => `${i === 0 ? 'M' : 'L'}${pad + slot * i + slot / 2},${y(Number(d.expected_pct))}`).join(' ');
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} style={{ width: '100%', maxWidth: 560, height: 'auto' }} role="img" aria-label="First-digit distribution compared with Benford's law">
+    <svg viewBox={`0 0 ${w} ${h}`} style={{ width: '100%', maxWidth: 560, height: 'auto' }} role="img" aria-label={`First-digit distribution compared with Benford's law. ${benfordSummary(data)}`}>
       <line x1={pad} y1={h - pad} x2={w - pad} y2={h - pad} stroke="currentColor" strokeOpacity={0.3} />
       {data.digits.map((d, i) => {
         const x = pad + slot * i + slot * 0.2;
@@ -93,6 +99,7 @@ function BenfordChart({ data }: { data: Benford }) {
       <path d={expectedPath} fill="none" stroke="var(--warn)" strokeWidth={2} />
       {data.digits.map((d, i) => <circle key={d.digit} cx={pad + slot * i + slot / 2} cy={y(Number(d.expected_pct))} r={3} fill="var(--warn)" />)}
       <text x={pad} y={14} fontSize={11} fill="currentColor" opacity={0.7}>Bars: your amounts. Line: Benford's expected share.</text>
+      <desc>{benfordSummary(data)}</desc>
     </svg>
   );
 }

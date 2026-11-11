@@ -121,7 +121,7 @@ function TemplateForm({ start, onClose, onSaved }: { start: Partial<Template>; o
           </label>
           <label>Text<textarea rows={5} required maxLength={1024} value={form.body} placeholder="Hi {{1}}, our spring range is in. Reply STOP to opt out." onChange={(e) => setForm({ ...form, body: e.target.value })} />
             <span className={m.hint}>Use {'{{1}}'}, {'{{2}}'} for the parts you fill in per campaign.</span></label>
-          {check && check.errors.map((x) => <p key={x} className="error small">{x}</p>)}
+          {check && check.errors.map((x) => <ErrorNotice key={x} message={x} />)}
           {check && check.risks.length > 0 && (
             <p className="notice small">Utility templates are cheaper, but Meta can reclassify one as marketing (and bill it that way) when it reads as promotional. These words might trigger that: {check.risks.join(', ')}.</p>
           )}

@@ -103,6 +103,7 @@ function ForecastApp() {
       </div>
 
       <Card title="Sales, actual and forecast" aside={`${METHOD_TEXT[f.model.method].split(':')[0]}`}>
+        <p className="sr-only">{`Actual sales were ${money(shown[shown.length - 1].revenue, base)} in ${monthLabel(shown[shown.length - 1].month, true)}; the blended forecast for the next 12 months totals ${money(year, base)}.`}</p>
         <LineChart title="Monthly sales, actual and forecast with likely range" months={months} divider={shown.length}
           series={[
             { key: 'actual', label: 'Actual', className: p.lineActual, values: [...shown.map((s) => s.revenue), ...pad(f.rows.length)] },
@@ -253,7 +254,7 @@ function HistoryImport({ onClose, onDone }: { onClose: () => void; onDone: () =>
         <p className="muted" style={{ margin: 0 }}>Monthly sales from before you used Get-ly let the forecast learn your seasons. Use a CSV with a month column (like 2025-01) and a revenue column; costs are optional. Months your Get-ly ledger already covers keep the ledger’s numbers.</p>
         <input type="file" accept=".csv,text/csv" onChange={read} />
         <ErrorNotice message={problem} />
-        {rows.length > 0 && !problem && <p className="notice">{rows.length} months, {rows[0].month} to {rows[rows.length - 1].month}, total revenue {money(rows.reduce((s, x) => s + Number(x.revenue), 0))}.</p>}
+        {rows.length > 0 && !problem && <p className="notice" role="status" aria-live="polite">{rows.length} months, {rows[0].month} to {rows[rows.length - 1].month}, total revenue {money(rows.reduce((s, x) => s + Number(x.revenue), 0))}.</p>}
         <div className="form-actions">
           <button onClick={onClose}>Cancel</button>
           <button className="primary" disabled={!rows.length || !!problem || saving.busy} onClick={save}>Import {rows.length || ''} months</button>
