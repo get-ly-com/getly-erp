@@ -386,6 +386,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
 }) {
   const [skip, setSkip] = useState<string[]>([]);
   const [note, setNote] = useState('');
+  const [reason, setReason] = useState('');
   const busy = useSubmit();
   const currency = x.currency || base;
   const total = useMemo(() => x.items.filter((i) => !skip.includes(i.key) && (x.agent !== 'purchasing' || i.vendor_id)).reduce((s, i) => s + Number(i.base_amount ?? i.amount ?? 0), 0), [x, skip]);
@@ -393,7 +394,8 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
   const decide = (approve: boolean, from?: HTMLElement | null) => busy.run(async () => {
     try {
       const r = await rpc<any>('planning', 'decide_agent', { p_proposal: x.id, p_approve: approve, p_note: note || null, p_skip: skip });
-      if (!approve) toast.info('Turned down', { detail: 'Your reason is kept in the audit trail.' });
+      if (!approve && reason) await rpc('planning', 'set_reject_reason', { p_proposal: x.id, p_reason: reason }).catch(() => null);
+      if (!approve) toast.info('Turned down', { detail: reason ? 'The agent learns from your reason.' : 'Your reason is kept in the audit trail.' });
       else if (r.status === 'blocked') toast.info('Held back by a limit', { detail: r.result?.error });
       else if (r.status === 'done') { toast.success('Approved and done', { detail: r.result?.message }); celebrate({ from: from || undefined }); }
       else toast.error('Approved, but it couldn’t be carried out', { detail: r.result?.error });
@@ -477,6 +479,18 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
 
       {manager ? (
         <div className="stack" style={{ gap: 8 }}>
+          {(x.agent === 'collections' || x.agent === 'purchasing') && (
+            <label className="small">If you turn it down, why? The agent learns from this
+              <select value={reason} onChange={(e) => setReason(e.target.value)}>
+                <option value="">No reason</option>
+                <option value="wrong_timing">Wrong timing</option>
+                <option value="wrong_amount">Wrong amount</option>
+                <option value="wrong_items">Wrong customers or items</option>
+                <option value="not_needed">Not needed</option>
+                <option value="other">Something else</option>
+              </select>
+            </label>
+          )}
           <label className="small">Note for the audit trail (optional)<input maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder={x.agent === 'cash' ? 'Why now, or why not' : 'Anything the team should know'} /></label>
           <div className="row-actions">
             <button className="primary" disabled={busy.busy || (x.agent !== 'cash' && skip.length === x.items.length)} onClick={(e) => decide(true, e.currentTarget)}>

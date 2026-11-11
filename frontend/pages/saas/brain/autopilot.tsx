@@ -162,6 +162,8 @@ function Autopilot() {
         </p>
       )}
 
+      {data && <Learning manager={manager} />}
+
       {data && <ModuleMap rows={rows} />}
 
       <Card title="How trust works">
@@ -245,5 +247,90 @@ function ModuleMap({ rows }: { rows: Row[] }) {
         <p className="muted small" style={{ margin: '8px 0 0' }}>Risk sets a hard cap no one can override: low up to L5, medium L4, high L3, critical L1. Money out, legal filings, signing, people decisions and access grants always stay with a person.</p>
       </Card>
     </>
+  );
+}
+
+type Lesson = { id: string; agent: string; kind: 'skip' | 'prefer_vendor' | 'ineffective'; subject_label: string | null; value_label: string | null; hits: number; applied: number; status: 'learning' | 'active' | 'pinned' | 'off'; last_seen: string };
+type LearnData = { lessons: Lesson[]; reasons: Record<string, number>; outcomes: { agent: string; worked: number; measured: number; avg_days: number | null }[]; weekly: { week: string; worked: number; measured: number }[] };
+const REASONS: Record<string, string> = { wrong_timing: 'Wrong timing', wrong_amount: 'Wrong amount', wrong_items: 'Wrong customers or items', not_needed: 'Not needed', other: 'Something else' };
+const lessonText = (l: Lesson) => l.kind === 'skip'
+  ? `${l.agent === 'collections' ? 'Don’t chase' : 'Don’t reorder'} ${l.subject_label || 'this'}: you skipped it ${l.hits} times`
+  : l.kind === 'prefer_vendor' ? `Buy ${l.subject_label || 'this item'} from ${l.value_label || 'your chosen supplier'}: you switched to them ${l.hits} times`
+  : `Reminders don’t work for ${l.subject_label || 'this customer'} (${l.hits} with no payment). Try a call`;
+const LESSON_BADGE: Record<Lesson['status'], string> = { learning: 'pending', active: 'active', pinned: 'approved', off: 'inactive' };
+const LESSON_STATUS: Record<Lesson['status'], string> = { learning: 'Still learning', active: 'In use', pinned: 'Pinned on', off: 'Switched off' };
+
+function Learning({ manager }: { manager: boolean }) {
+  const [d, setD] = useState<LearnData | null>(null);
+  const busy = useSubmit();
+  const load = useCallback(() => { rpc<LearnData>('planning', 'agent_learning').then(setD).catch(() => setD(null)); }, []);
+  useEffect(() => { load(); }, [load]);
+  const setStatus = (l: Lesson, status: 'pinned' | 'off' | 'learning') => busy.run(async () => {
+    try {
+      await rpc('planning', 'set_lesson', { p_lesson: l.id, p_status: status });
+      toast.success(status === 'off' ? 'Lesson switched off' : status === 'pinned' ? 'Lesson pinned on' : 'Lesson reset');
+      load();
+    } catch (err: any) { toast.error('Not changed', { detail: err.message }); }
+  });
+  if (!d) return null;
+  const inUse = d.lessons.filter((l) => l.status === 'active' || l.status === 'pinned');
+  const applied = d.lessons.reduce((t, l) => t + l.applied, 0);
+  const reasons = Object.entries(d.reasons).sort((a, b) => b[1] - a[1]);
+  const maxW = Math.max(1, ...d.weekly.map((w) => w.measured));
+  return (
+    <Card title="What the agents learned" aside={`${inUse.length} lessons in use · applied ${applied} times`}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginBottom: 12 }}>
+        <div>
+          <p className="muted small" style={{ margin: 0 }}>Results: did it work?</p>
+          {d.outcomes.length === 0 ? <p className="small" style={{ margin: 0 }}>Measured each morning, 3 to 14 days after a reminder goes out.</p> :
+            d.outcomes.map((o) => (
+              <p key={o.agent} className="small" style={{ margin: 0 }}>
+                <strong>{Math.round((o.worked / Math.max(1, o.measured)) * 100)}%</strong> of {o.agent} actions worked ({o.worked} of {o.measured}){o.avg_days !== null ? `, paid in ${o.avg_days} days on average` : ''}
+              </p>
+            ))}
+          {d.weekly.length > 1 && (
+            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 40, marginTop: 6 }} aria-label="Share that worked, by week">
+              {d.weekly.map((w) => (
+                <div key={w.week} title={`Week of ${w.week}: ${w.worked} of ${w.measured} worked`} style={{ flex: 1, height: `${(w.measured / maxW) * 100}%`, background: 'var(--border)', position: 'relative' }}>
+                  <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: `${(w.worked / Math.max(1, w.measured)) * 100}%`, background: 'var(--accent)' }} />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+        <div>
+          <p className="muted small" style={{ margin: 0 }}>Why proposals get turned down</p>
+          {reasons.length === 0 ? <p className="small" style={{ margin: 0 }}>Pick a reason when you turn one down, and it shows here.</p> :
+            reasons.map(([k, n]) => <p key={k} className="small" style={{ margin: 0 }}>{REASONS[k] || k}: <strong>{n}</strong></p>)}
+        </div>
+      </div>
+      {d.lessons.length === 0 ? (
+        <EmptyState compact icon="brain" title="Nothing learned yet" line="Skip the same customer or item three times, or switch a supplier twice, and the agent learns it. Each lesson shows here, and you can switch it off." />
+      ) : (
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Lesson</th><th>Agent</th><th>Status</th><th className="num">Used</th><th /></tr></thead>
+            <tbody>
+              {d.lessons.map((l) => (
+                <tr key={l.id}>
+                  <td className="small">{lessonText(l)}</td>
+                  <td className="small">{l.agent}</td>
+                  <td><span className={`badge ${LESSON_BADGE[l.status]}`}>{l.kind === 'ineffective' && l.status === 'active' ? 'Suggestion' : LESSON_STATUS[l.status]}</span></td>
+                  <td className="num">{l.applied}</td>
+                  <td>{manager && (
+                    <div className="row-actions">
+                      {l.status !== 'off' && <button className="small ghost" disabled={busy.busy} onClick={() => setStatus(l, 'off')}>Switch off</button>}
+                      {l.status !== 'pinned' && l.kind !== 'ineffective' && <button className="small ghost" disabled={busy.busy} onClick={() => setStatus(l, 'pinned')}>Pin on</button>}
+                      {l.status === 'off' && <button className="small ghost" disabled={busy.busy} onClick={() => setStatus(l, 'learning')}>Relearn</button>}
+                    </div>
+                  )}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p className="muted small" style={{ margin: '8px 0 0' }}>Lessons only shape what an agent proposes. They never raise its autonomy level or limits; that still takes your approval.</p>
+    </Card>
   );
 }
