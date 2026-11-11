@@ -11,6 +11,7 @@ export const GROUPS = [
       { name: 'Automatic reminders', path: '/saas/accounting/reminders' },
       { name: 'Statements', path: '/saas/accounting/statements' },
       { name: 'Recurring invoices', path: '/saas/accounting/recurring' },
+      { name: 'Instalment plans', path: '/saas/accounting/instalments' },
       { name: 'Revenue schedules', path: '/saas/accounting/revenue' }
     ]
   },

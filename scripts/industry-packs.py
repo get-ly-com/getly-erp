@@ -122,7 +122,7 @@ PACKS = [
   ["Owner", "Dispatcher", "Technician", "Accounts"], [], [("Service income", "revenue"), ("Parts used", "expense")], [("CALL-OUT", "Call-out fee", 50, "visit")]),
  ("Construction and property", "real_estate_dev", "Real estate developer", "Selling units with instalment plans.", ["projects", "crm", "subscriptions", "docs"],
   V("Buyer", "Buyers", "Unit", "Units", "Booking", "Project"), ["Units sold", "Collections due", "Overdue instalments", "Cost to complete"],
-  ["Add units as products", "Record a booking", "Set the instalment plan as a subscription", "Store the sale agreement"],
+  ["Add the project and its units on the unit board", "Save your standard instalment template", "Start each buyer's instalment plan", "Store the sale agreement"],
   ["Owner", "Sales", "Collections", "Accounts"], ["Unit availability board"], [("Unit sales", "revenue"), ("Development costs", "asset")], []),
  ("Construction and property", "property_mgmt", "Property management", "Renting units, collecting rent and handling repairs.", ["subscriptions", "field", "chat", "docs"],
   V("Tenant", "Tenants", "Unit", "Units", "Lease", "Property"), ["Occupancy %", "Rent in arrears", "Repairs open", "Renewals due"],
