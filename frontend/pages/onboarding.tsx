@@ -219,7 +219,7 @@ export default function Onboarding() {
       try { window.localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...found, saved_at: new Date().toISOString() })); } catch { /* cache only */ }
     });
     await task(`Switching on ${modules.length} modules`, async () => {
-      try { window.localStorage.setItem(FOCUS_KEY, JSON.stringify(modules)); } catch { /* preference only */ }
+      try { window.localStorage.setItem(FOCUS_KEY, JSON.stringify(modules)); if (tenantId) window.localStorage.setItem(`${FOCUS_KEY}:${tenantId}`, JSON.stringify(modules)); } catch { /* preference only */ }
     });
     for (const m of team.filter((t) => t.email.trim())) {
       await task(`Inviting ${m.email}`, () => api.post('/api/team/invites', { email: m.email.trim(), role: m.role }));

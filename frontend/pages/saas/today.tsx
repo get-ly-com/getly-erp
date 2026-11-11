@@ -4,6 +4,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import BrainTodayCard from '@/components/BrainTodayCard';
 import BusinessPulse from '@/components/BusinessPulse';
 import { celebrate } from '@/components/Celebrate';
+import EdgeCard from '@/components/EdgeCard';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
@@ -104,6 +105,7 @@ function TodayPage() {
       <div className="today-grid">
         <div className="today-main">
           <Approvals inbox={inbox} marks={marks} />
+          {tenant && <EdgeCard tenant={tenant} />}
           <ToDo feed={feed} tenant={tenant} setup={setup} marks={marks} />
           <GettingStarted tenant={tenant} setup={setup} />
         </div>

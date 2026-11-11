@@ -101,6 +101,7 @@ function TeamApp() {
           <p className="muted">Who can use {team.members.length === 1 ? 'your company' : `your company, ${team.members.length} people`}, and what each person can do.</p>
         </div>
         <div className="row-actions">
+          <Link className="button ghost" href="/saas/setup/company"><Icon name="sparkle" size={16} />Company profile</Link>
           <Link className="button ghost" href="/saas/security"><Icon name="settings" size={16} />Security</Link>
           <Link className="button ghost" href="/saas/import"><Icon name="import" size={16} />Move your data in</Link>
           {manager && (
