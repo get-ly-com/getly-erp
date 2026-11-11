@@ -81,6 +81,15 @@ export const GROUPS = [
     ]
   },
   {
+    name: 'Property and lending',
+    sections: [
+      { name: 'Rent roll', path: '/saas/accounting/rent-roll' },
+      { name: 'Unit availability', path: '/saas/accounting/unit-board' },
+      { name: 'Loans', path: '/saas/accounting/loans' },
+      { name: 'Portfolio at risk', path: '/saas/accounting/portfolio-at-risk' }
+    ]
+  },
+  {
     name: 'Reports and controls',
     sections: [
       { name: 'Reports', path: '/saas/accounting/reports' },
