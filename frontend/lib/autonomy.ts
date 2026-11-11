@@ -22,7 +22,7 @@ export const RISK_CAP: Record<Risk, Level> = { low: 5, medium: 4, high: 3, criti
 export type Action = {
   id: string; name: string; risk: Risk; ceiling: Level; guard: string;
   // Live means a running agent exists today and its level comes from real decisions
-  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'close' | 'cash';
+  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'close' | 'cash';
 };
 export type ModuleAutonomy = { key: string; name: string; path: string; actions: Action[] };
 
@@ -112,7 +112,7 @@ export const MODULES: ModuleAutonomy[] = [
     a('interview.schedule', 'Schedule interviews', 'low', 5, 'Calendars only')
   ]},
   { key: 'compensation', name: 'Compensation', path: '/saas/compensation', actions: [
-    a('payroll.prepare', 'Prepare the payroll run', 'high', 2, 'Variance over 5% blocks'),
+    a('payroll.prepare', 'Check and approve the payroll run', 'high', 2, 'Any pay swing over 20%, run swing over 15%, missing person, leaver, duplicate or missing IBAN keeps it a draft; approved as you', 'payroll'),
     a('payroll.submit', 'Submit payroll', 'critical', 1, 'Money out: always a person')
   ]},
   { key: 'projects', name: 'Projects', path: '/saas/projects', actions: [

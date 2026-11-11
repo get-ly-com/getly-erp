@@ -25,7 +25,7 @@ export default function AgentsPage() {
   return <AppShell><Agents /></AppShell>;
 }
 
-type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'close' | 'cash';
+type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'close' | 'cash';
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
   id: string; agent: AgentKey; title: string; summary: string; items: any[]; total: number; currency: string | null;
@@ -51,6 +51,7 @@ const AGENTS: Record<AgentKey, { name: string; icon: string; line: string; auto:
   triage: { name: 'Ticket triage', icon: 'chat', line: 'Sets priority, type and team on new support tickets and says why. Team comes from where past tickets like it went.', auto: true, limitLabel: 'Most tickets per run' },
   bills: { name: 'Supplier bills', icon: 'invoice', line: 'Turns documents the bill inbox has read into draft bills when the supplier is matched, there is no duplicate and no tax to choose. The expense account is the one you used last time for that supplier.', auto: true, limitLabel: 'Most to put on draft bills per run' },
   expenses: { name: 'Expense claims', icon: 'money', line: 'Checks submitted claims against your spend policies, receipts, duplicates and the usual amount for each category. Only claims that pass every check are proposed; you approve them as yourself.', auto: false },
+  payroll: { name: 'Payroll check', icon: 'hr', line: 'Compares each draft pay run with the last approved one: big pay swings, people missing or paid twice, leavers, first-time pay and missing bank accounts. Approving approves only runs where nothing was found.', auto: false },
   close: { name: 'Month-end close', icon: 'accounting', line: 'Lists bank lines that aren’t matched, drafts that aren’t posted and expense claims that aren’t paid.', auto: false },
   cash: { name: 'Spare cash', icon: 'money', line: 'Proposes putting cash the 13-week forecast never needs to work, using the command centre’s own numbers. You place any order yourself.', auto: false }
 };
@@ -436,7 +437,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
           <h3>{x.title}</h3>
           <p className="muted small" style={{ margin: '2px 0 0' }}>{AGENTS[x.agent].name} agent · {when(x.created_at)}{x.created_by_email ? `, run by ${x.created_by_email}` : ''}</p>
         </div>
-        {x.agent !== 'close' && x.agent !== 'triage' && <strong className="num">{money(x.agent === 'cash' || x.agent === 'banking' || x.agent === 'bills' || x.agent === 'expenses' ? x.total : total, currency)}</strong>}
+        {x.agent !== 'close' && x.agent !== 'triage' && <strong className="num">{money(x.agent === 'cash' || x.agent === 'banking' || x.agent === 'bills' || x.agent === 'expenses' || x.agent === 'payroll' ? x.total : total, currency)}</strong>}
       </div>
       <p className="small" style={{ margin: 0 }}>{x.summary}</p>
       {x.agent === 'collections' && <p className="muted small" style={{ margin: 0 }}>{emailConnected && !isDemo ? 'Approving sends these by email.' : `Email ${isDemo ? 'is off in the demo' : 'isn’t connected'}, so approving logs a follow-up for each customer and sends nothing.`}</p>}
@@ -471,6 +472,17 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
                           )}
                         </div>
                       )}
+                    </>
+                  )}
+                  {x.agent === 'payroll' && (
+                    <>
+                      <strong>Pay run #{i.number}</strong> · {i.people} people · <span className="num">{money(i.amount, currency)}</span>{i.prev_net != null && <span className="muted small"> (last run {money(i.prev_net, currency)})</span>}
+                      <div className="muted small">
+                        {i.period_start ? new Date(`${String(i.period_start).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''} to {i.period_end ? new Date(`${String(i.period_end).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''} · paid {i.pay_date ? new Date(`${String(i.pay_date).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''}
+                      </div>
+                      {i.clean
+                        ? <div className="small"><span className="badge active">Nothing found: will be approved</span></div>
+                        : <div className="small"><span className="badge pending">Stays a draft</span><ul style={{ margin: '4px 0 0 18px' }}>{(i.flags || []).map((f: string) => <li key={f}>{f}</li>)}</ul></div>}
                     </>
                   )}
                   {x.agent === 'expenses' && (
@@ -552,7 +564,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
           <label className="small">Note for the audit trail (optional)<input maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder={x.agent === 'cash' ? 'Why now, or why not' : 'Anything the team should know'} /></label>
           <div className="row-actions">
             <button className="primary" disabled={busy.busy || (x.agent !== 'cash' && skip.length === x.items.length)} onClick={(e) => decide(true, e.currentTarget)}>
-              {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'banking' ? 'Approve and match' : x.agent === 'triage' ? 'Approve and update tickets' : x.agent === 'bills' ? 'Approve and create draft bills' : x.agent === 'expenses' ? 'Approve these claims' : x.agent === 'close' ? 'Accept the checklist' : 'Approve'}
+              {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'banking' ? 'Approve and match' : x.agent === 'triage' ? 'Approve and update tickets' : x.agent === 'bills' ? 'Approve and create draft bills' : x.agent === 'expenses' ? 'Approve these claims' : x.agent === 'payroll' ? 'Approve clean pay runs' : x.agent === 'close' ? 'Accept the checklist' : 'Approve'}
             </button>
             <button disabled={busy.busy} onClick={() => decide(false)}>Turn down</button>
             {skip.length > 0 && <span className="muted small">{skip.length} left out</span>}
