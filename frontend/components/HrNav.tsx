@@ -9,6 +9,7 @@ export const SECTIONS = [
   { name: 'Expenses', path: '/saas/hr/expenses' },
   { name: 'Payroll', path: '/saas/hr/payroll' },
   { name: 'Payroll rules', path: '/saas/hr/payroll-rules' },
+  { name: 'Commissions', path: '/saas/hr/commissions' },
   { name: 'Recruitment', path: '/saas/hr/recruitment' },
   { name: 'Learning', path: '/saas/hr/learning' },
   { name: 'Learning paths', path: '/saas/hr/learning/paths' },
