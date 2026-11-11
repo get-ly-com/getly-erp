@@ -253,10 +253,15 @@ function ModuleMap({ rows }: { rows: Row[] }) {
 type Lesson = { id: string; agent: string; kind: 'skip' | 'prefer_vendor' | 'ineffective'; subject_label: string | null; value_label: string | null; hits: number; applied: number; status: 'learning' | 'active' | 'pinned' | 'off'; last_seen: string };
 type LearnData = { lessons: Lesson[]; reasons: Record<string, number>; outcomes: { agent: string; worked: number; measured: number; avg_days: number | null }[]; weekly: { week: string; worked: number; measured: number }[] };
 const REASONS: Record<string, string> = { wrong_timing: 'Wrong timing', wrong_amount: 'Wrong amount', wrong_items: 'Wrong customers or items', not_needed: 'Not needed', other: 'Something else' };
-const lessonText = (l: Lesson) => l.kind === 'skip'
-  ? `${l.agent === 'collections' ? 'Don’t chase' : 'Don’t reorder'} ${l.subject_label || 'this'}: you skipped it ${l.hits} times`
-  : l.kind === 'prefer_vendor' ? `Buy ${l.subject_label || 'this item'} from ${l.value_label || 'your chosen supplier'}: you switched to them ${l.hits} times`
-  : `Reminders don’t work for ${l.subject_label || 'this customer'} (${l.hits} with no payment). Try a call`;
+const lessonText = (l: Lesson) => {
+  if (l.kind === 'skip') {
+    if (l.agent === 'close') return `Leave out of the close checklist: ${l.subject_label || 'this item'} (you skipped it ${l.hits} times)`;
+    return `${l.agent === 'collections' ? 'Don’t chase' : 'Don’t reorder'} ${l.subject_label || 'this'}: you skipped it ${l.hits} times`;
+  }
+  if (l.kind === 'prefer_vendor') return `Buy ${l.subject_label || 'this item'} from ${l.value_label || 'your chosen supplier'}: you switched to them ${l.hits} times`;
+  if (l.agent === 'purchasing') return `Reorders from ${l.subject_label || 'this supplier'} often don’t arrive within 14 days (${l.hits} times). New reorders show a warning`;
+  return `Reminders don’t work for ${l.subject_label || 'this customer'} (${l.hits} with no payment). Try a call`;
+};
 const LESSON_BADGE: Record<Lesson['status'], string> = { learning: 'pending', active: 'active', pinned: 'approved', off: 'inactive' };
 const LESSON_STATUS: Record<Lesson['status'], string> = { learning: 'Still learning', active: 'In use', pinned: 'Pinned on', off: 'Switched off' };
 
@@ -282,7 +287,7 @@ function Learning({ manager }: { manager: boolean }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginBottom: 12 }}>
         <div>
           <p className="muted small" style={{ margin: 0 }}>Results: did it work?</p>
-          {d.outcomes.length === 0 ? <p className="small" style={{ margin: 0 }}>Measured each morning, 3 to 14 days after a reminder goes out.</p> :
+          {d.outcomes.length === 0 ? <p className="small" style={{ margin: 0 }}>Measured each morning, 3 to 14 days after the agent acts: was the invoice paid, the stock back above its reorder level, the close item cleared?</p> :
             d.outcomes.map((o) => (
               <p key={o.agent} className="small" style={{ margin: 0 }}>
                 <strong>{Math.round((o.worked / Math.max(1, o.measured)) * 100)}%</strong> of {o.agent} actions worked ({o.worked} of {o.measured}){o.avg_days !== null ? `, paid in ${o.avg_days} days on average` : ''}
@@ -305,7 +310,7 @@ function Learning({ manager }: { manager: boolean }) {
         </div>
       </div>
       {d.lessons.length === 0 ? (
-        <EmptyState compact icon="brain" title="Nothing learned yet" line="Skip the same customer or item three times, or switch a supplier twice, and the agent learns it. Each lesson shows here, and you can switch it off." />
+        <EmptyState compact icon="brain" title="Nothing learned yet" line="Skip the same customer, item or close task three times, or switch a supplier twice, and the agent learns it. Each lesson shows here, and you can switch it off." />
       ) : (
         <div className="table-wrap">
           <table>
