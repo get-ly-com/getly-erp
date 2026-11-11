@@ -99,6 +99,7 @@ export const GROUPS = [
       { name: 'Month-end close', path: '/saas/accounting/close' },
       { name: 'Period end', path: '/saas/accounting/period-end' },
       { name: 'Company group', path: '/saas/accounting/group' },
+      { name: 'Practice (all clients)', path: '/saas/accounting/practice' },
       { name: 'Controls', path: '/saas/accounting/controls' },
       { name: 'Segregation of duties', path: '/saas/accounting/sod' },
       { name: 'Anomalies', path: '/saas/accounting/anomalies' }
