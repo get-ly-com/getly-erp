@@ -7,7 +7,8 @@
    ========================================================================== */
 
 /* 1. Tokens ---------------------------------------------------------------- */
-:root {
+/* .theme-light / .theme-dark pin a region to one theme (used by the /saas/design reference page) */
+:root, .theme-light {
   /* Neutrals, with a warm paper bias to match the Getly brand (ink, paper, signal yellow) */
   --bg: #f7f5ef;
   --surface: #ffffff;
@@ -116,11 +117,27 @@
   --topbar-h: 52px;
   --content-w: 1160px;
 
+  /* Text and marks on solid colour fills (danger, good, chips). Stays white in both themes. */
+  --on-solid: #ffffff;
+  --shadow-primary: 0 1px 2px rgba(22, 20, 15, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  /* Aliases. Some pages reach for these names; they map onto the real tokens so dark mode works.
+     New code should use the real names (left). */
+  --success: var(--good);
+  --warning: var(--warn);
+  --warning-bg: var(--warn-soft);
+  --bad: var(--danger);
+  --primary: var(--accent);
+  --card: var(--surface);
+  --line: var(--border);
+  --radius: var(--r-md);
+  --text-base: var(--text-md);
+
   color-scheme: light;
 }
 
 /* Dark: chosen in the theme menu, or following the system when no choice was made */
-:root[data-theme="dark"] {
+:root[data-theme="dark"], .theme-dark {
   --bg: #100f0b;
   --surface: #17150f;
   --surface-2: #1c1a13;
@@ -163,6 +180,7 @@
   --shadow-lg: 0 20px 44px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04);
   --shadow-xl: 0 30px 80px -16px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
   --scrim: rgba(0, 0, 0, 0.6);
+  --shadow-primary: 0 1px 2px rgba(0, 0, 0, 0.5);
   color-scheme: dark;
 }
 
@@ -174,6 +192,13 @@
     --accent: #ffe14d; --accent-hover: #ffe873; --accent-press: #f2d12e; --accent-text: #16140f; --accent-soft: #2a2510; --accent-soft-strong: #3d3514; --link: #ffe14d; --link-hover: #fff0a0; --signal: #ffe14d;
     --good: #45c992; --good-soft: #13281f; --warn: #f0b354; --warn-soft: #2b2111; --danger: #ff7a70; --danger-soft: #331715;
     --series-1: #ffe14d; --series-2: #f07a49; --scrim: rgba(0, 0, 0, 0.6);
+    --stage-1: #8a8370; --stage-2: #ffe14d; --stage-3: #f0b354; --stage-4: #f07a49; --stage-5: #45c992;
+    --ring: 0 0 0 3px rgba(255, 225, 77, 0.45); --ring-danger: 0 0 0 3px rgba(255, 122, 112, 0.3);
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4); --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.02);
+    --shadow-md: 0 8px 20px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03);
+    --shadow-lg: 0 20px 44px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    --shadow-xl: 0 30px 80px -16px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    --shadow-primary: 0 1px 2px rgba(0, 0, 0, 0.5);
     color-scheme: dark;
   }
 }
@@ -255,16 +280,16 @@ button.primary, .button.primary {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-text);
-  box-shadow: 0 1px 2px rgba(40, 30, 140, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-primary);
 }
 button.primary:hover, .button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-text); }
 button.primary:active, .button.primary:active { background: var(--accent-press); border-color: var(--accent-press); }
-button.primary:focus-visible, .button.primary:focus-visible { box-shadow: var(--ring), 0 1px 2px rgba(40, 30, 140, 0.22); }
+button.primary:focus-visible, .button.primary:focus-visible { box-shadow: var(--ring), var(--shadow-primary); }
 
 button.danger, .button.danger { color: var(--danger); }
 button.danger:hover, .button.danger:hover { background: var(--danger-soft); border-color: color-mix(in srgb, var(--danger) 35%, var(--border)); color: var(--danger); }
 button.danger:focus-visible { box-shadow: var(--ring-danger); }
-button.danger.primary, .button.danger.primary { background: var(--danger); border-color: var(--danger); color: #fff; }
+button.danger.primary, .button.danger.primary { background: var(--danger); border-color: var(--danger); color: var(--on-solid); }
 
 button.ghost, .button.ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--text-2); }
 button.ghost:hover, .button.ghost:hover { background: var(--hover); color: var(--text); border-color: transparent; }
@@ -608,7 +633,7 @@ th.num { text-align: right; }
 .bell { position: relative; }
 .bell-count {
   position: absolute; top: 3px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--r-full);
-  background: var(--danger); color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center;
+  background: var(--danger); color: var(--on-solid); font-size: 10px; font-weight: 700; line-height: 16px; text-align: center;
   box-shadow: 0 0 0 2px var(--surface); font-variant-numeric: tabular-nums;
 }
 .bell-menu {
@@ -966,7 +991,7 @@ tr.stale td:nth-child(2) { box-shadow: inset 3px 0 0 var(--warn); }
 .company-switch select { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; min-height: 0; box-shadow: none; }
 .company-avatar {
   flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
-  color: #16140f; background: #ffe14d; box-shadow: inset 0 0 0 1.5px #16140f;
+  color: #16140f; background: var(--signal); box-shadow: inset 0 0 0 1.5px #16140f;
 }
 .company-text { min-width: 0; flex: 1; display: grid; line-height: 1.25; }
 .company-text strong { font-size: var(--text-md); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1225,7 +1250,7 @@ a.crumb:hover { background: var(--hover); color: var(--text); }
 .todo-check:hover path { opacity: 0.5; stroke-dashoffset: 0; }
 .todo-row.is-checking .todo-check { color: var(--good); animation: check-pop var(--dur-4) var(--ease-spring); opacity: 1; }
 .todo-row.is-checking .todo-check circle { fill: var(--good); stroke: var(--good); }
-.todo-row.is-checking .todo-check path { stroke: #fff; stroke-width: 2.4; opacity: 1; stroke-dashoffset: 0; }
+.todo-row.is-checking .todo-check path { stroke: var(--on-solid); stroke-width: 2.4; opacity: 1; stroke-dashoffset: 0; }
 .todo-row.is-checking .todo-check:disabled { opacity: 1; }
 @keyframes check-pop { 0% { transform: scale(0.8); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
 .todo-icon { width: 30px; height: 30px; border-radius: var(--r-md); display: grid; place-items: center; background: var(--accent-soft); color: var(--link); flex: none; }
@@ -1247,7 +1272,7 @@ a.crumb:hover { background: var(--hover); color: var(--text); }
 .steps { list-style: none; margin: 0 calc(-1 * var(--s-3)); padding: 0; display: grid; }
 .step { display: flex; align-items: center; gap: 12px; padding: 9px var(--s-3); border-radius: var(--r-md); }
 .step:hover { background: var(--surface-2); }
-.step-mark { width: 22px; height: 22px; border-radius: 50%; border: 1.5px dashed var(--border-strong); flex: none; display: grid; place-items: center; color: #fff; }
+.step-mark { width: 22px; height: 22px; border-radius: 50%; border: 1.5px dashed var(--border-strong); flex: none; display: grid; place-items: center; color: var(--on-solid); }
 .step.is-done .step-mark { background: var(--good); border: 0; }
 .step-text { flex: 1; display: grid; color: var(--text); min-width: 0; }
 .step-text:hover { color: var(--text); }
