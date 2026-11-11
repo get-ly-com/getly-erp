@@ -71,6 +71,17 @@ const load = async (tenant: string, fresh = false) => {
   return steps;
 };
 
+// The shell's boot call answers every step at once (yes/no, only for modules the person can
+// see), so the bar and the Today checklist needn't read seven lists to tick seven boxes
+export const seedSetup = (tenant: string, flags: Record<string, unknown> | null | undefined) => {
+  if (!tenant || !flags || typeof flags !== 'object') return;
+  const steps = STEPS.filter((step) => typeof flags[step.key] === 'boolean').map((step) => ({
+    key: step.key, title: step.title, line: step.line, href: step.href, minutes: step.minutes, done: Boolean(flags[step.key])
+  }));
+  kept = { tenant, at: Date.now(), steps };
+  listeners.forEach((listener) => listener());
+};
+
 // finished: every step is done and the celebration has already been shown once
 export const setupFinished = (tenant: string) => store.get(doneKey(tenant), false);
 

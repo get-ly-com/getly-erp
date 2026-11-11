@@ -5,23 +5,54 @@ import { CRM_SAVED, api, formatDate } from '@/lib/api';
 
 const CHECK_EVERY = 60 * 1000;
 
+type Alerts = { unread: number; items: any[] };
+
+// The bell is drawn again on every page, so the last list is kept here. A page change shows it
+// at once and only asks again when it is older than a check interval. The shell seeds it from
+// its boot call, so the first page asks nothing extra either.
+let kept: { at: number; data: Alerts } | null = null;
+const shown = new Set<(data: Alerts) => void>();
+
+export const seedAlerts = (data: any) => {
+  if (!data || typeof data.unread !== 'number' || !Array.isArray(data.items)) return;
+  kept = { at: Date.now(), data };
+  shown.forEach((show) => show(data));
+};
+
+let asking: Promise<void> | null = null;
+const fetchAlerts = () => {
+  if (!asking) {
+    asking = api.get('/api/crm/notifications').then(seedAlerts).catch(() => undefined).finally(() => { asking = null; });
+  }
+  return asking;
+};
+
 export default function NotificationBell() {
   const router = useRouter();
   const box = useRef<HTMLDivElement>(null);
-  const [data, setData] = useState<{ unread: number; items: any[] }>({ unread: 0, items: [] });
+  const [data, setData] = useState<Alerts>(() => kept?.data || { unread: 0, items: [] });
   const [open, setOpen] = useState(false);
 
   // A failed check just leaves the last list showing
-  const load = () => api.get('/api/crm/notifications').then(setData).catch(() => undefined);
+  const load = () => { fetchAlerts(); };
 
   useEffect(() => {
-    load();
+    shown.add(setData);
+    if (kept) setData(kept.data);
+    // Nothing kept yet, or it is stale: ask once the page has drawn
+    let idle: any;
+    if (!kept || Date.now() - kept.at > CHECK_EVERY) {
+      const later = (window as any).requestIdleCallback || ((fn: () => void) => setTimeout(fn, 1500));
+      idle = later(load);
+    }
     const timer = setInterval(() => {
       if (!document.hidden) load();
     }, CHECK_EVERY);
     // A CRM save can set off a rule, so check straight away too
     window.addEventListener(CRM_SAVED, load);
     return () => {
+      shown.delete(setData);
+      if (idle && (window as any).cancelIdleCallback) (window as any).cancelIdleCallback(idle);
       clearInterval(timer);
       window.removeEventListener(CRM_SAVED, load);
     };
