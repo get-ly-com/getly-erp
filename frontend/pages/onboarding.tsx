@@ -56,6 +56,8 @@ export default function Onboarding() {
 
   const [log, setLog] = useState<LogLine[]>([]);
   const [done, setDone] = useState(false);
+  const [boot, setBoot] = useState(true);
+  useEffect(() => { const t = setTimeout(() => setBoot(false), 1800); return () => clearTimeout(t); }, []);
 
   useEffect(() => {
     getSupabase().auth.getSession().then(({ data }) => {
@@ -149,7 +151,12 @@ export default function Onboarding() {
   const industryName = overview?.industries.find((i) => i.code === industry)?.name || industry;
   const okCount = log.filter((l) => l.state === 'ok').length;
 
-  if (!ready) return <div className={s.desk} aria-busy="true" />;
+  if (!ready || boot) return (
+    <div className={s.boot} aria-busy="true" aria-label="Starting Getly">
+      <div className={s.logo}>G</div>
+      <div className={s.bootBar}><div className={s.bootFill} /></div>
+    </div>
+  );
 
   const canNext = [true, false, Boolean(country), true, modules.length > 0, true, done][step];
 
@@ -262,6 +269,7 @@ export default function Onboarding() {
               <>
                 <div className={s.glyph}><Icon name="brain" size={28} /></div>
                 <h1 className={s.h}>{done ? 'All set. Your ERP is live.' : 'Setting up your company…'}</h1>
+                {!done && <p className={s.eta}>About {Math.max(1, 6 - okCount * 2)} seconds remaining</p>}
                 <p className={s.sub}>{done ? 'The Brain now watches your books, people and pipeline, and will bring you ideas on Today.' : 'This takes a few seconds. Please keep this window open.'}</p>
                 <div className={s.progress} role="progressbar" aria-valuenow={done ? 100 : Math.round((okCount / Math.max(log.length + 1, 1)) * 100)} aria-valuemin={0} aria-valuemax={100}>
                   <div className={s.bar} style={{ width: done ? '100%' : `${Math.min(95, (okCount / Math.max(log.length + 1, 1)) * 100)}%` }} />
@@ -308,7 +316,7 @@ export default function Onboarding() {
           ) : step === 5 ? (
             <button type="button" className="primary" onClick={provision}>Set up my company</button>
           ) : step === 6 ? (
-            <button type="button" className="primary" disabled={!done} onClick={() => openCompany(tenantId)}>Open Getly</button>
+            <button type="button" className="primary" disabled={!done} onClick={() => { rememberCompany(tenantId); window.location.assign('/saas'); }}>Open Getly</button>
           ) : (
             <button type="button" className="primary" disabled={!canNext} onClick={() => setStep(step + 1)}>{step === 0 ? 'Get started' : 'Continue'}</button>
           )}

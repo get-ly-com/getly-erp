@@ -83,3 +83,12 @@
   .invite { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .pane, .hello, .log li { animation: none; } }
+
+/* Boot screen, like a Mac starting up */
+.boot { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 48px; background: #000; }
+.logo { font-size: 88px; font-weight: 700; color: #fff; letter-spacing: -0.06em; line-height: 1; animation: rise .6s ease; }
+.bootBar { width: 200px; height: 5px; border-radius: 3px; background: #333; overflow: hidden; }
+.bootFill { height: 100%; width: 0; background: #fff; border-radius: 3px; animation: fill 1.7s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes fill { to { width: 100%; } }
+.eta { font-size: 13px; color: var(--muted); margin: -4px 0 10px; }
+@media (prefers-reduced-motion: reduce) { .bootFill { animation: none; width: 100%; } }
