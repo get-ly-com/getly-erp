@@ -211,8 +211,12 @@ export default function Onboarding() {
     };
     if (country) await task(`Installing ${countryName} taxes, chart of accounts and holidays`, () => rpc('accounting', 'install_country_pack', { p_country: country }));
     if (industry) await task(`Adding the ${industryName} playbook`, () => rpc('accounting', 'install_industry_pack', { p_code: industry }));
-    if (found) await task(`Teaching the Brain about ${found.profile.name || name} and ${found.competitors.length} competitors`, async () => {
-      try { window.localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...found, saved_at: new Date().toISOString() })); } catch { /* preference only */ }
+    await task(found ? `Teaching the Brain about ${found.profile.name || name} and ${found.competitors.length} competitors` : 'Saving your company profile', async () => {
+      await rpc('accounting', 'save_company_profile', { p_data: {
+        website: found?.website || website.trim(), profile: found?.profile || { name }, competitors: found?.competitors || [],
+        edge: found?.edge || {}, sources: found?.sources || [], modules, team_size: size
+      } });
+      try { window.localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...found, saved_at: new Date().toISOString() })); } catch { /* cache only */ }
     });
     await task(`Switching on ${modules.length} modules`, async () => {
       try { window.localStorage.setItem(FOCUS_KEY, JSON.stringify(modules)); } catch { /* preference only */ }
