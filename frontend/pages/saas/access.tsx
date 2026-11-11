@@ -13,7 +13,7 @@ export default function Access() {
   return <AppShell><AccessApp /></AppShell>;
 }
 
-const TABS = [['brain', 'Brain'], ['roles', 'Roles'], ['people', 'People'], ['teams', 'Teams'], ['controls', 'Controls'], ['reviews', 'Reviews'], ['log', 'Log']] as const;
+const TABS = [['brain', 'Brain'], ['roles', 'Roles'], ['people', 'People'], ['teams', 'Teams'], ['agents', 'Agents'], ['controls', 'Controls'], ['reviews', 'Reviews'], ['log', 'Log']] as const;
 type Tab = typeof TABS[number][0];
 
 function AccessApp() {
@@ -74,6 +74,7 @@ function AccessApp() {
       {tab === 'roles' && <RolesTab {...ctx} />}
       {tab === 'people' && <PeopleTab {...ctx} />}
       {tab === 'teams' && <TeamsTab {...ctx} />}
+      {tab === 'agents' && <AgentsTab {...ctx} />}
       {tab === 'controls' && <ControlsTab {...ctx} />}
       {tab === 'reviews' && <ReviewsTab {...ctx} />}
       {tab === 'log' && <LogTab {...ctx} />}
@@ -718,6 +719,74 @@ function TeamsTab({ data, run, busy }: Ctx) {
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ Agents: API keys used by integrations and AI agents
+const API_RESOURCES = ['contacts', 'invoices', 'items', 'deals', 'leads'];
+
+function AgentsTab({ run, busy }: Ctx) {
+  const [keys, setKeys] = useState<any[] | null>(null);
+  const [edit, setEdit] = useState<Record<string, { resources: string[]; expires: string }>>({});
+  const load = () => accessApi.apiKeys().then(setKeys).catch((err) => toast.error(err.message));
+  useEffect(() => { load(); }, []);
+  const act = (action: () => Promise<unknown>, done: string) => run(async () => { await action(); await load(); }, done);
+  if (!keys) return <Skeleton width="100%" height={120} />;
+  const active = keys.filter((k) => !k.revoked_at);
+  const day = 86_400_000;
+  const stale = (k: any) => !k.last_used_at || Date.now() - new Date(k.last_used_at).getTime() > 60 * day;
+
+  return (
+    <div className="card">
+      <div className={a.section}>
+        <h2>API keys and AI agents</h2>
+        <p className="muted">
+          Integrations and AI agents sign in with company API keys, which you make on the <a href="/saas/api">Developer API</a> page. Here you can limit
+          each key to some data, give it an end date, or switch it off. A key stops working when the person who made it stops being an owner or
+          admin, and all keys stop when access is frozen.
+        </p>
+        {active.length === 0 && <p className="muted">No active API keys.</p>}
+      </div>
+      {keys.map((k) => {
+        const e = edit[k.id] || { resources: k.resources || [], expires: k.expires_at ? String(k.expires_at).slice(0, 10) : '' };
+        const flags = [
+          k.scope === 'write' && !k.expires_at && 'can write and never expires',
+          !k.revoked_at && stale(k) && 'not used in 60 days',
+          !k.revoked_at && !k.creator_ok && 'maker is no longer an owner or admin, so it is blocked'
+        ].filter(Boolean) as string[];
+        return (
+          <div key={k.id} className={a.section}>
+            <h2>{k.name} <span className={`badge ${k.revoked_at ? 'rejected' : 'approved'}`}>{k.revoked_at ? 'revoked' : 'active'}</span>
+              <span className="badge">{k.scope === 'write' ? 'read and write' : 'read only'}</span></h2>
+            <p className="muted">
+              <code>{k.prefix}…</code> · made by {k.created_by || 'unknown'} · {k.requests_7d} requests in 7 days · last used {k.last_used_at ? formatDate(k.last_used_at) : 'never'}
+              {k.expires_at ? ` · ends ${formatDate(k.expires_at)}` : ''}
+            </p>
+            {flags.map((f) => <p key={f} className="notice">{f}</p>)}
+            {!k.revoked_at && (
+              <>
+                <div className={a.pills}>
+                  {API_RESOURCES.map((r) => (
+                    <label key={r} style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
+                      <input type="checkbox" checked={e.resources.includes(r)}
+                        onChange={(ev) => setEdit({ ...edit, [k.id]: { ...e, resources: ev.target.checked ? [...e.resources, r] : e.resources.filter((x) => x !== r) } })} />{r}
+                    </label>
+                  ))}
+                  <span className="muted">{e.resources.length === 0 ? 'nothing ticked = all data' : 'only the ticked data'}</span>
+                </div>
+                <div className={a.row}>
+                  <label>Ends (optional)<input type="date" value={e.expires} onChange={(ev) => setEdit({ ...edit, [k.id]: { ...e, expires: ev.target.value } })} /></label>
+                  <button className="primary" disabled={busy}
+                    onClick={() => act(() => accessApi.updateApiKey(k.id, e.resources, e.expires ? new Date(`${e.expires}T23:59:00`).toISOString() : null), 'Key updated')}>Save limits</button>
+                  <button className="ghost danger" disabled={busy}
+                    onClick={() => window.confirm(`Switch off "${k.name}"? Anything using it stops working. This cannot be undone.`) && act(() => accessApi.updateApiKey(k.id, [], null, true), 'Key switched off')}>Switch off</button>
+                </div>
+              </>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }

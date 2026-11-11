@@ -50,6 +50,9 @@ export const accessApi = {
     call<string>('access_org_save_unit', { p_id: id, p_name: name, p_kind: kind, p_parent: parent }),
   deleteUnit: (id: string) => call('access_org_delete_unit', { p_id: id }),
   setMembers: (unit: string, users: string[]) => call('access_org_set_members', { p_unit: unit, p_users: users }),
+  apiKeys: () => call<any[]>('access_api_keys'),
+  updateApiKey: (key: string, resources: string[], expires: string | null, revoke = false) =>
+    call('access_api_key_update', { p_key: key, p_resources: resources, p_expires: expires || null, p_revoke: revoke }),
   installTemplate: (industry: string) => call<number>('access_install_template', { p_industry: industry }),
   startReview: (name: string) => call('access_start_review', { p_name: name }),
   reviewDecide: (review: string, user: string, decision: 'keep' | 'revoke') =>
