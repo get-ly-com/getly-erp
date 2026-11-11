@@ -8,6 +8,7 @@ import Modal from '@/components/Modal';
 import { call, ops, qty, useProcure } from '@/components/OpsKit';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import { TraceButton } from '@/components/TraceChain';
 import { api, formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -76,7 +77,7 @@ function ReceivingApp() {
                     </td>
                     <td className="wrap small">{left.map((line: any) => `${qty(line.outstanding)} × ${line.description}`).join(', ')}
                       {order.partly && <span className={ops.sub}>Part delivered</span>}</td>
-                    <td><div className="row-actions"><button className="primary small" onClick={() => setReceiving(order)}>Receive</button></div></td>
+                    <td><div className="row-actions"><TraceButton kind="po" id={order.id} label={order.po_number} /><button className="primary small" onClick={() => setReceiving(order)}>Receive</button></div></td>
                   </tr>
                 );
               })}
@@ -88,9 +89,9 @@ function ReceivingApp() {
       <h2>Recent deliveries</h2>
       <div className="card table-wrap">
         <table>
-          <thead><tr><th>Receipt</th><th>Date</th><th>Order</th><th>Supplier</th><th>Where</th><th>What came</th></tr></thead>
+          <thead><tr><th>Receipt</th><th>Date</th><th>Order</th><th>Supplier</th><th>Where</th><th>What came</th><th /></tr></thead>
           <tbody>
-            {(data?.receipts || []).length === 0 && <tr><td colSpan={6} className="empty">No deliveries recorded yet</td></tr>}
+            {(data?.receipts || []).length === 0 && <tr><td colSpan={7} className="empty">No deliveries recorded yet</td></tr>}
             {(data?.receipts || []).map((row: any) => (
               <tr key={row.id}>
                 <td><span className={ops.ref}>{row.number}</span>{row.delivery_ref && <span className={ops.sub}>Note {row.delivery_ref}</span>}</td>
@@ -107,6 +108,7 @@ function ReceivingApp() {
                   ))}
                   {row.notes && <span className={ops.sub}>{row.notes}</span>}
                 </td>
+                <td><TraceButton kind="receipt" id={row.id} label={row.number} /></td>
               </tr>
             ))}
           </tbody>

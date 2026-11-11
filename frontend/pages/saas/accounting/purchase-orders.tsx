@@ -6,6 +6,7 @@ import CurrencyFields from '@/components/CurrencyFields';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
+import { TraceButton } from '@/components/TraceChain';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
@@ -112,6 +113,7 @@ function OrdersApp() {
                   <td className="num"><Amount value={order.amount} currency={order.currency} /></td>
                   <td>
                     <div className="row-actions">
+                      <TraceButton kind="po" id={order.id} label={order.po_number} />
                       {order.status === 'draft' && (
                         <button onClick={() => run(() => api.post(`/api/accounting/purchase-orders/${order.id}/submit`, {}), 'Sent for approval', `${order.po_number} is waiting for an owner or admin`)}>Send for approval</button>
                       )}
