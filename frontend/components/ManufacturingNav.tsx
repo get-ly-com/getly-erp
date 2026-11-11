@@ -8,7 +8,11 @@ export const SECTIONS = [
   { name: 'Work centres', path: '/saas/manufacturing/work-centres' },
   { name: 'Quality', path: '/saas/manufacturing/quality' },
   { name: 'Maintenance', path: '/saas/manufacturing/maintenance' },
-  { name: 'Repairs', path: '/saas/manufacturing/repairs' }
+  { name: 'Repairs', path: '/saas/manufacturing/repairs' },
+  { name: 'Lots and recall', path: '/saas/manufacturing/lots' },
+  { name: 'Job work', path: '/saas/manufacturing/job-work' },
+  { name: 'Price calculator', path: '/saas/manufacturing/price-calculator' },
+  { name: 'Configurator', path: '/saas/manufacturing/configurator' }
 ];
 
 export default function ManufacturingNav() {
