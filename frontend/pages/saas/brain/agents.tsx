@@ -479,7 +479,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
 
       {manager ? (
         <div className="stack" style={{ gap: 8 }}>
-          {(x.agent === 'collections' || x.agent === 'purchasing') && (
+          {(
             <label className="small">If you turn it down, why? The agent learns from this
               <select value={reason} onChange={(e) => setReason(e.target.value)}>
                 <option value="">No reason</option>
