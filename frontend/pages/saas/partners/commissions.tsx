@@ -2,6 +2,8 @@ import Link from 'next/link';
 import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, Fragment, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import { Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -26,6 +28,7 @@ function CommissionsApp() {
   const [partner, setPartner] = useState('');
   const [open, setOpen] = useState<string | null>(null);
   const [making, setMaking] = useState(false);
+  const [peek, setPeek] = useState<any>(null);
   const { busy, run } = useSubmit();
 
   const recalc = (quiet = false) => run(async () => {
@@ -108,7 +111,7 @@ function CommissionsApp() {
               <thead><tr><th>Statement</th><th>Partner</th><th>Period</th><th className="num">Lines</th><th className="num">Total</th><th>Status</th><th /></tr></thead>
               <tbody>
                 {statements.map((x: any) => (
-                  <tr key={x.id}>
+                  <tr key={x.id} {...rowOpener(() => setPeek(x))} tabIndex={0} aria-label={`Open ${x.number}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(x); } }}>
                     <td><strong>{x.number}</strong></td>
                     <td>{x.partner}</td>
                     <td>{formatDate(x.period_start)} to {formatDate(x.period_end)}</td>
@@ -128,12 +131,25 @@ function CommissionsApp() {
                 ))}
               </tbody>
             </table>
+            <Drawer open={!!peek} title={peek?.number} subtitle={peek?.partner} onClose={() => setPeek(null)}
+              footer={peek && manager ? <>
+                {peek.status !== 'void' && (peek.status === 'open' || ['draft', 'void'].includes(peek.bill_status)) && <button onClick={() => { voidIt(peek); setPeek(null); }} disabled={busy}>Void</button>}
+                {peek.status === 'open' && <button className="primary" onClick={() => { bill(peek); setPeek(null); }} disabled={busy}>Create bill</button>}
+              </> : undefined}>
+              {peek && <Facts items={[
+                ['Period', `${formatDate(peek.period_start)} to ${formatDate(peek.period_end)}`],
+                ['Lines', String(peek.lines)],
+                ['Total', cash(peek.total, peek.currency)],
+                ['Status', <Badge status={peek.status === 'billed' && peek.bill_status === 'paid' ? 'paid' : peek.status} />],
+                ['Bill', peek.bill_number ? <Link href="/saas/accounting/bills">{peek.bill_number} · {peek.bill_status}</Link> : null],
+              ]} />}
+            </Drawer>
           </div>
         )}
       </div>
 
       <div className="card">
-        <div className={s.cardHead}><h2>Commission earned</h2><span className="muted small">{lines.length} {lines.length === 1 ? 'line' : 'lines'}</span></div>
+        <div className={s.cardHead}><h2>Commission earned</h2><span className="muted small" role="status" aria-live="polite">{lines.length} {lines.length === 1 ? 'line' : 'lines'}</span></div>
         {lines.length === 0 ? <EmptyState compact icon="money" title="No commission yet" line="It appears here when an invoice for a customer on an approved partner deal is paid, or a deal paid on its value is won." /> : (
           <div className="table-wrap">
             <table>

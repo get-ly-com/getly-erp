@@ -130,6 +130,7 @@ function ActivitiesApp() {
       </div>
 
       <ErrorNotice message={error} onRetry={load} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'task' : 'tasks'} shown</p>
 
       {tab === 'calendar' ? (
         <div className="card">

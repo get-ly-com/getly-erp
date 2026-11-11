@@ -168,6 +168,7 @@ function InventoryApp() {
       <InventoryNav />
 
       <ErrorNotice message={error} onRetry={() => load()} />
+      <p className="sr-only" role="status" aria-live="polite">{visible.length} {visible.length === 1 ? 'item' : 'items'} shown</p>
 
       {loading ? <SkeletonStats count={4} /> : (
         <div className="stats">

@@ -37,7 +37,7 @@ function Callback() {
   return (
     <div className="stack">
       <IntegrationsNav />
-      <div className="card">
+      <div className="card" role="status" aria-live="polite" aria-busy={!state}>
         {!state && <div style={{ display: 'grid', gap: 10, padding: 24 }}><Skeleton width="40%" height={18} /><Skeleton width="70%" height={12} /></div>}
         {state?.ok && (
           <EmptyState tone="done" icon="check" title={`${PROVIDERS[state.provider!].name} is connected`} line={`Signed in to ${state.name}. Choose what to bring in; you’ll see a dry run before anything is made.`}

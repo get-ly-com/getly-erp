@@ -91,6 +91,7 @@ function ControlsApp() {
             { id: 'all', label: `All (${data.controls.length})` }, { id: 'attention', label: 'Needs attention' }, { id: 'failing', label: 'Failing' },
             { id: 'working', label: 'Working' }, { id: 'auto', label: 'Checked by Get-ly' }
           ]} />
+          <span className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'control' : 'controls'} shown</span>
         </div>
         {data.controls.length === 0 ? (
           <EmptyState icon="check" title="No controls yet" line="Add a framework first and Get-ly sets up the controls it can check for you. Then add your own."

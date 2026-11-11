@@ -3,6 +3,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import IntegrationsNav, { CodeBlock, IntegrationsLoading, dateTime } from '@/components/IntegrationsNav';
+import Drawer from '@/components/Drawer';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
 import { KIND_LABEL, PROVIDERS, Provider } from '@/lib/connectors';
@@ -39,6 +40,7 @@ function Connectors() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
   const [setup, setSetup] = useState<Provider | null>(null);
+  const [openImport, setOpenImport] = useState<Data['imports'][number] | null>(null);
   const busy = useSubmit();
   const origin = typeof window === 'undefined' ? 'https://api.get-ly.com' : window.location.origin;
 
@@ -152,6 +154,7 @@ function Connectors() {
         </section>
       </div>
 
+      <p className="sr-only" role="status" aria-live="polite">{data.connections.filter((x) => x.status === 'connected').length} apps connected, {data.imports.length} imports in history</p>
       <section className="card">
         <h3 className={p.cardTitle}>Import history <span>{data.imports.length ? `Last ${data.imports.length}` : ''}</span></h3>
         {data.imports.length === 0 ? <p className="muted" style={{ margin: 0 }}>Nothing imported yet. <Link href="/saas/integrations/import">Import a file</Link> or connect an app above.</p> : (
@@ -160,7 +163,8 @@ function Connectors() {
               <thead><tr><th>When</th><th>From</th><th>What</th><th className="num">Made</th><th className="num">Skipped</th><th className="num">Problems</th><th>By</th></tr></thead>
               <tbody>
                 {data.imports.map((i) => (
-                  <tr key={i.id}>
+                  <tr key={i.id} tabIndex={0} style={{ cursor: 'pointer' }} aria-label={`Open import from ${dateTime(i.created_at)}`}
+                    onClick={() => setOpenImport(i)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenImport(i); } }}>
                     <td>{dateTime(i.created_at)}</td>
                     <td>{PROVIDERS[i.source as Provider]?.name || (i.source === 'excel' ? 'Excel file' : 'CSV file')}{i.file_name ? <span className="muted small"> · {i.file_name}</span> : ''}</td>
                     <td>{(KIND_LABEL as any)[i.kind] || (i.kind === 'history' ? 'Past monthly totals' : i.kind)}</td>
@@ -176,6 +180,21 @@ function Connectors() {
         )}
       </section>
 
+      <Drawer open={!!openImport} title={openImport ? ((KIND_LABEL as any)[openImport.kind] || openImport.kind) : ''} subtitle={openImport ? dateTime(openImport.created_at) : ''} onClose={() => setOpenImport(null)}
+        footer={<Link className="button primary" href="/saas/integrations/import">Import another file</Link>}>
+        {openImport && (
+          <dl className={p.kv}>
+            <div><dt>From</dt><dd>{PROVIDERS[openImport.source as Provider]?.name || (openImport.source === 'excel' ? 'Excel file' : 'CSV file')}</dd></div>
+            {openImport.file_name && <div><dt>File</dt><dd>{openImport.file_name}</dd></div>}
+            <div><dt>Status</dt><dd>{openImport.status}</dd></div>
+            <div><dt>Rows</dt><dd>{openImport.rows_total}</dd></div>
+            <div><dt>Made</dt><dd>{openImport.created}</dd></div>
+            <div><dt>Skipped</dt><dd>{openImport.skipped}</dd></div>
+            <div><dt>Problems</dt><dd>{openImport.failed}</dd></div>
+            {openImport.created_by_email && <div><dt>By</dt><dd>{openImport.created_by_email}</dd></div>}
+          </dl>
+        )}
+      </Drawer>
       {setup && <SetupModal provider={setup} connection={data.connections.find((c) => c.provider === setup) || null} origin={origin} onClose={() => setSetup(null)} onSaved={() => { setSetup(null); load(); }} />}
     </div>
   );

@@ -100,6 +100,7 @@ function Wizard() {
           <div className="card">
             <h2>Where is your company based?</h2>
             <input type="search" placeholder="Search countries" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search countries" />
+            <p className="sr-only" role="status" aria-live="polite">{search ? `${countries.length} ${countries.length === 1 ? 'country matches' : 'countries match'}` : ''}</p>
             {data.countries.length === 0 ? <p className="muted">No country packs are loaded yet.</p> : (
               <div className="table-wrap">
                 <table>

@@ -1,7 +1,9 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useState, KeyboardEvent } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead, StatusPill } from '@/components/AccountingKit';
+import { PageHead, StatusPill, Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
+import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -10,11 +12,24 @@ import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 
+// Opens the side panel on click, Enter or Space, so the row works without a mouse
+const openable = (label: string, open: () => void) => ({
+  ...rowOpener(open),
+  tabIndex: 0,
+  'aria-label': label,
+  onKeyDown: (event: KeyboardEvent<HTMLTableRowElement>) => {
+    if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    open();
+  }
+});
+
 export default function Taxes() {
   return <AppShell><TaxesApp /></AppShell>;
 }
 
 function TaxesApp() {
+  const [open, setOpen] = useState<any | null>(null);
   const [rates, setRates] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -56,6 +71,11 @@ function TaxesApp() {
         <button className="primary" onClick={() => setAdding(true)}>New tax rate</button>
       </PageHead>
 
+      <Drawer open={!!open} title={open?.name || ''} subtitle={open ? `${Number(open.rate)}%` : undefined} onClose={() => setOpen(null)}
+        footer={open && <Link className="button" href="/saas/accounting/tax-returns">Tax returns</Link>}>
+        {open && <Facts items={[['Rate', `${Number(open.rate)}%`], ['Status', <StatusPill key="s" status={open.is_active ? 'active' : 'inactive'} />]]} />}
+      </Drawer>
+      {!loading && <p className="sr-only" role="status" aria-live="polite">{`${rates.length} ${rates.length === 1 ? 'tax rate' : 'tax rates'}`}</p>}
       <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       {loading ? <SkeletonTable rows={3} columns={4} /> : rates.length === 0 ? (
@@ -69,7 +89,7 @@ function TaxesApp() {
             <thead><tr><th>Name</th><th className="num">Rate</th><th>Status</th><th /></tr></thead>
             <tbody>
               {rates.map((rate) => (
-                <tr key={rate.id}>
+                <tr key={rate.id} {...openable(`Open tax rate ${rate.name}`, () => setOpen(rate))}>
                   <td className="wrap">{rate.name}</td>
                   <td className="num">{Number(rate.rate)}%</td>
                   <td><StatusPill status={rate.is_active ? 'active' : 'inactive'} /></td>

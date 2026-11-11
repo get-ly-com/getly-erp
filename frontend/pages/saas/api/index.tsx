@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { CodeBlock, IntegrationsLoading, OnlyManagers, ShowOnce, dateTime } from '@/components/IntegrationsNav';
@@ -85,6 +86,7 @@ function Console() {
 }
 
 function Usage({ billing, live }: { billing: any; live: boolean }) {
+  const [openKey, setOpenKey] = useState<any>(null);
   if (!billing) return <p className="muted">Usage isn’t available yet. Try again in a moment.</p>;
   const m = billing.month;
   const p = billing.prices;
@@ -99,7 +101,7 @@ function Usage({ billing, live }: { billing: any; live: boolean }) {
     );
     return (
       <>
-        <p className="notice">Free plan (beta). The API is free up to the monthly limits below. Paid usage-based plans are coming, and you will be told before anything is charged.</p>
+        <p className="notice" role="status">Free plan (beta). The API is free up to the monthly limits below. Paid usage-based plans are coming, and you will be told before anything is charged.</p>
         <div className="stats">
           <div className="card"><span className="stat-label muted">Reads this month</span><span className="stat-value">{n(m.reads)} <small className="muted">/ {n(p.free_reads)}</small></span>{bar(Number(m.reads), p.free_reads)}</div>
           <div className="card"><span className="stat-label muted">Writes this month</span><span className="stat-value">{n(m.writes)} <small className="muted">/ {n(p.free_writes)}</small></span>{bar(Number(m.writes), p.free_writes)}</div>
@@ -141,12 +143,24 @@ function Usage({ billing, live }: { billing: any; live: boolean }) {
           <tbody>
             {billing.keys.length === 0 && <tr><td colSpan={4} className="empty">No keys yet</td></tr>}
             {billing.keys.map((k: any) => (
-              <tr key={k.id}><td><strong>{k.name}</strong> <code className="muted">{k.prefix}…</code>{k.revoked_at && <span className="badge cancelled" style={{ marginLeft: 6 }}>Revoked</span>}</td>
+              <tr key={k.id} tabIndex={0} style={{ cursor: 'pointer' }} aria-label={`Open usage for ${k.name}`}
+                onClick={() => setOpenKey(k)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenKey(k); } }}><td><strong>{k.name}</strong> <code className="muted">{k.prefix}…</code>{k.revoked_at && <span className="badge cancelled" style={{ marginLeft: 6 }}>Revoked</span>}</td>
                 <td className="num">{n(k.reads)}</td><td className="num">{n(k.writes)}</td><td>{k.last_used_at ? dateTime(k.last_used_at) : 'Never'}</td></tr>
             ))}
           </tbody>
         </table>
       </div>
+      <Drawer open={!!openKey} title={openKey?.name} subtitle={openKey ? `${openKey.prefix}…` : ''} onClose={() => setOpenKey(null)}
+        footer={<Link className="button primary" href="/saas/integrations/keys">See the request log</Link>}>
+        {openKey && (
+          <dl className="stack">
+            <div><dt className="muted small">Status</dt><dd>{openKey.revoked_at ? 'Revoked' : 'Active'}</dd></div>
+            <div><dt className="muted small">Reads this month</dt><dd>{n(openKey.reads)}</dd></div>
+            <div><dt className="muted small">Writes this month</dt><dd>{n(openKey.writes)}</dd></div>
+            <div><dt className="muted small">Last used</dt><dd>{openKey.last_used_at ? dateTime(openKey.last_used_at) : 'Never'}</dd></div>
+          </dl>
+        )}
+      </Drawer>
     </>
   );
 }
@@ -198,6 +212,7 @@ function Keys({ overview, billing, reload, setError }: { overview: any; billing:
           </form>
         </div>
       </div>
+      <p className="sr-only" role="status" aria-live="polite">{overview.api_keys.filter((k: any) => !k.revoked_at).length} active keys of {overview.api_keys.length}</p>
       <div className="card table-wrap">
         <table>
           <thead><tr><th>Name</th><th>Key</th><th>Permissions</th><th className="num">Calls this month</th><th>Last used</th><th>Status</th><th /></tr></thead>

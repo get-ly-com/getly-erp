@@ -51,6 +51,7 @@ function BookingReports() {
         <button className="primary">Show</button>
       </form>
       <ErrorNotice message={error} onRetry={() => { setError(''); setTries((n) => n + 1); }} />
+      <p className="sr-only" role="status" aria-live="polite">{totals ? `${totals.booked} booked, ${totals.cancelled} cancelled, ${totals.no_show} no-shows in these dates` : ''}</p>
       {!stats && !error && <><SkeletonStats count={4} /><SkeletonTable rows={4} columns={6} /></>}
 
       {totals && (

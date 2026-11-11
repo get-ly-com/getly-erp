@@ -144,6 +144,7 @@ function SignApp() {
         <>
           <div className={d.toolbar}>
             <input type="search" aria-label="Search signing requests" placeholder="Search by title or signer" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <span className="sr-only" role="status" aria-live="polite">{list ? `${shown.length} ${shown.length === 1 ? 'request' : 'requests'} shown` : ''}</span>
             <div className={d.segmented} role="group" aria-label="Show">
               {FILTERS.map((f) => <button key={f.key} type="button" aria-pressed={show === f.key} onClick={() => setShow(f.key)}>{f.label}</button>)}
             </div>

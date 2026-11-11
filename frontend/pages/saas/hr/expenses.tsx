@@ -183,6 +183,7 @@ function ExpensesApp() {
             {Object.entries(STATUS_TEXT).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </div>
+        <p className="sr-only" role="status" aria-live="polite">{claims ? `${visible.length} ${visible.length === 1 ? 'claim' : 'claims'} shown` : ''}</p>
         {!claims ? <SkeletonTable rows={4} columns={6} /> : visible.length === 0 ? (
           <EmptyState compact icon="money" title={status ? `No ${STATUS_TEXT[status].toLowerCase()} claims` : 'No claims yet'}
             line={claimants.length ? 'Snap a receipt and we fill in the date and amount for you.' : 'Claims you can see show up here.'}

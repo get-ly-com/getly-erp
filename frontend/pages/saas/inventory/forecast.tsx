@@ -33,6 +33,7 @@ function ForecastApp() {
       </PageHead>
       <InventoryNav />
       <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{items.length} {items.length === 1 ? 'item' : 'items'} shown</p>
 
       <div className={ops.callout}>
         <p><strong>How it works.</strong> Monthly sales come from your sent invoices, plus any past sales you imported. With two full years, each calendar month gets a

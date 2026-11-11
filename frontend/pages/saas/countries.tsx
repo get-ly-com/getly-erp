@@ -127,6 +127,7 @@ function CountriesApp() {
               ))}
             </div>
           </div>
+          <p className="sr-only" role="status" aria-live="polite">{`${view.length} ${view.length === 1 ? 'country' : 'countries'} shown`}</p>
 
           {view.length === 0 ? (
             <div className="card">

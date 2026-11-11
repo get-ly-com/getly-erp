@@ -139,7 +139,7 @@ function FieldJobsApp() {
             {technicians.map((row: any) => <option key={row.id} value={row.id}>{row.display_name}</option>)}
           </select>
         )}
-        {jobs && <span className={s.toolbarEnd} aria-live="polite">{jobs.length} {jobs.length === 1 ? 'job' : 'jobs'}</span>}
+        {jobs && <span className={s.toolbarEnd} role="status" aria-live="polite">{jobs.length} {jobs.length === 1 ? 'job' : 'jobs'}</span>}
       </div>
 
       {!jobs ? (error ? null : <SkeletonTable rows={5} columns={5} />) : jobs.length === 0 ? (

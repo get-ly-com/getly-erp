@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import DocsNav from '@/components/DocsNav';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { today } from '@/lib/api';
@@ -25,6 +26,7 @@ function RenewalsApp() {
   const [view, setView] = useState<'month' | 'list'>('month');
   const [events, setEvents] = useState<Event[] | null>(null);
   const [error, setError] = useState('');
+  const [openEvent, setOpenEvent] = useState<Event | null>(null);
 
   // The month grid starts on the Monday on or before the 1st and runs six weeks
   const grid = useMemo(() => {
@@ -110,7 +112,9 @@ function RenewalsApp() {
               <thead><tr><th>Date</th><th>What</th><th>Contract</th><th>With</th><th className="num">Value</th></tr></thead>
               <tbody>
                 {events.map((e, i) => (
-                  <tr key={i}>
+                  <tr key={i} onClick={(ev) => { if (!(ev.target as HTMLElement).closest('a,button')) setOpenEvent(e); }}
+                    onKeyDown={(ev) => { if (ev.target === ev.currentTarget && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); setOpenEvent(e); } }}
+                    tabIndex={0} aria-label={`${KIND[e.kind]} ${day(e.on_date)}, ${contractLabel(e.number)}`} style={{ cursor: 'pointer' }}>
                     <td>{day(e.on_date)}<div className="muted small">{inDays(e.on_date)}</div></td>
                     <td><span className={`badge ${e.kind === 'notice' ? 'pending' : e.kind === 'expiry' ? 'overdue' : e.kind === 'renewal' ? 'active' : 'new'}`}>{KIND[e.kind]}</span><div className="small">{e.kind === 'obligation' ? `${e.label}: ${e.title}` : e.label}</div></td>
                     <td><Link href={`/saas/docs/contracts/${e.contract_id}`}>{contractLabel(e.number)}</Link>{e.kind !== 'obligation' && <div className="muted small">{e.title}</div>}</td>
@@ -122,6 +126,20 @@ function RenewalsApp() {
             </table>
           </div>
         )}
+      <Drawer open={!!openEvent} title={openEvent ? `${KIND[openEvent.kind]}: ${day(openEvent.on_date)}` : ''} subtitle={openEvent ? `${contractLabel(openEvent.number)} · ${openEvent.title}` : undefined} onClose={() => setOpenEvent(null)}>
+        {openEvent && (
+          <div className="stack">
+            <dl className="stack" style={{ margin: 0 }}>
+              <div><dt className="muted small">When</dt><dd style={{ margin: 0 }}>{day(openEvent.on_date)} ({inDays(openEvent.on_date)})</dd></div>
+              <div><dt className="muted small">What</dt><dd style={{ margin: 0 }}>{openEvent.label}</dd></div>
+              <div><dt className="muted small">With</dt><dd style={{ margin: 0 }}>{openEvent.counterparty}</dd></div>
+              <div><dt className="muted small">Value</dt><dd style={{ margin: 0 }}>{openEvent.value === null ? '-' : cur(openEvent.value, openEvent.currency || 'USD')}</dd></div>
+              <div><dt className="muted small">Renews on its own</dt><dd style={{ margin: 0 }}>{openEvent.auto_renew ? 'Yes' : 'No'}</dd></div>
+            </dl>
+            <div className="row-actions"><Link className="button small primary" href={`/saas/docs/contracts/${openEvent.contract_id}`}>Open contract</Link></div>
+          </div>
+        )}
+      </Drawer>
     </div>
   );
 }

@@ -1,7 +1,8 @@
 import { ChangeEvent, FormEvent, useCallback, useEffect, useState } from 'react';
-import { PageHead } from '@/components/AccountingKit';
+import { PageHead, Facts, rowOpener } from '@/components/AccountingKit';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
 import Modal from '@/components/Modal';
@@ -35,6 +36,7 @@ function ConsentApp() {
   const [search, setSearch] = useState('');
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
+  const [peek, setPeek] = useState<any>(null);
   const [result, setResult] = useState<ImportResult | null>(null);
   const { busy, run } = useSubmit();
 
@@ -85,8 +87,9 @@ function ConsentApp() {
       <WhatsAppTabs />
       {head}
       <p className="muted small">CSV columns: <code>phone</code>, and optionally <code>name</code> and <code>consent</code> (yes or no). Numbers without a country code use the calling code from Connection.</p>
+      {rows && <p className="sr-only" role="status" aria-live="polite">{rows.length} {rows.length === 1 ? 'number' : 'numbers'} shown</p>}
       {result && (
-        <p className="notice">
+        <p className="notice" role="status" aria-live="polite">
           {result.created} added, {result.updated} updated{result.invalid ? `, ${result.invalid} skipped as not valid numbers` : ''}.
           {result.opt_outs_kept > 0 && ` ${result.opt_outs_kept} had opted out before and stay opted out.`}
           {result.invalid_rows.length > 0 && <span className="small"> Rows: {result.invalid_rows.map((r) => `${r.row + 1} (${r.value || 'blank'})`).join(', ')}</span>}
@@ -109,7 +112,7 @@ function ConsentApp() {
                 {rows.map((r) => {
                   const l = LABEL[r.status] || LABEL.unknown;
                   return (
-                    <tr key={r.phone}>
+                    <tr key={r.phone} {...rowOpener(() => setPeek(r))} tabIndex={0} aria-label={`Open ${r.name || r.phone}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(r); } }}>
                       <td>{r.phone}<div className="muted small">{r.name || ''}</div></td>
                       <td><span className={`badge ${l.badge}`}>{l.text}</span></td>
                       <td>{SOURCE[r.source] || r.source}</td>
@@ -120,6 +123,14 @@ function ConsentApp() {
                 })}
               </tbody>
             </table>
+            <Drawer open={!!peek} title={peek?.phone} subtitle={peek?.name} onClose={() => setPeek(null)}
+              footer={peek && canEdit && peek.status !== 'opted_out' ? <button onClick={() => { optOut(peek); setPeek(null); }} disabled={busy}>Opt out</button> : undefined}>
+              {peek && <Facts items={[
+                ['Status', (LABEL[peek.status] || LABEL.unknown).text],
+                ['How', SOURCE[peek.source] || peek.source],
+                ['When', whenText(peek.changed_at)],
+              ]} />}
+            </Drawer>
             {rows.length >= 500 && <p className="muted small">Showing the latest 500. Search to find others.</p>}
           </div>
         )}

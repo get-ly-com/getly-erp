@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import CompNav from '@/components/CompNav';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -21,6 +22,7 @@ function Benefits() {
   const { data, error, setError, load } = useComp();
   const [form, setForm] = useState<typeof BLANK | null>(null);
   const { busy, run } = useSubmit();
+  const [openId, setOpenId] = useState<string | null>(null);
 
   const save = (event: FormEvent, override?: Partial<typeof BLANK>) => {
     event.preventDefault();
@@ -97,7 +99,7 @@ function Benefits() {
             <thead><tr><th>Plan</th><th>Type</th><th className="num">Employee pays</th><th className="num">Company pays</th><th className="num">Enrolled</th><th /></tr></thead>
             <tbody>
               {data.plans.map((p) => (
-                <tr key={p.id} className={p.is_active ? '' : 'muted'}>
+                <tr key={p.id} className={p.is_active ? '' : 'muted'} tabIndex={0} style={{ cursor: 'pointer' }} aria-label={`Open plan ${p.name}`} onClick={(e) => { if (!(e.target as HTMLElement).closest('button, a, input, select')) { setOpenId(p.id); } }} onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); setOpenId(p.id); } }}>
                   <td>{p.name} {p.provider && <span className="muted">{p.provider}</span>}{!p.is_active && <> <span className="badge closed">Closed</span></>}</td>
                   <td>{KIND[p.kind] || p.kind}</td>
                   <td className="num">{cost(p.cost_basis, p.employee_cost)}</td>
@@ -117,6 +119,23 @@ function Benefits() {
           </table>
         )}
       </div>
+
+      {(() => {
+        const open = data.plans.find((p) => p.id === openId) || null;
+        return (
+          <Drawer open={!!open} title={open?.name || ''} subtitle={open ? `${KIND[open.kind] || open.kind}${open.provider ? ` · ${open.provider}` : ''}` : undefined} onClose={() => setOpenId(null)}
+            footer={open && data.can_edit ? <button type="button" className="primary" onClick={() => { setForm(toForm(open)); setOpenId(null); }}>Edit plan</button> : undefined}>
+            {open && (
+              <dl className="stack">
+                <div><dt className="stat-label">Employee pays</dt><dd className="stat-value">{cost(open.cost_basis, open.employee_cost)}</dd></div>
+                <div><dt className="stat-label">Company pays</dt><dd>{cost(open.cost_basis, open.employer_cost)}</dd></div>
+                <div><dt className="stat-label">Enrolled</dt><dd>{open.enrolled}</dd></div>
+                <div><dt className="stat-label">Status</dt><dd>{open.is_active ? 'Open' : 'Closed'}</dd></div>
+              </dl>
+            )}
+          </Drawer>
+        );
+      })()}
     </div>
   );
 }

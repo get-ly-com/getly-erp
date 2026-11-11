@@ -79,6 +79,7 @@ function IotDevicesApp() {
       {overview && devices.length > 0 && (
         <div className={s.toolbar}>
           <input type="search" aria-label="Search devices" placeholder="Search by name, site or kind" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <span className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'device' : 'devices'} shown</span>
           <div className={s.segmented} role="group" aria-label="Show">
             {FILTERS.map((item) => (
               <button key={item.key} type="button" aria-pressed={show === item.key} onClick={() => setShow(item.key)}>{item.label}</button>

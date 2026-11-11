@@ -231,6 +231,7 @@ function AccountingApp() {
         />
       )}
 
+      {!loading && tab === 'invoices' && <p className="sr-only" role="status" aria-live="polite">{`${shown.length} ${shown.length === 1 ? 'invoice' : 'invoices'}`}</p>}
       {loading ? <SkeletonTable rows={7} columns={6} /> : tab === 'invoices' ? (
         shown.length === 0 ? (
           <div className="card"><InvoicesEmpty filter={filter} hasAny={invoices.length > 0} onNew={canEdit ? newInvoice : undefined} onAll={() => setFilter('all')} /></div>

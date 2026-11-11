@@ -71,6 +71,7 @@ function ApprovalsApp() {
           <div style={{ display: 'flex', gap: 8 }}>
             <button disabled={busy || chosen.size === 0} onClick={() => decide('rejected')}>Send back</button>
             <button className="primary" disabled={busy || chosen.size === 0} onClick={() => decide('approved')}>Approve {total} hours</button>
+            <span className="sr-only" role="status" aria-live="polite">{`${chosen.size} chosen, ${total} hours`}</span>
           </div>
         )}
       </div>

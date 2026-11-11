@@ -105,6 +105,7 @@ function ContractsApp() {
           {FILTERS.map((f) => <button key={f.key} role="tab" aria-selected={filter === f.key} className={filter === f.key ? 'active' : ''} onClick={() => setFilter(f.key)}>{f.label}</button>)}
         </div>
         <input aria-label="Search contracts" placeholder="Search by title or party" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <span className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'contract' : 'contracts'} shown</span>
       </div>
 
       {data.contracts.length === 0 ? (

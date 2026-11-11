@@ -57,6 +57,7 @@ function QuotesApp() {
       <PageHead title="Quotes" line="Ask several suppliers, enter what each one quotes, and compare them side by side. Award one and the purchase order is made for you." />
       <InventoryNav />
       <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{rows.length} {rows.length === 1 ? 'quote' : 'quotes'} shown</p>
 
       <FilterPills<Filter> label="Show" value={filter} onChange={setFilter} options={[
         { id: 'open', label: 'Waiting for a decision', count: (data || []).filter((row) => row.status === 'open').length },

@@ -102,6 +102,7 @@ function IotRulesApp() {
       {rules && rules.length > 0 && (
         <div className={s.toolbar}>
           <input type="search" aria-label="Search rules" placeholder="Search by rule, device or metric" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <span className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'rule' : 'rules'} shown</span>
           <span className={s.toolbarEnd}>{rules.length} rules · {alerting} alerting · {paused} paused</span>
         </div>
       )}

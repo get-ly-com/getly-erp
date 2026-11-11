@@ -82,6 +82,7 @@ function RequestsApp() {
       <InventoryNav />
 
       <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'request' : 'requests'} shown</p>
       {!data ? <SkeletonStats count={4} /> : (
         <div className="stats">
           <button type="button" className="card stat-link always" style={{ textAlign: 'left' }} onClick={() => setFilter('pending')}>

@@ -83,7 +83,8 @@ function WebhooksApp() {
         <button className="primary" onClick={() => setEditing('new')} disabled={full}><Icon name="plus" size={16} />Add webhook</button>
       </div>
       <ErrorNotice message={error} onRetry={() => { load(); }} />
-      {notice && <p className="notice">{notice}</p>}
+      {notice && <p className="notice" role="status" aria-live="polite">{notice}</p>}
+      <p className="sr-only" role="status" aria-live="polite">{hooks.length} webhooks</p>
 
       <div className="card">
         {hooks.length === 0 ? (
@@ -240,6 +241,7 @@ function DeliveryLog({ hook, onClose }: { hook: Hook; onClose: () => void }) {
           <tbody>
             {rows === null && [0, 1, 2].map((n) => <tr key={n}><td colSpan={5}><Skeleton height={14} width={`${80 - n * 15}%`} /></td></tr>)}
             {rows?.length === 0 && <tr><td colSpan={5} className="empty">Nothing sent yet</td></tr>}
+            {rows && <tr className="sr-only"><td colSpan={5} role="status" aria-live="polite">{rows.length} messages in the log</td></tr>}
             {rows?.map((row) => (
               <Fragment key={row.id}>
                 <tr>

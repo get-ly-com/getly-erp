@@ -158,6 +158,7 @@ function CampaignApp() {
         {editable && <button onClick={sendTest} disabled={busy || blocked} title={blocked ? 'Email can’t be sent from here yet' : `Sends a copy to ${detail.me || 'you'}`}>Send a test</button>}
         {editable && <button className="primary" onClick={() => setScheduling(true)} disabled={busy}>{status === 'scheduled' ? 'Change time' : 'Schedule or send'}</button>}
       </PageHead>
+      <p className="sr-only" role="status" aria-live="polite">{st.label}</p>
 
       {c.problem && <p className="notice">{c.problem}</p>}
       {detail.is_demo && editable && <p className="notice">This is the demo account, so it can’t send. Everything else works, and the preview shows exactly what people would get.</p>}

@@ -61,6 +61,7 @@ function WorkCentresApp() {
       </div>
 
       <ErrorNotice message={error} onRetry={() => load()} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'work centre' : 'work centres'} shown</p>
 
       {!centres ? (error ? null : <SkeletonStats count={3} />) : centres.length === 0 ? (
         <div className="card">

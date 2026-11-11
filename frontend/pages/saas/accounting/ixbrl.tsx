@@ -142,7 +142,8 @@ function Report() {
       <div className="card table-wrap">
         <h2>Tagging map</h2>
         <p className="muted">Each ledger account is tagged with an IFRS taxonomy concept. Suggestions come from the account code and name; change any tag to override it, or pick Default to go back to the suggestion.</p>
-        <input placeholder="Filter accounts" value={filter} onChange={(e) => setFilter(e.target.value)} />
+        <input placeholder="Filter accounts" aria-label="Filter accounts" value={filter} onChange={(e) => setFilter(e.target.value)} />
+        <p className="sr-only" role="status" aria-live="polite">{`${accounts.length} ${accounts.length === 1 ? 'account' : 'accounts'}`}</p>
         <table>
           <thead><tr><th>Account</th><th>Type</th><th className="num">Balance at {formatDate(to)}</th><th>Concept</th><th>Suggested</th></tr></thead>
           <tbody>

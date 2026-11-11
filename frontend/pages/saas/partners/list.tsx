@@ -1,6 +1,8 @@
 import { FormEvent, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
+import { Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -26,6 +28,7 @@ function PartnersApp() {
   const [rate, setRate] = useState(false);
   const [registerFor, setRegisterFor] = useState<any | null>(null);
   const [sharing, setSharing] = useState<any | null>(null);
+  const [peek, setPeek] = useState<any>(null);
   const { run } = useSubmit();
 
   const line = 'Resellers, referral partners and agencies, their tiers and what they earn.';
@@ -69,7 +72,7 @@ function PartnersApp() {
             </thead>
             <tbody>
               {data.partners.map((p: any) => (
-                <tr key={p.id}>
+                <tr key={p.id} {...rowOpener(() => setPeek(p))} tabIndex={0} aria-label={`Open ${p.name}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(p); } }}>
                   <td>
                     <strong>{p.name}</strong>
                     <div className={s.sub}>{KIND_LABEL[p.kind]}{p.contact_name ? ` · ${p.contact_name}` : ''}</div>
@@ -93,6 +96,23 @@ function PartnersApp() {
               ))}
             </tbody>
           </table>
+          <Drawer open={!!peek} title={peek?.name} subtitle={peek ? KIND_LABEL[peek.kind] : ''} onClose={() => setPeek(null)}
+            footer={peek ? <>
+              <button onClick={() => { setSharing(peek); setPeek(null); }}>Portal link</button>
+              {canEdit && peek.status === 'active' && <button onClick={() => { setRegisterFor(peek); setPeek(null); }}>Register deal</button>}
+              {canEdit && <button className="primary" onClick={() => { setEditing(peek); setPeek(null); }}>Edit</button>}
+            </> : undefined}>
+            {peek && <Facts items={[
+              ['Contact', peek.contact_name],
+              ['Tier and rate', `${peek.tier || 'No tier'} · ${pct(peek.effective_pct)}`],
+              ['Status', <Badge status={peek.status} />],
+              ['Portal', peek.portal_enabled ? 'On' : 'Off'],
+              ['Deals', `${peek.approved}${Number(peek.pending) > 0 ? ` (${peek.pending} pending)` : ''}`],
+              ['Revenue', cash(peek.revenue, cur)],
+              ['Commission due', cash(peek.due, cur)],
+              ['Earned', cash(peek.earned, cur)],
+            ]} />}
+          </Drawer>
         </div>
       )}
 

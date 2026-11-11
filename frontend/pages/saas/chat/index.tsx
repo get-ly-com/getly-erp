@@ -200,6 +200,7 @@ function Inbox() {
             </div>
             <label className="check"><input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} /> Only chats given to me</label>
           </div>
+          <p className="sr-only" role="status" aria-live="polite">{loading ? '' : `${list.length} ${list.length === 1 ? 'chat' : 'chats'}${query ? ' match' : ''}`}</p>
           <div className={c.items} ref={zeroBox}>
             {loading && [0, 1, 2, 3, 4].map((n) => (
               <div key={n} className={c.item} aria-hidden="true">

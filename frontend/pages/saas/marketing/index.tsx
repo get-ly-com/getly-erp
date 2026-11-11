@@ -109,6 +109,7 @@ function CampaignsApp() {
         </div>
       ) : (
         <>
+        <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'campaign' : 'campaigns'} shown</p>
         <div className="tabs" role="tablist" aria-label="Filter campaigns by status">
           {TABS.map(([k, label]) => (
             <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>

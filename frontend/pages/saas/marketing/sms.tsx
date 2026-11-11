@@ -317,6 +317,7 @@ function ConsentCard({ canEdit, admin, onChanged }: { canEdit: boolean; admin: b
         </div>
       )}
       <input type="search" placeholder="Find a number or name" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Find a number" style={{ margin: '12px 0' }} />
+      {rows && <p className="sr-only" role="status" aria-live="polite">{rows.length} {rows.length === 1 ? 'number' : 'numbers'} shown</p>}
       {!rows ? <SkeletonTable rows={3} columns={3} /> : rows.length === 0 ? <p className="muted small">No numbers yet.</p> : (
         <div className="table-wrap" style={{ maxHeight: 360, overflow: 'auto' }}>
           <table>

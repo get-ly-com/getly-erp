@@ -193,6 +193,7 @@ function Gateway() {
             {['queued', 'submitted', 'accepted', 'rejected', 'cancelled'].map((s) => <option key={s} value={s}>{s} ({data.counts[s] || 0})</option>)}
           </select>
         </div>
+        {subs && <p className="sr-only" role="status" aria-live="polite">{`${subs.length} ${subs.length === 1 ? 'submission' : 'submissions'}`}</p>}
         {!subs ? <SkeletonTable rows={4} columns={6} /> : <div className="table-wrap"><table>
           <thead><tr><th>Invoice</th><th>Provider</th><th>Country</th><th>Status</th><th>Reference</th><th>Updated</th><th></th></tr></thead>
           <tbody>

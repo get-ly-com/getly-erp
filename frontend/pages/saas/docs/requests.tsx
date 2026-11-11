@@ -144,7 +144,7 @@ function RequestsApp() {
         <div className={d.segmented} role="group" aria-label="Show">
           {FILTERS.map((f) => <button key={f.key} type="button" aria-pressed={show === f.key} onClick={() => setShow(f.key)}>{f.label}</button>)}
         </div>
-        {list && <span className={d.toolbarEnd}>{shown.length} of {list.length}</span>}
+        {list && <span className={d.toolbarEnd} role="status" aria-live="polite">{shown.length} of {list.length}</span>}
       </div>
 
       <input ref={fileInput} type="file" hidden aria-label="Choose the file to send" onChange={(e) => { answer(e.target.files?.[0]); e.target.value = ''; }} />

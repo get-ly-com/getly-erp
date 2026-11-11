@@ -134,6 +134,7 @@ function Tickets() {
             <label className="check"><input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} /> Only tickets given to me</label>
             <label className="check"><input type="checkbox" checked={overdue} onChange={(e) => setOverdue(e.target.checked)} /> Only late tickets</label>
           </div>
+          <p className="sr-only" role="status" aria-live="polite">{loading ? '' : `${list.length} ${list.length === 1 ? 'ticket' : 'tickets'}${query ? ' match' : ''}`}</p>
           <div className={c.items}>
             {loading && [0, 1, 2, 3].map((n) => (
               <div key={n} className={c.item} style={{ gridTemplateColumns: '1fr' }} aria-hidden="true">

@@ -88,6 +88,7 @@ function Nrv() {
       </div>
 
       <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'item' : 'items'} shown</p>
 
       <div className="card">
         <div className="report-filters">

@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -26,6 +27,7 @@ function CouponsApp() {
   const [coupons, setCoupons] = useState<any[] | null>(null);
   const [error, setError] = useState('');
   const [creating, setCreating] = useState(false);
+  const [viewing, setViewing] = useState<any>(null);
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -69,6 +71,7 @@ function CouponsApp() {
       </div>
 
       <ErrorNotice title="Could not load coupons" message={error} onRetry={load} />
+      <p className="sr-only" role="status" aria-live="polite">{list.length} {list.length === 1 ? 'coupon' : 'coupons'} shown</p>
 
       {!coupons ? (error ? null : <SkeletonStats count={3} />) : list.length === 0 ? (
         <div className="card">
@@ -87,7 +90,9 @@ function CouponsApp() {
               <thead><tr><th>Code</th><th>Discount</th><th>Lasts</th><th className="num">Used</th><th>Good until</th><th>Status</th><th /></tr></thead>
               <tbody>
                 {list.map((c) => (
-                  <tr key={c.id}>
+                  <tr key={c.id} tabIndex={0} aria-label={`Open coupon ${c.code}`} style={{ cursor: 'pointer' }}
+                    onClick={(e) => { if (!(e.target as HTMLElement).closest('button, a')) setViewing(c); }}
+                    onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); setViewing(c); } }}>
                     <td className="wrap"><strong>{c.code}</strong><div className="muted small">{c.name}</div></td>
                     <td>{couponLabel(c)}</td>
                     <td>{couponDuration(c)}</td>
@@ -102,6 +107,18 @@ function CouponsApp() {
           </div>
         </>
       )}
+      <Drawer open={!!viewing} title={viewing?.code} subtitle={viewing?.name} onClose={() => setViewing(null)}
+        footer={viewing && canEdit && <button type="button" className="primary" disabled={busy} onClick={() => { setActive(viewing, !viewing.is_active); setViewing(null); }}>{viewing.is_active ? 'Switch off' : 'Switch on'}</button>}>
+        {viewing && (
+          <dl className="stack">
+            <div><dt className="muted small">Discount</dt><dd>{couponLabel(viewing)}</dd></div>
+            <div><dt className="muted small">Lasts</dt><dd>{couponDuration(viewing)}</dd></div>
+            <div><dt className="muted small">Used</dt><dd>{viewing.redemptions}{viewing.max_redemptions ? ` of ${viewing.max_redemptions}` : ''}{Number(viewing.live) > 0 ? `, ${viewing.live} running` : ''}</dd></div>
+            <div><dt className="muted small">Good until</dt><dd>{viewing.valid_until ? formatDate(viewing.valid_until) : 'No end'}</dd></div>
+            <div><dt className="muted small">Status</dt><dd>{viewing.is_active ? 'On' : 'Off'}</dd></div>
+          </dl>
+        )}
+      </Drawer>
 
       {creating && <CouponForm onClose={() => setCreating(false)} onSaved={load} />}
     </div>

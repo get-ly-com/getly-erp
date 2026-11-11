@@ -125,6 +125,7 @@ function RecruitmentApp() {
                   <button role="tab" aria-selected={show === 'all'} className={show === 'all' ? 'active' : ''} onClick={() => setShow('all')}>All jobs</button>
                 </div>
               </div>
+              <p className="sr-only" role="status" aria-live="polite">{`${shown.length} ${shown.length === 1 ? 'job' : 'jobs'} shown`}</p>
               <div className="card table-wrap">
                 <table>
                   <thead><tr><th>Job</th><th>Status</th><th>Pipeline</th><th className="num">Hired</th><th>Hiring manager</th></tr></thead>

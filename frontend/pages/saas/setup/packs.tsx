@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { CountryDetails, IndustryDetails, StatusBadge } from '@/components/PackDetails';
+import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
 import { countryPack, industryPack, type CountryPack, type IndustryPack, type Overview } from '@/lib/packs';
@@ -66,6 +67,7 @@ function Browser() {
       {tab === 'country' && (
         <div className="card table-wrap">
           <input type="search" placeholder="Search countries" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search countries" />
+          <p className="sr-only" role="status" aria-live="polite">{countries.length} {countries.length === 1 ? 'country' : 'countries'}{search ? ' match' : ''}</p>
           <table>
             <thead><tr><th>Country</th><th>Currency</th><th>Status</th><th>Version</th><th /></tr></thead>
             <tbody>
@@ -96,6 +98,7 @@ function Browser() {
                   <td><button type="button" className="ghost" onClick={() => setOpen(open === i.code ? '' : i.code)}>{open === i.code ? 'Hide' : 'View'}</button></td>
                 </tr>
               ))}
+              {data.industries.length === 0 && <tr><td colSpan={3}><EmptyState compact icon="brain" title="No industry packs yet" line="Industry packs show here once they are loaded." /></td></tr>}
             </tbody>
           </table>
         </div>

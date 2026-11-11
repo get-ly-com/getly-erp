@@ -411,6 +411,7 @@ function PartsPanel({ job, editable, locations, onSaved }: { job: any; editable:
               </label>
             )}
             <label>Find a part<input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, SKU or barcode" /></label>
+            {stock && <span className="sr-only" role="status" aria-live="polite">{(stock.items || []).length} parts found</span>}
           </div>
           <div className={s.addPart}>
             <label>Part

@@ -1,7 +1,8 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import { PageHead } from '@/components/AccountingKit';
+import { PageHead, Facts, rowOpener } from '@/components/AccountingKit';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import MarketingNav from '@/components/MarketingNav';
@@ -30,6 +31,7 @@ function PortalApp() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
   const [inviting, setInviting] = useState(false);
+  const [peek, setPeek] = useState<any>(null);
   const [welcome, setWelcome] = useState('');
   const { busy, run } = useSubmit();
 
@@ -140,10 +142,10 @@ function PortalApp() {
         <div className="card"><EmptyState icon="contact" title="Nobody has portal access yet" line="Add a customer or supplier. They get an email telling them how to sign in."
           action={canEdit ? { label: 'New portal user', onClick: () => setInviting(true) } : undefined} /></div>
       ) : (
-        <div className="card table-wrap"><table>
+        <><div className="card table-wrap"><table>
           <thead><tr><th>Person</th><th>Account</th><th>Status</th><th>Last signed in</th><th /></tr></thead>
           <tbody>{data.users.map((u) => (
-            <tr key={u.id}>
+            <tr key={u.id} {...rowOpener(() => setPeek(u))} tabIndex={0} aria-label={`Open ${u.name}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(u); } }}>
               <td><div className={m.who}><strong>{u.name}</strong><span>{u.email}</span></div></td>
               <td>{u.kind === 'supplier' ? <>Supplier · {u.vendor}</> : <>Customer · {u.customer || u.contact}</>}</td>
               <td><span className={`badge ${u.status === 'active' ? 'active' : 'inactive'}`}>{u.status === 'active' ? 'Can sign in' : 'Turned off'}</span>
@@ -158,6 +160,16 @@ function PortalApp() {
             </tr>
           ))}</tbody>
         </table></div>
+        <Drawer open={!!peek} title={peek?.name} subtitle={peek?.email} onClose={() => setPeek(null)}
+          footer={peek ? <button className="primary" onClick={() => { preview(peek); setPeek(null); }} disabled={busy}>View as</button> : undefined}>
+          {peek && <Facts items={[
+            ['Account', peek.kind === 'supplier' ? `Supplier · ${peek.vendor}` : `Customer · ${peek.customer || peek.contact}`],
+            ['Status', peek.status === 'active' ? 'Can sign in' : 'Turned off'],
+            ['Invited', peek.invite_sent_at ? dateTimeText(peek.invite_sent_at) : null],
+            ['Added', dateTimeText(peek.invited_at)],
+            ['Last signed in', peek.last_login_at ? dateTimeText(peek.last_login_at) : 'Not yet'],
+          ]} />}
+        </Drawer></>
       )}
 
       {inviting && <InviteModal data={data} onClose={() => setInviting(false)} onDone={() => { setInviting(false); load(); }} />}

@@ -1,7 +1,8 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { PageHead } from '@/components/AccountingKit';
+import { PageHead, Facts, rowOpener } from '@/components/AccountingKit';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
 import Modal from '@/components/Modal';
@@ -26,6 +27,7 @@ function TemplatesApp() {
   const [rows, setRows] = useState<Template[] | null>(null);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState<Partial<Template> | null>(null);
+  const [peek, setPeek] = useState<any>(null);
   const { busy, run } = useSubmit();
 
   const load = useCallback(async () => {
@@ -59,7 +61,7 @@ function TemplatesApp() {
             <thead><tr><th>Name</th><th>Language</th><th>Kind</th><th>Text</th><th /></tr></thead>
             <tbody>
               {rows.map((t) => (
-                <tr key={t.id}>
+                <tr key={t.id} {...rowOpener(() => setPeek(t))} tabIndex={0} aria-label={`Open ${t.name}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(t); } }}>
                   <td><strong>{t.name}</strong></td>
                   <td>{t.language}</td>
                   <td>{t.category === 'utility' ? 'Utility' : 'Marketing'}
@@ -73,6 +75,18 @@ function TemplatesApp() {
               ))}
             </tbody>
           </table>
+          <Drawer open={!!peek} title={peek?.name} subtitle={peek?.language} onClose={() => setPeek(null)}
+            footer={peek && canEdit ? <button className="primary" onClick={() => { setEditing(peek); setPeek(null); }} disabled={busy}>Edit template</button> : undefined}>
+            {peek && <>
+              <Facts items={[
+                ['Language', peek.language],
+                ['Kind', peek.category === 'utility' ? 'Utility' : 'Marketing'],
+                ['In use', peek.in_use ? 'Yes' : 'No'],
+                ['Note', peek.risks.length > 0 ? 'May be billed as marketing' : null],
+              ]} />
+              <p className="wrap">{peek.body}</p>
+            </>}
+          </Drawer>
         </div>
       )}
       {editing && <TemplateForm start={editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); load(); }} />}

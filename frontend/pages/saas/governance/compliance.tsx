@@ -96,6 +96,7 @@ function ComplianceApp() {
           {fw && (
             <Card title={fw.name} aside={<>{fw.publisher}{fw.source_url && <> · <a href={fw.source_url} target="_blank" rel="noreferrer">Source</a></>}</>}>
               <p className="muted small" style={{ marginTop: 0 }}>{fw.about}</p>
+              <span className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'requirement' : 'requirements'} shown</span>
               <div className="report-filters" style={{ justifyContent: 'space-between' }}>
                 <Tabs<Filter> value={filter} onChange={setFilter} options={[
                   { id: 'all', label: `All (${items.length})` },

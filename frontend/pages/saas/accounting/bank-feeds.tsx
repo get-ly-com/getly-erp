@@ -1,6 +1,7 @@
 import { ChangeEvent, useCallback, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -354,7 +355,8 @@ function Feeds() {
             <option value="review">To review</option><option value="posted">Posted</option><option value="matched">Matched</option><option value="ignored">Ignored</option>
           </select>
         </div>
-        {!lines ? <SkeletonTable rows={5} columns={4} /> : lines.length === 0 ? <p className="muted">Nothing here.</p> : (
+        {lines && <p className="sr-only" role="status" aria-live="polite">{`${lines.length} ${lines.length === 1 ? 'line' : 'lines'}`}</p>}
+        {!lines ? <SkeletonTable rows={5} columns={4} /> : lines.length === 0 ? <EmptyState compact icon="inbox" title="Nothing here" line="No bank lines with this status." /> : (
           <div className="table-wrap"><table>
             <thead><tr><th>Date</th><th>Description</th><th className="num">Amount</th><th>What it is</th></tr></thead>
             <tbody>{lines.map((l) => {
@@ -440,7 +442,7 @@ function Feeds() {
 
       <div className="card">
         <h2>Rules</h2>
-        {rules.length === 0 ? <p className="muted">No rules yet. Post a line and choose “Make a rule” to teach Get-ly.</p> : (
+        {rules.length === 0 ? <EmptyState compact icon="inbox" title="No rules yet" line="Post a line and choose “Make a rule” to teach Get-ly." /> : (
           <div className="table-wrap"><table>
             <thead><tr><th>Rule</th><th>When</th><th>Then</th><th className="num">Used</th><th /></tr></thead>
             <tbody>{rules.map((r) => (

@@ -1,7 +1,9 @@
+import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
 import Modal from '@/components/Modal';
@@ -30,6 +32,7 @@ function Meter({ value, invert }: { value: number | null; invert?: boolean }) {
 function SuppliersApp() {
   const { data, error, reload } = useProcure<any[]>('supplier_scorecard');
   const [editing, setEditing] = useState<any>(null);
+  const [viewing, setViewing] = useState<any>(null);
 
   return (
     <div className="stack">
@@ -54,7 +57,9 @@ function SuppliersApp() {
             </thead>
             <tbody>
               {data.map((row) => (
-                <tr key={row.vendor_id}>
+                <tr key={row.vendor_id} tabIndex={0} aria-label={`Open ${row.name}`} style={{ cursor: 'pointer' }}
+                  onClick={(e) => { if (!(e.target as HTMLElement).closest('button, a')) setViewing(row); }}
+                  onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); setViewing(row); } }}>
                   <td className="wrap"><span className={ops.title}>{row.name}</span>{row.notes && <span className={ops.sub}>{row.notes}</span>}</td>
                   <td><ScoreBadge score={row.score} /></td>
                   <td className="num"><Meter value={row.on_time_pct === null ? null : Number(row.on_time_pct)} />{row.deliveries > 0 && <span className={ops.sub}>{row.deliveries} {row.deliveries === 1 ? 'delivery' : 'deliveries'}</span>}</td>
@@ -76,6 +81,20 @@ function SuppliersApp() {
           </table>
         </div>
       )}
+
+      <Drawer open={!!viewing} title={viewing?.name} subtitle={viewing?.notes} onClose={() => setViewing(null)}
+        footer={viewing && <button className="primary" onClick={() => { setEditing(viewing); setViewing(null); }}>Set lead time</button>}>
+        {viewing && (
+          <dl className="stack">
+            <div><dt className="muted small">Score</dt><dd><ScoreBadge score={viewing.score} /></dd></div>
+            <div><dt className="muted small">On time</dt><dd>{viewing.on_time_pct === null ? 'No data' : pct(viewing.on_time_pct)} ({viewing.deliveries} deliveries)</dd></div>
+            <div><dt className="muted small">Lead time</dt><dd>{viewing.lead_days ? `${viewing.lead_days} days` : 'Not set'}</dd></div>
+            <div><dt className="muted small">Returns</dt><dd>{viewing.return_pct === null ? 'No data' : pct(viewing.return_pct)}</dd></div>
+            <div><dt className="muted small">Spend</dt><dd>{money(viewing.spend)} across {viewing.orders} orders</dd></div>
+            <div><dd><Link href="/saas/accounting/vendors">Open vendors in Accounting</Link></dd></div>
+          </dl>
+        )}
+      </Drawer>
 
       {editing && <TermsForm row={editing} onClose={() => setEditing(null)} onSaved={async () => { setEditing(null); await reload(); toast.success('Saved', { detail: `Planning uses this for ${editing.name}` }); }} />}
     </div>

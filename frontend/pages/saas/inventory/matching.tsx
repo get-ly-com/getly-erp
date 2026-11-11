@@ -53,6 +53,7 @@ function MatchingApp() {
       <PageHead title="Three-way match" line="Each bill is checked against its purchase order and what actually arrived. Bills that don't match are held until someone looks." />
       <InventoryNav />
       <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'order' : 'orders'} shown</p>
 
       {data && (
         <div className={ops.callout}>

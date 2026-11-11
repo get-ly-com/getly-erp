@@ -97,6 +97,7 @@ function TravelApp() {
         <div className="card"><EmptyState compact tone={filter === 'approve' ? 'done' : 'plain'} icon={filter === 'approve' ? 'check' : 'inbox'} title={filter === 'approve' ? 'All caught up' : 'Nothing here'} line={filter === 'approve' ? 'No trip is waiting for your approval.' : 'Try another filter.'} /></div>
       ) : (
         <div className="card table-wrap">
+          <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'trip' : 'trips'} shown</p>
           <table>
             <thead><tr><th>Trip</th><th>Who</th><th>To</th><th>Dates</th><th className="num">Estimate</th><th className="num">Spent</th><th>Policy</th><th>Status</th></tr></thead>
             <tbody>

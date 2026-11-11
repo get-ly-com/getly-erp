@@ -105,6 +105,7 @@ function KeysApp() {
         </div>
       </div>
 
+      <p className="sr-only" role="status" aria-live="polite">{data.api_keys.filter((k: any) => !k.revoked_at).length} active API keys of {data.api_keys.length}</p>
       <div className="card table-wrap">
         <table>
           <thead><tr><th>Name</th><th>Key</th><th>Can</th><th>Made</th><th>Last used</th><th>Status</th><th /></tr></thead>

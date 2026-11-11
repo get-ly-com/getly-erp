@@ -1,7 +1,9 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useState, KeyboardEvent } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
-import { Amount, PageHead, StatusPill, styles } from '@/components/AccountingKit';
+import { Amount, PageHead, StatusPill, styles, Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
+import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -10,11 +12,24 @@ import { toast } from '@/components/Toast';
 import { api, formatDate, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 
+// Opens the side panel on click, Enter or Space, so the row works without a mouse
+const openable = (label: string, open: () => void) => ({
+  ...rowOpener(open),
+  tabIndex: 0,
+  'aria-label': label,
+  onKeyDown: (event: KeyboardEvent<HTMLTableRowElement>) => {
+    if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    open();
+  }
+});
+
 export default function Revenue() {
   return <AppShell><RevenueApp /></AppShell>;
 }
 
 function RevenueApp() {
+  const [open, setOpen] = useState<any | null>(null);
   const [schedules, setSchedules] = useState<any[]>([]);
   const [invoices, setInvoices] = useState<any[]>([]);
   const [through, setThrough] = useState(today());
@@ -74,6 +89,14 @@ function RevenueApp() {
         <button className="primary" onClick={() => setAdding(true)}>New schedule</button>
       </PageHead>
 
+      <Drawer open={!!open} title={open?.invoice_number || ''} subtitle={open?.customer_name} onClose={() => setOpen(null)}
+        footer={open?.invoice_id && <Link className="button" href={`/saas/accounting/invoice/${open.invoice_id}`}>Open invoice</Link>}>
+        {open && (
+          <Facts items={[['Customer', open.customer_name || '—'], ['From', formatDate(open.start_date)], ['Months', open.months], ['Total', <Amount key="t" value={open.total} />],
+            ['Earned', <Amount key="e" value={open.earned} />], ['Deferred', <Amount key="d" value={open.deferred} />], ['Status', <StatusPill key="s" status={open.status} />]]} />
+        )}
+      </Drawer>
+      {!loading && <p className="sr-only" role="status" aria-live="polite">{`${schedules.length} ${schedules.length === 1 ? 'revenue schedule' : 'revenue schedules'}`}</p>}
       <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
@@ -96,7 +119,7 @@ function RevenueApp() {
             </thead>
             <tbody>
               {schedules.map((schedule) => (
-                <tr key={schedule.id}>
+                <tr key={schedule.id} {...openable(`Open revenue schedule for ${schedule.invoice_number}`, () => setOpen(schedule))}>
                   <td>{schedule.invoice_number}</td>
                   <td className="wrap">{schedule.customer_name}</td>
                   <td>{formatDate(schedule.start_date)}</td>

@@ -236,6 +236,7 @@ function LeaveApp() {
             ))}
           </div>
         </div>
+        <p className="sr-only" role="status" aria-live="polite">{ready ? `${history.length} ${history.length === 1 ? 'request' : 'requests'} shown` : ''}</p>
         {!ready ? <SkeletonTable rows={4} columns={5} /> : history.length === 0 ? (
           <EmptyState compact icon="leave" title={filter ? `Nothing ${LEAVE_WORDS[filter].toLowerCase()}` : 'No requests yet'}
             line={askable.length ? 'Ask for time off and it shows up here.' : 'Requests you can see show up here.'}

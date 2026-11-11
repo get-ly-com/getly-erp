@@ -342,6 +342,7 @@ function VarianceReport({ versionId, through }: { versionId: string; through: st
         </label>
       </div>
       <ErrorNotice message={error} />
+      {data && <p className="sr-only" role="status" aria-live="polite">{`${rows.length} ${rows.length === 1 ? 'line' : 'lines'}`} in {period}</p>}
       {!data ? <SkeletonTable rows={5} columns={8} /> : rows.length === 0 ? <p className="muted">No lines in this period.</p> : (
         <table>
           <thead>

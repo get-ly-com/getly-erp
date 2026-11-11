@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { FilterPills, PageHead } from '@/components/AccountingKit';
@@ -148,7 +149,7 @@ function PayBill({ data, canEdit, onDone }: { data: Overview; canEdit: boolean; 
       )}
       <div className="card table-wrap">
         <h2>Withholding history</h2>
-        {data.deductions.length === 0 ? <p className="muted">Nothing withheld yet.</p> : (
+        {data.deductions.length === 0 ? <EmptyState compact icon="money" title="Nothing withheld yet" line="Tax withheld from vendor payments shows here." /> : (
           <table>
             <thead><tr><th>Date</th><th>Bill</th><th>Vendor</th><th className="num">Settled</th><th className="num">Rate</th><th className="num">Withheld</th><th className="num">Paid</th><th>Certificate</th><th>Paid over</th></tr></thead>
             <tbody>{data.deductions.map((d) => (
@@ -203,7 +204,7 @@ function Rules({ data, canEdit, onDone }: { data: Overview; canEdit: boolean; on
         </form>
       )}
       <div className="card table-wrap">
-        {data.rules.length === 0 ? <p className="muted">No rules yet.</p> : (
+        {data.rules.length === 0 ? <EmptyState compact icon="money" title="No rules yet" line="Add a withholding rate for a payment type." /> : (
           <table>
             <thead><tr><th>Name</th><th>Vendor type</th><th>Country</th><th>Service</th><th className="num">Rate</th><th className="num">Threshold</th><th>Status</th><th /></tr></thead>
             <tbody>{data.rules.map((r) => (
@@ -317,7 +318,7 @@ function Certificates({ data, canEdit, onDone }: { data: Overview; canEdit: bool
         </form>
       )}
       <div className="card table-wrap">
-        {data.certificates.length === 0 ? <p className="muted">No certificates yet.</p> : (
+        {data.certificates.length === 0 ? <EmptyState compact icon="money" title="No certificates yet" /> : (
           <table>
             <thead><tr><th>Number</th><th>Vendor</th><th>Period</th><th className="num">Gross</th><th className="num">Withheld</th><th /></tr></thead>
             <tbody>{data.certificates.map((c) => (
@@ -371,7 +372,7 @@ function Remit({ data, canEdit, onDone }: { data: Overview; canEdit: boolean; on
         </form>
       )}
       <div className="card table-wrap">
-        {data.remittances.length === 0 ? <p className="muted">Nothing paid over yet.</p> : (
+        {data.remittances.length === 0 ? <EmptyState compact icon="money" title="Nothing paid over yet" /> : (
           <table>
             <thead><tr><th>Number</th><th>Date</th><th>Period</th><th>Bank</th><th>Reference</th><th className="num">Amount</th></tr></thead>
             <tbody>{data.remittances.map((m) => (

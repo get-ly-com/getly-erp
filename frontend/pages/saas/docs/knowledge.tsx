@@ -225,6 +225,7 @@ function KnowledgeApp() {
       <div className={d.split}>
         <aside className={`${d.rail} ${d.kbRail}`} aria-label="Pages">
           <input type="search" aria-label="Search the knowledge base" placeholder="Search pages" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <span className="sr-only" role="status" aria-live="polite">{results ? `${results.length} ${results.length === 1 ? 'page' : 'pages'} found` : ''}</span>
           {results ? (
             results.length === 0 ? <p className="muted" style={{ padding: '4px 8px' }}>No page mentions “{search.trim()}”.</p> : (
               <ul className={d.tree}>

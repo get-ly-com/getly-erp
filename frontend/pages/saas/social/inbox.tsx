@@ -135,6 +135,7 @@ function Inbox() {
 
       {error && <ErrorNotice message={error} onRetry={() => load()} />}
       {!data && !error && <SkeletonTable rows={4} columns={3} />}
+      {data && <p className="sr-only" role="status" aria-live="polite">{items.length} {items.length === 1 ? 'message' : 'messages'} shown</p>}
       {data && items.length === 0 && (
         <div className="card">
           {filters.status === 'open' && !filters.search && !filters.assigned && !filters.platform && !filters.account_id ? (

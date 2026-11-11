@@ -83,6 +83,7 @@ function PlanApp() {
       </PageHead>
       <InventoryNav />
       <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'item' : 'items'} shown</p>
 
       {!data ? <SkeletonStats count={4} /> : (
         <div className="stats">

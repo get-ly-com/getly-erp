@@ -2,6 +2,8 @@ import Link from 'next/link';
 import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, Fragment, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import { Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -24,6 +26,7 @@ function OrdersApp() {
   const [adding, setAdding] = useState(false);
   const [paying, setPaying] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
+  const [peek, setPeek] = useState<any>(null);
   const { busy, run } = useSubmit();
 
   const line = 'Orders from buyers, split per seller, with your fee and what each seller is owed.';
@@ -129,7 +132,7 @@ function OrdersApp() {
               <thead><tr><th>Payout</th><th>Seller</th><th>Up to</th><th className="num">Sales</th><th className="num">Fees</th><th className="num">Pay seller</th><th>Bill</th><th /></tr></thead>
               <tbody>
                 {data.payouts.map((p: any) => (
-                  <tr key={p.id}>
+                  <tr key={p.id} {...rowOpener(() => setPeek(p))} tabIndex={0} aria-label={`Open ${p.number}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(p); } }}>
                     <td><strong>{p.number}</strong><div className={s.sub}>{formatDate(p.run_date)}</div></td>
                     <td>{p.seller}</td>
                     <td>{formatDate(p.period_end)}</td>
@@ -142,6 +145,18 @@ function OrdersApp() {
                 ))}
               </tbody>
             </table>
+            <Drawer open={!!peek} title={peek?.number} subtitle={peek?.seller} onClose={() => setPeek(null)}
+              footer={peek && manager && peek.status === 'billed' && ['draft', 'void', undefined, null].includes(peek.bill_status) ? <button onClick={() => { voidPayout(peek); setPeek(null); }} disabled={busy}>Void payout</button> : undefined}>
+              {peek && <Facts items={[
+                ['Run on', formatDate(peek.run_date)],
+                ['Up to', formatDate(peek.period_end)],
+                ['Sales', cash(peek.gross, peek.currency)],
+                ['Fees', cash(peek.fees, peek.currency)],
+                ['Pay seller', cash(peek.net, peek.currency)],
+                ['Bill', peek.bill_number ? <Link href="/saas/accounting/bills">{peek.bill_number} · {peek.bill_status}</Link> : null],
+                ['Status', <Badge status={peek.status} />],
+              ]} />}
+            </Drawer>
           </div>
         )}
       </div>

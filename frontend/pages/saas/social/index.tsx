@@ -192,6 +192,7 @@ function Planner() {
             <button type="button" className={view === 'calendar' ? ss.on : ''} aria-pressed={view === 'calendar'} onClick={() => setView('calendar')}>Calendar</button>
             <button type="button" className={view === 'list' ? ss.on : ''} aria-pressed={view === 'list'} onClick={() => setView('list')}>List</button>
           </div>
+          <p className="sr-only" role="status" aria-live="polite">{posts.length} {posts.length === 1 ? 'post' : 'posts'} shown</p>
           <div className="report-filters">
             <label>Campaign
               <select value={filters.campaign} onChange={(e) => setFilter('campaign', e.target.value)}>

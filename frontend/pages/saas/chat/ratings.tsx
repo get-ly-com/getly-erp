@@ -42,6 +42,7 @@ function Ratings() {
       </div>
       <p className="muted small">When a chat is closed, the visitor can rate it from 1 to 5 and leave a comment. A rating of 1 or 2 alerts the person who had the chat. You can turn ratings off in Settings.</p>
       <ErrorNotice message={error} onRetry={() => setTick((n) => n + 1)} />
+      <p className="sr-only" role="status" aria-live="polite">{stats ? `${stats.count || 0} ratings in this period` : ''}</p>
       {!stats && !error && <><SkeletonStats count={3} /><SkeletonTable rows={5} columns={3} /></>}
       {stats && !stats.count && (
         <div className="card"><EmptyState icon="star" title="No ratings in this period" line="When a chat closes, the visitor can rate it. Their scores show up here." /></div>

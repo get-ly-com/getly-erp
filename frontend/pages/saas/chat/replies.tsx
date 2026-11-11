@@ -69,6 +69,7 @@ function Replies() {
       </div>
       <p className="muted small">In a chat, type <span className="kbd">/</span> and the shortcut (for example /refund), then press <span className="kbd">Tab</span> or <span className="kbd">Enter</span> to put the reply in. Write {'{name}'} for the visitor's first name. Up to 200.</p>
       <ErrorNotice message={error} onRetry={() => { load(); }} />
+      <p className="sr-only" role="status" aria-live="polite">{loading ? '' : query ? `${shown.length} of ${rows.length} saved replies match` : `${rows.length} saved replies`}</p>
       {loading ? <SkeletonTable rows={4} columns={3} /> : rows.length === 0 ? (
         <div className="card">
           <EmptyState icon="chat" title="No saved replies yet" line="Save the answers you type most, like refunds or delivery times, and reply in a keystroke."

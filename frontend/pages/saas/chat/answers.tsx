@@ -125,6 +125,7 @@ function Answers() {
       <div className="report-filters">
         <input type="search" aria-label="Search answers" placeholder="Search questions, keywords and answers" value={search} onChange={(e) => setSearch(e.target.value)} />
       </div>
+      <p className="sr-only" role="status" aria-live="polite">{loading ? '' : query ? `${visible.length} of ${answers.length} answers match` : `${answers.length} answers`}</p>
       {loading ? <SkeletonTable rows={5} columns={5} /> : !answers.length ? (
         <div className="card">
           <EmptyState icon="assistant" title="Teach the bot its first answer"

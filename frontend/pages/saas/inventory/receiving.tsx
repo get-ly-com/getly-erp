@@ -45,6 +45,7 @@ function ReceivingApp() {
       <PageHead title="Goods in" line="Record what arrives against its purchase order, even a part delivery. Stock goes on the shelf straight away." />
       <InventoryNav />
       <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'order' : 'orders'} shown</p>
 
       {!data ? <SkeletonStats count={3} /> : (
         <div className="stats">

@@ -70,6 +70,7 @@ function ServiceList() {
       )}
 
       {!services ? (error ? null : <><SkeletonStats count={4} /><div className="card"><SkeletonTable rows={5} columns={6} /></div></>) : (<>
+      <p className="sr-only" role="status" aria-live="polite">{list.length} services, {live} bookable now</p>
       {list.length > 0 && (
         <div className="stats">
           <div className="card"><div className="stat-label">Services</div><div className="stat-value">{list.length}</div></div>

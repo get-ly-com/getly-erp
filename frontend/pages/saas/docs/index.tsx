@@ -254,7 +254,7 @@ function DocumentsApp() {
 
           {!docs && !found ? <SkeletonTable rows={5} columns={4} /> : (
             <>
-              {found && <p className="muted" style={{ margin: 0 }}>{found.length} result{found.length === 1 ? '' : 's'} for “{search.trim()}” in all workspaces</p>}
+              <p className={found ? 'muted' : 'sr-only'} style={{ margin: 0 }} role="status" aria-live="polite">{found && <>{found.length} result{found.length === 1 ? '' : 's'} for “{search.trim()}” in all workspaces</>}</p>
               {!found && view === 'files' && childFolders.length === 0 && here.length === 0 ? (
                 <div className="card">
                   <EmptyState icon="inbox" title={folderId ? 'This folder is empty' : `Nothing in ${workspace?.name || 'this workspace'} yet`}

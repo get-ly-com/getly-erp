@@ -1,6 +1,8 @@
 import { FormEvent, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
+import { Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -23,6 +25,7 @@ function Accounts() {
   const [accounts, setAccounts] = useState<any[] | null>(null);
   const [canEdit, setCanEdit] = useState(false);
   const [editing, setEditing] = useState<any>(null);
+  const [peek, setPeek] = useState<any>(null);
   const [error, setError] = useState('');
 
   const load = async () => {
@@ -81,7 +84,7 @@ function Accounts() {
             <thead><tr><th>Account</th><th>Profile</th><th className="num">Text limit</th><th>Status</th><th /></tr></thead>
             <tbody>
               {accounts.map((account) => (
-                <tr key={account.id}>
+                <tr key={account.id} {...rowOpener(() => setPeek(account))} tabIndex={0} aria-label={`Open ${account.handle}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(account); } }}>
                   <td>
                     <span className={ss.accountRow}>
                       <PlatformMark platform={account.platform} large />
@@ -107,6 +110,15 @@ function Accounts() {
               ))}
             </tbody>
           </table>
+          <Drawer open={!!peek} title={peek?.handle} subtitle={peek ? PLATFORMS[peek.platform as keyof typeof PLATFORMS]?.name : ''} onClose={() => setPeek(null)}
+            footer={peek && canEdit ? <button className="primary" onClick={() => { setEditing({ ...peek, profile_url: peek.profile_url || '' }); setPeek(null); }}>Edit account</button> : undefined}>
+            {peek && <Facts items={[
+              ['Platform', PLATFORMS[peek.platform as keyof typeof PLATFORMS]?.name],
+              ['Status', peek.is_active ? 'On' : 'Off'],
+              ['Text limit', PLATFORMS[peek.platform as keyof typeof PLATFORMS]?.limit.toLocaleString()],
+              ['Profile', peek.profile_url ? <a href={peek.profile_url} target="_blank" rel="noopener noreferrer">Open profile</a> : 'No link'],
+            ]} />}
+          </Drawer>
         </div>
       )}
 

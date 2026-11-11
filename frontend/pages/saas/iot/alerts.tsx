@@ -54,6 +54,7 @@ function IotAlertsApp() {
   return (
     <div className="stack">
       <IotNav />
+      {data && <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'alert' : 'alerts'} shown</p>}
       <div className="page-head">
         <div>
           <h1>Alerts</h1>

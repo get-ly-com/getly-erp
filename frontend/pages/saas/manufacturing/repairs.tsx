@@ -117,6 +117,7 @@ function RepairsApp() {
       </div>
 
       <ErrorNotice message={error} onRetry={() => load()} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'repair' : 'repairs'} shown</p>
 
       {!repairs ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>

@@ -49,6 +49,7 @@ function GoalsApp() {
           <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} /> Show people without goals too
           </label>
+          <p className="sr-only" role="status" aria-live="polite">{`${shown.length} ${shown.length === 1 ? 'person' : 'people'} shown`}</p>
 
           {shown.length === 0 ? (
             <div className="card">

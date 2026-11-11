@@ -74,6 +74,7 @@ function ProductsApp() {
     <div className="stack">
       <ShopNav />
       {head}
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'product' : 'products'} shown</p>
       {rows.length === 0 ? (
         <div className="card"><EmptyState icon="inventory" title="No items yet" line="Add the things you sell in Inventory, with a price, and they show up here." action={{ label: 'Go to Inventory', href: '/saas/inventory' }} /></div>
       ) : (

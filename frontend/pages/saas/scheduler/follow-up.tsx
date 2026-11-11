@@ -71,6 +71,7 @@ function FollowUpList() {
         </select>
       </div>
       <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{lists.to_remind.length} to remind, {lists.to_mark.length} to mark{busy ? ', saving' : ''}</p>
 
       <div className="card">
         <h2>Remind before the booking (next 2 days)</h2>

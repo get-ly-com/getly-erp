@@ -111,7 +111,8 @@ function InboundApp() {
         Anyone who knows the address can send leads, so treat it like a password.
       </p>
       <ErrorNotice message={error} onRetry={() => { load(); }} />
-      {notice && <p className="notice">{notice}</p>}
+      {notice && <p className="notice" role="status" aria-live="polite">{notice}</p>}
+      <p className="sr-only" role="status" aria-live="polite">{hooks.length} incoming webhooks, {hooks.filter((h) => h.enabled).length} on</p>
 
       <div className="card table-wrap">
         <table>

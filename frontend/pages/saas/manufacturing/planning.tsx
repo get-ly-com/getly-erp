@@ -116,6 +116,7 @@ function PlanningApp() {
       </div>
 
       <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'plan' : 'plans'} shown</p>
 
       {!inputs ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>

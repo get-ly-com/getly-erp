@@ -273,7 +273,7 @@ function RunForm({ def, row, onClose, onDone }: { def: SourceDef; row?: Row; onC
         {def.cost === 'your_key' && <p className="muted" style={{ fontSize: 13 }}>This uses credits on your {def.name} account.</p>}
         <ErrorNotice message={error} />
         {out && (
-          <div style={{ marginTop: 8 }}>
+          <div style={{ marginTop: 8 }} role="status" aria-live="polite">
             {out.check && <p><strong>{out.check.summary}</strong></p>}
             {out.preview.length === 0 ? <p className="muted">Nothing found for that.</p> : (
               <ul style={{ paddingLeft: 18 }}>

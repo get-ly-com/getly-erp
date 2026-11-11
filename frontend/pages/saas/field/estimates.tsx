@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import { Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import FieldNav from '@/components/FieldNav';
 import Icon from '@/components/Icon';
@@ -34,6 +36,7 @@ function EstimatesApp() {
   const [error, setError] = useState('');
   const [editing, setEditing] = useState<any>(null);
   const [sharing, setSharing] = useState<any>(null);
+  const [peek, setPeek] = useState<any>(null);
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -107,7 +110,7 @@ function EstimatesApp() {
             <thead><tr><th>Estimate</th><th>Customer</th><th className="num">Options</th><th>Status</th><th /></tr></thead>
             <tbody>
               {list.map((e) => (
-                <tr key={e.id}>
+                <tr key={e.id} {...rowOpener(() => setPeek(e))} tabIndex={0} aria-label={`Open ${e.label}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(e); } }}>
                   <td><strong>{e.label}</strong><div className="muted">{e.title}</div></td>
                   <td>{e.customer_name}</td>
                   <td className="num">{e.low_total === e.high_total ? money(e.low_total, e.currency) : `${money(e.low_total, e.currency)} – ${money(e.high_total, e.currency)}`}</td>
@@ -132,6 +135,21 @@ function EstimatesApp() {
               ))}
             </tbody>
           </table>
+          <Drawer open={!!peek} title={peek?.label} subtitle={peek?.title} onClose={() => setPeek(null)}
+            footer={peek ? <>
+              {peek.status !== 'draft' && <button onClick={() => { setSharing(peek); setPeek(null); }}>Link</button>}
+              {canEdit && (peek.status === 'draft' || peek.status === 'sent') && <button className="primary" onClick={() => { setEditing(peek); setPeek(null); }}>Edit</button>}
+            </> : undefined}>
+            {peek && <Facts items={[
+              ['Customer', peek.customer_name],
+              ['Options', peek.low_total === peek.high_total ? money(peek.low_total, peek.currency) : `${money(peek.low_total, peek.currency)} – ${money(peek.high_total, peek.currency)}`],
+              ['Status', STATUS[peek.status]?.[0] || peek.status],
+              ['Opened', peek.viewed_at ? formatDate(peek.viewed_at) : null],
+              ['Signed by', peek.signed_name],
+              ['Job', peek.job_id ? <Link href={`/saas/field/jobs/${peek.job_id}`}>{peek.job_number}</Link> : null],
+              ['Declined because', peek.decline_reason],
+            ]} />}
+          </Drawer>
         </div>
       )}
 

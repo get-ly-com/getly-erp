@@ -68,6 +68,7 @@ function PlansApp() {
       </div>
 
       <ErrorNotice title="Could not load plans" message={error} onRetry={load} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'plan' : 'plans'} shown</p>
 
       {archived.length > 0 && (
         <div className={s.toolbar}>

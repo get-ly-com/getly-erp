@@ -77,6 +77,7 @@ function HoursApp() {
       <SchedulerNav />
       <div className="page-head"><div><h1>Opening hours</h1><p className="muted">When customers can book you, and the days you are closed.</p></div></div>
       <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{team.length} people, {daysOff.length} days off coming up{busy ? ', saving' : ''}</p>
 
       <div className="card table-wrap">
         <h2>Team</h2>

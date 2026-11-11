@@ -94,6 +94,7 @@ function RentalsApp() {
       </div>
 
       <ErrorNotice title="Could not load rentals" message={error} onRetry={refresh} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'rental' : 'rentals'} shown</p>
 
       {!orders ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>

@@ -149,7 +149,7 @@ function Bookings() {
           </div>
         </div>
 
-        <p className="muted" aria-live="polite" style={{ margin: 'var(--s-2) 0' }}>
+        <p className="muted" role="status" aria-live="polite" style={{ margin: 'var(--s-2) 0' }}>
           {booked === 1 ? '1 booking' : `${booked} bookings`} and {calendar.meetings.length === 1 ? '1 video meeting' : `${calendar.meetings.length} video meetings`} {view === 'week' ? 'this week' : 'on this day'}{staff ? ' for the selected person' : ''}.
         </p>
 

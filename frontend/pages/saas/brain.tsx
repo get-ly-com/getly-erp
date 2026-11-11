@@ -188,9 +188,10 @@ function Brain() {
             <p className={s.readOnlyBanner}><Icon name="info" size={15} />Only owners and admins can approve ideas. You can read every idea and the reasons behind it.</p>
           )}
           <ErrorNotice message={loadError} onRetry={load} />
+          <p className="sr-only" role="status" aria-live="polite">{ideas === null || thinking.busy ? '' : `${shown.length} ${shown.length === 1 ? 'idea' : 'ideas'} in this tab`}</p>
 
           {thinking.busy && (
-            <div className={s.thinkingBox} aria-live="polite">
+            <div className={s.thinkingBox} role="status" aria-live="polite">
               <p><Icon name="brain" size={16} />The Brain is reading your numbers…</p>
               <div className={s.shimmerCard} /><div className={s.shimmerCard} />
             </div>
