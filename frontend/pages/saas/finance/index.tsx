@@ -3,6 +3,7 @@ import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Meter, Stat } from '@/components/FinanceKit';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { Centre, Reminders, TIER_LABEL, Tier, detectTier, measure } from '@/lib/command';
@@ -79,7 +80,7 @@ function CommandApp() {
   const m = useMemo(() => (centre && overview ? measure({ centre, overview, weeks, portfolio, tbill, sofr, reminders }) : null), [centre, overview, weeks, portfolio, tbill, sofr, reminders]);
 
   if (error) {
-    return <FinancePage title={TITLE} line={LINE}><div className="card"><EmptyState icon="error" title="The command centre didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></FinancePage>;
+    return <FinancePage title={TITLE} line={LINE}><ErrorNotice title="The command centre didn’t load" message={error} onRetry={load} /></FinancePage>;
   }
   if (!centre || !overview || !m) {
     return <FinancePage title={TITLE} line={LINE}><SkeletonStats count={4} /><SkeletonTable rows={5} columns={3} /></FinancePage>;

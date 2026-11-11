@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { ChangeEvent, FormEvent, PointerEvent, useEffect, useRef, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import FieldAlerts from '@/components/FieldAlerts';
 import FieldNav from '@/components/FieldNav';
 import {
@@ -68,7 +69,10 @@ function JobApp() {
       <div className="stack">
         <FieldNav />
         {error ? (
-          <div className="card"><EmptyState icon="search" title="Job not found" line={error} action={{ label: 'Back to jobs', href: '/saas/field' }} /></div>
+          <>
+            <ErrorNotice title="Could not open this job" message={error} onRetry={load} />
+            <p><Link href="/saas/field">Back to jobs</Link></p>
+          </>
         ) : (
           <div aria-hidden="true" style={{ display: 'grid', gap: 16 }}><SkeletonText lines={2} /><SkeletonStats count={3} /><SkeletonText lines={6} /></div>
         )}

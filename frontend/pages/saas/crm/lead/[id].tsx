@@ -15,6 +15,7 @@ import { api, formatDate, queryId } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { whatsappLink, whatsappNumber } from '@/lib/whatsapp';
 import styles from '@/styles/crm.module.css';
+import ErrorNotice from '@/components/ErrorNotice';
 
 export default function Lead() {
   return <AppShell><LeadApp /></AppShell>;
@@ -83,7 +84,7 @@ function LeadApp() {
   return (
     <div className="stack">
       <CrmNav />
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
       {!lead && !error && <RecordSkeleton />}
       {lead && (
         <>

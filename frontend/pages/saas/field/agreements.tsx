@@ -238,7 +238,7 @@ function AgreementForm({ agreement, jobTypes, onClose, onSaved }: { agreement: a
           </label>
           <label style={{ gridColumn: '1 / -1' }}>Notes for each visit<textarea rows={3} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{agreement ? 'Save' : 'Create agreement'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

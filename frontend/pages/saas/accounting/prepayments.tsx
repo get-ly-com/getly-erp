@@ -1,4 +1,5 @@
 import { FormEvent, Fragment, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
@@ -57,7 +58,7 @@ function PrepaymentsApp() {
   });
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
   const savePrepayment = (event: FormEvent) => {
@@ -134,7 +135,7 @@ function PrepaymentsApp() {
           : <button className="primary" onClick={() => setAForm({ name: '', amount: '', date: endOfMonth, expense: data.expense_accounts[0]?.id || '', recurring: false })}>Add accrual</button>}
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <p>Prepayments (1250) <strong>{money(data.balance_1250)}</strong> · Accrued expenses (2550) <strong>{money(data.balance_2550)}</strong>

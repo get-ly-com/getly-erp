@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -94,7 +95,7 @@ function CountriesApp() {
         </div>
       </div>
 
-      {error && <div className="card" role="alert"><EmptyState icon="error" title="Countries didn’t load" line={error} action={{ label: 'Try again', onClick: load }} compact /></div>}
+      {error && <ErrorNotice title="Countries didn’t load" message={error} onRetry={load} />}
       {!packs && !error && <div className="stack" role="status" aria-label="Loading countries"><SkeletonStats count={3} /><div className="card"><SkeletonTable rows={4} /></div></div>}
 
       {packs && (

@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -67,7 +68,7 @@ function CouponsApp() {
         {canEdit && <button className="primary" onClick={() => setCreating(true)}><Icon name="plus" size={16} /> New coupon</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title="Could not load coupons" message={error} onRetry={load} />
 
       {!coupons ? (error ? null : <SkeletonStats count={3} />) : list.length === 0 ? (
         <div className="card">

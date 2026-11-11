@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
@@ -211,7 +212,7 @@ function CampaignForm({ campaign, tags, onClose, onSaved }: { campaign: Partial<
           <span className={m.hint}>{reach == null ? '' : `${reach} opted-in ${reach === 1 ? 'number' : 'numbers'}.`} Numbers that haven’t agreed to texts are never included.</span>
         </label>
         <div className="card" style={{ whiteSpace: 'pre-wrap', background: 'var(--surface-2, transparent)' }}><span className="muted small">Preview</span><br />{preview}</div>
-        {error && <p className="error" role="alert">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions"><button className="primary" disabled={busy}>{campaign.id ? 'Save' : 'Make draft'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -221,10 +222,11 @@ function CampaignForm({ campaign, tags, onClose, onSaved }: { campaign: Partial<
 function CampaignDetail({ id, onClose }: { id: string; onClose: () => void }) {
   const [d, setD] = useState<any>(null);
   const [error, setError] = useState('');
-  useEffect(() => { rpc('marketing', 'sms_campaign', { p_id: id }).then(setD).catch((err) => setError(err.message)); }, [id]);
+  const fetchOne = () => { setError(''); rpc('marketing', 'sms_campaign', { p_id: id }).then(setD).catch((err) => setError(err.message)); };
+  useEffect(fetchOne, [id]);
   return (
     <Modal title={d?.campaign?.name || 'Campaign'} onClose={onClose}>
-      {error ? <p className="error" role="alert">{error}</p> : !d ? <SkeletonTable rows={4} columns={3} /> : (
+      {error ? <ErrorNotice message={error} onRetry={fetchOne} /> : !d ? <SkeletonTable rows={4} columns={3} /> : (
         <div className="stack">
           <div className="card" style={{ whiteSpace: 'pre-wrap' }}>{d.preview}</div>
           <div className="table-wrap">
@@ -398,7 +400,7 @@ function ConnectionCard({ connection, admin, onSaved }: { connection: Connection
           </div>
           <span className={m.hint}>The country code is for numbers written the local way. The price is from Twilio’s pricing page and is only used for the estimate before you send.</span>
         </fieldset>
-        {problem && <p className="error" role="alert">{problem}</p>}
+        {problem && <ErrorNotice message={problem} />}
         {admin ? <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div> : <p className="muted small">Only an owner or admin can change the connection.</p>}
       </form>
       <h4 style={{ marginBottom: 4 }}>STOP replies and delivery reports</h4>

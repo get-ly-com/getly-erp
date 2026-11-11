@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -170,7 +171,7 @@ function ApproveForm({ reg, onClose, onSaved }: { reg: any; onClose: () => void;
           </label>
         </div>
         <label style={{ display: 'grid', gap: 6, marginTop: 12 }}>Note (optional)<input maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} /></label>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Approve</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -201,7 +202,7 @@ function RejectForm({ reg, onClose, onSaved }: { reg: any; onClose: () => void; 
     <Modal title={`Reject ${reg.company_name}`} onClose={onClose}>
       <form onSubmit={submit}>
         <label style={{ display: 'grid', gap: 6 }}>Reason the partner will see<textarea required rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} /></label>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="danger" disabled={busy}>Reject</button>
           <button type="button" onClick={onClose}>Cancel</button>

@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
@@ -158,7 +159,7 @@ function IncomeTaxApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
   const r = data.rate === null ? null : Number(data.rate);
@@ -171,7 +172,7 @@ function IncomeTaxApp() {
       <AccountingNav />
       <PageHead title="Income tax" line="IAS 12: book current tax on this period's taxable profit, and deferred tax on the differences between what your books and the tax authority say assets and liabilities are worth." />
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <p>Income tax payable <strong>{money(data.balances.payable)}</strong> · deferred tax asset <strong>{money(data.balances.dta)}</strong>{Number(data.balances.dta_losses) !== 0 && <> (on tax losses {money(data.balances.dta_losses)})</>} · deferred tax liability <strong>{money(data.balances.dtl)}</strong></p>

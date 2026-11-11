@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -101,7 +102,7 @@ function ConsolidationApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={6} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={6} columns={5} />}</div>;
   }
 
   const companies = data.companies || [];
@@ -148,7 +149,7 @@ function ConsolidationApp() {
       <AccountingNav />
       <PageHead title="Consolidation" line="Group accounts under IFRS 10, IFRS 3 and IAS 21: translate each company, take out intercompany balances and trading, and replace the investment with goodwill and non-controlling interests. Nothing here posts to any company's books." />
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       {!data.group ? (
         <div className="card"><p className="muted">This company is not in a group. Set one up under Group companies first.</p></div>
@@ -179,7 +180,7 @@ function ConsolidationApp() {
                 </p>
               </div>
 
-              <div className="card table-wrap">
+              <div className="card table-wrap" aria-live="polite">
                 <h2>Consolidated balance sheet worksheet</h2>
                 {rowsTable(sheet.balance_sheet, sheet.companies)}
               </div>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -68,7 +69,7 @@ function ReportsApp() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
       {!data ? (!error && <><SkeletonStats count={4} /><SkeletonTable rows={4} columns={6} /></>) : data.applicants === 0 ? (
         <div className="card"><EmptyState icon="chart" title="Nothing to report yet" line="Once people apply for your jobs, their progress shows up here." /></div>
       ) : (

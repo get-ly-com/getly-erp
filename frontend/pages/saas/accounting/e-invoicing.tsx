@@ -4,6 +4,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { Amount, DrawerActions, DrawerHero, DrawerSection, Facts, FilterPills, PageHead, rowOpener } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import { celebrate } from '@/components/Celebrate';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -285,7 +286,7 @@ function DocumentDrawer({ id, isDemo, canEdit, onClose, reload }: { id: string |
           {canEdit && doc.status === 'rejected' && <button className="primary" disabled={busy} onClick={reissue}>Issue again</button>}
         </DrawerActions>
       )}>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
       {!doc && !error && <SkeletonTable rows={4} columns={2} />}
       {doc && s && (
         <>
@@ -551,7 +552,7 @@ function ProfileForm({ profile, onDone, onCancel }: { profile: Profile | null; o
       </fieldset>
       {resets && <p className="notice">Changing the environment, VAT number or invoice types starts onboarding again, with a new key and invoice chain.</p>}
       {form.environment === 'production' && <p className="notice">Production is live: every document you issue is reported to ZATCA for tax.</p>}
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
       <div className="form-actions">
         <button className="primary" disabled={busy}>Save</button>
         {onCancel && <button type="button" onClick={onCancel}>Cancel</button>}
@@ -693,7 +694,7 @@ function BuyerForm({ customer, onClose, onSaved }: { customer: Customer; onClose
           <label>Postal code<input maxLength={10} value={form.postal_code} onChange={(ev) => set('postal_code', ev.target.value)} /></label>
         </div>
         <p className="muted small">With a VAT number or ID, this customer’s invoices go as standard (B2B) and ZATCA clears them before they count. Leave both empty for simplified (B2C) invoices.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -799,7 +800,7 @@ function ImportTab({ imported, canEdit, reload }: { imported: Imported[]; canEdi
       </div>
 
       {staged.length > 0 && (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <h2>Check before recording <span className="muted small">{ready.length + waiting.length} of {staged.length} ready</span></h2>
           <table>
             <thead><tr><th>Document</th><th>Buyer</th><th>Date</th><th className="num">VAT</th><th className="num">Total</th><th>Result</th></tr></thead>

@@ -358,7 +358,7 @@ function RequestForm({ request, preset, equipment, vendors, onClose, onSaved }: 
           <label style={{ gridColumn: '1 / -1' }}>Note<textarea rows={2} maxLength={4000} value={form.note} onChange={(e) => set('note', e.target.value)} /></label>
         </div>
         {request?.bill_id && <p className="muted"><Icon name="check" size={14} /> A bill was drafted in Accounting. Change the amount there.</p>}
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">{request ? 'Save' : 'Log request'}</button>
           {request && !request.bill_id && Number(form.cost) > 0 && (form.vendor_id || machine?.vendor_id) && (
@@ -433,7 +433,7 @@ function EquipmentForm({ machine, lookups, vendors, onClose, onSaved }: { machin
           <label style={{ gridColumn: '1 / -1' }}>Note<textarea rows={2} maxLength={2000} value={form.note} onChange={(e) => set('note', e.target.value)} /></label>
         </div>
         <p className="muted">Running hours go up on their own while a step runs at this machine’s work centre.</p>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">{machine ? 'Save' : 'Add equipment'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -492,7 +492,7 @@ function ScheduleForm({ schedule, equipment, onClose, onSaved }: { schedule?: an
           )}
         </div>
         <p className="muted">Fill in days, running hours, or both. Whichever comes first sets when it is due.</p>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">{schedule ? 'Save' : 'Add schedule'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -524,7 +524,7 @@ function LogHours({ machine, onClose, onSaved }: { machine: any; onClose: () => 
       <form onSubmit={submit}>
         <p className="muted" style={{ marginTop: 0 }}>Now at {qty(machine.usage_hours)} hours.</p>
         <label>Hours it ran<input type="number" required min="0.01" step="0.01" inputMode="decimal" autoFocus value={hours} onChange={(e) => setHours(e.target.value)} /></label>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Add hours</button>
           <button type="button" onClick={onClose}>Cancel</button>

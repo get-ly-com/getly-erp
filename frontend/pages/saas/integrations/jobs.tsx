@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import LoadError from '@/components/LoadError';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -33,7 +33,7 @@ function JobsApp() {
     load();
   }, []);
 
-  if (!data) return <div className="stack"><IntegrationsNav />{error ? <LoadError message={error} onRetry={() => { setError(''); load(); }} /> : <IntegrationsLoading />}</div>;
+  if (!data) return <div className="stack"><IntegrationsNav />{error ? <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} /> : <IntegrationsLoading />}</div>;
   if (!data.is_manager) return <div className="stack"><IntegrationsNav /><div className="page-head"><h1>Background jobs</h1></div><OnlyManagers /></div>;
 
   return (
@@ -49,7 +49,7 @@ function JobsApp() {
       <p className="muted small">
         Recurring invoices, depreciation, revenue schedules and payroll still only run when someone chooses to run them.
       </p>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
       <div className="card table-wrap">
         <table>
           <thead><tr><th>Job</th><th>When</th><th>Last run</th><th>Result</th></tr></thead>

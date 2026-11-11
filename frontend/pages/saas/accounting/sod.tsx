@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -66,7 +67,7 @@ function Sod() {
   });
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={8} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={8} columns={5} />}</div>;
   }
 
   const dutyName = (c: string) => data.duties.find((d) => d.code === c)?.name || c;
@@ -81,7 +82,7 @@ function Sod() {
           <p className="muted">Who may do what in finance, which combinations are risky, where the same person did both sides of a transaction, and the controls that cover it.</p>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="actions">
         {TABS.map((t) => (

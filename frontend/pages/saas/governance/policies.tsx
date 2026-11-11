@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import { SkeletonText } from '@/components/Skeleton';
@@ -117,7 +118,7 @@ function PolicyDetail({ policy, isManager, onChanged }: { policy: Policy; isMana
     } catch (err: any) { toast.error('Couldn’t record it', { detail: err.message }); }
   });
 
-  if (error) return <p className="error">{error}</p>;
+  if (error) return <ErrorNotice message={error} />;
   if (!data) return <div role="status" aria-label="Loading"><SkeletonText lines={4} /></div>;
   const current = data.versions.find((v) => v.version === policy.current_version);
   const shown = data.versions.find((v) => v.version === (showVersion ?? policy.current_version)) || current;
@@ -192,7 +193,7 @@ function PublishForm({ policy, onClose, onDone }: { policy: Policy; onClose: () 
       <form onSubmit={submit} className={g.fields}>
         <label>What changed<input maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} placeholder={policy.current_version ? 'For example: added two-step sign-in' : 'First version'} /></label>
         {policy.requires_ack && <p className="muted small" style={{ margin: 0 }}>Staff will need to sign this version, even if they signed the last one.</p>}
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Publish</button></div>
       </form>
     </Modal>
@@ -245,7 +246,7 @@ function PolicyForm({ policy, people, onClose, onSaved, onDeleted }: { policy: P
         <label>Text{policy && policy.current_version > 0 ? ' (changes become the next version when you publish)' : ''}
           {body === null ? <span role="status" aria-label="Loading"><SkeletonText lines={8} /></span> : <textarea style={{ minHeight: 260 }} maxLength={100000} value={body} onChange={(e) => setBody(e.target.value)} />}
         </label>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           {policy && account?.isManager && <button type="button" className="danger" disabled={busy} onClick={remove} style={{ marginRight: 'auto' }}>Delete</button>}
           <button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy || body === null}>Save</button>

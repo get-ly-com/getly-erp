@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import {
   PageHead, Statement, StatementEmpty, StatementHeading, StatementLine, StatementSpacer, StatementTotal, StatusPill, styles
 } from '@/components/AccountingKit';
@@ -95,7 +96,7 @@ function ReportsApp() {
         </div>
       )}
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       <div className="card table-wrap">
         <div className={styles.statementHead}>

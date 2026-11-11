@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead, StatusPill } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -56,7 +57,7 @@ function CostCentersApp() {
         <button className="primary" onClick={() => setAdding(true)}>New cost center</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       {loading ? <SkeletonTable rows={4} columns={4} /> : centers.length === 0 ? (
         <div className="card">
@@ -64,7 +65,7 @@ function CostCentersApp() {
             action={canEdit ? { label: 'New cost center', onClick: () => setAdding(true) } : undefined} />
         </div>
       ) : (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <table>
             <thead><tr><th>Code</th><th>Name</th><th>Status</th><th /></tr></thead>
             <tbody>
@@ -116,7 +117,7 @@ function CenterForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => 
           <label>Code<input required value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} /></label>
           <label>Name<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

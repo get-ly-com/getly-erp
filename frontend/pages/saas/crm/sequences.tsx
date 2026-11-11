@@ -9,6 +9,7 @@ import { toast } from '@/components/Toast';
 import { api, formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
 
 type Step = { kind: 'email' | 'task' | 'wait'; task_kind?: string; template_id?: string; subject?: string; body?: string; wait_days?: number | string };
 
@@ -107,7 +108,7 @@ function SequencesApp() {
         Replies aren&apos;t tracked automatically yet, so mark them as replied when they write back.
       </p>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
       {!sequences && !error && <SkeletonTable rows={4} columns={5} />}
 
       {sequences && (
@@ -305,7 +306,7 @@ function SequenceForm({ initial, templates, onClose, onSaved }: { initial: any; 
         )}
         {initial.id && <p className="muted">Changing steps affects people already in it from their current step on.</p>}
 
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save sequence</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -358,7 +359,7 @@ function EnrollForm({ sequence, onClose, onSaved }: { sequence: any; onClose: ()
           {shown.length === 0 && <p className="muted">No contacts match.</p>}
         </div>
         <p className="muted">People who unsubscribed, or are already in this sequence, are skipped.</p>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy || picked.length === 0}>Add {picked.length || ''}</button>
           <button type="button" onClick={onClose}>Cancel</button>

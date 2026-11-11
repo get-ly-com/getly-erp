@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
@@ -104,7 +105,7 @@ function AddModal({ onClose, onDone }: { onClose: () => void; onDone: () => void
       <form onSubmit={submit} className={m.fields}>
         <label>Email addresses<textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder="One per line, or separated by commas" required /></label>
         <span className={m.hint}>For example, people who asked by phone or email to stop getting marketing.</span>
-        {error && <p className="error" role="alert">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions"><button className="primary" disabled={busy}>Add</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

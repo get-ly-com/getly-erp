@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import AlertList from '@/components/IotAlerts';
 import { DeviceForm, KeyModal, RuleForm } from '@/components/IotForms';
@@ -104,7 +105,10 @@ function IotDeviceApp() {
       <div className="stack">
         <IotNav />
         {error ? (
-          <div className="card"><EmptyState icon="monitor" title="Device not found" line={error} action={{ label: 'Back to devices', href: '/saas/iot/devices' }} /></div>
+          <>
+            <ErrorNotice title="Could not open this device" message={error} onRetry={loadDetail} />
+            <p><Link href="/saas/iot/devices">Back to devices</Link></p>
+          </>
         ) : (
           <>
             <Skeleton width={260} height={28} />

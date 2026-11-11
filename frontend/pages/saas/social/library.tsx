@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -68,7 +69,7 @@ function Library() {
           </div>
         )}
       </div>
-      {error && <p className="error" role="alert">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => load()} />}
 
       {rows === null && (
         <div className={ss.library} aria-busy="true">
@@ -136,7 +137,7 @@ function SnippetForm({ row, onClose, onSaved }: { row: Snippet; onClose: () => v
             placeholder={form.kind === 'hashtags' ? '#spring #sale #offers' : ''}
             onChange={(e) => setForm({ ...form, body: e.target.value })} />
         </label>
-        {error && <p className="error" role="alert">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
           <button type="button" onClick={onClose} disabled={busy}>Cancel</button>

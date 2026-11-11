@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -69,7 +70,7 @@ function WaterfallApp() {
     </div>
   );
 
-  if (error && !data) return <div className="stack"><RevenueNav />{head}<div className="card"><EmptyState icon="error" title="The waterfall didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error && !data) return <div className="stack"><RevenueNav />{head}<ErrorNotice title="The waterfall didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><RevenueNav />{head}<SkeletonTable rows={6} columns={8} /></div>;
 
   const rows = data.rows.filter((x) => x.currency === currency);

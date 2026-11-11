@@ -1,4 +1,5 @@
 import { useRouter } from 'next/router';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import DocsEditor, { EditorHandle } from '@/components/DocsEditor';
@@ -219,7 +220,7 @@ function KnowledgeApp() {
         {canEdit && <button className="primary" onClick={() => startNew(current?.id || null)}><Icon name="plus" size={16} /> New page</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className={d.split}>
         <aside className={`${d.rail} ${d.kbRail}`} aria-label="Pages">
@@ -451,7 +452,7 @@ function PageEditor({ page, body, pages, parentId, onCancel, onSaved }: {
           <RoleChecks value={roles} onChange={setRoles} legend="Who can read this page" />
         </div>
       </details>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       <div className="form-actions">
         <button disabled={busy} className="primary">{page ? 'Save page' : 'Publish page'}</button>
         <button type="button" onClick={onCancel}>Cancel</button>

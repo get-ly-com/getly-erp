@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -67,7 +68,7 @@ function Wizard() {
     }
   });
 
-  if (!data) return <div className="stack">{error ? <div className="card" role="alert"><EmptyState icon="error" title="Setup didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div> : <div role="status" aria-label="Loading setup"><SkeletonTable rows={6} columns={3} /></div>}</div>;
+  if (!data) return <div className="stack">{error ? <ErrorNotice title="Setup didn’t load" message={error} onRetry={load} /> : <div role="status" aria-label="Loading setup"><SkeletonTable rows={6} columns={3} /></div>}</div>;
 
   const selected = data.countries.find((c) => c.country === country);
   const chosenIndustry = data.industries.find((i) => i.code === industry);
@@ -87,7 +88,7 @@ function Wizard() {
         {STEPS.map((s, i) => <button key={s} type="button" className={i === step ? 'active' : ''} onClick={() => setStep(i)}>{i + 1}. {s}</button>)}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
 
       {step === 0 && (
         <div className="stack">

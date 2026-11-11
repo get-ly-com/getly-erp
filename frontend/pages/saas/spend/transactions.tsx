@@ -2,7 +2,8 @@ import { ChangeEvent, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
-import { SkeletonTable } from '@/components/Skeleton';
+import ErrorNotice from '@/components/ErrorNotice';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import SpendNav from '@/components/SpendNav';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
@@ -58,7 +59,7 @@ function Transactions() {
   });
 
   if (!data) {
-    return <div className="stack"><SpendNav />{error ? <div className="stack" role="alert"><p className="error">{error}</p><div><button type="button" onClick={() => load()}>Try again</button></div></div> : <SkeletonTable rows={6} columns={5} />}</div>;
+    return <div className="stack"><SpendNav />{error ? <ErrorNotice title="Could not load spend" message={error} onRetry={() => load()} /> : <><SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></>}</div>;
   }
 
   const shown = data.transactions.filter((t) =>
@@ -78,7 +79,7 @@ function Transactions() {
         </div>
       </div>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} />
 
       <div className="stats">
         <button type="button" className="card stat-link" onClick={() => setFilter('open')}>
@@ -153,6 +154,7 @@ function Transactions() {
             </tbody>
           </table>
         )}
+        <p className="muted small" aria-live="polite">{shown.length} {shown.length === 1 ? 'transaction' : 'transactions'}</p>
         {data.categories.length === 0 && <p className="muted">No expense categories yet. Add them in HR → Expenses settings.</p>}
       </div>
 
@@ -165,6 +167,7 @@ function Transactions() {
             <div><dt className="stat-label">Expense claim</dt><dd>{openTxn.claim_id ? 'Matched to a claim' : 'None'}</dd></div>
           </dl>
         )}
+        {openTxn && openTxn.status === 'open' && !openTxn.claim_id && <p className="muted small">Choose a category in the list, then Post.</p>}
       </Drawer>
     </div>
   );

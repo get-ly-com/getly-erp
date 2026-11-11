@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
@@ -140,7 +141,7 @@ function LeasesApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={6} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={6} />}</div>;
   }
 
   const active = data.leases.filter((l) => l.status === 'active');
@@ -157,7 +158,7 @@ function LeasesApp() {
         <button className="primary" onClick={() => setForm({ ...BLANK, account: data.cash_accounts[0]?.id || '' })}>Add lease</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <p>

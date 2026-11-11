@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
@@ -104,7 +105,7 @@ function SettingsApp() {
               </div>
               <span className={m.hint}>Copy them from Meta’s pricing for the country you send to. Used for the cost estimate before each campaign.</span>
             </fieldset>
-            {problem && <p className="error" role="alert">{problem}</p>}
+            {problem && <ErrorNotice message={problem} />}
             {admin ? <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div> : <p className="muted small">Only an owner or admin can change the connection.</p>}
           </form>
         </section>

@@ -96,3 +96,7 @@
 @media print {
   .paper { max-height: none; border: 0; padding: 0; }
 }
+
+.peek { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-4); margin: 0; }
+.peek dt { color: var(--muted); }
+.peek dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }

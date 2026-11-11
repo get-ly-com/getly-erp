@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead, StatusPill } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -109,7 +110,7 @@ function BillApprovalsApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={6} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={6} />}</div>;
   }
 
   const shown = data.approvals.filter((a) => filter === 'all' || a.status !== 'approved');
@@ -130,9 +131,9 @@ function BillApprovalsApp() {
         )}
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>Approval rules</h2>
         {data.rules.length === 0 ? (
           <p className="muted">No rules yet. Bills are only held for approval when their three-way match has exceptions.</p>

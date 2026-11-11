@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 're
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Signed, Stat, Tabs } from '@/components/FinanceKit';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -214,7 +215,7 @@ function DeskApp() {
   const a = useMemo(() => (data && priced ? analyse(data.portfolio, quotes, null) : null), [data, quotes, priced]);
 
   if (error) {
-    return <FinancePage title={TITLE} line={LINE}><div className="card"><EmptyState icon="error" title="Trading desk didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></FinancePage>;
+    return <FinancePage title={TITLE} line={LINE}><ErrorNotice title="Trading desk didn’t load" message={error} onRetry={load} /></FinancePage>;
   }
   if (!data || !a) {
     return <FinancePage title={TITLE} line={LINE}><SkeletonStats count={4} /><SkeletonTable rows={6} columns={7} /></FinancePage>;
@@ -487,7 +488,7 @@ function Watchlist({ items, quotes, live, base, canEdit, reload, onOrder, compac
     return (
       <Card title="Watchlist" aside={onMore && items.length > 6 ? <button className="small" onClick={onMore}>See all {items.length}</button> : '1 month'}>
         {addForm}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         {rows.length === 0 ? empty : (
           <div className={d.watchRows}>
             {rows.slice(0, 6).map((r) => (
@@ -509,7 +510,7 @@ function Watchlist({ items, quotes, live, base, canEdit, reload, onOrder, compac
   return (
     <section className="card table-wrap">
       {addForm}
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {rows.length === 0 ? empty : (
         <table>
           <thead>
@@ -721,7 +722,7 @@ function OrderForm({ data, preset, live, onClose, onSaved }: {
             <strong>{money(qty * price, p.base, 2)}</strong>
           </p>
         )}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy || (form.side === 'sell' && (heldQty <= 0 || qty > heldQty))}>
             {form.order_type === 'market' ? (form.side === 'buy' ? 'Record buy' : 'Record sale') : 'Record limit order'}

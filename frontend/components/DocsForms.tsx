@@ -1,4 +1,5 @@
 import { DragEvent, FormEvent, useEffect, useRef, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
 import { DocsIcon, EDIT_ROLES, ROLE_LABELS, formatBytes, select, uploadFile } from '@/components/DocsUi';
@@ -159,7 +160,7 @@ export function UploadModal({ workspaces, workspaceId, folderId, onClose, onDone
             <input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="contract, 2026" maxLength={300} />
           </label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy || !files.length} className="primary">{busy ? 'Uploading…' : files.length > 1 ? `Upload ${files.length} files` : 'Upload'}</button>
           <button type="button" disabled={busy} onClick={onClose}>Cancel</button>
@@ -200,7 +201,7 @@ export function FolderForm({ workspaceId, parentId, folder, onClose, onSaved }: 
     <Modal title={folder ? 'Rename folder' : 'New folder'} onClose={onClose}>
       <form onSubmit={submit}>
         <label>Folder name<input required autoFocus maxLength={120} value={name} onChange={(e) => setName(e.target.value)} placeholder="Supplier contracts" /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">{folder ? 'Save' : 'Create folder'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -235,7 +236,7 @@ export function WorkspaceForm({ workspace, onClose, onSaved }: { workspace?: Wor
       <form onSubmit={submit} className="stack">
         <label>Name<input required autoFocus maxLength={60} value={name} onChange={(e) => setName(e.target.value)} placeholder="Warehouse" /></label>
         <RoleChecks value={roles} onChange={setRoles} legend="Who can open it" />
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">{workspace ? 'Save' : 'Create workspace'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

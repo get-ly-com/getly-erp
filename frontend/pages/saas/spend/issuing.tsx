@@ -1,6 +1,7 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonText } from '@/components/Skeleton';
 import SpendNav from '@/components/SpendNav';
 import { toast } from '@/components/Toast';
@@ -65,7 +66,7 @@ function IssuingApp() {
     </div>
   );
 
-  if (error && !data) return <div className="stack"><SpendNav />{head}<div className="card"><EmptyState icon="error" title="Card issuing didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error && !data) return <div className="stack"><SpendNav />{head}<ErrorNotice title="Card issuing didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><SpendNav />{head}<div className="card"><SkeletonText lines={6} /></div></div>;
 
   const c = data.connector;
@@ -123,7 +124,7 @@ function IssuingApp() {
                 <tr key={d.id}>
                   <td>{new Date(d.created_at).toLocaleString()}</td>
                   <td>{d.merchant || 'Unknown'} <span className="muted small">{d.merchant_category?.replace(/_/g, ' ')}</span></td>
-                  <td className="num">{Number(d.amount).toFixed(2)} {d.currency}</td>
+                  <td className="num">{Number(d.amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {d.currency.toUpperCase()}</td>
                   <td><span className={`badge ${d.approved ? 'approved' : 'rejected'}`}>{d.approved ? 'Approved' : 'Declined'}</span> {d.reason && <span className="muted small">{d.reason}</span>}</td>
                 </tr>
               ))}

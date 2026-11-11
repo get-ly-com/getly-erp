@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import ErrorRetry from '@/components/ErrorRetry';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -120,7 +120,7 @@ function Autopilot() {
         </div>
       </div>
 
-      {error && <ErrorRetry message={error} onRetry={() => { load(); }} />}
+      {error && <ErrorNotice message={error} onRetry={() => { load(); }} />}
       {data && !manager && <p className="notice" style={{ margin: 0 }}>Only owners and admins can promote or demote an agent.</p>}
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>

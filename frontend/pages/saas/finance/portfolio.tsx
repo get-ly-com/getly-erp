@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Meter, Signed, Stat, Tabs } from '@/components/FinanceKit';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -77,7 +78,7 @@ function PortfolioApp() {
   const a = useMemo(() => (data && priced ? analyse(data, quotes, rf) : null), [data, quotes, rf, priced]);
 
   if (error) {
-    return <FinancePage title="Portfolio" line={LINE}><div className="card"><EmptyState icon="error" title="Portfolio didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></FinancePage>;
+    return <FinancePage title="Portfolio" line={LINE}><ErrorNotice title="Portfolio didn’t load" message={error} onRetry={load} /></FinancePage>;
   }
   if (!data || !a) {
     return <FinancePage title="Portfolio" line={LINE}><SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></FinancePage>;
@@ -447,7 +448,7 @@ function TradeForm({ data, preset, quotes, onClose, onSaved }: {
           <label style={{ gridColumn: '1 / -1' }}>Note<input maxLength={300} value={form.note} onChange={(e) => set('note', e.target.value)} placeholder="Optional" /></label>
         </div>
         {total > 0 && <p className="muted">{form.side === 'buy' ? 'Cost' : 'Proceeds'}: <strong>{money(form.side === 'buy' ? total + Number(form.fees || 0) : total - Number(form.fees || 0), data.base, 2)}</strong></p>}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{form.side === 'buy' ? 'Record buy' : 'Record sale'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -487,7 +488,7 @@ function TargetsForm({ data, onClose, onSaved }: { data: PortfolioData; onClose:
           <label>Benchmark ticker<input required maxLength={15} value={benchmark} onChange={(e) => setBenchmark(e.target.value.toUpperCase())} placeholder="SPY" /></label>
         </div>
         <p className={Math.abs(total - 100) < 0.01 ? 'muted' : 'error'}>Total {total}%</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy || Math.abs(total - 100) >= 0.01}>Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

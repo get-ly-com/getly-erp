@@ -1,8 +1,10 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import Drawer from '@/components/Drawer';
 import RevenueContractForm from '@/components/RevenueContractForm';
 import RevenueNav from '@/components/RevenueNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -34,6 +36,7 @@ function RevenueApp() {
   const [data, setData] = useState<Overview | null>(null);
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
+  const [peek, setPeek] = useState<Overview['contracts'][number] | null>(null);
   const [through, setThrough] = useState(today());
 
   const load = useCallback(async () => {
@@ -64,7 +67,7 @@ function RevenueApp() {
     </div>
   );
 
-  if (error && !data) return <div className="stack"><RevenueNav />{head}<div className="card"><EmptyState icon="error" title="Revenue didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error && !data) return <div className="stack"><RevenueNav />{head}<ErrorNotice title="Revenue didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><RevenueNav />{head}<SkeletonStats count={4} /><SkeletonTable rows={5} columns={7} /></div>;
 
   const base = data.contracts.filter((c) => c.currency === data.base_currency && c.status !== 'cancelled');
@@ -107,8 +110,8 @@ function RevenueApp() {
                 const [cls, label] = pill(RC_STATUS, c.status);
                 const share = Number(c.transaction_price) ? Math.min(100, (Number(c.earned) / Number(c.transaction_price)) * 100) : 0;
                 return (
-                  <tr key={c.id} onClick={() => router.push(`/saas/revenue/contracts/${c.id}`)} style={{ cursor: 'pointer' }}>
-                    <td><Link href={`/saas/revenue/contracts/${c.id}`}><strong>{rcLabel(c.number)}</strong></Link><div className="muted small">{c.name}</div></td>
+                  <tr key={c.id} onClick={() => setPeek(c)} style={{ cursor: 'pointer' }}>
+                    <td><Link href={`/saas/revenue/contracts/${c.id}`} onClick={(e) => e.stopPropagation()}><strong>{rcLabel(c.number)}</strong></Link><div className="muted small">{c.name}</div></td>
                     <td className="wrap">{c.customer}</td>
                     <td>{day(c.start_date)}</td>
                     <td className="num">{c.obligations}</td>
@@ -124,6 +127,21 @@ function RevenueApp() {
           </table>
         </div>
       )}
+
+      <Drawer open={!!peek} title={peek ? rcLabel(peek.number) : ""} subtitle={peek ? `${peek.name}, ${peek.customer}` : undefined} onClose={() => setPeek(null)}
+        footer={peek ? <Link className="button primary" href={`/saas/revenue/contracts/${peek.id}`}>Open contract</Link> : undefined}>
+        {peek && (
+          <dl className={r.peek}>
+            <dt>Status</dt><dd><span className={`badge ${pill(RC_STATUS, peek.status)[0]}`}>{pill(RC_STATUS, peek.status)[1]}</span></dd>
+            <dt>Starts</dt><dd>{day(peek.start_date)}</dd>
+            <dt>Obligations</dt><dd className="num">{peek.obligations}</dd>
+            <dt>Price</dt><dd className="num">{cur(peek.transaction_price, peek.currency)}</dd>
+            <dt>Billed</dt><dd className="num">{cur(peek.billed, peek.currency)}</dd>
+            <dt>Earned</dt><dd className="num">{cur(peek.earned, peek.currency)}</dd>
+            <dt>Ready to post</dt><dd className="num">{cur(peek.due_to_post, peek.currency)}</dd>
+          </dl>
+        )}
+      </Drawer>
 
       {adding && <RevenueContractForm data={data} onClose={() => setAdding(false)} onSaved={(id) => router.push(`/saas/revenue/contracts/${id}`)} />}
     </div>

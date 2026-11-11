@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import ChatNav, { timeText } from '@/components/ChatNav';
@@ -87,7 +88,7 @@ function Answers() {
       <p className="muted small">The bot replies with the answer that best matches what a visitor types. Keywords are the strongest
         signal: if every word of a keyword is in the message, that answer is picked. When nothing matches, the bot asks for the
         visitor's name and email and alerts your team.</p>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <TryBot />
 
@@ -193,7 +194,7 @@ function TryBot() {
         <input aria-label="Question to try" maxLength={1000} placeholder="Type a question a customer might ask" value={message} onChange={(e) => setMessage(e.target.value)} />
         <button className="always" disabled={busy || !message.trim()}>Try</button>
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {result && (result.matched
         ? <div className={c.row} style={{ marginTop: 12, maxWidth: '100%' }}><span className={`${c.avatar} ${c.small} ${c.bot}`} aria-hidden="true"><Icon name="assistant" size={14} /></span><div className={`${c.bubble}`}><span className={c.meta}>Matched &ldquo;{result.question}&rdquo;</span><div className={c.body}>{result.answer}</div></div></div>
         : <p className="muted">{result.vague
@@ -234,7 +235,7 @@ function AnswerForm({ initial, onClose, onSaved }: { initial: Answer; onClose: (
         <label>Keywords, separated by commas<input maxLength={500} value={form.keywords} onChange={(e) => set('keywords', e.target.value)}
           placeholder="hours, open, closing time" /></label>
         <label className="check"><input type="checkbox" checked={form.is_active} onChange={(e) => set('is_active', e.target.checked)} /> The bot can use this answer</label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy || saving}>{saving ? 'Saving…' : 'Save'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

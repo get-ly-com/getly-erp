@@ -3,14 +3,14 @@ import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
-import LoadError from '@/components/LoadError';
+import ErrorNotice from '@/components/ErrorNotice';
 import MeetingOutcome from '@/components/MeetingOutcome';
 import Modal from '@/components/Modal';
 import { dayLabel } from '@/components/SchedulerNav';
 import Skeleton from '@/components/Skeleton';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
-import s from '@/styles/scheduler.module.css';
+import s from '@/styles/video.module.css';
 
 export default function Meetings() {
   return <AppShell><MeetingsApp /></AppShell>;
@@ -97,7 +97,7 @@ function MeetingsApp() {
           </div>
         )}
       </div>
-      {error && <LoadError message={error} onRetry={() => { setError(''); load(); }} />}
+      {error && <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />}
 
       {meetings && !past && meetings.length > 0 && (
         <div className="stats" aria-label="Meeting summary">
@@ -118,7 +118,7 @@ function MeetingsApp() {
           {[0, 1, 2].map((n) => (
             <div key={n} className={s.meetingCard}>
               <Skeleton width={64} height={56} radius={8} />
-              <div style={{ display: 'grid', gap: 6 }}><Skeleton width="40%" height={15} /><Skeleton width="65%" height={12} /></div>
+              <div className={s.skeletonText}><Skeleton width="40%" height={15} /><Skeleton width="65%" height={12} /></div>
               <Skeleton width={72} height={34} radius={8} />
             </div>
           ))}
@@ -137,11 +137,11 @@ function MeetingsApp() {
       )}
 
       {meetings && meetings.length > 0 && (
-        <div className={s.meetings}>
+        <div className={s.meetings} aria-live="polite">
           {meetings.map((meeting) => {
             const date = new Date(`${meeting.local_date}T00:00:00Z`);
             return (
-              <article key={meeting.id} className={`${s.meetingCard} ${meeting.is_live ? s.live : ''}`} style={meeting.status === 'cancelled' ? { opacity: 0.65 } : undefined} aria-label={`${meeting.title}, ${meeting.local_date} at ${meeting.start_time}`}>
+              <article key={meeting.id} className={`${s.meetingCard} ${meeting.is_live ? s.live : ''} ${meeting.status === 'cancelled' ? s.cancelled : ''}`} aria-label={`${meeting.title}, ${meeting.local_date} at ${meeting.start_time}`}>
                 <div className={s.dateTile} aria-hidden="true">
                   <small>{date.toLocaleDateString(undefined, { timeZone: 'UTC', month: 'short' })}</small>
                   <strong>{date.getUTCDate()}</strong>
@@ -259,7 +259,7 @@ function MeetingForm({ initial, timeZone, onClose, onSaved }: { initial: any; ti
           <p className="muted">The meeting is added to each contact's CRM timeline. We don't send invitations, so share the link with them yourself.</p>
         </div>
         <label style={{ marginTop: 12 }}>Notes<textarea rows={2} maxLength={2000} value={form.notes || ''} onChange={(e) => set('notes', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">{form.id ? 'Save' : 'Schedule'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

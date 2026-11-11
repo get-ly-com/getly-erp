@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import Icon from '@/components/Icon';
@@ -48,7 +49,7 @@ function AccessApp() {
     return error ? (
       <div className="stack">
         <div className="page-head"><div><h1>Access</h1></div></div>
-        <div className="card" role="alert"><EmptyState icon="error" title="Access settings didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
+        <ErrorNotice title="Access settings didn’t load" message={error} onRetry={load} />
       </div>
     ) : (
       <div className="stack" role="status" aria-label="Loading access">

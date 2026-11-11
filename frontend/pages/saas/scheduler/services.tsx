@@ -8,6 +8,7 @@ import Modal from '@/components/Modal';
 import { priceText } from '@/components/SchedulerForms';
 import SchedulerNav, { LOCATIONS } from '@/components/SchedulerNav';
 import { api } from '@/lib/api';
+import ErrorNotice from '@/components/ErrorNotice';
 import useSubmit from '@/lib/useSubmit';
 
 export default function Services() {
@@ -65,7 +66,7 @@ function ServiceList() {
         {data?.is_manager && <button className="primary" onClick={() => setEditing(blank)}><Icon name="plus" size={16} />Add a service</button>}
       </div>
       {error && (
-        <p className="error" role="alert">{error} <button className="small" onClick={() => { setError(''); load(); }}>Try again</button></p>
+        <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />
       )}
 
       {!services ? (error ? null : <><SkeletonStats count={4} /><div className="card"><SkeletonTable rows={5} columns={6} /></div></>) : (<>
@@ -172,7 +173,7 @@ function ServiceForm({ initial, staff, onClose, onSaved }: { initial: any; staff
             </label>
           ))}
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">{form.id ? 'Save service' : 'Add service'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

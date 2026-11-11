@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { Amount, PageHead, StatusPill, styles } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -74,7 +75,7 @@ function JournalApp() {
         <button className="primary" onClick={() => setCreating(true)}>New journal entry</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       {loading ? <SkeletonTable rows={8} columns={6} /> : entries.length === 0 ? (
         <div className="card">
@@ -186,7 +187,7 @@ function EntryForm({ accounts, costCenters, onClose, onSaved }: { accounts: any[
         </div>
         <button type="button" onClick={() => setLines([...lines, blankLine])}>Add line</button>
         <p>Debits <strong><Amount value={total('debit')} /></strong> · Credits <strong><Amount value={total('credit')} /></strong>{!balanced && total('debit') + total('credit') > 0 && <span className="muted"> · {money(Math.abs(total('debit') - total('credit')))} to balance</span>}</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy || !balanced}>Post entry</button>
           <button type="button" onClick={onClose}>Cancel</button>

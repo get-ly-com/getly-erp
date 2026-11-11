@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -180,7 +181,7 @@ function DocumentsApp() {
         )}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { loadWorkspaces(); }} />
 
       {!workspaces ? <SkeletonStats count={4} /> : (
         <div className={d.tiles}>
@@ -502,7 +503,7 @@ function DocDrawer({ doc, workspaces, people, canEdit, isManager, onClose, onCha
             </div>
             <label>Tags<input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} placeholder="contract, supplier" /></label>
             {isManager && <RoleChecks value={form.roles} onChange={(roles) => setForm({ ...form, roles })} legend="Who can see this file" />}
-            {error && <p className="error">{error}</p>}
+            <ErrorNotice message={error} />
             <div className="form-actions">
               <button disabled={busy} className="primary">Save</button>
               <button type="button" onClick={() => setEditing(false)}>Cancel</button>

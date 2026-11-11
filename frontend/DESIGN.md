@@ -66,6 +66,14 @@ toast.info('Moved to archive', { action: { label: 'Undo', onClick: restore } });
 ```
 Use a short title ("Saved") and a detail line. Prefer a toast over the green `.notice` for actions that finish in place.
 
+### ErrorNotice (`components/ErrorNotice.tsx`)
+The only error box (ErrorRetry and LoadError were merged into it). `role="alert"`, `.error` token styling, and a "Try again" button when `onRetry` is given. Renders nothing when there is no message or title.
+```tsx
+<ErrorNotice message={error} onRetry={load} />
+<ErrorNotice title="Could not load invoices" message={error} onRetry={load} />
+```
+Props: `message?: string | null`, `onRetry?: () => void`, `title?: string`.
+
 ### EmptyState (`components/EmptyState.tsx`)
 ```tsx
 <EmptyState icon="invoice" title="No invoices yet" line="Send your first one in under a minute."

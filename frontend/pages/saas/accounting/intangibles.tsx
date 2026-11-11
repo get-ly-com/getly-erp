@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
@@ -130,7 +131,7 @@ function IntangiblesApp() {
   });
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={6} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={6} />}</div>;
   }
 
   const held = data.intangibles.filter((a) => a.status === 'active');
@@ -146,7 +147,7 @@ function IntangiblesApp() {
           start: today(), account: data.credit_accounts[0]?.id || '', note: '', criteria: {}, split: false, metDate: today(), before: '0' })}>Add</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <p>Cost <strong>{money(held.reduce((s, a) => s + Number(a.cost), 0))}</strong> · accumulated amortisation and impairment{' '}

@@ -6,6 +6,7 @@ import BrainConnect from '@/components/BrainConnect';
 import { ForecastCard, WhatIf } from '@/components/BrainGlance';
 import { IdeaCard, IdeaDrawer, Proposal, categoryOf } from '@/components/BrainIdea';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -186,7 +187,7 @@ function Brain() {
           {!canDecide && account && (
             <p className={s.readOnlyBanner}><Icon name="info" size={15} />Only owners and admins can approve ideas. You can read every idea and the reasons behind it.</p>
           )}
-          {loadError && <p className="error">{loadError}</p>}
+          <ErrorNotice message={loadError} onRetry={load} />
 
           {thinking.busy && (
             <div className={s.thinkingBox} aria-live="polite">

@@ -8,6 +8,7 @@ import QuoteForm from '@/components/QuoteForm';
 import { SkeletonTable } from '@/components/Skeleton';
 import { api, formatDate, money, today } from '@/lib/api';
 import { usePrefill } from '@/lib/prefill';
+import ErrorNotice from '@/components/ErrorNotice';
 
 export const quoteLabel = (quote: any) =>
   (quote.status === 'sent' && quote.valid_until && quote.valid_until < today() ? 'expired' : quote.status);
@@ -29,12 +30,15 @@ function QuotesApp() {
   // From the command palette: a filled-in quote to check
   usePrefill('quote', !loading, (fields) => { setPrefilled({ ...fields, _prepared: true }); setAdding(true); });
 
-  useEffect(() => {
+  const load = () => {
+    setLoading(true);
+    setError('');
     api.get('/api/crm/quotes')
       .then(setQuotes)
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
-  }, []);
+  };
+  useEffect(() => { load(); }, []);
 
   return (
     <div className="stack">
@@ -44,10 +48,10 @@ function QuotesApp() {
         <button className="primary" onClick={() => setAdding(true)}>New quote</button>
       </div>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
 
       {loading ? <SkeletonTable rows={6} columns={6} /> : (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite" aria-busy={loading}>
           <table>
             <thead><tr><th>Quote</th><th>For</th><th>Deal</th><th>Date</th><th>Status</th><th className="num">Total</th></tr></thead>
             <tbody>

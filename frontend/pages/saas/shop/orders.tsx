@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import Drawer from '@/components/Drawer';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ShopNav, { PAY_METHOD, StatusBadge, TENDER, amount, cents, printReceipt } from '@/components/ShopNav';
@@ -83,7 +84,8 @@ function OrdersApp() {
           <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, email or order number" aria-label="Search orders" />
         </div>
 
-        {error ? <EmptyState compact icon="error" title="Orders didn’t load" line={error} action={{ label: 'Try again', onClick: load }} />
+        <p className="sr-only" aria-live="polite">{rows ? `${rows.length} ${rows.length === 1 ? 'order' : 'orders'} shown` : ''}</p>
+        {error ? <ErrorNotice title="Orders didn’t load" message={error} onRetry={load} />
           : !rows ? <SkeletonTable rows={6} columns={6} />
           : rows.length === 0 ? (
             status === 'to_ship'
@@ -168,7 +170,7 @@ function OrderDrawer({ id, onClose, onChanged }: { id: string | null; onClose: (
       title={o ? `${o.channel === 'pos' ? 'Sale' : 'Order'} #${o.number}` : 'Order'}
       subtitle={o ? <><StatusBadge status={o.status} /> {o.paid_at ? <span className="badge paid">Paid</span> : open && <span className="badge unpaid">Unpaid</span>}</> : undefined}
       footer={footer}>
-      {error ? <EmptyState compact icon="error" title="This order didn’t load" line={error} action={{ label: 'Try again', onClick: load }} />
+      {error ? <ErrorNotice title="This order didn’t load" message={error} onRetry={load} />
         : !o ? <SkeletonTable rows={4} columns={2} /> : (
           <>
             <dl className={s.facts}>

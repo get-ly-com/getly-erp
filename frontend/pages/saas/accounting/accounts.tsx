@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { FilterPills, PageHead, StatusPill } from '@/components/AccountingKit';
+import { Facts, FilterPills, PageHead, StatusPill, rowOpener } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -25,6 +27,7 @@ function AccountsApp() {
   const [error, setError] = useState('');
   const [form, setForm] = useState<any>(null);
   const [type, setType] = useState('all');
+  const [open, setOpen] = useState<any>(null);
   const canEdit = useAccount()?.canEdit;
 
   const load = async () => {
@@ -63,7 +66,7 @@ function AccountsApp() {
         <button className="primary" onClick={() => setForm(blankAccount)}>New account</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       {!loading && accounts.length > 0 && (
         <FilterPills
@@ -80,18 +83,18 @@ function AccountsApp() {
             action={canEdit ? { label: 'New account', onClick: () => setForm(blankAccount) } : undefined} />
         </div>
       ) : (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <table>
             <thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Status</th><th /></tr></thead>
             <tbody>
               {accounts.filter((account) => type === 'all' || account.type === type).map((account) => (
-                <tr key={account.id}>
+                <tr key={account.id} {...rowOpener(() => setOpen(account))}>
                   <td>{account.code}</td>
-                  <td className="wrap"><Link href={`/saas/accounting/ledger?account=${account.id}`}>{account.name}</Link></td>
+                  <td className="wrap">{account.name}</td>
                   <td>{account.is_cash ? 'Cash or bank' : TYPE_NAMES[account.type] || account.type}</td>
                   <td><StatusPill status={account.is_active ? 'active' : 'inactive'} /></td>
                   <td>
-                    <div className="row-actions">
+                    <div className="row-actions" onClick={(e) => e.stopPropagation()}>
                       <button onClick={() => setForm(account)}>Rename</button>
                       {!account.is_system && (
                         <button disabled={busy} onClick={() => setActive(account, !account.is_active)}>{account.is_active ? 'Deactivate' : 'Activate'}</button>
@@ -104,6 +107,13 @@ function AccountsApp() {
           </table>
         </div>
       )}
+
+      <Drawer open={!!open} title={open ? `${open.code} ${open.name}` : ''} subtitle={open ? (open.is_cash ? 'Cash or bank' : TYPE_NAMES[open.type]) : undefined} onClose={() => setOpen(null)}
+        footer={open && <Link className="button primary" href={`/saas/accounting/ledger?account=${open.id}`}>Open ledger</Link>}>
+        {open && (
+          <Facts items={[['Code', open.code], ['Type', TYPE_NAMES[open.type] || open.type], ['Status', <StatusPill key='s' status={open.is_active ? 'active' : 'inactive'} />], ['System account', open.is_system ? 'Yes, cannot be deactivated' : 'No']]} />
+        )}
+      </Drawer>
 
       {form && <AccountForm initial={form} onClose={() => setForm(null)} onSaved={load} />}
     </div>
@@ -154,7 +164,7 @@ function AccountForm({ initial, onClose, onSaved }: { initial: any; onClose: () 
             This is a cash or bank account
           </label>
         )}
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

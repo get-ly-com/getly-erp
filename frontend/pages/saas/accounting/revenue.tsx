@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { Amount, PageHead, StatusPill, styles } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -73,7 +74,7 @@ function RevenueApp() {
         <button className="primary" onClick={() => setAdding(true)}>New schedule</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <div className="report-filters">
@@ -163,7 +164,7 @@ function ScheduleForm({ invoices, onClose, onSaved }: { invoices: any[]; onClose
           <label>First month<input required type="date" value={form.start_date} onChange={(e) => set('start_date', e.target.value)} /></label>
           <label>Months<input required type="number" min="1" value={form.months} onChange={(e) => set('months', e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

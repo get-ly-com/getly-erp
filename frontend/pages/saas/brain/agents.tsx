@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import { Card } from '@/components/PlanningKit';
 import Skeleton from '@/components/Skeleton';
@@ -106,7 +107,7 @@ function Agents() {
     } catch (err: any) { toast.error('The agent didn’t run', { detail: err.message }); }
   });
 
-  if (error) return <div className="stack"><div className="card"><EmptyState icon="error" title="Agents didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><div className="card"><ErrorNotice title="Agents didn’t load" message={error} onRetry={load} /></div></div>;
 
   const pending = (data?.proposals || []).filter((x) => x.status === 'pending');
   const past = (data?.proposals || []).filter((x) => x.status !== 'pending');

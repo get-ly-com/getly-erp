@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -66,7 +67,7 @@ function PlansApp() {
         {canEdit && <button className="primary" onClick={() => setEditing({})}><Icon name="plus" size={16} /> New plan</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title="Could not load plans" message={error} onRetry={load} />
 
       {archived.length > 0 && (
         <div className={s.toolbar}>

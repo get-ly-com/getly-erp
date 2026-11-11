@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -36,7 +37,7 @@ function KeysApp() {
     load();
   }, []);
 
-  if (!data) return <div className="stack"><IntegrationsNav />{error ? <p className="error">{error}</p> : <IntegrationsLoading />}</div>;
+  if (!data) return <div className="stack"><IntegrationsNav />{error ? <ErrorNotice message={error} onRetry={() => { load(); }} /> : <IntegrationsLoading />}</div>;
   if (!data.is_manager) return <div className="stack"><IntegrationsNav /><div className="page-head"><h1>API keys</h1></div><OnlyManagers /></div>;
 
   const create = (event: FormEvent) => {
@@ -83,7 +84,7 @@ function KeysApp() {
         </div>
         <Link className="button" href="/saas/integrations/api"><Icon name="external" size={15} />API guide</Link>
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <div className={s.section}>

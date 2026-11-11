@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money } from '@/lib/api';
@@ -104,7 +105,7 @@ function Gateway() {
     } catch (err: any) { toast.error('Nothing was fetched', { detail: err.message }); }
   });
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={6} columns={5} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={refresh} /> : <SkeletonTable rows={6} columns={5} />}</div>;
 
   return (
     <div className="stack">

@@ -5,6 +5,7 @@ import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import { Stat, StatusPill } from '@/components/PlanningKit';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -128,7 +129,7 @@ function VarianceApp() {
       </div>
       {current && <p className="muted small" style={{ margin: 0 }}>{current.name} <StatusPill status={current.status} /> · <Link href={`/saas/analytics/plans/${current.id}`}>Open the plan</Link>{data && <> · {monthLabel(data.from)} to {monthLabel(data.to)}</>}</p>}
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title="Variance didn’t load" message={error} onRetry={load} />
       {!data && !error && <><SkeletonStats count={3} /><SkeletonTable rows={6} columns={6} /></>}
 
       {data && t && (

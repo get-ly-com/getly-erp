@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
 import { DOC_COLUMNS, select } from '@/components/DocsUi';
@@ -159,7 +160,7 @@ export function SignForm({ request, onClose, onSaved }: { request?: any; onClose
         <label className={d.check}><input type="checkbox" checked={sequential} onChange={(e) => setSequential(e.target.checked)} /> Sign one after another, in this order</label>
         <SignerRows signers={signers} setSigners={setSigners} ordered={sequential} />
         {extra.length > 0 && <p className="muted">{extra.length} more field{extra.length === 1 ? '' : 's'} from the template are kept as they are.</p>}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy || (!request && !documentId)} className="primary">{request ? 'Save draft' : 'Create draft'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -202,7 +203,7 @@ export function UseTemplate({ template, onClose, onSaved }: { template: any; onC
             </div>
           </fieldset>
         ))}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Create draft</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -238,7 +239,7 @@ export function SaveTemplate({ request, onClose, onSaved }: { request: any; onCl
         {roles.map((role, n) => (
           <label key={n}>Role of signer {n + 1}<input maxLength={60} value={role} onChange={(e) => setRoles(roles.map((r, i) => (i === n ? e.target.value : r)))} /></label>
         ))}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Save template</button>
           <button type="button" onClick={onClose}>Cancel</button>

@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 're
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Signed, Stat, Tabs } from '@/components/FinanceKit';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -120,7 +121,7 @@ function DerivativesApp() {
   }, [chains, targeted]);
 
   if (error) {
-    return <FinancePage title="Derivatives" line={LINE}><div className="card"><EmptyState icon="error" title="Derivatives didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></FinancePage>;
+    return <FinancePage title="Derivatives" line={LINE}><ErrorNotice title="Derivatives didn’t load" message={error} onRetry={load} /></FinancePage>;
   }
   if (!book || !market) {
     return <FinancePage title="Derivatives" line={LINE}><SkeletonStats count={4} /><SkeletonTable rows={5} columns={6} /></FinancePage>;
@@ -868,7 +869,7 @@ function PositionForm({ preset, base, quotes, curve, onClose, onSaved }: {
           <label style={{ gridColumn: '1 / -1' }}>Note<input maxLength={300} value={form.note} onChange={(e) => set('note', e.target.value)} placeholder="Optional, for example what it protects" /></label>
         </div>
         {total > 0 && <p className="muted">Premium {form.side === 'long' ? 'paid' : 'received'}: <strong>{money(total, base, 2)}</strong></p>}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{preset.id ? 'Save' : 'Record option'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

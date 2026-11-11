@@ -305,7 +305,7 @@ function GeofenceForm({ fence, onClose, onSaved }: { fence: any; onClose: () => 
           </label>
         )}
         <p className="muted">Find a point by right-clicking a place on <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> and choosing “Show address”.</p>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">{fence.id ? 'Save area' : 'Add area'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

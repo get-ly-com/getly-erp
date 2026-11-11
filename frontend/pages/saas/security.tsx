@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -74,7 +75,7 @@ function SecurityApp() {
     return (
       <div className="stack">
         <div className="page-head"><div><h1>Security</h1></div></div>
-        <div className="card" role="alert"><EmptyState icon="error" title="Security settings didn’t load" line={failed} action={{ label: 'Try again', onClick: retry }} /></div>
+        <ErrorNotice title="Security settings didn’t load" message={failed} onRetry={retry} />
       </div>
     );
   }

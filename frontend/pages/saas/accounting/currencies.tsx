@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -60,7 +61,7 @@ function CurrenciesApp() {
   });
 
   if (!overview) {
-    return error ? <p className="error">{error}</p> : (
+    return error ? <ErrorNotice message={error} onRetry={load} /> : (
       <div className="stack" role="status" aria-label="Loading">
         <AccountingNav />
         <Skeleton width={180} height={26} />
@@ -75,7 +76,7 @@ function CurrenciesApp() {
       <AccountingNav />
       <PageHead title="Currencies" line="Invoice and pay in other currencies. Rates turn them into your base currency." />
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       <div className="card">
         <h2>Base currency: {overview.base}</h2>
@@ -102,7 +103,7 @@ function CurrenciesApp() {
         </form>
       </div>
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>Latest rates</h2>
         {overview.rates.length === 0 ? (
           <EmptyState compact icon="money" title="No exchange rates yet" line="Add a rate above before you invoice or pay in another currency." />

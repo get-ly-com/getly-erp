@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
@@ -70,7 +71,7 @@ function SegmentsApp() {
   });
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={6} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={6} />}</div>;
   }
 
   const toggle = (id: string) => form && setForm({ ...form, centers: form.centers.includes(id) ? form.centers.filter((c) => c !== id) : [...form.centers, id] });
@@ -83,7 +84,7 @@ function SegmentsApp() {
         <button className="primary" onClick={() => setForm({ id: null, name: '', centers: [] })}>Add segment</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <div className="report-filters">

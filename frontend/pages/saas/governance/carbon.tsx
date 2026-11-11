@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 import { SkeletonText } from '@/components/Skeleton';
@@ -280,7 +281,7 @@ function ActivityForm({ entry, factors, onClose, onSaved }: { entry: Data['activ
         </div>
         <label>Note<input maxLength={500} value={form.note} onChange={(e) => set('note', e.target.value)} placeholder="Where the figure comes from, for example the bill" /></label>
         {f && form.quantity && <p className="muted small" style={{ margin: 0 }}>{num(form.quantity, 2)} {f.unit} × {num(f.kg_per_unit, 5)} kg = <strong>{co2(Number(form.quantity) * Number(f.kg_per_unit))}</strong> CO2e</p>}
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           {entry && <button type="button" className="danger" disabled={busy} onClick={remove} style={{ marginRight: 'auto' }}>Delete</button>}
           <button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button>
@@ -326,7 +327,7 @@ function FactorForm({ factor, onClose, onSaved }: { factor: Factor | null; onClo
         <label>Source link<input type="url" value={form.source_url} onChange={(e) => set('source_url', e.target.value)} placeholder="https://" /></label>
         <label>Note<input maxLength={500} value={form.note} onChange={(e) => set('note', e.target.value)} /></label>
         {factor?.library_value !== null && factor?.library_value !== undefined && <p className="muted small" style={{ margin: 0 }}>Published value: {num(factor.library_value, 5)} kg per {factor.unit}.</p>}
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           {factor && !factor.used && <button type="button" className="danger" disabled={busy} onClick={remove} style={{ marginRight: 'auto' }}>Delete</button>}
           <button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button>
@@ -362,7 +363,7 @@ function TargetForm({ target, onClose, onSaved }: { target: Target | null; onClo
           <label>Cut by (%)<input type="number" min={1} max={100} step="any" value={form.reduction_pct} onChange={(e) => set('reduction_pct', e.target.value)} /></label>
         </div>
         <label>Note<input maxLength={500} value={form.note} onChange={(e) => set('note', e.target.value)} placeholder="Who agreed it and when" /></label>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           {target && <button type="button" className="danger" disabled={busy} onClick={remove} style={{ marginRight: 'auto' }}>Delete</button>}
           <button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button>

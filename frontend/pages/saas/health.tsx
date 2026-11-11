@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -125,7 +126,7 @@ function HealthApp() {
     return (
       <div className="stack">
         <div className="page-head"><div><h1>Books health check</h1></div></div>
-        <div className="card"><EmptyState icon="error" title="Can’t show the health check" line={problem} action={{ label: 'Try again', onClick: load }} /></div>
+        <ErrorNotice title="Can’t show the health check" message={problem} onRetry={load} />
       </div>
     );
   }

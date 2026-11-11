@@ -9,6 +9,7 @@ import {
 } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import CurrencyFields from '@/components/CurrencyFields';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -169,7 +170,7 @@ function BillsApp() {
         />
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       {!loading && bills.length > 0 && (
         <FilterPills<Filter>
@@ -204,7 +205,7 @@ function BillsApp() {
           )}
         </div>
       ) : (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <table>
             <thead>
               <tr><th>Bill</th><th>Vendor</th><th>Due</th><th>Status</th><th className="num">Amount</th><th className="num">Balance</th><th /></tr>
@@ -397,7 +398,7 @@ function VendorCreditForm({ bill, accounts, onClose, onSaved }: { bill: any; acc
           </label>
         </div>
         <label style={{ marginTop: 12 }}>Reason<textarea required rows={2} value={form.reason} onChange={(e) => set('reason', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button disabled={busy} className="primary">Save credit</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -535,7 +536,7 @@ function BillForm({ initial, vendors, accounts, items, taxRates, costCenters, on
           <div className="due"><span>Total</span><Amount value={subtotal + tax} currency={form.currency || undefined} strong /></div>
         </div>
         <label>Notes<textarea rows={2} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

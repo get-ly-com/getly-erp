@@ -335,7 +335,7 @@ function RepairForm({ repair, lookups, customers, onClose, onSaved }: { repair?:
             {form.under_warranty && total > 0 && <span className="muted">({money(total)} covered by warranty)</span>}
           </div>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">{repair ? 'Save' : 'Log repair'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

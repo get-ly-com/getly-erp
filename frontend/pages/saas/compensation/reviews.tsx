@@ -2,7 +2,8 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import CompNav from '@/components/CompNav';
 import EmptyState from '@/components/EmptyState';
-import { SkeletonTable } from '@/components/Skeleton';
+import ErrorNotice from '@/components/ErrorNotice';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -18,6 +19,7 @@ type Proposal = { id: string; name: string; pay_type: string; current_amount: nu
   bonus_amount: number; comment: string | null; status: string; last_error: string | null };
 type Data = { currency: string; can_edit: boolean; cycles: Cycle[]; proposals: Proposal[] };
 
+const BADGE: Record<string, string> = { draft: 'draft', planning: 'pending', calibration: 'pending', approved: 'approved', closed: 'posted', cancelled: 'cancelled' };
 const STATUS: Record<string, string> = { draft: 'Draft', planning: 'Planning', approved: 'Approved', closed: 'Applied', cancelled: 'Cancelled', calibration: 'Calibration' };
 
 function Reviews() {
@@ -83,7 +85,7 @@ function Reviews() {
   };
 
   if (!data) {
-    return <div className="stack"><CompNav />{error ? <div className="stack" role="alert"><p className="error">{error}</p><div><button type="button" onClick={() => load()}>Try again</button></div></div> : <SkeletonTable rows={5} columns={7} />}</div>;
+    return <div className="stack"><CompNav />{error ? <ErrorNotice title="Could not load compensation" message={error} onRetry={() => load()} /> : <><SkeletonStats count={3} /><SkeletonTable rows={5} columns={7} /></>}</div>;
   }
 
   const cur = data.currency;
@@ -107,7 +109,7 @@ function Reviews() {
         {data.can_edit && <button className="primary" onClick={() => setForm({ name: `${new Date().getFullYear()} pay review`, budget: '3', bonus: '0', effective: today() })}>New cycle</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {form && (
         <form className="card" onSubmit={create}>
@@ -126,7 +128,7 @@ function Reviews() {
       )}
 
       {data.cycles.length === 0 ? (
-        <div className="card"><EmptyState compact icon="money" title="No review cycles yet" line="Create one to plan this year's pay rises." /></div>
+        <div className="card"><EmptyState compact icon="money" title="No review cycles yet" line="Create one to plan this year's pay rises." action={data.can_edit ? { label: 'New cycle', onClick: () => setForm({ name: `${new Date().getFullYear()} pay review`, budget: '3', bonus: '0', effective: today() }) } : undefined} /></div>
       ) : (
         <div className="card">
           <div className="report-filters">
@@ -139,10 +141,17 @@ function Reviews() {
           {cycle && (
             <>
               <p>
-                <strong>{STATUS[cycle.status]}</strong> · new pay from {formatDate(cycle.effective_date)} · {cycle.people} people
+                <span className={`badge ${BADGE[cycle.status] || ''}`}>{STATUS[cycle.status] || cycle.status}</span> · new pay from {formatDate(cycle.effective_date)} · {cycle.people} people
               </p>
               {data.proposals.length > 0 && (
-                <p>
+                <div className="stats">
+                  <div className="card"><span className="stat-label">Pay rises</span><span className="stat-value">{money(increase, cur)}</span><span className={increase > budget + 0.005 ? 'error small' : 'muted small'}>of {money(budget, cur)} budget</span></div>
+                  <div className="card"><span className="stat-label">Bonuses</span><span className="stat-value">{money(bonuses, cur)}</span><span className={bonuses > bonusBudget + 0.005 ? 'error small' : 'muted small'}>of {money(bonusBudget, cur)} budget</span></div>
+                  <div className="card"><span className="stat-label">Rise as % of payroll</span><span className="stat-value">{payroll ? ((increase / payroll) * 100).toFixed(2) : '0'}%</span></div>
+                </div>
+              )}
+              {data.proposals.length > 0 && (
+                <p aria-live="polite" className="small">
                   Pay rises <strong>{money(increase, cur)}</strong> of {money(budget, cur)} budget ({payroll ? ((increase / payroll) * 100).toFixed(2) : '0'}% of payroll)
                   {' · '}bonuses <strong>{money(bonuses, cur)}</strong> of {money(bonusBudget, cur)}
                   {increase > budget + 0.005 && <span className="error"> · over the pay rise budget</span>}
@@ -184,7 +193,7 @@ function Reviews() {
                 const dirty = !!edits[p.id];
                 return (
                   <tr key={p.id}>
-                    <td>{p.name}{p.last_error && <div className="error">{p.last_error}</div>}</td>
+                    <td>{p.name}{p.last_error && <div className="error small" role="alert">{p.last_error}</div>}</td>
                     <td className="num">{money(p.current_amount, cur)}{p.pay_type === 'hourly' && '/h'}</td>
                     <td className="num">{p.compa_before === null ? '—' : Number(p.compa_before).toFixed(2)}</td>
                     <td>

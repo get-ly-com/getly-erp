@@ -104,7 +104,22 @@
 .done { max-width: 560px; margin: 0 auto; text-align: center; display: grid; gap: 12px; justify-items: center; }
 .done pre { white-space: pre-wrap; text-align: left; padding: var(--s-3); border-radius: var(--r-md); background: var(--sunken); font-family: inherit; margin: 0; width: 100%; }
 
+/* Register: touch-first. Large stepper and a full-width pay button anchored at the foot of the cart. */
+.payBar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2); }
+.payButton { min-height: 52px; font-size: var(--text-md, 15px); font-weight: 650; justify-content: center; }
+.tile:active:not(:disabled) { transform: scale(0.98); }
+@media (pointer: coarse) {
+  .tile { min-height: 112px; padding: 14px; }
+  .qty button { min-height: 44px; min-width: 44px; }
+  .qty input { min-height: 44px; width: 60px; }
+  .lineTools input { min-height: 44px; }
+  .quick button { min-height: 48px; padding: 0 16px; }
+  .searchRow input { min-height: 48px; }
+  .found button { min-height: 48px; }
+}
+
 @media (max-width: 900px) {
+  .payBar { position: sticky; bottom: 0; background: var(--surface); padding-top: var(--s-2); }
   .register, .checkoutGrid { grid-template-columns: 1fr; }
   .cart, .summary { position: static; }
   .cartLines { max-height: none; }

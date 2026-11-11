@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import ChatNav from '@/components/ChatNav';
 import EmptyState from '@/components/EmptyState';
@@ -67,7 +68,7 @@ function Replies() {
         {canEdit && <button className="primary" onClick={() => setEditing({ shortcut: '', body: '' })} disabled={rows.length >= 200}><Icon name="plus" size={16} />New saved reply</button>}
       </div>
       <p className="muted small">In a chat, type <span className="kbd">/</span> and the shortcut (for example /refund), then press <span className="kbd">Tab</span> or <span className="kbd">Enter</span> to put the reply in. Write {'{name}'} for the visitor's first name. Up to 200.</p>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
       {loading ? <SkeletonTable rows={4} columns={3} /> : rows.length === 0 ? (
         <div className="card">
           <EmptyState icon="chat" title="No saved replies yet" line="Save the answers you type most, like refunds or delivery times, and reply in a keystroke."
@@ -128,7 +129,7 @@ function ReplyForm({ row, onClose, onSaved }: { row: Reply; onClose: () => void;
             onChange={(e) => setForm({ ...form, shortcut: e.target.value })} />
         </label>
         <label>Reply<textarea required rows={5} maxLength={2000} value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
           <button type="button" onClick={onClose} disabled={busy}>Cancel</button>

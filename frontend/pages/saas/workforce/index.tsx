@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -56,7 +57,7 @@ function WorkforceApp() {
         {canEdit && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> New job request</button>}
       </div>
 
-      {error && <p className="error" role="alert">{error} <button className="small" onClick={() => { setError(''); load(); }}>Try again</button></p>}
+      {error && <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />}
 
       {!data ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>

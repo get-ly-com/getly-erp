@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { CSSProperties, useEffect, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
@@ -164,7 +165,7 @@ function LeaveApp() {
         {askable.length > 0 && <button className="primary always" onClick={() => setAsking(true)}>Request leave</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => load()} />}
 
       {!ready ? (
         <div className="stack" aria-hidden="true"><Skeleton height={76} radius={12} /><Skeleton height={76} radius={12} /></div>

@@ -8,6 +8,7 @@ import LeadSettings from '@/components/LeadSettings';
 import { LostReasonSettings, TagSettings } from '@/components/TagSettings';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
 
 const blankPipeline = {
   name: '',
@@ -94,7 +95,7 @@ function SettingsApp() {
 
       <p className="muted">Each stage's chance of winning drives the weighted forecast. A deal goes stale when nothing has happened on it for the stage's number of days (14 if left blank); stale deals are marked on the pipeline. Only owners and admins can change these settings.</p>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
 
       {pipelines.map((pipeline) => (
         <div className="card table-wrap" key={pipeline.id}>

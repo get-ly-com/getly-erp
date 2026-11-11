@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -147,7 +148,7 @@ function AttendanceApp() {
           <Link href="/saas/hr/kiosk" className="button always"><Icon name="clock" size={15} /> Open the clock-in kiosk</Link>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => load()} />}
       <OfflineBar saved={savedAt} />
 
       {!me && !error && (

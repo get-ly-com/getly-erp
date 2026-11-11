@@ -3,6 +3,7 @@ import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import BrainAsk from '@/components/BrainAsk';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -113,7 +114,7 @@ function AssistantPage() {
           </div>
           {feed && open.length > 0 && <span className="count-pill">{open.length}</span>}
         </div>
-        {feedError && <p className="error">{feedError}</p>}
+        <ErrorNotice message={feedError} onRetry={load} />
         {!feed && loading && (
           <div className="todo-list" aria-busy="true">
             {[0, 1, 2].map((n) => (

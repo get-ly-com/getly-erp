@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Signed, Stat, Tabs } from '@/components/FinanceKit';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -74,7 +75,7 @@ function AttributionApp() {
   const result = useMemo(() => (data && book ? analyse(book, periodStart(period, data.as_of), data.targets, proxies, data.benchmark) : null), [data, book, period, proxies]);
 
   if (error) {
-    return <FinancePage title="Attribution" line={LINE}><div className="card"><EmptyState icon="error" title="Attribution didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></FinancePage>;
+    return <FinancePage title="Attribution" line={LINE}><ErrorNotice title="Attribution didn’t load" message={error} onRetry={load} /></FinancePage>;
   }
   if (data && !data.trades.length) {
     return (
@@ -428,7 +429,7 @@ function ProxyForm({ proxies, onClose, onSaved }: { proxies: Proxies; onClose: (
           ))}
         </div>
         <p className="muted small">Suggested: VTI or SPY for equities, AGG for bonds, BIL or SGOV for cash, GLD for alternatives.</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

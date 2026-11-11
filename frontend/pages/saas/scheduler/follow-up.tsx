@@ -5,6 +5,7 @@ import EmptyState from '@/components/EmptyState';
 import { BookingDetails } from '@/components/SchedulerForms';
 import SchedulerNav, { LOCATIONS, dayLabel } from '@/components/SchedulerNav';
 import { api } from '@/lib/api';
+import ErrorNotice from '@/components/ErrorNotice';
 import useSubmit from '@/lib/useSubmit';
 
 export default function FollowUp() {
@@ -54,7 +55,7 @@ function FollowUpList() {
     }
   });
 
-  if (!data || !lists) return <div className="stack"><SchedulerNav />{error ? <p className="error" role="alert">{error} <button className="small" onClick={() => { setError(''); load(); }}>Try again</button></p> : <SkeletonTable rows={4} columns={5} />}</div>;
+  if (!data || !lists) return <div className="stack"><SchedulerNav />{error ? <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   const edit = data.can_edit;
 
   return (
@@ -69,7 +70,7 @@ function FollowUpList() {
           ))}
         </select>
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       <div className="card">
         <h2>Remind before the booking (next 2 days)</h2>

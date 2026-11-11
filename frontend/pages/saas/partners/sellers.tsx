@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -191,7 +192,7 @@ function SellerForm({ seller, defaultFee, onClose, onSaved }: { seller: any | nu
           </label>
           <label style={{ gridColumn: '1 / -1' }}>Notes<textarea rows={2} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{seller ? 'Save' : 'Add seller'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -244,7 +245,7 @@ function ListingForm({ listing, sellers, onClose, onSaved }: { listing: any; sel
             </select>
           </label>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{editing ? 'Save' : 'Add listing'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -360,7 +361,7 @@ function KycPanel({ seller, tenantId, canEdit, isManager, onClose, onSaved }: { 
           </div>
         )}
 
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           {canEdit && status !== 'pending' && status !== 'verified' && <button disabled={busy} onClick={() => decide('pending')}>Send for review</button>}
           {isManager && status !== 'verified' && <button className="primary" disabled={busy} onClick={() => decide('verified')}>Mark verified</button>}

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -66,7 +67,7 @@ function TravelApp() {
     </div>
   );
 
-  if (error && !data) return <div className="stack"><TravelNav />{head}<div className="card"><EmptyState icon="error" title="Travel didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error && !data) return <div className="stack"><TravelNav />{head}<ErrorNotice title="Travel didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><TravelNav />{head}<SkeletonStats count={3} /><SkeletonTable rows={5} columns={6} /></div>;
 
   const toApprove = data.trips.filter((t) => t.my_turn);

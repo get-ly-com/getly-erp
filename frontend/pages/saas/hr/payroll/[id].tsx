@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -82,7 +83,7 @@ function PayRunApp() {
     return (
       <div className="stack">
         <HrNav />
-        {error ? <p className="error">{error}</p> : (
+        {error ? <ErrorNotice message={error} onRetry={() => load()} /> : (
           <div className="stack" role="status" aria-label="Loading">
             <div className="card"><Skeleton width={260} height={26} /><Skeleton width={200} height={14} style={{ marginTop: 12 }} /></div>
             <SkeletonStats count={4} />
@@ -140,7 +141,7 @@ function PayRunApp() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
 
       <div className="stats">
         <div className="card"><div className="stat-label">Gross pay</div><div className="stat-value">{money(run.gross)}</div></div>
@@ -266,7 +267,7 @@ function LineForm({ line, onClose, onSaved }: { line: any; onClose: () => void; 
         </div>
         <label style={{ marginTop: 12 }}>Note on the payslip<input maxLength={200} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} /></label>
         <p className="muted">If you change hours or additions and leave the taxes as they are, the taxes are worked out again from your rates.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -318,7 +319,7 @@ function PayForm({ run, onClose, onSaved }: { run: any; onClose: () => void; onS
           This records {money(run.net)} of take-home pay leaving that account. The {money(Number(run.deductions) + Number(run.employer_costs))} of
           tax and contributions stays in Payroll Liabilities until you record paying it to the tax office on the Payroll page.
         </p>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button disabled={busy} className="primary">Mark as paid</button>
           <button type="button" onClick={onClose}>Cancel</button>

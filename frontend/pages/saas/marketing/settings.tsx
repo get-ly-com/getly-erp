@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
@@ -75,7 +76,7 @@ function SettingsApp() {
               </label>
               <label>Button colour<input type="color" value={form.button_color} onChange={(e) => setForm({ ...form, button_color: e.target.value })} style={{ width: 64, padding: 2 }} /></label>
             </fieldset>
-            {saveError && <p className="error" role="alert">{saveError}</p>}
+            {saveError && <ErrorNotice message={saveError} />}
             {admin ? <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div> : <p className="muted small">Only an owner or admin can change these.</p>}
           </form>
         </section>

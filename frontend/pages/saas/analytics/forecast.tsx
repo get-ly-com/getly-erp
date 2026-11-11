@@ -3,6 +3,7 @@ import { ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import { Card, LineChart, Stat } from '@/components/PlanningKit';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -49,7 +50,7 @@ function ForecastApp() {
     return { closed, f: forecast(closed, data.pipeline.map((x) => ({ month: x.month.slice(0, 10), weighted: Number(x.weighted) }))) };
   }, [data]);
 
-  if (error) return <div className="stack"><AnalyticsNav /><div className="card"><EmptyState icon="error" title="The forecast didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><AnalyticsNav /><div className="card"><ErrorNotice title="The forecast didn’t load" message={error} onRetry={load} /></div></div>;
   if (!data || !result) return <div className="stack"><AnalyticsNav /><SkeletonStats count={4} /><SkeletonTable rows={6} columns={5} /></div>;
 
   const base = data.base;
@@ -251,7 +252,7 @@ function HistoryImport({ onClose, onDone }: { onClose: () => void; onDone: () =>
       <div className="stack">
         <p className="muted" style={{ margin: 0 }}>Monthly sales from before you used Get-ly let the forecast learn your seasons. Use a CSV with a month column (like 2025-01) and a revenue column; costs are optional. Months your Get-ly ledger already covers keep the ledger’s numbers.</p>
         <input type="file" accept=".csv,text/csv" onChange={read} />
-        {problem && <p className="error">{problem}</p>}
+        <ErrorNotice message={problem} />
         {rows.length > 0 && !problem && <p className="notice">{rows.length} months, {rows[0].month} to {rows[rows.length - 1].month}, total revenue {money(rows.reduce((s, x) => s + Number(x.revenue), 0))}.</p>}
         <div className="form-actions">
           <button onClick={onClose}>Cancel</button>

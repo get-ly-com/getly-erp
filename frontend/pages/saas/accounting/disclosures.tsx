@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -76,7 +77,7 @@ function Notes() {
   });
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={8} columns={4} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={8} columns={4} />}</div>;
   }
 
   const { credit_risk: cr, liquidity_risk: lr, hedging: h, treasury: tr } = data;
@@ -95,9 +96,9 @@ function Notes() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>1. Categories of financial instruments</h2>
         <table>
           <thead><tr><th>Financial assets</th><th>Category</th><th className="num">Carrying amount</th></tr></thead>

@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { Avatar } from '@/components/ProjectForms';
@@ -35,6 +37,7 @@ function EngagementsApp() {
   const [warnDays, setWarnDays] = useState(30);
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
+  const [peek, setPeek] = useState<any>(null);
   const [show, setShow] = useState('live');
   const [search, setSearch] = useState('');
 
@@ -94,16 +97,16 @@ function EngagementsApp() {
         {isManager && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> New engagement</button>}
       </div>
 
-      {error && <p className="error" role="alert">{error} <button className="small" onClick={() => { setError(''); load(); }}>Try again</button></p>}
+      {error && <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />}
 
       <div className={s.toolbar}>
         <input type="search" aria-label="Search engagements" placeholder="Search by title, contractor or project" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <div className={s.segmented} role="group" aria-label="Show">
+        <div className="tabs" role="tablist" aria-label="Show">
           {FILTERS.map((item) => (
-            <button key={item.key} type="button" aria-pressed={show === item.key} onClick={() => setShow(item.key)}>{item.label}</button>
+            <button key={item.key} type="button" role="tab" aria-selected={show === item.key} className={show === item.key ? 'active' : ''} onClick={() => setShow(item.key)}>{item.label}</button>
           ))}
         </div>
-        {engagements && <span className={s.toolbarEnd}>{shown.length} of {total}</span>}
+        {engagements && <span className={s.toolbarEnd} aria-live="polite">{shown.length} of {total}</span>}
       </div>
 
       {!engagements ? (error ? null : <SkeletonTable rows={4} columns={7} />) : total === 0 ? (
@@ -129,10 +132,10 @@ function EngagementsApp() {
                 const live = LIVE.includes(row.status);
                 const person = people[row.contractor_id];
                 return (
-                  <tr key={row.id} className={s.clickable} onClick={(e) => { if (!(e.target as HTMLElement).closest('a')) router.push(`/saas/workforce/engagements/${row.id}`); }}>
+                  <tr key={row.id} className={s.clickable} onClick={(e) => { if (!(e.target as HTMLElement).closest('a')) setPeek(row); }}>
                     <td className="wrap">
                       <div className={s.name}>
-                        <Link href={`/saas/workforce/engagements/${row.id}`}>{row.title}</Link>
+                        <Link href={`/saas/workforce/engagements/${row.id}`} onClick={(e) => { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); setPeek(row); } }}>{row.title}</Link>
                         <span className={s.sub}>{row.role}{row.project ? ` · ${row.project}` : ''}</span>
                       </div>
                     </td>
@@ -161,6 +164,30 @@ function EngagementsApp() {
           </table>
         </div>
       )}
+
+      <Drawer open={!!peek} title={peek?.title} subtitle={peek ? [peek.role, peek.project].filter(Boolean).join(' · ') : undefined}
+        onClose={() => setPeek(null)}
+        footer={peek && <Link href={`/saas/workforce/engagements/${peek.id}`} className="button primary always">Open engagement</Link>}>
+        {peek && (() => {
+          const sums = totals[peek.id] || {};
+          const person = people[peek.contractor_id];
+          return (
+            <div className="stack">
+              <div><Pill map={ENGAGEMENT_STATUS} status={peek.status} /></div>
+              <dl className={s.facts2}>
+                <div><dt>Contractor</dt><dd>{person ? person.full_name : '—'}</dd></div>
+                <div><dt>Rate</dt><dd className="num">{peek.billing === 'milestones' ? 'Milestones' : rateText(peek.rate, peek.currency, peek.unit)}</dd></div>
+                <div><dt>Starts</dt><dd>{formatDate(peek.start_date)}</dd></div>
+                <div><dt>Ends</dt><dd>{formatDate(peek.end_date)}</dd></div>
+                <div><dt>Spent</dt><dd className="num">{money(sums.spent, peek.currency)}{peek.budget ? ` of ${money(peek.budget, peek.currency)}` : ''}</dd></div>
+                <div><dt>Ready to bill</dt><dd className="num">{money(sums.ready_to_bill, peek.currency)}</dd></div>
+              </dl>
+              {peek.budget ? <Meter value={Number(sums.spent || 0)} total={Number(peek.budget)} label={`${peek.title} spend against budget`} left={money(sums.spent, peek.currency)} right={`of ${money(peek.budget, peek.currency)}`} /> : null}
+              {Number(sums.to_approve) > 0 && <p><span className="badge waiting">{sums.to_approve} {Number(sums.to_approve) === 1 ? 'week' : 'weeks'} of time to approve</span></p>}
+            </div>
+          );
+        })()}
+      </Drawer>
 
       {adding && <EngagementForm onClose={() => setAdding(false)} onSaved={(id) => router.push(`/saas/workforce/engagements/${id}`)} />}
     </div>

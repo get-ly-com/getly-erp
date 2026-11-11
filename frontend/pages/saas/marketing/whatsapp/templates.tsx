@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
@@ -125,7 +126,7 @@ function TemplateForm({ start, onClose, onSaved }: { start: Partial<Template>; o
             <p className="notice small">Utility templates are cheaper, but Meta can reclassify one as marketing (and bill it that way) when it reads as promotional. These words might trigger that: {check.risks.join(', ')}.</p>
           )}
         </fieldset>
-        {problem && <p className="error" role="alert">{problem}</p>}
+        {problem && <ErrorNotice message={problem} />}
         <div className="form-actions">
           <button type="button" onClick={onClose}>Cancel</button>
           <button className="primary" disabled={busy || !!check?.errors.length}>Save</button>

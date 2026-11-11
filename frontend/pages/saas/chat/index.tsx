@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
-import LoadError from '@/components/LoadError';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import ChatNav, { ChatMessage, STATUS_LABELS, STATUS_STYLES, WA_STATUS, stars, timeText } from '@/components/ChatNav';
@@ -156,7 +156,7 @@ function Inbox() {
           <p className="muted">Website and WhatsApp chats in one place. Newest first.</p>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { loadList(); }} />
       {overview && !overview.enabled && (
         <p className="muted">Chat is switched off, so visitors can&apos;t start new chats. {overview.is_manager
           ? <Link href="/saas/chat/settings">Turn it on in Settings.</Link> : 'Ask an owner or admin to turn it on.'}</p>
@@ -432,7 +432,7 @@ function Thread({ id, team, canned, overview, visible, onChanged, onBack }: {
   if (!chat) {
     return (
       <div className={c.thread}>
-        {error ? <div style={{ padding: 16 }}><LoadError message={error} onRetry={() => { setError(''); load(true); }} /></div> : (
+        {error ? <div style={{ padding: 16 }}><ErrorNotice message={error} onRetry={() => { setError(''); load(true); }} /></div> : (
           <div className={c.messages} aria-busy="true" aria-label="Loading chat">
             {[0, 1, 2, 3].map((n) => (
               <div key={n} className={`${c.row} ${n % 2 ? c.mine : ''}`}>
@@ -510,7 +510,7 @@ function Thread({ id, team, canned, overview, visible, onChanged, onBack }: {
         </div>
 
         <div className={c.threadNotes}>
-          {error && <p className="error">{error}</p>}
+          <ErrorNotice message={error} />
           {canReply && whatsAppClosed && (
             <p className="notice">It has been more than 24 hours since this customer last wrote. WhatsApp only allows a
               pre-approved template message now, so replies here won&apos;t be sent. When they message you again, you can reply for 24 hours.</p>

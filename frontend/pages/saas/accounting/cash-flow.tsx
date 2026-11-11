@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -97,7 +98,7 @@ function StatementView() {
         <label>To <input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>
         <button onClick={() => window.print()}>Print</button>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
       {!data ? <SkeletonTable rows={10} columns={2} /> : (
         <>
           <div className="card">
@@ -226,12 +227,12 @@ function ForecastView() {
     }
   });
 
-  if (!data) return error ? <p className="error">{error}</p> : <SkeletonTable rows={13} columns={9} />;
+  if (!data) return error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={13} columns={9} />;
 
   const low = data.lowest;
   return (
     <div className="stack">
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
       <div className="card">
         <h2>13-week cash forecast</h2>
         <p className="muted">{formatDate(data.start)} to {formatDate(data.end)} · {data.currency}. Starts from today's cash of {money(data.opening_cash)}.

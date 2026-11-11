@@ -3,6 +3,7 @@ import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Meter, Signed, Stat, Tabs } from '@/components/FinanceKit';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -47,7 +48,7 @@ function TreasuryApp() {
   if (error) {
     return (
       <FinancePage title="Treasury" line="Cash, the next 13 weeks, borrowing and currency risk, from your own books.">
-        <div className="card"><EmptyState icon="error" title="Treasury didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
+        <ErrorNotice title="Treasury didn’t load" message={error} onRetry={load} />
       </FinancePage>
     );
   }
@@ -328,7 +329,7 @@ function MinCashForm({ data, onClose, onSaved }: { data: Overview; onClose: () =
         <div className="form-grid">
           <label>Amount ({data.base})<input type="number" min="0" step="100" required autoFocus value={amount} onChange={(e) => setAmount(e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -472,7 +473,7 @@ function FacilityForm({ base, facility, onClose, onSaved }: { base: string; faci
           <label>Due date<input type="date" value={form.maturity} onChange={(e) => set('maturity', e.target.value)} /></label>
           <label style={{ gridColumn: '1 / -1' }}>Notes<textarea rows={2} maxLength={500} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{facility ? 'Save' : 'Add'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -671,7 +672,7 @@ function HedgeForm({ data, market, fx, onClose, onSaved }: { data: Overview; mar
           <label>Value date<input type="date" required min={data.as_of} value={form.value_date} onChange={(e) => set('value_date', e.target.value)} /></label>
           <label>Bank<input maxLength={120} value={form.counterparty} onChange={(e) => set('counterparty', e.target.value)} placeholder="Optional" /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Add hedge</button>
           <button type="button" onClick={onClose}>Cancel</button>

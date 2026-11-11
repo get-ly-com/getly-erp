@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -182,7 +183,7 @@ function EntityForm({ entity, entities, onClose, onSaved, onDeleted }: { entity:
         </div>
         <label>Registered address<textarea maxLength={500} value={form.address} onChange={(e) => set('address', e.target.value)} /></label>
         <label>Notes<textarea maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           {entity && account?.isManager && <button type="button" className="danger" disabled={busy} onClick={remove} style={{ marginRight: 'auto' }}>Delete</button>}
           <button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button>
@@ -217,7 +218,7 @@ function OfficerForm({ entity, officer, onClose, onSaved }: { entity: string; of
           <label>Appointed<input type="date" value={form.appointed_on} onChange={(e) => set('appointed_on', e.target.value)} /></label>
           <label>Left<input type="date" value={form.ceased_on} onChange={(e) => set('ceased_on', e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           {officer && <button type="button" className="danger" disabled={busy} onClick={remove} style={{ marginRight: 'auto' }}>Delete</button>}
           <button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button>
@@ -252,7 +253,7 @@ function HolderForm({ entity, entities, holder, onClose, onSaved }: { entity: Go
           <label>Number of shares<input required type="number" min="0" step="any" value={form.shares} onChange={(e) => set('shares', e.target.value)} /></label>
           <label>Held since<input type="date" value={form.since} onChange={(e) => set('since', e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           {holder && <button type="button" className="danger" disabled={busy} onClick={remove} style={{ marginRight: 'auto' }}>Delete</button>}
           <button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button>

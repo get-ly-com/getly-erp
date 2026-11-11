@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -35,7 +36,7 @@ function PolicyApp() {
     </div>
   );
 
-  if (error && !data) return <div className="stack"><TravelNav />{head}<div className="card"><EmptyState icon="error" title="The policy didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error && !data) return <div className="stack"><TravelNav />{head}<ErrorNotice title="The policy didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><TravelNav />{head}<SkeletonTable rows={6} columns={4} /></div>;
 
   return (
@@ -95,7 +96,7 @@ function PolicyCard({ data, onSaved }: { data: TravelData; onSaved: () => void }
         <label>Notes for travellers<textarea rows={3} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
       </fieldset>
       <p className="muted small">Hotel caps are per night in {form.currency}. The first and last day of a trip get {form.travel_day_percent}% of the per-diem rate; full days in between get all of it.</p>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {!off && <div className="form-actions"><button className="primary" disabled={busy}>Save policy</button></div>}
     </form>
   );

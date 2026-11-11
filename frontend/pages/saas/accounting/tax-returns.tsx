@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
@@ -158,7 +159,7 @@ function NewReturn({ defaultLayout, onClose, onCreated }: { defaultLayout: strin
         <div className={e.periods}>
           {periods.map((p) => <button type="button" key={p.label} className="small" onClick={() => setForm({ ...form, from: p.from, to: p.to })}>{p.label}</button>)}
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Start return</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -207,7 +208,7 @@ function SettingsCard({ data, canEdit, onSaved }: { data: Overview; canEdit: boo
             </label>
           )}
         </fieldset>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         {canEdit && <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div>}
       </form>
     </section>
@@ -384,7 +385,7 @@ function FileForm({ ret, net, currency, onClose, onFiled }: { ret: Return; net: 
         <label className="small" style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 12 }}>
           <input type="checkbox" checked={form.lock} onChange={(ev) => setForm({ ...form, lock: ev.target.checked })} /> Lock the books up to {formatDate(ret.period_to)}, so nothing can be posted into a filed period
         </label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Record as filed</button>
           <button type="button" onClick={onClose}>Cancel</button>

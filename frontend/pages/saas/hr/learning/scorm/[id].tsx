@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -244,7 +245,7 @@ function ScormApp() {
     return (
       <div className="stack">
         <HrNav />
-        {error ? <p className="error">{error}</p> : <div className="card"><Skeleton width={320} height={26} /><Skeleton height={420} /></div>}
+        {error ? <ErrorNotice message={error} /> : <div className="card"><Skeleton width={320} height={26} /><Skeleton height={420} /></div>}
       </div>
     );
   }

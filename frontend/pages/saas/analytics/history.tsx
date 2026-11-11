@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import AnalyticsNav, { Sparkline } from '@/components/AnalyticsNav';
-import ErrorRetry from '@/components/ErrorRetry';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
@@ -44,7 +44,7 @@ function HistoryApp() {
       .catch((err) => setError(err.message));
   }, [days, attempt]);
 
-  if (!data) return <div className="stack"><AnalyticsNav />{error ? <ErrorRetry message={error} onRetry={() => { setError(''); setAttempt((n) => n + 1); }} /> : <div className="chart-grid" aria-busy="true">{[0, 1, 2, 3].map((n) => <div key={n} className="card"><Skeleton width="55%" height={12} /><Skeleton width="40%" height={24} style={{ marginTop: 8 }} /><Skeleton height={60} radius={8} style={{ marginTop: 10 }} /></div>)}</div>}</div>;
+  if (!data) return <div className="stack"><AnalyticsNav />{error ? <ErrorNotice message={error} onRetry={() => { setError(''); setAttempt((n) => n + 1); }} /> : <div className="chart-grid" aria-busy="true">{[0, 1, 2, 3].map((n) => <div key={n} className="card"><Skeleton width="55%" height={12} /><Skeleton width="40%" height={24} style={{ marginTop: 8 }} /><Skeleton height={60} radius={8} style={{ marginTop: 10 }} /></div>)}</div>}</div>;
 
   // Stored days plus today's live numbers at the end
   const points = [...data.days, { day: today(), numbers: data.today }];
@@ -77,7 +77,7 @@ function HistoryApp() {
           <button onClick={download}><Icon name="import" size={14} />Download CSV</button>
         </div>
       </div>
-      {error && <ErrorRetry message={error} onRetry={() => setAttempt((n) => n + 1)} />}
+      {error && <ErrorNotice message={error} onRetry={() => setAttempt((n) => n + 1)} />}
 
       <div className="chart-grid">
         {NUMBERS.map((item) => {

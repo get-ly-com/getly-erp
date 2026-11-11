@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -18,9 +19,8 @@ function OrgChartApp() {
   const [department, setDepartment] = useState('');
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    api.get('/api/hr/employees').then(setPeople).catch((err) => setError(err.message));
-  }, []);
+  const load = () => { setError(''); api.get('/api/hr/employees').then(setPeople).catch((err) => setError(err.message)); };
+  useEffect(() => { load(); }, []);
 
   const now = today();
   const current = (people || []).filter((row) => !row.end_date || row.end_date >= now);
@@ -72,7 +72,7 @@ function OrgChartApp() {
           </select>
         )}
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => load()} />}
       {!people ? (error ? null : <div className="card" aria-hidden="true" style={{ display: 'grid', justifyItems: 'center', gap: 16 }}><Skeleton width={220} height={56} radius={12} /><div style={{ display: 'flex', gap: 16 }}><Skeleton width={200} height={56} radius={12} /><Skeleton width={200} height={56} radius={12} /></div></div>)
         : current.length === 0 ? (
           <div className="card"><EmptyState icon="team" title="No one yet" line="Add people and set each one's manager, and the chart draws itself." action={{ label: 'Go to people', href: '/saas/hr' }} /></div>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import ChatNav, { stars, timeText } from '@/components/ChatNav';
@@ -18,11 +19,12 @@ function Ratings() {
   const [days, setDays] = useState(30);
   const [stats, setStats] = useState<any>(null);
   const [error, setError] = useState('');
+  const [tick, setTick] = useState(0);
 
   useEffect(() => {
     setStats(null);
     api.get(`/api/chatbot/ratings?days=${days}`).then(setStats).catch((err: any) => setError(err.message));
-  }, [days]);
+  }, [days, tick]);
 
   const most = stats ? Math.max(1, ...Object.values(stats.scores || {}).map(Number)) : 1;
 
@@ -39,7 +41,7 @@ function Ratings() {
         </select>
       </div>
       <p className="muted small">When a chat is closed, the visitor can rate it from 1 to 5 and leave a comment. A rating of 1 or 2 alerts the person who had the chat. You can turn ratings off in Settings.</p>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => setTick((n) => n + 1)} />
       {!stats && !error && <><SkeletonStats count={3} /><SkeletonTable rows={5} columns={3} /></>}
       {stats && !stats.count && (
         <div className="card"><EmptyState icon="star" title="No ratings in this period" line="When a chat closes, the visitor can rate it. Their scores show up here." /></div>

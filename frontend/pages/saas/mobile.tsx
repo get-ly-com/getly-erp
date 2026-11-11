@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
@@ -77,7 +78,7 @@ function MobileAppScreen() {
   });
 
   const head = <PageHead title="Mobile app" line="Get-ly installs on your phone or computer like an app, keeps working for clock-ins and field jobs with no signal, and can send you notifications." />;
-  if (error) return <div className="stack">{head}<div className="card"><EmptyState icon="error" title="This didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack">{head}<ErrorNotice title="This didn’t load" message={error} onRetry={load} /></div>;
   if (!status) return <div className="stack">{head}<SkeletonStats count={3} /></div>;
 
   const supported = pushSupported();

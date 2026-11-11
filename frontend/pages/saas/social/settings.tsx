@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import Skeleton from '@/components/Skeleton';
 import SocialNav from '@/components/SocialNav';
@@ -64,7 +65,7 @@ function Settings() {
     });
   };
 
-  if (!overview) return <div className="stack"><SocialNav />{error ? <p className="error" role="alert">{error}</p> : <div className="stack" aria-busy="true"><Skeleton width={200} height={28} /><div className="card"><Skeleton width="40%" height={18} /><Skeleton height={80} style={{ marginTop: 12 }} /></div></div>}</div>;
+  if (!overview) return <div className="stack"><SocialNav />{error ? <ErrorNotice message={error} onRetry={() => load()} /> : <div className="stack" aria-busy="true"><Skeleton width={200} height={28} /><div className="card"><Skeleton width="40%" height={18} /><Skeleton height={80} style={{ marginTop: 12 }} /></div></div>}</div>;
 
   const list = zones();
   const used = Number(overview.space_used || 0);
@@ -93,7 +94,7 @@ function Settings() {
             <input value={form.timezone} disabled={!overview.is_manager} onChange={(e) => setForm({ ...form, timezone: e.target.value })} />
           )}
         </label>
-        {error && <p className="error" role="alert">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         {notice && <p className="notice">{notice}</p>}
         {overview.is_manager ? (
           <div className="form-actions"><button disabled={busy} className="primary" type="submit">Save</button></div>

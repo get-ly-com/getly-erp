@@ -17,6 +17,7 @@ import { automaticCategory, categoryName } from '@/lib/forecast';
 import { quoteBadge, quoteLabel } from '../quotes';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/crm.module.css';
+import ErrorNotice from '@/components/ErrorNotice';
 
 export default function Deal() {
   return <AppShell><DealApp /></AppShell>;
@@ -129,7 +130,7 @@ function DealApp() {
   return (
     <div className="stack">
       <CrmNav />
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
       {!deal && !error && <RecordSkeleton />}
       {deal && (
         <>

@@ -8,6 +8,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
 
 const ACTION_NAMES: Record<string, string> = { task: 'Task', alert: 'Alert', assign: 'Assign' };
 const statusBadge: Record<string, string> = { done: 'won', failed: 'lost', skipped: '' };
@@ -80,7 +81,7 @@ function AutomationApp() {
 
       <p className="muted">Rules create tasks, send alerts and assign records for you. Alerts show under Alerts at the top of the page; nothing is emailed yet. Only owners and admins can change rules.</p>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
 
       {!data && !error && <SkeletonTable rows={4} columns={5} />}
 

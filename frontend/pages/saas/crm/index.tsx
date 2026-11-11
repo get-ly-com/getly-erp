@@ -13,6 +13,7 @@ import { api, formatDate, money, today } from '@/lib/api';
 import { plural } from '@/lib/format';
 import { store } from '@/lib/ui';
 import styles from '@/styles/crm.module.css';
+import ErrorNotice from '@/components/ErrorNotice';
 
 const monthName = (month: string) =>
   new Date(`${month}-01T00:00:00`).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
@@ -76,7 +77,7 @@ function TodayApp() {
         <button className="primary" onClick={() => setAdding(true)}>New deal</button>
       </div>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
 
       {!data ? !error && (
         <>

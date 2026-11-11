@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ShopNav, { amount } from '@/components/ShopNav';
@@ -71,7 +72,7 @@ function GiftCardsApp() {
       {canEdit && data && <button type="button" className="primary" onClick={() => setIssuing(true)}>Sell a gift card</button>}
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Gift cards didn’t load" line={error} action={{ label: 'Try again', onClick: () => load(search) }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Gift cards didn’t load" message={error} onRetry={() => load(search)} /></div>;
   if (!data) return <div className="stack"><ShopNav />{head}<SkeletonStats count={3} /><SkeletonTable rows={5} columns={6} /></div>;
 
   return (

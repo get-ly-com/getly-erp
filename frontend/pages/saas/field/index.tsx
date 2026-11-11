@@ -2,7 +2,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import FieldNav from '@/components/FieldNav';
 import { JobForm, JobStatus, Priority, STATUS_TONE, SlaPill, useOverview, when } from '@/components/FieldParts';
 import Icon from '@/components/Icon';
@@ -36,6 +38,7 @@ function FieldJobsApp() {
   const [tech, setTech] = useState('');
   const [search, setSearch] = useState('');
   const [adding, setAdding] = useState(false);
+  const [preview, setPreview] = useState<any>(null);
   const agreement = typeof router.query.agreement === 'string' && isUuid(router.query.agreement) ? router.query.agreement : '';
 
   const load = async () => {
@@ -80,7 +83,7 @@ function FieldJobsApp() {
         {canEdit && <button className="primary" onClick={() => setAdding(true)} disabled={!overview}><Icon name="plus" size={16} /> New job</button>}
       </div>
 
-      {(error || overviewError) && <p className="error">{error || overviewError}</p>}
+      <ErrorNotice message={error || overviewError} onRetry={() => { load(); reload(); }} />
 
       {setupNeeded && overview.role !== 'viewer' && (
         <div className={s.callout}>
@@ -136,7 +139,7 @@ function FieldJobsApp() {
             {technicians.map((row: any) => <option key={row.id} value={row.id}>{row.display_name}</option>)}
           </select>
         )}
-        {jobs && <span className={s.toolbarEnd}>{jobs.length} {jobs.length === 1 ? 'job' : 'jobs'}</span>}
+        {jobs && <span className={s.toolbarEnd} aria-live="polite">{jobs.length} {jobs.length === 1 ? 'job' : 'jobs'}</span>}
       </div>
 
       {!jobs ? (error ? null : <SkeletonTable rows={5} columns={5} />) : jobs.length === 0 ? (
@@ -156,7 +159,7 @@ function FieldJobsApp() {
             const time = when(job);
             return (
               <div key={job.id} className={`${s.jobRow} ${STATUS_TONE[job.status] || ''}`}
-                onClick={(e) => { if (!(e.target as HTMLElement).closest('a')) router.push(`/saas/field/jobs/${job.id}`); }}>
+                onClick={(e) => { if (!(e.target as HTMLElement).closest('a')) setPreview(job); }}>
                 <div className={s.jobMain}>
                   <Link href={`/saas/field/jobs/${job.id}`} className={s.jobTitle}>{job.title}</Link>
                   <span className={s.jobNumber}>{job.number}{job.job_type ? ` · ${job.job_type}` : ''}{job.source === 'agreement' || job.agreement_id ? ' · Agreement' : ''}{job.source === 'follow_up' ? ' · Return visit' : ''}</span>
@@ -182,6 +185,22 @@ function FieldJobsApp() {
           })}
         </div>
       )}
+
+      <Drawer open={!!preview} title={preview?.title} subtitle={preview ? `${preview.number}${preview.job_type ? ` · ${preview.job_type}` : ''}` : undefined}
+        onClose={() => setPreview(null)}
+        footer={preview && <Link href={`/saas/field/jobs/${preview.id}`} className="button primary">Open full job</Link>}>
+        {preview && (
+          <div className="stack">
+            <div className={s.pills}><Priority priority={preview.priority} /><SlaPill sla={preview.sla} /><JobStatus status={preview.status} /></div>
+            <dl className={s.previewList}>
+              <dt>Customer</dt><dd>{preview.customer_name || '-'}</dd>
+              <dt>Address</dt><dd>{preview.site_address || 'No address'}</dd>
+              <dt>When</dt><dd>{when(preview).main}{when(preview).sub ? ` · ${when(preview).sub}` : ''}</dd>
+              <dt>Technician</dt><dd>{preview.technician || 'No one yet'}</dd>
+            </dl>
+          </div>
+        )}
+      </Drawer>
 
       {adding && overview && (
         <JobForm overview={overview} onClose={() => setAdding(false)} onSaved={async (result) => { await reload(); router.push(`/saas/field/jobs/${result.id}`); }} />

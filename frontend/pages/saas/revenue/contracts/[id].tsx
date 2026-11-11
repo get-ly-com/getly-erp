@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -75,7 +76,7 @@ function ContractApp() {
     return { original, totalSsp, price };
   }, [data]);
 
-  if (error && !data) return <div className="stack"><RevenueNav /><div className="card"><EmptyState icon="error" title="This contract didn’t load" line={error} action={{ label: 'Back to contracts', href: '/saas/revenue' }} /></div></div>;
+  if (error && !data) return <div className="stack"><RevenueNav /><ErrorNotice title="This contract didn’t load" message={error} onRetry={load} /><p><Link href={'/saas/revenue'}>{'Back to contracts'}</Link></p></div>;
   if (!data || !maths) return <div className="stack"><RevenueNav /><SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></div>;
 
   const [cls, label] = pill(RC_STATUS, c.status);
@@ -331,7 +332,7 @@ function ModifyDialog({ data, onClose, onSaved }: { data: Detail; onClose: () =>
           ))}
         </div>
         <button type="button" onClick={() => setAdds([...adds, { name: '', ssp_unit: '', recognition: 'over_time', months: '12' }])}>Add an obligation</button>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Record the change</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

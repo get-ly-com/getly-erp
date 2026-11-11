@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -89,7 +90,7 @@ function ReferralsApp() {
     }
   });
 
-  if (!data) return <div className="stack"><HrNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={5} />}</div>;
+  if (!data) return <div className="stack"><HrNav />{error ? <ErrorNotice message={error} onRetry={() => load()} /> : <SkeletonTable rows={4} columns={5} />}</div>;
 
   const cur = data.currency;
   const rows = data.referrals;

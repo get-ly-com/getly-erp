@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead, StatusPill } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -89,7 +90,7 @@ function RecurringApp() {
         <button className="primary" onClick={newPlan}>New recurring invoice</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <div className="report-filters">
@@ -217,7 +218,7 @@ function PlanForm({ initial, customers, taxRates, costCenters, onClose, onSaved 
           <input type="checkbox" checked={form.auto_send} onChange={(e) => set('auto_send', e.target.checked)} />
           Mark invoices as sent straight away, which posts them to the ledger
         </label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

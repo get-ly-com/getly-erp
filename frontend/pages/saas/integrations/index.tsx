@@ -1,5 +1,5 @@
 import { FormEvent, Fragment, useEffect, useState } from 'react';
-import LoadError from '@/components/LoadError';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -58,7 +58,7 @@ function WebhooksApp() {
     }
   });
 
-  if (!data) return <div className="stack"><IntegrationsNav />{error ? <LoadError message={error} onRetry={() => { setError(''); load(); }} /> : <IntegrationsLoading />}</div>;
+  if (!data) return <div className="stack"><IntegrationsNav />{error ? <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} /> : <IntegrationsLoading />}</div>;
   if (!data.is_manager) return <div className="stack"><IntegrationsNav /><div className="page-head"><h1>Webhooks</h1></div><OnlyManagers /></div>;
 
   const hooks: Hook[] = data.webhooks;
@@ -82,7 +82,7 @@ function WebhooksApp() {
         </div>
         <button className="primary" onClick={() => setEditing('new')} disabled={full}><Icon name="plus" size={16} />Add webhook</button>
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
       {notice && <p className="notice">{notice}</p>}
 
       <div className="card">
@@ -233,7 +233,7 @@ function DeliveryLog({ hook, onClose }: { hook: Hook; onClose: () => void }) {
   return (
     <Modal title={`Log for ${hook.name}`} onClose={onClose}>
       <p className="muted">The last 50 messages. Queued messages go out within a minute. Logs are kept for 30 days.</p>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
       <div className="table-wrap">
         <table>
           <thead><tr><th>Time</th><th>Event</th><th>Result</th><th className="num">Answer</th><th /></tr></thead>

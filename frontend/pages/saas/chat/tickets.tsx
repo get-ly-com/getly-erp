@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
-import LoadError from '@/components/LoadError';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import ChatNav, { PRIORITY, TICKET_STATUS, TICKET_STATUS_STYLES, dueText, timeText } from '@/components/ChatNav';
@@ -108,7 +108,7 @@ function Tickets() {
         </div>
         {canEdit && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} />New ticket</button>}
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
       {overview ? (
         <div className={c.statRow}>
           <div className="card"><div className="stat-label">Open</div><div className="stat-value">{overview.tickets_open}</div></div>
@@ -232,7 +232,7 @@ function TicketForm({ team, title, start, onClose, onSave }: {
         </div>
         <label>What's needed<textarea rows={6} maxLength={4000} value={form.description || ''} onChange={(e) => set('description', e.target.value)} /></label>
         <p className="muted">The due time comes from the response targets for each priority in Chat settings.</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
           <button type="button" onClick={onClose} disabled={busy}>Cancel</button>
@@ -306,7 +306,7 @@ function TicketView({ id, team, overview, personName, onChanged, onGone, onSolve
   if (!ticket) {
     return (
       <div className={c.thread}>
-        {error ? <div style={{ padding: 16 }}><LoadError message={error} onRetry={() => { setError(''); load(); }} /></div> : (
+        {error ? <div style={{ padding: 16 }}><ErrorNotice message={error} onRetry={() => { setError(''); load(); }} /></div> : (
           <div className={c.messages} aria-busy="true" aria-label="Loading ticket">
             <Skeleton width="60%" height={20} /><Skeleton width="40%" height={12} /><Skeleton height={80} radius={12} />
           </div>
@@ -371,7 +371,7 @@ function TicketView({ id, team, overview, personName, onChanged, onGone, onSolve
             )
         ))}
       </div>
-      {error && <div className={c.threadNotes}><p className="error">{error}</p></div>}
+      {error && <div className={c.threadNotes}><ErrorNotice message={error} /></div>}
       {canEdit ? (
         <form className={c.composer} onSubmit={addNote}>
           <textarea rows={2} maxLength={2000} placeholder="Add a note for the team" value={note} onChange={(e) => setNote(e.target.value)} aria-label="Note" />

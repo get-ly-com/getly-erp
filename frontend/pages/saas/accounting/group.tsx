@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { Amount, PageHead, StatusPill, StatementHeading, styles } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
@@ -38,7 +39,7 @@ function GroupApp() {
     <div className="stack">
       <AccountingNav />
       <PageHead title="Company group" line="Report several of your companies together, in one currency." />
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
       {!overview && !error && <SkeletonTable rows={3} columns={3} />}
       {overview && !overview.group && <CreateGroup overview={overview} onSaved={load} />}
       {overview?.group && overview.access === false && (
@@ -86,7 +87,7 @@ function CreateGroup({ overview, onSaved }: { overview: any; onSaved: () => void
           <label>Group name<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
           <label>Reporting currency<input required maxLength={3} value={form.currency} onChange={(e) => setForm({ ...form, currency: e.target.value.toUpperCase() })} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions"><button disabled={busy} className="primary">Start group</button></div>
       </form>
     </div>
@@ -128,9 +129,9 @@ function Companies({ overview, onSaved }: { overview: any; onSaved: () => void }
 
   return (
     <>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>{group.name} · reports in {group.currency}</h2>
         <table>
           <thead><tr><th>Company</th><th>Currency</th><th /></tr></thead>
@@ -220,7 +221,7 @@ function Intercompany({ overview, onSaved }: { overview: any; onSaved: () => voi
 
   return (
     <>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
       <div className="form-actions">
         <button className="primary" disabled={companies.length < 2} onClick={() => setAdding(true)}>New intercompany entry</button>
       </div>
@@ -327,7 +328,7 @@ function EntryForm({ companies, onClose, onSaved }: { companies: any[]; onClose:
           )}
         </div>
         <label style={{ marginTop: 12 }}>Description<input required value={form.memo} onChange={(e) => set('memo', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button disabled={busy} className="primary">Post to both companies</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -413,7 +414,7 @@ function GroupProfit({ overview }: { overview: any }) {
         <label>From<input type="date" value={from} onChange={(e) => e.target.value && setFrom(e.target.value)} /></label>
         <label>To<input type="date" value={to} onChange={(e) => e.target.value && setTo(e.target.value)} /></label>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
       <div className="card table-wrap">
         <h2>{group.name} · Consolidated profit and loss</h2>
         <p className="muted">{formatDate(from)} to {formatDate(to)}, in {group.currency}</p>
@@ -450,7 +451,7 @@ function GroupBalance({ overview }: { overview: any }) {
       <div className="report-filters no-print">
         <label>As of<input type="date" value={asOf} onChange={(e) => e.target.value && setAsOf(e.target.value)} /></label>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
       <div className="card table-wrap">
         <h2>{group.name} · Consolidated balance sheet</h2>
         <p className="muted">As of {formatDate(asOf)}, in {group.currency}</p>

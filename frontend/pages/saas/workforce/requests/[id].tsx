@@ -15,6 +15,7 @@ import WorkforceNav from '@/components/WorkforceNav';
 import { formatDate, money, queryId } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
 import s from '@/styles/workforce.module.css';
 
 export default function RequestPage() {
@@ -100,7 +101,7 @@ function RequestApp() {
       </div>
     );
   }
-  if (!request) return <div className="stack"><WorkforceNav />{error ? <p className="error">{error}</p> : <SkeletonPage />}</div>;
+  if (!request) return <div className="stack"><WorkforceNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonPage />}</div>;
 
   const open = SOURCING.includes(request.status);
   const closed = ['filled', 'cancelled'].includes(request.status);
@@ -154,7 +155,7 @@ function RequestApp() {
         )}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {(request.description || request.skills?.length > 0) && (
         <section className="card stack" aria-label="About the role">
@@ -291,7 +292,7 @@ function CancelModal({ request, onClose, onDone }: { request: any; onClose: () =
   return (
     <Modal title="Cancel this request?" onClose={onClose}>
       <p className="muted" style={{ marginTop: 0 }}>Agency links stop working and no one new can be put forward. This can't be undone, but you can make a new request.</p>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       <div className="form-actions">
         <button type="button" className="danger" disabled={busy} onClick={cancel}>Cancel request</button>
         <button type="button" onClick={onClose}>Keep it</button>
@@ -343,7 +344,7 @@ function InviteModal({ request, vendors, onClose, onDone }: { request: any; vend
             </label>
           </div>
           <p className="muted">You get a private link to copy and send yourself. Close it at any time.</p>
-          {error && <p className="error">{error}</p>}
+          <ErrorNotice message={error} />
           <div className="form-actions">
             <button disabled={busy} className="primary">Make link</button>
             <button type="button" onClick={onClose}>Cancel</button>
@@ -396,7 +397,7 @@ function HireModal({ request, candidate, onClose, onDone }: { request: any; cand
             {contractors.map((row) => <option key={row.id} value={row.id}>Use {row.full_name}</option>)}
           </select>
         </label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Hire</button>
           <button type="button" onClick={onClose}>Cancel</button>

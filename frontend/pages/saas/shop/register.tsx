@@ -3,6 +3,7 @@ import { FormEvent, KeyboardEvent, useCallback, useEffect, useMemo, useRef, useS
 import AppShell, { useAccount } from '@/components/AppShell';
 import { ScanWithCamera } from '@/components/BarcodeScanner';
 import { celebrate } from '@/components/Celebrate';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -272,7 +273,7 @@ function RegisterApp() {
     </div>
   );
 
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="The register didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="The register didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={6} columns={3} /></div>;
   if (!data.shift) return <div className="stack"><ShopNav />{head}<OpenShift canEdit={canEdit} currency={cur} onOpened={load} /></div>;
 
@@ -411,8 +412,8 @@ function RegisterApp() {
 
               {problem && <p className="error" role="alert">{problem}</p>}
               {canEdit && (
-                <div className="form-actions">
-                  <button type="button" className="primary" disabled={!ready || busy} onClick={sell}>
+                <div className={`form-actions ${s.payBar}`}>
+                  <button type="button" className={`primary ${s.payButton}`} disabled={!ready || busy} onClick={sell}>
                     {due === 0 ? 'Complete sale' : mode === 'card' ? `Record card payment of ${amount(due, cur)}` : `Take ${amount(due, cur)}`}
                   </button>
                   <button type="button" onClick={reset}>Clear</button>

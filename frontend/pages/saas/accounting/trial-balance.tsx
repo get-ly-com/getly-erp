@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import {
   PageHead, Statement, StatementEmpty, StatementHeading, StatementLine, StatementSpacer, StatementTotal, StatusPill, styles
 } from '@/components/AccountingKit';
@@ -66,7 +67,7 @@ function TrialBalanceApp() {
         <label>As of<input type="date" value={asOf} onChange={(e) => e.target.value && setAsOf(e.target.value)} /></label>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {loading ? <SkeletonTable rows={10} columns={3} /> : (
         <div className="card table-wrap">

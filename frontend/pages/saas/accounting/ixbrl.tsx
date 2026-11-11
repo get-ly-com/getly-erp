@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -80,7 +81,7 @@ function Report() {
   }, [data, form]);
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={8} columns={4} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={8} columns={4} />}</div>;
   }
 
   const errors = data.issues.filter((i) => i.severity === 'error');
@@ -109,7 +110,7 @@ function Report() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <h2>Entity information</h2>

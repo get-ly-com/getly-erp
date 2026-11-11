@@ -3,6 +3,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { Amount, PageHead } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -59,7 +60,7 @@ function FollowUpsApp() {
     api.get('/api/me').then((me) => setCompany(me.tenant.name)).catch((err) => setError(err.message));
   }, []);
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <><SkeletonStats count={3} /><SkeletonTable rows={5} columns={5} /></>}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <><SkeletonStats count={3} /><SkeletonTable rows={5} columns={5} /></>}</div>;
 
   const rows = data.rows.filter((row: any) => showSnoozed || !row.snoozed);
   const open = data.rows.find((row: any) => row.customer_id === openId);
@@ -71,7 +72,7 @@ function FollowUpsApp() {
         <button onClick={() => setEditingSteps(true)}>Reminder steps</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       <div className="stats">
         <div className="card"><div className="stat-label">To chase today</div><div className="stat-value">{data.totals.to_chase}</div></div>
@@ -105,7 +106,7 @@ function FollowUpsApp() {
           )}
         </div>
       ) : (
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <table>
           <thead>
             <tr><th>Customer</th><th className="num">Overdue</th><th className="num">Oldest</th><th>Suggested step</th><th>Last follow-up</th><th /></tr>
@@ -217,7 +218,7 @@ function FollowUpPanel({ row, company, currency, onClose, onSaved }: { row: any;
               <button key={days} type="button" onClick={() => setNextDate(addDays(days))}>In {days} days</button>
             ))}
           </div>
-          {error && <p className="error">{error}</p>}
+          {error && <ErrorNotice message={error} />}
           <div className="form-actions">
             <button disabled={busy} className="primary">Save follow-up</button>
             <button type="button" onClick={onClose}>Close</button>
@@ -296,7 +297,7 @@ function StepsForm({ levels, usingDefaults, onClose, onSaved }: { levels: any[];
             <button type="button" onClick={() => setSteps([...steps, { days_overdue: '', name: '', message: 'Hello {customer},\n\n{invoices}\n\nTotal overdue: {total}\n\n{company}' }])}>Add step</button>
           </div>
         )}
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button disabled={busy} className="primary">Save steps</button>
           <button type="button" onClick={onClose}>Cancel</button>

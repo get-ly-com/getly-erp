@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -32,6 +33,7 @@ function IotDevicesApp() {
   const [show, setShow] = useState('active');
   const [search, setSearch] = useState('');
   const [adding, setAdding] = useState(false);
+  const [preview, setPreview] = useState<any>(null);
   const [newKey, setNewKey] = useState<{ id: string; key: string; name: string } | null>(null);
 
   const load = async () => {
@@ -82,7 +84,7 @@ function IotDevicesApp() {
               <button key={item.key} type="button" aria-pressed={show === item.key} onClick={() => setShow(item.key)}>{item.label}</button>
             ))}
           </div>
-          <span className={s.toolbarEnd}>{shown.length} of {devices.length}</span>
+          <span className={s.toolbarEnd} aria-live="polite">{shown.length} of {devices.length}</span>
         </div>
       )}
 
@@ -103,7 +105,7 @@ function IotDevicesApp() {
             </thead>
             <tbody>
               {shown.map((d) => (
-                <tr key={d.id} onClick={(e) => { if (!(e.target as HTMLElement).closest('a')) router.push(`/saas/iot/${d.id}`); }} style={{ cursor: 'pointer' }}>
+                <tr key={d.id} onClick={(e) => { if (!(e.target as HTMLElement).closest('a')) setPreview(d); }} style={{ cursor: 'pointer' }}>
                   <td className="wrap">
                     <div className={s.deviceName}>
                       <Link href={`/saas/iot/${d.id}`}>{d.name}</Link>
@@ -127,6 +129,26 @@ function IotDevicesApp() {
           </table>
         </div>
       )}
+
+      <Drawer open={!!preview} title={preview?.name} subtitle={preview ? [KIND_LABELS[preview.kind], preview.location_name, preview.location_text].filter(Boolean).join(' · ') : undefined}
+        onClose={() => setPreview(null)}
+        footer={preview && <Link href={`/saas/iot/${preview.id}`} className="button primary">Open device</Link>}>
+        {preview && (
+          <div className="stack">
+            <div><DeviceStatus status={preview.status} /> {preview.simulated && <PracticeTag />}</div>
+            <div className="card table-wrap">
+              <table>
+                <thead><tr><th>Reading</th><th className="num">Latest</th></tr></thead>
+                <tbody>
+                  {(preview.metrics || []).length === 0 ? <tr><td colSpan={2} className="empty">No readings yet</td></tr>
+                    : preview.metrics.map((m: any) => <tr key={m.metric}><td>{metricLabel(m.metric)}</td><td className="num">{withUnit(m.value, m.unit)}</td></tr>)}
+                </tbody>
+              </table>
+            </div>
+            <p className="muted">Last seen {preview.last_seen_at ? `${ago(preview.last_seen_at, now)} (${dateTime(preview.last_seen_at)})` : 'never'}. {preview.open_alerts > 0 ? `${preview.open_alerts} open alerts.` : 'No open alerts.'} {count(preview.readings_total)} readings in total.</p>
+          </div>
+        )}
+      </Drawer>
 
       {adding && overview && (
         <DeviceForm locations={overview.locations || []} equipment={overview.equipment} onClose={() => setAdding(false)}

@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { FilterPills, PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -57,7 +58,7 @@ function Engine() {
       <FilterPills<Tab> label="Section" value={tab} onChange={setTab} options={[
         { id: 'calculator', label: 'Calculator' }, { id: 'rates', label: 'Rates' }, { id: 'jurisdictions', label: 'Jurisdictions' },
         { id: 'exemptions', label: 'Exemptions' }, { id: 'registrations', label: 'Registrations' }, { id: 'customers', label: 'Customer VAT' }]} />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
       {!data ? <SkeletonTable rows={6} columns={5} /> : (
         <>
           {tab === 'calculator' && <Calculator data={data} />}
@@ -145,7 +146,7 @@ function Calculator({ data }: { data: Overview }) {
             </tbody>
           </table>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button type="button" onClick={() => setLines([...lines, blankLine()])}>Add line</button>
           <button className="primary" disabled={busy}>Calculate tax</button>

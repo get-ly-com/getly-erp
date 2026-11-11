@@ -11,6 +11,7 @@ import WorkforceNav from '@/components/WorkforceNav';
 import { formatDate, money } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
 import s from '@/styles/workforce.module.css';
 
 export default function Rates() {
@@ -92,7 +93,7 @@ function RatesApp() {
         {isManager && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> New rate</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />
 
       {averages.length > 0 && (
         <div className={s.tiles}>
@@ -112,7 +113,7 @@ function RatesApp() {
           <button type="button" aria-pressed={!retired} onClick={() => setRetired(false)}>In use</button>
           <button type="button" aria-pressed={retired} onClick={() => setRetired(true)}>Include retired</button>
         </div>
-        {cards && <span className={s.toolbarEnd}>{shown.length} shown</span>}
+        {cards && <span className={s.toolbarEnd} aria-live="polite">{shown.length} shown</span>}
       </div>
 
       {!cards ? (error ? null : <SkeletonTable rows={4} columns={5} />) : total === 0 && !retired ? (

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -247,7 +248,7 @@ function NewContract({ data, onClose, onSaved }: { data: Clm; onClose: () => voi
             <pre className={r.paper} style={{ maxHeight: 260 }}>{preview.body}</pre>
           </details>
         )}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Create draft</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -101,7 +102,7 @@ function GroupReportingApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
   const group = data.group;
@@ -111,7 +112,7 @@ function GroupReportingApp() {
       <AccountingNav />
       <PageHead title="Group reporting and EPS" line="IFRS 10: split group profit and equity between the owners of the parent and non-controlling interests. IAS 33: basic and diluted earnings per share." />
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       <form className="card report-filters" onSubmit={(e) => { e.preventDefault(); run(load); }}>
         <label>From<input type="date" required value={period.from} onChange={(e) => setPeriod({ ...period, from: e.target.value })} /></label>
@@ -119,7 +120,7 @@ function GroupReportingApp() {
         <button className="primary" disabled={busy}>Run</button>
       </form>
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>Ownership</h2>
         {!group ? (
           <p className="muted">This company is not in a group. Set up a group under Group companies to report non-controlling interests.</p>

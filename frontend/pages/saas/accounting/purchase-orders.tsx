@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { Amount, PageHead, StatusPill } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -96,7 +97,7 @@ function OrdersApp() {
         <button className="primary" onClick={newOrder}>New purchase order</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       {loading ? <SkeletonTable rows={5} columns={6} /> : orders.length === 0 ? (
         <div className="card">
@@ -238,7 +239,7 @@ function OrderForm({ initial, vendors, accounts, taxRates, costCenters, onClose,
         <button type="button" onClick={() => set('line_items', [...form.line_items, blankLine])}>Add line</button>
         <p>Subtotal {money(subtotal, form.currency || undefined)} · Tax {money(tax, form.currency || undefined)} · Total: <strong>{money(subtotal + tax, form.currency || undefined)}</strong></p>
         <label>Notes<textarea rows={2} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

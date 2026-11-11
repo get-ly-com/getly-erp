@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import Icon from '@/components/Icon';
 import { SkeletonText } from '@/components/Skeleton';
@@ -61,7 +62,7 @@ function SettingsApp() {
         </div>
       </div>
 
-      {!settings ? (error ? <p className="error">{error}</p> : <div className="card"><SkeletonText lines={4} /></div>) : (
+      {!settings ? (error ? <ErrorNotice title="Could not load settings" message={error} onRetry={load} /> : <div className="card"><SkeletonText lines={4} /></div>) : (
         <>
           <form className="card" onSubmit={submit} style={{ display: 'grid', gap: 14, maxWidth: 720 }}>
             <h2 style={{ margin: 0, fontSize: 'var(--text-md)' }}>Payment terms</h2>

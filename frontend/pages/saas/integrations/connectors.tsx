@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import LoadError from '@/components/LoadError';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import IntegrationsNav, { CodeBlock, IntegrationsLoading, dateTime } from '@/components/IntegrationsNav';
 import Modal from '@/components/Modal';
@@ -61,7 +61,7 @@ function Connectors() {
     catch (err: any) { toast.error('Not disconnected', { detail: err.message }); }
   });
 
-  if (!data) return <div className="stack"><IntegrationsNav />{error ? <LoadError message={error} onRetry={() => { setError(''); load(); }} /> : <IntegrationsLoading />}</div>;
+  if (!data) return <div className="stack"><IntegrationsNav />{error ? <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} /> : <IntegrationsLoading />}</div>;
 
   const connectedCount = data.connections.filter((c) => c.status === 'connected').length + (data.card_payments ? 1 : 0) + (data.calendar_feeds ? 1 : 0);
 

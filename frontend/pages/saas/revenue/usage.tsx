@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -49,7 +50,7 @@ function UsageApp() {
     </div>
   );
 
-  if (error && !data) return <div className="stack"><RevenueNav />{head}<div className="card"><EmptyState icon="error" title="Usage didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error && !data) return <div className="stack"><RevenueNav />{head}<ErrorNotice title="Usage didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><RevenueNav />{head}<SkeletonTable rows={5} columns={7} /></div>;
 
   return (
@@ -171,7 +172,7 @@ function RecordForm({ data, onClose, onSaved }: { data: Data; onClose: () => voi
           <label>Quantity<input required type="number" min="0.001" step="0.001" value={quantity} onChange={(e) => setQuantity(e.target.value)} /></label>
           <label>Note<input maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} /></label>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Record usage</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -213,7 +214,7 @@ function TierForm({ addon, onClose, onSaved }: { addon: Addon; onClose: () => vo
           ))}
         </div>
         <button type="button" onClick={() => setRows([...rows, { from_quantity: '', unit_price: '' }])}>Add tier</button>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Save tiers</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

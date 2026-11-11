@@ -1,7 +1,9 @@
 import { FormEvent, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
-import { SkeletonTable } from '@/components/Skeleton';
+import ErrorNotice from '@/components/ErrorNotice';
+import Drawer from '@/components/Drawer';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import SpendNav from '@/components/SpendNav';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -14,12 +16,14 @@ export default function SpendAdvances() {
 }
 
 const STATUS: Record<string, string> = { open: 'Open', settled: 'Settled', void: 'Void' };
+const BADGE: Record<string, string> = { open: 'pending', settled: 'paid', void: 'void' };
 
 function Advances() {
   const { data, error, setError, load } = useSpend();
   const [issuing, setIssuing] = useState<null | { employee: string; amount: string; date: string; from: string; note: string }>(null);
   const [returning, setReturning] = useState<null | { advance: Advance; amount: string; date: string; to: string }>(null);
   const { busy, run } = useSubmit();
+  const [viewId, setViewId] = useState<string | null>(null);
 
   const issue = (event: FormEvent) => {
     event.preventDefault();
@@ -69,11 +73,12 @@ function Advances() {
   };
 
   if (!data) {
-    return <div className="stack"><SpendNav />{error ? <div className="stack" role="alert"><p className="error">{error}</p><div><button type="button" onClick={() => load()}>Try again</button></div></div> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><SpendNav />{error ? <ErrorNotice title="Could not load spend" message={error} onRetry={() => load()} /> : <><SkeletonStats count={3} /><SkeletonTable rows={4} columns={7} /></>}</div>;
   }
 
   const outstanding = data.advances.reduce((sum, a) => sum + Number(a.outstanding), 0);
   const firstCash = data.cash_accounts[0]?.id || '';
+  const viewed = data.advances.find((a) => a.id === viewId) || null;
 
   return (
     <div className="stack">
@@ -81,12 +86,20 @@ function Advances() {
       <div className="page-head">
         <div>
           <h1>Employee advances</h1>
-          <p className="muted">Cash given to staff ahead of spending. It sits in Employee Advances until it's returned. Outstanding: {money(outstanding)}</p>
+          <p className="muted">Cash given to staff ahead of spending. It sits in Employee Advances until it's returned.</p>
         </div>
         <button className="primary" disabled={data.employees.length === 0} onClick={() => setIssuing({ employee: data.employees[0]?.id || '', amount: '', date: today(), from: firstCash, note: '' })}>Issue advance</button>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
+
+      {data.advances.length > 0 && (
+        <div className="stats">
+          <div className="card"><span className="stat-label">Outstanding</span><span className="stat-value">{money(outstanding)}</span></div>
+          <div className="card"><span className="stat-label">Open advances</span><span className="stat-value">{data.advances.filter((a) => a.status === 'open').length}</span></div>
+          <div className="card"><span className="stat-label">People holding cash</span><span className="stat-value">{new Set(data.advances.filter((a) => a.status === 'open').map((a) => a.person)).size}</span></div>
+        </div>
+      )}
 
       {issuing && (
         <form className="card" onSubmit={issue}>
@@ -137,7 +150,7 @@ function Advances() {
 
       <div className="card table-wrap">
         {data.advances.length === 0 ? (
-          <EmptyState compact icon="money" title="No advances yet" line="Issue one when staff need cash before a trip or purchase." />
+          <EmptyState compact icon="money" title="No advances yet" line="Issue one when staff need cash before a trip or purchase." action={data.employees.length ? { label: 'Issue advance', onClick: () => setIssuing({ employee: data.employees[0]?.id || '', amount: '', date: today(), from: firstCash, note: '' }) } : undefined} />
         ) : (
           <table>
             <thead><tr><th>Date</th><th>Employee</th><th>Note</th><th className="num">Amount</th><th className="num">Outstanding</th><th>Status</th><th /></tr></thead>
@@ -145,11 +158,11 @@ function Advances() {
               {data.advances.map((a) => (
                 <tr key={a.id}>
                   <td>{formatDate(a.issued_on)}</td>
-                  <td>{a.person}</td>
-                  <td className="muted">{a.note || '—'}</td>
+                  <td><button type="button" className="link" onClick={() => setViewId(a.id)} aria-label={`Open advance to ${a.person}`}>{a.person}</button></td>
+                  <td className="muted wrap">{a.note || '—'}</td>
                   <td className="num">{money(a.amount)}</td>
                   <td className="num">{money(a.outstanding)}</td>
-                  <td>{STATUS[a.status] || a.status}</td>
+                  <td><span className={`badge ${BADGE[a.status] || ''}`}>{STATUS[a.status] || a.status}</span></td>
                   <td className="num">
                     {a.status === 'open' && (
                       <button type="button" className="ghost small" onClick={() => setReturning({ advance: a, amount: String(a.outstanding), date: today(), to: firstCash })}>Record return</button>
@@ -162,6 +175,19 @@ function Advances() {
           </table>
         )}
       </div>
+
+      <Drawer open={!!viewed} title={viewed ? `Advance to ${viewed.person}` : ''} subtitle={viewed ? formatDate(viewed.issued_on) : undefined} onClose={() => setViewId(null)}
+        footer={viewed && viewed.status === 'open' && <button type="button" className="primary" onClick={() => { setReturning({ advance: viewed, amount: String(viewed.outstanding), date: today(), to: firstCash }); setViewId(null); }}>Record return</button>}>
+        {viewed && (
+          <dl className="stack">
+            <div><dt className="stat-label">Outstanding</dt><dd className="stat-value">{money(viewed.outstanding)}</dd></div>
+            <div><dt className="stat-label">Issued</dt><dd>{money(viewed.amount)}</dd></div>
+            <div><dt className="stat-label">Returned so far</dt><dd>{money(Number(viewed.amount) - Number(viewed.outstanding))}</dd></div>
+            <div><dt className="stat-label">Status</dt><dd><span className={`badge ${BADGE[viewed.status] || ''}`}>{STATUS[viewed.status] || viewed.status}</span></dd></div>
+            <div><dt className="stat-label">Note</dt><dd>{viewed.note || 'No note'}</dd></div>
+          </dl>
+        )}
+      </Drawer>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { ChangeEvent, DragEvent, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -184,7 +185,7 @@ function Wizard() {
         ))}
       </ol>
 
-      {problem && <p className="error">{problem}</p>}
+      <ErrorNotice message={problem} />
 
       {step === 'choose' && (
         <section className="card stack">

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
@@ -297,7 +298,7 @@ function AddPack({ onClose, onSaved }: { onClose: () => void; onSaved: (pack: an
           </select>
         </label>
         <p className="muted">You get your own copy of the current rules, which you can change. You can add more than one, for example for next tax year.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Add</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -444,7 +445,7 @@ function PackForm({ pack, onClose, onSaved }: { pack: any; onClose: () => void; 
           </label>
         </div>
 
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -554,7 +555,7 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
             <label>IBAN<input maxLength={40} value={form.iban} onChange={(e) => set('iban', e.target.value.toUpperCase())} /></label>
           </div>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -602,7 +603,7 @@ function CompanyForm({ company, onSaved }: { company: any; onSaved: () => void }
         The first approved run books everything built up so far; after that each run books the month&apos;s change. It goes to End of Service
         Benefits (6220) and End of Service Provision (2450), which are added to your accounts if needed. See it in <Link href="/saas/accounting">Accounting</Link>.
       </p>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
       <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div>
     </form>
   );

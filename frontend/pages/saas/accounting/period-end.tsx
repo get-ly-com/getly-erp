@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
@@ -132,7 +133,7 @@ function PeriodEndApp() {
     setBands(bands.map((band, i) => (i === index ? { ...band, ...patch } : band)));
 
   if (!data) {
-    return error ? <div className="stack"><AccountingNav /><p className="error">{error}</p></div> : (
+    return error ? <div className="stack"><AccountingNav /><ErrorNotice message={error} /></div> : (
       <div className="stack" role="status" aria-label="Loading">
         <AccountingNav />
         <Skeleton width={180} height={26} />
@@ -153,7 +154,7 @@ function PeriodEndApp() {
       <AccountingNav />
       <PageHead title="Period end" line="Credit-loss allowance (IFRS 9) and foreign currency revaluation (IAS 21). Run both before you lock the period." />
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <div className="report-filters">

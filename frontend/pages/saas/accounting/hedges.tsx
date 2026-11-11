@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -104,7 +105,7 @@ function HedgesApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
   const start = (r: Relationship, kind: Action['kind']) =>
@@ -158,7 +159,7 @@ function HedgesApp() {
         <button className="primary" onClick={() => setForm({ name: '', type: 'cash_flow', item: '', instrument: '', treasury: '', ratio: '1', objective: '', date: today(), account: data.balance_accounts[0]?.id || '' })}>Designate</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       <div className="card">
         <p>Derivative assets <strong>{money(t.derivative_assets)}</strong> · derivative liabilities <strong>{money(t.derivative_liabilities)}</strong> · cash flow hedge reserve <strong>{money(t.reserve)}</strong> · net gain on derivatives and ineffectiveness <strong>{money(t.net_gain)}</strong></p>

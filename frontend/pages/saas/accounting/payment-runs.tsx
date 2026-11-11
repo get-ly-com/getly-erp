@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead, StatusPill } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
@@ -93,7 +94,7 @@ function PaymentRunsApp() {
   ]);
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={6} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={6} />}</div>;
   }
 
   const picked = plan?.candidates?.filter((c) => plan.picked.has(c.bill_id)) || [];
@@ -108,7 +109,7 @@ function PaymentRunsApp() {
         )}
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       {plan && (
         <div className="card">

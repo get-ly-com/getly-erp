@@ -6,6 +6,7 @@ import { toast } from '@/components/Toast';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { api } from '@/lib/api';
+import ErrorNotice from '@/components/ErrorNotice';
 
 const REASONS: Record<string, string> = { email: 'Same email', phone: 'Same phone', name: 'Same name' };
 
@@ -56,7 +57,7 @@ function DuplicatesApp() {
           <p className="muted">People who look like they're in here twice. Keep the best one and merge the rest into it.</p>
         </div>
       </div>
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
       {!data && !error && <SkeletonTable rows={4} columns={4} />}
       {empty && (
         <div className="card">

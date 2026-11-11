@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead, StatusPill } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -55,7 +56,7 @@ function TaxesApp() {
         <button className="primary" onClick={() => setAdding(true)}>New tax rate</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       {loading ? <SkeletonTable rows={3} columns={4} /> : rates.length === 0 ? (
         <div className="card">
@@ -116,7 +117,7 @@ function RateForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => vo
           <label>Name<input required value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
           <label>Rate (%)<input required type="number" min="0" max="100" step="0.001" value={form.rate} onChange={(e) => set('rate', e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

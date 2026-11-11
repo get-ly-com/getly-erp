@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
@@ -197,7 +198,7 @@ function ControlDetail({ control, canEdit, itemsById, fwName, onChanged }: {
 
       <div className={g.section}>
         <h4>Evidence {canEdit && <button className="small primary" onClick={() => setAdding(true)}>Add evidence</button>}</h4>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         {!data ? <span role="status" aria-label="Loading"><SkeletonText lines={2} /></span> : data.evidence.length === 0
           ? <span className="muted small">{control.auto_check ? 'Nothing saved yet. Save today’s check to keep a dated copy.' : 'No evidence yet. Upload a file, add a link, or write what you checked.'}</span>
           : (
@@ -279,7 +280,7 @@ function TestForm({ control, onClose, onSaved }: { control: Control; onClose: ()
           <label>Tested on<input type="date" max={todayIso()} value={on} onChange={(e) => setOn(e.target.value)} /></label>
         </div>
         <label>{result === 'pass' ? 'What you checked' : 'What went wrong'}<textarea maxLength={4000} value={notes} onChange={(e) => setNotes(e.target.value)} required={result === 'fail'} placeholder="For example: sampled 5 of 23 bills, all approved by someone else" /></label>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save test</button></div>
       </form>
     </Modal>
@@ -345,7 +346,7 @@ function ControlForm({ control, data, onClose, onSaved, onDeleted }: { control: 
             </div>
           </div>
         )}
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           {control && !control.auto_check && <button type="button" className="danger" disabled={busy} onClick={remove} style={{ marginRight: 'auto' }}>Delete</button>}
           <button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button>

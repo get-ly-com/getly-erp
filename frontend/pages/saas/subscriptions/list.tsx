@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -33,6 +35,7 @@ function ListApp() {
   const [billing, setBilling] = useState(false);
   const [show, setShow] = useState('running');
   const [search, setSearch] = useState('');
+  const [peek, setPeek] = useState<any>(null);
 
   const load = async () => {
     try {
@@ -71,6 +74,7 @@ function ListApp() {
 
   const due = (subs || []).filter((row) => RUNNING.includes(row.status) && row.next_billing_date <= today()).length;
   const total = (subs || []).length;
+  const mrr = (subs || []).filter((row) => RUNNING.includes(row.status)).reduce((sum, row) => sum + Number(row.mrr || 0), 0);
 
   return (
     <div className="stack">
@@ -88,18 +92,28 @@ function ListApp() {
         )}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title="Could not load subscriptions" message={error} onRetry={load} />
+
+      {subs && total > 0 && (
+        <div className="stats">
+          <div className="card"><div className="stat-label">MRR from running</div><div className="stat-value">{money(mrr)}</div></div>
+          <div className="card"><div className="stat-label">Running</div><div className="stat-value">{counts.running || 0}</div></div>
+          <button type="button" className={`card stat-link ${s.tileButton}`} onClick={() => setShow('past_due')}><div className="stat-label">Past due</div><div className="stat-value">{counts.past_due || 0}</div></button>
+          <div className="card"><div className="stat-label">Due to bill now</div><div className="stat-value">{due}</div></div>
+        </div>
+      )}
+
+      <div className="tabs" role="tablist" aria-label="Filter by status">
+        {FILTERS.map((item) => (
+          <button key={item.key} type="button" role="tab" aria-selected={show === item.key} className={show === item.key ? 'active' : ''} onClick={() => setShow(item.key)}>
+            {item.label}{counts[item.key] ? <span className="muted"> {counts[item.key]}</span> : null}
+          </button>
+        ))}
+      </div>
 
       <div className={s.toolbar}>
         <input type="search" aria-label="Search subscriptions" placeholder="Search by customer, number or plan" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <div className={s.segmented} role="group" aria-label="Show">
-          {FILTERS.map((item) => (
-            <button key={item.key} type="button" aria-pressed={show === item.key} onClick={() => setShow(item.key)}>
-              {item.label}{counts[item.key] ? <span className="muted">{counts[item.key]}</span> : null}
-            </button>
-          ))}
-        </div>
-        {subs && <span className={s.toolbarEnd}>{shown.length} of {total}</span>}
+        {subs && <span className={s.toolbarEnd} aria-live="polite">{shown.length} of {total}</span>}
       </div>
 
       {!subs ? (error ? null : <SkeletonTable rows={5} columns={6} />) : total === 0 ? (
@@ -120,7 +134,7 @@ function ListApp() {
               {shown.map((row) => {
                 const isDue = RUNNING.includes(row.status) && row.next_billing_date <= today();
                 return (
-                  <tr key={row.id} onClick={(e) => { if (!(e.target as HTMLElement).closest('a')) router.push(`/saas/subscriptions/${row.id}`); }} style={{ cursor: 'pointer' }}>
+                  <tr key={row.id} onClick={(e) => { if (!(e.target as HTMLElement).closest('a')) setPeek(row); }} style={{ cursor: 'pointer' }}>
                     <td className="wrap">
                       <div className={s.name}>
                         <Link href={`/saas/subscriptions/${row.id}`}>{row.customer_name}</Link>
@@ -146,6 +160,26 @@ function ListApp() {
           </table>
         </div>
       )}
+
+      <Drawer open={!!peek} title={peek?.customer_name} subtitle={peek ? `${peek.number} · since ${formatDate(peek.start_date)}` : ''} onClose={() => setPeek(null)}
+        footer={peek ? <Link className="button primary" href={`/saas/subscriptions/${peek.id}`}>Open subscription</Link> : null}>
+        {peek && (
+          <div className="stack">
+            <div><SubscriptionStatus sub={peek} /></div>
+            <dl className={s.peek}>
+              <dt>Each period</dt><dd className="num">{money(peek.period_amount, peek.currency)} per {every(peek.interval_unit, peek.interval_count)}</dd>
+              <dt>MRR</dt><dd className="num">{Number(peek.mrr) ? money(peek.mrr) : '—'}</dd>
+              <dt>Next bill</dt><dd>{['cancelled', 'expired'].includes(peek.status) ? `Ended ${formatDate(peek.ended_at)}` : peek.status === 'paused' ? 'On hold' : formatDate(peek.next_billing_date)}</dd>
+              {peek.trial_end && <><dt>Trial ends</dt><dd>{formatDate(peek.trial_end)}</dd></>}
+              {peek.customer_email && <><dt>Email</dt><dd>{peek.customer_email}</dd></>}
+            </dl>
+            <div>
+              <div className="stat-label">Plans</div>
+              {(peek.lines || []).map((line: any) => <div key={line.id}>{line.quantity > 1 ? `${line.quantity} × ` : ''}{line.name}</div>)}
+            </div>
+          </div>
+        )}
+      </Drawer>
 
       {adding && <SubscriptionForm onClose={() => setAdding(false)} onSaved={(id) => router.push(`/saas/subscriptions/${id}`)} />}
       {billing && <RunBillingForm due={due} onClose={() => setBilling(false)} onSaved={load} />}

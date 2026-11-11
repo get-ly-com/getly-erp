@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -223,7 +224,7 @@ function InviteModal({ data, onClose, onDone }: { data: Data; onClose: () => voi
           {duplicate && <span className={m.hint} style={{ color: 'var(--danger)' }}>This email already has portal access.</span>}</label>
         <label>Name<input maxLength={200} value={name} onChange={(e) => setName(e.target.value)} /></label>
         <label className={m.check}><input type="checkbox" checked={send} onChange={(e) => setSend(e.target.checked)} /> Email them the portal link</label>
-        {error && <p className="error" role="alert">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions"><button className="primary" disabled={busy || !pick || Boolean(duplicate)}>Add</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

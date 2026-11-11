@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -52,7 +53,7 @@ function SspApp() {
     </div>
   );
 
-  if (error && !data) return <div className="stack"><RevenueNav />{head}<div className="card"><EmptyState icon="error" title="Selling prices didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error && !data) return <div className="stack"><RevenueNav />{head}<ErrorNotice title="Selling prices didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><RevenueNav />{head}<SkeletonTable rows={5} columns={6} /></div>;
 
   const itemName = (id: string | null) => data.items.find((i) => i.id === id);
@@ -136,7 +137,7 @@ function SspForm({ data, row, onClose, onSaved }: { data: Overview; row?: Ssp; o
           <label>Applies from<input required type="date" value={form.effective_from} onChange={(e) => set('effective_from', e.target.value)} /></label>
         </div>
         <label>Notes<textarea rows={2} maxLength={1000} value={form.notes} onChange={(e) => set('notes', e.target.value)} placeholder="Where the number came from" /></label>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className={`form-actions ${r.row}`}><button className="primary" disabled={busy}>Save</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

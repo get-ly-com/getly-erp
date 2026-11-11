@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Meter, Signed, Stat, Tabs } from '@/components/FinanceKit';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -85,7 +86,7 @@ function FixedIncomeApp() {
   }) : []), [book, quotes]);
 
   if (error) {
-    return <FinancePage title="Fixed income" line={LINE}><div className="card"><EmptyState icon="error" title="Fixed income didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></FinancePage>;
+    return <FinancePage title="Fixed income" line={LINE}><ErrorNotice title="Fixed income didn’t load" message={error} onRetry={load} /></FinancePage>;
   }
   if (!book || (!live && !liveFailed)) {
     return <FinancePage title="Fixed income" line={LINE}><SkeletonStats count={4} /><SkeletonTable rows={5} columns={7} /></FinancePage>;
@@ -643,7 +644,7 @@ function HoldingForm({ holding, base, settle, spot, onClose, onSaved }: {
             {form.purchase_price ? <>, against {pct(preview.ytmAtCost, 3)} at the price paid</> : null}.
           </p>
         )}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{holding ? 'Save' : 'Add'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

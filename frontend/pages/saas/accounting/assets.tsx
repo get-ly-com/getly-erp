@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { Amount, PageHead, StatusPill, styles } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -67,7 +68,7 @@ function AssetsApp() {
         <button className="primary" onClick={() => setAdding(true)}>New asset</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       <div className="card">
         <div className="report-filters">
@@ -82,7 +83,7 @@ function AssetsApp() {
             action={canEdit ? { label: 'New asset', onClick: () => setAdding(true) } : undefined} />
         </div>
       ) : (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <table>
             <thead>
               <tr><th>Asset</th><th>Start</th><th>Life</th><th className="num">Cost</th><th className="num">Depreciated</th><th className="num">Book value</th><th>Status</th><th /></tr>
@@ -158,7 +159,7 @@ function AssetForm({ banks, onClose, onSaved }: { banks: any[]; onClose: () => v
             </select>
           </label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -200,7 +201,7 @@ function DisposeForm({ asset, banks, onClose, onSaved }: { asset: any; banks: an
             </select>
           </label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button disabled={busy} className="primary">Dispose</button>
           <button type="button" onClick={onClose}>Cancel</button>

@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, MouseEvent, useState } from 'react';
@@ -417,7 +418,7 @@ function AuditForm({ audit, people, frameworks, onClose, onSaved }: { audit: Det
         </div>
         <label>Scope<textarea maxLength={4000} value={form.scope} onChange={(e) => set('scope', e.target.value)} placeholder="What is and isn’t covered" /></label>
         {audit && <label>Conclusion<textarea maxLength={4000} value={form.conclusion} onChange={(e) => set('conclusion', e.target.value)} /></label>}
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
       </form>
     </Modal>
@@ -455,7 +456,7 @@ function RequestForm({ audit, request, people, controls, onClose, onSaved }: { a
           <label>Related control<select value={form.control_id} onChange={(e) => set('control_id', e.target.value)}><option value="">None</option>{controls.map((c) => <option key={c.id} value={c.id}>C-{String(c.ref).padStart(2, '0')} {c.title}</option>)}</select></label>
         </div>
         <label>Our answer<textarea maxLength={4000} value={form.response} onChange={(e) => set('response', e.target.value)} placeholder="What you are sending, and anything the auditor should know" /></label>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           {request && <button type="button" className="danger" disabled={busy} onClick={remove} style={{ marginRight: 'auto' }}>Delete</button>}
           <button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button>
@@ -526,7 +527,7 @@ function FindingForm({ audit, finding, people, controls, onClose, onSaved }: { a
             <div><button type="button" disabled={busy} onClick={doRetest}>Save re-test</button></div>
           </div>
         )}
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           {finding && <button type="button" className="danger" disabled={busy} onClick={remove} style={{ marginRight: 'auto' }}>Delete</button>}
           <button type="button" onClick={onClose}>{closed ? 'Close' : 'Cancel'}</button>{!closed && <button className="primary" disabled={busy}>Save</button>}

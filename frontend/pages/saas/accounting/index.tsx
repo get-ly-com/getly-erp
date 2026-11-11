@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import {
@@ -197,7 +198,7 @@ function AccountingApp() {
         />
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       {!summary && loading ? <SkeletonStats count={6} /> : summary && (
         <div className="stats">
@@ -554,7 +555,7 @@ function CreditForm({ invoice, onClose, onSaved }: { invoice: any; onClose: () =
           <label>Date<input required type="date" value={form.credit_date} onChange={(e) => set('credit_date', e.target.value)} /></label>
         </div>
         <label style={{ marginTop: 12 }}>Reason<textarea required rows={2} value={form.reason} onChange={(e) => set('reason', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Issue credit note</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -654,7 +655,7 @@ function InvoiceForm({ initial, customers, taxRates, costCenters, onClose, onSav
         <button type="button" onClick={() => set('line_items', [...form.line_items, blankLine])}>Add line</button>
         <FormTotals subtotal={subtotal} tax={tax} currency={form.currency || undefined} />
         <label>Notes<textarea rows={2} value={form.description} onChange={(e) => set('description', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -712,7 +713,7 @@ function ExpenseForm({ initial, accounts, costCenters, onClose, onSaved }: { ini
           <CostCenterSelect value={form.cost_center_id} costCenters={costCenters} onChange={(value) => set('cost_center_id', value)} />
         </div>
         <label style={{ marginTop: 12 }}>Description<textarea rows={2} value={form.description} onChange={(e) => set('description', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

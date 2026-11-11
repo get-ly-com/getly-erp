@@ -182,3 +182,8 @@ a.tile:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md);
   .heroTitle { font-size: var(--text-2xl); }
   .board { grid-auto-columns: minmax(240px, 85vw); }
 }
+
+/* Drawer preview of a project: label / value pairs, values right-aligned */
+.peekFacts { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-4); margin: 0; font-size: var(--text-sm); }
+.peekFacts dt { color: var(--text-2); }
+.peekFacts dd { margin: 0; text-align: right; color: var(--text); }

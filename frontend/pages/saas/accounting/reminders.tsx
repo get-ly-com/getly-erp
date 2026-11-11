@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
@@ -206,7 +207,7 @@ function SettingsCard({ data, canEdit, onSaved }: { data: Data; canEdit: boolean
             </select>
           </label>
         </fieldset>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         {canEdit && <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div>}
       </form>
     </section>
@@ -222,7 +223,7 @@ function PreviewModal({ row, onClose }: { row: Upcoming; onClose: () => void }) 
   }, [row]);
   return (
     <Modal title={`${row.step_label} for ${row.number}`} onClose={onClose}>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {!email && !error && <p className="muted">Loading…</p>}
       {email && (
         <div className={r.email}>

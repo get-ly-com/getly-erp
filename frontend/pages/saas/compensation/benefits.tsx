@@ -2,7 +2,8 @@ import { FormEvent, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import CompNav from '@/components/CompNav';
 import EmptyState from '@/components/EmptyState';
-import { SkeletonTable } from '@/components/Skeleton';
+import ErrorNotice from '@/components/ErrorNotice';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -43,7 +44,7 @@ function Benefits() {
     employee_cost: String(p.employee_cost), employer_cost: String(p.employer_cost), is_active: p.is_active });
 
   if (!data) {
-    return <div className="stack"><CompNav />{error ? <div className="stack" role="alert"><p className="error">{error}</p><div><button type="button" onClick={() => load()}>Try again</button></div></div> : <SkeletonTable rows={3} columns={5} />}</div>;
+    return <div className="stack"><CompNav />{error ? <ErrorNotice title="Could not load compensation" message={error} onRetry={() => load()} /> : <><SkeletonStats count={3} /><SkeletonTable rows={3} columns={5} /></>}</div>;
   }
 
   const cur = data.currency;
@@ -60,7 +61,7 @@ function Benefits() {
         {data.can_edit && <button className="primary" onClick={() => setForm(BLANK)}>Add plan</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {form && (
         <form className="card" onSubmit={(e) => save(e)}>
@@ -93,14 +94,14 @@ function Benefits() {
           <EmptyState compact icon="team" title="No benefit plans yet" line="Add the plans your company offers." />
         ) : (
           <table>
-            <thead><tr><th>Plan</th><th>Type</th><th>Employee pays</th><th>Company pays</th><th className="num">Enrolled</th><th /></tr></thead>
+            <thead><tr><th>Plan</th><th>Type</th><th className="num">Employee pays</th><th className="num">Company pays</th><th className="num">Enrolled</th><th /></tr></thead>
             <tbody>
               {data.plans.map((p) => (
                 <tr key={p.id} className={p.is_active ? '' : 'muted'}>
-                  <td>{p.name} {p.provider && <span className="muted">{p.provider}</span>}{!p.is_active && ' (closed)'}</td>
+                  <td>{p.name} {p.provider && <span className="muted">{p.provider}</span>}{!p.is_active && <> <span className="badge closed">Closed</span></>}</td>
                   <td>{KIND[p.kind] || p.kind}</td>
-                  <td>{cost(p.cost_basis, p.employee_cost)}</td>
-                  <td>{cost(p.cost_basis, p.employer_cost)}</td>
+                  <td className="num">{cost(p.cost_basis, p.employee_cost)}</td>
+                  <td className="num">{cost(p.cost_basis, p.employer_cost)}</td>
                   <td className="num">{p.enrolled}</td>
                   <td className="num">
                     {data.can_edit && (

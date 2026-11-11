@@ -2,7 +2,8 @@ import { FormEvent, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import CompNav from '@/components/CompNav';
 import EmptyState from '@/components/EmptyState';
-import { SkeletonTable } from '@/components/Skeleton';
+import ErrorNotice from '@/components/ErrorNotice';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -69,7 +70,7 @@ function Equity() {
   };
 
   if (!data) {
-    return <div className="stack"><CompNav />{error ? <div className="stack" role="alert"><p className="error">{error}</p><div><button type="button" onClick={() => load()}>Try again</button></div></div> : <SkeletonTable rows={4} columns={6} />}</div>;
+    return <div className="stack"><CompNav />{error ? <ErrorNotice title="Could not load compensation" message={error} onRetry={() => load()} /> : <><SkeletonStats count={3} /><SkeletonTable rows={4} columns={6} /></>}</div>;
   }
 
   const cur = data.currency;
@@ -89,7 +90,7 @@ function Equity() {
         )}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       <div className="card">
         <p>Share price: <strong>{data.share_price === null ? 'not set' : money(data.share_price, cur)}</strong>
@@ -149,7 +150,7 @@ function Equity() {
                   <td className="num">{units(g.vested)} <span className="muted">({Math.round((Number(g.vested) / Number(g.units)) * 100)}%)</span></td>
                   <td>{formatDate(g.vesting_start)} · {g.cliff_months}-month cliff · {g.vesting_months} months</td>
                   <td className="num">{g.value === null ? '—' : money(g.value, cur)}</td>
-                  <td>{g.status === 'active' ? 'Active' : 'Cancelled'}</td>
+                  <td><span className={`badge ${g.status === 'active' ? 'active' : 'cancelled'}`}>{g.status === 'active' ? 'Active' : 'Cancelled'}</span></td>
                   <td className="num">{data.can_edit && g.status === 'active' && <button type="button" className="ghost small" disabled={busy} onClick={() => cancel(g)}>Cancel</button>}</td>
                 </tr>
               ))}

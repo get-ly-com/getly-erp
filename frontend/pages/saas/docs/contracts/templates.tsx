@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import DocsNav from '@/components/DocsNav';
 import EmptyState from '@/components/EmptyState';
@@ -127,7 +128,7 @@ function ClauseForm({ row, onClose, onSaved }: { row?: any; onClose: () => void;
         <p className="muted small">Filled in for you: {STANDARD.map((s) => `{{${s}}}`).join(', ')}. Any other {'{{name}}'} becomes a question on the template.</p>
         <label className={r.check}><input type="checkbox" checked={form.is_active} onChange={(e) => setForm({ ...form, is_active: e.target.checked })} /> In use</label>
         <p className="muted small">Changing a clause changes new contracts only. Contracts already drafted keep their own text.</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Save</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -200,7 +201,7 @@ function TemplateForm({ data, row, onClose, onSaved }: { data: Clm; row?: Clm['t
           </>
         )}
         <label className={r.check}><input type="checkbox" checked={form.is_active} onChange={(e) => set('is_active', e.target.checked)} /> Offer this template for new contracts</label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Save template</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

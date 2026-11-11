@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -62,7 +63,7 @@ function DiscoverySources() {
   }, []);
   useEffect(() => { if (account?.tenantId) load(); }, [account?.tenantId, load]);
 
-  if (error) return <div className="stack"><div className="card"><EmptyState icon="error" title="Sources didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><div className="card"><ErrorNotice title="Sources didn’t load" message={error} onRetry={load} /></div></div>;
 
   const rowOf = (code: string) => state?.connectors.find((c) => c.code === code);
 
@@ -226,7 +227,7 @@ function SettingsForm({ def, row, onClose, onSaved }: { def: SourceDef; row?: Ro
             <span className="muted" style={{ fontSize: 12 }}>Tests count too. {def.cost === 'your_key' ? 'This keeps your provider bill in check.' : 'This keeps us polite to a free service.'}</span>
           </label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy.busy} className="primary">Save</button>
           {row?.has_key && <button type="button" onClick={removeKey} disabled={busy.busy}>Remove key</button>}
@@ -270,7 +271,7 @@ function RunForm({ def, row, onClose, onDone }: { def: SourceDef; row?: Row; onC
           ))}
         </div>
         {def.cost === 'your_key' && <p className="muted" style={{ fontSize: 13 }}>This uses credits on your {def.name} account.</p>}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         {out && (
           <div style={{ marginTop: 8 }}>
             {out.check && <p><strong>{out.check.summary}</strong></p>}

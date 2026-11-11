@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
@@ -135,7 +136,7 @@ function ControlsApp() {
       <AccountingNav />
       <PageHead title="Controls" line="Lock finished periods, set who approves bills, and close the year." />
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       {!loaded ? (
         <>
@@ -192,7 +193,7 @@ function ControlsApp() {
       )}
 
       {manager && (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <h2>Audit trail</h2>
           <p className="muted">The latest 200 changes in accounting and to your team. This record can't be edited or deleted by anyone.</p>
           {audit.length === 0 ? <EmptyState compact icon="clock" title="No changes recorded yet" line="Every change in accounting shows up here, with who made it." /> : (

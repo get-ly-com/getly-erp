@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -40,7 +41,7 @@ function Browser() {
     return (data?.countries || []).filter((c) => !q || c.name.toLowerCase().includes(q) || c.country.toLowerCase() === q);
   }, [data, search]);
 
-  if (!data) return <div className="stack">{error ? <p className="error">{error}</p> : <SkeletonTable rows={8} columns={4} />}</div>;
+  if (!data) return <div className="stack">{error ? <ErrorNotice message={error} /> : <SkeletonTable rows={8} columns={4} />}</div>;
 
   const installed = (kind: string, code: string) => data.installed.find((p) => p.kind === kind && p.code === code);
   const verified = data.countries.filter((c) => c.status === 'verified').length;
@@ -60,7 +61,7 @@ function Browser() {
         <button type="button" className={tab === 'industry' ? 'active' : ''} onClick={() => { setTab('industry'); setOpen(''); }}>Industries</button>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
 
       {tab === 'country' && (
         <div className="card table-wrap">

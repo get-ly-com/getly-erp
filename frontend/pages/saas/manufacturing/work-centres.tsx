@@ -185,7 +185,7 @@ function WorkCentreForm({ centre, onClose, onSaved }: { centre?: any; onClose: (
           )}
         </div>
         <p className="muted">Efficiency above 100% means work here goes faster than planned; below 100% means slower.</p>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">{centre ? 'Save' : 'Add work centre'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -48,7 +49,7 @@ function OrdersApp() {
     </div>
   );
 
-  if (error && !orders) return <div className="stack"><RevenueNav />{head}<div className="card"><EmptyState icon="error" title="Orders didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error && !orders) return <div className="stack"><RevenueNav />{head}<ErrorNotice title="Orders didn’t load" message={error} onRetry={load} /></div>;
   if (!orders) return <div className="stack"><RevenueNav />{head}<SkeletonTable rows={4} columns={7} /></div>;
 
   return (

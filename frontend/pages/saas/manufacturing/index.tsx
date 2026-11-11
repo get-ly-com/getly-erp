@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -29,6 +30,7 @@ const COLUMNS = [
 const NEXT: Record<string, [string, string]> = { draft: ['confirm', 'Confirm'], confirmed: ['start', 'Start'] };
 
 function OrdersApp() {
+  const [preview, setPreview] = useState<any>(null);
   const router = useRouter();
   const canEdit = useAccount()?.canEdit;
   const lookups = useLookups();
@@ -223,6 +225,7 @@ function OrdersApp() {
             ))}
           </div>
         )}
+        {orders && view === 'list' && <span className={s.toolbarEnd} aria-live="polite">{shown.length} {shown.length === 1 ? 'order' : 'orders'}</span>}
       </div>
 
       {!orders ? (error ? null : <SkeletonTable rows={4} columns={6} />) : total === 0 ? (
@@ -261,7 +264,7 @@ function OrdersApp() {
                 const isLate = OPEN.includes(row.status) && row.due_date && row.due_date < today();
                 const cost = Number(row.material_cost || 0) + Number(row.labour_cost || 0);
                 return (
-                  <tr key={row.id} className={s.clickRow} onClick={(e) => { if (!(e.target as HTMLElement).closest('a,button')) router.push(`/saas/manufacturing/orders/${row.id}`); }}>
+                  <tr key={row.id} className={s.clickRow} onClick={(e) => { if (!(e.target as HTMLElement).closest('a,button')) setPreview(row); }}>
                     <td className="wrap">
                       <div className={s.name}>
                         <Link href={`/saas/manufacturing/orders/${row.id}`}>{qty(row.quantity)} × {lookups.itemName(row.item_id)}</Link>
@@ -280,6 +283,28 @@ function OrdersApp() {
           </table>
         </div>
       )}
+
+      <Drawer open={!!preview} title={preview ? `${qty(preview.quantity)} × ${lookups.itemName(preview.item_id)}` : ''}
+        subtitle={preview ? `${ref('MO', preview.number)}${preview.origin ? ` · ${preview.origin}` : ''}` : undefined}
+        onClose={() => setPreview(null)}
+        footer={preview && <Link href={`/saas/manufacturing/orders/${preview.id}`} className="button primary">Open order</Link>}>
+        {preview && (
+          <div className="stack">
+            <div><Status map={ORDER_STATUS} value={preview.status} /></div>
+            <Progress done={preview.produced} total={preview.quantity} label={`${ref('MO', preview.number)} made`} />
+            <div className="card table-wrap">
+              <table>
+                <tbody>
+                  <tr><td>Due</td><td className="num">{preview.due_date ? formatDate(preview.due_date) : '—'}</td></tr>
+                  <tr><td>Materials</td><td className="num">{money(Number(preview.material_cost || 0))}</td></tr>
+                  <tr><td>Labour</td><td className="num">{money(Number(preview.labour_cost || 0))}</td></tr>
+                  <tr><td><strong>Total cost</strong></td><td className="num"><strong>{money(Number(preview.material_cost || 0) + Number(preview.labour_cost || 0))}</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </Drawer>
 
       {adding && (
         <OrderForm lookups={lookups} boms={boms} preset={preset}

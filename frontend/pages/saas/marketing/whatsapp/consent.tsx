@@ -1,5 +1,6 @@
 import { ChangeEvent, FormEvent, useCallback, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
@@ -155,7 +156,7 @@ function AddNumber({ admin, onClose, onSaved }: { admin: boolean; onClose: () =>
             <span className={m.hint}>Only record a yes when the person actually agreed.{admin ? ' If they opted out before, saving a yes records that they agreed again.' : ' If they opted out before, only an owner or admin can change it back.'}</span>
           </label>
         </fieldset>
-        {problem && <p className="error" role="alert">{problem}</p>}
+        {problem && <ErrorNotice message={problem} />}
         <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
       </form>
     </Modal>

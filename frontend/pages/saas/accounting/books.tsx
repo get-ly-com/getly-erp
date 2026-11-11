@@ -4,6 +4,7 @@ import {
 } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -84,7 +85,7 @@ function BooksApp() {
         { id: 'pl', label: 'Profit and loss' }, { id: 'differences', label: 'Differences' }
       ]} />
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
       {loading ? <SkeletonTable rows={6} columns={4} /> : (
         <>
           {tab === 'books' && <BookList books={books} accounts={accounts} reload={load} onOpen={(id) => { setBookId(id); setTab('tb'); }} />}
@@ -357,7 +358,7 @@ function Adjustments({ book, accounts, reload }: { book: Book; accounts: Account
         </div>
       </div>
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>Adjustments</h2>
         {!entries ? <SkeletonTable rows={4} columns={5} /> : (
           <table className="table">

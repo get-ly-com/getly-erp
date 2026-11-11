@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { ApiError } from '@/lib/api';
@@ -131,7 +132,7 @@ function DiscoveryContacts() {
     } catch (err: any) { toast.error('Not added', { detail: err.message }); }
   });
 
-  if (error) return <div className="stack"><div className="card"><EmptyState icon="error" title="Contacts didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><div className="card"><ErrorNotice title="Contacts didn’t load" message={error} onRetry={load} /></div></div>;
 
   const words = domain.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
   const shown = (people || []).filter((p) => !words || p.domain.includes(words));

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import AnalyticsNav, { Delta, PERIODS, Ring, periodDates, yearBefore } from '@/components/AnalyticsNav';
-import ErrorRetry from '@/components/ErrorRetry';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -145,7 +145,7 @@ function Dashboard() {
         </Link>
       )}
 
-      {error && <ErrorRetry message={error} onRetry={from && to && from <= to ? () => setAttempt((n) => n + 1) : undefined} />}
+      {error && <ErrorNotice message={error} onRetry={from && to && from <= to ? () => setAttempt((n) => n + 1) : undefined} />}
       {loading && !data && !error && (
         <div className="stack" aria-busy="true" aria-label="Loading the dashboard">
           <SkeletonStats count={5} />

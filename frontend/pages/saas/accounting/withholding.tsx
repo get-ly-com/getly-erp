@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { FilterPills, PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -64,7 +65,7 @@ function WithholdingApp() {
       <FilterPills<Tab> label="Section" value={tab} onChange={setTab} options={[
         { id: 'pay', label: 'Pay a bill' }, { id: 'rules', label: 'Rules' }, { id: 'vendors', label: 'Vendors' },
         { id: 'certificates', label: 'Certificates' }, { id: 'remit', label: 'Pay to authority' }, { id: '1099', label: '1099' }]} />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
       {!data ? <SkeletonTable rows={6} columns={5} /> : (
         <>
           {tab === 'pay' && <PayBill data={data} canEdit={canEdit} onDone={load} />}
@@ -411,7 +412,7 @@ function Report1099() {
           <button type="button" disabled={reportable.length === 0} onClick={exportCsv}>Export CSV</button>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {!rows ? <SkeletonTable rows={3} columns={6} /> : rows.length === 0 ? <p className="muted">No 1099 vendors yet.</p> : (
         <table>
           <thead><tr><th>Vendor</th><th>TIN</th><th>Form</th><th className="num">Paid</th><th className="num">Withheld</th><th className="num">Total</th><th>Status</th></tr></thead>

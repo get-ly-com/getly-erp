@@ -254,7 +254,7 @@ function SettingsForm({ item, onClose, onSaved }: { item: any; onClose: () => vo
           <label>Smallest batch<input type="number" min="1" max="1000000" step="1" inputMode="numeric" value={batch} onChange={(e) => setBatch(e.target.value)} /></label>
         </div>
         <p className="muted">Lead time is how long it takes to make or receive it, so planning tells you to start that many days early. Suggestions are rounded up to the smallest batch.</p>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

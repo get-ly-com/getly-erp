@@ -250,7 +250,7 @@ function EstimateForm({ estimate, jobTypes, currency, onClose, onSaved }: {
           </button>
         )}
         <label>Note for the customer (optional)<textarea rows={2} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions" style={{ marginTop: 0 }}>
           <button className="primary" disabled={busy}>{estimate.id ? 'Save' : 'Create estimate'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

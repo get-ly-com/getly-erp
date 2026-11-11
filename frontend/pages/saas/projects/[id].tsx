@@ -128,7 +128,7 @@ function ProjectApp() {
           <button type="button" aria-pressed={view === 'timeline'} onClick={() => setView('timeline')}><Icon name="scheduler" size={14} /> Timeline</button>
           <button type="button" aria-pressed={view === 'billing'} onClick={() => setView('billing')}><Icon name="invoice" size={14} /> Time and billing</button>
         </div>
-        <span className={s.toolbarEnd}>{stats.tasks_done || 0} of {stats.tasks_total || 0} tasks done</span>
+        <span className={s.toolbarEnd} aria-live="polite">{stats.tasks_done || 0} of {stats.tasks_total || 0} tasks done</span>
       </div>
 
       <ErrorNotice message={error} onRetry={() => load()} />

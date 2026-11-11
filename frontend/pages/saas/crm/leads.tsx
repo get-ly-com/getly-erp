@@ -15,6 +15,7 @@ import { TagChips, TagFilter, tagNames, useTags } from '@/components/Tags';
 import { api, formatDate, today } from '@/lib/api';
 import styles from '@/styles/crm.module.css';
 import { downloadCsv, readPeople } from '@/lib/csv';
+import ErrorNotice from '@/components/ErrorNotice';
 
 export default function Leads() {
   return <AppShell><LeadsApp /></AppShell>;
@@ -94,7 +95,7 @@ function LeadsApp() {
         </div>
       </div>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
 
       <div className="card stack">
         <SavedViews entity="lead" filters={filters} onApply={setFilters} />
@@ -133,7 +134,7 @@ function LeadsApp() {
         onDone={async (message) => { toast.success('Done', { detail: message }); await load(); }} />
 
       {loading ? <SkeletonTable rows={8} columns={8} /> : (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite" aria-busy={loading}>
           <table>
             <thead><tr><th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th><th>Name</th><th>Company</th><th className="num">Score</th><th>Status</th><th>Source</th><th>Owner</th><th>Tags</th><th>Added</th></tr></thead>
             <tbody>

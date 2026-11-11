@@ -12,6 +12,7 @@ import styles from '@/styles/crm.module.css';
 import { api, formatDate, money } from '@/lib/api';
 import { downloadCsv } from '@/lib/csv';
 import { CATEGORIES, addMonths, automaticCategory, categoryName, monthName, monthOf } from '@/lib/forecast';
+import ErrorNotice from '@/components/ErrorNotice';
 
 const PERIODS = [
   { id: 'month', name: 'This month' },
@@ -143,7 +144,7 @@ function ForecastApp() {
         Dates follow UTC.
       </p>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
 
       {!data && !error && <><SkeletonStats count={5} /><SkeletonTable rows={4} columns={6} /></>}
 

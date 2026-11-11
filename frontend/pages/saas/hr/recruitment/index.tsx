@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -52,7 +53,7 @@ function RecruitmentApp() {
     }
   };
 
-  if (error && !data) return <div className="stack"><HrNav /><p className="error">{error}</p></div>;
+  if (error && !data) return <div className="stack"><HrNav /><ErrorNotice message={error} onRetry={() => load()} /></div>;
 
   const jobs: any[] = data?.jobs || [];
   const shown = show === 'open' ? jobs.filter((job) => job.status !== 'closed') : jobs;
