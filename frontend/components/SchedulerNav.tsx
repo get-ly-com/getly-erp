@@ -4,9 +4,12 @@ import { useRouter } from 'next/router';
 export const SECTIONS = [
   { name: 'Bookings', path: '/saas/scheduler' },
   { name: 'Services', path: '/saas/scheduler/services' },
+  { name: 'Patients', path: '/saas/scheduler/patients' },
+  { name: 'Lab', path: '/saas/scheduler/lab' },
   { name: 'Follow-up', path: '/saas/scheduler/follow-up' },
   { name: 'Reports', path: '/saas/scheduler/reports' },
   { name: 'Hours', path: '/saas/scheduler/hours' },
+  { name: 'Clinical', path: '/saas/scheduler/clinical' },
   { name: 'Settings', path: '/saas/scheduler/settings' }
 ];
 
