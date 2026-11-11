@@ -25,7 +25,7 @@ export default function AgentsPage() {
   return <AppShell><Agents /></AppShell>;
 }
 
-type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'close' | 'cash';
+type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'close' | 'cash';
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
   id: string; agent: AgentKey; title: string; summary: string; items: any[]; total: number; currency: string | null;
@@ -52,6 +52,7 @@ const AGENTS: Record<AgentKey, { name: string; icon: string; line: string; auto:
   bills: { name: 'Supplier bills', icon: 'invoice', line: 'Turns documents the bill inbox has read into draft bills when the supplier is matched, there is no duplicate and no tax to choose. The expense account is the one you used last time for that supplier.', auto: true, limitLabel: 'Most to put on draft bills per run' },
   expenses: { name: 'Expense claims', icon: 'money', line: 'Checks submitted claims against your spend policies, receipts, duplicates and the usual amount for each category. Only claims that pass every check are proposed; you approve them as yourself.', auto: false },
   payroll: { name: 'Payroll check', icon: 'hr', line: 'Compares each draft pay run with the last approved one: big pay swings, people missing or paid twice, leavers, first-time pay and missing bank accounts. Approving approves only runs where nothing was found.', auto: false },
+  credit: { name: 'Customer credit', icon: 'finance', line: 'Checks each open sales order against what the customer already owes and their credit limit, and any invoices over 30 days late. With no limit set it learns one from what they have paid. Approving invoices only the orders that passed.', auto: false },
   close: { name: 'Month-end close', icon: 'accounting', line: 'Lists bank lines that aren’t matched, drafts that aren’t posted and expense claims that aren’t paid.', auto: false },
   cash: { name: 'Spare cash', icon: 'money', line: 'Proposes putting cash the 13-week forecast never needs to work, using the command centre’s own numbers. You place any order yourself.', auto: false }
 };
@@ -425,6 +426,15 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
     } catch (err: any) { toast.error('Not decided', { detail: err.message }); }
   });
 
+  const setLimit = (customerId: string, name: string, current: any) => busy.run(async () => {
+    const v = window.prompt(`Credit limit for ${name} (leave empty to use the learned one)`, current == null ? '' : String(current));
+    if (v === null) return;
+    const n = v.trim() === '' ? null : Number(v.replace(/,/g, ''));
+    if (n !== null && (!Number.isFinite(n) || n < 0)) { toast.error('Enter a number of zero or more'); return; }
+    try { await rpc('accounting', 'set_credit_limit', { p_customer: customerId, p_limit: n }); toast.success('Credit limit saved. Run the agent again to recheck.'); onChanged(); }
+    catch (err: any) { toast.error('Limit not saved', { detail: err.message }); }
+  });
+
   const chooseVendor = (key: string, vendor: string) => busy.run(async () => {
     try { await rpc('planning', 'set_proposal_vendor', { p_proposal: x.id, p_key: key, p_vendor: vendor }); onChanged(); }
     catch (err: any) { toast.error('Supplier not set', { detail: err.message }); }
@@ -437,7 +447,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
           <h3>{x.title}</h3>
           <p className="muted small" style={{ margin: '2px 0 0' }}>{AGENTS[x.agent].name} agent · {when(x.created_at)}{x.created_by_email ? `, run by ${x.created_by_email}` : ''}</p>
         </div>
-        {x.agent !== 'close' && x.agent !== 'triage' && <strong className="num">{money(x.agent === 'cash' || x.agent === 'banking' || x.agent === 'bills' || x.agent === 'expenses' || x.agent === 'payroll' ? x.total : total, currency)}</strong>}
+        {x.agent !== 'close' && x.agent !== 'triage' && <strong className="num">{money(x.agent === 'cash' || x.agent === 'banking' || x.agent === 'bills' || x.agent === 'expenses' || x.agent === 'payroll' || x.agent === 'credit' ? x.total : total, currency)}</strong>}
       </div>
       <p className="small" style={{ margin: 0 }}>{x.summary}</p>
       {x.agent === 'collections' && <p className="muted small" style={{ margin: 0 }}>{emailConnected && !isDemo ? 'Approving sends these by email.' : `Email ${isDemo ? 'is off in the demo' : 'isn’t connected'}, so approving logs a follow-up for each customer and sends nothing.`}</p>}
@@ -472,6 +482,18 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
                           )}
                         </div>
                       )}
+                    </>
+                  )}
+                  {x.agent === 'credit' && (
+                    <>
+                      <strong>SO-{String(i.number).padStart(4, '0')} · {i.customer}</strong> · <span className="num">{money(i.amount, currency)}</span>
+                      <div className="muted small">
+                        Already owes {money(i.owed, currency)}{Number(i.open_orders) > 0 ? ` + ${money(i.open_orders, currency)} other open orders` : ''} · limit {i.limit != null ? money(i.limit, currency) : 'none'}{i.limit_source ? ` (${i.limit_source})` : ''}
+                        {x.status === 'pending' && <> · <button type="button" className="small ghost" onClick={() => setLimit(i.customer_id, i.customer, i.limit_source === 'Credit limit you set' ? i.limit : null)}>Set limit</button></>}
+                      </div>
+                      {i.clean
+                        ? <div className="small"><span className="badge active">Within credit: will be invoiced</span></div>
+                        : <div className="small"><span className="badge pending">Stays open</span> {(i.flags || []).join(' · ')}</div>}
                     </>
                   )}
                   {x.agent === 'payroll' && (
@@ -564,7 +586,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
           <label className="small">Note for the audit trail (optional)<input maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder={x.agent === 'cash' ? 'Why now, or why not' : 'Anything the team should know'} /></label>
           <div className="row-actions">
             <button className="primary" disabled={busy.busy || (x.agent !== 'cash' && skip.length === x.items.length)} onClick={(e) => decide(true, e.currentTarget)}>
-              {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'banking' ? 'Approve and match' : x.agent === 'triage' ? 'Approve and update tickets' : x.agent === 'bills' ? 'Approve and create draft bills' : x.agent === 'expenses' ? 'Approve these claims' : x.agent === 'payroll' ? 'Approve clean pay runs' : x.agent === 'close' ? 'Accept the checklist' : 'Approve'}
+              {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'banking' ? 'Approve and match' : x.agent === 'triage' ? 'Approve and update tickets' : x.agent === 'bills' ? 'Approve and create draft bills' : x.agent === 'expenses' ? 'Approve these claims' : x.agent === 'payroll' ? 'Approve clean pay runs' : x.agent === 'credit' ? 'Invoice orders within credit' : x.agent === 'close' ? 'Accept the checklist' : 'Approve'}
             </button>
             <button disabled={busy.busy} onClick={() => decide(false)}>Turn down</button>
             {skip.length > 0 && <span className="muted small">{skip.length} left out</span>}
