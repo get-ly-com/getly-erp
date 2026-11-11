@@ -6,6 +6,7 @@ import AppShell from '@/components/AppShell';
 import Modal from '@/components/Modal';
 import PaymentLinkModal, { payLinkUrl } from '@/components/PaymentLinkModal';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
+import TraceChain from '@/components/TraceChain';
 import { toast } from '@/components/Toast';
 import WriteOffForm from '@/components/WriteOffForm';
 import { api, formatDate, money, today, queryId } from '@/lib/api';
@@ -186,6 +187,8 @@ function InvoiceDocument() {
           </div>
         </div>
       )}
+
+      <div className="card no-print"><TraceChain kind="invoice" id={invoice.id} /></div>
 
       {invoice.payments.length > 0 && (
         <div className="card table-wrap no-print">
