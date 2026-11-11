@@ -14,6 +14,10 @@ export const SECTIONS = [
   { name: 'Products', path: '/saas/shop/products' },
   { name: 'Discounts', path: '/saas/shop/discounts' },
   { name: 'Gift cards', path: '/saas/shop/gift-cards' },
+  { name: 'Instalments', path: '/saas/shop/instalments' },
+  { name: 'Pharmacy', path: '/saas/shop/pharmacy' },
+  { name: 'Scale', path: '/saas/shop/scale' },
+  { name: 'Shelf labels', path: '/saas/shop/labels' },
   { name: 'Abandoned carts', path: '/saas/shop/abandoned' }, { name: 'Reviews', path: '/saas/shop/reviews' },
   { name: 'Cash drawer', path: '/saas/shop/shifts' },
   { name: 'Settings', path: '/saas/shop/settings' }

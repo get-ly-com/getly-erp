@@ -5,12 +5,15 @@ import { ScanWithCamera } from '@/components/BarcodeScanner';
 import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
+import { TermsFields, defaultTerms } from '@/components/InstalmentTerms';
 import Modal from '@/components/Modal';
+import NewPrescription from '@/components/NewPrescription';
 import ShopNav, { amount, cents, printReceipt } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { currentTenantId, rpc } from '@/lib/db';
 import { qrSvgPath } from '@/lib/qr';
+import { ScaleSettings, parseScaleBarcode, samePlu, weighedLine } from '@/lib/scaleLabels';
 import { getSupabase } from '@/lib/supabase';
 import { QueuedSale, cacheRegister, cachedRegister, dropSale, flushSales, isNetworkError, newSaleId, queueSale, queuedSales } from '@/lib/offlineSales';
 import useSubmit from '@/lib/useSubmit';
@@ -22,7 +25,8 @@ export default function ShopRegister() {
 }
 
 type Item = { id: string; name: string; sku?: string; barcode?: string; price: number; quantity: number; unit?: string; tax_rate: number };
-type Line = { item: Item; quantity: number; discount: string };
+// A weighed line comes from a scale label: quantity is in weigh steps and the discount makes it the label price
+type Line = { item: Item; quantity: number; discount: string; weighed?: { amount: number; grams: number; code: string } };
 type Mode = 'cash' | 'card' | 'split';
 
 // Same rounding as the invoice: tax per line, the discount's tax rounded on its own
@@ -50,6 +54,10 @@ function RegisterApp() {
   const [done, setDone] = useState<any>(null);
   const [gift, setGift] = useState<GiftApplied | null>(null);
   const [allPct, setAllPct] = useState('');
+  const [grocery, setGrocery] = useState<any>(null);
+  const [pharmacy, setPharmacy] = useState<any>(null);
+  const [rxId, setRxId] = useState('');
+  const [instalments, setInstalments] = useState(false);
   const searchBox = useRef<HTMLInputElement>(null);
   const { busy, run } = useSubmit();
 
@@ -72,6 +80,9 @@ function RegisterApp() {
       }
       setData(fresh);
       if (tenant) cacheRegister(tenant, fresh);
+      // Scale labels and pharmacy flags: optional, the till works without them
+      rpc('commerce', 'grocery_data').then(setGrocery).catch(() => null);
+      rpc('commerce', 'pharmacy_catalog').then(setPharmacy).catch(() => null);
       setOffline(false);
       setError('');
     } catch (err: any) {
@@ -119,6 +130,31 @@ function RegisterApp() {
 
   const inCart = (id: string) => cart.filter((l) => l.item.id === id).reduce((sum, l) => sum + l.quantity, 0);
 
+  const scaleInfo = useMemo(() => new Map<string, any>((grocery?.items || []).map((g: any) => [g.item_id, g])), [grocery]);
+  const drugs = useMemo(() => new Map<string, any>((pharmacy?.drugs || []).map((d: any) => [d.item_id, d])), [pharmacy]);
+
+  // A scale label: find the item by its scale code and add a line priced exactly as the label
+  const addScaleLabel = (code: string) => {
+    const read = parseScaleBarcode(code, grocery?.scale as ScaleSettings);
+    if (!read) return false;
+    const item = items.find((i) => samePlu(scaleInfo.get(i.id)?.plu, read.plu));
+    const g = item ? scaleInfo.get(item.id) : null;
+    if (!item || !g?.by_weight) {
+      toast.error('Scale item not found', { detail: `No weighed item has scale code ${read.plu}. Set it under Shop, Scale.` });
+      return true;
+    }
+    if (cart.some((l) => l.weighed?.code === code)) { toast.info('That label is already in this sale'); return true; }
+    const line = weighedLine(read, Number(g.price_per_kg), Number(g.step_grams), Number(item.price));
+    if (line.steps > 999) { toast.error('Too heavy for one line', { detail: `Use bigger weigh steps for ${item.name} under Shop, Scale.` }); return true; }
+    if (inCart(item.id) + line.steps > Number(item.quantity)) {
+      toast.error('Not enough stock', { detail: `${item.name}: ${line.grams} g on the label, ${Number(item.quantity) * Number(g.step_grams)} g in stock` });
+      return true;
+    }
+    setProblem('');
+    setCart((current) => [...current, { item, quantity: line.steps, discount: line.discount.toFixed(2), weighed: { amount: line.amount, grams: line.grams, code } }]);
+    return true;
+  };
+
   const add = (item: Item) => {
     setProblem('');
     if (inCart(item.id) + 1 > Number(item.quantity)) {
@@ -127,7 +163,7 @@ function RegisterApp() {
     }
     setCart((current) => {
       const at = current.findIndex((l) => l.item.id === item.id);
-      if (at >= 0) return current.map((l, i) => (i === at ? { ...l, quantity: l.quantity + 1 } : l));
+      if (at >= 0 && !current[at].weighed) return current.map((l, i) => (i === at ? { ...l, quantity: l.quantity + 1 } : l));
       return [...current, { item, quantity: 1, discount: '' }];
     });
   };
@@ -141,6 +177,7 @@ function RegisterApp() {
   const onSearchKey = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key !== 'Enter') return;
     event.preventDefault();
+    if (addScaleLabel(search)) { setSearch(''); return; }
     const exact = byCode(search);
     const pick = exact || (matches.length === 1 ? matches[0] : null);
     if (pick) {
@@ -152,6 +189,7 @@ function RegisterApp() {
   };
 
   const onScan = (code: string) => {
+    if (addScaleLabel(code)) return;
     const found = byCode(code);
     if (found) add(found);
     else toast.error('Barcode not found', { detail: `${code} isn’t on any item in Inventory` });
@@ -159,7 +197,7 @@ function RegisterApp() {
 
   const setQty = (index: number, value: number) => {
     setCart((current) => current.map((l, i) => {
-      if (i !== index) return l;
+      if (i !== index || l.weighed) return l;
       const max = Number(l.item.quantity);
       return { ...l, quantity: Math.max(1, Math.min(999, max, Math.round(value) || 1)) };
     }));
@@ -181,11 +219,16 @@ function RegisterApp() {
   const change = cashNeeded > 0 && cashTaken >= cashNeeded ? cents(cashTaken - cashNeeded) : 0;
   const short = cashNeeded > 0 ? cents(Math.max(0, cashNeeded - cashTaken)) : 0;
   const pointsProblem = redeemPoints > 0 && (!customer ? 'Choose a customer to use points' : redeemPoints > Number(customer.points) ? `${customer.name} has ${customer.points} points` : pointsValue > total ? 'Those points are worth more than the sale' : '');
-  const ready = cart.length > 0 && !pointsProblem && short === 0;
+  // Prescription medicines need the customer, their prescription and someone with pharmacy access
+  const rxLines = cart.filter((l) => drugs.get(l.item.id)?.needs_rx);
+  const cdLines = cart.filter((l) => drugs.get(l.item.id)?.controlled);
+  const pharmacyProblem = rxLines.length === 0 ? '' : !pharmacy?.level || pharmacy.level === 'read'
+    ? 'Prescription medicines can only be sold by pharmacy staff' : !customer ? 'Choose the customer for the prescription' : !rxId ? 'Choose the prescription' : '';
+  const ready = cart.length > 0 && !pointsProblem && short === 0 && !pharmacyProblem;
 
   const applyAll = () => {
     const pct = Math.min(100, Math.max(0, Number(allPct) || 0));
-    setCart((current) => current.map((l) => ({ ...l, discount: pct ? String(cents(cents(l.quantity * Number(l.item.price)) * pct / 100)) : '' })));
+    setCart((current) => current.map((l) => (l.weighed ? l : { ...l, discount: pct ? String(cents(cents(l.quantity * Number(l.item.price)) * pct / 100)) : '' })));
   };
 
   const quickCash = useMemo(() => {
@@ -196,7 +239,7 @@ function RegisterApp() {
   }, [cashNeeded]);
 
   const reset = () => {
-    setCart([]); setCustomer(null); setRedeem(''); setTendered(''); setCardPart(''); setMode('cash'); setProblem(''); setAllPct(''); setGift(null);
+    setCart([]); setCustomer(null); setRedeem(''); setRxId(''); setTendered(''); setCardPart(''); setMode('cash'); setProblem(''); setAllPct(''); setGift(null);
   };
 
   const posCharge = async (body: Record<string, unknown>) => {
@@ -237,6 +280,7 @@ function RegisterApp() {
     };
     const id = newSaleId();
     const keepOffline = async () => {
+      if (rxLines.length || cdLines.length) { setProblem('Prescription and controlled medicines need a connection, so the register and prescription stay right.'); return; }
       if (giftUsed > 0) { setProblem('Gift cards need a connection. Take cash, or wait until you are back online.'); return; }
       if (cardAmount > 0) { setProblem('Card payments need a connection. Take cash, or wait until you are back online.'); return; }
       queueSale({ id, tenant: await currentTenantId(), data: saleData, at: new Date().toISOString(), total });
@@ -258,6 +302,13 @@ function RegisterApp() {
         ? await rpc('commerce', 'register_gift_card_sale', { p_data: { ...saleData, gift_code: gift!.code, gift_amount: giftUsed } })
         : await rpc('commerce', 'restaurant_sale_once', { p_client_id: id, p_data: saleData, p_rung_at: new Date().toISOString() });
       if (cardPayment && result?.id) rpc('commerce', 'link_card_payment', { p_payment: cardPayment.id, p_order: result.id }).catch(() => null);
+      if (result?.id && (rxLines.length || cdLines.length)) {
+        try {
+          await rpc('commerce', 'pharmacy_record_sale', { p_order: result.id, p_prescription: rxId || null });
+        } catch (err: any) {
+          toast.error('Sale done, but not yet in the pharmacy records', { detail: `${err.message} Open Pharmacy, Controlled drugs to record it.` });
+        }
+      }
       setDone(result);
       reset();
       celebrate({});
@@ -336,22 +387,24 @@ function RegisterApp() {
               {cart.map((line, index) => {
                 const m = maths[index];
                 return (
-                  <li key={line.item.id} className={s.cartLine}>
-                    <strong>{line.item.name}</strong>
+                  <li key={line.weighed?.code || line.item.id} className={s.cartLine}>
+                    <strong>{line.item.name}{line.weighed && <span className="muted small"> · {line.weighed.grams} g</span>}</strong>
                     <span className={s.num}>{amount(m.net, cur)}</span>
                     <div className={s.lineTools}>
-                      <span className={s.qty}>
+                      {line.weighed ? <span className="muted small">Scale label {amount(line.weighed.amount, cur)}</span> : <span className={s.qty}>
                         <button type="button" className="always" aria-label="One less" onClick={() => (line.quantity === 1 ? setCart(cart.filter((_, i) => i !== index)) : setQty(index, line.quantity - 1))}>−</button>
                         <input type="number" min={1} max={line.item.quantity} value={line.quantity} onChange={(e) => setQty(index, Number(e.target.value))} aria-label={`Quantity of ${line.item.name}`} />
                         <button type="button" className="always" aria-label="One more" disabled={line.quantity >= Number(line.item.quantity)} onClick={() => setQty(index, line.quantity + 1)}>+</button>
-                      </span>
-                      <span className="muted">@ {amount(line.item.price, cur)}</span>
-                      <label className={s.inlineCheck}>Discount
+                      </span>}
+                      {!line.weighed && <span className="muted">@ {amount(line.item.price, cur)}</span>}
+                      {!line.weighed && <label className={s.inlineCheck}>Discount
                         <input type="number" min="0" step="0.01" max={m.gross} value={line.discount} placeholder="0.00"
                           onChange={(e) => setCart(cart.map((l, i) => (i === index ? { ...l, discount: e.target.value } : l)))} aria-label={`Discount on ${line.item.name}`} />
-                      </label>
+                      </label>}
                       <button type="button" className="ghost small always" onClick={() => setCart(cart.filter((_, i) => i !== index))} aria-label={`Remove ${line.item.name}`}><Icon name="x" size={14} /></button>
                     </div>
+                    {!line.weighed && <Substitutes line={line} drugs={drugs} items={items} currency={cur}
+                      onSwap={(next) => setCart(cart.map((l, i) => (i === index ? { item: next, quantity: Math.min(l.quantity, Number(next.quantity)), discount: '' } : l)))} />}
                   </li>
                 );
               })}
@@ -374,6 +427,11 @@ function RegisterApp() {
                 </label>
               )}
 
+              {rxLines.length > 0 && (
+                <PrescriptionBox customer={customer} drugs={pharmacy?.drugs || []} level={pharmacy?.level} rxId={rxId} onPick={setRxId}
+                  names={rxLines.map((l) => l.item.name)} controlled={cdLines.length > 0} />
+              )}
+              {rxLines.length === 0 && cdLines.length > 0 && <p className="muted small">Controlled drug: this sale is written to the controlled-drug register.</p>}
               {canEdit && <GiftCardBox gift={gift} onChange={setGift} maxUse={dueBeforeGift} currency={cur} />}
 
               <div className={s.totals}>
@@ -384,6 +442,7 @@ function RegisterApp() {
                 <div className={s.grand}><span>To pay</span><span>{amount(due, cur)}</span></div>
               </div>
               {pointsProblem && <p className="error">{pointsProblem}</p>}
+              {pharmacyProblem && <p className="error">{pharmacyProblem}</p>}
 
               {due > 0 && (
                 <>
@@ -422,6 +481,9 @@ function RegisterApp() {
                     {due === 0 ? 'Complete sale' : mode === 'card' ? `Record card payment of ${amount(due, cur)}` : `Take ${amount(due, cur)}`}
                   </button>
                   <button type="button" onClick={reset}>Clear</button>
+                  {account?.isManager && !rxLines.length && !cdLines.length && !gift && !redeemPoints && (
+                    <button type="button" onClick={() => setInstalments(true)} title="Owners and admins can sell on credit">Sell on instalments</button>
+                  )}
                 </div>
               )}
             </>
@@ -431,6 +493,12 @@ function RegisterApp() {
 
       {paying && <CardPaying payment={paying} currency={cur} check={(pid) => posCharge({ action: 'status', id: pid })}
         onFinish={(ok) => { const finish = paying.resolve; const pid = paying.id; setPaying(null); finish(ok ? { id: pid } : null); }} />}
+      {instalments && (
+        <InstalmentSale customer={customer} total={total} currency={cur}
+          lines={cart.map((l) => ({ item_id: l.item.id, quantity: l.quantity, discount: lineMaths(l).discount }))}
+          onClose={() => setInstalments(false)}
+          onDone={(r) => { setInstalments(false); reset(); load(); toast.success(`Sale #${r.number} on instalments`, { detail: `${r.invoice_number} is in Receivables. Track payments under Shop, Instalments.` }); }} />
+      )}
       {done && <SaleDone sale={done} currency={cur} onClose={() => { setDone(null); searchBox.current?.focus(); }} />}
     </div>
   );
@@ -667,5 +735,86 @@ function GiftCardBox({ gift, onChange, maxUse, currency }: { gift: GiftApplied |
       </div>
       {problem && <p className="error">{problem}</p>}
     </>
+  );
+}
+
+// Generic substitutes: other items with the same active ingredient, strength and form
+function Substitutes({ line, drugs, items, currency, onSwap }: { line: Line; drugs: Map<string, any>; items: Item[]; currency: string; onSwap: (item: Item) => void }) {
+  const d = drugs.get(line.item.id);
+  if (!d?.ingredient) return null;
+  const key = (x: any) => `${(x.ingredient || '').trim().toLowerCase()}|${(x.strength || '').trim().toLowerCase()}|${(x.form || '').trim().toLowerCase()}`;
+  const options = Array.from(drugs.values())
+    .filter((x) => x.item_id !== line.item.id && key(x) === key(d) && Number(x.quantity) > 0)
+    .map((x) => ({ drug: x, item: items.find((i) => i.id === x.item_id) }))
+    .filter((x): x is { drug: any; item: Item } => !!x.item)
+    .sort((a, b) => Number(a.item.price) - Number(b.item.price))
+    .slice(0, 3);
+  if (!options.length) return null;
+  return (
+    <div className="muted small" style={{ gridColumn: '1 / -1' }}>
+      Same {d.ingredient}{d.strength ? ` ${d.strength}` : ''}:{' '}
+      {options.map(({ drug, item }) => {
+        const saves = cents((Number(line.item.price) - Number(item.price)) * line.quantity);
+        return (
+          <button key={item.id} type="button" className="small ghost always" onClick={() => onSwap(item)}>
+            {item.name}{drug.is_generic ? ' (generic)' : ''} {amount(item.price, currency)}{saves > 0 ? `, saves ${amount(saves, currency)}` : ''}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function PrescriptionBox({ customer, drugs, level, rxId, onPick, names, controlled }: { customer: any; drugs: any[]; level?: string | null; rxId: string; onPick: (id: string) => void; names: string[]; controlled: boolean }) {
+  const [list, setList] = useState<any[] | null>(null);
+  const [adding, setAdding] = useState(false);
+  const canUse = level === 'write' || level === 'manage';
+  const load = useCallback(() => {
+    if (!customer || !canUse) { setList(null); return; }
+    rpc<any[]>('commerce', 'pharmacy_prescriptions', { p_customer: customer.id, p_search: null })
+      .then((r) => setList((r || []).filter((x) => x.status === 'open' && !x.expired))).catch(() => setList([]));
+  }, [customer, canUse]);
+  useEffect(() => { load(); onPick(''); }, [load]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <div className="card" style={{ padding: 10 }}>
+      <strong>Prescription needed</strong> <span className="muted small">for {names.join(', ')}{controlled ? '. Controlled: goes in the register.' : ''}</span>
+      {!canUse ? null : !customer ? <p className="muted small" style={{ margin: 0 }}>Add the customer first.</p> : list === null ? <p className="muted small">Looking…</p> : (
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', marginTop: 6 }}>
+          <select value={rxId} onChange={(e) => onPick(e.target.value)} aria-label="Prescription">
+            <option value="">{list.length ? 'Choose the prescription' : 'No open prescriptions'}</option>
+            {list.map((r) => <option key={r.id} value={r.id}>#{r.number} · {r.prescriber} · {r.issued_on}</option>)}
+          </select>
+          <button type="button" className="small always" onClick={() => setAdding(true)}>New prescription</button>
+        </div>
+      )}
+      {adding && customer && <NewPrescription drugs={drugs} customer={customer} onClose={() => setAdding(false)} onSaved={(rx) => { setAdding(false); load(); window.setTimeout(() => onPick(rx.id), 300); }} />}
+    </div>
+  );
+}
+
+function InstalmentSale({ customer, total, currency, lines, onClose, onDone }: { customer: any; total: number; currency: string; lines: any[]; onClose: () => void; onDone: (r: any) => void }) {
+  const [form, setForm] = useState<any>(defaultTerms());
+  const [problem, setProblem] = useState('');
+  const { busy, run } = useSubmit();
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (!window.confirm(`Sell ${amount(total, currency)} to ${customer?.name} on ${form.count} instalments? The goods leave now and the balance is owed.`)) return undefined;
+    return run(async () => {
+      try { onDone(await rpc('commerce', 'instalment_sale', { p_data: { ...form, customer_id: customer?.id, lines } })); } catch (err: any) { setProblem(err.message); }
+    });
+  };
+  return (
+    <Modal title={`Sell on instalments: ${amount(total, currency)}`} onClose={onClose}>
+      {!customer ? (
+        <><p>Add the customer to the sale first. Instalment sales need a named customer.</p><div className="form-actions"><button type="button" className="primary always" onClick={onClose}>OK</button></div></>
+      ) : (
+        <form onSubmit={submit}>
+          <p className="muted">For <strong>{customer.name}</strong>. The whole sale becomes one invoice in Receivables; the down payment is taken now.</p>
+          <TermsFields form={form} setForm={setForm} total={total} currency={currency} />
+          {problem && <p className="error">{problem}</p>}
+          <div className="form-actions"><button className="primary" disabled={busy}>Start plan and complete sale</button><button type="button" onClick={onClose}>Cancel</button></div>
+        </form>
+      )}
+    </Modal>
   );
 }
