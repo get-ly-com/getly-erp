@@ -18,17 +18,33 @@ const MODULES: Record<string, string[]> = {
 };
 const modulesOf = (schema: string) => MODULES[schema] || [schema];
 
+// Calls that start together share one lookup instead of each asking the database
+const pending = new Map<string, Promise<Rule[]>>();
+
 const load = async (tenantId: string): Promise<Rule[]> => {
   const hit = cache.get(tenantId);
   if (hit && Date.now() - hit.at < TTL) return hit.rules;
-  try {
-    const { data } = await getSupabase().schema('public').rpc('access_me', { p_tenant: tenantId });
-    const rules: Rule[] = Array.isArray(data?.fields) ? data.fields : [];
-    cache.set(tenantId, { at: Date.now(), rules });
-    return rules;
-  } catch {
-    return [];
-  }
+  const asking = pending.get(tenantId);
+  if (asking) return asking;
+  const ask = (async () => {
+    try {
+      const { data } = await getSupabase().schema('public').rpc('access_me', { p_tenant: tenantId });
+      const rules: Rule[] = Array.isArray(data?.fields) ? data.fields : [];
+      cache.set(tenantId, { at: Date.now(), rules });
+      return rules;
+    } catch {
+      return [];
+    } finally {
+      pending.delete(tenantId);
+    }
+  })();
+  pending.set(tenantId, ask);
+  return ask;
+};
+
+// The shell's boot call already carries the rules, so the first screen needn't ask again
+export const seedFieldRules = (tenantId: string, rules: unknown) => {
+  if (tenantId && Array.isArray(rules)) cache.set(tenantId, { at: Date.now(), rules: rules as Rule[] });
 };
 
 export const clearFieldRules = () => cache.clear();

@@ -8,7 +8,8 @@ import InstallAppButton from '@/components/InstallAppButton';
 import NotificationBell from '@/components/NotificationBell';
 import { ShortcutsSheet, useShortcuts } from '@/components/Shortcuts';
 import Skeleton, { SkeletonPage } from '@/components/Skeleton';
-import { api, openCompany, rememberCompany, savedCompanyId, setBaseCurrency } from '@/lib/api';
+import { openCompany, rememberCompany, savedCompanyId } from '@/lib/api';
+import { boot } from '@/lib/boot';
 import { NAV_FOOT, NAV_GROUPS, NavProduct, PAGE_INDEX, groupFor, productFor, sectionFor } from '@/lib/nav';
 import { finishSetup, useSetup } from '@/lib/setup';
 import { getSupabase } from '@/lib/supabase';
@@ -27,7 +28,10 @@ export const useAccount = () => useContext(AccountContext);
 // Each page wraps itself in the shell, so the account is kept here between pages.
 // A page shown after the first then draws at once and checks the account again quietly.
 // Switching company reloads the page, which clears this.
-let cached: { userId: string; me: Me } | null = null;
+let cached: { userId: string; me: Me; at: number } | null = null;
+// Moving between pages is a client-side change, so the account checked moments ago is still
+// right. It is asked again quietly once this old (the database checks every call regardless).
+const RECHECK_AFTER = 60_000;
 
 // The sidebar is drawn again on every page, so where it was scrolled is kept here
 let sidebarScroll = 0;
@@ -76,29 +80,23 @@ export default function AppShell({ children }: { children: ReactNode }) {
         setMe(null);
       }
 
+      // Just checked on an earlier page: nothing to ask
+      if (cached && Date.now() - cached.at < RECHECK_AFTER) return;
+
       try {
-        // Both start at once; the currency is only kept if it was for the company shown
-        const asked = savedCompanyId();
-        const [account, early] = await Promise.all([
-          api.get('/api/me'),
-          asked ? api.get('/api/accounting/currencies').catch(() => null) : Promise.resolve(null)
-        ]);
+        const account = await boot(savedCompanyId()) as Me;
         if (!account.tenant) {
           cached = null;
           return router.replace('/onboarding');
         }
         rememberCompany(account.tenant.id);
-        const currencies = early && asked === account.tenant.id
-          ? early
-          : await api.get('/api/accounting/currencies').catch(() => null);
-        if (currencies) setBaseCurrency(currencies.base);
         // Two-factor: a sign-in that still owes its code, or a company that asks everyone for one,
         // goes to /mfa (outside the shell, so it is always reachable and nobody is locked out)
         if (await needsTwoFactor(account.tenant.id)) {
           cached = null;
           return router.replace(`/mfa?next=${encodeURIComponent(router.asPath)}${twoFactorReason}`);
         }
-        cached = { userId: data.session.user.id, me: account };
+        cached = { userId: data.session.user.id, me: account, at: Date.now() };
         setMe(account);
       } catch (err: any) {
         if (err.status === 401) {
