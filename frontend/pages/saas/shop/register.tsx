@@ -63,7 +63,13 @@ function RegisterApp() {
   const load = useCallback(async () => {
     const tenant = await currentTenantId().catch(() => '');
     try {
-      const fresh = await rpc('commerce', 'register_data');
+      const fresh: any = await rpc('commerce', 'register_data');
+      // Dishes cooked to order have no stock of their own: their ingredients are taken when they sell
+      const cooked: string[] = await rpc<string[]>('commerce', 'made_to_order_items').catch(() => []);
+      if (cooked?.length && Array.isArray(fresh?.items)) {
+        const set = new Set(cooked);
+        fresh.items = fresh.items.map((i: any) => (set.has(i.id) ? { ...i, quantity: 999, cooked: true } : i));
+      }
       setData(fresh);
       if (tenant) cacheRegister(tenant, fresh);
       setOffline(false);
@@ -250,7 +256,7 @@ function RegisterApp() {
     try {
       const result: any = giftUsed > 0
         ? await rpc('commerce', 'register_gift_card_sale', { p_data: { ...saleData, gift_code: gift!.code, gift_amount: giftUsed } })
-        : await rpc('commerce', 'register_sale_once', { p_client_id: id, p_data: saleData, p_rung_at: new Date().toISOString() });
+        : await rpc('commerce', 'restaurant_sale_once', { p_client_id: id, p_data: saleData, p_rung_at: new Date().toISOString() });
       if (cardPayment && result?.id) rpc('commerce', 'link_card_payment', { p_payment: cardPayment.id, p_order: result.id }).catch(() => null);
       setDone(result);
       reset();
