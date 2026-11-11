@@ -25,7 +25,7 @@ export default function AgentsPage() {
   return <AppShell><Agents /></AppShell>;
 }
 
-type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'close' | 'cash';
+type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'close' | 'cash';
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
   id: string; agent: AgentKey; title: string; summary: string; items: any[]; total: number; currency: string | null;
@@ -53,6 +53,7 @@ const AGENTS: Record<AgentKey, { name: string; icon: string; line: string; auto:
   expenses: { name: 'Expense claims', icon: 'money', line: 'Checks submitted claims against your spend policies, receipts, duplicates and the usual amount for each category. Only claims that pass every check are proposed; you approve them as yourself.', auto: false },
   payroll: { name: 'Payroll check', icon: 'hr', line: 'Compares each draft pay run with the last approved one: big pay swings, people missing or paid twice, leavers, first-time pay and missing bank accounts. Approving approves only runs where nothing was found.', auto: false },
   credit: { name: 'Customer credit', icon: 'finance', line: 'Checks each open sales order against what the customer already owes and their credit limit, and any invoices over 30 days late. With no limit set it learns one from what they have paid. Approving invoices only the orders that passed.', auto: false },
+  stock: { name: 'Stock balancing', icon: 'inventory', line: 'Finds locations with under a week of stock for how fast they sell each item and tops them up to two weeks from the location with the most spare. The main location never drops below the reorder level.', auto: true, limitLabel: 'Most item moves per run' },
   close: { name: 'Month-end close', icon: 'accounting', line: 'Lists bank lines that aren’t matched, drafts that aren’t posted and expense claims that aren’t paid.', auto: false },
   cash: { name: 'Spare cash', icon: 'money', line: 'Proposes putting cash the 13-week forecast never needs to work, using the command centre’s own numbers. You place any order yourself.', auto: false }
 };
@@ -447,7 +448,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
           <h3>{x.title}</h3>
           <p className="muted small" style={{ margin: '2px 0 0' }}>{AGENTS[x.agent].name} agent · {when(x.created_at)}{x.created_by_email ? `, run by ${x.created_by_email}` : ''}</p>
         </div>
-        {x.agent !== 'close' && x.agent !== 'triage' && <strong className="num">{money(x.agent === 'cash' || x.agent === 'banking' || x.agent === 'bills' || x.agent === 'expenses' || x.agent === 'payroll' || x.agent === 'credit' ? x.total : total, currency)}</strong>}
+        {x.agent !== 'close' && x.agent !== 'triage' && x.agent !== 'stock' && <strong className="num">{money(x.agent === 'cash' || x.agent === 'banking' || x.agent === 'bills' || x.agent === 'expenses' || x.agent === 'payroll' || x.agent === 'credit' ? x.total : total, currency)}</strong>}
       </div>
       <p className="small" style={{ margin: 0 }}>{x.summary}</p>
       {x.agent === 'collections' && <p className="muted small" style={{ margin: 0 }}>{emailConnected && !isDemo ? 'Approving sends these by email.' : `Email ${isDemo ? 'is off in the demo' : 'isn’t connected'}, so approving logs a follow-up for each customer and sends nothing.`}</p>}
@@ -482,6 +483,14 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
                           )}
                         </div>
                       )}
+                    </>
+                  )}
+                  {x.agent === 'stock' && (
+                    <>
+                      <strong>{i.name}</strong>{i.sku ? <span className="muted"> · {i.sku}</span> : ''} · move <strong className="num">{i.quantity}</strong> from {i.from} to {i.to}
+                      <div className="muted small">
+                        {i.to} has {i.to_qty} left and uses about {i.to_daily} a day{i.days_left != null ? ` (${i.days_left} days)` : ''} · {i.from} has {i.from_qty}
+                      </div>
                     </>
                   )}
                   {x.agent === 'credit' && (
@@ -586,7 +595,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
           <label className="small">Note for the audit trail (optional)<input maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder={x.agent === 'cash' ? 'Why now, or why not' : 'Anything the team should know'} /></label>
           <div className="row-actions">
             <button className="primary" disabled={busy.busy || (x.agent !== 'cash' && skip.length === x.items.length)} onClick={(e) => decide(true, e.currentTarget)}>
-              {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'banking' ? 'Approve and match' : x.agent === 'triage' ? 'Approve and update tickets' : x.agent === 'bills' ? 'Approve and create draft bills' : x.agent === 'expenses' ? 'Approve these claims' : x.agent === 'payroll' ? 'Approve clean pay runs' : x.agent === 'credit' ? 'Invoice orders within credit' : x.agent === 'close' ? 'Accept the checklist' : 'Approve'}
+              {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'banking' ? 'Approve and match' : x.agent === 'triage' ? 'Approve and update tickets' : x.agent === 'bills' ? 'Approve and create draft bills' : x.agent === 'expenses' ? 'Approve these claims' : x.agent === 'payroll' ? 'Approve clean pay runs' : x.agent === 'credit' ? 'Invoice orders within credit' : x.agent === 'stock' ? 'Approve and move stock' : x.agent === 'close' ? 'Accept the checklist' : 'Approve'}
             </button>
             <button disabled={busy.busy} onClick={() => decide(false)}>Turn down</button>
             {skip.length > 0 && <span className="muted small">{skip.length} left out</span>}
