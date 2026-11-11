@@ -45,12 +45,18 @@ function vapidHeader(endpoint: string, key: crypto.KeyObject, publicKey: string,
   return `vapid t=${head}.${claims}.${b64url(signature)}, k=${publicKey}`;
 }
 
+// Chrome/Edge/Android (FCM), Firefox (Mozilla autopush), Windows (WNS), Safari (Apple)
+const PUSH_HOSTS = /^(fcm\.googleapis\.com|android\.googleapis\.com|updates\.push\.services\.mozilla\.com|[a-z0-9-]+\.push\.services\.mozilla\.com|[a-z0-9-]+\.notify\.windows\.com|web\.push\.apple\.com|[a-z0-9-]+\.push\.apple\.com)$/i;
+
 async function deliver(item: Item, key: crypto.KeyObject, claim: Claim) {
   try {
     const endpoint = new URL(item.endpoint);
     if (endpoint.protocol !== 'https:') return { id: item.id, ok: false, error: 'Not a secure push address' };
+    // Subscriptions come from browsers, so only ever post to the real browser push services
+    if (!PUSH_HOSTS.test(endpoint.hostname) || endpoint.port) return { id: item.id, ok: false, error: 'Not a known push service' };
     const response = await fetch(item.endpoint, {
       method: 'POST',
+      redirect: 'error',
       headers: {
         Authorization: vapidHeader(item.endpoint, key, claim.public_key, claim.subject),
         'Content-Encoding': 'aes128gcm',
