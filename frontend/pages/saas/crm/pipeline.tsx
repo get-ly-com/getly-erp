@@ -12,6 +12,7 @@ import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { TagChips, TagFilter, tagNames, useTags } from '@/components/Tags';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
+import { usePrefill } from '@/lib/prefill';
 import { downloadCsv } from '@/lib/csv';
 import { plural } from '@/lib/format';
 import styles from '@/styles/crm.module.css';
@@ -40,6 +41,9 @@ function PipelineApp() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
+  const [prefilled, setPrefilled] = useState<any>(null);
+  // From the command palette: a filled-in deal to check
+  usePrefill('deal', !loading, (fields) => { setPrefilled({ ...fields, _prepared: true }); setAdding(true); });
   const [opened, setOpened] = useState<any>(null);
   const [over, setOver] = useState('');
   const [landed, setLanded] = useState('');
@@ -386,7 +390,7 @@ function PipelineApp() {
         </>
       )}
 
-      {adding && <DealForm onClose={() => setAdding(false)} onSaved={load} />}
+      {adding && <DealForm initial={prefilled || undefined} onClose={() => { setAdding(false); setPrefilled(null); }} onSaved={load} />}
       {losing && <LostForm deal={losing.deal} stageId={losing.stageId} onClose={() => setLosing(null)} onSaved={lostSaved} />}
       {planning && <PlanForm links={{ deal_id: planning.id }} onClose={() => setPlanning(null)} onSaved={async () => { toast.success('Planned', { detail: planning.title }); await load(); }} />}
       <RecordDrawer kind="deal" record={opened} onClose={() => setOpened(null)} onChanged={load} ownerName={ownerName} tags={tags} />

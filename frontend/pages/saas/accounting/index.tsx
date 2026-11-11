@@ -18,7 +18,9 @@ import Skeleton, { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import WriteOffForm from '@/components/WriteOffForm';
 import { api, formatDate, money, today } from '@/lib/api';
+import { usePrefill } from '@/lib/prefill';
 import useSubmit from '@/lib/useSubmit';
+import PreparedNote from '@/components/PreparedNote';
 
 const blankLine = { description: '', quantity: '1', unit_price: '', tax_rate_id: '' };
 const blankInvoice = { customer_id: '', invoice_date: '', due_date: '', description: '', cost_center_id: '', currency: '', exchange_rate: '1', line_items: [blankLine] };
@@ -121,6 +123,14 @@ function AccountingApp() {
     setTab('expenses');
     setExpenseForm(blankExpense);
   };
+
+  // From the command palette: a filled-in form to check (?prepared=invoice or expense), or a filter (?filter=unpaid)
+  usePrefill('invoice', !loading && canEdit, (fields) => { setTab('invoices'); setInvoiceForm({ ...blankInvoice, invoice_date: today(), ...fields, _prepared: true }); });
+  usePrefill('expense', !loading && canEdit, (fields) => { setTab('expenses'); setExpenseForm({ ...blankExpense, ...fields, _prepared: true }); });
+  useEffect(() => {
+    const wanted = router.query.filter;
+    if (typeof wanted === 'string' && wanted in FILTERS) { setTab('invoices'); setFilter(wanted as Filter); }
+  }, [router.query.filter]);
 
   // "?create=expense" (from the Create menu on other pages) opens the expense form here
   useEffect(() => {
@@ -604,6 +614,7 @@ function InvoiceForm({ initial, customers, taxRates, costCenters, onClose, onSav
   return (
     <Modal title={form.id ? `Edit ${form.invoice_number}` : 'New invoice'} onClose={onClose}>
       <form onSubmit={submit}>
+        <PreparedNote show={Boolean(form._prepared)} note={form._notes?.join(' ')} />
         <div className="form-grid">
           <label>Customer
             <select required disabled={form.id && form.status !== 'draft'} value={form.customer_id} onChange={(e) => set('customer_id', e.target.value)}>
@@ -679,6 +690,7 @@ function ExpenseForm({ initial, accounts, costCenters, onClose, onSaved }: { ini
   return (
     <Modal title={form.id ? 'Edit expense' : 'New expense'} onClose={onClose}>
       <form onSubmit={submit}>
+        <PreparedNote show={Boolean(form._prepared)} note={form._notes?.join(' ')} />
         {!form.id && (
           <ReceiptReader onRead={(read) => setForm((current: any) => ({
             ...current,

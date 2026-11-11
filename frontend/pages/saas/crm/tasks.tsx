@@ -8,6 +8,7 @@ import { ActivityChecklist, ChecklistSkeleton } from '@/components/CrmRecord';
 import EmptyState from '@/components/EmptyState';
 import { toast } from '@/components/Toast';
 import { api, today } from '@/lib/api';
+import { usePrefill } from '@/lib/prefill';
 import { store } from '@/lib/ui';
 
 export default function Activities() {
@@ -56,6 +57,9 @@ function ActivitiesApp() {
   const [error, setError] = useState('');
   const [finishing, setFinishing] = useState<any>(null);
   const [planning, setPlanning] = useState(false);
+  const [prefilled, setPrefilled] = useState<any>(null);
+  // From the command palette: a filled-in task to check
+  usePrefill('task', !loading, (fields) => { setPrefilled(fields); setPlanning(true); });
 
   useEffect(() => {
     api.get('/api/me').then((data) => setMe(data.user.id)).catch(() => setMe(''));
@@ -190,7 +194,9 @@ function ActivitiesApp() {
       )}
 
       {finishing && <FinishForm activity={finishing} onClose={() => setFinishing(null)} onSaved={async () => { toast.success('Done', { detail: finishing.subject }); await load(); }} />}
-      {planning && <PlanForm onClose={() => setPlanning(false)} onSaved={async () => { toast.success('Planned'); await load(); }} />}
+      {planning && <PlanForm links={prefilled?.links} kind={prefilled?.kind} prepared={prefilled ? prefilled._notes || [] : null}
+        initial={prefilled ? { subject: prefilled.subject || '', due_on: prefilled.due_on || today(), kind: prefilled.kind || 'call' } : undefined}
+        onClose={() => { setPlanning(false); setPrefilled(null); }} onSaved={async () => { toast.success('Planned'); await load(); }} />}
     </div>
   );
 }
