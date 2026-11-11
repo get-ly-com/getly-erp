@@ -22,7 +22,7 @@ export const RISK_CAP: Record<Risk, Level> = { low: 5, medium: 4, high: 3, criti
 export type Action = {
   id: string; name: string; risk: Risk; ceiling: Level; guard: string;
   // Live means a running agent exists today and its level comes from real decisions
-  live?: 'collections' | 'purchasing' | 'banking' | 'close' | 'cash';
+  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'close' | 'cash';
 };
 export type ModuleAutonomy = { key: string; name: string; path: string; actions: Action[] };
 
@@ -63,7 +63,7 @@ export const MODULES: ModuleAutonomy[] = [
     a('prospect.outreach', 'Send first outreach', 'medium', 3, 'Daily cap; opt-out honoured')
   ]},
   { key: 'chat', name: 'Chat', path: '/saas/chat', actions: [
-    a('ticket.triage', 'Tag, prioritise and route tickets', 'low', 5, 'Reversible'),
+    a('ticket.triage', 'Set priority, type and team on new tickets', 'low', 5, 'Saved through the normal ticket path; skipped if a person changed it first', 'triage'),
     a('ticket.reply', 'Answer common questions', 'medium', 4, 'From your help articles only; hands off on anger or refunds'),
     a('refund.issue', 'Issue refunds', 'critical', 1, 'Money out: always a person')
   ]},
