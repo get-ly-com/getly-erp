@@ -12,7 +12,7 @@ import type { Overview } from '@/lib/packs';
 import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/onboarding.module.css';
 
-const STEPS = ['Welcome', 'Company', 'Country', 'Industry', 'Modules', 'Team', 'Brain'] as const;
+const STEPS = ['Welcome', 'Research', 'Company', 'Country', 'Industry', 'Modules', 'Team', 'Brain'] as const;
 const HELLOS = ['Hello', 'Bonjour', 'Hola', 'مرحبا', 'Hallo', 'Ciao', 'こんにちは', 'Olá', 'नमस्ते', 'Merhaba'];
 const FOCUS_KEY = 'getly.focus-modules';
 
@@ -30,6 +30,22 @@ const SUGGEST: [RegExp, string[]][] = [
   [/software|saas|tech/i, ['subscriptions', 'revenue', 'projects']],
   [/logistic|transport|field/i, ['field', 'iot', 'inventory']]
 ];
+
+type Competitor = { name: string; domain: string; why: string; strength: string; weakness: string };
+type Research = {
+  website: string; searches: number;
+  profile: { name: string; summary: string; industry: string; country: string; city: string; offerings: string[]; customers: string; business_model: string; size_hint: string; currency: string; channels: string[] };
+  competitors: Competitor[];
+  edge: { position: string; gaps: string[]; moves: string[]; erp_focus: string[] };
+  sources: { title: string; url: string }[];
+};
+const PROFILE_KEY = 'getly.company-profile';
+const SCAN = ['Reading your homepage', 'Working out what you sell and to whom', 'Searching for your competitors', 'Comparing products, prices and reach', 'Finding where you can win'];
+// ERP areas the research names, mapped to module keys
+const FOCUS: [RegExp, string][] = [[/inventor|stock|warehouse/i, 'inventory'], [/subscri|recurring/i, 'subscriptions'], [/field|dispatch/i, 'field'],
+  [/manufactur|production/i, 'manufacturing'], [/project|timesheet/i, 'projects'], [/shop|e-?commerce|online store/i, 'shop'], [/point of sale|\bpos\b/i, 'pos'],
+  [/schedul|booking|appointment/i, 'scheduler'], [/marketing|campaign/i, 'marketing'], [/payroll|\bhr\b|people/i, 'hr'], [/hiring|recruit|contractor/i, 'workforce'],
+  [/document|contract/i, 'docs'], [/forecast|analytic|report/i, 'analytics'], [/revenue|billing/i, 'revenue'], [/spend|expense|procure/i, 'spend']];
 
 type Invite = { email: string; role: string };
 type LogLine = { text: string; state: 'wait' | 'ok' | 'bad' };
@@ -53,6 +69,14 @@ export default function Onboarding() {
   const [industry, setIndustry] = useState('');
   const [modules, setModules] = useState<string[]>(ALWAYS);
   const [team, setTeam] = useState<Invite[]>([{ email: '', role: 'accountant' }]);
+
+  const [website, setWebsite] = useState('');
+  const [hints, setHints] = useState('');
+  const [named, setNamed] = useState('');
+  const [found, setFound] = useState<Research | null>(null);
+  const [scanning, setScanning] = useState(false);
+  const [scan, setScan] = useState(0);
+  const [addComp, setAddComp] = useState('');
 
   const [log, setLog] = useState<LogLine[]>([]);
   const [done, setDone] = useState(false);
@@ -84,6 +108,50 @@ export default function Onboarding() {
     setOverview(d);
     setCountry((v) => v || d.installed.find((p) => p.kind === 'country')?.code || '');
     setIndustry((v) => v || d.installed.find((p) => p.kind === 'industry')?.code || '');
+    return d;
+  };
+
+  useEffect(() => {
+    if (!scanning) return;
+    const t = setInterval(() => setScan((n) => Math.min(n + 1, SCAN.length - 1)), 9000);
+    return () => clearInterval(t);
+  }, [scanning]);
+
+  const runResearch = async (event?: FormEvent) => {
+    event?.preventDefault();
+    setScanning(true);
+    setScan(0);
+    setError('');
+    try {
+      const { data } = await getSupabase().auth.getSession();
+      const r = await fetch('/api/onboarding/research', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${data.session?.access_token || ''}` },
+        body: JSON.stringify({ website, name, hints, competitors: named.split(',').map((x) => x.trim()).filter(Boolean) })
+      });
+      const json = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(json.error || 'Research didn’t work. Try again.');
+      setFound(json);
+      if (json.profile?.name && !tenantId) setName((v) => v || json.profile.name);
+      const nums = String(json.profile?.size_hint || '').match(/\d[\d,]*/g)?.map((x: string) => parseInt(x.replace(/,/g, ''), 10)) || [];
+      const n = nums.length ? nums[nums.length - 1] : 0;
+      if (n) setSize(n <= 1 ? 'Just me' : n <= 10 ? '2-10' : n <= 50 ? '11-50' : n <= 200 ? '51-200' : n <= 1000 ? '201-1000' : '1000+');
+      const focus: string[] = (json.edge?.erp_focus || []).flatMap((f: string) => FOCUS.filter(([re]) => re.test(f)).map(([, k]) => k));
+      const known = new Set(PICKABLE.map((p) => p.key));
+      setModules((m) => Array.from(new Set([...m, ...focus.filter((k) => known.has(k))])));
+    } catch (err: any) {
+      setError(err.message);
+    }
+    setScanning(false);
+  };
+
+  const editProfile = (patch: Partial<Research['profile']>) => setFound((f) => (f ? { ...f, profile: { ...f.profile, ...patch } } : f));
+  const dropComp = (domain: string) => setFound((f) => (f ? { ...f, competitors: f.competitors.filter((c) => c.domain !== domain) } : f));
+  const pushComp = () => {
+    const d = addComp.trim().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0].toLowerCase();
+    if (!d || !found || found.competitors.some((c) => c.domain === d)) return;
+    setFound({ ...found, competitors: [...found.competitors, { name: d.split('.')[0], domain: d, why: 'Added by you', strength: '', weakness: '' }] });
+    setAddComp('');
   };
 
   const guard = async (fn: () => Promise<void>) => {
@@ -105,8 +173,14 @@ export default function Onboarding() {
         setTenantId(id);
       }
       rememberCompany(id);
-      await loadOverview();
-      setStep(2);
+      const d = await loadOverview();
+      // Prefill from research: country by code, industry by the closest name
+      const pc = found?.profile.country;
+      if (pc && d.countries.some((c) => c.country === pc)) setCountry((v) => v || pc);
+      const words = `${found?.profile.industry || ''} ${found?.profile.summary || ''}`.toLowerCase();
+      const hit = words.trim() ? d.industries.find((i) => i.name.toLowerCase().split(/[^a-z]+/).some((w) => w.length > 3 && words.includes(w))) : undefined;
+      if (hit && !industry) pickIndustry(hit.code, hit.name);
+      setStep(3);
     });
   };
 
@@ -128,7 +202,7 @@ export default function Onboarding() {
   const settle = (state: LogLine['state']) => setLog((l) => l.map((line, i) => (i === l.length - 1 ? { ...line, state } : line)));
 
   const provision = async () => {
-    setStep(6);
+    setStep(7);
     setLog([]);
     setDone(false);
     const task = async (text: string, fn: () => Promise<unknown>) => {
@@ -137,6 +211,9 @@ export default function Onboarding() {
     };
     if (country) await task(`Installing ${countryName} taxes, chart of accounts and holidays`, () => rpc('accounting', 'install_country_pack', { p_country: country }));
     if (industry) await task(`Adding the ${industryName} playbook`, () => rpc('accounting', 'install_industry_pack', { p_code: industry }));
+    if (found) await task(`Teaching the Brain about ${found.profile.name || name} and ${found.competitors.length} competitors`, async () => {
+      try { window.localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...found, saved_at: new Date().toISOString() })); } catch { /* preference only */ }
+    });
     await task(`Switching on ${modules.length} modules`, async () => {
       try { window.localStorage.setItem(FOCUS_KEY, JSON.stringify(modules)); } catch { /* preference only */ }
     });
@@ -158,7 +235,7 @@ export default function Onboarding() {
     </div>
   );
 
-  const canNext = [true, false, Boolean(country), true, modules.length > 0, true, done][step];
+  const canNext = [true, true, false, Boolean(country), true, modules.length > 0, true, done][step];
 
   return (
     <div className={s.desk}>
@@ -185,6 +262,91 @@ export default function Onboarding() {
             )}
 
             {step === 1 && (
+              <>
+                {!found && !scanning && (
+                  <form onSubmit={runResearch} id="research-form">
+                    <div className={s.glyph}><Icon name="search" size={28} /></div>
+                    <h1 className={s.h}>Let’s get to know your company</h1>
+                    <p className={s.sub}>Give us your website. We read it, find your competitors and work out where you can win, so Getly fits your business from day one. You check everything before it’s used.</p>
+                    <label className={s.field}>Your website
+                      <input required autoFocus inputMode="url" value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="acme.com" />
+                    </label>
+                    <label className={s.field}>In a sentence, what do you do? (optional, helps a lot)
+                      <input value={hints} onChange={(e) => setHints(e.target.value)} placeholder="We sell spare parts to garages across the UAE" />
+                    </label>
+                    <label className={s.field}>Competitors you know (optional, comma separated)
+                      <input value={named} onChange={(e) => setNamed(e.target.value)} placeholder="rival.com, other.ae" />
+                    </label>
+                  </form>
+                )}
+                {scanning && (
+                  <>
+                    <div className={`${s.glyph} ${s.pulse}`}><Icon name="search" size={28} /></div>
+                    <h1 className={s.h}>Researching {website}…</h1>
+                    <p className={s.sub}>This takes up to a minute. Public pages only, and every fact is linked to its source.</p>
+                    <ul className={s.log}>
+                      {SCAN.slice(0, scan + 1).map((line, i) => (
+                        <li key={line} className={i < scan ? s.ok : s.wait}><span aria-hidden>{i < scan ? '✓' : '◌'}</span><span style={{ color: 'var(--text)' }}>{line}</span></li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {found && !scanning && (
+                  <div className={s.scroll}>
+                    <h1 className={s.h}>Here’s what we found</h1>
+                    <p className={s.sub}>Fix anything that’s wrong. This is what the Brain will work from.</p>
+                    <label className={s.field}>What you do
+                      <textarea rows={3} value={found.profile.summary} onChange={(e) => editProfile({ summary: e.target.value })} />
+                    </label>
+                    <div className={s.two}>
+                      <label className={s.field}>Industry<input value={found.profile.industry} onChange={(e) => editProfile({ industry: e.target.value })} /></label>
+                      <label className={s.field}>Who buys<input value={found.profile.customers} onChange={(e) => editProfile({ customers: e.target.value })} /></label>
+                    </div>
+                    {found.profile.offerings.length > 0 && <div className={s.chips} style={{ marginBottom: 14 }}>{found.profile.offerings.map((o) => <span className={s.chip} key={o}>{o}</span>)}</div>}
+
+                    <h2 className={s.h2}>Your competitors</h2>
+                    <div className={s.comps}>
+                      {found.competitors.length === 0 && <p className="muted">We didn’t find any. Add the ones you know below.</p>}
+                      {found.competitors.map((c) => (
+                        <div className={s.comp} key={c.domain}>
+                          <div className={s.compHead}>
+                            <strong>{c.name}</strong>
+                            <a href={`https://${c.domain}`} target="_blank" rel="noreferrer noopener" className="muted">{c.domain}</a>
+                            <button type="button" className="ghost" aria-label={`Remove ${c.name}`} onClick={() => dropComp(c.domain)}>✕</button>
+                          </div>
+                          {c.why && <small>{c.why}</small>}
+                          {c.strength && <small className={s.ok}>+ {c.strength}</small>}
+                          {c.weakness && <small className={s.bad}>− {c.weakness}</small>}
+                        </div>
+                      ))}
+                    </div>
+                    <div className={s.addRow}>
+                      <input placeholder="Add a competitor’s website" aria-label="Add a competitor" value={addComp} onChange={(e) => setAddComp(e.target.value)}
+                        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); pushComp(); } }} />
+                      <button type="button" className="ghost" onClick={pushComp}>Add</button>
+                    </div>
+
+                    {(found.edge.moves.length > 0 || found.edge.gaps.length > 0) && (
+                      <div className={s.edge}>
+                        <h2 className={s.h2} style={{ marginTop: 0 }}>Where you can win</h2>
+                        {found.edge.position && <p>{found.edge.position}</p>}
+                        {found.edge.gaps.length > 0 && <><strong>Gaps to close</strong><ul>{found.edge.gaps.map((g) => <li key={g}>{g}</li>)}</ul></>}
+                        {found.edge.moves.length > 0 && <><strong>Moves</strong><ol>{found.edge.moves.map((m) => <li key={m}>{m}</li>)}</ol></>}
+                      </div>
+                    )}
+                    {found.sources.length > 0 && (
+                      <details style={{ marginTop: 12 }}>
+                        <summary className="muted">{found.sources.length} sources</summary>
+                        <ul>{found.sources.map((x) => <li key={x.url}><a href={x.url} target="_blank" rel="noreferrer noopener">{x.title || x.url}</a></li>)}</ul>
+                      </details>
+                    )}
+                    <button type="button" className="ghost" style={{ marginTop: 12 }} onClick={() => setFound(null)}>Research again</button>
+                  </div>
+                )}
+              </>
+            )}
+
+            {step === 2 && (
               <form onSubmit={saveCompany} id="company-form">
                 <div className={s.glyph}><Icon name="accounting" size={28} /></div>
                 <h1 className={s.h}>{tenantId ? 'Your company' : 'Name your company'}</h1>
@@ -200,7 +362,7 @@ export default function Onboarding() {
               </form>
             )}
 
-            {step === 2 && (
+            {step === 3 && (
               <>
                 <h1 className={s.h}>Where is your company based?</h1>
                 <p className={s.sub}>We add the right taxes, chart of accounts, payroll rules and public holidays.</p>
@@ -217,7 +379,7 @@ export default function Onboarding() {
               </>
             )}
 
-            {step === 3 && (
+            {step === 4 && (
               <>
                 <h1 className={s.h}>What does your company do?</h1>
                 <p className={s.sub}>We load an industry playbook and suggest the modules companies like yours start with.</p>
@@ -232,7 +394,7 @@ export default function Onboarding() {
               </>
             )}
 
-            {step === 4 && (
+            {step === 5 && (
               <>
                 <h1 className={s.h}>Choose your modules</h1>
                 <p className={s.sub}>We picked these for {industryName || 'you'}. Everything else stays one click away in the sidebar.</p>
@@ -247,7 +409,7 @@ export default function Onboarding() {
               </>
             )}
 
-            {step === 5 && (
+            {step === 6 && (
               <>
                 <h1 className={s.h}>Bring your team</h1>
                 <p className={s.sub}>They join the moment they sign up with this email. Skip this if it's just you for now.</p>
@@ -265,7 +427,7 @@ export default function Onboarding() {
               </>
             )}
 
-            {step === 6 && (
+            {step === 7 && (
               <>
                 <div className={s.glyph}><Icon name="brain" size={28} /></div>
                 <h1 className={s.h}>{done ? 'All set. Your ERP is live.' : 'Setting up your company…'}</h1>
@@ -292,6 +454,8 @@ export default function Onboarding() {
             <strong style={{ fontSize: 13 }}>Your Getly</strong>
             <dl className={s.card}>
               <dt>Company</dt><dd>{name || '—'}</dd>
+              {website && <><dt>Website</dt><dd>{website}</dd></>}
+              {found && <><dt>Competitors</dt><dd>{found.competitors.length ? found.competitors.map((c) => c.name).join(', ') : '—'}</dd></>}
               <dt>Country</dt><dd>{countryName || '—'}</dd>
               <dt>Industry</dt><dd>{industryName || '—'}</dd>
               <dt>Team</dt><dd>{size} · {team.filter((t) => t.email.trim()).length} invited</dd>
@@ -309,13 +473,16 @@ export default function Onboarding() {
           <div className={s.dots} aria-label={`Step ${step + 1} of ${STEPS.length}`}>
             {STEPS.map((label, i) => <span key={label} className={`${s.dot} ${i === step ? s.dotOn : i < step ? s.dotDone : ''}`} />)}
           </div>
-          {step > 0 && step < 6 && <button type="button" className="ghost" disabled={busy} onClick={() => setStep(step - 1)}>Back</button>}
-          {step === 3 && !industry && <button type="button" className="ghost" onClick={() => setStep(4)}>Skip</button>}
-          {step === 1 ? (
+          {step > 0 && step < 7 && <button type="button" className="ghost" disabled={busy} onClick={() => setStep(step - 1)}>Back</button>}
+          {step === 4 && !industry && <button type="button" className="ghost" onClick={() => setStep(5)}>Skip</button>}
+          {step === 1 && !found && !scanning && <button type="button" className="ghost" onClick={() => setStep(2)}>Skip</button>}
+          {step === 1 && !found ? (
+            <button type="submit" form="research-form" className="primary" disabled={scanning || !website.trim()}>{scanning ? 'Researching…' : 'Research my company'}</button>
+          ) : step === 2 ? (
             <button type="submit" form="company-form" className="primary" disabled={busy || !name.trim()}>{busy ? 'Creating…' : 'Continue'}</button>
-          ) : step === 5 ? (
-            <button type="button" className="primary" onClick={provision}>Set up my company</button>
           ) : step === 6 ? (
+            <button type="button" className="primary" onClick={provision}>Set up my company</button>
+          ) : step === 7 ? (
             <button type="button" className="primary" disabled={!done} onClick={() => { rememberCompany(tenantId); window.location.assign('/saas'); }}>Open Getly</button>
           ) : (
             <button type="button" className="primary" disabled={!canNext} onClick={() => setStep(step + 1)}>{step === 0 ? 'Get started' : 'Continue'}</button>

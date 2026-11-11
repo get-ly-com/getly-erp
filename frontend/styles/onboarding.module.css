@@ -92,3 +92,22 @@
 @keyframes fill { to { width: 100%; } }
 .eta { font-size: 13px; color: var(--muted); margin: -4px 0 10px; }
 @media (prefers-reduced-motion: reduce) { .bootFill { animation: none; width: 100%; } }
+
+/* Research step */
+.scroll { max-height: 470px; overflow: auto; padding-right: 6px; }
+.h2 { font-size: 16px; margin: 18px 0 8px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field textarea { font-size: 15px; padding: 10px 12px; border-radius: 10px; resize: vertical; }
+.comps { display: grid; gap: 8px; }
+.comp { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: var(--surface); display: grid; gap: 4px; }
+.comp small { font-size: 12px; line-height: 1.4; }
+.compHead { display: flex; align-items: center; gap: 8px; }
+.compHead a { font-size: 12px; margin-right: auto; }
+.compHead button { padding: 2px 8px; min-height: 0; }
+.addRow { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
+.edge { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-soft), transparent); border: 1px solid var(--border); font-size: 14px; }
+.edge ul, .edge ol { margin: 4px 0 10px; padding-left: 20px; }
+.pulse { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.06); box-shadow: 0 0 0 10px #ffe98a33; } }
+@media (max-width: 820px) { .two { grid-template-columns: 1fr; } .scroll { max-height: none; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
