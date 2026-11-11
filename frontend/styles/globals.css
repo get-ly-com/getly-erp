@@ -1146,6 +1146,14 @@ a.crumb:hover { background: var(--hover); color: var(--text); }
 .palette-note { color: var(--muted); font-size: var(--text-sm); padding: 10px 12px; }
 .palette-foot { display: flex; gap: 16px; padding: 9px 14px; border-top: 1px solid var(--border); background: var(--surface-2); color: var(--muted); font-size: var(--text-xs); }
 .palette-foot span { display: inline-flex; gap: 4px; align-items: center; }
+.palette-mic { border: 0; background: transparent; color: var(--muted); padding: 6px; border-radius: var(--r-sm); min-height: 0; display: grid; place-items: center; cursor: pointer; }
+.palette-mic:hover { color: var(--text); background: var(--sunken); }
+.palette-mic.is-on { color: var(--danger, #c0392b); background: var(--sunken); animation: fade-in 0.8s ease-in-out infinite alternate; }
+.palette-answer { margin: 4px 6px 8px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--text-md); line-height: 1.5; }
+.palette-answer .muted { font-size: var(--text-sm); margin-top: 6px; }
+.palette-answer a { font-weight: 500; }
+.prepared-note { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; margin-bottom: 12px; border-radius: var(--r-md); background: var(--accent-soft); color: var(--text); font-size: var(--text-sm); line-height: 1.45; }
+.prepared-note svg { flex: none; margin-top: 2px; }
 
 /* Shortcuts sheet */
 .shortcut-sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 32px; }

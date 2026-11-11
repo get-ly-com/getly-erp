@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import Modal from '@/components/Modal';
+import PreparedNote from '@/components/PreparedNote';
 import { toast } from '@/components/Toast';
 import { api, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -119,6 +120,7 @@ export default function QuoteForm({ initial, onClose, onSaved }: { initial?: any
   return (
     <Modal title={form.id ? `Edit ${form.quote_number}` : 'New quote'} onClose={onClose}>
       <form onSubmit={submit}>
+        <PreparedNote show={Boolean(form._prepared)} note={form._notes?.join(' ')} />
         <div className="form-grid">
           {!form.deal_id && (
             <>

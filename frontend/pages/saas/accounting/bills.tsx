@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import { useRouter } from 'next/router';
+import PreparedNote from '@/components/PreparedNote';
+import { usePrefill } from '@/lib/prefill';
 import { FormEvent, useEffect, useState } from 'react';
 import {
   Amount, CreateMenu, DrawerActions, DrawerHero, DrawerSection, Facts, FilterPills, PageHead, StatusPill,
@@ -59,6 +62,7 @@ function BillsApp() {
   const [paying, setPaying] = useState<any>(null);
   const [openId, setOpenId] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
+  const router = useRouter();
 
   const load = async () => {
     try {
@@ -132,6 +136,12 @@ function BillsApp() {
   };
 
   const newBill = () => setForm({ ...blankBill, bill_date: today() });
+  // From the command palette: a filled-in bill to check, or a filter (?filter=unpaid)
+  usePrefill('bill', !loading && canEdit, (fields) => setForm({ ...blankBill, bill_date: today(), ...fields, _prepared: true }));
+  useEffect(() => {
+    const wanted = router.query.filter;
+    if (typeof wanted === 'string' && wanted in FILTERS) setFilter(wanted as Filter);
+  }, [router.query.filter]);
   const editBill = (bill: any) => setForm({ ...bill, vendor_ref: bill.vendor_ref || '', due_date: bill.due_date || '', notes: bill.notes || '' });
   const fromDrawer = (open: () => void) => () => {
     setOpenId('');
@@ -462,6 +472,7 @@ function BillForm({ initial, vendors, accounts, items, taxRates, costCenters, on
   return (
     <Modal title={form.id ? `Edit ${form.bill_number}` : 'New bill'} onClose={onClose}>
       <form onSubmit={submit}>
+        <PreparedNote show={Boolean(form._prepared)} note={form._notes?.join(' ')} />
         {!form.id && <ReceiptReader onRead={fromReceipt} />}
         <div className="form-grid">
           <label>Vendor

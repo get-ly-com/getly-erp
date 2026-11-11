@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { CustomInputs, useCustomFields } from '@/components/CustomFields';
 import Modal from '@/components/Modal';
+import PreparedNote from '@/components/PreparedNote';
 import { TagPicker, useTags } from '@/components/Tags';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
@@ -170,6 +171,7 @@ export function DealForm({ initial, onClose, onSaved }: FormProps) {
   return (
     <Modal title={form.id ? `Edit ${form.title}` : 'New deal'} onClose={onClose}>
       <form onSubmit={submit}>
+        <PreparedNote show={Boolean(form._prepared)} note={form._notes?.join(' ')} />
         <div className="form-grid">
           <label>Title<input required value={form.title} onChange={(e) => set('title', e.target.value)} /></label>
           <label>Value<input type="number" min="0" step="0.01" value={form.value ?? ''} onChange={(e) => set('value', e.target.value)} /></label>

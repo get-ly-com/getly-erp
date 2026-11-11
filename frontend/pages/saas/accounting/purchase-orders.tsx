@@ -5,9 +5,11 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import CurrencyFields from '@/components/CurrencyFields';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import PreparedNote from '@/components/PreparedNote';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
+import { usePrefill } from '@/lib/prefill';
 import useSubmit from '@/lib/useSubmit';
 
 const blankLine = { description: '', account_id: '', quantity: '1', unit_price: '', tax_rate_id: '', cost_center_id: '' };
@@ -29,6 +31,8 @@ function OrdersApp() {
   const [form, setForm] = useState<any>(null);
   const canEdit = useAccount()?.canEdit;
   const newOrder = () => setForm({ ...blankOrder, order_date: today() });
+  // From the command palette: a filled-in order to check
+  usePrefill('purchase_order', !loading && canEdit !== false, (fields) => setForm({ ...blankOrder, order_date: today(), ...fields, _prepared: true }));
 
   const load = async () => {
     try {
@@ -188,6 +192,7 @@ function OrderForm({ initial, vendors, accounts, taxRates, costCenters, onClose,
   return (
     <Modal title={form.id ? `Edit ${form.po_number}` : 'New purchase order'} onClose={onClose}>
       <form onSubmit={submit}>
+        <PreparedNote show={Boolean(form._prepared)} note={form._notes?.join(' ')} />
         <div className="form-grid">
           <label>Vendor
             <select required value={form.vendor_id} onChange={(e) => set('vendor_id', e.target.value)}>

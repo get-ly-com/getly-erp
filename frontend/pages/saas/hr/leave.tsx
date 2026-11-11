@@ -9,6 +9,7 @@ import Icon from '@/components/Icon';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, today } from '@/lib/api';
+import { usePrefill } from '@/lib/prefill';
 import { plural } from '@/lib/format';
 import { store } from '@/lib/ui';
 import useSubmit from '@/lib/useSubmit';
@@ -45,6 +46,7 @@ function LeaveApp() {
   const [manager, setManager] = useState(false);
   const [filter, setFilter] = useState('');
   const [asking, setAsking] = useState(false);
+  const [prefilled, setPrefilled] = useState<any>(null);
   const [error, setError] = useState('');
   // Cards that were just decided: they show the result for a moment, then slide away
   const [decided, setDecided] = useState<Record<string, 'approved' | 'rejected' | 'leaving'>>({});
@@ -131,6 +133,8 @@ function LeaveApp() {
   const canCancel = (row: any) => manager || (row.employee_id === mineId && (row.status === 'pending' || row.start_date > today()));
   const askable = manager ? people.filter((p) => !p.end_date || p.end_date >= today()) : me?.employee ? [me.employee] : [];
   const decides = manager || people.some((p) => mineId && p.manager_id === mineId);
+  // From the command palette: a filled-in leave request to check
+  usePrefill('leave', requests !== null && askable.length > 0, (fields) => { setPrefilled({ ...fields, _prepared: true }); setAsking(true); });
 
   const cards = pending.filter((row) => row.status === 'pending' && canDecide(row));
   const stillOpen = cards.filter((row) => !decided[row.id]);
@@ -265,7 +269,7 @@ function LeaveApp() {
       </div>
 
       {asking && (
-        <LeaveForm people={askable} employeeId={manager ? undefined : mineId} onClose={() => setAsking(false)}
+        <LeaveForm people={askable} employeeId={manager ? undefined : mineId} initial={prefilled || undefined} onClose={() => { setAsking(false); setPrefilled(null); }}
           onSaved={async () => { await load(); toast.success('Leave requested', { detail: 'It is waiting for a decision.' }); }} />
       )}
     </div>

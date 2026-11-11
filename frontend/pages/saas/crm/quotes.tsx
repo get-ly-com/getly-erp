@@ -7,6 +7,7 @@ import EmptyState from '@/components/EmptyState';
 import QuoteForm from '@/components/QuoteForm';
 import { SkeletonTable } from '@/components/Skeleton';
 import { api, formatDate, money, today } from '@/lib/api';
+import { usePrefill } from '@/lib/prefill';
 
 export const quoteLabel = (quote: any) =>
   (quote.status === 'sent' && quote.valid_until && quote.valid_until < today() ? 'expired' : quote.status);
@@ -24,6 +25,9 @@ function QuotesApp() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
+  const [prefilled, setPrefilled] = useState<any>(null);
+  // From the command palette: a filled-in quote to check
+  usePrefill('quote', !loading, (fields) => { setPrefilled({ ...fields, _prepared: true }); setAdding(true); });
 
   useEffect(() => {
     api.get('/api/crm/quotes')
@@ -66,7 +70,7 @@ function QuotesApp() {
         </div>
       )}
 
-      {adding && <QuoteForm onClose={() => setAdding(false)} onSaved={(id) => { router.push(`/saas/crm/quote/${id}`); }} />}
+      {adding && <QuoteForm initial={prefilled || undefined} onClose={() => { setAdding(false); setPrefilled(null); }} onSaved={(id) => { router.push(`/saas/crm/quote/${id}`); }} />}
     </div>
   );
 }

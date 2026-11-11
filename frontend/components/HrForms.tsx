@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import Modal from '@/components/Modal';
+import PreparedNote from '@/components/PreparedNote';
 import { api, money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import Icon from '@/components/Icon';
@@ -212,11 +213,11 @@ export function EmployeeForm({ initial, people, onClose, onSaved }: {
   );
 }
 
-export function LeaveForm({ people, employeeId, onClose, onSaved }: {
-  people: any[]; employeeId?: string; onClose: () => void; onSaved: () => void;
+export function LeaveForm({ people, employeeId, initial, onClose, onSaved }: {
+  people: any[]; employeeId?: string; initial?: any; onClose: () => void; onSaved: () => void;
 }) {
   const [types, setTypes] = useState<any[]>([]);
-  const [form, setForm] = useState<any>({ employee_id: employeeId || people[0]?.id || '', leave_type_id: '', start_date: '', end_date: '', half_day: false, reason: '' });
+  const [form, setForm] = useState<any>({ employee_id: employeeId || people[0]?.id || '', leave_type_id: '', start_date: '', end_date: '', half_day: false, reason: '', ...initial });
   const [balances, setBalances] = useState<any[] | null>(null);
   const [error, setError] = useState('');
   const set = (field: string, value: any) => setForm({ ...form, [field]: value });
@@ -240,7 +241,8 @@ export function LeaveForm({ people, employeeId, onClose, onSaved }: {
     event.preventDefault();
     return run(async () => {
       try {
-        await api.post('/api/hr/leave', { ...form, end_date: form.half_day ? form.start_date : form.end_date || form.start_date });
+        const { _prepared, _notes, ...request } = form;
+        await api.post('/api/hr/leave', { ...request, end_date: request.half_day ? request.start_date : request.end_date || request.start_date });
         await onSaved();
         onClose();
       } catch (err: any) {
@@ -254,6 +256,7 @@ export function LeaveForm({ people, employeeId, onClose, onSaved }: {
   return (
     <Modal title="Request leave" onClose={onClose}>
       <form onSubmit={submit}>
+        <PreparedNote show={Boolean(form._prepared)} note={form._notes?.join(' ')} />
         <div className="form-grid">
           {people.length > 1 || !employeeId ? (
             <label>Person

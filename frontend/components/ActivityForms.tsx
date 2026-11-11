@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { OwnerField, useTeam } from '@/components/CrmForms';
 import Modal from '@/components/Modal';
+import PreparedNote from '@/components/PreparedNote';
 import { api, formatDate, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 
@@ -107,9 +108,11 @@ export function FinishForm({ activity, onClose, onSaved }: { activity: any; onCl
 }
 
 // Plan a call, meeting, email or to-do on a record (or on its own)
-export function PlanForm({ links = {}, kind = 'call', onClose, onSaved }: { links?: Record<string, string | undefined>; kind?: string; onClose: () => void; onSaved: () => void }) {
+export function PlanForm({ links = {}, kind = 'call', initial, prepared, onClose, onSaved }: {
+  links?: Record<string, string | undefined>; kind?: string; initial?: Partial<NextStep>; prepared?: string[] | null; onClose: () => void; onSaved: () => void;
+}) {
   const members = useTeam();
-  const [step, setStep] = useState<NextStep>(blankStep(kind));
+  const [step, setStep] = useState<NextStep>({ ...blankStep(kind), ...initial });
   const [body, setBody] = useState('');
   const [error, setError] = useState('');
 
@@ -130,6 +133,7 @@ export function PlanForm({ links = {}, kind = 'call', onClose, onSaved }: { link
   return (
     <Modal title={kind === 'task' ? 'Add a task' : 'Plan an activity'} onClose={onClose}>
       <form onSubmit={submit} className="stack">
+        <PreparedNote show={Boolean(prepared)} note={prepared?.join(' ')} />
         <NextStepFields value={step} onChange={setStep} members={members} emptyOwner="Me" />
         <label>Details (optional)<textarea rows={2} value={body} onChange={(e) => setBody(e.target.value)} /></label>
         {error && <p className="error">{error}</p>}

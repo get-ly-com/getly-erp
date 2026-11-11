@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
@@ -32,6 +33,10 @@ function ReceivingApp() {
 
   const orders: any[] = data?.orders || [];
   const late = orders.filter((order) => order.late).length;
+  // ?late=1 (from the command palette) shows only orders past their expected date
+  const router = useRouter();
+  const onlyLate = router.query.late === '1';
+  const shown = onlyLate ? orders.filter((order) => order.late) : orders;
 
   return (
     <div className="stack">
@@ -54,6 +59,9 @@ function ReceivingApp() {
         the stock takes the price on the bill, so it is never counted twice. Rejected units don't go into stock and count against the supplier's quality score.
       </p>
 
+      {onlyLate && data && (
+        <p className="muted">{shown.length ? `Showing the ${shown.length} late ${shown.length === 1 ? 'order' : 'orders'}.` : 'No deliveries are late.'} <Link href="/saas/inventory/receiving">Show everything to receive</Link></p>
+      )}
       {!data ? <SkeletonTable rows={4} columns={6} /> : orders.length === 0 ? (
         <div className="card">
           <EmptyState tone="done" icon="inventory" title="Nothing on its way" line="Every approved order has arrived. New orders show here once they're approved."
@@ -64,7 +72,7 @@ function ReceivingApp() {
           <table>
             <thead><tr><th>Order</th><th>Supplier</th><th>Expected</th><th>Still to come</th><th /></tr></thead>
             <tbody>
-              {orders.map((order) => {
+              {shown.map((order) => {
                 const left = order.lines.filter((line: any) => Number(line.outstanding) > 0);
                 return (
                   <tr key={order.id}>

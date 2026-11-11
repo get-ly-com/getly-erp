@@ -4,6 +4,9 @@ import { createPortal } from 'react-dom';
 import Icon from '@/components/Icon';
 import { api, money } from '@/lib/api';
 import { cachedGet } from '@/lib/cache';
+import { Plan, checkPlan, looksLikeCommand, parseLocal } from '@/lib/commandParser';
+import { logCommand, logOutcome, planWithModel, prepare } from '@/lib/commandRun';
+import { intelligence } from '@/lib/intelligence';
 import { PAGE_INDEX, QUICK_ACTIONS } from '@/lib/nav';
 import { ThemePref, setThemePref } from '@/lib/theme';
 import { isMac, store, trapTab, useReturnFocus, useScrollLock } from '@/lib/ui';
@@ -27,6 +30,28 @@ type Item = {
   keys?: string[];
   path?: string;
   run?: () => void;
+  // Commands run with the palette still open (an answer shows inline)
+  command?: () => void;
+};
+
+type Answer = { text?: string; result?: any; link?: string; error?: string };
+
+const SpeechRecognition = () => (typeof window === 'undefined' ? null : (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition || null);
+
+const ICON_FOR: Record<Plan['tool'], string> = { navigate: 'search', answer: 'assistant', prepare: 'sparkle' };
+
+const cell = (value: any, kind: string | undefined, currency: string) => {
+  if (value === null || value === undefined || value === '') return '';
+  if (kind === 'money') return money(Number(value), currency);
+  if (kind === 'number') return Number(value).toLocaleString();
+  if (kind === 'percent') return `${value}%`;
+  if (kind === 'date') return new Date(`${String(value).slice(0, 10)}T00:00:00`).toLocaleDateString();
+  return String(value);
+};
+
+const localToday = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 
 type Recent = { id: string; title: string; hint?: string; icon: string; path: string };
@@ -118,6 +143,12 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
   const [records, setRecords] = useState<Item[]>([]);
   const [searching, setSearching] = useState(false);
   const [recent, setRecent] = useState<Recent[]>([]);
+  const [answer, setAnswer] = useState<Answer | null>(null);
+  const [working, setWorking] = useState('');
+  const [listening, setListening] = useState(false);
+  const [canSpeak, setCanSpeak] = useState(false);
+  const voice = useRef<any>(null);
+  const spoken = useRef(false);
   const box = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -130,6 +161,7 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
   useEffect(() => {
     const show = (event: Event) => {
       setQuery((event as CustomEvent).detail || '');
+      setAnswer(null);
       setActive(0);
       setRecent(store.get<Recent[]>(RECENT_KEY, []));
       setOpen(true);
@@ -139,6 +171,7 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
         event.preventDefault();
         if (openRef.current) return setOpen(false);
         setQuery('');
+        setAnswer(null);
         setActive(0);
         setRecent(store.get<Recent[]>(RECENT_KEY, []));
         setOpen(true);
@@ -173,7 +206,115 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
     };
   }, [query, open]);
 
-  const close = () => setOpen(false);
+  useEffect(() => setCanSpeak(Boolean(SpeechRecognition())), []);
+
+  const close = () => {
+    voice.current?.abort?.();
+    setListening(false);
+    setOpen(false);
+  };
+
+  // The local parse is pure and fast, so it runs on every keystroke
+  const local = useMemo(() => {
+    const text = query.trim();
+    if (!looksLikeCommand(text)) return null;
+    const started = performance.now();
+    const plan = parseLocal(text, localToday());
+    return { plan, ms: performance.now() - started };
+  }, [query]);
+
+  // Carry out a checked plan. Nothing here saves: prepare only opens a filled-in form.
+  const runPlan = async (text: string, plan: Plan, source: string, ms: number) => {
+    const logged = logCommand(text, plan.tool, plan, source, ms);
+    if (plan.tool === 'navigate') {
+      close();
+      router.push(plan.path);
+      logged.then((id) => logOutcome(id, 'opened'));
+      return;
+    }
+    if (plan.tool === 'answer') {
+      setWorking('Looking in your books…');
+      try {
+        const reply = await intelligence<any>('ask', { key: plan.key, params: plan.params, question: text });
+        setAnswer({ text: reply.answer, result: reply.result, link: plan.link || reply.result?.link });
+        logged.then((id) => logOutcome(id, 'answered'));
+      } catch (err: any) {
+        setAnswer({ error: err.message || 'That didn’t work. Please try again.' });
+        logged.then((id) => logOutcome(id, 'failed'));
+      } finally {
+        setWorking('');
+      }
+      return;
+    }
+    setWorking('Preparing it…');
+    try {
+      const done = await prepare(plan.action, plan.fields);
+      close();
+      router.push(done.path);
+      logged.then((id) => logOutcome(id, 'opened'));
+    } catch (err: any) {
+      setAnswer({ error: err.message || 'That didn’t work. Please try again.' });
+      logged.then((id) => logOutcome(id, 'failed'));
+    } finally {
+      setWorking('');
+    }
+  };
+
+  // Local first. Only when it can't tell does the server get asked, and it skips the model for demo companies.
+  const runCommand = async (text: string, viaVoice = false) => {
+    const started = performance.now();
+    const plan = parseLocal(text, localToday());
+    if (plan) return runPlan(text, plan, viaVoice ? 'voice_local' : 'local', performance.now() - started);
+    setWorking('Working out what you mean…');
+    setAnswer(null);
+    try {
+      const reply = await planWithModel(text);
+      const checked = checkPlan(reply.plan);
+      const ms = performance.now() - started;
+      if (checked) {
+        setWorking('');
+        return runPlan(text, checked, viaVoice ? 'voice_model' : 'model', ms);
+      }
+      logCommand(text, 'unknown', {}, viaVoice ? 'voice_model' : 'model', ms);
+      setAnswer({
+        error: reply.ai === 'demo'
+          ? 'The demo company understands set phrases only. Try “create an invoice for …”, “find unpaid invoices” or “which products are running low”.'
+          : reply.reply || 'I couldn’t tell what to do. Try “create an invoice for Acme for 3 hours consulting” or “show delayed deliveries”.'
+      });
+    } catch (err: any) {
+      setAnswer({ error: err.message || 'That didn’t work. Please try again.' });
+    } finally {
+      setWorking('');
+    }
+  };
+
+  // Voice: the browser's own speech recognition, where there is one. It feeds the same box.
+  const listen = () => {
+    const Recognition = SpeechRecognition();
+    if (!Recognition) return;
+    if (listening) { voice.current?.stop?.(); return; }
+    const rec = new Recognition();
+    rec.lang = navigator.language || 'en-US';
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    spoken.current = false;
+    rec.onresult = (event: any) => {
+      const said = Array.from(event.results as ArrayLike<any>).map((r: any) => r[0]?.transcript || '').join(' ').trim();
+      setQuery(said);
+      setActive(0);
+      setAnswer(null);
+      const last = event.results[event.results.length - 1];
+      if (last?.isFinal && said && !spoken.current) {
+        spoken.current = true;
+        if (looksLikeCommand(said)) runCommand(said, true);
+      }
+    };
+    rec.onerror = () => setListening(false);
+    rec.onend = () => setListening(false);
+    voice.current = rec;
+    setListening(true);
+    try { rec.start(); } catch { setListening(false); }
+  };
 
   const items = useMemo<Item[]>(() => {
     const text = query.trim();
@@ -184,6 +325,14 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
       ...THEME_ACTIONS.map(({ pref, title, icon }) => ({ id: `theme:${pref}`, group: 'Quick actions', title, icon, run: () => setThemePref(pref) }))
     ];
     const pages: Item[] = PAGE_INDEX.map((page) => ({ id: page.id, group: 'Go to', title: page.title, hint: page.hint === 'App' ? undefined : page.hint, icon: page.icon, path: page.path, words: page.words } as Item & { words: string }));
+
+    const commandRows: Item[] = [];
+    if (local) {
+      const plan = local.plan;
+      commandRows.push(plan
+        ? { id: 'command', group: 'Command', title: plan.label, hint: plan.tool === 'prepare' ? 'Opens the form for you to check' : plan.tool === 'answer' ? 'Answers here' : 'Opens the page', icon: ICON_FOR[plan.tool], command: () => runPlan(text, plan, 'local', local.ms) }
+        : { id: 'command', group: 'Command', title: `Work out “${text.length > 60 ? `${text.slice(0, 60)}…` : text}”`, hint: 'Ask the assistant', icon: 'assistant', command: () => runCommand(text) });
+    }
 
     if (!text) {
       const recents: Item[] = recent
@@ -207,8 +356,8 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
       .slice(0, limit)
       .map(({ item }) => item);
 
-    return [...rank(actions, 4), ...rank(pages, 8), ...records];
-  }, [query, records, recent, open]);
+    return [...commandRows, ...rank(actions, 4), ...rank(pages, 8), ...records];
+  }, [query, records, recent, open, local]);
 
   useEffect(() => {
     if (active >= items.length) setActive(Math.max(0, items.length - 1));
@@ -221,6 +370,10 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
 
   const choose = (item: Item | undefined) => {
     if (!item) return;
+    if (item.command) {
+      if (!working) item.command();
+      return;
+    }
     close();
     if (item.run) return item.run();
     if (item.path) {
@@ -275,8 +428,8 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
           <input
             ref={input}
             value={query}
-            onChange={(event) => { setQuery(event.target.value); setActive(0); }}
-            placeholder="Search or jump to…"
+            onChange={(event) => { setQuery(event.target.value); setActive(0); setAnswer(null); }}
+            placeholder={canSpeak ? 'Search, jump to, or say what you need…' : 'Search, jump to, or type what you need…'}
             role="combobox"
             aria-expanded="true"
             aria-controls="palette-list"
@@ -286,8 +439,41 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
             autoComplete="off"
             spellCheck={false}
           />
+          {canSpeak && (
+            <button type="button" className={`palette-mic ${listening ? 'is-on' : ''}`} onClick={listen}
+              aria-label={listening ? 'Stop listening' : 'Speak a command'} aria-pressed={listening} title={listening ? 'Listening… click to stop' : 'Speak a command'}>
+              <Icon name="mic" size={18} />
+            </button>
+          )}
           <kbd className="kbd">{mod} K</kbd>
         </div>
+        {(working || answer) && (
+          <div className="palette-answer" role="status" aria-live="polite">
+            {working ? <span className="muted">{working}</span>
+              : answer?.error ? <span>{answer.error}</span>
+              : answer && (
+                <>
+                  <div>{answer.text}</div>
+                  {answer.result?.rows?.length > 0 && (
+                    <div className="table-wrap" style={{ marginTop: 8, maxHeight: 180, overflow: 'auto' }}>
+                      <table>
+                        <thead><tr>{answer.result.columns.slice(0, 4).map((c: any) => <th key={c.key}>{c.label}</th>)}</tr></thead>
+                        <tbody>
+                          {answer.result.rows.slice(0, 6).map((row: any, n: number) => (
+                            <tr key={n}>{answer.result.columns.slice(0, 4).map((c: any) => <td key={c.key}>{cell(row[c.key], c.kind, answer.result.base)}</td>)}</tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                  <div className="muted">
+                    {answer.result?.source ? `From ${answer.result.source}. ` : ''}
+                    {answer.link && <a href={answer.link} onClick={(event) => { event.preventDefault(); close(); router.push(answer.link!); }}>Open the full view</a>}
+                  </div>
+                </>
+              )}
+          </div>
+        )}
         <div className="palette-list" id="palette-list" role="listbox" aria-label="Results" ref={list}>
           {groups.map((group) => (
             <div role="group" aria-labelledby={`palette-group-${group.name}`} key={group.name}>
@@ -324,7 +510,7 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
         </div>
         <div className="palette-foot" aria-hidden="true">
           <span><kbd className="kbd">↑</kbd><kbd className="kbd">↓</kbd> Navigate</span>
-          <span><kbd className="kbd">↵</kbd> Open</span>
+          <span><kbd className="kbd">↵</kbd> Open or run</span>
           <span><kbd className="kbd">Esc</kbd> Close</span>
         </div>
         <div className="sr-only" aria-live="polite">{items.length} {items.length === 1 ? 'result' : 'results'}</div>
