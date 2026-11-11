@@ -52,7 +52,7 @@ export async function flushSales(): Promise<{ sent: number; left: number }> {
     const tenant = await currentTenantId().catch(() => '');
     for (const sale of read().filter((row) => row.tenant === tenant)) {
       try {
-        await rpc('commerce', 'register_sale_once', { p_client_id: sale.id, p_data: sale.data, p_rung_at: sale.at });
+        await rpc('commerce', 'restaurant_sale_once', { p_client_id: sale.id, p_data: sale.data, p_rung_at: sale.at });
         write(read().filter((row) => row.id !== sale.id));
         sent += 1;
       } catch (err: any) {
