@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AnalyticsNav from '@/components/AnalyticsNav';
+import ErrorRetry from '@/components/ErrorRetry';
 import AppShell from '@/components/AppShell';
 import TileBody from '@/components/DashboardTile';
 import EmptyState from '@/components/EmptyState';
@@ -51,7 +52,7 @@ function DashboardsApp() {
           {list?.can_create && <button className="primary" onClick={() => setCreating(true)}>New dashboard</button>}
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorRetry message={error} onRetry={() => { setError(''); load(); }} />}
       {!list ? (error ? null : <div className={s.list}>{[0, 1, 2].map((n) => <Skeleton key={n} height={96} radius={12} />)}</div>) : list.dashboards.length === 0 ? (
         <div className="card">
           <EmptyState icon="analytics" title="No dashboards yet"

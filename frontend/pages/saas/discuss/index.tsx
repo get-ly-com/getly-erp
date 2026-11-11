@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { KeyboardEvent, ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import LoadError from '@/components/LoadError';
 import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -286,7 +287,7 @@ function DiscussApp() {
     return (
       <div className="stack">
         <Head onCreate={() => undefined} />
-        {error ? <p className="error">{error}</p> : (
+        {error ? <LoadError message={error} onRetry={() => { setError(''); loadHome(); }} /> : (
           <div className={s.frame} aria-busy="true" aria-label="Loading Team chat">
             <aside className={s.side}>
               <div className={s.sideBody}>{[70, 55, 62, 48].map((w, i) => <Skeleton key={i} width={`${w}%`} height={14} style={{ margin: '10px 12px' }} />)}</div>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -114,7 +115,7 @@ function PlanningApp() {
         </div>
       </div>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} />
 
       {!inputs ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>

@@ -1,6 +1,7 @@
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import { ScanWithCamera } from '@/components/BarcodeScanner';
 import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
@@ -200,7 +201,7 @@ function CountSheetApp() {
         <div className="card"><div className="stat-label">Where</div><div className="stat-value">{sheet.location?.name || '—'}</div></div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {open ? (
         <section className={styles.scanHero} aria-label="Scan items">

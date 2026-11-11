@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
 import Modal from '@/components/Modal';
@@ -52,7 +53,7 @@ function CountsApp() {
         Count what's really on the shelves, then apply the count: every counted item is set to what you found, in one go, and the
         difference in value goes to Stock Adjustments. Items you leave blank aren't changed.
       </p>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {!counts ? <SkeletonTable rows={4} columns={6} /> : counts.length === 0 ? (
         <div className="card">
@@ -130,7 +131,7 @@ function StartForm({ places, categories, onClose }: { places: any[]; categories:
           </label>
           <label>Note<input maxLength={500} placeholder="Optional, e.g. Year end" value={note} onChange={(e) => setNote(e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button disabled={busy} className="primary">Start</button>
           <button type="button" onClick={onClose}>Cancel</button>

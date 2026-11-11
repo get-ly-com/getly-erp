@@ -1,5 +1,6 @@
 import { ChangeEvent, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import SpendNav from '@/components/SpendNav';
@@ -13,6 +14,8 @@ export default function SpendTransactions() {
   return <AppShell><Transactions /></AppShell>;
 }
 
+const TXN_BADGE: Record<string, string> = { open: 'pending', posted: 'posted', personal: 'void', ignored: 'void', matched: 'approved', settled: 'paid' };
+
 const FILTERS = [['open', 'To review'], ['posted', 'Posted'], ['other', 'Personal and ignored'], ['all', 'All']];
 
 function Transactions() {
@@ -22,6 +25,7 @@ function Transactions() {
   const [flip, setFlip] = useState(false);
   const [picked, setPicked] = useState<Record<string, string>>({});
   const { busy, run } = useSubmit();
+  const [openId, setOpenId] = useState<string | null>(null);
 
   const cards = data?.cards || [];
   const card = cardId || cards[0]?.id || '';
@@ -54,12 +58,15 @@ function Transactions() {
   });
 
   if (!data) {
-    return <div className="stack"><SpendNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={6} columns={5} />}</div>;
+    return <div className="stack"><SpendNav />{error ? <div className="stack" role="alert"><p className="error">{error}</p><div><button type="button" onClick={() => load()}>Try again</button></div></div> : <SkeletonTable rows={6} columns={5} />}</div>;
   }
 
   const shown = data.transactions.filter((t) =>
     filter === 'all' ? true : filter === 'other' ? ['personal', 'ignored'].includes(t.status) : t.status === filter);
   const catName = Object.fromEntries(data.categories.map((c) => [c.id, c.name]));
+  const toReview = data.transactions.filter((t) => t.status === 'open');
+  const postedTotal = data.transactions.filter((t) => t.status === 'posted').reduce((sum, t) => sum + Number(t.amount || 0), 0);
+  const openTxn = data.transactions.find((t) => t.id === openId) || null;
 
   return (
     <div className="stack">
@@ -71,7 +78,17 @@ function Transactions() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
+
+      <div className="stats">
+        <button type="button" className="card stat-link" onClick={() => setFilter('open')}>
+          <span className="stat-label">To review</span>
+          <span className="stat-value">{toReview.length}</span>
+        </button>
+        <div className="card"><span className="stat-label">Waiting to post</span><span className="stat-value">{money(toReview.reduce((sum, t) => sum + Number(t.amount || 0), 0))}</span></div>
+        <div className="card"><span className="stat-label">Posted</span><span className="stat-value">{money(postedTotal)}</span></div>
+        <div className="card"><span className="stat-label">Cards</span><span className="stat-value">{cards.filter((c) => c.is_active).length}</span></div>
+      </div>
 
       <div className="card">
         <h2>Import a statement</h2>
@@ -92,15 +109,15 @@ function Transactions() {
       </div>
 
       <div className="card table-wrap">
-        <div className="report-filters">
+        <div className="tabs" role="tablist" aria-label="Filter transactions">
           {FILTERS.map(([key, label]) => (
-            <button key={key} type="button" className={filter === key ? 'primary small' : 'ghost small'} onClick={() => setFilter(key)}>
+            <button key={key} type="button" role="tab" aria-selected={filter === key} className={filter === key ? 'active' : ''} onClick={() => setFilter(key)}>
               {label}{key === 'open' ? ` (${data.transactions.filter((t) => t.status === 'open').length})` : ''}
             </button>
           ))}
         </div>
         {shown.length === 0 ? (
-          <EmptyState compact icon="money" title={filter === 'open' ? 'Nothing to review' : 'No transactions here'} line="Imported card lines appear here." />
+          <EmptyState compact icon="money" title={filter === 'open' ? 'All caught up' : 'No transactions here'} line={filter === 'open' ? 'Every imported charge has been sorted. Import the next statement above when it arrives.' : 'Import a card statement above and its lines appear here.'} />
         ) : (
           <table>
             <thead><tr><th>Date</th><th>Merchant</th><th>Card</th><th className="num">Amount</th><th>Category</th><th>Status</th><th /></tr></thead>
@@ -108,7 +125,7 @@ function Transactions() {
               {shown.map((t) => (
                 <tr key={t.id}>
                   <td>{formatDate(t.txn_date)}</td>
-                  <td>{t.merchant}</td>
+                  <td><button type="button" className="link" onClick={() => setOpenId(t.id)} aria-label={`Open details for ${t.merchant}`}>{t.merchant}</button></td>
                   <td className="muted">{cardName[t.card_id]}</td>
                   <td className="num">{money(t.amount)}</td>
                   <td>
@@ -119,7 +136,7 @@ function Transactions() {
                       </select>
                     ) : (t.category_id && t.status === 'posted' ? catName[t.category_id] : '—')}
                   </td>
-                  <td>{TXN_STATUS[t.status] || t.status}</td>
+                  <td><span className={`badge ${TXN_BADGE[t.status] || ''}`}>{TXN_STATUS[t.status] || t.status}</span></td>
                   <td className="num">
                     {t.claim_id ? <span className="muted">On a claim</span> : t.status === 'open' ? (
                       <>
@@ -138,6 +155,17 @@ function Transactions() {
         )}
         {data.categories.length === 0 && <p className="muted">No expense categories yet. Add them in HR → Expenses settings.</p>}
       </div>
+
+      <Drawer open={!!openTxn} title={openTxn?.merchant || ''} subtitle={openTxn ? `${formatDate(openTxn.txn_date)} · ${cardName[openTxn.card_id] || ''}` : undefined} onClose={() => setOpenId(null)}>
+        {openTxn && (
+          <dl className="stack">
+            <div><dt className="stat-label">Amount</dt><dd className="stat-value">{money(openTxn.amount)}</dd></div>
+            <div><dt className="stat-label">Status</dt><dd><span className={`badge ${TXN_BADGE[openTxn.status] || ''}`}>{TXN_STATUS[openTxn.status] || openTxn.status}</span></dd></div>
+            <div><dt className="stat-label">Category</dt><dd>{openTxn.category_id ? catName[openTxn.category_id] || '—' : 'Not chosen yet'}</dd></div>
+            <div><dt className="stat-label">Expense claim</dt><dd>{openTxn.claim_id ? 'Matched to a claim' : 'None'}</dd></div>
+          </dl>
+        )}
+      </Drawer>
     </div>
   );
 }

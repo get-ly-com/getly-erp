@@ -63,7 +63,7 @@ function Accounts() {
         {canEdit && <button className="primary" onClick={() => setEditing({ ...EMPTY })}><Icon name="plus" size={16} />Add account</button>}
       </div>
       <p className="notice" style={{ margin: 0 }}>Never enter passwords here. To post for you, an account is connected by signing in on the network itself.</p>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       <SocialConnect onChange={load} />
 
       {accounts === null && <SkeletonTable rows={3} columns={5} />}
@@ -148,7 +148,7 @@ function AccountForm({ initial, onClose, onSaved }: { initial: any; onClose: () 
           <label>Name or handle<input required maxLength={100} placeholder="@yourcompany" value={form.handle} onChange={(e) => set('handle', e.target.value)} /></label>
           <label>Profile link (optional)<input type="url" maxLength={500} placeholder="https://" value={form.profile_url} onChange={(e) => set('profile_url', e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button disabled={busy} className="primary" type="submit">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

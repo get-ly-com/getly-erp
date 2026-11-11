@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import InventoryNav from '@/components/InventoryNav';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
@@ -66,7 +67,7 @@ function LocationsApp() {
         Shops, stores, vans or shelves: anywhere you keep stock. Bills bring stock into the main warehouse and invoices take it from
         the main warehouse first, then the other places. Moving stock between places doesn't change its value or the books.
       </p>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       <div className="card table-wrap">
         <table>
@@ -155,7 +156,7 @@ function PlaceForm({ place, onClose, onSaved }: { place: any; onClose: () => voi
           <label>Name<input required maxLength={80} placeholder="e.g. High Street shop" value={name} onChange={(e) => setName(e.target.value)} /></label>
         </div>
         <p className="muted">Only owners and admins can add or change places.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -228,7 +229,7 @@ function TransferForm({ places, items, from, onClose, onSaved }: {
         </div>
         {available.length === 0 && <p className="muted">Nothing is held here yet.</p>}
         <label>Note<input maxLength={500} placeholder="Optional" value={note} onChange={(e) => setNote(e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button disabled={busy} className="primary">Move</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -248,7 +249,7 @@ function PlaceStock({ place, onClose, onMove }: { place: any; onClose: () => voi
 
   return (
     <Modal title={`Stock at ${place.name}`} onClose={onClose}>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       {rows && rows.length === 0 && <p className="empty">Nothing here</p>}
       {rows && rows.length > 0 && (
         <div className="table-wrap">

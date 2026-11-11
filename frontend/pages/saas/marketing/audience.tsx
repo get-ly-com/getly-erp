@@ -104,7 +104,7 @@ function AddModal({ onClose, onDone }: { onClose: () => void; onDone: () => void
       <form onSubmit={submit} className={m.fields}>
         <label>Email addresses<textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder="One per line, or separated by commas" required /></label>
         <span className={m.hint}>For example, people who asked by phone or email to stop getting marketing.</span>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions"><button className="primary" disabled={busy}>Add</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

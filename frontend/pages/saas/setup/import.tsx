@@ -469,7 +469,7 @@ function Migration() {
           )}
           {progress && (
             <div>
-              <div style={{ height: 8, borderRadius: 4, background: 'var(--border)', overflow: 'hidden' }}><span style={{ display: 'block', height: '100%', width: `${percent}%`, background: 'var(--accent, #2563eb)' }} /></div>
+              <div style={{ height: 8, borderRadius: 4, background: 'var(--border)', overflow: 'hidden' }}><span style={{ display: 'block', height: '100%', width: `${percent}%`, background: 'var(--accent)' }} /></div>
               <p className="muted small">{progress.done.toLocaleString()} of {progress.total.toLocaleString()} imported</p>
             </div>
           )}

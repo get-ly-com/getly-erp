@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { DeviceForm, KeyModal } from '@/components/IotForms';
@@ -71,7 +72,7 @@ function IotDevicesApp() {
         {manager && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> Add device</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {overview && devices.length > 0 && (
         <div className={s.toolbar}>

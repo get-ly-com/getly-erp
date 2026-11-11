@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import { celebrate } from '@/components/Celebrate';
 import InventoryNav from '@/components/InventoryNav';
 import { PickPill, PickSteps, call, ops, qty } from '@/components/OpsKit';
@@ -59,7 +60,7 @@ function PickListApp() {
         <PickSteps status={list.status} />
         <PickPill status={list.status} />
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {(list.status === 'open' || list.status === 'picked') && <PickSection list={list} onSaved={load} />}
       {(list.status === 'picked' || list.status === 'packed') && <PackSection list={list} onSaved={load} />}
@@ -127,7 +128,7 @@ function PickSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
       {lines.some((line) => line.from !== line.location_id) && (
         <p className="muted small">Picking from another place moves the stock there to where the invoice took it, when you ship. Value and the books don't change.</p>
       )}
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       <div className="form-actions">
         <button className="primary" disabled={busy} onClick={() => save(true)}>Picked everything</button>
         <button disabled={busy} onClick={() => save(false)}>Save picks</button>
@@ -204,7 +205,7 @@ function PackSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
       {cartons.length > 0 && remaining.length > 0 && (
         <p className="muted small">Still to pack: {remaining.map((line: any) => `${qty(Number(line.picked) - packed(line.id))} × ${line.description}`).join(', ')}</p>
       )}
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       <div className="form-actions">
         <button className="primary" disabled={busy || cartons.length === 0 || remaining.length > 0} onClick={() => save(true)}>Mark packed</button>
         <button disabled={busy || cartons.length === 0} onClick={() => save(false)}>Save cartons</button>
@@ -266,7 +267,7 @@ function ShipSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
           <label>Tracking number<input maxLength={100} value={form.tracking_number} onChange={(e) => setForm({ ...form, tracking_number: e.target.value })} /></label>
           <label>Ship date<input type="date" required value={form.shipped_on} onChange={(e) => setForm({ ...form, shipped_on: e.target.value })} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions"><button className="primary" disabled={busy}>Mark shipped</button></div>
       </form>
     </section>

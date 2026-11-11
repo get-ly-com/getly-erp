@@ -56,7 +56,7 @@ function DuplicatesApp() {
           <p className="muted">People who look like they're in here twice. Keep the best one and merge the rest into it.</p>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       {!data && !error && <SkeletonTable rows={4} columns={4} />}
       {empty && (
         <div className="card">

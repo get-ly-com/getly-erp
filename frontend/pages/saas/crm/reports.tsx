@@ -95,7 +95,7 @@ function ReportsApp() {
       </div>
       <p className="muted">Up to a year at a time. Dates follow UTC. Open pipeline and overdue tasks are as of now.</p>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       {!data && !error && <><SkeletonStats count={4} /><SkeletonTable rows={5} columns={7} /></>}
 

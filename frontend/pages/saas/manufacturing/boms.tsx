@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -191,7 +192,7 @@ function BomsApp() {
         {canEdit && <button className="primary" onClick={() => setForm({ mode: 'new' })}><Icon name="plus" size={16} /> New bill of materials</button>}
       </div>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       <div className="tabs" role="tablist">
         <button role="tab" aria-selected={tab === 'boms'} className={tab === 'boms' ? 'active' : ''} onClick={() => setTab('boms')}>Products</button>

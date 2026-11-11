@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
 import Modal from '@/components/Modal';
@@ -43,7 +44,7 @@ function ReceivingApp() {
     <div className="stack">
       <PageHead title="Goods in" line="Record what arrives against its purchase order, even a part delivery. Stock goes on the shelf straight away." />
       <InventoryNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {!data ? <SkeletonStats count={3} /> : (
         <div className="stats">
@@ -222,7 +223,7 @@ function ReceiveForm({ order, places, bins, lotItems, onClose, onDone }: { order
           </table>
         </div>
         <label>Notes<input maxLength={500} placeholder="Damage, late driver, anything worth keeping" value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Record delivery</button>
           <button type="button" onClick={onClose}>Cancel</button>

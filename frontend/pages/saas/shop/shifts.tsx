@@ -109,7 +109,7 @@ function ShiftsApp() {
                 <label>Note<input maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Optional" /></label>
               </div>
               {difference !== null && <p style={{ margin: '8px 0 0' }}>{overShort(difference, currency)}</p>}
-              {problem && <p className="error">{problem}</p>}
+              {problem && <p className="error" role="alert">{problem}</p>}
               <div className="form-actions"><button className="primary" disabled={busy}>Close register</button></div>
             </form>
           )}
@@ -120,7 +120,7 @@ function ShiftsApp() {
           <div className="form-grid">
             <label>Cash in the drawer ({currency})<input type="number" min="0" max="999999" step="0.01" required value={float} onChange={(e) => setFloat(e.target.value)} /></label>
           </div>
-          {problem && <p className="error">{problem}</p>}
+          {problem && <p className="error" role="alert">{problem}</p>}
           <div className="form-actions"><button className="primary" disabled={busy}>Open register</button></div>
         </form>
       ) : <p className="notice">The register is closed.</p>}

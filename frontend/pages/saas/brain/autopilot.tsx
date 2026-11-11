@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import ErrorRetry from '@/components/ErrorRetry';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -22,7 +23,7 @@ export default function AutopilotPage() {
   return <AppShell><Autopilot /></AppShell>;
 }
 
-type AgentKey = 'collections' | 'purchasing' | 'close' | 'cash';
+type AgentKey = 'collections' | 'purchasing' | 'banking' | 'close' | 'cash';
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
   id: string; agent: AgentKey; title: string; total: number; items: any[]; status: string; created_at: string;
@@ -33,6 +34,7 @@ type Data = { role: string; base: string; settings: Setting[]; proposals: Propos
 const NAMES: Record<AgentKey, { name: string; icon: string; canAuto: boolean }> = {
   collections: { name: 'Collections', icon: 'invoice', canAuto: true },
   purchasing: { name: 'Purchasing', icon: 'inventory', canAuto: true },
+  banking: { name: 'Bank matching', icon: 'finance', canAuto: true },
   close: { name: 'Month-end close', icon: 'accounting', canAuto: false },
   cash: { name: 'Spare cash', icon: 'money', canAuto: false }
 };
@@ -118,7 +120,7 @@ function Autopilot() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorRetry message={error} onRetry={() => { load(); }} />}
       {data && !manager && <p className="notice" style={{ margin: 0 }}>Only owners and admins can promote or demote an agent.</p>}
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>
@@ -255,6 +257,7 @@ type LearnData = { lessons: Lesson[]; reasons: Record<string, number>; outcomes:
 const REASONS: Record<string, string> = { wrong_timing: 'Wrong timing', wrong_amount: 'Wrong amount', wrong_items: 'Wrong customers or items', not_needed: 'Not needed', other: 'Something else' };
 const lessonText = (l: Lesson) => {
   if (l.kind === 'skip') {
+    if (l.agent === 'banking') return `Don’t auto-match ${l.subject_label || 'this bank line'}: you skipped it ${l.hits} times`;
     if (l.agent === 'close') return `Leave out of the close checklist: ${l.subject_label || 'this item'} (you skipped it ${l.hits} times)`;
     return `${l.agent === 'collections' ? 'Don’t chase' : 'Don’t reorder'} ${l.subject_label || 'this'}: you skipped it ${l.hits} times`;
   }

@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
-import { SkeletonTable } from '@/components/Skeleton';
+import Icon from '@/components/Icon';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -93,8 +94,8 @@ function CountriesApp() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
-      {!packs && !error && <div className="card"><SkeletonTable rows={4} /></div>}
+      {error && <div className="card" role="alert"><EmptyState icon="error" title="Countries didn’t load" line={error} action={{ label: 'Try again', onClick: load }} compact /></div>}
+      {!packs && !error && <div className="stack" role="status" aria-label="Loading countries"><SkeletonStats count={3} /><div className="card"><SkeletonTable rows={4} /></div></div>}
 
       {packs && (
         <>
@@ -154,7 +155,7 @@ function CountriesApp() {
                   {pack.active && (
                     <div className={styles.coverage} aria-label="Set up in each app">
                       {COVER.map((c) => pack.coverage[c.key]
-                        ? <span key={c.key} className={styles.on}>✓ {c.label}</span>
+                        ? <span key={c.key} className={styles.on}><Icon name="check" size={12} /> {c.label}</span>
                         : <Link key={c.key} href={c.href} className={styles.off} title={`Set up ${c.label.toLowerCase()} for ${pack.name}`}>Set up {c.label.toLowerCase()}</Link>)}
                     </div>
                   )}

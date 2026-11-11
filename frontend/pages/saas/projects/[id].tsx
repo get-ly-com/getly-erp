@@ -2,13 +2,14 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { Avatar, Avatars, BILLING_LABELS, BudgetMeter, Health, PRIORITY_LABELS, PriorityFlag, ProjectForm, ProjectStatus, TimeStatus, stageTone } from '@/components/ProjectForms';
 import ProjectsNav from '@/components/ProjectsNav';
 import ProjectTimeline from '@/components/ProjectTimeline';
-import { SkeletonStats } from '@/components/Skeleton';
+import { SkeletonStats, SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, queryId, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
@@ -130,7 +131,7 @@ function ProjectApp() {
         <span className={s.toolbarEnd}>{stats.tasks_done || 0} of {stats.tasks_total || 0} tasks done</span>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {view === 'billing' ? (
         <Billing detail={detail} onChanged={load} />
@@ -372,7 +373,7 @@ function TaskDrawer({ taskId, stages, people, editable, onClose, onChanged }: {
 
   return (
     <Drawer open={!!taskId} title={task?.title || 'Task'} subtitle={task?.project_name} onClose={onClose}>
-      {!task || !form ? (error ? <p className="error">{error}</p> : <p className="muted">Loading…</p>) : (
+      {!task || !form ? (error ? <p className="error">{error}</p> : <SkeletonText lines={3} />) : (
         <div className="stack">
           <form onSubmit={save}>
             <fieldset disabled={!editable || busy} style={{ border: 0, padding: 0, margin: 0 }}>
@@ -435,7 +436,7 @@ function TaskDrawer({ taskId, stages, people, editable, onClose, onChanged }: {
             </fieldset>
           </form>
 
-          {error && <p className="error">{error}</p>}
+          {error && <p className="error" role="alert">{error}</p>}
 
           {editable && (
             <section className={s.section}>
@@ -531,7 +532,7 @@ function Billing({ detail, onChanged }: { detail: any; onChanged: () => Promise<
 
   return (
     <div className="stack">
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       <div className="stats">
         <div className="card"><span className="stat-label">{project.billing_type === 'fixed' ? 'Fixed price' : 'Value of time'}</span><span className="stat-value">{money(revenue)}</span></div>
         <div className="card"><span className="stat-label">Invoiced so far</span><span className="stat-value">{money(stats.invoiced)}</span></div>
@@ -557,7 +558,7 @@ function Billing({ detail, onChanged }: { detail: any; onChanged: () => Promise<
             <button className="primary" disabled={busy || !unbilled || !unbilled.entries} onClick={invoice}>Make draft invoice</button>
           )}
         </div>
-        {!unbilled ? <p className="muted">Loading…</p> : unbilled.lines.length === 0 ? (
+        {!unbilled ? <SkeletonText lines={3} /> : unbilled.lines.length === 0 ? (
           <EmptyState compact icon="invoice" title="Nothing to bill" line={project.billing_type === 'time_materials' ? 'Log time on tasks, send it for approval, and it shows up here ready to invoice.' : 'This project is not billed by the hour.'} />
         ) : (
           <div className="table-wrap">

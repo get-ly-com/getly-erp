@@ -75,7 +75,7 @@ function SettingsApp() {
               </label>
               <label>Button colour<input type="color" value={form.button_color} onChange={(e) => setForm({ ...form, button_color: e.target.value })} style={{ width: 64, padding: 2 }} /></label>
             </fieldset>
-            {saveError && <p className="error">{saveError}</p>}
+            {saveError && <p className="error" role="alert">{saveError}</p>}
             {admin ? <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div> : <p className="muted small">Only an owner or admin can change these.</p>}
           </form>
         </section>

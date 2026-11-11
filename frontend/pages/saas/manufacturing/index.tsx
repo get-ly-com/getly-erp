@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import ManufacturingNav from '@/components/ManufacturingNav';
@@ -173,7 +174,7 @@ function OrdersApp() {
         {canEdit && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> New order</button>}
       </div>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {!orders ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>

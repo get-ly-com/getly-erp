@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -59,7 +60,7 @@ function WorkCentresApp() {
         {canEdit && <button className="primary" onClick={() => setEditing({})}><Icon name="plus" size={16} /> New work centre</button>}
       </div>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {!centres ? (error ? null : <SkeletonStats count={3} />) : centres.length === 0 ? (
         <div className="card">

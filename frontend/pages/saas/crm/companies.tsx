@@ -65,7 +65,7 @@ function CompaniesApp() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       <div className="card stack">
         <SavedViews entity="company" filters={filters} onApply={setFilters} />

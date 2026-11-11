@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
+import LoadError from '@/components/LoadError';
 import AppShell from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import ChatNav, { PRIORITY, TICKET_STATUS, TICKET_STATUS_STYLES, dueText, timeText } from '@/components/ChatNav';
@@ -305,7 +306,7 @@ function TicketView({ id, team, overview, personName, onChanged, onGone, onSolve
   if (!ticket) {
     return (
       <div className={c.thread}>
-        {error ? <div style={{ padding: 16 }}><p className="error">{error}</p></div> : (
+        {error ? <div style={{ padding: 16 }}><LoadError message={error} onRetry={() => { setError(''); load(); }} /></div> : (
           <div className={c.messages} aria-busy="true" aria-label="Loading ticket">
             <Skeleton width="60%" height={20} /><Skeleton width="40%" height={12} /><Skeleton height={80} radius={12} />
           </div>

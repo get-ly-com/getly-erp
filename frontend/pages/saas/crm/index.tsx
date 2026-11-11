@@ -76,7 +76,7 @@ function TodayApp() {
         <button className="primary" onClick={() => setAdding(true)}>New deal</button>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       {!data ? !error && (
         <>

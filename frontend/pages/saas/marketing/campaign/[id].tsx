@@ -303,7 +303,7 @@ function AudienceCard({ form, tags, disabled, onChange }: { form: Form; tags: { 
             </div>
           </div>
         )}
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         {reach ? (
           <>
             <div className={m.reach}><strong>{reach.reachable}</strong><span>{reach.reachable === 1 ? 'person' : 'people'} will get this{reach.suppressed ? `, ${reach.suppressed} skipped because they unsubscribed or bounced` : ''}</span></div>
@@ -338,7 +338,7 @@ function Preview({ form }: { form: Form }) {
           <button type="button" aria-pressed={view === 'text'} onClick={() => setView('text')}>Plain text</button>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       <div className={m.previewHead}><strong>{form.subject || 'No subject yet'}</strong><span>{form.preheader || 'No preview line'}</span></div>
       {!email ? <Skeleton height={520} radius={0} /> : view === 'html'
         ? <iframe title="Email preview" className={m.frame} sandbox="" srcDoc={email.html} />
@@ -442,7 +442,7 @@ function ScheduleModal({ detail, form, dirty, save, ab, onClose, onDone }: {
           <li className={m.done}><strong>Unsubscribe link</strong><span className="muted small">Added to every email automatically, and the list is checked before each send.</span></li>
           <li className={detail.campaign.test_sent_at ? m.done : m.todo}><strong>Test sent</strong><span className="muted small">{detail.campaign.test_sent_at ? `Last test ${dateTimeText(detail.campaign.test_sent_at)}` : 'Worth sending yourself a test first'}</span></li>
         </ul>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>{ab ? (when === 'now' ? 'Start the test now' : 'Schedule the test') : when === 'now' ? 'Send now' : 'Schedule'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { FormEvent, useState } from 'react';
+import { SkeletonText } from '@/components/Skeleton';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import { Bars, Card, GovPage, Loading, Meter, Pill, Stat, Tabs, co2, confirmDelete, money, monthName, monthYear, num, todayIso, useRpc } from '@/components/GovKit';
@@ -232,7 +233,7 @@ function SpendTab({ data, year, canEdit, onChanged }: { data: Data; year: number
               open === key && (
                 <tr key={`${key}-lines`}>
                   <td colSpan={4} style={{ background: 'var(--surface-2)' }}>
-                    {!lines ? <span className="muted small">Loading…</span> : (
+                    {!lines ? <span role="status" aria-label="Loading"><SkeletonText lines={2} /></span> : (
                       <table>
                         <thead><tr><th>Date</th><th>From</th><th>What</th><th className="num">Amount</th><th className="num">Factor</th><th className="num">CO2e</th></tr></thead>
                         <tbody>{lines.map((l, i) => (

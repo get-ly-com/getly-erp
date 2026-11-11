@@ -62,7 +62,7 @@ function PayBands() {
   });
 
   if (!data) {
-    return <div className="stack"><CompNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={5} columns={6} />}</div>;
+    return <div className="stack"><CompNav />{error ? <div className="stack" role="alert"><p className="error">{error}</p><div><button type="button" onClick={() => load()}>Try again</button></div></div> : <SkeletonTable rows={5} columns={6} />}</div>;
   }
 
   const cur = data.currency;

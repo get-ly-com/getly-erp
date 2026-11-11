@@ -155,7 +155,7 @@ function AddNumber({ admin, onClose, onSaved }: { admin: boolean; onClose: () =>
             <span className={m.hint}>Only record a yes when the person actually agreed.{admin ? ' If they opted out before, saving a yes records that they agreed again.' : ' If they opted out before, only an owner or admin can change it back.'}</span>
           </label>
         </fieldset>
-        {problem && <p className="error">{problem}</p>}
+        {problem && <p className="error" role="alert">{problem}</p>}
         <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
       </form>
     </Modal>

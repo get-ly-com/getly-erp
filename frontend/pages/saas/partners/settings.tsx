@@ -84,7 +84,7 @@ function SettingsApp() {
           </div>
         </fieldset>
         {accounts.length === 0 && <p className="notice">There are no expense accounts yet. Add one in the <Link href="/saas/accounting/accounts">chart of accounts</Link>.</p>}
-        {problem && <p className="error">{problem}</p>}
+        {problem && <p className="error" role="alert">{problem}</p>}
         <div className="form-actions">
           {manager ? <button className="primary" disabled={busy}>Save settings</button> : <span className="muted small">Owners and admins change these settings.</span>}
         </div>

@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AnalyticsNav, { HBarChart, PERIODS, monthName, periodDates } from '@/components/AnalyticsNav';
+import ErrorRetry from '@/components/ErrorRetry';
 import AppShell from '@/components/AppShell';
 import Link from 'next/link';
 import EmptyState from '@/components/EmptyState';
@@ -162,7 +163,7 @@ function ReportBuilder() {
   };
 
   if (!dataset) {
-    return <div className="stack"><AnalyticsNav />{error ? <p className="error">{error}</p> : <div className="stack" aria-busy="true"><Skeleton width={180} height={28} /><div className="card"><Skeleton height={90} radius={8} /></div><SkeletonTable rows={5} columns={4} /></div>}</div>;
+    return <div className="stack"><AnalyticsNav />{error ? <ErrorRetry message={error} onRetry={() => { setError(''); load().catch((err) => setError(err.message)); }} /> : <div className="stack" aria-busy="true"><Skeleton width={180} height={28} /><div className="card"><Skeleton height={90} radius={8} /></div><SkeletonTable rows={5} columns={4} /></div>}</div>;
   }
 
   const set = (change: Partial<Spec>) => setSpec({ ...spec, ...change });

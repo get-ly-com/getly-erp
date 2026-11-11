@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
+import LoadError from '@/components/LoadError';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -62,7 +63,7 @@ function InboundApp() {
     }
   });
 
-  if (!data) return <div className="stack"><IntegrationsNav />{error ? <p className="error">{error}</p> : <IntegrationsLoading />}</div>;
+  if (!data) return <div className="stack"><IntegrationsNav />{error ? <LoadError message={error} onRetry={() => { setError(''); load(); }} /> : <IntegrationsLoading />}</div>;
   if (!data.is_manager) return <div className="stack"><IntegrationsNav /><div className="page-head"><h1>Incoming webhooks</h1></div><OnlyManagers /></div>;
 
   const hooks: Hook[] = data.hooks;

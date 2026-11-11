@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AnalyticsNav from '@/components/AnalyticsNav';
+import ErrorRetry from '@/components/ErrorRetry';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -107,7 +108,7 @@ function SchedulesApp() {
           {data?.can_create && <button className="primary" onClick={() => { setPreset(null); setEditing('new'); }}>New schedule</button>}
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorRetry message={error} onRetry={() => { load(); }} />}
       {data && !data.email_ready && <p className="notice">Email sending isn’t switched on for Get-ly yet, so schedules will be logged as not sent until it is.</p>}
 
       {!data ? (error ? null : <SkeletonTable rows={3} columns={5} />) : data.schedules.length === 0 ? (

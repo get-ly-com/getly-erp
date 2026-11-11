@@ -143,7 +143,7 @@ function ForecastApp() {
         Dates follow UTC.
       </p>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       {!data && !error && <><SkeletonStats count={5} /><SkeletonTable rows={4} columns={6} /></>}
 

@@ -93,7 +93,7 @@ function RequestsApp() {
         {canEdit && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> New job request</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error} <button className="small" onClick={() => { setError(''); load(); }}>Try again</button></p>}
 
       <div className={s.toolbar}>
         <input type="search" aria-label="Search job requests" placeholder="Search by role, number or skill" value={search} onChange={(e) => setSearch(e.target.value)} />

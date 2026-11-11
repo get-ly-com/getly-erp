@@ -202,7 +202,7 @@ function OrderForm({ listings, onClose, onSaved }: { listings: any[]; onClose: (
           <label style={{ gridColumn: '1 / -1' }}>Note<input maxLength={500} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} /></label>
         </div>
         <p className="muted small">Total {cash(total)}. Each seller’s fee is taken from their share at their rate today.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Record order</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -245,7 +245,7 @@ function PayoutForm({ data, onClose, onSaved }: { data: any; onClose: () => void
         </div>
         <label style={{ display: 'grid', gap: 6, marginTop: 12 }}>Orders paid up to<input type="date" required max={today()} value={until} onChange={(e) => setUntil(e.target.value)} /></label>
         {!data.payout_account_id && <p className="notice">Choose the expense account for payouts in <Link href="/saas/partners/settings">Partners settings</Link> first.</p>}
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Make payouts</button>
           <button type="button" onClick={onClose}>Cancel</button>

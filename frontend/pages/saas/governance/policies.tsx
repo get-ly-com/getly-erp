@@ -1,5 +1,6 @@
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
+import { SkeletonText } from '@/components/Skeleton';
 import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -117,7 +118,7 @@ function PolicyDetail({ policy, isManager, onChanged }: { policy: Policy; isMana
   });
 
   if (error) return <p className="error">{error}</p>;
-  if (!data) return <p className="muted">Loading…</p>;
+  if (!data) return <div role="status" aria-label="Loading"><SkeletonText lines={4} /></div>;
   const current = data.versions.find((v) => v.version === policy.current_version);
   const shown = data.versions.find((v) => v.version === (showVersion ?? policy.current_version)) || current;
   const draftChanged = data.draft_body !== null && data.draft_body.trim() !== '' && data.draft_body !== current?.body;
@@ -242,7 +243,7 @@ function PolicyForm({ policy, people, onClose, onSaved, onDeleted }: { policy: P
         </div>
         <label className={g.check}><input type="checkbox" checked={form.requires_ack} onChange={(e) => set('requires_ack', e.target.checked)} /> Staff must read and sign it</label>
         <label>Text{policy && policy.current_version > 0 ? ' (changes become the next version when you publish)' : ''}
-          {body === null ? <span className="muted small">Loading…</span> : <textarea style={{ minHeight: 260 }} maxLength={100000} value={body} onChange={(e) => setBody(e.target.value)} />}
+          {body === null ? <span role="status" aria-label="Loading"><SkeletonText lines={8} /></span> : <textarea style={{ minHeight: 260 }} maxLength={100000} value={body} onChange={(e) => setBody(e.target.value)} />}
         </label>
         {error && <p className="error">{error}</p>}
         <div className="form-actions">

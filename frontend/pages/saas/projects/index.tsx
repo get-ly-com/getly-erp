@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { Avatars, BudgetMeter, Health, ProjectForm, ProjectStatus, Progress, STATUS_LABELS } from '@/components/ProjectForms';
@@ -82,7 +83,7 @@ function ProjectsApp() {
         {canEdit && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> New project</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {!summary ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>

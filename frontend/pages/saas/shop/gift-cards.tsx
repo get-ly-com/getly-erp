@@ -90,7 +90,7 @@ function GiftCardsApp() {
         <div className="form-grid">
           <label>Gift card code<input value={check} onChange={(e) => setCheck(e.target.value)} placeholder="Type or scan the code" required autoComplete="off" /></label>
         </div>
-        {checkProblem && <p className="error">{checkProblem}</p>}
+        {checkProblem && <p className="error" role="alert">{checkProblem}</p>}
         {checked && (
           <p style={{ margin: '8px 0 0' }}>
             <strong>{amount(checked.current_balance, checked.currency)}</strong> left of {amount(checked.initial_balance, checked.currency)}{' '}
@@ -201,7 +201,7 @@ function IssueCard({ currency, sameCurrency, onClose, onDone }: { currency: stri
           </ul>
         )}
         {form.paid_by === 'cash' && <p className="muted small">Cash for a gift card is not part of the register’s cash sales, so the drawer count will show it as over. Card or bank keeps the drawer tidy.</p>}
-        {problem && <p className="error">{problem}</p>}
+        {problem && <p className="error" role="alert">{problem}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy || !sameCurrency}>Sell gift card</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -228,7 +228,7 @@ function CardHistory({ card, onClose }: { card: any; onClose: () => void }) {
         {card.expires_on ? `Expires ${new Date(card.expires_on).toLocaleDateString()}.` : 'Never expires.'}
         {card.note ? ` ${card.note}` : ''}
       </p>
-      {problem && <p className="error">{problem}</p>}
+      {problem && <p className="error" role="alert">{problem}</p>}
       {!rows && !problem && <SkeletonTable rows={3} columns={3} />}
       {rows && (
         <div className="table-wrap">

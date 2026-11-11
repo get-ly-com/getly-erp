@@ -1,5 +1,6 @@
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
+import { SkeletonText } from '@/components/Skeleton';
 import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -139,7 +140,7 @@ function MeetingView({ id, canEdit, onChanged }: { id: string; canEdit: boolean;
   const { busy, run } = useSubmit();
   const refresh = () => { reload(); onChanged(); };
   if (error) return <p className="error">{error}</p>;
-  if (!data) return <p className="muted">Loading…</p>;
+  if (!data) return <div role="status" aria-label="Loading"><SkeletonText lines={4} /></div>;
   const m = data.meeting;
   const present = m.attendees.filter((a) => data.members.some((x) => x.name === a && x.role !== 'observer' && x.role !== 'secretary')).length;
 
@@ -382,7 +383,7 @@ function MeetingForm({ id, boardId, boards, onClose, onSaved, onDeleted }: { id?
 
   return (
     <Modal title={id ? 'Edit meeting' : 'Schedule meeting'} onClose={onClose}>
-      {!loaded ? <p className="muted">Loading…</p> : (
+      {!loaded ? <div role="status" aria-label="Loading"><SkeletonText lines={4} /></div> : (
         <form onSubmit={submit} className={g.fields}>
           <div className="form-grid">
             <label>Board or committee<select value={form.board_id} onChange={(e) => set('board_id', e.target.value)}>{boards.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</select></label>

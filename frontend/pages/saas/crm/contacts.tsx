@@ -82,7 +82,7 @@ function ContactsApp() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       <div className="card stack">
         <SavedViews entity="contact" filters={filters} onApply={setFilters} />

@@ -68,7 +68,7 @@ function Library() {
           </div>
         )}
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       {rows === null && (
         <div className={ss.library} aria-busy="true">
@@ -136,7 +136,7 @@ function SnippetForm({ row, onClose, onSaved }: { row: Snippet; onClose: () => v
             placeholder={form.kind === 'hashtags' ? '#spring #sale #offers' : ''}
             onChange={(e) => setForm({ ...form, body: e.target.value })} />
         </label>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
           <button type="button" onClick={onClose} disabled={busy}>Cancel</button>

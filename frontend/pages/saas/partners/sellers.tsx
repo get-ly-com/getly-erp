@@ -11,6 +11,7 @@ import { getSupabase } from '@/lib/supabase';
 import { count } from '@/lib/format';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/partners.module.css';
+import Skeleton from '@/components/Skeleton';
 
 export default function Sellers() {
   return <AppShell><SellersApp /></AppShell>;
@@ -190,7 +191,7 @@ function SellerForm({ seller, defaultFee, onClose, onSaved }: { seller: any | nu
           </label>
           <label style={{ gridColumn: '1 / -1' }}>Notes<textarea rows={2} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>{seller ? 'Save' : 'Add seller'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -243,7 +244,7 @@ function ListingForm({ listing, sellers, onClose, onSaved }: { listing: any; sel
             </select>
           </label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>{editing ? 'Save' : 'Add listing'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -322,7 +323,7 @@ function KycPanel({ seller, tenantId, canEdit, isManager, onClose, onSaved }: { 
           )}
         </div>
 
-        {!info ? <p className="muted">Loading…</p> : info.documents.length === 0 ? (
+        {!info ? <div role="status" aria-label="Loading documents"><Skeleton height={14} /><Skeleton height={14} width="62%" style={{ marginTop: 8 }} /></div> : info.documents.length === 0 ? (
           <p className="muted small">No documents yet. Add a company registration, an ID for the owner, and a recent bank statement.</p>
         ) : (
           <div className="table-wrap">
@@ -359,7 +360,7 @@ function KycPanel({ seller, tenantId, canEdit, isManager, onClose, onSaved }: { 
           </div>
         )}
 
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           {canEdit && status !== 'pending' && status !== 'verified' && <button disabled={busy} onClick={() => decide('pending')}>Send for review</button>}
           {isManager && status !== 'verified' && <button className="primary" disabled={busy} onClick={() => decide('verified')}>Mark verified</button>}

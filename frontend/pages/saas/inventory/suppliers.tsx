@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
 import Modal from '@/components/Modal';
@@ -34,7 +35,7 @@ function SuppliersApp() {
     <div className="stack">
       <PageHead title="Suppliers" line="How each supplier really performs: on time, at the agreed price, and without damaged goods." />
       <InventoryNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       <p className="muted small">
         Over the last 12 months. On time means delivered by the order's expected date (or the order date plus the supplier's lead time). Price is what the
         bills charged against the order prices. Returns are units rejected when goods came in. The score is half on time, 30% returns and 20% price.
@@ -105,7 +106,7 @@ function TermsForm({ row, onClose, onSaved }: { row: any; onClose: () => void; o
         </div>
         <label>Notes<input maxLength={500} placeholder="Delivery days, minimum order, contact" value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
         <p className="muted small">The replenishment plan uses this to work out safety stock and when to reorder. Leave it blank to use what deliveries show, or the company default.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

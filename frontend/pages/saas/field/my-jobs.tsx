@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import FieldNav from '@/components/FieldNav';
 import { CompleteModal, GLYPHS, Glyph, JobStatus, Priority, STATUS_TONE, TravelModal, addDays, clock, dayName, duration, mapsLink } from '@/components/FieldParts';
@@ -101,7 +102,7 @@ function MyJobsApp() {
         {data && tech && <span className={s.toolbarEnd}>{jobs.length ? `${left} to go · ${duration(minutes)} booked` : ''}</span>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       <OfflineBar saved={savedAt} />
 
       {!data ? (error ? null : <div style={{ display: 'grid', gap: 12 }} aria-hidden="true">{[0, 1].map((n) => <Skeleton key={n} height={180} radius={12} />)}</div>) : !tech ? (

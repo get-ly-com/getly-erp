@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
 import { expiryBadge } from '@/components/LotsPanel';
@@ -65,7 +66,7 @@ function ExpiryApp() {
     <div className="stack">
       <PageHead title="Expiry dates" line="Stock that has expired or will soon, lot by lot, so you can sell it first, mark it down or write it off." />
       <InventoryNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {!data ? <SkeletonStats count={4} /> : (
         <div className="stats">

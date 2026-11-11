@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import { PriorityFlag } from '@/components/ProjectForms';
 import ProjectsNav from '@/components/ProjectsNav';
@@ -32,7 +33,7 @@ function MyTasksApp() {
           <p className="muted">Open tasks you are on, across every project.</p>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {!tasks ? (error ? null : <SkeletonTable rows={4} columns={5} />) : sorted.length === 0 ? (
         <div className="card">
           <EmptyState tone="done" icon="inbox" title="No tasks on your plate" line="Tasks show up here when someone puts you on them in a project."

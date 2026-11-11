@@ -43,7 +43,7 @@ function Benefits() {
     employee_cost: String(p.employee_cost), employer_cost: String(p.employer_cost), is_active: p.is_active });
 
   if (!data) {
-    return <div className="stack"><CompNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={3} columns={5} />}</div>;
+    return <div className="stack"><CompNav />{error ? <div className="stack" role="alert"><p className="error">{error}</p><div><button type="button" onClick={() => load()}>Try again</button></div></div> : <SkeletonTable rows={3} columns={5} />}</div>;
   }
 
   const cur = data.currency;

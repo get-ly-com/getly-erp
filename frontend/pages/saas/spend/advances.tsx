@@ -69,7 +69,7 @@ function Advances() {
   };
 
   if (!data) {
-    return <div className="stack"><SpendNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><SpendNav />{error ? <div className="stack" role="alert"><p className="error">{error}</p><div><button type="button" onClick={() => load()}>Try again</button></div></div> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
   const outstanding = data.advances.reduce((sum, a) => sum + Number(a.outstanding), 0);

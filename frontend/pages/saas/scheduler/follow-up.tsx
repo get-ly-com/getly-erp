@@ -54,7 +54,7 @@ function FollowUpList() {
     }
   });
 
-  if (!data || !lists) return <div className="stack"><SchedulerNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={5} />}</div>;
+  if (!data || !lists) return <div className="stack"><SchedulerNav />{error ? <p className="error" role="alert">{error} <button className="small" onClick={() => { setError(''); load(); }}>Try again</button></p> : <SkeletonTable rows={4} columns={5} />}</div>;
   const edit = data.can_edit;
 
   return (

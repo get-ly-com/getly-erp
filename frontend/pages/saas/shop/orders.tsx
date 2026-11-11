@@ -281,7 +281,7 @@ function PaidForm({ order, onClose, onDone }: { order: any; onClose: () => void;
           </label>
           <label>Reference<input maxLength={200} value={reference} onChange={(e) => setReference(e.target.value)} placeholder="Optional" /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions"><button className="primary" disabled={busy}>Record payment</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -312,7 +312,7 @@ function ShipForm({ order, onClose, onDone }: { order: any; onClose: () => void;
         <div className="form-grid">
           <label style={{ gridColumn: '1 / -1' }}>Carrier and tracking number<input maxLength={200} value={tracking} onChange={(e) => setTracking(e.target.value)} placeholder="Optional, for example UPS 1Z999..." /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions"><button className="primary" disabled={busy}>Mark shipped</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -343,7 +343,7 @@ function CancelForm({ order, onClose, onDone }: { order: any; onClose: () => voi
         <div className="form-grid">
           <label style={{ gridColumn: '1 / -1' }}>Reason<input required maxLength={300} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="For example: customer asked to cancel" autoFocus /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions"><button className="danger" disabled={busy}>Cancel order</button><button type="button" onClick={onClose}>Keep it</button></div>
       </form>
     </Modal>
@@ -425,7 +425,7 @@ function RefundForm({ detail, onClose, onDone }: { detail: any; onClose: () => v
           {estimate > cap && <div className="muted small"><span>Capped at what was paid in money. Points used are not paid back.</span></div>}
         </div>
         <p className="muted small">A credit note is made against the invoice, so sales and tax go down by the same amount.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions"><button className="primary" disabled={busy || refund <= 0}>Refund {amount(refund, cur)}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

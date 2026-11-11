@@ -215,7 +215,7 @@ function StatementForm({ partners, lines, onClose, onSaved }: { partners: any[];
           <label>To<input type="date" required min={form.from} value={form.to} onChange={(e) => setForm({ ...form, to: e.target.value })} /></label>
         </div>
         <p className="muted small">{included.length ? `${included.length} ${included.length === 1 ? 'line' : 'lines'}, ${cash(total)}, earned in these dates and not on a statement yet.` : 'No commission waiting for these dates yet. Paid invoices are counted when you make it.'}</p>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy || !form.partner}>Make statement</button>
           <button type="button" onClick={onClose}>Cancel</button>

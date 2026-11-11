@@ -44,7 +44,7 @@ function QuotesApp() {
         <button className="primary" onClick={() => setAdding(true)}>New quote</button>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       {loading ? <SkeletonTable rows={6} columns={6} /> : (
         <div className="card table-wrap">

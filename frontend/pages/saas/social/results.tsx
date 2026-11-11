@@ -45,7 +45,7 @@ function Results() {
         When you press “Post now”, the post’s link gets the campaign added, so people who fill in your web form, start a chat
         or book a meeting from it are counted here. Names match whatever the capitals.
       </p>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       {!rows && !error && <SkeletonTable rows={4} columns={6} />}
       {rows?.length === 0 && (
         <div className="card">
@@ -109,7 +109,7 @@ function BestTimes() {
           {Object.entries(PLATFORMS).map(([key, value]) => <option key={key} value={key}>{value.name}</option>)}
         </select>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       {!data && !error && <div style={{ display: 'grid', gap: 10 }}><Skeleton width="70%" /><Skeleton height={180} radius={8} /></div>}
       {data && (
         <>

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -86,7 +87,7 @@ function Nrv() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       <div className="card">
         <div className="report-filters">

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -89,7 +90,7 @@ function ProfitApp() {
         invoice was sent. Credit notes aren't split by item, so they aren't taken off here.
       </p>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {!data && loading && <><SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></>}
       {data && (

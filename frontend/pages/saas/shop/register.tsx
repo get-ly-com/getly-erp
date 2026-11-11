@@ -377,7 +377,7 @@ function RegisterApp() {
                 {giftUsed > 0 && <div><span>Gift card</span><span>−{amount(giftUsed, cur)}</span></div>}
                 <div className={s.grand}><span>To pay</span><span>{amount(due, cur)}</span></div>
               </div>
-              {pointsProblem && <p className="error">{pointsProblem}</p>}
+              {pointsProblem && <p className="error" role="alert">{pointsProblem}</p>}
 
               {due > 0 && (
                 <>
@@ -409,7 +409,7 @@ function RegisterApp() {
                 </>
               )}
 
-              {problem && <p className="error">{problem}</p>}
+              {problem && <p className="error" role="alert">{problem}</p>}
               {canEdit && (
                 <div className="form-actions">
                   <button type="button" className="primary" disabled={!ready || busy} onClick={sell}>
@@ -454,7 +454,7 @@ function OpenShift({ canEdit, currency, onOpened }: { canEdit: boolean; currency
       <div className="form-grid">
         <label>Cash in the drawer ({currency})<input type="number" min="0" max="999999" step="0.01" required value={float} onChange={(e) => setFloat(e.target.value)} autoFocus /></label>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       <div className="form-actions"><button className="primary" disabled={busy}>Open register</button></div>
     </form>
   );
@@ -525,7 +525,7 @@ function CustomerPicker({ customer, onPick, loyaltyOn, canEdit }: { customer: an
                 <label>Email<input type="email" maxLength={254} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
                 <label>Phone<input type="tel" maxLength={40} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></label>
               </div>
-              {error && <p className="error">{error}</p>}
+              {error && <p className="error" role="alert">{error}</p>}
               <div className="form-actions">
                 <button className="primary" disabled={busy}>Add customer</button>
                 <button type="button" onClick={() => setAdding(false)}>Back</button>
@@ -569,7 +569,7 @@ function CardPaying({ payment, currency, check, onFinish }: { payment: { id: str
         )}
         {status === 'pending' && !qr && <p>{payment.detail ? 'Waiting for the customer to approve on their phone.' : 'Waiting for the customer to pay on the terminal.'}</p>}
         {status === 'pending' && <p className="muted small" role="status">Checking every few seconds. The sale is rung up as soon as the payment is approved.</p>}
-        {status !== 'pending' && <p className="error">The payment was {status}{detail ? `: ${detail}` : ''}.</p>}
+        {status !== 'pending' && <p className="error" role="alert">The payment was {status}{detail ? `: ${detail}` : ''}.</p>}
         {detail && status === 'pending' && <p className="muted small">{detail}</p>}
       </div>
       <div className="form-actions"><button type="button" onClick={() => onFinish(false)}>{status === 'pending' ? 'Cancel card payment' : 'Close'}</button></div>
@@ -659,7 +659,7 @@ function GiftCardBox({ gift, onChange, maxUse, currency }: { gift: GiftApplied |
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); lookUp(); } }} />
         <button type="button" className="small always" onClick={lookUp} disabled={looking || !code.trim()}>Apply</button>
       </div>
-      {problem && <p className="error">{problem}</p>}
+      {problem && <p className="error" role="alert">{problem}</p>}
     </>
   );
 }

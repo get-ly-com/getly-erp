@@ -182,7 +182,7 @@ function NewCampaign({ data, onClose, onCreated }: { data: Overview; onClose: ()
             </div>
           )}
         </fieldset>
-        {problem && <p className="error">{problem}</p>}
+        {problem && <p className="error" role="alert">{problem}</p>}
         <div className="form-actions">
           <button type="button" onClick={onClose}>Cancel</button>
           <button className="primary" disabled={busy || !audience || !templateId}>Save draft</button>

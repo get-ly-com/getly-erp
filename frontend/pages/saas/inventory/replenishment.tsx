@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import { DrawerSection, FilterPills, PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
@@ -81,7 +82,7 @@ function PlanApp() {
         <Link className="button" href="/saas/inventory/forecast">Demand forecast</Link>
       </PageHead>
       <InventoryNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {!data ? <SkeletonStats count={4} /> : (
         <div className="stats">
@@ -229,7 +230,7 @@ function ItemPlanForm({ item, vendors, defaults, onSaved }: { item: any; vendors
         <label>Comes in packs of<input type="number" min="1" value={form.pack_size} onChange={(e) => setForm({ ...form, pack_size: e.target.value })} /></label>
       </div>
       <p className="muted small">The economic order quantity balances the cost of placing an order against the cost of holding stock, so it orders less often in bigger lots.</p>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div>
     </form>
   );
@@ -269,7 +270,7 @@ function SettingsForm({ settings, onClose, onSaved }: { settings: any; onClose: 
           <label>Pick invoices from the last (days)<input type="number" min="1" max="365" value={form.pick_days} onChange={(e) => setForm({ ...form, pick_days: e.target.value })} /></label>
         </div>
         <p className="muted small">A higher service level keeps more safety stock: 95% means about one month in 20 might run short before the order arrives; 99% about one in 100.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save settings</button>
           <button type="button" onClick={onClose}>Cancel</button>

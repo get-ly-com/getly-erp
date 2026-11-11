@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
 import Modal from '@/components/Modal';
@@ -67,7 +68,7 @@ function BinsApp() {
         <button className="primary" onClick={() => setAdding(true)} disabled={!place}>Add bins</button>
       </PageHead>
       <InventoryNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {data && data.locations.length > 1 && (
         <div className="tabs" role="tablist" aria-label="Warehouse">
@@ -210,7 +211,7 @@ function AddBins({ location, onClose, onSaved }: { location: any; onClose: () =>
         <label>Bin codes<textarea required rows={3} placeholder="A-01, A-02, A-03" value={codes} onChange={(e) => setCodes(e.target.value)} /></label>
         <label>Zone<input maxLength={40} placeholder="Optional, e.g. Cold room" value={zone} onChange={(e) => setZone(e.target.value)} /></label>
         <p className="muted small">Separate codes with commas or new lines. Codes already here are skipped.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Add bins</button>
           <button type="button" onClick={onClose}>Cancel</button>

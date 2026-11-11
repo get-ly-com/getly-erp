@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import { Avatar } from '@/components/ProjectForms';
 import ProjectsNav from '@/components/ProjectsNav';
@@ -74,7 +75,7 @@ function ApprovalsApp() {
         )}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {!rows ? (error ? null : <SkeletonTable rows={4} columns={6} />) : rows.length === 0 ? (
         <div className="card"><EmptyState tone="done" icon="inbox" title="Nothing waiting" line="When someone sends their week, their hours show up here." action={{ label: 'Go to timesheet', href: '/saas/projects/timesheet' }} /></div>

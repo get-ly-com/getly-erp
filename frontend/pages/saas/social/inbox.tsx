@@ -132,7 +132,7 @@ function Inbox() {
         </label>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       {!data && !error && <SkeletonTable rows={4} columns={3} />}
       {data && items.length === 0 && (
         <div className="card">
@@ -234,7 +234,7 @@ function AddModal({ accounts, posts, onClose, onSaved }: { accounts: any[]; post
           <label style={{ gridColumn: '1 / -1' }}>What they wrote<textarea required rows={4} maxLength={4000} value={form.body} onChange={(e) => set('body', e.target.value)} /></label>
           <label style={{ gridColumn: '1 / -1' }}>Link to it (optional)<input type="url" maxLength={1000} value={form.link_url} onChange={(e) => set('link_url', e.target.value)} placeholder="https://" /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Add to inbox</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -287,7 +287,7 @@ function ReplyModal({ item, sync, onClose, onSaved }: { item: any; sync?: any; o
               ? 'This account needs reconnecting on the Accounts page to reply from here. For now the reply is copied and the post opened for you to paste.'
               : `This account isn’t connected, so the reply is copied and ${target ? `the post opens on ${platformName(item.platform) || 'the network'}` : 'kept here'} for you to paste and post.`}
         </p>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy || !text.trim()}>{direct ? 'Post reply' : target ? 'Copy and open the post' : 'Save reply'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

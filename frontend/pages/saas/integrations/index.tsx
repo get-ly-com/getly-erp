@@ -1,4 +1,5 @@
 import { FormEvent, Fragment, useEffect, useState } from 'react';
+import LoadError from '@/components/LoadError';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -57,7 +58,7 @@ function WebhooksApp() {
     }
   });
 
-  if (!data) return <div className="stack"><IntegrationsNav />{error ? <p className="error">{error}</p> : <IntegrationsLoading />}</div>;
+  if (!data) return <div className="stack"><IntegrationsNav />{error ? <LoadError message={error} onRetry={() => { setError(''); load(); }} /> : <IntegrationsLoading />}</div>;
   if (!data.is_manager) return <div className="stack"><IntegrationsNav /><div className="page-head"><h1>Webhooks</h1></div><OnlyManagers /></div>;
 
   const hooks: Hook[] = data.webhooks;

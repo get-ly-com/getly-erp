@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { CountryDetails, IndustryDetails, StatusBadge } from '@/components/PackDetails';
+import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -66,7 +67,7 @@ function Wizard() {
     }
   });
 
-  if (!data) return <div className="stack">{error ? <p className="error">{error}</p> : <SkeletonTable rows={6} columns={3} />}</div>;
+  if (!data) return <div className="stack">{error ? <div className="card" role="alert"><EmptyState icon="error" title="Setup didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div> : <div role="status" aria-label="Loading setup"><SkeletonTable rows={6} columns={3} /></div>}</div>;
 
   const selected = data.countries.find((c) => c.country === country);
   const chosenIndustry = data.industries.find((i) => i.code === industry);

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import AnalyticsNav, { Delta, PERIODS, Ring, periodDates, yearBefore } from '@/components/AnalyticsNav';
+import ErrorRetry from '@/components/ErrorRetry';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -27,6 +28,7 @@ function Dashboard() {
   const [goals, setGoals] = useState<any>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
 
   const [from, to] = period === 'custom' ? range : periodDates(period);
 
@@ -57,7 +59,7 @@ function Dashboard() {
     return () => {
       current = false;
     };
-  }, [from, to, compareTo]);
+  }, [from, to, compareTo, attempt]);
 
   // This month's goals, if any are set
   useEffect(() => {
@@ -143,7 +145,7 @@ function Dashboard() {
         </Link>
       )}
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorRetry message={error} onRetry={from && to && from <= to ? () => setAttempt((n) => n + 1) : undefined} />}
       {loading && !data && !error && (
         <div className="stack" aria-busy="true" aria-label="Loading the dashboard">
           <SkeletonStats count={5} />

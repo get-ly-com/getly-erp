@@ -80,7 +80,7 @@ function AutomationApp() {
 
       <p className="muted">Rules create tasks, send alerts and assign records for you. Alerts show under Alerts at the top of the page; nothing is emailed yet. Only owners and admins can change rules.</p>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       {!data && !error && <SkeletonTable rows={4} columns={5} />}
 

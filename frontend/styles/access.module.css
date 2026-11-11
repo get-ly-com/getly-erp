@@ -51,3 +51,6 @@
 .section h2 { margin: 0; font-size: var(--text-lg); }
 .row { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: end; }
 .row label { flex: 1 1 160px; }
+
+/* QR codes must stay dark-on-white to scan, in either theme */
+.qr { background: #fff; padding: var(--s-2); border-radius: var(--r-md); border: 1px solid var(--border); }

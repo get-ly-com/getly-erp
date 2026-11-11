@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
-import Skeleton from '@/components/Skeleton';
+import Skeleton, { SkeletonStats } from '@/components/Skeleton';
 import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 
@@ -125,12 +125,12 @@ function HealthApp() {
     return (
       <div className="stack">
         <div className="page-head"><div><h1>Books health check</h1></div></div>
-        <EmptyState icon="check" title="Can’t show the health check" line={problem} action={{ label: 'Try again', onClick: load }} />
+        <div className="card"><EmptyState icon="error" title="Can’t show the health check" line={problem} action={{ label: 'Try again', onClick: load }} /></div>
       </div>
     );
   }
   if (!report) {
-    return <div className="stack" role="status" aria-label="Checking your books"><Skeleton width={240} height={28} /><Skeleton width="100%" height={220} /></div>;
+    return <div className="stack" role="status" aria-label="Checking your books"><Skeleton width={240} height={28} /><SkeletonStats count={3} /><Skeleton width="100%" height={180} /></div>;
   }
 
   const bad = report.findings.filter((f) => f.count > 0);
@@ -147,10 +147,10 @@ function HealthApp() {
         <button type="button" className="button" onClick={load} disabled={busy}>{busy ? 'Checking…' : 'Check again'}</button>
       </div>
 
-      <div className="stats">
-        <div className="card"><span className="muted">Checks passed</span><strong>{good.length} of {report.findings.length}</strong></div>
-        <div className="card"><span className="muted">Need attention</span><strong>{bad.length}</strong></div>
-        <div className="card"><span className="muted">Serious</span><strong>{critical}</strong></div>
+      <div className="stats" aria-live="polite">
+        <div className="card"><div className="stat-label">Checks passed</div><div className="stat-value">{good.length} of {report.findings.length}</div></div>
+        <div className="card"><div className="stat-label">Need attention</div><div className="stat-value">{bad.length}</div></div>
+        <div className="card"><div className="stat-label">Serious</div><div className="stat-value">{critical}</div></div>
       </div>
 
       {bad.length === 0 && (
@@ -163,16 +163,16 @@ function HealthApp() {
         return (
           <section key={f.check} className="card stack">
             <div>
-              <h2>{about.title} <span className={`badge ${f.severity === 'critical' ? 'danger' : 'warning'}`}>{f.severity === 'critical' ? 'Serious' : 'Worth a look'}</span></h2>
+              <h2>{about.title} <span className={`badge ${f.severity === 'critical' ? 'overdue' : 'pending'}`}>{f.severity === 'critical' ? 'Serious' : 'Worth a look'}</span></h2>
               <p>{about.bad} {f.count > 1 && <strong>{f.count} found.</strong>}</p>
               <p className="muted">What to do: {about.fix}</p>
             </div>
             {f.sample.length > 0 && (
               <div className="table-wrap">
-                <table>
-                  <thead><tr>{cols.map((c) => <th key={c}>{LABELS[c] || c}</th>)}</tr></thead>
+                <table aria-label={`${about.title}: examples`}>
+                  <thead><tr>{cols.map((c) => <th key={c} className={MONEY_KEYS.has(c) ? 'num' : undefined}>{LABELS[c] || c}</th>)}</tr></thead>
                   <tbody>
-                    {f.sample.map((row, i) => <tr key={i}>{cols.map((c) => <td key={c}>{show(c, row[c])}</td>)}</tr>)}
+                    {f.sample.map((row, i) => <tr key={i}>{cols.map((c) => <td key={c} className={MONEY_KEYS.has(c) ? 'num' : undefined}>{show(c, row[c])}</td>)}</tr>)}
                   </tbody>
                 </table>
                 {f.count > f.sample.length && <p className="muted">Showing {f.sample.length} of {f.count}.</p>}

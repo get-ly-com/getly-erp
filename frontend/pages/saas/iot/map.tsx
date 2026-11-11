@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, MouseEvent, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { DeviceStatus, PracticeTag, ago, usePoll, useNow } from '@/components/IotKit';
@@ -132,7 +133,7 @@ function IotMapApp() {
         {manager && <button className="primary" onClick={() => setEditing({ shape: 'circle', radius_m: 300 })}><Icon name="plus" size={16} /> New area</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {!data ? (error ? null : <SkeletonTable rows={4} columns={3} />) : (
         <>
@@ -304,7 +305,7 @@ function GeofenceForm({ fence, onClose, onSaved }: { fence: any; onClose: () => 
           </label>
         )}
         <p className="muted">Find a point by right-clicking a place on <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> and choosing “Show address”.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button disabled={busy} className="primary">{fence.id ? 'Save area' : 'Add area'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

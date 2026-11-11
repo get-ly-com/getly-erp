@@ -128,7 +128,7 @@ function ActivitiesApp() {
         ))}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       {tab === 'calendar' ? (
         <div className="card">

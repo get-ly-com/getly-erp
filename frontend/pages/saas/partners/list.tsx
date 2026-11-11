@@ -203,7 +203,7 @@ function PartnerForm({ partner, tiers, onClose, onSaved }: { partner: any | null
           {partner && <label className={s.inlineCheck} style={{ gridColumn: '1 / -1' }}><input type="checkbox" checked={form.portal_enabled} onChange={(e) => set('portal_enabled', e.target.checked)} /> Portal link works</label>}
           <label style={{ gridColumn: '1 / -1' }}>Notes<textarea rows={3} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>{partner ? 'Save' : 'Add partner'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -238,7 +238,7 @@ function TierForm({ tier, onClose, onSaved }: { tier: any | null; onClose: () =>
           <label>Commission %<input required type="number" min="0" max="100" step="0.01" value={form.commission_pct} onChange={(e) => setForm({ ...form, commission_pct: e.target.value })} /></label>
         </div>
         {tier && <p className="muted small">New commission uses the new rate. Commission already worked out stays as it was.</p>}
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>{tier ? 'Save' : 'Add tier'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -286,7 +286,7 @@ function RateForm({ data, onClose, onSaved }: { data: any; onClose: () => void; 
           <label>Commission %<input required type="number" min="0" max="100" step="0.01" value={rate} onChange={(e) => setRate(e.target.value)} /></label>
         </div>
         <p className="muted small">A partner’s own product rate wins over their tier’s. Lines without a product use the partner’s usual rate.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save rate</button>
           <button type="button" onClick={onClose}>Cancel</button>

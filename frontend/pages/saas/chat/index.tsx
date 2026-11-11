@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
+import LoadError from '@/components/LoadError';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import ChatNav, { ChatMessage, STATUS_LABELS, STATUS_STYLES, WA_STATUS, stars, timeText } from '@/components/ChatNav';
@@ -431,7 +432,7 @@ function Thread({ id, team, canned, overview, visible, onChanged, onBack }: {
   if (!chat) {
     return (
       <div className={c.thread}>
-        {error ? <div style={{ padding: 16 }}><p className="error">{error}</p></div> : (
+        {error ? <div style={{ padding: 16 }}><LoadError message={error} onRetry={() => { setError(''); load(true); }} /></div> : (
           <div className={c.messages} aria-busy="true" aria-label="Loading chat">
             {[0, 1, 2, 3].map((n) => (
               <div key={n} className={`${c.row} ${n % 2 ? c.mine : ''}`}>

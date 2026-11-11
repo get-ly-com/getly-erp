@@ -94,7 +94,7 @@ function LeadsApp() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       <div className="card stack">
         <SavedViews entity="lead" filters={filters} onApply={setFilters} />

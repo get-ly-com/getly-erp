@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { SkeletonText } from '@/components/Skeleton';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { openFile } from '@/components/DocsUi';
 import Drawer from '@/components/Drawer';
@@ -197,7 +198,7 @@ function ControlDetail({ control, canEdit, itemsById, fwName, onChanged }: {
       <div className={g.section}>
         <h4>Evidence {canEdit && <button className="small primary" onClick={() => setAdding(true)}>Add evidence</button>}</h4>
         {error && <p className="error">{error}</p>}
-        {!data ? <span className="muted small">Loading…</span> : data.evidence.length === 0
+        {!data ? <span role="status" aria-label="Loading"><SkeletonText lines={2} /></span> : data.evidence.length === 0
           ? <span className="muted small">{control.auto_check ? 'Nothing saved yet. Save today’s check to keep a dated copy.' : 'No evidence yet. Upload a file, add a link, or write what you checked.'}</span>
           : (
             <ul className={g.list}>

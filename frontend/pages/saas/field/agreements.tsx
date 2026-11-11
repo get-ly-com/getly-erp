@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import FieldNav from '@/components/FieldNav';
 import { GLYPHS, Glyph, useOverview } from '@/components/FieldParts';
@@ -75,7 +76,7 @@ function AgreementsApp() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {!rows ? (error ? null : <SkeletonStats count={3} />) : rows.length > 0 && (
         <div className={s.tiles}>
@@ -237,7 +238,7 @@ function AgreementForm({ agreement, jobTypes, onClose, onSaved }: { agreement: a
           </label>
           <label style={{ gridColumn: '1 / -1' }}>Notes for each visit<textarea rows={3} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>{agreement ? 'Save' : 'Create agreement'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

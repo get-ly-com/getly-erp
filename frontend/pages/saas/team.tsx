@@ -61,13 +61,21 @@ function TeamApp() {
 
   const remove = (member: any) => {
     if (window.confirm(`Remove ${member.email} from the company?`)) {
-      run(() => api.delete(`/api/team/members/${member.user_id}`));
+      run(async () => {
+        await api.delete(`/api/team/members/${member.user_id}`);
+        toast.success('Removed from the team', { detail: member.email });
+      });
     }
   };
 
 
   if (!team) {
-    return error ? <p className="error">{error}</p> : (
+    return error ? (
+      <div className="stack">
+        <div className="page-head"><div><h1>Team</h1></div></div>
+        <p className="error" role="alert">We could not load your team. {error} <button className="small" onClick={() => { setError(''); load(); }}>Try again</button></p>
+      </div>
+    ) : (
       <div className="stack" role="status" aria-label="Loading team">
         <div className="page-head"><Skeleton width={120} height={28} /><Skeleton width={150} height={34} /></div>
         <div className="card">
@@ -97,8 +105,8 @@ function TeamApp() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
-      {notice && <p className="notice">{notice}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
+      {notice && <p className="notice" role="status">{notice}</p>}
 
       <div className="card">
         <div className={s.section}>

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -115,7 +116,7 @@ function RepairsApp() {
         {canEdit && <button className="primary" onClick={() => setForm({})}><Icon name="plus" size={16} /> New repair</button>}
       </div>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {!repairs ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>

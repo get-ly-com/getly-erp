@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import { TimeStatus } from '@/components/ProjectForms';
 import ProjectsNav from '@/components/ProjectsNav';
@@ -126,7 +127,7 @@ function TimesheetApp() {
         <span className={s.toolbarEnd}><strong style={{ color: 'var(--text)' }}>{total}</strong> of {capacity} hours{unsent.length > 0 && ` · ${unsent.length} not sent`}</span>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {sheet && (
         <div className={s.week}>

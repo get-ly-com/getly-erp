@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { RuleForm } from '@/components/IotForms';
@@ -96,7 +97,7 @@ function IotRulesApp() {
         {manager && devices.length > 0 && <button className="primary" onClick={() => setOpen({})}><Icon name="plus" size={16} /> New rule</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {rules && rules.length > 0 && (
         <div className={s.toolbar}>

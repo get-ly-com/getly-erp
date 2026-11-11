@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import FieldNav from '@/components/FieldNav';
 import Icon from '@/components/Icon';
@@ -81,7 +82,7 @@ function EstimatesApp() {
         </div>
         {canEdit && <button className="primary" onClick={() => setEditing({})}><Icon name="plus" size={16} /> New estimate</button>}
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {data && list.length > 0 && (
         <div className="stats">
@@ -249,7 +250,7 @@ function EstimateForm({ estimate, jobTypes, currency, onClose, onSaved }: {
           </button>
         )}
         <label>Note for the customer (optional)<textarea rows={2} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions" style={{ marginTop: 0 }}>
           <button className="primary" disabled={busy}>{estimate.id ? 'Save' : 'Create estimate'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

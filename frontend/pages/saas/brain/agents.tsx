@@ -23,7 +23,7 @@ export default function AgentsPage() {
   return <AppShell><Agents /></AppShell>;
 }
 
-type AgentKey = 'collections' | 'purchasing' | 'close' | 'cash';
+type AgentKey = 'collections' | 'purchasing' | 'banking' | 'close' | 'cash';
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
   id: string; agent: AgentKey; title: string; summary: string; items: any[]; total: number; currency: string | null;
@@ -45,6 +45,7 @@ const MODE_TEXT: Record<Policy['mode'], string> = { off: 'Off', suggest: 'Sugges
 const AGENTS: Record<AgentKey, { name: string; icon: string; line: string; auto: boolean; limitLabel?: string }> = {
   collections: { name: 'Collections', icon: 'invoice', line: 'Drafts a reminder for each overdue invoice, in your follow-up wording, with the right step for how late it is.', auto: true, limitLabel: 'Most reminders per run' },
   purchasing: { name: 'Purchasing', icon: 'inventory', line: 'Turns items at their reorder point into draft purchase orders, one per supplier, at the last price paid.', auto: true, limitLabel: 'Most to spend per run' },
+  banking: { name: 'Bank matching', icon: 'finance', line: 'Matches bank lines to the one ledger entry with the same amount on the same account within 7 days. Anything with more than one possible match is left for you.', auto: true, limitLabel: 'Most lines to match per run' },
   close: { name: 'Month-end close', icon: 'accounting', line: 'Lists bank lines that aren’t matched, drafts that aren’t posted and expense claims that aren’t paid.', auto: false },
   cash: { name: 'Spare cash', icon: 'money', line: 'Proposes putting cash the 13-week forecast never needs to work, using the command centre’s own numbers. You place any order yourself.', auto: false }
 };
@@ -415,7 +416,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
           <h3>{x.title}</h3>
           <p className="muted small" style={{ margin: '2px 0 0' }}>{AGENTS[x.agent].name} agent · {when(x.created_at)}{x.created_by_email ? `, run by ${x.created_by_email}` : ''}</p>
         </div>
-        {x.agent !== 'close' && <strong className="num">{money(x.agent === 'cash' ? x.total : total, currency)}</strong>}
+        {x.agent !== 'close' && <strong className="num">{money(x.agent === 'cash' || x.agent === 'banking' ? x.total : total, currency)}</strong>}
       </div>
       <p className="small" style={{ margin: 0 }}>{x.summary}</p>
       {x.agent === 'collections' && <p className="muted small" style={{ margin: 0 }}>{emailConnected && !isDemo ? 'Approving sends these by email.' : `Email ${isDemo ? 'is off in the demo' : 'isn’t connected'}, so approving logs a follow-up for each customer and sends nothing.`}</p>}
@@ -450,6 +451,14 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
                           )}
                         </div>
                       )}
+                    </>
+                  )}
+                  {x.agent === 'banking' && (
+                    <>
+                      <strong>{i.detail || 'Bank line'}</strong> → {i.memo || 'Ledger entry'}
+                      <div className="muted small">
+                        Bank {i.date ? new Date(`${String(i.date).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''} · Ledger {i.entry_date ? new Date(`${String(i.entry_date).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''} · <span className="badge active">{i.confidence}% sure</span>
+                      </div>
                     </>
                   )}
                   {x.agent === 'close' && (
@@ -494,7 +503,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
           <label className="small">Note for the audit trail (optional)<input maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder={x.agent === 'cash' ? 'Why now, or why not' : 'Anything the team should know'} /></label>
           <div className="row-actions">
             <button className="primary" disabled={busy.busy || (x.agent !== 'cash' && skip.length === x.items.length)} onClick={(e) => decide(true, e.currentTarget)}>
-              {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'close' ? 'Accept the checklist' : 'Approve'}
+              {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'banking' ? 'Approve and match' : x.agent === 'close' ? 'Accept the checklist' : 'Approve'}
             </button>
             <button disabled={busy.busy} onClick={() => decide(false)}>Turn down</button>
             {skip.length > 0 && <span className="muted small">{skip.length} left out</span>}

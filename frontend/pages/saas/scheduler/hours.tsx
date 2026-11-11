@@ -64,7 +64,7 @@ function HoursApp() {
     });
   };
 
-  if (!data) return <div className="stack"><SchedulerNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={7} columns={3} />}</div>;
+  if (!data) return <div className="stack"><SchedulerNav />{error ? <p className="error" role="alert">{error} <button className="small" onClick={() => { setError(''); load(); }}>Try again</button></p> : <SkeletonTable rows={7} columns={3} />}</div>;
 
   const team = data.staff.filter((row: any) => row.role !== 'viewer');
   const canEdit = (row: any) => data.can_edit && (data.is_manager || row.user_id === data.me);

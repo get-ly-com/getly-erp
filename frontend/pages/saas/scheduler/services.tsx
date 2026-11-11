@@ -2,6 +2,8 @@ import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import Icon from '@/components/Icon';
 import EmptyState from '@/components/EmptyState';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
+import { toast } from '@/components/Toast';
 import Modal from '@/components/Modal';
 import { priceText } from '@/components/SchedulerForms';
 import SchedulerNav, { LOCATIONS } from '@/components/SchedulerNav';
@@ -18,7 +20,7 @@ const KINDS: Record<string, string> = { text: 'Short answer', long: 'Long answer
 
 function ServiceList() {
   const [data, setData] = useState<any>(null);
-  const [services, setServices] = useState<any[]>([]);
+  const [services, setServices] = useState<any[] | null>(null);
   const [editing, setEditing] = useState<any>(null);
   const [error, setError] = useState('');
 
@@ -39,14 +41,19 @@ function ServiceList() {
 
   const { busy, run: once } = useSubmit();
   // One action at a time, so a double click cannot repeat it
-  const act = (work: () => Promise<any>) => once(async () => {
+  const act = (work: () => Promise<any>, done?: string) => once(async () => {
     try {
       await work();
       await load();
+      if (done) toast.success(done);
     } catch (err: any) {
-      setError(err.message);
+      toast.error('Could not update the service', { detail: err.message });
     }
   });
+  const list = services || [];
+  const live = list.filter((row) => row.is_active).length;
+  const groups = list.filter((row) => row.capacity > 1).length;
+  const paid = list.filter((row) => Number(row.price) > 0).length;
 
   const nameOf = (userId: string) => data?.staff.find((row: any) => row.user_id === userId)?.display_name || 'Former team member';
 
@@ -57,14 +64,26 @@ function ServiceList() {
         <div><h1>Services</h1><p className="muted">What customers can book, how long it takes and who offers it.</p></div>
         {data?.is_manager && <button className="primary" onClick={() => setEditing(blank)}><Icon name="plus" size={16} />Add a service</button>}
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && (
+        <p className="error" role="alert">{error} <button className="small" onClick={() => { setError(''); load(); }}>Try again</button></p>
+      )}
 
+      {!services ? (error ? null : <><SkeletonStats count={4} /><div className="card"><SkeletonTable rows={5} columns={6} /></div></>) : (<>
+      {list.length > 0 && (
+        <div className="stats">
+          <div className="card"><div className="stat-label">Services</div><div className="stat-value">{list.length}</div></div>
+          <div className="card"><div className="stat-label">Bookable now</div><div className="stat-value">{live}</div></div>
+          <div className="card"><div className="stat-label">Group sessions</div><div className="stat-value">{groups}</div></div>
+          <div className="card"><div className="stat-label">Paid</div><div className="stat-value">{paid}</div></div>
+        </div>
+      )}
       <div className="card table-wrap">
         <table>
+          <caption className="sr-only">Services customers can book</caption>
           <thead><tr><th>Service</th><th className="num">Length</th><th className="num">Buffer</th><th className="num">Price</th><th>Where</th><th className="num">Places</th><th>Who offers it</th><th>Status</th><th /></tr></thead>
           <tbody>
-            {services.length === 0 && <tr><td colSpan={9}><EmptyState compact icon="scheduler" title="No services yet" line={'Add what people can book, like "30 minute consultation".'} action={data?.is_manager ? { label: 'Add a service', onClick: () => setEditing(blank) } : undefined} /></td></tr>}
-            {services.map((row) => (
+            {list.length === 0 && <tr><td colSpan={9}><EmptyState compact icon="scheduler" title="No services yet" line={'Add what people can book, like "30 minute consultation".'} action={data?.is_manager ? { label: 'Add a service', onClick: () => setEditing(blank) } : undefined} /></td></tr>}
+            {list.map((row) => (
               <tr key={row.id}>
                 <td className="wrap"><strong>{row.name}</strong>{row.description && <div className="muted">{row.description}</div>}</td>
                 <td className="num">{row.duration_minutes} min</td>
@@ -73,13 +92,13 @@ function ServiceList() {
                 <td>{LOCATIONS[row.location_type]}{row.location_detail ? `: ${row.location_detail}` : ''}</td>
                 <td className="num">{row.capacity > 1 ? `Group, ${row.capacity}` : '1'}{row.questions?.length ? <div className="muted">{row.questions.length} question{row.questions.length === 1 ? '' : 's'}</div> : null}</td>
                 <td className="wrap">{row.staff_ids.length ? row.staff_ids.map(nameOf).join(', ') : 'Anyone who takes bookings'}</td>
-                <td><span className={`badge ${row.is_active ? 'paid' : 'void'}`}>{row.is_active ? 'on' : 'off'}</span></td>
+                <td><span className={`badge ${row.is_active ? 'active' : 'inactive'}`}>{row.is_active ? 'Bookable' : 'Off'}</span></td>
                 <td>
                   {data?.is_manager && (
                     <div className="row-actions">
-                      <button onClick={() => setEditing({ ...row, price: row.price ?? '', duration_minutes: String(row.duration_minutes), buffer_minutes: String(row.buffer_minutes), capacity: String(row.capacity ?? 1), questions: (row.questions || []).map((q: any) => ({ ...q, options: q.options || [] })) })}>Edit</button>
-                      <button onClick={() => act(() => api.put(`/api/scheduler/services/${row.id}`, { ...row, is_active: !row.is_active }))}>{row.is_active ? 'Turn off' : 'Turn on'}</button>
-                      <button className="danger" onClick={() => window.confirm(`Delete ${row.name}?`) && act(() => api.delete(`/api/scheduler/services/${row.id}`))}>Delete</button>
+                      <button className="small" aria-label={`Edit ${row.name}`} onClick={() => setEditing({ ...row, price: row.price ?? '', duration_minutes: String(row.duration_minutes), buffer_minutes: String(row.buffer_minutes), capacity: String(row.capacity ?? 1), questions: (row.questions || []).map((q: any) => ({ ...q, options: q.options || [] })) })}>Edit</button>
+                      <button className="small" onClick={() => act(() => api.put(`/api/scheduler/services/${row.id}`, { ...row, is_active: !row.is_active }), row.is_active ? `${row.name} turned off` : `${row.name} is bookable`)}>{row.is_active ? 'Turn off' : 'Turn on'}</button>
+                      <button className="small danger" aria-label={`Delete ${row.name}`} onClick={() => window.confirm(`Delete ${row.name}? People will no longer be able to book it.`) && act(() => api.delete(`/api/scheduler/services/${row.id}`), 'Service deleted')}>Delete</button>
                     </div>
                   )}
                 </td>
@@ -89,6 +108,7 @@ function ServiceList() {
         </table>
         <p className="muted">The buffer is free time kept after each booking, for travel or tidying up. A service with more than 1 place is a group session: several people book the same time. Only owners and admins can change services.</p>
       </div>
+      </>)}
 
       {editing && data && <ServiceForm initial={editing} staff={data.staff.filter((row: any) => row.set_up)} onClose={() => setEditing(null)} onSaved={load} />}
     </div>
@@ -110,6 +130,7 @@ function ServiceForm({ initial, staff, onClose, onSaved }: { initial: any; staff
         if (form.id) await api.put(`/api/scheduler/services/${form.id}`, form);
         else await api.post('/api/scheduler/services', form);
         await onSaved();
+        toast.success(form.id ? 'Service saved' : 'Service added', { detail: form.name });
         onClose();
       } catch (err: any) {
         setError(err.message);
@@ -151,9 +172,9 @@ function ServiceForm({ initial, staff, onClose, onSaved }: { initial: any; staff
             </label>
           ))}
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
-          <button disabled={busy} className="primary">Save</button>
+          <button disabled={busy} className="primary">{form.id ? 'Save service' : 'Add service'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

@@ -331,7 +331,7 @@ function ModifyDialog({ data, onClose, onSaved }: { data: Detail; onClose: () =>
           ))}
         </div>
         <button type="button" onClick={() => setAdds([...adds, { name: '', ssp_unit: '', recognition: 'over_time', months: '12' }])}>Add an obligation</button>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions"><button className="primary" disabled={busy}>Record the change</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

@@ -83,7 +83,7 @@ function LeadApp() {
   return (
     <div className="stack">
       <CrmNav />
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       {!lead && !error && <RecordSkeleton />}
       {lead && (
         <>

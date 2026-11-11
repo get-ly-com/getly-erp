@@ -125,7 +125,7 @@ function TemplateForm({ start, onClose, onSaved }: { start: Partial<Template>; o
             <p className="notice small">Utility templates are cheaper, but Meta can reclassify one as marketing (and bill it that way) when it reads as promotional. These words might trigger that: {check.risks.join(', ')}.</p>
           )}
         </fieldset>
-        {problem && <p className="error">{problem}</p>}
+        {problem && <p className="error" role="alert">{problem}</p>}
         <div className="form-actions">
           <button type="button" onClick={onClose}>Cancel</button>
           <button className="primary" disabled={busy || !!check?.errors.length}>Save</button>

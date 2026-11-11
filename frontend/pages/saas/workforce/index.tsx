@@ -56,7 +56,7 @@ function WorkforceApp() {
         {canEdit && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> New job request</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error} <button className="small" onClick={() => { setError(''); load(); }}>Try again</button></p>}
 
       {!data ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>

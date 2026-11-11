@@ -104,7 +104,7 @@ function SettingsApp() {
               </div>
               <span className={m.hint}>Copy them from Meta’s pricing for the country you send to. Used for the cost estimate before each campaign.</span>
             </fieldset>
-            {problem && <p className="error">{problem}</p>}
+            {problem && <p className="error" role="alert">{problem}</p>}
             {admin ? <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div> : <p className="muted small">Only an owner or admin can change the connection.</p>}
           </form>
         </section>

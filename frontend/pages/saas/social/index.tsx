@@ -113,7 +113,7 @@ function Planner() {
     return (
       <div className="stack">
         <SocialNav />
-        {error ? <p className="error">{error}</p> : (
+        {error ? <p className="error" role="alert">{error}</p> : (
           <div className="stack" role="status" aria-label="Loading the planner">
             <div className="page-head"><Skeleton width={190} height={28} /><Skeleton width={104} height={34} /></div>
             <SkeletonStats count={4} />
@@ -167,7 +167,7 @@ function Planner() {
         </div>
         {overview.can_edit && <button className="primary" onClick={() => newOn()} disabled={accounts.length === 0}><Icon name="plus" size={16} />New post</button>}
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       {accounts.length === 0 ? (
         <div className="card">

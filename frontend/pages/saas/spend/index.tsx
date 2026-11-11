@@ -90,7 +90,7 @@ function Cards() {
   };
 
   if (!data) {
-    return <div className="stack"><SpendNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={3} columns={5} />}</div>;
+    return <div className="stack"><SpendNav />{error ? <div className="stack" role="alert"><p className="error">{error}</p><div><button type="button" onClick={() => load()}>Try again</button></div></div> : <SkeletonTable rows={3} columns={5} />}</div>;
   }
 
   return (
@@ -107,7 +107,15 @@ function Cards() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
+
+      {data.cards.length > 0 && (
+        <div className="stats">
+          <div className="card"><span className="stat-label">Active cards</span><span className="stat-value">{data.cards.filter((c) => c.is_active).length}</span></div>
+          <a className="card stat-link" href="/saas/spend/transactions"><span className="stat-label">Charges to review</span><span className="stat-value">{data.cards.reduce((sum, c) => sum + Number(c.to_review || 0), 0)}</span></a>
+          <div className="card"><span className="stat-label">Balance owed</span><span className="stat-value">{money(data.cards.reduce((sum, c) => sum + (c.posted - c.paid), 0))}</span></div>
+        </div>
+      )}
 
       {form && (
         <form className="card" onSubmit={save}>

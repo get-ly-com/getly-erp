@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AnalyticsNav, { Ring, day, monthName } from '@/components/AnalyticsNav';
+import ErrorRetry from '@/components/ErrorRetry';
 import AppShell from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
@@ -55,7 +56,7 @@ function GoalsApp() {
     toast.success(fresh.length === 1 ? 'Goal reached' : `${fresh.length} goals reached`, { detail: 'Nice work this month.' });
   }, [data]);
 
-  if (!data) return <div className="stack"><AnalyticsNav />{error ? <p className="error">{error}</p> : (
+  if (!data) return <div className="stack"><AnalyticsNav />{error ? <ErrorRetry message={error} onRetry={() => { setError(''); load(month); }} /> : (
     <div className={a.goals} aria-busy="true">{[0, 1, 2, 3].map((n) => <div key={n} className={a.goalCard}><Skeleton width={84} height={84} radius={999} /><div style={{ display: 'grid', gap: 8 }}><Skeleton width="60%" /><Skeleton width="80%" height={20} /></div></div>)}</div>
   )}</div>;
 

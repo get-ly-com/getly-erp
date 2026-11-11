@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { FilterPills, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
 import { call, ops, pct, qty, useProcure } from '@/components/OpsKit';
@@ -51,7 +52,7 @@ function MatchingApp() {
     <div className="stack">
       <PageHead title="Three-way match" line="Each bill is checked against its purchase order and what actually arrived. Bills that don't match are held until someone looks." />
       <InventoryNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {data && (
         <div className={ops.callout}>

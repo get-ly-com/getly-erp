@@ -171,7 +171,7 @@ function RecordForm({ data, onClose, onSaved }: { data: Data; onClose: () => voi
           <label>Quantity<input required type="number" min="0.001" step="0.001" value={quantity} onChange={(e) => setQuantity(e.target.value)} /></label>
           <label>Note<input maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions"><button className="primary" disabled={busy}>Record usage</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -213,7 +213,7 @@ function TierForm({ addon, onClose, onSaved }: { addon: Addon; onClose: () => vo
           ))}
         </div>
         <button type="button" onClick={() => setRows([...rows, { from_quantity: '', unit_price: '' }])}>Add tier</button>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions"><button className="primary" disabled={busy}>Save tiers</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

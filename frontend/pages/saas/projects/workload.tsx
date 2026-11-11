@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ProjectsNav from '@/components/ProjectsNav';
@@ -64,7 +65,7 @@ function WorkloadApp() {
           </select>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {data && (
         <div className="stats">
@@ -185,7 +186,7 @@ function CapacityForm({ person, onClose, onSaved }: { person: Person; onClose: (
       <form onSubmit={submit}>
         <label>Hours a week<input type="number" min={0} max={100} step={0.5} autoFocus value={hours} onChange={(e) => setHours(e.target.value)} /></label>
         <p className="muted small">Leave it empty to use their hours from HR, or 40 if HR has none. This is the same working week used for shift planning.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
           <button type="button" onClick={onClose}>Cancel</button>
           <button className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>

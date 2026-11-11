@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
+import { SkeletonText } from '@/components/Skeleton';
 import AppShell from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -239,7 +240,7 @@ function RequestDetail({ req, can, onChanged }: { req: Req; can: boolean; onChan
               <li key={ev.id}><div className={g.grow}><span>{ev.note || ev.kind}</span><span className="muted small">{ev.by || 'Someone'}, {when(ev.at)}</span></div></li>
             ))}
           </ul>
-        ) : <p className="muted">Loading…</p>}
+        ) : <div role="status" aria-label="Loading"><SkeletonText lines={4} /></div>}
       </div>
     </div>
   );

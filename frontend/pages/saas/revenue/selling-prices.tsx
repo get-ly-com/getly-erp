@@ -136,7 +136,7 @@ function SspForm({ data, row, onClose, onSaved }: { data: Overview; row?: Ssp; o
           <label>Applies from<input required type="date" value={form.effective_from} onChange={(e) => set('effective_from', e.target.value)} /></label>
         </div>
         <label>Notes<textarea rows={2} maxLength={1000} value={form.notes} onChange={(e) => set('notes', e.target.value)} placeholder="Where the number came from" /></label>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className={`form-actions ${r.row}`}><button className="primary" disabled={busy}>Save</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

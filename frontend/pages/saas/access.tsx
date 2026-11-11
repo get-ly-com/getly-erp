@@ -1,7 +1,8 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import Icon from '@/components/Icon';
-import Skeleton from '@/components/Skeleton';
+import EmptyState from '@/components/EmptyState';
+import Skeleton, { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { accessApi, ACTIONS, Grant, RoleDraft, SCOPES, TIERS } from '@/lib/access';
@@ -44,9 +45,15 @@ function AccessApp() {
   });
 
   if (!data) {
-    return error ? <p className="error">{error}</p> : (
+    return error ? (
+      <div className="stack">
+        <div className="page-head"><div><h1>Access</h1></div></div>
+        <div className="card" role="alert"><EmptyState icon="error" title="Access settings didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
+      </div>
+    ) : (
       <div className="stack" role="status" aria-label="Loading access">
         <Skeleton width={180} height={28} />
+        <SkeletonStats count={4} />
         <Skeleton width="100%" height={220} />
       </div>
     );

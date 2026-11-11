@@ -3,6 +3,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
+import LoadError from '@/components/LoadError';
 import MeetingOutcome from '@/components/MeetingOutcome';
 import Modal from '@/components/Modal';
 import { dayLabel } from '@/components/SchedulerNav';
@@ -96,11 +97,20 @@ function MeetingsApp() {
           </div>
         )}
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <LoadError message={error} onRetry={() => { setError(''); load(); }} />}
 
-      <div className="tabs">
-        <button className={!past ? 'active' : ''} onClick={() => setPast(false)}>Upcoming</button>
-        <button className={past ? 'active' : ''} onClick={() => setPast(true)}>Past and cancelled</button>
+      {meetings && !past && meetings.length > 0 && (
+        <div className="stats" aria-label="Meeting summary">
+          <div className="card"><div className="stat-label">Live now</div><div className="stat-value">{meetings.filter((m) => m.is_live).length}</div></div>
+          <div className="card"><div className="stat-label">Today</div><div className="stat-value">{meetings.filter((m) => m.local_date === setup?.today && m.status === 'scheduled').length}</div></div>
+          <div className="card"><div className="stat-label">Coming up</div><div className="stat-value">{meetings.filter((m) => m.status === 'scheduled').length}</div></div>
+          <div className="card"><div className="stat-label">With customers</div><div className="stat-value">{meetings.filter((m) => m.contacts?.length > 0).length}</div></div>
+        </div>
+      )}
+
+      <div className="tabs" role="tablist" aria-label="Which meetings">
+        <button role="tab" aria-selected={!past} className={!past ? 'active' : ''} onClick={() => { setMeetings(null); setPast(false); }}>Upcoming</button>
+        <button role="tab" aria-selected={past} className={past ? 'active' : ''} onClick={() => { setMeetings(null); setPast(true); }}>Past and cancelled</button>
       </div>
 
       {meetings === null && (
@@ -131,7 +141,7 @@ function MeetingsApp() {
           {meetings.map((meeting) => {
             const date = new Date(`${meeting.local_date}T00:00:00Z`);
             return (
-              <article key={meeting.id} className={`${s.meetingCard} ${meeting.is_live ? s.live : ''}`} style={meeting.status === 'cancelled' ? { opacity: 0.65 } : undefined}>
+              <article key={meeting.id} className={`${s.meetingCard} ${meeting.is_live ? s.live : ''}`} style={meeting.status === 'cancelled' ? { opacity: 0.65 } : undefined} aria-label={`${meeting.title}, ${meeting.local_date} at ${meeting.start_time}`}>
                 <div className={s.dateTile} aria-hidden="true">
                   <small>{date.toLocaleDateString(undefined, { timeZone: 'UTC', month: 'short' })}</small>
                   <strong>{date.getUTCDate()}</strong>
