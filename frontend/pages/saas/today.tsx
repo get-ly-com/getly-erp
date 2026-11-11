@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import BrainTodayCard from '@/components/BrainTodayCard';
+import BusinessPulse from '@/components/BusinessPulse';
 import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -86,6 +87,8 @@ function TodayPage() {
           <Icon name="star" size={14} /> {focus ? 'Focus on: top 3 only' : 'Focus'}
         </button>
       </header>
+
+      {tenant && <BusinessPulse tenant={tenant} />}
 
       {focus ? (
         <div className="today-main" style={{ maxWidth: 760 }}>
