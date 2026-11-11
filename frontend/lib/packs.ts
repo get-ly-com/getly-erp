@@ -39,6 +39,11 @@ export type IndustryPack = {
   workflows?: string[];
   kpis?: string[];
   items?: { sku: string; name: string; price?: number; unit?: string }[];
+  sector?: string;
+  vocabulary?: { customer: string; customers: string; item: string; items: string; order: string; project: string };
+  roles?: string[];
+  coming?: string[];
+  readiness?: 'ready' | 'core_ready';
 };
 
 export async function countryPack(country: string): Promise<CountryPack | null> {

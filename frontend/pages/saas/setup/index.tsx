@@ -4,9 +4,11 @@ import AppShell from '@/components/AppShell';
 import { CountryDetails, IndustryDetails, StatusBadge } from '@/components/PackDetails';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import { rpc } from '@/lib/db';
+import { currentTenantId, rpc } from '@/lib/db';
 import { countryPack, industryPack, type CountryPack, type IndustryPack, type Overview } from '@/lib/packs';
 import useSubmit from '@/lib/useSubmit';
+import { industryCatalog, setIndustryCache, type Catalog, type CatalogIndustry, type MyIndustry } from '@/lib/industry';
+import ist from '@/styles/industry.module.css';
 
 export default function Setup() {
   return <AppShell><Wizard /></AppShell>;
@@ -23,6 +25,8 @@ function Wizard() {
   const [industry, setIndustry] = useState('');
   const [cPack, setCPack] = useState<CountryPack | null>(null);
   const [iPack, setIPack] = useState<IndustryPack | null>(null);
+  const [catalog, setCatalog] = useState<Catalog | null>(null);
+  const [iSearch, setISearch] = useState('');
   const { busy, run } = useSubmit();
 
   const load = useCallback(async () => {
@@ -49,6 +53,17 @@ function Wizard() {
     if (industry) industryPack(industry).then(setIPack).catch((err) => setError(err.message));
   }, [industry]);
 
+  useEffect(() => { industryCatalog().then(setCatalog).catch((err) => setError(err.message)); }, []);
+  const sectors = useMemo(() => {
+    const q = iSearch.trim().toLowerCase();
+    const groups = new Map<string, CatalogIndustry[]>();
+    for (const i of catalog?.industries || []) {
+      if (q && !`${i.name} ${i.summary} ${i.sector} ${i.customers || ''}`.toLowerCase().includes(q)) continue;
+      groups.set(i.sector, [...(groups.get(i.sector) || []), i]);
+    }
+    return Array.from(groups.entries());
+  }, [catalog, iSearch]);
+
   const countries = useMemo(() => {
     const q = search.trim().toLowerCase();
     return (data?.countries || []).filter((c) => !q || c.name.toLowerCase().includes(q) || c.country.toLowerCase() === q);
@@ -57,7 +72,11 @@ function Wizard() {
   const install = () => run(async () => {
     try {
       if (country) await rpc('accounting', 'install_country_pack', { p_country: country });
-      if (industry) await rpc('accounting', 'install_industry_pack', { p_code: industry });
+      if (industry) {
+        await rpc('accounting', 'install_industry_pack', { p_code: industry });
+        const mine = await rpc<MyIndustry>('core', 'my_industry');
+        setIndustryCache(await currentTenantId(), mine);
+      }
       toast.success('Your company is set up');
       await load();
       setStep(3);
@@ -69,7 +88,7 @@ function Wizard() {
   if (!data) return <div className="stack">{error ? <p className="error">{error}</p> : <SkeletonTable rows={6} columns={3} />}</div>;
 
   const selected = data.countries.find((c) => c.country === country);
-  const chosenIndustry = data.industries.find((i) => i.code === industry);
+  const chosenIndustry = catalog?.industries.find((i) => i.code === industry) || data.industries.find((i) => i.code === industry);
   const installedC = data.installed.find((p) => p.kind === 'country' && p.code === country);
 
   return (
@@ -121,16 +140,28 @@ function Wizard() {
       {step === 1 && (
         <div className="stack">
           <h2>What does your company do?</h2>
-          <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))' }}>
-            {data.industries.map((i) => (
-              <button key={i.code} type="button" className={`card${i.code === industry ? ' active' : ''}`}
-                style={{ textAlign: 'left', outline: i.code === industry ? '2px solid var(--accent)' : undefined }}
-                onClick={() => setIndustry(i.code)} aria-pressed={i.code === industry}>
-                <strong>{i.name}</strong>
-                <p className="muted">{i.summary}</p>
-              </button>
-            ))}
-          </div>
+          <p className="muted">{catalog ? `${catalog.industry_count} industries, each ready in any of ${catalog.countries} countries.` : 'Loading industries…'} Pick the closest; you can change it later.</p>
+          <input type="search" placeholder="Search industries, e.g. clinic, school, restaurant" value={iSearch} onChange={(e) => setISearch(e.target.value)} aria-label="Search industries" />
+          {sectors.map(([sector, list]) => (
+            <div key={sector} className={ist.sector}>
+              <h3>{sector}</h3>
+              <div className={ist.grid}>
+                {list.map((i) => (
+                  <button key={i.code} type="button" className={`card ${ist.card}${i.code === industry ? ' active' : ''}`}
+                    style={{ outline: i.code === industry ? '2px solid var(--accent)' : undefined }}
+                    onClick={() => setIndustry(i.code)} aria-pressed={i.code === industry}>
+                    <strong>{i.name}</strong>
+                    <span className="muted">{i.summary}</span>
+                    <span className={`${ist.badge}${i.readiness === 'ready' ? ` ${ist.ready}` : ''}`}
+                      title={i.coming.length ? `Not in GET-LY yet: ${i.coming.join(', ')}` : undefined}>
+                      {i.readiness === 'ready' ? 'Everything ready' : `Ready · ${i.coming.length} extra ${i.coming.length === 1 ? 'feature' : 'features'} coming`}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+          {catalog && sectors.length === 0 && <p className="muted">No industry matches “{iSearch}”. Pick the closest one, or skip.</p>}
           <div className="actions">
             <button type="button" className="ghost" onClick={() => setStep(0)}>Back</button>
             <button type="button" onClick={() => setStep(2)}>{industry ? 'Next' : 'Skip'}</button>

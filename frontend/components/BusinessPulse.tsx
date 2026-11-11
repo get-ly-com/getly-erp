@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
 import { store } from '@/lib/ui';
+import { useIndustry, wordsOf } from '@/lib/industry';
 import styles from '@/styles/pulse.module.css';
 
 // Mission 1, "the 10-second experience": the whole business on one screen, from ONE database call
@@ -30,11 +31,11 @@ const pct = (now = 0, then = 0) => (then ? Math.round(((now - then) / Math.abs(t
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 // The one sentence that matters most right now, worst problem first
-function headline(p: Pulse, m: (n?: number) => string): string {
+function headline(p: Pulse, m: (n?: number) => string, who = 'customer'): string {
   const parts: string[] = [];
   if (p.money_visible && (p.overdue_count || 0) > 0) parts.push(`${plural(p.overdue_count!, 'invoice')} overdue (${m(p.overdue)})`);
-  if (p.tickets_breached > 0) parts.push(`${plural(p.tickets_breached, 'customer')} waiting past your reply time`);
-  else if (p.tickets_unanswered > 0) parts.push(`${plural(p.tickets_unanswered, 'customer')} waiting for a reply`);
+  if (p.tickets_breached > 0) parts.push(`${plural(p.tickets_breached, who)} waiting past your reply time`);
+  else if (p.tickets_unanswered > 0) parts.push(`${plural(p.tickets_unanswered, who)} waiting for a reply`);
   if (p.low_stock_count > 0) parts.push(`${plural(p.low_stock_count, 'item')} running low`);
   if (p.money_visible && (p.payables_late_count || 0) > 0) parts.push(`${plural(p.payables_late_count!, 'bill')} past due`);
   const change = p.money_visible ? pct(p.sales_mtd, p.sales_last_mtd) : null;
@@ -62,6 +63,7 @@ export default function BusinessPulse({ tenant }: { tenant: string }) {
   const [pulse, setPulse] = useState<Pulse | null>(null);
   const [error, setError] = useState('');
   const [ms, setMs] = useState<number | null>(null);
+  const words = wordsOf(useIndustry(tenant));
 
   useEffect(() => {
     if (!tenant) return;
@@ -92,16 +94,16 @@ export default function BusinessPulse({ tenant }: { tenant: string }) {
     list.push(
       { key: 'pipeline', label: 'Pipeline', value: m(pulse.pipeline_weighted), note: `${m(pulse.pipeline)} in ${plural(pulse.pipeline_count, 'open deal')} · won ${m(pulse.won_mtd)} this month`, href: '/saas/crm/pipeline' },
       { key: 'stock', label: 'Running low', value: String(pulse.low_stock_count), note: pulse.low_stock[0] ? `${pulse.low_stock[0].name}: ${pulse.low_stock[0].quantity} left` : 'Stock is above reorder levels', href: '/saas/inventory/reorder', tone: pulse.low_stock_count > 0 ? 'warn' : 'good' },
-      { key: 'support', label: 'Customers waiting', value: String(pulse.tickets_unanswered), note: pulse.tickets_breached > 0 ? `${pulse.tickets_breached} past your reply time` : `${plural(pulse.tickets_open, 'open ticket')}`, href: '/saas/chat/tickets', tone: pulse.tickets_breached > 0 ? 'bad' : pulse.tickets_unanswered > 0 ? 'warn' : 'good' }
+      { key: 'support', label: `${words.customers} waiting`, value: String(pulse.tickets_unanswered), note: pulse.tickets_breached > 0 ? `${pulse.tickets_breached} past your reply time` : `${plural(pulse.tickets_open, 'open ticket')}`, href: '/saas/chat/tickets', tone: pulse.tickets_breached > 0 ? 'bad' : pulse.tickets_unanswered > 0 ? 'warn' : 'good' }
     );
     return list;
-  }, [pulse]);
+  }, [pulse, words.customers]);
 
   if (!pulse && error) return null;
   return (
     <section className={styles.pulse} aria-labelledby="pulse-title" aria-busy={!pulse}>
       <h2 id="pulse-title" className={styles.headline}>
-        {pulse ? headline(pulse, (n) => compactMoney(n || 0, pulse.currency)) : 'Reading your business…'}
+        {pulse ? headline(pulse, (n) => compactMoney(n || 0, pulse.currency), words.customer.toLowerCase()) : 'Reading your business…'}
       </h2>
       <div className={styles.tiles}>
         {pulse
