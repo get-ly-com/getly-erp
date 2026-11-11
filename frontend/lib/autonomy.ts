@@ -22,7 +22,7 @@ export const RISK_CAP: Record<Risk, Level> = { low: 5, medium: 4, high: 3, criti
 export type Action = {
   id: string; name: string; risk: Risk; ceiling: Level; guard: string;
   // Live means a running agent exists today and its level comes from real decisions
-  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'close' | 'cash';
+  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'close' | 'cash';
 };
 export type ModuleAutonomy = { key: string; name: string; path: string; actions: Action[] };
 
@@ -33,7 +33,7 @@ export const MODULES: ModuleAutonomy[] = [
   { key: 'accounting', name: 'Accounting', path: '/saas/accounting', actions: [
     a('ar.remind', 'Send overdue invoice reminders', 'low', 5, 'Stops at legal-notice step; max reminders per run', 'collections'),
     a('bank.match', 'Match bank lines to ledger entries', 'low', 5, 'Only one-to-one exact-amount matches within 7 days; unmatch any time', 'banking'),
-    a('bill.capture', 'Read supplier bills from email into drafts', 'low', 4, 'Drafts only; duplicates blocked'),
+    a('bill.capture', 'Turn read supplier bills into draft bills', 'low', 4, 'Drafts only; matched supplier, no duplicate, no tax to choose', 'bills'),
     a('close.checklist', 'Month-end close checklist and accruals', 'high', 3, 'Never posts to a closed period', 'close'),
     a('journal.post', 'Post journal entries', 'high', 2, 'Two-person approval above limit')
   ]},

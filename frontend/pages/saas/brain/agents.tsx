@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
@@ -24,7 +25,7 @@ export default function AgentsPage() {
   return <AppShell><Agents /></AppShell>;
 }
 
-type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'close' | 'cash';
+type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'close' | 'cash';
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
   id: string; agent: AgentKey; title: string; summary: string; items: any[]; total: number; currency: string | null;
@@ -48,6 +49,7 @@ const AGENTS: Record<AgentKey, { name: string; icon: string; line: string; auto:
   purchasing: { name: 'Purchasing', icon: 'inventory', line: 'Turns items at their reorder point into draft purchase orders, one per supplier, at the last price paid.', auto: true, limitLabel: 'Most to spend per run' },
   banking: { name: 'Bank matching', icon: 'finance', line: 'Matches bank lines to the one ledger entry with the same amount on the same account within 7 days. Anything with more than one possible match is left for you.', auto: true, limitLabel: 'Most lines to match per run' },
   triage: { name: 'Ticket triage', icon: 'chat', line: 'Sets priority, type and team on new support tickets and says why. Team comes from where past tickets like it went.', auto: true, limitLabel: 'Most tickets per run' },
+  bills: { name: 'Supplier bills', icon: 'invoice', line: 'Turns documents the bill inbox has read into draft bills when the supplier is matched, there is no duplicate and no tax to choose. The expense account is the one you used last time for that supplier.', auto: true, limitLabel: 'Most to put on draft bills per run' },
   close: { name: 'Month-end close', icon: 'accounting', line: 'Lists bank lines that aren’t matched, drafts that aren’t posted and expense claims that aren’t paid.', auto: false },
   cash: { name: 'Spare cash', icon: 'money', line: 'Proposes putting cash the 13-week forecast never needs to work, using the command centre’s own numbers. You place any order yourself.', auto: false }
 };
@@ -66,6 +68,7 @@ function Agents() {
   const canRun = account?.canEdit !== false;
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
+  const [openPast, setOpenPast] = useState<Proposal | null>(null);
   const [vendors, setVendors] = useState<{ id: string; name: string }[]>([]);
   const [limits, setLimits] = useState<Limits | null>(null);
   const busy = useSubmit();
@@ -125,6 +128,7 @@ function Agents() {
       </div>
 
       {data && !manager && <p className="notice" style={{ margin: 0 }}>Only owners and admins can approve. You can run the agents and read every proposal.</p>}
+      <p className="sr-only" role="status" aria-live="polite">{busy.busy ? 'Running the agent' : data ? `${pending.length} ${pending.length === 1 ? 'proposal' : 'proposals'} waiting for approval` : ''}</p>
       {data?.is_demo && <p className="muted small" style={{ margin: 0 }}>In the demo nothing is emailed: approving reminders logs the follow-ups so you can see what would happen.</p>}
 
       <div className={p.agents}>
@@ -175,7 +179,8 @@ function Agents() {
               <thead><tr><th>Proposal</th><th>Agent</th><th>Result</th><th>Decided</th></tr></thead>
               <tbody>
                 {past.map((x) => (
-                  <tr key={x.id}>
+                  <tr key={x.id} tabIndex={0} style={{ cursor: 'pointer' }} aria-label={`Open ${x.title}`}
+                    onClick={() => setOpenPast(x)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenPast(x); } }}>
                     <td className="wrap">{x.title}{x.auto && <span className="chip">Auto-run</span>}</td>
                     <td>{AGENTS[x.agent].name}</td>
                     <td className="wrap"><span className={`badge ${STATUS_PILL[x.status]}`}>{STATUS_TEXT[x.status]}</span> <span className="muted small">{x.result?.message || x.result?.error || x.decision_note || ''}</span></td>
@@ -185,6 +190,18 @@ function Agents() {
               </tbody>
             </table>
           </div>
+          <Drawer open={!!openPast} title={openPast?.title} subtitle={openPast ? AGENTS[openPast.agent].name : ''} onClose={() => setOpenPast(null)}
+            footer={<Link className="button primary" href="/saas/brain/autopilot">See autopilot and track record</Link>}>
+            {openPast && (
+              <dl className="stack">
+                <div><dt className="muted small">Result</dt><dd><span className={`badge ${STATUS_PILL[openPast.status]}`}>{STATUS_TEXT[openPast.status]}</span>{openPast.auto && <span className="chip">Auto-run</span>}</dd></div>
+                {(openPast.result?.message || openPast.result?.error) && <div><dt className="muted small">What happened</dt><dd>{openPast.result?.message || openPast.result?.error}</dd></div>}
+                {openPast.decision_note && <div><dt className="muted small">Reason</dt><dd>{openPast.decision_note}</dd></div>}
+                <div><dt className="muted small">Proposed</dt><dd>{when(openPast.created_at)}</dd></div>
+                {openPast.decided_at && <div><dt className="muted small">Decided</dt><dd>{when(openPast.decided_at)}{openPast.decided_by_email ? ` by ${openPast.decided_by_email}` : ''}</dd></div>}
+              </dl>
+            )}
+          </Drawer>
         </Card>
       )}
 
@@ -418,7 +435,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
           <h3>{x.title}</h3>
           <p className="muted small" style={{ margin: '2px 0 0' }}>{AGENTS[x.agent].name} agent · {when(x.created_at)}{x.created_by_email ? `, run by ${x.created_by_email}` : ''}</p>
         </div>
-        {x.agent !== 'close' && x.agent !== 'triage' && <strong className="num">{money(x.agent === 'cash' || x.agent === 'banking' ? x.total : total, currency)}</strong>}
+        {x.agent !== 'close' && x.agent !== 'triage' && <strong className="num">{money(x.agent === 'cash' || x.agent === 'banking' || x.agent === 'bills' ? x.total : total, currency)}</strong>}
       </div>
       <p className="small" style={{ margin: 0 }}>{x.summary}</p>
       {x.agent === 'collections' && <p className="muted small" style={{ margin: 0 }}>{emailConnected && !isDemo ? 'Approving sends these by email.' : `Email ${isDemo ? 'is off in the demo' : 'isn’t connected'}, so approving logs a follow-up for each customer and sends nothing.`}</p>}
@@ -453,6 +470,14 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
                           )}
                         </div>
                       )}
+                    </>
+                  )}
+                  {x.agent === 'bills' && (
+                    <>
+                      <strong>{i.vendor}</strong>{i.bill_number ? ` · ${i.bill_number}` : ''} · <span className="muted">{i.file}</span>
+                      <div className="muted small">
+                        {i.date ? new Date(`${String(i.date).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''}{i.due_date ? ` · due ${new Date(`${String(i.due_date).slice(0, 10)}T00:00:00`).toLocaleDateString()}` : ''} · {i.account} <span className="badge active">{i.account_source}</span> · supplier {i.confidence}% match
+                      </div>
                     </>
                   )}
                   {x.agent === 'triage' && (
@@ -517,7 +542,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
           <label className="small">Note for the audit trail (optional)<input maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder={x.agent === 'cash' ? 'Why now, or why not' : 'Anything the team should know'} /></label>
           <div className="row-actions">
             <button className="primary" disabled={busy.busy || (x.agent !== 'cash' && skip.length === x.items.length)} onClick={(e) => decide(true, e.currentTarget)}>
-              {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'banking' ? 'Approve and match' : x.agent === 'triage' ? 'Approve and update tickets' : x.agent === 'close' ? 'Accept the checklist' : 'Approve'}
+              {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'banking' ? 'Approve and match' : x.agent === 'triage' ? 'Approve and update tickets' : x.agent === 'bills' ? 'Approve and create draft bills' : x.agent === 'close' ? 'Accept the checklist' : 'Approve'}
             </button>
             <button disabled={busy.busy} onClick={() => decide(false)}>Turn down</button>
             {skip.length > 0 && <span className="muted small">{skip.length} left out</span>}
