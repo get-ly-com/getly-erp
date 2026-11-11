@@ -51,7 +51,9 @@ export const GROUPS = [
       { name: 'Budgets', path: '/saas/accounting/budgets' },
       { name: 'Planning', path: '/saas/accounting/planning' },
       { name: 'Allocations', path: '/saas/accounting/allocations' },
-      { name: 'Cost centers', path: '/saas/accounting/cost-centers' }
+      { name: 'Cost centers', path: '/saas/accounting/cost-centers' },
+      { name: 'Funds', path: '/saas/accounting/funds' },
+      { name: 'Grants', path: '/saas/accounting/grants' }
     ]
   },
   {
