@@ -12,7 +12,9 @@ import type { Overview } from '@/lib/packs';
 import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/onboarding.module.css';
 
-const STEPS = ['Welcome', 'Research', 'Company', 'Country', 'Industry', 'Modules', 'Team', 'Brain'] as const;
+const STEPS = ['Welcome', 'Research', 'Company', 'Country', 'Industry', 'Modules', 'Team', 'Plan', 'Install'] as const;
+// What the AI can set up during install. Each one is listed afterwards and can be undone.
+type Auto = 'currency' | 'items' | 'competitors' | 'discovery' | 'brain';
 const HELLOS = ['Hello', 'Bonjour', 'Hola', 'مرحبا', 'Hallo', 'Ciao', 'こんにちは', 'Olá', 'नमस्ते', 'Merhaba'];
 const FOCUS_KEY = 'getly.focus-modules';
 
@@ -80,6 +82,11 @@ export default function Onboarding() {
 
   const [log, setLog] = useState<LogLine[]>([]);
   const [done, setDone] = useState(false);
+  const [auto, setAuto] = useState<Record<Auto, boolean>>({ currency: true, items: true, competitors: true, discovery: true, brain: true });
+  const [made, setMade] = useState<string[]>([]);
+  const [started, setStarted] = useState(0);
+  const [clock, setClock] = useState(0);
+  useEffect(() => { if (!started || done) return; const t = setInterval(() => setClock(Math.round((Date.now() - started) / 1000)), 1000); return () => clearInterval(t); }, [started, done]);
   const [boot, setBoot] = useState(true);
   // An error belongs to the step it happened on
   useEffect(() => { setError(''); }, [step]);
@@ -190,7 +197,9 @@ export default function Onboarding() {
       const words = `${found?.profile.industry || ''} ${found?.profile.summary || ''}`.toLowerCase();
       const hit = words.trim() ? d.industries.find((i) => i.name.toLowerCase().split(/[^a-z]+/).some((w) => w.length > 3 && words.includes(w))) : undefined;
       if (hit && !industry) pickIndustry(hit.code, hit.name);
-      setStep(3);
+      // With research, the AI has already chosen country, industry and modules: show one plan to confirm
+      const sure = found && pc && d.countries.some((c) => c.country === pc);
+      setStep(sure ? 7 : 3);
     });
   };
 
@@ -212,8 +221,11 @@ export default function Onboarding() {
   const settle = (state: LogLine['state']) => setLog((l) => l.map((line, i) => (i === l.length - 1 ? { ...line, state } : line)));
 
   const provision = async () => {
-    setStep(7);
+    setStep(8);
     setLog([]);
+    setMade([]);
+    setStarted(Date.now());
+    setClock(0);
     setDone(false);
     const task = async (text: string, fn: () => Promise<unknown>) => {
       say(text);
@@ -234,7 +246,35 @@ export default function Onboarding() {
     for (const m of team.filter((t) => t.email.trim())) {
       await task(`Inviting ${m.email}`, () => api.post('/api/team/invites', { email: m.email.trim(), role: m.role }));
     }
+    if (found && (auto.currency || auto.items || auto.competitors)) {
+      const offerings = auto.items ? found.profile.offerings : [];
+      const comps = auto.competitors ? found.competitors : [];
+      const parts = [offerings.length ? `${offerings.length} products and services` : '', comps.length ? `${comps.length} competitors to watch in CRM` : ''].filter(Boolean);
+      await task(`Building your catalogue and CRM${parts.length ? `: ${parts.join(', ')}` : ''}`, async () => {
+        const r: any = await rpc('accounting', 'ai_install', { p_plan: {
+          currency: auto.currency ? found.profile.currency : '', offerings, competitors: comps, industry: found.profile.industry
+        } });
+        const out: string[] = [];
+        if (r?.currency) out.push(`Base currency set to ${r.currency}`);
+        if (r?.items) out.push(`${r.items} products and services added to your catalogue`);
+        if (r?.competitors) out.push(`${r.competitors} competitors added to CRM`);
+        setMade((m) => [...m, ...out]);
+      });
+    }
+    if (found && auto.discovery) setMade((m) => [...m, 'Discovery knows your offer and ideal customer']);
+    if (found?.edge.moves.length) setMade((m) => [...m, `${found.edge.moves.length} moves on your Day-1 plan in Today`]);
     await task('Waking the Brain: reading your books, people and pipeline', () => loadOverview());
+    if (auto.brain) {
+      await task('Asking the Brain for its first ideas (you approve every one)', async () => {
+        try {
+          await api.post('/api/brain/think', {});
+          setMade((m) => [...m, 'First Brain ideas waiting for your approval']);
+        } catch (err: any) {
+          if (err?.status === 429) return;
+          throw err;
+        }
+      });
+    }
     setDone(true);
   };
 
@@ -249,7 +289,7 @@ export default function Onboarding() {
     </div>
   );
 
-  const canNext = [true, true, false, Boolean(country), true, modules.length > 0, true, done][step];
+  const canNext = [true, true, false, Boolean(country), true, modules.length > 0, true, Boolean(country), done][step];
 
   return (
     <div className={s.desk}>
@@ -442,10 +482,45 @@ export default function Onboarding() {
             )}
 
             {step === 7 && (
+              <div className={s.scroll}>
+                <div className={s.glyph}><Icon name="sparkle" size={28} /></div>
+                <h1 className={s.h}>Your setup plan</h1>
+                <p className={s.sub}>{found ? `We worked this out from ${found.website}. Check it, untick anything you don’t want, then install.` : 'Check your choices, then install.'} Every change is listed afterwards and can be undone.</p>
+                <div className={s.plan}>
+                  <button type="button" className={s.planRow} onClick={() => setStep(3)}><span>Country</span><strong>{countryName || 'Choose…'}</strong><small>Taxes, chart of accounts, holidays · Change</small></button>
+                  <button type="button" className={s.planRow} onClick={() => setStep(4)}><span>Industry</span><strong>{industryName || 'None yet'}</strong><small>Playbook and agents · Change</small></button>
+                  <button type="button" className={s.planRow} onClick={() => setStep(5)}><span>Modules</span><strong>{modules.length} switched on</strong><small>{PICKABLE.filter((p) => modules.includes(p.key)).slice(0, 5).map((p) => p.name).join(', ')} · Change</small></button>
+                  <button type="button" className={s.planRow} onClick={() => setStep(6)}><span>Team</span><strong>{team.filter((t) => t.email.trim()).length || 'No'} invites</strong><small>Change</small></button>
+                </div>
+                {found && (
+                  <>
+                    <h2 className={s.h2}>The AI will also set up</h2>
+                    <div className={s.autos}>
+                      {([
+                        ['currency', `Base currency ${found.profile.currency || ''}`.trim(), 'Only if you have none yet', !!found.profile.currency],
+                        ['items', `${found.profile.offerings.length} products and services`, found.profile.offerings.slice(0, 3).join(', ') || 'From your website', found.profile.offerings.length > 0],
+                        ['competitors', `${found.competitors.length} competitors in CRM`, 'Tagged “competitor”, with their strengths and weaknesses', found.competitors.length > 0],
+                        ['discovery', 'Your ideal customer in Discovery', found.profile.customers || 'So prospect research starts on the right foot', true],
+                        ['brain', 'The Brain’s first ideas', 'Grounded in your market. Nothing happens until you approve', true]
+                      ] as [Auto, string, string, boolean][]).filter(([, , , show]) => show).map(([key, title, line]) => (
+                        <label key={key} className={`${s.auto} ${auto[key] ? s.autoOn : ''}`}>
+                          <input type="checkbox" checked={auto[key]} onChange={() => setAuto((a) => ({ ...a, [key]: !a[key] }))} />
+                          <span><strong>{title}</strong><small>{line}</small></span>
+                        </label>
+                      ))}
+                    </div>
+                    {found.edge.moves.length > 0 && <p className="muted" style={{ fontSize: 13 }}>Plus a Day-1 plan on Today with {found.edge.moves.length} moves to win against {found.competitors.slice(0, 2).map((c) => c.name).join(' and ') || 'your competitors'}.</p>}
+                  </>
+                )}
+                <p className="muted" style={{ fontSize: 12 }}>Stays off until you choose: Brain autopilot, sending emails, moving money. Approvals stay on.</p>
+              </div>
+            )}
+
+            {step === 8 && (
               <>
-                <div className={s.glyph}><Icon name="brain" size={28} /></div>
-                <h1 className={s.h}>{done ? 'All set. Your ERP is live.' : 'Setting up your company…'}</h1>
-                {!done && <p className={s.eta}>About {Math.max(1, 6 - okCount * 2)} seconds remaining</p>}
+                <div className={`${s.glyph} ${done ? '' : s.pulse}`}><Icon name="brain" size={28} /></div>
+                <h1 className={s.h}>{done ? 'All set. Your business is ready.' : 'Getting your business ready…'}</h1>
+                {!done && <p className={s.eta}>{auto.brain ? 'Usually under a minute' : 'A few seconds'} · {clock}s so far</p>}
                 <p className={s.sub}>{done ? 'The Brain now watches your books, people and pipeline, and will bring you ideas on Today.' : 'This takes a few seconds. Please keep this window open.'}</p>
                 <div className={s.progress} role="progressbar" aria-valuenow={done ? 100 : Math.round((okCount / Math.max(log.length + 1, 1)) * 100)} aria-valuemin={0} aria-valuemax={100}>
                   <div className={s.bar} style={{ width: done ? '100%' : `${Math.min(95, (okCount / Math.max(log.length + 1, 1)) * 100)}%` }} />
@@ -458,6 +533,13 @@ export default function Onboarding() {
                     </li>
                   ))}
                 </ul>
+                {done && made.length > 0 && (
+                  <div className={s.edge}>
+                    <strong>Set up for you by AI</strong>
+                    <ul>{made.map((m) => <li key={m}>{m}</li>)}</ul>
+                    <small className="muted">Review or undo any of it in Setup › Company profile.</small>
+                  </div>
+                )}
               </>
             )}
 
@@ -487,16 +569,16 @@ export default function Onboarding() {
           <div className={s.dots} aria-label={`Step ${step + 1} of ${STEPS.length}`}>
             {STEPS.map((label, i) => <span key={label} className={`${s.dot} ${i === step ? s.dotOn : i < step ? s.dotDone : ''}`} />)}
           </div>
-          {step > 0 && step < 7 && <button type="button" className="ghost" disabled={busy} onClick={() => setStep(step - 1)}>Back</button>}
+          {step > 0 && step < 8 && <button type="button" className="ghost" disabled={busy} onClick={() => setStep(step - 1)}>Back</button>}
           {step === 4 && !industry && <button type="button" className="ghost" onClick={() => setStep(5)}>Skip</button>}
           {step === 1 && !found && !scanning && <button type="button" className="ghost" onClick={() => setStep(2)}>Skip</button>}
           {step === 1 && !found ? (
             <button type="submit" form="research-form" className="primary" disabled={scanning || !website.trim()}>{scanning ? 'Researching…' : 'Research my company'}</button>
           ) : step === 2 ? (
             <button type="submit" form="company-form" className="primary" disabled={busy || !name.trim()}>{busy ? 'Creating…' : 'Continue'}</button>
-          ) : step === 6 ? (
-            <button type="button" className="primary" onClick={provision}>Set up my company</button>
           ) : step === 7 ? (
+            <button type="button" className="primary" disabled={!country} onClick={provision}>Install</button>
+          ) : step === 8 ? (
             <button type="button" className="primary" disabled={!done} onClick={() => { rememberCompany(tenantId); window.location.assign('/saas'); }}>Open Getly</button>
           ) : (
             <button type="button" className="primary" disabled={!canNext} onClick={() => setStep(step + 1)}>{step === 0 ? 'Get started' : 'Continue'}</button>

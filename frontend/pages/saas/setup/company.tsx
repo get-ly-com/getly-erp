@@ -10,6 +10,7 @@ import Icon from '@/components/Icon';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { type CompanyProfile, type Competitor, saveProfile, useCompanyProfile, useFocusModules } from '@/lib/companyProfile';
+import { rpc } from '@/lib/db';
 import { NAV_GROUPS } from '@/lib/nav';
 import { getSupabase } from '@/lib/supabase';
 
@@ -194,7 +195,49 @@ function Profile() {
           {profile?.updated_at && <p className="muted">Last saved {new Date(profile.updated_at).toLocaleString()}</p>}
         </section>
       )}
+      <InstallChanges canEdit={canEdit} />
       <p className="muted" style={{ marginTop: 16 }}><Link href="/saas/brain">Open the Brain</Link> to get ideas based on this profile.</p>
     </div>
+  );
+}
+
+type Change = { id: string; kind: string; label: string; created_at: string; undone_at: string | null };
+
+// Everything the AI set up during install, each with an Undo
+function InstallChanges({ canEdit }: { canEdit: boolean }) {
+  const [rows, setRows] = useState<Change[] | null>(null);
+  const [busy, setBusy] = useState('');
+  const load = () => rpc<Change[]>('accounting', 'install_changes_list').then(setRows).catch(() => setRows([]));
+  useEffect(() => { load(); }, []);
+  if (!rows?.length) return null;
+  const undo = async (row: Change) => {
+    setBusy(row.id);
+    try {
+      await rpc('accounting', 'undo_install_change', { p_id: row.id });
+      toast.success('Undone');
+      await load();
+    } catch (err: any) {
+      toast.error(err.message || 'Couldn’t undo that');
+    } finally {
+      setBusy('');
+    }
+  };
+  return (
+    <section className="card" style={{ marginTop: 16 }}>
+      <h2>Set up for you by AI</h2>
+      <p className="muted">What the Setup Assistant created from your research. Undo anything you don’t want.</p>
+      <ul className="edge-moves">
+        {rows.map((row) => (
+          <li key={row.id}>
+            <label className={row.undone_at ? 'is-done' : ''} style={{ cursor: 'default', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span>{row.label}</span>
+              {row.undone_at ? <small className="muted">Undone</small> : canEdit && (
+                <button type="button" className="ghost small always" disabled={busy === row.id} onClick={() => undo(row)}>{busy === row.id ? 'Undoing…' : 'Undo'}</button>
+              )}
+            </label>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
