@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Meter, Stat } from '@/components/FinanceKit';
+import CashCockpit, { Cockpit } from '@/components/CashCockpit';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -54,6 +55,7 @@ function CommandApp() {
   const [portfolio, setPortfolio] = useState<PortfolioData | null>(null);
   const [market, setMarket] = useState<Market | null>(null);
   const [reminders, setReminders] = useState<Reminders>(null);
+  const [cockpit, setCockpit] = useState<Cockpit | null>(null);
   const [error, setError] = useState('');
 
   const load = useCallback(async () => {
@@ -64,6 +66,7 @@ function CommandApp() {
         rpc<PortfolioData>('treasury', 'portfolio').catch(() => null)
       ]);
       setCentre(cc); setOverview(ov); setPortfolio(pf); setError('');
+      rpc<Cockpit>('treasury', 'cash_cockpit').then(setCockpit).catch(() => setCockpit(null));
       fetch(`/api/finance/market?base=${cc.base}`).then((r) => r.json()).then(setMarket).catch(() => setMarket(null));
       rpc<any>('accounting', 'reminder_overview')
         .then((ro) => setReminders(!ro?.settings?.enabled ? 'off' : ro.email_connected && !ro.is_demo ? 'sending' : 'waiting'))
@@ -125,12 +128,20 @@ function CommandApp() {
       <p className="sr-only" role="status" aria-live="polite">{`Finance health ${m.health} out of 100, ${m.actions.length} ${m.actions.length === 1 ? 'action' : 'actions'} suggested`}</p>
       <div className="stats">
         <Stat label="Cash in the bank" value={money(m.cash, base)} note={m.runway !== null ? `${m.runway.toFixed(1)} months of costs` : 'No costs recorded yet'} />
-        <Stat label="Lowest point, next 13 weeks" value={money(m.low, base)} valueTone={m.low < Number(overview.min_cash) ? -1 : undefined}
-          note={m.lowWeek ? `Week of ${shortDay(m.lowWeek.start)} · minimum ${money(Number(overview.min_cash), base)}` : undefined} />
+        {cockpit ? (() => {
+          const low = cockpit.forecast.weeks.reduce((a, w) => (Number(w.closing) < Number(a.closing) ? w : a), cockpit.forecast.weeks[0]);
+          return <Stat label="Lowest point, next 13 weeks" value={money(Number(low.closing), base)} valueTone={Number(low.closing) < Number(overview.min_cash) ? -1 : undefined}
+            note={`Week of ${shortDay(low.start)}, payroll included · minimum ${money(Number(overview.min_cash), base)}`} />;
+        })() : (
+          <Stat label="Lowest point, next 13 weeks" value={money(m.low, base)} valueTone={m.low < Number(overview.min_cash) ? -1 : undefined}
+            note={m.lowWeek ? `Week of ${shortDay(m.lowWeek.start)} · minimum ${money(Number(overview.min_cash), base)}` : undefined} />
+        )}
         <Stat label="Days to get paid" value={m.dso !== null ? `${Math.round(m.dso)} days` : '-'}
           note={centre.avg_days_to_pay !== null ? `Paid invoices took ${Math.round(Number(centre.avg_days_to_pay))} days on average` : 'No paid invoices yet'} />
         <Stat label="On the table" value={money(worth, base)} valueTone={worth > 0 ? 1 : undefined} note={`a year from the actions below${now ? `, plus ${money(now, base)} overdue to collect now` : ''}`} />
       </div>
+
+      {cockpit && cockpit.forecast?.weeks?.length > 1 && <CashCockpit data={cockpit} canEdit={canEdit} />}
 
       <div className={c.top}>
         <section className={`card ${c.health}`}>
@@ -177,9 +188,9 @@ function CommandApp() {
       </div>
 
       <div className={s.grid2}>
-        <Card title="Cash, next 13 weeks" aside={<Link href="/saas/finance/treasury">Full forecast</Link>}>
-          <MiniForecast weeks={weeks} floor={Number(overview.min_cash)} base={base} />
-          <dl className={s.kv} style={{ marginTop: 12 }}>
+        <Card title="Cash position" aside={<Link href="/saas/finance/treasury">Treasury</Link>}>
+          {!cockpit && <MiniForecast weeks={weeks} floor={Number(overview.min_cash)} base={base} />}
+          <dl className={s.kv} style={{ marginTop: cockpit ? 0 : 12 }}>
             <div><dt>Spare cash the forecast never needs</dt><dd>{money(m.idle, base)}</dd></div>
             <div><dt>Borrowing</dt><dd>{money(m.debt, base)}{m.cover !== null && <span className="muted small"> · interest covered {m.cover.toFixed(1)} times</span>}</dd></div>
             <div><dt>Invested</dt><dd>{money(m.invested, base)} <span className="muted small">at cost</span></dd></div>
