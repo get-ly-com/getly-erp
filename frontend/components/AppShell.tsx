@@ -91,7 +91,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         const account = await boot(savedCompanyId()) as Me;
         if (!account.tenant) {
           cached = null;
-          return router.replace('/onboarding');
+          return router.replace('/saas/setup/quick');
         }
         rememberCompany(account.tenant.id);
         // Two-factor: a sign-in that still owes its code, or a company that asks everyone for one,
@@ -252,7 +252,7 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
   }, []);
 
   const chooseCompany = (id: string) => {
-    if (id === 'new') router.push('/onboarding');
+    if (id === 'new') router.push('/saas/setup/quick?new=1');
     else openCompany(id);
   };
 
