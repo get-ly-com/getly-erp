@@ -37,6 +37,7 @@ export type IndustryPack = {
   modules?: string[];
   accounts?: { code: string; name: string; type: string }[];
   workflows?: string[];
+  workflow_links?: { title: string; href: string }[];
   kpis?: string[];
   items?: { sku: string; name: string; price?: number; unit?: string }[];
   sector?: string;

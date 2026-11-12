@@ -105,7 +105,9 @@ export function IndustryDetails({ pack }: { pack: IndustryPack }) {
       {(pack.roles || []).length > 0 && (
         <div className="card"><h3>Typical roles</h3><p>{pack.roles!.join(', ')}</p></div>
       )}
-      {(pack.workflows || []).length > 0 && (
+      {(pack.workflow_links || []).length > 0 ? (
+        <div className="card"><h3>Go-live checklist</h3><ol>{pack.workflow_links!.map((w) => <li key={w.title}><a href={w.href}>{w.title}</a></li>)}</ol></div>
+      ) : (pack.workflows || []).length > 0 && (
         <div className="card"><h3>Go-live checklist</h3><ul>{pack.workflows!.map((w) => <li key={w}>{w}</li>)}</ul></div>
       )}
       {(pack.coming || []).length > 0 && (
