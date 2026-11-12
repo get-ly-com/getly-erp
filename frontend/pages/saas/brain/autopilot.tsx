@@ -23,7 +23,7 @@ export default function AutopilotPage() {
   return <AppShell><Autopilot /></AppShell>;
 }
 
-type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'ship' | 'winback' | 'margin' | 'billcheck' | 'prepay' | 'markdown' | 'payready' | 'close' | 'cash';
+type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'ship' | 'winback' | 'margin' | 'billcheck' | 'prepay' | 'markdown' | 'payready' | 'cashwatch' | 'close' | 'cash';
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
   id: string; agent: AgentKey; title: string; total: number; items: any[]; status: string; created_at: string;
@@ -52,6 +52,7 @@ const NAMES: Record<AgentKey, { name: string; icon: string; canAuto: boolean }> 
   prepay: { name: 'Payments at risk', icon: 'clock', canAuto: false },
   markdown: { name: 'Slow stock', icon: 'inventory', canAuto: false },
   payready: { name: 'Payroll readiness', icon: 'hr', canAuto: false },
+  cashwatch: { name: 'Cash shortfall', icon: 'bank', canAuto: false },
   close: { name: 'Month-end close', icon: 'accounting', canAuto: false },
   cash: { name: 'Spare cash', icon: 'money', canAuto: false }
 };
@@ -277,6 +278,7 @@ type LearnData = { lessons: Lesson[]; reasons: Record<string, number>; outcomes:
 const REASONS: Record<string, string> = { wrong_timing: 'Wrong timing', wrong_amount: 'Wrong amount', wrong_items: 'Wrong customers or items', not_needed: 'Not needed', other: 'Something else' };
 const lessonText = (l: Lesson) => {
   if (l.kind === 'skip') {
+    if (l.agent === 'cashwatch') return `${l.subject_label || 'This'}: you skipped it ${l.hits} times, so it isn’t suggested again`;
     if (l.agent === 'payready') return `Don’t flag ${l.subject_label || 'this'} before payroll: you skipped it ${l.hits} times`;
     if (l.agent === 'markdown') return `Don’t mark down ${l.subject_label || 'this item'}: you skipped it ${l.hits} times`;
     if (l.agent === 'prepay') return `Don’t send early reminders to ${l.subject_label || 'this customer'}: you skipped them ${l.hits} times`;

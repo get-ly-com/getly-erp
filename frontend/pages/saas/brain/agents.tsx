@@ -25,7 +25,7 @@ export default function AgentsPage() {
   return <AppShell><Agents /></AppShell>;
 }
 
-type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'ship' | 'winback' | 'margin' | 'billcheck' | 'prepay' | 'markdown' | 'payready' | 'close' | 'cash';
+type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'ship' | 'winback' | 'margin' | 'billcheck' | 'prepay' | 'markdown' | 'payready' | 'cashwatch' | 'close' | 'cash';
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
   id: string; agent: AgentKey; title: string; summary: string; items: any[]; total: number; currency: string | null;
@@ -64,6 +64,7 @@ const AGENTS: Record<AgentKey, { name: string; icon: string; line: string; auto:
   prepay: { name: 'Payments at risk', icon: 'clock', line: 'Before invoices fall due, spots the ones likely to be paid late: customers already behind, who usually pay late, are paying slower lately, or got a much bigger invoice than usual. Drafts a friendly reminder you send before the due date.', auto: false },
   markdown: { name: 'Slow stock', icon: 'inventory', line: 'Finds items with over six months of stock for how fast they really sell and proposes a markdown sized to how slow they are, never below cost plus 10% or your price-book floor. Shows the cash tied up. Approving lowers the prices.', auto: false },
   payready: { name: 'Payroll readiness', icon: 'hr', line: 'Before the next pay run, finds people who won’t or can’t be paid, hours clocked on leave days, missing check-outs, long days, overtime over 48 hours a week with its cost, undecided leave and days too many people are off. Approving approves the clean hours.', auto: false },
+  cashwatch: { name: 'Cash shortfall', icon: 'bank', line: 'Reads the 13-week cash forecast and, before cash goes below zero, says when and why, which overdue invoices the forecast is counting on, which bills can wait until after without losing a discount, and what is still left to fund. Approving chases the invoices and records the delays.', auto: false },
   quotes: { name: 'Cold quotes', icon: 'invoice', line: 'Learns how long your customers usually take to accept a quote, then flags sent quotes waiting longer than that or about to expire with nobody in touch for 3 days, and drafts never sent. Drafts the follow-up; you send it from your own mail.', auto: false },
   close: { name: 'Month-end close', icon: 'accounting', line: 'Lists bank lines that aren’t matched, drafts that aren’t posted and expense claims that aren’t paid.', auto: false },
   cash: { name: 'Spare cash', icon: 'money', line: 'Proposes putting cash the 13-week forecast never needs to work, using the command centre’s own numbers. You place any order yourself.', auto: false }
@@ -459,7 +460,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
           <h3>{x.title}</h3>
           <p className="muted small" style={{ margin: '2px 0 0' }}>{AGENTS[x.agent].name} agent · {when(x.created_at)}{x.created_by_email ? `, run by ${x.created_by_email}` : ''}</p>
         </div>
-        {x.agent !== 'close' && x.agent !== 'triage' && x.agent !== 'stock' && x.agent !== 'ship' && <strong className="num">{money(x.agent === 'cash' || x.agent === 'banking' || x.agent === 'bills' || x.agent === 'expenses' || x.agent === 'payroll' || x.agent === 'credit' || x.agent === 'chase' || x.agent === 'renewals' || x.agent === 'quotes' || x.agent === 'season' || x.agent === 'winback' || x.agent === 'margin' || x.agent === 'billcheck' || x.agent === 'prepay' || x.agent === 'markdown' || x.agent === 'payready' ? x.total : total, currency)}</strong>}
+        {x.agent !== 'close' && x.agent !== 'triage' && x.agent !== 'stock' && x.agent !== 'ship' && <strong className="num">{money(x.agent === 'cash' || x.agent === 'banking' || x.agent === 'bills' || x.agent === 'expenses' || x.agent === 'payroll' || x.agent === 'credit' || x.agent === 'chase' || x.agent === 'renewals' || x.agent === 'quotes' || x.agent === 'season' || x.agent === 'winback' || x.agent === 'margin' || x.agent === 'billcheck' || x.agent === 'prepay' || x.agent === 'markdown' || x.agent === 'payready' || x.agent === 'cashwatch' ? x.total : total, currency)}</strong>}
       </div>
       <p className="small" style={{ margin: 0 }}>{x.summary}</p>
       {x.agent === 'collections' && <p className="muted small" style={{ margin: 0 }}>{emailConnected && !isDemo ? 'Approving sends these by email.' : `Email ${isDemo ? 'is off in the demo' : 'isn’t connected'}, so approving logs a follow-up for each customer and sends nothing.`}</p>}
@@ -494,6 +495,13 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
                           )}
                         </div>
                       )}
+                    </>
+                  )}
+                  {x.agent === 'cashwatch' && (
+                    <>
+                      <strong>{i.kind === 'shortfall' ? 'Cash goes below zero' : i.kind === 'at_risk' ? `${i.customer} owes you` : i.kind === 'delay' ? `${i.bill_number} · ${i.vendor}` : 'Still to fund'}</strong> · <span className="num">{money(Number(i.amount), i.currency || currency)}</span> · <span className={`badge ${i.kind === 'shortfall' || i.kind === 'funding' ? 'rejected' : 'pending'}`}>{i.kind === 'shortfall' ? `Week of ${new Date(`${String(i.week_start).slice(0, 10)}T00:00:00`).toLocaleDateString()}` : i.kind === 'at_risk' ? 'Chase it' : i.kind === 'delay' ? 'Pay later' : `Needed by ${new Date(`${String(i.need_by).slice(0, 10)}T00:00:00`).toLocaleDateString()}`}</span>
+                      <div className="muted small">{i.detail}</div>
+                      {i.kind === 'at_risk' && i.if_missing != null && <div className="muted small">If it doesn’t arrive, the low point becomes {money(Number(i.if_missing), i.currency || currency)}</div>}
                     </>
                   )}
                   {x.agent === 'payready' && (
@@ -723,7 +731,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
           <label className="small">Note for the audit trail (optional)<input maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder={x.agent === 'cash' ? 'Why now, or why not' : 'Anything the team should know'} /></label>
           <div className="row-actions">
             <button className="primary" disabled={busy.busy || (x.agent !== 'cash' && skip.length === x.items.length)} onClick={(e) => decide(true, e.currentTarget)}>
-              {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'banking' ? 'Approve and match' : x.agent === 'triage' ? 'Approve and update tickets' : x.agent === 'bills' ? 'Approve and create draft bills' : x.agent === 'expenses' ? 'Approve these claims' : x.agent === 'payroll' ? 'Approve clean pay runs' : x.agent === 'credit' ? 'Invoice orders within credit' : x.agent === 'stock' ? 'Approve and move stock' : x.agent === 'chase' ? 'Record these chases' : x.agent === 'renewals' ? 'Approve these decisions' : x.agent === 'quotes' ? 'Log these follow-ups' : x.agent === 'season' ? 'Make purchase requests' : x.agent === 'ship' ? 'Note these delays' : x.agent === 'winback' ? 'Log these check-ins' : x.agent === 'margin' ? 'Fix these leaks' : x.agent === 'billcheck' ? 'Hold these bills' : x.agent === 'prepay' ? 'Log these reminders' : x.agent === 'markdown' ? 'Lower these prices' : x.agent === 'payready' ? 'Approve clean hours' : x.agent === 'close' ? 'Accept the checklist' : 'Approve'}
+              {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'banking' ? 'Approve and match' : x.agent === 'triage' ? 'Approve and update tickets' : x.agent === 'bills' ? 'Approve and create draft bills' : x.agent === 'expenses' ? 'Approve these claims' : x.agent === 'payroll' ? 'Approve clean pay runs' : x.agent === 'credit' ? 'Invoice orders within credit' : x.agent === 'stock' ? 'Approve and move stock' : x.agent === 'chase' ? 'Record these chases' : x.agent === 'renewals' ? 'Approve these decisions' : x.agent === 'quotes' ? 'Log these follow-ups' : x.agent === 'season' ? 'Make purchase requests' : x.agent === 'ship' ? 'Note these delays' : x.agent === 'winback' ? 'Log these check-ins' : x.agent === 'margin' ? 'Fix these leaks' : x.agent === 'billcheck' ? 'Hold these bills' : x.agent === 'prepay' ? 'Log these reminders' : x.agent === 'markdown' ? 'Lower these prices' : x.agent === 'payready' ? 'Approve clean hours' : x.agent === 'cashwatch' ? 'Chase and delay' : x.agent === 'close' ? 'Accept the checklist' : 'Approve'}
             </button>
             <button disabled={busy.busy} onClick={() => decide(false)}>Turn down</button>
             {skip.length > 0 && <span className="muted small">{skip.length} left out</span>}
