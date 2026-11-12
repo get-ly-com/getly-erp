@@ -44,8 +44,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   try {
     if (req.method === 'POST') {
       const result = await rpc('morning_srv_decide', { p_key: key, p_jti: c.j, p_tenant: c.t, p_user: c.u, p_proposal: c.p, p_approve: !!c.a });
-      const msg = result?.status === 'blocked' ? result?.result?.error : result?.result?.message || result?.message || (c.a ? 'Approved and carried out.' : 'Rejected.');
-      return res.status(200).send(page('Done', `<h1>${c.a ? 'Approved' : 'Rejected'}</h1><p>${esc(msg || '')}</p><p><a href="/saas/brain/agents">Open Get-ly</a></p>`, result?.status === 'blocked' ? 'bad' : 'ok'));
+      const failed = result?.status === 'blocked' || result?.status === 'failed' || !!result?.result?.error;
+      const msg = failed ? (result?.result?.error || 'It couldn’t be carried out.') : result?.result?.message || result?.message || (c.a ? 'Approved and carried out.' : 'Rejected.');
+      const head = failed ? (c.a ? 'Approved, but it didn’t go through' : 'Not rejected') : (c.a ? 'Approved' : 'Rejected');
+      return res.status(200).send(page('Done', `<h1>${head}</h1><p>${esc(msg)}</p><p><a href="/saas/brain/agents">Open Get-ly</a></p>`, failed ? 'bad' : 'ok'));
     }
     if (req.method !== 'GET') { res.setHeader('Allow', 'GET, POST'); return res.status(405).send(page('Not allowed', '<h1>Not allowed</h1>')); }
     const p = await rpc('morning_srv_proposal', { p_key: key, p_tenant: c.t, p_proposal: c.p });

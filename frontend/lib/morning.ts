@@ -80,7 +80,7 @@ export async function writeNote(d: MorningData): Promise<{ text: string; ai: boo
         currency: d.currency, date: d.date,
         cash: d.cash.slice(0, 4).map(({ kind, amount, detail }) => ({ kind, amount, detail })),
         owed_total: d.owed_total, overdue_total: d.overdue_total, top_owing: d.owed.slice(0, 3),
-        waiting_for_approval: d.proposals.map((p) => ({ title: p.title, total: p.total })),
+        waiting_for_approval: d.proposals.map((p) => ({ title: p.title, amount: ['close', 'triage', 'chase'].includes(p.agent) ? null : p.total })),
         tasks_due: d.tasks.map((t) => ({ title: t.title, late: t.overdue }))
       }) }]
     });
@@ -147,7 +147,8 @@ export function renderMorning(d: MorningData, note: string, links: Links, origin
   if (d.proposals.length) {
     d.proposals.slice(0, 10).forEach((p) => {
       const l = links[p.id];
-      const amount = p.total ? ` · ${fmt(p.total, p.currency || cur)}` : '';
+      // Some agents keep a count, not money, in total
+      const amount = p.total && !['close', 'triage', 'chase'].includes(p.agent) ?` · ${fmt(p.total, p.currency || cur)}` : '';
       parts.push(`<div style="border:1px solid ${LINE};border-radius:8px;padding:12px;margin:8px 0">
         <div style="font-size:14px;font-weight:600;color:${INK}">${esc(p.title)}${esc(amount)}</div>
         <div style="font-size:13px;color:${MUTED};margin:4px 0 10px">${esc(p.summary)}</div>
