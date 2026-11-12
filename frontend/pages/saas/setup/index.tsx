@@ -30,6 +30,15 @@ function Wizard() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [iSearch, setISearch] = useState('');
   const { busy, run } = useSubmit();
+  const [hasSample, setHasSample] = useState(false);
+  useEffect(() => { rpc<boolean>('accounting', 'has_sample_data').then((v) => setHasSample(v === true)).catch(() => undefined); }, []);
+  const removeSample = () => run(async () => {
+    try {
+      const r = await rpc<{ left: number }>('accounting', 'remove_sample_data');
+      setHasSample(r.left > 0);
+      toast.success(r.left > 0 ? 'Most sample data removed; a few rows are still linked to your own records' : 'Sample data removed');
+    } catch (err: any) { setError(err.message); }
+  });
 
   const load = useCallback(async () => {
     try {
@@ -100,7 +109,11 @@ function Wizard() {
           <h1>Set up your company</h1>
           <p className="muted">Pick your country and industry. We add the local taxes, holidays and accounts you need, and never change anything you have already set.</p>
         </div>
-        <div className="actions"><Link href="/saas/setup/packs" className="button ghost">Browse packs</Link></div>
+        <div className="actions">
+          {hasSample && <button type="button" className="ghost" disabled={busy} onClick={removeSample}>Remove sample data</button>}
+          <Link href="/saas/setup/quick" className="button ghost">Quick start</Link>
+          <Link href="/saas/setup/packs" className="button ghost">Browse packs</Link>
+        </div>
       </div>
 
       <div className="tabs" role="tablist">
