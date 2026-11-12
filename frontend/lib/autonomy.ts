@@ -22,7 +22,7 @@ export const RISK_CAP: Record<Risk, Level> = { low: 5, medium: 4, high: 3, criti
 export type Action = {
   id: string; name: string; risk: Risk; ceiling: Level; guard: string;
   // Live means a running agent exists today and its level comes from real decisions
-  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'close' | 'cash';
+  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'close' | 'cash';
 };
 export type ModuleAutonomy = { key: string; name: string; path: string; actions: Action[] };
 
@@ -51,6 +51,7 @@ export const MODULES: ModuleAutonomy[] = [
   { key: 'procurement', name: 'Procurement', path: '/saas/procurement', actions: [
     a('rfq.send', 'Send requests for quote to suppliers', 'low', 4, 'Approved supplier list only'),
     a('po.approve', 'Approve purchase orders', 'high', 3, 'Within budget line and safe limit'),
+    a('po.chase', 'Chase late supplier deliveries', 'low', 3, 'Drafts the email; you send it from your own mail; once every 3 days per order', 'chase'),
     a('supplier.onboard', 'Onboard a new supplier', 'high', 2, 'Bank details verified by a person')
   ]},
   { key: 'crm', name: 'CRM', path: '/saas/crm', actions: [
