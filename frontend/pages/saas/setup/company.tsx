@@ -229,7 +229,7 @@ function InstallChanges({ canEdit }: { canEdit: boolean }) {
       <ul className="edge-moves">
         {rows.map((row) => (
           <li key={row.id}>
-            <label className={row.undone_at ? 'is-done' : ''} style={{ cursor: 'default', justifyContent: 'space-between', alignItems: 'center' }}>
+            <label className={row.undone_at ? 'is-done' : ''} style={{ display: 'flex', cursor: 'default', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
               <span>{row.label}</span>
               {row.undone_at ? <small className="muted">Undone</small> : canEdit && (
                 <button type="button" className="ghost small always" disabled={busy === row.id} onClick={() => undo(row)}>{busy === row.id ? 'Undoing…' : 'Undo'}</button>
