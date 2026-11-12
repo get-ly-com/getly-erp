@@ -141,8 +141,52 @@ function IntercompanyApp() {
               </table>
             )}
           </section>
+          <GroupCash />
         </>
       )}
     </>
+  );
+}
+
+type CashRow = { id: string; name: string; currency: string; opening: number; closing: number;
+  group_opening: number; group_in: number; group_out: number; fx_effect: number; group_closing: number };
+type Cash = { currency: string; companies: CashRow[];
+  totals: { opening: number; cash_in: number; cash_out: number; fx_effect: number; closing: number } };
+
+function GroupCash() {
+  const [from, setFrom] = useState(`${today().slice(0, 4)}-01-01`);
+  const [to, setTo] = useState(today());
+  const [cash, setCash] = useState<Cash | null>(null);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    rpc<Cash>('accounting', 'consolidated_cash', { p_from: from, p_to: to })
+      .then((c) => { setCash(c); setError(''); })
+      .catch((e: any) => setError(e.message || 'Could not load group cash'));
+  }, [from, to]);
+  return (
+    <section className="card">
+      <h2>Group cash</h2>
+      <p className="muted">Opening at the rate the day before, money in and out at the average rate, closing at the closing rate.</p>
+      <div className="form-grid">
+        <label>From<input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
+        <label>To<input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>
+      </div>
+      {error && <ErrorNotice message={error} />}
+      {!cash ? <SkeletonTable /> : (
+        <table>
+          <thead><tr><th>Company</th><th>Own currency closing</th><th>Opening</th><th>In</th><th>Out</th><th>Exchange effect</th><th>Closing ({cash.currency})</th></tr></thead>
+          <tbody>
+            {cash.companies.map((c) => (
+              <tr key={c.id}>
+                <td>{c.name}</td><td>{c.currency} {num(c.closing)}</td><td>{num(c.group_opening)}</td><td>{num(c.group_in)}</td>
+                <td>{num(c.group_out)}</td><td>{num(c.fx_effect)}</td><td>{num(c.group_closing)}</td>
+              </tr>
+            ))}
+            <tr><th>Group</th><th /><th>{num(cash.totals.opening)}</th><th>{num(cash.totals.cash_in)}</th><th>{num(cash.totals.cash_out)}</th>
+              <th>{num(cash.totals.fx_effect)}</th><th>{num(cash.totals.closing)}</th></tr>
+          </tbody>
+        </table>
+      )}
+    </section>
   );
 }
