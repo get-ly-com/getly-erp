@@ -299,11 +299,15 @@ function RegisterApp() {
       if (!cardPayment) { setProblem('The card payment did not go through, so the sale was not rung up.'); return; }
     }
     try {
-      const result: any = giftUsed > 0
-        ? await rpc('commerce', 'register_gift_card_sale', { p_data: { ...saleData, gift_code: gift!.code, gift_amount: giftUsed } })
-        : await rpc('commerce', 'restaurant_sale_once', { p_client_id: id, p_data: saleData, p_rung_at: new Date().toISOString() });
+      const giftData = giftUsed > 0 ? { ...saleData, gift_code: gift!.code, gift_amount: giftUsed } : saleData;
+      // Prescription medicines go through one database call that checks the prescription before the sale is saved
+      const result: any = rxLines.length
+        ? await rpc('commerce', 'pharmacy_sale', { p_client_id: id, p_data: giftData, p_rung_at: new Date().toISOString(), p_prescription: rxId || null })
+        : giftUsed > 0
+          ? await rpc('commerce', 'register_gift_card_sale', { p_data: giftData })
+          : await rpc('commerce', 'restaurant_sale_once', { p_client_id: id, p_data: saleData, p_rung_at: new Date().toISOString() });
       if (cardPayment && result?.id) rpc('commerce', 'link_card_payment', { p_payment: cardPayment.id, p_order: result.id }).catch(() => null);
-      if (result?.id && (rxLines.length || cdLines.length)) {
+      if (result?.id && !rxLines.length && cdLines.length) {
         try {
           await rpc('commerce', 'pharmacy_record_sale', { p_order: result.id, p_prescription: rxId || null });
         } catch (err: any) {
