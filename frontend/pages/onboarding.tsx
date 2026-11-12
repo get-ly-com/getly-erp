@@ -81,6 +81,16 @@ export default function Onboarding() {
   const [log, setLog] = useState<LogLine[]>([]);
   const [done, setDone] = useState(false);
   const [boot, setBoot] = useState(true);
+  // An error belongs to the step it happened on
+  useEffect(() => { setError(''); }, [step]);
+  // An industry that was already installed still suggests its modules
+  useEffect(() => {
+    if (step !== 5 || !industry || modules.length !== ALWAYS.length) return;
+    const label = overview?.industries.find((i) => i.code === industry)?.name || '';
+    const extra = SUGGEST.find(([re]) => re.test(`${industry} ${label}`))?.[1] || [];
+    const known = new Set(PICKABLE.map((p) => p.key));
+    if (extra.length) setModules((m) => Array.from(new Set([...m, ...extra.filter((k) => known.has(k))])));
+  }, [step]);
   useEffect(() => { const t = setTimeout(() => setBoot(false), 1800); return () => clearTimeout(t); }, []);
 
   useEffect(() => {
