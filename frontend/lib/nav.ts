@@ -89,6 +89,7 @@ const P = {
   setup: { key: 'setup', name: 'Setup', path: '/saas/setup', icon: 'settings', sections: [{ name: 'Get started', path: '/saas/setup' }, { name: 'Company profile', path: '/saas/setup/company' }, { name: 'Import data', path: '/saas/setup/import' }, { name: 'Country and industry packs', path: '/saas/setup/packs' }], words: 'company profile website competitors research edge onboarding wizard get started country pack industry pack implementation migrate import quickbooks xero tally sage opening balances' },
   access: { key: 'access', name: 'Access', path: '/saas/access', icon: 'governance', words: 'permissions roles super admin rbac security segregation of duties sod break glass delegation access review mfa field security' },
   security: { key: 'security', name: 'Security', path: '/saas/security', icon: 'governance', words: 'two step two factor 2fa mfa authenticator totp password sign in verify' },
+  morning: { key: 'morning', name: 'Morning summary', path: '/saas/morning', icon: 'today', words: 'daily email digest briefing morning summary cash shortfall who owes approvals whatsapp send time' },
   team: { key: 'team', name: 'Team and settings', path: '/saas/team', icon: 'settings', key2: 'u', words: 'members invite roles company' },
 
   // Shortcuts: each opens the product that already does this job
@@ -123,7 +124,7 @@ export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
 ];
 
 // Pinned to the bottom of the sidebar
-export const NAV_FOOT: NavProduct[] = [P.access, P.security, P.team];
+export const NAV_FOOT: NavProduct[] = [P.access, P.security, P.morning, P.team];
 
 export const ALL_PRODUCTS: NavProduct[] = [...NAV_GROUPS.flatMap(({ items }) => items), ...NAV_FOOT];
 
