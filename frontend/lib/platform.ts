@@ -12,6 +12,7 @@ export type PlatformUser = {
 export const platformApi = {
   isAdmin: () => call<boolean>('platform_admin_me'),
   overview: () => call('platform_overview'),
+  traction: () => call('platform_traction'),
   users: (query: string, limit = 50, offset = 0) => call<{ total: number; rows: PlatformUser[] }>('platform_users', { p_query: query || null, p_limit: limit, p_offset: offset }),
   companies: (query: string) => call<any[]>('platform_companies', { p_query: query || null }),
   admins: () => call<any[]>('platform_admins'),
