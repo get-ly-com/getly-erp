@@ -1,0 +1,288 @@
+import { FormEvent, useCallback, useEffect, useState } from 'react';
+import AppShell from '@/components/AppShell';
+import Skeleton from '@/components/Skeleton';
+import { toast } from '@/components/Toast';
+import { formatDate } from '@/lib/api';
+import { PlatformUser, platformApi, randomPassword } from '@/lib/platform';
+import useSubmit from '@/lib/useSubmit';
+import a from '@/styles/access.module.css';
+
+// Platform admin panel: every user and every company on Get-ly, for the platform's own staff.
+// Reached by URL (/saas/platform). Anyone not on the platform admin list sees nothing.
+export default function Platform() {
+  return <AppShell><PlatformApp /></AppShell>;
+}
+
+const TABS = [['overview', 'Overview'], ['users', 'Users'], ['companies', 'Companies'], ['admins', 'Platform admins'], ['audit', 'Audit log']] as const;
+type Tab = typeof TABS[number][0];
+
+function PlatformApp() {
+  const [allowed, setAllowed] = useState<boolean | null>(null);
+  const [tab, setTab] = useState<Tab>('overview');
+  useEffect(() => { platformApi.isAdmin().then((v) => setAllowed(Boolean(v))).catch(() => setAllowed(false)); }, []);
+
+  if (allowed === null) return <div className="stack" role="status" aria-label="Loading"><Skeleton width={220} height={28} /><Skeleton width="100%" height={160} /></div>;
+  if (!allowed) return <div className="stack"><h1>Not available</h1><p className="muted">This page is for the platform&apos;s own admins.</p></div>;
+
+  return (
+    <div className="stack">
+      <div className="page-head">
+        <div>
+          <h1>Platform admin</h1>
+          <p className="muted">Every user and company on Get-ly. Every action here is recorded in the audit log.</p>
+        </div>
+      </div>
+      <div className="tabs" role="tablist">
+        {TABS.map(([key, label]) => (
+          <button key={key} role="tab" aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>
+        ))}
+      </div>
+      {tab === 'overview' && <OverviewTab />}
+      {tab === 'users' && <UsersTab />}
+      {tab === 'companies' && <CompaniesTab />}
+      {tab === 'admins' && <AdminsTab />}
+      {tab === 'audit' && <AuditTab />}
+    </div>
+  );
+}
+
+// One action at a time; reload after each so the screen always shows the database
+function useAct(reload: () => Promise<unknown>) {
+  const { busy, run: once } = useSubmit();
+  const act = (action: () => Promise<unknown>, done: string) => once(async () => {
+    try {
+      await action();
+      toast.success(done);
+      await reload();
+    } catch (err: any) {
+      toast.error(err.message);
+    }
+  });
+  return { busy, act };
+}
+
+// ------------------------------------------------------------------ Overview
+function OverviewTab() {
+  const [d, setD] = useState<any>(null);
+  useEffect(() => { platformApi.overview().then(setD).catch((err) => toast.error(err.message)); }, []);
+  if (!d) return <Skeleton width="100%" height={140} />;
+  const max = Math.max(1, ...d.signups.map((s: any) => s.n));
+  return (
+    <div className="stack">
+      <div className={a.kpis}>
+        <div className={a.kpi}><strong>{d.users}</strong><span>Users</span></div>
+        <div className={a.kpi}><strong>{d.users_7d}</strong><span>New in 7 days</span></div>
+        <div className={a.kpi}><strong>{d.active_30d}</strong><span>Signed in, last 30 days</span></div>
+        <div className={a.kpi}><strong>{d.companies_active}</strong><span>Active companies</span></div>
+        <div className={a.kpi}><strong className={d.companies_suspended ? a.no : ''}>{d.companies_suspended}</strong><span>Suspended companies</span></div>
+        <div className={a.kpi}><strong className={d.suspended_users ? a.no : ''}>{d.suspended_users}</strong><span>Suspended users</span></div>
+        <div className={a.kpi}><strong>{d.with_two_step}</strong><span>Using two-step sign-in</span></div>
+        <div className={a.kpi}><strong>{d.unconfirmed}</strong><span>Email not confirmed</span></div>
+      </div>
+      <div className="card">
+        <div className={a.section}>
+          <h2>Sign-ups, last 30 days</h2>
+          <div style={{ display: 'flex', alignItems: 'end', gap: 3, height: 90 }} role="img" aria-label="Sign-ups per day">
+            {d.signups.map((s: any) => (
+              <div key={s.day} title={`${s.day}: ${s.n}`} style={{ flex: 1, height: `${Math.max(4, (s.n / max) * 100)}%`, background: s.n ? 'var(--accent)' : 'var(--border)', borderRadius: 2 }} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ Users
+function UsersTab() {
+  const [query, setQuery] = useState('');
+  const [data, setData] = useState<{ total: number; rows: PlatformUser[] } | null>(null);
+  const [page, setPage] = useState(0);
+  const [pw, setPw] = useState<{ user: PlatformUser; password: string; confirm: string } | null>(null);
+  const SIZE = 25;
+  const load = useCallback(() => platformApi.users(query, SIZE, page * SIZE).then(setData).catch((err) => toast.error(err.message)), [query, page]);
+  useEffect(() => { load(); }, [load]);
+  const { busy, act } = useAct(load);
+
+  const submitPassword = (event: FormEvent) => {
+    event.preventDefault();
+    if (!pw) return;
+    act(async () => { await platformApi.setPassword(pw.user.id, pw.password); setPw(null); }, 'Password set. They are signed out everywhere.');
+  };
+
+  return (
+    <div className="card">
+      <div className={a.row}>
+        <label>Search by email<input value={query} onChange={(e) => { setQuery(e.target.value); setPage(0); }} placeholder="name@company.com" /></label>
+        <span className="muted">{data ? `${data.total} users` : ''}</span>
+      </div>
+
+      {pw && (
+        <form onSubmit={submitPassword} className={a.section}>
+          <h2>Set a password for {pw.user.email}</h2>
+          <p className="muted">
+            Use this when someone is locked out. They are signed out everywhere and should change it after signing in. Share it in person or by phone,
+            not by email or chat. It is never saved in the audit log.
+          </p>
+          <div className={a.row}>
+            <label>New password (10+ characters, letters and numbers)
+              <input required autoComplete="new-password" value={pw.password} onChange={(e) => setPw({ ...pw, password: e.target.value })} />
+            </label>
+            <button type="button" className="ghost" onClick={() => setPw({ ...pw, password: randomPassword() })}>Generate one</button>
+          </div>
+          <div className={a.row}>
+            <label>Type their email to confirm<input required value={pw.confirm} onChange={(e) => setPw({ ...pw, confirm: e.target.value })} placeholder={pw.user.email} /></label>
+            <button className="primary" disabled={busy || pw.confirm.trim().toLowerCase() !== pw.user.email.toLowerCase() || pw.password.length < 10}>Set password</button>
+            <button type="button" className="ghost" onClick={() => setPw(null)}>Cancel</button>
+          </div>
+        </form>
+      )}
+
+      {!data ? <Skeleton width="100%" height={160} /> : (
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>User</th><th>Companies</th><th>Joined</th><th>Last sign-in</th><th>Status</th><th /></tr></thead>
+            <tbody>
+              {data.rows.length === 0 && <tr><td colSpan={6} className="muted">No users match.</td></tr>}
+              {data.rows.map((u) => (
+                <tr key={u.id}>
+                  <td>
+                    <strong>{u.email}</strong>
+                    <div className={a.pills}>
+                      {u.platform_admin && <span className="badge info">platform admin</span>}
+                      {u.two_step && <span className="badge approved">two-step</span>}
+                      {!u.confirmed && <span className="badge pending">email unconfirmed</span>}
+                    </div>
+                  </td>
+                  <td>{u.companies.length === 0 ? <span className="muted">none</span> : u.companies.map((c) => (
+                    <div key={c.tenant_id}>{c.name} <span className="muted">· {c.role}{c.active ? '' : ' · suspended'}</span></div>
+                  ))}</td>
+                  <td>{formatDate(u.created_at)}</td>
+                  <td>{u.last_sign_in_at ? formatDate(u.last_sign_in_at) : <span className="muted">never</span>}</td>
+                  <td><span className={`badge ${u.suspended ? 'rejected' : 'approved'}`}>{u.suspended ? 'suspended' : 'active'}</span></td>
+                  <td>
+                    {!u.platform_admin && (
+                      <span className="row-actions">
+                        <button className="small ghost" disabled={busy} onClick={() => setPw({ user: u, password: '', confirm: '' })}>Set password</button>
+                        <button className="small ghost" disabled={busy} onClick={() => act(() => platformApi.signOutUser(u.id), 'Signed out everywhere')}>Sign out</button>
+                        {u.suspended ? (
+                          <button className="small ghost" disabled={busy} onClick={() => act(() => platformApi.suspendUser(u.id, false), 'User reinstated')}>Reinstate</button>
+                        ) : (
+                          <button className="small ghost danger" disabled={busy}
+                            onClick={() => { const reason = window.prompt(`Suspend ${u.email}? They are signed out and cannot sign in. Reason (optional):`); if (reason !== null) act(() => platformApi.suspendUser(u.id, true, reason), 'User suspended'); }}>Suspend</button>
+                        )}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {data && data.total > SIZE && (
+        <div className={a.row}>
+          <button className="ghost" disabled={page === 0} onClick={() => setPage(page - 1)}>Previous</button>
+          <span className="muted">Page {page + 1} of {Math.ceil(data.total / SIZE)}</span>
+          <button className="ghost" disabled={(page + 1) * SIZE >= data.total} onClick={() => setPage(page + 1)}>Next</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ Companies
+function CompaniesTab() {
+  const [query, setQuery] = useState('');
+  const [rows, setRows] = useState<any[] | null>(null);
+  const load = useCallback(() => platformApi.companies(query).then(setRows).catch((err) => toast.error(err.message)), [query]);
+  useEffect(() => { load(); }, [load]);
+  const { busy, act } = useAct(load);
+
+  return (
+    <div className="card">
+      <div className={a.row}><label>Search by company name<input value={query} onChange={(e) => setQuery(e.target.value)} /></label></div>
+      {!rows ? <Skeleton width="100%" height={140} /> : rows.length === 0 ? <p className="muted">No companies match.</p> : rows.map((c) => (
+        <div key={c.id} className={a.section}>
+          <h2>{c.name} <span className={`badge ${c.active ? 'approved' : 'rejected'}`}>{c.active ? 'active' : 'suspended'}</span>
+            <span className="muted"> · {c.members} {c.members === 1 ? 'person' : 'people'} · since {formatDate(c.created_at)}</span></h2>
+          {c.people.map((p: any) => (
+            <div key={p.user_id} className={a.rule}>
+              <strong>{p.email}</strong>{p.suspended && <span className="badge rejected">suspended</span>}
+              <select aria-label={`Role for ${p.email}`} value={p.role} disabled={busy}
+                onChange={(e) => act(() => platformApi.setMemberRole(c.id, p.user_id, e.target.value), 'Role changed')}>
+                {['owner', 'admin', 'accountant', 'viewer'].map((r) => <option key={r}>{r}</option>)}
+              </select>
+              <button className="small ghost danger" disabled={busy}
+                onClick={() => window.confirm(`Remove ${p.email} from ${c.name}?`) && act(() => platformApi.removeMember(c.id, p.user_id), 'Removed')}>Remove</button>
+            </div>
+          ))}
+          <div>
+            {c.active ? (
+              <button className="ghost danger" disabled={busy}
+                onClick={() => { const reason = window.prompt(`Suspend ${c.name}? Its API keys and automations stop. Reason (optional):`); if (reason !== null) act(() => platformApi.setCompanyActive(c.id, false, reason), 'Company suspended'); }}>Suspend company</button>
+            ) : (
+              <button className="primary" disabled={busy} onClick={() => act(() => platformApi.setCompanyActive(c.id, true), 'Company reactivated')}>Reactivate company</button>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ Platform admins
+function AdminsTab() {
+  const [rows, setRows] = useState<any[] | null>(null);
+  const [email, setEmail] = useState('');
+  const load = useCallback(() => platformApi.admins().then(setRows).catch((err) => toast.error(err.message)), []);
+  useEffect(() => { load(); }, [load]);
+  const { busy, act } = useAct(load);
+  if (!rows) return <Skeleton width="100%" height={100} />;
+  return (
+    <div className="card">
+      <div className={a.section}>
+        <h2>Platform admins</h2>
+        <p className="muted">These accounts can open this panel. They sign in with their normal Get-ly email and password.</p>
+        {rows.map((r) => (
+          <div key={r.user_id} className={a.rule}>
+            <strong>{r.email}</strong>{r.me && <span className="muted">(you)</span>}<span className="muted">since {formatDate(r.added_at)}</span>
+            {!r.me && <button className="small ghost danger" disabled={busy}
+              onClick={() => window.confirm(`Remove ${r.email} as a platform admin?`) && act(() => platformApi.removeAdmin(r.user_id), 'Removed')}>Remove</button>}
+          </div>
+        ))}
+        <form className={a.row} onSubmit={(e) => { e.preventDefault(); act(async () => { await platformApi.addAdmin(email); setEmail(''); }, 'Platform admin added'); }}>
+          <label>Add by email (they must already have an account)<input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+          <button className="primary" disabled={busy}>Add</button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ Audit
+function AuditTab() {
+  const [rows, setRows] = useState<any[] | null>(null);
+  useEffect(() => { platformApi.audit().then(setRows).catch((err) => toast.error(err.message)); }, []);
+  if (!rows) return <Skeleton width="100%" height={140} />;
+  return (
+    <div className="card">
+      <p className="muted">The last 200 actions by platform admins.</p>
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>When</th><th>Admin</th><th>Action</th><th>User</th><th>Company</th><th>Detail</th></tr></thead>
+          <tbody>
+            {rows.length === 0 && <tr><td colSpan={6} className="muted">Nothing yet.</td></tr>}
+            {rows.map((r, i) => (
+              <tr key={i}>
+                <td>{new Date(r.at).toLocaleString()}</td><td>{r.admin}</td><td>{String(r.action).replace(/_/g, ' ')}</td>
+                <td>{r.user || ''}</td><td>{r.company || ''}</td>
+                <td className="muted">{Object.entries(r.detail || {}).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
