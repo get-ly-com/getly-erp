@@ -198,7 +198,7 @@ export default function Onboarding() {
       const hit = words.trim() ? d.industries.find((i) => i.name.toLowerCase().split(/[^a-z]+/).some((w) => w.length > 3 && words.includes(w))) : undefined;
       if (hit && !industry) pickIndustry(hit.code, hit.name);
       // With research, the AI has already chosen country, industry and modules: show one plan to confirm
-      const sure = found && pc && d.countries.some((c) => c.country === pc);
+      const sure = found && ((pc && d.countries.some((c) => c.country === pc)) || d.installed.some((p) => p.kind === 'country'));
       setStep(sure ? 7 : 3);
     });
   };
@@ -233,7 +233,7 @@ export default function Onboarding() {
     };
     if (country) await task(`Installing ${countryName} taxes, chart of accounts and holidays`, () => rpc('accounting', 'install_country_pack', { p_country: country }));
     if (industry) await task(`Adding the ${industryName} playbook`, () => rpc('accounting', 'install_industry_pack', { p_code: industry }));
-    await task(found ? `Teaching the Brain about ${found.profile.name || name} and ${found.competitors.length} competitors` : 'Saving your company profile', async () => {
+    await task(found ? `Teaching the Brain about ${found.profile.name || name} and ${found.competitors.length} ${found.competitors.length === 1 ? 'competitor' : 'competitors'}` : 'Saving your company profile', async () => {
       await rpc('accounting', 'save_company_profile', { p_data: {
         website: found?.website || website.trim(), profile: found?.profile || { name }, competitors: found?.competitors || [],
         edge: found?.edge || {}, sources: found?.sources || [], modules, team_size: size
@@ -249,7 +249,7 @@ export default function Onboarding() {
     if (found && (auto.currency || auto.items || auto.competitors)) {
       const offerings = auto.items ? found.profile.offerings : [];
       const comps = auto.competitors ? found.competitors : [];
-      const parts = [offerings.length ? `${offerings.length} products and services` : '', comps.length ? `${comps.length} competitors to watch in CRM` : ''].filter(Boolean);
+      const parts = [offerings.length ? `${offerings.length} products and services` : '', comps.length ? `${comps.length} ${comps.length === 1 ? 'competitor' : 'competitors'} to watch in CRM` : ''].filter(Boolean);
       await task(`Building your catalogue and CRM${parts.length ? `: ${parts.join(', ')}` : ''}`, async () => {
         const r: any = await rpc('accounting', 'ai_install', { p_plan: {
           currency: auto.currency ? found.profile.currency : '', offerings, competitors: comps, industry: found.profile.industry
@@ -257,7 +257,7 @@ export default function Onboarding() {
         const out: string[] = [];
         if (r?.currency) out.push(`Base currency set to ${r.currency}`);
         if (r?.items) out.push(`${r.items} products and services added to your catalogue`);
-        if (r?.competitors) out.push(`${r.competitors} competitors added to CRM`);
+        if (r?.competitors) out.push(`${r.competitors} ${r.competitors === 1 ? 'competitor' : 'competitors'} added to CRM`);
         setMade((m) => [...m, ...out]);
       });
     }
@@ -265,14 +265,11 @@ export default function Onboarding() {
     if (found?.edge.moves.length) setMade((m) => [...m, `${found.edge.moves.length} moves on your Day-1 plan in Today`]);
     await task('Waking the Brain: reading your books, people and pipeline', () => loadOverview());
     if (auto.brain) {
+      // Thinking can take a minute, so it carries on in the background; ideas land on Today
       await task('Asking the Brain for its first ideas (you approve every one)', async () => {
-        try {
-          await api.post('/api/brain/think', {});
-          setMade((m) => [...m, 'First Brain ideas waiting for your approval']);
-        } catch (err: any) {
-          if (err?.status === 429) return;
-          throw err;
-        }
+        const think = api.post('/api/brain/think', {}).then(() => 'done', () => 'background');
+        const first = await Promise.race([think, new Promise((res) => setTimeout(() => res('background'), 20000))]);
+        setMade((m) => [...m, first === 'done' ? 'First Brain ideas waiting for your approval' : 'The Brain is thinking; its first ideas will appear on Today']);
       });
     }
     setDone(true);
@@ -499,7 +496,7 @@ export default function Onboarding() {
                       {([
                         ['currency', `Base currency ${found.profile.currency || ''}`.trim(), 'Only if you have none yet', !!found.profile.currency],
                         ['items', `${found.profile.offerings.length} products and services`, found.profile.offerings.slice(0, 3).join(', ') || 'From your website', found.profile.offerings.length > 0],
-                        ['competitors', `${found.competitors.length} competitors in CRM`, 'Tagged “competitor”, with their strengths and weaknesses', found.competitors.length > 0],
+                        ['competitors', `${found.competitors.length} ${found.competitors.length === 1 ? 'competitor' : 'competitors'} in CRM`, 'Tagged “competitor”, with their strengths and weaknesses', found.competitors.length > 0],
                         ['discovery', 'Your ideal customer in Discovery', found.profile.customers || 'So prospect research starts on the right foot', true],
                         ['brain', 'The Brain’s first ideas', 'Grounded in your market. Nothing happens until you approve', true]
                       ] as [Auto, string, string, boolean][]).filter(([, , , show]) => show).map(([key, title, line]) => (
@@ -521,7 +518,7 @@ export default function Onboarding() {
                 <div className={`${s.glyph} ${done ? '' : s.pulse}`}><Icon name="brain" size={28} /></div>
                 <h1 className={s.h}>{done ? 'All set. Your business is ready.' : 'Getting your business ready…'}</h1>
                 {!done && <p className={s.eta}>{auto.brain ? 'Usually under a minute' : 'A few seconds'} · {clock}s so far</p>}
-                <p className={s.sub}>{done ? 'The Brain now watches your books, people and pipeline, and will bring you ideas on Today.' : 'This takes a few seconds. Please keep this window open.'}</p>
+                <p className={s.sub}>{done ? 'The Brain now watches your books, people and pipeline, and will bring you ideas on Today.' : 'Keep this window open. Every step is listed as it happens.'}</p>
                 <div className={s.progress} role="progressbar" aria-valuenow={done ? 100 : Math.round((okCount / Math.max(log.length + 1, 1)) * 100)} aria-valuemin={0} aria-valuemax={100}>
                   <div className={s.bar} style={{ width: done ? '100%' : `${Math.min(95, (okCount / Math.max(log.length + 1, 1)) * 100)}%` }} />
                 </div>
