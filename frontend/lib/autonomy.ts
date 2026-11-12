@@ -22,7 +22,7 @@ export const RISK_CAP: Record<Risk, Level> = { low: 5, medium: 4, high: 3, criti
 export type Action = {
   id: string; name: string; risk: Risk; ceiling: Level; guard: string;
   // Live means a running agent exists today and its level comes from real decisions
-  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'ship' | 'close' | 'cash';
+  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'ship' | 'winback' | 'close' | 'cash';
 };
 export type ModuleAutonomy = { key: string; name: string; path: string; actions: Action[] };
 
@@ -92,6 +92,7 @@ export const MODULES: ModuleAutonomy[] = [
   { key: 'revenue', name: 'Revenue', path: '/saas/revenue', actions: [
     a('rev.recognise', 'Schedule revenue recognition', 'high', 3, 'Your policy; auditor trail kept'),
     a('quote.approve', 'Approve quotes and discounts', 'high', 3, 'Discount under your cap'),
+    a('customer.winback', 'Check in with customers going quiet', 'low', 3, 'Each customer’s own order rhythm; drafts the email, you send it; once every 14 days per customer', 'winback'),
     a('quote.followup', 'Follow up quotes going cold', 'low', 3, 'Learns your acceptance pace; drafts the email, you send it; once every 3 days per quote', 'quotes'),
     a('order.credit', 'Credit-check and invoice sales orders', 'medium', 3, 'Within credit limit (set or learned), nothing over 30 days late; invoiced as you', 'credit')
   ]},
