@@ -31,7 +31,7 @@ function LegalApp() {
   }, [router.query.tab]);
 
   useEffect(() => {
-    rows('projects', 'projects', (q) => q.order('name')).then(setMatters).catch(() => setMatters([]));
+    rpc<any[]>('projects', 'list_projects').then((d) => setMatters([...(d || [])].sort((a, b) => String(a.name).localeCompare(String(b.name))))).catch(() => setMatters([]));
     rows('crm', 'contacts', (q) => q.select('id,name').order('name').limit(1000)).then(setContacts).catch(() => setContacts([]));
   }, []);
 

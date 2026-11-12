@@ -101,7 +101,7 @@ function CropForm({ row, onClose, onSaved }: { row: any; onClose: () => void; on
   const fields = ['field_name', 'area', 'area_unit', 'crop', 'variety', 'season', 'planted_on', 'expected_harvest', 'harvested_on', 'yield_qty', 'yield_unit', 'sale_value', 'status', 'notes', 'project_id'];
   const [form, setForm] = useState<Record<string, string>>(Object.fromEntries(fields.map((f) => [f, row[f] == null ? '' : String(row[f])])));
   const [projects, setProjects] = useState<any[]>([]);
-  useEffect(() => { rows('projects', 'projects', (q) => q.select('id,number,name').order('name')).then(setProjects).catch(() => undefined); }, []);
+  useEffect(() => { rpc<any[]>('projects', 'list_projects').then((d) => setProjects([...(d || [])].sort((a, b) => String(a.name).localeCompare(String(b.name))))).catch(() => undefined); }, []);
   const { busy, run } = useSubmit();
   const set = (key: string) => (e: any) => setForm({ ...form, [key]: e.target.value });
   const submit = (e: FormEvent) => {
