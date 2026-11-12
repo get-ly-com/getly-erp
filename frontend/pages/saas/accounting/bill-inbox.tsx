@@ -26,7 +26,7 @@ type Line = { description: string | null; quantity: number | null; unit_price: n
   account_id?: string | null; tax_rate_id?: string | null };
 type Fields = { vendor_name?: string | null; vendor_tax_id?: string | null; bill_number?: string | null; po_number?: string | null;
   bill_date?: string | null; due_date?: string | null; currency?: string | null; subtotal?: number | null; tax_total?: number | null;
-  total?: number | null; lines: Line[] };
+  total?: number | null; expense_category?: string | null; lines: Line[] };
 type Detail = {
   id: string; file_name: string; storage_path: string; mime_type: string; source: string; status: Status;
   fields: Fields; confidence: Record<string, number>; vendor_id: string | null; vendor_score: number | null;
@@ -45,6 +45,39 @@ const LABEL: Record<Status, string> = { new: 'New', extracted: 'Read', needs_rev
 const TABS: (Status | 'all')[] = ['all', 'new', 'needs_review', 'extracted', 'created', 'rejected'];
 const TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
 const MAX = 10 * 1024 * 1024;
+const INBOUND_DOMAIN = process.env.NEXT_PUBLIC_BILL_INBOUND_DOMAIN || '';
+const WHATSAPP = process.env.NEXT_PUBLIC_BILL_CAPTURE_WHATSAPP === '1';
+const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_BILL_WHATSAPP_NUMBER || '';
+
+function WhatsAppSenders() {
+  const [phones, setPhones] = useState<string[]>([]);
+  const [phone, setPhone] = useState('');
+  const { busy, run } = useSubmit();
+  const load = useCallback(async () => {
+    const tenant = await currentTenantId();
+    const { data } = await getSupabase().schema('accounting').from('bill_capture_whatsapp_senders').select('phone').eq('tenant_id', tenant);
+    setPhones((data || []).map((r: any) => r.phone));
+  }, []);
+  useEffect(() => { load(); }, [load]);
+  const add = () => run(async () => {
+    try { await rpc('accounting', 'bill_capture_whatsapp_add', { p_phone: phone }); setPhone(''); await load(); toast.success('Number linked'); }
+    catch (err: any) { toast.error(err.message); }
+  });
+  const remove = (p: string) => run(async () => {
+    try { await rpc('accounting', 'bill_capture_whatsapp_remove', { p_phone: p }); await load(); } catch (err: any) { toast.error(err.message); }
+  });
+  return (
+    <div className="card">
+      <strong>WhatsApp bills in</strong>
+      <p className="muted">Link your team’s numbers, then send a photo or PDF{WHATSAPP_NUMBER ? <> to <code>{WHATSAPP_NUMBER}</code></> : ''} on WhatsApp. It lands here, already read.</p>
+      {phones.length > 0 && <p>{phones.map((p) => <span key={p} style={{ marginRight: 12 }}>+{p} <button type="button" className="link always" disabled={busy} onClick={() => remove(p)}>remove</button></span>)}</p>}
+      <div className="actions">
+        <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+44 7700 900123" aria-label="WhatsApp number" />
+        <button type="button" className="ghost" disabled={busy || !phone} onClick={add}>Link number</button>
+      </div>
+    </div>
+  );
+}
 
 const n = (v: unknown) => (v === '' || v === null || v === undefined || !Number.isFinite(Number(v)) ? null : Number(v));
 const amountOf = (v: number | null, currency?: string | null) => {
@@ -61,6 +94,8 @@ function Inbox() {
   const [token, setToken] = useState<string | null>(null);
   const { busy, run } = useSubmit();
   const input = useRef<HTMLInputElement>(null);
+  const camera = useRef<HTMLInputElement>(null);
+  const [kinds, setKinds] = useState<Record<string, string>>({});
 
   const load = useCallback(async () => {
     try {
@@ -68,6 +103,11 @@ function Inbox() {
       setItems(data.items || []);
       setCounts(data.counts || {});
       setError('');
+      const ids = (data.items || []).map((i) => i.id);
+      if (ids.length) {
+        const { data: k } = await getSupabase().schema('accounting').from('bill_captures').select('id, kind').in('id', ids);
+        setKinds(Object.fromEntries((k || []).map((r: any) => [r.id, r.kind])));
+      }
     } catch (err: any) {
       setError(err.message);
       setItems([]);
@@ -90,6 +130,7 @@ function Inbox() {
   const upload = (files: FileList | null) => run(async () => {
     const list = Array.from(files || []);
     if (input.current) input.current.value = '';
+    if (camera.current) camera.current.value = '';
     if (!list.length) return;
     const tenant = await currentTenantId();
     let added = 0;
@@ -135,7 +176,9 @@ function Inbox() {
         <div className="actions">
           <Link href="/saas/accounting/bills" className="button ghost">Bills</Link>
           <button type="button" className="primary" disabled={busy} onClick={() => input.current?.click()}>{busy ? 'Adding…' : 'Add bills'}</button>
+          <button type="button" className="ghost" disabled={busy} onClick={() => camera.current?.click()}>Take a photo</button>
           <input ref={input} type="file" accept="application/pdf,image/jpeg,image/png" multiple hidden onChange={(e) => upload(e.target.files)} />
+          <input ref={camera} type="file" accept="image/jpeg,image/png" capture="environment" hidden onChange={(e) => upload(e.target.files)} />
         </div>
       </div>
 
@@ -151,10 +194,14 @@ function Inbox() {
       <div className="card">
         <strong>Email bills in</strong>
         {token
-          ? <p className="muted">Your inbox code is <code>{token}</code>. Forwarding to an email address with this code (for example bills+{token}@your-mail-domain) will add bills here once email receiving is set up for your account.</p>
-          : <p className="muted">Get a code that lets suppliers email bills straight into this inbox. Email receiving has to be switched on for your account first.</p>}
-        <button type="button" className="ghost" disabled={busy} onClick={newToken}>{token ? 'Make a new code' : 'Get an inbox code'}</button>
+          ? (INBOUND_DOMAIN
+            ? <p className="muted">Forward bills and receipts to <code>{token}@{INBOUND_DOMAIN}</code>. Each PDF or photo attached is read and waits here for you to confirm.</p>
+            : <p className="muted">Your inbox code is <code>{token}</code>. Forwarding to an email address with this code (for example bills+{token}@your-mail-domain) will add bills here once email receiving is set up for your account.</p>)
+          : <p className="muted">Get your own address that you (or suppliers) can forward bills and receipts to.</p>}
+        <button type="button" className="ghost" disabled={busy} onClick={newToken}>{token ? 'Make a new address' : 'Get an inbox address'}</button>
       </div>
+
+      {WHATSAPP && <WhatsAppSenders />}
 
       <div className="actions" role="tablist">
         {TABS.map((t) => (
@@ -174,7 +221,7 @@ function Inbox() {
             <tbody>
               {items.map((i) => (
                 <tr key={i.id}>
-                  <td><button type="button" className="link always" onClick={() => setOpenId(i.id)}>{i.file_name}</button>{i.source === 'email' && <span className="muted"> · email</span>}</td>
+                  <td><button type="button" className="link always" onClick={() => setOpenId(i.id)}>{i.file_name}</button>{i.source !== 'upload' && <span className="muted"> · {i.source}</span>}{kinds[i.id] === 'expense' && <span className="muted"> · expense</span>}</td>
                   <td>{i.vendor_name || <span className="muted">Not read</span>}{i.vendor_name && !i.vendor_matched && <span className="muted"> (new?)</span>}</td>
                   <td>{i.bill_number || '—'}</td>
                   <td>{i.bill_date ? formatDate(i.bill_date) : '—'}</td>
@@ -203,6 +250,7 @@ function Review({ id, onClose, onExtract }: { id: string; onClose: () => void; o
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [taxRates, setTaxRates] = useState<TaxRate[]>([]);
   const [error, setError] = useState('');
+  const [kind, setKind] = useState<'bill' | 'expense'>('bill');
   const { busy, run } = useSubmit();
 
   const apply = (x: Detail) => {
@@ -217,6 +265,8 @@ function Review({ id, onClose, onExtract }: { id: string; onClose: () => void; o
     try {
       const x = await rpc<Detail>('accounting', 'bill_capture_get', { p_capture: id });
       apply(x);
+      const { data: k } = await getSupabase().schema('accounting').from('bill_captures').select('kind').eq('id', id).maybeSingle();
+      if (k?.kind === 'expense' || k?.kind === 'bill') setKind(k.kind);
       const { data } = await getSupabase().storage.from('bill-inbox').createSignedUrl(x.storage_path, 600);
       setUrl(data?.signedUrl || '');
     } catch (err: any) {
@@ -306,6 +356,34 @@ function Review({ id, onClose, onExtract }: { id: string; onClose: () => void; o
     }
   });
 
+  const changeKind = (k: 'bill' | 'expense') => run(async () => {
+    try { await rpc('accounting', 'bill_capture_set_kind', { p_capture: id, p_kind: k }); setKind(k); } catch (err: any) { setError(err.message); }
+  });
+
+  // A receipt that was already paid: one expense for the total, filed with the document
+  const createExpense = () => run(async () => {
+    setError('');
+    const total = n(fields.total) ?? (fields.lines.reduce((s, l) => s + (n(l.amount) || 0) + (n(l.tax) || 0), 0) || null);
+    if (!total || total <= 0) { setError('Enter the total first.'); return; }
+    if (d?.duplicate && !window.confirm(`${d.duplicate.reason} Create it anyway?`)) return;
+    try {
+      await rpc('accounting', 'bill_capture_update', { p_capture: id, p_fields: fields, p_vendor: vendorId || null, p_po: null, p_account: accountId || null });
+      const desc = [fields.vendor_name, fields.bill_number && `#${fields.bill_number}`, fields.currency].filter(Boolean).join(' ');
+      const expense: any = await api.post('/api/accounting/expenses', {
+        amount: total,
+        category: fields.expense_category || null,
+        description: `${desc || 'Receipt'} (from the bill inbox: ${d?.file_name || 'document'})`.slice(0, 500),
+        expense_date: fields.bill_date || undefined,
+        account_id: accountId || null
+      });
+      await rpc('accounting', 'bill_capture_link_expense', { p_capture: id, p_expense: expense.id });
+      toast.success('Expense filed', { detail: 'The receipt stays attached in the bill inbox.' });
+      onClose();
+    } catch (err: any) {
+      setError(err.message);
+    }
+  });
+
   const reject = () => run(async () => {
     const reason = window.prompt('Why reject this document? (optional)');
     if (reason === null) return;
@@ -358,6 +436,13 @@ function Review({ id, onClose, onExtract }: { id: string; onClose: () => void; o
               </div>
             )}
             {d.status === 'new' && <p className="muted">This document hasn’t been read yet.</p>}
+            {open && (
+              <div className="actions" role="radiogroup" aria-label="File as">
+                <span className="muted">File as</span>
+                <button type="button" role="radio" aria-checked={kind === 'bill'} className={kind === 'bill' ? 'primary' : 'ghost'} disabled={busy} onClick={() => changeKind('bill')}>Supplier bill (to pay)</button>
+                <button type="button" role="radio" aria-checked={kind === 'expense'} className={kind === 'expense' ? 'primary' : 'ghost'} disabled={busy} onClick={() => changeKind('expense')}>Expense (already paid)</button>
+              </div>
+            )}
 
             <fieldset disabled={!open || busy} className="stack" style={{ border: 0, padding: 0 }}>
               <label>Vendor
@@ -429,12 +514,13 @@ function Review({ id, onClose, onExtract }: { id: string; onClose: () => void; o
             </fieldset>
 
             <div className="actions">
-              {open && <button type="button" className="primary" disabled={busy} onClick={create}>{busy ? 'Working…' : 'Create bill'}</button>}
+              {open && kind === 'bill' && <button type="button" className="primary" disabled={busy} onClick={create}>{busy ? 'Working…' : 'Create bill'}</button>}
+              {open && kind === 'expense' && <button type="button" className="primary" disabled={busy} onClick={createExpense}>{busy ? 'Working…' : 'Create expense'}</button>}
               {open && <button type="button" className="ghost" disabled={busy} onClick={save}>Save changes</button>}
               {open && <button type="button" className="ghost" disabled={busy} onClick={reread}>{d.status === 'new' ? 'Read with AI' : 'Read again'}</button>}
               {open && <button type="button" className="ghost" disabled={busy} onClick={reject}>Reject</button>}
               {d.status === 'rejected' && <button type="button" className="ghost" disabled={busy} onClick={reopen}>Put back in the inbox</button>}
-              {d.status === 'created' && <Link href="/saas/accounting/bills" className="button ghost">Go to bills</Link>}
+              {d.status === 'created' && <Link href={kind === 'expense' ? '/saas/accounting' : '/saas/accounting/bills'} className="button ghost">{kind === 'expense' ? 'Go to expenses' : 'Go to bills'}</Link>}
             </div>
           </div>
         </div>
