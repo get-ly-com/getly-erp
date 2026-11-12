@@ -6,6 +6,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money } from '@/lib/api';
+import { gocardlessApi } from '@/lib/connectClient';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 
@@ -241,9 +242,42 @@ function Feeds() {
     } catch (err: any) { toast.error('Could not open the bank connection', { detail: err.message }); }
   });
 
-  const sync = (id: string) => run(async () => {
+  // GoCardless Bank Account Data (EU and UK): pick a bank, consent at the bank, come back here
+  const [gc, setGc] = useState<{ configured: boolean; sandbox_institution: string } | null>(null);
+  const [gcCountry, setGcCountry] = useState('GB');
+  const [gcBanks, setGcBanks] = useState<{ id: string; name: string; days: number }[] | null>(null);
+  const [gcBank, setGcBank] = useState('');
+  useEffect(() => { gocardlessApi('status').then(setGc).catch(() => setGc(null)); }, []);
+  useEffect(() => {
+    const back = new URLSearchParams(window.location.search).get('gc');
+    if (!back) return;
+    window.history.replaceState(null, '', window.location.pathname);
+    run(async () => {
+      try {
+        const r = await gocardlessApi('finish', { connection_id: back });
+        toast.success('Bank connected', { detail: `${r.account_name}. Press Sync to bring in transactions.` });
+      } catch (err: any) { toast.error('The bank connection did not finish', { detail: err.message }); }
+      await refresh();
+    });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const loadGcBanks = (country: string) => run(async () => {
+    setGcCountry(country); setGcBanks(null); setGcBank('');
+    try { setGcBanks((await gocardlessApi('institutions', { country })).institutions); }
+    catch (err: any) { toast.error('Could not list banks', { detail: err.message }); }
+  });
+  const connectGc = () => run(async () => {
+    const bank = gcBanks?.find((b) => b.id === gcBank);
     try {
-      const r = await api.post(`/api/accounting/bank-feeds/${id}/sync`, {});
+      const r = await gocardlessApi('start', { account_id: account, institution_id: gcBank, institution_name: bank?.name, days: bank?.days });
+      window.location.assign(r.link);
+    } catch (err: any) { toast.error('Could not open the bank connection', { detail: err.message }); }
+  });
+
+  const sync = (id: string, provider = 'plaid') => run(async () => {
+    try {
+      const r = provider === 'gocardless_bank_data'
+        ? await gocardlessApi('sync', { connection_id: id })
+        : await api.post(`/api/accounting/bank-feeds/${id}/sync`, {});
       toast.success(r.added ? `${r.added} new ${r.added === 1 ? 'line' : 'lines'} from the bank` : 'Up to date', {
         detail: r.auto_posted ? `${r.auto_posted} posted by your rules.` : undefined
       });
@@ -329,7 +363,7 @@ function Feeds() {
                 <td className="small">{c.last_sync_at ? formatDate(c.last_sync_at) : 'Not yet'}
                   {c.last_result && !c.last_error && <div className="muted">{c.last_result.added ?? 0} new of {c.last_result.received ?? 0}</div>}</td>
                 <td><div className="row-actions">
-                  {c.provider === 'plaid' && c.has_token && manager && <button className="small" disabled={busy} onClick={() => sync(c.id)}>Sync</button>}
+                  {(c.provider === 'plaid' || c.provider === 'gocardless_bank_data') && c.has_token && manager && <button className="small" disabled={busy} onClick={() => sync(c.id, c.provider)}>Sync</button>}
                   {manager && <button className="small ghost" disabled={busy} onClick={() => disconnect(c.id)}>Disconnect</button>}
                 </div></td>
               </tr>))}
@@ -339,12 +373,31 @@ function Feeds() {
         <div className="row-actions">
           {providers?.plaid
             ? manager && <button className="primary" disabled={busy} onClick={connectPlaid}>Connect with Plaid{providers.plaid_env !== 'production' ? ` (${providers.plaid_env})` : ''}</button>
-            : <span className="notice">Live feeds are not set up. Ask your admin to add Plaid keys.</span>}
+            : <span className="notice">Plaid (US, Canada) needs keys: PLAID_CLIENT_ID, PLAID_SECRET.</span>}
           <label className="button">
             Import a file (CSV, OFX, QFX, CAMT.053)
             <input type="file" hidden accept=".csv,.ofx,.qfx,.xml,text/csv,application/xml" disabled={busy} onChange={onFile} />
           </label>
         </div>
+        {gc?.configured ? manager && (
+          <div className="row-actions" style={{ flexWrap: 'wrap', alignItems: 'end' }}>
+            <label className="small">Bank country (EU, UK)
+              <select value={gcCountry} disabled={busy} onChange={(e) => loadGcBanks(e.target.value)}>
+                {['GB', 'IE', 'DE', 'FR', 'ES', 'IT', 'NL', 'BE', 'AT', 'PT', 'FI', 'SE', 'DK', 'NO', 'PL', 'CZ', 'EE', 'LV', 'LT', 'LU', 'GR', 'HU', 'RO', 'BG', 'HR', 'SI', 'SK', 'IS', 'MT', 'CY'].map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </label>
+            {gcBanks ? (
+              <label className="small">Bank
+                <select value={gcBank} disabled={busy} onChange={(e) => setGcBank(e.target.value)}>
+                  <option value="">Choose your bank</option>
+                  <option value={gc.sandbox_institution}>Sandbox Finance (test bank)</option>
+                  {gcBanks.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+                </select>
+              </label>
+            ) : <button className="small" disabled={busy} onClick={() => loadGcBanks(gcCountry)}>Find my bank</button>}
+            {gcBank && <button className="primary" disabled={busy || !account} onClick={connectGc}>Connect with GoCardless</button>}
+          </div>
+        ) : <p className="small muted">GoCardless Bank Data (EU, UK) needs keys: GOCARDLESS_SECRET_ID, GOCARDLESS_SECRET_KEY.</p>}
         <p className="small muted">Lines are deduplicated by the bank’s transaction id, or by date, amount and description, so importing the same file twice is safe.</p>
       </div>
 
