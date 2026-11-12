@@ -27,7 +27,7 @@ export default function AgentsPage() {
 
 type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'ship' | 'winback' | 'margin' | 'billcheck' | 'prepay' | 'markdown' | 'payready' | 'cashwatch' | 'close' | 'cash' | RegistryKey;
 // Agents added through planning.agent_registry: each item carries title, why, task and link; approving adds tasks to your to-do list.
-const REGISTRY = ['mfglate', 'projburn', 'fieldgaps', 'bookings'] as const;
+const REGISTRY = ['mfglate', 'projburn', 'fieldgaps', 'bookings', 'mktdeliver', 'subsrisk', 'socialreply', 'shopship', 'payband', 'training', 'contractors', 'docchase', 'grcdue', 'einvfail', 'accessrisk', 'devices'] as const;
 type RegistryKey = typeof REGISTRY[number];
 const isRegistry = (a: string): a is RegistryKey => (REGISTRY as readonly string[]).includes(a);
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
@@ -75,6 +75,18 @@ const AGENTS: Record<AgentKey, { name: string; icon: string; line: string; auto:
   projburn: { name: 'Project budgets', icon: 'docs', line: 'Flags projects using hours faster than their tasks get done (80% of budget or more) and approved billable time left uninvoiced for over 14 days. Approving puts a task for each on your to-do list.', auto: false },
   fieldgaps: { name: 'Slipping jobs', icon: 'clock', line: 'Flags service jobs past their resolve-by time, jobs with no technician after a day or close to the visit, and booked visits where nobody arrived. Approving puts a same-day task for each on your to-do list.', auto: false },
   bookings: { name: 'Booking follow-up', icon: 'clock', line: 'Flags bookings in the next 48 hours with no reminder sent, and past bookings never marked attended or no-show. Approving puts a same-day task for each on your to-do list.', auto: false },
+  mktdeliver: { name: 'Campaign delivery', icon: 'chat', line: 'Flags campaigns stuck in sending or scheduled past their time, and campaigns where over 5% of recent messages failed or bounced. Approving puts a task for each on your to-do list.', auto: false },
+  subsrisk: { name: 'Subscriptions at risk', icon: 'money', line: 'Flags subscriptions with a failed payment, set to cancel in the next 14 days, or trials ending in 3 days, with the monthly revenue at risk. Approving puts a task for each on your to-do list.', auto: false },
+  socialreply: { name: 'Unanswered messages', icon: 'chat', line: 'Flags comments, mentions, messages and reviews open for over a day with no reply, or where the reply failed to send. Approving puts a task for each on your to-do list.', auto: false },
+  shopship: { name: 'Orders waiting to ship', icon: 'inventory', line: 'Flags online orders paid over 2 days ago and not packed, or packed over a day ago and not shipped. Approving puts a task for each on your to-do list.', auto: false },
+  payband: { name: 'Pay outside band', icon: 'hr', line: 'Flags people whose current pay is outside the band for their grade, and pay review cycles past their due date. Approving puts a task for each on your to-do list.', auto: false },
+  training: { name: 'Training gaps', icon: 'hr', line: 'Flags training past its due date, and certificates expiring in 30 days with no renewal assigned. Approving puts a task for each on your to-do list.', auto: false },
+  contractors: { name: 'Contractor end dates', icon: 'hr', line: 'Flags contractor engagements ending in 30 days or already past their end date, and timesheets waiting over 3 days for a decision. Approving puts a task for each on your to-do list.', auto: false },
+  docchase: { name: 'Unsigned documents', icon: 'docs', line: 'Flags signature requests unsigned after 5 days or about to expire, and document requests past their due date. Approving puts a task for each on your to-do list.', auto: false },
+  grcdue: { name: 'Overdue governance', icon: 'warn', line: 'Flags open risks with no owner or past review, controls that failed or are overdue a test, and audit findings past due. Approving puts a task for each on your to-do list.', auto: false },
+  einvfail: { name: 'Rejected e-invoices', icon: 'invoice', line: 'Flags e-invoices the tax portal rejected or that failed to submit, and signing certificates expiring in 30 days. Approving puts a task for each on your to-do list.', auto: false },
+  accessrisk: { name: 'Access risks', icon: 'warn', line: 'Flags people who have left but can still sign in, expired roles still assigned, and access requests waiting over 2 days. Approving puts a task for each on your to-do list.', auto: false },
+  devices: { name: 'Device problems', icon: 'clock', line: 'Flags devices silent past their offline limit, and alerts open over an hour that nobody has picked up. Approving puts a task for each on your to-do list.', auto: false },
   cash: { name: 'Spare cash', icon: 'money', line: 'Proposes putting cash the 13-week forecast never needs to work, using the command centre’s own numbers. You place any order yourself.', auto: false }
 };
 
