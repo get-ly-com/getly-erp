@@ -3,6 +3,7 @@ import { ChangeEvent, useMemo, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import ErrorNotice from '@/components/ErrorNotice';
+import SwitchWizard from '@/components/SwitchWizard';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { toast } from '@/components/Toast';
@@ -317,7 +318,27 @@ const DUPLICATE_BY: Record<Kind, string> = {
 };
 
 export default function Import() {
-  return <AppShell><ImportApp /></AppShell>;
+  return <AppShell><ImportPage /></AppShell>;
+}
+
+// Two ways in: everything from the old system at once (with opening balances and undo), or one list
+function ImportPage() {
+  const [mode, setMode] = useState<'switch' | 'list'>('switch');
+  return (
+    <div className="stack">
+      <div className="page-head">
+        <div>
+          <h1>Move your data in</h1>
+          <p className="muted">Bring your books from QuickBooks, Xero, Sage, Tally, Odoo or a spreadsheet. Nothing changes in the old system.</p>
+        </div>
+      </div>
+      <div className="row-actions" role="tablist" aria-label="How to import" style={{ justifyContent: 'flex-start' }}>
+        <button role="tab" aria-selected={mode === 'switch'} className={mode === 'switch' ? 'primary' : ''} onClick={() => setMode('switch')}>Switch everything at once</button>
+        <button role="tab" aria-selected={mode === 'list'} className={mode === 'list' ? 'primary' : ''} onClick={() => setMode('list')}>Add one list</button>
+      </div>
+      {mode === 'switch' ? <SwitchWizard /> : <ImportApp />}
+    </div>
+  );
 }
 
 function ImportApp() {
@@ -502,13 +523,6 @@ function ImportApp() {
 
   return (
     <div className="stack">
-      <div className="page-head">
-        <div>
-          <h1>Move your data in</h1>
-          <p className="muted">Bring your records from the product you use now. Nothing changes there, and records already here are skipped.</p>
-        </div>
-      </div>
-
       <div className="card" style={{ display: 'grid', gap: 14 }}>
         <ol className={s.stepper} aria-label="Import steps">
           {STEPS.map((name, n) => (
@@ -518,8 +532,8 @@ function ImportApp() {
           ))}
         </ol>
         <p className="muted small" style={{ margin: 0 }}>
-          It&apos;s safe to run an import again. Opening balances aren&apos;t imported here: enter them as one opening{' '}
-          <Link href="/saas/accounting/journal">journal entry</Link> dated the day you switch, after importing your chart of accounts.
+          It&apos;s safe to run an import again, and records already here are skipped. For opening balances, open invoices and bills, use{' '}
+          <strong>Switch everything at once</strong>, or enter them as one opening <Link href="/saas/accounting/journal">journal entry</Link>.
         </p>
       </div>
 
