@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -92,7 +93,8 @@ function RentalsApp() {
         {canEdit && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> New rental</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title="Could not load rentals" message={error} onRetry={refresh} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'rental' : 'rentals'} shown</p>
 
       {!orders ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>

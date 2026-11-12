@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
@@ -182,7 +183,7 @@ function NewCampaign({ data, onClose, onCreated }: { data: Overview; onClose: ()
             </div>
           )}
         </fieldset>
-        {problem && <p className="error">{problem}</p>}
+        {problem && <ErrorNotice message={problem} />}
         <div className="form-actions">
           <button type="button" onClick={onClose}>Cancel</button>
           <button className="primary" disabled={busy || !audience || !templateId}>Save draft</button>

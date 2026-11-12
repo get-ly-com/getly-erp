@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -57,7 +58,7 @@ function PayrollApp() {
           <button className="primary" onClick={() => setCreating(true)}>New pay run</button>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
 
       {runs && runs[0] && runs[0].status !== 'void' && (
         <Link href={`/saas/hr/payroll/${runs[0].id}`} className="card stat-link" style={{ display: 'grid', gap: 12 }}>
@@ -160,7 +161,7 @@ function Liabilities() {
   return (
     <div className="card stack">
       <h2>Tax and contributions owed</h2>
-      {!data ? (error ? <p className="error">{error}</p> : <Skeleton width={160} height={28} />) : (
+      {!data ? (error ? <ErrorNotice message={error} onRetry={() => load()} /> : <Skeleton width={160} height={28} />) : (
         <>
           <div className="stat-value">{money(data.owed)}</div>
           {owed <= 0 && <span className="badge paid" style={{ justifySelf: 'start' }}>Nothing owed</span>}
@@ -177,7 +178,7 @@ function Liabilities() {
                 <label>Amount<input type="number" required min="0.01" max={owed} step="0.01" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} /></label>
                 <label>Note<input maxLength={200} placeholder="Payroll tax and contributions paid" value={form.memo} onChange={(e) => setForm({ ...form, memo: e.target.value })} /></label>
               </div>
-              {error && <p className="error">{error}</p>}
+              {error && <ErrorNotice message={error} />}
               <div className="form-actions">
                 <button className="primary" disabled={busy || saving || !form.account_id}>{saving ? 'Saving…' : 'Record payment'}</button>
               </div>
@@ -244,7 +245,7 @@ function NewRun({ onClose }: { onClose: () => void }) {
           <label>Pay date<input type="date" required value={form.pay_date} onChange={(e) => setForm({ ...form, pay_date: e.target.value })} /></label>
         </div>
         <p className="muted">Everyone employed during the month is included, except contractors. You can check and change it before approving.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button className="primary" disabled={busy || saving}>{saving ? 'Working it out…' : 'Create'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

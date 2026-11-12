@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -128,7 +129,7 @@ function ExpensesApp() {
         </div>
         {claimants.length > 0 && <button className="primary always" onClick={() => setCreating(true)}>New claim</button>}
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => load()} />}
       {claims && !mine && !manager && <p className="muted">Your sign-in isn&apos;t linked to an employee, so you can&apos;t claim expenses. Ask an owner or admin to link it.</p>}
 
       {!claims && !error ? <SkeletonStats count={3} /> : (
@@ -182,6 +183,7 @@ function ExpensesApp() {
             {Object.entries(STATUS_TEXT).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </div>
+        <p className="sr-only" role="status" aria-live="polite">{claims ? `${visible.length} ${visible.length === 1 ? 'claim' : 'claims'} shown` : ''}</p>
         {!claims ? <SkeletonTable rows={4} columns={6} /> : visible.length === 0 ? (
           <EmptyState compact icon="money" title={status ? `No ${STATUS_TEXT[status].toLowerCase()} claims` : 'No claims yet'}
             line={claimants.length ? 'Snap a receipt and we fill in the date and amount for you.' : 'Claims you can see show up here.'}

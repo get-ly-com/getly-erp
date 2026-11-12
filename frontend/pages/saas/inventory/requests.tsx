@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { DrawerActions, DrawerSection, Facts, FilterPills, PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
@@ -80,7 +81,8 @@ function RequestsApp() {
       </PageHead>
       <InventoryNav />
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'request' : 'requests'} shown</p>
       {!data ? <SkeletonStats count={4} /> : (
         <div className="stats">
           <button type="button" className="card stat-link always" style={{ textAlign: 'left' }} onClick={() => setFilter('pending')}>
@@ -250,7 +252,7 @@ function RequestDrawer({ row, vendors, canApprove, onClose, onEdit, onChanged }:
             {row.over_budget && <span className="badge overdue">Over budget</span>}
             {row.source === 'replenishment' && <span className="badge new">From the plan</span>}
           </div>
-          {error && <p className="error">{error}</p>}
+          <ErrorNotice message={error} />
           <Facts items={[
             ['Total', <strong key="t">{money(row.total)}</strong>],
             ['Needed by', row.needed_by ? formatDate(row.needed_by) : 'Any time'],
@@ -325,7 +327,7 @@ function OrderForm({ row, vendors, supplier, onClose, onDone }: { row: any; vend
           <label>Expected by<input type="date" value={expected} onChange={(e) => setExpected(e.target.value)} /></label>
         </div>
         <p className="muted small">The purchase order uses the estimated prices ({money(row.total)} before tax) and is approved already, because the request was.</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Make the purchase order</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -366,7 +368,7 @@ function QuoteAskForm({ row, vendors, supplier, onClose, onDone }: { row: any; v
         <div className="form-grid" style={{ marginTop: 'var(--s-3)' }}>
           <label>Quotes due by<input type="date" value={due} onChange={(e) => setDue(e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy || chosen.length === 0}>Ask {chosen.length || ''} {chosen.length === 1 ? 'supplier' : 'suppliers'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -485,7 +487,7 @@ function RequestForm({ initial, items, vendors, accounts, centers, onClose, onSa
           </div>
         )}
         <label>Notes<textarea rows={2} maxLength={1000} value={form.notes} onChange={(e) => set('notes', e.target.value)} placeholder="Anything the approver should know" /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Send for approval</button>
           <button type="button" disabled={busy} onClick={(e) => submit(e as unknown as FormEvent, false)}>Save as draft</button>
@@ -545,7 +547,7 @@ function RulesForm({ rules, settings, onClose, onSaved }: { rules: any[]; settin
           <input type="checkbox" style={{ width: 'auto' }} checked={tol.hold} onChange={(e) => setTol({ ...tol, hold: e.target.checked })} />
           Hold bills that don't match their order and what was received
         </label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save rules</button>
           <button type="button" onClick={onClose}>Cancel</button>

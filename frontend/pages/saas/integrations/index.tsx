@@ -1,4 +1,5 @@
 import { FormEvent, Fragment, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -57,7 +58,7 @@ function WebhooksApp() {
     }
   });
 
-  if (!data) return <div className="stack"><IntegrationsNav />{error ? <p className="error">{error}</p> : <IntegrationsLoading />}</div>;
+  if (!data) return <div className="stack"><IntegrationsNav />{error ? <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} /> : <IntegrationsLoading />}</div>;
   if (!data.is_manager) return <div className="stack"><IntegrationsNav /><div className="page-head"><h1>Webhooks</h1></div><OnlyManagers /></div>;
 
   const hooks: Hook[] = data.webhooks;
@@ -81,8 +82,9 @@ function WebhooksApp() {
         </div>
         <button className="primary" onClick={() => setEditing('new')} disabled={full}><Icon name="plus" size={16} />Add webhook</button>
       </div>
-      {error && <p className="error">{error}</p>}
-      {notice && <p className="notice">{notice}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
+      {notice && <p className="notice" role="status" aria-live="polite">{notice}</p>}
+      <p className="sr-only" role="status" aria-live="polite">{hooks.length} webhooks</p>
 
       <div className="card">
         {hooks.length === 0 ? (
@@ -232,13 +234,14 @@ function DeliveryLog({ hook, onClose }: { hook: Hook; onClose: () => void }) {
   return (
     <Modal title={`Log for ${hook.name}`} onClose={onClose}>
       <p className="muted">The last 50 messages. Queued messages go out within a minute. Logs are kept for 30 days.</p>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
       <div className="table-wrap">
         <table>
           <thead><tr><th>Time</th><th>Event</th><th>Result</th><th className="num">Answer</th><th /></tr></thead>
           <tbody>
             {rows === null && [0, 1, 2].map((n) => <tr key={n}><td colSpan={5}><Skeleton height={14} width={`${80 - n * 15}%`} /></td></tr>)}
             {rows?.length === 0 && <tr><td colSpan={5} className="empty">Nothing sent yet</td></tr>}
+            {rows && <tr className="sr-only"><td colSpan={5} role="status" aria-live="polite">{rows.length} messages in the log</td></tr>}
             {rows?.map((row) => (
               <Fragment key={row.id}>
                 <tr>

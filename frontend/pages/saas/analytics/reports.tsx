@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AnalyticsNav, { HBarChart, PERIODS, monthName, periodDates } from '@/components/AnalyticsNav';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import Link from 'next/link';
 import EmptyState from '@/components/EmptyState';
@@ -162,7 +163,7 @@ function ReportBuilder() {
   };
 
   if (!dataset) {
-    return <div className="stack"><AnalyticsNav />{error ? <p className="error">{error}</p> : <div className="stack" aria-busy="true"><Skeleton width={180} height={28} /><div className="card"><Skeleton height={90} radius={8} /></div><SkeletonTable rows={5} columns={4} /></div>}</div>;
+    return <div className="stack"><AnalyticsNav />{error ? <ErrorNotice message={error} onRetry={() => { setError(''); load().catch((err) => setError(err.message)); }} /> : <div className="stack" aria-busy="true"><Skeleton width={180} height={28} /><div className="card"><Skeleton height={90} radius={8} /></div><SkeletonTable rows={5} columns={4} /></div>}</div>;
   }
 
   const set = (change: Partial<Spec>) => setSpec({ ...spec, ...change });
@@ -247,8 +248,8 @@ function ReportBuilder() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
-      {notice && <p className="notice">{notice}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
+      {notice && <p className="notice" role="status" aria-live="polite">{notice}</p>}
 
       {result && table && (
         <>
@@ -265,6 +266,7 @@ function ReportBuilder() {
 
           {spec.chart === 'bar' && (
             <div className="card">
+              <p className="sr-only">{(() => { const rows = result.by_month ? table.monthTotals.map((m) => ({ label: monthName(m.month), value: Number(m.value || 0) })) : table.groups.map((g) => ({ label: g.label, value: Number(g.value || 0) })); if (!rows.length) return "No data to chart."; const top = rows.reduce((b, r) => (r.value > b.value ? r : b), rows[0]); return `${rows.length} bars. Highest is ${top.label} at ${format(top.value)}.`; })()}</p>
               {result.by_month ? (
                 <HBarChart title={`${result.measure} by month`} series={[result.measure]} format={(value) => format(value)}
                   rows={table.monthTotals.map((m) => ({ label: monthName(m.month), values: [Number(m.value || 0)] }))} />

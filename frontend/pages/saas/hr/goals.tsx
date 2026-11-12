@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -16,9 +17,8 @@ function GoalsApp() {
   const [error, setError] = useState('');
   const [all, setAll] = useState(false);
 
-  useEffect(() => {
-    rpc('hr', 'goals_team').then(setTeam).catch((err) => setError(err.message));
-  }, []);
+  const load = () => { setError(''); rpc('hr', 'goals_team').then(setTeam).catch((err) => setError(err.message)); };
+  useEffect(() => { load(); }, []);
 
   const withGoals = (team || []).filter((row) => row.goals > 0);
   const shown = all ? team || [] : withGoals;
@@ -37,7 +37,7 @@ function GoalsApp() {
         </div>
       </div>
 
-      {error ? <p className="error">{error}</p> : !team ? <><SkeletonStats count={4} /><SkeletonTable rows={5} columns={5} /></> : (
+      {error ? <ErrorNotice message={error} onRetry={() => load()} /> : !team ? <><SkeletonStats count={4} /><SkeletonTable rows={5} columns={5} /></> : (
         <>
           <div className="stats">
             <div className="card"><div className="stat-label">Goals</div><div className="stat-value">{totalGoals}</div></div>
@@ -49,6 +49,7 @@ function GoalsApp() {
           <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} /> Show people without goals too
           </label>
+          <p className="sr-only" role="status" aria-live="polite">{`${shown.length} ${shown.length === 1 ? 'person' : 'people'} shown`}</p>
 
           {shown.length === 0 ? (
             <div className="card">

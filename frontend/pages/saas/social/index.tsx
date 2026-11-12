@@ -2,6 +2,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonStats } from '@/components/Skeleton';
 import SocialNav from '@/components/SocialNav';
@@ -113,7 +114,7 @@ function Planner() {
     return (
       <div className="stack">
         <SocialNav />
-        {error ? <p className="error">{error}</p> : (
+        {error ? <ErrorNotice title="The planner didn’t load" message={error} onRetry={() => { setError(''); loadSetup().catch((err) => setError(err.message)); }} /> : (
           <div className="stack" role="status" aria-label="Loading the planner">
             <div className="page-head"><Skeleton width={190} height={28} /><Skeleton width={104} height={34} /></div>
             <SkeletonStats count={4} />
@@ -167,7 +168,7 @@ function Planner() {
         </div>
         {overview.can_edit && <button className="primary" onClick={() => newOn()} disabled={accounts.length === 0}><Icon name="plus" size={16} />New post</button>}
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={refresh} />
 
       {accounts.length === 0 ? (
         <div className="card">
@@ -191,6 +192,7 @@ function Planner() {
             <button type="button" className={view === 'calendar' ? ss.on : ''} aria-pressed={view === 'calendar'} onClick={() => setView('calendar')}>Calendar</button>
             <button type="button" className={view === 'list' ? ss.on : ''} aria-pressed={view === 'list'} onClick={() => setView('list')}>List</button>
           </div>
+          <p className="sr-only" role="status" aria-live="polite">{posts.length} {posts.length === 1 ? 'post' : 'posts'} shown</p>
           <div className="report-filters">
             <label>Campaign
               <select value={filters.campaign} onChange={(e) => setFilter('campaign', e.target.value)}>
@@ -266,14 +268,14 @@ function Planner() {
             : <EmptyState compact icon="social" title="No posts yet" line="Plan your first post. It can wait as a draft until you're ready."
                 action={overview.can_edit && accounts.length > 0 ? { label: 'New post', onClick: () => newOn() } : undefined} />
         ) : (
-          <div className="table-wrap">
+          <div className="table-wrap" aria-live="polite">
             <table>
               <thead><tr><th>When</th><th>Post</th><th>Accounts</th><th>Campaign</th><th>Looked after by</th><th>Status</th></tr></thead>
               <tbody>
                 {posts.map((post) => (
-                  <tr key={post.id}>
+                  <tr key={post.id} onClick={() => setOpen(post)} style={{ cursor: 'pointer' }}>
                     <td>{formatWhen(post.scheduled_at)}</td>
-                    <td className="wrap"><button className="link" onClick={() => setOpen(post)}>{post.title}</button></td>
+                    <td className="wrap"><button className="link" onClick={(e) => { e.stopPropagation(); setOpen(post); }}>{post.title}</button></td>
                     <td>
                       {post.targets.length === 0 ? <span className="muted">None yet</span> : (
                         <span className={ss.postCell}>

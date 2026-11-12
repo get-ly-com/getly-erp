@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -62,7 +63,7 @@ function InboundApp() {
     }
   });
 
-  if (!data) return <div className="stack"><IntegrationsNav />{error ? <p className="error">{error}</p> : <IntegrationsLoading />}</div>;
+  if (!data) return <div className="stack"><IntegrationsNav />{error ? <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} /> : <IntegrationsLoading />}</div>;
   if (!data.is_manager) return <div className="stack"><IntegrationsNav /><div className="page-head"><h1>Incoming webhooks</h1></div><OnlyManagers /></div>;
 
   const hooks: Hook[] = data.hooks;
@@ -109,8 +110,9 @@ function InboundApp() {
         details to it, a new lead appears in CRM. If an open lead already has that email, a note is added to it instead.
         Anyone who knows the address can send leads, so treat it like a password.
       </p>
-      {error && <p className="error">{error}</p>}
-      {notice && <p className="notice">{notice}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
+      {notice && <p className="notice" role="status" aria-live="polite">{notice}</p>}
+      <p className="sr-only" role="status" aria-live="polite">{hooks.length} incoming webhooks, {hooks.filter((h) => h.enabled).length} on</p>
 
       <div className="card table-wrap">
         <table>

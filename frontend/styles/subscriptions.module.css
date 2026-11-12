@@ -203,3 +203,7 @@ button.tile { cursor: pointer; }
   .toolbarEnd { margin-left: 0; }
   .boardRow { grid-template-columns: 120px repeat(var(--days), minmax(34px, 1fr)); }
 }
+.peek { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-4); margin: 0; }
+.peek dt { color: var(--muted); font-size: var(--text-sm); }
+.peek dd { margin: 0; }
+.tileButton { text-align: left; height: auto; font: inherit; justify-content: flex-start; flex-direction: column; align-items: stretch; }

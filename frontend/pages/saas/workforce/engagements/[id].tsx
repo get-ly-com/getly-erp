@@ -15,6 +15,7 @@ import WorkforceNav from '@/components/WorkforceNav';
 import { formatDate, getBaseCurrency, money, queryId, today } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
 import s from '@/styles/workforce.module.css';
 
 export default function EngagementPage() {
@@ -95,7 +96,7 @@ function EngagementApp() {
       </div>
     );
   }
-  if (!engagement) return <div className="stack"><WorkforceNav />{error ? <p className="error">{error}</p> : <SkeletonPage />}</div>;
+  if (!engagement) return <div className="stack"><WorkforceNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonPage />}</div>;
 
   const cur = engagement.currency;
   const left = daysUntil(engagement.end_date);
@@ -145,7 +146,7 @@ function EngagementApp() {
         )}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       <div className={s.tiles}>
         <div className={s.tile}>
@@ -366,7 +367,7 @@ function BillModal({ engagement, ready, onClose, onDone }: { engagement: any; re
             <label>1 {engagement.currency} in {base}<input type="number" required min="0.000001" step="any" value={rate} onChange={(e) => setRate(e.target.value)} /></label>
           )}
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Create bill</button>
           <button type="button" onClick={onClose}>Cancel</button>

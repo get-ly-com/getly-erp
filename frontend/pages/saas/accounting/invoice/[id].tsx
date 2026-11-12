@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import { Amount, StatusPill, shownStatus, styles } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import PaymentLinkModal, { payLinkUrl } from '@/components/PaymentLinkModal';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
@@ -54,7 +55,7 @@ function InvoiceDocument() {
     }
   });
 
-  if (error && !invoice) return <p className="error">{error}</p>;
+  if (error && !invoice) return <ErrorNotice message={error} onRetry={load} />;
   if (!invoice) return (
     <div className="stack" role="status" aria-label="Loading invoice">
       <div className="page-head"><Skeleton width={90} height={14} /><Skeleton width={180} height={34} radius={8} /></div>
@@ -104,7 +105,7 @@ function InvoiceDocument() {
         </div>
       </div>
 
-      {error && <p className="error no-print">{error}</p>}
+      <div className="no-print"><ErrorNotice message={error} onRetry={load} /></div>
 
       <div className="card document">
         <div className="document-head">
@@ -324,7 +325,7 @@ function RefundForm({ invoice, onClose, onSaved }: { invoice: any; onClose: () =
           )}
         </div>
         <label style={{ marginTop: 12 }}>Reason<textarea required rows={2} value={form.reason} onChange={(e) => set('reason', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Record refund</button>
           <button type="button" onClick={onClose}>Cancel</button>

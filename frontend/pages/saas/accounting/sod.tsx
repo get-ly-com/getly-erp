@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -66,7 +67,7 @@ function Sod() {
   });
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={8} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={8} columns={5} />}</div>;
   }
 
   const dutyName = (c: string) => data.duties.find((d) => d.code === c)?.name || c;
@@ -81,7 +82,7 @@ function Sod() {
           <p className="muted">Who may do what in finance, which combinations are risky, where the same person did both sides of a transaction, and the controls that cover it.</p>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="actions">
         {TABS.map((t) => (
@@ -94,7 +95,7 @@ function Sod() {
       </div>
 
       {tab === 'matrix' && (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <h2>Duties matrix</h2>
           <p className="muted">Ticks start from each person&apos;s role (owners and admins can do everything; accountants everything except approvals, lock dates and write-offs; viewers nothing). A change you make here is marked with *. Untick and tick again to set a duty explicitly; use Reset to go back to the role default.</p>
           <table>

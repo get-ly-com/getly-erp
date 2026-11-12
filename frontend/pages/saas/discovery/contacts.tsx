@@ -2,7 +2,10 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import { Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { ApiError } from '@/lib/api';
@@ -60,6 +63,7 @@ function DiscoveryContacts() {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [keyInput, setKeyInput] = useState('');
   const [error, setError] = useState('');
+  const [peek, setPeek] = useState<any>(null);
   const busy = useSubmit();
 
   const load = useCallback(async () => {
@@ -131,7 +135,7 @@ function DiscoveryContacts() {
     } catch (err: any) { toast.error('Not added', { detail: err.message }); }
   });
 
-  if (error) return <div className="stack"><div className="card"><EmptyState icon="error" title="Contacts didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><div className="card"><ErrorNotice title="Contacts didn’t load" message={error} onRetry={load} /></div></div>;
 
   const words = domain.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
   const shown = (people || []).filter((p) => !words || p.domain.includes(words));
@@ -174,7 +178,7 @@ function DiscoveryContacts() {
             Connected to Hunter · {connector.searches} searches and {connector.verifications} email checks so far
             {connector.can_manage && <> · <button type="button" className="ghost small" onClick={disconnect} disabled={busy.busy}>Disconnect</button></>}
           </p>
-          {connector.last_error && <p className="error">Last lookup: {connector.last_error}</p>}
+          {connector.last_error && <ErrorNotice message={`Last lookup: ${connector.last_error}`} />}
           {targets.length > 0 && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
               <span className="muted">Your prospects:</span>
@@ -199,7 +203,7 @@ function DiscoveryContacts() {
           {canEdit && (
             <div className="row-actions" style={{ marginBottom: 8 }}>
               <button className="primary" disabled={busy.busy || selected.size === 0} onClick={addToCrm}>Add {selected.size || ''} to CRM</button>
-              <span className="muted">{shown.length} people</span>
+              <span className="muted" role="status" aria-live="polite">{shown.length} people</span>
             </div>
           )}
           <table>
@@ -208,7 +212,7 @@ function DiscoveryContacts() {
             </thead>
             <tbody>
               {shown.map((p) => (
-                <tr key={p.id}>
+                <tr key={p.id} {...rowOpener(() => setPeek(p))} tabIndex={0} aria-label={`Open ${p.name || p.email}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(p); } }}>
                   {canEdit && (
                     <td><input type="checkbox" aria-label={`Pick ${p.name || p.email}`} disabled={!!p.crm_contact_id} checked={selected.has(p.id)} onChange={() => toggle(p.id)} /></td>
                   )}
@@ -232,6 +236,16 @@ function DiscoveryContacts() {
               ))}
             </tbody>
           </table>
+          <Drawer open={!!peek} title={peek?.name || 'Name not known'} subtitle={peek?.title} onClose={() => setPeek(null)}>
+            {peek && <Facts items={[
+              ['Email', peek.email],
+              ['Confidence', peek.confidence != null ? `${peek.confidence}%` : null],
+              ['Email check', peek.verify_status ? (STATUS[peek.verify_status]?.[1] || peek.verify_status) : 'Not checked'],
+              ['Company', peek.company || peek.domain],
+              ['LinkedIn', peek.linkedin ? <a href={peek.linkedin} target="_blank" rel="noopener noreferrer">Open profile</a> : null],
+              ['CRM', peek.crm_contact_id ? <Link href="/saas/crm/contacts">In CRM</Link> : 'Not added yet'],
+            ]} />}
+          </Drawer>
         </div>
       )}
     </div>

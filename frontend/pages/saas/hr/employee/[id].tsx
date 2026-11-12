@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -82,7 +83,7 @@ function EmployeeApp() {
     return (
       <div className="stack">
         <HrNav />
-        {error ? <p className="error">{error}</p> : (
+        {error ? <ErrorNotice message={error} onRetry={() => load()} /> : (
           <div className="stack" role="status" aria-label="Loading">
             <div className={styles.profile}>
               <Skeleton width={64} height={64} radius={999} />
@@ -164,7 +165,7 @@ function EmployeeApp() {
         </div>
       </header>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
 
       <div className="tabs" role="tablist" aria-label="Sections">
         {tabs.map((row) => (
@@ -441,7 +442,7 @@ function EmployeeDocuments({ employee, manager }: { employee: any; manager: bool
   return (
     <div className="card table-wrap">
       <h2>Documents</h2>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => load()} />}
       {documents === null && !error && <div style={{ display: 'grid', gap: 10, marginTop: 12 }}><Skeleton height={14} /><Skeleton height={14} width="70%" /></div>}
       {documents?.length === 0 && (
         <EmptyState compact icon="invoice" title="No documents yet"
@@ -532,7 +533,7 @@ function EmployeeGoals({ employee }: { employee: any }) {
     }
   });
 
-  if (error && !goals) return <p className="error">{error}</p>;
+  if (error && !goals) return <ErrorNotice message={error} onRetry={() => load()} />;
   if (!goals) return <SkeletonTable rows={3} columns={3} />;
 
   return (
@@ -653,7 +654,7 @@ function GoalForm({ employeeId, initial, onClose, onSaved }: { employeeId: strin
             </select></label>
           )}
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button className="primary" disabled={busy}>{initial.id ? 'Save' : 'Add goal'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -690,7 +691,7 @@ function CheckInForm({ goal, onClose, onSaved }: { goal: any; onClose: () => voi
         </div>
         <label style={{ marginTop: 12 }}>Note<textarea rows={3} maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} placeholder="What moved, and what is in the way" /></label>
         <p className="muted small">The target is {amount(goal.target_value, goal.unit)}. Reaching it marks the goal done.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save check-in</button>
           <button type="button" onClick={onClose}>Cancel</button>

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Meter, Signed, Stat, Tabs } from '@/components/FinanceKit';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -47,7 +48,7 @@ function TreasuryApp() {
   if (error) {
     return (
       <FinancePage title="Treasury" line="Cash, the next 13 weeks, borrowing and currency risk, from your own books.">
-        <div className="card"><EmptyState icon="error" title="Treasury didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
+        <ErrorNotice title="Treasury didn’t load" message={error} onRetry={load} />
       </FinancePage>
     );
   }
@@ -78,6 +79,7 @@ function TreasuryApp() {
 
   return (
     <FinancePage title="Treasury" line="Cash, the next 13 weeks, borrowing and currency risk, from your own books." live={live}>
+      <p className="sr-only" role="status" aria-live="polite">{data.cash.length} cash {data.cash.length === 1 ? 'account' : 'accounts'}, {data.facilities.length} {data.facilities.length === 1 ? 'loan' : 'loans'}, cash in the bank {money(cash, base)}</p>
       <div className="stats">
         <Stat label="Cash in the bank" value={money(cash, base)} note={`Ledger balance, ${data.cash.length} ${data.cash.length === 1 ? 'account' : 'accounts'}`} />
         <Stat label="Available liquidity" value={money(cash + undrawn, base)} note={undrawn ? `Includes ${money(undrawn, base)} undrawn on credit lines` : 'Cash only. No credit lines set up'} />
@@ -279,7 +281,7 @@ function ForecastChart({ weeks, floor, base, chosen, onChoose }: { weeks: Week[]
   const bw = Math.min(14, slot * 0.28);
 
   return (
-    <svg className={s.forecast} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Closing cash for each of the next 13 weeks">
+    <svg className={s.forecast} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Closing cash for each of the next ${weeks.length} weeks: from ${money(weeks[0]?.closing ?? 0, base)} to ${money(weeks[weeks.length - 1]?.closing ?? 0, base)}, lowest ${money(Math.min(...weeks.map((w) => w.closing)), base)}${weeks.some((w) => w.closing < floor) ? ', below your minimum' : ''}`}>
       {ticks.map((t) => (
         <g key={t}>
           <line className={s.grid} x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} />
@@ -328,7 +330,7 @@ function MinCashForm({ data, onClose, onSaved }: { data: Overview; onClose: () =
         <div className="form-grid">
           <label>Amount ({data.base})<input type="number" min="0" step="100" required autoFocus value={amount} onChange={(e) => setAmount(e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -472,7 +474,7 @@ function FacilityForm({ base, facility, onClose, onSaved }: { base: string; faci
           <label>Due date<input type="date" value={form.maturity} onChange={(e) => set('maturity', e.target.value)} /></label>
           <label style={{ gridColumn: '1 / -1' }}>Notes<textarea rows={2} maxLength={500} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{facility ? 'Save' : 'Add'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -608,7 +610,7 @@ function YieldCurve({ points }: { points: { tenor: string; yld: number; change: 
   const ticks = Array.from({ length: 4 }, (_, i) => lo + ((hi - lo) * i) / 3);
   return (
     <>
-      <svg className={s.curve} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="US Treasury yields by maturity">
+      <svg className={s.curve} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`US Treasury yields by maturity: ${points.map((p) => `${p.tenor} ${p.yld.toFixed(2)}%`).join(', ')}`}>
         {ticks.map((t) => <g key={t}><line className={s.grid} x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} /><text x={pad.l - 6} y={y(t) + 4} textAnchor="end">{t.toFixed(2)}%</text></g>)}
         <path className={s.area} d={`${line} L${x(points.length - 1)},${H - pad.b} L${x(0)},${H - pad.b} Z`} />
         <path className={s.line} d={line} />
@@ -671,7 +673,7 @@ function HedgeForm({ data, market, fx, onClose, onSaved }: { data: Overview; mar
           <label>Value date<input type="date" required min={data.as_of} value={form.value_date} onChange={(e) => set('value_date', e.target.value)} /></label>
           <label>Bank<input maxLength={120} value={form.counterparty} onChange={(e) => set('counterparty', e.target.value)} placeholder="Optional" /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Add hedge</button>
           <button type="button" onClick={onClose}>Cancel</button>

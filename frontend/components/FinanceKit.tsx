@@ -60,9 +60,16 @@ export function Meter({ label, value, pct, target, level }: { label: ReactNode; 
 
 export function Tabs<T extends string>({ value, options, onChange }: { value: T; options: { id: T; label: string }[]; onChange: (id: T) => void }) {
   return (
-    <div className="tabs" role="tablist">
+    <div className="tabs" role="tablist" onKeyDown={(e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const el = e.currentTarget;
+      const i = options.findIndex((o) => o.id === value);
+      const next = options[(i + (e.key === 'ArrowRight' ? 1 : options.length - 1)) % options.length];
+      onChange(next.id);
+      requestAnimationFrame(() => (el.querySelector('[aria-selected="true"]') as HTMLElement | null)?.focus());
+    }}>
       {options.map(({ id, label }) => (
-        <button key={id} role="tab" aria-selected={value === id} className={value === id ? 'active' : ''} onClick={() => onChange(id)}>{label}</button>
+        <button key={id} role="tab" aria-selected={value === id} tabIndex={value === id ? 0 : -1} className={value === id ? 'active' : ''} onClick={() => onChange(id)}>{label}</button>
       ))}
     </div>
   );

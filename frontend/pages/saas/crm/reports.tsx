@@ -9,6 +9,7 @@ import { api, money } from '@/lib/api';
 import { downloadCsv } from '@/lib/csv';
 import { monthName } from '@/lib/forecast';
 import { RANGES, rangeDates } from '@/lib/ranges';
+import ErrorNotice from '@/components/ErrorNotice';
 
 const percent = (part: number, whole: number) => (whole > 0 ? `${Math.round((part / whole) * 100)}%` : '—');
 const sum = (rows: any[], field: string) => rows.reduce((total, row) => total + Number(row[field] || 0), 0);
@@ -30,6 +31,7 @@ function ReportsApp() {
     api.get('/api/crm/pipelines').then(setPipelines).catch(() => setPipelines([]));
   }, []);
 
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!from || !to) return;
     api.get(`/api/crm/reports/team?from=${from}&to=${to}${pipeline ? `&pipeline=${pipeline}` : ''}`)
@@ -38,7 +40,7 @@ function ReportsApp() {
         setError('');
       })
       .catch((err) => setError(err.message));
-  }, [from, to, pipeline]);
+  }, [from, to, pipeline, attempt]);
 
   const chooseRange = (id: string) => {
     setRange(id);
@@ -95,7 +97,8 @@ function ReportsApp() {
       </div>
       <p className="muted">Up to a year at a time. Dates follow UTC. Open pipeline and overdue tasks are as of now.</p>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { setError(''); setAttempt((n) => n + 1); }} />
+      <p className="sr-only" role="status" aria-live="polite">{data ? 'Reports loaded' : ''}</p>
 
       {!data && !error && <><SkeletonStats count={4} /><SkeletonTable rows={5} columns={7} /></>}
 

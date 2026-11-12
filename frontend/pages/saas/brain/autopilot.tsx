@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -22,7 +23,7 @@ export default function AutopilotPage() {
   return <AppShell><Autopilot /></AppShell>;
 }
 
-type AgentKey = 'collections' | 'purchasing' | 'close' | 'cash';
+type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'close' | 'cash';
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
   id: string; agent: AgentKey; title: string; total: number; items: any[]; status: string; created_at: string;
@@ -33,6 +34,15 @@ type Data = { role: string; base: string; settings: Setting[]; proposals: Propos
 const NAMES: Record<AgentKey, { name: string; icon: string; canAuto: boolean }> = {
   collections: { name: 'Collections', icon: 'invoice', canAuto: true },
   purchasing: { name: 'Purchasing', icon: 'inventory', canAuto: true },
+  banking: { name: 'Bank matching', icon: 'finance', canAuto: true },
+  triage: { name: 'Ticket triage', icon: 'chat', canAuto: true },
+  bills: { name: 'Supplier bills', icon: 'invoice', canAuto: true },
+  expenses: { name: 'Expense claims', icon: 'money', canAuto: false },
+  payroll: { name: 'Payroll check', icon: 'hr', canAuto: false },
+  credit: { name: 'Customer credit', icon: 'finance', canAuto: false },
+  stock: { name: 'Stock balancing', icon: 'inventory', canAuto: true },
+  chase: { name: 'Late deliveries', icon: 'inventory', canAuto: false },
+  renewals: { name: 'Contract renewals', icon: 'docs', canAuto: false },
   close: { name: 'Month-end close', icon: 'accounting', canAuto: false },
   cash: { name: 'Spare cash', icon: 'money', canAuto: false }
 };
@@ -118,8 +128,9 @@ function Autopilot() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => { load(); }} />}
       {data && !manager && <p className="notice" style={{ margin: 0 }}>Only owners and admins can promote or demote an agent.</p>}
+      <p className="sr-only" role="status" aria-live="polite">{busy.busy ? 'Saving' : data ? `${onAuto} agents on autopilot` : ''}</p>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>
         <Stat label="Agents on autopilot" value={data ? `${onAuto} of ${rows.filter((r) => NAMES[r.key].canAuto).length}` : null} />
@@ -223,10 +234,12 @@ function ModuleMap({ rows }: { rows: Row[] }) {
             {(['low', 'medium', 'high', 'critical'] as Risk[]).map((r) => <option key={r} value={r}>{r[0].toUpperCase() + r.slice(1)} risk ({count(r)})</option>)}
           </select>
         </div>
+        <p className="sr-only" role="status" aria-live="polite">{list.reduce((t, m) => t + m.actions.length, 0)} actions shown in {list.length} modules</p>
         <div className="table-wrap">
           <table>
             <thead><tr><th>Module</th><th>Action</th><th>Risk</th><th>Highest level allowed</th><th>Earned now</th><th>Guardrail</th></tr></thead>
             <tbody>
+              {list.length === 0 && <tr><td colSpan={6}><EmptyState compact icon="brain" title="No actions match" line="Try another module or risk level." /></td></tr>}
               {list.flatMap((m) => m.actions.map((x, i) => {
                 const r = x.live ? rows.find((y) => y.key === x.live) : undefined;
                 const earned = r ? (r.s?.auto_run ? Math.max(3, earnedLevel(x.ceiling, r.trust, r.decided, r.streak)) : earnedLevel(x.ceiling, r.trust, r.decided, r.streak)) as Level : null;
@@ -255,6 +268,15 @@ type LearnData = { lessons: Lesson[]; reasons: Record<string, number>; outcomes:
 const REASONS: Record<string, string> = { wrong_timing: 'Wrong timing', wrong_amount: 'Wrong amount', wrong_items: 'Wrong customers or items', not_needed: 'Not needed', other: 'Something else' };
 const lessonText = (l: Lesson) => {
   if (l.kind === 'skip') {
+    if (l.agent === 'renewals') return `Don’t propose ${l.subject_label || 'this contract'}: you skipped it ${l.hits} times`;
+    if (l.agent === 'chase') return `Don’t chase ${l.subject_label || 'this supplier'}: you skipped them ${l.hits} times`;
+    if (l.agent === 'stock') return `Don’t move ${l.subject_label || 'this item'}: you skipped it ${l.hits} times`;
+    if (l.agent === 'credit') return `Don’t propose invoicing ${l.subject_label || 'this customer'}: you skipped them ${l.hits} times`;
+    if (l.agent === 'payroll') return `Don’t propose ${l.subject_label || 'this pay run'}: you skipped it ${l.hits} times`;
+    if (l.agent === 'expenses') return `Don’t propose claims from ${l.subject_label || 'this person'}: you skipped them ${l.hits} times`;
+    if (l.agent === 'bills') return `Don’t make bills for ${l.subject_label || 'this supplier'} on its own: you skipped them ${l.hits} times`;
+    if (l.agent === 'triage') return `Don’t triage tickets from ${l.subject_label || 'this customer'}: you skipped them ${l.hits} times`;
+    if (l.agent === 'banking') return `Don’t auto-match ${l.subject_label || 'this bank line'}: you skipped it ${l.hits} times`;
     if (l.agent === 'close') return `Leave out of the close checklist: ${l.subject_label || 'this item'} (you skipped it ${l.hits} times)`;
     return `${l.agent === 'collections' ? 'Don’t chase' : 'Don’t reorder'} ${l.subject_label || 'this'}: you skipped it ${l.hits} times`;
   }

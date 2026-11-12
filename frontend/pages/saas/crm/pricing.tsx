@@ -10,6 +10,7 @@ import { rpc } from '@/lib/db';
 import { RULE_KIND, cur, day, errorText, pct } from '@/lib/revenue';
 import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/revenue.module.css';
+import ErrorNotice from '@/components/ErrorNotice';
 
 export default function Pricing() {
   return <AppShell><PricingApp /></AppShell>;
@@ -111,7 +112,8 @@ function PricingApp() {
                 <thead><tr><th>Name</th><th>Currency</th><th>For</th><th className="num">Prices</th></tr></thead>
                 <tbody>
                   {data.books.map((b) => (
-                    <tr key={b.id} className={b.id === bookId ? r.current : ''} onClick={() => setBookId(b.id)} style={{ cursor: 'pointer' }}>
+                    <tr key={b.id} className={b.id === bookId ? r.current : ''} onClick={() => setBookId(b.id)} style={{ cursor: 'pointer' }} tabIndex={0} aria-label={`Show prices in ${b.name}`} aria-current={b.id === bookId ? 'true' : undefined}
+                      onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setBookId(b.id); } }}>
                       <td><strong>{b.name}</strong>{!b.is_active && <> <span className="badge inactive">Off</span></>}</td>
                       <td>{b.currency}</td>
                       <td>{b.is_default ? <span className="badge new">Default</span> : b.group_name || 'Chosen on the quote'}</td>
@@ -252,7 +254,7 @@ function useForm<T extends Record<string, any>>(initial: T) {
 function Saver({ busy, error, onClose, label = 'Save' }: { busy: boolean; error: string; onClose: () => void; label?: string }) {
   return (
     <>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       <div className="form-actions">
         <button className="primary" disabled={busy}>{label}</button>
         <button type="button" onClick={onClose}>Cancel</button>
@@ -467,7 +469,7 @@ function SettingsCard({ data, onSaved }: { data: Data; onSaved: () => void }) {
         <label>An owner approves more than (%)<input type="number" min="0" max="100" step="0.5" disabled={!isManager} value={form.owner_percent} onChange={(e) => set('owner_percent', e.target.value)} /></label>
       </div>
       <p className="muted small">Managers are owners and admins on the team. People can’t approve their own request unless they are an owner.</p>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {isManager ? <div className="form-actions"><button className="primary" disabled={busy}>Save limits</button></div>
         : <p className="muted small">Only owners and admins can change these.</p>}
     </form>

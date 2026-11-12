@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -166,7 +167,7 @@ function AskForm({ vendors, onClose, onSaved }: { vendors: Data['vendors']; onCl
               <textarea rows={3} maxLength={2000} value={form.message} onChange={(e) => set('message', e.target.value)} placeholder="For example: we are measuring our carbon footprint and would like your figures for last year." />
             </label>
           </div>
-          {error && <p className="error">{error}</p>}
+          {error && <ErrorNotice message={error} />}
           <div className="form-actions">
             <button className="primary" disabled={busy}>Make the link</button>
             <button type="button" onClick={onClose}>Cancel</button>
@@ -213,7 +214,7 @@ function ReviewForm({ request: r, onClose, onSaved }: { request: Request; onClos
         <label>Your note{answered ? ' (shown to the supplier if you send it back)' : ''}
           <textarea rows={2} maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} />
         </label>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           {answered && r.status !== 'accepted' && <button className="primary" disabled={busy} onClick={() => decide('accepted')}>Accept</button>}
           {answered && r.status !== 'rejected' && <button disabled={busy} onClick={() => decide('rejected')}>Send back</button>}

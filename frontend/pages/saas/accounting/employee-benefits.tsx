@@ -2,6 +2,8 @@ import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -168,7 +170,7 @@ function EmployeeBenefitsApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
   const active = data.plans.filter((p) => p.status === 'active');
@@ -201,7 +203,7 @@ function EmployeeBenefitsApp() {
         <button className="primary" onClick={() => setForm({ name: '', type: 'end_of_service', rate: '5', growth: '3', opening: '0', date: today(), account: data.default_source || '', notes: '' })}>Add plan</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       <div className="card">
         <p>Defined benefit obligation <strong>{money(total)}</strong> across {active.length} plan{active.length === 1 ? '' : 's'} · ledger 2900 {money(data.ledger_obligation)}</p>
@@ -364,13 +366,13 @@ function EmployeeBenefitsApp() {
       ) : data.plans.map((p) => {
         const live = p.valuations.filter((v) => !v.reversed);
         return (
-          <div key={p.id} className="card table-wrap">
+          <div key={p.id} className="card table-wrap" aria-live="polite">
             <h2>{p.name} <span className="muted">{TYPE[p.plan_type]}</span></h2>
             <p>Obligation <strong>{money(p.obligation)}</strong> · discount rate {p.discount_rate}% · salary growth {p.salary_growth}% · opened {formatDate(p.opening_date)} at {money(p.opening_obligation)}</p>
             {p.plan_type !== 'end_of_service' && (
               <p>Plan assets <strong>{money(p.plan_assets)}</strong> · net defined benefit {Number(p.net_liability) >= 0 ? 'liability' : 'asset'} <strong>{money(Math.abs(Number(p.net_liability)))}</strong>
                 {p.asset_ceiling !== null && <> · asset ceiling {money(p.asset_ceiling)}</>}
-                {Number(p.ceiling_effect) > 0 && <span className="error"> · surplus above the ceiling {money(p.ceiling_effect)}: recognise the net asset at {money(Number(p.asset_ceiling))}</span>}
+                {Number(p.ceiling_effect) > 0 && <FieldError> · surplus above the ceiling {money(p.ceiling_effect)}: recognise the net asset at {money(Number(p.asset_ceiling))}</FieldError>}
               </p>
             )}
             {p.status === 'active' && (

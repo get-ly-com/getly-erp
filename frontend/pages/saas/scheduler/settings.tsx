@@ -4,6 +4,7 @@ import { toast } from '@/components/Toast';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import SchedulerNav, { timeZones } from '@/components/SchedulerNav';
 import { api } from '@/lib/api';
+import ErrorNotice from '@/components/ErrorNotice';
 import useSubmit from '@/lib/useSubmit';
 
 export default function Settings() {
@@ -81,7 +82,7 @@ function SettingsApp() {
     }
   };
 
-  if (!form) return <div className="stack"><SchedulerNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={5} columns={2} />}</div>;
+  if (!form) return <div className="stack"><SchedulerNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={5} columns={2} />}</div>;
   const manager = data.is_manager;
   const zones = timeZones();
 
@@ -89,7 +90,7 @@ function SettingsApp() {
     <div className="stack">
       <SchedulerNav />
       <div className="page-head"><div><h1>Scheduler settings</h1><p className="muted">Your booking page, notice times and calendar links.</p></div></div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       <div className="card">
         <h2>Your booking page</h2>

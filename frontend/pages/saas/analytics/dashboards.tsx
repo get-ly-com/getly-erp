@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AnalyticsNav from '@/components/AnalyticsNav';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import TileBody from '@/components/DashboardTile';
 import EmptyState from '@/components/EmptyState';
@@ -51,7 +52,7 @@ function DashboardsApp() {
           {list?.can_create && <button className="primary" onClick={() => setCreating(true)}>New dashboard</button>}
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />}
       {!list ? (error ? null : <div className={s.list}>{[0, 1, 2].map((n) => <Skeleton key={n} height={96} radius={12} />)}</div>) : list.dashboards.length === 0 ? (
         <div className="card">
           <EmptyState icon="analytics" title="No dashboards yet"
@@ -103,7 +104,7 @@ function DashboardForm({ title, initial, canPrivate, onSave, onClose }: {
           Share with everyone in the company
         </label>
         <p className="muted small">Everyone sees the numbers they are allowed to see. Someone who can't see payroll won't see payroll on a shared dashboard either.</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button type="button" onClick={onClose}>Cancel</button>
           <button className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
@@ -184,7 +185,7 @@ function DashboardView({ id, reports, onChanged }: { id: string; reports: Report
     return (
       <div className="stack">
         <AnalyticsNav />
-        {error ? <p className="error">{error} <Link href="/saas/analytics/dashboards">Back to dashboards</Link></p> : <><Skeleton width={220} height={28} /><div className={s.grid}>{[0, 1, 2].map((n) => <div key={n} className={s.medium}><Skeleton height={160} radius={12} /></div>)}</div></>}
+        {error ? <><ErrorNotice message={error} onRetry={load} /><p><Link href="/saas/analytics/dashboards">Back to dashboards</Link></p></> : <><Skeleton width={220} height={28} /><div className={s.grid}>{[0, 1, 2].map((n) => <div key={n} className={s.medium}><Skeleton height={160} radius={12} /></div>)}</div></>}
       </div>
     );
   }
@@ -210,7 +211,7 @@ function DashboardView({ id, reports, onChanged }: { id: string; reports: Report
           {dash.can_edit && <button className="primary" onClick={() => setEditing('new')}>Add a tile</button>}
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
 
       {dash.tiles.length === 0 ? (
         <div className="card">
@@ -398,7 +399,7 @@ function TileForm({ dashboardId, tile, reports, onClose, onSaved }: {
           <p className="muted small" style={{ marginTop: 0 }}>Preview</p>
           {previewError ? <p className="muted">{previewError}</p> : shaped ? <TileBody kind={kind} data={shaped} /> : <Skeleton height={100} radius={8} />}
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button type="button" onClick={onClose}>Cancel</button>
           <button className="primary" disabled={busy}>{busy ? 'Saving…' : tile ? 'Save tile' : 'Add tile'}</button>

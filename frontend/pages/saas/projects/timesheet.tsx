@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import { TimeStatus } from '@/components/ProjectForms';
 import ProjectsNav from '@/components/ProjectsNav';
@@ -123,10 +124,10 @@ function TimesheetApp() {
         <strong>{formatDate(from)} – {formatDate(addDays(from, 6))}</strong>
         <button className={s.iconButton} aria-label="Next week" onClick={() => setFrom(addDays(from, 7))}><Icon name="chevron-right" size={16} /></button>
         {from !== mondayOf(today()) && <button onClick={() => setFrom(mondayOf(today()))}>This week</button>}
-        <span className={s.toolbarEnd}><strong style={{ color: 'var(--text)' }}>{total}</strong> of {capacity} hours{unsent.length > 0 && ` · ${unsent.length} not sent`}</span>
+        <span className={s.toolbarEnd} aria-live="polite"><strong style={{ color: 'var(--text)' }}>{total}</strong> of {capacity} hours{unsent.length > 0 && ` · ${unsent.length} not sent`}</span>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {sheet && (
         <div className={s.week}>

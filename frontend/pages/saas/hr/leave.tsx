@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { CSSProperties, useEffect, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
@@ -164,7 +165,7 @@ function LeaveApp() {
         {askable.length > 0 && <button className="primary always" onClick={() => setAsking(true)}>Request leave</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => load()} />}
 
       {!ready ? (
         <div className="stack" aria-hidden="true"><Skeleton height={76} radius={12} /><Skeleton height={76} radius={12} /></div>
@@ -235,6 +236,7 @@ function LeaveApp() {
             ))}
           </div>
         </div>
+        <p className="sr-only" role="status" aria-live="polite">{ready ? `${history.length} ${history.length === 1 ? 'request' : 'requests'} shown` : ''}</p>
         {!ready ? <SkeletonTable rows={4} columns={5} /> : history.length === 0 ? (
           <EmptyState compact icon="leave" title={filter ? `Nothing ${LEAVE_WORDS[filter].toLowerCase()}` : 'No requests yet'}
             line={askable.length ? 'Ask for time off and it shows up here.' : 'Requests you can see show up here.'}

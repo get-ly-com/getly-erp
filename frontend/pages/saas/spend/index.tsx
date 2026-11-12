@@ -1,8 +1,10 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import IssueCardModal from '@/components/IssueCardModal';
-import { SkeletonTable } from '@/components/Skeleton';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import SpendNav from '@/components/SpendNav';
 import { toast } from '@/components/Toast';
 import { money, today } from '@/lib/api';
@@ -24,6 +26,7 @@ function Cards() {
   const [pay, setPay] = useState({ amount: '', date: today(), from: '', note: '' });
   const { busy, run } = useSubmit();
   const [issuing, setIssuing] = useState(false);
+  const [viewId, setViewId] = useState<string | null>(null);
   const [issued, setIssued] = useState<Record<string, Issued>>({});
   const loadIssued = useCallback(() => {
     rpc<Issued[]>('spend', 'issued_cards').then((list) => setIssued(Object.fromEntries(list.map((c) => [c.id, c])))).catch(() => undefined);
@@ -90,8 +93,10 @@ function Cards() {
   };
 
   if (!data) {
-    return <div className="stack"><SpendNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={3} columns={5} />}</div>;
+    return <div className="stack"><SpendNav />{error ? <ErrorNotice title="Could not load spend" message={error} onRetry={() => load()} /> : <><SkeletonStats count={3} /><SkeletonTable rows={3} columns={5} /></>}</div>;
   }
+
+  const viewed = data.cards.find((c) => c.id === viewId) || null;
 
   return (
     <div className="stack">
@@ -107,7 +112,15 @@ function Cards() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
+
+      {data.cards.length > 0 && (
+        <div className="stats">
+          <div className="card"><span className="stat-label">Active cards</span><span className="stat-value">{data.cards.filter((c) => c.is_active).length}</span></div>
+          <a className="card stat-link" href="/saas/spend/transactions"><span className="stat-label">Charges to review</span><span className="stat-value">{data.cards.reduce((sum, c) => sum + Number(c.to_review || 0), 0)}</span></a>
+          <div className="card"><span className="stat-label">Balance owed</span><span className="stat-value">{money(data.cards.reduce((sum, c) => sum + (c.posted - c.paid), 0))}</span></div>
+        </div>
+      )}
 
       {form && (
         <form className="card" onSubmit={save}>
@@ -162,6 +175,7 @@ function Cards() {
         </form>
       )}
 
+      <p className="sr-only" aria-live="polite">{data.cards.length} cards</p>
       <div className="card table-wrap">
         {data.cards.length === 0 ? (
           <EmptyState compact icon="money" title="No company cards yet" line="Add a card, then import its statement on Transactions." />
@@ -171,7 +185,7 @@ function Cards() {
             <tbody>
               {data.cards.map((c) => (
                 <tr key={c.id} className={c.is_active ? '' : 'muted'}>
-                  <td>{c.name} <span className="muted">{c.network} ••{c.last4}</span>{!c.is_active && !issued[c.id] && ' (off)'}
+                  <td><button type="button" className="link" onClick={() => setViewId(c.id)} aria-label={`Open ${c.name} details`}>{c.name}</button> <span className="muted">{c.network} ••{c.last4}</span>{!c.is_active && !issued[c.id] && <> <span className="badge inactive">Off</span></>}
                     {issued[c.id] && <IssuedLine card={issued[c.id]} />}</td>
                   <td>{c.holder}</td>
                   <td className="num">{c.to_review}</td>
@@ -195,6 +209,23 @@ function Cards() {
           </table>
         )}
       </div>
+
+      <Drawer open={!!viewed} title={viewed ? `${viewed.name} ••${viewed.last4}` : ''} subtitle={viewed ? `${viewed.holder} · ${viewed.network}` : undefined} onClose={() => setViewId(null)}
+        footer={viewed && <>
+          <a className="button" href="/saas/spend/transactions">See transactions</a>
+          <button type="button" className="primary" onClick={() => { setPaying(viewed); setPay({ amount: String(Math.max(viewed.posted - viewed.paid, 0) || ''), date: today(), from: data.cash_accounts[0]?.id || '', note: '' }); setViewId(null); }}>Pay card</button>
+        </>}>
+        {viewed && (
+          <dl className="stack">
+            <div><dt className="stat-label">Balance owed</dt><dd className="stat-value">{money(viewed.posted - viewed.paid)}</dd></div>
+            <div><dt className="stat-label">Status</dt><dd>{issued[viewed.id] ? <IssuedLine card={issued[viewed.id]} /> : <span className={`badge ${viewed.is_active ? 'active' : 'inactive'}`}>{viewed.is_active ? 'On' : 'Off'}</span>}</dd></div>
+            <div><dt className="stat-label">Charges to review</dt><dd>{viewed.to_review}</dd></div>
+            <div><dt className="stat-label">Posted to date</dt><dd>{money(viewed.posted)}</dd></div>
+            <div><dt className="stat-label">Paid to date</dt><dd>{money(viewed.paid)}</dd></div>
+            <div><dt className="stat-label">Limit</dt><dd>{viewed.card_limit ? money(viewed.card_limit) : 'No limit set'}</dd></div>
+          </dl>
+        )}
+      </Drawer>
     </div>
   );
 }

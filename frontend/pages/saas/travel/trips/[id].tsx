@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -77,7 +78,7 @@ function TripApp() {
     } catch (err) { toast.error('That didn’t work', { detail: errorText(err) }); }
   });
 
-  if (error && !data) return <div className="stack"><TravelNav /><div className="card"><EmptyState icon="error" title="This trip didn’t load" line={error} action={{ label: 'Back to trips', href: '/saas/travel' }} /></div></div>;
+  if (error && !data) return <div className="stack"><TravelNav /><ErrorNotice title="This trip didn’t load" message={error} onRetry={load} /><p><Link href={'/saas/travel'}>{'Back to trips'}</Link></p></div>;
   if (!data) return <div className="stack"><TravelNav /><div className="card"><SkeletonText lines={8} /></div></div>;
 
   const t = data.trip;

@@ -1,6 +1,9 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, Fragment, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import { Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -23,6 +26,7 @@ function OrdersApp() {
   const [adding, setAdding] = useState(false);
   const [paying, setPaying] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
+  const [peek, setPeek] = useState<any>(null);
   const { busy, run } = useSubmit();
 
   const line = 'Orders from buyers, split per seller, with your fee and what each seller is owed.';
@@ -128,7 +132,7 @@ function OrdersApp() {
               <thead><tr><th>Payout</th><th>Seller</th><th>Up to</th><th className="num">Sales</th><th className="num">Fees</th><th className="num">Pay seller</th><th>Bill</th><th /></tr></thead>
               <tbody>
                 {data.payouts.map((p: any) => (
-                  <tr key={p.id}>
+                  <tr key={p.id} {...rowOpener(() => setPeek(p))} tabIndex={0} aria-label={`Open ${p.number}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(p); } }}>
                     <td><strong>{p.number}</strong><div className={s.sub}>{formatDate(p.run_date)}</div></td>
                     <td>{p.seller}</td>
                     <td>{formatDate(p.period_end)}</td>
@@ -141,6 +145,18 @@ function OrdersApp() {
                 ))}
               </tbody>
             </table>
+            <Drawer open={!!peek} title={peek?.number} subtitle={peek?.seller} onClose={() => setPeek(null)}
+              footer={peek && manager && peek.status === 'billed' && ['draft', 'void', undefined, null].includes(peek.bill_status) ? <button onClick={() => { voidPayout(peek); setPeek(null); }} disabled={busy}>Void payout</button> : undefined}>
+              {peek && <Facts items={[
+                ['Run on', formatDate(peek.run_date)],
+                ['Up to', formatDate(peek.period_end)],
+                ['Sales', cash(peek.gross, peek.currency)],
+                ['Fees', cash(peek.fees, peek.currency)],
+                ['Pay seller', cash(peek.net, peek.currency)],
+                ['Bill', peek.bill_number ? <Link href="/saas/accounting/bills">{peek.bill_number} · {peek.bill_status}</Link> : null],
+                ['Status', <Badge status={peek.status} />],
+              ]} />}
+            </Drawer>
           </div>
         )}
       </div>
@@ -202,7 +218,7 @@ function OrderForm({ listings, onClose, onSaved }: { listings: any[]; onClose: (
           <label style={{ gridColumn: '1 / -1' }}>Note<input maxLength={500} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} /></label>
         </div>
         <p className="muted small">Total {cash(total)}. Each seller’s fee is taken from their share at their rate today.</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Record order</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -245,7 +261,7 @@ function PayoutForm({ data, onClose, onSaved }: { data: any; onClose: () => void
         </div>
         <label style={{ display: 'grid', gap: 6, marginTop: 12 }}>Orders paid up to<input type="date" required max={today()} value={until} onChange={(e) => setUntil(e.target.value)} /></label>
         {!data.payout_account_id && <p className="notice">Choose the expense account for payouts in <Link href="/saas/partners/settings">Partners settings</Link> first.</p>}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Make payouts</button>
           <button type="button" onClick={onClose}>Cancel</button>

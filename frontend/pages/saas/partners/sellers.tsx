@@ -1,5 +1,8 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
+import { Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -11,6 +14,7 @@ import { getSupabase } from '@/lib/supabase';
 import { count } from '@/lib/format';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/partners.module.css';
+import Skeleton from '@/components/Skeleton';
 
 export default function Sellers() {
   return <AppShell><SellersApp /></AppShell>;
@@ -32,6 +36,7 @@ function SellersApp() {
   const [seller, setSeller] = useState<any | null>(null);
   const [listing, setListing] = useState<any | null>(null);
   const [kyc, setKyc] = useState<any | null>(null);
+  const [peek, setPeek] = useState<any>(null);
 
   const line = 'The businesses selling through your marketplace: onboarding, fees, listings and what you owe them.';
   const add = <button className="primary" onClick={() => setSeller({})}><Icon name="plus" size={16} /> Add seller</button>;
@@ -64,7 +69,7 @@ function SellersApp() {
               {sellers.map((x) => {
                 const steps = [x.details_done, x.agreement_signed, x.payout_ready];
                 return (
-                  <tr key={x.id}>
+                  <tr key={x.id} {...rowOpener(() => setPeek(x))} tabIndex={0} aria-label={`Open ${x.name}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(x); } }}>
                     <td><strong>{x.name}</strong><div className={s.sub}>{[x.contact_name, x.email].filter(Boolean).join(' · ') || 'No contact yet'}</div></td>
                     <td>
                       <Badge status={x.status} />
@@ -98,6 +103,20 @@ function SellersApp() {
               })}
             </tbody>
           </table>
+          <Drawer open={!!peek} title={peek?.name} subtitle={peek ? [peek.contact_name, peek.email].filter(Boolean).join(' · ') : ''} onClose={() => setPeek(null)}
+            footer={peek && canEdit ? <>
+              {peek.status === 'active' && <button onClick={() => { setListing({ seller_id: peek.id }); setPeek(null); }}>Add listing</button>}
+              <button onClick={() => { setKyc(peek); setPeek(null); }}>Verify</button>
+              <button className="primary" onClick={() => { setSeller(peek); setPeek(null); }}>Edit</button>
+            </> : undefined}>
+            {peek && <Facts items={[
+              ['Onboarding', <Badge status={peek.status} />],
+              ['Verification', KYC[peek.kyc_status]?.[1] || 'Not verified'],
+              ['Payout method', peek.payout_method ? METHODS[peek.payout_method] : null],
+              ['Fee', pct(peek.fee_pct)],
+              ['Documents', Number(peek.documents) ? String(peek.documents) : null],
+            ]} />}
+          </Drawer>
         </div>
       )}
 
@@ -190,7 +209,7 @@ function SellerForm({ seller, defaultFee, onClose, onSaved }: { seller: any | nu
           </label>
           <label style={{ gridColumn: '1 / -1' }}>Notes<textarea rows={2} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{seller ? 'Save' : 'Add seller'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -243,7 +262,7 @@ function ListingForm({ listing, sellers, onClose, onSaved }: { listing: any; sel
             </select>
           </label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{editing ? 'Save' : 'Add listing'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -322,7 +341,7 @@ function KycPanel({ seller, tenantId, canEdit, isManager, onClose, onSaved }: { 
           )}
         </div>
 
-        {!info ? <p className="muted">Loading…</p> : info.documents.length === 0 ? (
+        {!info ? <div role="status" aria-label="Loading documents"><Skeleton height={14} /><Skeleton height={14} width="62%" style={{ marginTop: 8 }} /></div> : info.documents.length === 0 ? (
           <p className="muted small">No documents yet. Add a company registration, an ID for the owner, and a recent bank statement.</p>
         ) : (
           <div className="table-wrap">
@@ -359,7 +378,7 @@ function KycPanel({ seller, tenantId, canEdit, isManager, onClose, onSaved }: { 
           </div>
         )}
 
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           {canEdit && status !== 'pending' && status !== 'verified' && <button disabled={busy} onClick={() => decide('pending')}>Send for review</button>}
           {isManager && status !== 'verified' && <button className="primary" disabled={busy} onClick={() => decide('verified')}>Mark verified</button>}

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 import { DrawerSection, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
@@ -31,7 +32,8 @@ function ForecastApp() {
         <Link className="button primary" href="/saas/inventory/replenishment">Replenishment plan</Link>
       </PageHead>
       <InventoryNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{items.length} {items.length === 1 ? 'item' : 'items'} shown</p>
 
       <div className={ops.callout}>
         <p><strong>How it works.</strong> Monthly sales come from your sent invoices, plus any past sales you imported. With two full years, each calendar month gets a
@@ -129,7 +131,7 @@ function ImportForm({ onClose, onDone }: { onClose: () => void; onDone: (result:
         <p className="muted">For months before you used Get-ly. Paste one row per item and month: SKU, month as YYYY-MM, units sold. A spreadsheet copy works. The same item and month again replaces what was there.</p>
         <textarea rows={8} placeholder={'COF-1KG, 2025-01, 51\nCOF-1KG, 2025-02, 44'} value={text} onChange={(e) => setText(e.target.value)} style={{ fontFamily: 'var(--font-mono)' }} />
         <p className="small">{rows.length} {rows.length === 1 ? 'row' : 'rows'} ready</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy || rows.length === 0}>Import</button>
           <button type="button" onClick={onClose}>Cancel</button>

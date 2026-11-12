@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import HrNav from '@/components/HrNav';
@@ -82,7 +83,7 @@ function AnnouncementsApp() {
         </div>
         {manager && <button className="primary" onClick={() => setEditing({})}>New announcement</button>}
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => load()} />}
 
       {!data ? <SkeletonTable rows={3} columns={2} /> : list.length === 0 ? (
         <div className="card">
@@ -188,7 +189,7 @@ function AnnouncementForm({ initial, departments, onClose, onSaved }: { initial:
         <label className={s.check} style={{ marginTop: 8 }}>
           <input type="checkbox" checked={form.require_ack} onChange={(e) => setForm({ ...form, require_ack: e.target.checked })} /> Ask people to confirm they have read it
         </label>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button className="primary" disabled={busy}>{initial.id ? 'Save' : 'Post'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

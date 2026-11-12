@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -69,7 +70,7 @@ function Nrv() {
   };
 
   if (!data) {
-    return <div className="stack"><InventoryNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={6} columns={6} />}</div>;
+    return <div className="stack"><InventoryNav />{error ? <ErrorNotice message={error} onRetry={() => load()} /> : <SkeletonTable rows={6} columns={6} />}</div>;
   }
 
   const below = data.items.filter((i) => i.shortfall > 0);
@@ -86,7 +87,8 @@ function Nrv() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'item' : 'items'} shown</p>
 
       <div className="card">
         <div className="report-filters">

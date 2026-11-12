@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -115,7 +116,8 @@ function RepairsApp() {
         {canEdit && <button className="primary" onClick={() => setForm({})}><Icon name="plus" size={16} /> New repair</button>}
       </div>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'repair' : 'repairs'} shown</p>
 
       {!repairs ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>
@@ -334,7 +336,7 @@ function RepairForm({ repair, lookups, customers, onClose, onSaved }: { repair?:
             {form.under_warranty && total > 0 && <span className="muted">({money(total)} covered by warranty)</span>}
           </div>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">{repair ? 'Save' : 'Log repair'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

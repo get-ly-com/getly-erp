@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import DocsNav from '@/components/DocsNav';
@@ -107,7 +108,7 @@ function SignApp() {
         {canEdit && <button className="primary" onClick={() => setCreating(true)}><Icon name="plus" size={16} /> New signing request</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       {!list ? <SkeletonStats count={4} /> : (
         <div className={d.tiles}>
@@ -143,6 +144,7 @@ function SignApp() {
         <>
           <div className={d.toolbar}>
             <input type="search" aria-label="Search signing requests" placeholder="Search by title or signer" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <span className="sr-only" role="status" aria-live="polite">{list ? `${shown.length} ${shown.length === 1 ? 'request' : 'requests'} shown` : ''}</span>
             <div className={d.segmented} role="group" aria-label="Show">
               {FILTERS.map((f) => <button key={f.key} type="button" aria-pressed={show === f.key} onClick={() => setShow(f.key)}>{f.label}</button>)}
             </div>
@@ -387,7 +389,7 @@ function CancelForm({ request, onClose, onDone }: { request: any; onClose: () =>
       <form onSubmit={submit}>
         <p className="muted">Signers can no longer open it. Signatures already given are kept in the record.</p>
         <label>Reason (optional)<textarea rows={2} maxLength={1000} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Terms changed, sending a new version" /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="danger">Cancel request</button>
           <button type="button" onClick={onClose}>Keep it</button>

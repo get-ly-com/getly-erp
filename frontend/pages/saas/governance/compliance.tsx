@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -95,6 +96,7 @@ function ComplianceApp() {
           {fw && (
             <Card title={fw.name} aside={<>{fw.publisher}{fw.source_url && <> · <a href={fw.source_url} target="_blank" rel="noreferrer">Source</a></>}</>}>
               <p className="muted small" style={{ marginTop: 0 }}>{fw.about}</p>
+              <span className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'requirement' : 'requirements'} shown</span>
               <div className="report-filters" style={{ justifyContent: 'space-between' }}>
                 <Tabs<Filter> value={filter} onChange={setFilter} options={[
                   { id: 'all', label: `All (${items.length})` },
@@ -211,7 +213,7 @@ function ItemForm({ item, controls, onClose, onSaved }: { item: Item; controls: 
             </div>
           </div>
         )}
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
       </form>
     </Modal>

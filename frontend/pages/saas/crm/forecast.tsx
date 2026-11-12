@@ -12,6 +12,7 @@ import styles from '@/styles/crm.module.css';
 import { api, formatDate, money } from '@/lib/api';
 import { downloadCsv } from '@/lib/csv';
 import { CATEGORIES, addMonths, automaticCategory, categoryName, monthName, monthOf } from '@/lib/forecast';
+import ErrorNotice from '@/components/ErrorNotice';
 
 const PERIODS = [
   { id: 'month', name: 'This month' },
@@ -143,7 +144,8 @@ function ForecastApp() {
         Dates follow UTC.
       </p>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
+      <p className="sr-only" role="status" aria-live="polite">{data ? `Forecast loaded, ${deals.length} ${deals.length === 1 ? 'deal' : 'deals'} shown` : ''}</p>
 
       {!data && !error && <><SkeletonStats count={5} /><SkeletonTable rows={4} columns={6} /></>}
 
@@ -237,7 +239,7 @@ function ForecastApp() {
             <table>
               <thead><tr><th>Deal</th><th>Owner</th><th>Stage</th><th>Close</th><th>Forecast</th><th className="num">Value</th></tr></thead>
               <tbody>
-                {deals.length === 0 && <tr><td colSpan={6} className="empty">{data.deals.length ? 'No deals match these filters' : 'No deals in this period'}</td></tr>}
+                {deals.length === 0 && <tr><td colSpan={6}>{data.deals.length ? <EmptyState compact icon="search" title="No deals match these filters" line="Clear a filter to see more." /> : <EmptyState compact icon="target" title="No deals in this period" line="Deals with an expected close in these months show here." />}</td></tr>}
                 {deals.map((deal: any) => (
                   <tr key={deal.id}>
                     <td className="wrap"><Link href={`/saas/crm/deal/${deal.id}`}>{deal.title}</Link></td>
@@ -266,7 +268,7 @@ function ForecastApp() {
             <table>
               <thead><tr><th>Deal</th><th>Owner</th><th>Was due</th><th>Now due</th><th>Moved</th><th className="num">Value</th></tr></thead>
               <tbody>
-                {data.slipped.length === 0 && <tr><td colSpan={6} className="empty">Nothing slipped. Every date held.</td></tr>}
+                {data.slipped.length === 0 && <tr><td colSpan={6}><EmptyState compact tone="done" icon="check" title="Nothing slipped" line="Every close date held." /></td></tr>}
                 {data.slipped.map((deal: any) => (
                   <tr key={deal.id}>
                     <td className="wrap"><Link href={`/saas/crm/deal/${deal.id}`}>{deal.title}</Link></td>

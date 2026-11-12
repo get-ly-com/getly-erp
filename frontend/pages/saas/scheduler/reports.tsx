@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import SchedulerNav, { addDays } from '@/components/SchedulerNav';
+import ErrorNotice from '@/components/ErrorNotice';
 import { api } from '@/lib/api';
 
 export default function Reports() {
@@ -15,6 +16,7 @@ function BookingReports() {
   const [form, setForm] = useState({ from: '', to: '' });
   const [stats, setStats] = useState<any>(null);
   const [error, setError] = useState('');
+  const [tries, setTries] = useState(0);
 
   // Start with the last 30 days and the next 30, in the company's time zone
   useEffect(() => {
@@ -23,14 +25,14 @@ function BookingReports() {
       setForm(start);
       setRange(start);
     }).catch((err) => setError(err.message));
-  }, []);
+  }, [tries > 0 && !range ? tries : 0]);
 
   useEffect(() => {
     if (!range) return;
     api.get(`/api/scheduler/stats?${new URLSearchParams(range)}`)
       .then((result) => { setStats(result); setError(''); })
       .catch((err) => setError(err.message));
-  }, [range]);
+  }, [range, tries]);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -48,7 +50,8 @@ function BookingReports() {
         <label>To<input type="date" required value={form.to} onChange={(e) => setForm({ ...form, to: e.target.value })} /></label>
         <button className="primary">Show</button>
       </form>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { setError(''); setTries((n) => n + 1); }} />
+      <p className="sr-only" role="status" aria-live="polite">{totals ? `${totals.booked} booked, ${totals.cancelled} cancelled, ${totals.no_show} no-shows in these dates` : ''}</p>
       {!stats && !error && <><SkeletonStats count={4} /><SkeletonTable rows={4} columns={6} /></>}
 
       {totals && (

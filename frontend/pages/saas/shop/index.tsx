@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import ShopNav, { StatusBadge, amount } from '@/components/ShopNav';
@@ -38,7 +39,7 @@ function OverviewApp() {
     </div>
   );
 
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="The shop didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="The shop didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><ShopNav />{head}<SkeletonStats count={4} /><SkeletonTable rows={5} columns={4} /></div>;
 
   const cur = data.currency;
@@ -80,7 +81,10 @@ function OverviewApp() {
       <div className={s.grid}>
         <section className="card">
           <h3 className={s.title}>Last 14 days <span className={s.legend}><span className={s.lStore}>In store</span><span className={s.lOnline}>Online</span></span></h3>
-          <div className={s.bars} role="img" aria-label="Sales for each of the last 14 days, in store and online">
+          <p className="muted small" style={{ margin: '0 0 var(--s-2)' }}>
+            {amount(week.reduce((t, d) => t + Number(d.store), 0), cur)} in store and {amount(week.reduce((t, d) => t + Number(d.online), 0), cur)} online over 14 days.
+          </p>
+          <div className={s.bars} role="img" aria-label={week.map((d) => `${formatDate(d.day)}: ${amount(d.store, cur)} in store, ${amount(d.online, cur)} online`).join('; ')}>
             {week.map((d) => (
               <div key={d.day} className={s.bar} title={`${formatDate(d.day)}: ${amount(d.store, cur)} in store, ${amount(d.online, cur)} online`}>
                 <i className={s.store} style={{ height: `${(Number(d.store) / peak) * 100}%` }} />

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Amount, PageHead, styles } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -132,7 +133,7 @@ function StatementsApp() {
         <label>To<input type="date" value={to} onChange={(e) => e.target.value && setTo(e.target.value)} /></label>
       </div>
 
-      {error && <p className="error no-print">{error}</p>}
+      <div className="no-print"><ErrorNotice message={error} /></div>
 
       {!customerId && (
         <div className="card">

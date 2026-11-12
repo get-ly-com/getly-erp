@@ -4,6 +4,8 @@ import {
 } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -84,7 +86,7 @@ function BooksApp() {
         { id: 'pl', label: 'Profit and loss' }, { id: 'differences', label: 'Differences' }
       ]} />
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
       {loading ? <SkeletonTable rows={6} columns={4} /> : (
         <>
           {tab === 'books' && <BookList books={books} accounts={accounts} reload={load} onOpen={(id) => { setBookId(id); setTab('tb'); }} />}
@@ -352,12 +354,12 @@ function Adjustments({ book, accounts, reload }: { book: Book; accounts: Account
         </table>
         <div className="report-filters">
           <button className="btn" onClick={() => setLines([...lines, { account: '', debit: '', credit: '' }])}>Add a line</button>
-          <button className="btn primary" disabled={busy || dr === 0 || dr !== cr} onClick={post}>Post adjustment</button>
-          {dr !== cr && <span className="error">Debits and credits must be equal</span>}
+          <button className="btn primary" disabled={busy || dr === 0 || dr !== cr} aria-describedby={dr !== cr ? 'books-balance-error' : undefined} onClick={post}>Post adjustment</button>
+          {dr !== cr && <FieldError id="books-balance-error" alert>Debits and credits must be equal</FieldError>}
         </div>
       </div>
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>Adjustments</h2>
         {!entries ? <SkeletonTable rows={4} columns={5} /> : (
           <table className="table">

@@ -1,7 +1,11 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import InventoryNav from '@/components/InventoryNav';
 import Modal from '@/components/Modal';
+import Drawer from '@/components/Drawer';
+import EmptyState from '@/components/EmptyState';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
@@ -15,6 +19,7 @@ function LocationsApp() {
   const [transfers, setTransfers] = useState<any[]>([]);
   const [items, setItems] = useState<any[]>([]);
   const [error, setError] = useState('');
+  const [loaded, setLoaded] = useState(false);
   const [editing, setEditing] = useState<any>(null);
   const [moving, setMoving] = useState<any>(null);
   const [viewing, setViewing] = useState<any>(null);
@@ -32,6 +37,8 @@ function LocationsApp() {
       setError('');
     } catch (err: any) {
       setError(err.message);
+    } finally {
+      setLoaded(true);
     }
   };
 
@@ -50,6 +57,8 @@ function LocationsApp() {
   });
 
   const active = places.filter((place) => place.active);
+  const totalUnits = active.reduce((sum, place) => sum + Number(place.quantity || 0), 0);
+  const totalValue = active.reduce((sum, place) => sum + Number(place.value || 0), 0);
 
   return (
     <div className="stack">
@@ -66,55 +75,79 @@ function LocationsApp() {
         Shops, stores, vans or shelves: anywhere you keep stock. Bills bring stock into the main warehouse and invoices take it from
         the main warehouse first, then the other places. Moving stock between places doesn't change its value or the books.
       </p>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
-      <div className="card table-wrap">
-        <table>
-          <thead><tr><th>Place</th><th className="num">Items</th><th className="num">Units</th><th className="num">Value at cost</th><th /></tr></thead>
-          <tbody>
-            {places.map((place) => (
-              <tr key={place.id}>
-                <td>
-                  <strong>{place.name}</strong> {place.is_main && <span className="badge new">Main</span>} {!place.active && <span className="badge archived">Archived</span>}
-                </td>
-                <td className="num">{place.items}</td>
-                <td className="num">{place.quantity}</td>
-                <td className="num">{money(place.value)}</td>
-                <td>
-                  <div className="row-actions">
-                    <button className="small" onClick={() => setViewing(place)}>Stock</button>
-                    <button className="small" onClick={() => setEditing(place)}>Rename</button>
-                    {place.active && !place.is_main && <button disabled={busy} onClick={() => save(place, { is_main: true })}>Make main</button>}
-                    {!place.is_main && (place.active
-                      ? <button disabled={busy} onClick={() => save(place, { active: false })}>Archive</button>
-                      : <button disabled={busy} onClick={() => save(place, { active: true })}>Restore</button>)}
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {!loaded && !error && (<><SkeletonStats count={3} /><SkeletonTable rows={4} columns={5} /></>)}
 
-      <h2>Recent moves</h2>
-      <div className="card table-wrap">
-        <table>
-          <thead><tr><th>#</th><th>Date</th><th>From</th><th>To</th><th>Items</th><th>Note</th></tr></thead>
-          <tbody>
-            {transfers.length === 0 && <tr><td colSpan={6} className="empty">No stock moved yet</td></tr>}
-            {transfers.map((row) => (
-              <tr key={row.id}>
-                <td>{row.number}</td>
-                <td>{formatDate(row.created_at)}</td>
-                <td>{row.from?.name}</td>
-                <td>{row.to?.name}</td>
-                <td className="wrap">{row.lines.map((line: any) => `${line.quantity} × ${line.name}`).join(', ')}</td>
-                <td className="wrap">{row.note || '—'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {loaded && places.length > 0 && (
+        <div className="stats" aria-live="polite">
+          <div className="card"><div className="stat-label">Active places</div><div className="stat-value">{active.length}</div></div>
+          <div className="card"><div className="stat-label">Units held</div><div className="stat-value">{totalUnits}</div></div>
+          <div className="card"><div className="stat-label">Value at cost</div><div className="stat-value">{money(totalValue)}</div></div>
+        </div>
+      )}
+
+      {loaded && places.length === 0 && !error && (
+        <EmptyState icon="inventory" title="No places yet" line="Add your first warehouse, shop or van so stock has somewhere to live."
+          action={{ label: 'New place', onClick: () => setEditing({ name: '' }) }} />
+      )}
+
+      {loaded && places.length > 0 && (
+        <div className="card table-wrap" aria-live="polite">
+          <table>
+            <thead><tr><th>Place</th><th className="num">Items</th><th className="num">Units</th><th className="num">Value at cost</th><th><span className="sr-only">Actions</span></th></tr></thead>
+            <tbody>
+              {places.map((place) => (
+                <tr key={place.id} onClick={() => setViewing(place)} style={{ cursor: 'pointer' }}>
+                  <td>
+                    <button type="button" className="link" onClick={(e) => { e.stopPropagation(); setViewing(place); }}><strong>{place.name}</strong></button>{' '}
+                    {place.is_main && <span className="badge new">Main</span>} {!place.active && <span className="badge inactive">Archived</span>}
+                  </td>
+                  <td className="num">{place.items}</td>
+                  <td className="num">{place.quantity}</td>
+                  <td className="num">{money(place.value)}</td>
+                  <td onClick={(e) => e.stopPropagation()}>
+                    <div className="row-actions">
+                      <button className="small" onClick={() => setEditing(place)}>Rename</button>
+                      {place.active && !place.is_main && <button className="small" disabled={busy} onClick={() => save(place, { is_main: true })}>Make main</button>}
+                      {!place.is_main && (place.active
+                        ? <button className="small" disabled={busy} onClick={() => save(place, { active: false })}>Archive</button>
+                        : <button className="small" disabled={busy} onClick={() => save(place, { active: true })}>Restore</button>)}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {loaded && places.length > 0 && (<>
+        <h2>Recent moves</h2>
+        {transfers.length === 0 ? (
+          <EmptyState compact icon="inventory" title="No stock moved yet"
+            line={active.length > 1 ? 'Move stock between places when a shop runs low.' : 'Add a second place to start moving stock between them.'}
+            action={active.length > 1 ? { label: 'Move stock', onClick: () => setMoving({}) } : undefined} />
+        ) : (
+          <div className="card table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Date</th><th>From</th><th>To</th><th>Items</th><th>Note</th></tr></thead>
+              <tbody>
+                {transfers.map((row) => (
+                  <tr key={row.id}>
+                    <td>{row.number}</td>
+                    <td>{formatDate(row.created_at)}</td>
+                    <td>{row.from?.name}</td>
+                    <td>{row.to?.name}</td>
+                    <td className="wrap">{row.lines.map((line: any) => `${line.quantity} × ${line.name}`).join(', ')}</td>
+                    <td className="wrap">{row.note || '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </>)}
 
       {editing && <PlaceForm place={editing} onClose={() => setEditing(null)} onSaved={load} />}
       {moving && (
@@ -155,7 +188,7 @@ function PlaceForm({ place, onClose, onSaved }: { place: any; onClose: () => voi
           <label>Name<input required maxLength={80} placeholder="e.g. High Street shop" value={name} onChange={(e) => setName(e.target.value)} /></label>
         </div>
         <p className="muted">Only owners and admins can add or change places.</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -228,7 +261,7 @@ function TransferForm({ places, items, from, onClose, onSaved }: {
         </div>
         {available.length === 0 && <p className="muted">Nothing is held here yet.</p>}
         <label>Note<input maxLength={500} placeholder="Optional" value={note} onChange={(e) => setNote(e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Move</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -242,23 +275,31 @@ function PlaceStock({ place, onClose, onMove }: { place: any; onClose: () => voi
   const [rows, setRows] = useState<any[] | null>(null);
   const [error, setError] = useState('');
 
-  useEffect(() => {
+  const load = () => {
+    setError('');
     api.get(`/api/inventory/locations/${place.id}/stock`).then(setRows).catch((err) => setError(err.message));
-  }, []);
+  };
+  useEffect(load, [place.id]);
 
   return (
-    <Modal title={`Stock at ${place.name}`} onClose={onClose}>
-      {error && <p className="error">{error}</p>}
-      {rows && rows.length === 0 && <p className="empty">Nothing here</p>}
+    <Drawer open title={`Stock at ${place.name}`}
+      subtitle={`${place.items} items · ${place.quantity} units · ${money(place.value)} at cost`}
+      onClose={onClose}
+      footer={<>
+        {onMove && rows && rows.length > 0 && <button className="primary" onClick={onMove}>Move stock from here</button>}
+        <button onClick={onClose}>Close</button>
+      </>}>
+      <ErrorNotice message={error} onRetry={load} />
+      {!rows && !error && <SkeletonTable rows={5} columns={4} />}
+      {rows && rows.length === 0 && <EmptyState compact icon="inventory" title="Nothing here yet" line="Move stock in from another place, or receive a bill into this one." />}
       {rows && rows.length > 0 && (
-        <div className="table-wrap">
+        <div className="table-wrap" aria-live="polite">
           <table>
-            <thead><tr><th>SKU</th><th>Item</th><th className="num">Here</th><th className="num">Everywhere</th><th className="num">Value here</th></tr></thead>
+            <thead><tr><th>Item</th><th className="num">Here</th><th className="num">Everywhere</th><th className="num">Value here</th></tr></thead>
             <tbody>
               {rows.map((row) => (
                 <tr key={row.item.id}>
-                  <td>{row.item.sku}</td>
-                  <td className="wrap">{row.item.name}</td>
+                  <td className="wrap">{row.item.name}<div className="muted small">{row.item.sku}</div></td>
                   <td className="num">{row.quantity} <span className="muted">{row.item.unit}</span></td>
                   <td className="num">{row.item.quantity}</td>
                   <td className="num">{money(row.item.quantity ? (Number(row.item.stock_value) * row.quantity) / row.item.quantity : 0)}</td>
@@ -268,10 +309,6 @@ function PlaceStock({ place, onClose, onMove }: { place: any; onClose: () => voi
           </table>
         </div>
       )}
-      <div className="form-actions">
-        {onMove && rows && rows.length > 0 && <button className="primary" onClick={onMove}>Move stock from here</button>}
-        <button onClick={onClose}>Close</button>
-      </div>
-    </Modal>
+    </Drawer>
   );
 }

@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -34,7 +35,7 @@ function WaveApp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
-  if (!wave) return <div className="stack"><InventoryNav />{error ? <p className="error">{error}</p> : <SkeletonPage />}</div>;
+  if (!wave) return <div className="stack"><InventoryNav />{error ? <ErrorNotice message={error} onRetry={() => load()} /> : <SkeletonPage />}</div>;
   const left = wave.lists.filter((l: any) => l.status === 'open').length;
 
   const confirm = () => run(async () => {

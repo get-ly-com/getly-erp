@@ -12,6 +12,7 @@ import BulkBar, { useSelection } from '@/components/BulkBar';
 import { TagChips, TagFilter, tagNames, useTags } from '@/components/Tags';
 import { api, today } from '@/lib/api';
 import { downloadCsv } from '@/lib/csv';
+import ErrorNotice from '@/components/ErrorNotice';
 
 export default function Companies() {
   return <AppShell><CompaniesApp /></AppShell>;
@@ -65,7 +66,7 @@ function CompaniesApp() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
 
       <div className="card stack">
         <SavedViews entity="company" filters={filters} onApply={setFilters} />
@@ -80,7 +81,7 @@ function CompaniesApp() {
         onDone={async (message) => { toast.success('Done', { detail: message }); await load(); }} />
 
       {loading ? <SkeletonTable rows={8} columns={6} /> : (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite" aria-busy={loading}>
           <table>
             <thead><tr><th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th><th>Name</th><th>Industry</th><th>Phone</th><th>Tags</th><th className="num">Contacts</th><th className="num">Deals</th></tr></thead>
             <tbody>

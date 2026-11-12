@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import AnalyticsNav, { Delta, PERIODS, Ring, periodDates, yearBefore } from '@/components/AnalyticsNav';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -27,6 +28,7 @@ function Dashboard() {
   const [goals, setGoals] = useState<any>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
 
   const [from, to] = period === 'custom' ? range : periodDates(period);
 
@@ -57,7 +59,7 @@ function Dashboard() {
     return () => {
       current = false;
     };
-  }, [from, to, compareTo]);
+  }, [from, to, compareTo, attempt]);
 
   // This month's goals, if any are set
   useEffect(() => {
@@ -143,7 +145,7 @@ function Dashboard() {
         </Link>
       )}
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={from && to && from <= to ? () => setAttempt((n) => n + 1) : undefined} />}
       {loading && !data && !error && (
         <div className="stack" aria-busy="true" aria-label="Loading the dashboard">
           <SkeletonStats count={5} />
@@ -354,6 +356,12 @@ function BarChart({ title, rows, series, format, short }: {
   const label = short || format;
   const lines = [0, 0.5, 1].map((share) => min + span * share).filter((value, n, all) => all.indexOf(value) === n);
   const total = rows.reduce((sum, row) => sum + (Number(row[series[0].key]) || 0), 0);
+  const summary = series.map(({ key, label: name }) => {
+    const first = Number(rows[0]?.[key]) || 0;
+    const last = Number(rows[rows.length - 1]?.[key]) || 0;
+    const change = first ? Math.round(((last - first) / Math.abs(first)) * 100) : null;
+    return `${name} went from ${format(first)} to ${format(last)}${change !== null ? ` (${change >= 0 ? "up" : "down"} ${Math.abs(change)}%)` : ""} over ${rows.length} months.`;
+  }).join(" ");
 
   return (
     <figure className={a.chart}>
@@ -365,12 +373,13 @@ function BarChart({ title, rows, series, format, short }: {
             : series.length === 1 ? <>12 months: <b>{format(total)}</b></> : 'Point at a month to see its numbers'}
         </span>
       </figcaption>
+      <p className="sr-only">{summary}</p>
       {series.length > 1 && (
         <div className={a.legend}>
           {series.map(({ key, label: name, tone }) => <span key={key}><i className={tone === 2 ? a.tone2 : a.tone1} />{name}</span>)}
         </div>
       )}
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${title} for the last 12 months`} onMouseLeave={() => setActive(null)}>
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${title} for the last 12 months. ${summary}`} onMouseLeave={() => setActive(null)}>
         {lines.map((value) => (
           <g key={value}>
             <line x1={left} x2={width} y1={y(value)} y2={y(value)} className={value === 0 ? a.zero : a.grid} />

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ChangeEvent, useMemo, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { toast } from '@/components/Toast';
@@ -522,7 +523,7 @@ function ImportApp() {
         </p>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title="Import stopped" message={error} />
 
       <div className="card stack">
         <div>
@@ -609,7 +610,7 @@ function ImportApp() {
               {running && (
                 <div role="progressbar" aria-label="Import progress" aria-valuemin={0} aria-valuemax={progress.total} aria-valuenow={progress.done}>
                   <div className={s.progress}><span style={{ width: `${percent}%` }} /></div>
-                  <div className={s.progressText}>
+                  <div className={s.progressText} aria-live="polite">
                     <span>Added {progress.done.toLocaleString()} of {progress.total.toLocaleString()}. Keep this page open until it finishes.</span>
                     <span>{percent}%</span>
                   </div>

@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -59,7 +60,8 @@ function WorkCentresApp() {
         {canEdit && <button className="primary" onClick={() => setEditing({})}><Icon name="plus" size={16} /> New work centre</button>}
       </div>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'work centre' : 'work centres'} shown</p>
 
       {!centres ? (error ? null : <SkeletonStats count={3} />) : centres.length === 0 ? (
         <div className="card">
@@ -184,7 +186,7 @@ function WorkCentreForm({ centre, onClose, onSaved }: { centre?: any; onClose: (
           )}
         </div>
         <p className="muted">Efficiency above 100% means work here goes faster than planned; below 100% means slower.</p>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">{centre ? 'Save' : 'Add work centre'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

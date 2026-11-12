@@ -1,4 +1,5 @@
 import { CSSProperties, FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import ChatNav, { PRIORITY } from '@/components/ChatNav';
 import Icon from '@/components/Icon';
@@ -111,7 +112,7 @@ function ChatSettings() {
     return (
       <div className="stack">
         <ChatNav />
-        {error ? <p className="error">{error}</p> : (
+        {error ? <ErrorNotice message={error} /> : (
           <div className="stack" role="status" aria-label="Loading settings">
             <Skeleton width={200} height={28} />
             <div className="card stack"><Skeleton width="40%" height={16} /><Skeleton height={64} /><Skeleton height={64} /><Skeleton width="60%" /></div>
@@ -199,7 +200,7 @@ function ChatSettings() {
             ))}
           </div>
         </fieldset>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         {manager && <div className="form-actions"><button className="primary" disabled={busy || saving}>{saving ? 'Saving…' : 'Save settings'}</button></div>}
       </form>
 
@@ -274,7 +275,7 @@ function WhatsAppSettings({ form, manager, onSaved }: { form: any; manager: bool
         </label>
         <p className="muted">Not your phone number: the long ID Meta shows next to it. Leave empty to disconnect.</p>
       </fieldset>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {manager && <div className="form-actions"><button className="primary" disabled={busy}>Save WhatsApp number</button></div>}
 
       <h3>How to set it up</h3>

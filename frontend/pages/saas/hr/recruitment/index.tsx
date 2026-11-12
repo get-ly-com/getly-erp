@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -52,7 +53,7 @@ function RecruitmentApp() {
     }
   };
 
-  if (error && !data) return <div className="stack"><HrNav /><p className="error">{error}</p></div>;
+  if (error && !data) return <div className="stack"><HrNav /><ErrorNotice message={error} onRetry={() => load()} /></div>;
 
   const jobs: any[] = data?.jobs || [];
   const shown = show === 'open' ? jobs.filter((job) => job.status !== 'closed') : jobs;
@@ -124,6 +125,7 @@ function RecruitmentApp() {
                   <button role="tab" aria-selected={show === 'all'} className={show === 'all' ? 'active' : ''} onClick={() => setShow('all')}>All jobs</button>
                 </div>
               </div>
+              <p className="sr-only" role="status" aria-live="polite">{`${shown.length} ${shown.length === 1 ? 'job' : 'jobs'} shown`}</p>
               <div className="card table-wrap">
                 <table>
                   <thead><tr><th>Job</th><th>Status</th><th>Pipeline</th><th className="num">Hired</th><th>Hiring manager</th></tr></thead>

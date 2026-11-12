@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -78,7 +79,7 @@ function MonthEndClose() {
   });
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={8} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={8} columns={5} />}</div>;
   }
 
   const who = (id: string | null) => (id ? data.members.find((m) => m.user_id === id)?.email || 'Team member' : '');
@@ -100,7 +101,7 @@ function MonthEndClose() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       <div className="card stack">
         {!period ? (
@@ -111,8 +112,8 @@ function MonthEndClose() {
         ) : (
           <>
             <h2>{closed ? 'Closed' : 'In progress'}: {data.progress}% complete</h2>
-            <div style={{ background: 'var(--border, #ddd)', borderRadius: 6, height: 10 }}>
-              <div style={{ width: `${data.progress}%`, background: closed ? 'var(--success, #2a9d5b)' : 'var(--primary, #3b6ef5)', height: 10, borderRadius: 6 }} />
+            <div style={{ background: 'var(--border)', borderRadius: 6, height: 10 }}>
+              <div style={{ width: `${data.progress}%`, background: closed ? 'var(--success)' : 'var(--primary)', height: 10, borderRadius: 6 }} />
             </div>
             <p className="muted">
               Tasks reviewed {c.tasks_reviewed} of {c.tasks} · Reconciliations reviewed {c.recs_reviewed} of {c.recs} · Flagged changes explained {c.flagged_explained} of {c.flagged}
@@ -139,7 +140,7 @@ function MonthEndClose() {
       </div>
 
       {tab === 'tasks' && period && (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <h2>Checklist</h2>
           <p className="muted">Whoever marks a task done cannot also review it.</p>
           <table>
@@ -239,7 +240,7 @@ function MonthEndClose() {
               {['balance_sheet', 'profit_and_loss'].map((sec) => [
                 <tr key={sec}><td colSpan={7}><strong>{sec === 'balance_sheet' ? 'Balance sheet' : 'Profit and loss'}</strong></td></tr>,
                 ...data.flux.filter((f) => f.section === sec).map((f) => (
-                  <tr key={f.code} style={f.flagged && !f.explanation ? { background: 'var(--warning-bg, #fff4e0)' } : undefined}>
+                  <tr key={f.code} style={f.flagged && !f.explanation ? { background: 'var(--warning-bg)' } : undefined}>
                     <td>{f.flagged ? 'Flagged: ' : ''}{f.code} {f.name}</td>
                     <td className="num">{money(f.current)}</td>
                     <td className="num">{money(f.prior_month)}</td>

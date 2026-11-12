@@ -4,6 +4,8 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { Amount, DrawerActions, DrawerHero, DrawerSection, Facts, FilterPills, PageHead, rowOpener } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import { celebrate } from '@/components/Celebrate';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -87,7 +89,7 @@ function EInvoicingApp() {
       <AccountingNav />
       {head}
       {data.is_demo && <p className="notice">This is the demo company, so nothing is ever sent to ZATCA. Documents are signed with a demo certificate so you can see the XML and QR code. The VAT number is a test one.</p>}
-      {!data.server_ready && !data.is_demo && <p className="error">E-invoicing isn’t switched on for this server yet. An administrator needs to add the server key (see the setup notes).</p>}
+      {!data.server_ready && !data.is_demo && <FieldError block>E-invoicing isn’t switched on for this server yet. An administrator needs to add the server key (see the setup notes).</FieldError>}
       {p && p.environment !== 'production' && !data.is_demo && <p className="notice">You’re connected to ZATCA’s {env?.label.toLowerCase()}. Nothing here counts for tax until you switch to production.</p>}
 
       <div className="tabs" role="tablist">
@@ -285,7 +287,7 @@ function DocumentDrawer({ id, isDemo, canEdit, onClose, reload }: { id: string |
           {canEdit && doc.status === 'rejected' && <button className="primary" disabled={busy} onClick={reissue}>Issue again</button>}
         </DrawerActions>
       )}>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
       {!doc && !error && <SkeletonTable rows={4} columns={2} />}
       {doc && s && (
         <>
@@ -314,7 +316,7 @@ function DocumentDrawer({ id, isDemo, canEdit, onClose, reload }: { id: string |
           {qr && (
             <DrawerSection title="QR code">
               <div className={e.qr}>
-                <svg viewBox={`0 0 ${qr.size} ${qr.size}`} role="img" aria-label={`QR code for ${doc.number}`} shapeRendering="crispEdges"><path d={qr.path} fill="#000" /></svg>
+                <svg viewBox={`0 0 ${qr.size} ${qr.size}`} role="img" aria-label={`QR code for ${doc.number}`} shapeRendering="crispEdges"><path d={qr.path} fill="var(--text)" /></svg>
               </div>
               <p className="muted small">Print this on the invoice. It holds the seller, VAT number, time, totals, the invoice hash and the signature, as ZATCA requires.</p>
             </DrawerSection>
@@ -551,7 +553,7 @@ function ProfileForm({ profile, onDone, onCancel }: { profile: Profile | null; o
       </fieldset>
       {resets && <p className="notice">Changing the environment, VAT number or invoice types starts onboarding again, with a new key and invoice chain.</p>}
       {form.environment === 'production' && <p className="notice">Production is live: every document you issue is reported to ZATCA for tax.</p>}
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
       <div className="form-actions">
         <button className="primary" disabled={busy}>Save</button>
         {onCancel && <button type="button" onClick={onCancel}>Cancel</button>}
@@ -693,7 +695,7 @@ function BuyerForm({ customer, onClose, onSaved }: { customer: Customer; onClose
           <label>Postal code<input maxLength={10} value={form.postal_code} onChange={(ev) => set('postal_code', ev.target.value)} /></label>
         </div>
         <p className="muted small">With a VAT number or ID, this customer’s invoices go as standard (B2B) and ZATCA clears them before they count. Leave both empty for simplified (B2C) invoices.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -799,7 +801,7 @@ function ImportTab({ imported, canEdit, reload }: { imported: Imported[]; canEdi
       </div>
 
       {staged.length > 0 && (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <h2>Check before recording <span className="muted small">{ready.length + waiting.length} of {staged.length} ready</span></h2>
           <table>
             <thead><tr><th>Document</th><th>Buyer</th><th>Date</th><th className="num">VAT</th><th className="num">Total</th><th>Result</th></tr></thead>

@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Meter, Signed, Stat, Tabs } from '@/components/FinanceKit';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -97,7 +98,7 @@ function RiskApp() {
   }, [a, overview, risk, portfolio, market, quotes]);
 
   if (error) {
-    return <FinancePage title="Risk" line={LINE}><div className="card"><EmptyState icon="error" title="Risk didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></FinancePage>;
+    return <FinancePage title="Risk" line={LINE}><ErrorNotice title="Risk didn’t load" message={error} onRetry={load} /></FinancePage>;
   }
   if (!portfolio || !overview || !risk || !a || !calc) {
     return <FinancePage title="Risk" line={LINE}><SkeletonStats count={4} /><SkeletonTable rows={6} columns={5} /></FinancePage>;
@@ -126,6 +127,7 @@ function RiskApp() {
 
   return (
     <FinancePage title="Risk" line={LINE} actions={actions} live={live}>
+      <p className="sr-only" role="status" aria-live="polite">{open.length} open {open.length === 1 ? 'alert' : 'alerts'}{open.length ? `, ${open.filter((x) => x.severity === 'breach').length} over a limit` : ''}</p>
       <div className="stats">
         <Stat label="1-day value at risk" value={hasHistory ? money(var95.hist, base) : '-'}
           valueTone={varCheck.status === 'breach' ? -1 : undefined}
@@ -273,7 +275,7 @@ function LimitsForm({ limits, checks, onClose, onSaved }: { limits: Limits | nul
             );
           })}
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save limits</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -364,7 +366,7 @@ function AckForm({ alert, onClose, onSaved }: { alert: Alert; onClose: () => voi
         <div className="form-grid">
           <label style={{ gridColumn: '1 / -1' }}>What was done<input autoFocus maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Optional, for example: agreed with the board to keep for now" /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Mark handled</button>
           <button type="button" onClick={onClose}>Cancel</button>

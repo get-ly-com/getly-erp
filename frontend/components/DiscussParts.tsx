@@ -1,4 +1,5 @@
 import { FormEvent, Fragment, ReactNode, useEffect, useMemo, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -146,7 +147,7 @@ export function BrowseChannels({ onClose, onOpen, onCreate }: { onClose: () => v
         <input type="search" autoFocus aria-label="Search channels" placeholder="Search by name or topic" value={query} onChange={(e) => setQuery(e.target.value)} />
         <button type="button" onClick={onCreate}><Icon name="plus" size={15} /> New channel</button>
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {!list && !error && <p className="muted">Loading channels…</p>}
       {list && shown.length === 0 && (
         <EmptyState compact icon="search" title={query ? 'No channels match' : 'No channels yet'}
@@ -226,7 +227,7 @@ export function NewChannel({ people, me, onClose, onCreated }: { people: Person[
             <PeoplePicker people={others} picked={members} onChange={setMembers} />
           </fieldset>
         )}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button type="button" onClick={onClose}>Cancel</button>
           <button className="primary" disabled={busy || !name.replace(/-/g, '')}>{busy ? 'Creating…' : 'Create channel'}</button>
@@ -281,7 +282,7 @@ export function NewDirect({ people, me, onClose, onOpened }: { people: Person[];
         <form onSubmit={submit} className="stack">
           <p className="muted" style={{ margin: 0 }}>Pick one person for a direct message, or up to eight for a group.</p>
           <PeoplePicker people={others} picked={picked} onChange={setPicked} />
-          {error && <p className="error">{error}</p>}
+          <ErrorNotice message={error} />
           <div className="form-actions">
             <button type="button" onClick={onClose}>Cancel</button>
             <button className="primary" disabled={busy || !picked.length || picked.length > 8}>Start conversation</button>
@@ -380,7 +381,7 @@ export function ChannelDetails({ channel, title, people, me, companyRole, onClos
           </label>
         </section>
 
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
 
         <div className="form-actions" style={{ justifyContent: 'space-between' }}>
           <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>

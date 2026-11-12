@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { ReactNode, useCallback, useEffect, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -93,7 +94,7 @@ export function Loading({ stats = 4, columns = 5 }: { stats?: number; columns?: 
 }
 
 export function Failed({ what, error, retry }: { what: string; error: string; retry: () => void }) {
-  return <div className="card"><EmptyState icon="error" title={`${what} didn’t load`} line={error} action={{ label: 'Try again', onClick: retry }} /></div>;
+  return <ErrorNotice title={`${what} didn’t load`} message={error} onRetry={retry} />;
 }
 
 export function Stat({ label, value, note, href, tone }: { label: string; value: ReactNode; note?: ReactNode; href?: string; tone?: 'warn' | 'good' }) {

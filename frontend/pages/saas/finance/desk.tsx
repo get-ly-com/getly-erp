@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 're
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Signed, Stat, Tabs } from '@/components/FinanceKit';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -214,7 +215,7 @@ function DeskApp() {
   const a = useMemo(() => (data && priced ? analyse(data.portfolio, quotes, null) : null), [data, quotes, priced]);
 
   if (error) {
-    return <FinancePage title={TITLE} line={LINE}><div className="card"><EmptyState icon="error" title="Trading desk didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></FinancePage>;
+    return <FinancePage title={TITLE} line={LINE}><ErrorNotice title="Trading desk didn’t load" message={error} onRetry={load} /></FinancePage>;
   }
   if (!data || !a) {
     return <FinancePage title={TITLE} line={LINE}><SkeletonStats count={4} /><SkeletonTable rows={6} columns={7} /></FinancePage>;
@@ -277,6 +278,7 @@ function DeskApp() {
 
   return (
     <FinancePage title={TITLE} line={LINE} actions={actions} live={liveLine}>
+      <p className="sr-only" role="status" aria-live="polite">{held} {held === 1 ? 'holding' : 'holdings'}, {openOrders.length} open {openOrders.length === 1 ? 'order' : 'orders'}{paused ? ', prices paused' : ''}</p>
       <div className="stats">
         <Stat label={sameDay ? 'P&L today' : 'P&L, last session'} value={signedMoney(totalToday, base)} valueTone={totalToday} note={`${pct(bookPct)} on the book`} />
         <Stat label="Book value" value={money(a.total, base)} note={`${held} ${held === 1 ? 'holding' : 'holdings'} at live prices`} />
@@ -397,7 +399,7 @@ function Waterfall({ items, total, base }: { items: { symbol: string; value: num
   const bw = Math.min(56, slot * 0.6);
 
   return (
-    <svg className={d.waterfall} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Today’s P&L by holding">
+    <svg className={d.waterfall} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Today’s P&L by holding: ${bars.map((b) => `${b.symbol} ${b.value >= 0 ? '+' : '-'}${Math.abs(b.value).toFixed(2)}`).join(', ')}`}>
       <line className={d.axis} x1={pad.l} x2={W - pad.r} y1={y(0)} y2={y(0)} />
       {bars.map((b, i) => {
         const cx = pad.l + slot * i + slot / 2;
@@ -487,7 +489,7 @@ function Watchlist({ items, quotes, live, base, canEdit, reload, onOrder, compac
     return (
       <Card title="Watchlist" aside={onMore && items.length > 6 ? <button className="small" onClick={onMore}>See all {items.length}</button> : '1 month'}>
         {addForm}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         {rows.length === 0 ? empty : (
           <div className={d.watchRows}>
             {rows.slice(0, 6).map((r) => (
@@ -509,7 +511,7 @@ function Watchlist({ items, quotes, live, base, canEdit, reload, onOrder, compac
   return (
     <section className="card table-wrap">
       {addForm}
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {rows.length === 0 ? empty : (
         <table>
           <thead>
@@ -710,8 +712,8 @@ function OrderForm({ data, preset, live, onClose, onSaved }: {
           <label style={{ gridColumn: '1 / -1' }}>Note<input maxLength={300} value={form.note} onChange={(e) => set('note', e.target.value)} placeholder="Optional" /></label>
         </div>
 
-        {form.side === 'sell' && symbol && heldQty <= 0 && <p className="error">The company doesn’t hold {symbol}, so there is nothing to sell.</p>}
-        {form.side === 'sell' && heldQty > 0 && qty > heldQty && <p className="error">You hold {shares(heldQty)} {symbol}, so you can’t sell {shares(qty)}.</p>}
+        {form.side === 'sell' && symbol && heldQty <= 0 && <ErrorNotice message={`The company doesn’t hold ${symbol}, so there is nothing to sell.`} />}
+        {form.side === 'sell' && heldQty > 0 && qty > heldQty && <ErrorNotice message={`You hold ${shares(heldQty)} ${symbol}, so you can’t sell ${shares(qty)}.`} />}
         {form.order_type === 'market' && quote && !quote.open && <p className="muted small">The market is closed, so this is recorded at the last price.</p>}
         {crosses && <p className="muted small">The live price is already past this limit, so it fills on the next price check while the market is open.</p>}
         {form.order_type === 'limit' && <p className="muted small">The order stays open until the price reaches the limit during market hours, or until you cancel it.</p>}
@@ -721,7 +723,7 @@ function OrderForm({ data, preset, live, onClose, onSaved }: {
             <strong>{money(qty * price, p.base, 2)}</strong>
           </p>
         )}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy || (form.side === 'sell' && (heldQty <= 0 || qty > heldQty))}>
             {form.order_type === 'market' ? (form.side === 'buy' ? 'Record buy' : 'Record sale') : 'Record limit order'}

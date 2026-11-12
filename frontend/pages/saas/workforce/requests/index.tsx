@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -93,16 +94,16 @@ function RequestsApp() {
         {canEdit && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> New job request</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />}
 
       <div className={s.toolbar}>
         <input type="search" aria-label="Search job requests" placeholder="Search by role, number or skill" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <div className={s.segmented} role="group" aria-label="Show">
+        <div className="tabs" role="tablist" aria-label="Show">
           {FILTERS.map((item) => (
-            <button key={item.key} type="button" aria-pressed={show === item.key} onClick={() => setShow(item.key)}>{item.label}</button>
+            <button key={item.key} type="button" role="tab" aria-selected={show === item.key} className={show === item.key ? 'active' : ''} onClick={() => setShow(item.key)}>{item.label}</button>
           ))}
         </div>
-        {requests && <span className={s.toolbarEnd}>{shown.length} of {total}</span>}
+        {requests && <span className={s.toolbarEnd} aria-live="polite">{shown.length} of {total}</span>}
       </div>
 
       {!requests ? (error ? null : <SkeletonTable rows={4} columns={7} />) : total === 0 ? (

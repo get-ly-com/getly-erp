@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -109,7 +110,7 @@ function OverviewApp() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title="Could not load index" message={error} onRetry={load} />
 
       {metrics?.milestone && (
         <div className={s.banner}>

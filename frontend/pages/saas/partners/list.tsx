@@ -1,5 +1,8 @@
 import { FormEvent, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
+import { Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -25,6 +28,7 @@ function PartnersApp() {
   const [rate, setRate] = useState(false);
   const [registerFor, setRegisterFor] = useState<any | null>(null);
   const [sharing, setSharing] = useState<any | null>(null);
+  const [peek, setPeek] = useState<any>(null);
   const { run } = useSubmit();
 
   const line = 'Resellers, referral partners and agencies, their tiers and what they earn.';
@@ -68,7 +72,7 @@ function PartnersApp() {
             </thead>
             <tbody>
               {data.partners.map((p: any) => (
-                <tr key={p.id}>
+                <tr key={p.id} {...rowOpener(() => setPeek(p))} tabIndex={0} aria-label={`Open ${p.name}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(p); } }}>
                   <td>
                     <strong>{p.name}</strong>
                     <div className={s.sub}>{KIND_LABEL[p.kind]}{p.contact_name ? ` · ${p.contact_name}` : ''}</div>
@@ -92,6 +96,23 @@ function PartnersApp() {
               ))}
             </tbody>
           </table>
+          <Drawer open={!!peek} title={peek?.name} subtitle={peek ? KIND_LABEL[peek.kind] : ''} onClose={() => setPeek(null)}
+            footer={peek ? <>
+              <button onClick={() => { setSharing(peek); setPeek(null); }}>Portal link</button>
+              {canEdit && peek.status === 'active' && <button onClick={() => { setRegisterFor(peek); setPeek(null); }}>Register deal</button>}
+              {canEdit && <button className="primary" onClick={() => { setEditing(peek); setPeek(null); }}>Edit</button>}
+            </> : undefined}>
+            {peek && <Facts items={[
+              ['Contact', peek.contact_name],
+              ['Tier and rate', `${peek.tier || 'No tier'} · ${pct(peek.effective_pct)}`],
+              ['Status', <Badge status={peek.status} />],
+              ['Portal', peek.portal_enabled ? 'On' : 'Off'],
+              ['Deals', `${peek.approved}${Number(peek.pending) > 0 ? ` (${peek.pending} pending)` : ''}`],
+              ['Revenue', cash(peek.revenue, cur)],
+              ['Commission due', cash(peek.due, cur)],
+              ['Earned', cash(peek.earned, cur)],
+            ]} />}
+          </Drawer>
         </div>
       )}
 
@@ -203,7 +224,7 @@ function PartnerForm({ partner, tiers, onClose, onSaved }: { partner: any | null
           {partner && <label className={s.inlineCheck} style={{ gridColumn: '1 / -1' }}><input type="checkbox" checked={form.portal_enabled} onChange={(e) => set('portal_enabled', e.target.checked)} /> Portal link works</label>}
           <label style={{ gridColumn: '1 / -1' }}>Notes<textarea rows={3} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{partner ? 'Save' : 'Add partner'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -238,7 +259,7 @@ function TierForm({ tier, onClose, onSaved }: { tier: any | null; onClose: () =>
           <label>Commission %<input required type="number" min="0" max="100" step="0.01" value={form.commission_pct} onChange={(e) => setForm({ ...form, commission_pct: e.target.value })} /></label>
         </div>
         {tier && <p className="muted small">New commission uses the new rate. Commission already worked out stays as it was.</p>}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{tier ? 'Save' : 'Add tier'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -286,7 +307,7 @@ function RateForm({ data, onClose, onSaved }: { data: any; onClose: () => void; 
           <label>Commission %<input required type="number" min="0" max="100" step="0.01" value={rate} onChange={(e) => setRate(e.target.value)} /></label>
         </div>
         <p className="muted small">A partner’s own product rate wins over their tier’s. Lines without a product use the partner’s usual rate.</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save rate</button>
           <button type="button" onClick={onClose}>Cancel</button>

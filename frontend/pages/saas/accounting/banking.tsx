@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Amount, PageHead, StatusPill, styles } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import BankImport from '@/components/BankImport';
 import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
@@ -59,7 +60,7 @@ function BankingApp() {
         <button className={tab === 'feeds' ? 'active' : ''} onClick={() => setTab('feeds')}>Bank feeds</button>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
 
       {!ready && <SkeletonTable rows={6} columns={4} />}
       {ready && !accountId && tab !== 'rules' && tab !== 'feeds' && (
@@ -209,10 +210,10 @@ function StatementLines({ accountId, accounts }: { accountId: string; accounts: 
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       {suggestions.length > 0 && (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <h2>AI suggestions <span className="muted small">Check each one. Nothing is posted until you accept.</span></h2>
           <table>
             <thead><tr><th>Date</th><th>Statement line</th><th className="num">Amount</th><th>Suggestion</th><th className="num">Sure</th><th /></tr></thead>
@@ -351,7 +352,7 @@ function PostForm({ line, accounts, onClose, onSaved }: { line: any; accounts: a
         </label>
         <label>Description<input value={memo} onChange={(e) => setMemo(e.target.value)} /></label>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
       <div className="form-actions">
         <button className="primary" disabled={busy || !accountId} onClick={save}>Post</button>
         <button type="button" onClick={onClose}>Cancel</button>
@@ -412,7 +413,7 @@ function Reconcile({ accountId }: { accountId: string }) {
       }
     });
 
-  if (!status) return error ? <p className="error">{error}</p> : <><SkeletonStats count={3} /><SkeletonTable rows={4} columns={4} /></>;
+  if (!status) return error ? <ErrorNotice message={error} onRetry={load} /> : <><SkeletonStats count={3} /><SkeletonTable rows={4} columns={4} /></>;
 
   const cents = (value: unknown) => Math.round(Number(value) * 100);
   const difference = (cents(balance) - cents(status.cleared_balance)) / 100;
@@ -425,7 +426,7 @@ function Reconcile({ accountId }: { accountId: string }) {
       </div>
 
       {status.last_reconciled && <p className="muted">Last reconciled to {formatDate(status.last_reconciled)}</p>}
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       <div className="stats">
         <div className="card"><div className="stat-label">Book balance</div><div className="stat-value"><Amount value={status.book_balance} /></div></div>
@@ -548,7 +549,7 @@ function Rules({ accounts }: { accounts: any[] }) {
         <button className="primary" onClick={() => setForm(blankRule)}>New rule</button>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       {loading ? <SkeletonTable rows={4} columns={5} /> : rules.length === 0 ? (
         <div className="card">
@@ -662,7 +663,7 @@ function RuleForm({ initial, accounts, onClose, onSaved }: { initial: any; accou
           <input type="checkbox" checked={form.is_active} onChange={(e) => set('is_active', e.target.checked)} />
           Active
         </label>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button disabled={busy} className="primary">Save rule</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -770,7 +771,7 @@ function Feeds({ onSynced }: { onSynced: (accountId?: string) => void }) {
     }
   });
 
-  if (error) return <p className="error">{error}</p>;
+  if (error) return <ErrorNotice message={error} onRetry={load} />;
   if (!data) return <SkeletonTable rows={3} columns={4} />;
   const linked = data.feeds.filter((f: any) => f.account_id && f.status === 'connected');
 

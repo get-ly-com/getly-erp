@@ -6,6 +6,7 @@ import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
 import s from '@/styles/settings.module.css';
 
 const ROLES = ['admin', 'accountant', 'viewer'];
@@ -61,13 +62,21 @@ function TeamApp() {
 
   const remove = (member: any) => {
     if (window.confirm(`Remove ${member.email} from the company?`)) {
-      run(() => api.delete(`/api/team/members/${member.user_id}`));
+      run(async () => {
+        await api.delete(`/api/team/members/${member.user_id}`);
+        toast.success('Removed from the team', { detail: member.email });
+      });
     }
   };
 
 
   if (!team) {
-    return error ? <p className="error">{error}</p> : (
+    return error ? (
+      <div className="stack">
+        <div className="page-head"><div><h1>Team</h1></div></div>
+        <ErrorNotice title="We could not load your team" message={error} onRetry={() => { setError(''); load(); }} />
+      </div>
+    ) : (
       <div className="stack" role="status" aria-label="Loading team">
         <div className="page-head"><Skeleton width={120} height={28} /><Skeleton width={150} height={34} /></div>
         <div className="card">
@@ -92,13 +101,25 @@ function TeamApp() {
           <p className="muted">Who can use {team.members.length === 1 ? 'your company' : `your company, ${team.members.length} people`}, and what each person can do.</p>
         </div>
         <div className="row-actions">
-          <Link className="button" href="/saas/security"><Icon name="settings" size={16} />Security</Link>
-          <Link className="button" href="/saas/import"><Icon name="import" size={16} />Move your data in</Link>
+          <Link className="button ghost" href="/saas/setup/company"><Icon name="sparkle" size={16} />Company profile</Link>
+          <Link className="button ghost" href="/saas/security"><Icon name="settings" size={16} />Security</Link>
+          <Link className="button ghost" href="/saas/import"><Icon name="import" size={16} />Move your data in</Link>
+          {manager && (
+            <button type="button" className="primary" onClick={() => { const box = document.getElementById('invite-email') as HTMLInputElement | null; box?.scrollIntoView({ behavior: 'smooth', block: 'center' }); box?.focus({ preventScroll: true }); }}>
+              <Icon name="plus" size={16} />Invite someone
+            </button>
+          )}
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
-      {notice && <p className="notice">{notice}</p>}
+      <div className="stats">
+        <div className="card"><span className="muted">People</span><strong>{team.members.length}</strong></div>
+        <div className="card"><span className="muted">Owners and admins</span><strong>{team.members.filter((m: any) => ['owner', 'admin'].includes(m.role)).length}</strong></div>
+        <div className="card"><span className="muted">Invites waiting</span><strong>{team.invites.length}</strong></div>
+      </div>
+
+      <ErrorNotice message={error} />
+      {notice && <p className="notice" role="status">{notice}</p>}
 
       <div className="card">
         <div className={s.section}>
@@ -106,7 +127,7 @@ function TeamApp() {
             <h2>Members</h2>
             <p>{manager ? 'Change a role or remove someone. The owner always keeps full access.' : 'Only owners and admins can change the team.'}</p>
           </div>
-          <ul className={s.list}>
+          <ul className={s.list} aria-live="polite">
             {team.members.map((member: any) => {
               const editable = manager && !member.is_me && member.role !== 'owner';
               return (
@@ -156,7 +177,7 @@ function TeamApp() {
               <p>No email is sent yet. Tell them to sign up with this address, and they&apos;ll be offered your company. Invites last 14 days.</p>
             </div>
             <form onSubmit={invite} className={s.inline}>
-              <label>Email<input required type="email" placeholder="name@company.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
+              <label>Email<input id="invite-email" required type="email" placeholder="name@company.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
               <label style={{ flex: '0 0 auto' }}>Role
                 <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
                   {ROLES.map((role) => <option key={role} value={role}>{label(role)}</option>)}

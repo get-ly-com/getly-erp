@@ -1,6 +1,8 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
-import Skeleton from '@/components/Skeleton';
+import EmptyState from '@/components/EmptyState';
+import Skeleton, { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
@@ -19,6 +21,7 @@ function SecurityApp() {
   const [level, setLevel] = useState<{ current: string; next: string } | null>(null);
   const [setup, setSetup] = useState<{ id: string; qr: string; secret: string } | null>(null);
   const [code, setCode] = useState('');
+  const [failed, setFailed] = useState('');
   const { busy, run: once } = useSubmit();
 
   const load = async () => {
@@ -29,7 +32,8 @@ function SecurityApp() {
       .filter((f: Factor, i: number, all: Factor[]) => all.findIndex((x) => x.id === f.id) === i));
     setLevel({ current: aal.data?.currentLevel || 'aal1', next: aal.data?.nextLevel || 'aal1' });
   };
-  useEffect(() => { load().catch((err) => toast.error(err.message)); }, []);
+  const retry = () => { setFailed(''); load().catch((err) => setFailed(err.message || 'Security settings didn’t load.')); };
+  useEffect(retry, []);
 
   const run = (action: () => Promise<unknown>, done?: string) => once(async () => {
     try {
@@ -67,8 +71,16 @@ function SecurityApp() {
     }, 'Authenticator removed');
   };
 
+  if (failed && (!factors || !level)) {
+    return (
+      <div className="stack">
+        <div className="page-head"><div><h1>Security</h1></div></div>
+        <ErrorNotice title="Security settings didn’t load" message={failed} onRetry={retry} />
+      </div>
+    );
+  }
   if (!factors || !level) {
-    return <div className="stack" role="status" aria-label="Loading security"><Skeleton width={200} height={28} /><Skeleton width="100%" height={160} /></div>;
+    return <div className="stack" role="status" aria-label="Loading security"><Skeleton width={200} height={28} /><SkeletonStats count={2} /><Skeleton width="100%" height={160} /></div>;
   }
   const verified = factors.filter((f) => f.status === 'verified');
 
@@ -82,6 +94,11 @@ function SecurityApp() {
         <span className={`badge ${level.current === 'aal2' ? 'approved' : 'pending'}`}>
           {level.current === 'aal2' ? 'This session is verified' : verified.length ? 'Verify this session' : 'Two-step is off'}
         </span>
+      </div>
+
+      <div className="stats" aria-live="polite">
+        <div className="card"><div className="stat-label">Authenticator apps</div><div className="stat-value">{verified.length}</div></div>
+        <div className="card"><div className="stat-label">This session</div><div className="stat-value">{level.current === 'aal2' ? 'Verified' : 'Not verified'}</div></div>
       </div>
 
       <div className="card">
@@ -98,7 +115,7 @@ function SecurityApp() {
 
         <div className={a.section}>
           <h2>Authenticator apps</h2>
-          {verified.length === 0 && !setup && <p className="muted">None set up yet.</p>}
+          {verified.length === 0 && !setup && <p className="muted">None set up yet. It takes about a minute and keeps your account safe even if your password leaks.</p>}
           {verified.map((f) => (
             <div key={f.id} className={a.rule}>
               <span className="badge approved">active</span><strong>{f.friendly_name || 'Authenticator'}</strong>
@@ -113,7 +130,7 @@ function SecurityApp() {
             <h2>Scan, then confirm</h2>
             <p className="muted">1. Scan this code with your authenticator app. 2. Type the 6-digit code it shows.</p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={setup.qr} alt="Authenticator QR code" width={180} height={180} style={{ background: '#fff', padding: 8, borderRadius: 8 }} />
+            <img src={setup.qr} alt="Authenticator QR code" width={180} height={180} className={a.qr} />
             <p className="muted">Can&apos;t scan? Enter this key by hand: <code>{setup.secret}</code></p>
             <form onSubmit={verify(setup.id, 'Two-step sign-in is on')} className={a.row}>
               <label>6-digit code<input required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={code} onChange={(e) => setCode(e.target.value)} /></label>

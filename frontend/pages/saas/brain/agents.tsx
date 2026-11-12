@@ -2,7 +2,9 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import { Card } from '@/components/PlanningKit';
 import Skeleton from '@/components/Skeleton';
@@ -23,7 +25,7 @@ export default function AgentsPage() {
   return <AppShell><Agents /></AppShell>;
 }
 
-type AgentKey = 'collections' | 'purchasing' | 'close' | 'cash';
+type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'close' | 'cash';
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
   id: string; agent: AgentKey; title: string; summary: string; items: any[]; total: number; currency: string | null;
@@ -45,6 +47,15 @@ const MODE_TEXT: Record<Policy['mode'], string> = { off: 'Off', suggest: 'Sugges
 const AGENTS: Record<AgentKey, { name: string; icon: string; line: string; auto: boolean; limitLabel?: string }> = {
   collections: { name: 'Collections', icon: 'invoice', line: 'Drafts a reminder for each overdue invoice, in your follow-up wording, with the right step for how late it is.', auto: true, limitLabel: 'Most reminders per run' },
   purchasing: { name: 'Purchasing', icon: 'inventory', line: 'Turns items at their reorder point into draft purchase orders, one per supplier, at the last price paid.', auto: true, limitLabel: 'Most to spend per run' },
+  banking: { name: 'Bank matching', icon: 'finance', line: 'Matches bank lines to the one ledger entry with the same amount on the same account within 7 days. Anything with more than one possible match is left for you.', auto: true, limitLabel: 'Most lines to match per run' },
+  triage: { name: 'Ticket triage', icon: 'chat', line: 'Sets priority, type and team on new support tickets and says why. Team comes from where past tickets like it went.', auto: true, limitLabel: 'Most tickets per run' },
+  bills: { name: 'Supplier bills', icon: 'invoice', line: 'Turns documents the bill inbox has read into draft bills when the supplier is matched, there is no duplicate and no tax to choose. The expense account is the one you used last time for that supplier.', auto: true, limitLabel: 'Most to put on draft bills per run' },
+  expenses: { name: 'Expense claims', icon: 'money', line: 'Checks submitted claims against your spend policies, receipts, duplicates and the usual amount for each category. Only claims that pass every check are proposed; you approve them as yourself.', auto: false },
+  payroll: { name: 'Payroll check', icon: 'hr', line: 'Compares each draft pay run with the last approved one: big pay swings, people missing or paid twice, leavers, first-time pay and missing bank accounts. Approving approves only runs where nothing was found.', auto: false },
+  credit: { name: 'Customer credit', icon: 'finance', line: 'Checks each open sales order against what the customer already owes and their credit limit, and any invoices over 30 days late. With no limit set it learns one from what they have paid. Approving invoices only the orders that passed.', auto: false },
+  stock: { name: 'Stock balancing', icon: 'inventory', line: 'Finds locations with under a week of stock for how fast they sell each item and tops them up to two weeks from the location with the most spare. The main location never drops below the reorder level.', auto: true, limitLabel: 'Most item moves per run' },
+  chase: { name: 'Late deliveries', icon: 'inventory', line: 'Finds approved orders past their expected date and not fully received, and orders due soon from suppliers who are usually late. Drafts a chase email for each; you send it from your own mail.', auto: false },
+  renewals: { name: 'Contract renewals', icon: 'docs', line: 'Before a contract renews or ends, weighs how the supplier delivers, what you actually spend, and how the customer pays, then recommends renew, renegotiate or end. Drafts the email; you send it from your own mail.', auto: false },
   close: { name: 'Month-end close', icon: 'accounting', line: 'Lists bank lines that aren’t matched, drafts that aren’t posted and expense claims that aren’t paid.', auto: false },
   cash: { name: 'Spare cash', icon: 'money', line: 'Proposes putting cash the 13-week forecast never needs to work, using the command centre’s own numbers. You place any order yourself.', auto: false }
 };
@@ -63,6 +74,7 @@ function Agents() {
   const canRun = account?.canEdit !== false;
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
+  const [openPast, setOpenPast] = useState<Proposal | null>(null);
   const [vendors, setVendors] = useState<{ id: string; name: string }[]>([]);
   const [limits, setLimits] = useState<Limits | null>(null);
   const busy = useSubmit();
@@ -105,7 +117,7 @@ function Agents() {
     } catch (err: any) { toast.error('The agent didn’t run', { detail: err.message }); }
   });
 
-  if (error) return <div className="stack"><div className="card"><EmptyState icon="error" title="Agents didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><div className="card"><ErrorNotice title="Agents didn’t load" message={error} onRetry={load} /></div></div>;
 
   const pending = (data?.proposals || []).filter((x) => x.status === 'pending');
   const past = (data?.proposals || []).filter((x) => x.status !== 'pending');
@@ -122,6 +134,7 @@ function Agents() {
       </div>
 
       {data && !manager && <p className="notice" style={{ margin: 0 }}>Only owners and admins can approve. You can run the agents and read every proposal.</p>}
+      <p className="sr-only" role="status" aria-live="polite">{busy.busy ? 'Running the agent' : data ? `${pending.length} ${pending.length === 1 ? 'proposal' : 'proposals'} waiting for approval` : ''}</p>
       {data?.is_demo && <p className="muted small" style={{ margin: 0 }}>In the demo nothing is emailed: approving reminders logs the follow-ups so you can see what would happen.</p>}
 
       <div className={p.agents}>
@@ -172,7 +185,8 @@ function Agents() {
               <thead><tr><th>Proposal</th><th>Agent</th><th>Result</th><th>Decided</th></tr></thead>
               <tbody>
                 {past.map((x) => (
-                  <tr key={x.id}>
+                  <tr key={x.id} tabIndex={0} style={{ cursor: 'pointer' }} aria-label={`Open ${x.title}`}
+                    onClick={() => setOpenPast(x)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenPast(x); } }}>
                     <td className="wrap">{x.title}{x.auto && <span className="chip">Auto-run</span>}</td>
                     <td>{AGENTS[x.agent].name}</td>
                     <td className="wrap"><span className={`badge ${STATUS_PILL[x.status]}`}>{STATUS_TEXT[x.status]}</span> <span className="muted small">{x.result?.message || x.result?.error || x.decision_note || ''}</span></td>
@@ -182,6 +196,18 @@ function Agents() {
               </tbody>
             </table>
           </div>
+          <Drawer open={!!openPast} title={openPast?.title} subtitle={openPast ? AGENTS[openPast.agent].name : ''} onClose={() => setOpenPast(null)}
+            footer={<Link className="button primary" href="/saas/brain/autopilot">See autopilot and track record</Link>}>
+            {openPast && (
+              <dl className="stack">
+                <div><dt className="muted small">Result</dt><dd><span className={`badge ${STATUS_PILL[openPast.status]}`}>{STATUS_TEXT[openPast.status]}</span>{openPast.auto && <span className="chip">Auto-run</span>}</dd></div>
+                {(openPast.result?.message || openPast.result?.error) && <div><dt className="muted small">What happened</dt><dd>{openPast.result?.message || openPast.result?.error}</dd></div>}
+                {openPast.decision_note && <div><dt className="muted small">Reason</dt><dd>{openPast.decision_note}</dd></div>}
+                <div><dt className="muted small">Proposed</dt><dd>{when(openPast.created_at)}</dd></div>
+                {openPast.decided_at && <div><dt className="muted small">Decided</dt><dd>{when(openPast.decided_at)}{openPast.decided_by_email ? ` by ${openPast.decided_by_email}` : ''}</dd></div>}
+              </dl>
+            )}
+          </Drawer>
         </Card>
       )}
 
@@ -403,6 +429,15 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
     } catch (err: any) { toast.error('Not decided', { detail: err.message }); }
   });
 
+  const setLimit = (customerId: string, name: string, current: any) => busy.run(async () => {
+    const v = window.prompt(`Credit limit for ${name} (leave empty to use the learned one)`, current == null ? '' : String(current));
+    if (v === null) return;
+    const n = v.trim() === '' ? null : Number(v.replace(/,/g, ''));
+    if (n !== null && (!Number.isFinite(n) || n < 0)) { toast.error('Enter a number of zero or more'); return; }
+    try { await rpc('accounting', 'set_credit_limit', { p_customer: customerId, p_limit: n }); toast.success('Credit limit saved. Run the agent again to recheck.'); onChanged(); }
+    catch (err: any) { toast.error('Limit not saved', { detail: err.message }); }
+  });
+
   const chooseVendor = (key: string, vendor: string) => busy.run(async () => {
     try { await rpc('planning', 'set_proposal_vendor', { p_proposal: x.id, p_key: key, p_vendor: vendor }); onChanged(); }
     catch (err: any) { toast.error('Supplier not set', { detail: err.message }); }
@@ -415,7 +450,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
           <h3>{x.title}</h3>
           <p className="muted small" style={{ margin: '2px 0 0' }}>{AGENTS[x.agent].name} agent · {when(x.created_at)}{x.created_by_email ? `, run by ${x.created_by_email}` : ''}</p>
         </div>
-        {x.agent !== 'close' && <strong className="num">{money(x.agent === 'cash' ? x.total : total, currency)}</strong>}
+        {x.agent !== 'close' && x.agent !== 'triage' && x.agent !== 'stock' && <strong className="num">{money(x.agent === 'cash' || x.agent === 'banking' || x.agent === 'bills' || x.agent === 'expenses' || x.agent === 'payroll' || x.agent === 'credit' || x.agent === 'chase' || x.agent === 'renewals' ? x.total : total, currency)}</strong>}
       </div>
       <p className="small" style={{ margin: 0 }}>{x.summary}</p>
       {x.agent === 'collections' && <p className="muted small" style={{ margin: 0 }}>{emailConnected && !isDemo ? 'Approving sends these by email.' : `Email ${isDemo ? 'is off in the demo' : 'isn’t connected'}, so approving logs a follow-up for each customer and sends nothing.`}</p>}
@@ -450,6 +485,100 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
                           )}
                         </div>
                       )}
+                    </>
+                  )}
+                  {x.agent === 'renewals' && (
+                    <>
+                      <strong>{i.title} · {i.counterparty}</strong> · <span className={`badge ${i.recommend === 'end' ? 'rejected' : i.recommend === 'renegotiate' ? 'pending' : 'approved'}`}>{i.recommend === 'end' ? 'End it' : i.recommend === 'renegotiate' ? 'Renegotiate' : 'Renew'}</span>
+                      <div className="muted small">
+                        {i.auto_renew ? `Renews for ${i.renewal_months} months on ` : 'Ends on '}{i.end_date ? new Date(`${String(i.end_date).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''}
+                        {' · decide by '}{i.decide_by ? new Date(`${String(i.decide_by).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''}{Number(i.days_left) >= 0 ? ` (${i.days_left} days)` : ' (missed)'}
+                        {i.value != null ? ` · worth ${money(Number(i.value), i.currency || currency)}` : ''}
+                      </div>
+                      <div className="muted small">{(Array.isArray(i.reasons) ? i.reasons : []).join(' · ')}</div>
+                      {i.subject && (i.email
+                        ? <a className="small" href={`mailto:${encodeURIComponent(i.email)}?subject=${encodeURIComponent(i.subject || '')}&body=${encodeURIComponent(i.body || '')}`}>Open the drafted email to {i.email}</a>
+                        : <span className="muted small">No email on file for {i.counterparty}: add one to send the drafted email</span>)}
+                    </>
+                  )}
+                  {x.agent === 'chase' && (
+                    <>
+                      <strong>{i.po_number} · {i.vendor}</strong> · <span className={`badge ${i.kind === 'late' ? 'rejected' : 'pending'}`}>{i.kind === 'late' ? `${i.days_late} days late` : 'Due soon, supplier is often late'}</span>
+                      <div className="muted small">
+                        Expected {i.expected_date ? new Date(`${String(i.expected_date).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''} · received {Number(i.received)} of {Number(i.ordered)}
+                        {i.usual_late != null && Number(i.deliveries) > 0 ? ` · usually ${i.usual_late} days late over ${i.deliveries} deliveries` : ''}
+                      </div>
+                      {i.email
+                        ? <a className="small" href={`mailto:${encodeURIComponent(i.email)}?subject=${encodeURIComponent(i.subject || '')}&body=${encodeURIComponent(i.body || '')}`}>Open the chase email to {i.email}</a>
+                        : <span className="muted small">No email on this supplier: add one to send the chase</span>}
+                    </>
+                  )}
+                  {x.agent === 'stock' && (
+                    <>
+                      <strong>{i.name}</strong>{i.sku ? <span className="muted"> · {i.sku}</span> : ''} · move <strong className="num">{i.quantity}</strong> from {i.from} to {i.to}
+                      <div className="muted small">
+                        {i.to} has {i.to_qty} left and uses about {i.to_daily} a day{i.days_left != null ? ` (${i.days_left} days)` : ''} · {i.from} has {i.from_qty}
+                      </div>
+                    </>
+                  )}
+                  {x.agent === 'credit' && (
+                    <>
+                      <strong>SO-{String(i.number).padStart(4, '0')} · {i.customer}</strong> · <span className="num">{money(i.amount, currency)}</span>
+                      <div className="muted small">
+                        Already owes {money(i.owed, currency)}{Number(i.open_orders) > 0 ? ` + ${money(i.open_orders, currency)} other open orders` : ''} · limit {i.limit != null ? money(i.limit, currency) : 'none'}{i.limit_source ? ` (${i.limit_source})` : ''}
+                        {x.status === 'pending' && <> · <button type="button" className="small ghost" onClick={() => setLimit(i.customer_id, i.customer, i.limit_source === 'Credit limit you set' ? i.limit : null)}>Set limit</button></>}
+                      </div>
+                      {i.clean
+                        ? <div className="small"><span className="badge active">Within credit: will be invoiced</span></div>
+                        : <div className="small"><span className="badge pending">Stays open</span> {(i.flags || []).join(' · ')}</div>}
+                    </>
+                  )}
+                  {x.agent === 'payroll' && (
+                    <>
+                      <strong>Pay run #{i.number}</strong> · {i.people} people · <span className="num">{money(i.amount, currency)}</span>{i.prev_net != null && <span className="muted small"> (last run {money(i.prev_net, currency)})</span>}
+                      <div className="muted small">
+                        {i.period_start ? new Date(`${String(i.period_start).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''} to {i.period_end ? new Date(`${String(i.period_end).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''} · paid {i.pay_date ? new Date(`${String(i.pay_date).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''}
+                      </div>
+                      {i.clean
+                        ? <div className="small"><span className="badge active">Nothing found: will be approved</span></div>
+                        : <div className="small"><span className="badge pending">Stays a draft</span><ul style={{ margin: '4px 0 0 18px' }}>{(i.flags || []).map((f: string) => <li key={f}>{f}</li>)}</ul></div>}
+                    </>
+                  )}
+                  {x.agent === 'expenses' && (
+                    <>
+                      <strong>#{i.number} {i.employee}</strong> · {i.category} · <span className="num">{money(i.amount, currency)}</span>
+                      <div className="muted small">
+                        {i.date ? new Date(`${String(i.date).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''} · {i.description}
+                      </div>
+                      {Array.isArray(i.checks) && i.checks.length > 0 && <div className="small">{i.checks.map((c: string) => <span key={c} className="badge active" style={{ marginRight: 4 }}>{c}</span>)}</div>}
+                    </>
+                  )}
+                  {x.agent === 'bills' && (
+                    <>
+                      <strong>{i.vendor}</strong>{i.bill_number ? ` · ${i.bill_number}` : ''} · <span className="muted">{i.file}</span>
+                      <div className="muted small">
+                        {i.date ? new Date(`${String(i.date).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''}{i.due_date ? ` · due ${new Date(`${String(i.due_date).slice(0, 10)}T00:00:00`).toLocaleDateString()}` : ''} · {i.account} <span className="badge active">{i.account_source}</span> · supplier {i.confidence}% match
+                      </div>
+                    </>
+                  )}
+                  {x.agent === 'triage' && (
+                    <>
+                      <strong>#{i.number} {i.subject}</strong>{i.customer ? ` · ${i.customer}` : ''}
+                      <div className="small">
+                        {i.from?.priority !== i.to?.priority && <><span className="badge inactive">{i.from?.priority}</span> → <span className={`badge ${i.to?.priority === 'urgent' ? 'rejected' : i.to?.priority === 'high' ? 'pending' : 'active'}`}>{i.to?.priority}</span> </>}
+                        {i.from?.type !== i.to?.type && <> · {i.to?.type}</>}
+                        {i.to?.team && i.from?.team_id !== i.to?.team_id && <> · team {i.to.team}</>}
+                      </div>
+                      {Array.isArray(i.why) && i.why.length > 0 && <div className="muted small">{i.why.join(' · ')}</div>}
+                      {i.link && <Link className="small" href={i.link}>Open ticket</Link>}
+                    </>
+                  )}
+                  {x.agent === 'banking' && (
+                    <>
+                      <strong>{i.detail || 'Bank line'}</strong> → {i.memo || 'Ledger entry'}
+                      <div className="muted small">
+                        Bank {i.date ? new Date(`${String(i.date).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''} · Ledger {i.entry_date ? new Date(`${String(i.entry_date).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''} · <span className="badge active">{i.confidence}% sure</span>
+                      </div>
                     </>
                   )}
                   {x.agent === 'close' && (
@@ -494,7 +623,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
           <label className="small">Note for the audit trail (optional)<input maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder={x.agent === 'cash' ? 'Why now, or why not' : 'Anything the team should know'} /></label>
           <div className="row-actions">
             <button className="primary" disabled={busy.busy || (x.agent !== 'cash' && skip.length === x.items.length)} onClick={(e) => decide(true, e.currentTarget)}>
-              {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'close' ? 'Accept the checklist' : 'Approve'}
+              {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'banking' ? 'Approve and match' : x.agent === 'triage' ? 'Approve and update tickets' : x.agent === 'bills' ? 'Approve and create draft bills' : x.agent === 'expenses' ? 'Approve these claims' : x.agent === 'payroll' ? 'Approve clean pay runs' : x.agent === 'credit' ? 'Invoice orders within credit' : x.agent === 'stock' ? 'Approve and move stock' : x.agent === 'chase' ? 'Record these chases' : x.agent === 'renewals' ? 'Approve these decisions' : x.agent === 'close' ? 'Accept the checklist' : 'Approve'}
             </button>
             <button disabled={busy.busy} onClick={() => decide(false)}>Turn down</button>
             {skip.length > 0 && <span className="muted small">{skip.length} left out</span>}

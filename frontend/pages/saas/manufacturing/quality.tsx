@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -84,7 +85,7 @@ function QualityApp() {
         {canEdit && <button className="primary" onClick={() => setPointForm({})}><Icon name="plus" size={16} /> New control point</button>}
       </div>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {!summary ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>
@@ -307,7 +308,7 @@ function RecordCheck({ check, point, itemName, onClose, onSaved }: { check: any;
           {point?.check_type === 'photo' && <label style={{ gridColumn: '1 / -1' }}>Photo link<input type="url" placeholder="https://" maxLength={1000} value={photo} onChange={(e) => setPhoto(e.target.value)} /></label>}
           <label style={{ gridColumn: '1 / -1' }}>Note<textarea rows={2} maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} /></label>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy || (!isMeasure && !result)} className="primary">Save result</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -383,7 +384,7 @@ function PointForm({ lookups, point, onClose, onSaved }: { lookups: Lookups; poi
             </label>
           )}
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">{point ? 'Save' : 'Add control point'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -439,7 +440,7 @@ function AlertForm({ lookups, alert, onClose, onSaved }: { lookups: Lookups; ale
             <textarea rows={2} maxLength={4000} required={closing} value={form.corrective_action} onChange={(e) => set('corrective_action', e.target.value)} />
           </label>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">{alert ? 'Save' : 'Raise alert'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -487,7 +488,7 @@ function AddCheck({ points, orders, lookups, onClose, onSaved }: { points: any[]
             </select>
           </label>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy || !pointId} className="primary">Add check</button>
           <button type="button" onClick={onClose}>Cancel</button>

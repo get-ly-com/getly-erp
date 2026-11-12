@@ -10,6 +10,7 @@ import { ShortcutsSheet, useShortcuts } from '@/components/Shortcuts';
 import Skeleton, { SkeletonPage } from '@/components/Skeleton';
 import { openCompany, rememberCompany, savedCompanyId } from '@/lib/api';
 import { boot } from '@/lib/boot';
+import { useFocusModules } from '@/lib/companyProfile';
 import { NAV_FOOT, NAV_GROUPS, NavProduct, PAGE_INDEX, groupFor, productFor, sectionFor } from '@/lib/nav';
 import { finishSetup, useSetup } from '@/lib/setup';
 import { getSupabase } from '@/lib/supabase';
@@ -36,6 +37,7 @@ const RECHECK_AFTER = 60_000;
 // The sidebar is drawn again on every page, so where it was scrolled is kept here
 let sidebarScroll = 0;
 const COLLAPSED_KEY = 'getly:sidebar-collapsed';
+const MORE_KEY = 'getly:sidebar-more';
 
 const initials = (text: string) =>
   text.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join('') || '?';
@@ -223,6 +225,21 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
     if (scroller.current) scroller.current.scrollTop = sidebarScroll;
   }, []);
 
+  // Modules the company chose in the Setup Assistant come first; the rest fold away under "More"
+  const chosen = useFocusModules(me.tenant.id);
+  const [showMore, setShowMore] = useState(false);
+  useEffect(() => { try { setShowMore(window.localStorage.getItem(MORE_KEY) === '1'); } catch { /* preference only */ } }, []);
+  const toggleMore = () => { const next = !showMore; setShowMore(next); try { window.localStorage.setItem(MORE_KEY, next ? '1' : '0'); } catch { /* preference only */ } };
+  const [topGroup, ...restGroups] = NAV_GROUPS;
+  const focusList = chosen.length
+    ? chosen.map((key) => restGroups.flatMap((g) => g.items).find((p) => p.key === key)).filter((p): p is NavProduct => !!p)
+    : [];
+  const focused = new Set(focusList.map((p) => p.key));
+  const others = restGroups.map((g) => ({ ...g, items: g.items.filter((p) => !focused.has(p.key)) })).filter((g) => g.items.length);
+  const currentHidden = !!current && others.some((g) => g.items.some((p) => p.key === current.key));
+  const moreOpen = !focusList.length || showMore || currentHidden;
+  const otherCount = others.reduce((n, g) => n + g.items.length, 0);
+
   const chooseCompany = (id: string) => {
     if (id === 'new') router.push('/onboarding');
     else openCompany(id);
@@ -267,9 +284,24 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
       <SetupBar tenantId={me.tenant.id} onNavigate={onNavigate} />
 
       <nav className="sidebar-nav" ref={scroller} onScroll={(e) => { sidebarScroll = e.currentTarget.scrollTop; }}>
-        {NAV_GROUPS.map((group) => (
-          <div className="side-group" key={group.label || 'top'}>
-            {group.label && <div className="side-group-label">{group.label}</div>}
+        <div className="side-group" key="top"><ul>{topGroup.items.map(link)}</ul></div>
+        {focusList.length > 0 && (
+          <div className="side-group" key="focus">
+            <div className="side-group-label">Your modules</div>
+            <ul>{focusList.map(link)}</ul>
+            <ul>
+              <li>
+                <button type="button" className="side-link side-more" data-tip={moreOpen ? 'Fewer modules' : 'All modules'} aria-expanded={moreOpen} onClick={toggleMore}>
+                  <Icon name="chevron-down" className={moreOpen ? 'flip' : undefined} />
+                  <span className="side-label">{moreOpen ? 'Show fewer' : `More modules (${otherCount})`}</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        )}
+        {moreOpen && others.map((group) => (
+          <div className="side-group" key={group.label}>
+            <div className="side-group-label">{group.label}</div>
             <ul>{group.items.map(link)}</ul>
           </div>
         ))}

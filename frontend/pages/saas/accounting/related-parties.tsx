@@ -1,6 +1,9 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useState, KeyboardEvent } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { PageHead, Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
+import Link from 'next/link';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -8,6 +11,18 @@ import { toast } from '@/components/Toast';
 import { money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+
+// Opens the side panel on click, Enter or Space, so the row works without a mouse
+const openable = (label: string, open: () => void) => ({
+  ...rowOpener(open),
+  tabIndex: 0,
+  'aria-label': label,
+  onKeyDown: (event: KeyboardEvent<HTMLTableRowElement>) => {
+    if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    open();
+  }
+});
 
 export default function RelatedParties() {
   return <AppShell><RelatedPartiesApp /></AppShell>;
@@ -30,6 +45,7 @@ const RELATIONSHIP: Record<string, string> = {
 const blank: Form = { id: null, name: '', relationship: 'parent', customer: '', vendor: '', employee: '', notes: '' };
 
 function RelatedPartiesApp() {
+  const [open, setOpen] = useState<Party | null>(null);
   const [from, setFrom] = useState(`${today().slice(0, 4)}-01-01`);
   const [to, setTo] = useState(today());
   const [data, setData] = useState<Report | null>(null);
@@ -78,7 +94,7 @@ function RelatedPartiesApp() {
   });
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={6} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={6} />}</div>;
   }
 
   const edit = (p: Party) => setForm({ id: p.id, name: p.name, relationship: p.relationship, customer: p.customer_id || '',
@@ -99,7 +115,7 @@ function RelatedPartiesApp() {
         <button className="primary" onClick={() => setForm(blank)}>Add related party</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <div className="report-filters">
@@ -132,6 +148,15 @@ function RelatedPartiesApp() {
         </form>
       )}
 
+      <Drawer open={!!open} title={open?.name || ''} subtitle={open ? RELATIONSHIP[open.relationship] : undefined} onClose={() => setOpen(null)}
+        footer={open && <button type="button" onClick={() => { edit(open); setOpen(null); }}>Edit</button>}>
+        {open && (
+          <Facts items={[['Customer', open.customer_name || '—'], ['Vendor', open.vendor_name || '—'], ['Employee', open.employee_name || '—'],
+            ['Sales', money(open.sales)], ['Purchases', money(open.purchases)], ['Receivable', money(open.receivable)], ['Payable', money(open.payable)],
+            ['Compensation', open.compensation === null ? '—' : money(open.compensation)], ['Notes', open.notes || '—']]} />
+        )}
+      </Drawer>
+      {true && <p className="sr-only" role="status" aria-live="polite">{`${data.parties.length} ${data.parties.length === 1 ? 'related party' : 'related parties'}`}</p>}
       {data.parties.length === 0 ? (
         <div className="card">
           <EmptyState icon="item" title="No related parties yet" line="Add your parent, subsidiaries, associates, directors and their families, and link their customer or vendor records."
@@ -146,7 +171,7 @@ function RelatedPartiesApp() {
             </thead>
             <tbody>
               {data.parties.map((p) => (
-                <tr key={p.id}>
+                <tr key={p.id} {...openable(`Open related party ${p.name}`, () => setOpen(p))}>
                   <td><strong>{p.name}</strong> <span className="muted">{RELATIONSHIP[p.relationship]}</span>{p.notes && <div className="muted">{p.notes}</div>}</td>
                   <td className="muted">{[p.customer_name && `Customer: ${p.customer_name}`, p.vendor_name && `Vendor: ${p.vendor_name}`,
                     p.employee_name && `Employee: ${p.employee_name}`].filter(Boolean).map((s) => <div key={s as string}>{s}</div>)}</td>

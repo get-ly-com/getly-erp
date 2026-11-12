@@ -22,7 +22,7 @@ export const RISK_CAP: Record<Risk, Level> = { low: 5, medium: 4, high: 3, criti
 export type Action = {
   id: string; name: string; risk: Risk; ceiling: Level; guard: string;
   // Live means a running agent exists today and its level comes from real decisions
-  live?: 'collections' | 'purchasing' | 'close' | 'cash';
+  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'close' | 'cash';
 };
 export type ModuleAutonomy = { key: string; name: string; path: string; actions: Action[] };
 
@@ -32,8 +32,8 @@ const a = (id: string, name: string, risk: Risk, ceiling: Level, guard: string, 
 export const MODULES: ModuleAutonomy[] = [
   { key: 'accounting', name: 'Accounting', path: '/saas/accounting', actions: [
     a('ar.remind', 'Send overdue invoice reminders', 'low', 5, 'Stops at legal-notice step; max reminders per run', 'collections'),
-    a('bank.match', 'Match bank lines to invoices and bills', 'low', 5, 'Exact or ≥98% confidence matches only'),
-    a('bill.capture', 'Read supplier bills from email into drafts', 'low', 4, 'Drafts only; duplicates blocked'),
+    a('bank.match', 'Match bank lines to ledger entries', 'low', 5, 'Only one-to-one exact-amount matches within 7 days; unmatch any time', 'banking'),
+    a('bill.capture', 'Turn read supplier bills into draft bills', 'low', 4, 'Drafts only; matched supplier, no duplicate, no tax to choose', 'bills'),
     a('close.checklist', 'Month-end close checklist and accruals', 'high', 3, 'Never posts to a closed period', 'close'),
     a('journal.post', 'Post journal entries', 'high', 2, 'Two-person approval above limit')
   ]},
@@ -46,11 +46,12 @@ export const MODULES: ModuleAutonomy[] = [
   { key: 'inventory', name: 'Inventory', path: '/saas/inventory', actions: [
     a('po.reorder', 'Draft reorder purchase orders', 'medium', 4, 'Spend limit per run; last price paid', 'purchasing'),
     a('stock.adjust', 'Fix stock counts after cycle count', 'medium', 3, 'Variance under 2% only'),
-    a('stock.transfer', 'Rebalance stock between warehouses', 'medium', 4, 'Never below reorder point at source')
+    a('stock.transfer', 'Rebalance stock between locations', 'medium', 4, 'Tops up locations under 7 days of cover to 14; source keeps 14 days and the main location its reorder level', 'stock')
   ]},
   { key: 'procurement', name: 'Procurement', path: '/saas/procurement', actions: [
     a('rfq.send', 'Send requests for quote to suppliers', 'low', 4, 'Approved supplier list only'),
     a('po.approve', 'Approve purchase orders', 'high', 3, 'Within budget line and safe limit'),
+    a('po.chase', 'Chase late supplier deliveries', 'low', 3, 'Drafts the email; you send it from your own mail; once every 3 days per order', 'chase'),
     a('supplier.onboard', 'Onboard a new supplier', 'high', 2, 'Bank details verified by a person')
   ]},
   { key: 'crm', name: 'CRM', path: '/saas/crm', actions: [
@@ -63,7 +64,7 @@ export const MODULES: ModuleAutonomy[] = [
     a('prospect.outreach', 'Send first outreach', 'medium', 3, 'Daily cap; opt-out honoured')
   ]},
   { key: 'chat', name: 'Chat', path: '/saas/chat', actions: [
-    a('ticket.triage', 'Tag, prioritise and route tickets', 'low', 5, 'Reversible'),
+    a('ticket.triage', 'Set priority, type and team on new tickets', 'low', 5, 'Saved through the normal ticket path; skipped if a person changed it first', 'triage'),
     a('ticket.reply', 'Answer common questions', 'medium', 4, 'From your help articles only; hands off on anger or refunds'),
     a('refund.issue', 'Issue refunds', 'critical', 1, 'Money out: always a person')
   ]},
@@ -88,11 +89,12 @@ export const MODULES: ModuleAutonomy[] = [
   ]},
   { key: 'revenue', name: 'Revenue', path: '/saas/revenue', actions: [
     a('rev.recognise', 'Schedule revenue recognition', 'high', 3, 'Your policy; auditor trail kept'),
-    a('quote.approve', 'Approve quotes and discounts', 'high', 3, 'Discount under your cap')
+    a('quote.approve', 'Approve quotes and discounts', 'high', 3, 'Discount under your cap'),
+    a('order.credit', 'Credit-check and invoice sales orders', 'medium', 3, 'Within credit limit (set or learned), nothing over 30 days late; invoiced as you', 'credit')
   ]},
   { key: 'spend', name: 'Spend', path: '/saas/spend', actions: [
     a('expense.check', 'Check expense claims against policy', 'low', 5, 'Flags only'),
-    a('expense.approve', 'Approve in-policy expense claims', 'medium', 4, 'Receipt matched; under limit'),
+    a('expense.approve', 'Approve in-policy expense claims', 'medium', 4, 'Only claims passing every policy, receipt, duplicate and usual-amount check; approved as you through the normal manager rules', 'expenses'),
     a('card.freeze', 'Freeze a card on suspected fraud', 'medium', 4, 'Owner told at once; one-click unfreeze')
   ]},
   { key: 'travel', name: 'Travel', path: '/saas/travel', actions: [
@@ -112,7 +114,7 @@ export const MODULES: ModuleAutonomy[] = [
     a('interview.schedule', 'Schedule interviews', 'low', 5, 'Calendars only')
   ]},
   { key: 'compensation', name: 'Compensation', path: '/saas/compensation', actions: [
-    a('payroll.prepare', 'Prepare the payroll run', 'high', 2, 'Variance over 5% blocks'),
+    a('payroll.prepare', 'Check and approve the payroll run', 'high', 2, 'Any pay swing over 20%, run swing over 15%, missing person, leaver, duplicate or missing IBAN keeps it a draft; approved as you', 'payroll'),
     a('payroll.submit', 'Submit payroll', 'critical', 1, 'Money out: always a person')
   ]},
   { key: 'projects', name: 'Projects', path: '/saas/projects', actions: [
@@ -140,6 +142,7 @@ export const MODULES: ModuleAutonomy[] = [
   ]},
   { key: 'contracts', name: 'Contracts', path: '/saas/contracts', actions: [
     a('renewal.remind', 'Remind before renewals and notice dates', 'low', 5, 'Notify only'),
+    a('renewal.decide', 'Recommend renew, renegotiate or end', 'medium', 3, 'From delivery, spend and payment history; you approve; emails sent from your own mail', 'renewals'),
     a('contract.sign', 'Sign contracts', 'critical', 1, 'Legal: always a person')
   ]},
   { key: 'analytics', name: 'Analytics', path: '/saas/analytics', actions: [

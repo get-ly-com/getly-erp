@@ -8,6 +8,7 @@ import { BookingDetails, NewBooking } from '@/components/SchedulerForms';
 import SchedulerNav, { LOCATIONS, addDays, dayLabel, weekStart } from '@/components/SchedulerNav';
 import Skeleton, { SkeletonStats } from '@/components/Skeleton';
 import { api } from '@/lib/api';
+import ErrorNotice from '@/components/ErrorNotice';
 import s from '@/styles/scheduler.module.css';
 
 export default function Scheduler() {
@@ -76,7 +77,7 @@ function Bookings() {
     return (
       <div className="stack">
         <SchedulerNav />
-        {error ? <p className="error">{error}</p> : (
+        {error ? <ErrorNotice title="Could not load bookings" message={error} onRetry={() => { setError(''); if (!data) loadSetup(); else load(); }} /> : (
           <div className="stack" role="status" aria-label="Loading bookings">
             <div className="page-head"><Skeleton width={160} height={28} /><Skeleton width={128} height={34} /></div>
             <SkeletonStats count={3} />
@@ -109,7 +110,7 @@ function Bookings() {
         {data.can_edit && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} />New booking</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />
       {nothingSetUp && (
         <p className="notice">
           To start taking bookings, {!data.services.length ? <Link href="/saas/scheduler/services">add a service</Link> : 'add a service'} and{' '}
@@ -132,9 +133,9 @@ function Bookings() {
             <span className={s.range}>{view === 'week' ? `${dayLabel(from)} to ${dayLabel(addDays(from, 6))}` : dayLabel(day, true)}</span>
           </div>
           <div className={s.filters}>
-            <div className={s.segment} role="group" aria-label="View">
-              <button type="button" className={view === 'week' ? s.on : ''} aria-pressed={view === 'week'} onClick={() => setView('week')}>Week</button>
-              <button type="button" className={view === 'day' ? s.on : ''} aria-pressed={view === 'day'} onClick={() => setView('day')}>Day</button>
+            <div className="tabs" role="tablist" aria-label="View">
+              <button type="button" role="tab" className={view === 'week' ? 'active' : ''} aria-selected={view === 'week'} onClick={() => setView('week')}>Week</button>
+              <button type="button" role="tab" className={view === 'day' ? 'active' : ''} aria-selected={view === 'day'} onClick={() => setView('day')}>Day</button>
             </div>
             <select aria-label="Whose bookings" value={staff} onChange={(e) => setStaff(e.target.value)}>
               <option value="">Everyone</option>
@@ -147,6 +148,10 @@ function Bookings() {
             </label>
           </div>
         </div>
+
+        <p className="muted" role="status" aria-live="polite" style={{ margin: 'var(--s-2) 0' }}>
+          {booked === 1 ? '1 booking' : `${booked} bookings`} and {calendar.meetings.length === 1 ? '1 video meeting' : `${calendar.meetings.length} video meetings`} {view === 'week' ? 'this week' : 'on this day'}{staff ? ' for the selected person' : ''}.
+        </p>
 
         {(shownServices.length > 0 || calendar.meetings.length > 0) && (
           <ul className={s.legend} aria-label="Colours">

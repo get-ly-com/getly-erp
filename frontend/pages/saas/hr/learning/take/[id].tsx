@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -82,7 +83,7 @@ function TakeApp() {
     return (
       <div className="stack">
         <HrNav />
-        {error ? <p className="error">{error}</p> : <div className="card"><Skeleton width={320} height={26} /><SkeletonText lines={5} /></div>}
+        {error ? <ErrorNotice message={error} onRetry={() => load()} /> : <div className="card"><Skeleton width={320} height={26} /><SkeletonText lines={5} /></div>}
       </div>
     );
   }

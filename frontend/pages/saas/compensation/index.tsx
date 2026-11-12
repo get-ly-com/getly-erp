@@ -2,8 +2,10 @@ import { FormEvent, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import CompBenchmarks from '@/components/CompBenchmarks';
 import CompNav from '@/components/CompNav';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
-import { SkeletonTable } from '@/components/Skeleton';
+import ErrorNotice from '@/components/ErrorNotice';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -20,6 +22,7 @@ function PayBands() {
   const { data, error, setError, load } = useComp();
   const [form, setForm] = useState<typeof BLANK | null>(null);
   const { busy, run } = useSubmit();
+  const [viewId, setViewId] = useState<string | null>(null);
 
   const save = (event: FormEvent) => {
     event.preventDefault();
@@ -62,10 +65,11 @@ function PayBands() {
   });
 
   if (!data) {
-    return <div className="stack"><CompNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={5} columns={6} />}</div>;
+    return <div className="stack"><CompNav />{error ? <ErrorNotice title="Could not load compensation" message={error} onRetry={() => load()} /> : <><SkeletonStats count={3} /><SkeletonTable rows={5} columns={6} /></>}</div>;
   }
 
   const cur = data.currency;
+  const viewed = data.people.find((p) => p.employee_id === viewId) || null;
   const graded = data.people.filter((p) => p.compa !== null);
   const avgCompa = graded.length ? graded.reduce((s, p) => s + Number(p.compa), 0) / graded.length : null;
   const outside = data.people.filter((p) => p.annual && p.band_min !== null && (p.annual < Number(p.band_min) || p.annual > Number(p.band_max))).length;
@@ -81,10 +85,13 @@ function PayBands() {
         {data.can_edit && <button className="primary" onClick={() => setForm(BLANK)}>Add grade</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
-      <div className="card">
-        <p><strong>{data.people.length}</strong> people · <strong>{graded.length}</strong> in a grade · average compa-ratio <strong>{avgCompa === null ? '—' : avgCompa.toFixed(2)}</strong> · <strong>{outside}</strong> outside their band</p>
+      <div className="stats">
+        <div className="card"><span className="stat-label">People in a grade</span><span className="stat-value">{graded.length} <span className="muted small">of {data.people.length}</span></span></div>
+        <div className="card"><span className="stat-label">Average compa-ratio</span><span className="stat-value">{avgCompa === null ? '—' : avgCompa.toFixed(2)}</span></div>
+        <div className="card"><span className="stat-label">Outside their band</span><span className="stat-value">{outside}</span></div>
+        <div className="card"><span className="stat-label">Grades</span><span className="stat-value">{data.grades.length}</span></div>
       </div>
 
       {form && (
@@ -108,7 +115,7 @@ function PayBands() {
       <div className="card table-wrap">
         <h2>Grades</h2>
         {data.grades.length === 0 ? (
-          <EmptyState compact icon="money" title="No grades yet" line="Add grades with pay bands, then place people in them below." />
+          <EmptyState compact icon="money" title="No grades yet" line="Add grades with pay bands, then place people in them below." action={data.can_edit ? { label: 'Add grade', onClick: () => setForm(BLANK) } : undefined} />
         ) : (
           <table>
             <thead><tr><th>Grade</th><th className="num">Minimum</th><th className="num">Midpoint</th><th className="num">Maximum</th><th className="num">People</th><th /></tr></thead>
@@ -138,14 +145,14 @@ function PayBands() {
       <div className="card table-wrap">
         <h2>People</h2>
         {data.people.length === 0 ? (
-          <EmptyState compact icon="team" title="No employees yet" line="Add employees in HR first." />
+          <EmptyState compact icon="team" title="No employees yet" line="Add employees in HR, then place them in a grade here." action={{ label: 'Go to HR', href: '/saas/hr' }} />
         ) : (
           <table>
             <thead><tr><th>Employee</th><th>Grade</th><th className="num">Annual pay</th><th className="num">Band</th><th className="num">Compa-ratio</th><th className="num">In band</th></tr></thead>
             <tbody>
               {data.people.map((p) => (
                 <tr key={p.employee_id}>
-                  <td>{p.name} <span className="muted">{p.job_title || ''}</span></td>
+                  <td><button type="button" className="link" onClick={() => setViewId(p.employee_id)} aria-label={`Open pay details for ${p.name}`}>{p.name}</button> <span className="muted">{p.job_title || ''}</span></td>
                   <td>
                     {data.can_edit ? (
                       <select aria-label={`Grade for ${p.name}`} value={p.grade_id || ''} disabled={busy} onChange={(e) => place(p.employee_id, e.target.value)}>
@@ -157,7 +164,7 @@ function PayBands() {
                   <td className="num">{p.annual ? money(p.annual, cur) : <span className="muted">No pay set</span>}</td>
                   <td className="num">{p.band_min === null ? '—' : `${money(p.band_min, cur)} – ${money(p.band_max, cur)}`}</td>
                   <td className="num">{compaLabel(p.compa === null ? null : Number(p.compa))}</td>
-                  <td className="num">{p.penetration === null ? '—' : `${Math.round(Number(p.penetration) * 100)}%`}</td>
+                  <td className="num">{p.penetration === null ? '—' : <span className={`badge ${Number(p.penetration) < 0 || Number(p.penetration) > 1 ? 'overdue' : 'active'}`}>{Math.round(Number(p.penetration) * 100)}%</span>}</td>
                 </tr>
               ))}
             </tbody>
@@ -167,6 +174,19 @@ function PayBands() {
       </div>
 
       <CompBenchmarks canEdit={data.can_edit} />
+
+      <Drawer open={!!viewed} title={viewed?.name || ''} subtitle={viewed?.job_title || undefined} onClose={() => setViewId(null)}
+        footer={viewed && <a className="button" href={`/saas/compensation/total-rewards?employee=${viewed.employee_id}`}>Total rewards statement</a>}>
+        {viewed && (
+          <dl className="stack">
+            <div><dt className="stat-label">Annual pay</dt><dd className="stat-value">{viewed.annual ? money(viewed.annual, cur) : 'No pay set'}</dd></div>
+            <div><dt className="stat-label">Grade</dt><dd>{viewed.grade_code || 'No grade'}</dd></div>
+            <div><dt className="stat-label">Band</dt><dd>{viewed.band_min === null ? '—' : `${money(viewed.band_min, cur)} – ${money(viewed.band_max, cur)}`}</dd></div>
+            <div><dt className="stat-label">Compa-ratio</dt><dd>{compaLabel(viewed.compa === null ? null : Number(viewed.compa))}</dd></div>
+            <div><dt className="stat-label">Position in band</dt><dd>{viewed.penetration === null ? '—' : `${Math.round(Number(viewed.penetration) * 100)}% of the way from minimum to maximum`}</dd></div>
+          </dl>
+        )}
+      </Drawer>
     </div>
   );
 }

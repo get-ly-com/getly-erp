@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { Amount, PageHead, styles } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -83,7 +84,7 @@ function BudgetsApp() {
         <button className="primary" onClick={newBudget}>New budget</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       {!loaded ? <SkeletonTable rows={5} columns={4} /> : budgets.length === 0 ? (
         <div className="card">
@@ -115,7 +116,7 @@ function BudgetsApp() {
             <button disabled={busy} className="danger" onClick={remove}>Delete budget</button>
           </div>
 
-          <div className="card table-wrap">
+          <div className="card table-wrap" aria-live="polite">
             <h2>Budget against actual</h2>
             {!report ? <SkeletonTable rows={4} columns={4} /> : report.rows.length === 0 ? (
               <EmptyState compact icon="analytics" title="Nothing budgeted or posted in these months" line="Pick other months, or edit the budget to add amounts." />
@@ -219,7 +220,7 @@ function BudgetForm({ initial, accounts, onClose, onSaved }: { initial: any; acc
           </tbody>
         </table>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
       <div className="form-actions">
         <button className="primary" disabled={!name} onClick={save}>Save budget</button>
         <button type="button" onClick={onClose}>Cancel</button>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -244,7 +245,7 @@ function ScormApp() {
     return (
       <div className="stack">
         <HrNav />
-        {error ? <p className="error">{error}</p> : <div className="card"><Skeleton width={320} height={26} /><Skeleton height={420} /></div>}
+        {error ? <ErrorNotice message={error} /> : <div className="card"><Skeleton width={320} height={26} /><Skeleton height={420} /></div>}
       </div>
     );
   }
@@ -278,7 +279,7 @@ function ScormApp() {
       {finished && !data.preview && <p className="notice">This training is finished. You can go through the course again, but it won&apos;t change your result.</p>}
       {ready ? (
         <iframe key={frameKey} title={data.course.title} src={data.launch_url}
-          style={{ width: '100%', height: '78vh', border: '1px solid var(--border, #ddd)', borderRadius: 8, background: '#fff' }}
+          style={{ width: '100%', height: '78vh', border: '1px solid var(--border)', borderRadius: 8, background: 'var(--surface)' }}
           allow="fullscreen; autoplay" allowFullScreen />
       ) : <Skeleton height={420} />}
       <p className="muted small">Your place, score and progress are saved as you go. Close the course with its own exit button when you can, so the time you spent is recorded.</p>

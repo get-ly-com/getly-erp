@@ -1,6 +1,8 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonText } from '@/components/Skeleton';
 import SpendNav from '@/components/SpendNav';
 import { toast } from '@/components/Toast';
@@ -21,6 +23,7 @@ function IssuingApp() {
   const [tenant, setTenant] = useState('');
   const [form, setForm] = useState({ mode: 'test' as 'test' | 'live', currency: 'USD', secret: '', webhook: '', active: true });
   const { busy, run } = useSubmit();
+  const [openId, setOpenId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -65,7 +68,7 @@ function IssuingApp() {
     </div>
   );
 
-  if (error && !data) return <div className="stack"><SpendNav />{head}<div className="card"><EmptyState icon="error" title="Card issuing didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error && !data) return <div className="stack"><SpendNav />{head}<ErrorNotice title="Card issuing didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><SpendNav />{head}<div className="card"><SkeletonText lines={6} /></div></div>;
 
   const c = data.connector;
@@ -120,10 +123,10 @@ function IssuingApp() {
             <thead><tr><th>When</th><th>Merchant</th><th className="num">Amount</th><th>Decision</th></tr></thead>
             <tbody>
               {data.recent.map((d) => (
-                <tr key={d.id}>
+                <tr key={d.id} tabIndex={0} style={{ cursor: 'pointer' }} aria-label={`Open decision for ${d.merchant || 'unknown merchant'}`} onClick={(e) => { if (!(e.target as HTMLElement).closest('button, a, input, select')) { setOpenId(d.id); } }} onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); setOpenId(d.id); } }}>
                   <td>{new Date(d.created_at).toLocaleString()}</td>
                   <td>{d.merchant || 'Unknown'} <span className="muted small">{d.merchant_category?.replace(/_/g, ' ')}</span></td>
-                  <td className="num">{Number(d.amount).toFixed(2)} {d.currency}</td>
+                  <td className="num">{Number(d.amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {d.currency.toUpperCase()}</td>
                   <td><span className={`badge ${d.approved ? 'approved' : 'rejected'}`}>{d.approved ? 'Approved' : 'Declined'}</span> {d.reason && <span className="muted small">{d.reason}</span>}</td>
                 </tr>
               ))}
@@ -131,6 +134,24 @@ function IssuingApp() {
           </table>
         )}
       </div>
+
+      {(() => {
+        const open = data.recent.find((d) => d.id === openId) || null;
+        return (
+          <Drawer open={!!open} title={open?.merchant || 'Unknown merchant'} subtitle={open ? new Date(open.created_at).toLocaleString() : undefined} onClose={() => setOpenId(null)}
+            footer={<a className="button" href="/saas/spend/transactions">See transactions</a>}>
+            {open && (
+              <dl className="stack">
+                <div><dt className="stat-label">Amount</dt><dd className="stat-value">{Number(open.amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {open.currency.toUpperCase()}</dd></div>
+                <div><dt className="stat-label">Decision</dt><dd><span className={`badge ${open.approved ? 'approved' : 'rejected'}`}>{open.approved ? 'Approved' : 'Declined'}</span></dd></div>
+                {open.reason && <div><dt className="stat-label">Reason</dt><dd>{open.reason}</dd></div>}
+                <div><dt className="stat-label">Shop category</dt><dd>{open.merchant_category?.replace(/_/g, ' ') || '—'}</dd></div>
+                <div><dt className="stat-label">Stripe reference</dt><dd className="small">{open.provider_auth_id}</dd></div>
+              </dl>
+            )}
+          </Drawer>
+        );
+      })()}
     </div>
   );
 }

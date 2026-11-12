@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money } from '@/lib/api';
@@ -162,11 +164,11 @@ function Inbox() {
         ))}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
       {!items ? <SkeletonTable rows={6} columns={6} /> : !items.length ? (
         <div className="card"><p className="muted">Nothing here yet. Add a bill to get started.</p></div>
       ) : (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <table>
             <thead><tr><th>Document</th><th>Vendor</th><th>Number</th><th>Date</th><th className="num">Total</th><th>Status</th></tr></thead>
             <tbody>
@@ -177,7 +179,7 @@ function Inbox() {
                   <td>{i.bill_number || '—'}</td>
                   <td>{i.bill_date ? formatDate(i.bill_date) : '—'}</td>
                   <td className="num">{amountOf(i.total, i.currency)}</td>
-                  <td>{LABEL[i.status]}{i.duplicate && i.status !== 'created' && i.status !== 'rejected' && <strong className="error"> · possible duplicate</strong>}</td>
+                  <td>{LABEL[i.status]}{i.duplicate && i.status !== 'created' && i.status !== 'rejected' && <FieldError> · possible duplicate</FieldError>}</td>
                 </tr>
               ))}
             </tbody>
@@ -239,7 +241,7 @@ function Review({ id, onClose, onExtract }: { id: string; onClose: () => void; o
   const set = (k: keyof Fields, v: unknown) => setFields((f) => ({ ...f, [k]: v }));
   const setLine = (i: number, k: keyof Line, v: unknown) => setFields((f) => ({ ...f, lines: f.lines.map((l, j) => (j === i ? { ...l, [k]: v } : l)) }));
   const unsure = (k: string) => d && typeof d.confidence?.[k] === 'number' && d.confidence[k] < 0.7;
-  const flag = (k: string) => (unsure(k) ? { outline: '2px solid var(--warning, #d97706)' } : undefined);
+  const flag = (k: string) => (unsure(k) ? { outline: '2px solid var(--warning)' } : undefined);
 
   // The tax rate whose percentage best matches the tax printed on the line
   const guessRate = (l: Line) => {
@@ -328,7 +330,7 @@ function Review({ id, onClose, onExtract }: { id: string; onClose: () => void; o
   const lineSum = fields.lines.reduce((s, l) => s + (n(l.amount) || 0) + (n(l.tax) || 0), 0);
 
   return (
-    <div className="stack card" style={{ position: 'fixed', inset: 16, zIndex: 50, overflow: 'auto', background: 'var(--surface, #fff)' }} role="dialog" aria-label="Review bill">
+    <div className="stack card" style={{ position: 'fixed', inset: 16, zIndex: 50, overflow: 'auto', background: 'var(--surface)' }} role="dialog" aria-label="Review bill">
       <div className="page-head">
         <div>
           <h2>{d?.file_name || 'Bill'}</h2>
@@ -336,7 +338,7 @@ function Review({ id, onClose, onExtract }: { id: string; onClose: () => void; o
         </div>
         <div className="actions"><button type="button" className="ghost" onClick={onClose}>Close</button></div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
       {!d ? <SkeletonTable rows={6} columns={2} /> : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 16 }}>
           <div style={{ minHeight: 480 }}>
@@ -359,7 +361,7 @@ function Review({ id, onClose, onExtract }: { id: string; onClose: () => void; o
 
             <fieldset disabled={!open || busy} className="stack" style={{ border: 0, padding: 0 }}>
               <label>Vendor
-                <select value={vendorId} onChange={(e) => setVendorId(e.target.value)} style={!vendorId ? { outline: '2px solid var(--warning, #d97706)' } : undefined}>
+                <select value={vendorId} onChange={(e) => setVendorId(e.target.value)} style={!vendorId ? { outline: '2px solid var(--warning)' } : undefined}>
                   <option value="">Choose a vendor…</option>
                   {vendors.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
                 </select>

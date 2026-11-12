@@ -1,6 +1,9 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useState, KeyboardEvent } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
-import { Amount, PageHead, StatusPill } from '@/components/AccountingKit';
+import { Amount, PageHead, StatusPill, Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
+import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CurrencyFields from '@/components/CurrencyFields';
 import EmptyState from '@/components/EmptyState';
@@ -16,11 +19,24 @@ import useSubmit from '@/lib/useSubmit';
 const blankLine = { description: '', account_id: '', quantity: '1', unit_price: '', tax_rate_id: '', cost_center_id: '' };
 const blankOrder = { vendor_id: '', order_date: '', expected_date: '', notes: '', currency: '', exchange_rate: '1', line_items: [blankLine] };
 
+// Opens the side panel on click, Enter or Space, so the row works without a mouse
+const openable = (label: string, open: () => void) => ({
+  ...rowOpener(open),
+  tabIndex: 0,
+  'aria-label': label,
+  onKeyDown: (event: KeyboardEvent<HTMLTableRowElement>) => {
+    if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    open();
+  }
+});
+
 export default function PurchaseOrders() {
   return <AppShell><OrdersApp /></AppShell>;
 }
 
 function OrdersApp() {
+  const [open, setOpen] = useState<any | null>(null);
   const [orders, setOrders] = useState<any[]>([]);
   const [vendors, setVendors] = useState<any[]>([]);
   const [accounts, setAccounts] = useState<any[]>([]);
@@ -96,7 +112,15 @@ function OrdersApp() {
         <button className="primary" onClick={newOrder}>New purchase order</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <Drawer open={!!open} title={open?.po_number || ''} subtitle={open?.vendor?.name} onClose={() => setOpen(null)}
+        footer={open && <Link className="button" href="/saas/accounting/bills">Go to bills</Link>}>
+        {open && (
+          <Facts items={[['Vendor', open.vendor?.name || '—'], ['Order date', formatDate(open.order_date)], ['Expected', open.expected_date ? formatDate(open.expected_date) : '—'],
+            ['Status', <StatusPill key="s" status={open.status} />], ['Amount', <Amount key="a" value={open.amount} currency={open.currency} />], ['Notes', open.notes || open.decision_note || '—']]} />
+        )}
+      </Drawer>
+      {!loading && <p className="sr-only" role="status" aria-live="polite">{`${orders.length} ${orders.length === 1 ? 'purchase order' : 'purchase orders'}`}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       {loading ? <SkeletonTable rows={5} columns={6} /> : orders.length === 0 ? (
         <div className="card">
@@ -109,7 +133,7 @@ function OrdersApp() {
             <thead><tr><th>Order</th><th>Vendor</th><th>Date</th><th>Status</th><th className="num">Amount</th><th /></tr></thead>
             <tbody>
               {orders.map((order) => (
-                <tr key={order.id}>
+                <tr key={order.id} {...openable(`Open purchase order ${order.po_number}`, () => setOpen(order))}>
                   <td>{order.po_number}</td>
                   <td className="wrap">{order.vendor?.name}{order.decision_note && <div className="muted">{order.decision_note}</div>}</td>
                   <td>{formatDate(order.order_date)}</td>
@@ -238,7 +262,7 @@ function OrderForm({ initial, vendors, accounts, taxRates, costCenters, onClose,
         <button type="button" onClick={() => set('line_items', [...form.line_items, blankLine])}>Add line</button>
         <p>Subtotal {money(subtotal, form.currency || undefined)} · Tax {money(tax, form.currency || undefined)} · Total: <strong>{money(subtotal + tax, form.currency || undefined)}</strong></p>
         <label>Notes<textarea rows={2} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

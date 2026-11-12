@@ -1,5 +1,7 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import RevenueNav from '@/components/RevenueNav';
@@ -23,6 +25,7 @@ function SspApp() {
   const [data, setData] = useState<Overview | null>(null);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState<Ssp | 'new' | null>(null);
+  const [peek, setPeek] = useState<Ssp | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -52,7 +55,7 @@ function SspApp() {
     </div>
   );
 
-  if (error && !data) return <div className="stack"><RevenueNav />{head}<div className="card"><EmptyState icon="error" title="Selling prices didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error && !data) return <div className="stack"><RevenueNav />{head}<ErrorNotice title="Selling prices didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><RevenueNav />{head}<SkeletonTable rows={5} columns={6} /></div>;
 
   const itemName = (id: string | null) => data.items.find((i) => i.id === id);
@@ -61,6 +64,7 @@ function SspApp() {
     <div className="stack">
       <RevenueNav />
       {head}
+      <p className="sr-only" role="status" aria-live="polite">{data.ssp.length} {data.ssp.length === 1 ? 'selling price' : 'selling prices'}</p>
       {data.ssp.length === 0 ? (
         <div className="card"><EmptyState icon="money" title="No selling prices yet" line="Add one for each product or service you bundle, using the price you charge when it is sold alone."
           action={canEdit ? { label: 'New selling price', onClick: () => setEditing('new') } : undefined} /></div>
@@ -70,7 +74,9 @@ function SspApp() {
             <thead><tr><th>Product or service</th><th className="num">Price</th><th>How it was set</th><th>Earned</th><th>From</th><th /></tr></thead>
             <tbody>
               {data.ssp.map((s) => (
-                <tr key={s.id}>
+                <tr key={s.id} onClick={(ev) => { if (!(ev.target as HTMLElement).closest('a,button,input,select')) setPeek(s); }}
+                  onKeyDown={(ev) => { if (ev.target === ev.currentTarget && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); setPeek(s); } }}
+                  tabIndex={0} aria-label={`Open ${s.name} details`} style={{ cursor: 'pointer' }}>
                   <td className="wrap"><strong>{s.name}</strong>{itemName(s.item_id) && <div className="muted small">Stock item {itemName(s.item_id)!.sku}</div>}{s.notes && <div className="muted small">{s.notes}</div>}</td>
                   <td className="num">{cur(s.price, s.currency)}</td>
                   <td>{SSP_METHOD[s.method]}</td>
@@ -87,6 +93,19 @@ function SspApp() {
         </div>
       )}
       <p className="muted small">The newest price on or before a contract’s start date is used. Residual is only for a price that is highly variable or not yet known; use it sparingly.</p>
+      <Drawer open={!!peek} title={peek?.name || ''} subtitle={peek ? cur(peek.price, peek.currency) : undefined} onClose={() => setPeek(null)}
+        footer={peek && canEdit ? <button className="primary" onClick={() => { setEditing(peek); setPeek(null); }}>Edit</button> : undefined}>
+        {peek && (
+          <dl className="stack" style={{ margin: 0 }}>
+            <div><dt className="muted small">Price</dt><dd style={{ margin: 0 }}>{cur(peek.price, peek.currency)}</dd></div>
+            <div><dt className="muted small">How it was set</dt><dd style={{ margin: 0 }}>{SSP_METHOD[peek.method]}</dd></div>
+            <div><dt className="muted small">Earned</dt><dd style={{ margin: 0 }}>{peek.recognition === 'over_time' ? `Evenly over ${peek.months} months` : 'When delivered'}</dd></div>
+            <div><dt className="muted small">Applies from</dt><dd style={{ margin: 0 }}>{day(peek.effective_from)}</dd></div>
+            {itemName(peek.item_id) && <div><dt className="muted small">Stock item</dt><dd style={{ margin: 0 }}>{itemName(peek.item_id)!.sku} {itemName(peek.item_id)!.name}</dd></div>}
+            {peek.notes && <div><dt className="muted small">Notes</dt><dd style={{ margin: 0 }}>{peek.notes}</dd></div>}
+          </dl>
+        )}
+      </Drawer>
       {editing && <SspForm data={data} row={editing === 'new' ? undefined : editing} onClose={() => setEditing(null)} onSaved={load} />}
     </div>
   );
@@ -136,7 +155,7 @@ function SspForm({ data, row, onClose, onSaved }: { data: Overview; row?: Ssp; o
           <label>Applies from<input required type="date" value={form.effective_from} onChange={(e) => set('effective_from', e.target.value)} /></label>
         </div>
         <label>Notes<textarea rows={2} maxLength={1000} value={form.notes} onChange={(e) => set('notes', e.target.value)} placeholder="Where the number came from" /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className={`form-actions ${r.row}`}><button className="primary" disabled={busy}>Save</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

@@ -1,6 +1,9 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useState, KeyboardEvent } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead, StatusPill } from '@/components/AccountingKit';
+import { PageHead, StatusPill, Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
+import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CurrencyFields from '@/components/CurrencyFields';
 import EmptyState from '@/components/EmptyState';
@@ -17,11 +20,24 @@ const blankPlan = {
   currency: '', exchange_rate: '1', cost_center_id: '', auto_send: false, line_items: [blankLine]
 };
 
+// Opens the side panel on click, Enter or Space, so the row works without a mouse
+const openable = (label: string, open: () => void) => ({
+  ...rowOpener(open),
+  tabIndex: 0,
+  'aria-label': label,
+  onKeyDown: (event: KeyboardEvent<HTMLTableRowElement>) => {
+    if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    open();
+  }
+});
+
 export default function Recurring() {
   return <AppShell><RecurringApp /></AppShell>;
 }
 
 function RecurringApp() {
+  const [open, setOpen] = useState<any | null>(null);
   const [plans, setPlans] = useState<any[]>([]);
   const [customers, setCustomers] = useState<any[]>([]);
   const [taxRates, setTaxRates] = useState<any[]>([]);
@@ -89,7 +105,15 @@ function RecurringApp() {
         <button className="primary" onClick={newPlan}>New recurring invoice</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <Drawer open={!!open} title={open?.name || ''} subtitle={open?.customer?.name} onClose={() => setOpen(null)}
+        footer={open && <Link className="button" href="/saas/accounting">Go to invoices</Link>}>
+        {open && (
+          <Facts items={[['Customer', open.customer?.name || '—'], ['Every', FREQUENCIES[open.frequency] || open.frequency], ['From', formatDate(open.start_date)],
+            ['Until', open.end_date ? formatDate(open.end_date) : 'No end date'], ['Invoices created', open.runs_done], ['Status', <StatusPill key="s" status={open.is_active ? 'active' : 'paused'} />]]} />
+        )}
+      </Drawer>
+      {!loading && <p className="sr-only" role="status" aria-live="polite">{`${plans.length} ${plans.length === 1 ? 'recurring invoice' : 'recurring invoices'}`}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <div className="report-filters">
@@ -109,7 +133,7 @@ function RecurringApp() {
             <thead><tr><th>Name</th><th>Customer</th><th>Every</th><th>From</th><th className="num">Created</th><th>Status</th><th /></tr></thead>
             <tbody>
               {plans.map((plan) => (
-                <tr key={plan.id}>
+                <tr key={plan.id} {...openable(`Open recurring invoice ${plan.name}`, () => setOpen(plan))}>
                   <td className="wrap">{plan.name}</td>
                   <td className="wrap">{plan.customer?.name}</td>
                   <td>{FREQUENCIES[plan.frequency] || plan.frequency}</td>
@@ -217,7 +241,7 @@ function PlanForm({ initial, customers, taxRates, costCenters, onClose, onSaved 
           <input type="checkbox" checked={form.auto_send} onChange={(e) => set('auto_send', e.target.checked)} />
           Mark invoices as sent straight away, which posts them to the ledger
         </label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

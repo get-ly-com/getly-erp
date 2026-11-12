@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -325,7 +326,7 @@ function Migration() {
         </p>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
 
       <div className="card stack">
         <h2 style={{ margin: 0 }}>1. Your file</h2>
@@ -451,7 +452,7 @@ function Migration() {
           <h2 style={{ margin: 0 }}>3. Check and import</h2>
           {summary && (
             <>
-              <p style={{ margin: 0 }}>
+              <p style={{ margin: 0 }} role="status" aria-live="polite">
                 {(summary.counts.ok || 0).toLocaleString()} ready to import
                 {summary.counts.duplicate ? `, ${summary.counts.duplicate} already here (skipped)` : ''}
                 {summary.counts.skipped ? `, ${summary.counts.skipped} left out` : ''}
@@ -469,8 +470,8 @@ function Migration() {
           )}
           {progress && (
             <div>
-              <div style={{ height: 8, borderRadius: 4, background: 'var(--border)', overflow: 'hidden' }}><span style={{ display: 'block', height: '100%', width: `${percent}%`, background: 'var(--accent, #2563eb)' }} /></div>
-              <p className="muted small">{progress.done.toLocaleString()} of {progress.total.toLocaleString()} imported</p>
+              <div style={{ height: 8, borderRadius: 4, background: 'var(--border)', overflow: 'hidden' }}><span style={{ display: 'block', height: '100%', width: `${percent}%`, background: 'var(--accent)' }} /></div>
+              <p className="muted small" role="status" aria-live="polite">{progress.done.toLocaleString()} of {progress.total.toLocaleString()} imported</p>
             </div>
           )}
           {problems.length > 0 && (

@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ShopNav, { amount } from '@/components/ShopNav';
@@ -70,7 +71,7 @@ function DiscountsApp() {
       {canEdit && <button className="primary" onClick={() => setEditing({})}>New code</button>}
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Discounts didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Discounts didn’t load" message={error} onRetry={load} /></div>;
   if (!rows) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={5} columns={6} /></div>;
 
   const live = rows.filter((r) => r.status === 'live').length;
@@ -229,7 +230,7 @@ function CodeForm({ code, products, currency, onClose, onSaved }: { code: any; p
           )}
           <label style={{ gridColumn: '1 / -1' }}>Note<input maxLength={200} value={form.note} onChange={(e) => set('note', e.target.value)} placeholder="Only you see this" /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{code.id ? 'Save' : 'Make code'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

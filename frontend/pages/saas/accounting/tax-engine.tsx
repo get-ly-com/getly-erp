@@ -1,4 +1,6 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { FilterPills, PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -57,7 +59,7 @@ function Engine() {
       <FilterPills<Tab> label="Section" value={tab} onChange={setTab} options={[
         { id: 'calculator', label: 'Calculator' }, { id: 'rates', label: 'Rates' }, { id: 'jurisdictions', label: 'Jurisdictions' },
         { id: 'exemptions', label: 'Exemptions' }, { id: 'registrations', label: 'Registrations' }, { id: 'customers', label: 'Customer VAT' }]} />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
       {!data ? <SkeletonTable rows={6} columns={5} /> : (
         <>
           {tab === 'calculator' && <Calculator data={data} />}
@@ -145,7 +147,7 @@ function Calculator({ data }: { data: Overview }) {
             </tbody>
           </table>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button type="button" onClick={() => setLines([...lines, blankLine()])}>Add line</button>
           <button className="primary" disabled={busy}>Calculate tax</button>
@@ -252,6 +254,7 @@ function Rates({ data, canEdit, onSaved }: { data: Overview; canEdit: boolean; o
       )}
       <div className="card table-wrap">
         <label>Filter by code<input placeholder="US, DE…" value={filter} onChange={(e) => setFilter(e.target.value)} /></label>
+        <p className="sr-only" role="status" aria-live="polite">{`${shown.length} ${shown.length === 1 ? 'rate' : 'rates'}`}</p>
         <table>
           <thead><tr><th>Jurisdiction</th><th>Category</th><th className="num">Rate</th><th>From</th><th>To</th><th>Source</th><th /></tr></thead>
           <tbody>
@@ -373,7 +376,7 @@ function Exemptions({ data, canEdit, onSaved }: { data: Overview; canEdit: boole
         </form>
       )}
       <div className="card table-wrap">
-        {data.exemptions.length === 0 ? <p className="muted">No exemption certificates yet.</p> : (
+        {data.exemptions.length === 0 ? <EmptyState compact icon="invoice" title="No exemption certificates yet" line="Add a customer's certificate to stop charging them tax." /> : (
           <table>
             <thead><tr><th>Customer</th><th>Certificate</th><th>Jurisdiction</th><th>Reason</th><th>Valid</th><th>Status</th><th /></tr></thead>
             <tbody>{data.exemptions.map((x) => (
@@ -416,7 +419,7 @@ function Registrations({ data, canEdit, onSaved }: { data: Overview; canEdit: bo
         )}
       </div>
       <div className="card table-wrap">
-        {data.registrations.length === 0 ? <p className="muted">No registrations yet.</p> : (
+        {data.registrations.length === 0 ? <EmptyState compact icon="invoice" title="No registrations yet" line="Add the places where you are registered to collect tax." /> : (
           <table>
             <thead><tr><th>Jurisdiction</th><th>Number</th><th>Type</th><th>From</th><th>To</th><th /></tr></thead>
             <tbody>{data.registrations.map((g) => (

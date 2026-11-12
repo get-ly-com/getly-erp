@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import { useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
@@ -132,7 +134,7 @@ function PeriodEndApp() {
     setBands(bands.map((band, i) => (i === index ? { ...band, ...patch } : band)));
 
   if (!data) {
-    return error ? <div className="stack"><AccountingNav /><p className="error">{error}</p></div> : (
+    return error ? <div className="stack"><AccountingNav /><ErrorNotice message={error} /></div> : (
       <div className="stack" role="status" aria-label="Loading">
         <AccountingNav />
         <Skeleton width={180} height={26} />
@@ -153,7 +155,7 @@ function PeriodEndApp() {
       <AccountingNav />
       <PageHead title="Period end" line="Credit-loss allowance (IFRS 9) and foreign currency revaluation (IAS 21). Run both before you lock the period." />
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <div className="report-filters">
@@ -162,7 +164,7 @@ function PeriodEndApp() {
         <p className="muted">Steps: save closing rates on <Link href="/saas/accounting/currencies">Currencies</Link>, revalue, update the allowance, then set the lock date on <Link href="/saas/accounting/controls">Controls</Link>.</p>
       </div>
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>Foreign currency revaluation</h2>
         <p className="muted">Open invoices and bills in other currencies, restated at the closing rate. The difference goes to Unrealised Exchange Gain or Loss and is reversed the next day.</p>
         {fx.length === 0 ? (
@@ -212,7 +214,7 @@ function PeriodEndApp() {
                       onChange={(e) => setBankInput({ ...bankInput, [row.account_id]: { ...input, currency: e.target.value.toUpperCase() } })} /></td>
                     <td className="num"><input aria-label={`Balance for ${row.name}`} type="number" step="0.01" style={{ width: 120 }} disabled={!input.currency} value={input.balance}
                       onChange={(e) => setBankInput({ ...bankInput, [row.account_id]: { ...input, balance: e.target.value } })} /></td>
-                    <td className="num">{row.closing_rate === null ? (row.currency ? <span className="error">none</span> : '—') : Number(row.closing_rate)}</td>
+                    <td className="num">{row.closing_rate === null ? (row.currency ? <FieldError>none</FieldError> : '—') : Number(row.closing_rate)}</td>
                     <td className="num">{money(row.gl_balance)}</td>
                     <td className="num">{row.restated === null ? '—' : money(row.restated)}</td>
                     <td className="num">{row.change === null ? '—' : money(row.change)}</td>

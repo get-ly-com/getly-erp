@@ -56,6 +56,7 @@ function PartnerLeadsApp() {
         <div className="card"><span className="muted">Won by partners</span><strong>{shares.filter((x) => x.status === 'won').length}</strong></div>
       </div>
 
+      <p className="sr-only" role="status" aria-live="polite">{rows.length} {rows.length === 1 ? 'lead' : 'leads'} shown</p>
       <div className="tabs" role="tablist">
         {(['live', 'closed', 'all'] as Tab[]).map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import { Avatar } from '@/components/ProjectForms';
 import ProjectsNav from '@/components/ProjectsNav';
@@ -70,11 +71,12 @@ function ApprovalsApp() {
           <div style={{ display: 'flex', gap: 8 }}>
             <button disabled={busy || chosen.size === 0} onClick={() => decide('rejected')}>Send back</button>
             <button className="primary" disabled={busy || chosen.size === 0} onClick={() => decide('approved')}>Approve {total} hours</button>
+            <span className="sr-only" role="status" aria-live="polite">{`${chosen.size} chosen, ${total} hours`}</span>
           </div>
         )}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {!rows ? (error ? null : <SkeletonTable rows={4} columns={6} />) : rows.length === 0 ? (
         <div className="card"><EmptyState tone="done" icon="inbox" title="Nothing waiting" line="When someone sends their week, their hours show up here." action={{ label: 'Go to timesheet', href: '/saas/projects/timesheet' }} /></div>

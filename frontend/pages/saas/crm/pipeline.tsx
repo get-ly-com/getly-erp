@@ -16,6 +16,7 @@ import { usePrefill } from '@/lib/prefill';
 import { downloadCsv } from '@/lib/csv';
 import { plural } from '@/lib/format';
 import styles from '@/styles/crm.module.css';
+import ErrorNotice from '@/components/ErrorNotice';
 
 export default function Pipeline() {
   return <AppShell><PipelineApp /></AppShell>;
@@ -239,7 +240,7 @@ function PipelineApp() {
         )}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
 
       {loading ? (
         view === 'board' ? (

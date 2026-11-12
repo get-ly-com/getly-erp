@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonText } from '@/components/Skeleton';
@@ -61,7 +62,7 @@ function BookingApp() {
     </div>
   );
 
-  if (error && !data) return <div className="stack"><TravelNav />{head}<div className="card"><EmptyState icon="error" title="This didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error && !data) return <div className="stack"><TravelNav />{head}<ErrorNotice title="This didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><TravelNav />{head}<div className="card"><SkeletonText lines={5} /></div></div>;
   const c = data.connector;
 

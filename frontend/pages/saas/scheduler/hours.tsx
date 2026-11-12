@@ -4,6 +4,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import Modal from '@/components/Modal';
 import SchedulerNav, { WEEKDAYS, dayLabel } from '@/components/SchedulerNav';
 import { api } from '@/lib/api';
+import ErrorNotice from '@/components/ErrorNotice';
 import useSubmit from '@/lib/useSubmit';
 
 export default function Hours() {
@@ -64,7 +65,7 @@ function HoursApp() {
     });
   };
 
-  if (!data) return <div className="stack"><SchedulerNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={7} columns={3} />}</div>;
+  if (!data) return <div className="stack"><SchedulerNav />{error ? <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} /> : <SkeletonTable rows={7} columns={3} />}</div>;
 
   const team = data.staff.filter((row: any) => row.role !== 'viewer');
   const canEdit = (row: any) => data.can_edit && (data.is_manager || row.user_id === data.me);
@@ -75,7 +76,8 @@ function HoursApp() {
     <div className="stack">
       <SchedulerNav />
       <div className="page-head"><div><h1>Opening hours</h1><p className="muted">When customers can book you, and the days you are closed.</p></div></div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{team.length} people, {daysOff.length} days off coming up{busy ? ', saving' : ''}</p>
 
       <div className="card table-wrap">
         <h2>Team</h2>
@@ -193,7 +195,7 @@ function HoursForm({ person, onClose, onSaved }: { person: any; onClose: () => v
             );
           })}
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Save hours</button>
           <button type="button" onClick={onClose}>Cancel</button>

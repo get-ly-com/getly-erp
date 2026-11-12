@@ -1,6 +1,7 @@
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import FieldNav from '@/components/FieldNav';
 import { Skills, clock, duration, useOverview } from '@/components/FieldParts';
@@ -59,7 +60,7 @@ function SettingsApp() {
         ))}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {!manager && overview && <p className="muted" style={{ margin: 0 }}>Only owners and admins can change these.</p>}
 
       {!overview ? (error ? null : <SkeletonTable rows={3} columns={4} />) : tab === 'types' ? (
@@ -159,7 +160,7 @@ function JobTypeForm({ type, currency, onClose, onSaved }: { type: any | null; c
           <label style={{ gridColumn: '1 / -1' }}>Checklist (one step per line)<textarea rows={5} value={form.checklist} onChange={(e) => set('checklist', e.target.value)} placeholder={'Check the pressure\nClean the filter\nTest with the customer'} /></label>
           <label className={s.inlineCheck} style={{ gridColumn: '1 / -1' }}><input type="checkbox" checked={form.active} onChange={(e) => set('active', e.target.checked)} /> In use for new jobs</label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{type ? 'Save' : 'Add job type'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -264,7 +265,7 @@ function TechnicianForm({ tech, overview, onClose, onSaved }: { tech: any | null
           )}
           {tech && <label className={s.inlineCheck} style={{ gridColumn: '1 / -1' }}><input type="checkbox" checked={form.active} onChange={(e) => set('active', e.target.checked)} /> Active (can be booked)</label>}
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy || form.work_days.length === 0}>{tech ? 'Save' : 'Add technician'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -316,7 +317,7 @@ function BillingForm({ overview, editable, onSaved }: { overview: any; editable:
         </label>
       </div>
       <p className="muted" style={{ margin: 0 }}>Draft invoices wait in Accounting until someone sends them. Visits under an agreement that includes them are not billed.</p>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {editable && <div className="form-actions" style={{ marginTop: 0 }}><button className="primary" disabled={busy}>Save settings</button></div>}
     </form>
   );

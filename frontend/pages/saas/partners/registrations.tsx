@@ -1,6 +1,9 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import { Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -27,6 +30,7 @@ function RegistrationsApp() {
   const [approving, setApproving] = useState<any | null>(null);
   const [rejecting, setRejecting] = useState<any | null>(null);
   const [adding, setAdding] = useState(false);
+  const [peek, setPeek] = useState<any>(null);
 
   const rows = useMemo(() => (data || []).filter((r) => tab === 'all' || r.status === tab), [data, tab]);
   const counts = useMemo(() => {
@@ -45,6 +49,7 @@ function RegistrationsApp() {
 
   return (
     <PartnersPage title="Deal registrations" line={line} actions={add}>
+      <p className="sr-only" role="status" aria-live="polite">{rows.length} {rows.length === 1 ? 'registration' : 'registrations'} shown</p>
       <div className="tabs" role="tablist">
         {(['pending', 'approved', 'rejected', 'all'] as Tab[]).map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
@@ -68,7 +73,7 @@ function RegistrationsApp() {
               {rows.map((r) => {
                 const conflicts: any[] = r.conflicts || [];
                 return (
-                  <tr key={r.id}>
+                  <tr key={r.id} {...rowOpener(() => setPeek(r))} tabIndex={0} aria-label={`Open ${r.company_name}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(r); } }}>
                     <td className="wrap">
                       <strong>{r.company_name}</strong>
                       <div className={s.sub}>{r.title}{r.contact_name || r.contact_email ? ` · ${[r.contact_name, r.contact_email].filter(Boolean).join(', ')}` : ''}</div>
@@ -114,6 +119,20 @@ function RegistrationsApp() {
               })}
             </tbody>
           </table>
+          <Drawer open={!!peek} title={peek?.company_name} subtitle={peek?.title} onClose={() => setPeek(null)}
+            footer={peek && peek.status === 'pending' && manager ? <>
+              <button onClick={() => { setRejecting(peek); setPeek(null); }}>Reject</button>
+              <button className="primary" onClick={() => { setApproving(peek); setPeek(null); }}>Approve</button>
+            </> : undefined}>
+            {peek && <Facts items={[
+              ['Partner', peek.partner],
+              ['Contact', [peek.contact_name, peek.contact_email].filter(Boolean).join(', ')],
+              ['Status', <Badge status={peek.status} />],
+              ['Deal', peek.deal_id ? <Link href={`/saas/crm/deal/${peek.deal_id}`}>{peek.deal_stage || 'Deal'}</Link> : null],
+              ['Protected to', peek.expires_on ? formatDate(peek.expires_on) : null],
+              ['Decided by', peek.decided_by_name],
+            ]} />}
+          </Drawer>
         </div>
       )}
       {!manager && counts.pending > 0 && <p className="muted small">Owners and admins approve or reject registrations.</p>}
@@ -170,7 +189,7 @@ function ApproveForm({ reg, onClose, onSaved }: { reg: any; onClose: () => void;
           </label>
         </div>
         <label style={{ display: 'grid', gap: 6, marginTop: 12 }}>Note (optional)<input maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Approve</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -201,7 +220,7 @@ function RejectForm({ reg, onClose, onSaved }: { reg: any; onClose: () => void; 
     <Modal title={`Reject ${reg.company_name}`} onClose={onClose}>
       <form onSubmit={submit}>
         <label style={{ display: 'grid', gap: 6 }}>Reason the partner will see<textarea required rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="danger" disabled={busy}>Reject</button>
           <button type="button" onClick={onClose}>Cancel</button>

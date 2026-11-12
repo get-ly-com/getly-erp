@@ -5,12 +5,14 @@ import BrainTodayCard from '@/components/BrainTodayCard';
 import BusinessPulse from '@/components/BusinessPulse';
 import IndustryStart from '@/components/IndustryStart';
 import { celebrate } from '@/components/Celebrate';
+import EdgeCard from '@/components/EdgeCard';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { money, today } from '@/lib/api';
-import { cachedGet } from '@/lib/cache';
+import { cachedGet, forget } from '@/lib/cache';
 import { rpc } from '@/lib/db';
 import { change, compactMoney, count, monthRange, plural } from '@/lib/format';
 import { hideSetup, useSetup } from '@/lib/setup';
@@ -21,19 +23,21 @@ export default function Today() {
 }
 
 // One API read for a tile. "hidden" means no access (403), so the tile isn't drawn at all.
-type Source<T> = { data: T | null; state: 'loading' | 'ok' | 'hidden' | 'error' };
+type Source<T> = { data: T | null; state: 'loading' | 'ok' | 'hidden' | 'error'; retry?: () => void };
 
 function useSource<T = any>(path: string | null): Source<T> {
   const [source, setSource] = useState<Source<T>>({ data: null, state: 'loading' });
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!path) return;
     let current = true;
+    if (attempt) { forget(path); setSource({ data: null, state: 'loading' }); }
     cachedGet(path)
       .then((data) => current && setSource({ data, state: 'ok' }))
       .catch((err) => current && setSource({ data: null, state: err?.status === 403 ? 'hidden' : 'error' }));
     return () => { current = false; };
-  }, [path]);
-  return source;
+  }, [path, attempt]);
+  return { ...source, retry: () => setAttempt((n) => n + 1) };
 }
 
 type Action = { id: string; kind: string; title: string; detail: string; link: string; link_label: string; priority: number };
@@ -103,6 +107,7 @@ function TodayPage() {
       <div className="today-grid">
         <div className="today-main">
           <Approvals inbox={inbox} marks={marks} />
+          {tenant && <EdgeCard tenant={tenant} />}
           <ToDo feed={feed} tenant={tenant} setup={setup} marks={marks} />
           <GettingStarted tenant={tenant} setup={setup} />
         </div>
@@ -274,7 +279,7 @@ function ToDo({ feed, tenant, setup, marks }: { feed: Source<Feed>; tenant: stri
         </div>
       )}
 
-      {feed.state === 'error' && <p className="muted">We couldn&apos;t check for things to do just now. Try again in a minute.</p>}
+      {feed.state === 'error' && <ErrorNotice message="We couldn’t check for things to do just now." onRetry={feed.retry} />}
       {feed.data?.note && <p className="muted">{feed.data.note}</p>}
 
       {ready && open.length > 0 && (
@@ -723,7 +728,7 @@ function Performance({ dashboard, away }: { dashboard: Source<any>; away: Source
           note={out.length ? out.slice(0, 3).map((row) => row.name).join(', ') + (out.length > 3 ? ` and ${out.length - 3} more` : '') : 'Everyone is in'}
         />
       )}
-      {dashboard.state === 'error' && <p className="muted small">We couldn&apos;t load your numbers just now.</p>}
+      {dashboard.state === 'error' && <ErrorNotice message="We couldn’t load your numbers just now." onRetry={dashboard.retry} />}
     </section>
   );
 }

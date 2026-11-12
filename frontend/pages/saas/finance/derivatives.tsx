@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 're
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Signed, Stat, Tabs } from '@/components/FinanceKit';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -120,7 +121,7 @@ function DerivativesApp() {
   }, [chains, targeted]);
 
   if (error) {
-    return <FinancePage title="Derivatives" line={LINE}><div className="card"><EmptyState icon="error" title="Derivatives didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></FinancePage>;
+    return <FinancePage title="Derivatives" line={LINE}><ErrorNotice title="Derivatives didn’t load" message={error} onRetry={load} /></FinancePage>;
   }
   if (!book || !market) {
     return <FinancePage title="Derivatives" line={LINE}><SkeletonStats count={4} /><SkeletonTable rows={5} columns={6} /></FinancePage>;
@@ -138,6 +139,7 @@ function DerivativesApp() {
 
   return (
     <FinancePage title="Derivatives" line={LINE} actions={actions} live={live}>
+      <p className="sr-only" role="status" aria-live="polite">{book.positions.length} option {book.positions.length === 1 ? 'position' : 'positions'} recorded{ticker ? `, pricing ${ticker}` : ''}</p>
       <Tabs<View> value={view} onChange={setView} options={[
         { id: 'pricer', label: 'Option pricer' }, { id: 'volatility', label: 'Volatility' },
         { id: 'positions', label: 'Positions' }, { id: 'hedging', label: 'Hedging' }
@@ -376,7 +378,7 @@ function LineChart({ xs, series, markers = [], zero, xFormat, yFormat, height = 
   const xTicks = Array.from({ length: 5 }, (_, i) => x0 + ((x1 - x0) * i) / 4);
   return (
     <>
-      <svg className={d.chart} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={series.map((x) => x.label).join(', ')}>
+      <svg className={d.chart} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${series.map((sr) => { const v = sr.values.filter((n): n is number => n !== null && Number.isFinite(n)); return v.length ? `${sr.label} from ${yFormat(v[0])} to ${yFormat(v[v.length - 1])}, range ${yFormat(Math.min(...v))} to ${yFormat(Math.max(...v))}` : sr.label; }).join('; ')}, across ${xFormat(x0)} to ${xFormat(x1)}`}>
         {yTicks.map((t, i) => <g key={i}><line className={d.grid} x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} /><text x={pad.l - 6} y={y(t) + 4} textAnchor="end">{yFormat(t)}</text></g>)}
         {xTicks.map((t, i) => <text key={i} x={x(t)} y={H - 8} textAnchor={i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}>{xFormat(t)}</text>)}
         {zero && lo < 0 && hi > 0 && <line className={d.zero} x1={pad.l} x2={W - pad.r} y1={y(0)} y2={y(0)} />}
@@ -868,7 +870,7 @@ function PositionForm({ preset, base, quotes, curve, onClose, onSaved }: {
           <label style={{ gridColumn: '1 / -1' }}>Note<input maxLength={300} value={form.note} onChange={(e) => set('note', e.target.value)} placeholder="Optional, for example what it protects" /></label>
         </div>
         {total > 0 && <p className="muted">Premium {form.side === 'long' ? 'paid' : 'received'}: <strong>{money(total, base, 2)}</strong></p>}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{preset.id ? 'Save' : 'Record option'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

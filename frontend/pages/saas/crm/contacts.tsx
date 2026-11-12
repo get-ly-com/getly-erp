@@ -14,6 +14,7 @@ import { TagChips, TagFilter, tagNames, useTags } from '@/components/Tags';
 import { api, formatDate, today } from '@/lib/api';
 import styles from '@/styles/crm.module.css';
 import { downloadCsv, readPeople } from '@/lib/csv';
+import ErrorNotice from '@/components/ErrorNotice';
 
 export default function Contacts() {
   return <AppShell><ContactsApp /></AppShell>;
@@ -82,7 +83,7 @@ function ContactsApp() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
 
       <div className="card stack">
         <SavedViews entity="contact" filters={filters} onApply={setFilters} />
@@ -97,7 +98,7 @@ function ContactsApp() {
         onDone={async (message) => { toast.success('Done', { detail: message }); await load(); }} />
 
       {loading ? <SkeletonTable rows={8} columns={7} /> : (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite" aria-busy={loading}>
           <table>
             <thead><tr><th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th><th>Name</th><th>Job title</th><th>Company</th><th>Email</th><th>Phone</th><th>Tags</th></tr></thead>
             <tbody>

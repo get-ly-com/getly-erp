@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -328,7 +329,7 @@ function DetailsDialog({ contract, members, onClose, onSaved }: { contract: any;
           </label>
         </div>
         <label className={r.check}><input type="checkbox" checked={form.auto_renew} onChange={(e) => set('auto_renew', e.target.checked)} /> Renews on its own unless notice is given</label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Save</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -407,7 +408,7 @@ function ObligationDialog({ contractId, members, onClose, onSaved }: { contractI
           </label>
         </div>
         <label>Notes<textarea rows={2} maxLength={1000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Add</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

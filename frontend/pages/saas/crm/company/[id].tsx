@@ -14,6 +14,7 @@ import Timeline from '@/components/Timeline';
 import { api, money, queryId } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/crm.module.css';
+import ErrorNotice from '@/components/ErrorNotice';
 
 export default function Company() {
   return <AppShell><CompanyApp /></AppShell>;
@@ -67,7 +68,7 @@ function CompanyApp() {
   return (
     <div className="stack">
       <CrmNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
       {!company && !error && <RecordSkeleton />}
       {company && (
         <>

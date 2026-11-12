@@ -1,4 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
@@ -158,7 +160,7 @@ function IncomeTaxApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
   const r = data.rate === null ? null : Number(data.rate);
@@ -171,7 +173,7 @@ function IncomeTaxApp() {
       <AccountingNav />
       <PageHead title="Income tax" line="IAS 12: book current tax on this period's taxable profit, and deferred tax on the differences between what your books and the tax authority say assets and liabilities are worth." />
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <p>Income tax payable <strong>{money(data.balances.payable)}</strong> · deferred tax asset <strong>{money(data.balances.dta)}</strong>{Number(data.balances.dta_losses) !== 0 && <> (on tax losses {money(data.balances.dta_losses)})</>} · deferred tax liability <strong>{money(data.balances.dtl)}</strong></p>
@@ -223,7 +225,7 @@ function IncomeTaxApp() {
       )}
 
       {latest && (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <h2>Effective tax rate reconciliation</h2>
           <p className="muted">{formatDate(latest.start)} to {formatDate(latest.end)} at {Number(latest.rate)}%</p>
           <table><tbody>
@@ -240,7 +242,7 @@ function IncomeTaxApp() {
             <tr><td><strong>Total tax expense</strong> · effective {pct(latest.total_effective_rate)}</td><td className="num"><strong>{money(Number(latest.current_tax) + Number(latest.deferred_tax))}</strong></td></tr>
           </tbody></table>
           {Number(latest.ledger_profit_now) !== Number(latest.profit_before_tax) && (
-            <p className="error">The ledger profit for this period is now {money(latest.ledger_profit_now)}. Run the period again to true up.</p>
+            <FieldError block>The ledger profit for this period is now {money(latest.ledger_profit_now)}. Run the period again to true up.</FieldError>
           )}
         </div>
       )}
@@ -283,7 +285,7 @@ function IncomeTaxApp() {
                   <td className="num">{money(l.amount)}</td>
                   <td className="num">{money(l.utilised)}</td>
                   <td className="num">{money(l.remaining)}</td>
-                  <td>{l.expiry_date ? formatDate(l.expiry_date) : 'Never'}{l.expired && <span className="error"> expired</span>}</td>
+                  <td>{l.expiry_date ? formatDate(l.expiry_date) : 'Never'}{l.expired && <FieldError> expired</FieldError>}</td>
                   <td className="num">
                     <button type="button" className="ghost small" onClick={() => setLoss({ id: l.id, source: l.source, year: String(l.year), amount: String(l.amount), expiry: l.expiry_date || '', note: l.note || '' })}>Edit</button>
                     {l.source === 'manual' && Number(l.utilised) === 0 && <button type="button" className="ghost small" onClick={() => removeLoss(l)}>Remove</button>}

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav, { StockBar } from '@/components/InventoryNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -97,7 +98,7 @@ function ReorderApp() {
         draft purchase orders are made, one per supplier, in Accounting. When an order is approved and billed, the stock comes in
         at what you paid.
       </p>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
       {made.length > 0 && (
         <p className="notice">
           Made {made.map((order) => `${order.po_number} for ${order.vendor}`).join(', ')}.{' '}

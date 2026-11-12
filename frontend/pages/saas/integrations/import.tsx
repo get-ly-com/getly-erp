@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { ChangeEvent, DragEvent, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -184,7 +185,8 @@ function Wizard() {
         ))}
       </ol>
 
-      {problem && <p className="error">{problem}</p>}
+      <ErrorNotice message={problem} />
+      <p className="sr-only" role="status" aria-live="polite">{busy.busy ? (step === 'check' && dry ? 'Importing' : 'Checking') : step === 'done' && done ? `${done.created} imported` : ''}</p>
 
       {step === 'choose' && (
         <section className="card stack">
@@ -249,7 +251,7 @@ function Wizard() {
           {provider && !dry && !busy.busy && ready && ready.length > 0 && <div><button className="primary" onClick={check}>Check with a dry run</button></div>}
           {dry && counts && (
             <>
-              <div className={p.counts}>
+              <div className={p.counts} role="status" aria-live="polite">
                 <span className={p.rowCreate}><b>{counts.create}</b> will be made</span>
                 <span className={p.rowSkip}><b>{counts.skip}</b> skipped</span>
                 <span className={p.rowError}><b>{counts.error}</b> with problems</span>

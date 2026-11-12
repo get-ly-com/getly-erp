@@ -1,4 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
@@ -130,7 +132,7 @@ function IntangiblesApp() {
   });
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={6} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={6} />}</div>;
   }
 
   const held = data.intangibles.filter((a) => a.status === 'active');
@@ -146,13 +148,13 @@ function IntangiblesApp() {
           start: today(), account: data.credit_accounts[0]?.id || '', note: '', criteria: {}, split: false, metDate: today(), before: '0' })}>Add</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <p>Cost <strong>{money(held.reduce((s, a) => s + Number(a.cost), 0))}</strong> · accumulated amortisation and impairment{' '}
           <strong>{money(held.reduce((s, a) => s + Number(a.amortised) + Number(a.impaired), 0))}</strong> · carrying amount{' '}
           <strong>{money(held.reduce((s, a) => s + Number(a.carrying), 0))}</strong></p>
-        {testsDue.length > 0 && <p className="error">Yearly impairment test due: {testsDue.map((a) => a.name).join(', ')}</p>}
+        {testsDue.length > 0 && <FieldError block>Yearly impairment test due: {testsDue.map((a) => a.name).join(', ')}</FieldError>}
         <div className="report-filters">
           <label>Amortise through<input type="date" max={today()} value={through} onChange={(e) => setThrough(e.target.value)} /></label>
           <button className="primary" disabled={busy} onClick={amortise}>Run amortisation{due ? ` (${due} due)` : ''}</button>
@@ -240,7 +242,7 @@ function IntangiblesApp() {
         </form>
       )}
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>Register</h2>
         {held.length === 0 ? (
           <EmptyState compact icon="money" title="No intangible assets" line="Software, licences, patents and capitalised development costs show here." />

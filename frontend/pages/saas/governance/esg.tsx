@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, GovPage, Loading, Meter, co2, day, money, num, useRpc } from '@/components/GovKit';
@@ -153,7 +154,7 @@ function NotesForm({ year, notes, onClose, onSaved }: { year: number; notes: Rep
         <label>Environment<textarea maxLength={4000} value={form.environment} onChange={(e) => setForm({ ...form, environment: e.target.value })} placeholder="What changed, and what you plan next" /></label>
         <label>Social<textarea maxLength={4000} value={form.social} onChange={(e) => setForm({ ...form, social: e.target.value })} placeholder="Your people, training, pay and benefits" /></label>
         <label>Governance<textarea maxLength={4000} value={form.governance} onChange={(e) => setForm({ ...form, governance: e.target.value })} placeholder="How the company is run and checked" /></label>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
       </form>
     </Modal>

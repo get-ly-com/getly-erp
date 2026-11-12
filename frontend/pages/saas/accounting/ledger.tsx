@@ -1,4 +1,5 @@
 import { useRouter } from 'next/router';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { Amount, PageHead, styles } from '@/components/AccountingKit';
@@ -54,7 +55,7 @@ function LedgerApp() {
         </label>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {!accountId && (
         <div className="card">
@@ -63,7 +64,7 @@ function LedgerApp() {
       )}
 
       {accountId && (loading ? <SkeletonTable rows={8} columns={6} /> : (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           {rows.length === 0 ? (
             <EmptyState compact icon="accounting" title="No activity on this account" line="Lines show up here as soon as something posts to it." />
           ) : (

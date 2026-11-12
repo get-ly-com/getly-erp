@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MouseEvent, ReactNode, useRef, useState } from 'react';
+import { KeyboardEvent, MouseEvent, ReactNode, useRef, useState } from 'react';
 import Icon from '@/components/Icon';
 import { money, today } from '@/lib/api';
 import { useDismiss } from '@/lib/ui';
@@ -173,6 +173,13 @@ export const rowOpener = (open: () => void) => ({
   className: s.rowLink,
   onClick: (event: MouseEvent) => {
     if ((event.target as HTMLElement).closest('button, a, input, select, label')) return;
+    open();
+  },
+  tabIndex: 0,
+  onKeyDown: (event: KeyboardEvent) => {
+    if (event.target !== event.currentTarget) return;
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
     open();
   }
 });

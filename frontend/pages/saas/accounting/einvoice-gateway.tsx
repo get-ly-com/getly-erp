@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money } from '@/lib/api';
@@ -104,7 +105,7 @@ function Gateway() {
     } catch (err: any) { toast.error('Nothing was fetched', { detail: err.message }); }
   });
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={6} columns={5} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={refresh} /> : <SkeletonTable rows={6} columns={5} />}</div>;
 
   return (
     <div className="stack">
@@ -192,6 +193,7 @@ function Gateway() {
             {['queued', 'submitted', 'accepted', 'rejected', 'cancelled'].map((s) => <option key={s} value={s}>{s} ({data.counts[s] || 0})</option>)}
           </select>
         </div>
+        {subs && <p className="sr-only" role="status" aria-live="polite">{`${subs.length} ${subs.length === 1 ? 'submission' : 'submissions'}`}</p>}
         {!subs ? <SkeletonTable rows={4} columns={6} /> : <div className="table-wrap"><table>
           <thead><tr><th>Invoice</th><th>Provider</th><th>Country</th><th>Status</th><th>Reference</th><th>Updated</th><th></th></tr></thead>
           <tbody>

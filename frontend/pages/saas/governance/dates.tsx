@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -117,7 +118,7 @@ function DateForm({ date, data, onClose, onSaved }: { date: KeyDate | null; data
           <PersonSelect people={data.people} value={form.owner_id} onChange={(v) => set('owner_id', v)} />
         </div>
         <label>Notes<textarea maxLength={1000} value={form.note} onChange={(e) => set('note', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           {date && <button type="button" className="danger" disabled={busy} onClick={remove} style={{ marginRight: 'auto' }}>Delete</button>}
           <button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button>

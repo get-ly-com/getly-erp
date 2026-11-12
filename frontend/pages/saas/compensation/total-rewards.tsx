@@ -1,7 +1,9 @@
+import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import CompNav from '@/components/CompNav';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -32,16 +34,24 @@ function Statement() {
   const [employee, setEmployee] = useState<string>('');
   const [data, setData] = useState<Rewards | null>(null);
   const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
+  const { query, isReady } = useRouter();
 
   useEffect(() => {
+    if (isReady && typeof query.employee === 'string' && !employee) setEmployee(query.employee);
+  }, [isReady]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!isReady) return;
+    if (!employee && typeof query.employee === 'string') return;
     setData(null);
     rpc<Rewards>('comp', 'total_rewards', { p_employee: employee || null })
       .then((d) => { setData(d); setError(''); if (!employee && d.employee_id) setEmployee(d.employee_id); })
       .catch((err) => setError(err.message));
-  }, [employee]);
+  }, [employee, attempt, isReady]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!data) {
-    return <div className="stack"><CompNav />{error ? <p className="error">{error}</p> : <div className="card"><Skeleton width={260} height={26} /><SkeletonText lines={6} /></div>}</div>;
+    return <div className="stack"><CompNav />{error ? <ErrorNotice title="Could not load the statement" message={error} onRetry={() => { setError(''); setAttempt((n) => n + 1); }} /> : <div className="card"><Skeleton width={260} height={26} /><SkeletonText lines={6} /></div>}</div>;
   }
 
   const cur = data.currency;
@@ -73,7 +83,7 @@ function Statement() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {!data.person ? (
         <div className="card">
@@ -82,7 +92,7 @@ function Statement() {
         </div>
       ) : (
         <div className="card stack" style={{ maxWidth: 860, margin: '0 auto', width: '100%', padding: 32 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', borderBottom: '1px solid var(--line, #e5e5e5)', paddingBottom: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', borderBottom: '1px solid var(--line)', paddingBottom: 16 }}>
             <div>
               <div className="muted small">{data.company}</div>
               <h2 style={{ margin: '4px 0' }}>Total rewards statement {data.year}</h2>
@@ -96,17 +106,19 @@ function Statement() {
             </div>
           </div>
 
-          <div>
+          <div aria-hidden="true">
             {parts.map((p) => (
               <div key={p.label} style={{ display: 'grid', gridTemplateColumns: '1fr 2fr auto', gap: 12, alignItems: 'center', margin: '6px 0' }}>
                 <span>{p.label}</span>
-                <div style={{ background: 'var(--line, #e5e5e5)', borderRadius: 4, height: 10 }}>
-                  <div style={{ width: `${total > 0 ? (p.value / total) * 100 : 0}%`, background: 'var(--accent, #2f6f4f)', height: 10, borderRadius: 4 }} />
+                <div style={{ background: 'var(--line)', borderRadius: 4, height: 10 }}>
+                  <div style={{ width: `${total > 0 ? (p.value / total) * 100 : 0}%`, background: 'var(--accent)', height: 10, borderRadius: 4 }} />
                 </div>
                 <strong className="num">{money(p.value, cur)}</strong>
               </div>
             ))}
           </div>
+
+          <p className="sr-only">Breakdown of {money(total, cur)}: {parts.map((p) => `${p.label} ${money(p.value, cur)} (${total > 0 ? Math.round((p.value / total) * 100) : 0}%)`).join(', ')}.</p>
 
           <section>
             <h3>Cash pay</h3>
@@ -165,7 +177,7 @@ function Statement() {
             )}
           </section>
 
-          <p className="muted small" style={{ borderTop: '1px solid var(--line, #e5e5e5)', paddingTop: 12, margin: 0 }}>
+          <p className="muted small" style={{ borderTop: '1px solid var(--line)', paddingTop: 12, margin: 0 }}>
             Allowances count each month they run in {data.year}. Benefits show the current monthly cost times 12. Questions about your statement? Talk to HR.
           </p>
         </div>

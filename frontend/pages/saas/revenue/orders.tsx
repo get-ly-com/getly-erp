@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import RevenueNav from '@/components/RevenueNav';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -20,6 +22,7 @@ function OrdersApp() {
   const canEdit = useAccount()?.canEdit !== false;
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [error, setError] = useState('');
+  const [openOrder, setOpenOrder] = useState<Order | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -48,13 +51,14 @@ function OrdersApp() {
     </div>
   );
 
-  if (error && !orders) return <div className="stack"><RevenueNav />{head}<div className="card"><EmptyState icon="error" title="Orders didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error && !orders) return <div className="stack"><RevenueNav />{head}<ErrorNotice title="Orders didn’t load" message={error} onRetry={load} /></div>;
   if (!orders) return <div className="stack"><RevenueNav />{head}<SkeletonTable rows={4} columns={7} /></div>;
 
   return (
     <div className="stack">
       <RevenueNav />
       {head}
+      <p className="sr-only" role="status" aria-live="polite">{orders.length} {orders.length === 1 ? 'order' : 'orders'}, {orders.filter((o) => o.status === 'open').length} open</p>
       {orders.length === 0 ? (
         <div className="card"><EmptyState icon="quote" title="No orders yet" line="Open a sent quote and choose Accept as an order." action={{ label: 'Go to quotes', href: '/saas/crm/quotes' }} /></div>
       ) : (
@@ -66,7 +70,9 @@ function OrdersApp() {
                 const [cls, label] = pill(ORDER_STATUS, o.status);
                 const name = `SO-${String(o.number).padStart(4, '0')}`;
                 return (
-                  <tr key={o.id}>
+                  <tr key={o.id} onClick={(ev) => { if (!(ev.target as HTMLElement).closest('a,button')) setOpenOrder(o); }}
+                    onKeyDown={(ev) => { if (ev.target === ev.currentTarget && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); setOpenOrder(o); } }}
+                    tabIndex={0} aria-label={`Open ${name} details`} style={{ cursor: 'pointer' }}>
                     <td><strong>{name}</strong></td>
                     <td className="wrap">{o.customer}</td>
                     <td>{day(o.order_date)}</td>
@@ -90,6 +96,24 @@ function OrdersApp() {
           </table>
         </div>
       )}
+      <Drawer open={!!openOrder} title={openOrder ? `SO-${String(openOrder.number).padStart(4, '0')}` : ''} subtitle={openOrder?.customer} onClose={() => setOpenOrder(null)}>
+        {openOrder && (
+          <div className="stack">
+            <dl className="stack" style={{ margin: 0 }}>
+              <div><dt className="muted small">Status</dt><dd style={{ margin: 0 }}><span className={`badge ${pill(ORDER_STATUS, openOrder.status)[0]}`}>{pill(ORDER_STATUS, openOrder.status)[1]}</span></dd></div>
+              <div><dt className="muted small">Order date</dt><dd style={{ margin: 0 }}>{day(openOrder.order_date)}</dd></div>
+              <div><dt className="muted small">Subtotal</dt><dd style={{ margin: 0 }}>{cur(openOrder.subtotal, openOrder.currency)}</dd></div>
+              <div><dt className="muted small">Total</dt><dd style={{ margin: 0 }}>{cur(openOrder.total, openOrder.currency)}</dd></div>
+              <div><dt className="muted small">Invoice</dt><dd style={{ margin: 0 }}>{openOrder.invoice_id ? <>{openOrder.invoice_number} <span className={`badge ${openOrder.invoice_status}`}>{openOrder.invoice_status}</span></> : 'Not yet'}</dd></div>
+            </dl>
+            <div className="row-actions">
+              {openOrder.quote_id && <Link className="button small" href={`/saas/crm/quote/${openOrder.quote_id}`}>Open quote {openOrder.quote_number}</Link>}
+              {openOrder.invoice_id && <Link className="button small" href={`/saas/accounting/invoice/${openOrder.invoice_id}`}>Open invoice</Link>}
+              {openOrder.revenue_contract_id && <Link className="button small" href={`/saas/revenue/contracts/${openOrder.revenue_contract_id}`}>Revenue schedule</Link>}
+            </div>
+          </div>
+        )}
+      </Drawer>
     </div>
   );
 }

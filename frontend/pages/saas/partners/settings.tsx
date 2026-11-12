@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Failed, Loading, PartnersPage, useData } from '@/components/PartnersKit';
@@ -84,7 +85,7 @@ function SettingsApp() {
           </div>
         </fieldset>
         {accounts.length === 0 && <p className="notice">There are no expense accounts yet. Add one in the <Link href="/saas/accounting/accounts">chart of accounts</Link>.</p>}
-        {problem && <p className="error">{problem}</p>}
+        <ErrorNotice message={problem} />
         <div className="form-actions">
           {manager ? <button className="primary" disabled={busy}>Save settings</button> : <span className="muted small">Owners and admins change these settings.</span>}
         </div>

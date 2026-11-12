@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import FieldNav from '@/components/FieldNav';
 import { GLYPHS, Glyph, addDays, duration } from '@/components/FieldParts';
@@ -77,7 +78,7 @@ function ReportsApp() {
         <input type="date" aria-label="To" value={to} min={from} onChange={(e) => { setRange(''); setTo(e.target.value); }} style={{ width: 'auto' }} />
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {!data ? (error ? null : <><SkeletonStats count={4} /><SkeletonTable rows={3} columns={5} /></>) : (
         <>

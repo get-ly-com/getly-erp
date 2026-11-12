@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import ShopNav, { amount, cents } from '@/components/ShopNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -85,7 +86,7 @@ function ShiftsApp() {
       {current && <Link href="/saas/shop/register" className="button primary">Go to register</Link>}
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Shifts didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Shifts didn’t load" message={error} onRetry={load} /></div>;
   if (!shifts) return <div className="stack"><ShopNav />{head}<SkeletonStats count={4} /><SkeletonTable rows={5} columns={6} /></div>;
 
   return (
@@ -109,7 +110,7 @@ function ShiftsApp() {
                 <label>Note<input maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Optional" /></label>
               </div>
               {difference !== null && <p style={{ margin: '8px 0 0' }}>{overShort(difference, currency)}</p>}
-              {problem && <p className="error">{problem}</p>}
+              <ErrorNotice message={problem} />
               <div className="form-actions"><button className="primary" disabled={busy}>Close register</button></div>
             </form>
           )}
@@ -120,7 +121,7 @@ function ShiftsApp() {
           <div className="form-grid">
             <label>Cash in the drawer ({currency})<input type="number" min="0" max="999999" step="0.01" required value={float} onChange={(e) => setFloat(e.target.value)} /></label>
           </div>
-          {problem && <p className="error">{problem}</p>}
+          <ErrorNotice message={problem} />
           <div className="form-actions"><button className="primary" disabled={busy}>Open register</button></div>
         </form>
       ) : <p className="notice">The register is closed.</p>}

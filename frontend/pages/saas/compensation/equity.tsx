@@ -1,8 +1,10 @@
 import { FormEvent, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import CompNav from '@/components/CompNav';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
-import { SkeletonTable } from '@/components/Skeleton';
+import ErrorNotice from '@/components/ErrorNotice';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -21,6 +23,7 @@ function Equity() {
   const [form, setForm] = useState<null | { employee: string; kind: string; units: string; strike: string; grant_date: string; vesting_start: string; cliff: string; months: string; note: string }>(null);
   const [price, setPrice] = useState('');
   const { busy, run } = useSubmit();
+  const [openId, setOpenId] = useState<string | null>(null);
 
   const save = (event: FormEvent) => {
     event.preventDefault();
@@ -69,7 +72,7 @@ function Equity() {
   };
 
   if (!data) {
-    return <div className="stack"><CompNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={6} />}</div>;
+    return <div className="stack"><CompNav />{error ? <ErrorNotice title="Could not load compensation" message={error} onRetry={() => load()} /> : <><SkeletonStats count={3} /><SkeletonTable rows={4} columns={6} /></>}</div>;
   }
 
   const cur = data.currency;
@@ -89,7 +92,7 @@ function Equity() {
         )}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       <div className="card">
         <p>Share price: <strong>{data.share_price === null ? 'not set' : money(data.share_price, cur)}</strong>
@@ -142,14 +145,14 @@ function Equity() {
             <thead><tr><th>Employee</th><th>Type</th><th className="num">Units</th><th className="num">Vested</th><th>Schedule</th><th className="num">Value</th><th>Status</th><th /></tr></thead>
             <tbody>
               {data.grants.map((g) => (
-                <tr key={g.id} className={g.status === 'active' ? '' : 'muted'}>
+                <tr key={g.id} className={g.status === 'active' ? '' : 'muted'} tabIndex={0} style={{ cursor: 'pointer' }} aria-label={`Open ${g.person}'s grant`} onClick={(e) => { if (!(e.target as HTMLElement).closest('button, a, input, select')) { setOpenId(g.id); } }} onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); setOpenId(g.id); } }}>
                   <td>{g.person}</td>
                   <td>{KIND[g.kind] || g.kind}{g.strike_price !== null && <span className="muted"> @ {money(g.strike_price, cur)}</span>}</td>
                   <td className="num">{units(g.units)}</td>
                   <td className="num">{units(g.vested)} <span className="muted">({Math.round((Number(g.vested) / Number(g.units)) * 100)}%)</span></td>
                   <td>{formatDate(g.vesting_start)} · {g.cliff_months}-month cliff · {g.vesting_months} months</td>
                   <td className="num">{g.value === null ? '—' : money(g.value, cur)}</td>
-                  <td>{g.status === 'active' ? 'Active' : 'Cancelled'}</td>
+                  <td><span className={`badge ${g.status === 'active' ? 'active' : 'cancelled'}`}>{g.status === 'active' ? 'Active' : 'Cancelled'}</span></td>
                   <td className="num">{data.can_edit && g.status === 'active' && <button type="button" className="ghost small" disabled={busy} onClick={() => cancel(g)}>Cancel</button>}</td>
                 </tr>
               ))}
@@ -157,6 +160,25 @@ function Equity() {
           </table>
         )}
       </div>
+
+      {(() => {
+        const open = data.grants.find((g) => g.id === openId) || null;
+        return (
+          <Drawer open={!!open} title={open?.person || ''} subtitle={open ? `${KIND[open.kind] || open.kind} grant` : undefined} onClose={() => setOpenId(null)}
+            footer={open && <a className="button" href={`/saas/hr/employee/${open.employee_id}`}>Open employee</a>}>
+            {open && (
+              <dl className="stack">
+                <div><dt className="stat-label">Units</dt><dd className="stat-value">{units(open.units)}</dd></div>
+                <div><dt className="stat-label">Vested</dt><dd>{units(open.vested)} ({Math.round((Number(open.vested) / Number(open.units)) * 100)}%)</dd></div>
+                {open.strike_price !== null && <div><dt className="stat-label">Strike price</dt><dd>{money(open.strike_price, cur)}</dd></div>}
+                <div><dt className="stat-label">Vesting</dt><dd>{formatDate(open.vesting_start)} · {open.cliff_months}-month cliff · {open.vesting_months} months</dd></div>
+                <div><dt className="stat-label">Value</dt><dd>{open.value === null ? '—' : money(open.value, cur)}</dd></div>
+                <div><dt className="stat-label">Status</dt><dd>{open.status === 'active' ? 'Active' : 'Cancelled'}</dd></div>
+              </dl>
+            )}
+          </Drawer>
+        );
+      })()}
     </div>
   );
 }

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import { Card } from '@/components/PlanningKit';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -104,7 +105,7 @@ function Discovery() {
     else if (data && !data.sources.length) setTab('sources');
   }, [data === null]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (error) return <div className="stack"><div className="card"><EmptyState icon="error" title="Discovery didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><div className="card"><ErrorNotice title="Discovery didn’t load" message={error} onRetry={load} /></div></div>;
 
   const min = data?.profile?.min_score ?? 60;
 

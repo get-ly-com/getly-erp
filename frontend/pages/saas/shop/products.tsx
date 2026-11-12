@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ShopNav, { amount } from '@/components/ShopNav';
@@ -66,13 +67,14 @@ function ProductsApp() {
       <Link href="/saas/inventory" className="button">Add items in Inventory</Link>
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Products didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Products didn’t load" message={error} onRetry={load} /></div>;
   if (!rows) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={8} columns={6} /></div>;
 
   return (
     <div className="stack">
       <ShopNav />
       {head}
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'product' : 'products'} shown</p>
       {rows.length === 0 ? (
         <div className="card"><EmptyState icon="inventory" title="No items yet" line="Add the things you sell in Inventory, with a price, and they show up here." action={{ label: 'Go to Inventory', href: '/saas/inventory' }} /></div>
       ) : (
@@ -173,7 +175,7 @@ function ProductForm({ product, taxRates, onClose, onSaved }: { product: any; ta
           </label>
           <p className="muted small" style={{ gridColumn: '1 / -1', margin: 0 }}>Price, stock and barcode come from the item in Inventory.</p>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -282,7 +284,7 @@ function VariantEditor({ product, currency, onClose, onSaved }: { product: any; 
             ))}
             {options.length < 3 && <div><button type="button" className="small" onClick={() => setOptions((current) => [...current, { name: '', values: '' }])}>Add another option</button></div>}
           </div>
-          {problem ? <p className="error">{problem}</p> : rows.length > 0 && (
+          {problem ? <ErrorNotice message={problem} /> : rows.length > 0 && (
             <div className="table-wrap">
               <table>
                 <thead><tr><th>Variant</th><th>SKU</th><th>Barcode</th><th className="num">Price ({currency || 'USD'})</th><th className="num">In stock</th><th>On sale</th></tr></thead>
@@ -304,7 +306,7 @@ function VariantEditor({ product, currency, onClose, onSaved }: { product: any; 
           {dropped.length > 0 && <p className="muted small" style={{ margin: 0 }}>{dropped.map((d) => d.title).join(', ')} will stop being sold. Their items and stock stay in Inventory.</p>}
           {!rows.length && known.size > 0 && !problem && <p className="muted small" style={{ margin: 0 }}>With no options, this sells as one product again.</p>}
           <p className="muted small" style={{ margin: 0 }}>Add stock for each variant in <Link href="/saas/inventory">Inventory</Link>. Tax, photo and description come from this product.</p>
-          {error && <p className="error">{error}</p>}
+          <ErrorNotice message={error} />
           <div className="form-actions">
             <button className="primary" disabled={busy || !!problem}>Save variants</button>
             <button type="button" onClick={onClose}>Cancel</button>

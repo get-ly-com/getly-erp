@@ -16,6 +16,7 @@ import WorkforceNav from '@/components/WorkforceNav';
 import { formatDate, isUuid } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
 import s from '@/styles/workforce.module.css';
 
 export default function Contractors() {
@@ -112,16 +113,16 @@ function ContractorsApp() {
         {isManager && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> New contractor</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />
 
       <div className={s.toolbar}>
         <input type="search" aria-label="Search contractors" placeholder="Search by name, email or skill" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <div className={s.segmented} role="group" aria-label="Show">
+        <div className="tabs" role="tablist" aria-label="Show">
           {FILTERS.map((item) => (
-            <button key={item.key} type="button" aria-pressed={show === item.key} onClick={() => setShow(item.key)}>{item.label}</button>
+            <button key={item.key} type="button" role="tab" aria-selected={show === item.key} className={show === item.key ? 'active' : ''} onClick={() => setShow(item.key)}>{item.label}</button>
           ))}
         </div>
-        {contractors && <span className={s.toolbarEnd}>{shown.length} of {total}</span>}
+        {contractors && <span className={s.toolbarEnd} aria-live="polite">{shown.length} of {total}</span>}
       </div>
 
       {!contractors ? (error ? null : <SkeletonTable rows={4} columns={7} />) : total === 0 ? (

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import ManufacturingNav from '@/components/ManufacturingNav';
@@ -100,7 +101,7 @@ function OrderApp() {
     return (
       <div className="stack">
         <ManufacturingNav />
-        {error ? <p className="error" role="alert">{error}</p> : <><SkeletonStats count={4} /><SkeletonTable rows={3} columns={4} /></>}
+        {error ? <ErrorNotice message={error} onRetry={() => load()} /> : <><SkeletonStats count={4} /><SkeletonTable rows={3} columns={4} /></>}
       </div>
     );
   }
@@ -188,7 +189,7 @@ function OrderApp() {
         {order.note && <p className="muted" style={{ margin: 0 }}>{order.note}</p>}
       </header>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       <div className={s.tiles}>
         <div className={s.tile}>

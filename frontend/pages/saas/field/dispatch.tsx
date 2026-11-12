@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import FieldNav from '@/components/FieldNav';
 import {
@@ -96,7 +97,7 @@ function DispatchApp() {
         {board && <span className={s.toolbarEnd}>{bookedCount} booked · {queue.length} waiting</span>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       <div className={s.dispatch}>
         <div style={{ display: 'grid', gap: 'var(--s-4)', minWidth: 0 }}>

@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { api, today } from '@/lib/api';
 import { usePrefill } from '@/lib/prefill';
 import { store } from '@/lib/ui';
+import ErrorNotice from '@/components/ErrorNotice';
 
 export default function Activities() {
   return <AppShell><ActivitiesApp /></AppShell>;
@@ -128,7 +129,8 @@ function ActivitiesApp() {
         ))}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'task' : 'tasks'} shown</p>
 
       {tab === 'calendar' ? (
         <div className="card">

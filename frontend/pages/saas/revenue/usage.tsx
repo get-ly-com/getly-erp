@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import RevenueNav from '@/components/RevenueNav';
@@ -30,6 +32,7 @@ function UsageApp() {
   const [error, setError] = useState('');
   const [recording, setRecording] = useState(false);
   const [tiers, setTiers] = useState<Addon | null>(null);
+  const [peek, setPeek] = useState<Data['unbilled'][number] | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -49,13 +52,14 @@ function UsageApp() {
     </div>
   );
 
-  if (error && !data) return <div className="stack"><RevenueNav />{head}<div className="card"><EmptyState icon="error" title="Usage didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error && !data) return <div className="stack"><RevenueNav />{head}<ErrorNotice title="Usage didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><RevenueNav />{head}<SkeletonTable rows={5} columns={7} /></div>;
 
   return (
     <div className="stack">
       <RevenueNav />
       {head}
+      <p className="sr-only" role="status" aria-live="polite">{data.unbilled.length} {data.unbilled.length === 1 ? 'subscription' : 'subscriptions'} with usage waiting for the next invoice, {data.recent.length} recent usage {data.recent.length === 1 ? 'record' : 'records'}</p>
 
       <section className="card">
         <h3 className={r.title}>Waiting for the next invoice</h3>
@@ -65,7 +69,9 @@ function UsageApp() {
               <thead><tr><th>Subscription</th><th>Add-on</th><th className="num">Used</th><th className="num">Billed at add-on price</th><th className="num">With tiers</th><th>Next invoice</th></tr></thead>
               <tbody>
                 {data.unbilled.map((u) => (
-                  <tr key={`${u.subscription_id}-${u.addon_id}`}>
+                  <tr key={`${u.subscription_id}-${u.addon_id}`} onClick={(ev) => { if (!(ev.target as HTMLElement).closest('a,button,input,select')) setPeek(u); }}
+                    onKeyDown={(ev) => { if (ev.target === ev.currentTarget && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); setPeek(u); } }}
+                    tabIndex={0} aria-label={`Open usage for #${u.number} ${u.addon}`} style={{ cursor: 'pointer' }}>
                     <td><Link href={`/saas/subscriptions/${u.subscription_id}`}>#{u.number}</Link><div className="muted small">{u.customer}</div></td>
                     <td>{u.addon}</td>
                     <td className="num">{Number(u.quantity)} {u.unit_label}<div className="muted small">{u.records} {u.records === 1 ? 'record' : 'records'}</div></td>
@@ -86,7 +92,7 @@ function UsageApp() {
       <div className={r.grid}>
         <section className="card">
           <h3 className={r.title}>Tiered prices</h3>
-          {data.addons.length === 0 ? <p className="muted">No add-ons yet. Add one to a plan under Subscriptions.</p> : (
+          {data.addons.length === 0 ? <EmptyState compact icon="info" title="No add-ons yet" line="Add one to a plan under Subscriptions." /> : (
             <div className="table-wrap">
               <table>
                 <thead><tr><th>Add-on</th><th>Flat price</th><th>Tiers</th><th /></tr></thead>
@@ -110,7 +116,7 @@ function UsageApp() {
 
         <section className="card">
           <h3 className={r.title}>Recent usage</h3>
-          {data.recent.length === 0 ? <p className="muted">Nothing recorded yet.</p> : (
+          {data.recent.length === 0 ? <EmptyState compact icon="clock" title="Nothing recorded yet" line="Usage you record shows up here." /> : (
             <div className="table-wrap">
               <table>
                 <thead><tr><th>When</th><th>Subscription</th><th className="num">Quantity</th><th>Billed on</th></tr></thead>
@@ -130,6 +136,17 @@ function UsageApp() {
         </section>
       </div>
 
+      <Drawer open={!!peek} title={peek ? `#${peek.number} ${peek.addon}` : ''} subtitle={peek?.customer} onClose={() => setPeek(null)}
+        footer={peek ? <Link className="button primary" href={`/saas/subscriptions/${peek.subscription_id}`}>Open subscription</Link> : undefined}>
+        {peek && (
+          <dl className="stack" style={{ margin: 0 }}>
+            <div><dt className="muted small">Used</dt><dd style={{ margin: 0 }}>{Number(peek.quantity)} {peek.unit_label} across {peek.records} {peek.records === 1 ? 'record' : 'records'}</dd></div>
+            <div><dt className="muted small">Billed at add-on price</dt><dd style={{ margin: 0 }}>{peek.billing_charge === null ? `No ${peek.currency} price` : cur(peek.billing_charge, peek.currency)}</dd></div>
+            <div><dt className="muted small">With tiers</dt><dd style={{ margin: 0 }}>{peek.tiered_charge === null ? 'No tiers' : cur(peek.tiered_charge, peek.currency)}</dd></div>
+            <div><dt className="muted small">Next invoice</dt><dd style={{ margin: 0 }}>{day(peek.next_billing_date)}</dd></div>
+          </dl>
+        )}
+      </Drawer>
       {recording && <RecordForm data={data} onClose={() => setRecording(false)} onSaved={load} />}
       {tiers && <TierForm addon={tiers} onClose={() => setTiers(null)} onSaved={load} />}
     </div>
@@ -171,7 +188,7 @@ function RecordForm({ data, onClose, onSaved }: { data: Data; onClose: () => voi
           <label>Quantity<input required type="number" min="0.001" step="0.001" value={quantity} onChange={(e) => setQuantity(e.target.value)} /></label>
           <label>Note<input maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Record usage</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -213,7 +230,7 @@ function TierForm({ addon, onClose, onSaved }: { addon: Addon; onClose: () => vo
           ))}
         </div>
         <button type="button" onClick={() => setRows([...rows, { from_quantity: '', unit_price: '' }])}>Add tier</button>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Save tiers</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

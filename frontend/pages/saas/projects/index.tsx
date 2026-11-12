@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { Avatars, BudgetMeter, Health, ProjectForm, ProjectStatus, Progress, STATUS_LABELS } from '@/components/ProjectForms';
@@ -35,6 +37,7 @@ function ProjectsApp() {
   const [adding, setAdding] = useState(false);
   const [show, setShow] = useState('open');
   const [search, setSearch] = useState('');
+  const [peek, setPeek] = useState<any>(null);
 
   const load = async () => {
     try {
@@ -82,7 +85,7 @@ function ProjectsApp() {
         {canEdit && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> New project</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       {!summary ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>
@@ -125,12 +128,12 @@ function ProjectsApp() {
 
       <div className={s.toolbar}>
         <input type="search" aria-label="Search projects" placeholder="Search by name, customer or manager" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <div className={s.segmented} role="group" aria-label="Show">
+        <div className="tabs" role="tablist" aria-label="Show">
           {FILTERS.map((item) => (
-            <button key={item.key} type="button" aria-pressed={show === item.key} onClick={() => setShow(item.key)}>{item.label}</button>
+            <button key={item.key} type="button" role="tab" aria-selected={show === item.key} className={show === item.key ? 'active' : ''} onClick={() => setShow(item.key)}>{item.label}</button>
           ))}
         </div>
-        {projects && <span className={s.toolbarEnd}>{shown.length} of {total}</span>}
+        {projects && <span className={s.toolbarEnd} aria-live="polite">{shown.length} of {total} projects</span>}
       </div>
 
       {!projects ? (error ? null : <SkeletonTable rows={4} columns={7} />) : total === 0 ? (
@@ -150,10 +153,10 @@ function ProjectsApp() {
               {shown.map((row) => {
                 const late = OPEN.includes(row.status) && row.end_date && row.end_date < today();
                 return (
-                  <tr key={row.id} onClick={(e) => { if (!(e.target as HTMLElement).closest('a')) router.push(`/saas/projects/${row.id}`); }} style={{ cursor: 'pointer' }}>
+                  <tr key={row.id} onClick={(e) => { if (!(e.target as HTMLElement).closest('a')) setPeek(row); }} style={{ cursor: 'pointer' }}>
                     <td className="wrap">
                       <div className={s.projectName}>
-                        <Link href={`/saas/projects/${row.id}`}>{row.name}</Link>
+                        <Link href={`/saas/projects/${row.id}`} onClick={(e) => { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); setPeek(row); } }}>{row.name}</Link>
                         <span className={s.projectNumber}>{row.number}{row.billing_type === 'fixed' && row.fixed_price ? ` · Fixed ${money(row.fixed_price)}` : row.hourly_rate ? ` · ${money(row.hourly_rate)}/h` : ''}</span>
                       </div>
                     </td>
@@ -171,6 +174,26 @@ function ProjectsApp() {
           </table>
         </div>
       )}
+
+      <Drawer open={!!peek} title={peek?.name} subtitle={peek ? `${peek.number}${peek.customer_name ? ` · ${peek.customer_name}` : ''}` : undefined}
+        onClose={() => setPeek(null)}
+        footer={peek && <Link href={`/saas/projects/${peek.id}`} className="button primary always">Open project</Link>}>
+        {peek && (
+          <div className="stack">
+            <div style={{ display: 'flex', gap: 'var(--s-2)', flexWrap: 'wrap' }}><ProjectStatus status={peek.status} /><Health stats={peek.stats} /></div>
+            <dl className={s.peekFacts}>
+              <dt>Lead</dt><dd>{peek.manager_name || <span className="muted">No lead</span>}</dd>
+              <dt>Customer</dt><dd>{peek.customer_name || <span className="muted">Internal</span>}</dd>
+              <dt>Dates</dt><dd>{peek.start_date ? formatDate(peek.start_date) : 'Not set'} to {peek.end_date ? formatDate(peek.end_date) : 'no end date'}</dd>
+              <dt>Billing</dt><dd className="num">{peek.billing_type === 'fixed' && peek.fixed_price ? `Fixed ${money(peek.fixed_price)}` : peek.hourly_rate ? `${money(peek.hourly_rate)}/h` : 'Not billed'}</dd>
+              <dt>Tasks</dt><dd>{peek.stats?.tasks_done || 0} of {peek.stats?.tasks_total || 0} done</dd>
+              <dt>Hours</dt><dd>{Number(peek.stats?.hours || 0)}{peek.budget_hours ? ` of ${peek.budget_hours} h budget` : ' h, no budget'}</dd>
+            </dl>
+            <Progress value={peek.stats?.progress} label={`${peek.name} progress`} note={`${peek.stats?.tasks_done || 0}/${peek.stats?.tasks_total || 0}`} />
+            <BudgetMeter used={peek.stats?.hours} budget={peek.budget_hours} />
+          </div>
+        )}
+      </Drawer>
 
       {adding && (
         <ProjectForm onClose={() => setAdding(false)} onSaved={(result) => router.push(`/saas/projects/${result.id}`)} />

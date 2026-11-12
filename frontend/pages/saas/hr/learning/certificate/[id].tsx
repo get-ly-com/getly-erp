@@ -1,4 +1,5 @@
 import { useRouter } from 'next/router';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import HrNav from '@/components/HrNav';
@@ -18,9 +19,8 @@ function CertificateApp() {
   const [cert, setCert] = useState<any>(null);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    if (id) rpc('learning', 'certificate', { p_certificate: id }).then(setCert).catch((err) => setError(err.message));
-  }, [id]);
+  const load = () => { if (id) { setError(''); rpc('learning', 'certificate', { p_certificate: id }).then(setCert).catch((err) => setError(err.message)); } };
+  useEffect(() => { load(); }, [id]);
 
   const expired = cert?.expires_on && cert.expires_on < new Date().toISOString().slice(0, 10);
 
@@ -34,7 +34,7 @@ function CertificateApp() {
         </div>
         {cert && <button className="always" onClick={() => window.print()}><Icon name="import" size={15} /> Print or save as PDF</button>}
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => load()} />}
       {cert && (expired || cert.superseded) && (
         <p className="notice no-print">{cert.superseded ? 'A newer certificate has been issued for this course.' : `This certificate expired on ${formatDate(cert.expires_on)}.`}</p>
       )}

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -135,7 +136,7 @@ function PlanningApp() {
         {canEdit && <button className="primary" onClick={() => setPlanForm({ name: '', start: today().slice(0, 8) + '01', months: 12 })}>New plan</button>}
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {!overview ? <SkeletonTable rows={5} columns={6} /> : overview.plans.length === 0 ? (
         <div className="card">
@@ -340,7 +341,8 @@ function VarianceReport({ versionId, through }: { versionId: string; through: st
           </select>
         </label>
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
+      {data && <p className="sr-only" role="status" aria-live="polite">{`${rows.length} ${rows.length === 1 ? 'line' : 'lines'}`} in {period}</p>}
       {!data ? <SkeletonTable rows={5} columns={8} /> : rows.length === 0 ? <p className="muted">No lines in this period.</p> : (
         <table>
           <thead>
@@ -419,7 +421,7 @@ function CompareScenarios({ plan }: { plan: Plan }) {
           <label key={v.id}><input type="checkbox" checked={picked.includes(v.id)} onChange={() => toggle(v.id)} /> {v.name}</label>
         ))}
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {versions.length > 0 && (
         <table>
           <thead><tr><th>Plan total</th>{versions.map((v) => <th key={v.id} className="num">{v.name}<br /><span className="muted">{SCENARIOS[v.scenario]}</span></th>)}</tr></thead>

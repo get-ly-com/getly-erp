@@ -4,6 +4,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import { Card, LineChart, StatusPill } from '@/components/PlanningKit';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -97,7 +98,7 @@ function Plans() {
         {canEdit && <button className="primary" onClick={newPlan}>New plan</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title="Plans didn’t load" message={error} onRetry={load} />
       {!data && !error && <SkeletonTable rows={3} columns={4} />}
 
       {data && data.versions.length === 0 && (
@@ -136,6 +137,7 @@ function Plans() {
 
       {compared && compared.versions.length > 0 && (
         <Card title="Compare plans" aside="Profit each month">
+          <p className="sr-only">{compared.versions.map((v) => `${v.name}: profit ${compact((v.months || []).reduce((s, m) => s + Number(m.profit || 0), 0), base)} in total.`).join(" ")}</p>
           <LineChart title="Profit each month for the plans being compared" months={months}
             series={compared.versions.map((v, i) => ({
               key: v.id, label: v.name, className: `${p.lineActual} ${classes[i % 4]}`,

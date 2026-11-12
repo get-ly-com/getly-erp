@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -94,7 +95,7 @@ function SubscriptionApp() {
       <div className="stack">
         <SubscriptionsNav />
         {error ? (
-          <div className="card"><EmptyState icon="search" title="We couldn’t open this subscription" line={error} action={{ label: 'Back to subscriptions', href: '/saas/subscriptions/list' }} /></div>
+          <><ErrorNotice title="Could not open this subscription" message={error} onRetry={load} /><Link href="/saas/subscriptions/list">Back to subscriptions</Link></>
         ) : <SkeletonStats count={4} />}
       </div>
     );
@@ -389,7 +390,7 @@ function ApplyCouponForm({ sub, onClose, onSaved }: { sub: any; onClose: () => v
           </label>
         </div>
         <p className="muted">A subscription has one coupon at a time, so this replaces any coupon it has now. Make codes on the <Link href="/saas/subscriptions/coupons">Coupons</Link> page.</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy || !code} className="primary">Apply</button>
           <button type="button" onClick={onClose}>Cancel</button>

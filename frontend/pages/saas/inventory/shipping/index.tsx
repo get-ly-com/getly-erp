@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { useState } from 'react';
 import { FilterPills, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
 import { PickPill, call, ops, qty, useProcure } from '@/components/OpsKit';
@@ -49,7 +50,7 @@ function ShippingApp() {
     <div className="stack">
       <PageHead title="Pick, pack and ship" line="Turn sent invoices into pick lists, walk the shelves in bin order, pack into cartons and record how each order went out." />
       <InventoryNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {!data ? <SkeletonStats count={4} /> : (
         <div className="stats">

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ReactNode, useCallback, useEffect, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import GovernanceNav from '@/components/GovernanceNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
@@ -47,8 +48,8 @@ export function Loading({ title, line, error, onRetry, rows = 6 }: { title: stri
   return (
     <GovPage title={title} line={line}>
       {error
-        ? <div className="card"><EmptyState icon="error" title={`${title} didn’t load`} line={error} action={onRetry ? { label: 'Try again', onClick: onRetry } : undefined} /></div>
-        : <><SkeletonStats count={4} /><SkeletonTable rows={rows} columns={5} /></>}
+        ? <ErrorNotice title={`${title} didn’t load`} message={error} onRetry={onRetry} />
+        : <div className="stack" role="status" aria-label={`Loading ${title}`}><SkeletonStats count={4} /><SkeletonTable rows={rows} columns={5} /></div>}
     </GovPage>
   );
 }
@@ -165,9 +166,14 @@ export const confirmDelete = (what: string) => typeof window !== 'undefined' && 
 // Monthly bars, stacked by series. values: [{label, parts: number[]}]
 export function Bars({ rows, series, format }: { rows: { label: string; parts: number[] }[]; series: string[]; format: (v: number) => string }) {
   const max = Math.max(1, ...rows.map((r) => r.parts.reduce((a, b) => a + b, 0)));
+  const totals = rows.map((r) => ({ label: r.label, total: r.parts.reduce((a, b) => a + b, 0) }));
+  const sum = totals.reduce((a, b) => a + b.total, 0);
+  const peak = totals.reduce((a, b) => (b.total > a.total ? b : a), totals[0] || { label: '', total: 0 });
+  const summary = sum ? `${format(sum)} across ${rows.length} periods. Highest: ${peak.label} at ${format(peak.total)}.` : 'Nothing recorded in this period yet.';
   return (
-    <div>
-      <div className={g.bars}>
+    <div role="group" aria-label={summary}>
+      <p className="muted" aria-live="polite">{summary}</p>
+      <div className={g.bars} aria-hidden="true">
         {rows.map((r) => {
           const total = r.parts.reduce((a, b) => a + b, 0);
           return (

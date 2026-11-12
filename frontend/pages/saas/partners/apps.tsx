@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -63,6 +64,7 @@ function AppsApp() {
         ))}
       </div>
 
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} apps shown</p>
       {shown.length === 0 ? (
         <div className="card"><EmptyState icon="integrations" title="Nothing switched on yet" line="Pick an app below to get started." action={{ label: 'Show all apps', onClick: () => setFilter('all') }} /></div>
       ) : (
@@ -126,7 +128,7 @@ function NoteForm({ app, onClose, onSaved }: { app: any; onClose: () => void; on
     <Modal title={`${app.name} setup note`} onClose={onClose}>
       <form onSubmit={submit}>
         <label style={{ display: 'grid', gap: 6 }}>Note for your team<textarea rows={4} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Who looks after it, which account it uses, anything to remember. No passwords or keys." /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save note</button>
           <button type="button" onClick={onClose}>Cancel</button>

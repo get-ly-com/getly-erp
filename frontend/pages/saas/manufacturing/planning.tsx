@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -114,7 +115,8 @@ function PlanningApp() {
         </div>
       </div>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'plan' : 'plans'} shown</p>
 
       {!inputs ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>
@@ -253,7 +255,7 @@ function SettingsForm({ item, onClose, onSaved }: { item: any; onClose: () => vo
           <label>Smallest batch<input type="number" min="1" max="1000000" step="1" inputMode="numeric" value={batch} onChange={(e) => setBatch(e.target.value)} /></label>
         </div>
         <p className="muted">Lead time is how long it takes to make or receive it, so planning tells you to start that many days early. Suggestions are rounded up to the smallest batch.</p>
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

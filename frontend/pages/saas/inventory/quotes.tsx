@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import { FilterPills, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
 import Modal from '@/components/Modal';
@@ -55,7 +56,8 @@ function QuotesApp() {
     <div className="stack">
       <PageHead title="Quotes" line="Ask several suppliers, enter what each one quotes, and compare them side by side. Award one and the purchase order is made for you." />
       <InventoryNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
+      <p className="sr-only" role="status" aria-live="polite">{rows.length} {rows.length === 1 ? 'quote' : 'quotes'} shown</p>
 
       <FilterPills<Filter> label="Show" value={filter} onChange={setFilter} options={[
         { id: 'open', label: 'Waiting for a decision', count: (data || []).filter((row) => row.status === 'open').length },
@@ -276,7 +278,7 @@ function QuoteForm({ rfq, vendor, onClose, onSaved }: { rfq: any; vendor: any; o
         </div>
         <p className={ops.right}>Total <strong>{money(total)}</strong> before tax</p>
         <label>Notes<textarea rows={2} maxLength={1000} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Conditions, minimums, delivery terms" /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save quote</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -314,7 +316,7 @@ function AwardForm({ rfq, vendor, onClose, onDone }: { rfq: any; vendor: any; on
         <div className="form-grid" style={{ marginTop: 'var(--s-3)' }}>
           <label>Expected by<input type="date" value={expected} onChange={(e) => setExpected(e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Award and make the order</button>
           <button type="button" onClick={onClose}>Cancel</button>

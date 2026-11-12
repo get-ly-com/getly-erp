@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Signed, Stat, Tabs } from '@/components/FinanceKit';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -74,7 +75,7 @@ function AttributionApp() {
   const result = useMemo(() => (data && book ? analyse(book, periodStart(period, data.as_of), data.targets, proxies, data.benchmark) : null), [data, book, period, proxies]);
 
   if (error) {
-    return <FinancePage title="Attribution" line={LINE}><div className="card"><EmptyState icon="error" title="Attribution didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></FinancePage>;
+    return <FinancePage title="Attribution" line={LINE}><ErrorNotice title="Attribution didn’t load" message={error} onRetry={load} /></FinancePage>;
   }
   if (data && !data.trades.length) {
     return (
@@ -127,6 +128,7 @@ function AttributionApp() {
 
   return (
     <FinancePage title="Attribution" line={LINE} live={live} actions={actions}>
+      <p className="sr-only" role="status" aria-live="polite">{`${PERIODS.find((p) => p.id === period)!.label}: time-weighted return ${pc(r.twr)}, ${r.holdings.length} ${r.holdings.length === 1 ? 'holding' : 'holdings'}, ${range}`}</p>
       <div className="stats">
         <Stat label="Time-weighted return" value={pc(r.twr)} valueTone={r.twr} note={r.annualised !== null ? `${pc(r.annualised)} a year` : range} />
         <Stat label="Money-weighted return" value={pc(r.mwr)} valueTone={r.mwr ?? 0} note={r.mwrAnnual !== null ? `${pc(r.mwrAnnual, 1)} a year (XIRR)` : 'Not enough cash flows'} />
@@ -370,7 +372,7 @@ function TimeView({ r, benchmark }: { r: Analysis; benchmark: string }) {
   const last = points[points.length - 1].point;
   return (
     <Card title="Cumulative return" aside={hasBench ? `Bars show the lead over the target mix` : 'Benchmark prices missing'}>
-      <svg className={a.chart} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Cumulative return of the portfolio against the target mix and the benchmark">
+      <svg className={a.chart} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Cumulative return from ${points[0].label} to ${points[points.length - 1].label}: portfolio ${last.port.toFixed(1)}%${last.bench !== null ? `, target mix ${last.bench.toFixed(1)}%` : ''}${last.spy !== null ? `, ${benchmark} ${last.spy.toFixed(1)}%` : ''}`}>
         {ticks.map((t) => <g key={t}><line className={a.grid} x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} /><text x={pad.l - 6} y={y(t) + 4} textAnchor="end">{t.toFixed(1)}%</text></g>)}
         <line className={a.zero} x1={pad.l} x2={W - pad.r} y1={y(0)} y2={y(0)} />
         {hasSpy && <path className={a.spy} d={path((p) => p.point.spy!)} />}
@@ -428,7 +430,7 @@ function ProxyForm({ proxies, onClose, onSaved }: { proxies: Proxies; onClose: (
           ))}
         </div>
         <p className="muted small">Suggested: VTI or SPY for equities, AGG for bonds, BIL or SGOV for cash, GLD for alternatives.</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

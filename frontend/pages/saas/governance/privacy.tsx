@@ -1,6 +1,8 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
+import { SkeletonText } from '@/components/Skeleton';
 import AppShell from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -208,7 +210,7 @@ function RequestDetail({ req, can, onChanged }: { req: Req; can: boolean; onChan
 
       <div className={g.section}>
         <h4>Where their data is{data && <span className="muted small">{data.found.total} records</span>}</h4>
-        {error ? <p className="error">{error}</p> : !data ? <p className="muted">Searching your records…</p> : <FoundPanel found={data.found} />}
+        {error ? <ErrorNotice message={error} /> : !data ? <p className="muted">Searching your records…</p> : <FoundPanel found={data.found} />}
         <span className="muted small">Matched on {req.person_email ? `${req.person_email} and ` : ''}the full name “{req.person_name}”.</span>
       </div>
 
@@ -239,7 +241,7 @@ function RequestDetail({ req, can, onChanged }: { req: Req; can: boolean; onChan
               <li key={ev.id}><div className={g.grow}><span>{ev.note || ev.kind}</span><span className="muted small">{ev.by || 'Someone'}, {when(ev.at)}</span></div></li>
             ))}
           </ul>
-        ) : <p className="muted">Loading…</p>}
+        ) : <div role="status" aria-label="Loading"><SkeletonText lines={4} /></div>}
       </div>
     </div>
   );
@@ -265,7 +267,7 @@ function SearchModal({ onClose }: { onClose: () => void }) {
           <label>Full name<input value={name} onChange={(e) => setName(e.target.value)} /></label>
         </div>
         <span className="muted small">We search CRM, customers, invoices, support, chat, marketing, bookings, shop orders, employees and applicants.</span>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions"><button type="button" onClick={onClose}>Close</button><button className="primary" disabled={busy || (!email.trim() && !name.trim())}>Search</button></div>
       </form>
       {found && <div style={{ marginTop: 16 }}><h4>{found.total} records found</h4><FoundPanel found={found} /></div>}
@@ -312,7 +314,7 @@ function RequestForm({ req, people, onClose, onSaved }: { req: Req | null; peopl
         </div>
         <label>What they asked<textarea maxLength={4000} value={form.details} onChange={(e) => set('details', e.target.value)} placeholder="Paste their email or write a short summary" /></label>
         <p className="muted small" style={{ margin: 0 }}>Answer by <strong>{day(due)}</strong>. Check who they are before you send any data.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>{req ? 'Save' : 'Log request'}</button></div>
       </form>
     </Modal>

@@ -1,6 +1,8 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { PageHead } from '@/components/AccountingKit';
+import { PageHead, Facts, rowOpener } from '@/components/AccountingKit';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
 import Modal from '@/components/Modal';
@@ -25,6 +27,7 @@ function UnsubscribesApp() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
+  const [peek, setPeek] = useState<any>(null);
   const { busy, run } = useSubmit();
 
   const load = useCallback(async (q = search) => {
@@ -64,13 +67,14 @@ function UnsubscribesApp() {
         <div className="card"><div className="stat-label">Said yes to emails</div><div className="stat-value">{data?.subscribed ?? '-'}</div><span className="muted">Ticked the box on a form</span></div>
       </div>
       <div className="report-filters"><input aria-label="Search" placeholder="Search by email or name" value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 320 }} /></div>
+      {data && <p className="sr-only" role="status" aria-live="polite">{data.rows.length} {data.rows.length === 1 ? 'address' : 'addresses'} shown</p>}
       {!data ? <SkeletonTable rows={4} columns={4} /> : data.rows.length === 0 ? (
         <div className="card"><EmptyState tone="done" icon="inbox" title={search ? 'No matches' : 'Nobody has unsubscribed'} line={search ? 'Try a different search.' : 'When someone unsubscribes or an address bounces, it shows here.'} /></div>
       ) : (
-        <div className="card table-wrap"><table>
+        <><div className="card table-wrap"><table>
           <thead><tr><th>Email</th><th>Why</th><th>Since</th><th /></tr></thead>
           <tbody>{data.rows.map((r) => (
-            <tr key={r.address}>
+            <tr key={r.address} {...rowOpener(() => setPeek(r))} tabIndex={0} aria-label={`Open ${r.address}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(r); } }}>
               <td><strong>{r.address}</strong>{r.name && <div className="muted small">{r.name}</div>}</td>
               <td><span className={`badge ${r.status === 'bounced' ? 'failed' : 'cancelled'}`}>{r.status === 'bounced' ? 'Bounced' : 'Unsubscribed'}</span><div className="muted small">{r.source}</div></td>
               <td>{dayText(r.updated_at)}</td>
@@ -78,6 +82,14 @@ function UnsubscribesApp() {
             </tr>
           ))}</tbody>
         </table></div>
+        <Drawer open={!!peek} title={peek?.address} subtitle={peek?.name} onClose={() => setPeek(null)}
+          footer={peek && account?.isManager && peek.removable ? <button onClick={() => { remove(peek); setPeek(null); }} disabled={busy}>Take off the list</button> : undefined}>
+          {peek && <Facts items={[
+            ['Why', peek.status === 'bounced' ? 'Bounced' : 'Unsubscribed'],
+            ['Source', peek.source],
+            ['Since', dayText(peek.updated_at)],
+          ]} />}
+        </Drawer></>
       )}
       <p className={m.hint}>People who unsubscribed themselves can only be taken off by signing up again on a form. Owners and admins can take off addresses that bounced or were added by hand.</p>
       {adding && <AddModal onClose={() => setAdding(false)} onDone={() => { setAdding(false); load(); }} />}
@@ -104,7 +116,7 @@ function AddModal({ onClose, onDone }: { onClose: () => void; onDone: () => void
       <form onSubmit={submit} className={m.fields}>
         <label>Email addresses<textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder="One per line, or separated by commas" required /></label>
         <span className={m.hint}>For example, people who asked by phone or email to stop getting marketing.</span>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions"><button className="primary" disabled={busy}>Add</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

@@ -1,4 +1,7 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import AccountingNav from '@/components/AccountingNav';
 import { FilterPills, PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -64,7 +67,7 @@ function WithholdingApp() {
       <FilterPills<Tab> label="Section" value={tab} onChange={setTab} options={[
         { id: 'pay', label: 'Pay a bill' }, { id: 'rules', label: 'Rules' }, { id: 'vendors', label: 'Vendors' },
         { id: 'certificates', label: 'Certificates' }, { id: 'remit', label: 'Pay to authority' }, { id: '1099', label: '1099' }]} />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
       {!data ? <SkeletonTable rows={6} columns={5} /> : (
         <>
           {tab === 'pay' && <PayBill data={data} canEdit={canEdit} onDone={load} />}
@@ -145,9 +148,9 @@ function PayBill({ data, canEdit, onDone }: { data: Overview; canEdit: boolean; 
           <div className="form-actions"><button className="primary" disabled={busy}>Pay</button></div>
         </form>
       )}
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>Withholding history</h2>
-        {data.deductions.length === 0 ? <p className="muted">Nothing withheld yet.</p> : (
+        {data.deductions.length === 0 ? <EmptyState compact icon="money" title="Nothing withheld yet" line="Tax withheld from vendor payments shows here." /> : (
           <table>
             <thead><tr><th>Date</th><th>Bill</th><th>Vendor</th><th className="num">Settled</th><th className="num">Rate</th><th className="num">Withheld</th><th className="num">Paid</th><th>Certificate</th><th>Paid over</th></tr></thead>
             <tbody>{data.deductions.map((d) => (
@@ -202,7 +205,7 @@ function Rules({ data, canEdit, onDone }: { data: Overview; canEdit: boolean; on
         </form>
       )}
       <div className="card table-wrap">
-        {data.rules.length === 0 ? <p className="muted">No rules yet.</p> : (
+        {data.rules.length === 0 ? <EmptyState compact icon="money" title="No rules yet" line="Add a withholding rate for a payment type." /> : (
           <table>
             <thead><tr><th>Name</th><th>Vendor type</th><th>Country</th><th>Service</th><th className="num">Rate</th><th className="num">Threshold</th><th>Status</th><th /></tr></thead>
             <tbody>{data.rules.map((r) => (
@@ -316,7 +319,7 @@ function Certificates({ data, canEdit, onDone }: { data: Overview; canEdit: bool
         </form>
       )}
       <div className="card table-wrap">
-        {data.certificates.length === 0 ? <p className="muted">No certificates yet.</p> : (
+        {data.certificates.length === 0 ? <EmptyState compact icon="money" title="No certificates yet" /> : (
           <table>
             <thead><tr><th>Number</th><th>Vendor</th><th>Period</th><th className="num">Gross</th><th className="num">Withheld</th><th /></tr></thead>
             <tbody>{data.certificates.map((c) => (
@@ -370,7 +373,7 @@ function Remit({ data, canEdit, onDone }: { data: Overview; canEdit: boolean; on
         </form>
       )}
       <div className="card table-wrap">
-        {data.remittances.length === 0 ? <p className="muted">Nothing paid over yet.</p> : (
+        {data.remittances.length === 0 ? <EmptyState compact icon="money" title="Nothing paid over yet" /> : (
           <table>
             <thead><tr><th>Number</th><th>Date</th><th>Period</th><th>Bank</th><th>Reference</th><th className="num">Amount</th></tr></thead>
             <tbody>{data.remittances.map((m) => (
@@ -411,13 +414,13 @@ function Report1099() {
           <button type="button" disabled={reportable.length === 0} onClick={exportCsv}>Export CSV</button>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {!rows ? <SkeletonTable rows={3} columns={6} /> : rows.length === 0 ? <p className="muted">No 1099 vendors yet.</p> : (
         <table>
           <thead><tr><th>Vendor</th><th>TIN</th><th>Form</th><th className="num">Paid</th><th className="num">Withheld</th><th className="num">Total</th><th>Status</th></tr></thead>
           <tbody>{rows.map((r) => (
             <tr key={r.name}>
-              <td>{r.name}</td><td>{r.tin || <span className="error">Missing</span>}</td><td>1099-{r.form} box {r.box}</td>
+              <td>{r.name}</td><td>{r.tin || <FieldError>Missing</FieldError>}</td><td>1099-{r.form} box {r.box}</td>
               <td className="num">{money(r.paid)}</td><td className="num">{money(r.withheld)}</td><td className="num">{money(r.total)}</td>
               <td>{r.reportable ? (r.missing_tin ? 'Reportable, get TIN' : 'Reportable') : 'Under $600'}</td>
             </tr>

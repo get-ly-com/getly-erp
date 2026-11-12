@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -125,10 +126,10 @@ function WorkforceAiApp() {
   };
 
   if (error) {
-    return <div className="stack"><EmptyState icon="error" title="The AI team couldn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div>;
+    return <div className="stack"><div className="page-head"><h1>AI team</h1></div><ErrorNotice title="The AI team couldn’t load" message={error} onRetry={() => { setError(''); load(); }} /></div>;
   }
   if (!data) {
-    return <div className="stack"><div className="page-head"><h1>AI team</h1></div><SkeletonStats count={4} /><SkeletonText lines={6} /></div>;
+    return <div className="stack" role="status" aria-label="Loading the AI team"><div className="page-head"><h1>AI team</h1></div><SkeletonStats count={4} /><SkeletonText lines={3} /><SkeletonStats count={3} /><SkeletonText lines={6} /></div>;
   }
 
   const open = data.outputs.length;
@@ -178,6 +179,55 @@ function WorkforceAiApp() {
       )}
 
       <section className="stack">
+        <div className={w.itemHead}>
+          <h2>Waiting for a decision</h2>
+          <div className="tabs" role="tablist" aria-label="Filter by agent">
+            <button type="button" role="tab" aria-selected={filter === 'all'} className={filter === 'all' ? 'active' : ''} onClick={() => setFilter('all')}>All {count(open)}</button>
+            {data.agents.filter((a) => a.code !== 'ceo' && data.outputs.some((o) => o.agent === a.code)).map((a) => (
+              <button key={a.code} type="button" role="tab" aria-selected={filter === a.code} className={filter === a.code ? 'active' : ''} onClick={() => setFilter(a.code)}>
+                {a.name.replace(' agent', '')} {count(data.outputs.filter((o) => o.agent === a.code).length)}
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className="muted" aria-live="polite">{outputs.length === 1 ? '1 item waiting' : `${outputs.length} items waiting`}{filter !== 'all' ? ` from ${names[filter] || 'this agent'}` : ''}</p>
+        {outputs.length === 0 ? (
+          <EmptyState icon="check" tone="done" title="Nothing waiting" line="When an agent spots something, it shows up here with the numbers behind it." compact />
+        ) : (
+          <div className={w.items}>
+            {outputs.map((o) => (
+              <article key={o.id} className={w.item}>
+                <div className={w.itemHead}>
+                  <strong>{o.title}</strong>
+                  <span className="muted">
+                    <span className="badge">{KIND[o.kind]}</span> {names[o.agent]}{o.value != null && Number(o.value) !== 0 ? ` · ${compactMoney(o.value, o.currency || data.currency)}` : ''}
+                  </span>
+                </div>
+                {o.body && <p className={w.body}>{o.body}</p>}
+                {!!o.evidence?.length && (
+                  <ul className={w.evidence}>
+                    {o.evidence.map((e, i) => <li key={i}>{e.fact}{e.number != null ? `: ${count(e.number)}` : ''}{e.source ? ` (${e.source})` : ''}</li>)}
+                  </ul>
+                )}
+                <div className={w.actions}>
+                  {o.link && <Link href={o.link} className="button small ghost always">Open</Link>}
+                  {o.kind === 'draft' && o.body && <button type="button" className="small ghost" onClick={() => copy(o.body || '')}>Copy reply</button>}
+                  {o.brain_proposal_id ? (
+                    <Link href="/saas/brain" className="button small always">Decide in Brain</Link>
+                  ) : manager && (
+                    <>
+                      <button type="button" className="small primary" onClick={() => decide(o, true)} disabled={busy}>{o.step ? 'Approve' : o.kind === 'draft' ? 'Mark as used' : 'Done'}</button>
+                      <button type="button" className="small ghost" onClick={() => decide(o, false)} disabled={busy}>Dismiss</button>
+                    </>
+                  )}
+                </div>
+                {o.step && STEP[o.step] && <span className={w.note}>{STEP[o.step]}. Nothing happens until you do.</span>}
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+      <section className="stack">
         <h2>The agents</h2>
         <div className={w.agents}>
           {data.agents.map((a) => {
@@ -220,52 +270,6 @@ function WorkforceAiApp() {
         </div>
       </section>
 
-      <section className="stack">
-        <div className={w.itemHead}>
-          <h2>Waiting for a decision</h2>
-          <div className={w.filters}>
-            <button type="button" className="small ghost" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>All</button>
-            {data.agents.filter((a) => a.code !== 'ceo' && data.outputs.some((o) => o.agent === a.code)).map((a) => (
-              <button key={a.code} type="button" className="small ghost" aria-pressed={filter === a.code} onClick={() => setFilter(a.code)}>{a.name.replace(' agent', '')}</button>
-            ))}
-          </div>
-        </div>
-        {outputs.length === 0 ? (
-          <EmptyState icon="check" tone="done" title="Nothing waiting" line="When an agent spots something, it shows up here with the numbers behind it." compact />
-        ) : (
-          <div className={w.items}>
-            {outputs.map((o) => (
-              <article key={o.id} className={w.item}>
-                <div className={w.itemHead}>
-                  <strong>{o.title}</strong>
-                  <span className="muted">
-                    <span className="badge">{KIND[o.kind]}</span> {names[o.agent]}{o.value != null && Number(o.value) !== 0 ? ` · ${compactMoney(o.value, o.currency || data.currency)}` : ''}
-                  </span>
-                </div>
-                {o.body && <p className={w.body}>{o.body}</p>}
-                {!!o.evidence?.length && (
-                  <ul className={w.evidence}>
-                    {o.evidence.map((e, i) => <li key={i}>{e.fact}{e.number != null ? `: ${count(e.number)}` : ''}{e.source ? ` (${e.source})` : ''}</li>)}
-                  </ul>
-                )}
-                <div className={w.actions}>
-                  {o.link && <Link href={o.link} className="button small ghost always">Open</Link>}
-                  {o.kind === 'draft' && o.body && <button type="button" className="small ghost" onClick={() => copy(o.body || '')}>Copy reply</button>}
-                  {o.brain_proposal_id ? (
-                    <Link href="/saas/brain" className="button small always">Decide in Brain</Link>
-                  ) : manager && (
-                    <>
-                      <button type="button" className="small primary" onClick={() => decide(o, true)} disabled={busy}>{o.step ? 'Approve' : o.kind === 'draft' ? 'Mark as used' : 'Done'}</button>
-                      <button type="button" className="small ghost" onClick={() => decide(o, false)} disabled={busy}>Dismiss</button>
-                    </>
-                  )}
-                </div>
-                {o.step && STEP[o.step] && <span className={w.note}>{STEP[o.step]}. Nothing happens until you do.</span>}
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
     </div>
   );
 }

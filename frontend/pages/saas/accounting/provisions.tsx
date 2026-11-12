@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
@@ -105,7 +106,7 @@ function ProvisionsApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
   const open = data.provisions.filter((p) => p.status === 'open');
@@ -145,7 +146,7 @@ function ProvisionsApp() {
         <button className="primary" onClick={() => setForm({ name: '', category: 'warranty', recognised: true, amount: '', date: today(), account: data.default_expense, settle: '', basis: '' })}>Add</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className="card">
         <p>Provisions <strong>{money(total)}</strong> (current {money(current)}, non-current {money(total - current)}) · contingent liabilities disclosed <strong>{contingent.length}</strong>, estimated {money(contingent.reduce((s, p) => s + Number(p.estimate), 0))}</p>
@@ -223,7 +224,7 @@ function ProvisionsApp() {
         </form>
       )}
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>Provisions</h2>
         {recognised.length === 0 ? (
           <EmptyState compact icon="money" title="No open provisions" line="Warranties, legal claims and restructurings you expect to pay show here." />

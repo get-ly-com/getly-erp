@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -65,7 +66,7 @@ function PathsApp() {
           {manager && <button className="primary" onClick={() => setEditing({})}>New path</button>}
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => load()} />}
 
       {!data ? <SkeletonTable rows={3} columns={3} /> : data.paths.length === 0 ? (
         <div className="card">
@@ -225,7 +226,7 @@ function PathForm({ initial, courses, onClose, onSaved }: { initial: any; course
             </select>
           </label>
         )}
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button className="primary" disabled={busy || chosen.length === 0}>{initial.id ? 'Save' : 'Add path'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -276,7 +277,7 @@ function AssignForm({ path, people, departments, onClose, onSaved }: { path: any
         </div>
         <label style={{ marginTop: 12 }}>Days to finish each course<input type="number" min="1" max="365" value={days} onChange={(e) => setDays(e.target.value)} />
           <span className={s.fieldHint}>Each course is due this many days after it opens</span></label>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button className="primary" disabled={busy || (!employees.length && !depts.length)}>Give path</button>
           <button type="button" onClick={onClose}>Cancel</button>

@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AbTestCard, { AbTest } from '@/components/AbTestCard';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -157,6 +158,7 @@ function CampaignApp() {
         {editable && <button onClick={sendTest} disabled={busy || blocked} title={blocked ? 'Email can’t be sent from here yet' : `Sends a copy to ${detail.me || 'you'}`}>Send a test</button>}
         {editable && <button className="primary" onClick={() => setScheduling(true)} disabled={busy}>{status === 'scheduled' ? 'Change time' : 'Schedule or send'}</button>}
       </PageHead>
+      <p className="sr-only" role="status" aria-live="polite">{st.label}</p>
 
       {c.problem && <p className="notice">{c.problem}</p>}
       {detail.is_demo && editable && <p className="notice">This is the demo account, so it can’t send. Everything else works, and the preview shows exactly what people would get.</p>}
@@ -303,7 +305,7 @@ function AudienceCard({ form, tags, disabled, onChange }: { form: Form; tags: { 
             </div>
           </div>
         )}
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         {reach ? (
           <>
             <div className={m.reach}><strong>{reach.reachable}</strong><span>{reach.reachable === 1 ? 'person' : 'people'} will get this{reach.suppressed ? `, ${reach.suppressed} skipped because they unsubscribed or bounced` : ''}</span></div>
@@ -338,7 +340,7 @@ function Preview({ form }: { form: Form }) {
           <button type="button" aria-pressed={view === 'text'} onClick={() => setView('text')}>Plain text</button>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
       <div className={m.previewHead}><strong>{form.subject || 'No subject yet'}</strong><span>{form.preheader || 'No preview line'}</span></div>
       {!email ? <Skeleton height={520} radius={0} /> : view === 'html'
         ? <iframe title="Email preview" className={m.frame} sandbox="" srcDoc={email.html} />
@@ -442,7 +444,7 @@ function ScheduleModal({ detail, form, dirty, save, ab, onClose, onDone }: {
           <li className={m.done}><strong>Unsubscribe link</strong><span className="muted small">Added to every email automatically, and the list is checked before each send.</span></li>
           <li className={detail.campaign.test_sent_at ? m.done : m.todo}><strong>Test sent</strong><span className="muted small">{detail.campaign.test_sent_at ? `Last test ${dateTimeText(detail.campaign.test_sent_at)}` : 'Worth sending yourself a test first'}</span></li>
         </ul>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button className="primary" disabled={busy}>{ab ? (when === 'now' ? 'Start the test now' : 'Schedule the test') : when === 'now' ? 'Send now' : 'Schedule'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

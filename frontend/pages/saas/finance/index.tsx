@@ -3,6 +3,7 @@ import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Meter, Stat } from '@/components/FinanceKit';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { Centre, Reminders, TIER_LABEL, Tier, detectTier, measure } from '@/lib/command';
@@ -79,7 +80,7 @@ function CommandApp() {
   const m = useMemo(() => (centre && overview ? measure({ centre, overview, weeks, portfolio, tbill, sofr, reminders }) : null), [centre, overview, weeks, portfolio, tbill, sofr, reminders]);
 
   if (error) {
-    return <FinancePage title={TITLE} line={LINE}><div className="card"><EmptyState icon="error" title="The command centre didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></FinancePage>;
+    return <FinancePage title={TITLE} line={LINE}><ErrorNotice title="The command centre didn’t load" message={error} onRetry={load} /></FinancePage>;
   }
   if (!centre || !overview || !m) {
     return <FinancePage title={TITLE} line={LINE}><SkeletonStats count={4} /><SkeletonTable rows={5} columns={3} /></FinancePage>;
@@ -121,6 +122,7 @@ function CommandApp() {
 
   return (
     <FinancePage title={TITLE} line={LINE} actions={actions} live={live}>
+      <p className="sr-only" role="status" aria-live="polite">{`Finance health ${m.health} out of 100, ${m.actions.length} ${m.actions.length === 1 ? 'action' : 'actions'} suggested`}</p>
       <div className="stats">
         <Stat label="Cash in the bank" value={money(m.cash, base)} note={m.runway !== null ? `${m.runway.toFixed(1)} months of costs` : 'No costs recorded yet'} />
         <Stat label="Lowest point, next 13 weeks" value={money(m.low, base)} valueTone={m.low < Number(overview.min_cash) ? -1 : undefined}
@@ -264,7 +266,7 @@ function MiniForecast({ weeks, floor, base }: { weeks: ReturnType<typeof forecas
   const y = (v: number) => pad + (1 - (v - lo) / (hi - lo || 1)) * (H - pad * 2);
   const path = weeks.map((w, i) => `${i ? 'L' : 'M'}${x(i)},${y(w.closing)}`).join(' ');
   return (
-    <svg className={c.mini} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Closing cash for the next 13 weeks">
+    <svg className={c.mini} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Closing cash for the next ${weeks.length} weeks: from ${money(weeks[0].closing, base)} to ${money(weeks[weeks.length - 1].closing, base)}, lowest ${money(Math.min(...weeks.map((w) => w.closing)), base)}`}>
       <path className={c.area} d={`${path} L${x(weeks.length - 1)},${H - pad} L${x(0)},${H - pad} Z`} />
       {floor > 0 && <line className={c.floor} x1={pad} x2={W - pad} y1={y(floor)} y2={y(floor)} />}
       <path className={c.line} d={path} />

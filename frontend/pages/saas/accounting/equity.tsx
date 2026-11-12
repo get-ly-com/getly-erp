@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -100,7 +101,7 @@ function EquityApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={7} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={7} />}</div>;
   }
 
   const startTxn = (kind: string) => setTxn({ kind, amount: kind === 'dividend_paid' && data.dividends_payable > 0 ? String(data.dividends_payable) : '',
@@ -116,7 +117,7 @@ function EquityApp() {
         <button onClick={() => setOci({ category: 'revaluation_surplus', direction: 'gain', amount: '', date: today(), account: data.balance_accounts[0]?.id || '', note: '' })}>Record OCI</button>
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       <div className="card">
         <div className="report-filters">
@@ -189,7 +190,7 @@ function EquityApp() {
       )}
 
       {ci && (
-        <div className="card table-wrap">
+        <div className="card table-wrap" aria-live="polite">
           <h2>Statement of comprehensive income</h2>
           <p className="muted">{formatDate(from)} to {formatDate(to)}</p>
           <table>

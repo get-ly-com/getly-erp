@@ -1,4 +1,5 @@
 import { useRouter } from 'next/router';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { PayStepper, monthName } from '@/components/HrForms';
@@ -20,8 +21,9 @@ function PayslipApp() {
   const [detail, setDetail] = useState<any>(null);
   const [error, setError] = useState('');
 
+  const load = () => { if (id) { setError(''); api.get(`/api/hr/payslips/${id}`).then(setSlip).catch((err) => setError(err.message)); } };
   useEffect(() => {
-    if (id) api.get(`/api/hr/payslips/${id}`).then(setSlip).catch((err) => setError(err.message));
+    load();
     // The rule pack breakdown, when the person is on one
     if (id) rpc('hr', 'payslip_detail', { p_line: id }).then(setDetail).catch(() => setDetail(null));
   }, [id]);
@@ -30,7 +32,7 @@ function PayslipApp() {
     return (
       <div className="stack">
         <HrNav />
-        {error ? <p className="error">{error}</p> : (
+        {error ? <ErrorNotice message={error} onRetry={() => load()} /> : (
           <div className={`card ${styles.slip}`} role="status" aria-label="Loading">
             <div className={styles.slipHead}><Skeleton width={200} height={22} /><Skeleton width={160} height={60} /></div>
             <div className={styles.slipBody}>
@@ -75,7 +77,7 @@ function PayslipApp() {
         </div>
       </div>
       {run.status === 'draft' && <p className="muted no-print"><span className="badge pending">Draft</span> This pay run is still a draft, so the payslip may change.</p>}
-      {run.status === 'void' && <p className="error">This pay run was voided.</p>}
+      {run.status === 'void' && <ErrorNotice message="This pay run was voided." />}
 
       <article className={`card ${styles.slip}`} aria-label="Payslip">
         <header className={styles.slipHead}>

@@ -1,5 +1,7 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
+import { SkeletonText } from '@/components/Skeleton';
 import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -138,8 +140,8 @@ function MeetingView({ id, canEdit, onChanged }: { id: string; canEdit: boolean;
   const [due, setDue] = useState('');
   const { busy, run } = useSubmit();
   const refresh = () => { reload(); onChanged(); };
-  if (error) return <p className="error">{error}</p>;
-  if (!data) return <p className="muted">Loading…</p>;
+  if (error) return <ErrorNotice message={error} />;
+  if (!data) return <div role="status" aria-label="Loading"><SkeletonText lines={4} /></div>;
   const m = data.meeting;
   const present = m.attendees.filter((a) => data.members.some((x) => x.name === a && x.role !== 'observer' && x.role !== 'secretary')).length;
 
@@ -277,7 +279,7 @@ function ResolutionForm({ meeting, members, resolution, onClose, onSaved }: {
           <option value="">Work it out from the votes</option>
           {Object.entries(RES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
         </select></label>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           {resolution && <button type="button" className="danger" disabled={busy} onClick={remove} style={{ marginRight: 'auto' }}>Delete</button>}
           <button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button>
@@ -329,7 +331,7 @@ function BoardForm({ board, data, onClose, onSaved }: { board: GovBoard | null; 
             <datalist id="directors">{directors.map((d) => <option key={d} value={d} />)}</datalist>
           </div>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           {board && account?.isManager && <button type="button" className="danger" disabled={busy} onClick={remove} style={{ marginRight: 'auto' }}>Delete</button>}
           <button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button>
@@ -382,7 +384,7 @@ function MeetingForm({ id, boardId, boards, onClose, onSaved, onDeleted }: { id?
 
   return (
     <Modal title={id ? 'Edit meeting' : 'Schedule meeting'} onClose={onClose}>
-      {!loaded ? <p className="muted">Loading…</p> : (
+      {!loaded ? <div role="status" aria-label="Loading"><SkeletonText lines={4} /></div> : (
         <form onSubmit={submit} className={g.fields}>
           <div className="form-grid">
             <label>Board or committee<select value={form.board_id} onChange={(e) => set('board_id', e.target.value)}>{boards.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</select></label>
@@ -420,7 +422,7 @@ function MeetingForm({ id, boardId, boards, onClose, onSaved, onDeleted }: { id?
               <label>Minutes approved on<input type="date" value={form.minutes_approved_on} onChange={(e) => set('minutes_approved_on', e.target.value)} /><span className="muted small">Usually at the next meeting.</span></label>
             </>
           )}
-          {error && <p className="error">{error}</p>}
+          {error && <ErrorNotice message={error} />}
           <div className="form-actions">
             {id && <button type="button" className="danger" disabled={busy} onClick={remove} style={{ marginRight: 'auto' }}>Delete</button>}
             <button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button>

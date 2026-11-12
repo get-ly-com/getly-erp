@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import Drawer from '@/components/Drawer';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ShopNav, { PAY_METHOD, StatusBadge, TENDER, amount, cents, printReceipt } from '@/components/ShopNav';
@@ -83,7 +84,8 @@ function OrdersApp() {
           <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, email or order number" aria-label="Search orders" />
         </div>
 
-        {error ? <EmptyState compact icon="error" title="Orders didn’t load" line={error} action={{ label: 'Try again', onClick: load }} />
+        <p className="sr-only" role="status" aria-live="polite">{rows ? `${rows.length} ${rows.length === 1 ? 'order' : 'orders'} shown` : ''}</p>
+        {error ? <ErrorNotice title="Orders didn’t load" message={error} onRetry={load} />
           : !rows ? <SkeletonTable rows={6} columns={6} />
           : rows.length === 0 ? (
             status === 'to_ship'
@@ -168,7 +170,7 @@ function OrderDrawer({ id, onClose, onChanged }: { id: string | null; onClose: (
       title={o ? `${o.channel === 'pos' ? 'Sale' : 'Order'} #${o.number}` : 'Order'}
       subtitle={o ? <><StatusBadge status={o.status} /> {o.paid_at ? <span className="badge paid">Paid</span> : open && <span className="badge unpaid">Unpaid</span>}</> : undefined}
       footer={footer}>
-      {error ? <EmptyState compact icon="error" title="This order didn’t load" line={error} action={{ label: 'Try again', onClick: load }} />
+      {error ? <ErrorNotice title="This order didn’t load" message={error} onRetry={load} />
         : !o ? <SkeletonTable rows={4} columns={2} /> : (
           <>
             <dl className={s.facts}>
@@ -281,7 +283,7 @@ function PaidForm({ order, onClose, onDone }: { order: any; onClose: () => void;
           </label>
           <label>Reference<input maxLength={200} value={reference} onChange={(e) => setReference(e.target.value)} placeholder="Optional" /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Record payment</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -312,7 +314,7 @@ function ShipForm({ order, onClose, onDone }: { order: any; onClose: () => void;
         <div className="form-grid">
           <label style={{ gridColumn: '1 / -1' }}>Carrier and tracking number<input maxLength={200} value={tracking} onChange={(e) => setTracking(e.target.value)} placeholder="Optional, for example UPS 1Z999..." /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Mark shipped</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -343,7 +345,7 @@ function CancelForm({ order, onClose, onDone }: { order: any; onClose: () => voi
         <div className="form-grid">
           <label style={{ gridColumn: '1 / -1' }}>Reason<input required maxLength={300} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="For example: customer asked to cancel" autoFocus /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="danger" disabled={busy}>Cancel order</button><button type="button" onClick={onClose}>Keep it</button></div>
       </form>
     </Modal>
@@ -425,7 +427,7 @@ function RefundForm({ detail, onClose, onDone }: { detail: any; onClose: () => v
           {estimate > cap && <div className="muted small"><span>Capped at what was paid in money. Points used are not paid back.</span></div>}
         </div>
         <p className="muted small">A credit note is made against the invoice, so sales and tax go down by the same amount.</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy || refund <= 0}>Refund {amount(refund, cur)}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

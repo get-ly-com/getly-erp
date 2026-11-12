@@ -2,7 +2,9 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Meter, Signed, Stat, Tabs } from '@/components/FinanceKit';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -77,7 +79,7 @@ function PortfolioApp() {
   const a = useMemo(() => (data && priced ? analyse(data, quotes, rf) : null), [data, quotes, rf, priced]);
 
   if (error) {
-    return <FinancePage title="Portfolio" line={LINE}><div className="card"><EmptyState icon="error" title="Portfolio didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></FinancePage>;
+    return <FinancePage title="Portfolio" line={LINE}><ErrorNotice title="Portfolio didn’t load" message={error} onRetry={load} /></FinancePage>;
   }
   if (!data || !a) {
     return <FinancePage title="Portfolio" line={LINE}><SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></FinancePage>;
@@ -114,6 +116,7 @@ function PortfolioApp() {
 
   return (
     <FinancePage title="Portfolio" line={LINE} actions={actions} live={live}>
+      <p className="sr-only" role="status" aria-live="polite">{held} {held === 1 ? 'holding' : 'holdings'}, portfolio value {money(a.total, base)}</p>
       <div className="stats">
         <Stat label="Portfolio value" value={money(a.total, base)} note={<Signed value={a.dayChange}>{a.dayChange >= 0 ? '+' : '-'}{money(Math.abs(a.dayChange), base)} today</Signed>} />
         <Stat label="Total gain" value={money(a.unrealised + a.realised, base)} valueTone={a.unrealised + a.realised}
@@ -200,6 +203,7 @@ function HoldingsTable({ rows, base, full, canEdit, reload, onTrade }: {
   rows: Analysis['rows']; base: string; full: boolean; canEdit: boolean; reload: () => void; onTrade: (t: { symbol: string; side: 'buy' | 'sell' }) => void;
 }) {
   const { busy, run } = useSubmit();
+  const [peek, setPeek] = useState<Analysis['rows'][number] | null>(null);
   const setClass = (symbol: string, cls: AssetClass) => run(async () => {
     try {
       await rpc('treasury', 'set_asset_class', { p_symbol: symbol, p_class: cls });
@@ -220,7 +224,9 @@ function HoldingsTable({ rows, base, full, canEdit, reload, onTrade }: {
         </thead>
         <tbody>
           {rows.map((h) => (
-            <tr key={h.symbol}>
+            <tr key={h.symbol} className={s.clickRow} onClick={(ev) => { if (!(ev.target as HTMLElement).closest('a,button,input,select')) setPeek(h); }}
+              onKeyDown={(ev) => { if (ev.target === ev.currentTarget && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); setPeek(h); } }}
+              tabIndex={0} aria-label={`Open ${h.symbol} details`}>
               <td><strong>{h.symbol}</strong> <span className="muted small">{h.name}</span>{!full && <div className="muted small">{CLASS_LABEL[h.asset_class]}</div>}</td>
               {full && (
                 <td>
@@ -250,6 +256,23 @@ function HoldingsTable({ rows, base, full, canEdit, reload, onTrade }: {
           ))}
         </tbody>
       </table>
+      <Drawer open={!!peek} title={peek?.symbol || ''} subtitle={peek?.name} onClose={() => setPeek(null)}
+        footer={peek && canEdit ? <><button className="primary" onClick={() => { onTrade({ symbol: peek.symbol, side: 'buy' }); setPeek(null); }}>Buy</button><button onClick={() => { onTrade({ symbol: peek.symbol, side: 'sell' }); setPeek(null); }}>Sell</button></> : undefined}>
+        {peek && (
+          <dl className={s.kv}>
+            <div><dt>Asset class</dt><dd>{CLASS_LABEL[peek.asset_class]}</dd></div>
+            <div><dt>Shares</dt><dd>{peek.quantity.toLocaleString('en-US', { maximumFractionDigits: 4 })}</dd></div>
+            <div><dt>Average cost</dt><dd>{peek.avg_cost ? money(Number(peek.avg_cost), base, 2) : '-'}</dd></div>
+            <div><dt>Price</dt><dd>{peek.price !== null ? money(peek.price, base, 2) : 'At cost'}</dd></div>
+            <div><dt>Value</dt><dd>{money(peek.value, base)} ({peek.weight.toFixed(1)}% of the portfolio)</dd></div>
+            <div><dt>Today</dt><dd><Signed value={peek.dayPct}>{pct(peek.dayPct, 2, true)}</Signed></dd></div>
+            <div><dt>Gain</dt><dd><Signed value={peek.unrealised}>{peek.unrealised >= 0 ? '+' : '-'}{money(Math.abs(peek.unrealised), base)}</Signed> ({pct(peek.unrealisedPct, 1, true)})</dd></div>
+            <div><dt>1 year</dt><dd>{peek.ret1y !== null ? pct(peek.ret1y, 1, true) : '-'}</dd></div>
+            <div><dt>Volatility</dt><dd>{peek.vol !== null ? pct(peek.vol) : '-'}</dd></div>
+            <div><dt>Beta</dt><dd>{peek.beta !== null ? peek.beta.toFixed(2) : '-'}</dd></div>
+          </dl>
+        )}
+      </Drawer>
     </div>
   );
 }
@@ -304,7 +327,7 @@ function GrowthChart({ points, benchmark }: { points: { date: string; port: numb
   const months = points.map((p, i) => ({ i, m: p.date.slice(0, 7) })).filter((p, i, arr) => i === 0 || p.m !== arr[i - 1].m);
   const last = points[points.length - 1];
   return (
-    <svg className={s.curve} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Portfolio growth against ${benchmark}`}>
+    <svg className={s.curve} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Portfolio growth against ${benchmark}: portfolio ${(last.port - 100).toFixed(1)}%, ${benchmark} ${(last.bench - 100).toFixed(1)}% since ${points[0].date}`}>
       {ticks.map((t) => <g key={t}><line className={s.grid} x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} /><text x={pad.l - 6} y={y(t) + 4} textAnchor="end">{t.toFixed(0)}</text></g>)}
       {months.filter((_, i) => i % 2 === 0).map((m) => <text key={m.m} x={x(m.i)} y={H - 8} textAnchor="middle">{new Date(`${m.m}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })}</text>)}
       <line className={s.grid} x1={pad.l} x2={W - pad.r} y1={y(100)} y2={y(100)} strokeDasharray="4 4" />
@@ -447,7 +470,7 @@ function TradeForm({ data, preset, quotes, onClose, onSaved }: {
           <label style={{ gridColumn: '1 / -1' }}>Note<input maxLength={300} value={form.note} onChange={(e) => set('note', e.target.value)} placeholder="Optional" /></label>
         </div>
         {total > 0 && <p className="muted">{form.side === 'buy' ? 'Cost' : 'Proceeds'}: <strong>{money(form.side === 'buy' ? total + Number(form.fees || 0) : total - Number(form.fees || 0), data.base, 2)}</strong></p>}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{form.side === 'buy' ? 'Record buy' : 'Record sale'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -487,7 +510,7 @@ function TargetsForm({ data, onClose, onSaved }: { data: PortfolioData; onClose:
           <label>Benchmark ticker<input required maxLength={15} value={benchmark} onChange={(e) => setBenchmark(e.target.value.toUpperCase())} placeholder="SPY" /></label>
         </div>
         <p className={Math.abs(total - 100) < 0.01 ? 'muted' : 'error'}>Total {total}%</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy || Math.abs(total - 100) >= 0.01}>Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

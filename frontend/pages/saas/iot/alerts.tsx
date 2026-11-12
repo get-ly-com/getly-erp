@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import AlertList from '@/components/IotAlerts';
 import { usePoll, useNow } from '@/components/IotKit';
@@ -53,6 +54,7 @@ function IotAlertsApp() {
   return (
     <div className="stack">
       <IotNav />
+      {data && <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'alert' : 'alerts'} shown</p>}
       <div className="page-head">
         <div>
           <h1>Alerts</h1>
@@ -60,7 +62,7 @@ function IotAlertsApp() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
       <div className={s.toolbar}>
         <div className={s.segmented} role="group" aria-label="Show">

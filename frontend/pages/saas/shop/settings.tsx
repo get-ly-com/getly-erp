@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CardConnector from '@/components/CardConnector';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import ShopNav from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -72,7 +73,7 @@ function SettingsApp() {
       </div>
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Settings didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Settings didn’t load" message={error} onRetry={load} /></div>;
   if (!data || !form) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={6} columns={2} /></div>;
 
   const origin = typeof window === 'undefined' ? '' : window.location.origin;
@@ -162,7 +163,7 @@ function SettingsApp() {
           </section>
         </fieldset>
 
-        {problem && <p className="error">{problem}</p>}
+        <ErrorNotice message={problem} />
         {canEdit && <div className="form-actions"><button className="primary" disabled={busy}>Save settings</button></div>}
       </form>
       <CardConnector canManage={!!account?.isManager} />

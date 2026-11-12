@@ -1,7 +1,9 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { CountryDetails, IndustryDetails, StatusBadge } from '@/components/PackDetails';
+import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
 import { countryPack, industryPack, type CountryPack, type IndustryPack, type Overview } from '@/lib/packs';
@@ -40,7 +42,7 @@ function Browser() {
     return (data?.countries || []).filter((c) => !q || c.name.toLowerCase().includes(q) || c.country.toLowerCase() === q);
   }, [data, search]);
 
-  if (!data) return <div className="stack">{error ? <p className="error">{error}</p> : <SkeletonTable rows={8} columns={4} />}</div>;
+  if (!data) return <div className="stack">{error ? <ErrorNotice message={error} /> : <SkeletonTable rows={8} columns={4} />}</div>;
 
   const installed = (kind: string, code: string) => data.installed.find((p) => p.kind === kind && p.code === code);
   const verified = data.countries.filter((c) => c.status === 'verified').length;
@@ -60,11 +62,12 @@ function Browser() {
         <button type="button" className={tab === 'industry' ? 'active' : ''} onClick={() => { setTab('industry'); setOpen(''); }}>Industries</button>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
 
       {tab === 'country' && (
         <div className="card table-wrap">
           <input type="search" placeholder="Search countries" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search countries" />
+          <p className="sr-only" role="status" aria-live="polite">{countries.length} {countries.length === 1 ? 'country' : 'countries'}{search ? ' match' : ''}</p>
           <table>
             <thead><tr><th>Country</th><th>Currency</th><th>Status</th><th>Version</th><th /></tr></thead>
             <tbody>
@@ -95,6 +98,7 @@ function Browser() {
                   <td><button type="button" className="ghost" onClick={() => setOpen(open === i.code ? '' : i.code)}>{open === i.code ? 'Hide' : 'View'}</button></td>
                 </tr>
               ))}
+              {data.industries.length === 0 && <tr><td colSpan={3}><EmptyState compact icon="brain" title="No industry packs yet" line="Industry packs show here once they are loaded." /></td></tr>}
             </tbody>
           </table>
         </div>

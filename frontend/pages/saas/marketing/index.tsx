@@ -3,7 +3,9 @@ import { useRouter } from 'next/router';
 import { useCallback, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import MarketingNav from '@/components/MarketingNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -38,6 +40,8 @@ function CampaignsApp() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
+  const [tab, setTab] = useState('all');
+  const [open, setOpen] = useState<Row | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -70,10 +74,13 @@ function CampaignsApp() {
     </PageHead>
   );
 
-  if (error) return <div className="stack"><MarketingNav />{head}<div className="card"><EmptyState icon="error" title="Campaigns didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><MarketingNav />{head}<ErrorNotice title="Campaigns didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><MarketingNav />{head}<SkeletonStats count={4} /><SkeletonTable rows={4} columns={6} /></div>;
 
   const l = data.last_30;
+  const TABS: [string, string][] = [['all', 'All'], ['draft', 'Drafts'], ['scheduled', 'Scheduled'], ['sent', 'Sent']];
+  const countOf = (k: string) => k === 'all' ? data.campaigns.length : data.campaigns.filter((c) => (k === 'sent' ? ['sent', 'sending'].includes(c.status) : c.status === k)).length;
+  const shown = tab === 'all' ? data.campaigns : data.campaigns.filter((c) => (tab === 'sent' ? ['sent', 'sending'].includes(c.status) : c.status === tab));
   return (
     <div className="stack">
       <MarketingNav />
@@ -101,16 +108,29 @@ function CampaignsApp() {
             action={canEdit ? { label: 'New campaign', onClick: create } : undefined} />
         </div>
       ) : (
+        <>
+        <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'campaign' : 'campaigns'} shown</p>
+        <div className="tabs" role="tablist" aria-label="Filter campaigns by status">
+          {TABS.map(([k, label]) => (
+            <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>
+              {label} <span className="count-pill">{countOf(k)}</span>
+            </button>
+          ))}
+        </div>
+        <p className="sr-only" aria-live="polite">{shown.length} campaigns shown</p>
+        {shown.length === 0 ? (
+          <div className="card"><EmptyState compact icon="social" title="Nothing here" line="No campaigns have this status. Pick another tab or start a new campaign." /></div>
+        ) : (
         <div className="card table-wrap">
           <table>
             <thead><tr><th>Campaign</th><th>Status</th><th>When</th><th className="num">People</th><th>Opened</th><th>Clicked</th></tr></thead>
             <tbody>
-              {data.campaigns.map((c) => {
+              {shown.map((c) => {
                 const st = CAMPAIGN_STATUS[c.status] || CAMPAIGN_STATUS.draft;
                 const sent = c.stats.sent;
                 return (
-                  <tr key={c.id} onClick={() => router.push(`/saas/marketing/campaign/${c.id}`)} style={{ cursor: 'pointer' }}>
-                    <td className="wrap"><Link href={`/saas/marketing/campaign/${c.id}`} onClick={(e) => e.stopPropagation()}><strong>{c.name}</strong></Link><div className="muted small">{c.subject || 'No subject yet'}</div>
+                  <tr key={c.id} onClick={() => setOpen(c)} style={{ cursor: 'pointer' }}>
+                    <td className="wrap"><button type="button" className="link" onClick={(e) => { e.stopPropagation(); setOpen(c); }}><strong>{c.name}</strong></button><div className="muted small">{c.subject || 'No subject yet'}</div>
                       {c.problem && <div className="small" style={{ color: 'var(--warn)' }}>{c.problem}</div>}</td>
                     <td><span className={`badge ${st.badge}`}>{st.label}</span></td>
                     <td>{c.status === 'scheduled' ? dateTimeText(c.scheduled_at) : c.sent_at || c.started_at ? dateTimeText(c.sent_at || c.started_at) : <span className="muted">Edited {dateTimeText(c.updated_at)}</span>}</td>
@@ -123,7 +143,31 @@ function CampaignsApp() {
             </tbody>
           </table>
         </div>
+        )}
+        </>
       )}
+
+      <Drawer open={!!open} title={open?.name} subtitle={open?.subject || 'No subject yet'} onClose={() => setOpen(null)}
+        footer={open && <Link className="button primary" href={`/saas/marketing/campaign/${open.id}`}>Open campaign</Link>}>
+        {open && (() => {
+          const st = CAMPAIGN_STATUS[open.status] || CAMPAIGN_STATUS.draft;
+          const s = open.stats;
+          return (
+            <div className="stack">
+              <div><span className={`badge ${st.badge}`}>{st.label}</span></div>
+              {open.problem && <p className="notice">{open.problem}</p>}
+              <div className="stats">
+                <div className="card"><div className="stat-label">People</div><div className="stat-value">{s.recipients || 0}</div></div>
+                <div className="card"><div className="stat-label">Opened</div><div className="stat-value">{s.sent ? pctText(s.opened, s.sent) : '-'}</div></div>
+                <div className="card"><div className="stat-label">Clicked</div><div className="stat-value">{s.sent ? pctText(s.clicked, s.sent) : '-'}</div></div>
+              </div>
+              <p className="muted small">
+                {open.status === 'scheduled' ? `Scheduled for ${dateTimeText(open.scheduled_at)}` : open.sent_at || open.started_at ? `Sent ${dateTimeText(open.sent_at || open.started_at)}` : `Edited ${dateTimeText(open.updated_at)}`}
+              </p>
+            </div>
+          );
+        })()}
+      </Drawer>
     </div>
   );
 }

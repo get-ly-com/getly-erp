@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -47,7 +48,7 @@ const VERDICT: Record<string, string> = {
   close: 'Close conformity', acceptable: 'Acceptable conformity', marginal: 'Marginal conformity',
   nonconformity: 'Nonconformity', too_few: 'Too few amounts to judge (need 50+)'
 };
-const SEV_COLOR: Record<string, string> = { high: 'var(--bad, #c0392b)', medium: 'var(--warn, #d68910)', low: 'var(--muted, #888)' };
+const SEV_COLOR: Record<string, string> = { high: 'var(--bad)', medium: 'var(--warn)', low: 'var(--muted)' };
 
 function hrefFor(l: LinkRef): string | null {
   switch (l.type) {
@@ -68,6 +69,12 @@ function daysAgo(n: number) {
   return d.toISOString().slice(0, 10);
 }
 
+function benfordSummary(data: Benford) {
+  if (!data.digits.length) return 'No amounts to compare.';
+  const worst = data.digits.reduce((a, d) => Math.abs(Number(d.observed_pct) - Number(d.expected_pct)) > Math.abs(Number(a.observed_pct) - Number(a.expected_pct)) ? d : a);
+  return `${data.n} amounts. Biggest gap at digit ${worst.digit}: ${(Number(worst.observed_pct) * 100).toFixed(1)}% actual against ${(Number(worst.expected_pct) * 100).toFixed(1)}% expected.`;
+}
+
 function BenfordChart({ data }: { data: Benford }) {
   const w = 460, h = 200, pad = 28;
   const max = Math.max(0.35, ...data.digits.map((d) => Math.max(Number(d.observed_pct), Number(d.expected_pct))));
@@ -75,23 +82,24 @@ function BenfordChart({ data }: { data: Benford }) {
   const y = (v: number) => h - pad - (v / max) * (h - pad * 2);
   const expectedPath = data.digits.map((d, i) => `${i === 0 ? 'M' : 'L'}${pad + slot * i + slot / 2},${y(Number(d.expected_pct))}`).join(' ');
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} style={{ width: '100%', maxWidth: 560, height: 'auto' }} role="img" aria-label="First-digit distribution compared with Benford's law">
+    <svg viewBox={`0 0 ${w} ${h}`} style={{ width: '100%', maxWidth: 560, height: 'auto' }} role="img" aria-label={`First-digit distribution compared with Benford's law. ${benfordSummary(data)}`}>
       <line x1={pad} y1={h - pad} x2={w - pad} y2={h - pad} stroke="currentColor" strokeOpacity={0.3} />
       {data.digits.map((d, i) => {
         const x = pad + slot * i + slot * 0.2;
         const top = y(Number(d.observed_pct));
         return (
           <g key={d.digit}>
-            <rect x={x} y={top} width={slot * 0.6} height={h - pad - top} fill="var(--accent, #3b82f6)" opacity={0.8}>
+            <rect x={x} y={top} width={slot * 0.6} height={h - pad - top} fill="var(--accent)" opacity={0.8}>
               <title>{`Digit ${d.digit}: ${(Number(d.observed_pct) * 100).toFixed(1)}% actual (${d.observed}), ${(Number(d.expected_pct) * 100).toFixed(1)}% expected`}</title>
             </rect>
             <text x={pad + slot * i + slot / 2} y={h - pad + 14} textAnchor="middle" fontSize={11} fill="currentColor">{d.digit}</text>
           </g>
         );
       })}
-      <path d={expectedPath} fill="none" stroke="var(--warn, #d68910)" strokeWidth={2} />
-      {data.digits.map((d, i) => <circle key={d.digit} cx={pad + slot * i + slot / 2} cy={y(Number(d.expected_pct))} r={3} fill="var(--warn, #d68910)" />)}
+      <path d={expectedPath} fill="none" stroke="var(--warn)" strokeWidth={2} />
+      {data.digits.map((d, i) => <circle key={d.digit} cx={pad + slot * i + slot / 2} cy={y(Number(d.expected_pct))} r={3} fill="var(--warn)" />)}
       <text x={pad} y={14} fontSize={11} fill="currentColor" opacity={0.7}>Bars: your amounts. Line: Benford's expected share.</text>
+      <desc>{benfordSummary(data)}</desc>
     </svg>
   );
 }
@@ -161,7 +169,7 @@ function Detector() {
   ), [data, detector, severity, status, search]);
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={8} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={8} columns={5} />}</div>;
   }
 
   const openTotal = (data.by_severity.high || 0) + (data.by_severity.medium || 0) + (data.by_severity.low || 0);
@@ -185,7 +193,7 @@ function Detector() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
 
       <div className="stats">
         <div className="card"><div className="stat-label">Open findings</div><div className="stat-value">{openTotal}</div></div>
@@ -199,7 +207,7 @@ function Detector() {
         {DETECTORS.map((d) => {
           const c = data.by_detector[d.key] || { open: 0, total: 0, high: 0 };
           return (
-            <button key={d.key} type="button" className="card" style={{ textAlign: 'left', cursor: 'pointer', outline: detector === d.key ? '2px solid var(--accent, #3b82f6)' : undefined }}
+            <button key={d.key} type="button" className="card" style={{ textAlign: 'left', cursor: 'pointer', outline: detector === d.key ? '2px solid var(--accent)' : undefined }}
               onClick={() => setDetector(detector === d.key ? '' : d.key)} title={d.hint}>
               <div className="stat-label">{d.label}</div>
               <div className="stat-value">{c.open}</div>
@@ -209,7 +217,7 @@ function Detector() {
         })}
       </div>
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" aria-live="polite">
         <h2>Findings</h2>
         <div className="actions" style={{ flexWrap: 'wrap', marginBottom: 12 }}>
           <select value={detector} onChange={(e) => setDetector(e.target.value)} aria-label="Check">

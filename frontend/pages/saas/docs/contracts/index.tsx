@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -104,6 +105,7 @@ function ContractsApp() {
           {FILTERS.map((f) => <button key={f.key} role="tab" aria-selected={filter === f.key} className={filter === f.key ? 'active' : ''} onClick={() => setFilter(f.key)}>{f.label}</button>)}
         </div>
         <input aria-label="Search contracts" placeholder="Search by title or party" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <span className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'contract' : 'contracts'} shown</span>
       </div>
 
       {data.contracts.length === 0 ? (
@@ -247,7 +249,7 @@ function NewContract({ data, onClose, onSaved }: { data: Clm; onClose: () => voi
             <pre className={r.paper} style={{ maxHeight: 260 }}>{preview.body}</pre>
           </details>
         )}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Create draft</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

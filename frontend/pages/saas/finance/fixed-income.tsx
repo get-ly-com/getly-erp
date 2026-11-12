@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card, FinancePage, Meter, Signed, Stat, Tabs } from '@/components/FinanceKit';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -85,7 +86,7 @@ function FixedIncomeApp() {
   }) : []), [book, quotes]);
 
   if (error) {
-    return <FinancePage title="Fixed income" line={LINE}><div className="card"><EmptyState icon="error" title="Fixed income didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></FinancePage>;
+    return <FinancePage title="Fixed income" line={LINE}><ErrorNotice title="Fixed income didn’t load" message={error} onRetry={load} /></FinancePage>;
   }
   if (!book || (!live && !liveFailed)) {
     return <FinancePage title="Fixed income" line={LINE}><SkeletonStats count={4} /><SkeletonTable rows={5} columns={7} /></FinancePage>;
@@ -118,6 +119,7 @@ function FixedIncomeApp() {
 
   return (
     <FinancePage title="Fixed income" line={LINE} live={liveNote} actions={actions}>
+      <p className="sr-only" role="status" aria-live="polite">{rows.length} {rows.length === 1 ? 'bond' : 'bonds'} held, market value {money(total, base)}</p>
       <div className="stats">
         <Stat label="Market value" value={money(total, base)}
           note={dayChange !== null && total ? <Signed value={dayChange}>{dayChange >= 0 ? '+' : '-'}{money(Math.abs(dayChange), base)} today</Signed> : spot ? 'Including accrued interest' : 'At purchase price until the curve loads'} />
@@ -478,7 +480,7 @@ function CurveChart({ tenors, lines, at }: { tenors: string[]; lines: { key: 'to
   const today = lines.find((l) => l.key === 'today')!.day;
 
   return (
-    <svg className={f.chart} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="US Treasury yields by maturity, today, a month ago and a year ago">
+    <svg className={f.chart} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`US Treasury yields by maturity today: ${tenors.map((t) => { const v = at(today, t); return v === null ? null : `${t} ${v.toFixed(2)}%`; }).filter(Boolean).join(', ')}. Lines also show a month ago and a year ago.`}>
       {ticks.map((t) => <g key={t}><line className={f.grid} x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} /><text x={pad.l - 6} y={y(t) + 4} textAnchor="end">{t.toFixed(2)}%</text></g>)}
       {lines.filter((l) => l.day).map((l) => <path key={l.key} className={f[l.key]} d={path(l.day)} />)}
       {tenors.map((t, i) => {
@@ -643,7 +645,7 @@ function HoldingForm({ holding, base, settle, spot, onClose, onSaved }: {
             {form.purchase_price ? <>, against {pct(preview.ytmAtCost, 3)} at the price paid</> : null}.
           </p>
         )}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>{holding ? 'Save' : 'Add'}</button>
           <button type="button" onClick={onClose}>Cancel</button>

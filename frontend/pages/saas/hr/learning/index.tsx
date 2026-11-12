@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -46,7 +47,7 @@ function LearningApp() {
     });
   }, []);
 
-  if (error && !data) return <div className="stack"><HrNav /><p className="error">{error}</p></div>;
+  if (error && !data) return <div className="stack"><HrNav /><ErrorNotice message={error} onRetry={() => load()} /></div>;
   const manager = data?.is_manager;
 
   return (
@@ -209,7 +210,7 @@ function Compliance({ onChanged }: { onChanged: () => void }) {
     }
   });
 
-  if (error) return <p className="error">{error}</p>;
+  if (error) return <ErrorNotice message={error} onRetry={() => load()} />;
   if (!data) return <SkeletonTable rows={5} columns={4} />;
   if (!data.courses.length) {
     return (

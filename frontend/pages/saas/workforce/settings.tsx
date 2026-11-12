@@ -6,6 +6,7 @@ import WorkforceNav from '@/components/WorkforceNav';
 import { api } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
 import s from '@/styles/workforce.module.css';
 
 export default function WorkforceSettings() {
@@ -24,7 +25,8 @@ function SettingsApp() {
   const { busy, run } = useSubmit();
   const set = (key: string, value: string) => setForm((current) => (current ? { ...current, [key]: value } : current));
 
-  useEffect(() => {
+  const load = () => {
+    setError('');
     rows('workforce', 'settings')
       .then((found) => {
         const row = found[0] || {};
@@ -37,6 +39,10 @@ function SettingsApp() {
       .catch((err) => setError(err.message));
     api.get('/api/accounting/accounts').then((list: any) => setAccounts((Array.isArray(list) ? list : []).filter(usable))).catch(() => setAccounts([]));
     rpc<any[]>('workforce', 'risk_questions', {}, false).then(setQuestions).catch(() => setQuestions([]));
+  };
+
+  useEffect(() => {
+    load();
   }, []);
 
   const submit = (event: FormEvent) => {
@@ -72,7 +78,7 @@ function SettingsApp() {
       {!isManager && <p className="muted">Only owners and admins can change these.</p>}
 
       <form className="card" onSubmit={submit} aria-label="Hiring settings">
-        {!form ? (error ? <p className="error">{error}</p> : <SkeletonText lines={4} />) : (
+        {!form ? (error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonText lines={4} />) : (
           <>
             <fieldset disabled={!isManager} style={{ border: 0, padding: 0, margin: 0 }}>
               <div className="form-grid">
@@ -92,7 +98,7 @@ function SettingsApp() {
                 </label>
               </div>
             </fieldset>
-            {error && <p className="error">{error}</p>}
+            <ErrorNotice message={error} />
             {isManager && <div className="form-actions"><button disabled={busy} className="primary">Save settings</button></div>}
           </>
         )}

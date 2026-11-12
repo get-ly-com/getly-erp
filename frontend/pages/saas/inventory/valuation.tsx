@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav from '@/components/InventoryNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -74,7 +75,7 @@ function ValuationApp() {
         Worked out from every stock change up to that day.
         {placeName && ` For ${placeName}, value is its share of each item's value.`}
       </p>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
 
       {!data && loading && <><SkeletonStats count={3} /><SkeletonTable rows={6} columns={5} /></>}
       {data && (

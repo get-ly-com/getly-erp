@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import DocsNav from '@/components/DocsNav';
@@ -112,7 +113,7 @@ function RequestsApp() {
         {canEdit && <button className="primary" onClick={() => setCreating(true)}><Icon name="plus" size={16} /> New request</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       {!list ? <SkeletonStats count={4} /> : (
         <div className={d.tiles}>
@@ -143,7 +144,7 @@ function RequestsApp() {
         <div className={d.segmented} role="group" aria-label="Show">
           {FILTERS.map((f) => <button key={f.key} type="button" aria-pressed={show === f.key} onClick={() => setShow(f.key)}>{f.label}</button>)}
         </div>
-        {list && <span className={d.toolbarEnd}>{shown.length} of {list.length}</span>}
+        {list && <span className={d.toolbarEnd} role="status" aria-live="polite">{shown.length} of {list.length}</span>}
       </div>
 
       <input ref={fileInput} type="file" hidden aria-label="Choose the file to send" onChange={(e) => { answer(e.target.files?.[0]); e.target.value = ''; }} />
@@ -268,7 +269,7 @@ function RequestForm({ onClose, onSaved }: { onClose: () => void; onSaved: () =>
           </label>
           <label style={{ gridColumn: '1 / -1' }}>Note (optional)<textarea rows={2} maxLength={1000} value={form.note} onChange={(e) => set('note', e.target.value)} placeholder="A clear photo or scan is fine." /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Send request</button>
           <button type="button" onClick={onClose}>Cancel</button>

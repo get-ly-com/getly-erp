@@ -1,5 +1,8 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
+import { Facts, rowOpener } from '@/components/AccountingKit';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -22,6 +25,7 @@ function Accounts() {
   const [accounts, setAccounts] = useState<any[] | null>(null);
   const [canEdit, setCanEdit] = useState(false);
   const [editing, setEditing] = useState<any>(null);
+  const [peek, setPeek] = useState<any>(null);
   const [error, setError] = useState('');
 
   const load = async () => {
@@ -63,7 +67,7 @@ function Accounts() {
         {canEdit && <button className="primary" onClick={() => setEditing({ ...EMPTY })}><Icon name="plus" size={16} />Add account</button>}
       </div>
       <p className="notice" style={{ margin: 0 }}>Never enter passwords here. To post for you, an account is connected by signing in on the network itself.</p>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => load()} />}
       <SocialConnect onChange={load} />
 
       {accounts === null && <SkeletonTable rows={3} columns={5} />}
@@ -80,7 +84,7 @@ function Accounts() {
             <thead><tr><th>Account</th><th>Profile</th><th className="num">Text limit</th><th>Status</th><th /></tr></thead>
             <tbody>
               {accounts.map((account) => (
-                <tr key={account.id}>
+                <tr key={account.id} {...rowOpener(() => setPeek(account))} tabIndex={0} aria-label={`Open ${account.handle}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(account); } }}>
                   <td>
                     <span className={ss.accountRow}>
                       <PlatformMark platform={account.platform} large />
@@ -106,6 +110,15 @@ function Accounts() {
               ))}
             </tbody>
           </table>
+          <Drawer open={!!peek} title={peek?.handle} subtitle={peek ? PLATFORMS[peek.platform as keyof typeof PLATFORMS]?.name : ''} onClose={() => setPeek(null)}
+            footer={peek && canEdit ? <button className="primary" onClick={() => { setEditing({ ...peek, profile_url: peek.profile_url || '' }); setPeek(null); }}>Edit account</button> : undefined}>
+            {peek && <Facts items={[
+              ['Platform', PLATFORMS[peek.platform as keyof typeof PLATFORMS]?.name],
+              ['Status', peek.is_active ? 'On' : 'Off'],
+              ['Text limit', PLATFORMS[peek.platform as keyof typeof PLATFORMS]?.limit.toLocaleString()],
+              ['Profile', peek.profile_url ? <a href={peek.profile_url} target="_blank" rel="noopener noreferrer">Open profile</a> : 'No link'],
+            ]} />}
+          </Drawer>
         </div>
       )}
 
@@ -148,7 +161,7 @@ function AccountForm({ initial, onClose, onSaved }: { initial: any; onClose: () 
           <label>Name or handle<input required maxLength={100} placeholder="@yourcompany" value={form.handle} onChange={(e) => set('handle', e.target.value)} /></label>
           <label>Profile link (optional)<input type="url" maxLength={500} placeholder="https://" value={form.profile_url} onChange={(e) => set('profile_url', e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button disabled={busy} className="primary" type="submit">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

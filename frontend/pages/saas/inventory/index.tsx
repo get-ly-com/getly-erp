@@ -1,5 +1,6 @@
 import { FormEvent, KeyboardEvent, MouseEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import { ScanWithCamera } from '@/components/BarcodeScanner';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -166,7 +167,8 @@ function InventoryApp() {
       </div>
       <InventoryNav />
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
+      <p className="sr-only" role="status" aria-live="polite">{visible.length} {visible.length === 1 ? 'item' : 'items'} shown</p>
 
       {loading ? <SkeletonStats count={4} /> : (
         <div className="stats">
@@ -368,7 +370,7 @@ function ItemDetails({ item, places, suppliers }: { item: any; places: any[]; su
       <LotsPanel item={item} places={places} onChanged={() => setMoved((n) => n + 1)} />
 
       <h3 className={styles.section}>Stock changes</h3>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {!rows && !error && <div style={{ display: 'grid', gap: 12 }}>{[0, 1, 2].map((n) => <Skeleton key={n} height={28} />)}</div>}
       {rows && rows.length === 0 && <EmptyState compact icon="inventory" title="No stock changes yet" line="Sales, bills, counts and adjustments show up here." />}
       {rows && rows.length > 0 && (
@@ -466,7 +468,7 @@ function ItemForm({ initial, categories, suppliers, places, onClose, onSaved }: 
         {!form.id && Number(form.quantity) > 0 && Number(form.unit_cost) > 0 && (
           <p className="muted">Opening stock of {money(Number(form.quantity) * Number(form.unit_cost))} goes on the books against Owner's Equity.</p>
         )}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -530,7 +532,7 @@ function AdjustForm({ item, places, onClose, onSaved }: { item: any; places: any
         {Number(change) !== 0 && Math.round(value * 100) !== 0 && (
           <p className="muted">{money(Math.abs(value))} {value > 0 ? 'added to' : 'taken off'} stock value, against Stock Adjustments.</p>
         )}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -583,7 +585,7 @@ function CostForm({ item, onClose, onSaved }: { item: any; onClose: () => void; 
         {cost !== '' && (
           <p>Value {money(item.stock_value)} → {money(newValue)}{Math.round(difference * 100) !== 0 && ` (${difference > 0 ? '+' : ''}${money(difference)})`}</p>
         )}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button disabled={busy} className="primary">Set cost</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -633,7 +635,7 @@ function Categories({ rows, onClose, onSaved }: { rows: any[]; onClose: () => vo
         <label>New category<input required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} /></label>
         <div className="form-actions"><button disabled={busy} className="primary">Add</button></div>
       </form>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} />
       {rows.length === 0 ? <p className="empty">No categories yet</p> : (
         <table>
           <thead><tr><th>Name</th><th className="num">Items</th><th /></tr></thead>

@@ -1,7 +1,9 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { CountryDetails, IndustryDetails, StatusBadge } from '@/components/PackDetails';
+import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { currentTenantId, rpc } from '@/lib/db';
@@ -85,7 +87,7 @@ function Wizard() {
     }
   });
 
-  if (!data) return <div className="stack">{error ? <p className="error">{error}</p> : <SkeletonTable rows={6} columns={3} />}</div>;
+  if (!data) return <div className="stack">{error ? <ErrorNotice title="Setup didn’t load" message={error} onRetry={load} /> : <div role="status" aria-label="Loading setup"><SkeletonTable rows={6} columns={3} /></div>}</div>;
 
   const selected = data.countries.find((c) => c.country === country);
   const chosenIndustry = catalog?.industries.find((i) => i.code === industry) || data.industries.find((i) => i.code === industry);
@@ -105,7 +107,7 @@ function Wizard() {
         {STEPS.map((s, i) => <button key={s} type="button" className={i === step ? 'active' : ''} onClick={() => setStep(i)}>{i + 1}. {s}</button>)}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
 
       {step === 0 && (
         <div className="stack">
@@ -117,6 +119,7 @@ function Wizard() {
           <div className="card">
             <h2>Where is your company based?</h2>
             <input type="search" placeholder="Search countries" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search countries" />
+            <p className="sr-only" role="status" aria-live="polite">{search ? `${countries.length} ${countries.length === 1 ? 'country matches' : 'countries match'}` : ''}</p>
             {data.countries.length === 0 ? <p className="muted">No country packs are loaded yet.</p> : (
               <div className="table-wrap">
                 <table>

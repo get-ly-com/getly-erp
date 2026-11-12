@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ShopNav, { amount } from '@/components/ShopNav';
@@ -71,7 +72,7 @@ function GiftCardsApp() {
       {canEdit && data && <button type="button" className="primary" onClick={() => setIssuing(true)}>Sell a gift card</button>}
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Gift cards didn’t load" line={error} action={{ label: 'Try again', onClick: () => load(search) }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Gift cards didn’t load" message={error} onRetry={() => load(search)} /></div>;
   if (!data) return <div className="stack"><ShopNav />{head}<SkeletonStats count={3} /><SkeletonTable rows={5} columns={6} /></div>;
 
   return (
@@ -90,7 +91,7 @@ function GiftCardsApp() {
         <div className="form-grid">
           <label>Gift card code<input value={check} onChange={(e) => setCheck(e.target.value)} placeholder="Type or scan the code" required autoComplete="off" /></label>
         </div>
-        {checkProblem && <p className="error">{checkProblem}</p>}
+        <ErrorNotice message={checkProblem} />
         {checked && (
           <p style={{ margin: '8px 0 0' }}>
             <strong>{amount(checked.current_balance, checked.currency)}</strong> left of {amount(checked.initial_balance, checked.currency)}{' '}
@@ -201,7 +202,7 @@ function IssueCard({ currency, sameCurrency, onClose, onDone }: { currency: stri
           </ul>
         )}
         {form.paid_by === 'cash' && <p className="muted small">Cash for a gift card is not part of the register’s cash sales, so the drawer count will show it as over. Card or bank keeps the drawer tidy.</p>}
-        {problem && <p className="error">{problem}</p>}
+        <ErrorNotice message={problem} />
         <div className="form-actions">
           <button className="primary" disabled={busy || !sameCurrency}>Sell gift card</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -228,7 +229,7 @@ function CardHistory({ card, onClose }: { card: any; onClose: () => void }) {
         {card.expires_on ? `Expires ${new Date(card.expires_on).toLocaleDateString()}.` : 'Never expires.'}
         {card.note ? ` ${card.note}` : ''}
       </p>
-      {problem && <p className="error">{problem}</p>}
+      <ErrorNotice message={problem} />
       {!rows && !problem && <SkeletonTable rows={3} columns={3} />}
       {rows && (
         <div className="table-wrap">

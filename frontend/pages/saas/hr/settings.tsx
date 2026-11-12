@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import HrNav from '@/components/HrNav';
@@ -65,7 +66,7 @@ function SettingsApp() {
       </div>
     );
   }
-  if (!rates) return <div className="stack"><HrNav />{error ? <p className="error">{error}</p> : <SkeletonPage />}</div>;
+  if (!rates) return <div className="stack"><HrNav />{error ? <ErrorNotice message={error} onRetry={() => load()} /> : <SkeletonPage />}</div>;
 
   const saveRates = (event: FormEvent) => {
     event.preventDefault();
@@ -79,7 +80,7 @@ function SettingsApp() {
     <div className="stack">
       <HrNav />
       <h1>HR settings</h1>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
 
       <form className="card" onSubmit={saveRates}>
         <h2>Payroll rates</h2>
@@ -278,7 +279,7 @@ function PublicHolidays({ onImport }: { onImport: (body: any) => Promise<boolean
         <input aria-label="Year" type="number" min="2000" max="2100" value={year} onChange={(e) => setYear(e.target.value)} />
         <button disabled={busy}>Show holidays</button>
       </form>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
       {list && (
         <>
           <table>
@@ -354,7 +355,7 @@ function ExpenseCategories() {
   return (
     <div className="card table-wrap">
       <h2>Expense categories</h2>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => load()} />}
       <table>
         <thead><tr><th>Name</th><th>Books to</th><th>In use</th><th /></tr></thead>
         <tbody>
@@ -419,7 +420,7 @@ function Checklists() {
   return (
     <div className="card table-wrap">
       <h2>Onboarding and offboarding checklists</h2>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => load()} />}
       <table>
         <thead><tr><th>Name</th><th>For</th><th className="num">Steps</th><th /></tr></thead>
         <tbody>
@@ -490,7 +491,7 @@ function ChecklistForm({ initial, onClose, onSaved }: { initial: any; onClose: (
           </div>
         ))}
         <button type="button" onClick={() => setForm({ ...form, items: [...form.items, { title: '', days: 0, who: 'hr' }] })}>Add a step</button>
-        {error && <p className="error">{error}</p>}
+        {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
           <button type="button" onClick={onClose}>Cancel</button>

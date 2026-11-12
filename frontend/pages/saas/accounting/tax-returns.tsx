@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
+import FieldError from '@/components/FieldError';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
@@ -158,7 +160,7 @@ function NewReturn({ defaultLayout, onClose, onCreated }: { defaultLayout: strin
         <div className={e.periods}>
           {periods.map((p) => <button type="button" key={p.label} className="small" onClick={() => setForm({ ...form, from: p.from, to: p.to })}>{p.label}</button>)}
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Start return</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -207,7 +209,7 @@ function SettingsCard({ data, canEdit, onSaved }: { data: Overview; canEdit: boo
             </label>
           )}
         </fieldset>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         {canEdit && <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div>}
       </form>
     </section>
@@ -277,7 +279,7 @@ function ReturnView({ id, canEdit, isManager, onBack, onChanged }: { id: string;
             {r.changed_since_filing ? <span className="small">Since filing, entries in this period changed the VAT by <Amount value={r.changed_since_filing} currency={c} />. Put that in the corrections box of your next return.</span> : null}
           </div>
         )}
-        {f.needs_rate && <p className="error">Your books are in {f.base_currency}, and ZATCA needs riyals. Set the riyal exchange rate on the returns list, and the amounts below convert.</p>}
+        {f.needs_rate && <FieldError block>Your books are in {f.base_currency}, and ZATCA needs riyals. Set the riyal exchange rate on the returns list, and the amounts below convert.</FieldError>}
         {f.factor !== 1 && <p className="muted small">Converted from {f.base_currency} at {Number(f.factor)} riyals each.</p>}
         {f.ledger.difference !== 0 && <p className="notice">The boxes and the VAT account differ by <Amount value={f.ledger.difference} currency={c} /> for this period, usually from rounding or a document changed after posting. Check the lines below.</p>}
 
@@ -384,7 +386,7 @@ function FileForm({ ret, net, currency, onClose, onFiled }: { ret: Return; net: 
         <label className="small" style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 12 }}>
           <input type="checkbox" checked={form.lock} onChange={(ev) => setForm({ ...form, lock: ev.target.checked })} /> Lock the books up to {formatDate(ret.period_to)}, so nothing can be posted into a filed period
         </label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Record as filed</button>
           <button type="button" onClick={onClose}>Cancel</button>

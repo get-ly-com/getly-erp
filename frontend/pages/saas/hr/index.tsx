@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { KeyboardEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
@@ -103,7 +104,7 @@ function PeopleApp() {
         </div>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => load()} />}
 
       {!overview && loading ? <SkeletonStats count={4} /> : overview && (
         <div className="stats">
@@ -213,6 +214,7 @@ function PeopleApp() {
               })}
             </tbody>
           </table>
+          <p className="muted small" aria-live="polite">{plural(visible.length, 'person', 'people')} shown{visible.length !== people.length ? ` of ${people.length}` : ''}</p>
         </div>
       )}
 

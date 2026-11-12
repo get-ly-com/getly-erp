@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import CrmNav from '@/components/CrmNav';
+import Drawer from '@/components/Drawer';
+import { Facts, rowOpener } from '@/components/AccountingKit';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -9,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { api, formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
 
 type Step = { kind: 'email' | 'task' | 'wait'; task_kind?: string; template_id?: string; subject?: string; body?: string; wait_days?: number | string };
 
@@ -37,6 +40,7 @@ function SequencesApp() {
   const [filter, setFilter] = useState('');
   const [editing, setEditing] = useState<any>(null);
   const [enrolling, setEnrolling] = useState<any>(null);
+  const [openId, setOpenId] = useState<string | null>(null);
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
 
@@ -107,12 +111,12 @@ function SequencesApp() {
         Replies aren&apos;t tracked automatically yet, so mark them as replied when they write back.
       </p>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
       {!sequences && !error && <SkeletonTable rows={4} columns={5} />}
 
       {sequences && (
         <>
-          <div className="card table-wrap">
+          <div className="card table-wrap" aria-live="polite">
             <table>
               <thead><tr><th>Sequence</th><th>Steps</th><th className="num">Enrolled</th><th className="num">Active</th><th className="num">Finished</th><th className="num">Stopped</th><th /></tr></thead>
               <tbody>
@@ -121,7 +125,7 @@ function SequencesApp() {
                     action={{ label: 'New sequence', onClick: () => setEditing({ name: '', description: '', active: true, steps: [{ kind: 'email' }] }) }} /></td></tr>
                 )}
                 {sequences.map((seq) => (
-                  <tr key={seq.id}>
+                  <tr key={seq.id} {...rowOpener(() => setOpenId(seq.id))} aria-label={`Open sequence ${seq.name}`}>
                     <td className="wrap">{seq.name}{!seq.active && <span className="badge"> off</span>}{seq.description && <div className="muted">{seq.description}</div>}</td>
                     <td className="wrap muted">{seq.steps.map((s: Step) => stepLine(s, templates)).join(' → ')}</td>
                     <td className="num">{seq.enrolled}</td>
@@ -202,6 +206,45 @@ function SequencesApp() {
           </div>
         </>
       )}
+
+      {(() => {
+        const seq = sequences?.find((item) => item.id === openId);
+        const people = seq ? enrollments.filter((row) => row.sequence_id === seq.id || row.sequence_name === seq.name).slice(0, 8) : [];
+        return (
+          <Drawer open={!!seq} title={seq?.name || ''} subtitle={seq?.description} onClose={() => setOpenId(null)}
+            footer={seq && (
+              <div className="row-actions">
+                <button disabled={!seq.active} onClick={() => { setOpenId(null); setEnrolling(seq); }}>Add people</button>
+                <button className="primary" onClick={() => { setOpenId(null); setEditing(seq); }}>Edit sequence</button>
+              </div>
+            )}>
+            {seq && (
+              <div className="stack">
+                <Facts items={[
+                  ['Status', seq.active ? 'On' : 'Off'],
+                  ['Enrolled', seq.enrolled],
+                  ['Active', seq.active_count],
+                  ['Finished', seq.finished],
+                  ['Stopped', seq.stopped]
+                ]} />
+                <h3>Steps</h3>
+                <ol>{seq.steps.map((step: Step, i: number) => <li key={i}>{stepLine(step, templates)}</li>)}</ol>
+                <h3>People in it</h3>
+                {people.length === 0 ? <EmptyState compact icon="user" title="Nobody in this sequence" line="Use Add people to start someone on it." /> : (
+                  <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                    {people.map((row) => (
+                      <li key={row.id}>
+                        <Link href={`/saas/crm/contact/${row.contact_id}`}>{row.contact_name}</Link>{' '}
+                        <span className={`badge ${STATUS_BADGE[row.status] || ''}`}>{STATUS_NAMES[row.status] || row.status}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </Drawer>
+        );
+      })()}
 
       {editing && <SequenceForm initial={editing} templates={templates} onClose={() => setEditing(null)} onSaved={async () => { toast.success('Sequence saved'); await load(); }} />}
       {enrolling && <EnrollForm sequence={enrolling} onClose={() => setEnrolling(null)} onSaved={load} />}
@@ -305,7 +348,7 @@ function SequenceForm({ initial, templates, onClose, onSaved }: { initial: any; 
         )}
         {initial.id && <p className="muted">Changing steps affects people already in it from their current step on.</p>}
 
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save sequence</button>
           <button type="button" onClick={onClose}>Cancel</button>
@@ -358,7 +401,7 @@ function EnrollForm({ sequence, onClose, onSaved }: { sequence: any; onClose: ()
           {shown.length === 0 && <p className="muted">No contacts match.</p>}
         </div>
         <p className="muted">People who unsubscribed, or are already in this sequence, are skipped.</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy || picked.length === 0}>Add {picked.length || ''}</button>
           <button type="button" onClick={onClose}>Cancel</button>
