@@ -6,6 +6,7 @@ export const SECTIONS = [
   { name: 'Services', path: '/saas/scheduler/services' },
   { name: 'Hotel', path: '/saas/scheduler/hotel' },
   { name: 'Patients', path: '/saas/scheduler/patients' },
+  { name: 'Wards', path: '/saas/scheduler/wards' },
   { name: 'Lab', path: '/saas/scheduler/lab' },
   { name: 'Follow-up', path: '/saas/scheduler/follow-up' },
   { name: 'Reports', path: '/saas/scheduler/reports' },
@@ -17,7 +18,7 @@ export const SECTIONS = [
 export default function SchedulerNav() {
   const { pathname: raw } = useRouter();
   // A guest folio belongs to the Hotel page
-  const pathname = raw === '/saas/scheduler/folio' ? '/saas/scheduler/hotel' : raw;
+  const pathname = raw === '/saas/scheduler/folio' ? '/saas/scheduler/hotel' : raw === '/saas/scheduler/stay' ? '/saas/scheduler/wards' : raw;
   return (
     <nav className="subnav">
       {SECTIONS.map(({ name, path }) => (
