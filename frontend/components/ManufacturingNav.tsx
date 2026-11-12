@@ -8,6 +8,7 @@ export const SECTIONS = [
   { name: 'Work centres', path: '/saas/manufacturing/work-centres' },
   { name: 'Quality', path: '/saas/manufacturing/quality' },
   { name: 'Maintenance', path: '/saas/manufacturing/maintenance' },
+  { name: 'Sites and production', path: '/saas/manufacturing/resources' },
   { name: 'Repairs', path: '/saas/manufacturing/repairs' },
   { name: 'Lots and recall', path: '/saas/manufacturing/lots' },
   { name: 'Job work', path: '/saas/manufacturing/job-work' },
