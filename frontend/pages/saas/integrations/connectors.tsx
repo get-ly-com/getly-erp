@@ -3,6 +3,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import IntegrationsNav, { CodeBlock, IntegrationsLoading, dateTime } from '@/components/IntegrationsNav';
+import ConnectedAccounts from '@/components/ConnectedAccounts';
 import Drawer from '@/components/Drawer';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
@@ -81,6 +82,7 @@ function Connectors() {
       {data.is_demo && <p className="notice" style={{ margin: 0 }}>The demo doesn’t connect to outside apps, so these show how setup works. The import wizard works with your own files.</p>}
 
       <div className={p.connectors}>
+        <ConnectedAccounts manager={manager} demo={data.is_demo} />
         {(Object.keys(PROVIDERS) as Provider[]).map((key) => {
           const info = PROVIDERS[key];
           const c = data.connections.find((x) => x.provider === key);
