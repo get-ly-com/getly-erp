@@ -97,6 +97,16 @@ export const GROUPS = [
     ]
   },
   {
+    name: 'Banking and insurance',
+    sections: [
+      { name: 'Deposits', path: '/saas/accounting/deposits' },
+      { name: 'Teller', path: '/saas/accounting/teller' },
+      { name: 'Loan provisions', path: '/saas/accounting/loan-provisions' },
+      { name: 'Insurance', path: '/saas/accounting/insurance' },
+      { name: 'Claims', path: '/saas/accounting/claims' }
+    ]
+  },
+  {
     name: 'Reports and controls',
     sections: [
       { name: 'Reports', path: '/saas/accounting/reports' },
