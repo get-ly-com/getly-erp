@@ -22,7 +22,7 @@ export const RISK_CAP: Record<Risk, Level> = { low: 5, medium: 4, high: 3, criti
 export type Action = {
   id: string; name: string; risk: Risk; ceiling: Level; guard: string;
   // Live means a running agent exists today and its level comes from real decisions
-  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'close' | 'cash';
+  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'close' | 'cash';
 };
 export type ModuleAutonomy = { key: string; name: string; path: string; actions: Action[] };
 
@@ -142,6 +142,7 @@ export const MODULES: ModuleAutonomy[] = [
   ]},
   { key: 'contracts', name: 'Contracts', path: '/saas/contracts', actions: [
     a('renewal.remind', 'Remind before renewals and notice dates', 'low', 5, 'Notify only'),
+    a('renewal.decide', 'Recommend renew, renegotiate or end', 'medium', 3, 'From delivery, spend and payment history; you approve; emails sent from your own mail', 'renewals'),
     a('contract.sign', 'Sign contracts', 'critical', 1, 'Legal: always a person')
   ]},
   { key: 'analytics', name: 'Analytics', path: '/saas/analytics', actions: [

@@ -23,7 +23,7 @@ export default function AutopilotPage() {
   return <AppShell><Autopilot /></AppShell>;
 }
 
-type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'close' | 'cash';
+type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'close' | 'cash';
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
   id: string; agent: AgentKey; title: string; total: number; items: any[]; status: string; created_at: string;
@@ -42,6 +42,7 @@ const NAMES: Record<AgentKey, { name: string; icon: string; canAuto: boolean }> 
   credit: { name: 'Customer credit', icon: 'finance', canAuto: false },
   stock: { name: 'Stock balancing', icon: 'inventory', canAuto: true },
   chase: { name: 'Late deliveries', icon: 'inventory', canAuto: false },
+  renewals: { name: 'Contract renewals', icon: 'docs', canAuto: false },
   close: { name: 'Month-end close', icon: 'accounting', canAuto: false },
   cash: { name: 'Spare cash', icon: 'money', canAuto: false }
 };
@@ -267,6 +268,7 @@ type LearnData = { lessons: Lesson[]; reasons: Record<string, number>; outcomes:
 const REASONS: Record<string, string> = { wrong_timing: 'Wrong timing', wrong_amount: 'Wrong amount', wrong_items: 'Wrong customers or items', not_needed: 'Not needed', other: 'Something else' };
 const lessonText = (l: Lesson) => {
   if (l.kind === 'skip') {
+    if (l.agent === 'renewals') return `Don’t propose ${l.subject_label || 'this contract'}: you skipped it ${l.hits} times`;
     if (l.agent === 'chase') return `Don’t chase ${l.subject_label || 'this supplier'}: you skipped them ${l.hits} times`;
     if (l.agent === 'stock') return `Don’t move ${l.subject_label || 'this item'}: you skipped it ${l.hits} times`;
     if (l.agent === 'credit') return `Don’t propose invoicing ${l.subject_label || 'this customer'}: you skipped them ${l.hits} times`;
