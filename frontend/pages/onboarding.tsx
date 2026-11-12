@@ -240,8 +240,8 @@ export default function Onboarding() {
   // Rules turn the Business DNA into a tier and a reason per module; the owner accepts or rejects each
   const recs = useMemo(() => {
     const focus: string[] = (found?.edge.erp_focus || []).flatMap((f) => FOCUS.filter(([re]) => re.test(f)).map(([, k]) => k));
-    return recommend(dna, { industry: `${industry} ${industryName} ${found?.profile.industry || ''}`, focus }, new Set(PICKABLE.map((p) => p.key)));
-  }, [dna, industry, found]);
+    return recommend(dna, { industry: `${industry} ${overview?.industries.find((i) => i.code === industry)?.name || ''} ${found?.profile.industry || ''}`, focus }, new Set(PICKABLE.map((p) => p.key)));
+  }, [dna, industry, found, overview]);
   useEffect(() => {
     if (touched || !found) return;
     setModules(recs.filter((x) => x.tier === 'required' || x.tier === 'recommended').map((x) => x.key));
