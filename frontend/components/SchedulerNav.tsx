@@ -5,6 +5,7 @@ export const SECTIONS = [
   { name: 'Bookings', path: '/saas/scheduler' },
   { name: 'Services', path: '/saas/scheduler/services' },
   { name: 'Hotel', path: '/saas/scheduler/hotel' },
+  { name: 'Hotel chain', path: '/saas/scheduler/chain' },
   { name: 'Patients', path: '/saas/scheduler/patients' },
   { name: 'Lab', path: '/saas/scheduler/lab' },
   { name: 'Follow-up', path: '/saas/scheduler/follow-up' },
