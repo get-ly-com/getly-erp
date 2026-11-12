@@ -1104,5 +1104,129 @@
    "Overtime and night-rate pay rules",
    "Client portal for incident reports"
   ]
+ },
+ {
+  "code": "bank_coop",
+  "name": "Bank, credit union and co-operative",
+  "sector": "Non-profit and finance",
+  "description": "Deposit-taking institutions: savings and fixed deposits with interest, teller tills with cash counts, two-person approval above your limit, and loan loss provisions from your own rates.",
+  "vocabulary": {
+   "customer": "Member",
+   "customers": "Members",
+   "item": "Product",
+   "items": "Products",
+   "order": "Transaction",
+   "project": "Branch"
+  },
+  "kpis": [
+   "Total deposits",
+   "Interest owed to depositors",
+   "Till differences",
+   "Transactions waiting for approval",
+   "Loan loss provision"
+  ],
+  "roles": [
+   "Manager",
+   "Teller",
+   "Approver",
+   "Loan officer",
+   "Accounts"
+  ],
+  "workflows": [
+   {
+    "title": "Set your approval limit and interest day basis",
+    "href": "/saas/accounting/deposits"
+   },
+   {
+    "title": "Add savings and fixed deposit products",
+    "href": "/saas/accounting/deposits"
+   },
+   {
+    "title": "Open a test member account",
+    "href": "/saas/accounting/deposits"
+   },
+   {
+    "title": "Open a till and take a deposit",
+    "href": "/saas/accounting/teller"
+   },
+   {
+    "title": "Close the till with a cash count",
+    "href": "/saas/accounting/teller"
+   },
+   {
+    "title": "Enter loan provision rates and post the provision",
+    "href": "/saas/accounting/loan-provisions"
+   }
+  ],
+  "coming": [
+   "Core banking links (card switch, ATM, SWIFT and local payment rails)",
+   "Know-your-customer checks and anti-money-laundering screening",
+   "Regulatory returns and capital adequacy reports",
+   "Expected credit loss models beyond your own rates by days overdue",
+   "Cheque clearing",
+   "Member self-service banking app"
+  ]
+ },
+ {
+  "code": "insurer",
+  "name": "Insurance company",
+  "sector": "Non-profit and finance",
+  "description": "Insurers carrying the risk: products by line, policies with instalment premiums, unearned premium reserve, claims with reserves, approval and payment, and a reinsurance share.",
+  "vocabulary": {
+   "customer": "Policyholder",
+   "customers": "Policyholders",
+   "item": "Product",
+   "items": "Products",
+   "order": "Policy",
+   "project": "Line"
+  },
+  "kpis": [
+   "Written premium",
+   "Unearned premium",
+   "Open claims",
+   "Claim reserves",
+   "Loss ratio"
+  ],
+  "roles": [
+   "Manager",
+   "Underwriter",
+   "Claims handler",
+   "Approver",
+   "Accounts"
+  ],
+  "workflows": [
+   {
+    "title": "Set the claim approval limit",
+    "href": "/saas/accounting/insurance"
+   },
+   {
+    "title": "Add insurance products by line",
+    "href": "/saas/accounting/insurance"
+   },
+   {
+    "title": "Issue a test policy and bill the premium",
+    "href": "/saas/accounting/insurance"
+   },
+   {
+    "title": "Notify a claim and set its reserve",
+    "href": "/saas/accounting/claims"
+   },
+   {
+    "title": "Approve and pay the claim",
+    "href": "/saas/accounting/claims"
+   },
+   {
+    "title": "Post the unearned premium reserve",
+    "href": "/saas/accounting/insurance"
+   }
+  ],
+  "coming": [
+   "Rating engines and online quotes",
+   "IFRS 17 measurement models",
+   "Reinsurance treaty accounts and bordereaux",
+   "Broker and agent commission statements",
+   "Regulator solvency returns",
+   "Policyholder self-service portal"
+  ]
  }
 ]
