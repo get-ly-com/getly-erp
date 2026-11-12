@@ -13,6 +13,7 @@ export const SECTIONS = [
   { name: 'Reports', path: '/saas/scheduler/reports' },
   { name: 'Hours', path: '/saas/scheduler/hours' },
   { name: 'Clinical', path: '/saas/scheduler/clinical' },
+  { name: 'Funeral cases', path: '/saas/scheduler/funeral' },
   { name: 'Settings', path: '/saas/scheduler/settings' }
 ];
 

@@ -6,6 +6,7 @@ export const SECTIONS = [
   { name: 'Org chart', path: '/saas/hr/org-chart' },
   { name: 'Leave', path: '/saas/hr/leave' },
   { name: 'Attendance', path: '/saas/hr/attendance' },
+  { name: 'Guarding', path: '/saas/hr/security' },
   { name: 'Expenses', path: '/saas/hr/expenses' },
   { name: 'Payroll', path: '/saas/hr/payroll' },
   { name: 'Payroll rules', path: '/saas/hr/payroll-rules' },
@@ -20,6 +21,7 @@ export const SECTIONS = [
 
 // A record's own page belongs to its section, for example a job to Recruitment
 const sectionOf = (pathname: string) => {
+  if (pathname === '/saas/hr/patrol') return '/saas/hr/security';
   if (pathname.startsWith('/saas/hr/recruitment')) return '/saas/hr/recruitment';
   if (pathname === '/saas/hr/learning/paths') return pathname;
   if (pathname.startsWith('/saas/hr/learning')) return '/saas/hr/learning';
