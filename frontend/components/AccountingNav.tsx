@@ -54,7 +54,10 @@ export const GROUPS = [
       { name: 'Allocations', path: '/saas/accounting/allocations' },
       { name: 'Cost centers', path: '/saas/accounting/cost-centers' },
       { name: 'Funds', path: '/saas/accounting/funds' },
-      { name: 'Grants', path: '/saas/accounting/grants' }
+      { name: 'Grants', path: '/saas/accounting/grants' },
+      { name: 'Appropriations', path: '/saas/accounting/appropriations' },
+      { name: 'Permits and licences', path: '/saas/accounting/permits' },
+      { name: 'Grants we award', path: '/saas/accounting/grants-awarded' }
     ]
   },
   {
