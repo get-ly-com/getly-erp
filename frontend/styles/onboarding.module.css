@@ -157,3 +157,6 @@
 .t_recommended { background: rgba(48, 164, 108, .14) !important; }
 .t_skip { opacity: .7; }
 .tally { display: block; font-size: 20px; margin-bottom: 4px; }
+.rec em { justify-self: start; display: inline-block; width: fit-content; }
+.depth { justify-items: start; }
+@media (prefers-reduced-motion: reduce) { .pulse, .log li, .rec, .depth { animation: none !important; transition: none !important; } }
