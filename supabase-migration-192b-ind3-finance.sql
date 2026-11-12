@@ -451,7 +451,7 @@ BEGIN
   SELECT min_balance INTO v_min FROM accounting.deposit_products WHERE id = a.product_id;
   IF t.kind = 'withdrawal' THEN
     IF a.kind = 'fixed' AND t.txn_date < a.maturity_date THEN RAISE EXCEPTION 'A fixed deposit pays out on or after %', a.maturity_date; END IF;
-    IF a.balance - t.amount < CASE WHEN a.kind = 'fixed' THEN 0 ELSE coalesce(v_min, 0) END THEN
+    IF a.balance - t.amount < (CASE WHEN a.kind = 'fixed' THEN 0 ELSE coalesce(v_min, 0) END) THEN
       RAISE EXCEPTION 'Not enough in the account: balance %, minimum to keep %', a.balance, CASE WHEN a.kind = 'fixed' THEN 0 ELSE coalesce(v_min, 0) END;
     END IF;
   END IF;
