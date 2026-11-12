@@ -4,14 +4,20 @@ import { useRouter } from 'next/router';
 export const SECTIONS = [
   { name: 'Bookings', path: '/saas/scheduler' },
   { name: 'Services', path: '/saas/scheduler/services' },
+  { name: 'Hotel', path: '/saas/scheduler/hotel' },
+  { name: 'Patients', path: '/saas/scheduler/patients' },
+  { name: 'Lab', path: '/saas/scheduler/lab' },
   { name: 'Follow-up', path: '/saas/scheduler/follow-up' },
   { name: 'Reports', path: '/saas/scheduler/reports' },
   { name: 'Hours', path: '/saas/scheduler/hours' },
+  { name: 'Clinical', path: '/saas/scheduler/clinical' },
   { name: 'Settings', path: '/saas/scheduler/settings' }
 ];
 
 export default function SchedulerNav() {
-  const { pathname } = useRouter();
+  const { pathname: raw } = useRouter();
+  // A guest folio belongs to the Hotel page
+  const pathname = raw === '/saas/scheduler/folio' ? '/saas/scheduler/hotel' : raw;
   return (
     <nav className="subnav">
       {SECTIONS.map(({ name, path }) => (

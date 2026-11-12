@@ -12,6 +12,10 @@ export const GROUPS = [
       { name: 'Bins and cycle counts', path: '/saas/inventory/bins' },
       { name: 'Stock counts', path: '/saas/inventory/counts' },
       { name: 'Expiry dates', path: '/saas/inventory/expiry' },
+      { name: 'Serial numbers', path: '/saas/inventory/serials' },
+      { name: 'Client assets', path: '/saas/inventory/assets' },
+      { name: 'Client-owned stock', path: '/saas/inventory/client-stock' },
+      { name: 'Warehouse receipts', path: '/saas/inventory/commodity' },
       { name: 'Stock value', path: '/saas/inventory/valuation' },
       { name: 'Net realisable value', path: '/saas/inventory/nrv' },
       { name: 'Profit by product', path: '/saas/inventory/profit' }
@@ -24,13 +28,17 @@ export const GROUPS = [
       { name: 'Quotes', path: '/saas/inventory/quotes' },
       { name: 'Goods in', path: '/saas/inventory/receiving' },
       { name: 'Three-way match', path: '/saas/inventory/matching' },
+      { name: 'Landed costs', path: '/saas/inventory/landed-costs' },
+      { name: 'Letters of credit', path: '/saas/inventory/letters-of-credit' },
+      { name: 'HS customs codes', path: '/saas/inventory/hs-codes' },
       { name: 'Suppliers', path: '/saas/inventory/suppliers' }
     ]
   },
   {
     name: 'Shipping',
     sections: [
-      { name: 'Pick, pack and ship', path: '/saas/inventory/shipping' }
+      { name: 'Pick, pack and ship', path: '/saas/inventory/shipping' },
+      { name: 'Van sales', path: '/saas/inventory/vans' }
     ]
   },
   {

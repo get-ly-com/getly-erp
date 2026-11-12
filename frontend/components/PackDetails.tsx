@@ -99,8 +99,17 @@ export function IndustryDetails({ pack }: { pack: IndustryPack }) {
       {(pack.items || []).length > 0 && (
         <div className="card"><h3>Starter items</h3><p>{pack.items!.map((i) => i.name).join(', ')}</p></div>
       )}
+      {pack.vocabulary && (
+        <div className="card"><h3>Your words</h3><p>GET-LY will say <strong>{pack.vocabulary.customers}</strong>, <strong>{pack.vocabulary.items}</strong> and <strong>{pack.vocabulary.order}</strong> where it fits.</p></div>
+      )}
+      {(pack.roles || []).length > 0 && (
+        <div className="card"><h3>Typical roles</h3><p>{pack.roles!.join(', ')}</p></div>
+      )}
       {(pack.workflows || []).length > 0 && (
-        <div className="card"><h3>Suggested routines</h3><ul>{pack.workflows!.map((w) => <li key={w}>{w}</li>)}</ul></div>
+        <div className="card"><h3>Go-live checklist</h3><ul>{pack.workflows!.map((w) => <li key={w}>{w}</li>)}</ul></div>
+      )}
+      {(pack.coming || []).length > 0 && (
+        <div className="card"><h3>Not in GET-LY yet</h3><p className="muted">Your industry often needs these. We&rsquo;re building them; everything else works today.</p><ul>{pack.coming!.map((c) => <li key={c}>{c}</li>)}</ul></div>
       )}
       {(pack.kpis || []).length > 0 && (
         <div className="card"><h3>Numbers to watch</h3><ul>{pack.kpis!.map((k) => <li key={k}>{k}</li>)}</ul></div>

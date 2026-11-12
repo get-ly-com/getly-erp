@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import BrainTodayCard from '@/components/BrainTodayCard';
 import BusinessPulse from '@/components/BusinessPulse';
+import IndustryStart from '@/components/IndustryStart';
 import { celebrate } from '@/components/Celebrate';
 import EdgeCard from '@/components/EdgeCard';
 import EmptyState from '@/components/EmptyState';
@@ -93,6 +94,7 @@ function TodayPage() {
       </header>
 
       {tenant && <BusinessPulse tenant={tenant} />}
+      {tenant && <IndustryStart tenant={tenant} />}
 
       {focus ? (
         <div className="today-main" style={{ maxWidth: 760 }}>

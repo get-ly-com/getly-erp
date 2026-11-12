@@ -27,6 +27,7 @@ import { SECTIONS as REVENUE } from '@/components/RevenueNav';
 import { SECTIONS as TRAVEL } from '@/components/TravelNav';
 import { SECTIONS as SPEND } from '@/components/SpendNav';
 import { SECTIONS as COMP } from '@/components/CompNav';
+import { SECTIONS as SCHOOL } from '@/components/SchoolNav';
 
 export type Section = { name: string; path: string };
 export type SectionGroup = { name: string; sections: Section[] };
@@ -62,6 +63,7 @@ const P = {
   projects: { key: 'projects', name: 'Projects', path: '/saas/projects', icon: 'projects', key2: 'j', sections: PROJECTS, words: 'tasks board kanban timesheet time tracking billable hours jobs' },
   docs: { key: 'docs', name: 'Documents', path: '/saas/docs', icon: 'docs', key2: 'o', sections: DOCS, words: 'files folders knowledge base wiki e-sign signature contracts' },
   field: { key: 'field', name: 'Field service', path: '/saas/field', icon: 'field', key2: 'f', sections: FIELD, words: 'jobs dispatch technicians visits repairs service calls' },
+  school: { key: 'school', name: 'School', path: '/saas/school', icon: 'docs', sections: SCHOOL, words: 'school students classes sections attendance register absence report cards marks grades terms subjects parents guardians fees education' },
   subscriptions: { key: 'subscriptions', name: 'Subscriptions', path: '/saas/subscriptions', icon: 'subscriptions', key2: 'r', sections: SUBSCRIPTIONS, words: 'recurring billing mrr plans rentals churn' },
   discuss: { key: 'discuss', name: 'Team chat', path: '/saas/discuss', icon: 'discuss', key2: 'k', sections: DISCUSS, words: 'messages channels team slack dm' },
   workforce: { key: 'workforce', name: 'Hiring', path: '/saas/workforce', icon: 'workforce', key2: 'w', sections: WORKFORCE, words: 'recruitment candidates contractors freelancers jobs agency' },
@@ -114,6 +116,7 @@ export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: 'Money', items: [P.accounting, P.finance, P.revenue, P.spend, P.inventory, P.subscriptions, P.procurement, P.supply_chain, P.tax] },
   { label: 'Operations', items: [P.projects, P.field, P.manufacturing, P.iot, P.contracts] },
   { label: 'People', items: [P.hr, P.compensation, P.workforce, P.travel, P.scheduler, P.meetings, P.learning] },
+  { label: 'Education', items: [P.school] },
   { label: 'Insights', items: [P.analytics, P.forecasting, P.planning, P.scenarios] },
   { label: 'Governance', items: [P.governance, P.compliance, P.audit, P.sustainability] },
   { label: 'Workspace', items: [P.setup, P.discuss, P.docs, P.integrations, P.developer_api, P.import, P.countries, P.mobile, P.partners_portal] }

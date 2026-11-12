@@ -11,6 +11,7 @@ export const GROUPS = [
       { name: 'Automatic reminders', path: '/saas/accounting/reminders' },
       { name: 'Statements', path: '/saas/accounting/statements' },
       { name: 'Recurring invoices', path: '/saas/accounting/recurring' },
+      { name: 'Instalment plans', path: '/saas/accounting/instalments' },
       { name: 'Revenue schedules', path: '/saas/accounting/revenue' }
     ]
   },
@@ -51,7 +52,9 @@ export const GROUPS = [
       { name: 'Budgets', path: '/saas/accounting/budgets' },
       { name: 'Planning', path: '/saas/accounting/planning' },
       { name: 'Allocations', path: '/saas/accounting/allocations' },
-      { name: 'Cost centers', path: '/saas/accounting/cost-centers' }
+      { name: 'Cost centers', path: '/saas/accounting/cost-centers' },
+      { name: 'Funds', path: '/saas/accounting/funds' },
+      { name: 'Grants', path: '/saas/accounting/grants' }
     ]
   },
   {
@@ -81,12 +84,22 @@ export const GROUPS = [
     ]
   },
   {
+    name: 'Property and lending',
+    sections: [
+      { name: 'Rent roll', path: '/saas/accounting/rent-roll' },
+      { name: 'Unit availability', path: '/saas/accounting/unit-board' },
+      { name: 'Loans', path: '/saas/accounting/loans' },
+      { name: 'Portfolio at risk', path: '/saas/accounting/portfolio-at-risk' }
+    ]
+  },
+  {
     name: 'Reports and controls',
     sections: [
       { name: 'Reports', path: '/saas/accounting/reports' },
       { name: 'Month-end close', path: '/saas/accounting/close' },
       { name: 'Period end', path: '/saas/accounting/period-end' },
       { name: 'Company group', path: '/saas/accounting/group' },
+      { name: 'Practice (all clients)', path: '/saas/accounting/practice' },
       { name: 'Controls', path: '/saas/accounting/controls' },
       { name: 'Segregation of duties', path: '/saas/accounting/sod' },
       { name: 'Anomalies', path: '/saas/accounting/anomalies' }

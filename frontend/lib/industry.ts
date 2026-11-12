@@ -1,0 +1,53 @@
+import { useEffect, useState } from 'react';
+import { rpc } from './db';
+import { store } from './ui';
+
+// The company's industry (migration 170): the words it uses, the numbers that matter to it,
+// its go-live checklist and what it still needs that GET-LY doesn't do yet.
+// Kept on this device so the app speaks the company's language from the first paint.
+
+export type Words = { customer: string; customers: string; item: string; items: string; order: string; project: string };
+export type Step = { step: number; title: string; done: boolean };
+export type MyIndustry = {
+  code: string | null; name?: string; sector?: string; vocabulary?: Words; kpis?: string[]; roles?: string[];
+  modules?: string[]; coming?: string[]; hidden?: boolean; checklist?: Step[];
+};
+
+export const DEFAULT_WORDS: Words = { customer: 'Customer', customers: 'Customers', item: 'Item', items: 'Items', order: 'Order', project: 'Project' };
+
+const key = (tenant: string) => `getly.industry.v1:${tenant}`;
+const listeners = new Set<(v: MyIndustry) => void>();
+
+export function setIndustryCache(tenant: string, value: MyIndustry) {
+  store.set(key(tenant), value);
+  listeners.forEach((l) => l(value));
+}
+
+export function useIndustry(tenant: string) {
+  const [industry, setIndustry] = useState<MyIndustry | null>(null);
+  useEffect(() => {
+    if (!tenant) return;
+    const cached = store.get<MyIndustry | null>(key(tenant), null);
+    if (cached) setIndustry(cached);
+    let live = true;
+    rpc<MyIndustry>('core', 'my_industry')
+      .then((v) => { if (live) setIndustryCache(tenant, v); })
+      .catch(() => null);
+    const l = (v: MyIndustry) => { if (live) setIndustry(v); };
+    listeners.add(l);
+    return () => { live = false; listeners.delete(l); };
+  }, [tenant]);
+  return industry;
+}
+
+export function wordsOf(industry: MyIndustry | null | undefined): Words {
+  return { ...DEFAULT_WORDS, ...(industry?.vocabulary || {}) };
+}
+
+export type CatalogIndustry = {
+  code: string; name: string; sector: string; summary: string; readiness: 'ready' | 'core_ready';
+  coming: string[]; modules: string[]; customers: string | null;
+};
+export type Catalog = { industries: CatalogIndustry[]; countries: number; industry_count: number; combinations: number };
+
+export const industryCatalog = () => rpc<Catalog>('core', 'industry_catalog', {}, false);
