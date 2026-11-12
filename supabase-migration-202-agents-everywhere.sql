@@ -23,6 +23,22 @@ RETURNS TEXT[] LANGUAGE sql STABLE SET search_path TO '' AS $$
     || coalesce((SELECT array_agg(key ORDER BY created_at, key) FROM planning.agent_registry), '{}');
 $$;
 
+-- The agent columns had fixed CHECK lists; check against the registry-aware list with a trigger instead.
+CREATE OR REPLACE FUNCTION planning.check_agent_key() RETURNS trigger LANGUAGE plpgsql SET search_path TO '' AS $$
+BEGIN
+  IF NOT (NEW.agent = ANY (planning.agent_keys(true))) THEN RAISE EXCEPTION 'Unknown agent %', NEW.agent USING ERRCODE = '23514'; END IF;
+  RETURN NEW;
+END $$;
+ALTER TABLE brain.agent_policies DROP CONSTRAINT IF EXISTS agent_policies_agent_check;
+ALTER TABLE planning.agent_settings DROP CONSTRAINT IF EXISTS agent_settings_agent_check;
+ALTER TABLE planning.agent_proposals DROP CONSTRAINT IF EXISTS agent_proposals_agent_check;
+DROP TRIGGER IF EXISTS check_agent_key ON brain.agent_policies;
+DROP TRIGGER IF EXISTS check_agent_key ON planning.agent_settings;
+DROP TRIGGER IF EXISTS check_agent_key ON planning.agent_proposals;
+CREATE TRIGGER check_agent_key BEFORE INSERT OR UPDATE OF agent ON brain.agent_policies FOR EACH ROW EXECUTE FUNCTION planning.check_agent_key();
+CREATE TRIGGER check_agent_key BEFORE INSERT OR UPDATE OF agent ON planning.agent_settings FOR EACH ROW EXECUTE FUNCTION planning.check_agent_key();
+CREATE TRIGGER check_agent_key BEFORE INSERT OR UPDATE OF agent ON planning.agent_proposals FOR EACH ROW EXECUTE FUNCTION planning.check_agent_key();
+
 -- Replace the hard-coded agent lists with the registry-aware one.
 DO $x$ DECLARE f RECORD; src TEXT; out TEXT;
   core TEXT := '''collections'', ''purchasing'', ''close'',( ''cash'',)? ''banking'', ''triage'', ''bills'', ''expenses'', ''payroll'', ''credit'', ''stock'', ''chase'', ''renewals'', ''quotes'', ''season'', ''ship'', ''winback'', ''margin'', ''billcheck'', ''prepay'', ''markdown'', ''payready'', ''cashwatch''';
