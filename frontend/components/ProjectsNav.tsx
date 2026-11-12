@@ -10,7 +10,8 @@ export const SECTIONS = [
   { name: 'Contracts', path: '/saas/projects/contracts' },
   { name: 'Legal', path: '/saas/projects/legal' },
   { name: 'Farm', path: '/saas/projects/farm' },
-  { name: 'Fishing', path: '/saas/projects/fishing' }
+  { name: 'Fishing', path: '/saas/projects/fishing' },
+  { name: 'Media', path: '/saas/projects/media' }
 ];
 
 export default function ProjectsNav() {
