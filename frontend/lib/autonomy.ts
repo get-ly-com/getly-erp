@@ -22,7 +22,7 @@ export const RISK_CAP: Record<Risk, Level> = { low: 5, medium: 4, high: 3, criti
 export type Action = {
   id: string; name: string; risk: Risk; ceiling: Level; guard: string;
   // Live means a running agent exists today and its level comes from real decisions
-  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'close' | 'cash';
+  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'close' | 'cash';
 };
 export type ModuleAutonomy = { key: string; name: string; path: string; actions: Action[] };
 
@@ -46,7 +46,8 @@ export const MODULES: ModuleAutonomy[] = [
   { key: 'inventory', name: 'Inventory', path: '/saas/inventory', actions: [
     a('po.reorder', 'Draft reorder purchase orders', 'medium', 4, 'Spend limit per run; last price paid', 'purchasing'),
     a('stock.adjust', 'Fix stock counts after cycle count', 'medium', 3, 'Variance under 2% only'),
-    a('stock.transfer', 'Rebalance stock between locations', 'medium', 4, 'Tops up locations under 7 days of cover to 14; source keeps 14 days and the main location its reorder level', 'stock')
+    a('stock.transfer', 'Rebalance stock between locations', 'medium', 4, 'Tops up locations under 7 days of cover to 14; source keeps 14 days and the main location its reorder level', 'stock'),
+    a('season.buy', 'Buy ahead of busy months', 'medium', 3, 'Seasonal forecast from your sales history; covers lead time plus a month; makes purchase requests, not orders', 'season')
   ]},
   { key: 'procurement', name: 'Procurement', path: '/saas/procurement', actions: [
     a('rfq.send', 'Send requests for quote to suppliers', 'low', 4, 'Approved supplier list only'),
