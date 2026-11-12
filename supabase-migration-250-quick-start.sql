@@ -24,10 +24,10 @@ DECLARE
   r RECORD;
 BEGIN
   PERFORM accounting.require_member(p_tenant);
-  IF p_modules && ARRAY['crm', 'shop', 'pos', 'marketing'] THEN v_on := v_on || 'sales_ops'; END IF;
-  IF p_modules && ARRAY['inventory', 'procurement', 'manufacturing', 'supply_chain'] THEN v_on := v_on || 'inventory'; END IF;
-  IF p_modules && ARRAY['chat', 'field'] THEN v_on := v_on || 'support'; END IF;
-  IF coalesce(p_size, '1') <> '1' THEN v_on := v_on || 'hr'; END IF;
+  IF p_modules && ARRAY['crm', 'shop', 'pos', 'marketing'] THEN v_on := array_append(v_on, 'sales_ops'); END IF;
+  IF p_modules && ARRAY['inventory', 'procurement', 'manufacturing', 'supply_chain'] THEN v_on := array_append(v_on, 'inventory'); END IF;
+  IF p_modules && ARRAY['chat', 'field'] THEN v_on := array_append(v_on, 'support'); END IF;
+  IF coalesce(p_size, '1') <> '1' THEN v_on := array_append(v_on, 'hr'); END IF;
   FOR r IN SELECT code FROM core.ai_agents LOOP
     INSERT INTO core.ai_agent_settings (tenant_id, agent, mode, updated_by, updated_at)
     VALUES (p_tenant, r.code, CASE WHEN r.code = ANY (v_on) THEN 'suggest' ELSE 'off' END, auth.uid(), now())
@@ -45,7 +45,7 @@ DECLARE
   v_cust UUID;
   v_id UUID;
   v_names TEXT[] := ARRAY['Sample: Northwind Traders', 'Sample: Blue Harbor Cafe', 'Sample: Atlas Builders'];
-  v_inv JSONB := '[[0,1200,"paid",-40,-30],[0,850,"sent",-35,-5],[1,430,"sent",-12,18],[2,2600,"sent",-50,-20],[1,640,"paid",-25,-10],[2,1900,"draft",-2,28]]';
+  v_inv JSONB := '[[0,1200,"sent",-40,-30],[0,850,"sent",-35,-5],[1,430,"sent",-12,18],[2,2600,"sent",-50,-20],[1,640,"sent",-8,22],[2,1900,"draft",-2,28]]';
   v_exp JSONB := '[["Rent",900,-28],["Software",120,-20],["Utilities",210,-14],["Travel",340,-6]]';
   v_custs UUID[] := '{}';
   e JSONB;
@@ -64,14 +64,15 @@ BEGIN
   END LOOP;
   FOR e IN SELECT * FROM jsonb_array_elements(v_inv) LOOP
     n := n + 1;
-    INSERT INTO accounting.invoices (tenant_id, invoice_number, amount, subtotal, status, description, customer_id, customer_name,
-      invoice_date, due_date, currency, amount_paid, paid_at)
-    VALUES (p_tenant, 'SAMPLE-' || lpad(n::text, 3, '0'), (e->>1)::numeric, (e->>1)::numeric, e->>2, 'Sample invoice',
+    -- Invoices always start as drafts (prepare_invoice); the sample ones are then marked sent
+    INSERT INTO accounting.invoices (tenant_id, invoice_number, amount, description, customer_id, customer_name,
+      invoice_date, due_date, currency, line_items)
+    VALUES (p_tenant, 'SAMPLE-' || to_char(clock_timestamp(), 'YYMMDDHH24MISSMS') || '-' || n, (e->>1)::numeric, 'Sample invoice',
       v_custs[(e->>0)::int + 1], v_names[(e->>0)::int + 1],
       current_date + (e->>3)::int, current_date + (e->>4)::int, v_cur,
-      CASE WHEN e->>2 = 'paid' THEN (e->>1)::numeric ELSE 0 END,
-      CASE WHEN e->>2 = 'paid' THEN now() ELSE NULL END)
+      jsonb_build_array(jsonb_build_object('description', 'Sample service', 'quantity', 1, 'unit_price', (e->>1)::numeric)))
     RETURNING id INTO v_id;
+    IF e->>2 <> 'draft' THEN UPDATE accounting.invoices SET status = 'sent' WHERE id = v_id; END IF;
     INSERT INTO accounting.sample_rows (tenant_id, kind, ref_id) VALUES (p_tenant, 'invoice', v_id);
   END LOOP;
   FOR e IN SELECT * FROM jsonb_array_elements(v_exp) LOOP
@@ -86,19 +87,21 @@ CREATE OR REPLACE FUNCTION accounting.remove_sample_data(p_tenant UUID)
 RETURNS JSON LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''
 AS $$
 DECLARE
-  v_left INT;
+  v_void INT;
 BEGIN
   PERFORM accounting.require_member(p_tenant);
-  DELETE FROM accounting.invoices WHERE tenant_id = p_tenant AND id IN (SELECT ref_id FROM accounting.sample_rows WHERE tenant_id = p_tenant AND kind = 'invoice');
+  -- Sent invoices cannot be deleted (protect_posted_invoice), so they are voided and kept for the audit trail
+  UPDATE accounting.invoices SET status = 'void' WHERE tenant_id = p_tenant AND status <> 'draft' AND status <> 'void'
+    AND id IN (SELECT ref_id FROM accounting.sample_rows WHERE tenant_id = p_tenant AND kind = 'invoice');
+  GET DIAGNOSTICS v_void = ROW_COUNT;
+  DELETE FROM accounting.invoices WHERE tenant_id = p_tenant AND status = 'draft'
+    AND id IN (SELECT ref_id FROM accounting.sample_rows WHERE tenant_id = p_tenant AND kind = 'invoice');
   DELETE FROM accounting.expenses WHERE tenant_id = p_tenant AND id IN (SELECT ref_id FROM accounting.sample_rows WHERE tenant_id = p_tenant AND kind = 'expense');
   DELETE FROM accounting.customers c WHERE c.tenant_id = p_tenant
     AND c.id IN (SELECT ref_id FROM accounting.sample_rows WHERE tenant_id = p_tenant AND kind = 'customer')
     AND NOT EXISTS (SELECT 1 FROM accounting.invoices i WHERE i.customer_id = c.id);
-  DELETE FROM accounting.sample_rows s WHERE s.tenant_id = p_tenant AND NOT EXISTS (
-    SELECT 1 FROM accounting.invoices WHERE id = s.ref_id UNION ALL SELECT 1 FROM accounting.expenses WHERE id = s.ref_id
-    UNION ALL SELECT 1 FROM accounting.customers WHERE id = s.ref_id);
-  SELECT count(*) INTO v_left FROM accounting.sample_rows WHERE tenant_id = p_tenant;
-  RETURN json_build_object('removed', true, 'left', v_left);
+  DELETE FROM accounting.sample_rows WHERE tenant_id = p_tenant;
+  RETURN json_build_object('removed', true, 'voided', v_void, 'left', 0);
 END $$;
 
 CREATE OR REPLACE FUNCTION accounting.has_sample_data(p_tenant UUID)
