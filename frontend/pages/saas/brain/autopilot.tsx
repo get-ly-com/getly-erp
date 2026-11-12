@@ -23,7 +23,7 @@ export default function AutopilotPage() {
   return <AppShell><Autopilot /></AppShell>;
 }
 
-type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'close' | 'cash';
+type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'ship' | 'close' | 'cash';
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
   id: string; agent: AgentKey; title: string; total: number; items: any[]; status: string; created_at: string;
@@ -45,6 +45,7 @@ const NAMES: Record<AgentKey, { name: string; icon: string; canAuto: boolean }> 
   renewals: { name: 'Contract renewals', icon: 'docs', canAuto: false },
   quotes: { name: 'Cold quotes', icon: 'invoice', canAuto: false },
   season: { name: 'Seasonal buying', icon: 'inventory', canAuto: false },
+  ship: { name: 'Late deliveries', icon: 'inventory', canAuto: false },
   close: { name: 'Month-end close', icon: 'accounting', canAuto: false },
   cash: { name: 'Spare cash', icon: 'money', canAuto: false }
 };
@@ -270,6 +271,7 @@ type LearnData = { lessons: Lesson[]; reasons: Record<string, number>; outcomes:
 const REASONS: Record<string, string> = { wrong_timing: 'Wrong timing', wrong_amount: 'Wrong amount', wrong_items: 'Wrong customers or items', not_needed: 'Not needed', other: 'Something else' };
 const lessonText = (l: Lesson) => {
   if (l.kind === 'skip') {
+    if (l.agent === 'ship') return `Don’t flag late orders for ${l.subject_label || 'this customer'}: you skipped them ${l.hits} times`;
     if (l.agent === 'season') return `Don’t buy ${l.subject_label || 'this item'} ahead of busy months: you skipped it ${l.hits} times`;
     if (l.agent === 'quotes') return `Don’t chase quotes for ${l.subject_label || 'this customer'}: you skipped them ${l.hits} times`;
     if (l.agent === 'renewals') return `Don’t propose ${l.subject_label || 'this contract'}: you skipped it ${l.hits} times`;
