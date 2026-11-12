@@ -10,7 +10,7 @@ import { toast } from '@/components/Toast';
 import { Centre, Reminders, TIER_LABEL, Tier, detectTier, measure } from '@/lib/command';
 import { rpc } from '@/lib/db';
 import { PortfolioData } from '@/lib/portfolio';
-import { Market, Overview, forecast, money, shortDay } from '@/lib/treasury';
+import { Market, Overview, cockpitWeeks, forecast, money, shortDay } from '@/lib/treasury';
 import s from '@/styles/finance.module.css';
 import c from '@/styles/finance-command.module.css';
 
@@ -80,12 +80,8 @@ function CommandApp() {
   const sofr = market?.sofr?.rate ?? null;
   const tbill = market?.curve?.points.find((p) => p.tenor === '3M')?.yld ?? null;
   // Prefer the full server forecast (payroll, leases, recurring, adjustments); the in-browser one misses those.
-  const weeks = useMemo(() => {
-    const full = cockpit?.forecast?.weeks;
-    if (full && full.length > 1) return full.map((w) => ({ start: String(w.start), end: String(w.end), opening: Number(w.opening),
-      receipts: Number(w.receipts), payments: Number(w.receipts) - Number(w.net), net: Number(w.net), closing: Number(w.closing), flows: [] }));
-    return overview ? forecast(overview, sofr, true) : [];
-  }, [cockpit, overview, sofr]);
+  // Prefer the full server forecast (payroll, leases, recurring, adjustments); the in-browser one misses those.
+  const weeks = useMemo(() => cockpitWeeks(cockpit) ?? (overview ? forecast(overview, sofr, true) : []), [cockpit, overview, sofr]);
   const m = useMemo(() => (centre && overview ? measure({ centre, overview, weeks, portfolio, tbill, sofr, reminders }) : null), [centre, overview, weeks, portfolio, tbill, sofr, reminders]);
 
   if (error) {

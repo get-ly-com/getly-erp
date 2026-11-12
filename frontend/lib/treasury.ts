@@ -137,3 +137,12 @@ export const shortDay = (value: string) =>
 
 // Currencies most companies trade in, shown on the rates board
 export const MAJORS = ['EUR', 'GBP', 'JPY', 'CAD', 'AUD', 'CHF', 'CNY', 'INR', 'MXN', 'SGD', 'HKD', 'USD'];
+
+// The full server forecast (payroll, leases, recurring, adjustments) in this file's Week shape, so scores and
+// agents read the same numbers as the cash cockpit. Returns null when it isn't available.
+export function cockpitWeeks(cockpit: { forecast?: { weeks?: any[] } } | null | undefined): Week[] | null {
+  const full = cockpit?.forecast?.weeks;
+  if (!full || full.length < 2) return null;
+  return full.map((w) => ({ start: String(w.start), end: String(w.end), opening: Number(w.opening), receipts: Number(w.receipts),
+    payments: Number(w.receipts) - Number(w.net), net: Number(w.net), closing: Number(w.closing), flows: [] }));
+}

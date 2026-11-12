@@ -13,7 +13,7 @@ import { Centre, measure } from '@/lib/command';
 import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
 import { PortfolioData } from '@/lib/portfolio';
-import { Market, Overview, forecast } from '@/lib/treasury';
+import { Market, Overview, cockpitWeeks, forecast } from '@/lib/treasury';
 import useSubmit from '@/lib/useSubmit';
 import p from '@/styles/planning.module.css';
 
@@ -102,15 +102,16 @@ function Agents() {
   }, [account?.tenantId, load]);
 
   const runCash = async () => {
-    const [centre, overview, portfolio] = await Promise.all([
+    const [centre, overview, portfolio, cockpit] = await Promise.all([
       rpc<Centre>('treasury', 'command_centre'),
       rpc<Overview>('treasury', 'overview'),
-      rpc<PortfolioData>('treasury', 'portfolio').catch(() => null)
+      rpc<PortfolioData>('treasury', 'portfolio').catch(() => null),
+      rpc<any>('treasury', 'cash_cockpit').catch(() => null)
     ]);
     const market: Market | null = await fetch(`/api/finance/market?base=${centre.base}`).then((r) => r.json()).catch(() => null);
     const sofr = market?.sofr?.rate ?? null;
     const tbill = market?.curve?.points.find((x) => x.tenor === '3M')?.yld ?? null;
-    const weeks = forecast(overview, sofr, true);
+    const weeks = cockpitWeeks(cockpit) ?? forecast(overview, sofr, true);
     const m = measure({ centre, overview, weeks, portfolio, tbill, sofr });
     if (m.idle <= 100) return { found: 0, message: 'The 13-week forecast needs all the cash above your minimum, so there is nothing spare to move.' };
     if (tbill === null) throw new Error('Today’s T-bill rate couldn’t be read, so the proposal would have no rate. Try again in a minute.');
