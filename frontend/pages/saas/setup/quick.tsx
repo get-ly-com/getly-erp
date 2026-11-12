@@ -66,6 +66,8 @@ export default function QuickStart() {
     setOverview(d);
     const c = d.installed.find((p) => p.kind === 'country');
     if (c) setCountry((v) => v || c.code);
+    const ind = d.installed.find((p) => p.kind === 'industry');
+    if (ind) setIndustry((v) => v || ind.code);
     return d;
   };
   useEffect(() => { if (tenant) loadOverview().catch((e) => setError(e.message)); }, [tenant]);
