@@ -77,6 +77,7 @@ function RemindersApp() {
 
       <div className={r.grid}>
         <SettingsCard data={data} canEdit={canEdit} onSaved={load} />
+        {WHATSAPP_ON && <WhatsAppCard />}
 
         <section className="card">
           <h3 className={r.title}>Ready to send</h3>
@@ -210,6 +211,81 @@ function SettingsCard({ data, canEdit, onSaved }: { data: Data; canEdit: boolean
         <ErrorNotice message={error} />
         {canEdit && <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div>}
       </form>
+    </section>
+  );
+}
+
+// WhatsApp reminders are built but stay hidden until the app sets NEXT_PUBLIC_WHATSAPP_REMINDERS=1
+const WHATSAPP_ON = process.env.NEXT_PUBLIC_WHATSAPP_REMINDERS === '1';
+type WaData = {
+  enabled: boolean; template_id: string | null; connection: 'test' | 'live' | null; can_change: boolean;
+  templates: { id: string; name: string; language: string; body: string }[];
+  log: { id: string; number: string; step_label: string; phone: string; status: string | null; error: string | null; simulated: boolean | null; created_at: string }[];
+};
+
+function WhatsAppCard() {
+  const [wa, setWa] = useState<WaData | null>(null);
+  const [enabled, setEnabled] = useState(false);
+  const [template, setTemplate] = useState('');
+  const [error, setError] = useState('');
+  const { busy, run } = useSubmit();
+  const load = useCallback(async () => {
+    try {
+      const next = await rpc<WaData>('accounting', 'whatsapp_reminder_overview');
+      setWa(next); setEnabled(next.enabled); setTemplate(next.template_id || ''); setError('');
+    } catch (err: any) { setError(err.message); }
+  }, []);
+  useEffect(() => { load(); }, [load]);
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    run(async () => {
+      try {
+        await rpc('accounting', 'save_whatsapp_reminders', { p_enabled: enabled, p_template: template || null });
+        toast.success(enabled ? 'WhatsApp reminders are on' : 'WhatsApp reminders are off', { detail: enabled ? 'They follow the same steps as the emails.' : 'Nothing more goes out on WhatsApp.' });
+        load();
+      } catch (err: any) { setError(err.message); }
+    });
+  };
+
+  if (!wa) return <section className="card"><h3 className={r.title}>WhatsApp</h3>{error ? <ErrorNotice message={error} onRetry={load} /> : <p className="muted">Loading…</p>}</section>;
+  const chosen = wa.templates.find((t) => t.id === template);
+  return (
+    <section className="card">
+      <h3 className={r.title}>WhatsApp</h3>
+      <p className="muted small">
+        Also send each reminder on WhatsApp to customers who opted in. Uses a utility template with
+        {' {{1}} '}customer, {'{{2}}'} invoice number, {'{{3}}'} amount due and {'{{4}}'} pay-now link.
+        {wa.connection === 'test' && ' WhatsApp is in test mode, so messages are simulated.'}
+      </p>
+      {!wa.connection && <p className="small">Connect WhatsApp first in <Link href="/saas/marketing/whatsapp">Marketing</Link>.</p>}
+      <form onSubmit={submit}>
+        <fieldset disabled={!wa.can_change || busy} className={r.fields}>
+          <label className={r.switch}><input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} /> <strong>Send reminders on WhatsApp too</strong></label>
+          <label>Template
+            <select value={template} onChange={(e) => setTemplate(e.target.value)}>
+              <option value="">Choose a utility template</option>
+              {wa.templates.map((t) => <option key={t.id} value={t.id}>{t.name} ({t.language})</option>)}
+            </select>
+          </label>
+          {chosen && <pre className="small">{chosen.body}</pre>}
+          {!wa.templates.length && <Link href="/saas/marketing/whatsapp/templates" className="small">Add a utility template</Link>}
+        </fieldset>
+        <ErrorNotice message={error} />
+        {wa.can_change ? <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div>
+          : <p className="muted small">Only owners and admins can change this.</p>}
+      </form>
+      {wa.log.length > 0 && (
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Invoice</th><th>Step</th><th>To</th><th>Status</th></tr></thead>
+            <tbody>{wa.log.map((g) => (
+              <tr key={g.id}><td>{g.number}</td><td>{g.step_label}</td><td>{g.phone}</td>
+                <td>{g.status || 'Queued'}{g.simulated ? ' (test)' : ''}{g.error ? ` · ${g.error}` : ''}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+      )}
     </section>
   );
 }

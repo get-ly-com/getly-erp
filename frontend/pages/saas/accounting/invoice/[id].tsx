@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Amount, StatusPill, shownStatus, styles } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -41,6 +41,20 @@ function InvoiceDocument() {
     load();
     api.get('/api/me').then((me) => setCompany(me.tenant.name)).catch((err) => setError(err.message));
   }, [id]);
+
+  // Every unpaid invoice carries a pay-now link (page and PDF) once card payments are set up
+  const autoLinked = useRef(false);
+  useEffect(() => {
+    if (!invoice || autoLinked.current) return;
+    const owed = Number(invoice.amount) - Number(invoice.amount_paid) - Number(invoice.amount_credited);
+    const hasLink = Array.isArray(invoice.payment_links) ? invoice.payment_links.length > 0 : Boolean(invoice.payment_links?.token);
+    if (hasLink || owed <= 0 || !['sent', 'partial'].includes(invoice.status)) return;
+    autoLinked.current = true;
+    api.get('/api/accounting/online-payments')
+      .then((settings) => (settings.ready && settings.account_id
+        ? api.post(`/api/accounting/invoices/${invoice.id}/payment-link`, {}).then(load) : null))
+      .catch(() => undefined);
+  }, [invoice]);
 
   const { busy, run: once } = useSubmit();
   // One action at a time, so a double click cannot repeat it
@@ -161,7 +175,7 @@ function InvoiceDocument() {
         {invoice.description && <p className="wrap">{invoice.description}</p>}
 
         {payable && payUrl && (
-          <p className="wrap"><strong>Pay online:</strong> <a href={payUrl}>{payUrl}</a></p>
+          <p className="wrap"><strong>Pay online by card, bank or local methods:</strong> <a href={payUrl}>{payUrl}</a></p>
         )}
       </div>
 
