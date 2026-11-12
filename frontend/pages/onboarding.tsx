@@ -90,6 +90,7 @@ export default function Onboarding() {
   const [log, setLog] = useState<LogLine[]>([]);
   const [done, setDone] = useState(false);
   const [depth, setDepth] = useState<Depth>('quick');
+  const [depthPicked, setDepthPicked] = useState(false);
   const [dna, setDna] = useState<Dna>(EMPTY_DNA);
   const [touched, setTouched] = useState(false);
   const [opened] = useState(() => Date.now());
@@ -167,6 +168,9 @@ export default function Onboarding() {
       if (!r.ok) throw new Error(json.error || 'Research didn’t work. Try again.');
       setFound(json);
       if (json.profile?.dna) setDna({ ...EMPTY_DNA, ...json.profile.dna, answers: {} });
+      // Depth follows complexity unless the owner picked one: groups get Enterprise, multi-site gets Smart
+      const g = json.profile?.dna || {};
+      if (!depthPicked) setDepth(g.countries > 2 || g.locations === 'many' ? 'enterprise' : g.locations === 'few' || g.countries > 1 || g.manufactures ? 'smart' : 'quick');
       track('research_done', { competitors: json.competitors?.length || 0, offerings: json.profile?.offerings?.length || 0 });
       if (json.profile?.name && !tenantId) setName((v) => v || json.profile.name);
       const nums = String(json.profile?.size_hint || '').match(/\d[\d,]*/g)?.map((x: string) => parseInt(x.replace(/,/g, ''), 10)) || [];
@@ -356,7 +360,7 @@ export default function Onboarding() {
                 <p className={s.sub}>One brain, one ERP. In about two minutes we will set up your company, your local taxes, the modules you need and your team, then the Brain takes over.</p>
                 <div className={s.depths} role="radiogroup" aria-label="How deep should setup go">
                   {DEPTHS.map(([key, title, line]) => (
-                    <button key={key} type="button" role="radio" aria-checked={depth === key} className={`${s.depth} ${depth === key ? s.depthOn : ''}`} onClick={() => setDepth(key)}>
+                    <button key={key} type="button" role="radio" aria-checked={depth === key} className={`${s.depth} ${depth === key ? s.depthOn : ''}`} onClick={() => { setDepth(key); setDepthPicked(true); }}>
                       <strong>{title}</strong><small>{line}</small>
                     </button>
                   ))}
@@ -549,6 +553,12 @@ export default function Onboarding() {
               <div className={s.scroll}>
                 <div className={s.glyph}><Icon name="sparkle" size={28} /></div>
                 <h1 className={s.h}>Your setup plan</h1>
+                <div className={s.qOpts} role="radiogroup" aria-label="Setup depth" style={{ marginBottom: 8 }}>
+                  {DEPTHS.map(([key, title]) => (
+                    <button key={key} type="button" role="radio" aria-checked={depth === key} className={`${s.qOpt} ${depth === key ? s.qOn : ''}`} onClick={() => { setDepth(key); setDepthPicked(true); }}>{title}</button>
+                  ))}
+                </div>
+                {depth === 'enterprise' && <p className="muted" style={{ fontSize: 13 }}>Looks like a group. We set up this company now; our team helps add the other entities, countries and approvals.</p>}
                 <p className={s.sub}>{found ? `We worked this out from ${found.website}. Check it, untick anything you don’t want, then install.` : 'Check your choices, then install.'} Every change is listed afterwards and can be undone.</p>
                 <div className={s.plan}>
                   <button type="button" className={s.planRow} onClick={() => setStep(3)}><span>Country</span><strong>{countryName || 'Choose…'}</strong><small>Taxes, chart of accounts, holidays · Change</small></button>
