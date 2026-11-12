@@ -22,7 +22,7 @@ export const RISK_CAP: Record<Risk, Level> = { low: 5, medium: 4, high: 3, criti
 export type Action = {
   id: string; name: string; risk: Risk; ceiling: Level; guard: string;
   // Live means a running agent exists today and its level comes from real decisions
-  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'ship' | 'winback' | 'margin' | 'billcheck' | 'prepay' | 'markdown' | 'close' | 'cash';
+  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'ship' | 'winback' | 'margin' | 'billcheck' | 'prepay' | 'markdown' | 'payready' | 'close' | 'cash';
 };
 export type ModuleAutonomy = { key: string; name: string; path: string; actions: Action[] };
 
@@ -122,6 +122,7 @@ export const MODULES: ModuleAutonomy[] = [
     a('interview.schedule', 'Schedule interviews', 'low', 5, 'Calendars only')
   ]},
   { key: 'compensation', name: 'Compensation', path: '/saas/compensation', actions: [
+    a('payroll.ready', 'Check payroll before the pay run', 'low', 3, 'Missing profiles, leave clashes, missing check-outs, overtime; only approves complete hours', 'payready'),
     a('payroll.prepare', 'Check and approve the payroll run', 'high', 2, 'Any pay swing over 20%, run swing over 15%, missing person, leaver, duplicate or missing IBAN keeps it a draft; approved as you', 'payroll'),
     a('payroll.submit', 'Submit payroll', 'critical', 1, 'Money out: always a person')
   ]},
