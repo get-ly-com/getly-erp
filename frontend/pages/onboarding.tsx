@@ -8,6 +8,7 @@ import Icon from '@/components/Icon';
 import { api, openCompany, rememberCompany } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { NAV_GROUPS, type NavProduct } from '@/lib/nav';
+import { EMPTY_DNA, QUESTIONS, TIER_LABEL, applyAnswer, recommend, type Dna, type Tier } from '@/lib/modules';
 import type { Overview } from '@/lib/packs';
 import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/onboarding.module.css';
@@ -15,6 +16,12 @@ import s from '@/styles/onboarding.module.css';
 const STEPS = ['Welcome', 'Research', 'Company', 'Country', 'Industry', 'Modules', 'Team', 'Plan', 'Install'] as const;
 // What the AI can set up during install. Each one is listed afterwards and can be undone.
 type Auto = 'currency' | 'items' | 'competitors' | 'discovery' | 'brain';
+type Depth = 'quick' | 'smart' | 'enterprise';
+const DEPTHS: [Depth, string, string][] = [
+  ['quick', 'Quick Start', 'Your website, one plan to approve, done in about 3 minutes'],
+  ['smart', 'Smart Setup', 'Walk through country, industry, modules and team one by one'],
+  ['enterprise', 'Enterprise', 'Several companies, countries or branches. We set it up with you']
+];
 const HELLOS = ['Hello', 'Bonjour', 'Hola', 'مرحبا', 'Hallo', 'Ciao', 'こんにちは', 'Olá', 'नमस्ते', 'Merhaba'];
 const FOCUS_KEY = 'getly.focus-modules';
 
@@ -36,7 +43,7 @@ const SUGGEST: [RegExp, string[]][] = [
 type Competitor = { name: string; domain: string; why: string; strength: string; weakness: string };
 type Research = {
   website: string; searches: number;
-  profile: { name: string; summary: string; industry: string; country: string; city: string; offerings: string[]; customers: string; business_model: string; size_hint: string; currency: string; channels: string[] };
+  profile: { name: string; summary: string; industry: string; country: string; city: string; offerings: string[]; customers: string; business_model: string; size_hint: string; currency: string; channels: string[]; dna?: Dna };
   competitors: Competitor[];
   edge: { position: string; gaps: string[]; moves: string[]; erp_focus: string[] };
   sources: { title: string; url: string }[];
@@ -82,6 +89,14 @@ export default function Onboarding() {
 
   const [log, setLog] = useState<LogLine[]>([]);
   const [done, setDone] = useState(false);
+  const [depth, setDepth] = useState<Depth>('quick');
+  const [dna, setDna] = useState<Dna>(EMPTY_DNA);
+  const [touched, setTouched] = useState(false);
+  const [opened] = useState(() => Date.now());
+  const track = (event: string, data: Record<string, unknown> = {}) => {
+    getSupabase().rpc('log_onboarding_event', { p_event: event, p_step: STEPS[step], p_tenant: tenantId || null, p_data: { ...data, seconds: Math.round((Date.now() - opened) / 1000), depth } })
+      .then(() => undefined, () => undefined);
+  };
   const [auto, setAuto] = useState<Record<Auto, boolean>>({ currency: true, items: true, competitors: true, discovery: true, brain: true });
   const [made, setMade] = useState<string[]>([]);
   const [started, setStarted] = useState(0);
@@ -120,6 +135,8 @@ export default function Onboarding() {
     return () => clearInterval(t);
   }, [step]);
 
+  useEffect(() => { if (ready && !boot) track('step_view'); }, [step, ready, boot]);
+
   const loadOverview = async () => {
     const d = await rpc<Overview>('accounting', 'setup_overview');
     setOverview(d);
@@ -149,6 +166,8 @@ export default function Onboarding() {
       const json = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(json.error || 'Research didn’t work. Try again.');
       setFound(json);
+      if (json.profile?.dna) setDna({ ...EMPTY_DNA, ...json.profile.dna, answers: {} });
+      track('research_done', { competitors: json.competitors?.length || 0, offerings: json.profile?.offerings?.length || 0 });
       if (json.profile?.name && !tenantId) setName((v) => v || json.profile.name);
       const nums = String(json.profile?.size_hint || '').match(/\d[\d,]*/g)?.map((x: string) => parseInt(x.replace(/,/g, ''), 10)) || [];
       const n = nums.length ? nums[nums.length - 1] : 0;
@@ -158,6 +177,7 @@ export default function Onboarding() {
       setModules((m) => Array.from(new Set([...m, ...focus.filter((k) => known.has(k))])));
     } catch (err: any) {
       setError(err.message);
+      track('research_failed', { message: String(err.message || '').slice(0, 120) });
     }
     setScanning(false);
   };
@@ -199,7 +219,7 @@ export default function Onboarding() {
       if (hit && !industry) pickIndustry(hit.code, hit.name);
       // With research, the AI has already chosen country, industry and modules: show one plan to confirm
       const sure = found && ((pc && d.countries.some((c) => c.country === pc)) || d.installed.some((p) => p.kind === 'country'));
-      setStep(sure ? 7 : 3);
+      setStep(sure && depth === 'quick' ? 7 : 3);
     });
   };
 
@@ -215,7 +235,35 @@ export default function Onboarding() {
     setModules(Array.from(new Set([...ALWAYS, ...extra.filter((k) => known.has(k))])));
   };
 
-  const toggle = (key: string) => setModules((m) => (m.includes(key) ? m.filter((k) => k !== key) : [...m, key]));
+  const toggle = (key: string) => { setTouched(true); setModules((m) => (m.includes(key) ? m.filter((k) => k !== key) : [...m, key])); };
+
+  // Rules turn the Business DNA into a tier and a reason per module; the owner accepts or rejects each
+  const recs = useMemo(() => {
+    const focus: string[] = (found?.edge.erp_focus || []).flatMap((f) => FOCUS.filter(([re]) => re.test(f)).map(([, k]) => k));
+    return recommend(dna, { industry: `${industry} ${industryName} ${found?.profile.industry || ''}`, focus }, new Set(PICKABLE.map((p) => p.key)));
+  }, [dna, industry, found]);
+  useEffect(() => {
+    if (touched || !found) return;
+    setModules(recs.filter((x) => x.tier === 'required' || x.tier === 'recommended').map((x) => x.key));
+  }, [recs, touched, found]);
+  const answer = (id: string, value: string) => { setTouched(false); setDna((d) => applyAnswer(d, id, value)); track('question_answered', { id, value }); };
+  const questions = QUESTIONS.filter((q) => q.when(dna));
+  const tierCount = (t: Tier) => recs.filter((x) => x.tier === t && modules.includes(x.key)).length;
+
+  const Questions = () => (
+    <div className={s.qs}>
+      {questions.map((q) => (
+        <fieldset key={q.id} className={s.q}>
+          <legend>{q.ask}</legend>
+          <div className={s.qOpts}>
+            {q.options.map(([v, label]) => (
+              <button key={v} type="button" aria-pressed={dna.answers?.[q.id] === v} className={`${s.qOpt} ${dna.answers?.[q.id] === v ? s.qOn : ''}`} onClick={() => answer(q.id, v)}>{label}</button>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+    </div>
+  );
 
   const say = (text: string, state: LogLine['state'] = 'wait') => setLog((l) => [...l, { text, state }]);
   const settle = (state: LogLine['state']) => setLog((l) => l.map((line, i) => (i === l.length - 1 ? { ...line, state } : line)));
@@ -275,6 +323,9 @@ export default function Onboarding() {
     setDone(true);
   };
 
+  const tally = (country ? 1 : 0) + (industry ? 1 : 0) + modules.length + made.reduce((n, m) => n + (parseInt(m, 10) || 1), 0);
+  useEffect(() => { if (done) track('install_done', { tally, modules, ai: made }); }, [done]);
+
   const countryName = overview?.countries.find((c) => c.country === country)?.name || country;
   const industryName = overview?.industries.find((i) => i.code === industry)?.name || industry;
   const okCount = log.filter((l) => l.state === 'ok').length;
@@ -303,6 +354,14 @@ export default function Onboarding() {
                 <p className={s.hello} lang="und">{HELLOS[hello]}</p>
                 <h1 className={s.h}>Welcome to Getly</h1>
                 <p className={s.sub}>One brain, one ERP. In about two minutes we will set up your company, your local taxes, the modules you need and your team, then the Brain takes over.</p>
+                <div className={s.depths} role="radiogroup" aria-label="How deep should setup go">
+                  {DEPTHS.map(([key, title, line]) => (
+                    <button key={key} type="button" role="radio" aria-checked={depth === key} className={`${s.depth} ${depth === key ? s.depthOn : ''}`} onClick={() => setDepth(key)}>
+                      <strong>{title}</strong><small>{line}</small>
+                    </button>
+                  ))}
+                </div>
+                {depth === 'enterprise' && <p className={s.sub} style={{ fontSize: 13 }}>We’ll set up your first company now, then our team helps you add the other entities, countries and approvals. Nothing is charged without a quote you approve.</p>}
                 {invites.map((invite) => (
                   <div className={s.card} key={invite.id} style={{ marginBottom: 10 }}>
                     You've been invited to <strong>{invite.company}</strong> as {invite.role}.{' '}
@@ -447,15 +506,23 @@ export default function Onboarding() {
 
             {step === 5 && (
               <>
-                <h1 className={s.h}>Choose your modules</h1>
-                <p className={s.sub}>We picked these for {industryName || 'you'}. Everything else stays one click away in the sidebar.</p>
-                <div className={s.grid}>
-                  {PICKABLE.map((p) => (
-                    <button key={p.key} type="button" aria-pressed={modules.includes(p.key)}
-                      className={`${s.tile} ${modules.includes(p.key) ? s.tileOn : ''}`} onClick={() => toggle(p.key)}>
-                      <Icon name={p.icon} size={20} /><strong>{p.name}</strong>
-                    </button>
-                  ))}
+                <h1 className={s.h}>Your modules, explained</h1>
+                <p className={s.sub}>A few questions about how you work today, then each module with why it’s here. Accept or turn off any of them.</p>
+                <div className={s.scroll}>
+                  <Questions />
+                  <ul className={s.recs}>
+                    {recs.map((x) => {
+                      const p = PICKABLE.find((m) => m.key === x.key)!;
+                      const on = modules.includes(x.key);
+                      return (
+                        <li key={x.key} className={`${s.rec} ${on ? s.recOn : ''}`}>
+                          <Icon name={p.icon} size={20} />
+                          <span><strong>{p.name}</strong> <em className={s[`t_${x.tier}`]}>{TIER_LABEL[x.tier]}</em><small>{x.why}. {x.does}.</small></span>
+                          <button type="button" className={on ? 'ghost' : 'primary'} aria-pressed={on} onClick={() => { toggle(x.key); track(on ? 'module_rejected' : 'module_accepted', { key: x.key, tier: x.tier }); }}>{on ? 'On' : 'Add'}</button>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
               </>
             )}
@@ -486,9 +553,16 @@ export default function Onboarding() {
                 <div className={s.plan}>
                   <button type="button" className={s.planRow} onClick={() => setStep(3)}><span>Country</span><strong>{countryName || 'Choose…'}</strong><small>Taxes, chart of accounts, holidays · Change</small></button>
                   <button type="button" className={s.planRow} onClick={() => setStep(4)}><span>Industry</span><strong>{industryName || 'None yet'}</strong><small>Playbook and agents · Change</small></button>
-                  <button type="button" className={s.planRow} onClick={() => setStep(5)}><span>Modules</span><strong>{modules.length} switched on</strong><small>{PICKABLE.filter((p) => modules.includes(p.key)).slice(0, 5).map((p) => p.name).join(', ')} · Change</small></button>
+                  <button type="button" className={s.planRow} onClick={() => setStep(5)}><span>Modules</span><strong>{modules.length} switched on · {tierCount('required')} required, {tierCount('recommended')} recommended</strong><small>{PICKABLE.filter((p) => modules.includes(p.key)).slice(0, 5).map((p) => p.name).join(', ')} · Change</small></button>
                   <button type="button" className={s.planRow} onClick={() => setStep(6)}><span>Team</span><strong>{team.filter((t) => t.email.trim()).length || 'No'} invites</strong><small>Change</small></button>
                 </div>
+                {found && questions.length > 0 && depth === 'quick' && (
+                  <>
+                    <h2 className={s.h2}>Three quick questions</h2>
+                    <p className="muted" style={{ fontSize: 13, marginTop: -6 }}>Only the ones that change your setup. Skip any.</p>
+                    <Questions />
+                  </>
+                )}
                 {found && (
                   <>
                     <h2 className={s.h2}>The AI will also set up</h2>
@@ -532,7 +606,7 @@ export default function Onboarding() {
                 </ul>
                 {done && made.length > 0 && (
                   <div className={s.edge}>
-                    <strong>Set up for you by AI</strong>
+                    <strong className={s.tally}>{tally} things set up for you</strong>
                     <ul>{made.map((m) => <li key={m}>{m}</li>)}</ul>
                     <small className="muted">Review or undo any of it in Setup › Company profile.</small>
                   </div>

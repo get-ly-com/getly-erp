@@ -135,3 +135,25 @@
 .auto input { margin-top: 3px; }
 .autoOn { border-color: var(--accent); background: linear-gradient(135deg, var(--accent-soft), transparent); }
 @media (max-width: 560px) { .planRow { grid-template-columns: 1fr; } .planRow span { grid-row: auto; } }
+
+/* Depth chooser, questions and explained recommendations */
+.depths { display: grid; gap: 8px; margin: 16px 0; max-width: 520px; }
+.depth { display: grid; gap: 2px; text-align: left; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.depth small { color: var(--muted); }
+.depthOn { border-color: var(--accent); background: linear-gradient(135deg, var(--accent-soft), transparent); }
+.qs { display: grid; gap: 10px; margin-bottom: 14px; }
+.q { border: 0; padding: 0; margin: 0; }
+.q legend { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.qOpts { display: flex; flex-wrap: wrap; gap: 6px; }
+.qOpt { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.qOn { border-color: var(--accent); background: var(--accent-soft); }
+.recs { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.rec { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; opacity: .75; }
+.recOn { opacity: 1; border-color: var(--accent); }
+.rec span { display: grid; gap: 2px; }
+.rec small { color: var(--muted); font-size: 12px; }
+.rec em { font-style: normal; font-size: 11px; padding: 1px 8px; border-radius: 999px; margin-left: 6px; background: var(--hover, rgba(0,0,0,.05)); }
+.t_required { background: var(--accent-soft) !important; }
+.t_recommended { background: rgba(48, 164, 108, .14) !important; }
+.t_skip { opacity: .7; }
+.tally { display: block; font-size: 20px; margin-bottom: 4px; }

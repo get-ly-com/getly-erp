@@ -35,6 +35,7 @@ const SYSTEM = (site: string, name: string, hints: string, known: string[]) => [
   'Reply with ONLY this JSON, no other text:',
   '{"profile":{"name":"","summary":"two sentences","industry":"","country":"ISO 2-letter code","city":"","offerings":["..."],"customers":"who buys","business_model":"B2B / B2C / both, how they charge",',
   '"size_hint":"e.g. 10-50 staff","currency":"ISO code","channels":["web shop","stores","sales team"...]},',
+  '"dna":{"model":"b2b|b2c|b2g|mixed","sells":"products|services|both","recurring":true|false,"projects":true|false,"field_work":true|false,"manufactures":true|false,"locations":"one|few|many","countries":1,"tools":["software they visibly use, e.g. Shopify, QuickBooks, WhatsApp"],"pains":["likely back-office pains, inferred carefully"]},',
   '"competitors":[{"name":"","domain":"","why":"why they compete","strength":"","weakness":""}],',
   '"edge":{"position":"one line on where they stand","gaps":["what competitors do that they do not"],"moves":["concrete move to win, specific to this company"],"erp_focus":["which ERP areas matter most for them, e.g. inventory, subscriptions, field service"]},',
   '"sources":[{"title":"","url":"https://..."}]}'
@@ -120,12 +121,20 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const competitors = (Array.isArray(p?.competitors) ? p.competitors : []).slice(0, 8).map((c: any) => ({
       name: clean(c?.name, 120), domain: domainOf(clean(c?.domain, 200)), why: clean(c?.why, 300), strength: clean(c?.strength, 300), weakness: clean(c?.weakness, 300)
     })).filter((c: any) => c.name && c.domain && c.domain !== site && !BLOCKED.some((d) => c.domain.endsWith(d)));
+    const d = p?.dna || {};
+    const pick = (v: unknown, opts: string[]) => (opts.includes(String(v)) ? String(v) : '');
+    const dna = {
+      model: pick(d.model, ['b2b', 'b2c', 'b2g', 'mixed']), sells: pick(d.sells, ['products', 'services', 'both']),
+      recurring: d.recurring === true, projects: d.projects === true, field_work: d.field_work === true, manufactures: d.manufactures === true,
+      locations: pick(d.locations, ['one', 'few', 'many']), countries: Math.max(0, Math.min(200, Number(d.countries) || 0)),
+      tools: list(d.tools, 8, 40), pains: list(d.pains, 6, 160)
+    };
     const edge = { position: clean(p?.edge?.position, 300), gaps: list(p?.edge?.gaps, 6, 240), moves: list(p?.edge?.moves, 8, 300), erp_focus: list(p?.edge?.erp_focus, 8, 60) };
     // Only sources the web tools really returned in this run
     const sources = (Array.isArray(p?.sources) ? p.sources : []).map((x: any) => ({ title: clean(x?.title, 200), url: normUrl(String(x?.url || '')) }))
       .filter((x: any) => x.url && seen.has(x.url)).slice(0, 15);
     if (!profile.summary) throw new RouteError('We couldn’t read that website. Check the address or fill it in yourself.', 422);
-    res.status(200).json({ website: site, profile, competitors, edge, sources, searches });
+    res.status(200).json({ website: site, profile: { ...profile, dna }, competitors, edge, sources, searches });
   } catch (err) {
     sendError(res, err);
   }
