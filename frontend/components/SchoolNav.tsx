@@ -4,7 +4,10 @@ import { useRouter } from 'next/router';
 export const SECTIONS = [
   { name: 'Classes', path: '/saas/school' },
   { name: 'Attendance', path: '/saas/school/attendance' },
+  { name: 'Timetable', path: '/saas/school/timetable' },
+  { name: 'Exams', path: '/saas/school/exams' },
   { name: 'Report cards', path: '/saas/school/report-cards' },
+  { name: 'Transport', path: '/saas/school/transport' },
   { name: 'Parents', path: '/saas/school/parents' }
 ];
 
@@ -21,7 +24,8 @@ export default function SchoolNav() {
   const { pathname } = useRouter();
   // A class's own page belongs to Classes, a printed card to Report cards
   const current = pathname.startsWith('/saas/school/class') ? '/saas/school'
-    : pathname.startsWith('/saas/school/report-card/') ? '/saas/school/report-cards' : pathname;
+    : pathname.startsWith('/saas/school/report-card/') ? '/saas/school/report-cards'
+    : pathname.startsWith('/saas/school/exam-card/') ? '/saas/school/exams' : pathname;
   return (
     <nav className="subnav no-print" aria-label="School">
       {SECTIONS.map(({ name, path }) => (
