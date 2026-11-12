@@ -36,6 +36,8 @@ const RECHECK_AFTER = 60_000;
 
 // The sidebar is drawn again on every page, so where it was scrolled is kept here
 let sidebarScroll = 0;
+// Whether this account is a platform admin (asked once per page load; the link only shows for them)
+let platformAdmin: boolean | null = null;
 const COLLAPSED_KEY = 'getly:sidebar-collapsed';
 const MORE_KEY = 'getly:sidebar-more';
 
@@ -240,6 +242,15 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
   const moreOpen = !focusList.length || showMore || currentHidden;
   const otherCount = others.reduce((n, g) => n + g.items.length, 0);
 
+  const [isPlatform, setIsPlatform] = useState(platformAdmin === true);
+  useEffect(() => {
+    if (platformAdmin !== null) { setIsPlatform(platformAdmin); return; }
+    getSupabase().schema('public').rpc('platform_admin_me').then(
+      ({ data }) => { platformAdmin = data === true; setIsPlatform(platformAdmin); },
+      () => { /* the link is optional */ }
+    );
+  }, []);
+
   const chooseCompany = (id: string) => {
     if (id === 'new') router.push('/onboarding');
     else openCompany(id);
@@ -315,6 +326,15 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
               <span className="side-label">Help and shortcuts</span>
             </button>
           </li>
+          {isPlatform && (
+            <li>
+              <Link href="/saas/platform" className={`side-link ${pathname === '/saas/platform' ? 'is-active' : ''}`}
+                aria-current={pathname === '/saas/platform' ? 'page' : undefined} data-tip="Platform admin" onClick={onNavigate}>
+                <Icon name="governance" />
+                <span className="side-label">Platform admin</span>
+              </Link>
+            </li>
+          )}
           {NAV_FOOT.map(link)}
         </ul>
       </div>
