@@ -34,10 +34,17 @@ function HotelApp() {
   const [plan, setPlan] = useState<any>(null);
   const [channel, setChannel] = useState<any>(null);
   const [importing, setImporting] = useState<any>(null);
+  const [chain, setChain] = useState<any>(null);
+  const [prop, setProp] = useState('');
 
   const load = async () => {
     try {
-      setData(await rpc('scheduler', 'hotel_overview', { p_from: from, p_days: DAYS }));
+      const [overview, list] = await Promise.all([
+        rpc('scheduler', 'hotel_overview', { p_from: from, p_days: DAYS }),
+        rpc('scheduler', 'hotel_chain_list', {})
+      ]);
+      setData(overview);
+      setChain(list);
       setError('');
     } catch (err: any) {
       setError(err.message);
@@ -46,8 +53,22 @@ function HotelApp() {
   useEffect(() => { load(); }, [from]);
 
   const days = useMemo(() => Array.from({ length: data?.days || DAYS }, (_, n) => addDays(data?.from || from, n)), [data, from]);
-  const rooms: any[] = data?.rooms || [];
-  const stays: any[] = data?.reservations || [];
+  const properties: any[] = chain?.properties || [];
+  // A single hotel has no properties, so nothing is filtered and the page works as before
+  const inProp = (x: any) => !prop || x.property_id === prop;
+  const rooms: any[] = (data?.rooms || []).filter(inProp);
+  const stays: any[] = (data?.reservations || []).filter(inProp);
+  const view = useMemo(() => {
+    if (!data || !prop) return data;
+    const plans = (data.rate_plans || []).filter((p: any) => !p.property_id || p.property_id === prop);
+    const types = Array.from(new Set(rooms.filter((r) => r.is_active).map((r) => r.room_type))) as string[];
+    const availability = types.map((t) => ({
+      room_type: t,
+      nights: days.map((d) => rooms.filter((r) => r.is_active && r.room_type === t).length
+        - stays.filter((s) => s.room_type === t && ['booked', 'checked_in'].includes(s.status) && s.check_in <= d && s.check_out > d).length)
+    }));
+    return { ...data, rooms, reservations: stays, rate_plans: plans, availability };
+  }, [data, prop, days]);
   const now = data?.today || today();
   const arrivals = stays.filter((s) => s.status === 'booked' && s.check_in === now);
   const departures = stays.filter((s) => s.status === 'checked_in' && s.check_out <= now);
@@ -65,7 +86,15 @@ function HotelApp() {
           <h1>Hotel</h1>
           <p className="muted">Rooms, rates and stays in one place. Bookings from Booking.com and Expedia land here too, and a room can never be sold twice for the same night.</p>
         </div>
-        {canEdit && rooms.length > 0 && <button className="primary" onClick={() => setEditing({})}><Icon name="plus" size={16} /> New stay</button>}
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+          {properties.length > 0 && (
+            <select aria-label="Property" value={prop} onChange={(e) => setProp(e.target.value)}>
+              <option value="">All properties</option>
+              {properties.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+            </select>
+          )}
+          {canEdit && rooms.length > 0 && <button className="primary" onClick={() => setEditing({})}><Icon name="plus" size={16} /> New stay</button>}
+        </div>
       </div>
       {error && <p className="error">{error}</p>}
 
@@ -120,7 +149,7 @@ function HotelApp() {
                     <tr><th>Room</th>{days.map((d) => <th key={d} style={{ textAlign: 'center', whiteSpace: 'nowrap', background: d === now ? 'var(--hover)' : undefined }}>{dayLabel(d)}</th>)}</tr>
                   </thead>
                   <tbody>
-                    {(data.availability || []).map((a: any) => (
+                    {(view.availability || []).map((a: any) => (
                       <tr key={`free-${a.room_type}`}>
                         <td className="muted">{a.room_type} free</td>
                         {a.nights.map((n: number, i: number) => <td key={i} style={{ textAlign: 'center', color: n < 0 ? 'var(--danger)' : n === 0 ? 'var(--muted)' : undefined, fontWeight: 600 }}>{n}</td>)}
@@ -177,21 +206,22 @@ function HotelApp() {
           </>
         )
       ) : tab === 'rooms' ? (
-        <RoomsTab data={data} isManager={isManager} onRoom={setRoom} onPlan={setPlan} />
+        <RoomsTab data={view} properties={properties} isManager={isManager} onRoom={setRoom} onPlan={setPlan} />
       ) : (
         <ChannelsTab data={data} isManager={isManager} canEdit={canEdit} onChannel={setChannel} onImport={setImporting} />
       )}
 
-      {editing && <StayForm stay={editing} data={data} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); load(); }} />}
-      {room && <RoomForm room={room} onClose={() => setRoom(null)} onSaved={() => { setRoom(null); load(); }} />}
-      {plan && <PlanForm plan={plan} types={Array.from(new Set(rooms.map((r) => r.room_type)))} onClose={() => setPlan(null)} onSaved={() => { setPlan(null); load(); }} />}
+      {editing && <StayForm stay={editing} data={view} properties={properties} property={prop} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); load(); }} />}
+      {room && <RoomForm room={room} properties={properties} property={prop} onClose={() => setRoom(null)} onSaved={() => { setRoom(null); load(); }} />}
+      {plan && <PlanForm plan={plan} properties={properties} types={Array.from(new Set(rooms.map((r) => r.room_type)))} onClose={() => setPlan(null)} onSaved={() => { setPlan(null); load(); }} />}
       {channel && <ChannelForm channel={channel} onClose={() => setChannel(null)} onSaved={() => { setChannel(null); load(); }} />}
       {importing && <ImportForm channel={importing} onClose={() => setImporting(null)} onDone={() => { setImporting(null); load(); }} />}
     </div>
   );
 }
 
-function RoomsTab({ data, isManager, onRoom, onPlan }: { data: any; isManager: boolean; onRoom: (r: any) => void; onPlan: (p: any) => void }) {
+function RoomsTab({ data, properties, isManager, onRoom, onPlan }: { data: any; properties: any[]; isManager: boolean; onRoom: (r: any) => void; onPlan: (p: any) => void }) {
+  const propName = (id: string) => properties.find((p) => p.id === id)?.name || '';
   return (
     <>
       <div className="card stack">
@@ -200,11 +230,11 @@ function RoomsTab({ data, isManager, onRoom, onPlan }: { data: any; isManager: b
           {isManager && <button className="small" onClick={() => onRoom({})}><Icon name="plus" size={14} /> Add a room</button>}
         </div>
         <div className="table-wrap"><table>
-          <thead><tr><th>Room</th><th>Type</th><th>Floor</th><th>Sleeps</th><th>Status</th><th /></tr></thead>
+          <thead><tr><th>Room</th><th>Type</th>{properties.length > 0 && <th>Property</th>}<th>Floor</th><th>Sleeps</th><th>Status</th><th /></tr></thead>
           <tbody>
             {data.rooms.map((r: any) => (
               <tr key={r.id}>
-                <td><strong>{r.number}</strong></td><td>{r.room_type}</td><td>{r.floor || ''}</td><td>{r.max_guests}</td>
+                <td><strong>{r.number}</strong></td><td>{r.room_type}</td>{properties.length > 0 && <td>{propName(r.property_id) || <span className="muted">Not placed</span>}</td>}<td>{r.floor || ''}</td><td>{r.max_guests}</td>
                 <td><span className={`badge ${r.is_active ? 'active' : 'inactive'}`}>{r.is_active ? 'In use' : 'Out of service'}</span></td>
                 <td style={{ textAlign: 'right' }}>{isManager && <button className="small" onClick={() => onRoom(r)}>Edit</button>}</td>
               </tr>
@@ -224,7 +254,7 @@ function RoomsTab({ data, isManager, onRoom, onPlan }: { data: any; isManager: b
           <tbody>
             {data.rate_plans.map((p: any) => (
               <tr key={p.id} style={{ opacity: p.is_active ? 1 : 0.6 }}>
-                <td>{p.name}</td><td>{p.room_type}</td><td>{p.includes || ''}</td><td style={{ textAlign: 'right' }}>{money(p.nightly_rate)}</td>
+                <td>{p.name}{properties.length > 0 && <div className="muted">{p.property_id ? propName(p.property_id) : 'Central, all properties'}</div>}</td><td>{p.room_type}</td><td>{p.includes || ''}</td><td style={{ textAlign: 'right' }}>{money(p.nightly_rate)}</td>
                 <td style={{ textAlign: 'right' }}>{isManager && <button className="small" onClick={() => onPlan(p)}>Edit</button>}</td>
               </tr>
             ))}
@@ -296,9 +326,14 @@ function ChannelsTab({ data, isManager, canEdit, onChannel, onImport }: { data: 
   );
 }
 
-function StayForm({ stay, data, onClose, onSaved }: { stay: any; data: any; onClose: () => void; onSaved: () => void }) {
+function StayForm({ stay, data: all, properties, property, onClose, onSaved }: { stay: any; data: any; properties: any[]; property: string; onClose: () => void; onSaved: () => void }) {
   const { busy, run } = useSubmit();
   const [error, setError] = useState('');
+  const startProp = stay.property_id || (all?.rooms || []).find((r: any) => r.id === stay.room_id)?.property_id || property || properties[0]?.id || '';
+  const [propId, setPropId] = useState<string>(properties.length ? startProp : '');
+  const data = propId
+    ? { ...all, rooms: (all?.rooms || []).filter((r: any) => r.property_id === propId), rate_plans: (all?.rate_plans || []).filter((p: any) => !p.property_id || p.property_id === propId) }
+    : all;
   const types = Array.from(new Set((data?.rooms || []).filter((r: any) => r.is_active).map((r: any) => r.room_type))) as string[];
   const startRoom = (data?.rooms || []).find((r: any) => r.id === stay.room_id);
   const [form, setForm] = useState<any>({
@@ -317,7 +352,10 @@ function StayForm({ stay, data, onClose, onSaved }: { stay: any; data: any; onCl
     e.preventDefault();
     run(async () => {
       try {
-        const saved = await rpc('scheduler', 'hotel_save_reservation', { p_id: stay.id || null, p_data: { ...form, room_id: form.room_id || null, rate_plan_id: form.rate_plan_id || null } });
+        const p_data = { ...form, room_id: form.room_id || null, rate_plan_id: form.rate_plan_id || null };
+        const saved = propId
+          ? await rpc('scheduler', 'hotel_chain_save_reservation', { p_id: stay.id || null, p_property: propId, p_data })
+          : await rpc('scheduler', 'hotel_save_reservation', { p_id: stay.id || null, p_data });
         toast.success(stay.id ? 'Stay saved' : `Booked: ${saved.guest_name}`, { detail: `Room ${saved.room_number} · ${saved.nights} night${saved.nights === 1 ? '' : 's'}` });
         onSaved();
       } catch (err: any) {
@@ -330,6 +368,18 @@ function StayForm({ stay, data, onClose, onSaved }: { stay: any; data: any; onCl
     <Modal title={stay.id ? `Edit stay #${stay.number}` : 'New stay'} onClose={onClose}>
       <form onSubmit={submit}>
         <div className="form-grid">
+          {properties.length > 0 && (
+            <label style={{ gridColumn: '1 / -1' }}>Property
+              <select value={propId} disabled={!!stay.id && !!stay.property_id} onChange={(e) => {
+                const next = e.target.value;
+                const t = (all?.rooms || []).find((r: any) => r.property_id === next && r.is_active)?.room_type || '';
+                setPropId(next);
+                setForm((f: any) => ({ ...f, room_type: t, room_id: '', rate_plan_id: '' }));
+              }}>
+                {properties.filter((p) => p.is_active).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+              </select>
+            </label>
+          )}
           <label style={{ gridColumn: '1 / -1' }}>Guest name<input required maxLength={200} value={form.guest_name} onChange={(e) => set('guest_name', e.target.value)} /></label>
           <label>Email<input type="email" maxLength={254} value={form.guest_email} onChange={(e) => set('guest_email', e.target.value)} /></label>
           <label>Phone<input maxLength={40} value={form.guest_phone} onChange={(e) => set('guest_phone', e.target.value)} /></label>
@@ -368,16 +418,18 @@ function StayForm({ stay, data, onClose, onSaved }: { stay: any; data: any; onCl
   );
 }
 
-function RoomForm({ room, onClose, onSaved }: { room: any; onClose: () => void; onSaved: () => void }) {
+function RoomForm({ room, properties, property, onClose, onSaved }: { room: any; properties: any[]; property: string; onClose: () => void; onSaved: () => void }) {
   const { busy, run } = useSubmit();
   const [error, setError] = useState('');
+  const [propId, setPropId] = useState<string>(room.id ? room.property_id || '' : property || properties[0]?.id || '');
   const [form, setForm] = useState<any>({ number: room.number || '', room_type: room.room_type || '', floor: room.floor || '', max_guests: room.max_guests || 2, is_active: room.is_active ?? true, notes: room.notes || '' });
   const set = (key: string, value: any) => setForm((f: any) => ({ ...f, [key]: value }));
   const submit = (e: FormEvent) => {
     e.preventDefault();
     run(async () => {
       try {
-        await rpc('scheduler', 'hotel_save_room', { p_id: room.id || null, p_data: form });
+        if (properties.length) await rpc('scheduler', 'hotel_chain_save_room', { p_id: room.id || null, p_property: propId || null, p_data: form });
+        else await rpc('scheduler', 'hotel_save_room', { p_id: room.id || null, p_data: form });
         toast.success(room.id ? 'Room saved' : `Room ${form.number} added`);
         onSaved();
       } catch (err: any) { setError(err.message); }
@@ -387,6 +439,14 @@ function RoomForm({ room, onClose, onSaved }: { room: any; onClose: () => void; 
     <Modal title={room.id ? `Edit room ${room.number}` : 'Add a room'} onClose={onClose}>
       <form onSubmit={submit}>
         <div className="form-grid">
+          {properties.length > 0 && (
+            <label style={{ gridColumn: '1 / -1' }}>Property
+              <select value={propId} onChange={(e) => setPropId(e.target.value)}>
+                <option value="">Not in a property</option>
+                {properties.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+              </select>
+            </label>
+          )}
           <label>Room number<input required maxLength={40} value={form.number} onChange={(e) => set('number', e.target.value)} placeholder="101" /></label>
           <label>Type<input required maxLength={60} value={form.room_type} onChange={(e) => set('room_type', e.target.value)} placeholder="Double" /></label>
           <label>Floor<input maxLength={20} value={form.floor} onChange={(e) => set('floor', e.target.value)} /></label>
@@ -400,16 +460,18 @@ function RoomForm({ room, onClose, onSaved }: { room: any; onClose: () => void; 
   );
 }
 
-function PlanForm({ plan, types, onClose, onSaved }: { plan: any; types: string[]; onClose: () => void; onSaved: () => void }) {
+function PlanForm({ plan, properties, types, onClose, onSaved }: { plan: any; properties: any[]; types: string[]; onClose: () => void; onSaved: () => void }) {
   const { busy, run } = useSubmit();
   const [error, setError] = useState('');
+  const [propId, setPropId] = useState<string>(plan.property_id || '');
   const [form, setForm] = useState<any>({ name: plan.name || 'Room only', room_type: plan.room_type || types[0] || '', nightly_rate: plan.nightly_rate ?? '', includes: plan.includes || '', is_active: plan.is_active ?? true });
   const set = (key: string, value: any) => setForm((f: any) => ({ ...f, [key]: value }));
   const submit = (e: FormEvent) => {
     e.preventDefault();
     run(async () => {
       try {
-        await rpc('scheduler', 'hotel_save_rate_plan', { p_id: plan.id || null, p_data: form });
+        if (properties.length) await rpc('scheduler', 'hotel_chain_save_rate_plan', { p_id: plan.id || null, p_property: propId || null, p_data: form });
+        else await rpc('scheduler', 'hotel_save_rate_plan', { p_id: plan.id || null, p_data: form });
         toast.success('Rate saved');
         onSaved();
       } catch (err: any) { setError(err.message); }
@@ -420,6 +482,14 @@ function PlanForm({ plan, types, onClose, onSaved }: { plan: any; types: string[
       <form onSubmit={submit}>
         <div className="form-grid">
           <label>Name<input required maxLength={80} value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
+          {properties.length > 0 && (
+            <label>Sold at
+              <select value={propId} onChange={(e) => setPropId(e.target.value)}>
+                <option value="">All properties (central rate)</option>
+                {properties.map((p) => <option key={p.id} value={p.id}>{p.name} only</option>)}
+              </select>
+            </label>
+          )}
           <label>Room type<select value={form.room_type} onChange={(e) => set('room_type', e.target.value)}>{types.map((t) => <option key={t}>{t}</option>)}</select></label>
           <label>Price per night<input type="number" required min="0" step="0.01" value={form.nightly_rate} onChange={(e) => set('nightly_rate', e.target.value)} /></label>
           <label>Includes<input maxLength={200} value={form.includes} onChange={(e) => set('includes', e.target.value)} placeholder="Breakfast for two" /></label>
