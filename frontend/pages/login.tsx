@@ -1,8 +1,10 @@
 import { useRouter } from 'next/router';
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { getSupabase } from '@/lib/supabase';
 
 type Mode = 'signin' | 'signup' | 'reset';
+
+const SSO = process.env.NEXT_PUBLIC_ENABLE_SSO === 'true';
 
 const TITLES = { signin: 'Sign in', signup: 'Create your account', reset: 'Reset your password' };
 
@@ -38,6 +40,10 @@ export default function Login() {
       else if (data.session) router.push('/saas/setup/quick');
       else setNotice('Check your email to confirm your account, then sign in.');
     } else {
+      if (SSO) {
+        const { data: sso } = await getSupabase().schema('integrations').rpc('sso_lookup', { p_email: email });
+        if ((sso as any)?.enforced) { setBusy(false); await ssoSignIn(); return; }
+      }
       const { error } = await auth.signInWithPassword({ email, password });
       if (error) setError(error.message);
       else {
@@ -48,6 +54,30 @@ export default function Login() {
     }
 
     setBusy(false);
+  };
+
+  // Back from the identity provider: join the company that owns this email domain, then go in
+  useEffect(() => {
+    if (!SSO || router.query.sso !== '1') return;
+    (async () => {
+      const db = getSupabase();
+      const { data } = await db.auth.getSession();
+      if (!data.session) return;
+      await db.schema('integrations').rpc('sso_join');
+      router.replace('/saas/today');
+    })();
+  }, [router.query.sso]);
+
+  const ssoSignIn = async () => {
+    setError('');
+    setNotice('');
+    const domain = email.split('@')[1]?.trim().toLowerCase();
+    if (!domain) { setError('Enter your work email first'); return; }
+    setBusy(true);
+    const { data, error } = await getSupabase().auth.signInWithSSO({ domain, options: { redirectTo: `${window.location.origin}/login?sso=1` } });
+    setBusy(false);
+    if (error || !data?.url) setError('Single sign-on isn’t set up for that email domain.');
+    else window.location.assign(data.url);
   };
 
   const switchTo = (next: Mode) => {
@@ -79,6 +109,9 @@ export default function Login() {
         )}
         <button className="primary" disabled={busy}>{TITLES[mode]}</button>
       </form>
+      {SSO && mode === 'signin' && (
+        <p><button className="link" type="button" disabled={busy} onClick={ssoSignIn}>Sign in with SSO</button></p>
+      )}
       {error && <p className="error">{error}</p>}
       {notice && <p className="notice">{notice}</p>}
       <p>

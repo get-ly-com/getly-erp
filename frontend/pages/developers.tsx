@@ -63,7 +63,7 @@ export default function Developers() {
       <header className={s.top}>
         <a className={s.brand} href="/">Get-ly <span>API</span></a>
         <nav className={s.topLinks}>
-          <a href="#quickstart">Quickstart</a><a href="#pricing">Pricing</a><a href="#reference">Reference</a><a href="#sdk">SDK</a><a href="#try">Try it</a><a href="#errors">Errors</a>
+          <a href="#quickstart">Quickstart</a><a href="#pricing">Pricing</a><a href="/developers/reference">Reference</a><a href="#sdk">SDK</a><a href="#try">Try it</a><a href="#errors">Errors</a>
         </nav>
         <a className={s.ghost} href={`${APP}/login?next=/saas/api`}>Sign in</a>
         <a className={s.cta} href={`${APP}/saas/api`}>Get API key</a>
@@ -115,7 +115,7 @@ export default function Developers() {
 
       <section className={s.section} id="reference">
         <h2>API reference</h2>
-        <p className={s.lead}>Base URL <code>{BASE}</code>. Authenticate every request with a bearer key. The full spec is here as <a href="/openapi.json" download="getly-openapi.json">OpenAPI 3.1 (download)</a>. Import it into Postman, Insomnia or a code generator.</p>
+        <p className={s.lead}>Base URL <code>{BASE}</code>. Authenticate every request with a bearer key. The full spec is here as <a href="/api/openapi" download="getly-openapi.json">OpenAPI 3.1 (download)</a>, and every field, error and webhook event is in the <a href="/developers/reference">full reference</a>. Import it into Postman, Insomnia or a code generator.</p>
         <div className={s.ref}>
           <nav className={s.side}>
             {RESOURCES.map((r) => <a key={r.name} href={`#r-${r.name}`}>{r.name}</a>)}
