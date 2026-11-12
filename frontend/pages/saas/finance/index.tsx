@@ -79,7 +79,13 @@ function CommandApp() {
 
   const sofr = market?.sofr?.rate ?? null;
   const tbill = market?.curve?.points.find((p) => p.tenor === '3M')?.yld ?? null;
-  const weeks = useMemo(() => (overview ? forecast(overview, sofr, true) : []), [overview, sofr]);
+  // Prefer the full server forecast (payroll, leases, recurring, adjustments); the in-browser one misses those.
+  const weeks = useMemo(() => {
+    const full = cockpit?.forecast?.weeks;
+    if (full && full.length > 1) return full.map((w) => ({ start: String(w.start), end: String(w.end), opening: Number(w.opening),
+      receipts: Number(w.receipts), payments: Number(w.receipts) - Number(w.net), net: Number(w.net), closing: Number(w.closing), flows: [] }));
+    return overview ? forecast(overview, sofr, true) : [];
+  }, [cockpit, overview, sofr]);
   const m = useMemo(() => (centre && overview ? measure({ centre, overview, weeks, portfolio, tbill, sofr, reminders }) : null), [centre, overview, weeks, portfolio, tbill, sofr, reminders]);
 
   if (error) {
