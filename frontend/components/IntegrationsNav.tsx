@@ -14,12 +14,16 @@ export const SECTIONS = [
   { name: 'Incoming webhooks', path: '/saas/integrations/inbound' },
   { name: 'API keys', path: '/saas/integrations/keys' },
   { name: 'API guide', path: '/saas/integrations/api' },
+  { name: 'Sandbox', path: '/saas/integrations/sandbox' },
+  { name: 'Single sign-on', path: '/saas/integrations/sso' },
   { name: 'Background jobs', path: '/saas/integrations/jobs' }
 ];
 
 export const EVENTS = [
   { name: 'invoice.created', label: 'Invoice created' },
   { name: 'invoice.paid', label: 'Invoice paid' },
+  { name: 'bill.created', label: 'Bill recorded' },
+  { name: 'agent.proposal', label: 'Agent proposal' },
   { name: 'contact.created', label: 'Contact created' },
   { name: 'lead.created', label: 'Lead created' },
   { name: 'deal.won', label: 'Deal won' },
