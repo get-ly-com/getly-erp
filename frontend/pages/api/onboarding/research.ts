@@ -84,7 +84,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       { type: b ? 'web_search_20250305' : 'web_search_20260209', name: 'web_search', max_uses: 6, blocked_domains: BLOCKED },
       { type: b ? 'web_fetch_20250910' : 'web_fetch_20260209', name: 'web_fetch', max_uses: 10, blocked_domains: BLOCKED, max_content_tokens: 6000 }
     ];
-    const messages: any[] = [{ role: 'user', content: 'Start.' }];
+    // web_fetch only opens URLs that appear in the conversation, so the site goes in the message itself
+    const pages = [`https://${site}`, `https://${site}/about`, `https://www.${site}`];
+    const messages: any[] = [{ role: 'user', content: `Research this company. Fetch ${pages[0]} first; if that fails try ${pages[2]}. Other pages worth a look: ${pages[1]}.${known.length ? ` Competitors I know: ${known.map((k) => `https://${domainOf(k) || k}`).join(', ')}.` : ''}` }];
     const seen = new Set<string>();
     let searches = 0, text = '';
     const started = Date.now();
@@ -122,7 +124,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // Only sources the web tools really returned in this run
     const sources = (Array.isArray(p?.sources) ? p.sources : []).map((x: any) => ({ title: clean(x?.title, 200), url: normUrl(String(x?.url || '')) }))
       .filter((x: any) => x.url && seen.has(x.url)).slice(0, 15);
-    if (!profile.summary && !competitors.length) throw new RouteError('We couldn’t read that website. Check the address or fill it in yourself.', 422);
+    if (!profile.summary) throw new RouteError('We couldn’t read that website. Check the address or fill it in yourself.', 422);
     res.status(200).json({ website: site, profile, competitors, edge, sources, searches });
   } catch (err) {
     sendError(res, err);
