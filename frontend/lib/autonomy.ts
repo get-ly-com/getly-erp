@@ -22,7 +22,7 @@ export const RISK_CAP: Record<Risk, Level> = { low: 5, medium: 4, high: 3, criti
 export type Action = {
   id: string; name: string; risk: Risk; ceiling: Level; guard: string;
   // Live means a running agent exists today and its level comes from real decisions
-  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'ship' | 'winback' | 'margin' | 'close' | 'cash';
+  live?: 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'ship' | 'winback' | 'margin' | 'billcheck' | 'close' | 'cash';
 };
 export type ModuleAutonomy = { key: string; name: string; path: string; actions: Action[] };
 
@@ -44,6 +44,7 @@ export const MODULES: ModuleAutonomy[] = [
     a('pay.run', 'Prepare supplier payment run', 'critical', 1, 'Money out: always a person')
   ]},
   { key: 'inventory', name: 'Inventory', path: '/saas/inventory', actions: [
+    a('bill.hold', 'Hold suspicious bills before payment', 'medium', 3, 'Duplicates, bank changes, spikes, new suppliers, rushed terms; only holds, a person releases', 'billcheck'),
     a('po.reorder', 'Draft reorder purchase orders', 'medium', 4, 'Spend limit per run; last price paid', 'purchasing'),
     a('stock.adjust', 'Fix stock counts after cycle count', 'medium', 3, 'Variance under 2% only'),
     a('stock.transfer', 'Rebalance stock between locations', 'medium', 4, 'Tops up locations under 7 days of cover to 14; source keeps 14 days and the main location its reorder level', 'stock'),

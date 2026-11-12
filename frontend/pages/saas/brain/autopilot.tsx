@@ -23,7 +23,7 @@ export default function AutopilotPage() {
   return <AppShell><Autopilot /></AppShell>;
 }
 
-type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'ship' | 'winback' | 'margin' | 'close' | 'cash';
+type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'ship' | 'winback' | 'margin' | 'billcheck' | 'close' | 'cash';
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
   id: string; agent: AgentKey; title: string; total: number; items: any[]; status: string; created_at: string;
@@ -48,6 +48,7 @@ const NAMES: Record<AgentKey, { name: string; icon: string; canAuto: boolean }> 
   ship: { name: 'Late deliveries', icon: 'inventory', canAuto: false },
   winback: { name: 'Quiet customers', icon: 'contact', canAuto: false },
   margin: { name: 'Margin leaks', icon: 'money', canAuto: false },
+  billcheck: { name: 'Bill check', icon: 'warn', canAuto: false },
   close: { name: 'Month-end close', icon: 'accounting', canAuto: false },
   cash: { name: 'Spare cash', icon: 'money', canAuto: false }
 };
@@ -273,6 +274,7 @@ type LearnData = { lessons: Lesson[]; reasons: Record<string, number>; outcomes:
 const REASONS: Record<string, string> = { wrong_timing: 'Wrong timing', wrong_amount: 'Wrong amount', wrong_items: 'Wrong customers or items', not_needed: 'Not needed', other: 'Something else' };
 const lessonText = (l: Lesson) => {
   if (l.kind === 'skip') {
+    if (l.agent === 'billcheck') return `Don’t flag ${l.subject_label || 'this supplier'} for this again: you skipped it ${l.hits} times`;
     if (l.agent === 'margin') return `Don’t flag ${l.subject_label || 'this pricing'} as a margin leak: you skipped it ${l.hits} times`;
     if (l.agent === 'winback') return `Don’t flag ${l.subject_label || 'this customer'} as going quiet: you skipped them ${l.hits} times`;
     if (l.agent === 'ship') return `Don’t flag late orders for ${l.subject_label || 'this customer'}: you skipped them ${l.hits} times`;
