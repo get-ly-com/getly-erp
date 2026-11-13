@@ -6,7 +6,7 @@ import { dcall } from '@/lib/discoveryServer';
 import { sameSecret, serverKey } from '@/lib/waServer';
 
 // POST /api/discovery/research
-//   signed in:  { tenant, mode?: 'research' | 'watch' }  -> { found, added, merged, in_crm, dropped, searches, cost }
+//   signed in:  { tenant, mode?: 'research' | 'watch' | 'new' }  -> { found, added, merged, in_crm, dropped, searches, cost }
 //   nightly:    X-Einvoice-Key header, { nightly: true } -> one due run (pg_cron -> discovery.research_kick -> pg_net)
 //
 // Prospect research. Claude, with Anthropic's server-side web search and web fetch tools, turns the
@@ -46,7 +46,7 @@ const basicTools = (model: string) => /^claude-(haiku-4|sonnet-4-5|opus-4-5|3)/.
 
 type Block = { type: string; [k: string]: any };
 type Ctx = {
-  run: string; mode: 'research' | 'watch'; max_searches: number; company: string; offer: string; ideal_customer: string;
+  run: string; mode: 'research' | 'watch' | 'new'; new_months?: number; max_searches: number; company: string; offer: string; ideal_customer: string;
   countries: string[]; languages: string[]; known: string[]; watched: { company: string; domain: string; since: string | null }[];
   skipped?: boolean; message?: string; tenant?: string;
 };
@@ -72,7 +72,7 @@ function prompt(ctx: Ctx) {
     'When you are done, reply with ONLY a JSON object, no other text:',
     '{"queries":["..."],"prospects":[{"name":"","domain":"example.com","country":"","city":"","industry":"","size_hint":"e.g. 10-50 staff",',
     '"score":0,"reason":"one sentence","opener":"one friendly line to open a conversation, grounded in the evidence",',
-    '"email":"info@example.com","phone":"+971 4 000 0000","contact_source":"https://example.com/contact",',
+    '"email":"info@example.com","phone":"+971 4 000 0000","contact_source":"https://example.com/contact","opened_on":"YYYY-MM-DD or YYYY-MM if the company says when it opened, else empty",',
     '"evidence":[{"claim":"short factual statement","url":"https://...","title":"page title"}]}]}',
     'score is 0-100 for fit with the ideal customer times buying intent right now. Be strict: weak or unsourced signals score low.'
   ];
@@ -82,6 +82,23 @@ function prompt(ctx: Ctx) {
       `Their ideal customer: ${ctx.ideal_customer}`,
       'For each company below, search for news or changes since the date given (funding, hiring, launches, expansion, new locations, leadership changes).',
       'Only report companies with at least one new, sourced signal. Use the same domain as given.',
+      ...rules, ...out
+    ].join('\n');
+  }
+  if (ctx.mode === 'new') {
+    const months = ctx.new_months || 7;
+    const since = new Date(Date.now() - months * 30.4 * 864e5).toISOString().slice(0, 7);
+    return [
+      `You find newly opened businesses for ${ctx.company}. What they sell: ${ctx.offer || 'not given'}.`,
+      `Their ideal customer: ${ctx.ideal_customer}`,
+      `Look in: ${where}. Search in these languages: ${langs}.`,
+      `Find real companies that opened, launched, were incorporated or got their trade licence in the last ${months} months (since ${since}).`,
+      `You have at most ${ctx.max_searches} web searches. Good places: business news of launches and grand openings, new branches and showrooms,`,
+      'free-zone and chamber of commerce announcements of newly licensed companies, startup launch and funding news, and company "about" pages that give a founding date.',
+      'Every company you return must have opened_on: the month or day it opened, taken from a page you saw. Companies without a date inside the window are discarded, so do not guess.',
+      'Then read each company\'s own website once (contact page or footer) to confirm what it does and get its general email and phone.',
+      'Aim for 8 to 10 companies of roughly 10 to 200 staff. Skip large groups, government bodies and multinationals.',
+      'Skip companies whose domain is in the "already known" list.',
       ...rules, ...out
     ].join('\n');
   }
@@ -204,6 +221,7 @@ async function research(ctx: Ctx): Promise<Outcome> {
       // Company-level contact only; the database checks it belongs to the company's own domain
       email: String(p?.email ?? '').trim().toLowerCase().slice(0, 254),
       phone: String(p?.phone ?? '').trim().slice(0, 40),
+      opened_on: /^\d{4}-\d{2}(-\d{2})?$/.test(String(p?.opened_on || '').trim()) ? String(p.opened_on).trim() : '',
       contact_source: (() => { const u = normUrl(String(p?.contact_source || '')); return u && (seen.has(u) || seenHosts.has(host(u))) ? u : ''; })(),
       evidence: (Array.isArray(p?.evidence) ? p.evidence : []).map((e: any) => {
         const url = normUrl(String(e?.url || ''));
@@ -246,7 +264,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     const { token, tenant, db } = signedIn(req);
     limit(`research:${subOf(token) || token.slice(-16)}`, 3);
-    const mode = req.body?.mode === 'watch' ? 'watch' : 'research';
+    const mode = req.body?.mode === 'watch' ? 'watch' : req.body?.mode === 'new' ? 'new' : 'research';
     // Budget is checked and the run is logged before any model call
     const ctx = await dcall<Ctx>(db, 'research_start', { p_tenant: tenant, p_mode: mode });
     if (ctx.skipped) return res.status(200).json({ skipped: true, message: ctx.message });

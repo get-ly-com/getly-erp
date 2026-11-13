@@ -42,10 +42,10 @@ type Evidence = { claim: string; url: string; title: string | null; fetched_at: 
 type Extra = {
   domain: string | null; country: string | null; city: string | null; industry: string | null; size_hint: string | null; opener: string | null;
   watched: boolean; new_signal: boolean; last_checked_at: string | null; in_crm: 'company' | 'contact' | 'lead' | null; researched: boolean; evidence: Evidence[];
-  email?: string | null; phone?: string | null; contact_source?: string | null;
+  email?: string | null; phone?: string | null; contact_source?: string | null; opened_on?: string | null;
 };
 type Run = {
-  id: string; mode: 'research' | 'watch'; trigger: 'manual' | 'nightly'; status: 'running' | 'done' | 'failed' | 'skipped'; queries: string[];
+  id: string; mode: 'research' | 'watch' | 'new'; trigger: 'manual' | 'nightly'; status: 'running' | 'done' | 'failed' | 'skipped'; queries: string[];
   max_searches: number; searches_used: number; fetches_used: number; cost_estimate: number; found: number; added: number; merged: number;
   in_crm: number; dropped: number; error: string | null; started_at: string; finished_at: string | null;
 };
@@ -144,7 +144,7 @@ function Discovery() {
     } catch (err: any) { toast.error('Not added', { detail: err.message }); }
   });
 
-  const runResearch = (mode: 'research' | 'watch' = 'research') => busy.run(async () => {
+  const runResearch = (mode: 'research' | 'watch' | 'new' = 'research') => busy.run(async () => {
     if (!data?.profile?.ideal_customer) { toast.info('Describe your ideal customer first', { detail: 'Research uses it to decide what to look for.' }); setTab('ideal'); return; }
     if (research?.demo) { toast.info('Research is switched off in the demo company', { detail: 'In your own company, this searches the public web for real prospects.' }); return; }
     setResearching(true);
@@ -196,6 +196,7 @@ function Discovery() {
             <Link className="button" href="/saas/discovery/sources">Sources</Link>
             <Link className="button" href="/saas/discovery/contacts">Find people</Link>
             <button disabled={busy.busy || !data} onClick={pullAll}>Read feeds</button>
+            <button disabled={busy.busy || !data} onClick={() => runResearch('new')} title="Search public sources for companies that opened in the last few months">Find new companies</button>
             <button className="primary" disabled={busy.busy || !data} onClick={() => runResearch('research')} title={RULES}>
               {researching ? 'Researching…' : 'Research now'}
             </button>
@@ -250,6 +251,7 @@ function Discovery() {
                         {x?.watched && <> <span className="badge">Watching</span></>}
                         {p.website && <div className="small"><a href={p.website} target="_blank" rel="noopener noreferrer nofollow">{p.website.replace(/^https?:\/\//, '').slice(0, 48)}</a></div>}
                         {x && (x.industry || x.country || x.size_hint) && <div className="muted small">{[x.industry, [x.city, x.country].filter(Boolean).join(', '), x.size_hint].filter(Boolean).join(' · ')}</div>}
+                        {x?.opened_on && <div className="small"><span className="badge approved" title="When this company opened or was incorporated">Opened {new Date(x.opened_on).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</span></div>}
                         {x && (x.email || x.phone) && (
                           <div className="small">
                             {x.email && <a href={`mailto:${x.email}`}>{x.email}</a>}
@@ -440,7 +442,7 @@ function Sources({ data, manager, onChanged }: { data: Data; manager: boolean; o
 }
 
 function ResearchTab({ research, manager, canEdit, busy, onRun, onSaved }: {
-  research: Research; manager: boolean; canEdit: boolean; busy: boolean; onRun: (mode: 'research' | 'watch') => void; onSaved: () => void;
+  research: Research; manager: boolean; canEdit: boolean; busy: boolean; onRun: (mode: 'research' | 'watch' | 'new') => void; onSaved: () => void;
 }) {
   const st = research.settings;
   const [countries, setCountries] = useState(st.countries.join(', '));

@@ -72,12 +72,33 @@ const title = (v: string) => v.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUppe
 
 // ---------- Registries ----------
 
+// With a name: the name search. Without one: the advanced search for active companies incorporated
+// in the last N months (default 7), optionally narrowed by SIC codes and a place.
 async function companiesHouse(ctx: Ctx, input: Input): Promise<Result> {
   const key = keyOf(ctx, 'Companies House');
-  const q = need(input.query, 'a company name');
-  const url = `https://api.company-information.service.gov.uk/search/companies?${new URLSearchParams({ q, items_per_page: String(ctx.limit) })}`;
-  const data = await call(ctx, 'Companies House', url, { headers: { Authorization: `Basic ${Buffer.from(`${key}:`).toString('base64')}` } });
-  const items: any[] = Array.isArray(data?.items) ? data.items : [];
+  const auth = { headers: { Authorization: `Basic ${Buffer.from(`${key}:`).toString('base64')}` } };
+  const q = String(input.query || '').trim().slice(0, 200);
+  let items: any[];
+  if (q) {
+    const url = `https://api.company-information.service.gov.uk/search/companies?${new URLSearchParams({ q, items_per_page: String(ctx.limit) })}`;
+    const data = await call(ctx, 'Companies House', url, auth);
+    items = Array.isArray(data?.items) ? data.items : [];
+  } else {
+    const months = Math.min(36, Math.max(1, parseInt(String(input.months || '7'), 10) || 7));
+    const from = new Date(); from.setMonth(from.getMonth() - months);
+    const params = new URLSearchParams({ incorporated_from: from.toISOString().slice(0, 10), company_status: 'active', size: String(ctx.limit) });
+    const sic = String(input.sic_codes || '').split(/[\s,]+/).filter((c) => /^\d{4,5}$/.test(c)).slice(0, 20);
+    if (sic.length) params.set('sic_codes', sic.join(','));
+    const place = String(input.location || '').trim().slice(0, 80);
+    if (place) params.set('location', place);
+    // A random start spreads repeated runs across the many companies that match
+    const start = Math.floor(Math.random() * 20) * ctx.limit;
+    if (start) params.set('start_index', String(start));
+    const data = await call(ctx, 'Companies House', `https://api.company-information.service.gov.uk/advanced-search/companies?${params}`, auth);
+    items = (Array.isArray(data?.items) ? data.items : []).map((c: any) => ({
+      ...c, title: c.company_name, address_snippet: [c.registered_office_address?.address_line_1, c.registered_office_address?.locality, c.registered_office_address?.postal_code].filter(Boolean).join(', ')
+    }));
+  }
   return {
     prospects: items.slice(0, ctx.limit).map((c) => {
       const number = s(c.company_number, 20);
