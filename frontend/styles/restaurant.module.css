@@ -1,0 +1,47 @@
+/* Restaurant: floor plan, bills and the kitchen screen. Colours come from tokens so dark mode works. */
+.areas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--s-3); }
+.floor { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.table {
+  display: grid; gap: 4px; align-content: start; text-align: left; min-height: 110px; padding: 14px; white-space: normal; font-weight: 400;
+  border: 2px solid var(--border-strong); border-radius: var(--r-lg); background: var(--surface); box-shadow: none;
+}
+.table strong { font-size: 18px; font-weight: 650; }
+.table small { color: var(--muted); }
+.free { border-style: dashed; }
+.open { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.bill { border-color: var(--warning, #b7791f); background: color-mix(in srgb, var(--warning, #b7791f) 12%, var(--surface)); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: var(--text-sm); color: var(--muted); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; border: 2px solid var(--border-strong); vertical-align: -1px; }
+.dotOpen { border-color: var(--accent); background: var(--accent); }
+.dotBill { border-color: var(--warning, #b7791f); background: var(--warning, #b7791f); }
+
+.tabGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-4); }
+@media (max-width: 760px) { .tabGrid { grid-template-columns: 1fr; } }
+.menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; max-height: 360px; overflow: auto; margin-top: 8px; }
+.menu button { display: grid; gap: 2px; text-align: left; white-space: normal; font-weight: 500; min-height: 64px; }
+.menu button small { color: var(--muted); font-weight: 400; }
+.lines { list-style: none; margin: 0; padding: 0; }
+.lines li { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--border); }
+.lines li:first-child { border-top: 0; }
+.total { display: flex; justify-content: space-between; font-weight: 650; padding-top: 8px; border-top: 1px solid var(--border-strong); margin-top: 8px; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.shares { display: grid; gap: 8px; }
+.share { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* Kitchen screen */
+.kds { background: var(--bg); min-height: 70vh; padding: 4px; }
+.kds:fullscreen { padding: 16px; overflow: auto; }
+.kdsBar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.kdsBar button { min-height: 48px; font-size: 16px; padding: 0 18px; }
+.tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; align-items: start; }
+.ticket { border: 2px solid var(--border-strong); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.ticketHead { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 14px; background: var(--sunken); font-size: 18px; font-weight: 650; }
+.late .ticketHead { background: color-mix(in srgb, var(--danger, #c53030) 18%, var(--surface)); }
+.ticketItems { list-style: none; margin: 0; padding: 0; }
+.ticketItems li { border-top: 1px solid var(--border); }
+.item { width: 100%; display: grid; gap: 2px; text-align: left; white-space: normal; padding: 14px; min-height: 64px; font-size: 18px; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.item small { font-size: 14px; color: var(--muted); }
+.s_new { }
+.s_cooking { background: color-mix(in srgb, var(--warning, #b7791f) 16%, var(--surface)); }
+.s_ready { background: color-mix(in srgb, var(--success, #2f855a) 18%, var(--surface)); }
+.bump { width: 100%; min-height: 56px; font-size: 18px; border-radius: 0; }

@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "country": "AZ",
+  "name": "Azerbaijan",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "AZN",
+    "languages": [
+      "az",
+      "ru",
+      "en"
+    ],
+    "date_format": "DD.MM.YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Asia/Baku"
+  },
+  "gaap": {
+    "framework": "local GAAP (Azerbaijan Accounting Standards); IFRS adopted for listed/public interest entities",
+    "ifrs_status": "permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1001",
+      "name": "Cash in hand (AZN)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1002",
+      "name": "Bank accounts (AZN)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1003",
+      "name": "Foreign currency accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1210",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Other receivables and prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1310",
+      "name": "Input VAT recoverable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1410",
+      "name": "Raw materials and goods for resale",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1420",
+      "name": "Finished goods",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1510",
+      "name": "Fixed assets at cost",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1690",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1710",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2110",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2150",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2210",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2220",
+      "name": "Social security payable (SOCAR-SSF contributions)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2230",
+      "name": "VAT payable (output)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2240",
+      "name": "Profit tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2250",
+      "name": "Income tax withheld payable",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2310",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2410",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2510",
+      "name": "Provision for employee benefits",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Charter (share) capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6000",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Interest and finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Profit tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax (ƏDV)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 18,
+          "from": "1995-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "1995-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": 200000,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "dividends_to_nonresidents",
+      "rate": 10,
+      "note": "Verify treaty reductions"
+    },
+    {
+      "service": "interest_to_nonresidents",
+      "rate": 14,
+      "note": "Verify treaty reductions"
+    },
+    {
+      "service": "royalties_to_nonresidents",
+      "rate": 14,
+      "note": "Verify treaty reductions"
+    },
+    {
+      "service": "services_to_nonresidents",
+      "rate": 14,
+      "note": "Verify; may differ by service type"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 20,
+    "threshold": null,
+    "note": "Standard profit tax rate; reduced rates for certain sectors (e.g. banks, oil/gas, insurance, mobile operators) differ and are not captured. Verify."
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "e-taxes (Ministry of Taxes e-invoice)",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller TIN (VÖEN)",
+    "buyer TIN for B2B",
+    "invoice serial and sequential number",
+    "invoice date",
+    "description of goods/services",
+    "VAT amount shown separately"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "State Social Protection Fund (DSMF) - employer",
+        "employer_pct": 22,
+        "employee_pct": 3
+      },
+      {
+        "name": "Unemployment insurance",
+        "employer_pct": 0.5,
+        "employee_pct": 0.2
+      },
+      {
+        "name": "Compulsory medical insurance",
+        "employer_pct": 2,
+        "employee_pct": 2
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "Personal income tax 14% (progressive surcharge above threshold; verify)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-01-20",
+      "name": "Black January Day (Qanlı Yanvar)"
+    },
+    {
+      "date": "2027-03-08",
+      "name": "International Women's Day"
+    },
+    {
+      "date": "2027-03-20",
+      "name": "Novruz Holiday"
+    },
+    {
+      "date": "2027-05-09",
+      "name": "Victory Day"
+    },
+    {
+      "date": "2027-05-28",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-06-15",
+      "name": "National Salvation Day"
+    },
+    {
+      "date": "2027-06-26",
+      "name": "Armed Forces Day"
+    },
+    {
+      "date": "2027-11-09",
+      "name": "National Revival Day"
+    },
+    {
+      "date": "2027-12-31",
+      "name": "Solidarity Day (verify)"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "SWIFT MT103",
+      "local bank transfer formats (verify)"
+    ],
+    "iban": true
+  },
+  "sources": [
+    "https://www.taxes.gov.az",
+    "https://www.e-taxes.gov.az",
+    "https://www.imf.org"
+  ],
+  "verify_notes": [
+    "Payroll social security rates (DSMF 22%/3%, unemployment 0.5%/0.2%, medical 2%/2%) and PIT 14% are from memory; verify current rates and any 2026 changes.",
+    "VAT registration threshold (200,000 AZN) and monthly filing frequency unverified; verify.",
+    "Exempt VAT category and reverse-charge rules left null; verify.",
+    "E-invoicing mandate phase-in dates and system (e-taxes) unverified; left null where unknown.",
+    "Withholding rates for non-residents are standard domestic rates; treaty relief not captured.",
+    "Corporate profit tax reduced sector rates not captured; threshold null.",
+    "Holidays: Novruz and Eid-type holidays are lunar/variable; Novruz 2027 date set to 2027-03-20 but must be verified. Eid al-Fitr, Eid al-Adha omitted (lunar). Solidarity Day 31 Dec is unverified.",
+    "Fiscal year and local book requirement assumed (calendar year, local books mandatory); verify."
+  ]
+}
