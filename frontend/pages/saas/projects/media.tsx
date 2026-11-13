@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, ReactNode, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -35,7 +36,7 @@ function MediaApp() {
       <div className="page-head">
         <div>
           <h1>Media</h1>
-          <p className="muted">Budgets for each production, the rights you hold and sell, what you owe authors and artists, and the ad space you sell.</p>
+          <p className="muted">Budgets for each production, the rights you hold and sell, what you owe authors and artists, and the ad space you sell. <Link href="/saas/projects/media-more">More: automatic royalty sales, statements by email, rights search, ad traffic and residuals</Link>.</p>
         </div>
       </div>
       <div className="tabs" role="tablist" aria-label="Media">

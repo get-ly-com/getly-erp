@@ -529,18 +529,34 @@
    {
     "title": "Add ad slots and book an insertion order",
     "href": "/saas/projects/media?tab=ads"
+   },
+   {
+    "title": "Link royalty contracts to products and bring in sales",
+    "href": "/saas/projects/media-more?tab=royalties"
+   },
+   {
+    "title": "Email statements and share author pages",
+    "href": "/saas/projects/media-more?tab=statements"
+   },
+   {
+    "title": "Put production costs in the books",
+    "href": "/saas/projects/media-more?tab=costs"
+   },
+   {
+    "title": "Check rights availability before you license",
+    "href": "/saas/projects/media-more?tab=rights"
+   },
+   {
+    "title": "Log proof of play and book make-goods",
+    "href": "/saas/projects/media-more?tab=traffic"
+   },
+   {
+    "title": "Set up residuals and pay guilds",
+    "href": "/saas/projects/media-more?tab=residuals"
    }
   ],
   "coming": [
-   "Royalty sales pulled automatically from shop and invoice lines (sales are entered or imported by CSV today)",
-   "Royalty statements emailed or shown in an author portal",
-   "Tiered or escalating royalty rates and reserves against returns",
-   "Multi-currency royalty statements",
-   "Production costs posted to the books from the budget screen (enter bills under Spend)",
-   "Rights availability search across windows and holdbacks",
-   "Ad traffic logs, proof of play and make-goods",
-   "Programmatic ad server and broadcast system connections",
-   "Residuals and guild payments"
+   "Ready-made connectors for named ad servers and playout systems (for example Google Ad Manager or WideOrbit) and programmatic selling: today those systems post proof of play to the Get-ly webhook, or you import a CSV traffic log"
   ]
  },
  {
@@ -562,7 +578,10 @@
    "Overdue past grace",
    "Extra data billed",
    "Open outages",
-   "Lines per network asset"
+   "Lines per network asset",
+   "Call and text revenue",
+   "Numbers in use",
+   "IP pool use %"
   ],
   "roles": [
    "Owner",
@@ -595,17 +614,36 @@
    {
     "title": "Set grace days and reconnection fee",
     "href": "/saas/subscriptions/isp?tab=overdue"
+   },
+   {
+    "title": "Connect your RADIUS or router script, usage collector and monitoring tool",
+    "href": "/saas/subscriptions/telecom?tab=network"
+   },
+   {
+    "title": "Add call and text rates and bill call records",
+    "href": "/saas/subscriptions/telecom?tab=calls"
+   },
+   {
+    "title": "Add your number ranges, porting and SIM stock",
+    "href": "/saas/subscriptions/telecom?tab=numbers"
+   },
+   {
+    "title": "Add IP address pools",
+    "href": "/saas/subscriptions/telecom?tab=ip"
+   },
+   {
+    "title": "Set telecom levies and prepare the regulator return",
+    "href": "/saas/subscriptions/telecom?tab=regulator"
+   },
+   {
+    "title": "Send subscribers their usage page link",
+    "href": "/saas/subscriptions/telecom?tab=portal"
    }
   ],
   "coming": [
-   "Live RADIUS or router connection to cut off and restore lines automatically (suspension is recorded in Get-ly and done on the network by staff)",
-   "Usage pulled automatically from network systems (CSV import today)",
-   "Call detail record rating for voice and SMS",
-   "Number porting and SIM or eSIM inventory",
-   "IP address pool management",
-   "Network monitoring alerts that open outages on their own",
-   "Regulator returns and telecom tax reports",
-   "Customer self-service usage portal"
+   "A built-in RADIUS or router driver: Get-ly queues each cut-off and restore, and a small script on your network has to fetch and apply them through the Get-ly webhook",
+   "Built-in collectors for specific network systems: usage and call records arrive when your system posts them to the Get-ly webhook, or by CSV import",
+   "Built-in network polling (ping or SNMP): outages open and close on their own only when your monitoring tool sends alerts to the Get-ly webhook"
   ]
  },
  {
@@ -755,7 +793,10 @@
    "Occupancy %",
    "ADR",
    "RevPAR",
-   "Room income per property"
+   "Room income per property",
+   "Group rooms picked up",
+   "Loyalty members",
+   "Profit per property"
   ],
   "roles": [
    "Owner",
@@ -783,17 +824,29 @@
    {
     "title": "Check the chain dashboard",
     "href": "/saas/scheduler/chain"
+   },
+   {
+    "title": "Book any property from the central reservations screen",
+    "href": "/saas/scheduler/chain-tools?tab=book"
+   },
+   {
+    "title": "Set seasons, weekday prices and yield rules",
+    "href": "/saas/scheduler/chain-tools?tab=pricing"
+   },
+   {
+    "title": "Hold rooms for groups and add their guests",
+    "href": "/saas/scheduler/chain-tools?tab=groups"
+   },
+   {
+    "title": "Turn on loyalty points and tiers",
+    "href": "/saas/scheduler/chain-tools?tab=loyalty"
+   },
+   {
+    "title": "Link each property to a cost centre and check its profit",
+    "href": "/saas/scheduler/chain-tools?tab=pnl"
    }
   ],
-  "coming": [
-   "Channel connections per property (channel availability is still counted chain-wide by room type)",
-   "Moving a stay between properties",
-   "Rate plans by season or day of week, and yield rules",
-   "Group and block bookings across properties",
-   "Loyalty points and guest tiers",
-   "Central reservations office booking screen across all properties at once",
-   "Property-level profit and loss"
-  ]
+  "coming": []
  },
  {
   "code": "car_dealer",
