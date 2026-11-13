@@ -45,14 +45,14 @@ function CarWashApp() {
 }
 
 function Queue({ data, onDone }: { data: any; onDone: () => void }) {
-  const [f, setF] = useState({ plate: '', pkg: data.packages[0]?.id || '', name: '', phone: '' });
+  const [f, setF] = useState({ plate: '', pkg: data.packages[0]?.id || '', name: '', phone: '', sms: false });
   const [settle, setSettle] = useState<any>(null);
   const [problem, setProblem] = useState('');
   const { busy, run } = useSubmit();
   const add = (e: FormEvent) => {
     e.preventDefault();
     run(async () => {
-      try { const q = await rpc('commerce', 'cw_add', { p_plate: f.plate, p_package: f.pkg, p_name: f.name || null, p_phone: f.phone || null }); toast.success(`Car #${q.number} added`); setF({ ...f, plate: '', name: '', phone: '' }); setProblem(''); onDone(); } catch (err: any) { setProblem(err.message); }
+      try { const q = await rpc('commerce', 'cw_add', { p_plate: f.plate, p_package: f.pkg, p_name: f.name || null, p_phone: f.phone || null, p_sms_ok: f.sms }); toast.success(`Car #${q.number} added`); setF({ ...f, plate: '', name: '', phone: '', sms: false }); setProblem(''); onDone(); } catch (err: any) { setProblem(err.message); }
     });
   };
   const move = (id: string, status: string) => run(async () => {
@@ -70,6 +70,7 @@ function Queue({ data, onDone }: { data: any; onDone: () => void }) {
           <label>Package<select value={f.pkg} onChange={(e) => setF({ ...f, pkg: e.target.value })}>{data.packages.map((p: any) => <option key={p.id} value={p.id}>{p.name} · {amount(p.price, data.currency)}</option>)}</select></label>
           <label>Customer<input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="Optional" /></label>
           <label>Phone<input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></label>
+          <label style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><input type="checkbox" checked={f.sms} onChange={(e) => setF({ ...f, sms: e.target.checked })} /> Text me when it&apos;s ready</label>
           <div className="form-actions"><button className="primary" disabled={busy}>Add to queue</button></div>
         </form>
         {problem && <p className="error">{problem}</p>}
