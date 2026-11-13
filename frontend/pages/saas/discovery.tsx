@@ -42,6 +42,7 @@ type Evidence = { claim: string; url: string; title: string | null; fetched_at: 
 type Extra = {
   domain: string | null; country: string | null; city: string | null; industry: string | null; size_hint: string | null; opener: string | null;
   watched: boolean; new_signal: boolean; last_checked_at: string | null; in_crm: 'company' | 'contact' | 'lead' | null; researched: boolean; evidence: Evidence[];
+  email?: string | null; phone?: string | null; contact_source?: string | null;
 };
 type Run = {
   id: string; mode: 'research' | 'watch'; trigger: 'manual' | 'nightly'; status: 'running' | 'done' | 'failed' | 'skipped'; queries: string[];
@@ -249,6 +250,14 @@ function Discovery() {
                         {x?.watched && <> <span className="badge">Watching</span></>}
                         {p.website && <div className="small"><a href={p.website} target="_blank" rel="noopener noreferrer nofollow">{p.website.replace(/^https?:\/\//, '').slice(0, 48)}</a></div>}
                         {x && (x.industry || x.country || x.size_hint) && <div className="muted small">{[x.industry, [x.city, x.country].filter(Boolean).join(', '), x.size_hint].filter(Boolean).join(' · ')}</div>}
+                        {x && (x.email || x.phone) && (
+                          <div className="small">
+                            {x.email && <a href={`mailto:${x.email}`}>{x.email}</a>}
+                            {x.email && x.phone && ' · '}
+                            {x.phone && <a href={`tel:${x.phone.replace(/[^0-9+]/g, '')}`}>{x.phone}</a>}
+                            {x.contact_source && <> <a className="badge" href={x.contact_source} target="_blank" rel="noopener noreferrer nofollow" title="Where this contact was found">{hostOf(x.contact_source)}</a></>}
+                          </div>
+                        )}
                         <div className="muted small">{p.source || (x?.researched ? 'Research' : 'Feed')} · {when(p.created_at)}</div>
                       </td>
                       <td className="wrap small">
