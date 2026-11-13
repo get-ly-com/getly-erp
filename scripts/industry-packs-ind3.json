@@ -1,0 +1,1264 @@
+[
+ {
+  "code": "public_sector",
+  "name": "Local council and public agency",
+  "sector": "Government and public sector",
+  "description": "Budgets per fund, purchase order commitments that stop overspending, fund accounting, permits and licences, and a public grants register.",
+  "vocabulary": {
+   "customer": "Resident",
+   "customers": "Residents",
+   "item": "Service",
+   "items": "Services",
+   "order": "Purchase order",
+   "project": "Programme"
+  },
+  "kpis": [
+   "Budget available",
+   "Committed by orders",
+   "Budget used %",
+   "Permits due for renewal",
+   "Permit fees invoiced",
+   "Grants paid"
+  ],
+  "roles": [
+   "Chief finance officer",
+   "Budget holder",
+   "Procurement officer",
+   "Licensing officer",
+   "Grants officer"
+  ],
+  "workflows": [
+   {
+    "title": "Set up your funds",
+    "href": "/saas/accounting/funds"
+   },
+   {
+    "title": "Enter the adopted budget and switch on budget control",
+    "href": "/saas/accounting/appropriations"
+   },
+   {
+    "title": "Raise a purchase order on a fund",
+    "href": "/saas/accounting/purchase-orders"
+   },
+   {
+    "title": "Add your permit and licence types",
+    "href": "/saas/accounting/permits"
+   },
+   {
+    "title": "Award a grant and publish the register",
+    "href": "/saas/accounting/grants-awarded"
+   }
+  ],
+  "coming": [
+   "Online application form for residents to apply and pay for permits",
+   "Automatic scheduled renewal reminder emails",
+   "Inspections and site visits tied to permits",
+   "Multi-year and capital budgets with carry-forward of unspent money",
+   "Budget transfers between lines with approval chains",
+   "Statutory reporting formats (for example IPSAS or GASB statements)",
+   "Property tax and rates billing",
+   "Public tender portal with sealed bids",
+   "Remaining budget shown on the purchase order screen before sending"
+  ]
+ },
+ {
+  "code": "fleet_logistics",
+  "name": "Logistics fleet",
+  "sector": "Distribution and logistics",
+  "description": "Trucking and haulage fleets: trips with revenue and cost, fuel cost per km, service schedules by km and date, driver hours against your own limits, tyre history and profit per vehicle.",
+  "vocabulary": {
+   "customer": "Shipper",
+   "customers": "Shippers",
+   "item": "Service",
+   "items": "Services",
+   "order": "Trip",
+   "project": "Route"
+  },
+  "kpis": [
+   "Profit per vehicle",
+   "Cost per km",
+   "Fuel cost per km",
+   "Litres per 100 km",
+   "Revenue per trip",
+   "Driver hours over limit"
+  ],
+  "roles": [
+   "Owner",
+   "Fleet manager",
+   "Dispatcher",
+   "Driver",
+   "Accounts"
+  ],
+  "workflows": [
+   {
+    "title": "Add your vehicles with service intervals",
+    "href": "/saas/field/vehicles"
+   },
+   {
+    "title": "Add drivers as field technicians",
+    "href": "/saas/field/settings"
+   },
+   {
+    "title": "Set driving and rest limits",
+    "href": "/saas/field/fleet"
+   },
+   {
+    "title": "Log the first fuel fill-up",
+    "href": "/saas/field/fleet"
+   },
+   {
+    "title": "Log a trip and invoice it",
+    "href": "/saas/field/fleet"
+   },
+   {
+    "title": "Record tyres fitted",
+    "href": "/saas/field/fleet"
+   },
+   {
+    "title": "Review profit per vehicle",
+    "href": "/saas/field/fleet"
+   }
+  ],
+  "coming": [
+   "Telematics and GPS tracker feeds for odometer and driving hours",
+   "Digital tachograph download",
+   "Fuel card statement import",
+   "Route optimisation for multi-drop trips",
+   "Choosing the expense account for fuel postings",
+   "Load planning and trailer tracking"
+  ]
+ },
+ {
+  "code": "air_charter",
+  "name": "Air charter operator",
+  "sector": "Transport and aviation",
+  "description": "Small charter and aviation operators: aircraft register, flight hours and cycles, maintenance due by hours, cycles or date, charter quotes and bookings invoiced on hours flown, and crew duty hours against your own limits.",
+  "vocabulary": {
+   "customer": "Client",
+   "customers": "Clients",
+   "item": "Flight hour",
+   "items": "Flight hours",
+   "order": "Charter",
+   "project": "Trip"
+  },
+  "kpis": [
+   "Flight hours per aircraft",
+   "Charter revenue",
+   "Quote to booking %",
+   "Maintenance items overdue",
+   "Crew flight hours (28 days)"
+  ],
+  "roles": [
+   "Accountable manager",
+   "Operations",
+   "Maintenance controller",
+   "Pilot",
+   "Accounts"
+  ],
+  "workflows": [
+   {
+    "title": "Add your aircraft with current hours and cycles",
+    "href": "/saas/field/aircraft"
+   },
+   {
+    "title": "Enter maintenance items from your programme",
+    "href": "/saas/field/aircraft"
+   },
+   {
+    "title": "Set crew duty limits",
+    "href": "/saas/field/aircraft"
+   },
+   {
+    "title": "Add crew with licence and medical dates",
+    "href": "/saas/field/aircraft"
+   },
+   {
+    "title": "Quote, book and fly a first charter",
+    "href": "/saas/field/aircraft"
+   },
+   {
+    "title": "Invoice the charter",
+    "href": "/saas/field/aircraft"
+   }
+  ],
+  "coming": [
+   "Passenger reservation and GDS",
+   "Ticketing",
+   "IATA settlement (BSP)",
+   "Automatic flight and duty limit rules for each regulator",
+   "Airworthiness directive and component life tracking with parts stock",
+   "Weight and balance and flight planning",
+   "Posting maintenance costs to the books"
+  ]
+ },
+ {
+  "code": "mining",
+  "name": "Mining and quarrying",
+  "sector": "Mining",
+  "description": "Pits and quarries with daily tonnage, machine hours, safety and royalties.",
+  "vocabulary": {
+   "customer": "Buyer",
+   "customers": "Buyers",
+   "item": "Product",
+   "items": "Products",
+   "order": "Sales order",
+   "project": "Site"
+  },
+  "kpis": [
+   "Tonnes produced",
+   "Value produced",
+   "Royalties owed",
+   "Days since lost-time incident",
+   "Machine hours",
+   "Services overdue"
+  ],
+  "roles": [
+   "Owner",
+   "Mine manager",
+   "Shift supervisor",
+   "Safety officer",
+   "Accounts"
+  ],
+  "workflows": [
+   {
+    "title": "Add your sites and their units",
+    "href": "/saas/manufacturing/resources"
+   },
+   {
+    "title": "Add machines with hours-based services",
+    "href": "/saas/manufacturing/maintenance"
+   },
+   {
+    "title": "Log daily production",
+    "href": "/saas/manufacturing/resources?tab=production"
+   },
+   {
+    "title": "Log equipment hours",
+    "href": "/saas/manufacturing/resources?tab=hours"
+   },
+   {
+    "title": "Enter royalty rates from your licence",
+    "href": "/saas/manufacturing/resources?tab=royalties"
+   },
+   {
+    "title": "Report safety incidents",
+    "href": "/saas/manufacturing/resources?tab=safety"
+   }
+  ],
+  "coming": [
+   "Ore grade control and reconciliation (mine-to-mill)",
+   "Blast and explosives magazine register",
+   "Mine planning and reserves",
+   "Government royalty return filing",
+   "Weighbridge integration",
+   "Statutory HSE report formats"
+  ]
+ },
+ {
+  "code": "oil_gas",
+  "name": "Oil and gas",
+  "sector": "Energy",
+  "description": "Wells and fields with daily barrels, equipment hours, HSE and royalties.",
+  "vocabulary": {
+   "customer": "Offtaker",
+   "customers": "Offtakers",
+   "item": "Product",
+   "items": "Products",
+   "order": "Lifting",
+   "project": "Field"
+  },
+  "kpis": [
+   "Barrels per day",
+   "Production value",
+   "Royalties owed",
+   "Days since lost-time incident",
+   "Rig hours",
+   "Open HSE actions"
+  ],
+  "roles": [
+   "Owner",
+   "Field manager",
+   "Operations supervisor",
+   "HSE officer",
+   "Accounts"
+  ],
+  "workflows": [
+   {
+    "title": "Add wells and fields",
+    "href": "/saas/manufacturing/resources"
+   },
+   {
+    "title": "Add pumps and rigs with hours-based services",
+    "href": "/saas/manufacturing/maintenance"
+   },
+   {
+    "title": "Log daily production",
+    "href": "/saas/manufacturing/resources?tab=production"
+   },
+   {
+    "title": "Enter royalty and levy rates",
+    "href": "/saas/manufacturing/resources?tab=royalties"
+   },
+   {
+    "title": "Report HSE incidents",
+    "href": "/saas/manufacturing/resources?tab=safety"
+   }
+  ],
+  "coming": [
+   "Joint venture accounting and cash calls",
+   "Production sharing contract cost recovery",
+   "Well test and allocation by meter",
+   "AFE (authority for expenditure) tracking",
+   "Reserves reporting",
+   "Regulator production returns"
+  ]
+ },
+ {
+  "code": "energy",
+  "name": "Power and renewable energy",
+  "sector": "Energy",
+  "description": "Plants and solar or wind farms with generation logs, meters and invoicing per offtaker.",
+  "vocabulary": {
+   "customer": "Offtaker",
+   "customers": "Offtakers",
+   "item": "Service",
+   "items": "Services",
+   "order": "Supply",
+   "project": "Plant"
+  },
+  "kpis": [
+   "MWh generated",
+   "Energy billed",
+   "Unbilled readings",
+   "Plant hours",
+   "Days since lost-time incident"
+  ],
+  "roles": [
+   "Owner",
+   "Plant manager",
+   "Technician",
+   "Billing",
+   "Accounts"
+  ],
+  "workflows": [
+   {
+    "title": "Add your plants",
+    "href": "/saas/manufacturing/resources"
+   },
+   {
+    "title": "Add customers and offtakers",
+    "href": "/saas/accounting/customers"
+   },
+   {
+    "title": "Add a meter for each offtaker",
+    "href": "/saas/manufacturing/resources?tab=meters"
+   },
+   {
+    "title": "Enter meter readings",
+    "href": "/saas/manufacturing/resources?tab=meters"
+   },
+   {
+    "title": "Send energy invoices",
+    "href": "/saas/manufacturing/resources?tab=meters"
+   },
+   {
+    "title": "Log generation and equipment hours",
+    "href": "/saas/manufacturing/resources?tab=hours"
+   }
+  ],
+  "coming": [
+   "Time-of-use and tiered tariffs",
+   "Automatic meter reading (AMR/SCADA) import",
+   "Capacity payments and PPA indexation",
+   "Grid curtailment and availability claims",
+   "Carbon credit / REC tracking"
+  ]
+ },
+ {
+  "code": "fishing",
+  "name": "Fishing",
+  "sector": "Fishing and aquaculture",
+  "description": "Vessels, trips, catch by species and crew share settlement.",
+  "vocabulary": {
+   "customer": "Buyer",
+   "customers": "Buyers",
+   "item": "Species",
+   "items": "Species",
+   "order": "Sale",
+   "project": "Trip"
+  },
+  "kpis": [
+   "Catch kg",
+   "Landed value",
+   "Value per trip",
+   "Crew pool",
+   "Top species"
+  ],
+  "roles": [
+   "Owner",
+   "Skipper",
+   "Crew",
+   "Accounts"
+  ],
+  "workflows": [
+   {
+    "title": "Add vessels and crew share %",
+    "href": "/saas/projects/fishing"
+   },
+   {
+    "title": "Log a trip",
+    "href": "/saas/projects/fishing"
+   },
+   {
+    "title": "Record catch by species and crew",
+    "href": "/saas/projects/fishing"
+   },
+   {
+    "title": "Settle the trip and post crew shares",
+    "href": "/saas/projects/fishing"
+   }
+  ],
+  "coming": [
+   "Quota tracking by species",
+   "Catch certificates and traceability documents",
+   "Auction and fish market import",
+   "Vessel monitoring (VMS) integration",
+   "Crew payout via payroll run"
+  ]
+ },
+ {
+  "code": "aquaculture",
+  "name": "Aquaculture",
+  "sector": "Fishing and aquaculture",
+  "description": "Ponds and cages from stocking to harvest with feed, deaths, FCR and cost per kg.",
+  "vocabulary": {
+   "customer": "Buyer",
+   "customers": "Buyers",
+   "item": "Species",
+   "items": "Species",
+   "order": "Order",
+   "project": "Batch"
+  },
+  "kpis": [
+   "Survival %",
+   "Feed conversion ratio",
+   "Biomass kg",
+   "Cost per kg",
+   "Cost in the water"
+  ],
+  "roles": [
+   "Owner",
+   "Farm manager",
+   "Feeder",
+   "Accounts"
+  ],
+  "workflows": [
+   {
+    "title": "Add ponds and cages",
+    "href": "/saas/projects/fishing?tab=aqua"
+   },
+   {
+    "title": "Add the harvest stock item",
+    "href": "/saas/inventory"
+   },
+   {
+    "title": "Stock a batch",
+    "href": "/saas/projects/fishing?tab=aqua"
+   },
+   {
+    "title": "Log feed, deaths and samples",
+    "href": "/saas/projects/fishing?tab=aqua"
+   },
+   {
+    "title": "Harvest into stock",
+    "href": "/saas/projects/fishing?tab=aqua"
+   }
+  ],
+  "coming": [
+   "Feed stock drawn from inventory automatically",
+   "Water quality logging from sensors",
+   "Biological asset fair value (IAS 41)",
+   "Grading and size classes at harvest",
+   "Hatchery and broodstock tracking"
+  ]
+ },
+ {
+  "code": "media",
+  "name": "Media, publishing and film",
+  "sector": "Media and entertainment",
+  "description": "Publishers, film and TV producers, record labels, radio and print media.",
+  "vocabulary": {
+   "customer": "Client",
+   "customers": "Clients",
+   "item": "Title",
+   "items": "Titles",
+   "order": "Insertion order",
+   "project": "Production"
+  },
+  "kpis": [
+   "Production spend vs budget %",
+   "Royalties owed",
+   "Advances not yet earned back",
+   "Ad inventory sold %",
+   "Licence fees invoiced"
+  ],
+  "roles": [
+   "Owner",
+   "Producer",
+   "Rights manager",
+   "Royalties accountant",
+   "Ad sales"
+  ],
+  "workflows": [
+   {
+    "title": "Create a project for each production",
+    "href": "/saas/projects"
+   },
+   {
+    "title": "Set department budgets and add costs",
+    "href": "/saas/projects/media?tab=productions"
+   },
+   {
+    "title": "Record rights bought in and licences sold",
+    "href": "/saas/projects/media?tab=rights"
+   },
+   {
+    "title": "Add royalty contracts and import sales",
+    "href": "/saas/projects/media?tab=royalties"
+   },
+   {
+    "title": "Add ad slots and book an insertion order",
+    "href": "/saas/projects/media?tab=ads"
+   }
+  ],
+  "coming": [
+   "Royalty sales pulled automatically from shop and invoice lines (sales are entered or imported by CSV today)",
+   "Royalty statements emailed or shown in an author portal",
+   "Tiered or escalating royalty rates and reserves against returns",
+   "Multi-currency royalty statements",
+   "Production costs posted to the books from the budget screen (enter bills under Spend)",
+   "Rights availability search across windows and holdbacks",
+   "Ad traffic logs, proof of play and make-goods",
+   "Programmatic ad server and broadcast system connections",
+   "Residuals and guild payments"
+  ]
+ },
+ {
+  "code": "isp_telecom",
+  "name": "Internet and telecom provider",
+  "sector": "Telecommunications",
+  "description": "Local internet providers, fibre and wireless operators, cable and small telecom companies.",
+  "vocabulary": {
+   "customer": "Subscriber",
+   "customers": "Subscribers",
+   "item": "Plan",
+   "items": "Plans",
+   "order": "Connection",
+   "project": "Rollout"
+  },
+  "kpis": [
+   "Active lines",
+   "Suspended lines",
+   "Overdue past grace",
+   "Extra data billed",
+   "Open outages",
+   "Lines per network asset"
+  ],
+  "roles": [
+   "Owner",
+   "Billing officer",
+   "NOC engineer",
+   "Field technician",
+   "Support agent"
+  ],
+  "workflows": [
+   {
+    "title": "Create billing plans with the monthly price",
+    "href": "/saas/subscriptions/plans"
+   },
+   {
+    "title": "Add service plans with speed, allowance and extra-GB price",
+    "href": "/saas/subscriptions/isp?tab=plans"
+   },
+   {
+    "title": "Add network assets (towers, OLTs, switches)",
+    "href": "/saas/subscriptions/isp?tab=network"
+   },
+   {
+    "title": "Add subscriber connections and link their subscriptions",
+    "href": "/saas/subscriptions/isp?tab=connections"
+   },
+   {
+    "title": "Import monthly usage and bill extra data",
+    "href": "/saas/subscriptions/isp?tab=usage"
+   },
+   {
+    "title": "Set grace days and reconnection fee",
+    "href": "/saas/subscriptions/isp?tab=overdue"
+   }
+  ],
+  "coming": [
+   "Live RADIUS or router connection to cut off and restore lines automatically (suspension is recorded in Get-ly and done on the network by staff)",
+   "Usage pulled automatically from network systems (CSV import today)",
+   "Call detail record rating for voice and SMS",
+   "Number porting and SIM or eSIM inventory",
+   "IP address pool management",
+   "Network monitoring alerts that open outages on their own",
+   "Regulator returns and telecom tax reports",
+   "Customer self-service usage portal"
+  ]
+ },
+ {
+  "code": "hospital",
+  "name": "Hospital (inpatients)",
+  "sector": "Health",
+  "description": "Wards and beds, admissions, nursing charts, daily bed charges and one invoice at discharge. Medicine orders with a drug round, NEWS2 early-warning scores, deposits, insurer pre-authorisation and split bills, theatre booking, pharmacy stock per patient, hourly wards and lab results by FHIR or CSV.",
+  "vocabulary": {
+   "customer": "Patient",
+   "customers": "Patients",
+   "item": "Service",
+   "items": "Services",
+   "order": "Stay",
+   "project": "Admission"
+  },
+  "kpis": [
+   "Bed occupancy %",
+   "Average length of stay",
+   "Revenue per bed day",
+   "Beds waiting for cleaning"
+  ],
+  "roles": [
+   "Owner",
+   "Doctor",
+   "Nurse",
+   "Ward clerk",
+   "Accounts"
+  ],
+  "workflows": [
+   {
+    "title": "Give staff clinical access",
+    "href": "/saas/scheduler/clinical"
+   },
+   {
+    "title": "Add wards, beds and daily bed charges",
+    "href": "/saas/scheduler/wards"
+   },
+   {
+    "title": "Add a patient linked to a contact",
+    "href": "/saas/scheduler/patients"
+   },
+   {
+    "title": "Admit a test patient into a bed",
+    "href": "/saas/scheduler/wards"
+   },
+   {
+    "title": "Chart vitals and medicine given, add a service charge",
+    "href": "/saas/scheduler/wards"
+   },
+   {
+    "title": "Discharge and check the invoice",
+    "href": "/saas/accounting"
+   },
+   {
+    "href": "/saas/scheduler/ward-round",
+    "title": "Prescribe medicines and run the drug round, watch early-warning scores, book theatre"
+   }
+  ],
+  "coming": [
+   "Direct HL7 v2 (MLLP) and DICOM links to lab and imaging machines need a certified interface partner. Results come in today by FHIR webhook or CSV import."
+  ]
+ },
+ {
+  "code": "school",
+  "name": "School: classes and exams",
+  "sector": "Education",
+  "description": "Classes, attendance, timetables with clash checks, weighted exams with your own grade scale, printable report cards, parent links and school transport billing. Automatic timetables, substitute cover, bus tracking, part-month transport fees, exam cards for parents, seating plans and admit cards, and online admissions with entrance tests.",
+  "vocabulary": {
+   "customer": "Parent",
+   "customers": "Parents",
+   "item": "Fee",
+   "items": "Fees",
+   "order": "Fee invoice",
+   "project": "Class"
+  },
+  "kpis": [
+   "Attendance %",
+   "Average exam result",
+   "Fees collected vs billed",
+   "Transport seats filled"
+  ],
+  "roles": [
+   "Owner",
+   "Principal",
+   "Teacher",
+   "Transport officer",
+   "Accounts"
+  ],
+  "workflows": [
+   {
+    "title": "Add classes, terms and subjects, and enrol students",
+    "href": "/saas/school"
+   },
+   {
+    "title": "Add periods, teachers and rooms, and build the timetable",
+    "href": "/saas/school/timetable"
+   },
+   {
+    "title": "Set your grade scale and add the term's exams",
+    "href": "/saas/school/exams"
+   },
+   {
+    "title": "Enter marks and print an exam report card",
+    "href": "/saas/school/exams"
+   },
+   {
+    "title": "Add transport routes, stops and riders",
+    "href": "/saas/school/transport"
+   },
+   {
+    "title": "Bill a month of transport",
+    "href": "/saas/school/transport"
+   },
+   {
+    "title": "Send parents their link",
+    "href": "/saas/school/parents"
+   },
+   {
+    "href": "/saas/school/timetable",
+    "title": "List lessons a week per subject and build the timetable automatically"
+   },
+   {
+    "href": "/saas/school/cover",
+    "title": "Mark a teacher away and cover their lessons"
+   },
+   {
+    "href": "/saas/school/seating",
+    "title": "Make the exam seating plan and print admit cards"
+   },
+   {
+    "href": "/saas/school/admissions",
+    "title": "Turn on online admissions and enrol an accepted child"
+   },
+   {
+    "href": "/saas/school/teachers",
+    "title": "Link teachers to their HR staff records"
+   }
+  ],
+  "coming": [
+   "Text message and app notifications to parents when the bus is near need an SMS or push partner. Today the bus position comes from the driver's phone or a GPS tracker, and parents see when the bus is near and has arrived on their parent link."
+  ]
+ },
+ {
+  "code": "hotel_chain",
+  "name": "Hotel chain",
+  "sector": "Hospitality",
+  "description": "Groups running several hotels from one company: rooms, rates and guests across every property.",
+  "vocabulary": {
+   "customer": "Guest",
+   "customers": "Guests",
+   "item": "Room",
+   "items": "Rooms",
+   "order": "Stay",
+   "project": "Property"
+  },
+  "kpis": [
+   "Occupancy %",
+   "ADR",
+   "RevPAR",
+   "Room income per property"
+  ],
+  "roles": [
+   "Owner",
+   "Group revenue manager",
+   "Property manager",
+   "Front desk"
+  ],
+  "workflows": [
+   {
+    "title": "Add your properties",
+    "href": "/saas/scheduler/chain"
+   },
+   {
+    "title": "Add rooms to each property",
+    "href": "/saas/scheduler/hotel"
+   },
+   {
+    "title": "Set central rates and push them to properties",
+    "href": "/saas/scheduler/chain"
+   },
+   {
+    "title": "Take a test booking at one property",
+    "href": "/saas/scheduler/hotel"
+   },
+   {
+    "title": "Check the chain dashboard",
+    "href": "/saas/scheduler/chain"
+   }
+  ],
+  "coming": [
+   "Channel connections per property (channel availability is still counted chain-wide by room type)",
+   "Moving a stay between properties",
+   "Rate plans by season or day of week, and yield rules",
+   "Group and block bookings across properties",
+   "Loyalty points and guest tiers",
+   "Central reservations office booking screen across all properties at once",
+   "Property-level profit and loss"
+  ]
+ },
+ {
+  "code": "car_dealer",
+  "name": "Car dealer",
+  "sector": "Automotive",
+  "description": "Used and new car dealers: VIN stock, trade-ins, deal sheets, test drives and servicing.",
+  "vocabulary": {
+   "customer": "Buyer",
+   "customers": "Buyers",
+   "item": "Vehicle",
+   "items": "Vehicles",
+   "order": "Deal",
+   "project": "Deal"
+  },
+  "kpis": [
+   "Profit per car",
+   "Days in stock",
+   "Money in stock",
+   "Cars sold per month"
+  ],
+  "roles": [
+   "Owner",
+   "Sales manager",
+   "Salesperson",
+   "Workshop"
+  ],
+  "workflows": [
+   {
+    "title": "Choose stock and cost-of-sale accounts",
+    "href": "/saas/field/dealer"
+   },
+   {
+    "title": "Add your cars by VIN",
+    "href": "/saas/field/dealer"
+   },
+   {
+    "title": "Record reconditioning costs",
+    "href": "/saas/field/dealer"
+   },
+   {
+    "title": "Book a test drive",
+    "href": "/saas/field/dealer"
+   },
+   {
+    "title": "Make a test deal with a trade-in",
+    "href": "/saas/field/deal"
+   },
+   {
+    "title": "Set up the workshop for servicing",
+    "href": "/saas/field/workshop"
+   }
+  ],
+  "coming": [
+   "VIN decoding to fill make and model automatically",
+   "Finance company applications and payout tracking",
+   "Paying off finance still owed on a trade-in",
+   "VAT margin scheme and tax on deal lines",
+   "Posting reconditioning bills straight to vehicle stock",
+   "Listing cars on classified sites",
+   "Salesperson commission",
+   "Vehicle registration and title paperwork"
+  ]
+ },
+ {
+  "code": "jewellery_gold",
+  "name": "Jewellery and gold trading",
+  "sector": "Retail and commerce",
+  "description": "Jewellers and gold traders pricing by weight at the daily rate, buying back old gold and working with karigars.",
+  "vocabulary": {
+   "customer": "Customer",
+   "customers": "Customers",
+   "item": "Piece",
+   "items": "Pieces",
+   "order": "Sale",
+   "project": "Karigar job"
+  },
+  "kpis": [
+   "Sales per day",
+   "Gross margin %",
+   "Grams in stock by karat",
+   "Karigar wastage %",
+   "Old gold bought back"
+  ],
+  "roles": [
+   "Owner",
+   "Shop manager",
+   "Sales staff",
+   "Karigar"
+  ],
+  "workflows": [
+   {
+    "title": "Enter today's gold and silver rates",
+    "href": "/saas/shop/jewellery"
+   },
+   {
+    "title": "Add opening loose metal and your pieces",
+    "href": "/saas/shop/jewellery"
+   },
+   {
+    "title": "Add karigars as suppliers",
+    "href": "/saas/accounting/vendors"
+   },
+   {
+    "title": "Make a test sale with old-gold exchange",
+    "href": "/saas/shop/jewellery"
+   }
+  ],
+  "coming": [
+   "Live rate feed from a bullion source",
+   "Hallmark/HUID registration and tag printing",
+   "Tax on making charges per local rules (set up tax codes in Accounting)",
+   "Gold savings schemes and instalment plans by weight",
+   "Repair and custom-order tracking",
+   "Purity testing device integration"
+  ]
+ },
+ {
+  "code": "funeral",
+  "name": "Funeral services",
+  "sector": "Personal services",
+  "description": "Funeral homes running cases, service packages, arrangements and family invoicing. Pre-need plans held until the funeral, registration papers per country, memorial pages with condolences, a vehicle and venue calendar, and a plot register.",
+  "vocabulary": {
+   "customer": "Family",
+   "customers": "Families",
+   "item": "Service",
+   "items": "Services",
+   "order": "Case",
+   "project": "Case"
+  },
+  "kpis": [
+   "Cases this month",
+   "Average case value",
+   "Checklist completion",
+   "Amount owed by families"
+  ],
+  "roles": [
+   "Owner",
+   "Funeral director",
+   "Arranger",
+   "Driver"
+  ],
+  "workflows": [
+   {
+    "title": "Add your service packages and checklist",
+    "href": "/saas/scheduler/funeral"
+   },
+   {
+    "title": "Open a test case",
+    "href": "/saas/scheduler/funeral"
+   },
+   {
+    "title": "Invoice the family and take a deposit",
+    "href": "/saas/scheduler/funeral"
+   },
+   {
+    "href": "/saas/scheduler/funeral-planning",
+    "title": "Sell a pre-need plan and take instalments"
+   },
+   {
+    "href": "/saas/scheduler/funeral-planning",
+    "title": "Add hearses and venues and book them"
+   },
+   {
+    "href": "/saas/scheduler/funeral-planning",
+    "title": "Load your cemetery or crematorium plots"
+   },
+   {
+    "href": "/saas/scheduler/funeral",
+    "title": "Track the death registration papers and publish a memorial page"
+   }
+  ],
+  "coming": [
+   "Filing death registrations online with government registries. The papers each country needs are tracked on every case and printed today."
+  ]
+ },
+ {
+  "code": "parking",
+  "name": "Parking operators",
+  "sector": "Transport and logistics",
+  "description": "Car parks issuing QR tickets, charging by the hour or day and selling monthly passes.",
+  "vocabulary": {
+   "customer": "Driver",
+   "customers": "Drivers",
+   "item": "Space",
+   "items": "Spaces",
+   "order": "Ticket",
+   "project": "Car park"
+  },
+  "kpis": [
+   "Occupancy %",
+   "Takings per day",
+   "Average stay",
+   "Active monthly passes"
+  ],
+  "roles": [
+   "Owner",
+   "Car park manager",
+   "Gate attendant"
+  ],
+  "workflows": [
+   {
+    "title": "Add your car park and tariff",
+    "href": "/saas/shop/parking"
+   },
+   {
+    "title": "Issue and print a test ticket",
+    "href": "/saas/shop/parking"
+   },
+   {
+    "title": "Sell a monthly pass",
+    "href": "/saas/shop/parking"
+   }
+  ],
+  "coming": [
+   "Barrier and ANPR camera integration",
+   "Pay-on-foot kiosks and online pre-booking",
+   "Lost-ticket and overstay penalty rules",
+   "Validation for partner shops",
+   "Per-time-of-day tariffs"
+  ]
+ },
+ {
+  "code": "car_wash",
+  "name": "Car wash",
+  "sector": "Personal services",
+  "description": "Car washes running a queue board, wash packages, punch cards and memberships.",
+  "vocabulary": {
+   "customer": "Customer",
+   "customers": "Customers",
+   "item": "Package",
+   "items": "Packages",
+   "order": "Wash",
+   "project": "Bay"
+  },
+  "kpis": [
+   "Cars per day",
+   "Takings per day",
+   "Average wait",
+   "Active cards and memberships"
+  ],
+  "roles": [
+   "Owner",
+   "Shift manager",
+   "Washer",
+   "Cashier"
+  ],
+  "workflows": [
+   {
+    "title": "Add wash packages",
+    "href": "/saas/shop/car-wash"
+   },
+   {
+    "title": "Add a punch card or membership plan",
+    "href": "/saas/shop/car-wash"
+   },
+   {
+    "title": "Run a car through the queue board",
+    "href": "/saas/shop/car-wash"
+   }
+  ],
+  "coming": [
+   "Recurring card billing for memberships",
+   "Customer-facing wait screen and SMS when ready",
+   "Add-on extras per wash",
+   "Deferred revenue for unused prepaid washes",
+   "Tunnel controller integration"
+  ]
+ },
+ {
+  "code": "security_services",
+  "name": "Security guarding",
+  "sector": "Professional services",
+  "description": "Guarding companies rostering guards to client sites, logging patrols and billing per guard-hour. Check-in only at the site by phone location, missed-patrol alerts, licence expiry blocks, overtime and night pay, and a client portal.",
+  "vocabulary": {
+   "customer": "Client",
+   "customers": "Clients",
+   "item": "Site",
+   "items": "Sites",
+   "order": "Shift",
+   "project": "Site"
+  },
+  "kpis": [
+   "Guard-hours billed",
+   "Shift fill rate",
+   "Patrol scans per shift",
+   "Open incidents"
+  ],
+  "roles": [
+   "Owner",
+   "Operations manager",
+   "Supervisor",
+   "Guard"
+  ],
+  "workflows": [
+   {
+    "title": "Add the client as a customer",
+    "href": "/saas/accounting/customers"
+   },
+   {
+    "title": "Add a site and its rate",
+    "href": "/saas/hr/security"
+   },
+   {
+    "title": "Add your guards as people",
+    "href": "/saas/hr"
+   },
+   {
+    "title": "Print checkpoint QR codes",
+    "href": "/saas/hr/security"
+   },
+   {
+    "title": "Roster shifts and invoice the client",
+    "href": "/saas/hr/security"
+   },
+   {
+    "href": "/saas/hr/security",
+    "title": "Set each site's location, check-in area and patrol round"
+   },
+   {
+    "href": "/saas/hr/security",
+    "title": "Record guard licences and training"
+   },
+   {
+    "href": "/saas/hr/security",
+    "title": "Set overtime and night pay and send premiums to payroll"
+   },
+   {
+    "href": "/saas/hr/security",
+    "title": "Send the client their portal link"
+   }
+  ],
+  "coming": []
+ },
+ {
+  "code": "bank_coop",
+  "name": "Bank, credit union and co-operative",
+  "sector": "Non-profit and finance",
+  "description": "Deposit-taking institutions: savings and fixed deposits with interest, teller tills with cash counts, two-person approval above your limit, and loan loss provisions from your own rates.",
+  "vocabulary": {
+   "customer": "Member",
+   "customers": "Members",
+   "item": "Product",
+   "items": "Products",
+   "order": "Transaction",
+   "project": "Branch"
+  },
+  "kpis": [
+   "Total deposits",
+   "Interest owed to depositors",
+   "Till differences",
+   "Transactions waiting for approval",
+   "Loan loss provision"
+  ],
+  "roles": [
+   "Manager",
+   "Teller",
+   "Approver",
+   "Loan officer",
+   "Accounts"
+  ],
+  "workflows": [
+   {
+    "title": "Set your approval limit and interest day basis",
+    "href": "/saas/accounting/deposits"
+   },
+   {
+    "title": "Add savings and fixed deposit products",
+    "href": "/saas/accounting/deposits"
+   },
+   {
+    "title": "Open a test member account",
+    "href": "/saas/accounting/deposits"
+   },
+   {
+    "title": "Open a till and take a deposit",
+    "href": "/saas/accounting/teller"
+   },
+   {
+    "title": "Close the till with a cash count",
+    "href": "/saas/accounting/teller"
+   },
+   {
+    "title": "Enter loan provision rates and post the provision",
+    "href": "/saas/accounting/loan-provisions"
+   }
+  ],
+  "coming": [
+   "Core banking links (card switch, ATM, SWIFT and local payment rails)",
+   "Know-your-customer checks and anti-money-laundering screening",
+   "Regulatory returns and capital adequacy reports",
+   "Expected credit loss models beyond your own rates by days overdue",
+   "Cheque clearing",
+   "Member self-service banking app"
+  ]
+ },
+ {
+  "code": "insurer",
+  "name": "Insurance company",
+  "sector": "Non-profit and finance",
+  "description": "Insurers carrying the risk: products by line, policies with instalment premiums, unearned premium reserve, claims with reserves, approval and payment, and a reinsurance share.",
+  "vocabulary": {
+   "customer": "Policyholder",
+   "customers": "Policyholders",
+   "item": "Product",
+   "items": "Products",
+   "order": "Policy",
+   "project": "Line"
+  },
+  "kpis": [
+   "Written premium",
+   "Unearned premium",
+   "Open claims",
+   "Claim reserves",
+   "Loss ratio"
+  ],
+  "roles": [
+   "Manager",
+   "Underwriter",
+   "Claims handler",
+   "Approver",
+   "Accounts"
+  ],
+  "workflows": [
+   {
+    "title": "Set the claim approval limit",
+    "href": "/saas/accounting/insurance"
+   },
+   {
+    "title": "Add insurance products by line",
+    "href": "/saas/accounting/insurance"
+   },
+   {
+    "title": "Issue a test policy and bill the premium",
+    "href": "/saas/accounting/insurance"
+   },
+   {
+    "title": "Notify a claim and set its reserve",
+    "href": "/saas/accounting/claims"
+   },
+   {
+    "title": "Approve and pay the claim",
+    "href": "/saas/accounting/claims"
+   },
+   {
+    "title": "Post the unearned premium reserve",
+    "href": "/saas/accounting/insurance"
+   }
+  ],
+  "coming": [
+   "Rating engines and online quotes",
+   "IFRS 17 measurement models",
+   "Reinsurance treaty accounts and bordereaux",
+   "Broker and agent commission statements",
+   "Regulator solvency returns",
+   "Policyholder self-service portal"
+  ]
+ }
+]
