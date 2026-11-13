@@ -24,6 +24,8 @@ import useSubmit from '@/lib/useSubmit';
 import PreparedNote from '@/components/PreparedNote';
 
 const blankLine = { description: '', quantity: '1', unit_price: '', tax_rate_id: '' };
+// New lines start on the company's standard rate (the highest active one, e.g. UAE VAT 5%) so tax is not forgotten
+const standardRateId = (rates: any[]) => rates.filter((r) => r.is_active && Number(r.rate) > 0).sort((a, b) => Number(b.rate) - Number(a.rate))[0]?.id || '';
 const blankInvoice = { customer_id: '', invoice_date: '', due_date: '', description: '', cost_center_id: '', currency: '', exchange_rate: '1', line_items: [blankLine] };
 const blankExpense = { amount: '', category: '', description: '', expense_date: '', account_id: '', cost_center_id: '' };
 
@@ -119,7 +121,7 @@ function AccountingApp() {
     load();
   }, []);
 
-  const newInvoice = () => setInvoiceForm({ ...blankInvoice, invoice_date: today() });
+  const newInvoice = () => setInvoiceForm({ ...blankInvoice, invoice_date: today(), line_items: [{ ...blankLine, tax_rate_id: standardRateId(taxRates) }] });
   const newExpense = () => {
     setTab('expenses');
     setExpenseForm(blankExpense);
@@ -653,7 +655,7 @@ function InvoiceForm({ initial, customers, taxRates, costCenters, onClose, onSav
             </div>
           ))}
         </div>
-        <button type="button" onClick={() => set('line_items', [...form.line_items, blankLine])}>Add line</button>
+        <button type="button" onClick={() => set('line_items', [...form.line_items, { ...blankLine, tax_rate_id: standardRateId(taxRates) }])}>Add line</button>
         <FormTotals subtotal={subtotal} tax={tax} currency={form.currency || undefined} />
         <label>Notes<textarea rows={2} value={form.description} onChange={(e) => set('description', e.target.value)} /></label>
         <ErrorNotice message={error} />
