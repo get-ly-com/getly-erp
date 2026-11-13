@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -32,6 +33,7 @@ function JewelleryApp() {
           <h1>Jewellery and gold</h1>
           <p className="muted">Enter today&rsquo;s gold and silver rates each morning. Every piece is priced as weight × today&rsquo;s rate + making + stones. Sales, buy-backs and karigar labour post to your books.</p>
         </div>
+        <Link href="/saas/shop/jewellery-more" className="button">Hallmarking, schemes and orders</Link>
       </div>
       <LoadState error={error} data={data} reload={load} what="Jewellery">
         {data && <>

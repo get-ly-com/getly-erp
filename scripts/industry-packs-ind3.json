@@ -416,14 +416,26 @@
    {
     "title": "Settle the trip and post crew shares",
     "href": "/saas/projects/fishing"
+   },
+   {
+    "title": "Set species quotas",
+    "href": "/saas/projects/fishing-more"
+   },
+   {
+    "title": "Issue catch certificates and trace lots",
+    "href": "/saas/projects/fishing-more"
+   },
+   {
+    "title": "Load the fish market sale sheet",
+    "href": "/saas/projects/fishing-more"
+   },
+   {
+    "title": "Pay crew shares through payroll",
+    "href": "/saas/projects/fishing-more"
    }
   ],
   "coming": [
-   "Quota tracking by species",
-   "Catch certificates and traceability documents",
-   "Auction and fish market import",
-   "Vessel monitoring (VMS) integration",
-   "Crew payout via payroll run"
+   "Ready-made link to a named vessel monitoring (VMS) provider; positions arrive today by webhook, CSV or by hand"
   ]
  },
  {
@@ -472,14 +484,26 @@
    {
     "title": "Harvest into stock",
     "href": "/saas/projects/fishing?tab=aqua"
+   },
+   {
+    "title": "Take feed out of stock",
+    "href": "/saas/projects/aqua-more"
+   },
+   {
+    "title": "Log water quality",
+    "href": "/saas/projects/aqua-more"
+   },
+   {
+    "title": "Value fish in the water at month end",
+    "href": "/saas/projects/aqua-more"
+   },
+   {
+    "title": "Run the hatchery",
+    "href": "/saas/projects/aqua-more"
    }
   ],
   "coming": [
-   "Feed stock drawn from inventory automatically",
-   "Water quality logging from sensors",
-   "Biological asset fair value (IAS 41)",
-   "Grading and size classes at harvest",
-   "Hatchery and broodstock tracking"
+   "Ready-made link to a named water sensor brand; readings arrive today by webhook, CSV or by hand"
   ]
  },
  {
@@ -899,15 +923,27 @@
    {
     "title": "Make a test sale with old-gold exchange",
     "href": "/saas/shop/jewellery"
+   },
+   {
+    "title": "Set tax on metal and making charges",
+    "href": "/saas/shop/jewellery-more"
+   },
+   {
+    "title": "Hallmark pieces and print tags",
+    "href": "/saas/shop/jewellery-more"
+   },
+   {
+    "title": "Start a gold savings scheme",
+    "href": "/saas/shop/jewellery-more"
+   },
+   {
+    "title": "Take in a repair or custom order",
+    "href": "/saas/shop/jewellery-more"
    }
   ],
   "coming": [
-   "Live rate feed from a bullion source",
-   "Hallmark/HUID registration and tag printing",
-   "Tax on making charges per local rules (set up tax codes in Accounting)",
-   "Gold savings schemes and instalment plans by weight",
-   "Repair and custom-order tracking",
-   "Purity testing device integration"
+   "Ready-made link to a named bullion rate provider; rates arrive today by webhook, CSV or by hand",
+   "Ready-made driver for a named purity tester; results arrive today by webhook, CSV or by hand"
   ]
  },
  {
