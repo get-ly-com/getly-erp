@@ -56,6 +56,11 @@ export default function Login() {
     setBusy(false);
   };
 
+  // Links from get-ly.com can open the form ready to create an account
+  useEffect(() => {
+    if (router.query.mode === 'signup') setMode('signup');
+  }, [router.query.mode]);
+
   // Back from the identity provider: join the company that owns this email domain, then go in
   useEffect(() => {
     if (!SSO || router.query.sso !== '1') return;
