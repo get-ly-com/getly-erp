@@ -40,12 +40,18 @@ export const GROUPS: { id: SourceGroup; title: string; line: string }[] = [
 export const SOURCES: SourceDef[] = [
   {
     code: 'companies_house', group: 'registries', name: 'UK Companies House',
-    finds: 'UK companies by name, with number, status, incorporation date and registered address.',
+    finds: 'UK companies by name, or every active company incorporated in the last few months, with number, incorporation date and registered address.',
     cost: 'free_key', costNote: 'Free, with your own free API key', needsKey: true, keyLabel: 'Companies House API key',
     keyHelp: 'Register an application at the Companies House developer hub and create a REST key.',
     keyUrl: 'https://developer.company-information.service.gov.uk/', docsUrl: 'https://developer-specs.company-information.service.gov.uk/',
     verified: true, defaultCap: 100,
-    fields: [{ name: 'query', label: 'Company name or keyword', placeholder: 'bakery' }]
+    fields: [
+      { name: 'query', label: 'Company name or keyword (leave empty for new companies)', placeholder: 'bakery' },
+      { name: 'months', label: 'New companies: opened in the last … months', placeholder: '7' },
+      { name: 'sic_codes', label: 'New companies: industry (SIC) codes, optional', placeholder: '46900 41201 49410 56101 69201',
+        help: 'Leave empty for every industry. For example 46900 wholesale, 41201 construction, 49410 road freight, 56101 restaurants, 69201 accounting.' },
+      { name: 'location', label: 'New companies: town or postcode area, optional', placeholder: 'Manchester' }
+    ]
   },
   {
     code: 'opencorporates', group: 'registries', name: 'OpenCorporates',

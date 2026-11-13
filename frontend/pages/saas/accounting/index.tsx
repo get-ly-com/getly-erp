@@ -24,6 +24,8 @@ import useSubmit from '@/lib/useSubmit';
 import PreparedNote from '@/components/PreparedNote';
 
 const blankLine = { description: '', quantity: '1', unit_price: '', tax_rate_id: '' };
+// New lines start on the company's standard rate (the highest active one, e.g. UAE VAT 5%) so tax is not forgotten
+const standardRateId = (rates: any[]) => rates.filter((r) => r.is_active && Number(r.rate) > 0).sort((a, b) => Number(b.rate) - Number(a.rate))[0]?.id || '';
 const blankInvoice = { customer_id: '', invoice_date: '', due_date: '', description: '', cost_center_id: '', currency: '', exchange_rate: '1', line_items: [blankLine] };
 const blankExpense = { amount: '', category: '', description: '', expense_date: '', account_id: '', cost_center_id: '' };
 
@@ -119,7 +121,7 @@ function AccountingApp() {
     load();
   }, []);
 
-  const newInvoice = () => setInvoiceForm({ ...blankInvoice, invoice_date: today() });
+  const newInvoice = () => setInvoiceForm({ ...blankInvoice, invoice_date: today(), line_items: [{ ...blankLine, tax_rate_id: standardRateId(taxRates) }] });
   const newExpense = () => {
     setTab('expenses');
     setExpenseForm(blankExpense);
@@ -584,6 +586,27 @@ function InvoiceForm({ initial, customers, taxRates, costCenters, onClose, onSav
   const [error, setError] = useState('');
   const set = (field: string, value: unknown) => setForm({ ...form, [field]: value });
 
+  // Add a customer without leaving the invoice
+  const [added, setAdded] = useState<any[]>([]);
+  const [quick, setQuick] = useState<{ name: string; tax_number: string } | null>(null);
+  const [quickBusy, setQuickBusy] = useState(false);
+  const allCustomers = [...customers, ...added];
+  const addCustomer = async () => {
+    if (!quick?.name.trim()) return;
+    setQuickBusy(true);
+    try {
+      const row = await api.post('/api/accounting/customers', { name: quick.name.trim(), tax_number: quick.tax_number });
+      setAdded((list) => [...list, row]);
+      setForm((current: any) => ({ ...current, customer_id: row.id }));
+      setQuick(null);
+      toast.success(`${row.name} added`);
+    } catch (err: any) {
+      toast.error(err.message || 'Could not add the customer');
+    } finally {
+      setQuickBusy(false);
+    }
+  };
+
   const setLine = (index: number, field: string, value: string) =>
     set('line_items', form.line_items.map((line: any, i: number) => (i === index ? { ...line, [field]: value } : line)));
 
@@ -619,9 +642,10 @@ function InvoiceForm({ initial, customers, taxRates, costCenters, onClose, onSav
         <PreparedNote show={Boolean(form._prepared)} note={form._notes?.join(' ')} />
         <div className="form-grid">
           <label>Customer
-            <select required disabled={form.id && form.status !== 'draft'} value={form.customer_id} onChange={(e) => set('customer_id', e.target.value)}>
+            <select required disabled={form.id && form.status !== 'draft'} value={form.customer_id} onChange={(e) => (e.target.value === '__new' ? setQuick({ name: '', tax_number: '' }) : set('customer_id', e.target.value))}>
               <option value="">Choose a customer</option>
-              {customers.filter((customer) => customer.is_active || customer.id === form.customer_id).map((customer) => (
+              {!form.id && <option value="__new">+ New customer…</option>}
+              {allCustomers.filter((customer) => customer.is_active || customer.id === form.customer_id).map((customer) => (
                 <option key={customer.id} value={customer.id}>{customer.name}</option>
               ))}
             </select>
@@ -636,7 +660,13 @@ function InvoiceForm({ initial, customers, taxRates, costCenters, onClose, onSav
             onChange={(currency, exchange_rate) => setForm((current: any) => ({ ...current, currency, exchange_rate }))}
           />
         </div>
-        {customers.length === 0 && <p className="muted"><Link href="/saas/accounting/customers">Add your first customer</Link> to create an invoice.</p>}
+        {quick ? (
+          <div className="form-grid" style={{ alignItems: 'end' }}>
+            <label>New customer name<input autoFocus value={quick.name} onChange={(e) => setQuick({ ...quick, name: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustomer(); } }} /></label>
+            <label>Tax number (TRN / VAT), optional<input value={quick.tax_number} onChange={(e) => setQuick({ ...quick, tax_number: e.target.value })} /></label>
+            <div className="actions"><button type="button" disabled={quickBusy || !quick.name.trim()} onClick={addCustomer}>{quickBusy ? 'Adding…' : 'Add customer'}</button><button type="button" className="ghost" onClick={() => setQuick(null)}>Cancel</button></div>
+          </div>
+        ) : allCustomers.length === 0 && <p className="muted"><button type="button" className="link" onClick={() => setQuick({ name: '', tax_number: '' })}>Add your first customer</button> right here to create an invoice.</p>}
         <div className="lines">
           {form.line_items.map((line: any, index: number) => (
             <div className="line" key={index}>
@@ -653,7 +683,7 @@ function InvoiceForm({ initial, customers, taxRates, costCenters, onClose, onSav
             </div>
           ))}
         </div>
-        <button type="button" onClick={() => set('line_items', [...form.line_items, blankLine])}>Add line</button>
+        <button type="button" onClick={() => set('line_items', [...form.line_items, { ...blankLine, tax_rate_id: standardRateId(taxRates) }])}>Add line</button>
         <FormTotals subtotal={subtotal} tax={tax} currency={form.currency || undefined} />
         <label>Notes<textarea rows={2} value={form.description} onChange={(e) => set('description', e.target.value)} /></label>
         <ErrorNotice message={error} />

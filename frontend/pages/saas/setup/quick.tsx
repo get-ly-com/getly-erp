@@ -172,10 +172,10 @@ export default function QuickStart() {
       {tenant && step === 1 && (
         <div className="card stack">
           <input type="search" placeholder="Search, e.g. clinic, restaurant, agency" value={iSearch} onChange={(e) => setISearch(e.target.value)} aria-label="Search industries" autoFocus />
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 8, maxHeight: 420, overflow: 'auto' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gridAutoRows: 'max-content', alignContent: 'start', gap: 8, maxHeight: 420, overflow: 'auto' }}>
             {industries.map((i) => (
               <button key={i.code} type="button" className="card" aria-pressed={i.code === industry} onClick={() => setIndustry(i.code)}
-                style={{ textAlign: 'left', outline: i.code === industry ? '2px solid var(--accent)' : undefined, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                style={{ textAlign: 'left', outline: i.code === industry ? '2px solid var(--accent)' : undefined, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start', gap: 4, height: 'auto', minHeight: 0, whiteSpace: 'normal', lineHeight: 1.35 }}>
                 <strong>{i.name}</strong><span className="muted" style={{ fontSize: 13 }}>{i.summary}</span>
               </button>
             ))}

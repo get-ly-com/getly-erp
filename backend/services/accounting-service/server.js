@@ -748,7 +748,7 @@ app.post('/credit-notes/:id/void', async (req, res) => {
 
   app.post(`/${table}`, async (req, res) => {
     try {
-      const { name, email, phone, address } = req.body;
+      const { name, email, phone, address, tax_number } = req.body;
       if (!name) throw new Error('Name is required');
 
       const { data, error } = await rows(req)
@@ -757,7 +757,8 @@ app.post('/credit-notes/:id/void', async (req, res) => {
           name,
           email: email || null,
           phone: phone || null,
-          address: address || null
+          address: address || null,
+          tax_number: (tax_number || '').trim() || null
         }])
         .select();
 
@@ -770,7 +771,7 @@ app.post('/credit-notes/:id/void', async (req, res) => {
 
   app.put(`/${table}/:id`, async (req, res) => {
     try {
-      const { name, email, phone, address, is_active } = req.body;
+      const { name, email, phone, address, tax_number, is_active } = req.body;
       const updates = {};
 
       if (name !== undefined) {
@@ -780,6 +781,7 @@ app.post('/credit-notes/:id/void', async (req, res) => {
       if (email !== undefined) updates.email = email || null;
       if (phone !== undefined) updates.phone = phone || null;
       if (address !== undefined) updates.address = address || null;
+      if (tax_number !== undefined) updates.tax_number = (tax_number || '').trim() || null;
       if (is_active !== undefined) updates.is_active = Boolean(is_active);
 
       const { data, error } = await rows(req)

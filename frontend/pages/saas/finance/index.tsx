@@ -132,8 +132,10 @@ function CommandApp() {
         <Stat label="Cash in the bank" value={money(m.cash, base)} note={m.runway !== null ? `${m.runway.toFixed(1)} months of costs` : 'No costs recorded yet'} />
         {cockpit ? (() => {
           const low = cockpit.forecast.weeks.reduce((a, w) => (Number(w.closing) < Number(a.closing) ? w : a), cockpit.forecast.weeks[0]);
-          return <Stat label="Lowest point, next 13 weeks" value={money(Number(low.closing), base)} valueTone={Number(low.closing) < Number(overview.min_cash) ? -1 : undefined}
-            note={`Week of ${shortDay(low.start)}, payroll included · minimum ${money(Number(overview.min_cash), base)}`} />;
+          const today = m.cash <= Number(low.closing);
+          const v = today ? m.cash : Number(low.closing);
+          return <Stat label="Lowest point, next 13 weeks" value={money(v, base)} valueTone={v < Number(overview.min_cash) ? -1 : undefined}
+            note={today ? `Today, before the money you’re owed arrives · minimum ${money(Number(overview.min_cash), base)}` : `Week of ${shortDay(low.start)}, payroll included · minimum ${money(Number(overview.min_cash), base)}`} />;
         })() : (
           <Stat label="Lowest point, next 13 weeks" value={money(m.low, base)} valueTone={m.low < Number(overview.min_cash) ? -1 : undefined}
             note={m.lowWeek ? `Week of ${shortDay(m.lowWeek.start)} · minimum ${money(Number(overview.min_cash), base)}` : undefined} />

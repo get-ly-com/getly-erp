@@ -65,6 +65,8 @@ function useAct(reload: () => Promise<unknown>) {
 function OverviewTab() {
   const [d, setD] = useState<any>(null);
   useEffect(() => { platformApi.overview().then(setD).catch((err) => toast.error(err.message)); }, []);
+  const [t, setT] = useState<any[] | null>(null);
+  useEffect(() => { platformApi.traction().then((r: any) => setT(r || [])).catch(() => setT([])); }, []);
   if (!d) return <Skeleton width="100%" height={140} />;
   const max = Math.max(1, ...d.signups.map((s: any) => s.n));
   return (
@@ -79,6 +81,22 @@ function OverviewTab() {
         <div className={a.kpi}><strong>{d.with_two_step}</strong><span>Using two-step sign-in</span></div>
         <div className={a.kpi}><strong>{d.unconfirmed}</strong><span>Email not confirmed</span></div>
       </div>
+      {t && t.length > 0 && (
+        <div className="card">
+          <div className={a.section}>
+            <h2>Traction, week by week</h2>
+            <p className="muted small" style={{ margin: 0 }}>The only numbers that matter during the freeze. Platform admins and demo companies are left out.</p>
+            <table className="table">
+              <thead><tr><th>Week of</th><th className="num">Waitlist</th><th className="num">Sign-ups</th><th className="num">Companies using it</th><th className="num">Invoices</th></tr></thead>
+              <tbody>
+                {[...t].reverse().map((w) => (
+                  <tr key={w.week}><td>{formatDate(w.week)}</td><td className="num">{w.waitlist}</td><td className="num">{w.signups}</td><td className="num">{w.active_companies}</td><td className="num">{w.invoices}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
       <div className="card">
         <div className={a.section}>
           <h2>Sign-ups, last 30 days</h2>

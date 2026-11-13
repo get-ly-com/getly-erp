@@ -11,7 +11,7 @@ import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 
-const blank = { name: '', email: '', phone: '', address: '' };
+const blank = { name: '', email: '', phone: '', address: '', tax_number: '' };
 
 type Props = { title: string; noun: string; path: string; balanceLabel: string; statementPath?: string };
 
@@ -138,6 +138,7 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
             <Facts items={[
               ['Email', open.email ? <a href={`mailto:${open.email}`}>{open.email}</a> : <span className="muted">Not saved</span>],
               ['Phone', open.phone || <span className="muted">Not saved</span>],
+              ['Tax number', open.tax_number || <span className="muted">Not saved</span>],
               ['Address', open.address ? <span style={{ whiteSpace: 'pre-wrap' }}>{open.address}</span> : <span className="muted">Not saved</span>]
             ]} />
             {statementPath && <p className="muted">Every invoice and payment for {open.name} is on their statement.</p>}
@@ -159,8 +160,8 @@ function PartyForm({ initial, noun, path, onClose, onSaved }: { initial: any; no
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     return run(async () => {
-      const { name, email, phone, address } = form;
-      const body = { name, email, phone, address };
+      const { name, email, phone, address, tax_number } = form;
+      const body = { name, email, phone, address, tax_number };
       try {
         if (form.id) await api.put(`${path}/${form.id}`, body);
         else await api.post(path, body);
@@ -180,6 +181,7 @@ function PartyForm({ initial, noun, path, onClose, onSaved }: { initial: any; no
           <label>Name<input required value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
           <label>Email<input type="email" value={form.email} onChange={(e) => set('email', e.target.value)} /></label>
           <label>Phone<input value={form.phone} onChange={(e) => set('phone', e.target.value)} /></label>
+          <label>Tax number (TRN / VAT)<input value={form.tax_number || ''} placeholder="e.g. 100123456700003" onChange={(e) => set('tax_number', e.target.value)} /></label>
         </div>
         <label style={{ marginTop: 12 }}>Address<textarea rows={2} value={form.address} onChange={(e) => set('address', e.target.value)} /></label>
         {error && <p className="error">{error}</p>}

@@ -46,9 +46,14 @@ export function measure({ centre: c, overview: o, weeks, portfolio, tbill, sofr,
   const monthlyCosts = Number(c.expenses_12m) / 12;
   const runway = monthlyCosts > 0 ? cash / monthlyCosts : null;
   const revenue = Number(c.revenue_12m);
-  const dso = revenue > 0 ? (Number(c.ar_open) / revenue) * 365 : null;
+  // With little history (new books), open invoices against a few months of sales give a wildly high figure;
+  // use the measured average time paid invoices took instead.
+  const young = Number(c.paid_invoices_12m) < 20 && c.avg_days_to_pay !== null;
+  const dso = young ? Number(c.avg_days_to_pay) : revenue > 0 ? (Number(c.ar_open) / revenue) * 365 : null;
   const dpo = Number(c.ap_billed_12m) > 0 ? (Number(c.ap_open) / Number(c.ap_billed_12m)) * 365 : null;
-  const low = weeks.length ? weeks.reduce((m, w) => Math.min(m, w.closing), Infinity) : cash;
+  // The forecast assumes overdue invoices arrive this week, so its weeks can all sit above today's cash.
+  // The real low is never above what is in the bank now.
+  const low = Math.min(cash, weeks.length ? weeks.reduce((m, w) => Math.min(m, w.closing), Infinity) : cash);
   const lowWeek = weeks.find((w) => w.closing === low);
   const minCash = Number(o.min_cash);
   // Cash the next 13 weeks never need, above the minimum the company set

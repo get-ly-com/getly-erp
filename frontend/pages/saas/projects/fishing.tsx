@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -40,6 +41,10 @@ function FishingApp() {
         <div>
           <h1>Fishing and aquaculture</h1>
           <p className="muted">Every trip with its catch and crew shares, and every pond or cage from stocking to harvest.</p>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <Link href="/saas/projects/fishing-more" className="button">Quotas, certificates and tracking</Link>
+          <Link href="/saas/projects/aqua-more" className="button">Feed, water, value and hatchery</Link>
         </div>
       </div>
       <div className="tabs" role="tablist" aria-label="Fishing and aquaculture">

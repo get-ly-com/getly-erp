@@ -160,7 +160,7 @@ PACKS = [
   V("Customer", "Customers", "Service", "Services", "Order"), ["Orders per day", "Turnaround", "Unclaimed orders", "Average order"],
   ["Add services and prices", "Take a first order", "Send a ready message", "Collect payment on pickup"],
   ["Owner", "Counter staff", "Operator"], [], [("Service income", "revenue")], [("WASH-KG", "Wash and fold", 2, "kg")]),
- ("Education", "education", "School", "Students, fees, staff and parents.", ["subscriptions", "hr", "learning", "chat", "scheduler"],
+ ("Education", "education", "School: fees and parents", "Students, fees, staff and parents.", ["subscriptions", "hr", "learning", "chat", "scheduler"],
   V("Student", "Students", "Fee", "Fees", "Enrolment", "Class"), ["Fee collection %", "Fees overdue", "Students enrolled", "Staff cost %"],
   ["Add classes", "Add students with their parents", "Set fee plans as subscriptions", "Send the first fee notice"],
   ["Principal", "Admin", "Teacher", "Accounts"], [], [("Tuition fees", "revenue"), ("Admission fees", "revenue"), ("Transport fees", "revenue")], [("FEE-MONTH", "Monthly tuition", 50, "month")]),
