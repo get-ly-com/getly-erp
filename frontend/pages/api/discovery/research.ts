@@ -91,13 +91,13 @@ function prompt(ctx: Ctx) {
     return [
       `You find newly opened businesses for ${ctx.company}. What they sell: ${ctx.offer || 'not given'}.`,
       `Their ideal customer: ${ctx.ideal_customer}`,
-      `Look in: ${where}. Search in these languages: ${langs}.`,
+      'Look anywhere in the world. Spread your searches across regions (Gulf, South Asia, Europe, North America, Africa, Southeast Asia) and search in local languages where it helps.',
       `Find real companies that opened, launched, were incorporated or got their trade licence in the last ${months} months (since ${since}).`,
       `You have at most ${ctx.max_searches} web searches. Good places: business news of launches and grand openings, new branches and showrooms,`,
       'free-zone and chamber of commerce announcements of newly licensed companies, startup launch and funding news, and company "about" pages that give a founding date.',
       'Every company you return must have opened_on: the month or day it opened, taken from a page you saw. Companies without a date inside the window are discarded, so do not guess.',
       'Then read each company\'s own website once (contact page or footer) to confirm what it does and get its general email and phone.',
-      'Aim for 8 to 10 companies of roughly 10 to 200 staff. Skip large groups, government bodies and multinationals.',
+      'Give each company its country. Aim for 8 to 10 companies of roughly 10 to 200 staff. Skip large groups, government bodies and multinationals.',
       'Skip companies whose domain is in the "already known" list.',
       ...rules, ...out
     ].join('\n');
