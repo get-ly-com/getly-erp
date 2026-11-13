@@ -117,15 +117,19 @@
    {
     "title": "Review profit per vehicle",
     "href": "/saas/field/fleet"
+   },
+   {
+    "title": "Plan a multi-drop route and load a trailer",
+    "href": "/saas/field/fleet-tools"
+   },
+   {
+    "title": "Import a fuel card statement",
+    "href": "/saas/field/fleet-tools"
    }
   ],
   "coming": [
-   "Telematics and GPS tracker feeds for odometer and driving hours",
-   "Digital tachograph download",
-   "Fuel card statement import",
-   "Route optimisation for multi-drop trips",
-   "Choosing the expense account for fuel postings",
-   "Load planning and trailer tracking"
+   "Ready-made connectors for named tracker brands (readings arrive by Get-ly's push link or a CSV export; the tracker platform has to be set to send them)",
+   "Reading tachograph .ddd files straight from the driver card or vehicle unit (import the activity CSV from your tachograph software instead)"
   ]
  },
  {
@@ -179,16 +183,24 @@
    {
     "title": "Invoice the charter",
     "href": "/saas/field/aircraft"
+   },
+   {
+    "title": "Choose your regulator's duty limits",
+    "href": "/saas/field/aircraft-tools"
+   },
+   {
+    "title": "Track components, directives and parts",
+    "href": "/saas/field/aircraft-tools"
+   },
+   {
+    "title": "Check weight and balance for a flight",
+    "href": "/saas/field/aircraft-tools"
    }
   ],
   "coming": [
-   "Passenger reservation and GDS",
-   "Ticketing",
-   "IATA settlement (BSP)",
-   "Automatic flight and duty limit rules for each regulator",
-   "Airworthiness directive and component life tracking with parts stock",
-   "Weight and balance and flight planning",
-   "Posting maintenance costs to the books"
+   "Live connection to a GDS (Amadeus, Sabre, Travelport) needs accreditation; bookings come in from a GDS export file",
+   "IATA ticket stock: Get-ly issues its own e-ticket numbers, not IATA-numbered tickets",
+   "Paying BSP directly needs IATA accreditation; the BSPlink statement is imported and checked against your tickets"
   ]
  },
  {
@@ -844,17 +856,18 @@
    {
     "title": "Set up the workshop for servicing",
     "href": "/saas/field/workshop"
+   },
+   {
+    "title": "Add a car by VIN and record recon bills",
+    "href": "/saas/field/dealer-tools"
+   },
+   {
+    "title": "Set VAT, commission and finance",
+    "href": "/saas/field/dealer-tools"
    }
   ],
   "coming": [
-   "VIN decoding to fill make and model automatically",
-   "Finance company applications and payout tracking",
-   "Paying off finance still owed on a trade-in",
-   "VAT margin scheme and tax on deal lines",
-   "Posting reconditioning bills straight to vehicle stock",
-   "Listing cars on classified sites",
-   "Salesperson commission",
-   "Vehicle registration and title paperwork"
+   "Posting adverts to classified sites through their own systems (Get-ly makes a stock feed file and tracks each listing)"
   ]
  },
  {
@@ -993,14 +1006,19 @@
    {
     "title": "Sell a monthly pass",
     "href": "/saas/shop/parking"
+   },
+   {
+    "title": "Set time-of-day prices, overstay and lost-ticket fees",
+    "href": "/saas/shop/parking-tools"
+   },
+   {
+    "title": "Add partner shops and online booking",
+    "href": "/saas/shop/parking-tools"
    }
   ],
   "coming": [
-   "Barrier and ANPR camera integration",
-   "Pay-on-foot kiosks and online pre-booking",
-   "Lost-ticket and overstay penalty rules",
-   "Validation for partner shops",
-   "Per-time-of-day tariffs"
+   "Ready-made adapters for each make of ANPR camera, barrier and pay machine (devices connect through Get-ly's device link, set up by your installer)",
+   "Taking card payment online at the time of booking (online bookings are paid on arrival)"
   ]
  },
  {
@@ -1040,14 +1058,19 @@
    {
     "title": "Run a car through the queue board",
     "href": "/saas/shop/car-wash"
+   },
+   {
+    "title": "Add extras and the wait screen",
+    "href": "/saas/shop/car-wash-tools"
+   },
+   {
+    "title": "Start a renewing membership",
+    "href": "/saas/shop/car-wash-tools"
    }
   ],
   "coming": [
-   "Recurring card billing for memberships",
-   "Customer-facing wait screen and SMS when ready",
-   "Add-on extras per wash",
-   "Deferred revenue for unused prepaid washes",
-   "Tunnel controller integration"
+   "Charging a saved card automatically each month (members pay each membership invoice by its online payment link)",
+   "Ready-made adapters for each make of tunnel controller (controllers connect through Get-ly's tunnel link, set up by your installer)"
   ]
  },
  {

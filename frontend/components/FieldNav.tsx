@@ -9,10 +9,13 @@ export const SECTIONS = [
   { name: 'Proof of delivery', path: '/saas/field/deliver' },
   { name: 'Vehicles', path: '/saas/field/vehicles' },
   { name: 'Fleet', path: '/saas/field/fleet' },
+  { name: 'Fleet tools', path: '/saas/field/fleet-tools' },
   { name: 'Aircraft', path: '/saas/field/aircraft' },
+  { name: 'Aircraft tools', path: '/saas/field/aircraft-tools' },
   { name: 'Agreements', path: '/saas/field/agreements' },
   { name: 'Workshop', path: '/saas/field/workshop' },
   { name: 'Car sales', path: '/saas/field/dealer' },
+  { name: 'Car sales tools', path: '/saas/field/dealer-tools' },
   { name: 'Reports', path: '/saas/field/reports' },
   { name: 'Settings', path: '/saas/field/settings' }
 ];
