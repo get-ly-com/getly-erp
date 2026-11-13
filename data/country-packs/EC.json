@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "country": "EC",
+  "name": "Ecuador",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "USD",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "America/Guayaquil"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1010",
+      "name": "Cash and banks",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1020",
+      "name": "Investments short-term",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1210",
+      "name": "Accounts receivable - customers",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1230",
+      "name": "Allowance for doubtful accounts",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Other receivables and prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "VAT credit (IVA a favor)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1270",
+      "name": "Withholding tax credit (retenciones en la fuente a favor)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventories",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1590",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2010",
+      "name": "Accounts payable - suppliers",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2060",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2110",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2120",
+      "name": "Social security payable (IESS)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2130",
+      "name": "VAT payable (IVA por pagar)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2140",
+      "name": "Withholdings payable (retenciones por pagar)",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2150",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2300",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Employee severance and retirement provisions",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Legal and retained earnings reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4100",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4900",
+      "name": "Other income, interest and gains",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5100",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6100",
+      "name": "Administrative and selling expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6200",
+      "name": "Salaries and benefits",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6300",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8100",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "IVA",
+      "name": "Impuesto al Valor Agregado (VAT)",
+      "kind": "vat",
+      "filing_frequency": "monthly",
+      "registration_threshold": null,
+      "reverse_charge_b2b": null,
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 15,
+          "from": "2024-04-01"
+        },
+        {
+          "category": "standard",
+          "rate": 12,
+          "from": "2016-06-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 8,
+          "from": "2024-04-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2016-06-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2016-06-01"
+        }
+      ]
+    }
+  ],
+  "withholding": [
+    {
+      "service": "professional_services",
+      "rate": null,
+      "note": "Retención en la fuente; rates set by SRI tables by category, verify"
+    },
+    {
+      "service": "rent",
+      "rate": null,
+      "note": "Verify SRI schedule"
+    },
+    {
+      "service": "dividends_non_resident",
+      "rate": null,
+      "note": "Verify current rate"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 25,
+    "threshold": null,
+    "note": "Reduced rates may apply (e.g. SMEs reinvestment, exporters); verify"
+  },
+  "einvoicing": {
+    "mandate": "live",
+    "system": "SRI electronic receipts (comprobantes electrónicos)",
+    "from": null,
+    "format": "SRI XML",
+    "aggregator_supported": true
+  },
+  "invoice_requirements": [
+    "RUC of seller",
+    "Buyer identification (RUC/cédula)",
+    "Sequential invoice number",
+    "Authorization number from SRI",
+    "Date of issue",
+    "VAT amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "IESS employer contribution",
+        "employer_pct": 11.15,
+        "employee_pct": 9.45
+      }
+    ],
+    "end_of_service": "Fondo de reserva after 1 year of service (8.33% of salary), and jubilación patronal/desahucio provisions; verify",
+    "income_tax": "Progressive personal income tax (impuesto a la renta) via SRI tables; verify"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Año Nuevo"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Día del Trabajo"
+    },
+    {
+      "date": "2027-05-24",
+      "name": "Batalla de Pichincha"
+    },
+    {
+      "date": "2027-08-10",
+      "name": "Primer Grito de Independencia"
+    },
+    {
+      "date": "2027-10-09",
+      "name": "Independencia de Guayaquil"
+    },
+    {
+      "date": "2027-11-02",
+      "name": "Día de los Difuntos"
+    },
+    {
+      "date": "2027-11-03",
+      "name": "Independencia de Cuenca"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Navidad"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "SWIFT MT103",
+      "Bank-specific CSV batch payments"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.sri.gob.ec",
+    "https://www.iess.gob.ec"
+  ],
+  "verify_notes": [
+    "Ecuador VAT rose to 15% effective 2024-04-01 (Decreto 1 of 2024); verify no further changes as of 2026-11-10.",
+    "Reduced 8% rate applies to specific goods/services; category list not captured here.",
+    "Corporate tax 25% base rate; SME/reinvestment reductions and thresholds not verified.",
+    "Withholding rates and registration thresholds not captured; null where unknown.",
+    "IESS percentages and fondo de reserva/end-of-service rules need verification.",
+    "Holidays: 2027-12-25 and fixed civic dates listed; Carnival and Good Friday are lunar/Easter-based and omitted. Some local holidays (Guayaquil/Cuenca) vary by locality.",
+    "Banking: IBAN not used in Ecuador; boolean set to false—confirm.",
+    "Local statutory chart is a starter subset; confirm against SUPERCIAS/SRI requirements."
+  ]
+}

@@ -1,0 +1,4 @@
+Customer,Phone Numbers,Email,Full Name,Billing Address,Billing City,Billing ZIP,Billing Country,Open Balance
+Acme Ltd,555-0101,ap@acme.example,Jane Roe,1 Main St,Springfield,12345,USA,"1,650.00"
+Blue Sky Cafe,555-0102,owner@bluesky.example,Sam Poe,9 Ocean Rd,Shelbyville,12346,USA,"1,800.00"
+Corner Deli,555-0103,not-an-email,Li Wei,4 Elm St,Springfield,12345,USA,0.00
