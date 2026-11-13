@@ -7,6 +7,7 @@ import SchedulerNav from '@/components/SchedulerNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { ageText, dateTimeText } from '@/components/ClinicKit';
+import HospitalExtra from '@/components/HospitalExtra';
 import { money, queryId } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -28,7 +29,7 @@ type Data = {
   bed: { bed_id: string; label: string; ward: string; daily_rate: number; since: string } | null;
   moves: { id: string; ward: string; bed: string; daily_rate: number; from_at: string; to_at: string | null; note: string | null; by: string | null }[];
   chart: Chart[];
-  charges: { id: string; kind: 'bed' | 'service'; charge_day: string | null; description: string; quantity: number; unit_price: number; total: number }[];
+  charges: { id: string; kind: 'bed' | 'service' | 'hours' | 'theatre' | 'pharmacy'; charge_day: string | null; description: string; quantity: number; unit_price: number; total: number }[];
   charged_total: number; pending_bed_days: number; pending_bed_amount: number;
   free_beds: { id: string; label: string; ward: string; daily_rate: number }[] | null;
 };
@@ -63,8 +64,11 @@ function StayApp() {
   const move = () => act(() => call('transfer', { p_stay: id, p_bed: moveTo, p_note: moveNote }), 'Patient moved. The old bed is marked for cleaning.', 'Could not move the patient', () => setMoving(false));
   const discharge = () => run(async () => {
     try {
-      const r = await call<{ invoice_number: string; total: number }>('discharge', { p_stay: id, p_confirm: true, p_note: dischargeNote });
-      toast.success(`Discharged. Invoice ${r.invoice_number} issued`, { detail: `${money(r.total, data?.currency)} for the whole stay. Take payment against it in Invoicing.` });
+      const r = await call<{ invoice_number: string; total: number; insurer_amount: number; insurer_invoice_number: string | null; deposit_applied: number; deposit_left: number }>('discharge', { p_stay: id, p_confirm: true, p_note: dischargeNote });
+      toast.success(`Discharged. Invoice ${r.invoice_number} issued`, { detail: [`${money(r.total, data?.currency)} for the whole stay.`,
+        r.insurer_invoice_number && `${money(r.insurer_amount, data?.currency)} billed to the insurer on ${r.insurer_invoice_number}.`,
+        Number(r.deposit_applied) > 0 && `${money(r.deposit_applied, data?.currency)} paid from the deposit.`,
+        Number(r.deposit_left) > 0 && `${money(r.deposit_left, data?.currency)} of the deposit is left to refund.`].filter(Boolean).join(' ') });
       setDischarging(false);
       await load();
     } catch (err: any) { toast.error('Could not discharge', { detail: err.message }); }
@@ -134,6 +138,13 @@ function StayApp() {
                 <Field label="Blood pressure (bottom)" k="bp_dia" entry={entry} setEntry={setEntry} />
                 <Field label="Oxygen %" k="spo2" entry={entry} setEntry={setEntry} />
                 <Field label="Pain (0 to 10)" k="pain" entry={entry} setEntry={setEntry} />
+                <label>How alert
+                  <select value={entry.consciousness || ''} onChange={(e) => setEntry({ ...entry, consciousness: e.target.value })}>
+                    <option value="">Not checked</option><option value="A">Alert</option><option value="C">Newly confused</option>
+                    <option value="V">Responds to voice</option><option value="P">Responds to pain</option><option value="U">Unresponsive</option>
+                  </select>
+                </label>
+                <label className="checkbox"><input type="checkbox" checked={entry.on_oxygen === 'true'} onChange={(e) => setEntry({ ...entry, on_oxygen: e.target.checked ? 'true' : 'false' })} />On extra oxygen</label>
               </>}
               {entry.kind === 'medication' && <>
                 <label>Medicine<input required value={entry.drug || ''} onChange={(e) => setEntry({ ...entry, drug: e.target.value })} /></label>
@@ -168,9 +179,11 @@ function StayApp() {
         )}
       </section>
 
+      <HospitalExtra stayId={stay.id} writable={writable} currency={data.currency} onChange={load} />
+
       <section className="card stack">
         <h2>Charges on this stay</h2>
-        <p className="muted small">Each day from admission up to the day before discharge is charged at the rate of the bed the patient was in at the end of that day. Services are added here as they happen.</p>
+        <p className="muted small">Each day (in the hospital's time zone, set in Scheduler settings) from admission up to the day before discharge is charged at the rate of the bed the patient was in at the end of that day. Wards billed by the hour charge each started hour instead. Services are added here as they happen.</p>
         <div className="table-wrap">
           <table>
             <thead><tr><th>Charge</th><th>Qty</th><th>Price</th><th>Total</th><th /></tr></thead>
@@ -179,7 +192,7 @@ function StayApp() {
               {data.charges.map((c) => (
                 <tr key={c.id}>
                   <td>{c.description}</td><td>{Number(c.quantity)}</td><td>{money(c.unit_price, data.currency)}</td><td>{money(c.total, data.currency)}</td>
-                  <td>{writable && c.kind === 'service' && <button className="ghost small" disabled={busy} onClick={() => removeCharge(c.id)}>Remove</button>}</td>
+                  <td>{writable && ['service', 'pharmacy', 'theatre'].includes(c.kind) && <button className="ghost small" disabled={busy} onClick={() => removeCharge(c.id)}>Remove</button>}</td>
                 </tr>
               ))}
             </tbody>
@@ -229,7 +242,7 @@ function StayApp() {
       {discharging && (
         <Modal title={`Discharge ${patient.name}`} onClose={() => setDischarging(false)}>
           <div className="stack">
-            <p>This posts the remaining bed days, frees the bed for cleaning, closes the chart, and issues <strong>one invoice of about {money(estimate, data.currency)}</strong> to {patient.contact_name || 'the linked contact'}. The invoice goes straight into the books and can&rsquo;t be undone here, only voided in Invoicing.</p>
+            <p>This posts the remaining bed days, frees the bed for cleaning, closes the chart, applies any deposit, bills the insurer's approved share separately, and issues <strong>one invoice of about {money(estimate, data.currency)}</strong> to {patient.contact_name || 'the linked contact'}. The invoice goes straight into the books and can&rsquo;t be undone here, only voided in Invoicing.</p>
             {!patient.contact_id && <p className="error">This patient has no linked contact. Link one on the patient record first.</p>}
             <label>Discharge note<textarea rows={3} value={dischargeNote} onChange={(e) => setDischargeNote(e.target.value)} placeholder="Instructions, follow-up, medicines to take home" /></label>
             <div className="actions">

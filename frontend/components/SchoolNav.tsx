@@ -5,10 +5,14 @@ export const SECTIONS = [
   { name: 'Classes', path: '/saas/school' },
   { name: 'Attendance', path: '/saas/school/attendance' },
   { name: 'Timetable', path: '/saas/school/timetable' },
+  { name: 'Cover', path: '/saas/school/cover' },
   { name: 'Exams', path: '/saas/school/exams' },
+  { name: 'Seating', path: '/saas/school/seating' },
   { name: 'Report cards', path: '/saas/school/report-cards' },
   { name: 'Transport', path: '/saas/school/transport' },
-  { name: 'Parents', path: '/saas/school/parents' }
+  { name: 'Parents', path: '/saas/school/parents' },
+  { name: 'Admissions', path: '/saas/school/admissions' },
+  { name: 'Teachers and HR', path: '/saas/school/teachers' }
 ];
 
 export type Overview = {

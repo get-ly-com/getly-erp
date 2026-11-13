@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -5,6 +6,7 @@ import Modal from '@/components/Modal';
 import SchedulerNav from '@/components/SchedulerNav';
 import { amount } from '@/components/ShopNav';
 import { toast } from '@/components/Toast';
+import { CaseMemorial, CasePapers } from '@/components/FuneralExtra';
 import { LoadState, MethodSelect, when } from '@/components/SectorKit';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -32,6 +34,7 @@ function FuneralApp() {
       <div className="page-head">
         <div><h1>Funeral cases</h1><p className="muted">One case per family: the service, the arrangements checklist and the charges. Invoice the family when the arrangements are agreed.</p></div>
         <div className="form-actions">
+          <Link className="button" href="/saas/scheduler/funeral-planning">Plans, calendar and plots</Link>
           {data?.can_manage && <button type="button" onClick={() => setPkg({ name: '', lines: [{ description: '', unit_price: '' }], checklist: '' })}>Add a package</button>}
           <button type="button" className="primary" onClick={() => setAdding(true)} disabled={!data}>New case</button>
         </div>
@@ -144,6 +147,9 @@ function CaseView({ c, currency, onClose, onChanged }: { c: any; currency: strin
           </div>
         </>
       )}
+      <CasePapers caseId={c.id} />
+      <CaseMemorial caseId={c.id} />
+      {c.plan_id && <p className="muted small">This case comes from a pre-need plan. The money held on the plan pays the invoice first.</p>}
       {c.invoice_number && <p>Invoice {c.invoice_number} · {amount(c.owed, currency)} still owed. Take later payments in Accounting, Invoices.</p>}
       {problem && <p className="error">{problem}</p>}
       <div className="form-actions">
@@ -182,7 +188,7 @@ function PackageForm({ pkg, onClose, onSaved }: { pkg: any; onClose: () => void;
         ))}
         <button type="button" className="small" onClick={() => setLines([...lines, { description: '', unit_price: '' }])}>Add an item</button>
         <label>Checklist, one task per line<textarea rows={6} value={checklist} onChange={(e) => setChecklist(e.target.value)} /></label>
-        <p className="muted small">The checklist is your own. Get-ly doesn&rsquo;t add legal steps for your country; add the permits and registrations you need.</p>
+        <p className="muted small">The checklist is your own. The registration and permit papers for your country are listed separately on each case.</p>
         {problem && <p className="error">{problem}</p>}
         <div className="form-actions"><button className="primary" disabled={busy}>Save package</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
