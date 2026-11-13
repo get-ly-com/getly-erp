@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "country": "UA",
+  "name": "Ukraine",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "UAH",
+    "languages": [
+      "uk",
+      "en"
+    ],
+    "date_format": "DD.MM.YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Europe/Kyiv"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "311",
+      "name": "Cash in bank (UAH)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "301",
+      "name": "Cash in hand (UAH)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "361",
+      "name": "Trade receivables (domestic buyers)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "377",
+      "name": "Other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "644",
+      "name": "Input VAT (ПДВ за доставленими цінностями)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "312",
+      "name": "Prepayments to suppliers",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "209",
+      "name": "Inventory: raw materials and goods",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "151",
+      "name": "Property, plant and equipment (cost)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "131",
+      "name": "Accumulated depreciation of PPE",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "122",
+      "name": "Intangible assets (net)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "631",
+      "name": "Trade payables (domestic suppliers)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "471",
+      "name": "Accrued liabilities",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "661",
+      "name": "Payroll payable (salaries due)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "65",
+      "name": "Social security payable (ЄСВ, ПДФО withholding)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "641",
+      "name": "Output VAT payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "641.1",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "684",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "685",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "511",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "471.1",
+      "name": "Provisions (employee benefits and other)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "40",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "43",
+      "name": "Additional capital / reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "44",
+      "name": "Retained earnings (uncovered loss)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "70",
+      "name": "Revenue from sales of goods and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "712",
+      "name": "Other income, interest income and gains",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "90",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "92",
+      "name": "Administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "93",
+      "name": "Selling expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "661.1",
+      "name": "Salaries and wages expense",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "94.1",
+      "name": "Rent and utilities expense",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "952",
+      "name": "Foreign exchange differences (gains/losses)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "950",
+      "name": "Finance costs (interest expense)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "98",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax (ПДВ)",
+      "kind": "vat",
+      "filing_frequency": "monthly",
+      "registration_threshold": 1000000,
+      "reverse_charge_b2b": true,
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 20,
+          "from": "2015-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2015-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2015-01-01"
+        }
+      ]
+    }
+  ],
+  "withholding": [
+    {
+      "service": "dividends_to_residents",
+      "rate": 5,
+      "note": "PIT 5% plus 1% military levy; verify current combined rate"
+    },
+    {
+      "service": "dividends_to_nonresidents",
+      "rate": 15,
+      "note": "Treaty rates may reduce; verify"
+    },
+    {
+      "service": "royalties_to_nonresidents",
+      "rate": 15,
+      "note": "Treaty rates may reduce; verify"
+    },
+    {
+      "service": "interest_to_nonresidents",
+      "rate": 15,
+      "note": "Treaty rates may reduce; verify"
+    },
+    {
+      "service": "services_to_nonresidents",
+      "rate": 15,
+      "note": "Treaty rates may reduce; verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 18,
+    "threshold": null,
+    "note": "CIT 18%; Ukraine has a 10% rate for small enterprises (verify eligibility and current rules)"
+  },
+  "einvoicing": {
+    "mandate": "live",
+    "system": "Electronic VAT invoice (е-податкова накладна) via Electronic VAT Administration system (ЕСА/ЄРПН)",
+    "from": null,
+    "format": "Tax invoice registered in Unified Register of Tax Invoices (ЄРПН)",
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller name, address and tax ID (ІПН/ЄДРПОУ)",
+    "buyer name, address and tax ID for VAT invoices",
+    "VAT registration number of seller and buyer",
+    "invoice serial number and date",
+    "description of goods or services",
+    "quantity and unit",
+    "taxable value, VAT rate and VAT amount per line",
+    "total amount including VAT"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Unified Social Contribution (ЄСВ) - employer",
+        "employer_pct": 22,
+        "employee_pct": null
+      },
+      {
+        "name": "Personal income tax (ПДФО) withheld from employee",
+        "employer_pct": null,
+        "employee_pct": 18
+      },
+      {
+        "name": "Military levy (військовий збір) withheld from employee",
+        "employer_pct": null,
+        "employee_pct": 1
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "18% PIT plus 1.5% military levy in some cases; verify"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-01-07",
+      "name": "Orthodox Christmas"
+    },
+    {
+      "date": "2027-03-08",
+      "name": "International Women's Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-05-09",
+      "name": "Victory Day in Europe"
+    },
+    {
+      "date": "2027-06-28",
+      "name": "Constitution Day"
+    },
+    {
+      "date": "2027-08-24",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-10-14",
+      "name": "Defenders Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day (Western)"
+    }
+  ],
+  "banking": {
+    "iban": true,
+    "payment_file_formats": [
+      "SWIFT MT103",
+      "ISO 20022 pain.001 (verify bank support)"
+    ]
+  },
+  "sources": [
+    "https://tax.gov.ua",
+    "https://www.kmu.gov.ua",
+    "https://zakon.rada.gov.ua"
+  ],
+  "verify_notes": [
+    "VAT: standard 20% since 2015; no reduced rate in general regime; verify any exemptions (e.g. medicines, some agricultural goods) and whether any reduced rate applies.",
+    "VAT registration threshold (1,000,000 UAH annual turnover) and mandatory monthly filing are from memory; verify.",
+    "Electronic VAT invoices (ЄРПН) mandatory for VAT payers; start date and rules are inferred, not confirmed.",
+    "Corporate tax: 18% general; 10% small enterprise rate and eligibility thresholds unconfirmed.",
+    "Withholding rates and treaty reductions unverified; military levy and PIT combined rates unverified.",
+    "Employer ЄСВ 22% and employee rates unverified against current law; wartime exemptions and reduced ЄСВ regimes may apply.",
+    "Holidays: 2027 fixed dates from memory; Orthodox Christmas (7 Jan) and Women's Day/Labour Day statutory status and Easter-related rules should be verified; no lunar holidays included.",
+    "Chart of accounts uses Ukrainian Plan of Accounts (П(С)БО) codes; several mappings to IFRS codes are approximate; verify account numbers against current Ministry of Finance chart. Financial reporting may be IFRS-based for listed/public-interest entities; local statutory books (ПСБО) still required for tax purposes."
+  ]
+}
