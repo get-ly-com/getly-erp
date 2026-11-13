@@ -47,19 +47,37 @@
    {
     "title": "Award a grant and publish the register",
     "href": "/saas/accounting/grants-awarded"
+   },
+   {
+    "title": "Publish the online permit application page and switch on renewal reminders",
+    "href": "/saas/accounting/inspections"
+   },
+   {
+    "title": "Book inspections against permits",
+    "href": "/saas/accounting/inspections"
+   },
+   {
+    "title": "Phase capital projects over several years and carry forward unspent budget",
+    "href": "/saas/accounting/budget-planning"
+   },
+   {
+    "title": "Set the approval chain for budget transfers",
+    "href": "/saas/accounting/budget-planning"
+   },
+   {
+    "title": "Produce IPSAS or GASB statements",
+    "href": "/saas/accounting/public-statements"
+   },
+   {
+    "title": "Load the property register and bill the rates",
+    "href": "/saas/accounting/property-rates"
+   },
+   {
+    "title": "Publish a tender and open the sealed bids",
+    "href": "/saas/accounting/tenders"
    }
   ],
-  "coming": [
-   "Online application form for residents to apply and pay for permits",
-   "Automatic scheduled renewal reminder emails",
-   "Inspections and site visits tied to permits",
-   "Multi-year and capital budgets with carry-forward of unspent money",
-   "Budget transfers between lines with approval chains",
-   "Statutory reporting formats (for example IPSAS or GASB statements)",
-   "Property tax and rates billing",
-   "Public tender portal with sealed bids",
-   "Remaining budget shown on the purchase order screen before sending"
-  ]
+  "coming": []
  },
  {
   "code": "fleet_logistics",
@@ -1156,15 +1174,32 @@
    {
     "title": "Enter loan provision rates and post the provision",
     "href": "/saas/accounting/loan-provisions"
+   },
+   {
+    "title": "Set your expected credit loss model and post the allowance",
+    "href": "/saas/accounting/bank-risk"
+   },
+   {
+    "title": "Check capital adequacy and prepare the regulatory return",
+    "href": "/saas/accounting/bank-risk"
+   },
+   {
+    "title": "Record cheques and present them to clearing",
+    "href": "/saas/accounting/cheques"
+   },
+   {
+    "title": "Run KYC checks and screen members against your watchlists",
+    "href": "/saas/accounting/bank-compliance"
+   },
+   {
+    "title": "Approve and export outgoing transfers",
+    "href": "/saas/accounting/bank-compliance"
    }
   ],
   "coming": [
-   "Core banking links (card switch, ATM, SWIFT and local payment rails)",
-   "Know-your-customer checks and anti-money-laundering screening",
-   "Regulatory returns and capital adequacy reports",
-   "Expected credit loss models beyond your own rates by days overdue",
-   "Cheque clearing",
-   "Member self-service banking app"
+   "Live connection to a card switch, ATM network, SWIFT or a local payment rail (transfer files, settlement file import and a webhook are built; the network membership and connector are still needed)",
+   "Live identity checks and sanctions screening from a licensed provider (KYC records, your own watchlists, AML alerts and a provider webhook are built; the provider contract is still needed)",
+   "Native member banking app with sign-in and instant transfers (members already get a private web page with balances, statements, loans and requests)"
   ]
  },
  {
@@ -1218,15 +1253,32 @@
    {
     "title": "Post the unearned premium reserve",
     "href": "/saas/accounting/insurance"
+   },
+   {
+    "title": "Set rating for each product and publish online quotes",
+    "href": "/saas/accounting/insurance-quotes"
+   },
+   {
+    "title": "Measure contracts under IFRS 17 and post the result",
+    "href": "/saas/accounting/ifrs17"
+   },
+   {
+    "title": "Set up reinsurance treaties and post the bordereau",
+    "href": "/saas/accounting/reinsurance"
+   },
+   {
+    "title": "Post broker and agent commission statements",
+    "href": "/saas/accounting/reinsurance"
+   },
+   {
+    "title": "Prepare the solvency return",
+    "href": "/saas/accounting/ifrs17"
+   },
+   {
+    "title": "Give policyholders their own page",
+    "href": "/saas/accounting/insurance-quotes"
    }
   ],
-  "coming": [
-   "Rating engines and online quotes",
-   "IFRS 17 measurement models",
-   "Reinsurance treaty accounts and bordereaux",
-   "Broker and agent commission statements",
-   "Regulator solvency returns",
-   "Policyholder self-service portal"
-  ]
+  "coming": []
  }
 ]

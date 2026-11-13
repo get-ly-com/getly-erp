@@ -13,6 +13,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { TraceButton } from '@/components/TraceChain';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import { usePrefill } from '@/lib/prefill';
 import useSubmit from '@/lib/useSubmit';
 
@@ -261,6 +262,7 @@ function OrderForm({ initial, vendors, accounts, taxRates, costCenters, onClose,
         </div>
         <button type="button" onClick={() => set('line_items', [...form.line_items, blankLine])}>Add line</button>
         <p>Subtotal {money(subtotal, form.currency || undefined)} · Tax {money(tax, form.currency || undefined)} · Total: <strong>{money(subtotal + tax, form.currency || undefined)}</strong></p>
+        <BudgetCheck form={form} />
         <label>Notes<textarea rows={2} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         <ErrorNotice message={error} />
         <div className="form-actions">
@@ -269,5 +271,46 @@ function OrderForm({ initial, vendors, accounts, taxRates, costCenters, onClose,
         </div>
       </form>
     </Modal>
+  );
+}
+
+// Remaining budget for each fund and account on the order, before it is sent (public sector budget control).
+// Shows only for lines whose cost center belongs to a fund.
+function BudgetCheck({ form }: { form: any }) {
+  const [check, setCheck] = useState<any | null>(null);
+  const key = JSON.stringify([form.order_date, form.exchange_rate, form.line_items.map((l: any) => [l.account_id, l.cost_center_id, l.quantity, l.unit_price])]);
+  useEffect(() => {
+    const lines = form.line_items.filter((l: any) => l.account_id && l.cost_center_id);
+    if (lines.length === 0) { setCheck(null); return; }
+    const timer = setTimeout(() => {
+      rpc('accounting', 'ps_po_budget_preview', { p_date: form.order_date || today(), p_lines: lines, p_order: form.id || null, p_rate: Number(form.exchange_rate) || 1 })
+        .then(setCheck, () => setCheck(null));
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [key]);
+  if (!check || check.lines.length === 0) return null;
+  return (
+    <div className="card" aria-live="polite">
+      <strong>Budget left for {check.fiscal_year}</strong>
+      <table>
+        <thead><tr><th>Fund · account</th><th className="num">Left now</th><th className="num">This order</th><th className="num">Left after</th></tr></thead>
+        <tbody>{check.lines.map((l: any) => (
+          <tr key={l.fund + l.account}>
+            <td>{l.fund} · {l.account}</td>
+            <td className="num">{l.no_budget ? 'No budget' : money(l.available)}</td>
+            <td className="num">{money(l.this_order)}</td>
+            <td className="num">{l.no_budget ? '—' : <span className={l.over ? 'error' : ''}>{money(l.left_after)}</span>}</td>
+          </tr>
+        ))}</tbody>
+      </table>
+      {check.lines.some((l: any) => l.over || l.no_budget) && (
+        <p className={check.control_on && (check.block_overspend || check.require_appropriation) ? 'error small' : 'muted small'}>
+          {!check.control_on ? 'Budget control is off, so this order can still be sent.'
+            : check.lines.some((l: any) => l.over) && check.block_overspend ? 'This order goes over budget and will be refused when sent for approval. Ask for a budget transfer first.'
+            : check.lines.some((l: any) => l.no_budget) && check.require_appropriation ? 'There is no budget line for this fund and account, so the order will be refused.'
+            : 'This order goes over budget. It will be allowed and recorded as an overspend.'}
+        </p>
+      )}
+    </div>
   );
 }

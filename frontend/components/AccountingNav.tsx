@@ -61,7 +61,12 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Grants', path: '/saas/accounting/grants' },
       { name: 'Appropriations', path: '/saas/accounting/appropriations' },
       { name: 'Permits and licences', path: '/saas/accounting/permits' },
-      { name: 'Grants we award', path: '/saas/accounting/grants-awarded' }
+      { name: 'Grants we award', path: '/saas/accounting/grants-awarded' },
+      { name: 'Inspections and online permits', path: '/saas/accounting/inspections' },
+      { name: 'Multi-year budgets and transfers', path: '/saas/accounting/budget-planning' },
+      { name: 'Statutory statements', path: '/saas/accounting/public-statements' },
+      { name: 'Property rates', path: '/saas/accounting/property-rates' },
+      { name: 'Tenders', path: '/saas/accounting/tenders' }
     ]
   },
   {
@@ -108,7 +113,13 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Teller', path: '/saas/accounting/teller' },
       { name: 'Loan provisions', path: '/saas/accounting/loan-provisions' },
       { name: 'Insurance', path: '/saas/accounting/insurance' },
-      { name: 'Claims', path: '/saas/accounting/claims' }
+      { name: 'Claims', path: '/saas/accounting/claims' },
+      { name: 'Credit risk and capital', path: '/saas/accounting/bank-risk' },
+      { name: 'Cheque clearing', path: '/saas/accounting/cheques' },
+      { name: 'Compliance and payments', path: '/saas/accounting/bank-compliance' },
+      { name: 'Rating and quotes', path: '/saas/accounting/insurance-quotes' },
+      { name: 'IFRS 17 and solvency', path: '/saas/accounting/ifrs17' },
+      { name: 'Reinsurance and commissions', path: '/saas/accounting/reinsurance' }
     ]
   },
   {
