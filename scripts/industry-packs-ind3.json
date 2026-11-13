@@ -243,15 +243,34 @@
    {
     "title": "Report safety incidents",
     "href": "/saas/manufacturing/resources?tab=safety"
+   },
+   {
+    "title": "Control grade and reconcile mine to mill",
+    "href": "/saas/manufacturing/mining?tab=grade"
+   },
+   {
+    "title": "Keep the explosives register",
+    "href": "/saas/manufacturing/mining?tab=explosives"
+   },
+   {
+    "title": "Plan the mine month by month",
+    "href": "/saas/manufacturing/mining?tab=plan"
+   },
+   {
+    "title": "Bring in weighbridge tickets",
+    "href": "/saas/manufacturing/mining?tab=weighbridge"
+   },
+   {
+    "title": "Report reserves",
+    "href": "/saas/manufacturing/reserves-returns?tab=reserves"
+   },
+   {
+    "title": "Build royalty and safety returns",
+    "href": "/saas/manufacturing/reserves-returns?tab=returns"
    }
   ],
   "coming": [
-   "Ore grade control and reconciliation (mine-to-mill)",
-   "Blast and explosives magazine register",
-   "Mine planning and reserves",
-   "Government royalty return filing",
-   "Weighbridge integration",
-   "Statutory HSE report formats"
+   "Direct connection to weighbridge indicators (today: CSV export from the weighbridge software, or it posts weights to a connected device)"
   ]
  },
  {
@@ -302,16 +321,33 @@
    {
     "title": "Report HSE incidents",
     "href": "/saas/manufacturing/resources?tab=safety"
+   },
+   {
+    "title": "Set up joint ventures and issue cash calls",
+    "href": "/saas/manufacturing/oil-gas?tab=jv"
+   },
+   {
+    "title": "Approve and track AFEs",
+    "href": "/saas/manufacturing/oil-gas?tab=afe"
+   },
+   {
+    "title": "Work out cost recovery under your PSC",
+    "href": "/saas/manufacturing/oil-gas?tab=psc"
+   },
+   {
+    "title": "Record well tests and allocate meter volumes",
+    "href": "/saas/manufacturing/oil-gas?tab=wells"
+   },
+   {
+    "title": "Report reserves",
+    "href": "/saas/manufacturing/reserves-returns?tab=reserves"
+   },
+   {
+    "title": "Build regulator production returns",
+    "href": "/saas/manufacturing/reserves-returns?tab=returns"
    }
   ],
-  "coming": [
-   "Joint venture accounting and cash calls",
-   "Production sharing contract cost recovery",
-   "Well test and allocation by meter",
-   "AFE (authority for expenditure) tracking",
-   "Reserves reporting",
-   "Regulator production returns"
-  ]
+  "coming": []
  },
  {
   "code": "energy",
@@ -364,14 +400,30 @@
    {
     "title": "Log generation and equipment hours",
     "href": "/saas/manufacturing/resources?tab=hours"
+   },
+   {
+    "title": "Set time-of-use or stepped tariffs",
+    "href": "/saas/manufacturing/energy?tab=tariffs"
+   },
+   {
+    "title": "Import meter data",
+    "href": "/saas/manufacturing/energy?tab=import"
+   },
+   {
+    "title": "Add power purchase agreements, capacity and indexation",
+    "href": "/saas/manufacturing/energy?tab=agreements"
+   },
+   {
+    "title": "Log curtailment and make claims",
+    "href": "/saas/manufacturing/energy?tab=outages"
+   },
+   {
+    "title": "Track certificates and carbon credits",
+    "href": "/saas/manufacturing/energy?tab=certificates"
    }
   ],
   "coming": [
-   "Time-of-use and tiered tariffs",
-   "Automatic meter reading (AMR/SCADA) import",
-   "Capacity payments and PPA indexation",
-   "Grid curtailment and availability claims",
-   "Carbon credit / REC tracking"
+   "Direct connection to AMR / SCADA head-end systems (today: CSV upload, or the system posts readings to a connected device)"
   ]
  },
  {
