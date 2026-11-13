@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import { BusTracking } from '@/components/SchoolExtra';
 import SchoolNav from '@/components/SchoolNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -57,6 +58,7 @@ function TransportApp() {
   return (
     <div className="stack">
       <SchoolNav />
+      <BusTracking />
       <div className="page-head">
         <div>
           <h1>Transport</h1>
@@ -183,7 +185,7 @@ function TransportApp() {
         <Modal title="Bill transport for a month" onClose={() => setConfirmBill(false)}>
           <div className="stack">
             <label>Month<input type="month" value={billMonth} onChange={(e) => setBillMonth(e.target.value)} /></label>
-            <p>This issues one invoice per student on a running route, at their stop’s fee (or the route’s fee), to the fee account set on the class page. Invoices go straight into the books. Students already billed for this month are skipped, so it is safe to run again.</p>
+            <p>This issues one invoice per student on a running route, at their stop’s fee (or the route’s fee; a student who joined during the month pays only for the days from their start date), to the fee account set on the class page. Invoices go straight into the books. Students already billed for this month are skipped, so it is safe to run again.</p>
             <div className="actions">
               <button className="primary" disabled={busy || !billMonth} onClick={bill}>{busy ? 'Billing…' : 'Yes, issue the invoices'}</button>
               <button className="ghost" onClick={() => setConfirmBill(false)}>Cancel</button>

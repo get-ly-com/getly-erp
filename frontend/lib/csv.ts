@@ -124,3 +124,10 @@ export const parseStatementAmount = (value: string) => {
   if (!cleaned || Number.isNaN(amount)) return null;
   return negative ? -amount : amount;
 };
+
+// Rows as objects keyed by the header line (lower case, spaces become _)
+export const csvRecords = (text: string): Record<string, string>[] => {
+  const [head = [], ...rest] = parseCsv(text);
+  const keys = head.map((h) => h.trim().toLowerCase().replace(/\s+/g, '_'));
+  return rest.map((r) => Object.fromEntries(keys.map((k, i) => [k, (r[i] || '').trim()])));
+};

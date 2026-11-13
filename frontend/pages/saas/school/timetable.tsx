@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import { AutoTimetable } from '@/components/SchoolExtra';
 import SchoolNav, { className } from '@/components/SchoolNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -165,6 +166,8 @@ function TimetableApp() {
           </form>
         </Modal>
       )}
+
+      {setup && <AutoTimetable setup={setup as any} days={days} onBuilt={() => { loadSetup(); loadGrid(); }} />}
 
       {adding && (
         <Modal title={adding === 'period' ? 'Add a period' : adding === 'teacher' ? 'Add a teacher' : 'Add a room'} onClose={() => setAdding(null)}>

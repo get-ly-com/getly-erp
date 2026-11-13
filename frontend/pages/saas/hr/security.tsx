@@ -6,6 +6,7 @@ import Modal from '@/components/Modal';
 import { amount } from '@/components/ShopNav';
 import { toast } from '@/components/Toast';
 import { LoadState, QrCode, Tabs, when } from '@/components/SectorKit';
+import { Alerts, ClientLinks, here, Licences, PayRules, SiteAreas } from '@/components/SecurityExtra';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 
@@ -13,7 +14,7 @@ export default function HrSecurity() {
   return <AppShell><SecurityApp /></AppShell>;
 }
 
-type View = 'roster' | 'sites' | 'patrols' | 'incidents';
+type View = 'roster' | 'sites' | 'patrols' | 'incidents' | 'areas' | 'alerts' | 'licences' | 'pay' | 'clients';
 
 function SecurityApp() {
   const [data, setData] = useState<any>(null);
@@ -36,11 +37,16 @@ function SecurityApp() {
             <div className="card"><span className="muted small">Open incidents</span><strong className={open ? 'error' : ''}>{open}</strong></div>
             <div className="card"><span className="muted small">Hours not yet billed</span><strong>{data.sites.reduce((n: number, s: any) => n + Number(s.unbilled_hours), 0).toFixed(2)}</strong></div>
           </div>
-          <Tabs label="Guarding" value={view} onChange={setView} tabs={[['roster', 'Shifts'], ['sites', 'Sites and billing'], ['patrols', 'Patrols'], ['incidents', `Incidents (${open})`]]} />
+          <Tabs label="Guarding" value={view} onChange={setView} tabs={[['roster', 'Shifts'], ['sites', 'Sites and billing'], ['areas', 'Check-in areas'], ['patrols', 'Patrols'], ['alerts', 'Missed patrols'], ['incidents', `Incidents (${open})`], ['licences', 'Licences'], ['pay', 'Overtime and night pay'], ['clients', 'Client portal']]} />
           {view === 'roster' && <Roster data={data} onDone={load} />}
           {view === 'sites' && <Sites data={data} onDone={load} />}
           {view === 'patrols' && <Patrols data={data} onDone={load} />}
           {view === 'incidents' && <Incidents data={data} onDone={load} />}
+          {view === 'areas' && <SiteAreas sites={data.sites} canManage={data.can_manage} onDone={load} />}
+          {view === 'alerts' && <Alerts />}
+          {view === 'licences' && <Licences />}
+          {view === 'pay' && <PayRules />}
+          {view === 'clients' && <ClientLinks />}
         </>}
       </LoadState>
     </div>
@@ -61,7 +67,11 @@ function Roster({ data, onDone }: { data: any; onDone: () => void }) {
     });
   };
   const clock = (id: string, action: string) => run(async () => {
-    try { await rpc('hr', 'sg_clock', { p_shift: id, p_action: action }); toast.success(action === 'in' ? 'Checked in' : 'Checked out, hours sent to Attendance'); onDone(); } catch (err: any) { toast.error(err.message); }
+    try {
+      const pos = await here();
+      const override = !!data.can_manage; // owners and admins may check a guard in from anywhere; it is recorded
+      await rpc('hr', 'sg_clock_geo', { p_shift: id, p_action: action, p_lat: pos?.lat ?? null, p_lng: pos?.lng ?? null, p_accuracy: pos?.accuracy ?? null, p_override: override });
+      toast.success(action === 'in' ? 'Checked in' : 'Checked out, hours sent to Attendance'); onDone(); } catch (err: any) { toast.error(err.message); }
   });
   const remove = (id: string) => { if (window.confirm('Remove this shift?')) run(async () => { try { await rpc('hr', 'sg_shift_remove', { p_shift: id }); onDone(); } catch (err: any) { toast.error(err.message); } }); };
   return (

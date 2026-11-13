@@ -738,7 +738,7 @@
   "code": "hospital",
   "name": "Hospital (inpatients)",
   "sector": "Health",
-  "description": "Wards and beds, admissions, nursing charts, daily bed charges and one invoice at discharge.",
+  "description": "Wards and beds, admissions, nursing charts, daily bed charges and one invoice at discharge. Medicine orders with a drug round, NEWS2 early-warning scores, deposits, insurer pre-authorisation and split bills, theatre booking, pharmacy stock per patient, hourly wards and lab results by FHIR or CSV.",
   "vocabulary": {
    "customer": "Patient",
    "customers": "Patients",
@@ -784,24 +784,21 @@
    {
     "title": "Discharge and check the invoice",
     "href": "/saas/accounting"
+   },
+   {
+    "href": "/saas/scheduler/ward-round",
+    "title": "Prescribe medicines and run the drug round, watch early-warning scores, book theatre"
    }
   ],
   "coming": [
-   "Medication orders and a drug round schedule (today it records what was given, not what was prescribed)",
-   "Nursing charts and vital-sign trend graphs with early-warning scores",
-   "Deposits and advance payments taken at admission",
-   "Insurance pre-authorisation and splitting the bill between insurer and patient",
-   "Operating theatre scheduling",
-   "Pharmacy stock drawn per patient from inpatient charges",
-   "Charges based on the local time zone and hourly bed billing",
-   "HL7/FHIR links to lab and imaging machines"
+   "Direct HL7 v2 (MLLP) and DICOM links to lab and imaging machines need a certified interface partner. Results come in today by FHIR webhook or CSV import."
   ]
  },
  {
   "code": "school",
-  "name": "School",
+  "name": "School: classes and exams",
   "sector": "Education",
-  "description": "Classes, attendance, timetables with clash checks, weighted exams with your own grade scale, printable report cards, parent links and school transport billing.",
+  "description": "Classes, attendance, timetables with clash checks, weighted exams with your own grade scale, printable report cards, parent links and school transport billing. Automatic timetables, substitute cover, bus tracking, part-month transport fees, exam cards for parents, seating plans and admit cards, and online admissions with entrance tests.",
   "vocabulary": {
    "customer": "Parent",
    "customers": "Parents",
@@ -851,17 +848,30 @@
    {
     "title": "Send parents their link",
     "href": "/saas/school/parents"
+   },
+   {
+    "href": "/saas/school/timetable",
+    "title": "List lessons a week per subject and build the timetable automatically"
+   },
+   {
+    "href": "/saas/school/cover",
+    "title": "Mark a teacher away and cover their lessons"
+   },
+   {
+    "href": "/saas/school/seating",
+    "title": "Make the exam seating plan and print admit cards"
+   },
+   {
+    "href": "/saas/school/admissions",
+    "title": "Turn on online admissions and enrol an accepted child"
+   },
+   {
+    "href": "/saas/school/teachers",
+    "title": "Link teachers to their HR staff records"
    }
   ],
   "coming": [
-   "Automatic timetable builder (today timetables are built by hand, with clash checks)",
-   "Substitute teacher cover",
-   "Live GPS bus tracking and parent pickup alerts",
-   "Pro-rated transport fees for students joining mid-month",
-   "Exam report cards on the parent link (the parent link shows the term results)",
-   "Exam seating plans and admit cards",
-   "Online admissions and entrance tests",
-   "Linking teachers to HR staff records"
+   "Text message and app notifications to parents when the bus is near need an SMS or push partner. Today the bus position comes from the driver's phone or a GPS tracker, and parents see when the bus is near and has arrived on their parent link."
   ]
  },
  {
@@ -1068,7 +1078,7 @@
   "code": "funeral",
   "name": "Funeral services",
   "sector": "Personal services",
-  "description": "Funeral homes running cases, service packages, arrangements and family invoicing.",
+  "description": "Funeral homes running cases, service packages, arrangements and family invoicing. Pre-need plans held until the funeral, registration papers per country, memorial pages with condolences, a vehicle and venue calendar, and a plot register.",
   "vocabulary": {
    "customer": "Family",
    "customers": "Families",
@@ -1101,14 +1111,26 @@
    {
     "title": "Invoice the family and take a deposit",
     "href": "/saas/scheduler/funeral"
+   },
+   {
+    "href": "/saas/scheduler/funeral-planning",
+    "title": "Sell a pre-need plan and take instalments"
+   },
+   {
+    "href": "/saas/scheduler/funeral-planning",
+    "title": "Add hearses and venues and book them"
+   },
+   {
+    "href": "/saas/scheduler/funeral-planning",
+    "title": "Load your cemetery or crematorium plots"
+   },
+   {
+    "href": "/saas/scheduler/funeral",
+    "title": "Track the death registration papers and publish a memorial page"
    }
   ],
   "coming": [
-   "Pre-need (prepaid) funeral plans",
-   "Death registration and permit forms per country",
-   "Online obituary and memorial pages",
-   "Fleet and venue booking calendar",
-   "Crematorium/cemetery plot register"
+   "Filing death registrations online with government registries. The papers each country needs are tracked on every case and printed today."
   ]
  },
  {
@@ -1218,7 +1240,7 @@
   "code": "security_services",
   "name": "Security guarding",
   "sector": "Professional services",
-  "description": "Guarding companies rostering guards to client sites, logging patrols and billing per guard-hour.",
+  "description": "Guarding companies rostering guards to client sites, logging patrols and billing per guard-hour. Check-in only at the site by phone location, missed-patrol alerts, licence expiry blocks, overtime and night pay, and a client portal.",
   "vocabulary": {
    "customer": "Client",
    "customers": "Clients",
@@ -1259,15 +1281,25 @@
    {
     "title": "Roster shifts and invoice the client",
     "href": "/saas/hr/security"
+   },
+   {
+    "href": "/saas/hr/security",
+    "title": "Set each site's location, check-in area and patrol round"
+   },
+   {
+    "href": "/saas/hr/security",
+    "title": "Record guard licences and training"
+   },
+   {
+    "href": "/saas/hr/security",
+    "title": "Set overtime and night pay and send premiums to payroll"
+   },
+   {
+    "href": "/saas/hr/security",
+    "title": "Send the client their portal link"
    }
   ],
-  "coming": [
-   "GPS geofenced check-in",
-   "Missed-patrol alerts",
-   "Guard licence and training expiry tracking",
-   "Overtime and night-rate pay rules",
-   "Client portal for incident reports"
-  ]
+  "coming": []
  },
  {
   "code": "bank_coop",
