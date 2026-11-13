@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useAccount } from '@/components/AppShell';
+import { useIndustry } from '@/lib/industry';
 
-export const GROUPS = [
+export const GROUPS: { name: string; only?: string; sections: { name: string; path: string; only?: string }[] }[] = [
   {
     name: 'Sales',
     sections: [
@@ -11,7 +13,7 @@ export const GROUPS = [
       { name: 'Automatic reminders', path: '/saas/accounting/reminders' },
       { name: 'Statements', path: '/saas/accounting/statements' },
       { name: 'Recurring invoices', path: '/saas/accounting/recurring' },
-      { name: 'Instalment plans', path: '/saas/accounting/instalments' },
+      { name: 'Instalment plans', path: '/saas/accounting/instalments', only: 'property' },
       { name: 'Revenue schedules', path: '/saas/accounting/revenue' }
     ]
   },
@@ -89,6 +91,7 @@ export const GROUPS = [
   },
   {
     name: 'Property and lending',
+    only: 'property',
     sections: [
       { name: 'Rent roll', path: '/saas/accounting/rent-roll' },
       { name: 'Unit availability', path: '/saas/accounting/unit-board' },
@@ -98,6 +101,7 @@ export const GROUPS = [
   },
   {
     name: 'Banking and insurance',
+    only: 'finance',
     sections: [
       { name: 'Deposits', path: '/saas/accounting/deposits' },
       { name: 'Teller', path: '/saas/accounting/teller' },
@@ -122,14 +126,26 @@ export const GROUPS = [
   }
 ];
 
+// Areas only some industries need. A company with no industry chosen still sees everything.
+const FOR: Record<string, string[]> = {
+  property: ['real_estate_dev', 'property_mgmt', 'microfinance', 'bank_coop', 'car_dealer', 'education', 'school', 'training_institute'],
+  finance: ['bank_coop', 'microfinance', 'insurer', 'insurance_agency']
+};
+
 export default function AccountingNav() {
   const { pathname } = useRouter();
-  const current = GROUPS.find(({ sections }) => sections.some(({ path }) => path === pathname)) || GROUPS[0];
+  const account = useAccount();
+  const code = useIndustry(account?.tenantId || '')?.code || null;
+  const fits = (item: { only?: string; path?: string; sections?: { path: string }[] }) =>
+    !item.only || !code || FOR[item.only]?.includes(code)
+    || item.path === pathname || Boolean(item.sections?.some(({ path }) => path === pathname));
+  const groups = GROUPS.filter(fits).map((g) => ({ ...g, sections: g.sections.filter(fits) }));
+  const current = groups.find(({ sections }) => sections.some(({ path }) => path === pathname)) || groups[0];
 
   return (
     <div>
       <nav className="subnav groups" aria-label="Accounting areas">
-        {GROUPS.map((group) => (
+        {groups.map((group) => (
           <Link key={group.name} href={group.sections[0].path} className={group === current ? 'active' : ''}>{group.name}</Link>
         ))}
       </nav>
