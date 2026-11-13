@@ -96,6 +96,8 @@ function prompt(ctx: Ctx) {
       `You have at most ${ctx.max_searches} web searches. Good places: business news of launches and grand openings, new branches and showrooms,`,
       'free-zone and chamber of commerce announcements of newly licensed companies, startup launch and funding news, and company "about" pages that give a founding date.',
       'Every company you return must have opened_on: the month or day it opened, taken from a page you saw. Companies without a date inside the window are discarded, so do not guess.',
+      'A launch or opening date shown in a search result, a news article, a registry entry or the company's own site all count. Use web_fetch on promising results to confirm.',
+      'Keep going until you have at least 5 such companies or you run out of searches. Never stop with an empty list while searches remain.',
       'Then read each company\'s own website once (contact page or footer) to confirm what it does and get its general email and phone.',
       'Give each company its country. Aim for 8 to 10 companies of roughly 10 to 200 staff. Skip large groups, government bodies and multinationals.',
       'Skip companies whose domain is in the "already known" list.',
@@ -171,7 +173,7 @@ async function research(ctx: Ctx): Promise<Outcome> {
       });
       const reply = await ask(model, {
         max_tokens: 16000,
-        ...(basic ? {} : { output_config: { effort: 'low' } }),
+        ...(basic ? {} : { output_config: { effort: ctx.mode === 'new' ? 'medium' : 'low' } }),
         system: prompt(ctx),
         tools,
         messages
