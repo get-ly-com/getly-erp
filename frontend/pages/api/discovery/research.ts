@@ -91,8 +91,10 @@ function prompt(ctx: Ctx) {
     `Look in: ${where}. Search in these languages: ${langs}.`,
     `You have at most ${ctx.max_searches} web searches, so plan a few sharp queries that find companies showing a buying signal now.`,
     'Find real companies that match, visit their own websites to confirm what they do, and return up to 10 of the best.',
-    'For each company you return, fetch its contact page (or the page footer) on its own website to get its general business email and main phone.',
-    'Search for named companies (job ads, news of new branches, funding, tenders), not for articles about the market in general.',
+    'Aim for 8 to 10 companies. Prefer searches whose results list many named companies at once: job boards and job ads (for example Bayt, GulfTalent, Naukrigulf, Rozee.pk, Indeed, company careers pages) for accountant or finance manager roles, lists of newly funded startups, new branch or showroom openings, and tender or supplier lists.',
+    'Do not spend page reads on long articles. Use search results to pick companies, then read each company\'s own site once: its contact page (or homepage footer) to confirm what it does and get its general email and phone.',
+    'Prefer companies that are clearly 10 to 200 staff. Skip large groups, government bodies and multinationals.',
+    'Search for named companies, not for articles about the market in general.',
     'Skip companies whose domain is in the "already known" list.',
     ...rules, ...out
   ].join('\n');
@@ -141,13 +143,14 @@ async function research(ctx: Ctx): Promise<Outcome> {
   const cost = () => searches * SEARCH_PRICE + (tokensIn * inPrice + tokensOut * outPrice) / 1e6;
 
   try {
-    for (let turn = 0; turn < 5; turn++) {
+    for (let turn = 0; turn < 8; turn++) {
       const left = ctx.max_searches - searches;
       const tools: any[] = [];
       if (left > 0) tools.push({ type: basic ? 'web_search_20250305' : 'web_search_20260209', name: 'web_search', max_uses: left, blocked_domains: BLOCKED });
       tools.push({
         type: basic ? 'web_fetch_20250910' : 'web_fetch_20260209', name: 'web_fetch',
-        max_uses: Math.max(1, Math.min(10, ctx.max_searches * 2) - fetches), blocked_domains: BLOCKED, max_content_tokens: 6000
+        // Two page reads per search (one to confirm the company, one for its contact page), up to 30
+        max_uses: Math.max(1, Math.min(30, ctx.max_searches * 2) - fetches), blocked_domains: BLOCKED, max_content_tokens: 4000
       });
       const reply = await ask(model, {
         max_tokens: 16000,
