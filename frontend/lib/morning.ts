@@ -1,0 +1,190 @@
+// Server only: the owner's morning summary. The numbers come from planning.morning_build (worked out
+// as the person it goes to). Claude writes a short plain-English opening from those numbers; the
+// lists underneath are drawn straight from the database so every figure in the email is exact.
+// Each pending agent proposal gets signed Approve / Reject links (HMAC, short-lived, single use).
+import { createHmac, randomBytes } from 'node:crypto';
+import { aiConnected, claude, textOf } from './claude';
+import { sameSecret } from './waServer';
+
+export type MorningData = {
+  company: string; name: string; date: string; currency: string; tenant: string; user: string;
+  cash: { kind: string; amount: number; detail: string; currency?: string; closing?: number; lowest?: number; opening_cash?: number; week_start?: string; customer?: string }[];
+  owed: { name: string; total: number; overdue: number; over_60: number }[];
+  owed_total: number; overdue_total: number;
+  proposals: { id: string; agent: string; title: string; summary: string; total: number | null; currency: string | null; items: number }[];
+  tasks: { title: string; due_date: string; priority: string; overdue: boolean }[];
+};
+
+// ---- Signed links ---------------------------------------------------------------------------
+// MORNING_LINK_SECRET signs the links; without it a key is derived from the server key.
+const linkSecret = () => {
+  const own = process.env.MORNING_LINK_SECRET || '';
+  if (own.length >= 32) return own;
+  const server = process.env.EINVOICE_SERVER_KEY || '';
+  return server.length >= 32 ? createHmac('sha256', server).update('morning-links').digest('hex') : '';
+};
+export const LINK_HOURS = () => Math.min(72, Math.max(1, Number(process.env.MORNING_LINK_HOURS) || 24));
+
+export type LinkClaims = { t: string; u: string; p: string; a: 1 | 0; e: number; j: string };
+
+export function signLink(c: Omit<LinkClaims, 'e' | 'j'>): string {
+  const secret = linkSecret();
+  if (!secret) throw new Error('Signed links need MORNING_LINK_SECRET or EINVOICE_SERVER_KEY');
+  const claims: LinkClaims = { ...c, e: Math.floor(Date.now() / 1000) + LINK_HOURS() * 3600, j: randomBytes(12).toString('base64url') };
+  const body = Buffer.from(JSON.stringify(claims)).toString('base64url');
+  return `${body}.${createHmac('sha256', secret).update(body).digest('base64url')}`;
+}
+
+export function readLink(token: string): { ok: true; claims: LinkClaims } | { ok: false; error: string } {
+  const secret = linkSecret();
+  if (!secret) return { ok: false, error: 'Links aren’t switched on for this server' };
+  const [body, sig] = String(token || '').split('.');
+  if (!body || !sig || !sameSecret(sig, createHmac('sha256', secret).update(body).digest('base64url'))) return { ok: false, error: 'This link isn’t valid' };
+  let claims: LinkClaims;
+  try { claims = JSON.parse(Buffer.from(body, 'base64url').toString()); } catch { return { ok: false, error: 'This link isn’t valid' }; }
+  if (!claims.e || claims.e < Date.now() / 1000) return { ok: false, error: 'This link has expired. Open the proposal in Get-ly instead.' };
+  return { ok: true, claims };
+}
+
+// ---- Words ----------------------------------------------------------------------------------
+export const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+export const fmt = (n: number | null | undefined, currency: string) => {
+  try { return new Intl.NumberFormat('en', { style: 'currency', currency, maximumFractionDigits: 0 }).format(Number(n || 0)); }
+  catch { return `${Math.round(Number(n || 0)).toLocaleString('en')} ${currency}`; }
+};
+
+function plainNote(d: MorningData) {
+  const out: string[] = [];
+  const short = d.cash.find((c) => c.kind === 'shortfall');
+  if (short) out.push(`Cash runs short in the week of ${short.week_start}: you need about ${fmt(short.amount, d.currency)} more to stay above zero.`);
+  else out.push('No cash shortfall is forecast in the next 13 weeks.');
+  if (d.overdue_total > 0) out.push(`Customers owe ${fmt(d.owed_total, d.currency)}, of which ${fmt(d.overdue_total, d.currency)} is overdue${d.owed[0]?.overdue ? ` (most from ${d.owed[0].name})` : ''}.`);
+  if (d.proposals.length) out.push(`${d.proposals.length} thing${d.proposals.length === 1 ? ' is' : 's are'} waiting for your yes or no below.`);
+  if (d.tasks.length) out.push(`You have ${d.tasks.length} task${d.tasks.length === 1 ? '' : 's'} due today or late.`);
+  return out.join(' ');
+}
+
+const SYSTEM = `You write the first paragraph of a small-business owner's morning email.
+Use only the numbers in the JSON you are given; never invent or round differently than whole currency units.
+3 to 5 short sentences, plain words, no jargon, no greeting, no sign-off, no lists, no markdown.
+Lead with the most urgent money matter (a cash shortfall first, then overdue customers), then what is waiting for approval, then today's tasks.
+If nothing is urgent say so briefly.`;
+
+export async function writeNote(d: MorningData): Promise<{ text: string; ai: boolean }> {
+  if (!aiConnected()) return { text: plainNote(d), ai: false };
+  try {
+    const reply = await claude({
+      max_tokens: 400,
+      system: SYSTEM,
+      messages: [{ role: 'user', content: JSON.stringify({
+        currency: d.currency, date: d.date,
+        cash: d.cash.slice(0, 4).map(({ kind, amount, detail }) => ({ kind, amount, detail })),
+        owed_total: d.owed_total, overdue_total: d.overdue_total, top_owing: d.owed.slice(0, 3),
+        waiting_for_approval: d.proposals.map((p) => ({ title: p.title, amount: ['close', 'triage', 'chase'].includes(p.agent) ? null : p.total })),
+        tasks_due: d.tasks.map((t) => ({ title: t.title, late: t.overdue }))
+      }) }]
+    });
+    const text = textOf(reply.content).replace(/\s+/g, ' ').trim();
+    return text ? { text: text.slice(0, 1200), ai: true } : { text: plainNote(d), ai: false };
+  } catch {
+    return { text: plainNote(d), ai: false };
+  }
+}
+
+// ---- Email ----------------------------------------------------------------------------------
+const INK = '#1f2328', MUTED = '#667085', LINE = '#e4e7ec', RED = '#b42318', GREEN = '#067647';
+
+export type Links = Record<string, { approve: string; reject: string }>;
+
+export function linksFor(d: MorningData, origin: string): Links {
+  const out: Links = {};
+  for (const p of d.proposals.slice(0, 10)) {
+    const base = { t: d.tenant, u: d.user, p: p.id };
+    out[p.id] = {
+      approve: `${origin}/api/morning/decide?k=${signLink({ ...base, a: 1 })}`,
+      reject: `${origin}/api/morning/decide?k=${signLink({ ...base, a: 0 })}`
+    };
+  }
+  return out;
+}
+
+export function renderMorning(d: MorningData, note: string, links: Links, origin: string) {
+  const cur = d.currency;
+  const h = (t: string) => `<h2 style="font-size:15px;margin:24px 0 8px;color:${INK}">${esc(t)}</h2>`;
+  const muted = (t: string) => `<p style="font-size:13px;color:${MUTED};margin:4px 0">${esc(t)}</p>`;
+  const short = d.cash.find((c) => c.kind === 'shortfall');
+  const risks = d.cash.filter((c) => c.kind !== 'shortfall').slice(0, 4);
+  const parts: string[] = [];
+  const text: string[] = [];
+
+  parts.push(`<p style="font-size:15px;line-height:1.55;color:${INK};margin:0 0 8px">${esc(note)}</p>`);
+  text.push(note, '');
+
+  parts.push(h('Cash'));
+  text.push('CASH');
+  if (short) {
+    parts.push(`<p style="font-size:14px;color:${RED};margin:4px 0"><b>Shortfall of ${esc(fmt(short.amount, cur))}</b> from the week of ${esc(short.week_start)}.</p>`, muted(short.detail));
+    text.push(`Shortfall of ${fmt(short.amount, cur)} from the week of ${short.week_start}.`, short.detail);
+    if (short.opening_cash != null) { parts.push(muted(`Cash today: ${fmt(short.opening_cash, cur)}.`)); text.push(`Cash today: ${fmt(short.opening_cash, cur)}.`); }
+  } else {
+    parts.push(`<p style="font-size:14px;color:${GREEN};margin:4px 0">No shortfall forecast in the next 13 weeks.</p>`);
+    text.push('No shortfall forecast in the next 13 weeks.');
+  }
+  risks.forEach((r) => { parts.push(muted(r.detail)); text.push(`- ${r.detail}`); });
+
+  parts.push(h('Who owes you'));
+  text.push('', 'WHO OWES YOU');
+  if (d.owed.length) {
+    parts.push(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:13px">
+      <tr><th align="left" style="padding:6px;border-bottom:1px solid ${LINE};color:${MUTED}">Customer</th><th align="right" style="padding:6px;border-bottom:1px solid ${LINE};color:${MUTED}">Overdue</th><th align="right" style="padding:6px;border-bottom:1px solid ${LINE};color:${MUTED}">Total</th></tr>
+      ${d.owed.map((o) => `<tr><td style="padding:6px;border-bottom:1px solid ${LINE}">${esc(o.name)}</td><td align="right" style="padding:6px;border-bottom:1px solid ${LINE};color:${o.overdue > 0 ? RED : INK}">${esc(fmt(o.overdue, cur))}</td><td align="right" style="padding:6px;border-bottom:1px solid ${LINE}">${esc(fmt(o.total, cur))}</td></tr>`).join('')}
+    </table>`, muted(`In all: ${fmt(d.owed_total, cur)} owed, ${fmt(d.overdue_total, cur)} overdue.`));
+    d.owed.forEach((o) => text.push(`- ${o.name}: ${fmt(o.total, cur)} (${fmt(o.overdue, cur)} overdue)`));
+  } else { parts.push(muted('Nobody owes you money right now.')); text.push('Nobody owes you money right now.'); }
+
+  parts.push(h('Waiting for your decision'));
+  text.push('', 'WAITING FOR YOUR DECISION');
+  if (d.proposals.length) {
+    d.proposals.slice(0, 10).forEach((p) => {
+      const l = links[p.id];
+      // Some agents keep a count, not money, in total
+      const amount = p.total && !['close', 'triage', 'chase'].includes(p.agent) ?` · ${fmt(p.total, p.currency || cur)}` : '';
+      parts.push(`<div style="border:1px solid ${LINE};border-radius:8px;padding:12px;margin:8px 0">
+        <div style="font-size:14px;font-weight:600;color:${INK}">${esc(p.title)}${esc(amount)}</div>
+        <div style="font-size:13px;color:${MUTED};margin:4px 0 10px">${esc(p.summary)}</div>
+        ${l ? `<a href="${esc(l.approve)}" style="display:inline-block;background:${GREEN};color:#fff;text-decoration:none;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;margin-right:8px">Approve</a><a href="${esc(l.reject)}" style="display:inline-block;background:#fff;color:${RED};border:1px solid ${RED};text-decoration:none;padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600">Reject</a>` : ''}
+      </div>`);
+      text.push(`- ${p.title}${amount}`, l ? `  Approve: ${l.approve}\n  Reject: ${l.reject}` : '');
+    });
+    if (d.proposals.length > 10) parts.push(muted(`And ${d.proposals.length - 10} more in Get-ly.`));
+    parts.push(muted(`Links work once and expire after ${LINK_HOURS()} hours.`));
+  } else { parts.push(muted('Nothing is waiting for you.')); text.push('Nothing is waiting for you.'); }
+
+  parts.push(h('Today'));
+  text.push('', 'TODAY');
+  if (d.tasks.length) {
+    parts.push(`<ul style="padding-left:18px;margin:4px 0;font-size:13px;color:${INK}">${d.tasks.slice(0, 15).map((t) => `<li style="margin:3px 0">${esc(t.title)}${t.overdue ? ` <span style="color:${RED}">(late, due ${esc(t.due_date)})</span>` : ''}</li>`).join('')}</ul>`);
+    d.tasks.slice(0, 15).forEach((t) => text.push(`- ${t.title}${t.overdue ? ` (late, due ${t.due_date})` : ''}`));
+  } else { parts.push(muted('No tasks due today.')); text.push('No tasks due today.'); }
+
+  const subject = short
+    ? `${d.company}: cash short by ${fmt(short.amount, cur)}${d.proposals.length ? `, ${d.proposals.length} to approve` : ''}`
+    : `${d.company} this morning${d.proposals.length ? `: ${d.proposals.length} to approve` : ''}`;
+
+  const html = `<!doctype html><html><body style="margin:0;background:#f6f7f9;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:12px;border:1px solid ${LINE}"><tr><td style="padding:24px">
+    <div style="font-size:12px;color:${MUTED}">${esc(d.company)} · ${esc(d.date)}</div>
+    <h1 style="font-size:20px;margin:6px 0 16px;color:${INK}">Good morning${d.name ? `, ${esc(d.name)}` : ''}</h1>
+    ${parts.join('\n')}
+    <p style="font-size:12px;color:${MUTED};margin-top:28px;border-top:1px solid ${LINE};padding-top:12px">
+      <a href="${esc(origin)}/saas/today" style="color:${MUTED}">Open Get-ly</a> · <a href="${esc(origin)}/saas/morning" style="color:${MUTED}">Change or stop this email</a></p>
+  </td></tr></table></td></tr></table></body></html>`;
+
+  return { subject, html, text: text.filter((x) => x !== undefined).join('\n') };
+}
+
+// WhatsApp: short text. Behind MORNING_WHATSAPP=1 and the company's WhatsApp connection.
+export function whatsappText(d: MorningData, note: string, origin: string) {
+  return `${d.company} · ${d.date}\n\n${note}\n\n${d.proposals.length ? `${d.proposals.length} waiting for you: ${origin}/saas/brain/agents` : ''}`.trim().slice(0, 1000);
+}
