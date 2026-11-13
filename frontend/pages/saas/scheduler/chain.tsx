@@ -51,7 +51,7 @@ function ChainApp() {
       <div className="page-head">
         <div>
           <h1>Hotel chain</h1>
-          <p className="muted">Run several hotels from one place: how full each one is, what it earns per room, rates set once and sent to each property, and one profile per guest wherever they stay.</p>
+          <p className="muted">Run several hotels from one place: how full each one is, what it earns per room, rates set once and sent to each property, and one profile per guest wherever they stay. <Link href="/saas/scheduler/chain-tools">Central bookings, groups, seasonal prices, loyalty and property profit</Link>.</p>
         </div>
         {isManager && <button className="primary" onClick={() => setEditing({})}><Icon name="plus" size={16} /> Add a property</button>}
       </div>

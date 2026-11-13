@@ -45,7 +45,7 @@ function IspApp() {
       <div className="page-head">
         <div>
           <h1>Internet service</h1>
-          <p className="muted">Every subscriber line with its router and login, data usage and extra-data billing, and cutting off and reconnecting for unpaid bills.</p>
+          <p className="muted">Every subscriber line with its router and login, data usage and extra-data billing, and cutting off and reconnecting for unpaid bills. <Link href="/saas/subscriptions/telecom">Telecom tools: network connections, calls and texts, numbers, SIMs, IP addresses and regulator returns</Link>.</p>
         </div>
       </div>
       {data && (
