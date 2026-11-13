@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useAccount } from '@/components/AppShell';
+import { useEffect, useState } from 'react';
+import { currentTenantId } from '@/lib/db';
 import { useIndustry } from '@/lib/industry';
 
 export const GROUPS: { name: string; only?: string; sections: { name: string; path: string; only?: string }[] }[] = [
@@ -134,8 +135,9 @@ const FOR: Record<string, string[]> = {
 
 export default function AccountingNav() {
   const { pathname } = useRouter();
-  const account = useAccount();
-  const code = useIndustry(account?.tenantId || '')?.code || null;
+  const [tenant, setTenant] = useState('');
+  useEffect(() => { currentTenantId().then(setTenant, () => undefined); }, []);
+  const code = useIndustry(tenant)?.code || null;
   const fits = (item: { only?: string; path?: string; sections?: { path: string }[] }) =>
     !item.only || !code || FOR[item.only]?.includes(code)
     || item.path === pathname || Boolean(item.sections?.some(({ path }) => path === pathname));
