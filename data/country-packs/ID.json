@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "country": "ID",
+  "name": "Indonesia",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "IDR",
+    "languages": [
+      "id",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1.234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Asia/Jakarta"
+  },
+  "gaap": {
+    "framework": "PSAK (IFRS-converged)",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1100",
+      "name": "Cash on hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1110",
+      "name": "Bank - IDR accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1120",
+      "name": "Bank - foreign currency accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Input VAT (PPN Masukan)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Prepaid income tax (PPh 23/22 prepayments)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1590",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Social security payable (BPJS)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Output VAT (PPN Keluaran)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2210",
+      "name": "Withholding tax payable (PPh 21/23/4(2))",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2400",
+      "name": "Corporate income tax payable (PPh 29)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Employee benefit provision (severance)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital (Modal Disetor)",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Interest and other income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and employee benefits",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains/losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Corporate income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "PPN",
+      "name": "Pajak Pertambahan Nilai (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 12,
+          "from": "2025-01-01"
+        },
+        {
+          "category": "standard",
+          "rate": 11,
+          "from": "2022-04-01"
+        },
+        {
+          "category": "standard",
+          "rate": 10,
+          "from": "2010-04-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2010-04-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2010-04-01"
+        }
+      ],
+      "registration_threshold": 4800000000,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": false
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Employment income (PPh 21)",
+      "rate": null,
+      "note": "Progressive rates 5-35% per TER/annual calculation; not a flat rate"
+    },
+    {
+      "service": "Services by resident non-listed taxpayers (PPh 23)",
+      "rate": 2,
+      "note": "Sometimes 15% for non-NPWP/foreign-related; verify"
+    },
+    {
+      "service": "Dividends and interest to non-residents (PPh 26)",
+      "rate": 20,
+      "note": "Subject to treaty reduction"
+    },
+    {
+      "service": "Rent of land/buildings (PPh 4(2))",
+      "rate": 10,
+      "note": "Final tax; verify current rate"
+    },
+    {
+      "service": "Construction services (PPh 4(2))",
+      "rate": null,
+      "note": "Rate depends on business type; verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 22,
+    "threshold": null,
+    "note": "22% from FY2022 onward; verify planned reduction to 19% and MSME 0.5% final regime (PP 55/2022) eligibility"
+  },
+  "einvoicing": "{\"mandate\":\"live\",\"system\":\"DJP e-Faktur (Coretax)\",\"from\":null,\"format\":\"e-Faktur XML / Coretax\",\"aggregator_supported\":true,\"}",
+  "invoice_requirements": [
+    "Tax invoice number (Nomor Seri Faktur Pajak)",
+    "Seller NPWP",
+    "Buyer NPWP or NIK for B2B/B2C",
+    "Tax base and VAT amount per line",
+    "Invoice date and description"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "BPJS Ketenagakerjaan - JHT",
+        "employer_pct": 3.7,
+        "employee_pct": 2
+      },
+      {
+        "name": "BPJS Ketenagakerjaan - JKK/JKM/JP",
+        "employer_pct": null,
+        "employee_pct": 1
+      },
+      {
+        "name": "BPJS Kesehatan",
+        "employer_pct": 4,
+        "employee_pct": 1
+      }
+    ],
+    "end_of_service": "Severance (UU 13/2003 as amended by UU Cipta Kerja / PP 35/2021); verify",
+    "income_tax": "PPh 21 progressive 5%-35%"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-08-17",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "SWIFT MT103",
+      "Bank-specific host-to-host CSV"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.pajak.go.id",
+    "https://www.djkn.kemenkeu.go.id",
+    "https://www.bpk.go.id"
+  ],
+  "verify_notes": [
+    "VAT: 11% from 2022-04-01 and 12% from 2025-01-01 per UU HPP; confirm no further change scheduled and whether 12% applies only to luxury goods (DPP nilai lain 11/12 regime).",
+    "Registration threshold IDR 4.8bn annual turnover (PKP); verify current figure.",
+    "Holidays: only fixed-date national holidays listed; Islamic, Chinese New Year, Nyepi, Good Friday, Easter, Vesak and Ascension are lunar/government-set and omitted; verify 2027 cuts.",
+    "Corporate tax 22% and possible reduction to 19% not verified; MSME regimes need checking.",
+    "e-invoicing: mandate live via e-Faktur/Coretax; start date and aggregator status unverified.",
+    "Payroll BPJS rates and severance rules are summarised; verify current employer/employee percentages and caps.",
+    "Withholding rates (PPh 23, 4(2), 26) are indicative and need checking against current PMK."
+  ]
+}

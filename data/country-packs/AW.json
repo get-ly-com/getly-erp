@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "country": "AW",
+  "name": "Aruba",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "AWG",
+    "languages": [
+      "nl",
+      "es",
+      "en",
+      "pa"
+    ],
+    "date_format": "DD-MM-YYYY",
+    "number_format": "1.234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "America/Aruba"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "permitted",
+    "local_book_needed": null
+  },
+  "coa": [
+    {
+      "code": "1000",
+      "name": "Cash and banks",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Petty cash",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Accounts receivable",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Input VAT receivable and prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1800",
+      "name": "Accumulated depreciation and amortisation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Accounts payable",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued liabilities",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Payroll payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Social security payable (SVB/APS)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Output VAT payable (turnover tax)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Profit tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provision for severance (end-of-service)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Interest and finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Profit tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TURNOVER_TAX",
+      "name": "Turnover tax (Algemene Belasting op de Omzet, BBO/turnover tax)",
+      "kind": "sales_tax",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 6,
+          "from": null
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Dividends",
+      "rate": null,
+      "note": "Rate unverified"
+    },
+    {
+      "service": "Interest",
+      "rate": null,
+      "note": "Rate unverified"
+    },
+    {
+      "service": "Royalties",
+      "rate": null,
+      "note": "Rate unverified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 25,
+    "threshold": null,
+    "note": "Profit tax, unverified; regime and exemptions need checking"
+  },
+  "einvoicing": {
+    "mandate": "none",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller name and address",
+    "tax registration number",
+    "invoice date",
+    "sequential invoice number",
+    "description and quantity",
+    "tax amount"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "SVB (AOV/AWW) - unverified",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-01-25",
+      "name": "Betico Croes Day"
+    },
+    {
+      "date": "2027-03-18",
+      "name": "Flag Day (Dia di Bandera)"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Boxing Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": null
+  },
+  "sources": [
+    "https://www.impuestos.aw",
+    "https://www.government.aw"
+  ],
+  "verify_notes": [
+    "Aruba has no national VAT; it levies turnover tax (BBO) at 6% (verify current rate and reduced categories).",
+    "Corporate profit tax rate 25% unverified; check current regime and exemptions.",
+    "Withholding rates for dividends/interest/royalties unverified.",
+    "Social security (SVB) and payroll rates unverified; end-of-service rules not confirmed.",
+    "Holidays: Good Friday, Easter Monday, Ascension, Carnival and King's Day are lunar or date-moved and omitted; verify 2027 dates and King's Day (April 25 date unclear).",
+    "Aruba uses AWG; locale and languages (Papiamento) need checking; Papiamento omitted for ISO 639-1 (pap not standard).",
+    "E-invoicing status unknown; marked none pending verification.",
+    "Banking formats and IBAN usage not verified; left null."
+  ]
+}
