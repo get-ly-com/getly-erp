@@ -118,7 +118,28 @@ export const PageBuilder: React.FC<PageBuilderProps> = ({
     notifyChange();
   }
 
-  function handleAddSection(type: string) {
+  const [nodes, setNodes, onNodesChange] = useNodesState(
+    sections.map((section, index) => ({
+      id: section.id,
+      data: {
+        label: section.type,
+        icon: SECTION_TYPES.find(t => t.id === section.type)?.icon || '📦',
+        title: section.title,
+        onUpdate: handleSectionUpdate,
+      },
+      position: { x: 0, y: index * 150 },
+      type: 'section',
+    }))
+  );
+
+  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+
+  const onConnect = useCallback(
+    (connection: Connection) => setEdges((eds) => addEdge(connection, eds)),
+    [setEdges]
+  );
+
+  const handleAddSection = useCallback((type: string) => {
     const newId = `section-${Date.now()}`;
     const sectionType = SECTION_TYPES.find(t => t.id === type);
 
@@ -139,25 +160,13 @@ export const PageBuilder: React.FC<PageBuilderProps> = ({
 
     setNodes((nds) => [...nds, newNode]);
     notifyChange();
-  }
+  }, [nodes.length, setNodes, handleSectionUpdate, notifyChange]);
 
-  function handleRemoveSection(id: string) {
+  const handleRemoveSection = useCallback((id: string) => {
     setNodes((nds) => nds.filter((n) => n.id !== id));
     setEdges((eds) => eds.filter((e) => e.source !== id && e.target !== id));
     notifyChange();
-  }
-
-  function notifyChange() {
-    if (onChange && nodes.length > 0) {
-      const updatedSections = nodes.map((node) => ({
-        id: node.id,
-        type: node.data.label as PageSection['type'],
-        title: node.data.title,
-        content: '',
-      }));
-      onChange(updatedSections);
-    }
-  }
+  }, [setNodes, setEdges, notifyChange]);
 
   return (
     <div className="page-builder">
