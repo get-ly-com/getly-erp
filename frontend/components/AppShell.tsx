@@ -73,7 +73,17 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const load = async () => {
-      const { data } = await getSupabase().auth.getSession();
+      // A session refresh on load can stall inside the auth client and leave the skeleton up
+      // forever. If it hasn't answered in 8s, reload once (a fresh load finds the new token).
+      const stall = setTimeout(() => {
+        try {
+          if (sessionStorage.getItem('getly:boot-retry')) return;
+          sessionStorage.setItem('getly:boot-retry', '1');
+        } catch { return; }
+        window.location.reload();
+      }, 8000);
+      const { data } = await getSupabase().auth.getSession().finally(() => clearTimeout(stall));
+      try { sessionStorage.removeItem('getly:boot-retry'); } catch {}
       if (!data.session) {
         cached = null;
         return router.replace('/login');
