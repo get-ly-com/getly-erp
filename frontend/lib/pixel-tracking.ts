@@ -1,6 +1,8 @@
 // Pixel Tracking Library for Landing Pages
 // Tracks pageviews, form events, CTA clicks, and custom events
 
+import React from 'react';
+
 export interface TrackingEvent {
   landing_page_id: string;
   event_type: 'pageview' | 'form_view' | 'form_submit' | 'cta_click' | 'button_click' | 'scroll' | 'custom';
@@ -177,5 +179,3 @@ export function usePixelTracking(landing_page_id: string) {
 
   return tracker;
 }
-
-import React from 'react';
