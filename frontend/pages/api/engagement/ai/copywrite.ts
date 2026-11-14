@@ -1,26 +1,26 @@
-import { NextRequest, NextResponse } from 'next/server';
+import type { NextApiRequest, NextApiResponse } from 'next';
 import { supabase } from '@/lib/supabase';
 import { getCurrentTenant } from '@/lib/auth';
 import Anthropic from '@anthropic-ai/sdk';
 
 const client = new Anthropic();
 
-interface CopywriteRequest {
-  landing_page_id: string;
-  section_id: string;
-  variant_type: 'headline' | 'cta' | 'body' | 'subheading';
-  current_content: string;
-  context?: string;
-  tone?: 'professional' | 'casual' | 'urgent' | 'friendly';
-  num_variants?: number;
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  const tenant = await getCurrentTenant(req);
+  if (!tenant) return res.status(401).json({ error: 'Unauthorized' });
+
+  if (req.method === 'POST') {
+    return handleGenerate(req, res, tenant);
+  }
+  if (req.method === 'GET') {
+    return handleGet(req, res, tenant);
+  }
+
+  return res.status(405).json({ error: 'Method not allowed' });
 }
 
-export async function POST(req: NextRequest) {
+async function handleGenerate(req: NextApiRequest, res: NextApiResponse, tenant: any) {
   try {
-    const tenant = await getCurrentTenant(req);
-    if (!tenant) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const body: CopywriteRequest = await req.json();
     const {
       landing_page_id,
       section_id,
@@ -28,14 +28,13 @@ export async function POST(req: NextRequest) {
       current_content,
       context = '',
       tone = 'friendly',
-      num_variants = 3
-    } = body;
+      num_variants = 3,
+    } = req.body;
 
     if (!landing_page_id || !section_id || !variant_type || !current_content) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+      return res.status(400).json({ error: 'Missing required fields' });
     }
 
-    // Verify landing page ownership
     const { data: landing_page } = await supabase
       .from('landing_pages')
       .select('id')
@@ -44,27 +43,20 @@ export async function POST(req: NextRequest) {
       .single();
 
     if (!landing_page) {
-      return NextResponse.json({ error: 'Landing page not found' }, { status: 404 });
+      return res.status(404).json({ error: 'Landing page not found' });
     }
 
-    // Generate copy variants using Claude
     const prompt = generatePrompt(variant_type, current_content, context, tone, num_variants);
 
     const message = await client.messages.create({
       model: 'claude-opus-4-1-20250805',
       max_tokens: 1024,
-      messages: [
-        {
-          role: 'user',
-          content: prompt,
-        },
-      ],
+      messages: [{ role: 'user', content: prompt }],
     });
 
     const responseText = message.content[0].type === 'text' ? message.content[0].text : '';
     const variants = parseVariants(responseText, num_variants);
 
-    // Save variants to database
     const variantsData = variants.map((content: string, index: number) => ({
       tenant_id: tenant.id,
       landing_page_id,
@@ -73,7 +65,7 @@ export async function POST(req: NextRequest) {
       content,
       generated_by: 'claude',
       variant_index: index + 1,
-      is_active: index === 0, // Make first variant active by default
+      is_active: index === 0,
     }));
 
     const { data: savedVariants, error } = await supabase
@@ -82,47 +74,36 @@ export async function POST(req: NextRequest) {
       .select();
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      return res.status(500).json({ error: error.message });
     }
 
-    return NextResponse.json({
+    return res.status(200).json({
       variants: savedVariants,
       original: current_content,
       generated_count: savedVariants.length,
     });
   } catch (err: any) {
     console.error('Copywrite error:', err);
-    return NextResponse.json({ error: err.message || 'Internal server error' }, { status: 500 });
+    return res.status(500).json({ error: err.message || 'Internal server error' });
   }
 }
 
-// Get existing variants for a section
-export async function GET(req: NextRequest) {
-  try {
-    const tenant = await getCurrentTenant(req);
-    if (!tenant) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+async function handleGet(req: NextApiRequest, res: NextApiResponse, tenant: any) {
+  const { landing_page_id, section_id, variant_type } = req.query;
 
-    const { searchParams } = new URL(req.url);
-    const landing_page_id = searchParams.get('landing_page_id');
-    const section_id = searchParams.get('section_id');
-    const variant_type = searchParams.get('variant_type');
+  let query = supabase
+    .from('copy_variants')
+    .select('*')
+    .eq('tenant_id', tenant.id);
 
-    let query = supabase
-      .from('copy_variants')
-      .select('*')
-      .eq('tenant_id', tenant.id);
+  if (landing_page_id) query = query.eq('landing_page_id', landing_page_id as string);
+  if (section_id) query = query.eq('section_id', section_id as string);
+  if (variant_type) query = query.eq('variant_type', variant_type as string);
 
-    if (landing_page_id) query = query.eq('landing_page_id', landing_page_id);
-    if (section_id) query = query.eq('section_id', section_id);
-    if (variant_type) query = query.eq('variant_type', variant_type);
+  const { data, error } = await query.order('variant_index', { ascending: true });
 
-    const { data, error } = await query.order('variant_index', { ascending: true });
-
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-    return NextResponse.json(data);
-  } catch (err) {
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
-  }
+  if (error) return res.status(500).json({ error: error.message });
+  return res.status(200).json(data);
 }
 
 function generatePrompt(
@@ -170,7 +151,6 @@ function parseVariants(text: string, expected: number): string[] {
   const variants: string[] = [];
 
   for (const line of lines) {
-    // Match lines starting with numbers (1., 2., etc.) or bullets
     const match = line.match(/^\d+\.\s+(.+)$|^[-•]\s+(.+)$/);
     if (match) {
       const variant = (match[1] || match[2] || '').trim();

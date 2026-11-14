@@ -1,155 +1,127 @@
-import { NextRequest, NextResponse } from 'next/server';
+import type { NextApiRequest, NextApiResponse } from 'next';
 import { supabase } from '@/lib/supabase';
 import { getCurrentTenant } from '@/lib/auth';
 
-export async function GET(req: NextRequest) {
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   try {
     const tenant = await getCurrentTenant(req);
-    if (!tenant) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    if (!tenant) return res.status(401).json({ error: 'Unauthorized' });
 
-    const { searchParams } = new URL(req.url);
-    const id = searchParams.get('id');
+    if (req.method === 'GET') {
+      const { id } = req.query;
 
-    if (id) {
-      // Get single landing page
+      if (id) {
+        const { data, error } = await supabase
+          .from('landing_pages')
+          .select('*')
+          .eq('id', id)
+          .eq('tenant_id', tenant.id)
+          .single();
+
+        if (error) return res.status(404).json({ error: error.message });
+        return res.status(200).json(data);
+      }
+
       const { data, error } = await supabase
         .from('landing_pages')
         .select('*')
+        .eq('tenant_id', tenant.id)
+        .order('created_at', { ascending: false });
+
+      if (error) return res.status(500).json({ error: error.message });
+      return res.status(200).json(data);
+    }
+
+    if (req.method === 'POST') {
+      const { name, slug, title, description, layout_type, form_id } = req.body;
+
+      if (!name || !slug) {
+        return res.status(400).json({ error: 'Name and slug are required' });
+      }
+
+      const { data: existing } = await supabase
+        .from('landing_pages')
+        .select('id')
+        .eq('tenant_id', tenant.id)
+        .eq('slug', slug)
+        .single();
+
+      if (existing) {
+        return res.status(409).json({ error: 'Slug already exists' });
+      }
+
+      const { data, error } = await supabase
+        .from('landing_pages')
+        .insert([{
+          tenant_id: tenant.id,
+          name,
+          slug,
+          title: title || name,
+          description,
+          layout_type: layout_type || 'hero-form',
+          form_id,
+          sections: [],
+          created_by: tenant.user_id,
+        }])
+        .select()
+        .single();
+
+      if (error) return res.status(500).json({ error: error.message });
+      return res.status(201).json(data);
+    }
+
+    if (req.method === 'PATCH') {
+      const { id } = req.query;
+      if (!id) return res.status(400).json({ error: 'ID required' });
+
+      const { data: landing_page } = await supabase
+        .from('landing_pages')
+        .select('id')
         .eq('id', id)
         .eq('tenant_id', tenant.id)
         .single();
 
-      if (error) return NextResponse.json({ error: error.message }, { status: 404 });
-      return NextResponse.json(data);
+      if (!landing_page) {
+        return res.status(404).json({ error: 'Not found' });
+      }
+
+      const { data, error } = await supabase
+        .from('landing_pages')
+        .update({ ...req.body, updated_at: new Date().toISOString() })
+        .eq('id', id)
+        .select()
+        .single();
+
+      if (error) return res.status(500).json({ error: error.message });
+      return res.status(200).json(data);
     }
 
-    // List all landing pages
-    const { data, error } = await supabase
-      .from('landing_pages')
-      .select('*')
-      .eq('tenant_id', tenant.id)
-      .order('created_at', { ascending: false });
+    if (req.method === 'DELETE') {
+      const { id } = req.query;
+      if (!id) return res.status(400).json({ error: 'ID required' });
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-    return NextResponse.json(data);
+      const { data: landing_page } = await supabase
+        .from('landing_pages')
+        .select('id')
+        .eq('id', id)
+        .eq('tenant_id', tenant.id)
+        .single();
+
+      if (!landing_page) {
+        return res.status(404).json({ error: 'Not found' });
+      }
+
+      const { error } = await supabase
+        .from('landing_pages')
+        .delete()
+        .eq('id', id);
+
+      if (error) return res.status(500).json({ error: error.message });
+      return res.status(200).json({ success: true });
+    }
+
+    return res.status(405).json({ error: 'Method not allowed' });
   } catch (err) {
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
-  }
-}
-
-export async function POST(req: NextRequest) {
-  try {
-    const tenant = await getCurrentTenant(req);
-    if (!tenant) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const body = await req.json();
-    const { name, slug, title, description, layout_type, form_id } = body;
-
-    if (!name || !slug) {
-      return NextResponse.json({ error: 'Name and slug are required' }, { status: 400 });
-    }
-
-    // Check slug uniqueness
-    const { data: existing } = await supabase
-      .from('landing_pages')
-      .select('id')
-      .eq('tenant_id', tenant.id)
-      .eq('slug', slug)
-      .single();
-
-    if (existing) {
-      return NextResponse.json({ error: 'Slug already exists' }, { status: 409 });
-    }
-
-    const { data, error } = await supabase
-      .from('landing_pages')
-      .insert([{
-        tenant_id: tenant.id,
-        name,
-        slug,
-        title: title || name,
-        description,
-        layout_type: layout_type || 'hero-form',
-        form_id,
-        sections: [],
-        created_by: tenant.user_id,
-      }])
-      .select()
-      .single();
-
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-    return NextResponse.json(data, { status: 201 });
-  } catch (err) {
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
-  }
-}
-
-export async function PATCH(req: NextRequest) {
-  try {
-    const tenant = await getCurrentTenant(req);
-    if (!tenant) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const { searchParams } = new URL(req.url);
-    const id = searchParams.get('id');
-    if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 });
-
-    const body = await req.json();
-
-    // Verify ownership
-    const { data: landing_page } = await supabase
-      .from('landing_pages')
-      .select('id')
-      .eq('id', id)
-      .eq('tenant_id', tenant.id)
-      .single();
-
-    if (!landing_page) {
-      return NextResponse.json({ error: 'Not found' }, { status: 404 });
-    }
-
-    const { data, error } = await supabase
-      .from('landing_pages')
-      .update({ ...body, updated_at: new Date().toISOString() })
-      .eq('id', id)
-      .select()
-      .single();
-
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-    return NextResponse.json(data);
-  } catch (err) {
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
-  }
-}
-
-export async function DELETE(req: NextRequest) {
-  try {
-    const tenant = await getCurrentTenant(req);
-    if (!tenant) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const { searchParams } = new URL(req.url);
-    const id = searchParams.get('id');
-    if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 });
-
-    // Verify ownership
-    const { data: landing_page } = await supabase
-      .from('landing_pages')
-      .select('id')
-      .eq('id', id)
-      .eq('tenant_id', tenant.id)
-      .single();
-
-    if (!landing_page) {
-      return NextResponse.json({ error: 'Not found' }, { status: 404 });
-    }
-
-    const { error } = await supabase
-      .from('landing_pages')
-      .delete()
-      .eq('id', id);
-
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-    return NextResponse.json({ success: true });
-  } catch (err) {
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    return res.status(500).json({ error: 'Internal server error' });
   }
 }

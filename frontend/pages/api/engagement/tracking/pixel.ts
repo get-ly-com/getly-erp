@@ -1,23 +1,25 @@
-import { NextRequest, NextResponse } from 'next/server';
+import type { NextApiRequest, NextApiResponse } from 'next';
 import { supabase } from '@/lib/supabase';
 
-// Public endpoint for pixel tracking (no auth required)
-export async function POST(req: NextRequest) {
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (req.method === 'POST') {
+    return handlePostTracking(req, res);
+  }
+  if (req.method === 'GET') {
+    return handleGetTracking(req, res);
+  }
+
+  return res.status(405).json({ error: 'Method not allowed' });
+}
+
+async function handlePostTracking(req: NextApiRequest, res: NextApiResponse) {
   try {
-    const body = await req.json();
-    const {
-      landing_page_id,
-      event_type,
-      session_id,
-      user_id,
-      event_data = {},
-    } = body;
+    const { landing_page_id, event_type, session_id, user_id, event_data = {} } = req.body;
 
     if (!landing_page_id || !event_type || !session_id) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+      return res.status(200).json({ pixel: true }); // Always return success for pixels
     }
 
-    // Get tenant_id from landing page
     const { data: landing_page } = await supabase
       .from('landing_pages')
       .select('tenant_id')
@@ -25,30 +27,19 @@ export async function POST(req: NextRequest) {
       .single();
 
     if (!landing_page) {
-      return NextResponse.json({ error: 'Landing page not found' }, { status: 404 });
+      return res.status(200).json({ pixel: true });
     }
 
-    // Extract UTM params from request
-    const utm_params = {
-      source: req.nextUrl.searchParams.get('utm_source'),
-      medium: req.nextUrl.searchParams.get('utm_medium'),
-      campaign: req.nextUrl.searchParams.get('utm_campaign'),
-      content: req.nextUrl.searchParams.get('utm_content'),
-      term: req.nextUrl.searchParams.get('utm_term'),
-    };
+    const utm_params: Record<string, string> = {};
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(p => {
+      if (req.query[p]) utm_params[p] = req.query[p] as string;
+    });
 
-    const device_info = {
-      user_agent: req.headers.get('user-agent'),
-    };
+    const device_info = { user_agent: req.headers['user-agent'] };
+    const ip_address = (req.headers['x-forwarded-for'] as string) || 'unknown';
+    const referrer = (req.headers['referer'] as string) || '';
 
-    const ip_address = req.headers.get('x-forwarded-for') ||
-                      req.headers.get('x-real-ip') ||
-                      'unknown';
-
-    const referrer = req.headers.get('referer') || '';
-
-    // Create tracking event
-    const { data: event, error } = await supabase
+    await supabase
       .from('tracking_events')
       .insert([{
         tenant_id: landing_page.tenant_id,
@@ -57,111 +48,94 @@ export async function POST(req: NextRequest) {
         session_id,
         user_id,
         event_data,
-        utm_params: Object.fromEntries(
-          Object.entries(utm_params).filter(([_, v]) => v !== null)
-        ),
+        utm_params,
         device_info,
         ip_address,
         referrer,
-      }])
-      .select()
-      .single();
+      }]);
 
-    if (error) {
-      console.error('Tracking error:', error);
-      // Still return success (pixel endpoints should not fail)
-      return new Response('1x1', {
-        status: 200,
-        headers: { 'Content-Type': 'image/gif' },
-      });
-    }
-
-    // Return transparent 1x1 pixel GIF
-    return new Response(
-      Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64'),
-      {
-        status: 200,
-        headers: {
-          'Content-Type': 'image/gif',
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-        },
-      }
+    // Return pixel GIF
+    const pixel = Buffer.from(
+      'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
+      'base64'
     );
+
+    res.setHeader('Content-Type', 'image/gif');
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    return res.status(200).send(pixel);
   } catch (err) {
     console.error('Pixel tracking error:', err);
-    // Always return success for pixel endpoints
-    return new Response('1x1', {
-      status: 200,
-      headers: { 'Content-Type': 'image/gif' },
-    });
+    // Always return pixel even on error
+    const pixel = Buffer.from(
+      'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
+      'base64'
+    );
+    res.setHeader('Content-Type', 'image/gif');
+    return res.status(200).send(pixel);
   }
 }
 
-// GET endpoint for <img> tag tracking
-export async function GET(req: NextRequest) {
+async function handleGetTracking(req: NextApiRequest, res: NextApiResponse) {
   try {
-    const landing_page_id = req.nextUrl.searchParams.get('lpid');
-    const event_type = req.nextUrl.searchParams.get('type') || 'pageview';
-    const session_id = req.nextUrl.searchParams.get('sid');
+    const { lpid, type = 'pageview', sid } = req.query;
 
-    if (!landing_page_id || !session_id) {
-      return new Response('1x1', {
-        status: 200,
-        headers: { 'Content-Type': 'image/gif' },
-      });
+    if (!lpid || !sid) {
+      const pixel = Buffer.from(
+        'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
+        'base64'
+      );
+      res.setHeader('Content-Type', 'image/gif');
+      return res.status(200).send(pixel);
     }
 
-    // Get tenant_id from landing page
     const { data: landing_page } = await supabase
       .from('landing_pages')
       .select('tenant_id')
-      .eq('id', landing_page_id)
+      .eq('id', lpid as string)
       .single();
 
     if (!landing_page) {
-      return new Response('1x1', {
-        status: 200,
-        headers: { 'Content-Type': 'image/gif' },
-      });
+      const pixel = Buffer.from(
+        'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
+        'base64'
+      );
+      res.setHeader('Content-Type', 'image/gif');
+      return res.status(200).send(pixel);
     }
 
-    // Extract UTM params
-    const utm_params: { [key: string]: string | null } = {};
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(param => {
-      const value = req.nextUrl.searchParams.get(param);
-      if (value) utm_params[param] = value;
+    const utm_params: Record<string, string> = {};
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(p => {
+      if (req.query[p]) utm_params[p] = req.query[p] as string;
     });
 
-    // Create tracking event
     await supabase
       .from('tracking_events')
       .insert([{
         tenant_id: landing_page.tenant_id,
-        landing_page_id,
-        event_type,
-        session_id,
+        landing_page_id: lpid as string,
+        event_type: (type as string) || 'pageview',
+        session_id: sid as string,
         utm_params,
-        device_info: { user_agent: req.headers.get('user-agent') },
-        ip_address: req.headers.get('x-forwarded-for') || 'unknown',
-        referrer: req.headers.get('referer') || '',
+        device_info: { user_agent: req.headers['user-agent'] },
+        ip_address: (req.headers['x-forwarded-for'] as string) || 'unknown',
+        referrer: (req.headers['referer'] as string) || '',
       }]);
 
-    // Return transparent 1x1 pixel GIF
-    return new Response(
-      Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64'),
-      {
-        status: 200,
-        headers: {
-          'Content-Type': 'image/gif',
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-        },
-      }
+    const pixel = Buffer.from(
+      'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
+      'base64'
     );
+
+    res.setHeader('Content-Type', 'image/gif');
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    return res.status(200).send(pixel);
   } catch (err) {
     console.error('Pixel GET tracking error:', err);
-    return new Response('1x1', {
-      status: 200,
-      headers: { 'Content-Type': 'image/gif' },
-    });
+    const pixel = Buffer.from(
+      'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
+      'base64'
+    );
+    res.setHeader('Content-Type', 'image/gif');
+    return res.status(200).send(pixel);
   }
 }
