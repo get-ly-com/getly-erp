@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import ReactFlow, {
   Node,
   Edge,
@@ -81,20 +81,22 @@ export const PageBuilder: React.FC<PageBuilderProps> = ({
   onChange,
   editable = true,
 }) => {
-  const [nodes, setNodes, onNodesChange] = useNodesState(
-    sections.map((section, index) => ({
-      id: section.id,
-      data: {
-        label: section.type,
-        icon: SECTION_TYPES.find(t => t.id === section.type)?.icon || '📦',
-        title: section.title,
-        onUpdate: handleSectionUpdate,
-      },
-      position: { x: 0, y: index * 150 },
-      type: 'section',
-    }))
+  const initialNodes = useMemo(
+    () =>
+      sections.map((section, index) => ({
+        id: section.id,
+        data: {
+          label: section.type,
+          icon: SECTION_TYPES.find(t => t.id === section.type)?.icon || '📦',
+          title: section.title,
+        },
+        position: { x: 0, y: index * 150 },
+        type: 'section',
+      })),
+    [sections]
   );
 
+  const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
 
   const onConnect = useCallback(
@@ -102,71 +104,54 @@ export const PageBuilder: React.FC<PageBuilderProps> = ({
     [setEdges]
   );
 
-  function handleSectionUpdate(id: string, updates: Partial<PageSection>) {
-    setNodes((nds) =>
-      nds.map((node) => {
-        if (node.id === id) {
-          return {
-            ...node,
-            data: { ...node.data, ...updates },
-          };
-        }
-        return node;
-      })
-    );
-
-    notifyChange();
-  }
-
-  const [nodes, setNodes, onNodesChange] = useNodesState(
-    sections.map((section, index) => ({
-      id: section.id,
-      data: {
-        label: section.type,
-        icon: SECTION_TYPES.find(t => t.id === section.type)?.icon || '📦',
-        title: section.title,
-        onUpdate: handleSectionUpdate,
-      },
-      position: { x: 0, y: index * 150 },
-      type: 'section',
-    }))
+  const handleSectionUpdate = useCallback(
+    (id: string, updates: Partial<PageSection>) => {
+      setNodes((nds) =>
+        nds.map((node) => {
+          if (node.id === id) {
+            return {
+              ...node,
+              data: { ...node.data, ...updates },
+            };
+          }
+          return node;
+        })
+      );
+    },
+    [setNodes]
   );
 
-  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  const handleAddSection = useCallback(
+    (type: string) => {
+      const newId = `section-${Date.now()}`;
+      const sectionType = SECTION_TYPES.find(t => t.id === type);
 
-  const onConnect = useCallback(
-    (connection: Connection) => setEdges((eds) => addEdge(connection, eds)),
-    [setEdges]
+      const newNode: Node = {
+        id: newId,
+        data: {
+          label: type,
+          icon: sectionType?.icon || '📦',
+          title: sectionType?.label || 'New Section',
+        },
+        position: {
+          x: 0,
+          y: nodes.length * 150,
+        },
+        type: 'section',
+      };
+
+      setNodes((nds) => [...nds, newNode]);
+    },
+    [nodes.length, setNodes]
   );
 
-  const handleAddSection = useCallback((type: string) => {
-    const newId = `section-${Date.now()}`;
-    const sectionType = SECTION_TYPES.find(t => t.id === type);
-
-    const newNode: Node = {
-      id: newId,
-      data: {
-        label: type,
-        icon: sectionType?.icon || '📦',
-        title: sectionType?.label || 'New Section',
-        onUpdate: handleSectionUpdate,
-      },
-      position: {
-        x: 0,
-        y: nodes.length * 150,
-      },
-      type: 'section',
-    };
-
-    setNodes((nds) => [...nds, newNode]);
-    notifyChange();
-  }, [nodes.length, setNodes, handleSectionUpdate, notifyChange]);
-
-  const handleRemoveSection = useCallback((id: string) => {
-    setNodes((nds) => nds.filter((n) => n.id !== id));
-    setEdges((eds) => eds.filter((e) => e.source !== id && e.target !== id));
-    notifyChange();
-  }, [setNodes, setEdges, notifyChange]);
+  const handleRemoveSection = useCallback(
+    (id: string) => {
+      setNodes((nds) => nds.filter((n) => n.id !== id));
+      setEdges((eds) => eds.filter((e) => e.source !== id && e.target !== id));
+    },
+    [setNodes, setEdges]
+  );
 
   return (
     <div className="page-builder">

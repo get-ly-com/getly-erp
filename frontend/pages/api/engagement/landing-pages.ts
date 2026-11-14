@@ -1,8 +1,10 @@
+import { ENGAGEMENT_API_LIVE, engagementNotReady } from '@/lib/engagement';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { supabase } from '@/lib/supabase';
 import { getCurrentTenant } from '@/lib/auth';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (!ENGAGEMENT_API_LIVE) return engagementNotReady(res);
   try {
     const tenant = await getCurrentTenant(req);
     if (!tenant) return res.status(401).json({ error: 'Unauthorized' });

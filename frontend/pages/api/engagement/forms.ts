@@ -1,14 +1,16 @@
+import { ENGAGEMENT_API_LIVE, engagementNotReady } from '@/lib/engagement';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { supabase } from '@/lib/supabase';
 import { getCurrentTenant } from '@/lib/auth';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (!ENGAGEMENT_API_LIVE) return engagementNotReady(res);
   try {
     const tenant = await getCurrentTenant(req);
     if (!tenant) return res.status(401).json({ error: 'Unauthorized' });
 
     if (req.method === 'GET') {
-      return handleGet(res, tenant);
+      return handleGet(req, res, tenant);
     }
     if (req.method === 'POST') {
       return handlePost(req, res, tenant);
@@ -26,8 +28,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 }
 
-async function handleGet(res: NextApiResponse, tenant: any) {
-  const { id } = res.req.query as { id?: string };
+async function handleGet(req: NextApiRequest, res: NextApiResponse, tenant: any) {
+  const supabase = tenant.client;
+  const { id } = req.query as { id?: string };
 
   if (id) {
     const { data: form, error: formError } = await supabase
@@ -59,6 +62,7 @@ async function handleGet(res: NextApiResponse, tenant: any) {
 }
 
 async function handlePost(req: NextApiRequest, res: NextApiResponse, tenant: any) {
+  const supabase = tenant.client;
   const { name, description, fields = [] } = req.body;
 
   if (!name) {
@@ -106,6 +110,7 @@ async function handlePost(req: NextApiRequest, res: NextApiResponse, tenant: any
 }
 
 async function handlePatch(req: NextApiRequest, res: NextApiResponse, tenant: any) {
+  const supabase = tenant.client;
   const { id } = req.query as { id?: string };
   if (!id) return res.status(400).json({ error: 'ID required' });
 
@@ -132,6 +137,7 @@ async function handlePatch(req: NextApiRequest, res: NextApiResponse, tenant: an
 }
 
 async function handleDelete(req: NextApiRequest, res: NextApiResponse, tenant: any) {
+  const supabase = tenant.client;
   const { id } = req.query as { id?: string };
   if (!id) return res.status(400).json({ error: 'ID required' });
 
@@ -153,44 +159,5 @@ async function handleDelete(req: NextApiRequest, res: NextApiResponse, tenant: a
 
   if (error) return res.status(500).json({ error: error.message });
   return res.status(200).json({ success: true });
-  try {
-    const tenant = await getCurrentTenant(req);
-    if (!tenant) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const { searchParams } = new URL(req.url);
-    const id = searchParams.get('id');
-
-    if (id) {
-      // Get single form with fields
-      const { data: form, error: formError } = await supabase
-        .from('forms')
-        .select('*')
-        .eq('id', id)
-        .eq('tenant_id', tenant.id)
-        .single();
-
-      if (formError) return NextResponse.json({ error: 'Not found' }, { status: 404 });
-
-      const { data: fields } = await supabase
-        .from('form_fields')
-        .select('*')
-        .eq('form_id', id)
-        .order('order_index', { ascending: true });
-
-      return NextResponse.json({ ...form, fields });
-    }
-
-    // List all forms
-    const { data, error } = await supabase
-      .from('forms')
-      .select('*')
-      .eq('tenant_id', tenant.id)
-      .order('created_at', { ascending: false });
-
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-    return NextResponse.json(data);
-  } catch (err) {
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
-  }
 }
 

@@ -1,8 +1,10 @@
+import { ENGAGEMENT_API_LIVE, engagementNotReady } from '@/lib/engagement';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { supabase } from '@/lib/supabase';
 import { getCurrentTenant } from '@/lib/auth';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (!ENGAGEMENT_API_LIVE) return engagementNotReady(res);
   if (req.method === 'POST') {
     return handlePostSubmission(req, res);
   }
@@ -76,6 +78,7 @@ async function handlePostSubmission(req: NextApiRequest, res: NextApiResponse) {
 }
 
 async function handleGet(req: NextApiRequest, res: NextApiResponse, tenant: any) {
+  const supabase = tenant.client;
   const { form_id, landing_page_id, status } = req.query;
 
   let query = supabase
@@ -95,6 +98,7 @@ async function handleGet(req: NextApiRequest, res: NextApiResponse, tenant: any)
 }
 
 async function handlePatch(req: NextApiRequest, res: NextApiResponse, tenant: any) {
+  const supabase = tenant.client;
   const { id } = req.query as { id?: string };
   if (!id) return res.status(400).json({ error: 'ID required' });
 

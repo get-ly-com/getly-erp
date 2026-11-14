@@ -10,10 +10,11 @@
     "test": "node --import ./tests/_alias.mjs --test \"tests/**/*.test.{mjs,mts}\""
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.38.0",
     "next": "^14.0.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "@supabase/supabase-js": "^2.38.0"
+    "reactflow": "^11.11.4"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",

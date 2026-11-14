@@ -1,3 +1,4 @@
+import { ENGAGEMENT_API_LIVE, engagementNotReady } from '@/lib/engagement';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { getSupabase } from '@/lib/supabase';
 import { getCurrentTenant } from '@/lib/auth';
@@ -7,6 +8,7 @@ import { getCurrentTenant } from '@/lib/auth';
 // const client = new Anthropic();
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (!ENGAGEMENT_API_LIVE) return engagementNotReady(res);
   const tenant = await getCurrentTenant(req);
   if (!tenant) return res.status(401).json({ error: 'Unauthorized' });
 
@@ -21,8 +23,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 }
 
 async function handleGenerate(req: NextApiRequest, res: NextApiResponse, tenant: any) {
+  const supabase = tenant.client;
   try {
-    const supabase = getSupabase();
     const {
       landing_page_id,
       section_id,
@@ -93,7 +95,7 @@ async function handleGenerate(req: NextApiRequest, res: NextApiResponse, tenant:
 }
 
 async function handleGet(req: NextApiRequest, res: NextApiResponse, tenant: any) {
-  const supabase = getSupabase();
+  const supabase = tenant.client;
   const { landing_page_id, section_id, variant_type } = req.query;
 
   let query = supabase

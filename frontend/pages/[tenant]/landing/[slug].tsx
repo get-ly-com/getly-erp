@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'next';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import { PixelTracker } from '@/lib/pixel-tracking';
@@ -50,9 +50,9 @@ export default function PublicLandingPage() {
     const data = new FormData(formElement);
     const form_values: Record<string, any> = {};
 
-    for (const [key, value] of data.entries()) {
+    Array.from(data.entries()).forEach(([key, value]) => {
       form_values[key] = value;
-    }
+    });
 
     try {
       // Track form submission
