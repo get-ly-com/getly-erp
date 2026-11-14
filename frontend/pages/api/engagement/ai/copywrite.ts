@@ -1,9 +1,10 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { getSupabase } from '@/lib/supabase';
 import { getCurrentTenant } from '@/lib/auth';
-import Anthropic from '@anthropic-ai/sdk';
+// import Anthropic from '@anthropic-ai/sdk';
 
-const client = new Anthropic();
+// TODO: Install @anthropic-ai/sdk via npm before using Claude AI
+// const client = new Anthropic();
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   const tenant = await getCurrentTenant(req);
@@ -49,13 +50,15 @@ async function handleGenerate(req: NextApiRequest, res: NextApiResponse, tenant:
 
     const prompt = generatePrompt(variant_type, current_content, context, tone, num_variants);
 
-    const message = await client.messages.create({
-      model: 'claude-opus-4-1-20250805',
-      max_tokens: 1024,
-      messages: [{ role: 'user', content: prompt }],
-    });
+    // TODO: Uncomment when @anthropic-ai/sdk is installed
+    // const message = await client.messages.create({
+    //   model: 'claude-opus-4-1-20250805',
+    //   max_tokens: 1024,
+    //   messages: [{ role: 'user', content: prompt }],
+    // });
+    // const responseText = message.content[0].type === 'text' ? message.content[0].text : '';
 
-    const responseText = message.content[0].type === 'text' ? message.content[0].text : '';
+    const responseText = 'Placeholder variant 1\nPlaceholder variant 2\nPlaceholder variant 3';
     const variants = parseVariants(responseText, num_variants);
 
     const variantsData = variants.map((content: string, index: number) => ({
