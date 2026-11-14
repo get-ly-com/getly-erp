@@ -12,3 +12,6 @@ export const getSupabase = () => {
   }
   return client;
 };
+
+// Default export for backward compatibility
+export const supabase = getSupabase();
