@@ -1601,3 +1601,7 @@ input:focus, select:focus, textarea:focus { border-color: transparent; }
 
 /* Dialogs and menus get the big continuous corner */
 dialog, .modal, .drawer, [role="dialog"] { border-radius: var(--r-xl); }
+/* Apple layer fixes: numbers shrink to fit six across; segmented control hugs its content */
+.stat-value { font-size: clamp(19px, 1.65vw, 28px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stats > .card { min-width: 0; }
+.tabs { width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
