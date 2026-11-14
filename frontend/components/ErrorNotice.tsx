@@ -7,7 +7,8 @@ export default function ErrorNotice({ message, onRetry, title }: {
   onRetry?: () => void;
   title?: string;
 }) {
-  if (!message && !title) return null;
+  // A title alone is a label, not an error: pages render this unconditionally with message={error}
+  if (!message) return null;
   return (
     <div className="error" role="alert" style={{ display: 'flex', alignItems: 'center', gap: 'var(--s-3)', flexWrap: 'wrap' }}>
       <span style={{ flex: '1 1 auto' }}>
