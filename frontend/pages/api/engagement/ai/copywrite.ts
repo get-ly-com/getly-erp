@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import { getCurrentTenant } from '@/lib/auth';
 import Anthropic from '@anthropic-ai/sdk';
 
@@ -21,6 +21,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 async function handleGenerate(req: NextApiRequest, res: NextApiResponse, tenant: any) {
   try {
+    const supabase = getSupabase();
     const {
       landing_page_id,
       section_id,
@@ -89,6 +90,7 @@ async function handleGenerate(req: NextApiRequest, res: NextApiResponse, tenant:
 }
 
 async function handleGet(req: NextApiRequest, res: NextApiResponse, tenant: any) {
+  const supabase = getSupabase();
   const { landing_page_id, section_id, variant_type } = req.query;
 
   let query = supabase
