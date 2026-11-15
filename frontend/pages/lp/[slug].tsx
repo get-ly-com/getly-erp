@@ -1,7 +1,7 @@
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
-import { useEffect } from 'react';
-import LandingView, { LandingPage } from '@/components/LandingView';
+import { useEffect, useState } from 'react';
+import LandingView, { LandingPage, WebExperience } from '@/components/LandingView';
 import { utmFromUrl, visitorId } from '@/lib/marketing';
 import { serverRpc } from '@/lib/serverRpc';
 import { getSupabase } from '@/lib/supabase';
@@ -24,8 +24,11 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, re
 };
 
 export default function LandingPagePublic({ slug, page }: Props) {
+  const [experience, setExperience] = useState<WebExperience | null>(null);
   useEffect(() => {
     if (!page) return;
+    getSupabase().schema('marketing').rpc('web_experience', { p_slug: slug, p_visitor: visitorId(), p_utm: utmFromUrl() })
+      .then(({ data }) => { if (data) setExperience(data as WebExperience); }, () => undefined);
     getSupabase().schema('marketing').rpc('page_view', {
       p_slug: slug, p_visitor: visitorId(), p_utm: utmFromUrl(), p_referrer: document.referrer.slice(0, 300)
     }).then(() => undefined, () => undefined);
@@ -58,7 +61,8 @@ export default function LandingPagePublic({ slug, page }: Props) {
         <meta property="og:title" content={page.title} />
         {page.description && <meta property="og:description" content={page.description} />}
       </Head>
-      <LandingView page={page} onSubmit={submit} />
+      <LandingView page={page} onSubmit={submit} experience={experience}
+        onCta={() => { if (experience) getSupabase().schema('marketing').rpc('web_convert', { p_experience: experience.id, p_visitor: visitorId() }).then(() => undefined, () => undefined); }} />
     </>
   );
 }

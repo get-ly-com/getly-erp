@@ -10,7 +10,9 @@ export type LandingPage = { title: string; description?: string | null; blocks: 
 
 const paragraphs = (text?: string) => (text || '').split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
 
-export default function LandingView({ page, onSubmit }: { page: LandingPage; onSubmit?: (values: Record<string, string | boolean>) => Promise<string> }) {
+export type WebExperience = { id: string; headline?: string | null; text?: string | null; button?: string | null; url?: string | null; first_name?: string | null };
+
+export default function LandingView({ page, onSubmit, experience, onCta }: { page: LandingPage; onSubmit?: (values: Record<string, string | boolean>) => Promise<string>; experience?: WebExperience | null; onCta?: () => void }) {
   const style = { '--lp-accent': page.button_color || undefined } as CSSProperties;
   const hasForm = page.blocks.some((b) => b.type === 'form');
   return (
@@ -21,12 +23,20 @@ export default function LandingView({ page, onSubmit }: { page: LandingPage; onS
       </header>
       {page.blocks.map((block, i) => {
         if (block.type === 'hero') {
+          // A matching experience swaps the banner for this visitor
+          const first = page.blocks.findIndex((b) => b.type === 'hero') === i;
+          const x = first ? experience : null;
+          const fill = (v?: string | null) => (v || '').replace(/\{\{first_name\}\}/g, x?.first_name || 'there');
+          const heading = x?.headline ? fill(x.headline) : block.heading || page.title;
+          const text = x?.text ? fill(x.text) : block.text;
+          const button = x?.button || block.button;
           return (
             <section key={i} className={`${p.hero} ${block.image ? '' : p.heroOnly}`}>
               <div>
-                <h1>{block.heading || page.title}</h1>
-                {block.text && <p>{block.text}</p>}
-                {block.button && hasForm && <a className={p.cta} href="#signup">{block.button}</a>}
+                <h1>{heading}</h1>
+                {text && <p>{text}</p>}
+                {x?.url && button ? <a className={p.cta} href={x.url} onClick={onCta}>{button}</a>
+                  : button && hasForm && <a className={p.cta} href="#signup" onClick={x ? onCta : undefined}>{button}</a>}
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {block.image && <img src={block.image} alt="" />}
