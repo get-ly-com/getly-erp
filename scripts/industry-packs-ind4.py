@@ -25,7 +25,7 @@ for p in packs:
     pack = {
         "summary": p["description"], "sector": p["sector"], "modules": mods, "accounts": [],
         "workflows": [w["title"] for w in p["workflows"]], "workflow_links": p["workflows"],
-        "kpis": p["kpis"], "vocabulary": p["vocabulary"], "roles": p["roles"],
+        "kpis": p["kpis"], "vocabulary": p["vocabulary"], "roles": p["roles"], "record_types": p.get("record_types", []),
         "coming": p.get("coming", []), "readiness": "core_ready" if p.get("coming") else "ready", "items": [],
     }
     rows.append((p["code"], p["name"], json.dumps(pack, ensure_ascii=False)))
