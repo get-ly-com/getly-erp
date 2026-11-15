@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { downloadCsv } from '@/lib/csv';
 import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
+import { marketingPost } from '@/lib/marketingApi';
 import { RFM_LABEL, dayText, pctText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
@@ -145,12 +146,26 @@ function audienceText(a: AudienceRule) {
 }
 
 function AudienceFields({ value, onChange }: { value: AudienceRule; onChange: (v: AudienceRule) => void }) {
+  const [ask, setAsk] = useState('');
+  const [thinking, setThinking] = useState(false);
+  const draft = async () => {
+    setThinking(true);
+    try {
+      const out = await marketingPost<{ audience: AudienceRule }>('/api/marketing/assistant', { kind: 'segment', prompt: ask });
+      onChange(out.audience); toast.success('Segment drafted', { detail: audienceText(out.audience) });
+    } catch (err: any) { toast.error('Couldn’t draft it', { detail: err.message }); }
+    setThinking(false);
+  };
   const toggle = (key: 'stages' | 'channels' | 'rfm', item: string) => {
     const cur = value[key] || [];
     onChange({ ...value, [key]: cur.includes(item) ? cur.filter((x) => x !== item) : [...cur, item] });
   };
   return (
     <>
+      <div className={m.row}>
+        <input className={m.grow} aria-label="Describe the segment" value={ask} onChange={(e) => setAsk(e.target.value)} placeholder="Describe it: loyal customers from Instagram who went quiet" />
+        <button type="button" className="small" disabled={thinking || ask.trim().length < 4} onClick={draft}>{thinking ? 'Thinking…' : 'Draft with AI'}</button>
+      </div>
       <div><div className="stat-label">Stage (none ticked means everyone)</div>
         <div className={m.row}>{STAGES.map((s) => (
           <label key={s.key} className={m.check}><input type="checkbox" checked={!!value.stages?.includes(s.key)} onChange={() => toggle('stages', s.key)} />{s.label}</label>
@@ -249,7 +264,9 @@ function People() {
     return () => clearTimeout(timer);
   }, [search]);
 
+  const [recs, setRecs] = useState<{ product: string; reason: string }[]>([]);
   const open = async (key: string) => {
+    rpc('marketing', 'recommend', { p_key: key }).then(setRecs, () => setRecs([]));
     try { setPeek(await rpc('marketing', 'profile', { p_key: key })); }
     catch (err: any) { toast.error('Couldn’t open the profile', { detail: err.message }); }
   };
@@ -286,6 +303,8 @@ function People() {
             ['RFM group', (peek.profile as any).rfm_segment ? `${RFM_LABEL[(peek.profile as any).rfm_segment]} (R${(peek.profile as any).rfm.r} F${(peek.profile as any).rfm.f} M${(peek.profile as any).rfm.m}) · churn risk ${(peek.profile as any).churn_risk}` : '-'],
             ['Last action', (peek.profile as any).last_event || '-']
           ]} />
+          {recs.length > 0 && <><h3 className={m.title}>Recommended for them</h3>
+            <ul className="small">{recs.map((r) => <li key={r.product}><strong>{r.product}</strong> <span className="muted">· {r.reason}</span></li>)}</ul></>}
           <h3 className={m.title}>What they see right now</h3>
           {CHANNELS.map((c) => {
             const hit = peek.channels[c.key];

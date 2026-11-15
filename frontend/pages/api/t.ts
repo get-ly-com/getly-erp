@@ -21,6 +21,18 @@ const SCRIPT = (key: string, origin: string) => `(function(w,d){
   }
   w.getly=function(){api.apply(null,arguments);}; w.getly.loaded=true; w.getly.visitor=V;
   for(var i=0;i<q.length;i++) api.apply(null,q[i]);
+  // In-app messages and the matching in-app experience, shown as a small card
+  function post(o,cb){fetch(U,{method:'POST',body:JSON.stringify(o),headers:{'Content-Type':'text/plain'}}).then(function(r){return r.status===200?r.json():null}).then(cb||function(){}).catch(function(){});}
+  function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function card(m,isExp,fn){var el=d.createElement('div');el.setAttribute('role','dialog');
+    el.style.cssText='position:fixed;right:16px;bottom:16px;max-width:340px;z-index:2147483000;background:#fff;color:#16140f;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:16px 16px 14px;font:14px/1.45 system-ui,sans-serif';
+    var title=String(m.headline||m.title||'').replace(/\{\{first_name\}\}/g,fn||'there'), body=String(m.text||m.body||'').replace(/\{\{first_name\}\}/g,fn||'there');
+    el.innerHTML='<button aria-label="Close" style="position:absolute;top:6px;right:8px;border:0;background:none;font-size:18px;cursor:pointer;color:#777">&times;</button><strong style="display:block;margin:0 18px 4px 0">'+esc(title)+'</strong>'+(body?'<div style="color:#555">'+esc(body)+'</div>':'')+(m.button&&m.url?'<a href="'+esc(m.url)+'" style="display:inline-block;margin-top:10px;background:#16140f;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">'+esc(m.button)+'</a>':'');
+    el.querySelector('button').onclick=function(){el.remove();if(!isExp)post({k:K,v:V,a:'inapp',id:m.id,x:'dismiss'});};
+    var a=el.querySelector('a');if(a)a.onclick=function(){post({k:K,v:V,a:'inapp',id:m.id,x:isExp?'experience_click':'click'});};
+    d.body.appendChild(el);}
+  function inbox(){post({k:K,v:V,a:'inbox'},function(r){if(!r)return;var m=r.messages&&r.messages[0];if(m)card(m,false,r.first_name);else if(r.experience)card(r.experience,true,r.first_name);});}
+  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',function(){setTimeout(inbox,1200);});else setTimeout(inbox,1200);
   api('page');
   var last=location.href; setInterval(function(){if(location.href!==last){last=location.href;api('page');}},1000);
   d.addEventListener('click',function(ev){var el=ev.target&&ev.target.closest&&ev.target.closest('a,button,[data-getly]');if(!el)return;
@@ -47,6 +59,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   let body: any = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = null; } }
   if (!body || typeof body !== 'object') return res.status(400).json({ error: 'Send JSON' });
+  res.setHeader('Cache-Control', 'no-store');
+  if (body.a === 'inbox') {
+    const r = await serverRpc('inapp_fetch', { p_site: String(body.k || ''), p_visitor: String(body.v || '') });
+    return r.ok && r.data ? res.status(200).json(r.data) : res.status(204).end();
+  }
+  if (body.a === 'inapp') {
+    if (!/^[0-9a-f-]{36}$/.test(String(body.id || ''))) return res.status(400).end();
+    await serverRpc('inapp_action', { p_site: String(body.k || ''), p_visitor: String(body.v || ''), p_id: String(body.id), p_action: String(body.x || 'dismiss') });
+    return res.status(204).end();
+  }
   const r = await serverRpc('track_event', {
     p_site: String(body.k || ''), p_visitor: String(body.v || ''), p_name: String(body.n || ''),
     p_props: body.p && typeof body.p === 'object' ? body.p : {}, p_url: body.u ? String(body.u) : null,

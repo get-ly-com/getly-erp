@@ -11,6 +11,8 @@ export const SECTIONS = [
   { name: 'Journeys', path: '/saas/marketing/journeys' },
   { name: 'Behaviour', path: '/saas/marketing/behaviour' },
   { name: 'Personalize', path: '/saas/marketing/personalize' },
+  { name: 'Content', path: '/saas/marketing/content' },
+  { name: 'Performance', path: '/saas/marketing/performance' },
   { name: 'Attribution', path: '/saas/marketing/attribution' },
   { name: 'Unsubscribes', path: '/saas/marketing/audience' },
   { name: 'Customer portal', path: '/saas/marketing/portal' },

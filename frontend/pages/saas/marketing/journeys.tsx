@@ -8,7 +8,8 @@ import MarketingNav from '@/components/MarketingNav';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import { rpc } from '@/lib/db';
+import { rpc, rows } from '@/lib/db';
+import { marketingPost } from '@/lib/marketingApi';
 import { RFM_LABEL, dayText, pctText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
@@ -22,7 +23,9 @@ export default function Journeys() {
 }
 
 type Step =
-  | { type: 'email'; subject: string; text: string; button?: string; url?: string }
+  | { type: 'email'; subject: string; text: string; button?: string; url?: string; best_time?: boolean }
+  | { type: 'whatsapp'; template_id: string; values?: string[] }
+  | { type: 'inapp'; title: string; text?: string; button?: string; url?: string }
   | { type: 'sms'; text: string }
   | { type: 'wait'; hours: number }
   | { type: 'branch'; if: string; value?: string; goto: number }
@@ -86,6 +89,8 @@ const stepText = (s: Step, i: number) => {
   switch (s.type) {
     case 'email': return `Email: ${s.subject}`;
     case 'sms': return `Text: ${s.text.slice(0, 50)}`;
+    case 'whatsapp': return 'WhatsApp template message';
+    case 'inapp': return `In-app message: ${s.title}`;
     case 'wait': return `Wait ${s.hours >= 24 && s.hours % 24 === 0 ? `${s.hours / 24} day${s.hours === 24 ? '' : 's'}` : `${s.hours} hour${s.hours === 1 ? '' : 's'}`}`;
     case 'branch': return `If ${CONDITIONS.find((c) => c.key === s.if)?.label.toLowerCase() || s.if}${s.value ? ` ${s.value}` : ''} → go to step ${s.goto}, otherwise step ${i + 2}`;
     case 'exit': return 'Leave the journey';
@@ -117,7 +122,7 @@ function JourneysApp() {
   return (
     <div className="stack">
       <MarketingNav />
-      <PageHead title="Journeys" line="Automatic, multi-step messages across email and SMS. Something starts it, then waits, branches and messages run on their own.">
+      <PageHead title="Journeys" line="Automatic, multi-step messages across email, SMS, WhatsApp and in-app. Something starts it, then waits, branches and messages run on their own.">
         {canEdit && <button className="primary" onClick={() => setEditing({ name: '', trigger: { type: 'form' }, steps: [] })}>New journey</button>}
       </PageHead>
       {error ? <div className="card"><EmptyState icon="error" title="Journeys didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
@@ -163,6 +168,8 @@ function JourneysApp() {
 function blankStep(type: Step['type'], n: number): Step {
   if (type === 'email') return { type, subject: '', text: '' };
   if (type === 'sms') return { type, text: '' };
+  if (type === 'whatsapp') return { type, template_id: '' };
+  if (type === 'inapp') return { type, title: '' };
   if (type === 'wait') return { type, hours: 24 };
   if (type === 'branch') return { type, if: 'opened', goto: n + 2 };
   return { type: 'exit' };
@@ -173,7 +180,18 @@ function Editor({ journey, onClose, onDone }: { journey: Partial<Journey>; onClo
   const [trigger, setTrigger] = useState<Trigger>(journey.trigger || { type: 'form' });
   const [steps, setSteps] = useState<Step[]>(journey.steps || []);
   const [error, setError] = useState('');
+  const [ask, setAsk] = useState('');
+  const [templates, setTemplates] = useState<{ id: string; name: string; body: string }[]>([]);
   const { busy, run } = useSubmit();
+  useEffect(() => { rows('marketing', 'wa_templates').then((t) => setTemplates(t as any), () => setTemplates([])); }, []);
+  const draft = () => run(async () => {
+    try {
+      const out = await marketingPost<{ name: string; trigger: Trigger; steps: Step[] }>('/api/marketing/assistant', { kind: 'journey', prompt: ask });
+      if (!name) setName(out.name);
+      setTrigger(out.trigger); setSteps(out.steps); setError('');
+      toast.success('Draft ready', { detail: 'Check every step before you save.' });
+    } catch (err: any) { setError(err.message); }
+  });
   const set = (i: number, patch: Partial<Step>) => setSteps(steps.map((s, k) => (k === i ? ({ ...s, ...patch } as Step) : s)));
   const move = (i: number, d: number) => { const n = [...steps]; const [x] = n.splice(i, 1); n.splice(i + d, 0, x); setSteps(n); };
   const submit = (e: FormEvent) => {
@@ -190,6 +208,10 @@ function Editor({ journey, onClose, onDone }: { journey: Partial<Journey>; onClo
   return (
     <Modal title={journey.id ? 'Edit journey' : 'New journey'} onClose={onClose}>
       <form onSubmit={submit} className={m.fields}>
+        <div className={m.block}>
+          <label>Describe it and let AI draft it<textarea rows={2} value={ask} onChange={(e) => setAsk(e.target.value)} placeholder="Win back customers who haven’t bought in 90 days: email, wait 3 days, text if they didn’t open" /></label>
+          <div className={m.row}><button type="button" className="small" disabled={busy || ask.trim().length < 4} onClick={draft}>Draft with AI</button><span className={m.hint}>Replaces the steps below. Nothing is saved until you press Save.</span></div>
+        </div>
         <label>Name<input value={name} onChange={(e) => setName(e.target.value)} required maxLength={150} /></label>
         <fieldset className={m.fields}><legend className="stat-label">Starts when someone…</legend>
           {TRIGGERS.map((t) => (
@@ -218,7 +240,7 @@ function Editor({ journey, onClose, onDone }: { journey: Partial<Journey>; onClo
           {steps.map((s, i) => (
             <div key={i} className={m.block}>
               <div className={m.blockHead}>
-                <strong>Step {i + 1} · {s.type === 'email' ? 'Email' : s.type === 'sms' ? 'Text' : s.type === 'wait' ? 'Wait' : s.type === 'branch' ? 'Yes / no' : 'Exit'}</strong>
+                <strong>Step {i + 1} · {s.type === 'email' ? 'Email' : s.type === 'sms' ? 'Text' : s.type === 'whatsapp' ? 'WhatsApp' : s.type === 'inapp' ? 'In-app' : s.type === 'wait' ? 'Wait' : s.type === 'branch' ? 'Yes / no' : 'Exit'}</strong>
                 {i > 0 && <button type="button" className="small ghost" onClick={() => move(i, -1)} aria-label="Move up">↑</button>}
                 {i < steps.length - 1 && <button type="button" className="small ghost" onClick={() => move(i, 1)} aria-label="Move down">↓</button>}
                 <button type="button" className="small ghost" onClick={() => setSteps(steps.filter((_, k) => k !== i))}>Remove</button>
@@ -230,6 +252,23 @@ function Editor({ journey, onClose, onDone }: { journey: Partial<Journey>; onClo
                   <label className={m.grow}>Button (optional)<input value={s.button || ''} onChange={(e) => set(i, { button: e.target.value })} /></label>
                   <label className={m.grow}>Link<input value={s.url || ''} onChange={(e) => set(i, { url: e.target.value })} placeholder="https://" /></label>
                 </div>
+                <label className={m.check}><input type="checkbox" checked={!!s.best_time} onChange={(e) => set(i, { best_time: e.target.checked })} />Send at the hour each person usually opens email</label>
+                <span className={m.hint}>{'{{recommendations}}'} puts in three products picked for them from what similar customers bought.</span>
+              </>}
+              {s.type === 'whatsapp' && <>
+                <label>Approved template<select value={s.template_id} onChange={(e) => set(i, { template_id: e.target.value })}>
+                  <option value="">Pick one</option>{templates.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
+                {templates.length === 0 && <span className={m.hint}>Add and get a template approved under Marketing → WhatsApp first.</span>}
+                <label>Template values (one per line, in order)<textarea rows={2} value={(s.values || []).join('\n')} onChange={(e) => set(i, { values: e.target.value.split('\n') })} /></label>
+              </>}
+              {s.type === 'inapp' && <>
+                <label>Title<input value={s.title} onChange={(e) => set(i, { title: e.target.value })} maxLength={200} /></label>
+                <label>Message<textarea rows={2} value={s.text || ''} onChange={(e) => set(i, { text: e.target.value })} /></label>
+                <div className={m.row}>
+                  <label className={m.grow}>Button<input value={s.button || ''} onChange={(e) => set(i, { button: e.target.value })} /></label>
+                  <label className={m.grow}>Link<input value={s.url || ''} onChange={(e) => set(i, { url: e.target.value })} placeholder="https://" /></label>
+                </div>
+                <span className={m.hint}>Shows as a card the next time they open your site or app (needs the tracker from Behaviour).</span>
               </>}
               {s.type === 'sms' && <label>Text<textarea rows={2} maxLength={1000} value={s.text} onChange={(e) => set(i, { text: e.target.value })} /><span className={m.hint}>{s.text.length} characters</span></label>}
               {s.type === 'wait' && <div className={m.row}>
@@ -255,9 +294,9 @@ function Editor({ journey, onClose, onDone }: { journey: Partial<Journey>; onClo
             </div>
           ))}
           <div className={m.adders}>
-            {(['email', 'sms', 'wait', 'branch', 'exit'] as const).map((t) => (
+            {(['email', 'sms', 'whatsapp', 'inapp', 'wait', 'branch', 'exit'] as const).map((t) => (
               <button key={t} type="button" className="small" onClick={() => setSteps([...steps, blankStep(t, steps.length)])}>
-                + {t === 'email' ? 'Email' : t === 'sms' ? 'Text' : t === 'wait' ? 'Wait' : t === 'branch' ? 'Yes / no' : 'Exit'}</button>
+                + {t === 'email' ? 'Email' : t === 'sms' ? 'Text' : t === 'whatsapp' ? 'WhatsApp' : t === 'inapp' ? 'In-app' : t === 'wait' ? 'Wait' : t === 'branch' ? 'Yes / no' : 'Exit'}</button>
             ))}
           </div>
         </fieldset>
