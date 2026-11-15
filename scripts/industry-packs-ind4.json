@@ -1,0 +1,1321 @@
+[
+ {
+  "code": "physiotherapy",
+  "name": "Physiotherapy and rehab",
+  "sector": "Healthcare",
+  "description": "Session bookings, treatment packages, therapist schedules and patient invoicing.",
+  "vocabulary": {
+   "customer": "Patient",
+   "customers": "Patients",
+   "item": "Session",
+   "items": "Sessions"
+  },
+  "kpis": [
+   "Sessions this week",
+   "Therapist utilisation %",
+   "Package sessions unused",
+   "Unpaid invoices"
+  ],
+  "roles": [
+   "Clinic manager",
+   "Physiotherapist",
+   "Front desk"
+  ],
+  "workflows": [
+   {
+    "title": "Add your customers",
+    "href": "/saas/crm/contacts"
+   },
+   {
+    "title": "Set your services and take bookings",
+    "href": "/saas/scheduler/services"
+   },
+   {
+    "title": "Set up recurring plans",
+    "href": "/saas/subscriptions/plans"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   },
+   {
+    "title": "Add your staff and shifts",
+    "href": "/saas/hr"
+   },
+   {
+    "title": "Run payroll",
+    "href": "/saas/hr/payroll"
+   }
+  ],
+  "coming": [
+   "Treatment plans and progress notes"
+  ]
+ },
+ {
+  "code": "optical",
+  "name": "Optician and eyewear",
+  "sector": "Healthcare",
+  "description": "Frame and lens stock, eye test bookings, lab orders and counter sales.",
+  "vocabulary": {
+   "customer": "Patient",
+   "customers": "Patients",
+   "item": "Frame",
+   "items": "Frames"
+  },
+  "kpis": [
+   "Eye tests booked",
+   "Frames in stock",
+   "Average sale",
+   "Lab orders pending"
+  ],
+  "roles": [
+   "Optometrist",
+   "Dispenser",
+   "Store manager"
+  ],
+  "workflows": [
+   {
+    "title": "Add your customers",
+    "href": "/saas/crm/contacts"
+   },
+   {
+    "title": "Set your services and take bookings",
+    "href": "/saas/scheduler/services"
+   },
+   {
+    "title": "Load your stock items",
+    "href": "/saas/inventory"
+   },
+   {
+    "title": "Track serial numbers",
+    "href": "/saas/inventory/serials"
+   },
+   {
+    "title": "Sell at the counter",
+    "href": "/saas/shop/register"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   }
+  ],
+  "coming": [
+   "Prescription records",
+   "Lens lab order tracking"
+  ]
+ },
+ {
+  "code": "elder_care",
+  "name": "Nursing home and elder care",
+  "sector": "Healthcare",
+  "description": "Resident monthly fees, care staff rosters, supplies stock and family billing.",
+  "vocabulary": {
+   "customer": "Resident",
+   "customers": "Residents",
+   "item": "Care item",
+   "items": "Care items"
+  },
+  "kpis": [
+   "Occupancy %",
+   "Fees overdue",
+   "Staff hours this week",
+   "Supplies below reorder"
+  ],
+  "roles": [
+   "Home manager",
+   "Care lead",
+   "Care assistant",
+   "Finance officer"
+  ],
+  "workflows": [
+   {
+    "title": "Add your customers",
+    "href": "/saas/crm/contacts"
+   },
+   {
+    "title": "Set up recurring plans",
+    "href": "/saas/subscriptions/plans"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   },
+   {
+    "title": "Add your staff and shifts",
+    "href": "/saas/hr"
+   },
+   {
+    "title": "Track attendance",
+    "href": "/saas/hr/attendance"
+   },
+   {
+    "title": "Run payroll",
+    "href": "/saas/hr/payroll"
+   },
+   {
+    "title": "Load your stock items",
+    "href": "/saas/inventory"
+   },
+   {
+    "title": "Set reorder levels",
+    "href": "/saas/inventory/reorder"
+   }
+  ],
+  "coming": [
+   "Care plans and medication rounds"
+  ]
+ },
+ {
+  "code": "home_healthcare",
+  "name": "Home healthcare agency",
+  "sector": "Healthcare",
+  "description": "Home visits, carer routes, timesheets and invoicing to families or payers.",
+  "vocabulary": {
+   "customer": "Client",
+   "customers": "Clients",
+   "item": "Visit",
+   "items": "Visits"
+  },
+  "kpis": [
+   "Visits completed",
+   "Missed visits",
+   "Carer hours",
+   "Unpaid invoices"
+  ],
+  "roles": [
+   "Agency manager",
+   "Scheduler",
+   "Carer"
+  ],
+  "workflows": [
+   {
+    "title": "Add your customers",
+    "href": "/saas/crm/contacts"
+   },
+   {
+    "title": "Send crews to jobs",
+    "href": "/saas/field/dispatch"
+   },
+   {
+    "title": "Log time against jobs",
+    "href": "/saas/projects/timesheet"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   },
+   {
+    "title": "Add your staff and shifts",
+    "href": "/saas/hr"
+   },
+   {
+    "title": "Run payroll",
+    "href": "/saas/hr/payroll"
+   }
+  ],
+  "coming": [
+   "Visit notes and care plans"
+  ]
+ },
+ {
+  "code": "childcare",
+  "name": "Daycare and nursery",
+  "sector": "Education",
+  "description": "Monthly fees, attendance, staff ratios and parent billing.",
+  "vocabulary": {
+   "customer": "Parent",
+   "customers": "Parents",
+   "item": "Place",
+   "items": "Places"
+  },
+  "kpis": [
+   "Children enrolled",
+   "Fees overdue",
+   "Attendance today",
+   "Staff on shift"
+  ],
+  "roles": [
+   "Nursery manager",
+   "Room lead",
+   "Practitioner"
+  ],
+  "workflows": [
+   {
+    "title": "Add your customers",
+    "href": "/saas/crm/contacts"
+   },
+   {
+    "title": "Set up recurring plans",
+    "href": "/saas/subscriptions/plans"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   },
+   {
+    "title": "Add your staff and shifts",
+    "href": "/saas/hr"
+   },
+   {
+    "title": "Track attendance",
+    "href": "/saas/hr/attendance"
+   },
+   {
+    "title": "Run payroll",
+    "href": "/saas/hr/payroll"
+   }
+  ],
+  "coming": [
+   "Child attendance register and parent app"
+  ]
+ },
+ {
+  "code": "driving_school",
+  "name": "Driving school",
+  "sector": "Education",
+  "description": "Lesson bookings, instructor diaries, lesson packages and training cars.",
+  "vocabulary": {
+   "customer": "Learner",
+   "customers": "Learners",
+   "item": "Lesson",
+   "items": "Lessons"
+  },
+  "kpis": [
+   "Lessons booked",
+   "Instructor utilisation %",
+   "Packages unused",
+   "Test passes"
+  ],
+  "roles": [
+   "Owner",
+   "Instructor",
+   "Office admin"
+  ],
+  "workflows": [
+   {
+    "title": "Add your customers",
+    "href": "/saas/crm/contacts"
+   },
+   {
+    "title": "Set your services and take bookings",
+    "href": "/saas/scheduler/services"
+   },
+   {
+    "title": "Set up recurring plans",
+    "href": "/saas/subscriptions/plans"
+   },
+   {
+    "title": "Register your vehicles",
+    "href": "/saas/field/vehicles"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   },
+   {
+    "title": "Run payroll",
+    "href": "/saas/hr/payroll"
+   }
+  ],
+  "coming": [
+   "Test booking and pass tracking"
+  ]
+ },
+ {
+  "code": "food_processing",
+  "name": "Food and beverage processing",
+  "sector": "Manufacturing",
+  "description": "Recipes, batch production, lot traceability, expiry and quality checks.",
+  "vocabulary": {
+   "customer": "Customer",
+   "customers": "Customers",
+   "item": "Product",
+   "items": "Products"
+  },
+  "kpis": [
+   "Batches produced",
+   "Yield %",
+   "Stock near expiry",
+   "QC failures"
+  ],
+  "roles": [
+   "Plant manager",
+   "Production supervisor",
+   "QA officer"
+  ],
+  "workflows": [
+   {
+    "title": "Set up bills of materials",
+    "href": "/saas/manufacturing/boms"
+   },
+   {
+    "title": "Plan production orders",
+    "href": "/saas/manufacturing/planning"
+   },
+   {
+    "title": "Track batches and expiry",
+    "href": "/saas/inventory/expiry"
+   },
+   {
+    "title": "Record quality checks",
+    "href": "/saas/manufacturing/quality"
+   },
+   {
+    "title": "Receive goods from suppliers",
+    "href": "/saas/inventory/receiving"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   }
+  ],
+  "coming": [
+   "HACCP checklists"
+  ]
+ },
+ {
+  "code": "beverage_bottling",
+  "name": "Water and beverage bottling",
+  "sector": "Manufacturing",
+  "description": "Bottling runs, returnable crates, route delivery and dealer invoicing.",
+  "vocabulary": {
+   "customer": "Dealer",
+   "customers": "Dealers",
+   "item": "Product",
+   "items": "Products"
+  },
+  "kpis": [
+   "Cases produced",
+   "Crates outstanding",
+   "Deliveries today",
+   "Dealer balance"
+  ],
+  "roles": [
+   "Plant manager",
+   "Route supervisor",
+   "Driver"
+  ],
+  "workflows": [
+   {
+    "title": "Set up bills of materials",
+    "href": "/saas/manufacturing/boms"
+   },
+   {
+    "title": "Plan production orders",
+    "href": "/saas/manufacturing/planning"
+   },
+   {
+    "title": "Record quality checks",
+    "href": "/saas/manufacturing/quality"
+   },
+   {
+    "title": "Dispatch deliveries",
+    "href": "/saas/field/dispatch"
+   },
+   {
+    "title": "Register your vehicles",
+    "href": "/saas/field/vehicles"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   }
+  ],
+  "coming": [
+   "Returnable crate deposits"
+  ]
+ },
+ {
+  "code": "dairy_poultry",
+  "name": "Dairy and poultry farm",
+  "sector": "Agriculture",
+  "description": "Feed stock, daily production, animal health costs and buyer sales.",
+  "vocabulary": {
+   "customer": "Buyer",
+   "customers": "Buyers",
+   "item": "Product",
+   "items": "Products"
+  },
+  "kpis": [
+   "Daily output",
+   "Feed cost per unit",
+   "Mortality %",
+   "Buyer balance"
+  ],
+  "roles": [
+   "Farm manager",
+   "Supervisor",
+   "Vet"
+  ],
+  "workflows": [
+   {
+    "title": "Load your stock items",
+    "href": "/saas/inventory"
+   },
+   {
+    "title": "Set reorder levels",
+    "href": "/saas/inventory/reorder"
+   },
+   {
+    "title": "Run each job as a project",
+    "href": "/saas/projects"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   },
+   {
+    "title": "Add your staff and shifts",
+    "href": "/saas/hr"
+   },
+   {
+    "title": "Run payroll",
+    "href": "/saas/hr/payroll"
+   }
+  ],
+  "coming": [
+   "Flock and herd records"
+  ]
+ },
+ {
+  "code": "furniture",
+  "name": "Furniture making and showroom",
+  "sector": "Manufacturing",
+  "description": "Made-to-order pieces, materials, workshop jobs, showroom sales and delivery.",
+  "vocabulary": {
+   "customer": "Customer",
+   "customers": "Customers",
+   "item": "Piece",
+   "items": "Pieces"
+  },
+  "kpis": [
+   "Orders in workshop",
+   "Materials cost %",
+   "Deliveries due",
+   "Deposits held"
+  ],
+  "roles": [
+   "Owner",
+   "Workshop lead",
+   "Sales"
+  ],
+  "workflows": [
+   {
+    "title": "Send quotes",
+    "href": "/saas/crm/quotes"
+   },
+   {
+    "title": "Set up bills of materials",
+    "href": "/saas/manufacturing/boms"
+   },
+   {
+    "title": "Plan production orders",
+    "href": "/saas/manufacturing/planning"
+   },
+   {
+    "title": "Sell at the counter",
+    "href": "/saas/shop/register"
+   },
+   {
+    "title": "Dispatch deliveries",
+    "href": "/saas/field/dispatch"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   }
+  ],
+  "coming": []
+ },
+ {
+  "code": "steel_fabrication",
+  "name": "Steel and metal fabrication",
+  "sector": "Manufacturing",
+  "description": "Job quotes, material cutting, job costing, quality and site installs.",
+  "vocabulary": {
+   "customer": "Client",
+   "customers": "Clients",
+   "item": "Job",
+   "items": "Jobs"
+  },
+  "kpis": [
+   "Jobs in progress",
+   "Margin per job",
+   "Steel in stock (t)",
+   "Overdue jobs"
+  ],
+  "roles": [
+   "Operations manager",
+   "Estimator",
+   "Fabricator"
+  ],
+  "workflows": [
+   {
+    "title": "Send quotes",
+    "href": "/saas/crm/quotes"
+   },
+   {
+    "title": "Set up bills of materials",
+    "href": "/saas/manufacturing/boms"
+   },
+   {
+    "title": "Plan production orders",
+    "href": "/saas/manufacturing/planning"
+   },
+   {
+    "title": "Log time against jobs",
+    "href": "/saas/projects/timesheet"
+   },
+   {
+    "title": "Record quality checks",
+    "href": "/saas/manufacturing/quality"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   }
+  ],
+  "coming": [
+   "Cutting lists and nesting"
+  ]
+ },
+ {
+  "code": "plastics_chemicals",
+  "name": "Plastics and chemicals",
+  "sector": "Manufacturing",
+  "description": "Formulations, batch production, lots, safety and bulk sales.",
+  "vocabulary": {
+   "customer": "Customer",
+   "customers": "Customers",
+   "item": "Product",
+   "items": "Products"
+  },
+  "kpis": [
+   "Batches produced",
+   "Scrap %",
+   "Lots on hold",
+   "Machine downtime"
+  ],
+  "roles": [
+   "Plant manager",
+   "Chemist",
+   "Safety officer"
+  ],
+  "workflows": [
+   {
+    "title": "Set up bills of materials",
+    "href": "/saas/manufacturing/boms"
+   },
+   {
+    "title": "Plan production orders",
+    "href": "/saas/manufacturing/planning"
+   },
+   {
+    "title": "Track batches and expiry",
+    "href": "/saas/inventory/expiry"
+   },
+   {
+    "title": "Record quality checks",
+    "href": "/saas/manufacturing/quality"
+   },
+   {
+    "title": "Schedule equipment maintenance",
+    "href": "/saas/manufacturing/maintenance"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   }
+  ],
+  "coming": [
+   "Safety data sheets"
+  ]
+ },
+ {
+  "code": "pharma_mfg",
+  "name": "Pharmaceutical manufacturing",
+  "sector": "Manufacturing",
+  "description": "Batch records, lot and expiry control, quality release and distributor sales.",
+  "vocabulary": {
+   "customer": "Distributor",
+   "customers": "Distributors",
+   "item": "Product",
+   "items": "Products"
+  },
+  "kpis": [
+   "Batches released",
+   "Batches on QC hold",
+   "Stock near expiry",
+   "Deviations"
+  ],
+  "roles": [
+   "Plant head",
+   "QA head",
+   "Production pharmacist"
+  ],
+  "workflows": [
+   {
+    "title": "Set up bills of materials",
+    "href": "/saas/manufacturing/boms"
+   },
+   {
+    "title": "Plan production orders",
+    "href": "/saas/manufacturing/planning"
+   },
+   {
+    "title": "Track batches and expiry",
+    "href": "/saas/inventory/expiry"
+   },
+   {
+    "title": "Record quality checks",
+    "href": "/saas/manufacturing/quality"
+   },
+   {
+    "title": "Schedule equipment maintenance",
+    "href": "/saas/manufacturing/maintenance"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   }
+  ],
+  "coming": [
+   "GMP batch records and e-signatures"
+  ]
+ },
+ {
+  "code": "engineering_consult",
+  "name": "Engineering and architecture firm",
+  "sector": "Professional services",
+  "description": "Fee proposals, project stages, timesheets and stage invoicing.",
+  "vocabulary": {
+   "customer": "Client",
+   "customers": "Clients",
+   "item": "Project",
+   "items": "Projects"
+  },
+  "kpis": [
+   "Billable hours %",
+   "Work in progress",
+   "Fees invoiced",
+   "Overdue invoices"
+  ],
+  "roles": [
+   "Principal",
+   "Project lead",
+   "Engineer"
+  ],
+  "workflows": [
+   {
+    "title": "Send quotes",
+    "href": "/saas/crm/quotes"
+   },
+   {
+    "title": "Store client contracts",
+    "href": "/saas/projects/contracts"
+   },
+   {
+    "title": "Run each job as a project",
+    "href": "/saas/projects"
+   },
+   {
+    "title": "Log time against jobs",
+    "href": "/saas/projects/timesheet"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   },
+   {
+    "title": "Track candidates",
+    "href": "/saas/hr/recruitment"
+   }
+  ],
+  "coming": []
+ },
+ {
+  "code": "hardware_building",
+  "name": "Hardware and building materials",
+  "sector": "Retail and trade",
+  "description": "Counter and trade sales, bulk stock, contractor credit and site delivery.",
+  "vocabulary": {
+   "customer": "Customer",
+   "customers": "Customers",
+   "item": "Item",
+   "items": "Items"
+  },
+  "kpis": [
+   "Sales today",
+   "Stock value",
+   "Trade credit outstanding",
+   "Deliveries due"
+  ],
+  "roles": [
+   "Store manager",
+   "Counter staff",
+   "Driver"
+  ],
+  "workflows": [
+   {
+    "title": "Load your stock items",
+    "href": "/saas/inventory"
+   },
+   {
+    "title": "Set reorder levels",
+    "href": "/saas/inventory/reorder"
+   },
+   {
+    "title": "Sell at the counter",
+    "href": "/saas/shop/register"
+   },
+   {
+    "title": "Send quotes",
+    "href": "/saas/crm/quotes"
+   },
+   {
+    "title": "Dispatch deliveries",
+    "href": "/saas/field/dispatch"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   }
+  ],
+  "coming": []
+ },
+ {
+  "code": "auto_parts",
+  "name": "Auto parts distributor",
+  "sector": "Retail and trade",
+  "description": "Part numbers, bins, workshop customers and van sales.",
+  "vocabulary": {
+   "customer": "Customer",
+   "customers": "Customers",
+   "item": "Part",
+   "items": "Parts"
+  },
+  "kpis": [
+   "Parts in stock",
+   "Fill rate %",
+   "Workshop balance",
+   "Slow movers"
+  ],
+  "roles": [
+   "Branch manager",
+   "Parts counter",
+   "Van rep"
+  ],
+  "workflows": [
+   {
+    "title": "Load your stock items",
+    "href": "/saas/inventory"
+   },
+   {
+    "title": "Set reorder levels",
+    "href": "/saas/inventory/reorder"
+   },
+   {
+    "title": "Receive goods from suppliers",
+    "href": "/saas/inventory/receiving"
+   },
+   {
+    "title": "Sell at the counter",
+    "href": "/saas/shop/register"
+   },
+   {
+    "title": "Send quotes",
+    "href": "/saas/crm/quotes"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   }
+  ],
+  "coming": [
+   "Vehicle fitment lookup"
+  ]
+ },
+ {
+  "code": "bookstore_stationery",
+  "name": "Books and stationery",
+  "sector": "Retail and trade",
+  "description": "Titles, school book lists, counter sales and online orders.",
+  "vocabulary": {
+   "customer": "Customer",
+   "customers": "Customers",
+   "item": "Title",
+   "items": "Titles"
+  },
+  "kpis": [
+   "Sales today",
+   "Titles in stock",
+   "School orders",
+   "Slow movers"
+  ],
+  "roles": [
+   "Store manager",
+   "Cashier",
+   "Buyer"
+  ],
+  "workflows": [
+   {
+    "title": "Load your stock items",
+    "href": "/saas/inventory"
+   },
+   {
+    "title": "Set reorder levels",
+    "href": "/saas/inventory/reorder"
+   },
+   {
+    "title": "Sell at the counter",
+    "href": "/saas/shop/register"
+   },
+   {
+    "title": "Publish your products",
+    "href": "/saas/shop/products"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   }
+  ],
+  "coming": [
+   "School book list ordering"
+  ]
+ },
+ {
+  "code": "equipment_rental",
+  "name": "Equipment and tool rental",
+  "sector": "Services",
+  "description": "Rentals out and back, deposits, servicing and damage charges.",
+  "vocabulary": {
+   "customer": "Customer",
+   "customers": "Customers",
+   "item": "Equipment",
+   "items": "Equipment"
+  },
+  "kpis": [
+   "Utilisation %",
+   "Items out",
+   "Overdue returns",
+   "Repairs pending"
+  ],
+  "roles": [
+   "Depot manager",
+   "Counter staff",
+   "Technician"
+  ],
+  "workflows": [
+   {
+    "title": "Track serial numbers",
+    "href": "/saas/inventory/serials"
+   },
+   {
+    "title": "Rent out items and track returns",
+    "href": "/saas/subscriptions/rentals"
+   },
+   {
+    "title": "Schedule equipment maintenance",
+    "href": "/saas/manufacturing/maintenance"
+   },
+   {
+    "title": "Dispatch deliveries",
+    "href": "/saas/field/dispatch"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   }
+  ],
+  "coming": []
+ },
+ {
+  "code": "travel_agency",
+  "name": "Travel agency and tour operator",
+  "sector": "Services",
+  "description": "Trip quotes, bookings, supplier payments and customer instalments.",
+  "vocabulary": {
+   "customer": "Traveller",
+   "customers": "Travellers",
+   "item": "Trip",
+   "items": "Trips"
+  },
+  "kpis": [
+   "Trips booked",
+   "Margin %",
+   "Supplier balance",
+   "Deposits held"
+  ],
+  "roles": [
+   "Agency manager",
+   "Travel consultant",
+   "Accounts"
+  ],
+  "workflows": [
+   {
+    "title": "Add your customers",
+    "href": "/saas/crm/contacts"
+   },
+   {
+    "title": "Send quotes",
+    "href": "/saas/crm/quotes"
+   },
+   {
+    "title": "Run each job as a project",
+    "href": "/saas/projects"
+   },
+   {
+    "title": "Record supplier bills",
+    "href": "/saas/accounting/bills"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   }
+  ],
+  "coming": [
+   "Flight and hotel supplier feeds"
+  ]
+ },
+ {
+  "code": "recruitment",
+  "name": "Recruitment and staffing",
+  "sector": "Professional services",
+  "description": "Client jobs, candidate pipeline, placements, temp timesheets and billing.",
+  "vocabulary": {
+   "customer": "Client",
+   "customers": "Clients",
+   "item": "Placement",
+   "items": "Placements"
+  },
+  "kpis": [
+   "Open roles",
+   "Placements this month",
+   "Temp hours billed",
+   "Fee income"
+  ],
+  "roles": [
+   "Director",
+   "Recruiter",
+   "Payroll officer"
+  ],
+  "workflows": [
+   {
+    "title": "Add your customers",
+    "href": "/saas/crm/contacts"
+   },
+   {
+    "title": "Track candidates",
+    "href": "/saas/hr/recruitment"
+   },
+   {
+    "title": "Store client contracts",
+    "href": "/saas/projects/contracts"
+   },
+   {
+    "title": "Log time against jobs",
+    "href": "/saas/projects/timesheet"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   },
+   {
+    "title": "Run payroll",
+    "href": "/saas/hr/payroll"
+   }
+  ],
+  "coming": []
+ },
+ {
+  "code": "cleaning_facility",
+  "name": "Cleaning and facility management",
+  "sector": "Services",
+  "description": "Site contracts, crew rosters, recurring visits, supplies and monthly billing.",
+  "vocabulary": {
+   "customer": "Client",
+   "customers": "Clients",
+   "item": "Site",
+   "items": "Sites"
+  },
+  "kpis": [
+   "Active sites",
+   "Visits done",
+   "Crew hours",
+   "Supplies cost %"
+  ],
+  "roles": [
+   "Operations manager",
+   "Supervisor",
+   "Cleaner"
+  ],
+  "workflows": [
+   {
+    "title": "Store client contracts",
+    "href": "/saas/projects/contracts"
+   },
+   {
+    "title": "Set up recurring plans",
+    "href": "/saas/subscriptions/plans"
+   },
+   {
+    "title": "Send crews to jobs",
+    "href": "/saas/field/dispatch"
+   },
+   {
+    "title": "Track attendance",
+    "href": "/saas/hr/attendance"
+   },
+   {
+    "title": "Load your stock items",
+    "href": "/saas/inventory"
+   },
+   {
+    "title": "Run payroll",
+    "href": "/saas/hr/payroll"
+   }
+  ],
+  "coming": [
+   "Site checklists with photos"
+  ]
+ },
+ {
+  "code": "waste_recycling",
+  "name": "Waste and recycling",
+  "sector": "Services",
+  "description": "Collection routes, bins, weighed loads, recycled stock and customer billing.",
+  "vocabulary": {
+   "customer": "Customer",
+   "customers": "Customers",
+   "item": "Load",
+   "items": "Loads"
+  },
+  "kpis": [
+   "Collections today",
+   "Tonnes collected",
+   "Recycled stock",
+   "Overdue bills"
+  ],
+  "roles": [
+   "Operations manager",
+   "Route planner",
+   "Driver"
+  ],
+  "workflows": [
+   {
+    "title": "Set up recurring plans",
+    "href": "/saas/subscriptions/plans"
+   },
+   {
+    "title": "Send crews to jobs",
+    "href": "/saas/field/dispatch"
+   },
+   {
+    "title": "Register your vehicles",
+    "href": "/saas/field/vehicles"
+   },
+   {
+    "title": "Load your stock items",
+    "href": "/saas/inventory"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   }
+  ],
+  "coming": [
+   "Weighbridge tickets"
+  ]
+ },
+ {
+  "code": "photography_studio",
+  "name": "Photography and studio",
+  "sector": "Services",
+  "description": "Shoot bookings, packages, deposits, edits and print sales.",
+  "vocabulary": {
+   "customer": "Client",
+   "customers": "Clients",
+   "item": "Shoot",
+   "items": "Shoots"
+  },
+  "kpis": [
+   "Shoots booked",
+   "Deposits held",
+   "Edits pending",
+   "Average package"
+  ],
+  "roles": [
+   "Owner",
+   "Photographer",
+   "Editor"
+  ],
+  "workflows": [
+   {
+    "title": "Add your customers",
+    "href": "/saas/crm/contacts"
+   },
+   {
+    "title": "Set your services and take bookings",
+    "href": "/saas/scheduler/services"
+   },
+   {
+    "title": "Send quotes",
+    "href": "/saas/crm/quotes"
+   },
+   {
+    "title": "Run each job as a project",
+    "href": "/saas/projects"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   }
+  ],
+  "coming": [
+   "Client gallery delivery"
+  ]
+ },
+ {
+  "code": "car_rental",
+  "name": "Car rental",
+  "sector": "Transport",
+  "description": "Fleet, rental agreements, deposits, servicing and damage charges.",
+  "vocabulary": {
+   "customer": "Renter",
+   "customers": "Renters",
+   "item": "Car",
+   "items": "Cars"
+  },
+  "kpis": [
+   "Fleet utilisation %",
+   "Cars out",
+   "Overdue returns",
+   "Cars in service"
+  ],
+  "roles": [
+   "Branch manager",
+   "Rental agent",
+   "Mechanic"
+  ],
+  "workflows": [
+   {
+    "title": "Register your vehicles",
+    "href": "/saas/field/vehicles"
+   },
+   {
+    "title": "Rent out items and track returns",
+    "href": "/saas/subscriptions/rentals"
+   },
+   {
+    "title": "Schedule equipment maintenance",
+    "href": "/saas/manufacturing/maintenance"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   },
+   {
+    "title": "Add your staff and shifts",
+    "href": "/saas/hr"
+   }
+  ],
+  "coming": [
+   "Damage check-out and check-in photos"
+  ]
+ },
+ {
+  "code": "coworking",
+  "name": "Co-working space",
+  "sector": "Property",
+  "description": "Desk and office memberships, meeting room bookings and monthly billing.",
+  "vocabulary": {
+   "customer": "Member",
+   "customers": "Members",
+   "item": "Space",
+   "items": "Spaces"
+  },
+  "kpis": [
+   "Occupancy %",
+   "Members",
+   "Room bookings",
+   "Overdue fees"
+  ],
+  "roles": [
+   "Community manager",
+   "Front desk"
+  ],
+  "workflows": [
+   {
+    "title": "Add your customers",
+    "href": "/saas/crm/contacts"
+   },
+   {
+    "title": "Set up recurring plans",
+    "href": "/saas/subscriptions/plans"
+   },
+   {
+    "title": "Set your services and take bookings",
+    "href": "/saas/scheduler/services"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   }
+  ],
+  "coming": [
+   "Door access integration"
+  ]
+ },
+ {
+  "code": "water_utility",
+  "name": "Water supply and utility",
+  "sector": "Utilities",
+  "description": "Customer connections, meter readings, monthly billing and network maintenance.",
+  "vocabulary": {
+   "customer": "Customer",
+   "customers": "Customers",
+   "item": "Connection",
+   "items": "Connections"
+  },
+  "kpis": [
+   "Connections",
+   "Billed volume",
+   "Collection rate %",
+   "Leaks reported"
+  ],
+  "roles": [
+   "Utility manager",
+   "Meter reader",
+   "Field technician"
+  ],
+  "workflows": [
+   {
+    "title": "Add your customers",
+    "href": "/saas/crm/contacts"
+   },
+   {
+    "title": "Set up recurring plans",
+    "href": "/saas/subscriptions/plans"
+   },
+   {
+    "title": "Invoice and collect",
+    "href": "/saas/accounting/customers"
+   },
+   {
+    "title": "Send crews to jobs",
+    "href": "/saas/field/dispatch"
+   },
+   {
+    "title": "Schedule equipment maintenance",
+    "href": "/saas/manufacturing/maintenance"
+   },
+   {
+    "title": "Register fixed assets",
+    "href": "/saas/accounting/assets"
+   }
+  ],
+  "coming": [
+   "Meter reading import and tiered tariffs"
+  ]
+ }
+]
