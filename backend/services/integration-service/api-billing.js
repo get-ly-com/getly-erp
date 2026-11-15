@@ -113,20 +113,18 @@ const tenantRoutes = (app) => {
     } catch (error) { reply(res, error); }
   });
 
-  // Stripe Checkout in setup mode: the card is saved at Stripe, never here
+  // Stripe's billing portal, straight to "add a payment method": the card is saved at Stripe, never
+  // here, and becomes the customer's default for invoices. The webhook (customer.updated) records it.
+  // Uses the portal rather than Checkout so a restricted key without Checkout access still works.
   app.post('/api-billing/card', async (req, res) => {
     try {
       await asManager(req);
       if (!ready()) throw new BillingError('Card payments aren’t switched on yet', 503);
       const customer = await customerFor(req.tenantId);
-      const session = await stripe('POST', '/checkout/sessions', {
-        mode: 'setup',
+      const session = await stripe('POST', '/billing_portal/sessions', {
         customer,
-        currency: 'usd',
-        payment_method_types: ['card'],
-        success_url: `${APP_URL}/saas/api?tab=billing&card=added`,
-        cancel_url: `${APP_URL}/saas/api?tab=billing`,
-        metadata: { getly_tenant_id: req.tenantId, product: 'developer_api' }
+        return_url: `${APP_URL}/saas/api?tab=billing&card=added`,
+        flow_data: { type: 'payment_method_update', after_completion: { type: 'redirect', redirect: { return_url: `${APP_URL}/saas/api?tab=billing&card=added` } } }
       });
       res.json({ url: session.url });
     } catch (error) { reply(res, error); }
@@ -171,6 +169,20 @@ const webhookRoute = (app) => {
           // Retry any bill that failed for want of a card
           runCharges().catch((e) => console.error('[api billing run]', e.message));
         }
+      } else if (event.type === 'customer.updated' && obj.metadata?.product === 'developer_api'
+          && obj.invoice_settings?.default_payment_method
+          && event.data?.previous_attributes?.invoice_settings) {
+        // A card was added or changed in the billing portal
+        const pmId = obj.invoice_settings.default_payment_method;
+        const pm = typeof pmId === 'string' ? await stripe('GET', `/payment_methods/${pmId}`) : pmId;
+        const card = pm?.card || {};
+        await rpc('api_billing_set_card', {
+          p_customer: obj.id,
+          p_brand: card.brand || 'card',
+          p_last4: card.last4 || '????',
+          p_exp: card.exp_month ? `${String(card.exp_month).padStart(2, '0')}/${String(card.exp_year).slice(-2)}` : ''
+        });
+        runCharges().catch((e) => console.error('[api billing run]', e.message));
       } else if ((event.type === 'invoice.paid' || event.type === 'invoice.payment_failed') && obj.metadata?.product === 'developer_api') {
         await rpc('api_charge_update', {
           p_invoice: obj.id,
