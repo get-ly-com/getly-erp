@@ -8,6 +8,8 @@ export const SECTIONS = [
   { name: 'WhatsApp', path: '/saas/marketing/whatsapp' },
   { name: 'SMS', path: '/saas/marketing/sms' },
   { name: 'Landing pages', path: '/saas/marketing/pages' },
+  { name: 'Journeys', path: '/saas/marketing/journeys' },
+  { name: 'Behaviour', path: '/saas/marketing/behaviour' },
   { name: 'Personalize', path: '/saas/marketing/personalize' },
   { name: 'Attribution', path: '/saas/marketing/attribution' },
   { name: 'Unsubscribes', path: '/saas/marketing/audience' },

@@ -11,7 +11,7 @@ import { toast } from '@/components/Toast';
 import { downloadCsv } from '@/lib/csv';
 import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
-import { dayText, pctText } from '@/lib/marketing';
+import { RFM_LABEL, dayText, pctText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
 
@@ -32,7 +32,7 @@ const CHANNELS = [
 ] as const;
 const STAGES = [
   { key: 'new', label: 'New' }, { key: 'engaged', label: 'Engaged' },
-  { key: 'lead', label: 'Lead' }, { key: 'dormant', label: 'Gone quiet' }
+  { key: 'lead', label: 'Lead' }, { key: 'customer', label: 'Customer' }, { key: 'dormant', label: 'Gone quiet' }
 ];
 const FIELD_LABEL: Record<string, string> = { headline: 'Headline', text: 'Message', button: 'Button', url: 'Link (https://)' };
 const stageLabel = (s: string) => STAGES.find((x) => x.key === s)?.label || s;
@@ -44,7 +44,7 @@ type Traits = {
   email_ok: boolean; sms_ok: boolean; whatsapp_ok: boolean;
   score: number; stage: string; channel: string; source: string | null; last_seen: string | null;
 };
-type AudienceRule = { stages?: string[]; channels?: string[]; sources?: string[]; min_score?: number; max_score?: number };
+type AudienceRule = { stages?: string[]; channels?: string[]; sources?: string[]; min_score?: number; max_score?: number; rfm?: string[]; churn?: string; inactive_days?: number; last_event?: string };
 type Experience = {
   id: string; name: string; status: 'draft' | 'live' | 'paused'; priority: number;
   audience: AudienceRule; content: Record<string, Record<string, string>>; impressions: number; conversions: number; updated_at: string;
@@ -136,12 +136,16 @@ function audienceText(a: AudienceRule) {
   if (a.stages?.length) parts.push(a.stages.map(stageLabel).join(' or '));
   if (a.sources?.length) parts.push(`from ${a.sources.join(', ')}`);
   if (a.channels?.length) parts.push(`prefers ${a.channels.map(channelLabel).join(' or ')}`);
+  if (a.rfm?.length) parts.push(a.rfm.map((r) => RFM_LABEL[r] || r).join(' or '));
+  if (a.churn) parts.push(`${a.churn} churn risk`);
+  if (a.inactive_days) parts.push(`quiet ${a.inactive_days}+ days`);
+  if (a.last_event) parts.push(`last did ${a.last_event}`);
   if (a.min_score || (a.max_score != null && a.max_score < 100)) parts.push(`score ${a.min_score || 0}–${a.max_score ?? 100}`);
   return parts.length ? parts.join(', ') : 'Everyone';
 }
 
 function AudienceFields({ value, onChange }: { value: AudienceRule; onChange: (v: AudienceRule) => void }) {
-  const toggle = (key: 'stages' | 'channels', item: string) => {
+  const toggle = (key: 'stages' | 'channels' | 'rfm', item: string) => {
     const cur = value[key] || [];
     onChange({ ...value, [key]: cur.includes(item) ? cur.filter((x) => x !== item) : [...cur, item] });
   };
@@ -155,6 +159,16 @@ function AudienceFields({ value, onChange }: { value: AudienceRule; onChange: (v
         <div className={m.row}>{CHANNELS.slice(0, 4).map((c) => (
           <label key={c.key} className={m.check}><input type="checkbox" checked={!!value.channels?.includes(c.key)} onChange={() => toggle('channels', c.key)} />{c.label}</label>
         ))}</div></div>
+      <div><div className="stat-label">RFM group (customers, from invoices)</div>
+        <div className={m.row}>{Object.entries(RFM_LABEL).map(([k, v]) => (
+          <label key={k} className={m.check}><input type="checkbox" checked={!!value.rfm?.includes(k)} onChange={() => toggle('rfm', k)} />{v}</label>
+        ))}</div></div>
+      <div className={m.row}>
+        <label className={m.grow}>Churn risk<select value={value.churn || ''} onChange={(e) => onChange({ ...value, churn: e.target.value || undefined })}>
+          <option value="">Any</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+        <label className={m.grow}>Quiet for (days)<input type="number" min={0} value={value.inactive_days || 0} onChange={(e) => onChange({ ...value, inactive_days: Number(e.target.value) || undefined })} /></label>
+        <label className={m.grow}>Last thing they did<input value={value.last_event || ''} placeholder="cart_abandoned" onChange={(e) => onChange({ ...value, last_event: e.target.value || undefined })} /></label>
+      </div>
       <label>Came from (utm_source, comma separated)<input value={(value.sources || []).join(', ')} placeholder="linkedin, google, newsletter"
         onChange={(e) => onChange({ ...value, sources: e.target.value.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean) })} /></label>
       <div className={m.row}>
@@ -267,7 +281,10 @@ function People() {
             ['Website', `${peek.profile.visits} visits, ${peek.profile.forms} forms`],
             ['Can reach by', [peek.profile.email_ok && 'Email', peek.profile.sms_ok && 'SMS', peek.profile.whatsapp_ok && 'WhatsApp'].filter(Boolean).join(', ') || 'Website only'],
             ['Best channel', channelLabel(peek.profile.channel)],
-            ['Came from', peek.profile.source || '-']
+            ['Came from', peek.profile.source || '-'],
+            ['Purchases', (peek.profile as any).orders ? `${(peek.profile as any).orders} orders, ${Math.round((peek.profile as any).revenue).toLocaleString()} total` : 'None yet'],
+            ['RFM group', (peek.profile as any).rfm_segment ? `${RFM_LABEL[(peek.profile as any).rfm_segment]} (R${(peek.profile as any).rfm.r} F${(peek.profile as any).rfm.f} M${(peek.profile as any).rfm.m}) · churn risk ${(peek.profile as any).churn_risk}` : '-'],
+            ['Last action', (peek.profile as any).last_event || '-']
           ]} />
           <h3 className={m.title}>What they see right now</h3>
           {CHANNELS.map((c) => {

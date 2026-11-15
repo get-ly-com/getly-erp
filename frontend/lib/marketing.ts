@@ -92,3 +92,8 @@ export const utmFromUrl = () => {
   }
   return utm;
 };
+
+// RFM groups (marketing.profile_traits → rfm_segment)
+export const RFM_LABEL: Record<string, string> = {
+  champions: 'Champions', loyal: 'Loyal', new_customer: 'New customers', needs_attention: 'Need attention', at_risk: 'At risk', hibernating: 'Hibernating'
+};
