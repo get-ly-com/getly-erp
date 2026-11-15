@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { parseCsv } from '@/lib/csv';
 import { currentTenantId, rpc } from '@/lib/db';
+import { NestingPanel, SharePanel } from '@/components/RecordsExtras';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 
@@ -126,6 +127,8 @@ function RecordsApp() {
             <tbody>{balances.map((b) => <tr key={b.customer_id}><td>{b.customer}</td><td className="num"><strong>{b.balance}</strong></td></tr>)}</tbody></table>
         </div>
       )}
+
+      {rt?.delta && <TariffPanel rt={rt} canEdit={canEdit} onBilled={load} />}
 
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
         <input type="search" placeholder="Search records" aria-label="Search records" value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 280 }} />
@@ -292,6 +295,12 @@ function RecordDrawer({ record, rt, canEdit, busy, onClose, onChanged, onEdit, o
             </div>
           )}
 
+          {rt.code === 'cutting_list' && <NestingPanel record={record} />}
+
+          {rt.photos && canEdit && <SharePanel record={record} onChanged={onChanged} />}
+
+          {record.billed_invoice_id && <p className="muted small">Billed on an invoice. <a href={`/saas/accounting/invoice/${record.billed_invoice_id}`}>Open invoice</a></p>}
+
           <div><h3>History</h3>
             <ul className="plain small">{history.map((h, n) => <li key={n}>{new Date(h.at).toLocaleString()} · {h.by || 'Someone'} · {h.action.replace('_', ' ')}</li>)}</ul>
           </div>
@@ -341,3 +350,100 @@ function ImportCsv({ rt, onClose, onDone }: { rt: RecType; onClose: () => void; 
     </Modal>
   );
 }
+
+// Price bands for usage readings and the "bill unbilled usage" run (preview first, then invoices)
+function TariffPanel({ rt, canEdit, onBilled }: { rt: RecType; canEdit: boolean; onBilled: () => void }) {
+  const [tariff, setTariff] = useState<any | null | undefined>(undefined);
+  const [form, setForm] = useState<any | null>(null);
+  const [preview, setPreview] = useState<any | null>(null);
+  const { busy, run } = useSubmit();
+
+  const load = () => rpc('commerce', 'ir_tariff_get', { p_type: rt.code }).then(setTariff).catch(() => setTariff(null));
+  useEffect(() => { load(); }, [rt.code]);
+
+  const save = (event: FormEvent) => {
+    event.preventDefault();
+    run(async () => {
+      try {
+        const tiers = form.tiers.map((b: any, n: number) => ({ upto: n === form.tiers.length - 1 ? null : Number(b.upto), rate: Number(b.rate) }));
+        setTariff(await rpc('commerce', 'ir_tariff_save', { p_type: rt.code, p_unit: form.unit, p_fixed: Number(form.fixed_charge || 0), p_tiers: tiers, p_due_days: Number(form.due_days || 14) }));
+        setForm(null); toast.success('Tariff saved');
+      } catch (err: any) { toast.error('Could not save the tariff', { detail: err.message }); }
+    });
+  };
+  const bill = (confirm: boolean) => run(async () => {
+    try {
+      const result = await rpc('commerce', 'ir_bill', { p_type: rt.code, p_confirm: confirm });
+      if (confirm) { toast.success(`${result.invoices} invoice${result.invoices === 1 ? '' : 's'} raised`); setPreview(null); onBilled(); }
+      else setPreview(result);
+    } catch (err: any) { toast.error(confirm ? 'Could not raise the invoices' : 'Could not work out the bills', { detail: err.message }); }
+  });
+
+  if (tariff === undefined) return null;
+  const startForm = () => setForm(tariff ? { ...tariff, tiers: tariff.tiers.map((b: any) => ({ upto: b.upto ?? '', rate: b.rate })) }
+    : { unit: 'units', fixed_charge: 0, due_days: 14, tiers: [{ upto: 10, rate: 1 }, { upto: '', rate: 1.5 }] });
+  const total = (preview?.customers || []).reduce((s: number, c: any) => s + Number(c.total), 0);
+
+  return (
+    <div className="card stack">
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'baseline' }}>
+        <div>
+          <h2 style={{ margin: 0 }}>Tariff and billing</h2>
+          {tariff ? (
+            <p className="muted small" style={{ margin: 0 }}>
+              {Number(tariff.fixed_charge) > 0 && `Fixed ${tariff.fixed_charge} · `}
+              {tariff.tiers.map((b: any, n: number) => `${n === 0 ? 0 : tariff.tiers[n - 1].upto}${b.upto == null ? '+' : `–${b.upto}`} ${tariff.unit} at ${b.rate}`).join(' · ')}
+              {` · due in ${tariff.due_days} days`}
+            </p>
+          ) : <p className="muted small" style={{ margin: 0 }}>Set price bands to bill customers for what they use.</p>}
+        </div>
+        <div style={{ display: 'flex', gap: 8 }}>
+          {canEdit && <button onClick={startForm}>{tariff ? 'Edit tariff' : 'Set tariff'}</button>}
+          {canEdit && tariff && <button className="primary" disabled={busy} onClick={() => bill(false)}>Bill unbilled usage</button>}
+        </div>
+      </div>
+
+      {preview && (
+        preview.customers.length === 0 ? <p className="muted">Nothing to bill: every reading with usage is already on an invoice.</p> : (
+          <div className="stack">
+            <div className="table-wrap"><table>
+              <thead><tr><th>Customer</th><th className="num">Readings</th><th className="num">Usage</th><th className="num">Bill</th></tr></thead>
+              <tbody>{preview.customers.map((c: any) => <tr key={c.customer_id}><td>{c.customer}</td><td className="num">{c.readings}</td><td className="num">{c.usage} {tariff.unit}</td><td className="num"><strong>{Number(c.total).toFixed(2)}</strong></td></tr>)}</tbody>
+            </table></div>
+            <div className="actions">
+              <button onClick={() => setPreview(null)}>Cancel</button>
+              <button className="primary" disabled={busy} onClick={() => bill(true)}>Raise {preview.customers.filter((c: any) => c.total > 0).length} invoices ({total.toFixed(2)})</button>
+            </div>
+          </div>
+        )
+      )}
+
+      {form && (
+        <Modal title="Tariff" onClose={() => setForm(null)}>
+          <form className="stack" onSubmit={save}>
+            <label className="field">Unit<input value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })} placeholder="m3, kWh, litres" /></label>
+            <label className="field">Fixed charge per bill<input type="number" step="any" min="0" value={form.fixed_charge} onChange={(e) => setForm({ ...form, fixed_charge: e.target.value })} /></label>
+            <div className="stack">
+              <strong>Price bands</strong>
+              {form.tiers.map((b: any, n: number) => {
+                const last = n === form.tiers.length - 1;
+                const setBand = (k: string, v: string) => setForm({ ...form, tiers: form.tiers.map((x: any, i: number) => (i === n ? { ...x, [k]: v } : x)) });
+                return (
+                  <div key={n} style={{ display: 'flex', gap: 8, alignItems: 'end' }}>
+                    <label className="field">{last ? 'Everything above' : 'Up to'}{last ? <input disabled value={n === 0 ? 0 : form.tiers[n - 1].upto} /> : <input type="number" step="any" required value={b.upto} onChange={(e) => setBand('upto', e.target.value)} />}</label>
+                    <label className="field">Price per unit<input type="number" step="any" min="0" required value={b.rate} onChange={(e) => setBand('rate', e.target.value)} /></label>
+                    {form.tiers.length > 1 && <button type="button" className="ghost" aria-label="Remove band" onClick={() => setForm({ ...form, tiers: form.tiers.filter((_: any, i: number) => i !== n) })}>Remove</button>}
+                  </div>
+                );
+              })}
+              {form.tiers.length < 12 && <button type="button" className="ghost" onClick={() => setForm({ ...form, tiers: [...form.tiers.slice(0, -1), { upto: '', rate: form.tiers[form.tiers.length - 1].rate }, form.tiers[form.tiers.length - 1]] })}>Add band</button>}
+            </div>
+            <label className="field">Invoice due after (days)<input type="number" min="0" max="120" value={form.due_days} onChange={(e) => setForm({ ...form, due_days: e.target.value })} /></label>
+            <div className="actions"><button type="button" onClick={() => setForm(null)}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+          </form>
+        </Modal>
+      )}
+    </div>
+  );
+}
+

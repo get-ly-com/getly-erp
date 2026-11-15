@@ -126,6 +126,8 @@ RT = {
         T("site_check", "Site checklist", "customer", [F("area", "Area", required=True), F("floors", "Floors done", "check"), F("washrooms", "Washrooms done", "check"), F("bins", "Bins emptied", "check"), F("issues", "Issues", "longtext")], sign=True, photos=True)],
     "waste_recycling": [
         T("weighbridge", "Weighbridge ticket", "customer", [F("vehicle", "Vehicle", required=True), F("material", "Material", "select", ["General waste", "Paper", "Plastic", "Metal", "Glass", "Organic", "Construction"], True), F("gross_kg", "Gross (kg)", "number", required=True), F("tare_kg", "Tare (kg)", "number", required=True)])],
+    "photography_studio": [
+        T("gallery", "Client gallery", "customer", [F("shoot", "Shoot", required=True), F("shot_on", "Shot on", "date"), F("note", "Note to the client", "longtext")], photos=True)],
     "car_rental": [
         T("vehicle_check", "Check-out and check-in", "customer", [F("vehicle", "Vehicle registration", required=True), F("direction", "Check", "select", ["Out", "In"], True), F("odometer", "Odometer", "number"), F("fuel", "Fuel", "select", ["Empty", "1/4", "1/2", "3/4", "Full"]), F("damage", "Damage noted", "longtext")], sign=True, photos=True)],
     "water_utility": [
@@ -134,11 +136,8 @@ RT = {
 # What the records engine now covers; anything left needs a separate integration or build.
 STILL_COMING = {
     "childcare": ["Parent app"],
-    "steel_fabrication": ["Automatic nesting optimisation"],
     "travel_agency": ["Flight and hotel supplier feeds"],
-    "photography_studio": ["Client gallery delivery"],
     "coworking": ["Door access integration"],
-    "water_utility": ["Tiered tariff billing"],
 }
 for p in packs:
     types = RT.get(p["code"])

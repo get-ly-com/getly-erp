@@ -1089,9 +1089,7 @@
     "href": "/saas/accounting/records"
    }
   ],
-  "coming": [
-   "Automatic nesting optimisation"
-  ],
+  "coming": [],
   "record_types": [
    {
     "code": "cutting_list",
@@ -2022,10 +2020,39 @@
    {
     "title": "Invoice and collect",
     "href": "/saas/accounting/customers"
+   },
+   {
+    "title": "Keep records: Client gallery",
+    "href": "/saas/accounting/records"
    }
   ],
-  "coming": [
-   "Client gallery delivery"
+  "coming": [],
+  "record_types": [
+   {
+    "code": "gallery",
+    "name": "Client gallery",
+    "link": "customer",
+    "sign": false,
+    "photos": true,
+    "fields": [
+     {
+      "key": "shoot",
+      "label": "Shoot",
+      "type": "text",
+      "required": true
+     },
+     {
+      "key": "shot_on",
+      "label": "Shot on",
+      "type": "date"
+     },
+     {
+      "key": "note",
+      "label": "Note to the client",
+      "type": "longtext"
+     }
+    ]
+   }
   ]
  },
  {
@@ -2222,9 +2249,7 @@
     "href": "/saas/accounting/records"
    }
   ],
-  "coming": [
-   "Tiered tariff billing"
-  ],
+  "coming": [],
   "record_types": [
    {
     "code": "meter_reading",
