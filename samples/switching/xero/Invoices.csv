@@ -1,0 +1,5 @@
+*ContactName,EmailAddress,*InvoiceNumber,Reference,*InvoiceDate,*DueDate,Total,InvoiceAmountPaid,InvoiceAmountDue,InventoryItemCode,*Description,*Quantity,*UnitAmount,*AccountCode,*TaxType,Currency,Status
+Basket Case,info@basketcase.example,INV-0001,PO 1,1 Oct 2026,31 Oct 2026,"1,500.00",0.00,"1,500.00",,Gift hampers,10,100.00,200,20% (VAT on Income),GBP,AUTHORISED
+Basket Case,info@basketcase.example,INV-0001,PO 1,1 Oct 2026,31 Oct 2026,"1,500.00",0.00,"1,500.00",,Delivery,1,500.00,200,20% (VAT on Income),GBP,AUTHORISED
+Bayside Club,secretary@bayside.example,INV-0002,,15 Oct 2026,14 Nov 2026,"2,000.00",750.00,"1,250.00",,Event catering,1,"2,000.00",200,20% (VAT on Income),GBP,AUTHORISED
+Boom FM,,INV-0003,,20 Sep 2026,20 Oct 2026,900.00,900.00,0.00,,Ads,1,900.00,200,20% (VAT on Income),GBP,PAID

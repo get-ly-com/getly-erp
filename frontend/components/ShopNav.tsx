@@ -1,0 +1,114 @@
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+
+export const SECTIONS = [
+  { name: 'Overview', path: '/saas/shop' },
+  { name: 'Register', path: '/saas/shop/register' },
+  { name: 'Orders', path: '/saas/shop/orders' },
+  { name: 'Tables', path: '/saas/shop/floor' },
+  { name: 'Kitchen', path: '/saas/shop/kitchen' },
+  { name: 'Delivery', path: '/saas/shop/delivery' },
+  { name: 'Channels', path: '/saas/shop/channels' },
+  { name: 'Shipping', path: '/saas/shop/shipping' },
+  { name: 'Food cost', path: '/saas/shop/food-cost' },
+  { name: 'Products', path: '/saas/shop/products' },
+  { name: 'Discounts', path: '/saas/shop/discounts' },
+  { name: 'Gift cards', path: '/saas/shop/gift-cards' },
+  { name: 'Instalments', path: '/saas/shop/instalments' },
+  { name: 'Pharmacy', path: '/saas/shop/pharmacy' },
+  { name: 'Scale', path: '/saas/shop/scale' },
+  { name: 'Jewellery', path: '/saas/shop/jewellery' },
+  { name: 'Parking', path: '/saas/shop/parking' },
+  { name: 'Parking tools', path: '/saas/shop/parking-tools' },
+  { name: 'Car wash', path: '/saas/shop/car-wash' },
+  { name: 'Car wash tools', path: '/saas/shop/car-wash-tools' },
+  { name: 'Shelf labels', path: '/saas/shop/labels' },
+  { name: 'Abandoned carts', path: '/saas/shop/abandoned' }, { name: 'Reviews', path: '/saas/shop/reviews' },
+  { name: 'Cash drawer', path: '/saas/shop/shifts' },
+  { name: 'Settings', path: '/saas/shop/settings' }
+];
+
+export default function ShopNav() {
+  const { pathname } = useRouter();
+  return (
+    <nav className="subnav" aria-label="Shop">
+      {SECTIONS.map(({ name, path }) => (
+        <Link key={path} href={path} className={pathname === path ? 'active' : ''} aria-current={pathname === path ? 'page' : undefined}>{name}</Link>
+      ))}
+    </nav>
+  );
+}
+
+// Order status: [badge class, label]
+export const ORDER_STATUS: Record<string, [string, string]> = {
+  new: ['new', 'New'],
+  paid: ['paid', 'Paid'],
+  packed: ['pending', 'Packed'],
+  shipped: ['delivered', 'Shipped'],
+  cancelled: ['cancelled', 'Cancelled'],
+  refunded: ['void', 'Refunded']
+};
+
+export const PAY_METHOD: Record<string, string> = {
+  card_online: 'Card online',
+  bank_transfer: 'Bank transfer',
+  pay_on_delivery: 'Pay on delivery',
+  register: 'In store'
+};
+
+export const TENDER: Record<string, string> = { cash: 'Cash', card: 'Card', bank: 'Bank transfer', online: 'Card online', gift_card: 'Gift card' };
+
+export const StatusBadge = ({ status }: { status: string }) => {
+  const [tone, label] = ORDER_STATUS[status] || ['', status];
+  return <span className={`badge ${tone}`}>{label}</span>;
+};
+
+export const amount = (value: number | string | null | undefined, currency?: string) => {
+  try {
+    return Number(value || 0).toLocaleString(undefined, { style: 'currency', currency: currency || 'USD' });
+  } catch {
+    return Number(value || 0).toFixed(2);
+  }
+};
+
+// Two-decimal sums without floating point drift
+export const cents = (value: number) => Math.round((value + Number.EPSILON) * 100) / 100;
+
+const esc = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+
+// Opens a plain receipt in a new window and asks the browser to print it
+export function printReceipt(detail: any) {
+  const o = detail.order;
+  const cur = o.currency;
+  const rows = (detail.lines || []).map((l: any) => `
+    <tr><td>${esc(l.quantity)} x ${esc(l.name)}${Number(l.discount) > 0 ? `<br><small>Discount -${esc(amount(l.discount, cur))}</small>` : ''}</td>
+    <td class="n">${esc(amount(l.net, cur))}</td></tr>`).join('');
+  const pays = (detail.payments || []).map((p: any) => `
+    <tr><td>${esc(TENDER[p.method] || p.method)}${p.tendered ? ` (taken ${esc(amount(p.tendered, cur))})` : ''}</td><td class="n">${esc(amount(p.amount, cur))}</td></tr>
+    ${Number(p.change) > 0 ? `<tr><td>Change</td><td class="n">${esc(amount(p.change, cur))}</td></tr>` : ''}`).join('');
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Receipt ${esc(o.number)}</title>
+    <style>body{font:13px/1.45 system-ui,sans-serif;max-width:320px;margin:16px auto;color:#111}h1{font-size:16px;margin:0 0 2px;text-align:center}
+    p{margin:0;text-align:center;color:#555}table{width:100%;border-collapse:collapse;margin-top:12px}td{padding:3px 0;vertical-align:top}
+    .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.t td{border-top:1px solid #999;font-weight:700}small{color:#666}</style></head>
+    <body><h1>${esc(detail.shop_name)}</h1><p>${o.channel === 'pos' ? 'Sale' : 'Order'} #${esc(o.number)} · ${esc(new Date(o.created_at).toLocaleString())}</p>
+    ${detail.invoice ? `<p>Invoice ${esc(detail.invoice.number)}</p>` : ''}
+    <table>${rows}
+    <tr class="t"><td>Subtotal</td><td class="n">${esc(amount(o.subtotal, cur))}</td></tr>
+    ${Number(o.shipping) > 0 ? `<tr><td>Shipping</td><td class="n">${esc(amount(o.shipping, cur))}</td></tr>` : ''}
+    <tr><td>Tax</td><td class="n">${esc(amount(o.tax, cur))}</td></tr>
+    ${Number(o.points_value) > 0 ? `<tr><td>Points used (${esc(o.points_redeemed)})</td><td class="n">-${esc(amount(o.points_value, cur))}</td></tr>` : ''}
+    <tr class="t"><td>Total</td><td class="n">${esc(amount(Number(o.total) - Number(o.points_value), cur))}</td></tr>
+    ${pays}
+    ${Number(o.refunded) > 0 ? `<tr><td>Refunded</td><td class="n">-${esc(amount(o.refunded, cur))}</td></tr>` : ''}
+    </table>
+    ${o.points_earned > 0 ? `<p style="margin-top:10px">${esc(o.customer_name)} earned ${esc(o.points_earned)} points</p>` : ''}
+    <p style="margin-top:14px">Thank you</p></body></html>`;
+  const win = window.open('', '_blank', 'width=380,height=640');
+  if (!win) return false;
+  win.document.open();
+  win.document.write(html);
+  win.document.close();
+  win.focus();
+  win.setTimeout(() => win.print(), 150);
+  return true;
+}
