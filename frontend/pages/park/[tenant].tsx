@@ -43,7 +43,13 @@ export default function ParkBooking() {
   useEffect(() => { if (tenant) pub('pk_public_can_pay', { p_tenant: tenant }).then((v: any) => setCanPay(!!v)).catch(() => setCanPay(false)); }, [tenant]);
   const payNow = async () => {
     setBusy(true); setProblem('');
-    try { const r = await pub('pk_public_pay', { p_tenant: tenant, p_code: done.code }); window.location.href = `/pay/${r.token}`; }
+    try {
+      const r = await pub('pk_public_pay', { p_tenant: tenant, p_code: done.code });
+      // Only leave the page when card payments are actually switched on for this server
+      const info = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/pay/${r.token}`, { cache: 'no-store' }).then((x) => x.json()).catch(() => null);
+      if (!info?.ready) { setCanPay(false); setProblem('Card payment isn’t available right now. Please pay when you arrive.'); setBusy(false); return; }
+      window.location.href = `/pay/${r.token}`;
+    }
     catch (err: any) { setProblem(err.message); setBusy(false); }
   };
 
