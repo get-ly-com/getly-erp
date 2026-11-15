@@ -9,7 +9,8 @@ import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { downloadCsv } from '@/lib/csv';
-import { rpc } from '@/lib/db';
+import { currentTenantId, rpc } from '@/lib/db';
+import { getSupabase } from '@/lib/supabase';
 import { dayText, pctText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
@@ -284,56 +285,209 @@ function People() {
   );
 }
 
-const PLATFORMS = [
-  { key: 'meta', label: 'Facebook and Instagram', file: 'meta-custom-audience', head: ['email', 'phone'], where: 'Meta Ads Manager → Audiences → Create audience → Custom audience → Customer list' },
-  { key: 'google', label: 'Google Ads', file: 'google-customer-match', head: ['Email', 'Phone'], where: 'Google Ads → Tools → Audience manager → Customer lists → Upload (hashed)' },
-  { key: 'tiktok', label: 'TikTok', file: 'tiktok-custom-audience', head: ['email_sha256', 'phone_sha256'], where: 'TikTok Ads Manager → Assets → Audiences → Custom audience → Customer file (SHA256)' }
+type Field = { key: string; label: string; secret?: boolean; optional?: boolean; hint?: string };
+type PlatformDef = { key: string; label: string; account: string; accountHint: string; fields: Field[]; file?: { name: string; head: string[]; where: string }; docs: string };
+const PLATFORMS: PlatformDef[] = [
+  { key: 'meta', label: 'Facebook and Instagram', account: 'Ad account ID', accountHint: 'act_1234567890 or just the digits',
+    fields: [{ key: 'access_token', label: 'System user access token', secret: true, hint: 'Business settings → System users → Generate token with ads_management' }],
+    file: { name: 'meta-custom-audience', head: ['email', 'phone'], where: 'Ads Manager → Audiences → Custom audience → Customer list' },
+    docs: 'https://developers.facebook.com/docs/marketing-api/audiences/guides/custom-audiences' },
+  { key: 'google', label: 'Google Ads', account: 'Customer ID', accountHint: '123-456-7890',
+    fields: [
+      { key: 'login_customer_id', label: 'Manager (MCC) ID', optional: true, hint: 'Only if you sign in through a manager account' },
+      { key: 'developer_token', label: 'Developer token', secret: true },
+      { key: 'client_id', label: 'OAuth client ID', secret: true },
+      { key: 'client_secret', label: 'OAuth client secret', secret: true },
+      { key: 'refresh_token', label: 'Refresh token', secret: true }
+    ],
+    file: { name: 'google-customer-match', head: ['Email', 'Phone'], where: 'Tools → Audience manager → Customer lists → Upload (hashed)' },
+    docs: 'https://developers.google.com/google-ads/api/docs/remarketing/audience-segments/customer-match/get-started' },
+  { key: 'tiktok', label: 'TikTok', account: 'Advertiser ID', accountHint: '7012345678901234567',
+    fields: [{ key: 'access_token', label: 'Long-term access token', secret: true, hint: 'TikTok for Business developer app with Audience Management' }],
+    file: { name: 'tiktok-custom-audience', head: ['email_sha256', 'phone_sha256'], where: 'Assets → Audiences → Custom audience → Customer file (SHA256)' },
+    docs: 'https://business-api.tiktok.com/portal/docs?id=1739940570793985' },
+  { key: 'snapchat', label: 'Snapchat', account: 'Ad account ID', accountHint: 'The UUID in Ads Manager',
+    fields: [{ key: 'client_id', label: 'OAuth client ID', secret: true }, { key: 'client_secret', label: 'OAuth client secret', secret: true }, { key: 'refresh_token', label: 'Refresh token', secret: true }],
+    docs: 'https://developers.snap.com/api/marketing-api/Ads-API/audience-match' },
+  { key: 'x', label: 'X (Twitter)', account: 'Ads account ID', accountHint: '18ce54d4x5t',
+    fields: [{ key: 'consumer_key', label: 'API key', secret: true }, { key: 'consumer_secret', label: 'API key secret', secret: true },
+      { key: 'access_token', label: 'Access token', secret: true }, { key: 'access_secret', label: 'Access token secret', secret: true }],
+    docs: 'https://developer.x.com/en/docs/x-ads-api/audiences/overview' },
+  { key: 'linkedin', label: 'LinkedIn', account: 'Ad account ID', accountHint: '508123456',
+    fields: [{ key: 'access_token', label: 'Access token (rw_ads, rw_dmp_segments)', secret: true },
+      { key: 'client_id', label: 'Client ID', secret: true, optional: true, hint: 'With a refresh token, Get-ly renews the access token itself' },
+      { key: 'client_secret', label: 'Client secret', secret: true, optional: true }, { key: 'refresh_token', label: 'Refresh token', secret: true, optional: true }],
+    docs: 'https://learn.microsoft.com/en-us/linkedin/marketing/matched-audiences/create-and-manage-segments' },
+  { key: 'amazon', label: 'Amazon Ads', account: 'Profile ID', accountHint: 'From the Amazon Ads profiles list',
+    fields: [
+      { key: 'region', label: 'Region (na, eu or fe)', optional: true }, { key: 'country', label: 'Country code', optional: true, hint: 'Two letters, like US or GB' },
+      { key: 'audience_id', label: 'DSP audience ID', hint: 'Make a hashed-records audience in Amazon DSP first' },
+      { key: 'client_id', label: 'Login with Amazon client ID', secret: true }, { key: 'client_secret', label: 'Client secret', secret: true }, { key: 'refresh_token', label: 'Refresh token', secret: true }
+    ],
+    docs: 'https://advertising.amazon.com/API/docs/en-us/dsp-audiences' }
 ];
+const platformLabel = (k: string) => PLATFORMS.find((p) => p.key === k)?.label || k;
+
+type AdConn = { platform: string; account_id: string; config: Record<string, string>; has_keys: boolean; status: string; account_name: string | null; last_error: string | null; checked_at: string | null };
+type AdSync = { id: string; platform: string; name: string; status: string; matched: number; uploaded: number; error: string | null; created_at: string };
+
+async function adsApi(body: Record<string, unknown>) {
+  const [{ data }, tenant] = await Promise.all([getSupabase().auth.getSession(), currentTenantId()]);
+  const response = await fetch('/api/marketing/ads', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token || ''}` },
+    body: JSON.stringify({ ...body, tenant })
+  });
+  const out = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(out?.error || 'That didn’t work. Please try again.');
+  return out;
+}
 
 function AdAudiences() {
+  const account = useAccount();
   const [audience, setAudience] = useState<AudienceRule>({ stages: ['engaged', 'lead'] });
+  const [name, setName] = useState('Get-ly engaged and leads');
   const [result, setResult] = useState<{ matched: number; rows: { email: string | null; phone: string | null }[] } | null>(null);
+  const [state, setState] = useState<{ connections: AdConn[]; syncs: AdSync[] } | null>(null);
+  const [connecting, setConnecting] = useState<PlatformDef | null>(null);
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
+
+  const loadState = useCallback(async () => {
+    try { setState(await rpc('marketing', 'ad_connections_list')); } catch (err: any) { setError(err.message); }
+  }, []);
+  useEffect(() => { loadState(); }, [loadState]);
+  useEffect(() => { setResult(null); }, [audience]);
 
   const build = () => run(async () => {
     try { setResult(await rpc('marketing', 'ad_audience', { p_audience: audience })); setError(''); }
     catch (err: any) { setError(err.message); }
   });
-  useEffect(() => { setResult(null); }, [audience]);
-
-  const download = (p: typeof PLATFORMS[number]) => {
-    if (!result) return;
-    downloadCsv(`${p.file}-${new Date().toISOString().slice(0, 10)}.csv`, [p.head, ...result.rows.map((r) => [r.email || '', r.phone || ''])]);
-    toast.success('Downloaded', { detail: `Upload it in ${p.where}.` });
+  const download = (p: PlatformDef) => {
+    if (!result || !p.file) return;
+    downloadCsv(`${p.file.name}-${new Date().toISOString().slice(0, 10)}.csv`, [p.file.head, ...result.rows.map((r) => [r.email || '', r.phone || ''])]);
+    toast.success('Downloaded', { detail: `Upload it in ${p.file.where}.` });
   };
+  const check = (p: PlatformDef) => run(async () => {
+    try {
+      const out = await adsApi({ action: 'check', platform: p.key });
+      if (out.ok) toast.success(`${p.label} is connected`, { detail: out.account_name });
+      else toast.error(`${p.label} said no`, { detail: out.error });
+    } catch (err: any) { toast.error('Couldn’t check', { detail: err.message }); }
+    loadState();
+  });
+  const sync = (p: PlatformDef) => run(async () => {
+    try {
+      const out = await adsApi({ action: 'sync', platform: p.key, name, audience });
+      if (out.ok) toast.success(`Sent to ${p.label}`, { detail: `${out.uploaded} people uploaded. Matching takes the platform up to 48 hours.` });
+      else toast.error(`${p.label} didn’t take it`, { detail: out.error });
+    } catch (err: any) { toast.error('Couldn’t send', { detail: err.message }); }
+    loadState();
+  });
+  const disconnect = (p: PlatformDef) => run(async () => {
+    if (!window.confirm(`Disconnect ${p.label}? The saved keys are deleted. Audiences already on ${p.label} stay there.`)) return;
+    try { await rpc('marketing', 'ad_disconnect', { p_platform: p.key }); toast.info('Disconnected'); loadState(); }
+    catch (err: any) { toast.error('Couldn’t disconnect', { detail: err.message }); }
+  });
 
+  const conn = (k: string) => state?.connections.find((c) => c.platform === k);
   return (
-    <div className={m.grid}>
-      <div className="card"><div className={m.fields}>
-        <h3 className={m.title}>Pick the segment</h3>
-        <AudienceFields value={audience} onChange={setAudience} />
-        {error && <ErrorNotice message={error} />}
-        <div className="form-actions"><button className="primary" onClick={build} disabled={busy}>Build audience</button></div>
-      </div></div>
-      <div className="card">
-        {!result ? <EmptyState icon="inbox" title="Build a segment to export it" line="Emails and phone numbers are hashed with SHA-256 in the database, the way Meta, Google and TikTok ask for them. Plain addresses never leave Get-ly." /> : (
-          <div className={m.fields}>
-            <div className="stats">
-              <div className="card"><div className="stat-label">People in the segment</div><div className="stat-value">{result.matched}</div></div>
-              <div className="card"><div className="stat-label">Matchable on ad platforms</div><div className="stat-value">{result.rows.length}</div><span className="muted">Have an email or phone, not unsubscribed</span></div>
-            </div>
-            {result.rows.length === 0 ? <p className={m.hint}>Nobody in this segment has an email or phone yet. Anonymous visitors can’t be sent to ad platforms.</p>
-              : PLATFORMS.map((p) => (
-                <div key={p.key} className={m.block}>
-                  <div className={m.blockHead}><strong>{p.label}</strong><button className="small" onClick={() => download(p)}>Download file</button></div>
-                  <span className={m.hint}>{p.where}</span>
+    <div className="stack">
+      <div className={m.grid}>
+        <div className="card"><div className={m.fields}>
+          <h3 className={m.title}>1. Pick the segment</h3>
+          <label>Audience name on the ad platforms<input value={name} onChange={(e) => setName(e.target.value)} maxLength={100} /></label>
+          <span className={m.hint}>Sending again with the same name adds to the same audience instead of making a new one.</span>
+          <AudienceFields value={audience} onChange={setAudience} />
+          {error && <ErrorNotice message={error} />}
+          <div className="form-actions"><button className="primary" onClick={build} disabled={busy}>Count people</button></div>
+          {result && <div className="stats">
+            <div className="card"><div className="stat-label">In the segment</div><div className="stat-value">{result.matched}</div></div>
+            <div className="card"><div className="stat-label">Matchable</div><div className="stat-value">{result.rows.length}</div><span className="muted">Email or phone, not unsubscribed</span></div>
+          </div>}
+        </div></div>
+        <div className="card"><div className={m.fields}>
+          <h3 className={m.title}>2. Send it to your ad accounts</h3>
+          <span className={m.hint}>Each company connects its own accounts with its own keys. Emails and phones are SHA-256 hashed before they leave Get-ly.</span>
+          {PLATFORMS.map((p) => {
+            const c = conn(p.key);
+            return (
+              <div key={p.key} className={m.block}>
+                <div className={m.blockHead}>
+                  <strong>{p.label}</strong>
+                  {c && <span className={`badge ${c.status === 'ok' ? 'paid' : c.status === 'error' ? 'failed' : 'draft'}`}>{c.status === 'ok' ? 'Connected' : c.status === 'error' ? 'Problem' : 'Not checked'}</span>}
                 </div>
-              ))}
-            <p className={m.hint}>Ad platforms need at least 100 to 1,000 matched people before they show ads to a list. Only upload people who agreed to marketing under your privacy policy.</p>
-          </div>
-        )}
+                {c && <span className="small muted">{c.account_name || c.account_id}{c.last_error ? ` · ${c.last_error}` : ''}</span>}
+                <div className={m.row}>
+                  {c ? <>
+                    <button className="small primary" disabled={busy || !name.trim()} onClick={() => sync(p)}>Send audience</button>
+                    {account?.isManager && <button className="small" disabled={busy} onClick={() => check(p)}>Check</button>}
+                    {account?.isManager && <button className="small ghost" disabled={busy} onClick={() => setConnecting(p)}>Edit</button>}
+                    {account?.isManager && <button className="small ghost" disabled={busy} onClick={() => disconnect(p)}>Disconnect</button>}
+                  </> : account?.isManager ? <button className="small" onClick={() => setConnecting(p)}>Connect</button> : <span className="muted small">An owner or admin connects this</span>}
+                  {p.file && result && result.rows.length > 0 && <button className="small ghost" onClick={() => download(p)}>Download file</button>}
+                </div>
+              </div>
+            );
+          })}
+        </div></div>
       </div>
+      {!!state?.syncs.length && (
+        <div className="card table-wrap"><table>
+          <thead><tr><th>Audience</th><th>Platform</th><th>Uploaded</th><th>When</th><th>Result</th></tr></thead>
+          <tbody>{state.syncs.map((s) => (
+            <tr key={s.id}>
+              <td><strong>{s.name}</strong></td>
+              <td>{platformLabel(s.platform)}</td>
+              <td>{s.uploaded} of {s.matched}</td>
+              <td>{dayText(s.created_at)}</td>
+              <td><span className={`badge ${s.status === 'done' ? 'paid' : s.status === 'failed' ? 'failed' : 'draft'}`}>{s.status === 'done' ? 'Sent' : s.status === 'failed' ? 'Failed' : 'Sending'}</span>{s.error && <div className="muted small">{s.error}</div>}</td>
+            </tr>
+          ))}</tbody>
+        </table></div>
+      )}
+      <p className={m.hint}>Ad platforms need roughly 100 to 1,000 matched people before they show ads to a list. Only send people who agreed to marketing under your privacy policy.</p>
+      {connecting && <ConnectModal platform={connecting} existing={conn(connecting.key)} onClose={() => setConnecting(null)} onDone={() => { setConnecting(null); loadState(); }} />}
     </div>
+  );
+}
+
+function ConnectModal({ platform, existing, onClose, onDone }: { platform: PlatformDef; existing?: AdConn; onClose: () => void; onDone: () => void }) {
+  const [accountId, setAccountId] = useState(existing?.account_id || '');
+  const [values, setValues] = useState<Record<string, string>>(existing?.config || {});
+  const [error, setError] = useState('');
+  const { busy, run } = useSubmit();
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    run(async () => {
+      const config: Record<string, string> = {};
+      const secrets: Record<string, string> = {};
+      platform.fields.forEach((f) => { const v = (values[f.key] || '').trim(); if (v) (f.secret ? secrets : config)[f.key] = v; });
+      try {
+        await rpc('marketing', 'ad_save_connection', { p_platform: platform.key, p_account: accountId, p_config: config, p_secrets: secrets });
+        const out = await adsApi({ action: 'check', platform: platform.key }).catch((err) => ({ ok: false, error: err.message }));
+        if (out.ok) toast.success(`${platform.label} connected`, { detail: out.account_name });
+        else toast.error(`Saved, but ${platform.label} said no`, { detail: out.error });
+        onDone();
+      } catch (err: any) { setError(err.message); }
+    });
+  };
+  return (
+    <Modal title={`Connect ${platform.label}`} onClose={onClose}>
+      <form onSubmit={submit} className={m.fields}>
+        <label>{platform.account}<input value={accountId} onChange={(e) => setAccountId(e.target.value)} placeholder={platform.accountHint} required /></label>
+        {platform.fields.map((f) => (
+          <label key={f.key}>{f.label}{f.optional ? ' (optional)' : ''}
+            <input type={f.secret ? 'password' : 'text'} autoComplete="off" value={values[f.key] || ''}
+              placeholder={f.secret && existing?.has_keys ? 'Saved. Leave blank to keep it.' : ''}
+              onChange={(e) => setValues({ ...values, [f.key]: e.target.value })} required={!f.optional && !(f.secret && existing?.has_keys)} />
+            {f.hint && <span className={m.hint}>{f.hint}</span>}
+          </label>
+        ))}
+        <span className={m.hint}>Use your own live keys. They’re stored encrypted and only the server can read them. <a href={platform.docs} target="_blank" rel="noreferrer">Where to find them</a></span>
+        {error && <ErrorNotice message={error} />}
+        <div className="form-actions"><button className="primary" disabled={busy}>Save and check</button><button type="button" onClick={onClose}>Cancel</button></div>
+      </form>
+    </Modal>
   );
 }
