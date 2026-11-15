@@ -5,14 +5,18 @@ import { useRouter } from 'next/router';
 // lib/nav.ts can list SECTIONS like any other product.
 export const SECTIONS = [
   { name: 'Campaigns', path: '/saas/marketing' },
+  { name: 'Emails', path: '/saas/marketing/email-builder' },
   { name: 'WhatsApp', path: '/saas/marketing/whatsapp' },
   { name: 'SMS', path: '/saas/marketing/sms' },
+  { name: 'MMS', path: '/saas/marketing/mms' },
+  { name: 'Push', path: '/saas/marketing/push' },
   { name: 'Landing pages', path: '/saas/marketing/pages' },
   { name: 'Journeys', path: '/saas/marketing/journeys' },
   { name: 'Behaviour', path: '/saas/marketing/behaviour' },
   { name: 'Personalize', path: '/saas/marketing/personalize' },
   { name: 'Content', path: '/saas/marketing/content' },
   { name: 'Performance', path: '/saas/marketing/performance' },
+  { name: 'Reports', path: '/saas/marketing/reports-builder' },
   { name: 'Attribution', path: '/saas/marketing/attribution' },
   { name: 'Unsubscribes', path: '/saas/marketing/audience' },
   { name: 'Customer portal', path: '/saas/marketing/portal' },

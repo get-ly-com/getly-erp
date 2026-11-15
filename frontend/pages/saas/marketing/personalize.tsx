@@ -301,6 +301,9 @@ function People() {
             ['Came from', peek.profile.source || '-'],
             ['Purchases', (peek.profile as any).orders ? `${(peek.profile as any).orders} orders, ${Math.round((peek.profile as any).revenue).toLocaleString()} total` : 'None yet'],
             ['RFM group', (peek.profile as any).rfm_segment ? `${RFM_LABEL[(peek.profile as any).rfm_segment]} (R${(peek.profile as any).rfm.r} F${(peek.profile as any).rfm.f} M${(peek.profile as any).rfm.m}) · churn risk ${(peek.profile as any).churn_risk}` : '-'],
+            ['Churn risk', (peek.profile as any).churn_probability ? `${(peek.profile as any).churn_probability}% likely to stop engaging` : 'Low'],
+            ['Lifetime value', (peek.profile as any).ltv_score ? `$${Math.round((peek.profile as any).ltv_score).toLocaleString()}` : 'Unknown'],
+            ['Buy propensity', (peek.profile as any).propensity_to_buy ? `${(peek.profile as any).propensity_to_buy}% likely to purchase` : 'Low'],
             ['Last action', (peek.profile as any).last_event || '-']
           ]} />
           {recs.length > 0 && <><h3 className={m.title}>Recommended for them</h3>
