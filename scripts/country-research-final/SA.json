@@ -1,0 +1,56 @@
+{
+  "country": "Saudi Arabia",
+  "country_code": "SA",
+  "confidence": "high",
+  "last_updated": "2026-11-16",
+  "sources": [
+    "PwC Worldwide Tax Summaries",
+    "ZATCA (Zakat, Tax and Customs Authority)",
+    "Grant Thornton Saudi Arabia",
+    "Verifi vendors (Grant Thornton, KPMG, Wafeq)"
+  ],
+  "VAT": {
+    "standard_rate": "15%",
+    "effective_date": "January 1, 2018",
+    "prior_rate": "5% (until June 30, 2020)"
+  },
+  "CIT": {
+    "headline_rate": "20%",
+    "oil_hydrocarbon_rate": "Not applicable (oil/gas subject to different regime)"
+  },
+  "Payroll": {
+    "employer_contribution": "5-11% (General Organization for Social Insurance GOSI)",
+    "employee_contribution": "Withheld by employer",
+    "note": "Confirm with GOSI for current rates"
+  },
+  "Withholding": {
+    "dividends_non_resident": "5%",
+    "interest_non_resident": "5%",
+    "royalties_non_resident": "15%",
+    "resident_rates": "N/A (not specified)",
+    "note": "Tax treaties may reduce these rates"
+  },
+  "E_invoicing": {
+    "system": "ZATCA Fatoora e-invoicing platform",
+    "wave_24": "Threshold SAR 375,000; deadline June 30, 2026",
+    "wave_25": "Threshold SAR 187,500; deadline February 1, 2027",
+    "phase_1": "Initial 2-month pilot (Fatoora reporting)",
+    "phase_2": "Full integration with prescribed format and mandatory fields",
+    "scope": "VAT-registered taxpayers issuing tax invoices (B2B) or simplified invoices (B2C)",
+    "retention": "6 years from end of tax period; stored in Saudi Arabia"
+  },
+  "Threshold": {
+    "Wave_24_revenue_test": "SAR 375,000 VAT-taxable turnover in 2022, 2023, or 2024",
+    "Wave_25_revenue_test": "SAR 187,500 VAT-taxable turnover in 2022, 2023, 2024, or 2025",
+    "note": "Thresholds appear to be historical revenue-based tests, not forward-looking. Confirm with ZATCA."
+  },
+  "Reverse_charge": {
+    "status": "Not publicly specified in available sources",
+    "note": "Check with ZATCA for cross-border supply rules"
+  },
+  "Filing_frequency": {
+    "CIT_return": "Within 120 days after taxpayer year-end",
+    "CIT_advance_payments": "6th, 9th, and 12th months of current tax year",
+    "VAT": "VAT returns integrated with Fatoora submission (Wave 24 June 30, 2026; Wave 25 Feb 1, 2027)"
+  }
+}
