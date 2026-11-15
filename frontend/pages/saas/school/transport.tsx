@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
-import { BusTracking } from '@/components/SchoolExtra';
+import { BusTexts, BusTracking } from '@/components/SchoolExtra';
 import SchoolNav from '@/components/SchoolNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -59,6 +59,7 @@ function TransportApp() {
     <div className="stack">
       <SchoolNav />
       <BusTracking />
+      <BusTexts />
       <div className="page-head">
         <div>
           <h1>Transport</h1>

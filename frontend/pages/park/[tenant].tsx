@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import { getSupabase } from '@/lib/supabase';
 
-// Public page: book a parking space online. No sign-in. Payment is taken on arrival.
+// Public page: book a parking space online. No sign-in. Pay by card straight away (when the car park takes online payments) or on arrival.
 const pub = async (fn: string, args: Record<string, unknown>): Promise<any> => {
   const { data, error } = await getSupabase().schema('commerce').rpc(fn, args);
   if (error) throw new Error(error.message);
@@ -39,6 +39,14 @@ export default function ParkBooking() {
     return () => clearTimeout(t);
   }, [tenant, f.lot, f.starts_at, f.ends_at]);
 
+  const [canPay, setCanPay] = useState(false);
+  useEffect(() => { if (tenant) pub('pk_public_can_pay', { p_tenant: tenant }).then((v: any) => setCanPay(!!v)).catch(() => setCanPay(false)); }, [tenant]);
+  const payNow = async () => {
+    setBusy(true); setProblem('');
+    try { const r = await pub('pk_public_pay', { p_tenant: tenant, p_code: done.code }); window.location.href = `/pay/${r.token}`; }
+    catch (err: any) { setProblem(err.message); setBusy(false); }
+  };
+
   const set = (k: string, v: string) => setF((x) => ({ ...x, [k]: v }));
   const book = async (e: FormEvent) => {
     e.preventDefault();
@@ -58,7 +66,13 @@ export default function ParkBooking() {
         <div>
           <h2>You&apos;re booked</h2>
           <p>Booking code <b style={{ fontSize: 20, letterSpacing: 2 }}>{done.code}</b> for {done.plate} at {done.lot}.</p>
-          <p>{new Date(done.starts_at).toLocaleString()} to {new Date(done.ends_at).toLocaleString()}. Price {money(Number(done.price), info.currency)}, paid when you arrive.</p>
+          <p>{new Date(done.starts_at).toLocaleString()} to {new Date(done.ends_at).toLocaleString()}. Price {money(Number(done.price), info.currency)}{canPay && Number(done.price) > 0 ? '.' : ', paid when you arrive.'}</p>
+          {canPay && Number(done.price) > 0 && (
+            <p>
+              <button type="button" disabled={busy} onClick={payNow} style={{ padding: '10px 16px', fontWeight: 600 }}>{busy ? 'Opening payment…' : 'Pay now by card'}</button>{' '}
+              <span style={{ color: '#667085' }}>or pay when you arrive.</span>
+            </p>
+          )}
           <p>Drive up as normal. Your vehicle number is recognised at the gate.</p>
         </div>
       ) : info && info.lots.length === 0 ? (

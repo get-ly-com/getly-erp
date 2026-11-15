@@ -61,6 +61,41 @@ export function AutoTimetable({ setup, days, onBuilt }: { setup: Setup; days: nu
   );
 }
 
+// Text guardians when the bus is near their stop or has arrived (uses the school's own SMS account)
+export function BusTexts() {
+  const [data, setData] = useState<any | null>(null);
+  const { busy, run } = useSubmit();
+  useEffect(() => { rpc('learning', 'school_bus_sms_get').then(setData).catch(() => setData(null)); }, []);
+  if (!data) return null;
+  const s = data.settings;
+  const save = (next: any) => run(async () => {
+    try {
+      setData(await rpc('learning', 'school_bus_sms_set', { p_enabled: next.enabled, p_on_near: next.on_near, p_on_arrived: next.on_arrived }));
+      toast.success(next.enabled ? 'Bus texts are on' : 'Bus texts are off');
+    } catch (err: any) { toast.error('Could not change bus texts', { detail: err.message }); }
+  });
+  return (
+    <section className="card stack">
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'baseline' }}>
+        <div>
+          <h2 style={{ margin: 0 }}>Text parents about the bus</h2>
+          <p className="muted small" style={{ margin: 0 }}>
+            {!data.sms_mode ? 'Connect your SMS account under Marketing, SMS to switch this on.'
+              : `${data.guardians_opted_in} of ${data.guardians} guardians have agreed to texts${data.sms_mode === 'test' ? ' · SMS is in test mode, nothing is really sent' : ''}${data.sent_today ? ` · ${data.sent_today} sent today` : ''}.`}
+          </p>
+        </div>
+        <label className="check"><input type="checkbox" checked={!!s.enabled} disabled={busy || !data.sms_mode} onChange={(e) => save({ ...s, enabled: e.target.checked })} /> On</label>
+      </div>
+      {s.enabled && (
+        <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+          <label className="check"><input type="checkbox" checked={!!s.on_near} disabled={busy} onChange={(e) => save({ ...s, on_near: e.target.checked })} /> When the bus is about 1 km away</label>
+          <label className="check"><input type="checkbox" checked={!!s.on_arrived} disabled={busy} onChange={(e) => save({ ...s, on_arrived: e.target.checked })} /> When it arrives at the stop</label>
+        </div>
+      )}
+    </section>
+  );
+}
+
 type Live = { can_admin: boolean; routes: { id: string; name: string; vehicle: string | null; driver: string | null; has_key: boolean;
   last: { lat: number; lng: number; at: string; speed_kmh: number | null } | null;
   stops: { id: string; name: string; lat: number | null; lng: number | null; pickup_time: string | null; near_at: string | null; arrived_at: string | null; riders: number }[] }[] };
