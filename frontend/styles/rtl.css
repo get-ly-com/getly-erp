@@ -111,3 +111,82 @@ html[dir="rtl"] .pr-4 {
   padding-left: 1rem;
   padding-right: 0;
 }
+
+/* ===== CRITICAL RTL FIXES ===== */
+
+/* SIDEBAR POSITIONING - Flip to right side in RTL */
+html[dir="rtl"] .shell {
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-w);
+}
+
+html[dir="rtl"] .shell.is-collapsed {
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-rail);
+}
+
+/* SIDEBAR BORDER - Flip from right to left */
+html[dir="rtl"] .sidebar {
+  border-right: none;
+  border-left: 1px solid var(--border);
+}
+
+/* SIDEBAR NAV SECTIONS - Flip border and margins */
+html[dir="rtl"] .sidebar-nav .side-sections {
+  border-left: none;
+  border-right: 1px solid var(--border);
+  margin-left: 0;
+  margin-right: 19px;
+  padding-left: 10px;
+  padding-right: 0;
+}
+
+html[dir="rtl"] .sidebar-nav .side-sections.nested {
+  margin-left: 0;
+  margin-right: 6px;
+  padding-left: 10px;
+  padding-right: 0;
+}
+
+/* SIDEBAR PADDING - Flip left/right padding in collapsed mode */
+html[dir="rtl"] .shell.is-collapsed .sidebar-top,
+html[dir="rtl"] .shell.is-collapsed .sidebar-nav,
+html[dir="rtl"] .shell.is-collapsed .sidebar-foot {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+/* SIDEBAR TOOLTIP POSITIONING - Move to right side in RTL */
+html[dir="rtl"] .shell.is-collapsed .sidebar-nav .side-link[data-tip]:hover::after {
+  left: auto;
+  right: calc(var(--sidebar-rail) + 6px);
+}
+
+/* SHELL BODY - Ensure proper order flip */
+html[dir="rtl"] .shell-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* DRAWER MENU - RTL positioning */
+html[dir="rtl"] .shell .sidebar-scrim {
+  left: auto;
+  right: 0;
+}
+
+/* General left/right flip for RTL */
+html[dir="rtl"] [style*="left"] {
+  /* This will be handled by dir attribute on elements */
+}
+
+html[dir="rtl"] [style*="right"] {
+  /* This will be handled by dir attribute on elements */
+}
+
+/* Flexbox auto-reverses in RTL, additional fixes */
+html[dir="rtl"] .topbar {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .topbar-actions {
+  flex-direction: row-reverse;
+}
