@@ -190,3 +190,80 @@ html[dir="rtl"] .topbar {
 html[dir="rtl"] .topbar-actions {
   flex-direction: row-reverse;
 }
+
+/* ===== COMPREHENSIVE RTL UI FIXES ===== */
+
+/* Ensure sidebar grid is properly flipped - more explicit */
+html[dir="rtl"] .shell {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-auto-flow: column;
+}
+
+/* Force sidebar to appear on right in RTL */
+html[dir="rtl"] .shell > .sidebar {
+  order: 2;
+  margin-left: auto;
+  margin-right: 0;
+}
+
+html[dir="rtl"] .shell > .shell-body {
+  order: 1;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+/* Mobile/responsive RTL adjustments */
+@media (max-width: 900px) {
+  html[dir="rtl"] .shell.drawer-open {
+    grid-template-columns: 1fr;
+  }
+
+  html[dir="rtl"] .shell.drawer-open > .sidebar {
+    position: fixed;
+    right: 0;
+    left: auto;
+    top: 0;
+    bottom: 0;
+    z-index: 999;
+  }
+}
+
+/* Input and form element RTL adjustments */
+html[dir="rtl"] input[type="text"],
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="search"],
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  text-align: right;
+  direction: rtl;
+}
+
+/* Button text alignment for RTL */
+html[dir="rtl"] button {
+  text-align: right;
+}
+
+/* List items and menu items - proper RTL spacing */
+html[dir="rtl"] li,
+html[dir="rtl"] [role="menuitem"] {
+  text-align: right;
+}
+
+/* Popover and dropdown positioning */
+html[dir="rtl"] .popover-wrap {
+  text-align: right;
+}
+
+html[dir="rtl"] .popover.menu {
+  left: auto;
+  right: 0;
+  text-align: right;
+}
+
+/* Ensure all text content is right-aligned in RTL */
+html[dir="rtl"] p,
+html[dir="rtl"] span,
+html[dir="rtl"] div:not([class*="icon"]) {
+  text-align: inherit;
+}
