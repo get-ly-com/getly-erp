@@ -8,6 +8,7 @@ import { ToastProvider } from '@/components/Toast';
 import { startOfflineSync } from '@/lib/offline';
 import { watchSystemTheme } from '@/lib/theme';
 import '@/styles/globals.css';
+import '@/styles/rtl.module.css';
 
 // Self-hosted by Next at build time, so no request goes to Google from the browser
 const sans = Instrument_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });

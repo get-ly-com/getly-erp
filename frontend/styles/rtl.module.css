@@ -1,0 +1,113 @@
+/* RTL (Right-to-Left) Support for Arabic */
+
+/* Global RTL adjustments */
+html[dir="rtl"],
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="ltr"],
+html[dir="ltr"] body {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Flexbox auto-flips in RTL, but we need to handle margin/padding directions */
+html[dir="rtl"] {
+  --margin-start: auto;
+  --margin-end: 0;
+  --padding-start: 0;
+  --padding-end: auto;
+}
+
+html[dir="ltr"] {
+  --margin-start: 0;
+  --margin-end: auto;
+  --padding-start: auto;
+  --padding-end: 0;
+}
+
+/* Handle border-left/border-right for RTL */
+html[dir="rtl"] .next li {
+  border-left: none;
+  border-right: 3px solid var(--muted);
+}
+
+html[dir="rtl"] .next li.bad {
+  border-right-color: var(--danger);
+}
+
+html[dir="rtl"] .next li.warn {
+  border-right-color: var(--warn);
+}
+
+html[dir="rtl"] .next li.info {
+  border-right-color: var(--series-1, var(--muted));
+}
+
+/* Icons and other elements that flip in RTL */
+html[dir="rtl"] [class*="icon"] {
+  transform: scaleX(-1);
+}
+
+/* Skip transform for specific icons that shouldn't flip */
+html[dir="rtl"] [class*="icon-chevron"],
+html[dir="rtl"] [class*="icon-arrow"] {
+  transform: none;
+}
+
+/* Text alignment helpers */
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+html[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+html[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+/* Margin helpers */
+.ml-auto {
+  margin-left: auto;
+}
+
+.mr-auto {
+  margin-right: auto;
+}
+
+html[dir="rtl"] .ml-auto {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+html[dir="rtl"] .mr-auto {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* Padding helpers */
+.pl-4 {
+  padding-left: 1rem;
+}
+
+.pr-4 {
+  padding-right: 1rem;
+}
+
+html[dir="rtl"] .pl-4 {
+  padding-left: 0;
+  padding-right: 1rem;
+}
+
+html[dir="rtl"] .pr-4 {
+  padding-left: 1rem;
+  padding-right: 0;
+}
