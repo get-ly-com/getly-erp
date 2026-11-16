@@ -8,6 +8,7 @@ import InstallAppButton from '@/components/InstallAppButton';
 import NotificationBell from '@/components/NotificationBell';
 import { ShortcutsSheet, useShortcuts } from '@/components/Shortcuts';
 import Skeleton, { SkeletonPage } from '@/components/Skeleton';
+import { LanguageSwitcher } from '@/localization/LanguageSwitcher';
 import { openCompany, rememberCompany, savedCompanyId } from '@/lib/api';
 import { boot } from '@/lib/boot';
 import { useFocusModules } from '@/lib/companyProfile';
@@ -461,6 +462,7 @@ function TopBar({ me, onToggle, drawer, onHelp, onSignOut }: {
           <span className="assistant-label">Assistant</span>
         </Link>
         <NotificationBell />
+        <LanguageSwitcher />
         <ThemeMenu />
         <AccountMenu me={me} onHelp={onHelp} onSignOut={onSignOut} />
       </div>

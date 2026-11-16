@@ -1,0 +1,129 @@
+{
+  "modules": {
+    "dashboard": {
+      "title": "لوحة التحكم",
+      "description": "لوحة التحكم الرئيسية",
+      "welcome": "مرحبا بك في Getly"
+    },
+    "accounting": {
+      "title": "المحاسبة",
+      "description": "إدارة الحسابات المالية",
+      "generalLedger": "دفتر الأستاذ العام",
+      "accountsPayable": "الحسابات الدائنة",
+      "accountsReceivable": "الحسابات المدينة",
+      "invoices": "الفواتير",
+      "expenses": "المصروفات",
+      "reports": "التقارير المالية"
+    },
+    "sales": {
+      "title": "المبيعات",
+      "description": "إدارة المبيعات والعملاء",
+      "salesPipeline": "خط أنابيب المبيعات",
+      "customers": "العملاء",
+      "quotes": "العروض السعرية",
+      "orders": "الطلبات",
+      "transactions": "المعاملات"
+    },
+    "humanResources": {
+      "title": "الموارد البشرية",
+      "description": "إدارة الموظفين والرواتب",
+      "employees": "الموظفون",
+      "payroll": "كشف الرواتب",
+      "attendance": "الحضور والغياب",
+      "performance": "تقييم الأداء",
+      "leaves": "الإجازات",
+      "recruitment": "التوظيف"
+    },
+    "inventory": {
+      "title": "المخزون",
+      "description": "إدارة المخزون والمستودعات",
+      "products": "المنتجات",
+      "warehouses": "المستودعات",
+      "stock": "الأرصدة",
+      "transfers": "التحويلات",
+      "adjustments": "التعديلات"
+    },
+    "projects": {
+      "title": "المشاريع",
+      "description": "إدارة المشاريع والمهام",
+      "projects": "المشاريع",
+      "tasks": "المهام",
+      "timeline": "الجدول الزمني",
+      "resources": "الموارد",
+      "budget": "الميزانية"
+    },
+    "reports": {
+      "title": "التقارير",
+      "description": "التقارير والتحليلات",
+      "financial": "التقارير المالية",
+      "sales": "تقارير المبيعات",
+      "inventory": "تقارير المخزون",
+      "operations": "تقارير العمليات",
+      "custom": "تقارير مخصصة"
+    },
+    "settings": {
+      "title": "الإعدادات",
+      "description": "إعدادات النظام",
+      "users": "المستخدمون",
+      "permissions": "الأذونات",
+      "company": "معلومات الشركة",
+      "integrations": "التكاملات",
+      "api": "واجهة برمجية"
+    },
+    "common": {
+      "save": "حفظ",
+      "cancel": "إلغاء",
+      "edit": "تحرير",
+      "delete": "حذف",
+      "add": "إضافة",
+      "back": "رجوع",
+      "next": "التالي",
+      "previous": "السابق",
+      "search": "بحث",
+      "filter": "تصفية",
+      "export": "تصدير",
+      "import": "استيراد",
+      "print": "طباعة",
+      "download": "تحميل",
+      "upload": "رفع",
+      "loading": "جاري التحميل...",
+      "error": "حدث خطأ",
+      "success": "تم بنجاح",
+      "confirm": "تأكيد",
+      "logout": "تسجيل الخروج",
+      "language": "اللغة",
+      "home": "الرئيسية",
+      "about": "حول",
+      "help": "مساعدة",
+      "settings": "الإعدادات"
+    }
+  },
+  "messages": {
+    "deleteConfirm": "هل أنت متأكد من الحذف؟",
+    "saveSuccess": "تم الحفظ بنجاح",
+    "deleteSuccess": "تم الحذف بنجاح",
+    "loadError": "خطأ في تحميل البيانات",
+    "unauthorized": "غير مصرح",
+    "notFound": "لم يتم العثور على الصفحة",
+    "serverError": "خطأ في الخادم",
+    "noResults": "لا توجد نتائج"
+  },
+  "ui": {
+    "search": "بحث",
+    "filter": "تصفية",
+    "sort": "ترتيب",
+    "view": "عرض",
+    "export": "تصدير",
+    "import": "استيراد",
+    "delete": "حذف",
+    "edit": "تحرير",
+    "create": "إنشاء",
+    "new": "جديد",
+    "open": "فتح",
+    "close": "إغلاق",
+    "submit": "إرسال",
+    "reset": "إعادة تعيين",
+    "clear": "مسح",
+    "copy": "نسخ"
+  }
+}
