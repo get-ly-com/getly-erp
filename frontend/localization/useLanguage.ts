@@ -27,9 +27,13 @@ export const useLanguage = () => {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    const dir = language === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = dir;
     document.documentElement.lang = language;
+    document.body.dir = dir;
     document.body.setAttribute('data-language', language);
+    document.body.style.direction = dir;
+    document.body.style.textAlign = language === 'ar' ? 'right' : 'left';
   }, [language]);
 
   const t = (key: string, defaultText: string = key): string => {

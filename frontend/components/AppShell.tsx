@@ -9,6 +9,7 @@ import NotificationBell from '@/components/NotificationBell';
 import { ShortcutsSheet, useShortcuts } from '@/components/Shortcuts';
 import Skeleton, { SkeletonPage } from '@/components/Skeleton';
 import { LanguageSwitcher } from '@/localization/LanguageSwitcher';
+import { useLanguage } from '@/localization/useLanguage';
 import { openCompany, rememberCompany, savedCompanyId } from '@/lib/api';
 import { boot } from '@/lib/boot';
 import { useFocusModules } from '@/lib/companyProfile';
@@ -66,6 +67,7 @@ const ROLE_NAMES: Record<string, string> = { owner: 'Owner', admin: 'Admin', mem
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
+  useLanguage();
   const [me, setMe] = useState<Me | null>(() => cached?.me || null);
   const [error, setError] = useState('');
   const [collapsed, setCollapsed] = useState(false);
