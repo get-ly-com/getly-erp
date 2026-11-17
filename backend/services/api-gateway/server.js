@@ -290,9 +290,31 @@ app.post('/api/forms/:key', formLimit, express.json({ limit: '16kb' }), async (r
     return scheme === 'Bearer' && API_KEY.test(key || '') ? key : null;
   };
 
-  const perAddress = rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: true, legacyHeaders: false,
+  // A company can have its own per-minute limit (integrations.api_cap_overrides.per_minute, set
+  // for load-test companies). It is looked up once a minute per key; any problem means 120.
+  const DEFAULT_PER_MINUTE = 120;
+  const keyRates = new Map();
+  const rateOfKey = async (req) => {
+    const key = apiKeyOf(req);
+    if (!key) return DEFAULT_PER_MINUTE;
+    const hash = crypto.createHash('sha256').update(key).digest('hex');
+    const cached = keyRates.get(hash);
+    if (cached && Date.now() - cached.at < 60 * 1000) return cached.limit;
+    let limit = DEFAULT_PER_MINUTE;
+    try {
+      const { data, error } = await publicDb().schema('integrations').rpc('api_key_rate', { p_key: key });
+      if (!error && Number.isInteger(data) && data > 0) limit = data;
+    } catch (error) {
+      console.error('[public api rate]', error.message);
+    }
+    if (keyRates.size > 10000) keyRates.clear();
+    keyRates.set(hash, { limit, at: Date.now() });
+    return limit;
+  };
+
+  const perAddress = rateLimit({ windowMs: 60 * 1000, limit: rateOfKey, standardHeaders: true, legacyHeaders: false,
     message: { error: 'Too many requests. Wait a minute and try again.' } });
-  const perKey = rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: true, legacyHeaders: false,
+  const perKey = rateLimit({ windowMs: 60 * 1000, limit: rateOfKey, standardHeaders: true, legacyHeaders: false,
     keyGenerator: (req) => crypto.createHash('sha256').update(req.apiKey).digest('hex'),
     message: { error: 'Too many requests for this API key. Wait a minute and try again.' } });
   const writesPerKey = rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false,
