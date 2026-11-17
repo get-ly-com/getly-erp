@@ -13,6 +13,7 @@ import { useLanguage } from '@/localization/useLanguage';
 import { openCompany, rememberCompany, savedCompanyId } from '@/lib/api';
 import { boot } from '@/lib/boot';
 import { useFocusModules } from '@/lib/companyProfile';
+import { industryCatalog, type CatalogIndustry } from '@/lib/industry';
 import { NAV_ADMIN, NAV_FOOT, NAV_GROUPS, NavProduct, PAGE_INDEX, groupFor, productFor, sectionFor } from '@/lib/nav';
 import { finishSetup, useSetup } from '@/lib/setup';
 import { getSupabase } from '@/lib/supabase';
@@ -42,6 +43,8 @@ let sidebarScroll = 0;
 let platformAdmin: boolean | null = null;
 const COLLAPSED_KEY = 'getly:sidebar-collapsed';
 const MORE_KEY = 'getly:sidebar-more';
+const INDUSTRIES_KEY = 'getly:sidebar-industries';
+let industryList: CatalogIndustry[] | null = null;
 
 const initials = (text: string) =>
   text.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join('') || '?';
@@ -329,6 +332,7 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
             <ul>{group.items.map(link)}</ul>
           </div>
         ))}
+        <IndustriesGroup collapsed={collapsed} onNavigate={onNavigate} />
         <div className="side-group" key="admin">
           <div className="side-group-label">Admin</div>
           <ul>
@@ -358,6 +362,69 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
         </ul>
       </div>
     </aside>
+  );
+}
+
+// Every industry pack, grouped by sector; each opens its pack on /saas/setup/packs
+function IndustriesGroup({ collapsed, onNavigate }: { collapsed: boolean; onNavigate: () => void }) {
+  const router = useRouter();
+  const current = router.pathname === '/saas/setup/packs' && typeof router.query.industry === 'string' ? router.query.industry : '';
+  const [list, setList] = useState<CatalogIndustry[]>(industryList || []);
+  const [open, setOpen] = useState(false);
+  const [sector, setSector] = useState('');
+
+  useEffect(() => { try { setOpen(window.localStorage.getItem(INDUSTRIES_KEY) === '1'); } catch { /* preference only */ } }, []);
+  useEffect(() => {
+    if (industryList) return;
+    industryCatalog().then((c) => { industryList = c.industries; setList(c.industries); }, () => { /* the group is optional */ });
+  }, []);
+  const currentSector = list.find((i) => i.code === current)?.sector || '';
+  useEffect(() => { if (currentSector) setSector(currentSector); }, [currentSector]);
+
+  if (!list.length) return null;
+  const sectors = list.map((i) => i.sector).filter((s, n, all) => all.indexOf(s) === n).sort();
+  const isOpen = open || !!currentSector;
+  const toggle = () => { const next = !isOpen; setOpen(next); try { window.localStorage.setItem(INDUSTRIES_KEY, next ? '1' : '0'); } catch { /* preference only */ } };
+
+  return (
+    <div className="side-group" key="industries">
+      <div className="side-group-label">Industries</div>
+      <ul>
+        <li>
+          <button type="button" className="side-link side-more" data-tip={`Industries (${list.length})`} aria-expanded={isOpen} onClick={toggle}>
+            <Icon name="chevron-down" className={isOpen ? 'flip' : undefined} />
+            <span className="side-label">{isOpen ? 'Hide industries' : `All industries (${list.length})`}</span>
+          </button>
+          {isOpen && !collapsed && (
+            <ul className="side-sections">
+              {sectors.map((name) => {
+                const items = list.filter((i) => i.sector === name).sort((a, b) => a.name.localeCompare(b.name));
+                const expanded = sector === name;
+                return (
+                  <li key={name}>
+                    <button type="button" className={`side-sub is-group side-sub-button ${expanded ? 'is-open' : ''}`} aria-expanded={expanded} onClick={() => setSector(expanded ? '' : name)}>
+                      {name} ({items.length})
+                    </button>
+                    {expanded && (
+                      <ul className="side-sections nested">
+                        {items.map((i) => (
+                          <li key={i.code}>
+                            <Link href={`/saas/setup/packs?industry=${i.code}`} className={`side-sub ${current === i.code ? 'is-active' : ''}`}
+                              aria-current={current === i.code ? 'page' : undefined} title={i.summary} onClick={onNavigate}>
+                              {i.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </li>
+      </ul>
+    </div>
   );
 }
 

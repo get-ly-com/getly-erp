@@ -1038,6 +1038,7 @@ tr.stale td:nth-child(2) { box-shadow: inset 3px 0 0 var(--warn); }
 .side-sub:hover { background: var(--hover); color: var(--text); }
 .side-sub.is-active { color: var(--link); background: var(--accent-soft); font-weight: 600; }
 .side-sub.is-group { color: var(--text-2); }
+.side-sub-button { width: 100%; background: none; border: 0; font: inherit; font-size: var(--text-sm); text-align: left; cursor: pointer; }
 .side-sub.is-group.is-open { color: var(--text); font-weight: 600; }
 .sidebar-foot { border-top: 1px solid var(--border); padding: 8px 10px 10px; }
 
