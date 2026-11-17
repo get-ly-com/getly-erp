@@ -14,7 +14,8 @@ import { openCompany, rememberCompany, savedCompanyId } from '@/lib/api';
 import { boot } from '@/lib/boot';
 import { useFocusModules } from '@/lib/companyProfile';
 import { industryCatalog, type CatalogIndustry } from '@/lib/industry';
-import { NAV_ADMIN, NAV_FOOT, NAV_GROUPS, NavProduct, PAGE_INDEX, groupFor, productFor, sectionFor } from '@/lib/nav';
+import { industryPack } from '@/lib/packs';
+import { ALL_PRODUCTS, NAV_ADMIN, NAV_FOOT, NAV_GROUPS, NavProduct, PAGE_INDEX, groupFor, productFor, sectionFor } from '@/lib/nav';
 import { finishSetup, useSetup } from '@/lib/setup';
 import { getSupabase } from '@/lib/supabase';
 import { ThemePref, getThemePref, onThemeChange, resolveTheme, setThemePref } from '@/lib/theme';
@@ -44,7 +45,11 @@ let platformAdmin: boolean | null = null;
 const COLLAPSED_KEY = 'getly:sidebar-collapsed';
 const MORE_KEY = 'getly:sidebar-more';
 const INDUSTRIES_KEY = 'getly:sidebar-industries';
+const INDUSTRY_PICK_KEY = 'getly:sidebar-industry';
 let industryList: CatalogIndustry[] | null = null;
+type IndustryPage = { title: string; href: string };
+const industryPages: Record<string, IndustryPage[]> = {};
+const industryPicked = { sector: '', code: '' };
 
 const initials = (text: string) =>
   text.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join('') || '?';
@@ -326,13 +331,13 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
             </ul>
           </div>
         )}
+        <IndustriesGroup collapsed={collapsed} onNavigate={onNavigate} />
         {moreOpen && others.map((group) => (
           <div className="side-group" key={group.label}>
             <div className="side-group-label">{group.label}</div>
             <ul>{group.items.map(link)}</ul>
           </div>
         ))}
-        <IndustriesGroup collapsed={collapsed} onNavigate={onNavigate} />
         <div className="side-group" key="admin">
           <div className="side-group-label">Admin</div>
           <ul>
@@ -365,37 +370,83 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
   );
 }
 
-// Every industry pack, grouped by sector; each opens its pack on /saas/setup/packs
+// Every industry pack, grouped by sector; an industry expands to its own pages and modules
 function IndustriesGroup({ collapsed, onNavigate }: { collapsed: boolean; onNavigate: () => void }) {
-  const router = useRouter();
-  const current = router.pathname === '/saas/setup/packs' && typeof router.query.industry === 'string' ? router.query.industry : '';
+  const { asPath } = useRouter();
   const [list, setList] = useState<CatalogIndustry[]>(industryList || []);
   const [open, setOpen] = useState(false);
-  const [sector, setSector] = useState('');
+  const [sector, setSectorState] = useState(industryPicked.sector);
+  const [code, setCodeState] = useState(industryPicked.code);
+  const [pages, setPages] = useState<IndustryPage[] | undefined>(industryPages[industryPicked.code]);
+  const remember = () => { try { window.localStorage.setItem(INDUSTRY_PICK_KEY, JSON.stringify(industryPicked)); } catch { /* preference only */ } };
+  const setSector = (s: string) => { industryPicked.sector = s; setSectorState(s); remember(); };
+  const setCode = (c: string) => { industryPicked.code = c; setCodeState(c); remember(); };
 
-  useEffect(() => { try { setOpen(window.localStorage.getItem(INDUSTRIES_KEY) === '1'); } catch { /* preference only */ } }, []);
+  useEffect(() => {
+    try {
+      setOpen(window.localStorage.getItem(INDUSTRIES_KEY) === '1');
+      if (industryPicked.sector || industryPicked.code) return;
+      const saved = JSON.parse(window.localStorage.getItem(INDUSTRY_PICK_KEY) || '{}');
+      if (typeof saved.sector === 'string') { industryPicked.sector = saved.sector; setSectorState(saved.sector); }
+      if (typeof saved.code === 'string') { industryPicked.code = saved.code; setCodeState(saved.code); }
+    } catch { /* preference only */ }
+  }, []);
   useEffect(() => {
     if (industryList) return;
     industryCatalog().then((c) => { industryList = c.industries; setList(c.industries); }, () => { /* the group is optional */ });
   }, []);
-  const currentSector = list.find((i) => i.code === current)?.sector || '';
-  useEffect(() => { if (currentSector) setSector(currentSector); }, [currentSector]);
+  useEffect(() => {
+    if (!code) return;
+    if (industryPages[code]) { setPages(industryPages[code]); return; }
+    setPages(undefined);
+    let live = true;
+    industryPack(code).then(
+      (p) => { industryPages[code] = p?.workflow_links || []; if (live) setPages(industryPages[code]); },
+      () => { if (live) setPages([]); }
+    );
+    return () => { live = false; };
+  }, [code]);
 
   if (!list.length) return null;
   const sectors = list.map((i) => i.sector).filter((s, n, all) => all.indexOf(s) === n).sort();
-  const isOpen = open || !!currentSector;
-  const toggle = () => { const next = !isOpen; setOpen(next); try { window.localStorage.setItem(INDUSTRIES_KEY, next ? '1' : '0'); } catch { /* preference only */ } };
+  const toggle = () => { const next = !open; setOpen(next); try { window.localStorage.setItem(INDUSTRIES_KEY, next ? '1' : '0'); } catch { /* preference only */ } };
+  const here = (href: string) => asPath === href || asPath.split('?')[0] === href;
+
+  const industryItems = (i: CatalogIndustry) => {
+    const modules = i.modules.map((key) => ALL_PRODUCTS.find((p) => p.key === key)).filter((p): p is NavProduct => !!p);
+    // several checklist steps share one page; light up only the first
+    const links = [...(pages || []).map((w) => w.href), ...modules.map((p) => p.path)];
+    const activeAt = links.findIndex(here);
+    const pageCount = (pages || []).length;
+    return (
+      <ul className="side-sections nested">
+        {pages === undefined && <li className="side-sub muted">Loading…</li>}
+        {(pages || []).map((w, n) => (
+          <li key={w.href + w.title}>
+            <Link href={w.href} className={`side-sub ${activeAt === n ? 'is-active' : ''}`} aria-current={activeAt === n ? 'page' : undefined} onClick={onNavigate}>{w.title}</Link>
+          </li>
+        ))}
+        {modules.map((p, n) => (
+          <li key={p.key}>
+            <Link href={p.path} className={`side-sub side-sub-module ${activeAt === pageCount + n ? 'is-active' : ''}`} aria-current={activeAt === pageCount + n ? 'page' : undefined} onClick={onNavigate}>
+              <Icon name={p.icon} size={14} />{p.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    );
+  };
 
   return (
     <div className="side-group" key="industries">
       <div className="side-group-label">Industries</div>
       <ul>
         <li>
-          <button type="button" className="side-link side-more" data-tip={`Industries (${list.length})`} aria-expanded={isOpen} onClick={toggle}>
-            <Icon name="chevron-down" className={isOpen ? 'flip' : undefined} />
-            <span className="side-label">{isOpen ? 'Hide industries' : `All industries (${list.length})`}</span>
+          <button type="button" className="side-link side-more" data-tip={`Industries (${list.length})`} aria-expanded={open} onClick={toggle}>
+            <Icon name="chevron-down" className={open ? 'flip' : undefined} />
+            <span className="side-label">{open ? 'Hide industries' : `All industries (${list.length})`}</span>
           </button>
-          {isOpen && !collapsed && (
+          {open && !collapsed && (
             <ul className="side-sections">
               {sectors.map((name) => {
                 const items = list.filter((i) => i.sector === name).sort((a, b) => a.name.localeCompare(b.name));
@@ -409,10 +460,11 @@ function IndustriesGroup({ collapsed, onNavigate }: { collapsed: boolean; onNavi
                       <ul className="side-sections nested">
                         {items.map((i) => (
                           <li key={i.code}>
-                            <Link href={`/saas/setup/packs?industry=${i.code}`} className={`side-sub ${current === i.code ? 'is-active' : ''}`}
-                              aria-current={current === i.code ? 'page' : undefined} title={i.summary} onClick={onNavigate}>
+                            <button type="button" className={`side-sub is-group side-sub-button ${code === i.code ? 'is-open' : ''}`}
+                              aria-expanded={code === i.code} title={i.summary} onClick={() => setCode(code === i.code ? '' : i.code)}>
                               {i.name}
-                            </Link>
+                            </button>
+                            {code === i.code && industryItems(i)}
                           </li>
                         ))}
                       </ul>

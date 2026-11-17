@@ -1,6 +1,5 @@
 import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { CountryDetails, IndustryDetails, StatusBadge } from '@/components/PackDetails';
@@ -21,20 +20,6 @@ function Browser() {
   const [open, setOpen] = useState('');
   const [cPack, setCPack] = useState<CountryPack | null>(null);
   const [iPack, setIPack] = useState<IndustryPack | null>(null);
-
-  const { query } = useRouter();
-  const linked = typeof query.industry === 'string' ? query.industry : '';
-  useEffect(() => {
-    if (!linked) return;
-    setTab('industry');
-    setOpen(linked);
-  }, [linked]);
-  useEffect(() => {
-    if (!linked || !iPack) return;
-    // after the shell's own scroll reset on navigation
-    const t = window.setTimeout(() => document.getElementById('industry-pack')?.scrollIntoView({ block: 'start' }), 150);
-    return () => window.clearTimeout(t);
-  }, [linked, iPack]);
 
   const load = useCallback(async () => {
     try {
@@ -120,7 +105,7 @@ function Browser() {
       )}
 
       {open && tab === 'country' && (cPack ? <CountryDetails pack={cPack} full /> : <SkeletonTable rows={5} columns={3} />)}
-      {open && tab === 'industry' && <div id="industry-pack">{iPack ? <IndustryDetails pack={iPack} /> : <SkeletonTable rows={4} columns={3} />}</div>}
+      {open && tab === 'industry' && (iPack ? <IndustryDetails pack={iPack} /> : <SkeletonTable rows={4} columns={3} />)}
     </div>
   );
 }
