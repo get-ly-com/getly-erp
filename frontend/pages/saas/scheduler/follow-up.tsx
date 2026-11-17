@@ -157,7 +157,8 @@ function ReminderEmails({ onChanged }: { onChanged: () => void }) {
 
   const load = () => rpc('scheduler', 'reminder_overview').then((d: any) => {
     setInfo(d);
-    setForm({ appointment_enabled: d.appointment_enabled, hours_before: String(d.hours_before), recall_enabled: d.recall_enabled, reply_to: d.reply_to || '' });
+    setForm({ appointment_enabled: d.appointment_enabled, hours_before: String(d.hours_before), recall_enabled: d.recall_enabled, reply_to: d.reply_to || '',
+      default_recall_months: d.default_recall_months == null ? '' : String(d.default_recall_months) });
   }).catch((err) => setError(err.message));
   useEffect(() => { load(); }, []);
 
@@ -197,8 +198,14 @@ function ReminderEmails({ onChanged }: { onChanged: () => void }) {
         <input type="checkbox" disabled={!manage} checked={form.recall_enabled} onChange={(e) => set('recall_enabled', e.target.checked)} />
         {' '}Email customers when it's time for their next visit (recall)
       </label>
+      <div className="form-grid">
+        <label>Default recall for new services (months, optional)
+          <input type="number" min={1} max={60} disabled={!manage} placeholder="No default" value={form.default_recall_months} onChange={(e) => set('default_recall_months', e.target.value)} />
+        </label>
+      </div>
       <p className="muted">
         Recall uses each service's "Recall after (months)" on the Services page{recallCount ? `; ${recallCount} service${recallCount === 1 ? ' has' : 's have'} one set` : '; no service has one set yet'}.
+        New services start with the default above; you can change or clear it per service.
         It goes out once, after a booking marked attended, unless the customer has already booked again.
         {info.booking_page ? ' The email links to your booking page.' : ' Turn on your booking page in Settings to include a booking link.'}
       </p>
