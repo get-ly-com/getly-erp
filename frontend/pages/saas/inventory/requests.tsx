@@ -464,7 +464,7 @@ function RequestForm({ initial, items, vendors, accounts, centers, onClose, onSa
                   {accounts.map((a) => <option key={a.id} value={a.id}>{a.code} {a.name}</option>)}
                 </select>
               )}
-              <input aria-label="Quantity" required type="number" min="0.01" step={line.item_id ? '1' : '0.01'} value={line.quantity} onChange={(e) => setLine(index, { quantity: e.target.value })} />
+              <input aria-label="Quantity" required type="number" min={line.item_id ? '1' : '0.01'} step={line.item_id ? '1' : '0.01'} value={line.quantity} onChange={(e) => setLine(index, { quantity: e.target.value })} />
               <input aria-label="Estimated price each" type="number" min="0" step="0.0001" placeholder="0.00" value={line.est_price} onChange={(e) => setLine(index, { est_price: e.target.value })} />
               <select aria-label="Supplier" value={line.vendor_id} onChange={(e) => setLine(index, { vendor_id: e.target.value })}>
                 <option value="">Any supplier</option>
