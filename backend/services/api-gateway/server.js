@@ -292,7 +292,7 @@ app.post('/api/forms/:key', formLimit, express.json({ limit: '16kb' }), async (r
 
   const perAddress = rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: true, legacyHeaders: false,
     message: { error: 'Too many requests. Wait a minute and try again.' } });
-  const perKey = rateLimit({ windowMs: 60 * 1000, limit: 60, standardHeaders: true, legacyHeaders: false,
+  const perKey = rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: true, legacyHeaders: false,
     keyGenerator: (req) => crypto.createHash('sha256').update(req.apiKey).digest('hex'),
     message: { error: 'Too many requests for this API key. Wait a minute and try again.' } });
   const writesPerKey = rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false,
