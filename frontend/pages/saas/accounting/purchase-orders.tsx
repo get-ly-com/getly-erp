@@ -41,7 +41,6 @@ function OrdersApp() {
   const [orders, setOrders] = useState<any[]>([]);
   const [vendors, setVendors] = useState<any[]>([]);
   const [accounts, setAccounts] = useState<any[]>([]);
-  const [items, setItems] = useState<any[]>([]);
   const [taxRates, setTaxRates] = useState<any[]>([]);
   const [costCenters, setCostCenters] = useState<any[]>([]);
   const [role, setRole] = useState('');
@@ -55,11 +54,10 @@ function OrdersApp() {
 
   const load = async () => {
     try {
-      const [orderRows, vendorRows, accountRows, itemRows, rateRows, centerRows, me] = await Promise.all([
+      const [orderRows, vendorRows, accountRows, rateRows, centerRows, me] = await Promise.all([
         api.get('/api/accounting/purchase-orders'),
         api.get('/api/accounting/vendors'),
         api.get('/api/accounting/accounts'),
-        api.get('/api/inventory/items'),
         api.get('/api/accounting/tax-rates'),
         api.get('/api/accounting/cost-centers'),
         api.get('/api/me')
@@ -68,7 +66,6 @@ function OrdersApp() {
       setVendors(vendorRows);
       setAccounts(accountRows.filter((account: any) =>
         ['expense', 'asset'].includes(account.type) && account.is_active && !account.is_cash && !['1200', '1300', '1590'].includes(account.code)));
-      setItems(itemRows || []);
       setTaxRates(rateRows);
       setCostCenters(centerRows);
       setRole(me.tenant.role);
@@ -242,41 +239,26 @@ function OrderForm({ initial, vendors, accounts, taxRates, costCenters, onClose,
           />
         </div>
         <div className="lines">
-          {form.line_items.map((line: any, index: number) => {
-            const isStock = !!line.item_id;
-            return (
-              <div className="order-line" key={index}>
-                <input required aria-label="Description" placeholder="Description" value={line.description} onChange={(e) => setLine(index, 'description', e.target.value)} />
-                <select required aria-label="Stock item or account" value={isStock ? `item:${line.item_id}` : line.account_id} onChange={(e) => {
-                  const v = e.target.value;
-                  if (v.startsWith('item:')) {
-                    const item = items.find(i => i.id === v.slice(5));
-                    setLine(index, 'item_id', v.slice(5));
-                    setLine(index, 'account_id', '');
-                    if (item && !line.description) setLine(index, 'description', item.name);
-                  } else {
-                    setLine(index, 'item_id', '');
-                    setLine(index, 'account_id', v);
-                  }
-                }}>
-                  <option value="">Choose an account or item</option>
-                  {items.map((item) => <option key={item.id} value={`item:${item.id}`}>{item.sku} {item.name}</option>)}
-                  {accounts.map((account) => <option key={account.id} value={account.id}>{account.code} {account.name}</option>)}
-                </select>
-                <input required aria-label="Quantity" type="number" min={isStock ? '1' : '0.01'} step={isStock ? '1' : '0.01'} value={line.quantity} onChange={(e) => setLine(index, 'quantity', e.target.value)} />
-                <input required aria-label="Unit price" placeholder="Price" type="number" min="0" step="0.01" value={line.unit_price} onChange={(e) => setLine(index, 'unit_price', e.target.value)} />
-                <select aria-label="Tax" value={line.tax_rate_id || ''} onChange={(e) => setLine(index, 'tax_rate_id', e.target.value)}>
-                  <option value="">No tax</option>
-                  {taxRates.filter((rate) => rate.is_active || rate.id === line.tax_rate_id).map((rate) => <option key={rate.id} value={rate.id}>{rate.name}</option>)}
-                </select>
-                <select aria-label="Cost center" value={line.cost_center_id || ''} onChange={(e) => setLine(index, 'cost_center_id', e.target.value)}>
-                  <option value="">No center</option>
-                  {costCenters.filter((center) => center.is_active || center.id === line.cost_center_id).map((center) => <option key={center.id} value={center.id}>{center.code}</option>)}
-                </select>
-                <button type="button" aria-label="Remove line" disabled={form.line_items.length === 1} onClick={() => set('line_items', form.line_items.filter((_: any, i: number) => i !== index))}>×</button>
-              </div>
-            );
-          })}
+          {form.line_items.map((line: any, index: number) => (
+            <div className="order-line" key={index}>
+              <input required aria-label="Description" placeholder="Description" value={line.description} onChange={(e) => setLine(index, 'description', e.target.value)} />
+              <select required aria-label="Account" value={line.account_id} onChange={(e) => setLine(index, 'account_id', e.target.value)}>
+                <option value="">Account</option>
+                {accounts.map((account) => <option key={account.id} value={account.id}>{account.code} {account.name}</option>)}
+              </select>
+              <input required aria-label="Quantity" type="number" min="0.01" step="0.01" value={line.quantity} onChange={(e) => setLine(index, 'quantity', e.target.value)} />
+              <input required aria-label="Unit price" placeholder="Price" type="number" min="0" step="0.01" value={line.unit_price} onChange={(e) => setLine(index, 'unit_price', e.target.value)} />
+              <select aria-label="Tax" value={line.tax_rate_id || ''} onChange={(e) => setLine(index, 'tax_rate_id', e.target.value)}>
+                <option value="">No tax</option>
+                {taxRates.filter((rate) => rate.is_active || rate.id === line.tax_rate_id).map((rate) => <option key={rate.id} value={rate.id}>{rate.name}</option>)}
+              </select>
+              <select aria-label="Cost center" value={line.cost_center_id || ''} onChange={(e) => setLine(index, 'cost_center_id', e.target.value)}>
+                <option value="">No center</option>
+                {costCenters.filter((center) => center.is_active || center.id === line.cost_center_id).map((center) => <option key={center.id} value={center.code}</option>)}
+              </select>
+              <button type="button" aria-label="Remove line" disabled={form.line_items.length === 1} onClick={() => set('line_items', form.line_items.filter((_: any, i: number) => i !== index))}>×</button>
+            </div>
+          ))}
         </div>
         <button type="button" onClick={() => set('line_items', [...form.line_items, blankLine])}>Add line</button>
         <p>Subtotal {money(subtotal, form.currency || undefined)} · Tax {money(tax, form.currency || undefined)} · Total: <strong>{money(subtotal + tax, form.currency || undefined)}</strong></p>
@@ -296,9 +278,9 @@ function OrderForm({ initial, vendors, accounts, taxRates, costCenters, onClose,
 // Shows only for lines whose cost center belongs to a fund.
 function BudgetCheck({ form }: { form: any }) {
   const [check, setCheck] = useState<any | null>(null);
-  const key = JSON.stringify([form.order_date, form.exchange_rate, form.line_items.map((l: any) => [l.item_id, l.account_id, l.cost_center_id, l.quantity, l.unit_price])]);
+  const key = JSON.stringify([form.order_date, form.exchange_rate, form.line_items.map((l: any) => [l.account_id, l.cost_center_id, l.quantity, l.unit_price])]);
   useEffect(() => {
-    const lines = form.line_items.filter((l: any) => (l.item_id || l.account_id) && l.cost_center_id);
+    const lines = form.line_items.filter((l: any) => l.account_id && l.cost_center_id);
     if (lines.length === 0) { setCheck(null); return; }
     const timer = setTimeout(() => {
       rpc('accounting', 'ps_po_budget_preview', { p_date: form.order_date || today(), p_lines: lines, p_order: form.id || null, p_rate: Number(form.exchange_rate) || 1 })
