@@ -23,6 +23,7 @@ function ProductsApp() {
   const [error, setError] = useState('');
   const [filter, setFilter] = useState<'all' | 'online' | 'offline'>('all');
   const [search, setSearch] = useState('');
+  const [season, setSeason] = useState('');
   const [editing, setEditing] = useState<any>(null);
   const [options, setOptions] = useState<any>(null);
   const { busy, run } = useSubmit();
@@ -41,9 +42,11 @@ function ProductsApp() {
 
   // Variants are their own Inventory items; here they show under their product, not as rows of their own
   const products = useMemo(() => (rows || []).filter((row) => !row.variant_of), [rows]);
+  const seasons = useMemo(() => products.map((row) => row.season as string | null).filter((v, n, all): v is string => !!v && all.indexOf(v) === n).sort(), [products]);
   const shown = useMemo(() => products.filter((row) =>
     (filter === 'all' || (filter === 'online') === !!row.online)
-    && (!search.trim() || `${row.name} ${row.sku || ''} ${row.barcode || ''}`.toLowerCase().includes(search.trim().toLowerCase()))), [products, filter, search]);
+    && (!season || !seasons.includes(season) || row.season === season)
+    && (!search.trim() || `${row.name} ${row.sku || ''} ${row.barcode || ''}`.toLowerCase().includes(search.trim().toLowerCase()))), [products, filter, season, seasons, search]);
 
   const cur = settings?.settings?.currency;
   const online = products.filter((row) => row.online).length;
@@ -87,6 +90,12 @@ function ProductsApp() {
                 </button>
               ))}
             </div>
+            {seasons.length > 0 && (
+              <select value={seasons.includes(season) ? season : ''} onChange={(e) => setSeason(e.target.value)} aria-label="Season">
+                <option value="">All seasons</option>
+                {seasons.map((name) => <option key={name} value={name}>{name}</option>)}
+              </select>
+            )}
             <input type="search" placeholder="Search name, SKU or barcode" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search products" />
           </div>
           {shown.length === 0 ? <p className="empty">No products match.</p> : (
@@ -96,7 +105,7 @@ function ProductsApp() {
                 <tbody>
                   {shown.map((row) => (
                     <tr key={row.item_id}>
-                      <td className="wrap"><strong>{row.name}</strong><div className="muted small">{[row.sku, row.barcode].filter(Boolean).join(' · ') || 'No SKU'}{row.photo_url ? ' · has photo' : ''}{row.variant_count > 0 ? ` · ${row.variant_count} variants` : ''}</div></td>
+                      <td className="wrap"><strong>{row.name}</strong>{row.season && <> <span className="badge">{row.season}</span></>}<div className="muted small">{[row.sku, row.barcode].filter(Boolean).join(' · ') || 'No SKU'}{row.photo_url ? ' · has photo' : ''}{row.variant_count > 0 ? ` · ${row.variant_count} variants` : ''}</div></td>
                       <td className="num">{row.variant_count > 0
                         ? (Number(row.variant_min_price) === Number(row.variant_max_price) ? amount(row.variant_min_price, cur) : `${amount(row.variant_min_price, cur)} to ${amount(row.variant_max_price, cur)}`)
                         : Number(row.price) > 0 ? amount(row.price, cur) : <span className="badge due">No price</span>}</td>
@@ -128,7 +137,7 @@ function ProductsApp() {
 function ProductForm({ product, taxRates, onClose, onSaved }: { product: any; taxRates: any[]; onClose: () => void; onSaved: () => void }) {
   const [form, setForm] = useState({
     online: !!product.online, photo_url: product.photo_url || '', description: product.description || '',
-    tax: product.no_tax ? 'none' : product.tax_rate_id || '', sort: String(product.sort ?? 0)
+    tax: product.no_tax ? 'none' : product.tax_rate_id || '', sort: String(product.sort ?? 0), season: product.season || ''
   });
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
@@ -140,7 +149,7 @@ function ProductForm({ product, taxRates, onClose, onSaved }: { product: any; ta
       try {
         await rpc('commerce', 'save_product', {
           p_item: product.item_id,
-          p_data: { online: form.online, photo_url: form.photo_url, description: form.description, sort: form.sort,
+          p_data: { online: form.online, photo_url: form.photo_url, description: form.description, sort: form.sort, season: form.season,
             no_tax: form.tax === 'none', tax_rate_id: form.tax === 'none' ? null : form.tax || null }
         });
         toast.success('Product saved', { detail: product.name });
@@ -169,6 +178,9 @@ function ProductForm({ product, taxRates, onClose, onSaved }: { product: any; ta
               <option value="none">No tax</option>
               {taxRates.map((t) => <option key={t.id} value={t.id}>{t.name} ({Number(t.rate)}%)</option>)}
             </select>
+          </label>
+          <label>Season<input type="text" maxLength={40} value={form.season} onChange={(e) => set('season', e.target.value)} placeholder="e.g. SS26 or Winter 2026" />
+            <span className="muted small">Leave empty for all-year items</span>
           </label>
           <label>Position in the shop<input type="number" min="-10000" max="10000" step="1" value={form.sort} onChange={(e) => set('sort', e.target.value)} />
             <span className="muted small">Lower numbers show first</span>

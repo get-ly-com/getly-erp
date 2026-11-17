@@ -9,9 +9,18 @@ import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 
-const blank = { name: '', email: '', phone: '', address: '', tax_number: '' };
+const blank = { name: '', email: '', phone: '', address: '', tax_number: '', credit_limit: '' };
+
+export const overLimit = (row: any) => row?.credit_limit != null && Number(row.balance || 0) > Number(row.credit_limit);
+export const saveCreditLimit = (customer: string, value: unknown) => {
+  const text = String(value ?? '').replace(/[,\s]/g, '');
+  const limit = text === '' ? null : Number(text);
+  if (limit !== null && (Number.isNaN(limit) || limit < 0)) throw new Error(`The credit limit "${value}" isn't a number of zero or more`);
+  return rpc('accounting', 'customer_set_credit_limit', { p_customer: customer, p_limit: limit });
+};
 
 type Props = { title: string; noun: string; path: string; balanceLabel: string; statementPath?: string };
 
@@ -61,7 +70,8 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
     }
   });
 
-  const edit = (row: any) => setForm({ ...row, email: row.email || '', phone: row.phone || '', address: row.address || '' });
+  const edit = (row: any) => setForm({ ...row, email: row.email || '', phone: row.phone || '', address: row.address || '', credit_limit: row.credit_limit ?? '' });
+  const over = isCustomer ? rows.filter(overLimit) : [];
   const open = rows.find((row) => row.id === openId);
   const owing = rows.filter((row) => !settled(row.balance));
   const total = rows.reduce((sum, row) => sum + Number(row.balance || 0), 0);
@@ -71,7 +81,7 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
       <AccountingNav />
       <PageHead
         title={title}
-        line={rows.length > 0 ? (isCustomer ? `${owing.length} of ${rows.length} owe you money` : `You owe ${owing.length} of ${rows.length}`) : undefined}
+        line={rows.length > 0 ? (isCustomer ? `${owing.length} of ${rows.length} owe you money${over.length ? `, ${over.length} over their credit limit` : ''}` : `You owe ${owing.length} of ${rows.length}`) : undefined}
       >
         <button className="primary" onClick={() => setForm(blank)}>New {noun}</button>
       </PageHead>
@@ -91,7 +101,7 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
         <div className="card table-wrap">
           <table>
             <thead>
-              <tr><th>Name</th><th>Email</th><th>Phone</th><th className="num">{balanceLabel}</th></tr>
+              <tr><th>Name</th><th>Email</th><th>Phone</th>{isCustomer && <th className="num">Credit limit</th>}<th className="num">{balanceLabel}</th></tr>
             </thead>
             <tbody>
               {rows.map((row) => (
@@ -99,14 +109,16 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
                   <td className="wrap">
                     <button type="button" className={`${styles.rowTitle} always`} onClick={() => setOpenId(row.id)}>{row.name}</button>
                     {!row.is_active && <> <StatusPill status="inactive" /></>}
+                    {isCustomer && overLimit(row) && <> <span className="badge overdue">Over limit</span></>}
                   </td>
                   <td>{row.email || <span className="muted">None</span>}</td>
                   <td>{row.phone || <span className="muted">None</span>}</td>
+                  {isCustomer && <td className="num">{row.credit_limit != null ? <Amount value={row.credit_limit} /> : <span className="muted">No limit</span>}</td>}
                   <td className="num"><Amount value={row.balance} dim={settled(row.balance)} /></td>
                 </tr>
               ))}
               <tr className={styles.totalRow}>
-                <td colSpan={3}>Total</td>
+                <td colSpan={isCustomer ? 4 : 3}>Total</td>
                 <td className="num"><Amount value={total} strong /></td>
               </tr>
             </tbody>
@@ -133,9 +145,12 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
               label={balanceLabel}
               value={<Amount value={open.balance} />}
               line={settled(open.balance) ? 'All settled.' : isCustomer ? 'Still to come in from open invoices.' : 'Still to pay on open bills.'}
-              pill={!open.is_active ? <StatusPill status="inactive" /> : undefined}
+              pill={!open.is_active ? <StatusPill status="inactive" /> : isCustomer && overLimit(open) ? <span className="badge overdue">Over limit</span> : undefined}
             />
             <Facts items={[
+              ...(isCustomer ? [['Credit limit', open.credit_limit != null
+                ? <span><Amount value={open.credit_limit} />{overLimit(open) ? <span className="muted"> · over by <Amount value={Number(open.balance) - Number(open.credit_limit)} /></span> : null}</span>
+                : <span className="muted">No limit</span>] as [string, JSX.Element]] : []),
               ['Email', open.email ? <a href={`mailto:${open.email}`}>{open.email}</a> : <span className="muted">Not saved</span>],
               ['Phone', open.phone || <span className="muted">Not saved</span>],
               ['Tax number', open.tax_number || <span className="muted">Not saved</span>],
@@ -160,11 +175,12 @@ function PartyForm({ initial, noun, path, onClose, onSaved }: { initial: any; no
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     return run(async () => {
-      const { name, email, phone, address, tax_number } = form;
+      const { name, email, phone, address, tax_number, credit_limit } = form;
       const body = { name, email, phone, address, tax_number };
       try {
-        if (form.id) await api.put(`${path}/${form.id}`, body);
-        else await api.post(path, body);
+        const id = form.id ? (await api.put(`${path}/${form.id}`, body), form.id) : (await api.post(path, body))?.id;
+        const limitChanged = String(credit_limit ?? '') !== String(initial.credit_limit ?? '');
+        if (noun === 'customer' && id && limitChanged) await saveCreditLimit(id, credit_limit);
         toast.success(form.id ? 'Changes saved' : `${name} added`, { detail: form.id ? `${name} is up to date.` : `You can now pick them on ${noun === 'customer' ? 'invoices' : 'bills'}.` });
         await onSaved();
         onClose();
@@ -182,6 +198,9 @@ function PartyForm({ initial, noun, path, onClose, onSaved }: { initial: any; no
           <label>Email<input type="email" value={form.email} onChange={(e) => set('email', e.target.value)} /></label>
           <label>Phone<input value={form.phone} onChange={(e) => set('phone', e.target.value)} /></label>
           <label>Tax number (TRN / VAT)<input value={form.tax_number || ''} placeholder="e.g. 100123456700003" onChange={(e) => set('tax_number', e.target.value)} /></label>
+          {noun === 'customer' && (
+            <label>Credit limit<input inputMode="decimal" value={form.credit_limit ?? ''} placeholder="Blank for no limit" onChange={(e) => set('credit_limit', e.target.value)} /></label>
+          )}
         </div>
         <label style={{ marginTop: 12 }}>Address<textarea rows={2} value={form.address} onChange={(e) => set('address', e.target.value)} /></label>
         {error && <p className="error">{error}</p>}

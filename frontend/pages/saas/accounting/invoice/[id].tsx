@@ -218,6 +218,7 @@ function InvoiceDocument() {
                   <td className="wrap">{payment.reference || '—'}</td>
                   <td className="num"><Amount value={payment.amount} currency={invoice.currency} dim={Boolean(payment.voided_at)} /></td>
                   <td className="num">
+                    {!payment.voided_at && !payment.is_write_off && <Link className="button small" href={`/saas/accounting/receipt/${payment.id}`}>Receipt</Link>}{' '}
                     {payment.voided_at
                       ? <StatusPill status="void" />
                       : <button className="small danger" disabled={busy} onClick={() => run(

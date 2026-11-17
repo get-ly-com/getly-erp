@@ -5,6 +5,7 @@ import { celebrate } from '@/components/Celebrate';
 import ErrorNotice from '@/components/ErrorNotice';
 import SwitchWizard from '@/components/SwitchWizard';
 import EmptyState from '@/components/EmptyState';
+import { saveCreditLimit } from '@/components/PartyList';
 import Icon from '@/components/Icon';
 import { toast } from '@/components/Toast';
 import { api, today } from '@/lib/api';
@@ -72,6 +73,7 @@ const FIELDS: Record<Kind, Field[]> = {
   ]
 };
 FIELDS.vendors = FIELDS.customers;
+FIELDS.customers = [...FIELDS.customers, { key: 'credit_limit', label: 'Credit limit', hint: 'Leave empty for no limit' }];
 
 const REQUIRED: Record<Kind, string> = {
   contacts: 'a name (full, or first and last) or an email',
@@ -98,6 +100,7 @@ const GENERIC: Presets = {
   region: ['state', 'region', 'province', 'county', 'state/region'],
   postcode: ['postcode', 'postal code', 'zip', 'zip code', 'postal / zip code'],
   country: ['country', 'country/region'],
+  credit_limit: ['credit limit', 'creditlimit', 'credit_limit', 'credit line', 'limit'],
   code: ['code', 'account code', 'account number', 'account #', 'number', 'no.'],
   type: ['type', 'account type'],
   sku: ['sku', 'item code', 'product code', 'internal reference', 'reference', 'part number'],
@@ -258,7 +261,13 @@ const buildRow = (kind: Kind, get: (key: string) => string): { body?: any; key?:
     if (!name) return { problem: 'No name' };
     const email = lower(get('email'));
     const address = ['address', 'city', 'region', 'postcode', 'country'].map(get).filter(Boolean).join(', ');
-    return { body: { name, email: email || null, phone: get('phone') || null, address: address || null }, key: email || `name:${lower(name)}` };
+    const rawLimit = kind === 'customers' ? get('credit_limit') : '';
+    const credit_limit = rawLimit ? parsePrice(rawLimit) : null;
+    if (credit_limit !== null && (Number.isNaN(credit_limit) || credit_limit < 0)) return { problem: `The credit limit "${rawLimit}" isn't a number` };
+    return {
+      body: { name, email: email || null, phone: get('phone') || null, address: address || null, ...(credit_limit !== null ? { credit_limit } : {}) },
+      key: email || `name:${lower(name)}`
+    };
   }
   if (kind === 'accounts') {
     const code = get('code');
@@ -480,7 +489,9 @@ function ImportApp() {
           throw new Error(`Could not add the company "${item.company}": ${err.message}`);
         }
       }
-      await api.post(LIST_PATH[kind], body);
+      const { credit_limit, ...rest } = body;
+      const made = await api.post(LIST_PATH[kind], rest);
+      if (credit_limit != null && made?.id) await saveCreditLimit(made.id, credit_limit);
     };
 
     for (let at = 0; at < plan.add.length; at += BATCH) {

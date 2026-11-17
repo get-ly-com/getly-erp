@@ -8,6 +8,7 @@ import Modal from '@/components/Modal';
 import { priceText } from '@/components/SchedulerForms';
 import SchedulerNav, { LOCATIONS } from '@/components/SchedulerNav';
 import { api } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import ErrorNotice from '@/components/ErrorNotice';
 import useSubmit from '@/lib/useSubmit';
 
@@ -15,21 +16,26 @@ export default function Services() {
   return <AppShell><ServiceList /></AppShell>;
 }
 
-const blank = { name: '', description: '', duration_minutes: '30', buffer_minutes: '0', price: '', location_type: 'in_person', location_detail: '', staff_ids: [] as string[], capacity: '1', questions: [] as any[] };
+const blank = { name: '', description: '', duration_minutes: '30', buffer_minutes: '0', price: '', location_type: 'in_person', location_detail: '', staff_ids: [] as string[], capacity: '1', questions: [] as any[], recall_months: '' };
 
 const KINDS: Record<string, string> = { text: 'Short answer', long: 'Long answer', choice: 'Pick one', yes_no: 'Yes or no' };
 
 function ServiceList() {
   const [data, setData] = useState<any>(null);
   const [services, setServices] = useState<any[] | null>(null);
+  const [recall, setRecall] = useState<Record<string, number>>({});
   const [editing, setEditing] = useState<any>(null);
   const [error, setError] = useState('');
 
   const load = async () => {
     try {
-      const [overview, rows] = await Promise.all([api.get('/api/scheduler/overview'), api.get('/api/scheduler/services')]);
+      const [overview, rows, reminders] = await Promise.all([
+        api.get('/api/scheduler/overview'), api.get('/api/scheduler/services'),
+        rpc('scheduler', 'reminder_overview').catch(() => null)
+      ]);
       setData(overview);
       setServices(rows);
+      setRecall(reminders?.recall || {});
       setError('');
     } catch (err: any) {
       setError(err.message);
@@ -88,7 +94,7 @@ function ServiceList() {
             {list.map((row) => (
               <tr key={row.id}>
                 <td className="wrap"><strong>{row.name}</strong>{row.description && <div className="muted">{row.description}</div>}</td>
-                <td className="num">{row.duration_minutes} min</td>
+                <td className="num">{row.duration_minutes} min{recall[row.id] ? <div className="muted">Recall {recall[row.id]} mo</div> : null}</td>
                 <td className="num">{row.buffer_minutes ? `${row.buffer_minutes} min` : '—'}</td>
                 <td className="num">{priceText(row.price)}</td>
                 <td>{LOCATIONS[row.location_type]}{row.location_detail ? `: ${row.location_detail}` : ''}</td>
@@ -98,7 +104,7 @@ function ServiceList() {
                 <td>
                   {data?.is_manager && (
                     <div className="row-actions">
-                      <button className="small" aria-label={`Edit ${row.name}`} onClick={() => setEditing({ ...row, price: row.price ?? '', duration_minutes: String(row.duration_minutes), buffer_minutes: String(row.buffer_minutes), capacity: String(row.capacity ?? 1), questions: (row.questions || []).map((q: any) => ({ ...q, options: q.options || [] })) })}>Edit</button>
+                      <button className="small" aria-label={`Edit ${row.name}`} onClick={() => setEditing({ ...row, price: row.price ?? '', duration_minutes: String(row.duration_minutes), buffer_minutes: String(row.buffer_minutes), capacity: String(row.capacity ?? 1), questions: (row.questions || []).map((q: any) => ({ ...q, options: q.options || [] })), recall_months: recall[row.id] ? String(recall[row.id]) : '' })}>Edit</button>
                       <button className="small" onClick={() => act(() => api.put(`/api/scheduler/services/${row.id}`, { ...row, is_active: !row.is_active }), row.is_active ? `${row.name} turned off` : `${row.name} is bookable`)}>{row.is_active ? 'Turn off' : 'Turn on'}</button>
                       <button className="small danger" aria-label={`Delete ${row.name}`} onClick={() => window.confirm(`Delete ${row.name}? People will no longer be able to book it.`) && act(() => api.delete(`/api/scheduler/services/${row.id}`), 'Service deleted')}>Delete</button>
                     </div>
@@ -129,8 +135,12 @@ function ServiceForm({ initial, staff, onClose, onSaved }: { initial: any; staff
     event.preventDefault();
     return run(async () => {
       try {
-        if (form.id) await api.put(`/api/scheduler/services/${form.id}`, form);
-        else await api.post('/api/scheduler/services', form);
+        const saved: any = form.id ? await api.put(`/api/scheduler/services/${form.id}`, form) : await api.post('/api/scheduler/services', form);
+        const id = form.id || saved?.id;
+        const months = form.recall_months === '' ? null : Number(form.recall_months);
+        if (id && months !== (initial.recall_months === '' || initial.recall_months == null ? null : Number(initial.recall_months))) {
+          await rpc('scheduler', 'service_recall_save', { p_service: id, p_months: months });
+        }
         await onSaved();
         toast.success(form.id ? 'Service saved' : 'Service added', { detail: form.name });
         onClose();
@@ -149,6 +159,9 @@ function ServiceForm({ initial, staff, onClose, onSaved }: { initial: any; staff
           <label>Buffer after (minutes)<input type="number" min={0} max={240} value={form.buffer_minutes} onChange={(e) => set('buffer_minutes', e.target.value)} /></label>
           <label>Places per time (1 = one-to-one)<input type="number" min={1} max={200} required value={form.capacity} onChange={(e) => set('capacity', e.target.value)} /></label>
           <label>Price (optional)<input inputMode="decimal" placeholder="Free" value={form.price} onChange={(e) => set('price', e.target.value)} /></label>
+          <label>Recall after (months, optional)
+            <input type="number" min={1} max={60} placeholder="No recall" value={form.recall_months ?? ''} onChange={(e) => set('recall_months', e.target.value)} />
+          </label>
           <label>Where
             <select value={form.location_type} onChange={(e) => set('location_type', e.target.value)}>
               {Object.entries(LOCATIONS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
