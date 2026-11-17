@@ -89,7 +89,7 @@ function TemplateEditor({ template, onClose, onDone }: { template: Template; onC
 
   const submit = () => run(async () => {
     try {
-      await rpc('marketing', 'email_template_save', { p_tenant: (template as any).tenant, p_id: template.id || null, p_name: name, p_subject: subject, p_preview_text: '', p_blocks: blocks, p_settings: {} });
+      await rpc('marketing', 'email_template_save', { p_id: template.id || null, p_name: name, p_subject: subject, p_preview_text: '', p_blocks: blocks, p_settings: {} });
       toast.success('Saved'); onDone();
     } catch (err: any) { setError(err.message); }
   });

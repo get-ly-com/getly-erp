@@ -62,7 +62,7 @@ export default function PatientForm({ initial, onClose, onSaved }: { initial?: a
             <label>Colour<input maxLength={80} value={form.colour} onChange={(e) => set('colour', e.target.value)} /></label>
             <label>Microchip<input maxLength={60} value={form.microchip} onChange={(e) => set('microchip', e.target.value)} /></label>
           </>}
-          <label>Weight (kg)<input inputMode="decimal" value={form.weight_kg} onChange={(e) => set('weight_kg', e.target.value)} /></label>
+          <label>Weight (kg)<input type="number" inputMode="decimal" min="0" step="0.01" value={form.weight_kg} onChange={(e) => set('weight_kg', e.target.value)} /></label>
         </div>
         {contacts.length === 0 && <p className="muted">No contacts yet. Add one in CRM first if you want to bill or book this patient.</p>}
         <label style={{ marginTop: 12 }}>Allergies<textarea rows={2} value={form.allergies} onChange={(e) => set('allergies', e.target.value)} placeholder="None known" /></label>
