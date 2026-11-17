@@ -101,7 +101,7 @@ function IndustriesApp() {
     <li className={styles.facts} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center', padding: '4px 0' }}>
       <span>
         {q ? <span className="muted small">{path(s.c).slice(0, 2).map((n) => n.n).join(' › ')} › </span> : null}
-        <strong style={{ fontWeight: primary === s.c ? 600 : 400 }}>{s.n}</strong>
+        <Link href={`/saas/industries/${encodeURIComponent(s.c)}`}><strong style={{ fontWeight: primary === s.c ? 600 : 400 }}>{s.n}</strong></Link>
         {s.pn && <span className="muted small"> · runs on {s.pn}</span>}
         {s.na && <span className={styles.code} style={{ marginLeft: 8 }} title={s.x ? 'NAICS 2022 and NACE Rev. 2 codes for this activity' : 'Uses its industry’s NAICS and NACE codes'}>NAICS {s.na} · NACE {s.ne}</span>}
       </span>
