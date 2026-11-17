@@ -86,6 +86,7 @@ const P = {
   governance: { key: 'governance', name: 'Governance', path: '/saas/governance', icon: 'governance', key2: 'd', groups: GOVERNANCE, words: 'compliance soc 2 iso 27001 gdpr pdpl controls evidence policies audit findings auditor board directors shareholders entities minutes resolutions statutory filings esg carbon emissions sustainability' },
   mobile: { key: 'mobile', name: 'Mobile app', path: '/saas/mobile', icon: 'monitor', words: 'install offline push notifications phone' },
   countries: { key: 'countries', name: 'Countries', path: '/saas/countries', icon: 'governance', words: 'country packs local rules vat gst sales tax currency fiscal year weekend date format localisation localization e-invoicing payroll per diem' },
+  industries: { key: 'industries', name: 'Industries', path: '/saas/industries', icon: 'governance', words: 'industry industries sector sub-industry taxonomy classification isic naics nace business model company size sme enterprise multinational ownership niche specialisation b2b b2c' },
   setup: { key: 'setup', name: 'Setup', path: '/saas/setup', icon: 'settings', sections: [{ name: 'Get started', path: '/saas/setup' }, { name: 'Company profile', path: '/saas/setup/company' }, { name: 'Import data', path: '/saas/setup/import' }, { name: 'Country and industry packs', path: '/saas/setup/packs' }], words: 'company profile website competitors research edge onboarding wizard get started country pack industry pack implementation migrate import quickbooks xero tally sage opening balances' },
   access: { key: 'access', name: 'Access', path: '/saas/access', icon: 'governance', words: 'permissions roles super admin rbac security segregation of duties sod break glass delegation access review mfa field security' },
   security: { key: 'security', name: 'Security', path: '/saas/security', icon: 'governance', words: 'two step two factor 2fa mfa authenticator totp password sign in verify' },
@@ -120,7 +121,7 @@ export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: 'Education', items: [P.school] },
   { label: 'Insights', items: [P.analytics, P.forecasting, P.planning, P.scenarios] },
   { label: 'Governance', items: [P.governance, P.compliance, P.audit, P.sustainability] },
-  { label: 'Workspace', items: [P.setup, P.discuss, P.docs, P.integrations, P.developer_api, P.import, P.countries, P.mobile, P.partners_portal] }
+  { label: 'Workspace', items: [P.setup, P.discuss, P.docs, P.integrations, P.developer_api, P.import, P.countries, P.industries, P.mobile, P.partners_portal] }
 ];
 
 // Last group of the scrolling list, always shown (never folded under "More modules")

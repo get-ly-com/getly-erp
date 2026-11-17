@@ -1,0 +1,223 @@
+import ErrorNotice from '@/components/ErrorNotice';
+import Link from 'next/link';
+import { useEffect, useMemo, useState } from 'react';
+import AppShell, { useAccount } from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
+import { toast } from '@/components/Toast';
+import { rpc } from '@/lib/db';
+import useSubmit from '@/lib/useSubmit';
+import styles from '@/styles/core.module.css';
+
+export default function Industries() {
+  return <AppShell><IndustriesApp /></AppShell>;
+}
+
+// c code, p parent, l level (1 sector, 2 industry, 3 sub-industry), n name, i ISIC section, k pack code, pn pack name
+type Node = { c: string; p: string | null; l: number; n: string; i: string | null; k: string | null; pn: string | null };
+type Dim = { dim: string; code: string; name: string; note: string | null; multi: boolean };
+type Mine = { primary_code: string | null; secondary: string[]; specializations: string[]; dims: Record<string, string | string[]>; updated_at: string };
+type Data = { nodes: Node[]; dims: Dim[]; mine: Mine | null };
+
+const DIM_LABEL: Record<string, string> = {
+  company_size: 'Company size', business_model: 'Business model', ownership: 'Ownership', legal_structure: 'Legal structure',
+  maturity: 'Business stage', geo_scope: 'Where you operate', customer_type: 'Who you sell to', market_served: 'Markets served', capability: 'Cross-industry capabilities'
+};
+const DIM_ORDER = ['company_size', 'business_model', 'customer_type', 'market_served', 'geo_scope', 'ownership', 'legal_structure', 'maturity', 'capability'];
+
+function IndustriesApp() {
+  const account = useAccount();
+  const canChange = !!account?.isManager;
+  const [data, setData] = useState<Data | null>(null);
+  const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
+  const [sector, setSector] = useState('');
+  const [open, setOpen] = useState<string>('');
+  const [primary, setPrimary] = useState<string | null>(null);
+  const [secondary, setSecondary] = useState<string[]>([]);
+  const [specs, setSpecs] = useState('');
+  const [dims, setDims] = useState<Record<string, string | string[]>>({});
+  const { busy, run } = useSubmit();
+
+  const load = () => rpc<Data>('core', 'industry_taxonomy_for')
+    .then((d) => {
+      setData(d); setError('');
+      if (d.mine) {
+        setPrimary(d.mine.primary_code); setSecondary(d.mine.secondary || []);
+        setSpecs((d.mine.specializations || []).join(', ')); setDims(d.mine.dims || {});
+      }
+    })
+    .catch((err) => setError(err.message));
+  useEffect(() => { load(); }, []);
+
+  const byCode = useMemo(() => new Map((data?.nodes || []).map((n) => [n.c, n])), [data]);
+  const kids = useMemo(() => {
+    const m = new Map<string, Node[]>();
+    (data?.nodes || []).forEach((n) => { if (n.p) m.set(n.p, [...(m.get(n.p) || []), n]); });
+    return m;
+  }, [data]);
+  const sectors = (data?.nodes || []).filter((n) => n.l === 1);
+  const subs = (data?.nodes || []).filter((n) => n.l === 3);
+  const packCount = new Set(subs.map((s) => s.k).filter(Boolean)).size;
+
+  const path = (code: string | null) => {
+    const out: Node[] = [];
+    let n = code ? byCode.get(code) : undefined;
+    while (n) { out.unshift(n); n = n.p ? byCode.get(n.p) : undefined; }
+    return out;
+  };
+  const pathText = (code: string) => path(code).map((n) => n.n).join(' › ');
+
+  const q = search.trim().toLowerCase();
+  const hits = q.length >= 2
+    ? subs.filter((s) => pathText(s.c).toLowerCase().includes(q) || (s.pn || '').toLowerCase().includes(q)).slice(0, 60)
+    : [];
+
+  const toggleSecondary = (code: string) => setSecondary((s) => (s.includes(code) ? s.filter((x) => x !== code) : s.length >= 20 ? s : [...s, code]));
+  const setDim = (dim: string, code: string, multi: boolean) => setDims((d) => {
+    if (!multi) return { ...d, [dim]: d[dim] === code ? '' : code };
+    const cur = Array.isArray(d[dim]) ? (d[dim] as string[]) : [];
+    return { ...d, [dim]: cur.includes(code) ? cur.filter((x) => x !== code) : [...cur, code] };
+  });
+
+  const save = (installPack: boolean) => run(async () => {
+    try {
+      const clean = Object.fromEntries(Object.entries(dims).filter(([, v]) => (Array.isArray(v) ? v.length : v)));
+      const specializations = specs.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 30);
+      const res = await rpc<{ pack: string | null }>('core', 'set_classification', {
+        p_primary: primary, p_secondary: secondary.filter((c) => c !== primary), p_specializations: specializations, p_dims: clean
+      });
+      if (installPack && res?.pack) {
+        await rpc('accounting', 'install_industry_pack', { p_code: res.pack });
+        toast.success('Industry saved and its pack installed', { detail: `${byCode.get(primary || '')?.pn} set up your workflows, KPIs and roles. See them on Today.` });
+      } else toast.success('Company profile saved');
+      await load();
+    } catch (err: any) { toast.error('Couldn’t save the industry', { detail: err.message }); }
+  });
+
+  const SubRow = ({ s }: { s: Node }) => (
+    <li className={styles.facts} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center', padding: '4px 0' }}>
+      <span>
+        {q ? <span className="muted small">{path(s.c).slice(0, 2).map((n) => n.n).join(' › ')} › </span> : null}
+        <strong style={{ fontWeight: primary === s.c ? 600 : 400 }}>{s.n}</strong>
+        {s.pn && <span className="muted small"> · runs on {s.pn}</span>}
+      </span>
+      {canChange && (
+        <span className={styles.chips}>
+          <button type="button" className={`small ${primary === s.c ? 'primary' : 'ghost'}`} aria-pressed={primary === s.c} onClick={() => setPrimary(primary === s.c ? null : s.c)}>{primary === s.c ? 'Main industry' : 'Make main'}</button>
+          {primary !== s.c && <button type="button" className={`small ${secondary.includes(s.c) ? 'primary' : 'ghost'}`} aria-pressed={secondary.includes(s.c)} onClick={() => toggleSecondary(s.c)}>{secondary.includes(s.c) ? 'Also in' : 'Also'}</button>}
+        </span>
+      )}
+    </li>
+  );
+
+  const shownSectors = sector ? sectors.filter((s) => s.c === sector) : sectors;
+  const mainNode = primary ? byCode.get(primary) : undefined;
+
+  return (
+    <div className="stack">
+      <div className="page-head">
+        <div>
+          <h1>Industries</h1>
+          <p className="muted">Every kind of business, from a one-person freelancer to a multinational: {sectors.length || 26} sectors, {subs.length || '1,300+'} sub-industries. Pick what your company does and GET-LY sets itself up for it. Size, business model and customers are separate choices, so a small builder and a global contractor share an industry but not a profile.</p>
+        </div>
+      </div>
+
+      {error && <ErrorNotice title="Industries didn’t load" message={error} onRetry={load} />}
+      {!data && !error && <div className="stack" role="status" aria-label="Loading industries"><SkeletonStats count={3} /><div className="card"><SkeletonTable rows={6} /></div></div>}
+
+      {data && (
+        <>
+          <div className="stats">
+            <div className="card"><span className="stat-label">Your main industry</span><span className="stat-value" style={{ fontSize: 18 }}>{mainNode ? mainNode.n : 'Not set'}</span><span className="muted">{mainNode ? path(mainNode.c).slice(0, 2).map((n) => n.n).join(' › ') : 'Pick one below'}</span></div>
+            <div className="card"><span className="stat-label">Also active in</span><span className="stat-value">{secondary.length}</span><span className="muted">Secondary industries, up to 20</span></div>
+            <div className="card"><span className="stat-label">Sub-industries covered</span><span className="stat-value">{subs.length.toLocaleString()}</span><span className="muted">Each runs on one of {packCount} ready industry packs</span></div>
+          </div>
+
+          {canChange && (
+            <div className="card">
+              <div className={styles.head}>
+                <div>
+                  <h2>Company profile</h2>
+                  <p className="muted small">{mainNode?.pn ? <>Your main industry runs on the <strong>{mainNode.pn}</strong> pack: its workflows, KPIs, roles and go-live checklist. <Link href="/saas/setup/packs">See installed packs</Link>.</> : 'Choose a main industry below, then save.'}</p>
+                </div>
+                <div className={styles.chips}>
+                  <button className="ghost" disabled={busy} onClick={() => save(false)}>Save profile</button>
+                  <button className="primary" disabled={busy || !mainNode?.k} onClick={() => save(true)}>Save and set up for this industry</button>
+                </div>
+              </div>
+              <div className="stack">
+                {DIM_ORDER.map((dim) => {
+                  const opts = data.dims.filter((d) => d.dim === dim);
+                  if (!opts.length) return null;
+                  const multi = opts[0].multi;
+                  const val = dims[dim];
+                  return (
+                    <div key={dim}>
+                      <div className="small" style={{ marginBottom: 4 }}><strong>{DIM_LABEL[dim] || dim}</strong>{multi && <span className="muted"> · pick any</span>}</div>
+                      <div className={styles.chips} role="group" aria-label={DIM_LABEL[dim]}>
+                        {opts.map((o) => {
+                          const on = multi ? Array.isArray(val) && val.includes(o.code) : val === o.code;
+                          return <button key={o.code} type="button" title={o.note || undefined} className={`small ${on ? 'primary' : 'ghost'}`} aria-pressed={on} onClick={() => setDim(dim, o.code, multi)}>{o.name}{o.note && dim === 'company_size' ? ` (${o.note})` : ''}</button>;
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+                <div>
+                  <label className="small" htmlFor="specs"><strong>Specialisations</strong> <span className="muted">· your niches, comma separated (for example: cosmetic dentistry, organic dates, cross-border B2B payments)</span></label>
+                  <input id="specs" value={specs} onChange={(e) => setSpecs(e.target.value)} placeholder="Add your niches" />
+                </div>
+                {secondary.length > 0 && (
+                  <div className={styles.chips} aria-label="Secondary industries">
+                    {secondary.map((c) => <button key={c} type="button" className="small" onClick={() => toggleSecondary(c)} title="Remove">{byCode.get(c)?.n} ×</button>)}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          <div className={styles.filters}>
+            <label className="sr-only" htmlFor="ind-search">Find an industry</label>
+            <input id="ind-search" type="search" placeholder="Find your business: dates farm, HVAC, telemedicine, sukuk…" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <div className={styles.chips} role="group" aria-label="Sector">
+              <button type="button" className={`small ${!sector ? 'primary' : 'ghost'}`} aria-pressed={!sector} onClick={() => setSector('')}>All sectors</button>
+              {sectors.map((s) => <button key={s.c} type="button" className={`small ${sector === s.c ? 'primary' : 'ghost'}`} aria-pressed={sector === s.c} onClick={() => setSector(sector === s.c ? '' : s.c)}>{s.n.split(',')[0]}</button>)}
+            </div>
+          </div>
+
+          {q.length >= 2 ? (
+            <div className="card">
+              <p className="sr-only" role="status" aria-live="polite">{`${hits.length} matches`}</p>
+              {hits.length === 0
+                ? <EmptyState icon="governance" title="No industry matches" line="Try a broader word, like clinic, farm, software or shop. Then add your niche as a specialisation." />
+                : <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>{hits.map((s) => <SubRow key={s.c} s={s} />)}</ul>}
+            </div>
+          ) : (
+            <div className={styles.grid}>
+              {shownSectors.map((s) => (
+                <article key={s.c} className={`card ${styles.pack}`}>
+                  <div className={styles.packHead}>
+                    <strong>{s.n}</strong>
+                    {s.i && <span className={styles.code} title="ISIC Rev.5 section">ISIC {s.i}</span>}
+                  </div>
+                  <span className="muted small">{(kids.get(s.c) || []).reduce((n, g) => n + (kids.get(g.c) || []).length, 0)} sub-industries</span>
+                  {(kids.get(s.c) || []).map((g) => (
+                    <div key={g.c}>
+                      <button type="button" className="ghost small" aria-expanded={open === g.c} onClick={() => setOpen(open === g.c ? '' : g.c)} style={{ width: '100%', justifyContent: 'space-between', display: 'flex' }}>
+                        <span>{g.n}</span><span className="muted">{(kids.get(g.c) || []).length} {open === g.c ? '−' : '+'}</span>
+                      </button>
+                      {open === g.c && <ul style={{ listStyle: 'none', margin: '4px 0 8px', padding: 0 }}>{(kids.get(g.c) || []).map((x) => <SubRow key={x.c} s={x} />)}</ul>}
+                    </div>
+                  ))}
+                </article>
+              ))}
+            </div>
+          )}
+          {!canChange && <p className="muted small">Only owners and admins can change the company’s industry.</p>}
+          <p className="muted small">Sector letters map to UN ISIC Rev.5 sections, so your profile lines up with national codes such as NAICS and NACE.</p>
+        </>
+      )}
+    </div>
+  );
+}
