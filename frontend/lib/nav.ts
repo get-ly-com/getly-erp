@@ -123,10 +123,13 @@ export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: 'Workspace', items: [P.setup, P.discuss, P.docs, P.integrations, P.developer_api, P.import, P.countries, P.mobile, P.partners_portal] }
 ];
 
-// Pinned to the bottom of the sidebar
-export const NAV_FOOT: NavProduct[] = [P.access, P.security, P.morning, P.team];
+// Last group of the scrolling list, always shown (never folded under "More modules")
+export const NAV_ADMIN: NavProduct[] = [P.access, P.security, P.morning];
 
-export const ALL_PRODUCTS: NavProduct[] = [...NAV_GROUPS.flatMap(({ items }) => items), ...NAV_FOOT];
+// Pinned to the bottom of the sidebar; kept short so the module list gets the height
+export const NAV_FOOT: NavProduct[] = [P.team];
+
+export const ALL_PRODUCTS: NavProduct[] = [...NAV_GROUPS.flatMap(({ items }) => items), ...NAV_ADMIN, ...NAV_FOOT];
 
 export const sectionsOf = (product: NavProduct): Section[] =>
   product.groups ? product.groups.flatMap(({ sections }) => sections) : product.sections || [];

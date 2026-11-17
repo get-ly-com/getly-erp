@@ -13,7 +13,7 @@ import { useLanguage } from '@/localization/useLanguage';
 import { openCompany, rememberCompany, savedCompanyId } from '@/lib/api';
 import { boot } from '@/lib/boot';
 import { useFocusModules } from '@/lib/companyProfile';
-import { NAV_FOOT, NAV_GROUPS, NavProduct, PAGE_INDEX, groupFor, productFor, sectionFor } from '@/lib/nav';
+import { NAV_ADMIN, NAV_FOOT, NAV_GROUPS, NavProduct, PAGE_INDEX, groupFor, productFor, sectionFor } from '@/lib/nav';
 import { finishSetup, useSetup } from '@/lib/setup';
 import { getSupabase } from '@/lib/supabase';
 import { ThemePref, getThemePref, onThemeChange, resolveTheme, setThemePref } from '@/lib/theme';
@@ -329,26 +329,32 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
             <ul>{group.items.map(link)}</ul>
           </div>
         ))}
+        <div className="side-group" key="admin">
+          <div className="side-group-label">Admin</div>
+          <ul>
+            {NAV_ADMIN.map(link)}
+            {isPlatform && (
+              <li>
+                <Link href="/saas/platform" className={`side-link ${pathname === '/saas/platform' ? 'is-active' : ''}`}
+                  aria-current={pathname === '/saas/platform' ? 'page' : undefined} data-tip="Platform admin" onClick={onNavigate}>
+                  <Icon name="governance" />
+                  <span className="side-label">Platform admin</span>
+                </Link>
+              </li>
+            )}
+          </ul>
+        </div>
       </nav>
 
       <div className="sidebar-foot">
         <ul>
+          {NAV_FOOT.map(link)}
           <li>
             <button type="button" className="side-link always" data-tip="Help and shortcuts" onClick={onHelp}>
               <Icon name="help" />
               <span className="side-label">Help and shortcuts</span>
             </button>
           </li>
-          {isPlatform && (
-            <li>
-              <Link href="/saas/platform" className={`side-link ${pathname === '/saas/platform' ? 'is-active' : ''}`}
-                aria-current={pathname === '/saas/platform' ? 'page' : undefined} data-tip="Platform admin" onClick={onNavigate}>
-                <Icon name="governance" />
-                <span className="side-label">Platform admin</span>
-              </Link>
-            </li>
-          )}
-          {NAV_FOOT.map(link)}
         </ul>
       </div>
     </aside>
