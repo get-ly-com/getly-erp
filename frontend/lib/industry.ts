@@ -7,7 +7,14 @@ import { store } from './ui';
 // Kept on this device so the app speaks the company's language from the first paint.
 
 export type Words = { customer: string; customers: string; item: string; items: string; order: string; project: string };
-export type Step = { step: number; title: string; done: boolean };
+export type Step = { step: number; title: string; done: boolean; href?: string | null; auto?: boolean; manual?: boolean };
+
+export type IndustryKpi = {
+  label: string; tracked: boolean; value: number | null; unit: 'money' | 'percent' | 'count' | 'days' | 'hours' | 'minutes' | 'number' | null;
+  period: string | null; description: string | null; higher_is_better: boolean | null; note: string | null;
+};
+
+export const industryKpis = () => rpc<IndustryKpi[]>('core', 'industry_kpis');
 export type MyIndustry = {
   code: string | null; name?: string; sector?: string; vocabulary?: Words; kpis?: string[]; roles?: string[];
   modules?: string[]; coming?: string[]; hidden?: boolean; checklist?: Step[];
