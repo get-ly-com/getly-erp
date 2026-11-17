@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS integrations.api_cap_overrides (
 );
 ALTER TABLE integrations.api_cap_overrides ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON integrations.api_cap_overrides FROM anon, authenticated;
+
 CREATE OR REPLACE FUNCTION integrations.api_allowed(p_key text, p_method text)
  RETURNS json LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO ''
 AS $function$
@@ -16,13 +17,7 @@ DECLARE company UUID; b integrations.api_billing; cfg integrations.api_billing_c
   is_write BOOLEAN := upper(coalesce(p_method, 'GET')) = 'POST';
   cap_reads BIGINT; cap_writes BIGINT;
 BEGIN
-  IF p_key IS NULL OR p_key !~ '^gk_[0-9a-f]{48}
-
-
-INSERT INTO integrations.api_cap_overrides (tenant_id, free_reads, free_writes, note)
-VALUES ('5a9567a1-36c6-44f5-9e75-29e27dd67f14', 1000000, 1000000, 'Load testing (E2E Test Trading LLC)')
-ON CONFLICT (tenant_id) DO UPDATE SET free_reads = excluded.free_reads, free_writes = excluded.free_writes, note = excluded.note;
- THEN RETURN json_build_object('allowed', true); END IF;
+  IF p_key IS NULL OR p_key !~ '^gk_[0-9a-f]{48}$' THEN RETURN json_build_object('allowed', true); END IF;
   SELECT x.tenant_id INTO company FROM integrations.api_keys x WHERE x.key_hash = encode(extensions.digest(p_key, 'sha256'), 'hex') AND x.revoked_at IS NULL;
   IF company IS NULL THEN RETURN json_build_object('allowed', true); END IF;
   SELECT * INTO cfg FROM integrations.api_billing_config;
@@ -44,7 +39,6 @@ ON CONFLICT (tenant_id) DO UPDATE SET free_reads = excluded.free_reads, free_wri
   RETURN json_build_object('allowed', true);
 END; $function$;
 GRANT EXECUTE ON FUNCTION integrations.api_allowed(text, text) TO anon, authenticated, service_role;
-
 
 INSERT INTO integrations.api_cap_overrides (tenant_id, free_reads, free_writes, note)
 VALUES ('5a9567a1-36c6-44f5-9e75-29e27dd67f14', 1000000, 1000000, 'Load testing (E2E Test Trading LLC)')
