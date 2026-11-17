@@ -54,6 +54,7 @@ function PatientRecord() {
   });
 
   if (error) return <div className="stack"><SchedulerNav /><p className="error">{error}</p><Link href="/saas/scheduler/patients">Back to patients</Link></div>;
+  if (router.isReady && !id) return <div className="stack"><SchedulerNav /><p className="error">Open a patient from the Patients page.</p></div>;
   if (!data) return <div className="stack"><SchedulerNav /><div className="card"><SkeletonTable rows={6} columns={3} /></div></div>;
 
   const p = data.patient;

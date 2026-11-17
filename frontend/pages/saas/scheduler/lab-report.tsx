@@ -43,6 +43,7 @@ function Report() {
   };
 
   if (error) return <div className="stack"><SchedulerNav /><p className="error">{error}</p></div>;
+  if (router.isReady && !id) return <div className="stack"><SchedulerNav /><p className="error">Open a lab order from the Lab page.</p></div>;
   if (!data) return <div className="stack"><SchedulerNav /><div className="card"><SkeletonTable rows={5} columns={4} /></div></div>;
 
   const o = data.order;

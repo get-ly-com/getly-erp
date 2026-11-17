@@ -75,6 +75,7 @@ function StayApp() {
   });
 
   if (error) return <div className="stack"><SchedulerNav /><p className="error">{error}</p><Link href="/saas/scheduler/wards">Back to wards</Link></div>;
+  if (router.isReady && !id) return <div className="stack"><SchedulerNav /><p className="error">Open a stay from the Hotel page.</p></div>;
   if (!data) return <div className="stack"><SchedulerNav /><div className="card"><SkeletonTable rows={6} columns={4} /></div></div>;
 
   const { stay, patient } = data;
