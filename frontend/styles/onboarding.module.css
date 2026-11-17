@@ -160,3 +160,11 @@
 .rec em { justify-self: start; display: inline-block; width: fit-content; }
 .depth { justify-items: start; }
 @media (prefers-reduced-motion: reduce) { .pulse, .log li, .rec, .depth { animation: none !important; transition: none !important; } }
+
+/* Seven phases, each named after the firm whose method it borrows */
+.phases { display: flex; gap: 4px; list-style: none; margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.phases li { flex: 1 0 96px; display: grid; gap: 1px; padding: 6px 8px; border-radius: 8px; font-size: 12px; color: var(--muted); border-top: 3px solid var(--border); }
+.phases li small { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; opacity: .8; }
+.phases .phaseDone { border-top-color: var(--accent); }
+.phases .phaseOn { border-top-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+@media (max-width: 640px) { .phases li small { display: none; } .phases li { flex-basis: 76px; } }

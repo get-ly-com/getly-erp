@@ -34,10 +34,10 @@ export default function Login() {
       const { data, error } = await auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: `${origin}/saas/setup/quick` }
+        options: { emailRedirectTo: `${origin}/onboarding` }
       });
       if (error) setError(error.message);
-      else if (data.session) router.push('/saas/setup/quick');
+      else if (data.session) router.push('/onboarding');
       else setNotice('Check your email to confirm your account, then sign in.');
     } else {
       if (SSO) {
