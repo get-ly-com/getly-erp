@@ -19,7 +19,6 @@ import ReceiptReader, { ReceiptFields } from '@/components/ReceiptReader';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
-import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 
 const blankLine = { description: '', account_id: '', amount: '', tax_rate_id: '', cost_center_id: '' };
@@ -122,23 +121,8 @@ function BillsApp() {
     }
   };
 
-  // An approval rule can still hold the bill after it is opened; say so instead of "ready to pay".
-  const approve = (bill: any) => once(async () => {
-    try {
-      await api.put(`/api/accounting/bills/${bill.id}`, { status: 'open' });
-      await load();
-      let waiting = false;
-      try {
-        const overview = await rpc<{ approvals: { bill_id: string; status: string }[] }>('accounting', 'ap_approvals_overview');
-        waiting = (overview?.approvals || []).some((a) => a.bill_id === bill.id && a.status !== 'approved');
-      } catch { /* the overview is only for the message */ }
-      if (waiting) toast.success(`${bill.bill_number} sent for approval`, { detail: 'An approval rule covers this bill. It can be paid once it is approved in Bill approvals.' });
-      else toast.success(`${bill.bill_number} approved`, { detail: `${money(bill.amount, bill.currency)} is now ready to pay.` });
-    } catch (err: any) {
-      setError(err.message);
-      toast.error('That did not work', { detail: err.message });
-    }
-  });
+  const approve = (bill: any) =>
+    run(() => api.put(`/api/accounting/bills/${bill.id}`, { status: 'open' }), `${bill.bill_number} approved`, `${money(bill.amount, bill.currency)} is now ready to pay.`);
 
   const voidPayment = (payment: any) => {
     if (window.confirm('Void this payment? Its ledger entry will be reversed.')) {
