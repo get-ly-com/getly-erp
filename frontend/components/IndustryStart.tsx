@@ -29,6 +29,7 @@ export default function IndustryStart({ tenant }: { tenant: string }) {
     <>
       <Checklist tenant={tenant} industry={industry} />
       <IndustryNumbers tenant={tenant} industry={industry} />
+      <Practices industry={industry} />
     </>
   );
 }
@@ -108,6 +109,20 @@ function IndustryNumbers({ tenant, industry }: { tenant: string; industry: MyInd
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+// The template's best practices: how the best operators in this exact business run it.
+function Practices({ industry }: { industry: MyIndustry }) {
+  const tips = industry.practices || [];
+  if (!tips.length) return null;
+  return (
+    <section className={styles.box} aria-labelledby="industry-practices">
+      <h2 id="industry-practices" className={styles.title}>How the best {industry.name?.toLowerCase()} businesses run</h2>
+      <ol className={styles.steps} style={{ paddingLeft: 18 }}>
+        {tips.map((t) => <li key={t} className={styles.step} style={{ display: 'list-item' }}>{t}</li>)}
+      </ol>
     </section>
   );
 }

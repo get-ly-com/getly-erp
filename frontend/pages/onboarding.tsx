@@ -2,6 +2,7 @@
 // like a Mac's first boot. It creates the company, installs the country and
 // industry packs, picks the modules to start with, invites the team and then
 // hands over to the Brain on Today.
+import BusinessFinder from '@/components/BusinessFinder';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import Icon from '@/components/Icon';
@@ -10,10 +11,41 @@ import { rpc } from '@/lib/db';
 import { NAV_GROUPS, type NavProduct } from '@/lib/nav';
 import { EMPTY_DNA, QUESTIONS, TIER_LABEL, applyAnswer, recommend, type Dna, type Tier } from '@/lib/modules';
 import type { Overview } from '@/lib/packs';
+import { setPrefill } from '@/lib/prefill';
 import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/onboarding.module.css';
 
-const STEPS = ['Welcome', 'Research', 'Company', 'Country', 'Industry', 'Modules', 'Team', 'Plan', 'Install'] as const;
+// Twelve screens grouped into seven phases. Each phase takes the method one top firm is known for.
+const STEPS = ['Welcome', 'Research', 'Company', 'Priority', 'Industry', 'Modules', 'Team', 'Compliance', 'Cash', 'Install', 'First win', 'Mission Control'] as const;
+const PHASES: { name: string; from: string; screens: number[] }[] = [
+  { name: 'Brief', from: 'Military briefing', screens: [0, 1, 2] },
+  { name: 'Diagnose', from: 'McKinsey', screens: [3] },
+  { name: 'Blueprint', from: 'Deloitte', screens: [4, 5, 6] },
+  { name: 'Compliance', from: 'KPMG', screens: [7] },
+  { name: 'Cash', from: 'JP Morgan', screens: [8, 9] },
+  { name: 'First win', from: 'BCG', screens: [10] },
+  { name: 'Mission Control', from: 'Bain', screens: [11] }
+];
+// The one problem to fix first. It adds the modules that fix it and shapes the 30/60/90 plan.
+type Pain = { key: string; label: string; line: string; modules: string[]; plan: [string, string, string] };
+const PAINS: Pain[] = [
+  { key: 'cash', label: 'Cash flow', line: 'Money in arrives later than money out', modules: ['finance', 'accounting', 'revenue'],
+    plan: ['See every bank balance and unpaid invoice in one place', 'Cut the time it takes customers to pay', 'A 13-week cash forecast you trust'] },
+  { key: 'paid', label: 'Getting paid', line: 'Invoices go out late or get chased by hand', modules: ['accounting', 'revenue', 'crm'],
+    plan: ['Every invoice sent the day the work is done', 'Automatic reminders on every overdue invoice', 'Fewer than 10% of invoices paid late'] },
+  { key: 'stock', label: 'Stock and orders', line: 'Running out, over-ordering or losing track', modules: ['inventory', 'spend'],
+    plan: ['Every item counted and priced', 'Reorder points on your top sellers', 'Fewer stock-outs and less dead stock'] },
+  { key: 'sales', label: 'Growth and sales', line: 'Not enough new customers or deals slip', modules: ['crm', 'marketing', 'revenue'],
+    plan: ['Every lead and deal in one pipeline', 'A follow-up on every open deal each week', 'A sales forecast you can plan around'] },
+  { key: 'people', label: 'People and payroll', line: 'Hiring, leave, payroll and timesheets take too long', modules: ['hr', 'workforce'],
+    plan: ['Everyone in People, with contracts and leave', 'Payroll run in Getly', 'Approvals and timesheets on mobile'] },
+  { key: 'control', label: 'Control and compliance', line: 'Tax, audit or approvals keep you up at night', modules: ['accounting', 'governance'],
+    plan: ['Tax set up for your country, with a filing calendar', 'Approvals and an audit trail on spending', 'Month-end closed in days, not weeks'] },
+  { key: 'visibility', label: 'Knowing the numbers', line: 'Reports are late, in spreadsheets or missing', modules: ['analytics', 'finance'],
+    plan: ['A live dashboard of the numbers that matter', 'A weekly business summary every Monday', 'A board pack in one click'] }
+];
+// What the country pack switches on, shown as a checklist on the Compliance screen
+const CONTROLS = ['VAT / GST / sales tax rates and returns', 'Local chart of accounts', 'Payroll rules and public holidays', 'Audit trail on every change', 'Approvals and segregation of duties', 'E-invoicing where the law requires it'];
 // What the AI can set up during install. Each one is listed afterwards and can be undone.
 type Auto = 'currency' | 'items' | 'competitors' | 'discovery' | 'brain';
 type Depth = 'quick' | 'smart' | 'enterprise';
@@ -76,6 +108,7 @@ export default function Onboarding() {
   const [search, setSearch] = useState('');
   const [country, setCountry] = useState('');
   const [industry, setIndustry] = useState('');
+  const [template, setTemplate] = useState<{ code: string; name: string } | null>(null);
   const [modules, setModules] = useState<string[]>(ALWAYS);
   const [team, setTeam] = useState<Invite[]>([{ email: '', role: 'accountant' }]);
 
@@ -104,6 +137,19 @@ export default function Onboarding() {
   const [clock, setClock] = useState(0);
   useEffect(() => { if (!started || done) return; const t = setInterval(() => setClock(Math.round((Date.now() - started) / 1000)), 1000); return () => clearInterval(t); }, [started, done]);
   const [boot, setBoot] = useState(true);
+  const [pain, setPain] = useState('');
+  const [fast, setFast] = useState(false);
+  const [cash, setCash] = useState('');
+  const [offered, setOffered] = useState<string[]>([]);
+  const painInfo = PAINS.find((p) => p.key === pain);
+  const pickPain = (key: string) => {
+    setPain(key);
+    const known = new Set(PICKABLE.map((p) => p.key));
+    const add = (PAINS.find((p) => p.key === key)?.modules || []).filter((k) => known.has(k));
+    setTouched(true);
+    setModules((m) => Array.from(new Set([...m, ...add])));
+    track('pain_picked', { key });
+  };
   // An error belongs to the step it happened on
   useEffect(() => { setError(''); }, [step]);
   // An industry that was already installed still suggests its modules
@@ -121,6 +167,8 @@ export default function Onboarding() {
       if (!data.session) return router.replace('/login');
       setReady(true);
       api.get('/api/invites').then(setInvites).catch(() => setInvites([]));
+      // "Add a company" opens this with ?new=1: always a new company, never the current one
+      if (new URLSearchParams(window.location.search).get('new') === '1') return;
       api.get('/api/me').then((me) => {
         if (me?.tenant?.id) {
           setTenantId(me.tenant.id);
@@ -223,7 +271,8 @@ export default function Onboarding() {
       if (hit && !industry) pickIndustry(hit.code, hit.name);
       // With research, the AI has already chosen country, industry and modules: show one plan to confirm
       const sure = found && ((pc && d.countries.some((c) => c.country === pc)) || d.installed.some((p) => p.kind === 'country'));
-      setStep(sure && depth === 'quick' ? 7 : 3);
+      setFast(Boolean(sure && depth === 'quick'));
+      setStep(3);
     });
   };
 
@@ -273,7 +322,7 @@ export default function Onboarding() {
   const settle = (state: LogLine['state']) => setLog((l) => l.map((line, i) => (i === l.length - 1 ? { ...line, state } : line)));
 
   const provision = async () => {
-    setStep(8);
+    setStep(9);
     setLog([]);
     setMade([]);
     setStarted(Date.now());
@@ -284,11 +333,14 @@ export default function Onboarding() {
       try { await fn(); settle('ok'); } catch (err: any) { settle('bad'); say(err.message || 'Failed', 'bad'); }
     };
     if (country) await task(`Installing ${countryName} taxes, chart of accounts and holidays`, () => rpc('accounting', 'install_country_pack', { p_country: country }));
-    if (industry) await task(`Adding the ${industryName} playbook`, () => rpc('accounting', 'install_industry_pack', { p_code: industry }));
+    if (template) await task(`Setting up GET-LY for ${template.name}: products, accounts and best practices`, () => rpc('accounting', 'install_industry_template', { p_code: template.code }));
+    else if (industry) await task(`Adding the ${industryName} playbook`, () => rpc('accounting', 'install_industry_pack', { p_code: industry }));
     await task(found ? `Teaching the Brain about ${found.profile.name || name} and ${found.competitors.length} ${found.competitors.length === 1 ? 'competitor' : 'competitors'}` : 'Saving your company profile', async () => {
       await rpc('accounting', 'save_company_profile', { p_data: {
         website: found?.website || website.trim(), profile: found?.profile || { name }, competitors: found?.competitors || [],
-        edge: found?.edge || {}, sources: found?.sources || [], modules, team_size: size
+        edge: found?.edge || {}, sources: found?.sources || [], modules, team_size: size,
+        priority: pain || null, plan_30_60_90: painInfo?.plan || null,
+        opening_cash: cash.trim() ? Number(cash.replace(/[^\d.-]/g, '')) || null : null
       } });
       try { window.localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...found, saved_at: new Date().toISOString() })); } catch { /* cache only */ }
     });
@@ -341,7 +393,11 @@ export default function Onboarding() {
     </div>
   );
 
-  const canNext = [true, true, false, Boolean(country), true, modules.length > 0, true, Boolean(country), done][step];
+  const canNext = [true, true, false, Boolean(pain), true, modules.length > 0, true, Boolean(country), Boolean(country), done, true, true][step];
+  const phase = PHASES.findIndex((p) => p.screens.includes(step));
+  // Quick Start with research skips Blueprint and Compliance: the AI has chosen them, shown on the Cash plan
+  const next = () => setStep(step === 3 && fast ? 8 : step + 1);
+  const back = () => setStep(step === 8 && fast ? 3 : step - 1);
 
   return (
     <div className={s.desk}>
@@ -350,6 +406,13 @@ export default function Onboarding() {
           <span className={`${s.light} ${s.red}`} /><span className={`${s.light} ${s.yellow}`} /><span className={`${s.light} ${s.green}`} />
           <div className={s.wtitle} id="setup-title">Getly Setup Assistant — {STEPS[step]}</div>
         </div>
+        <ol className={s.phases} aria-label="Setup phases">
+          {PHASES.map((p, i) => (
+            <li key={p.name} className={i === phase ? s.phaseOn : i < phase ? s.phaseDone : ''} aria-current={i === phase ? 'step' : undefined}>
+              <strong>{i < phase ? '✓' : i + 1} {p.name}</strong><small>{p.from}</small>
+            </li>
+          ))}
+        </ol>
 
         <div className={s.body}>
           <section className={s.pane} key={step} aria-live="polite">
@@ -478,8 +541,28 @@ export default function Onboarding() {
 
             {step === 3 && (
               <>
+                <div className={s.glyph}><Icon name="sparkle" size={28} /></div>
+                <h1 className={s.h}>What should we fix first?</h1>
+                <p className={s.sub}>Start with the one problem that costs you most. We set up the modules that fix it and build your 30/60/90-day plan around it.</p>
+                <div className={s.grid} role="radiogroup" aria-label="Your top priority">
+                  {PAINS.map((p) => (
+                    <button key={p.key} type="button" role="radio" aria-checked={pain === p.key} className={`${s.tile} ${pain === p.key ? s.tileOn : ''}`} onClick={() => pickPain(p.key)}>
+                      <strong>{p.label}</strong><small>{p.line}</small>
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {step === 7 && (
+              <>
                 <h1 className={s.h}>Where is your company based?</h1>
-                <p className={s.sub}>We add the right taxes, chart of accounts, payroll rules and public holidays.</p>
+                <p className={s.sub}>We set up the local tax, accounting and payroll rules so you comply from day one.</p>
+                {country && (
+                  <ul className={s.log} style={{ marginBottom: 12 }} aria-label="What the country pack switches on">
+                    {CONTROLS.map((c) => <li key={c} className={s.ok}><span aria-hidden>✓</span><span style={{ color: 'var(--text)' }}>{c}</span></li>)}
+                  </ul>
+                )}
                 <input type="search" placeholder="Search countries" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search countries" style={{ marginBottom: 10 }} />
                 <div className={s.list} role="listbox" aria-label="Countries">
                   {countries.map((c) => (
@@ -496,11 +579,15 @@ export default function Onboarding() {
             {step === 4 && (
               <>
                 <h1 className={s.h}>What does your company do?</h1>
-                <p className={s.sub}>We load an industry playbook and suggest the modules companies like yours start with.</p>
+                <p className={s.sub}>Type your business and we set GET-LY up for exactly that: products, accounts, best practices and a go-live checklist. Or pick the closest playbook below.</p>
+                <div style={{ marginBottom: 14 }}>
+                  <BusinessFinder value={template?.code} autoFocus onPick={(h) => { setTemplate({ code: h.code, name: h.name }); if (h.pack) pickIndustry(h.pack, h.name); }} />
+                  {template && <p className={s.sub} style={{ marginTop: 6 }}>Selected: <strong>{template.name}</strong></p>}
+                </div>
                 <div className={s.grid}>
                   {(overview?.industries || []).map((i) => (
                     <button key={i.code} type="button" aria-pressed={i.code === industry}
-                      className={`${s.tile} ${i.code === industry ? s.tileOn : ''}`} onClick={() => pickIndustry(i.code, i.name)}>
+                      className={`${s.tile} ${i.code === industry ? s.tileOn : ''}`} onClick={() => { setTemplate(null); pickIndustry(i.code, i.name); }}>
                       <strong>{i.name}</strong><small>{i.summary}</small>
                     </button>
                   ))}
@@ -549,10 +636,15 @@ export default function Onboarding() {
               </>
             )}
 
-            {step === 7 && (
+            {step === 8 && (
               <div className={s.scroll}>
-                <div className={s.glyph}><Icon name="sparkle" size={28} /></div>
-                <h1 className={s.h}>Your setup plan</h1>
+                <div className={s.glyph}><Icon name="finance" size={28} /></div>
+                <h1 className={s.h}>Cash first, then go live</h1>
+                <p className={s.sub}>How much cash is in the bank today? It becomes the starting point of your cash dashboard. You can connect your bank after setup.</p>
+                <label className={s.field}>Cash in the bank today (optional)
+                  <input inputMode="decimal" value={cash} onChange={(e) => setCash(e.target.value)} placeholder="25,000" />
+                </label>
+                <h2 className={s.h2}>Your setup plan</h2>
                 <div className={s.qOpts} role="radiogroup" aria-label="Setup depth" style={{ marginBottom: 8 }}>
                   {DEPTHS.map(([key, title]) => (
                     <button key={key} type="button" role="radio" aria-checked={depth === key} className={`${s.qOpt} ${depth === key ? s.qOn : ''}`} onClick={() => { setDepth(key); setDepthPicked(true); }}>{title}</button>
@@ -561,7 +653,8 @@ export default function Onboarding() {
                 {depth === 'enterprise' && <p className="muted" style={{ fontSize: 13 }}>Looks like a group. We set up this company now; our team helps add the other entities, countries and approvals.</p>}
                 <p className={s.sub}>{found ? `We worked this out from ${found.website}. Check it, untick anything you don’t want, then install.` : 'Check your choices, then install.'} Every change is listed afterwards and can be undone.</p>
                 <div className={s.plan}>
-                  <button type="button" className={s.planRow} onClick={() => setStep(3)}><span>Country</span><strong>{countryName || 'Choose…'}</strong><small>Taxes, chart of accounts, holidays · Change</small></button>
+                  <button type="button" className={s.planRow} onClick={() => setStep(3)}><span>Priority</span><strong>{painInfo?.label || 'Choose…'}</strong><small>Shapes your 30/60/90-day plan · Change</small></button>
+                  <button type="button" className={s.planRow} onClick={() => setStep(7)}><span>Country</span><strong>{countryName || 'Choose…'}</strong><small>Taxes, chart of accounts, holidays · Change</small></button>
                   <button type="button" className={s.planRow} onClick={() => setStep(4)}><span>Industry</span><strong>{industryName || 'None yet'}</strong><small>Playbook and agents · Change</small></button>
                   <button type="button" className={s.planRow} onClick={() => setStep(5)}><span>Modules</span><strong>{modules.length} switched on · {tierCount('required')} required, {tierCount('recommended')} recommended</strong><small>{PICKABLE.filter((p) => modules.includes(p.key)).slice(0, 5).map((p) => p.name).join(', ')} · Change</small></button>
                   <button type="button" className={s.planRow} onClick={() => setStep(6)}><span>Team</span><strong>{team.filter((t) => t.email.trim()).length || 'No'} invites</strong><small>Change</small></button>
@@ -597,7 +690,7 @@ export default function Onboarding() {
               </div>
             )}
 
-            {step === 8 && (
+            {step === 9 && (
               <>
                 <div className={`${s.glyph} ${done ? '' : s.pulse}`}><Icon name="brain" size={28} /></div>
                 <h1 className={s.h}>{done ? 'All set. Your business is ready.' : 'Getting your business ready…'}</h1>
@@ -623,6 +716,70 @@ export default function Onboarding() {
                 )}
               </>
             )}
+
+            {step === 10 && (
+              <>
+                <div className={s.glyph}><Icon name="sparkle" size={28} /></div>
+                <h1 className={s.h}>Your first win, in 60 seconds</h1>
+                <p className={s.sub}>Companies that do one real thing on day one keep going. Pick one; Getly opens it ready to fill in.</p>
+                <div className={s.grid}>
+                  <button type="button" className={s.tile} onClick={() => { track('first_win', { kind: 'invoice' }); setPrefill('invoice', {}); rememberCompany(tenantId); window.location.assign('/saas/accounting?prepared=invoice'); }}>
+                    <strong>Send your first invoice</strong><small>Get paid faster from day one</small>
+                  </button>
+                  <button type="button" className={s.tile} onClick={() => { track('first_win', { kind: 'customer' }); rememberCompany(tenantId); window.location.assign('/saas/accounting/customers?new=1'); }}>
+                    <strong>Add your best customer</strong><small>The start of your CRM</small>
+                  </button>
+                  <button type="button" className={s.tile} onClick={() => { track('first_win', { kind: 'bank' }); rememberCompany(tenantId); window.location.assign('/saas/accounting/bank-feeds'); }}>
+                    <strong>Connect your bank</strong><small>Live cash position, matched automatically</small>
+                  </button>
+                  <button type="button" className={s.tile} onClick={() => { track('first_win', { kind: 'import' }); rememberCompany(tenantId); window.location.assign('/saas/import'); }}>
+                    <strong>Bring your data</strong><small>From Excel, QuickBooks or another system</small>
+                  </button>
+                </div>
+              </>
+            )}
+
+            {step === 11 && (() => {
+              const score = Math.min(100, 40 + (country ? 15 : 0) + (industry || template ? 15 : 0) + (pain ? 10 : 0) + (cash.trim() ? 10 : 0) + (team.some((t) => t.email.trim()) ? 10 : 0));
+              const on = new Set([...modules, ...offered]);
+              const offers = recs.filter((x) => !on.has(x.key)).slice(0, 8);
+              const add = (key: string) => {
+                setOffered((o) => [...o, key]);
+                const all = Array.from(new Set([...modules, ...offered, key]));
+                try { window.localStorage.setItem(FOCUS_KEY, JSON.stringify(all)); if (tenantId) window.localStorage.setItem(`${FOCUS_KEY}:${tenantId}`, JSON.stringify(all)); } catch { /* preference only */ }
+                track('module_offer_added', { key });
+              };
+              return (
+                <div className={s.scroll}>
+                  <h1 className={s.h}>Mission Control</h1>
+                  <p className={s.sub}>{name || 'Your company'} is live. Here is your plan, your health score and what to add next.</p>
+                  <div className={s.plan}>
+                    <div className={s.planRow}><span>Health</span><strong>{score} / 100</strong><small>Goes up as you connect your bank, invite your team and send invoices</small></div>
+                    {(painInfo?.plan || ['Get your books and customers into Getly', 'Run your first month-end in Getly', 'Decide using live numbers, not spreadsheets']).map((g, i) => (
+                      <div key={g} className={s.planRow}><span>Day {[30, 60, 90][i]}</span><strong>{g}</strong><small>{i === 0 ? 'Your daily briefing on Today tracks this' : 'Checked off automatically as you go'}</small></div>
+                    ))}
+                  </div>
+                  {offers.length > 0 && (
+                    <>
+                      <h2 className={s.h2}>Recommended for {name || 'you'}</h2>
+                      <ul className={s.recs}>
+                        {offers.map((x) => {
+                          const p = PICKABLE.find((m) => m.key === x.key)!;
+                          return (
+                            <li key={x.key} className={s.rec}>
+                              <Icon name={p.icon} size={20} />
+                              <span><strong>{p.name}</strong> <em className={s[`t_${x.tier}`]}>{TIER_LABEL[x.tier]}</em><small>{x.why}. {x.does}.</small></span>
+                              <button type="button" className="primary" onClick={() => add(x.key)}>Add</button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </>
+                  )}
+                  {offered.length > 0 && <p className="muted" style={{ fontSize: 13 }}>Added: {PICKABLE.filter((p) => offered.includes(p.key)).map((p) => p.name).join(', ')}. You can add or remove modules any time under More modules.</p>}
+                </div>
+              );
+            })()}
 
             {error && <p className="error" role="alert" style={{ marginTop: 12 }}>{error}</p>}
           </section>
@@ -650,19 +807,21 @@ export default function Onboarding() {
           <div className={s.dots} aria-label={`Step ${step + 1} of ${STEPS.length}`}>
             {STEPS.map((label, i) => <span key={label} className={`${s.dot} ${i === step ? s.dotOn : i < step ? s.dotDone : ''}`} />)}
           </div>
-          {step > 0 && step < 8 && <button type="button" className="ghost" disabled={busy} onClick={() => setStep(step - 1)}>Back</button>}
+          {step > 0 && step < 9 && <button type="button" className="ghost" disabled={busy} onClick={back}>Back</button>}
+          {step === 3 && !pain && <button type="button" className="ghost" onClick={next}>Skip</button>}
+          {step === 10 && <button type="button" className="ghost" onClick={() => setStep(11)}>Later</button>}
           {step === 4 && !industry && <button type="button" className="ghost" onClick={() => setStep(5)}>Skip</button>}
           {step === 1 && !found && !scanning && <button type="button" className="ghost" onClick={() => setStep(2)}>Skip</button>}
           {step === 1 && !found ? (
             <button type="submit" form="research-form" className="primary" disabled={scanning || !website.trim()}>{scanning ? 'Researching…' : 'Research my company'}</button>
           ) : step === 2 ? (
             <button type="submit" form="company-form" className="primary" disabled={busy || !name.trim()}>{busy ? 'Creating…' : 'Continue'}</button>
-          ) : step === 7 ? (
-            <button type="button" className="primary" disabled={!country} onClick={provision}>Install</button>
           ) : step === 8 ? (
-            <button type="button" className="primary" disabled={!done} onClick={() => { rememberCompany(tenantId); window.location.assign('/saas'); }}>Open Getly</button>
-          ) : (
-            <button type="button" className="primary" disabled={!canNext} onClick={() => setStep(step + 1)}>{step === 0 ? 'Get started' : 'Continue'}</button>
+            <button type="button" className="primary" disabled={!country} onClick={provision}>Install and go live</button>
+          ) : step === 11 ? (
+            <button type="button" className="primary" onClick={() => { rememberCompany(tenantId); window.location.assign('/saas/today'); }}>Open Getly</button>
+          ) : step === 10 ? null : (
+            <button type="button" className="primary" disabled={!canNext} onClick={next}>{step === 0 ? 'Get started' : 'Continue'}</button>
           )}
         </div>
       </main>

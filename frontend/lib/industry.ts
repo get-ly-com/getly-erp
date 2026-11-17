@@ -18,6 +18,7 @@ export const industryKpis = () => rpc<IndustryKpi[]>('core', 'industry_kpis');
 export type MyIndustry = {
   code: string | null; name?: string; sector?: string; vocabulary?: Words; kpis?: string[]; roles?: string[];
   modules?: string[]; coming?: string[]; hidden?: boolean; checklist?: Step[];
+  pack_name?: string; template?: string | null; practices?: string[];
 };
 
 export const DEFAULT_WORDS: Words = { customer: 'Customer', customers: 'Customers', item: 'Item', items: 'Items', order: 'Order', project: 'Project' };

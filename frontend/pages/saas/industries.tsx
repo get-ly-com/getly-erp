@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import BusinessFinder from '@/components/BusinessFinder';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -88,9 +89,9 @@ function IndustriesApp() {
       const res = await rpc<{ pack: string | null }>('core', 'set_classification', {
         p_primary: primary, p_secondary: secondary.filter((c) => c !== primary), p_specializations: specializations, p_dims: clean
       });
-      if (installPack && res?.pack) {
-        await rpc('accounting', 'install_industry_pack', { p_code: res.pack });
-        toast.success('Industry saved and its pack installed', { detail: `${byCode.get(primary || '')?.pn} set up your workflows, KPIs and roles. See them on Today.` });
+      if (installPack && res?.pack && primary) {
+        const out = await rpc<{ template_items?: number; template_accounts?: number; practices?: number }>('accounting', 'install_industry_template', { p_code: primary });
+        toast.success(`GET-LY is set up for ${byCode.get(primary)?.n}`, { detail: `${out?.template_items || 0} starter products, ${out?.template_accounts || 0} accounts and ${out?.practices || 0} best practices added on top of the ${byCode.get(primary)?.pn} pack. See them on Today.` });
       } else toast.success('Company profile saved');
       await load();
     } catch (err: any) { toast.error('Couldn’t save the industry', { detail: err.message }); }
@@ -149,6 +150,7 @@ function IndustriesApp() {
                 </div>
               </div>
               <div className="stack">
+                <BusinessFinder value={primary} onPick={(h) => setPrimary(h.code)} />
                 {DIM_ORDER.map((dim) => {
                   const opts = data.dims.filter((d) => d.dim === dim);
                   if (!opts.length) return null;
