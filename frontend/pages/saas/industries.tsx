@@ -14,7 +14,8 @@ export default function Industries() {
 }
 
 // c code, p parent, l level (1 sector, 2 industry, 3 sub-industry), n name, i ISIC section, k pack code, pn pack name
-type Node = { c: string; p: string | null; l: number; n: string; i: string | null; k: string | null; pn: string | null };
+// na NAICS 2022, ne NACE Rev. 2, x true when the sub-industry has its own code (false = uses its industry's code)
+type Node = { c: string; p: string | null; l: number; n: string; i: string | null; k: string | null; pn: string | null; na: string | null; ne: string | null; x: boolean };
 type Dim = { dim: string; code: string; name: string; note: string | null; multi: boolean };
 type Mine = { primary_code: string | null; secondary: string[]; specializations: string[]; dims: Record<string, string | string[]>; updated_at: string };
 type Data = { nodes: Node[]; dims: Dim[]; mine: Mine | null };
@@ -70,7 +71,7 @@ function IndustriesApp() {
 
   const q = search.trim().toLowerCase();
   const hits = q.length >= 2
-    ? subs.filter((s) => pathText(s.c).toLowerCase().includes(q) || (s.pn || '').toLowerCase().includes(q)).slice(0, 60)
+    ? subs.filter((s) => pathText(s.c).toLowerCase().includes(q) || (s.pn || '').toLowerCase().includes(q) || (s.na || '').startsWith(q) || (s.ne || '').startsWith(q)).slice(0, 60)
     : [];
 
   const toggleSecondary = (code: string) => setSecondary((s) => (s.includes(code) ? s.filter((x) => x !== code) : s.length >= 20 ? s : [...s, code]));
@@ -101,6 +102,7 @@ function IndustriesApp() {
         {q ? <span className="muted small">{path(s.c).slice(0, 2).map((n) => n.n).join(' › ')} › </span> : null}
         <strong style={{ fontWeight: primary === s.c ? 600 : 400 }}>{s.n}</strong>
         {s.pn && <span className="muted small"> · runs on {s.pn}</span>}
+        {s.na && <span className={styles.code} style={{ marginLeft: 8 }} title={s.x ? 'NAICS 2022 and NACE Rev. 2 codes for this activity' : 'Uses its industry’s NAICS and NACE codes'}>NAICS {s.na} · NACE {s.ne}</span>}
       </span>
       {canChange && (
         <span className={styles.chips}>
@@ -179,7 +181,7 @@ function IndustriesApp() {
 
           <div className={styles.filters}>
             <label className="sr-only" htmlFor="ind-search">Find an industry</label>
-            <input id="ind-search" type="search" placeholder="Find your business: dates farm, HVAC, telemedicine, sukuk…" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <input id="ind-search" type="search" placeholder="Find your business or code: dates farm, HVAC, sukuk, 541511, 62.01…" value={search} onChange={(e) => setSearch(e.target.value)} />
             <div className={styles.chips} role="group" aria-label="Sector">
               <button type="button" className={`small ${!sector ? 'primary' : 'ghost'}`} aria-pressed={!sector} onClick={() => setSector('')}>All sectors</button>
               {sectors.map((s) => <button key={s.c} type="button" className={`small ${sector === s.c ? 'primary' : 'ghost'}`} aria-pressed={sector === s.c} onClick={() => setSector(sector === s.c ? '' : s.c)}>{s.n.split(',')[0]}</button>)}
@@ -205,7 +207,7 @@ function IndustriesApp() {
                   {(kids.get(s.c) || []).map((g) => (
                     <div key={g.c}>
                       <button type="button" className="ghost small" aria-expanded={open === g.c} onClick={() => setOpen(open === g.c ? '' : g.c)} style={{ width: '100%', justifyContent: 'space-between', display: 'flex' }}>
-                        <span>{g.n}</span><span className="muted">{(kids.get(g.c) || []).length} {open === g.c ? '−' : '+'}</span>
+                        <span>{g.n} {g.na && <span className={styles.code}>NAICS {g.na} · NACE {g.ne}</span>}</span><span className="muted">{(kids.get(g.c) || []).length} {open === g.c ? '−' : '+'}</span>
                       </button>
                       {open === g.c && <ul style={{ listStyle: 'none', margin: '4px 0 8px', padding: 0 }}>{(kids.get(g.c) || []).map((x) => <SubRow key={x.c} s={x} />)}</ul>}
                     </div>
@@ -215,7 +217,7 @@ function IndustriesApp() {
             </div>
           )}
           {!canChange && <p className="muted small">Only owners and admins can change the company’s industry.</p>}
-          <p className="muted small">Sector letters map to UN ISIC Rev.5 sections, so your profile lines up with national codes such as NAICS and NACE.</p>
+          <p className="muted small">Sector letters are UN ISIC Rev.5 sections. Every industry and sub-industry carries its NAICS 2022 (North America) and NACE Rev. 2 (European Union) code, the closest standard class for that activity. Check the official code with your statistics office or registrar before you file.</p>
         </>
       )}
     </div>
