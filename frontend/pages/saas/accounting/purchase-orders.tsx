@@ -254,7 +254,7 @@ function OrderForm({ initial, vendors, accounts, taxRates, costCenters, onClose,
               </select>
               <select aria-label="Cost center" value={line.cost_center_id || ''} onChange={(e) => setLine(index, 'cost_center_id', e.target.value)}>
                 <option value="">No center</option>
-                {costCenters.filter((center) => center.is_active || center.id === line.cost_center_id).map((center) => <option key={center.id} value={center.code}</option>)}
+                {costCenters.filter((center) => center.is_active || center.id === line.cost_center_id).map((center) => <option key={center.id} value={center.id}>{center.code} {center.name}</option>)}
               </select>
               <button type="button" aria-label="Remove line" disabled={form.line_items.length === 1} onClick={() => set('line_items', form.line_items.filter((_: any, i: number) => i !== index))}>×</button>
             </div>
