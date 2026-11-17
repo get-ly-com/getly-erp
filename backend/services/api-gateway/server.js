@@ -378,7 +378,7 @@ app.post('/api/forms/:key', formLimit, express.json({ limit: '16kb' }), async (r
 
   const sendApi = (res, { data, error, status }) => {
     if (!error) return res.json(data);
-    if ([401, 404, 429].includes(status)) return res.status(status).json({ error: error.message });
+    if ([401, 403, 404, 429].includes(status)) return res.status(status).json({ error: error.message });
     console.error('[public api]', error.message);
     res.status(400).json({ error: 'The request could not be completed' });
   };
