@@ -53,8 +53,8 @@ for f in sorted(glob.glob(os.path.join(OUT, '*.json'))):
                 fields.append(o)
             nums = {x['key'] for x in fields if x['type'] == 'number'}
             bal = s.get('balance') or {}
-            if not 3 <= len(fields) <= 10 or not nums or not any(x.get('required') for x in fields):
-                problems.append(f'{p} needs 3-10 fields, a number and a required field'); continue
+            if not 4 <= len(fields) <= 10 or not nums or not any(x.get('required') for x in fields):
+                problems.append(f'{p} needs 4-10 fields, a number and a required field'); continue
             if bal.get('out') not in nums or (bal.get('in') and bal['in'] not in nums) or not bal.get('label'):
                 problems.append(f'{p} balance must use number fields'); continue
             b = {'out': bal['out'], 'label': clean(bal['label'])[:60]}
