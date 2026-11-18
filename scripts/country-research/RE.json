@@ -40,23 +40,76 @@
  "payroll": {
   "income_tax": "French PAS withholding applies; not confirmed this run.",
   "end_of_service": null,
-  "social_security": []
+  "social_security": [
+   {
+    "name": "Maladie",
+    "employee_pct": 0,
+    "employer_pct": 13.0
+   },
+   {
+    "name": "Vieillesse plafonnee",
+    "employee_pct": 6.9,
+    "employer_pct": 8.55
+   },
+   {
+    "name": "Vieillesse deplafonnee",
+    "employee_pct": 0.4,
+    "employer_pct": 2.11
+   },
+   {
+    "name": "Allocations familiales",
+    "employee_pct": 0,
+    "employer_pct": 5.25
+   },
+   {
+    "name": "CSG/CRDS",
+    "employee_pct": 9.7,
+    "employer_pct": 0
+   },
+   {
+    "name": "Assurance chomage",
+    "employee_pct": 0,
+    "employer_pct": 4.0
+   },
+   {
+    "name": "AGS",
+    "employee_pct": 0,
+    "employer_pct": 0.25
+   },
+   {
+    "name": "FNAL (<50 / >=50 employees)",
+    "employee_pct": 0,
+    "employer_pct": 0.1
+   },
+   {
+    "name": "CSA",
+    "employee_pct": 0,
+    "employer_pct": 0.3
+   }
+  ],
+  "note": "French general regime rates (2026, LegiSocial); LODEOM reductions apply in DOM (maladie 7% <=2.5 SMIC, AF 3.45% <=3.5 SMIC). Agirc-Arrco not captured. PwC: employer ~45%, employee ~22-25%."
  },
  "withholding": [],
  "einvoicing": {
   "system": "French e-invoicing reform (PA platforms)",
   "format": "Factur-X/UBL/CII",
   "mandate": "phased",
-  "from": null,
-  "aggregator_supported": null
+  "from": "2026-09-01",
+  "aggregator_supported": null,
+  "note": "Large/ETI must issue from 2026-09-01 (all must receive); PME/micro from 2027-09-01. Official page does not mention DOM specifics."
  },
  "fiscal_year_start": "01-01",
  "sources": [
   "https://bofip.impots.gouv.fr/node/5753 (DOM TVA 8.5%/2.1%, 1.05% special; search snippet 2026-11-18)",
   "https://www.impots.gouv.fr/portail/professionnel/questions/quels-sont-les-differents-taux-de-tva-applicables-dans-les-dom (DOM rates)",
   "https://www.swim.legal/blog/franchise-en-base-de-tva-dom-nouvelles-limites (thresholds)",
-  "https://taxsummaries.pwc.com/france/corporate/taxes-on-corporate-income (CIT 25%/15%; last reviewed 2026-04-24; checked 2026-11-18)"
+  "https://taxsummaries.pwc.com/france/corporate/taxes-on-corporate-income (CIT 25%/15%; last reviewed 2026-04-24; checked 2026-11-18)",
+  "https://entreprendre.service-public.gouv.fr/vosdroits/F23567 (DOM TVA 8.5%/2.1% applied; verified 18 Jun 2025; opened, checked 2026-11-18)",
+  "https://www.mathez-compliance.com/?p=4313 (Reunion 8.5/2.1/1.75/1.05%, 7 Apr 2026; opened, checked 2026-11-18)",
+  "https://entreprendre.service-public.gouv.fr/vosdroits/F31808 (e-invoicing 2026-09-01 / 2027-09-01; opened, checked 2026-11-18)",
+  "https://www.legisocial.fr/reperes-sociaux/taux-cotisations-sociales-urssaf-2026.html (2026 contribution rates; opened, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/france/individual/other-taxes (employer ~45%, employee 22-25%; reviewed 2026-04-24; checked 2026-11-18)"
  ],
- "verify_notes": "CIT now confirmed from PwC France (2026). TVA 8.5%/2.1% from BOFiP snippet only; impots.gouv.fr was in maintenance. Still missing: opened source for DOM TVA, payroll PAS and social contribution rates, filing frequency, e-invoicing dates.",
+ "verify_notes": "3rd pass: DOM TVA 8.5/2.1 confirmed on official service-public page; CIT via PwC; e-invoicing dates confirmed officially. Social contribution line rates only from LegiSocial (URSSAF site unreachable - ECONNRESET) and PwC gives only averages, so payroll not confirmed by a listed source. Kept medium.",
  "confidence": "medium"
 }

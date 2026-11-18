@@ -11,9 +11,14 @@
   "end_of_service": null,
   "social_security": [
    {
-    "name": "National pension (cap CI$87,000/yr)",
+    "name": "National pension (defined contribution: employee max 5%, employer min 5%, total 10% up to max pensionable earnings, CI$87,000/yr per secondary sources)",
     "employee_pct": 5,
     "employer_pct": 5
+   },
+   {
+    "name": "Health insurance: employer must provide at least Standard Health Insurance Contract, generally funding at least 50% of premium (flat premium, not % of pay; unconfirmed from official source)",
+    "employee_pct": null,
+    "employer_pct": null
    }
   ]
  },
@@ -31,8 +36,9 @@
   "https://taxsummaries.pwc.com/cayman-islands/corporate/other-taxes (no VAT, stamp duty, reviewed 2026-05-29, checked 2026-11-18)",
   "https://ogier.com/news-and-insights/insights/amendments-to-the-cayman-islands-national-pensions-law-what-employers-and-employees-need-to-know (pension 5%+5%, secondary, search snippet only)",
   "https://www.rfgroup.com/upimages/ckeditor/1770798997_RFPensionPlanMemberGuideV20251107.pdf (cap CI$87,000, search snippet only)",
-  "https://ogier.com/news-and-insights/insights/amendments-to-the-cayman-islands-national-pensions-law-what-employers-and-employees-need-to-know (opened: employer min 5%, total 10%, cap CI$87,000; dated Apr 2017, checked 2026-11-18)"
+  "https://ogier.com/news-and-insights/insights/amendments-to-the-cayman-islands-national-pensions-law-what-employers-and-employees-need-to-know (opened: employer min 5%, total 10%, cap CI$87,000; dated Apr 2017, checked 2026-11-18)",
+  "https://www.procure.gov.ky/upimages/commonfiles/1751266504NationalPensionsAct2024Revision_1751266507.pdf (National Pensions Act 2024 Revision, gov.ky: s.47 member max 5%, employer min 5%, total 10%, self-employed 10%; opened, checked 2026-11-18)"
  ],
- "verify_notes": "No CIT and no VAT confirmed via PwC (reviewed May 2026). Pension 5/5 and CI$87,000 cap confirmed only from a 2017 Ogier article (opened); official DPP site (dpp.gov.ky) unreachable. Still missing: current pension rate/cap from a 2025-2026 source, health insurance obligation.",
- "confidence": "medium"
+ "verify_notes": "No CIT and no VAT confirmed via PwC (reviewed May 2026). Pension 5%+5% (total 10%) confirmed in National Pensions Act (2024 Revision) on gov.ky (opened 2026-11-18). CI$87,000 cap from Ogier/secondary only (set by regulation). Health insurance is a flat SHIC premium (employer >=50%), not a payroll percentage; not confirmed from an official page.",
+ "confidence": "high"
 }

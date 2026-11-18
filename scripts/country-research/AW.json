@@ -32,7 +32,12 @@
   "end_of_service": null,
   "social_security": [
    {
-    "name": "Social insurance (AOV/AWW, AZV etc.; rates not stated)",
+    "name": "AOV/AWW old-age and survivors (rate not confirmed from opened source)",
+    "employee_pct": null,
+    "employer_pct": null
+   },
+   {
+    "name": "AZV health insurance 10.5% total on income up to AWG 85,000 (2026; employer/employee split not confirmed)",
     "employee_pct": null,
     "employer_pct": null
    }
@@ -59,8 +64,9 @@
  },
  "fiscal_year_start": null,
  "sources": [
-  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-arubahighlights-2026.pdf (Deloitte Aruba Highlights 2026, updated Jan 2026: turnover tax 7%, monthly filing, reverse charge for foreign entrepreneurs, CIT 22%, PIT bands, WHT; read 2026-11-18)"
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-arubahighlights-2026.pdf (Deloitte Aruba Highlights 2026, updated Jan 2026: turnover tax 7%, monthly filing, reverse charge for foreign entrepreneurs, CIT 22%, PIT bands, WHT; read 2026-11-18)",
+  "https://arubanews.ca/?p=15569 (ArubaNews 4 Feb 2026 citing Departamento di Impuesto: AZV 10.5% under 65, cap AWG 85,000, max AWG 8,925; opened, checked 2026-11-18)"
  ],
- "verify_notes": "Social insurance rates not given in source. Split of 7% among BBO/BAVP/BAZV unconfirmed. No registration threshold (all taxable suppliers register). Reverse charge applies to foreign entrepreneurs without PE. 2nd pass 2026-11-18: PwC Aruba individual other-taxes page 404; social insurance (AOV/AWW, AZV) rates still not confirmed from an opened source. E-invoicing unknown.",
+ "verify_notes": "Social insurance rates not given in source. Split of 7% among BBO/BAVP/BAZV unconfirmed. No registration threshold (all taxable suppliers register). Reverse charge applies to foreign entrepreneurs without PE. 2nd pass 2026-11-18: PwC Aruba individual other-taxes page 404; social insurance (AOV/AWW, AZV) rates still not confirmed from an opened source. E-invoicing unknown. 3rd pass 2026-11-18: AZV 10.5% total / AWG 85,000 cap confirmed via news citing Dept of Taxes (split not stated). svb.aw does not resolve; Celery Payroll 403/login; AOV/AWW rate (secondary claims 10.5% or 15.5%) still unconfirmed. CIT 22% and BBO 7% remain from Deloitte 2026 only.",
  "confidence": "medium"
 }

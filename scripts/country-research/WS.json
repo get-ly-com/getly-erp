@@ -19,16 +19,16 @@
    ],
    "filing_frequency": "monthly",
    "reverse_charge_b2b": null,
-   "registration_threshold": "WST 130,000 annual turnover (VAGST Act 2015 s.9(2), per secondary sources; Act text blocked)"
+   "registration_threshold": "WST 130,000 annual turnover (Ministry for Revenue Inland Revenue Services page)"
   }
  ],
  "corporate_tax": {
   "rate": 27,
-  "note": "27% per secondary sources.",
+  "note": "27% flat (IR4 2025 Company Income Tax Return, box 19B: taxable income x 0.27).",
   "threshold": null
  },
  "payroll": {
-  "income_tax": "Progressive PAYE - brackets not confirmed.",
+  "income_tax": "PAYE annual: 0% to WST 15,000; 20% 15,001-25,000; 27% above 25,000 (fortnightly: 0% to 576; 20% 577-962; 27% above 962). Ministry for Revenue notice R58, effective 2018-01-01, still the current published table.",
   "end_of_service": null,
   "social_security": [
    {
@@ -50,8 +50,12 @@
  "sources": [
   "https://tradingeconomics.com/samoa/sales-tax-rate (VAGST 15%, snippet)",
   "https://www.rivermate.com/guides/samoa/taxes (SNPF 7%+7%, snippet)",
-  "https://paclii.org/ws/legis/consol_act_2017/vagasta2015295 (VAGST Act; returned 403, threshold WST 130,000 via search snippets; checked 2026-11-18)"
+  "https://paclii.org/ws/legis/consol_act_2017/vagasta2015295 (VAGST Act; returned 403, threshold WST 130,000 via search snippets; checked 2026-11-18)",
+  "https://revenue.gov.ws/inland-revenue-services/ (VAGST 15%, threshold SAT$130,000, opened; checked 2026-11-18)",
+  "https://revenue.gov.ws/wp-content/uploads/2025/11/IR4-2025-2.pdf (CIT 27%, opened; checked 2026-11-18)",
+  "https://revenue.gov.ws/wp-content/uploads/2022/09/IR58.pdf (PAYE bands, opened; checked 2026-11-18)",
+  "WebSearch 2026-11-18: SNPF possibly raised to 10%+10% via NPF Amendment 2019 phase-in (secondary only, unconfirmed)"
  ],
- "verify_notes": "No official page opened (PacLII 403, PwC has no Samoa page). VAGST 15%, threshold WST 130,000 and CIT 27% only from secondary snippets. Still missing: opened source for VAGST, CIT, SNPF/ACC rates, PAYE brackets, fiscal year.",
+ "verify_notes": "Third pass 2026-11-18: VAGST 15% and WST 130,000 threshold, CIT 27% and PAYE bands confirmed from opened Ministry for Revenue pages/forms. SNPF rate NOT confirmed: file keeps 7%+7%, but secondary sources say a 2019 amendment phased it up to 10%+10%; npf.ws had no readable rates. ACC levy not checked. Stays medium until SNPF is confirmed.",
  "confidence": "medium"
 }

@@ -24,7 +24,7 @@
  ],
  "corporate_tax": {
   "rate": 18,
-  "note": "18% corporate tax.",
+  "note": "18% corporate tax (marine salmon farming +12% from 2025, secondary).",
   "threshold": null
  },
  "payroll": {
@@ -37,8 +37,8 @@
     "employer_pct": null
    },
    {
-    "name": "ALS unemployment insurance (0.6% per TAKS; split not stated)",
-    "employee_pct": 0.6,
+    "name": "ALS unemployment insurance fee 0.8% of A-income per als.fo, financed by employers and employees (taks.fo gives 0.6%; split not stated)",
+    "employee_pct": null,
     "employer_pct": null
    }
   ]
@@ -63,8 +63,10 @@
   "https://taks.fo/en/individuals/tax/taxation-in-the-faroes (AM 3%, ALS 0.8%, via search snippet)",
   "https://en.wikipedia.org/wiki/Taxation_in_the_Faroe_Islands (CIT 18%)",
   "https://taks.fo/en/business/vat/general-about-vat (VAT 25%, DKK 50,000 exemption; opened, checked 2026-11-18)",
-  "https://taks.fo/en/individuals/tax/taxation-in-the-faroes (municipal 16-23%, national tax above DKK 65,000, pension 3.0%, ALS 0.6%; opened, checked 2026-11-18)"
+  "https://taks.fo/en/individuals/tax/taxation-in-the-faroes (municipal 16-23%, national tax above DKK 65,000, pension 3.0%, ALS 0.6%; opened, checked 2026-11-18)",
+  "https://www.faroeislands.fo/economy-business/invest-in-the-faroe-islands (official portal: corporation tax 18%; opened, checked 2026-11-18)",
+  "https://www.als.fo/en/unemployment-benefits/the-als-fee (ALS fee 0.8% of A-income, employer+employee, split not stated; opened, checked 2026-11-18)"
  ],
- "verify_notes": "2nd pass 2026-11-18: VAT and payroll basics confirmed on taks.fo. Still missing: CIT 18% only from Wikipedia / investment-site search results (no official page opened); employer ALS share; VAT filing frequency; WHT on dividends/interest.",
+ "verify_notes": "2nd pass 2026-11-18: VAT and payroll basics confirmed on taks.fo. Still missing: CIT 18% only from Wikipedia / investment-site search results (no official page opened); employer ALS share; VAT filing frequency; WHT on dividends/interest. 3rd pass 2026-11-18: CIT 18% confirmed on official faroeislands.fo portal (taks.fo corporate page 404, PwC no FO summary). ALS: als.fo states 0.8% total shared by employer and employee, conflicts with taks.fo 0.6%; employer share not published. Kept medium pending ALS split.",
  "confidence": "medium"
 }
