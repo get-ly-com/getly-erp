@@ -17,7 +17,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
   try {
-    const { token, db } = signedIn(req);
+    const { token, tenant, db } = signedIn(req);
     if (!aiConnected()) throw new RouteError('Claude isn’t connected on this server yet, so suggestions are off.', 501);
     limit(`mkt-copy:${subOf(token)}`, 20);
 
@@ -26,7 +26,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const tone = TONES.includes(req.body?.tone) ? req.body.tone : 'friendly';
     const pageId = cap(req.body?.page, 40);
     // Only someone who can open this page (same company, row-level security) gets suggestions for it
-    const { data: detail, error } = await db.schema('marketing').rpc('page_detail', { p_id: pageId });
+    const { data: detail, error } = await db.schema('marketing').rpc('page_detail', { p_tenant: tenant, p_id: pageId });
     if (error || !detail?.page) throw new RouteError('Page not found', 404);
 
     const current = cap(req.body?.current, 2000).trim();
