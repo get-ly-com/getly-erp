@@ -81,7 +81,7 @@ function IndustryTemplate() {
               <Link key={s.code} href={`/saas/accounting/records?type=${encodeURIComponent(s.code)}`} className="card" style={{ display: 'block' }}>
                 <strong>{s.name}</strong>
                 <p className="muted small">{(s.fields || []).map((f: any) => f.label).join(' · ')}</p>
-                <p className="small">Linked to {s.link === 'item' ? (v.item?.toLowerCase() || one(v.items, 'item')) : (v.customer?.toLowerCase() || one(v.customers, 'customer'))} · Photos · Sign-off · {s.balance?.label}</p>
+                <p className="small">Linked to {s.link === 'item' ? 'item' : (v.customer?.toLowerCase() || one(v.customers, 'customer'))} · Photos · Sign-off · {s.balance?.label}</p>
               </Link>))}
           </div>
         </div>
