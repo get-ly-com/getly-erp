@@ -61,7 +61,7 @@ export function useFocusModules(tenant?: string) {
   const [local, setLocal] = useState<string[] | null>(null);
   useEffect(() => {
     if (!tenant) return;
-    setLocal(store.get<string[] | null>(`${FOCUS_KEY}:${tenant}`, null) || store.get<string[] | null>(FOCUS_KEY, null));
+    setLocal(store.get<string[] | null>(`${FOCUS_KEY}:${tenant}`, null));
   }, [tenant, profile]);
   const chosen = local?.length ? local : profile?.modules || [];
   return chosen;

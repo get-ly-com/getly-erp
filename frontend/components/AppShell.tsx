@@ -331,7 +331,7 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
             </ul>
           </div>
         )}
-        <IndustriesGroup collapsed={collapsed} onNavigate={onNavigate} />
+        {moreOpen && <IndustriesGroup collapsed={collapsed} onNavigate={onNavigate} />}
         {moreOpen && others.map((group) => (
           <div className="side-group" key={group.label}>
             <div className="side-group-label">{group.label}</div>
