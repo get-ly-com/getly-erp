@@ -2,7 +2,7 @@
 // like a Mac's first boot. It creates the company, installs the country and
 // industry packs, picks the modules to start with, invites the team and then
 // hands over to the Brain on Today.
-import BusinessFinder from '@/components/BusinessFinder';
+import BusinessFinder, { type IndustryHit } from '@/components/BusinessFinder';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import Icon from '@/components/Icon';
@@ -12,6 +12,7 @@ import { NAV_GROUPS, type NavProduct } from '@/lib/nav';
 import { EMPTY_DNA, QUESTIONS, TIER_LABEL, applyAnswer, recommend, type Dna, type Tier } from '@/lib/modules';
 import type { Overview } from '@/lib/packs';
 import { setPrefill } from '@/lib/prefill';
+import { setFocusModules } from '@/lib/companyProfile';
 import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/onboarding.module.css';
 
@@ -55,7 +56,6 @@ const DEPTHS: [Depth, string, string][] = [
   ['enterprise', 'Enterprise', 'Several companies, countries or branches. We set it up with you']
 ];
 const HELLOS = ['Hello', 'Bonjour', 'Hola', 'مرحبا', 'Hallo', 'Ciao', 'こんにちは', 'Olá', 'नमस्ते', 'Merhaba'];
-const FOCUS_KEY = 'getly.focus-modules';
 
 const PICKABLE: NavProduct[] = NAV_GROUPS.slice(1).flatMap((g) => g.items).filter((p) => !p.alias && p.status !== 'coming');
 const ALWAYS = ['accounting', 'crm', 'hr'];
@@ -142,6 +142,38 @@ export default function Onboarding() {
   const [cash, setCash] = useState('');
   const [offered, setOffered] = useState<string[]>([]);
   const painInfo = PAINS.find((p) => p.key === pain);
+  // Blueprint: what we know about the business (research, the one-line description) is matched to
+  // the 1,339 business types; only the 5 closest are shown, with the best one already picked
+  const [matches, setMatches] = useState<IndustryHit[]>([]);
+  const [matching, setMatching] = useState(false);
+  const [browseAll, setBrowseAll] = useState(false);
+  const clues = useMemo(() => {
+    const p = found?.profile;
+    return Array.from(new Set([p?.industry, hints, ...(p?.offerings || []).slice(0, 3), p?.summary?.split(/[.!?]/)[0]]
+      .map((x) => (x || '').trim()).filter((x) => x.length > 2))).slice(0, 5);
+  }, [found, hints]);
+  useEffect(() => {
+    if (step !== 4 || !clues.length || matches.length) return;
+    let live = true;
+    setMatching(true);
+    Promise.all(clues.map((q) => rpc<IndustryHit[]>('core', 'find_industry', { p_text: q.slice(0, 120) }).catch(() => [] as IndustryHit[])))
+      .then((lists) => {
+        if (!live) return;
+        // A type found by several clues ranks higher than one found by a single clue
+        const best = new Map<string, IndustryHit & { total: number }>();
+        lists.forEach((list, li) => (list || []).filter((h) => h.pack).forEach((h, rank) => {
+          const weight = (li === 0 ? 1.5 : 1) * (1 / (rank + 1)) + (h.score || 0);
+          const prev = best.get(h.code);
+          best.set(h.code, { ...h, total: (prev?.total || 0) + weight });
+        }));
+        const top = Array.from(best.values()).sort((a, b) => b.total - a.total).slice(0, 5);
+        setMatches(top);
+        if (top[0] && !template) { setTemplate({ code: top[0].code, name: top[0].name }); if (top[0].pack) pickIndustry(top[0].pack, top[0].name); }
+        track('industry_matched', { clues: clues.length, found: top.length });
+      })
+      .finally(() => { if (live) setMatching(false); });
+    return () => { live = false; };
+  }, [step, clues]);
   const pickPain = (key: string) => {
     setPain(key);
     const known = new Set(PICKABLE.map((p) => p.key));
@@ -318,6 +350,15 @@ export default function Onboarding() {
     </div>
   );
 
+  // Saves the whole setup to the company profile (the same call replaces it, so it always sends everything).
+  // Priority, plan and opening cash live inside the profile, since the table has no columns for them.
+  const saveSetup = (list: string[]) => rpc('accounting', 'save_company_profile', { p_tenant: tenantId, p_data: {
+    website: found?.website || website.trim(),
+    profile: { ...(found?.profile || { name }), priority: pain || null, plan_30_60_90: painInfo?.plan || null,
+      opening_cash: cash.trim() ? Number(cash.replace(/[^\d.-]/g, '')) || null : null, industry_type: template?.code || null },
+    competitors: found?.competitors || [], edge: found?.edge || {}, sources: found?.sources || [], modules: list, team_size: size
+  } });
+
   const say = (text: string, state: LogLine['state'] = 'wait') => setLog((l) => [...l, { text, state }]);
   const settle = (state: LogLine['state']) => setLog((l) => l.map((line, i) => (i === l.length - 1 ? { ...line, state } : line)));
 
@@ -336,16 +377,13 @@ export default function Onboarding() {
     if (template) await task(`Setting up GET-LY for ${template.name}: products, accounts and best practices`, () => rpc('accounting', 'install_industry_template', { p_code: template.code }));
     else if (industry) await task(`Adding the ${industryName} playbook`, () => rpc('accounting', 'install_industry_pack', { p_code: industry }));
     await task(found ? `Teaching the Brain about ${found.profile.name || name} and ${found.competitors.length} ${found.competitors.length === 1 ? 'competitor' : 'competitors'}` : 'Saving your company profile', async () => {
-      await rpc('accounting', 'save_company_profile', { p_data: {
-        website: found?.website || website.trim(), profile: found?.profile || { name }, competitors: found?.competitors || [],
-        edge: found?.edge || {}, sources: found?.sources || [], modules, team_size: size,
-        priority: pain || null, plan_30_60_90: painInfo?.plan || null,
-        opening_cash: cash.trim() ? Number(cash.replace(/[^\d.-]/g, '')) || null : null
-      } });
+      await saveSetup(modules);
       try { window.localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...found, saved_at: new Date().toISOString() })); } catch { /* cache only */ }
     });
     await task(`Switching on ${modules.length} modules`, async () => {
-      try { window.localStorage.setItem(FOCUS_KEY, JSON.stringify(modules)); if (tenantId) window.localStorage.setItem(`${FOCUS_KEY}:${tenantId}`, JSON.stringify(modules)); } catch { /* preference only */ }
+      if (tenantId) setFocusModules(tenantId, modules);
+      // The sidebar opens on the chosen modules only; everything else stays folded under "More modules"
+      try { window.localStorage.setItem('getly:sidebar-more', '0'); } catch { /* preference only */ }
     });
     for (const m of team.filter((t) => t.email.trim())) {
       await task(`Inviting ${m.email}`, () => api.post('/api/team/invites', { email: m.email.trim(), role: m.role }));
@@ -578,8 +616,29 @@ export default function Onboarding() {
 
             {step === 4 && (
               <>
+                {(matching || matches.length > 0) && !browseAll ? (
+                  <>
+                    <h1 className={s.h}>{matching ? 'Finding your business…' : 'Is this your business?'}</h1>
+                    <p className={s.sub}>{matching ? 'Matching what you told us against 1,339 business types.' : `The closest matches to ${found?.website || 'what you told us'}. We picked the best one; tap another if it fits better.`}</p>
+                    <div className={s.matches} role="radiogroup" aria-label="Closest business types">
+                      {matching && [0, 1, 2].map((i) => <div key={i} className={s.matchSkel} />)}
+                      {!matching && matches.map((h, i) => (
+                        <button key={h.code} type="button" role="radio" aria-checked={template?.code === h.code}
+                          className={`${s.match} ${template?.code === h.code ? s.matchOn : ''}`}
+                          onClick={() => { setTemplate({ code: h.code, name: h.name }); if (h.pack) pickIndustry(h.pack, h.name); track('industry_match_picked', { rank: i + 1, code: h.code }); }}>
+                          <span className={s.matchCheck} aria-hidden>{template?.code === h.code ? '✓' : ''}</span>
+                          <span><strong>{h.name}</strong><small>{h.path}</small></span>
+                          {i === 0 && <em className={s.matchBest}>Best match</em>}
+                        </button>
+                      ))}
+                    </div>
+                    {!matching && <button type="button" className={`ghost ${s.linkish}`} onClick={() => setBrowseAll(true)}>Not quite? Search all business types</button>}
+                  </>
+                ) : (
+                <>
                 <h1 className={s.h}>What does your company do?</h1>
-                <p className={s.sub}>Type your business and we set GET-LY up for exactly that: products, accounts, best practices and a go-live checklist. Or pick the closest playbook below.</p>
+                <p className={s.sub}>Type your business in your own words and we set Getly up for exactly that: products, accounts, best practices and a go-live checklist.</p>
+                {matches.length > 0 && <button type="button" className={`ghost ${s.linkish}`} style={{ marginBottom: 10 }} onClick={() => setBrowseAll(false)}>← Back to your 5 best matches</button>}
                 <div style={{ marginBottom: 14 }}>
                   <BusinessFinder value={template?.code} autoFocus onPick={(h) => { setTemplate({ code: h.code, name: h.name }); if (h.pack) pickIndustry(h.pack, h.name); }} />
                   {template && <p className={s.sub} style={{ marginTop: 6 }}>Selected: <strong>{template.name}</strong></p>}
@@ -592,6 +651,8 @@ export default function Onboarding() {
                     </button>
                   ))}
                 </div>
+                </>
+                )}
               </>
             )}
 
@@ -746,7 +807,8 @@ export default function Onboarding() {
               const add = (key: string) => {
                 setOffered((o) => [...o, key]);
                 const all = Array.from(new Set([...modules, ...offered, key]));
-                try { window.localStorage.setItem(FOCUS_KEY, JSON.stringify(all)); if (tenantId) window.localStorage.setItem(`${FOCUS_KEY}:${tenantId}`, JSON.stringify(all)); } catch { /* preference only */ }
+                if (tenantId) setFocusModules(tenantId, all);
+                saveSetup(all).catch(() => undefined);
                 track('module_offer_added', { key });
               };
               return (
