@@ -63,8 +63,9 @@
  "fiscal_year_start": "01-01",
  "sources": [
   "https://taxsummaries.pwc.com/chad/corporate/other-taxes (VAT 18/9/0, CNPS, payroll tax; reviewed 2024-08-12)",
-  "https://taxsummaries.pwc.com/chad/corporate/taxes-on-corporate-income (CIT 35%, minimum tax 1.5%; reviewed 2024-08-12)"
+  "https://taxsummaries.pwc.com/chad/corporate/taxes-on-corporate-income (CIT 35%, minimum tax 1.5%; reviewed 2024-08-12)",
+  "https://taxsummaries.pwc.com/chad/corporate/other-taxes (re-opened 2026-11-18; VAT 18/9/0, CNPS 16.5%/3.5%, payroll tax 7.5%; still last reviewed 2024-08-12; checked 2026-11-18)"
  ],
- "verify_notes": "PwC pages last reviewed Aug 2024, not a 2025-2026 source, so not high. Monthly VAT filing inferred. PIT bands, VAT threshold, WHT not checked.",
+ "verify_notes": "Re-opened PwC 2026-11-18: figures unchanged but page last reviewed Aug 2024, no 2025-2026 source found. Still missing: current-year source, PIT bands, VAT threshold, WHT, e-invoicing.",
  "confidence": "medium"
 }

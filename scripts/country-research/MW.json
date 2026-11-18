@@ -1,1 +1,70 @@
-{"country": "MW", "taxes": [{"code": "VAT", "kind": "vat", "name": "Value Added Tax", "rates": [{"from": null, "rate": 17.5, "category": "standard"}, {"from": null, "rate": 0, "category": "zero"}, {"from": null, "rate": 0, "category": "exempt"}], "filing_frequency": "monthly", "reverse_charge_b2b": null, "registration_threshold": null}], "corporate_tax": {"rate": 30, "note": "30% locally incorporated companies; branches historically 35%, reportedly cut to 30% in 2025/26 budget (unconfirmed). Proposed 0.5% turnover minimum tax (Nov 2025 mid-year review) unconfirmed.", "threshold": null}, "payroll": {"income_tax": "PAYE progressive, rates not confirmed.", "end_of_service": null, "social_security": [{"name": "National Pension Scheme (minimum)", "employee_pct": 5, "employer_pct": 10}]}, "withholding": [], "einvoicing": {"system": null, "format": null, "mandate": "none", "from": null, "aggregator_supported": null}, "invoice_requirements": [], "holidays": [], "gaap": {"framework": null, "ifrs_status": null, "local_book_needed": true}, "fiscal_year_start": "07-01", "sources": ["https://allafrica.com/stories/202511240128.html (VAT 16.5% to 17.5% from Jan 2026, secondary)", "https://regfollower.com/malawi-announces-2025-26-budget-cuts-corporate-tax-for-non-resident-firms/ (CIT 30%, branch rate, secondary)", "https://www.lookuptax.com/docs/country/malawi-vat-guidelines-indirect-tax (secondary)"], "verify_notes": "PwC Malawi page 404; no official MRA page read. VAT 17.5% (Act No. 37 of 2025) from news only. Filing frequency, PAYE bands, fiscal year (July-June) believed, not confirmed.", "confidence": "medium"}
+{
+ "country": "MW",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 17.5,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "exempt"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 30,
+  "note": "30% locally incorporated companies; branches historically 35%, reportedly cut to 30% in 2025/26 budget (unconfirmed). Proposed 0.5% turnover minimum tax (Nov 2025 mid-year review) unconfirmed.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "PAYE progressive, rates not confirmed.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "National Pension Scheme (minimum)",
+    "employee_pct": 5,
+    "employer_pct": 10
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "invoice_requirements": [],
+ "holidays": [],
+ "gaap": {
+  "framework": null,
+  "ifrs_status": null,
+  "local_book_needed": true
+ },
+ "fiscal_year_start": "07-01",
+ "sources": [
+  "https://allafrica.com/stories/202511240128.html (VAT 16.5% to 17.5% from Jan 2026, secondary)",
+  "https://regfollower.com/malawi-announces-2025-26-budget-cuts-corporate-tax-for-non-resident-firms/ (CIT 30%, branch rate, secondary)",
+  "https://www.lookuptax.com/docs/country/malawi-vat-guidelines-indirect-tax (secondary)",
+  "WebSearch 2026-11-18 (secondary only): PAYE 2026 bands 0% to K170,000/month, 30% to K1.57m, 35% to K10m, 40% above; 40% CIT on profits >= MWK 5bn; VAT threshold conflicting (MWK 25m vs 50m); e-invoicing reportedly from 2026-02-01; PwC Malawi CIT page 404, checked 2026-11-18"
+ ],
+ "verify_notes": "PwC Malawi page 404; no official MRA page read. VAT 17.5% (Act No. 37 of 2025) from news only. Filing frequency, PAYE bands, fiscal year (July-June) believed, not confirmed. Second pass 2026-11-18: PwC Malawi still 404; only secondary search snippets found (PAYE bands, 40% CIT for large profits, e-invoicing from Feb 2026, conflicting VAT threshold). None from an opened official source, so not applied to fields.",
+ "confidence": "medium"
+}

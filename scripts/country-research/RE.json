@@ -34,7 +34,7 @@
  ],
  "corporate_tax": {
   "rate": 25,
-  "note": "French IS applies (25% standard, 15% SME band); not confirmed from an opened source this run.",
+  "note": "French IS applies in Reunion: 25% standard; 15% on first EUR 42,500 for SMEs (turnover <= EUR 10m, >=75% held by individuals). PwC France reviewed 2026-04-24.",
   "threshold": null
  },
  "payroll": {
@@ -54,8 +54,9 @@
  "sources": [
   "https://bofip.impots.gouv.fr/node/5753 (DOM TVA 8.5%/2.1%, 1.05% special; search snippet 2026-11-18)",
   "https://www.impots.gouv.fr/portail/professionnel/questions/quels-sont-les-differents-taux-de-tva-applicables-dans-les-dom (DOM rates)",
-  "https://www.swim.legal/blog/franchise-en-base-de-tva-dom-nouvelles-limites (thresholds)"
+  "https://www.swim.legal/blog/franchise-en-base-de-tva-dom-nouvelles-limites (thresholds)",
+  "https://taxsummaries.pwc.com/france/corporate/taxes-on-corporate-income (CIT 25%/15%; last reviewed 2026-04-24; checked 2026-11-18)"
  ],
- "verify_notes": "TVA 8.5%/2.1% from official BOFiP via snippet. CIT 25% and payroll are French mainland rules, not confirmed this run. Monthly filing (regime reel normal) assumed.",
+ "verify_notes": "CIT now confirmed from PwC France (2026). TVA 8.5%/2.1% from BOFiP snippet only; impots.gouv.fr was in maintenance. Still missing: opened source for DOM TVA, payroll PAS and social contribution rates, filing frequency, e-invoicing dates.",
  "confidence": "medium"
 }

@@ -28,22 +28,28 @@
   "threshold": null
  },
  "payroll": {
-  "income_tax": "A-income tax withheld at source (rates not checked).",
+  "income_tax": "A-income withheld at source: municipal flat tax 16-23%, national progressive tax on income above DKK 65,000, church tax 0.6-0.9% for members.",
   "end_of_service": null,
   "social_security": [
    {
-    "name": "AM-fund (labour market fund)",
+    "name": "Labour market pension fund (Arbeidsmarknadareftirlon)",
     "employee_pct": 3,
-    "employer_pct": 0
+    "employer_pct": null
    },
    {
-    "name": "ALS unemployment insurance (rate conflict 0.8%/1%/1.25%)",
-    "employee_pct": 0.8,
-    "employer_pct": 0
+    "name": "ALS unemployment insurance (0.6% per TAKS; split not stated)",
+    "employee_pct": 0.6,
+    "employer_pct": null
    }
   ]
  },
- "withholding": [],
+ "withholding": [
+  {
+   "service": "Royalties",
+   "rate": 25,
+   "note": "to non-residents without DTA; 0% under DTA (taks.fo, search only)"
+  }
+ ],
  "einvoicing": {
   "system": null,
   "format": null,
@@ -55,8 +61,10 @@
  "sources": [
   "https://taks.fo/en/business/vat/general-about-vat (VAT 25%, DKK 50,000 threshold, via search snippet)",
   "https://taks.fo/en/individuals/tax/taxation-in-the-faroes (AM 3%, ALS 0.8%, via search snippet)",
-  "https://en.wikipedia.org/wiki/Taxation_in_the_Faroe_Islands (CIT 18%)"
+  "https://en.wikipedia.org/wiki/Taxation_in_the_Faroe_Islands (CIT 18%)",
+  "https://taks.fo/en/business/vat/general-about-vat (VAT 25%, DKK 50,000 exemption; opened, checked 2026-11-18)",
+  "https://taks.fo/en/individuals/tax/taxation-in-the-faroes (municipal 16-23%, national tax above DKK 65,000, pension 3.0%, ALS 0.6%; opened, checked 2026-11-18)"
  ],
- "verify_notes": "TAKS figures seen only in search snippets; CIT 18% from Wikipedia only; ALS rates conflict and employer ALS unknown.",
+ "verify_notes": "2nd pass 2026-11-18: VAT and payroll basics confirmed on taks.fo. Still missing: CIT 18% only from Wikipedia / investment-site search results (no official page opened); employer ALS share; VAT filing frequency; WHT on dividends/interest.",
  "confidence": "medium"
 }

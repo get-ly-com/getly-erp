@@ -28,7 +28,7 @@
   "threshold": null
  },
  "payroll": {
-  "income_tax": "Progressive 5% to NIS 75,000, 10% to NIS 150,000, 15% above (Deloitte 2026, from search snippet).",
+  "income_tax": "Progressive annual: 5% ILS 1-75,000; 10% ILS 75,001-150,000; 15% above ILS 150,000 (PwC, reviewed 2026-08-12).",
   "end_of_service": null,
   "social_security": []
  },
@@ -44,8 +44,10 @@
  "sources": [
   "https://taxsummaries.pwc.com/palestinian-territories/corporate/other-taxes (VAT 16%, search snippet 2026-11-18)",
   "https://taxsummaries.pwc.com/palestinian-territories/corporate/taxes-on-corporate-income (CIT 15%/20%, search snippet)",
-  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-palestinianterritorieshighlights-2026.pdf (VAT 16%, CIT 15/20, PIT bands, search snippet)"
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-palestinianterritorieshighlights-2026.pdf (VAT 16%, CIT 15/20, PIT bands, search snippet)",
+  "https://taxsummaries.pwc.com/palestinian-territories/corporate/other-taxes (VAT 16%; no social security contributions; PIT bands; last reviewed 2026-08-12; checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/palestinian-territories/corporate/taxes-on-corporate-income (CIT 15%/20%; last reviewed 2026-08-12; checked 2026-11-18)"
  ],
- "verify_notes": "VAT 16% and CIT 15%/20% agree across PwC and Deloitte 2026 but read from search snippets, not opened pages. No social security figures confirmed. Threshold, filing frequency, WHT unconfirmed.",
- "confidence": "medium"
+ "verify_notes": "Opened PwC (reviewed Aug 2026): VAT 16%, CIT 15% (20% telecom/franchise/monopoly), PIT 5/10/15% bands, and explicitly no social security contributions. Still missing: VAT registration threshold, filing frequency, WHT rates, e-invoicing status.",
+ "confidence": "high"
 }

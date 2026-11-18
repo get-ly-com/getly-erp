@@ -1,12 +1,122 @@
-{"country":"IN","taxes":[{"code":"GST","kind":"vat","name":"Goods and Services Tax (CGST+SGST / IGST)","rates":[{"from":"2025-09-22","rate":18,"category":"standard"},{"from":"2025-09-22","rate":5,"category":"reduced"},{"from":"2025-09-22","rate":40,"category":"special_demerit"},{"from":null,"rate":0,"category":"zero"},{"from":null,"rate":0,"category":"exempt"}],"filing_frequency":"monthly","reverse_charge_b2b":true,"registration_threshold":2000000}],
-"corporate_tax":{"rate":25,"note":"25% for domestic cos with turnover <= INR 4bn (FY23/24), else 30%; foreign cos 35%; plus surcharge and 4% cess. Optional s.115BAA 22% (+10% surcharge +4% cess, ~25.17%), s.115BAB 15% for new manufacturers. MAT 14% basic from 1 Apr 2026 (Finance Act 2026).","threshold":null},
-"payroll":{"income_tax":"Progressive slab PIT withheld monthly by employer (TDS on salary, s.192); old vs new regime choice.","end_of_service":null,"social_security":[{"name":"EPF (employer share includes EPS 8.33%, EPS wage ceiling INR 15,000/month)","employee_pct":12,"employer_pct":12},{"name":"ESI","employee_pct":null,"employer_pct":null},{"name":"EDLI","employee_pct":null,"employer_pct":null}]},
-"withholding":[{"service":"Professional/technical fees (s.194J)","rate":10,"note":"threshold INR 50,000"},{"service":"Contractors (s.194C)","rate":2,"note":"1% if payee individual/HUF; thresholds 30,000 single / 100,000 aggregate"},{"service":"Rent land/building (s.194I)","rate":10,"note":"2% plant/machinery; threshold INR 50,000 per month"},{"service":"Interest (s.194A) / Dividends (s.194)","rate":10,"note":"threshold INR 10,000; bank interest INR 50,000"}],
-"einvoicing":{"system":"Invoice Registration Portal (IRP) - IRN + QR code","format":"INV-01 JSON schema","mandate":"phased","from":"2020-10-01","aggregator_supported":true},
-"invoice_requirements":["Supplier name, address, GSTIN","Recipient GSTIN (B2B)","Serial invoice number and date","HSN/SAC code","Taxable value, rate and CGST/SGST/IGST amounts","Place of supply","IRN and QR code where e-invoicing applies"],
-"holidays":[],
-"gaap":{"framework":"Ind AS (IFRS-converged); Indian GAAP (AS) for smaller entities","ifrs_status":"not_permitted","local_book_needed":true},
-"fiscal_year_start":"04-01",
-"sources":["https://taxsummaries.pwc.com/india/corporate/other-taxes (GST 5%/18% main slabs plus 40%, thresholds INR 2m/4m/1m, B2B e-invoice threshold INR 50m from 2023-08-01, IRP/IRN, checked 2026-11-16)","https://taxguru.in/goods-and-service-tax/56th-gst-council-meeting-overview.html (secondary: 5/18/40 structure effective 22 Sep 2025, search snippet only, checked 2026-11-16)","https://taxsummaries.pwc.com/india/corporate/taxes-on-corporate-income (CIT 25/30/35, 115BAA/115BAB, MAT 14%, checked 2026-11-16)","https://taxsummaries.pwc.com/india/individual/other-taxes (EPF 12/12, EPS 8.33%, INR 15,000 ceiling, checked 2026-11-16)","https://taxsummaries.pwc.com/india/corporate/withholding-taxes (TDS rates, checked 2026-11-16)"],
-"verify_notes":"Confirmed via PwC (reviewed May 2026): 5%/18% slabs plus 40%, thresholds, e-invoice INR 50m threshold, CIT, EPF 12/12, TDS rates. GST 2.0 effective date 2025-09-22 only from secondary sources (PIB release not opened); PwC still mentions a 12% effective rate on certain supplies. Not confirmed (null): ESI and EDLI rates, gratuity rule, INV-01 format name and invoice field list (from general knowledge, verify against CGST Rule 46), Ind AS / FY start (not source-checked). Registration threshold set to INR 2m general (INR 4m goods-only intra-state, INR 1m special category states). Filing monthly GSTR-1/3B with QRMP quarterly option. Holidays not verified from official gazette, left empty (fixed national: Republic Day 26 Jan, Independence Day 15 Aug, Gandhi Jayanti 2 Oct; many lunar/regional holidays exist).",
-"confidence":"medium"}
+{
+ "country": "IN",
+ "taxes": [
+  {
+   "code": "GST",
+   "kind": "vat",
+   "name": "Goods and Services Tax (CGST+SGST / IGST)",
+   "rates": [
+    {
+     "from": "2025-09-22",
+     "rate": 18,
+     "category": "standard"
+    },
+    {
+     "from": "2025-09-22",
+     "rate": 5,
+     "category": "reduced"
+    },
+    {
+     "from": "2025-09-22",
+     "rate": 40,
+     "category": "special_demerit"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "exempt"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": true,
+   "registration_threshold": 2000000
+  }
+ ],
+ "corporate_tax": {
+  "rate": 25,
+  "note": "25% for domestic cos with turnover <= INR 4bn (FY23/24), else 30%; foreign cos 35%; plus surcharge and 4% cess. Optional s.115BAA 22% (+10% surcharge +4% cess, ~25.17%), s.115BAB 15% for new manufacturers. MAT 14% basic from 1 Apr 2026 (Finance Act 2026).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "TDS on salary by employer. New regime (default) FY2025-26 and 2026-27: up to INR 400k nil, 400k-800k 5%, 800k-1.2m 10%, 1.2m-1.6m 15%, 1.6m-2m 20%, 2m-2.4m 25%, above 2.4m 30%; rebate to INR 1.2m income; standard deduction INR 75,000; plus 4% cess and surcharge. Old regime optional. Income-tax Act 2025 in force from 1 Apr 2026.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "EPF (employer share includes EPS 8.33%, EPS wage ceiling INR 15,000/month)",
+    "employee_pct": 12,
+    "employer_pct": 12
+   },
+   {
+    "name": "ESI",
+    "employee_pct": null,
+    "employer_pct": null
+   },
+   {
+    "name": "EDLI",
+    "employee_pct": null,
+    "employer_pct": null
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Professional/technical fees (s.194J)",
+   "rate": 10,
+   "note": "threshold INR 50,000"
+  },
+  {
+   "service": "Contractors (s.194C)",
+   "rate": 2,
+   "note": "1% if payee individual/HUF; thresholds 30,000 single / 100,000 aggregate"
+  },
+  {
+   "service": "Rent land/building (s.194I)",
+   "rate": 10,
+   "note": "2% plant/machinery; threshold INR 50,000 per month"
+  },
+  {
+   "service": "Interest (s.194A) / Dividends (s.194)",
+   "rate": 10,
+   "note": "threshold INR 10,000; bank interest INR 50,000"
+  }
+ ],
+ "einvoicing": {
+  "system": "Invoice Registration Portal (IRP) - IRN + QR code",
+  "format": "INV-01 JSON schema",
+  "mandate": "phased",
+  "from": "2020-10-01",
+  "aggregator_supported": true
+ },
+ "invoice_requirements": [
+  "Supplier name, address, GSTIN",
+  "Recipient GSTIN (B2B)",
+  "Serial invoice number and date",
+  "HSN/SAC code",
+  "Taxable value, rate and CGST/SGST/IGST amounts",
+  "Place of supply",
+  "IRN and QR code where e-invoicing applies"
+ ],
+ "holidays": [],
+ "gaap": {
+  "framework": "Ind AS (IFRS-converged); Indian GAAP (AS) for smaller entities",
+  "ifrs_status": "not_permitted",
+  "local_book_needed": true
+ },
+ "fiscal_year_start": "04-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/india/corporate/other-taxes (GST 5%/18% main slabs plus 40%, thresholds INR 2m/4m/1m, B2B e-invoice threshold INR 50m from 2023-08-01, IRP/IRN, checked 2026-11-16)",
+  "https://taxguru.in/goods-and-service-tax/56th-gst-council-meeting-overview.html (secondary: 5/18/40 structure effective 22 Sep 2025, search snippet only, checked 2026-11-16)",
+  "https://taxsummaries.pwc.com/india/corporate/taxes-on-corporate-income (CIT 25/30/35, 115BAA/115BAB, MAT 14%, checked 2026-11-16)",
+  "https://taxsummaries.pwc.com/india/individual/other-taxes (EPF 12/12, EPS 8.33%, INR 15,000 ceiling, checked 2026-11-16)",
+  "https://taxsummaries.pwc.com/india/corporate/withholding-taxes (TDS rates, checked 2026-11-16)",
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-indiahighlights-2026.pdf (Deloitte India Highlights updated Aug 2026: GST 0/5/18 + 40 demerit + special 0.1/0.25/3, thresholds INR 2m/4m/1m, monthly returns, e-invoice above INR 50m, CIT 15/22/25/30/35, MAT 14%, PIT slabs, PF 12/12, WHT; checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/india/individual/taxes-on-personal-income (new regime slabs, reviewed 12 May 2026; checked 2026-11-18)"
+ ],
+ "verify_notes": "Confirmed from two current guides (PwC May 2026, Deloitte Aug 2026): GST 0/5/18/40 structure, registration thresholds, monthly filing, e-invoice INR 50m threshold, CIT, MAT 14%, PIT new-regime slabs, EPF 12/12 with EPS 8.33% on INR 15,000, TDS rates, FY 1 Apr. Still not confirmed (null): ESI and EDLI rates, gratuity; INV-01 schema name and Rule 46 field list from general knowledge; GST 2.0 date 2025-09-22 from secondary sources only; holidays empty.",
+ "confidence": "high"
+}

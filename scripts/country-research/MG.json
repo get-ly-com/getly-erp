@@ -1,1 +1,73 @@
-{"country": "MG", "taxes": [{"code": "TVA", "kind": "vat", "name": "Taxe sur la valeur ajoutee", "rates": [{"from": null, "rate": 20, "category": "standard"}, {"from": null, "rate": 10, "category": "reduced"}, {"from": null, "rate": 0, "category": "zero"}], "filing_frequency": null, "reverse_charge_b2b": null, "registration_threshold": "MGA 400,000,000 turnover"}], "corporate_tax": {"rate": 20, "note": "20% real regime (turnover > MGA 400m) with minimum tax ~1% of turnover plus fixed amount; synthetic regime 5% of 70% of turnover below.", "threshold": null}, "payroll": {"income_tax": "IRSA, not checked.", "end_of_service": null, "social_security": [{"name": "CNaPS (employer, capped at 8x minimum wage)", "employee_pct": null, "employer_pct": 13}, {"name": "Health contribution", "employee_pct": null, "employer_pct": 5}]}, "withholding": [], "einvoicing": {"system": null, "format": null, "mandate": null, "from": null, "aggregator_supported": null}, "fiscal_year_start": "01-01", "sources": ["https://taxsummaries.pwc.com/madagascar/corporate/other-taxes (VAT 20%, CNaPS/health employer rates, checked 2026-11-18)", "https://taxsummaries.pwc.com/madagascar/corporate/taxes-on-corporate-income (CIT 20%, checked 2026-11-18)"], "verify_notes": "PwC last reviewed Nov 2025. Employee CNaPS/health rates not on page; 10% applies only to butane gas.", "confidence": "medium"}
+{
+ "country": "MG",
+ "taxes": [
+  {
+   "code": "TVA",
+   "kind": "vat",
+   "name": "Taxe sur la valeur ajoutee",
+   "rates": [
+    {
+     "from": null,
+     "rate": 20,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 10,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": "MGA 400,000,000 turnover"
+  }
+ ],
+ "corporate_tax": {
+  "rate": 20,
+  "note": "20% real regime (turnover > MGA 400m) with minimum tax ~1% of turnover plus fixed amount; synthetic regime 5% of 70% of turnover below.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "IRSA progressive (PwC, reviewed 18 Nov 2025): 0% to MGA 350,000; 5% 350,001-400,000; 10% 400,001-500,000; 15% 500,001-600,000; 20% 600,001-4,000,000; 25% above; minimum IRSA MGA 3,000. Brackets applied to monthly salary (period not stated on page).",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "CNaPS pension (cap 8x SMIG)",
+    "employee_pct": 1,
+    "employer_pct": 13
+   },
+   {
+    "name": "Health organisation (cap 8x SMIG)",
+    "employee_pct": 1,
+    "employer_pct": 5
+   },
+   {
+    "name": "FNFP training fund (cap 8x SMIG)",
+    "employee_pct": 0,
+    "employer_pct": 1
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/madagascar/corporate/other-taxes (VAT 20%, CNaPS/health employer rates, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/madagascar/corporate/taxes-on-corporate-income (CIT 20%, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/madagascar/individual/other-taxes (CNaPS 13/1, health 5/1, FNFP 1, cap 8x SMIG, reviewed 18 Nov 2025, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/madagascar/individual/taxes-on-personal-income (IRSA bands, checked 2026-11-18)"
+ ],
+ "verify_notes": "VAT 20%, CIT 20%, payroll (IRSA bands, CNaPS 13%/1%, health 5%/1%, FNFP 1%) confirmed via PwC (reviewed Nov 2025). Not confirmed: VAT filing frequency, WHT rates, e-invoicing status, SMIG amount; 10% reduced rate applies only to butane gas.",
+ "confidence": "high"
+}

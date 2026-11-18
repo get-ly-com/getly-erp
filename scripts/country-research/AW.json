@@ -61,6 +61,6 @@
  "sources": [
   "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-arubahighlights-2026.pdf (Deloitte Aruba Highlights 2026, updated Jan 2026: turnover tax 7%, monthly filing, reverse charge for foreign entrepreneurs, CIT 22%, PIT bands, WHT; read 2026-11-18)"
  ],
- "verify_notes": "Social insurance rates not given in source. Split of 7% among BBO/BAVP/BAZV unconfirmed. No registration threshold (all taxable suppliers register). Reverse charge applies to foreign entrepreneurs without PE.",
+ "verify_notes": "Social insurance rates not given in source. Split of 7% among BBO/BAVP/BAZV unconfirmed. No registration threshold (all taxable suppliers register). Reverse charge applies to foreign entrepreneurs without PE. 2nd pass 2026-11-18: PwC Aruba individual other-taxes page 404; social insurance (AOV/AWW, AZV) rates still not confirmed from an opened source. E-invoicing unknown.",
  "confidence": "medium"
 }

@@ -30,8 +30,9 @@
   "https://taxsummaries.pwc.com/quick-charts/corporate-income-tax-cit-rates (no CIT, checked 2026-11-18)",
   "https://taxsummaries.pwc.com/cayman-islands/corporate/other-taxes (no VAT, stamp duty, reviewed 2026-05-29, checked 2026-11-18)",
   "https://ogier.com/news-and-insights/insights/amendments-to-the-cayman-islands-national-pensions-law-what-employers-and-employees-need-to-know (pension 5%+5%, secondary, search snippet only)",
-  "https://www.rfgroup.com/upimages/ckeditor/1770798997_RFPensionPlanMemberGuideV20251107.pdf (cap CI$87,000, search snippet only)"
+  "https://www.rfgroup.com/upimages/ckeditor/1770798997_RFPensionPlanMemberGuideV20251107.pdf (cap CI$87,000, search snippet only)",
+  "https://ogier.com/news-and-insights/insights/amendments-to-the-cayman-islands-national-pensions-law-what-employers-and-employees-need-to-know (opened: employer min 5%, total 10%, cap CI$87,000; dated Apr 2017, checked 2026-11-18)"
  ],
- "verify_notes": "No CIT and no VAT confirmed via PwC. Pension 5/5 and CI$87,000 cap from secondary sources seen only in search results. Health insurance obligation not captured.",
+ "verify_notes": "No CIT and no VAT confirmed via PwC (reviewed May 2026). Pension 5/5 and CI$87,000 cap confirmed only from a 2017 Ogier article (opened); official DPP site (dpp.gov.ky) unreachable. Still missing: current pension rate/cap from a 2025-2026 source, health insurance obligation.",
  "confidence": "medium"
 }

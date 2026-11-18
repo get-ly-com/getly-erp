@@ -51,8 +51,9 @@
   "https://taxsummaries.pwc.com/Algeria/Corporate/Taxes-on-corporate-income (IBS 19/23/26 via search snippet; direct fetch 404 on 2026-11-18)",
   "https://taxsummaries.pwc.com/algeria/corporate/other-taxes (VAT 19/9, CNAS 26%/9% via search snippet; direct fetch 404)",
   "https://zoomalgerie.com/fiscalite-entreprise-algerie-ibs-tva-dividendes-obligations/ (IBS rates; social total 34.5% conflicts)",
-  "https://www.vatupdate.com/2025/01/05/algeria-temporarily-slashes-vat-on-tourism-services-to-9-until-2027 (tourism 9% to 2027)"
+  "https://www.vatupdate.com/2025/01/05/algeria-temporarily-slashes-vat-on-tourism-services-to-9-until-2027 (tourism 9% to 2027)",
+  "https://blog.avocats.deloitte.fr/algerie-les-principales-mesures-de-la-loi-de-finances-pour-2026/ (LF 2026 extends 9% VAT; seen via search only, checked 2026-11-18)"
  ],
- "verify_notes": "Figures from search snippets of PwC; pages returned 404, so not read. CNAS total conflict 35% vs 34.5%. No official mfdgi.gov.dz page opened.",
+ "verify_notes": "Figures from search snippets of PwC; pages returned 404, so not read. CNAS total conflict 35% vs 34.5%. No official mfdgi.gov.dz page opened. 2nd pass 2026-11-18: PwC Algeria individual page also 404; no official or Big4 page opened confirming IBS/TVA/CNAS. Still missing: VAT filing frequency, IRG bands, WHT, CNAS split confirmation.",
  "confidence": "medium"
 }
