@@ -16,7 +16,7 @@ type Data = {
   code: string; name: string; level: number; naics: string | null; nace: string | null;
   industry: string | null; industry_code: string | null; sector: string | null;
   pack: string | null; pack_name: string | null; vocabulary: Record<string, string>; kpis: string[]; modules: string[];
-  roles: string[]; workflows: string[]; coming: string[]; tpl: Tpl; siblings: { code: string; name: string }[] | null;
+  roles: string[]; screens?: any[]; workflows: string[]; coming: string[]; tpl: Tpl; siblings: { code: string; name: string }[] | null;
 };
 
 export default function IndustryTemplatePage() {
@@ -68,6 +68,27 @@ function IndustryTemplate() {
         <div className="card"><span className="stat-label">Ledger accounts</span><span className="stat-value">{t.accounts?.length || 0}</span><span className="muted">made for this business</span></div>
         <div className="card"><span className="stat-label">Go-live steps</span><span className="stat-value">{(data.workflows?.length || 0) + (t.steps?.length || 0)}</span><span className="muted">checklist on Today</span></div>
       </div>
+
+      {!!data.screens?.length && data.level === 3 && (
+        <div className="card">
+          <h2>Work screens for {data.name.toLowerCase()}</h2>
+          <p className="muted small">Each one links to a {v.customers?.toLowerCase() || 'customer'} or {v.items?.toLowerCase() || 'item'}, takes photos, is signed off and keeps a running total. They open in Records once this industry is set up.</p>
+          <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+            {data.screens.map((s: any) => (
+              <Link key={s.code} href={`/saas/accounting/records?type=${encodeURIComponent(s.code)}`} className="card" style={{ display: 'block' }}>
+                <strong>{s.name}</strong>
+                <p className="muted small">{(s.fields || []).map((f: any) => f.label).join(' · ')}</p>
+                <p className="small">Linked to {s.link === 'item' ? 'item' : 'customer'} · Photos · Sign-off · {s.balance?.label}</p>
+              </Link>))}
+          </div>
+        </div>
+      )}
+      {!!data.screens?.length && data.level === 2 && (
+        <div className="card">
+          <h2>Work screens by sub-industry</h2>
+          <p className="small">{data.screens.map((s: any, i: number) => <span key={s.code}>{i ? ' · ' : ''}<Link href={`/saas/industries/${encodeURIComponent(s.code)}`}>{s.name}</Link> ({s.count})</span>)}</p>
+        </div>
+      )}
 
       {!!t.practices?.length && (
         <div className="card">

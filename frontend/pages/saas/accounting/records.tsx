@@ -23,7 +23,7 @@ export default function Records() {
 
 type Field = { key: string; label: string; type: 'text' | 'longtext' | 'number' | 'date' | 'check' | 'select'; options?: string[]; required?: boolean };
 type RecType = { code: string; name: string; link: 'customer' | 'item' | 'none'; sign: boolean; photos: boolean; fields: Field[];
-  balance?: { in: string; out: string; label: string }; delta?: { field: string; label: string }; pack_name: string };
+  balance?: { in?: string; out: string; label: string }; delta?: { field: string; label: string }; pack_name: string };
 type Status = 'all' | 'open' | 'done' | 'failed' | 'cancelled';
 const STATUS: Record<string, string> = { open: 'Open', done: 'Done', failed: 'Failed', cancelled: 'Cancelled' };
 const BUCKET = 'industry-records';
@@ -115,7 +115,10 @@ function RecordsApp() {
       {(start?.types || []).length > 1 && (
         <label className="field" style={{ maxWidth: 360 }}>Record type
           <select value={type} onChange={(e) => setType(e.target.value)}>
-            {start.types.map((t: RecType) => <option key={t.code} value={t.code}>{t.name}</option>)}
+            {Array.from(new Set<string>(start.types.map((t: RecType) => t.pack_name))).map((g) => (
+              <optgroup key={g} label={g}>
+                {start.types.filter((t: RecType) => t.pack_name === g).map((t: RecType) => <option key={t.code} value={t.code}>{t.name}</option>)}
+              </optgroup>))}
           </select>
         </label>
       )}
@@ -123,7 +126,7 @@ function RecordsApp() {
       {rt?.balance && balances.length > 0 && (
         <div className="card table-wrap">
           <h2>{rt.balance.label}</h2>
-          <table><thead><tr><th>Customer</th><th className="num">Balance</th></tr></thead>
+          <table><thead><tr><th>{rt.link === 'item' ? 'Item' : 'Customer'}</th><th className="num">Total</th></tr></thead>
             <tbody>{balances.map((b) => <tr key={b.customer_id}><td>{b.customer}</td><td className="num"><strong>{b.balance}</strong></td></tr>)}</tbody></table>
         </div>
       )}
