@@ -10,6 +10,7 @@ import MarketingNav from '@/components/MarketingNav';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { isUuid } from '@/lib/api';
+import { post } from '@/lib/connectClient';
 import { rpc } from '@/lib/db';
 import { FORM_FIELDS, FormField, PageBlock, dateTimeText, slugify } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
@@ -34,6 +35,33 @@ const NEW_BLOCK: Record<PageBlock['type'], PageBlock> = {
   image: { type: 'image', image: '', alt: '' },
   form: { type: 'form', heading: 'Tell us where to reach you', fields: ['name', 'email'], button: 'Send', consent: 'Email me news and offers. You can unsubscribe at any time.' }
 };
+
+type CopyKind = 'heading' | 'text' | 'button';
+
+// Asks Claude for three other wordings of one field; clicking one puts it in the field.
+function Suggest({ page, kind, current, onPick }: { page: string; kind: CopyKind; current: string; onPick: (text: string) => void }) {
+  const [options, setOptions] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const ask = async () => {
+    setBusy(true);
+    try {
+      const r = await post<{ options: string[] }>('/api/marketing/copy', { page, kind, current });
+      setOptions(r.options);
+    } catch (err: any) { toast.error('No suggestions', { detail: err.message }); }
+    setBusy(false);
+  };
+  return (
+    <span className={m.hint}>
+      <button type="button" className="ghost small" onClick={ask} disabled={busy}>{busy ? 'Thinking…' : options.length ? 'Other ideas' : 'Suggest wording'}</button>
+      {options.length > 0 && (
+        <span className={m.chips}>
+          {options.map((o) => <button key={o} type="button" className="small" title="Use this" onClick={() => { onPick(o); setOptions([]); }}>{o}</button>)}
+          <button type="button" className="ghost small" aria-label="Close suggestions" onClick={() => setOptions([])}><Icon name="x" size={12} /></button>
+        </span>
+      )}
+    </span>
+  );
+}
 
 function EditorApp() {
   const router = useRouter();
@@ -144,17 +172,20 @@ function EditorApp() {
                   </div>
                   <fieldset disabled={!canEdit} className={m.fields}>
                     {(b.type === 'hero' || b.type === 'text' || b.type === 'form') && (
-                      <label>Heading<input value={b.heading || ''} maxLength={200} onChange={(e) => update(i, { heading: e.target.value })} /></label>
+                      <label>Heading<input value={b.heading || ''} maxLength={200} onChange={(e) => update(i, { heading: e.target.value })} />
+                        {canEdit && <Suggest page={detail.page.id} kind="heading" current={b.heading || ''} onPick={(v) => update(i, { heading: v })} />}</label>
                     )}
                     {(b.type === 'hero' || b.type === 'text') && (
-                      <label>Text<textarea rows={b.type === 'text' ? 5 : 3} value={b.text || ''} maxLength={5000} onChange={(e) => update(i, { text: e.target.value })} /></label>
+                      <label>Text<textarea rows={b.type === 'text' ? 5 : 3} value={b.text || ''} maxLength={5000} onChange={(e) => update(i, { text: e.target.value })} />
+                        {canEdit && <Suggest page={detail.page.id} kind="text" current={b.text || ''} onPick={(v) => update(i, { text: v })} />}</label>
                     )}
                     {(b.type === 'hero' || b.type === 'image') && (
                       <label>Image address{b.type === 'hero' ? ' (optional)' : ''}<input value={b.image || ''} placeholder="https://..." onChange={(e) => update(i, { image: e.target.value })} /></label>
                     )}
                     {b.type === 'image' && <label>Describe the image<input value={b.alt || ''} maxLength={200} onChange={(e) => update(i, { alt: e.target.value })} /></label>}
                     {b.type === 'hero' && <label>Button<input value={b.button || ''} maxLength={60} placeholder="Leave empty for no button" onChange={(e) => update(i, { button: e.target.value })} />
-                      <span className={m.hint}>Scrolls down to the form.</span></label>}
+                      <span className={m.hint}>Scrolls down to the form.</span>
+                      {canEdit && <Suggest page={detail.page.id} kind="button" current={b.button || ''} onPick={(v) => update(i, { button: v })} />}</label>}
                     {b.type === 'form' && <>
                       <div>
                         <span className="small">Ask for</span>
@@ -167,7 +198,8 @@ function EditorApp() {
                         </div>
                         <span className={m.hint}>Email is always asked for. Each sign-up becomes a lead in the CRM.</span>
                       </div>
-                      <label>Button<input value={b.button || ''} maxLength={60} onChange={(e) => update(i, { button: e.target.value })} /></label>
+                      <label>Button<input value={b.button || ''} maxLength={60} onChange={(e) => update(i, { button: e.target.value })} />
+                        {canEdit && <Suggest page={detail.page.id} kind="button" current={b.button || ''} onPick={(v) => update(i, { button: v })} />}</label>
                       <label>Permission to email<input value={b.consent || ''} maxLength={300} onChange={(e) => update(i, { consent: e.target.value })} />
                         <span className={m.hint}>Shown with a tick box that starts unticked. Leave empty to not ask.</span></label>
                     </>}
