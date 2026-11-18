@@ -36,7 +36,7 @@ export async function claude(body: Record<string, any>, plain = false): Promise<
   });
   const json = await response.json().catch(() => null);
   if (!response.ok) {
-    console.error('Ask model error:', response.status, json?.error?.type || '');
+    console.error('Ask model error:', response.status, json?.error?.type || '', String(json?.error?.message || '').slice(0, 200));
     if (response.status === 400 && !plain) return claude(body, true);
     throw new Error(`model ${response.status}`);
   }
