@@ -11,6 +11,7 @@ OUT = os.path.join(HERE, 'industry-screens', 'out')
 CHUNKS = os.path.join(HERE, 'industry-screens', 'chunks')
 TYPES = {'text', 'longtext', 'number', 'date', 'check', 'select'}
 SLUG = re.compile(r'^[a-z_]+$')
+BADKEY = re.compile(open(os.path.join(HERE, 'industry-screens', 'badkeys.txt')).read().strip())
 
 want = {}
 for f in sorted(glob.glob(os.path.join(SRC, '*.json'))):
@@ -58,6 +59,10 @@ for f in sorted(glob.glob(os.path.join(OUT, '*.json'))):
             if bal.get('out') not in nums or (bal.get('in') and bal['in'] not in nums) or not bal.get('label'):
                 problems.append(f'{p} balance must use number fields'); continue
             b = {'out': bal['out'], 'label': clean(bal['label'])[:60]}
+            if bal.get('count'):
+                b['count'] = True
+            elif BADKEY.search(bal['out']):
+                problems.append(f'{p} balance adds up {bal["out"]} (a measurement or ID); use a quantity or count: true'); continue
             if bal.get('in'):
                 b['in'] = bal['in']
             out.append({'code': sc, 'name': clean(s.get('name') or sc)[:40], 'link': 'item' if s.get('link') == 'item' else 'customer',

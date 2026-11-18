@@ -23,6 +23,9 @@ export default function IndustryTemplatePage() {
   return <AppShell><IndustryTemplate /></AppShell>;
 }
 
+// Singular, lower-case form of a pack word: 'Patients' -> 'patient'.
+const one = (w: string | undefined, d: string) => (w ? w.toLowerCase().replace(/ies$/, 'y').replace(/s$/, '') : d);
+
 const TYPE: Record<string, string> = { revenue: 'Income', expense: 'Cost', asset: 'Asset', liability: 'Liability' };
 
 function IndustryTemplate() {
@@ -78,7 +81,7 @@ function IndustryTemplate() {
               <Link key={s.code} href={`/saas/accounting/records?type=${encodeURIComponent(s.code)}`} className="card" style={{ display: 'block' }}>
                 <strong>{s.name}</strong>
                 <p className="muted small">{(s.fields || []).map((f: any) => f.label).join(' · ')}</p>
-                <p className="small">Linked to {s.link === 'item' ? 'item' : 'customer'} · Photos · Sign-off · {s.balance?.label}</p>
+                <p className="small">Linked to {s.link === 'item' ? (v.item?.toLowerCase() || one(v.items, 'item')) : (v.customer?.toLowerCase() || one(v.customers, 'customer'))} · Photos · Sign-off · {s.balance?.label}</p>
               </Link>))}
           </div>
         </div>
