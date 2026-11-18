@@ -37,8 +37,9 @@
  "fiscal_year_start": "01-01",
  "sources": [
   "https://taxatlas.io/country/timor-leste/vat-sales-tax (no VAT, 2.5% sales tax; search result only)",
-  "https://www.vatcalc.com/?p=52452 (VAT introduction targeted 2027; search result only)"
+  "https://www.vatcalc.com/?p=52452 (VAT introduction targeted 2027; search result only)",
+  "PwC taxsummaries Timor-Leste pages and Deloitte 2024 highlights PDF returned 404 (checked 2026-11-18)"
  ],
- "verify_notes": "No VAT in force; introduction targeted 2026-2027. PwC Timor-Leste pages returned 404. CIT and payroll unconfirmed.",
+ "verify_notes": "No VAT in force (2.5% sales tax; introduction targeted 2027). Search results indicate wage tax 0% to USD 500/month then 10% (residents), 10% flat non-residents, social security employer 6%/employee 4%, CIT 10%, but no source could be opened (PwC/Deloitte 404). Not verified.",
  "confidence": "low"
 }

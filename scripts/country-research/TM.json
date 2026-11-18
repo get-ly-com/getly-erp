@@ -48,8 +48,11 @@
  "fiscal_year_start": "01-01",
  "sources": [
   "https://taxsummaries.pwc.com/turkmenistan/corporate/other-taxes (listed in search; fetch returned 404)",
-  "https://www.healyconsultants.com/turkmenistan-company-registration/accounting-legal (search result only)"
+  "https://www.healyconsultants.com/turkmenistan-company-registration/accounting-legal (search result only)",
+  "https://taxsummaries.pwc.com/turkmenistan/corporate/other-taxes (404, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/turkmenistan/individual/other-taxes (404, checked 2026-11-18)",
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/consulting/2024/dttl-tax-turkmenistanhighlights-2021.pdf (encrypted PDF, unreadable; 2021 anyway; checked 2026-11-18)"
  ],
- "verify_notes": "Figures from search snippets only; PwC page not readable. Expat social insurance treatment unresolved.",
+ "verify_notes": "2026-11-18: no source opened successfully. Search snippets consistent: VAT 15% (Tax Code art.103), PIT 10% flat, CIT 8% resident non-state / 20% others (Deloitte 2021 snippet), social insurance 20% employer (locals). All unconfirmed for 2025-2026.",
  "confidence": "low"
 }

@@ -11,7 +11,7 @@
   "end_of_service": null,
   "social_security": [
    {
-    "name": "FSM Social Security (rate conflict 7.5% vs 8%)",
+    "name": "FSM Social Security (FSMC Title 53 s.901-902, 7.5% each from 2013-01-01)",
     "employee_pct": 7.5,
     "employer_pct": 7.5
    }
@@ -29,8 +29,9 @@
  "sources": [
   "https://tradingeconomics.com/micronesia/social-security-rate (7.5%)",
   "https://tradingeconomics.com/micronesia/corporate-tax-rate (21%)",
-  "https://gov.fm/fsm-national-tax-reform-task-force-conducts-stakeholder-consultation-in-kosrae/ (GRT to net profits tax reform)"
+  "https://gov.fm/fsm-national-tax-reform-task-force-conducts-stakeholder-consultation-in-kosrae/ (GRT to net profits tax reform)",
+  "https://www.fsmlaw.org/fsm/code/title53/T53_Ch09_2014.html (SS 7.5%/7.5% from 2013; 2014 code compilation; opened, checked 2026-11-18)"
  ],
- "verify_notes": "Aggregator sources only; no VAT (gross revenue tax instead, rate unconfirmed); fiscal year unknown.",
+ "verify_notes": "Social security 7.5%/7.5% confirmed from FSM Code Title 53 (2014 compilation; later amendments not checked). CIT 21% and GRT 3% still aggregator-only; wage tax bands unconfirmed; no VAT (GRT regime, reform under review).",
  "confidence": "low"
 }

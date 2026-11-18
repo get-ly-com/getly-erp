@@ -1,1 +1,45 @@
-{"country": "MH", "taxes": [], "corporate_tax": {"rate": null, "note": "No CIT believed; gross revenue tax on business receipts. Not confirmed.", "threshold": null}, "payroll": {"income_tax": "Not confirmed.", "end_of_service": null, "social_security": []}, "withholding": [], "einvoicing": {"system": null, "format": null, "mandate": null, "from": null, "aggregator_supported": null}, "fiscal_year_start": "01-01", "sources": [], "verify_notes": "No VAT believed in Marshall Islands; no source read this run.", "confidence": "low"}
+{
+ "country": "MH",
+ "taxes": [],
+ "corporate_tax": {
+  "rate": null,
+  "note": "No corporate income tax. Gross Revenue Tax: USD 80 on first USD 10,000 of annual gross revenue, 3% above (Healy Consultants 2026). Some sources cite 3-8% by activity; unconfirmed.",
+  "threshold": 10000
+ },
+ "payroll": {
+  "income_tax": "Wage and Salary Tax withheld by employer: 8% on first USD 10,400, 12% above (Healy 2026); other sources differ on brackets.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "MISSA social security (employer 8% to USD 10,000/quarter; employee 8% per secondary sources)",
+    "employee_pct": 8,
+    "employer_pct": 8
+   },
+   {
+    "name": "Health Fund (employer 3.5% to USD 5,000/quarter; employee share unconfirmed)",
+    "employee_pct": null,
+    "employer_pct": 3.5
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "type": "wages",
+   "rate": null,
+   "note": "Wage and Salary Tax withheld monthly"
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none_confirmed",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.healyconsultants.com/marshall-islands-company-registration/accounting-legal/ (GRT, wage tax, MISSA 8% employer, health fund 3.5%; opened, checked 2026-11-18)"
+ ],
+ "verify_notes": "No VAT/GST (none mentioned in opened source; GRT instead). Figures from a consultancy page, not MISSA/Division of Revenue; employee SS share and health fund employee share not confirmed from an opened source. PwC/official pages not reached.",
+ "confidence": "medium"
+}

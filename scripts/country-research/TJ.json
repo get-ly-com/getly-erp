@@ -13,8 +13,21 @@
     },
     {
      "from": null,
+     "rate": 7,
+     "category": "reduced",
+     "note": "construction, hotel/catering"
+    },
+    {
+     "from": null,
+     "rate": 5,
+     "category": "reduced",
+     "note": "agricultural products, education, sanatorium medical services"
+    },
+    {
+     "from": null,
      "rate": 0,
-     "category": "zero"
+     "category": "zero",
+     "note": "exports"
     }
    ],
    "filing_frequency": null,
@@ -23,27 +36,35 @@
   }
  ],
  "corporate_tax": {
-  "rate": null,
-  "note": "Not confirmed from a current source (older reports: 13% producers / 23% others)",
+  "rate": 18,
+  "note": "13% production of goods; 18% natural resources and all other; 20% credit/financial institutions and mobile operators. Small business regime 6% of gross income or 18% of profit (VAT-exempt).",
   "threshold": null
  },
  "payroll": {
-  "income_tax": "Not confirmed",
-  "social_security": []
+  "income_tax": "12% residents on employment income; 20% non-residents on employment; 15% other income.",
+  "social_security": [
+   {
+    "name": "Social tax",
+    "employer_rate": 20,
+    "employee_rate": 2,
+    "note": "State Tax Committee booklet 2025"
+   }
+  ]
  },
  "withholding": [],
  "einvoicing": {
-  "system": null,
+  "system": "e-VAT invoice (State Tax Committee)",
   "format": null,
-  "mandate": "none_confirmed",
+  "mandate": "e-VAT invoice service exists; all returns e-filed; scope of mandate not confirmed",
   "from": null,
   "aggregator_supported": null
  },
  "fiscal_year_start": "01-01",
  "sources": [
   "https://trykintsugi.com/sales-tax-guides/europe/tajikistan (VAT 14% through 2026, 13% from 2027; search result only)",
-  "https://lookuptax.com/tax-changes/tajikistan/vat-rate-13pc-2027 (Law 2168 of 14 May 2025; search result only)"
+  "https://lookuptax.com/tax-changes/tajikistan/vat-rate-13pc-2027 (Law 2168 of 14 May 2025; search result only)",
+  "https://www.britacom.org/zt/BRPolicies/Tajikistan/Booklets/202507/P020250722313254587327.pdf (State Tax Committee 'Tax system of the Republic of Tajikistan' booklet, Jul 2025; VAT, CIT, PIT, social tax; checked 2026-11-18)"
  ],
- "verify_notes": "VAT 14% (13% from 2027-01-01 reported, unverified). PwC Tajikistan pages returned 404. CIT and social tax not confirmed.",
- "confidence": "low"
+ "verify_notes": "2026-11-18: official Tax Committee booklet (Jul 2025) opened: VAT 14/7/5/0, CIT 13/18/20, PIT 12/20/15, social tax 20% employer + 2% employee. VAT cut to 13% from 2027-01-01 (Law 2168) reported but not confirmed from opened source. VAT threshold and filing frequency not found.",
+ "confidence": "high"
 }

@@ -38,8 +38,9 @@
  "fiscal_year_start": "01-01",
  "sources": [
   "https://vatcalc.com/?p=38827 (VAT 12.5%, digital services amendment 2026, search snippet only)",
-  "https://taxratesbycountry.com/corporate-tax-in-kiribati/ (CIT 30-35%, unreliable aggregator)"
+  "https://taxratesbycountry.com/corporate-tax-in-kiribati/ (CIT 30-35%, unreliable aggregator)",
+  "https://mfed.gov.ki/sites/default/files/2025-06/HVP%202025%20Budget%20Speech%20English.pdf (2025 budget speech: VAT Act in force with amendments planned FOB->CIF base; new Income Tax Act being implemented; no rates stated; opened, checked 2026-11-18)"
  ],
- "verify_notes": "Only VAT 12.5% is reasonably supported. CIT, payroll (KPF provident fund) and PIT not confirmed.",
+ "verify_notes": "Official 2025 budget speech confirms VAT exists and a new Income Tax Act is being implemented, but gives no rates. VAT 12.5% still from secondary snippet. CIT conflict (30% vs 35%) unresolved; KPF employer 7.5% likely, employee 5% vs 7.5% conflict; ISSA profile returned 403.",
  "confidence": "low"
 }

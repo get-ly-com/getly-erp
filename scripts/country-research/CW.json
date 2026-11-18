@@ -14,7 +14,7 @@
     {
      "from": null,
      "rate": 7,
-     "category": "reduced"
+     "category": "increased"
     },
     {
      "from": null,
@@ -27,22 +27,55 @@
      "category": "zero"
     }
    ],
-   "filing_frequency": null,
+   "filing_frequency": "monthly",
    "reverse_charge_b2b": null,
    "registration_threshold": null
   }
  ],
  "corporate_tax": {
   "rate": 22,
-  "note": "15% on first XCG 500,000, 22% above; 3% and 2% (e-zone) special regimes; QDMTT from 2025.",
+  "note": "15% on first XCG 500,000, 22% above; 3% reduced rate for listed activities; 0% investment institutions/qualifying IP; IIR and QDMTT from FY2025. Provisional return within 3 months, final within 6 months of year end.",
   "threshold": 500000
  },
  "payroll": {
-  "income_tax": "Not researched.",
+  "income_tax": "Wage tax withheld by employer via daily/weekly/monthly tables. 2026 brackets (XCG): 0-39,094 9.75%; -52,127 15%; -78,190 23%; -110,769 30%; -162,894 37.5%; above 46.5%.",
   "end_of_service": null,
-  "social_security": []
+  "social_security": [
+   {
+    "name": "AOV old-age (ceiling XCG 100,000/yr)",
+    "employee_pct": 6,
+    "employer_pct": 9
+   },
+   {
+    "name": "BVZ basic health (ceiling XCG 150,000/yr)",
+    "employee_pct": 4.3,
+    "employer_pct": 9.3
+   },
+   {
+    "name": "AWW 1% total and AVBZ 2% total (split not confirmed)",
+    "employee_pct": null,
+    "employer_pct": null
+   }
+  ]
  },
- "withholding": [],
+ "withholding": [
+  {
+   "type": "dividends",
+   "rate": 0
+  },
+  {
+   "type": "interest (resident individuals, domestic banks)",
+   "rate": 8.5
+  },
+  {
+   "type": "royalties",
+   "rate": 0
+  },
+  {
+   "type": "technical services",
+   "rate": 0
+  }
+ ],
  "einvoicing": {
   "system": null,
   "format": null,
@@ -52,8 +85,11 @@
  },
  "fiscal_year_start": "01-01",
  "sources": [
-  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-curacaohighlights-2026.pdf (profit tax, QDMTT, search snippet, checked 2026-11-18)"
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-curacaohighlights-2026.pdf (profit tax, QDMTT, search snippet, checked 2026-11-18)",
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-curacaohighlights-2026.pdf (opened: profit tax, OB 6/7/9/0 monthly, wage tax brackets, WHT, checked 2026-11-18)",
+  "https://www.curacaochronicle.com/post/local/svb-publishes-pension-amounts-premium-rates-and-income-limits-for-2026 (opened: SVB 2026 AOV 9/6, BVZ 9.3/4.3, ceilings, checked 2026-11-18)",
+  "https://www.deloitte.com/an/en/services/tax/blogs/premium-levies-in-curacao.html (AWW 1%, AVBZ 2% totals, search result only, checked 2026-11-18)"
  ],
- "verify_notes": "Profit tax and OB from search snippets; Deloitte PDF not opened. OB filing frequency depends on turnover. Payroll (AOV/AWW/BVZ) not researched.",
- "confidence": "low"
+ "verify_notes": "Deloitte Curacao Highlights 2026 opened: OB, profit tax, wage tax, WHT confirmed. SVB 2026 AOV/BVZ rates via Curacao Chronicle report. AWW/AVBZ split and e-invoicing not confirmed (no mandate found).",
+ "confidence": "high"
 }

@@ -25,7 +25,13 @@
  "payroll": {
   "income_tax": "PAYE progressive, not confirmed this run.",
   "end_of_service": null,
-  "social_security": []
+  "social_security": [
+   {
+    "name": "SINPF",
+    "employee_pct": 5,
+    "employer_pct": 7.5
+   }
+  ]
  },
  "withholding": [],
  "einvoicing": {
@@ -39,8 +45,9 @@
  "sources": [
   "https://www.solomonbusinessregistry.gov.sb/?p=1512 (company tax 30%/35%)",
   "https://www.vatupdate.com/2026/09/02/ird-to-hold-provincial-consultations-ahead-of-2028-vat-implementation/ (VAT planned 2028)",
-  "https://www.vatupdate.com/2025/07/15/solomon-islands-introduces-vat-bill-to-modernize-tax-system-and-unify-tax-base/ (VAT 15%, SBD 2m threshold)"
+  "https://www.vatupdate.com/2025/07/15/solomon-islands-introduces-vat-bill-to-modernize-tax-system-and-unify-tax-base/ (VAT 15%, SBD 2m threshold)",
+  "https://www.sinpf.org.sb/employers/contribution-rates/ (SINPF 5% employee + 7.5% employer, official; checked 2026-11-18)"
  ],
- "verify_notes": "No VAT in force; 15% VAT planned for 2028 (SBD 2m threshold). Current goods tax 10% unconfirmed (one commercial source: 10% local, 15% imports). CIT 30% from official registry snippet. Payroll/NPF not confirmed.",
+ "verify_notes": "No VAT in force; 15% VAT planned for 2028 (SBD 2m threshold). Current goods tax 10% unconfirmed (one commercial source: 10% local, 15% imports). CIT 30% from official registry snippet. Payroll/NPF not confirmed. 2026-11-18: SINPF 5%/7.5% confirmed on official SINPF page. Goods tax and PAYE bands still unconfirmed (vendor sources conflict).",
  "confidence": "low"
 }

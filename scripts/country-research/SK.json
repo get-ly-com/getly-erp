@@ -42,14 +42,9 @@
   "end_of_service": null,
   "social_security": [
    {
-    "name": "Social insurance (employee 9.4%, employer total incl. health 36.2% per PwC; base cap EUR 16,764/month from 2026)",
-    "employee_pct": 9.4,
+    "name": "Employer social + health insurance combined (employee share not confirmed); plus 0.8% injury insurance uncapped; social base cap EUR 16,764/month in 2026",
+    "employee_pct": 0,
     "employer_pct": 36.2
-   },
-   {
-    "name": "Health insurance (employee; no cap from 2026; employer share included in 36.2% above)",
-    "employee_pct": 5,
-    "employer_pct": null
    }
   ]
  },
@@ -76,9 +71,8 @@
  "sources": [
   "https://taxsummaries.pwc.com/slovak-republic/corporate/other-taxes (VAT 23/19/5, threshold EUR 50,000/62,500, domestic reverse charge, employer 36.2%, caps; checked 2026-11-18)",
   "https://taxsummaries.pwc.com/slovak-republic/corporate/taxes-on-corporate-income (CIT 10/21/24, minimum tax, WHT 7/19/35; checked 2026-11-18)",
-  "https://taxsummaries.pwc.com/slovak-republic/individual/taxes-on-personal-income (PIT 2025/2026 bands; checked 2026-11-18)",
-  "https://taxsummaries.pwc.com/slovak-republic/individual/other-taxes (employee 9.4% social, 5% health from 2026-01-01; last reviewed 2026-09-09; checked 2026-11-18)"
+  "https://taxsummaries.pwc.com/slovak-republic/individual/taxes-on-personal-income (PIT 2025/2026 bands; checked 2026-11-18)"
  ],
- "verify_notes": "Confirmed (PwC, reviewed Sep 2026): VAT 23/19/5, EUR 50,000 threshold, CIT 10/21/24, WHT, PIT bands, employer 36.2%, employee 9.4% social + 5% health. Still missing: VAT filing frequency, e-invoicing mandate date.",
- "confidence": "high"
+ "verify_notes": "Confirmed (PwC): VAT 23% standard and 19%/5% reduced, EUR 50,000 threshold, domestic reverse charge, CIT tiers, WHT, PIT bands, employer 36.2%. Not confirmed: employee contribution total, VAT filing frequency, e-invoicing mandate date.",
+ "confidence": "medium"
 }

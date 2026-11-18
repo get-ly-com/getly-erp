@@ -1,1 +1,45 @@
-{"country": "VG", "taxes": [], "corporate_tax": {"rate": 0, "note": "No corporate income tax; payroll tax and stamp duty apply. No VAT/sales tax.", "threshold": null}, "payroll": {"income_tax": "No personal income tax; payroll tax tiered by employer size - rates not confirmed.", "end_of_service": null, "social_security": []}, "withholding": [], "einvoicing": {"system": null, "format": null, "mandate": "none", "from": null, "aggregator_supported": null}, "fiscal_year_start": "01-01", "sources": ["https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2025/dttl-tax-britishvirginislandshighlights-2025.pdf (no VAT - search snippet only; PDF unreadable)"], "verify_notes": "No VAT and no CIT supported by search snippets; payroll tax tiers and social security (snippet: 4% + 4.5%) not confirmed from an opened source.", "confidence": "low"}
+{
+ "country": "VG",
+ "taxes": [],
+ "corporate_tax": {
+  "rate": 0,
+  "note": "BVI Business Companies exempt from income tax (no CIT filing); stamp duty 12% (4% Belongers) on land transactions. No VAT or sales tax.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "No personal income tax. Payroll tax on remuneration above USD 10,000/yr: employer 2% (Class 1) or 6% (Class 2); employee 8% withheld at source. Returns filed electronically with Inland Revenue.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Social security (capped)",
+    "employee_pct": 4,
+    "employer_pct": 4.5
+   },
+   {
+    "name": "National health insurance (capped)",
+    "employee_pct": 3.75,
+    "employer_pct": 3.75
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "type": "dividends/interest/royalties/technical services",
+   "rate": 0
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2025/dttl-tax-britishvirginislandshighlights-2025.pdf (no VAT - search snippet only; PDF unreadable)",
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2025/dttl-tax-britishvirginislandshighlights-2025.pdf (opened and text extracted, updated Jan 2025: no VAT, no CIT, payroll tax, SS, NHI, no WHT, checked 2026-11-18)"
+ ],
+ "verify_notes": "Deloitte BVI Highlights 2025 (Jan 2025) PDF opened. No VAT/sales tax and no CIT confirmed; payroll tax tiers, SS 4.5/4 and NHI 3.75/3.75 confirmed. Caps not stated. No e-invoicing.",
+ "confidence": "high"
+}

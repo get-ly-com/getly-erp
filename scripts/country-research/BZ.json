@@ -24,15 +24,28 @@
  ],
  "corporate_tax": {
   "rate": null,
-  "note": "Business tax on gross receipts 1%-25% by activity, credited against income tax; CIT rate not confirmed.",
+  "note": "Business tax on gross receipts by activity (BCCI page): 1.75% trade/business, 3% rents/royalties, 6% professions, 6.5% electricity, 15% banks/casinos/real estate agents, 19% telecoms; filed monthly by 15th. Separate corporate income tax rate not confirmed.",
   "threshold": null
  },
  "payroll": {
-  "income_tax": "Not confirmed.",
+  "income_tax": "Flat 25% on income above BZD 26,000/yr with sliding personal relief (BCCI page, undated).",
   "end_of_service": null,
   "social_security": []
  },
- "withholding": [],
+ "withholding": [
+  {
+   "type": "dividends_nonresident",
+   "rate": 15
+  },
+  {
+   "type": "interest_nonresident",
+   "rate": 15
+  },
+  {
+   "type": "management_technical_fees_nonresident",
+   "rate": 25
+  }
+ ],
  "einvoicing": {
   "system": null,
   "format": null,
@@ -42,8 +55,10 @@
  },
  "fiscal_year_start": "01-01",
  "sources": [
-  "https://www.bizlatinhub.com/guides/belize/business-accounting-and-taxation-requirements-in-belize/ (GST 12.5%, BZD 75,000 threshold, search snippet, checked 2026-11-18)"
+  "https://www.bizlatinhub.com/guides/belize/business-accounting-and-taxation-requirements-in-belize/ (GST 12.5%, BZD 75,000 threshold, search snippet, checked 2026-11-18)",
+  "https://www.belize.org/trade-investment-zone/investment-regime/tax-regime/ (opened, undated: business tax rates, PIT 25% above BZD 26k, GST threshold BZD 75k, WHT, checked 2026-11-18)",
+  "https://www.socialsecurity.org.bz/employers/contributions/ (opened: bracket schedule, only lowest bracket in text, checked 2026-11-18)"
  ],
- "verify_notes": "GST from secondary search snippets only. Social security split conflicting across sources (not stored). CIT unconfirmed.",
+ "verify_notes": "GST 12.5% from secondary sources only; threshold BZD 75k confirmed by BCCI page. Business tax and PIT from undated BCCI page. Social security is a weekly-earnings bracket schedule, not stored. No Big4 2026 guide found (Deloitte 2026 Belize PDF 404).",
  "confidence": "low"
 }
