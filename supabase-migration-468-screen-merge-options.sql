@@ -1,0 +1,4 @@
+-- 468: shared screens (same code in several of a company's trades) now accept every version's list options,
+-- and a field is required only when every version requires it. Found by the full screen test: 120 of 7,928
+-- saves were refused because the leading trade's options or required fields overrode the other trade's.
+-- Function body: see commerce.ir_types as applied via MCP on 2026-11-18 (same as 467 plus keyinfo/basef CTEs).
