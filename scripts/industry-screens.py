@@ -9,7 +9,7 @@ ROOT = os.path.dirname(HERE)
 SRC = os.path.join(HERE, 'industry-templates', 'src')
 OUT = os.path.join(HERE, 'industry-screens', 'out')
 CHUNKS = os.path.join(HERE, 'industry-screens', 'chunks')
-TYPES = {'text', 'longtext', 'number', 'date', 'check', 'select'}
+TYPES = {'text', 'longtext', 'number', 'date', 'datetime', 'check', 'select'}
 SLUG = re.compile(r'^[a-z_]+$')
 BADKEY = re.compile(open(os.path.join(HERE, 'industry-screens', 'badkeys.txt')).read().strip())
 

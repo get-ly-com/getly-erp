@@ -21,7 +21,7 @@ export default function Records() {
   return <AppShell><RecordsApp /></AppShell>;
 }
 
-type Field = { key: string; label: string; type: 'text' | 'longtext' | 'number' | 'date' | 'check' | 'select'; options?: string[]; required?: boolean };
+type Field = { key: string; label: string; type: 'text' | 'longtext' | 'number' | 'date' | 'datetime' | 'check' | 'select'; options?: string[]; required?: boolean };
 type RecType = { code: string; name: string; link: 'customer' | 'item' | 'none'; sign: boolean; photos: boolean; fields: Field[];
   balance?: { in?: string; out: string; label: string }; delta?: { field: string; label: string }; pack_name: string };
 type Status = 'all' | 'open' | 'done' | 'failed' | 'cancelled';
@@ -32,6 +32,7 @@ const show = (f: Field, v: any) => {
   if (v === null || v === undefined || v === '') return '—';
   if (f.type === 'check') return v ? 'Yes' : 'No';
   if (f.type === 'date') return formatDate(v);
+  if (f.type === 'datetime') { const d = new Date(String(v)); return isNaN(d.getTime()) ? String(v) : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); }
   return String(v);
 };
 
@@ -194,8 +195,8 @@ function RecordsApp() {
                       <select required={f.required} value={v ?? ''} onChange={(e) => set(e.target.value)}>
                         <option value="">Choose…</option>{(f.options || []).map((o) => <option key={o} value={o}>{o}</option>)}
                       </select>)
-                    : <input type={f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : 'text'} step={f.type === 'number' ? 'any' : undefined}
-                        required={f.required} value={v ?? ''} onChange={(e) => set(f.type === 'number' && e.target.value !== '' ? Number(e.target.value) : e.target.value)} />}
+                    : <input type={f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : f.type === 'datetime' ? 'datetime-local' : 'text'} step={f.type === 'number' ? 'any' : undefined}
+                        required={f.required} value={f.type === 'datetime' && v ? String(v).slice(0, 16).replace(' ', 'T') : v ?? ''} onChange={(e) => set(f.type === 'number' && e.target.value !== '' ? Number(e.target.value) : e.target.value)} />}
                 </label>
               );
             })}
