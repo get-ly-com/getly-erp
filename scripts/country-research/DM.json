@@ -1,0 +1,54 @@
+{
+ "country": "DM",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 15,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 10,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 25,
+  "note": "25% CIT; 15% branch remittance tax (Deloitte 2026 per search snippet). One source says 28% (conflict).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "PAYE (bands not checked).",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-dominicahighlights-2026.pdf (VAT 15/10/0, CIT 25%; PDF encrypted, snippet only)"
+ ],
+ "verify_notes": "Deloitte PDF not readable; figures from snippet. Social security rates conflict (employer 7-8%, employee 4-6.5%), left empty.",
+ "confidence": "low"
+}

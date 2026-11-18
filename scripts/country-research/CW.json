@@ -1,0 +1,59 @@
+{
+ "country": "CW",
+ "taxes": [
+  {
+   "code": "OB",
+   "kind": "sales",
+   "name": "Omzetbelasting (turnover tax)",
+   "rates": [
+    {
+     "from": null,
+     "rate": 6,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 7,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 9,
+     "category": "increased"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 22,
+  "note": "15% on first XCG 500,000, 22% above; 3% and 2% (e-zone) special regimes; QDMTT from 2025.",
+  "threshold": 500000
+ },
+ "payroll": {
+  "income_tax": "Not researched.",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-curacaohighlights-2026.pdf (profit tax, QDMTT, search snippet, checked 2026-11-18)"
+ ],
+ "verify_notes": "Profit tax and OB from search snippets; Deloitte PDF not opened. OB filing frequency depends on turnover. Payroll (AOV/AWW/BVZ) not researched.",
+ "confidence": "low"
+}

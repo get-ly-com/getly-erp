@@ -1,0 +1,62 @@
+{
+ "country": "KN",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 17,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": false,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 25,
+  "note": "25% CIT from 1 Jan 2024 (SKNIS, 2024 Budget Address). Temporary VAT cut to 13% Jan-Jun 2025, reverted to 17% from 1 Jul 2025.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "No personal income tax on employment income (not confirmed this run).",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Social security main scheme (cap XCD 6,500/month)",
+    "employee_pct": 5,
+    "employer_pct": 5
+   },
+   {
+    "name": "Employment injury",
+    "employee_pct": 0,
+    "employer_pct": 1
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.sknis.gov.kn/2023/12/13/corporate-income-tax-rate-in-st-kitts-and-nevis-set-at-25-from-january-2024 (CIT 25%, official, read checked 2026-11-18)",
+  "https://www.sknird.com/articles-press-releases/ (VAT reverts to 17% from 2025-07-01, search snippet only)",
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-stkittsandnevishighlights-2026.pdf (SS 5% + injury 1% employer, search snippet only)"
+ ],
+ "verify_notes": "CIT 25% read on official SKNIS page. VAT 17% and social security only from search snippets. Some secondary sources still say 33% CIT.",
+ "confidence": "medium"
+}

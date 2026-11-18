@@ -1,0 +1,74 @@
+{
+ "country": "AL",
+ "taxes": [
+  {
+   "code": "TVSH",
+   "kind": "vat",
+   "name": "Tatimi mbi Vleren e Shtuar",
+   "rates": [
+    {
+     "from": null,
+     "rate": 20,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 10,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 6,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": {
+    "amount": 10000000,
+    "currency": "ALL"
+   }
+  }
+ ],
+ "corporate_tax": {
+  "rate": 15,
+  "note": "15% standard; 5% for agricultural co-operatives and certified agro-tourism through 2029 (software 5% ended 2025). Local income taxes ALL 20,000-550,000.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "PIT not checked.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Social insurance (base ALL 50,000-186,416 from 2026)",
+    "employee_pct": null,
+    "employer_pct": 15
+   },
+   {
+    "name": "Health insurance",
+    "employee_pct": null,
+    "employer_pct": 1.7
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/albania/corporate/other-taxes (VAT, threshold, monthly filing, employer SS; reviewed 22 Jul 2026, read 2026-11-18)",
+  "https://taxsummaries.pwc.com/albania/corporate/taxes-on-corporate-income (CIT 15%; read 2026-11-18)"
+ ],
+ "verify_notes": "Employee SS shares (believed 9.5% + 1.7%), PIT bands and WHT not read. Reverse charge not confirmed.",
+ "confidence": "medium"
+}

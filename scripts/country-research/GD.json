@@ -1,0 +1,50 @@
+{
+ "country": "GD",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 15,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 28,
+  "note": "28% CIT per Deloitte 2025/2026 highlights (snippet).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "PIT 10% up to XCD 24,000, 28% above (Deloitte 2026 snippet; conflicts with other sources).",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-grenadahighlights-2026.pdf (CIT 28%; PDF encrypted, snippet only)",
+  "https://rivermate.com/guides/grenada/taxes (VAT 15%)"
+ ],
+ "verify_notes": "Deloitte PDF not readable. NIS rates conflict (5-7.5% each side), left empty. Reduced VAT rates (10% hotels) unconfirmed.",
+ "confidence": "low"
+}

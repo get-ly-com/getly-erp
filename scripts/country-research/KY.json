@@ -1,0 +1,37 @@
+{
+ "country": "KY",
+ "taxes": [],
+ "corporate_tax": {
+  "rate": 0,
+  "note": "No corporate income tax in the Cayman Islands (PwC, reviewed 2026-05-29). No VAT; stamp duty 7.5% on property transfers; import duty 22-27%.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "No personal income tax or payroll tax.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "National pension (cap CI$87,000/yr)",
+    "employee_pct": 5,
+    "employer_pct": 5
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/quick-charts/corporate-income-tax-cit-rates (no CIT, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/cayman-islands/corporate/other-taxes (no VAT, stamp duty, reviewed 2026-05-29, checked 2026-11-18)",
+  "https://ogier.com/news-and-insights/insights/amendments-to-the-cayman-islands-national-pensions-law-what-employers-and-employees-need-to-know (pension 5%+5%, secondary, search snippet only)",
+  "https://www.rfgroup.com/upimages/ckeditor/1770798997_RFPensionPlanMemberGuideV20251107.pdf (cap CI$87,000, search snippet only)"
+ ],
+ "verify_notes": "No CIT and no VAT confirmed via PwC. Pension 5/5 and CI$87,000 cap from secondary sources seen only in search results. Health insurance obligation not captured.",
+ "confidence": "medium"
+}

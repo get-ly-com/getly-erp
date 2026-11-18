@@ -1,0 +1,57 @@
+{
+ "country": "SC",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 15,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": "SCR 2,000,000 (SCR 1m also reported)"
+  }
+ ],
+ "corporate_tax": {
+  "rate": 25,
+  "note": "Business tax 15% on first SCR 1m, 25% above; telecom, banking, insurance, alcohol/tobacco 25%/33%. Presumptive 1.5% turnover tax for non-VAT businesses under SCR 1m.",
+  "threshold": "SCR 1,000,000"
+ },
+ "payroll": {
+  "income_tax": "Progressive, not confirmed this run.",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [
+  {
+   "service": "Dividends, interest, royalties to non-residents",
+   "rate": 15,
+   "note": "single secondary source"
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://wise.com/gb/blog/seychelles-corporate-tax (business tax tiers; secondary)",
+  "https://taxatlas.io/country/seychelles/vat-sales-tax (VAT 15%; secondary)",
+  "https://afrotools.com/blog/seychelles-vat-filing-guide-2026/ (filing; secondary)"
+ ],
+ "verify_notes": "Only secondary sources; SRC site not read. VAT threshold conflicting (SCR 1m vs 2m). Pension Fund contributions not confirmed.",
+ "confidence": "low"
+}

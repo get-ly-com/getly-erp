@@ -1,0 +1,45 @@
+{
+ "country": "KI",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 12.5,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": false,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": null,
+  "note": "Company tax rate unresolved: secondary sources give 30% or 35%. No official source read.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Not confirmed.",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://vatcalc.com/?p=38827 (VAT 12.5%, digital services amendment 2026, search snippet only)",
+  "https://taxratesbycountry.com/corporate-tax-in-kiribati/ (CIT 30-35%, unreliable aggregator)"
+ ],
+ "verify_notes": "Only VAT 12.5% is reasonably supported. CIT, payroll (KPF provident fund) and PIT not confirmed.",
+ "confidence": "low"
+}

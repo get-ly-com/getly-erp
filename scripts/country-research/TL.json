@@ -1,0 +1,44 @@
+{
+ "country": "TL",
+ "taxes": [
+  {
+   "code": "ST",
+   "kind": "sales",
+   "name": "Sales Tax (no VAT in force)",
+   "rates": [
+    {
+     "from": null,
+     "rate": 2.5,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": null,
+  "note": "Commonly cited 10% but not confirmed from an opened source",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Not confirmed",
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none_confirmed",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxatlas.io/country/timor-leste/vat-sales-tax (no VAT, 2.5% sales tax; search result only)",
+  "https://www.vatcalc.com/?p=52452 (VAT introduction targeted 2027; search result only)"
+ ],
+ "verify_notes": "No VAT in force; introduction targeted 2026-2027. PwC Timor-Leste pages returned 404. CIT and payroll unconfirmed.",
+ "confidence": "low"
+}

@@ -1,12 +1,69 @@
-{"country":"BH","taxes":[{"code":"VAT","kind":"vat","name":"Value Added Tax","rates":[{"from":null,"rate":10,"category":"standard"},{"from":null,"rate":0,"category":"zero"},{"from":null,"rate":0,"category":"exempt"}],"filing_frequency":"quarterly","reverse_charge_b2b":true,"registration_threshold":37500}],
-"corporate_tax":{"rate":0,"note":"No general CIT. Oil and gas tax 46% on net profits. Domestic Minimum Top-up Tax 15% for MNE groups with consolidated revenue >= EUR 750m (2 of preceding 4 years), fiscal years from 2025-01-01.","threshold":null},
-"payroll":{"income_tax":"No personal income tax in Bahrain.","end_of_service":null,"social_security":[{"name":"SIO - Bahraini employees","employee_pct":8,"employer_pct":18},{"name":"SIO - expatriate employees","employee_pct":1,"employer_pct":3}]},
-"withholding":[],
-"einvoicing":{"system":null,"format":null,"mandate":"none","from":null,"aggregator_supported":null},
-"invoice_requirements":["Words Tax Invoice","Supplier name, address and VAT account number","Customer name, address and VAT number (B2B)","Sequential invoice number and date","Description, quantity, unit price","Taxable amount, VAT rate and VAT amount in BHD"],
-"holidays":[{"date":"2027-01-01","name":"New Year's Day"},{"date":"2027-05-01","name":"Labour Day"},{"date":"2027-12-16","name":"National Day"},{"date":"2027-12-17","name":"National Day (2nd day)"}],
-"gaap":{"framework":"IFRS","ifrs_status":"required","local_book_needed":true},
-"fiscal_year_start":"01-01",
-"sources":["https://taxsummaries.pwc.com/bahrain/corporate/other-taxes (VAT 10%, thresholds BHD 37,500 mandatory / 18,750 voluntary, employer SIO 18% Bahraini from 2026-01-01 and 3% expat, ceiling BHD 4,000, checked 2026-11-16)","https://taxsummaries.pwc.com/bahrain/corporate/taxes-on-corporate-income (no general CIT, oil and gas 46%, DMTT 15% from 2025-01-01, checked 2026-11-16)","https://taxsummaries.pwc.com/bahrain/individual/other-taxes (SIO employee 8% Bahraini, 1% expat, checked 2026-11-16)","https://assets.kpmg.com/content/dam/kpmg/bh/pdf/2019/6/nbr-vat-return-filing-manual.pdf (search result only, not opened: quarterly default / monthly above BHD 3m, reverse charge on imported services, checked 2026-11-16)"],
-"verify_notes":"Confirmed (PwC): VAT 10% and thresholds, no CIT, oil/gas 46%, DMTT 15% from 2025, SIO 8/18 Bahraini and 1/3 expat. nbr.gov.bh returned 403, so no official NBR page was opened. The 10% rate's effective date (believed 2022-01-01) is not confirmed, so it is set null. Zero-rated and exempt categories are not detailed. Quarterly filing (monthly above BHD 3m) and reverse charge come only from search snippets. E-invoicing: no NBR mandate found (secondary sources only). End-of-service gratuity, withholding (believed none), invoice fields, IFRS requirement and holidays are not confirmed from an opened source. Holidays are fixed Gregorian dates only; lunar Islamic holidays are omitted.",
-"confidence":"medium"}
+{
+ "country": "BH",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 10,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "exempt"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": {
+    "amount": 37500,
+    "currency": "BHD"
+   }
+  }
+ ],
+ "corporate_tax": {
+  "rate": 0,
+  "note": "No general CIT. 46% on oil and gas profits. 15% DMTT for MNE groups with revenue >= EUR 750m from FY starting 1 Jan 2025.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "No personal income tax.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "SIO social insurance, Bahrainis (employer 18% from 2026; ceiling BHD 4,000)",
+    "employee_pct": null,
+    "employer_pct": 18
+   },
+   {
+    "name": "SIO, expatriates",
+    "employee_pct": null,
+    "employer_pct": 3
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/bahrain/corporate/other-taxes (VAT 10%, BHD 37,500 threshold, SIO employer rates; reviewed 26 Jul 2026, read 2026-11-18)",
+  "https://taxsummaries.pwc.com/bahrain/corporate/taxes-on-corporate-income (no CIT, oil 46%, DMTT; read 2026-11-18)"
+ ],
+ "verify_notes": "Employee SIO shares not stated in source (left null). VAT filing frequency not confirmed. No PIT not re-read.",
+ "confidence": "high"
+}

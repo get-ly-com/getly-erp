@@ -1,0 +1,50 @@
+{
+ "country": "PW",
+ "taxes": [
+  {
+   "code": "PGST",
+   "kind": "gst",
+   "name": "Palau Goods and Services Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 10,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "exempt"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 12,
+  "note": "Business Profits Tax 12% for PGST-registered businesses (since 2023); non-registered pay 4% Gross Revenue Tax above USD 50,000.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": null,
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "10-01",
+ "sources": [
+  "https://www.imf.org/-/media/files/publications/cr/2021/english/1plwea2021001.pdf.md (PGST 10% design)",
+  "https://www.acciyo.com/sole-proprietorship-palau-a-2025-guide-to-starting-a-self-employed-business-taxes-permits-fiac/ (BPT 12%, GRT 4% above USD 50,000; secondary)"
+ ],
+ "verify_notes": "PGST 10% (from 2023-01-01) and 12% BPT from IMF/secondary sources only; no Bureau of Revenue and Taxation page read. PGST registration threshold unconfirmed. Payroll not researched. Fiscal year 10-01 is the government year, assumed.",
+ "confidence": "low"
+}

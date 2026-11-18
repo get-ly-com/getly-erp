@@ -1,0 +1,50 @@
+{
+ "country": "ST",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Imposto sobre o Valor Acrescentado (from 2023-06-01)",
+   "rates": [
+    {
+     "from": null,
+     "rate": 15,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 25,
+  "note": "IRC 25% (secondary)",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Progressive IRS (bands not confirmed)",
+  "social_security": [
+   {
+    "name": "INSS",
+    "employee_pct": 6,
+    "employer_pct": 8
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none_confirmed",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.rivermate.com/guides/sao-tome-and-principe/taxes (search result only)",
+  "https://www.globalexpansion.com/hubfs/Countrypedia%20PDFs/In%20use/Sao%20Tome%20and%20Principe%20-%20Global%20Employer%20Guide.pdf (social security 8%/6%, Apr 2023; search result only)"
+ ],
+ "verify_notes": "Earlier draft marked High on weak sources; downgraded. VAT 2023 start from draft, not re-verified with an official source; one source claims no VAT.",
+ "confidence": "low"
+}

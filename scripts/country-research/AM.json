@@ -1,0 +1,61 @@
+{
+ "country": "AM",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 20,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "exempt"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 18,
+  "note": "18% standard; investment funds 0.01% of net assets. Turnover tax regime for SMEs (AMD 115m prior-year income) replaces VAT.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "PIT not checked.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Funded pension (5% up to AMD 500k; above: 10% minus AMD 25,000, base cap AMD 1,125,000)",
+    "employee_pct": 5,
+    "employer_pct": 0
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/armenia/corporate/other-taxes (VAT 20%, monthly filing, pension; reviewed 30 Jun 2026, read 2026-11-18)",
+  "https://taxsummaries.pwc.com/armenia/corporate/taxes-on-corporate-income (CIT 18%; read 2026-11-18)"
+ ],
+ "verify_notes": "VAT registration threshold not stated (turnover-tax eligibility used instead). PIT rate (believed 20%) and WHT not read.",
+ "confidence": "medium"
+}

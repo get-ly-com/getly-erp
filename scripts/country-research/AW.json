@@ -1,0 +1,66 @@
+{
+ "country": "AW",
+ "taxes": [
+  {
+   "code": "BBO",
+   "kind": "sales",
+   "name": "Turnover taxes (BBO/BAVP/BAZV combined)",
+   "rates": [
+    {
+     "from": null,
+     "rate": 7,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": true,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 22,
+  "note": "22% standard; refinery/terminal 6-10%; free zone 2%. IPC regime abolished (transition to FY starting before 2026).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "PIT 0% to AWG 34,930; 21% to 63,904; 42% to 135,527; 52% above.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Social insurance (AOV/AWW, AZV etc.; rates not stated)",
+    "employee_pct": null,
+    "employer_pct": null
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Dividends",
+   "rate": 10,
+   "note": "5% to Kingdom of the Netherlands companies; participation exemption"
+  },
+  {
+   "service": "Royalties",
+   "rate": 0,
+   "note": "No WHT"
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": null,
+ "sources": [
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-arubahighlights-2026.pdf (Deloitte Aruba Highlights 2026, updated Jan 2026: turnover tax 7%, monthly filing, reverse charge for foreign entrepreneurs, CIT 22%, PIT bands, WHT; read 2026-11-18)"
+ ],
+ "verify_notes": "Social insurance rates not given in source. Split of 7% among BBO/BAVP/BAZV unconfirmed. No registration threshold (all taxable suppliers register). Reverse charge applies to foreign entrepreneurs without PE.",
+ "confidence": "medium"
+}

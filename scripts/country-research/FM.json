@@ -1,0 +1,36 @@
+{
+ "country": "FM",
+ "taxes": [],
+ "corporate_tax": {
+  "rate": 21,
+  "note": "Corporate income tax 21% reported; businesses also subject to gross revenue tax (reported 3%). Transition from GRT to net profits tax under review (Nov 2025).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Wage tax withheld (bands not checked).",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "FSM Social Security (rate conflict 7.5% vs 8%)",
+    "employee_pct": 7.5,
+    "employer_pct": 7.5
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": null,
+ "sources": [
+  "https://tradingeconomics.com/micronesia/social-security-rate (7.5%)",
+  "https://tradingeconomics.com/micronesia/corporate-tax-rate (21%)",
+  "https://gov.fm/fsm-national-tax-reform-task-force-conducts-stakeholder-consultation-in-kosrae/ (GRT to net profits tax reform)"
+ ],
+ "verify_notes": "Aggregator sources only; no VAT (gross revenue tax instead, rate unconfirmed); fiscal year unknown.",
+ "confidence": "low"
+}

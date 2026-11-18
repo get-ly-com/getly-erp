@@ -1,0 +1,35 @@
+{
+ "country": "GI",
+ "taxes": [],
+ "corporate_tax": {
+  "rate": 15,
+  "note": "15% from 1 Jul 2024 (was 12.5%); 20% utilities/energy providers and companies abusing a dominant position. No VAT. PwC describes a Transaction Tax (min 17%, transitional 15%/16%) tied to the EU-UK Gibraltar arrangement; entry into force not confirmed, so not modelled.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "PAYE deducts employee tax and social insurance (PIT bands not checked).",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Social insurance (employer 18% of gross, min GBP 31.98/wk, max GBP 56.22/wk; employee share not confirmed)",
+    "employee_pct": 0,
+    "employer_pct": 18
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": null,
+ "sources": [
+  "https://taxsummaries.pwc.com/gibraltar/corporate/other-taxes (no VAT, Transaction Tax description, employer SI 18%; checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/gibraltar/corporate/taxes-on-corporate-income (CIT 15% from 1 Jul 2024, 20% utilities; checked 2026-11-18)"
+ ],
+ "verify_notes": "Confirmed: no VAT, CIT 15%, employer SI 18%. Employee SI rate not confirmed; Transaction Tax status unclear; PIT not checked; fiscal year start not confirmed.",
+ "confidence": "medium"
+}

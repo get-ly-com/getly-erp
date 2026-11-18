@@ -1,0 +1,51 @@
+{
+ "country": "CU",
+ "taxes": [
+  {
+   "code": "IV",
+   "kind": "sales",
+   "name": "Impuesto sobre las Ventas y Servicios",
+   "rates": [
+    {
+     "from": null,
+     "rate": 10,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 35,
+  "note": "Impuesto sobre Utilidades 35% on net profit, annual return with quarterly prepayments. Also 5% labour-force tax and 1% territorial contribution.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Progressive PIT; not researched.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Seguridad social (employee 5% up to CUP 15,000/month, 10% on excess)",
+    "employee_pct": 5,
+    "employer_pct": 14
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://ivacalculator.com/cuba/impuestos-mipymes-empresas-privadas/ (35%, 10%, 14%, search snippet, checked 2026-11-18)",
+  "https://www.periodicocubano.com/gaceta-oficial-publica-los-17-impuestos-que-se-cobraran-en-cuba-durante-el-2026/ (2026 tax list, snippet)"
+ ],
+ "verify_notes": "Secondary/news sources only; ONAT/Gaceta not opened. Rates mainly for MIPYMEs.",
+ "confidence": "low"
+}

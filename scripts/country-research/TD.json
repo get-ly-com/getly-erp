@@ -1,0 +1,70 @@
+{
+ "country": "TD",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Taxe sur la valeur ajoutee",
+   "rates": [
+    {
+     "from": null,
+     "rate": 18,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 9,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 35,
+  "note": "CIT 35%; minimum tax 1.5% of turnover paid monthly",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Progressive IRPP (bands not checked)",
+  "social_security": [
+   {
+    "name": "CNPS (employer capped XAF 82,500/month, employee XAF 17,500)",
+    "employee_pct": 3.5,
+    "employer_pct": 16.5
+   },
+   {
+    "name": "Payroll tax (employer)",
+    "employee_pct": null,
+    "employer_pct": 7.5
+   },
+   {
+    "name": "Apprenticeship tax FONAP (employer)",
+    "employee_pct": null,
+    "employer_pct": 1.2
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none_confirmed",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/chad/corporate/other-taxes (VAT 18/9/0, CNPS, payroll tax; reviewed 2024-08-12)",
+  "https://taxsummaries.pwc.com/chad/corporate/taxes-on-corporate-income (CIT 35%, minimum tax 1.5%; reviewed 2024-08-12)"
+ ],
+ "verify_notes": "PwC pages last reviewed Aug 2024, not a 2025-2026 source, so not high. Monthly VAT filing inferred. PIT bands, VAT threshold, WHT not checked.",
+ "confidence": "medium"
+}

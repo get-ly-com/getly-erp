@@ -1,0 +1,49 @@
+{
+ "country": "TJ",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 14,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": null,
+  "note": "Not confirmed from a current source (older reports: 13% producers / 23% others)",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Not confirmed",
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none_confirmed",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://trykintsugi.com/sales-tax-guides/europe/tajikistan (VAT 14% through 2026, 13% from 2027; search result only)",
+  "https://lookuptax.com/tax-changes/tajikistan/vat-rate-13pc-2027 (Law 2168 of 14 May 2025; search result only)"
+ ],
+ "verify_notes": "VAT 14% (13% from 2027-01-01 reported, unverified). PwC Tajikistan pages returned 404. CIT and social tax not confirmed.",
+ "confidence": "low"
+}

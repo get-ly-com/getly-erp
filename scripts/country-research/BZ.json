@@ -1,0 +1,49 @@
+{
+ "country": "BZ",
+ "taxes": [
+  {
+   "code": "GST",
+   "kind": "gst",
+   "name": "General Sales Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 12.5,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": 75000
+  }
+ ],
+ "corporate_tax": {
+  "rate": null,
+  "note": "Business tax on gross receipts 1%-25% by activity, credited against income tax; CIT rate not confirmed.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Not confirmed.",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.bizlatinhub.com/guides/belize/business-accounting-and-taxation-requirements-in-belize/ (GST 12.5%, BZD 75,000 threshold, search snippet, checked 2026-11-18)"
+ ],
+ "verify_notes": "GST from secondary search snippets only. Social security split conflicting across sources (not stored). CIT unconfirmed.",
+ "confidence": "low"
+}
