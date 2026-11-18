@@ -72,7 +72,7 @@ function IndustryTemplate() {
       {!!data.screens?.length && data.level === 3 && (
         <div className="card">
           <h2>Work screens for {data.name.toLowerCase()}</h2>
-          <p className="muted small">Each one links to a {v.customers?.toLowerCase() || 'customer'} or {v.items?.toLowerCase() || 'item'}, takes photos, is signed off and keeps a running total. They open in Records once this industry is set up.</p>
+          <p className="muted small">Each one links to a {v.customer?.toLowerCase() || 'customer'} or {v.item?.toLowerCase() || 'item'}, takes photos, is signed off and keeps a running total. They open in Records once this industry is set up.</p>
           <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
             {data.screens.map((s: any) => (
               <Link key={s.code} href={`/saas/accounting/records?type=${encodeURIComponent(s.code)}`} className="card" style={{ display: 'block' }}>
