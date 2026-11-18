@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "country": "CV",
+  "name": "Cabo Verde",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "CVE",
+    "languages": [
+      "pt"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Atlantic/Cape_Verde"
+  },
+  "gaap": {
+    "framework": "SNC (Sistema de Normalização Contabilística)",
+    "ifrs_status": null,
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "11",
+      "name": "Caixa e depósitos bancários",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "21",
+      "name": "Clientes",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "24",
+      "name": "Estado e outros entes públicos (IVA a recuperar)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "27",
+      "name": "Outras contas a receber e gastos a reconhecer",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "36",
+      "name": "Mercadorias",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "43",
+      "name": "Edifícios e outras construções",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "44",
+      "name": "Equipamento básico",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "45",
+      "name": "Equipamento de transporte",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "48",
+      "name": "Amortizações acumuladas do imobilizado",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "411",
+      "name": "Fornecedores",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "27x",
+      "name": "Acréscimos de gastos (accruals)",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "242",
+      "name": "Remunerações a pagar",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "243",
+      "name": "Segurança social a pagar",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "244",
+      "name": "IVA a pagar (Estado)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "245",
+      "name": "Imposto sobre o rendimento a pagar (IRC)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "251",
+      "name": "Empréstimos bancários de curto prazo",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "261",
+      "name": "Empréstimos bancários de médio e longo prazo",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "292",
+      "name": "Provisão para indemnizações (cessação de contrato)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "51",
+      "name": "Capital subscrito",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "59",
+      "name": "Resultados transitados e reservas",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "71",
+      "name": "Vendas de mercadorias",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "72",
+      "name": "Prestações de serviços",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "75",
+      "name": "Juros obtidos e outros proveitos financeiros",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "61",
+      "name": "Custo das mercadorias vendidas",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "62",
+      "name": "Fornecimentos e serviços externos",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "63",
+      "name": "Gastos com o pessoal (remunerações)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "622",
+      "name": "Rendas e alugueres",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "64",
+      "name": "Gastos de depreciação e amortização",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "76",
+      "name": "Diferenças de câmbio favoráveis/desfavoráveis",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "68",
+      "name": "Juros suportados e outros gastos financeiros",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "86",
+      "name": "Imposto sobre o rendimento do período",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "IVA",
+      "name": "Imposto sobre o Valor Acrescentado (IVA)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 15,
+          "from": "2002-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 5,
+          "from": "2002-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2002-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2002-01-01"
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "professional_services_resident",
+      "rate": null,
+      "note": "Rate unverified; typically applied under IRS/IRC withholding regime"
+    },
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Rate unverified"
+    },
+    {
+      "service": "rent",
+      "rate": null,
+      "note": "Rate unverified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "IRC rate unverified; believed to be progressive/flat around 21-25% — confirm with DNRE/Código do IRC"
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "Sequential invoice numbering series",
+    "Seller NIF (tax ID)",
+    "Buyer NIF for B2B",
+    "Invoice date",
+    "Product/service description",
+    "Taxable base and VAT amount per rate",
+    "Tax rate applied"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "INPS-equivalent: Instituto Nacional de Previdência Social (INPS)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Ano Novo"
+    },
+    {
+      "date": "2027-01-20",
+      "name": "Dia dos Heróis Nacionais"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Dia do Trabalhador"
+    },
+    {
+      "date": "2027-07-05",
+      "name": "Dia da Independência Nacional"
+    },
+    {
+      "date": "2027-09-12",
+      "name": "Dia da Cidade da Praia"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Natal"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": null
+  },
+  "sources": [
+    "https://www.dnre.gov.cv",
+    "https://www.cv.gov.cv"
+  ],
+  "verify_notes": [
+    "VAT standard rate 15% and reduced 5% from memory; verify current rates and effective dates with DNRE (Direção Nacional de Receitas do Estado).",
+    "Registration threshold, VAT filing frequency and reverse-charge rules not verified.",
+    "Corporate income tax (IRC) rate and threshold not verified; left null.",
+    "Withholding rates not verified; left null.",
+    "Payroll social security (INPS) rates and end-of-service rules not verified; left null.",
+    "e-invoicing mandate status unknown as of 2026-11-10; left unknown.",
+    "Holidays: 2027 fixed-date entries (Jan 1, Jan 20, May 1, Jul 5, Sep 12, Dec 25) from memory; Carnival, Easter and other moveable holidays omitted; verify list and whether Sep 12 is observed.",
+    "Chart of accounts follows SNC-style codes from memory; codes 27x and 64 are provisional and should be checked against the official SNC plan; banking formats and IBAN usage unknown."
+  ]
+}

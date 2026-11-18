@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "country": "SK",
+  "name": "Slovakia",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "EUR",
+    "languages": [
+      "sk",
+      "en"
+    ],
+    "date_format": "DD.MM.YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Europe/Bratislava"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": "permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "211",
+      "name": "Bank accounts (EUR)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "213",
+      "name": "Cash in hand (pokladnica)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "311",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "314",
+      "name": "Other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "343",
+      "name": "VAT receivable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "381",
+      "name": "Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "112",
+      "name": "Materials and goods (inventory)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "021",
+      "name": "Buildings",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "022",
+      "name": "Machinery and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "081",
+      "name": "Accumulated depreciation - tangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "013",
+      "name": "Software and intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "321",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "379",
+      "name": "Accrued liabilities",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "331",
+      "name": "Payroll payable (employees)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "336",
+      "name": "Social security and health insurance payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "343.1",
+      "name": "VAT payable (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "341",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "461",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "379.9",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "471",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "459",
+      "name": "Provisions (including employee benefits)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "411",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "428",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "601",
+      "name": "Revenue from sale of goods and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "641",
+      "name": "Interest income and other financial income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "501",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "518",
+      "name": "Other services",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "521",
+      "name": "Wages and salaries",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "524",
+      "name": "Social security expense",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "513",
+      "name": "Rent, energy and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "563",
+      "name": "Foreign exchange losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "562",
+      "name": "Interest expense",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "591",
+      "name": "Income tax expense (current)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "DPH",
+      "name": "Value added tax (DPH)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 23,
+          "from": "2025-01-01"
+        },
+        {
+          "category": "standard",
+          "rate": 20,
+          "from": "2011-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 19,
+          "from": "2025-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 10,
+          "from": "2025-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 5,
+          "from": "2025-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2004-05-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2004-05-01"
+        }
+      ],
+      "registration_threshold": 49790,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": true
+    }
+  ],
+  "withholding": [
+    {
+      "service": "royalties_and_certain_services_to_non_residents",
+      "rate": 19,
+      "note": "Verify scope and treaty relief"
+    },
+    {
+      "service": "dividends_to_non_residents",
+      "rate": 7,
+      "note": "Verify; applies to non-resident recipients; may be reduced by treaty"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 21,
+    "threshold": null,
+    "note": "Standard CIT rate from 2025; verify 2026 changes"
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "Slovak e-invoicing (ITMS / UOSI)",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller and buyer name and address",
+    "seller VAT ID (IČ DPH)",
+    "sequential invoice number",
+    "issue date and supply date",
+    "tax base and VAT per rate",
+    "invoice total"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Social insurance (pension, sickness, unemployment, accident, guarantee)",
+        "employer_pct": null,
+        "employee_pct": null
+      },
+      {
+        "name": "Health insurance",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "Progressive personal income tax; rates to verify"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day / Establishment of the Slovak Republic"
+    },
+    {
+      "date": "2027-01-06",
+      "name": "Epiphany"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-05-08",
+      "name": "Victory in Europe Day"
+    },
+    {
+      "date": "2027-07-05",
+      "name": "Saints Cyril and Methodius Day"
+    },
+    {
+      "date": "2027-08-29",
+      "name": "Slovak National Uprising Day"
+    },
+    {
+      "date": "2027-09-01",
+      "name": "Constitution Day"
+    },
+    {
+      "date": "2027-09-15",
+      "name": "Our Lady of Sorrows"
+    },
+    {
+      "date": "2027-11-01",
+      "name": "All Saints Day"
+    },
+    {
+      "date": "2027-11-17",
+      "name": "Struggle for Freedom and Democracy Day"
+    },
+    {
+      "date": "2027-12-24",
+      "name": "Christmas Eve"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "St. Stephen's Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "SEPA pain.001 XML"
+    ],
+    "iban": true
+  },
+  "sources": [
+    "https://www.financnasprava.sk",
+    "https://www.slov-lex.sk",
+    "https://www.statistics.sk"
+  ],
+  "verify_notes": [
+    "VAT: standard rate raised from 20% to 23% effective 2025-01-01; reduced 19%/10%/5% rates and their scope not verified; zero/exempt 'from' dates are placeholders",
+    "Registration threshold 49,790 EUR and monthly filing frequency not verified for 2026-11-10",
+    "Reverse charge and withholding rates (19% services, 7% dividends) unverified; treaty relief not checked",
+    "CIT 21% rate and any 2026 changes unverified; threshold null",
+    "Payroll social security and health insurance employer/employee rates and end-of-service rules unknown; verify",
+    "e-invoicing: mandate phase and dates unknown; B2B e-invoicing via ITMS/UOSI status as of 2026-11-10 not confirmed",
+    "Holidays: 2027 fixed-date only; Good Friday and Easter Monday omitted as lunar; verify 2027-05-08 and 2027-09-15 inclusion",
+    "Chart of accounts uses Slovak accounting codes (Opatrenie MF SR 23054/2002 style) but codes and mapping not verified against current decree"
+  ]
+}

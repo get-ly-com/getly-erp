@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "country": "GG",
+  "name": "Guernsey",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "GBP",
+    "languages": [
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Europe/Guernsey"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": "permitted",
+    "local_book_needed": null
+  },
+  "coa": [
+    {
+      "code": "1000",
+      "name": "Cash at bank",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1010",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Trade debtors",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Other debtors and prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1160",
+      "name": "GST/VAT input tax recoverable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1200",
+      "name": "Stock and work in progress",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Plant, property and equipment cost",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1590",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade creditors",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accruals",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2150",
+      "name": "PAYE and payroll taxes payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2160",
+      "name": "Social security payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Output VAT/GST payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2300",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2400",
+      "name": "Short-term bank loans and overdrafts",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2450",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provisions",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3000",
+      "name": "Called up share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3100",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Interest and other income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Interest and finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "GST",
+      "name": "Guernsey Goods and Services Tax",
+      "kind": "gst",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Unknown; no general withholding assumed"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 0,
+    "threshold": null,
+    "note": "Standard rate 0% for most companies; 10% for banking, land and property development, and utilities (Guernsey Income Tax); 20% for specified income. Verify."
+  },
+  "einvoicing": {
+    "mandate": "none",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller name and address",
+    "invoice date",
+    "sequential invoice number",
+    "GST registration number if registered",
+    "description and quantity",
+    "taxable amount and GST rate per line",
+    "total GST amount"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Social Insurance Contributions (Guernsey)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "Guernsey income tax (Employee contributions via PAYE-style system; rates unverified)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-05-08",
+      "name": "Liberation Day (Early May Bank Holiday observed)"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Boxing Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "BACS",
+      "CHAPS",
+      "SWIFT MT103"
+    ],
+    "iban": true
+  },
+  "sources": [
+    "https://www.gov.gg",
+    "https://www.gov.gg/gst",
+    "https://www.gov.gg/taxation"
+  ],
+  "verify_notes": [
+    "Guernsey has no VAT; GST was never introduced. Guernsey has no GST; rates left null and tax entry may be incorrect. Verify whether any indirect tax applies; Guernsey Income Tax handles most taxation (no sales tax). Confirm and remove the GST entry if not applicable.",
+    "Corporate tax: standard 0% with 10% on banking, land/property and utilities, 20% on specified income. Confirm current rates.",
+    "Social security and payroll contribution rates unverified; left null.",
+    "End-of-service provisions not applicable as far as known; left null, verify.",
+    "Holidays: Liberation Day is observed as Early May Bank Holiday (first Monday of May); 2027 date 2027-05-08 is assumed and must be verified. Easter and other lunar holidays omitted (Good Friday, Easter Monday, Spring bank holiday). Also verify whether 2027-12-27 substitute days apply.",
+    "Chart of accounts is a generic starter, not verified against a statutory Guernsey chart.",
+    "E-invoicing: no mandate known; verify. Banking formats (BACS, CHAPS) and IBAN usage need verification.",
+    "Fiscal year start and local book requirement and IFRS status unverified."
+  ]
+}

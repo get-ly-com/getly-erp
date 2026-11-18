@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "country": "CI",
+  "name": "Cote d'Ivoire",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "XOF",
+    "languages": [
+      "fr",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Africa/Abidjan"
+  },
+  "gaap": {
+    "framework": "SYSCOHADA (OHADA Revised Accounting System)",
+    "ifrs_status": "not_permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "512",
+      "name": "Banks (current accounts)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "571",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "411",
+      "name": "Trade receivables (customers)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "409",
+      "name": "Supplier advances and prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "4456",
+      "name": "VAT recoverable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "31",
+      "name": "Goods inventory (merchandise)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "33",
+      "name": "Raw materials and supplies inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "2",
+      "name": "Fixed assets (tangible and intangible)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "28",
+      "name": "Accumulated depreciation and amortisation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "401",
+      "name": "Trade payables (suppliers)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "408",
+      "name": "Suppliers - invoices not yet received",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "42",
+      "name": "Staff payables (salaries due)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "43",
+      "name": "Social organisations payable (CNPS)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "4457",
+      "name": "VAT collected (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "444",
+      "name": "State - corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "52",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "419",
+      "name": "Customer credit balances and other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "16",
+      "name": "Long-term borrowings and debt",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "19",
+      "name": "Provisions for risks and charges (incl. end-of-service)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "101",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "11",
+      "name": "Reserves and retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "701",
+      "name": "Sales of goods",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "706",
+      "name": "Sales of services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "771",
+      "name": "Interest and other financial income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "601",
+      "name": "Purchases of goods",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6031",
+      "name": "Change in inventory of goods",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "63",
+      "name": "Other external expenses (services, utilities, transport)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "64",
+      "name": "Staff costs (salaries and wages)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "622",
+      "name": "Rent expense",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "681",
+      "name": "Depreciation and provisions expense",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "676",
+      "name": "Foreign exchange losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "671",
+      "name": "Interest expense on loans",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "891",
+      "name": "Income tax expense (IS)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TVA",
+      "name": "Taxe sur la valeur ajoutee (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 18,
+          "from": "2014-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Withholding on services (retenue a la source, non-resident/ service providers)",
+      "rate": null,
+      "note": "Rate varies by payee and regime; confirm with DGI"
+    },
+    {
+      "service": "Withholding on payments to non-residents",
+      "rate": null,
+      "note": "Confirm treaty and domestic rates"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 25,
+    "threshold": null,
+    "note": "Standard CI corporate income tax (impot sur le benefice) rate; minimum tax and surcharges not modelled"
+  },
+  "einvoicing": {
+    "mandate": "planned",
+    "system": "DGI e-invoicing (FNE / normalised invoice)",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller NCC (taxpayer number)",
+    "buyer NCC for B2B",
+    "VAT rate and VAT amount per line",
+    "sequential invoice number",
+    "invoice date"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "CNPS pension (retraite)",
+        "employer_pct": null,
+        "employee_pct": null
+      },
+      {
+        "name": "CNPS family benefits and occupational risk",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "ITS (progressive, employee)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-08-07",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-12-07",
+      "name": "Day of Forgiveness"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": null
+  },
+  "sources": [
+    "https://www.impots.gouv.ci",
+    "https://www.cnps.ci",
+    "https://www.ohada.org"
+  ],
+  "verify_notes": [
+    "VAT standard 18% (CGI); reduced rate and exempt lists not confirmed, left null.",
+    "VAT registration threshold, filing frequency and reverse-charge rules not confirmed.",
+    "Corporate tax 25% standard rate; minimum tax, surcharges and sector regimes not verified.",
+    "CNPS employer/employee contribution rates not confirmed; end-of-service regime not confirmed.",
+    "Withholding rates unknown; left null.",
+    "E-invoicing mandate timing and system (FNE) unverified; mandate set to planned.",
+    "Banking formats and IBAN usage not verified (BCEAO/UEMOA context).",
+    "Holidays: Easter Monday, Ascension, Whit Monday, Eid al-Fitr/Eid al-Adha and Tabaski omitted as lunar-dependent; Day of Forgiveness and Independence Day dates should be confirmed for 2027."
+  ]
+}
