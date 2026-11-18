@@ -34,7 +34,7 @@
     {
      "key": "completed_at",
      "label": "Completed at",
-     "type": "date"
+     "type": "datetime"
     },
     {
      "key": "vip_level",
@@ -3709,8 +3709,8 @@
    "fields": [
     {
      "key": "hour_slot",
-     "label": "Hour slot",
-     "type": "text",
+     "label": "Hour starting",
+     "type": "datetime",
      "required": true
     },
     {
@@ -7176,6 +7176,12 @@
      "key": "channel_manager",
      "label": "Channel manager",
      "type": "text"
+    },
+    {
+     "key": "updated_on",
+     "label": "Updated on",
+     "type": "date",
+     "required": true
     }
    ],
    "balance": {
@@ -8692,6 +8698,18 @@
      "key": "waiver_signed",
      "label": "Waiver signed",
      "type": "check",
+     "required": true
+    },
+    {
+     "key": "activity",
+     "label": "Activity",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "activity_date",
+     "label": "Activity date",
+     "type": "date",
      "required": true
     }
    ],
@@ -12346,6 +12364,12 @@
      "key": "rate",
      "label": "Rate",
      "type": "number"
+    },
+    {
+     "key": "session_date",
+     "label": "Session date",
+     "type": "date",
+     "required": true
     }
    ],
    "balance": {

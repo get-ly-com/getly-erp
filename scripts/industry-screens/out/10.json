@@ -4035,12 +4035,8 @@
     },
     {
      "key": "encryption",
-     "label": "Encryption",
-     "type": "select",
-     "options": [
-      "Yes",
-      "No"
-     ]
+     "label": "Encrypted",
+     "type": "check"
     },
     {
      "key": "added",
@@ -9386,7 +9382,12 @@
     },
     {
      "key": "period",
-     "label": "Period",
+     "label": "Period start",
+     "type": "date"
+    },
+    {
+     "key": "period_end",
+     "label": "Period end",
      "type": "date"
     }
    ],

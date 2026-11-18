@@ -26,7 +26,7 @@
     },
     {
      "key": "floor_area",
-     "label": "Floor area m2",
+     "label": "Floor area (m²)",
      "type": "number",
      "required": true
     },
@@ -64,7 +64,7 @@
     },
     {
      "key": "concrete_cum",
-     "label": "Concrete poured m3",
+     "label": "Concrete poured (m³)",
      "type": "number",
      "required": true
     },
@@ -356,7 +356,7 @@
     },
     {
      "key": "air_test_result",
-     "label": "Air permeability m3/h.m2",
+     "label": "Air permeability m³/h.m²",
      "type": "number"
     },
     {
@@ -367,7 +367,7 @@
    ],
    "balance": {
     "out": "air_test_result",
-    "label": "Air permeability m3/h.m2 to date"
+    "label": "Air permeability m³/h.m² to date"
    }
   }
  ],
@@ -387,7 +387,7 @@
     },
     {
      "key": "area_sqm",
-     "label": "Fit-out area m2",
+     "label": "Fit-out area (m²)",
      "type": "number",
      "required": true
     },
@@ -1447,7 +1447,7 @@
     },
     {
      "key": "stone_sqm",
-     "label": "Stone cladding m2",
+     "label": "Stone cladding (m²)",
      "type": "number",
      "required": true
     },
@@ -1469,7 +1469,7 @@
    ],
    "balance": {
     "out": "stone_sqm",
-    "label": "Stone fixed m2"
+    "label": "Stone fixed (m²)"
    }
   },
   {
@@ -1664,7 +1664,7 @@
     },
     {
      "key": "glazing_sqm",
-     "label": "Glazing m2",
+     "label": "Glazing (m²)",
      "type": "number",
      "required": true
     },
@@ -1686,7 +1686,7 @@
    ],
    "balance": {
     "out": "glazing_sqm",
-    "label": "Shopfront glazing m2"
+    "label": "Shopfront glazing (m²)"
    }
   },
   {
@@ -1704,7 +1704,7 @@
     },
     {
      "key": "area_sqm",
-     "label": "Unit area m2",
+     "label": "Unit area (m²)",
      "type": "number",
      "required": true
     },
@@ -1779,7 +1779,7 @@
     },
     {
      "key": "floor_tiles_sqm",
-     "label": "Floor tiles m2",
+     "label": "Floor tiles (m²)",
      "type": "number",
      "required": true
     },
@@ -1801,7 +1801,7 @@
    ],
    "balance": {
     "out": "floor_tiles_sqm",
-    "label": "Common area tiled m2"
+    "label": "Common area tiled (m²)"
    }
   },
   {
@@ -2622,7 +2622,7 @@
     },
     {
      "key": "quantity_m",
-     "label": "Quantity m2",
+     "label": "Quantity (m²)",
      "type": "number",
      "required": true
     },
@@ -2741,7 +2741,7 @@
     },
     {
      "key": "surface_sqm",
-     "label": "Surface m2",
+     "label": "Surface (m²)",
      "type": "number",
      "required": true
     },
@@ -2764,7 +2764,7 @@
    ],
    "balance": {
     "out": "surface_sqm",
-    "label": "Surfaces laid m2"
+    "label": "Surfaces laid (m²)"
    }
   },
   {
@@ -2995,7 +2995,7 @@
     },
     {
      "key": "slab_sqm",
-     "label": "Slab area m2",
+     "label": "Slab area (m²)",
      "type": "number",
      "required": true
     },
@@ -3012,7 +3012,7 @@
    ],
    "balance": {
     "out": "slab_sqm",
-    "label": "Slab poured m2"
+    "label": "Slab poured (m²)"
    }
   },
   {
@@ -3369,7 +3369,7 @@
     },
     {
      "key": "particles",
-     "label": "Particles per m3 at 0.5um",
+     "label": "Particles per m³ at 0.5um",
      "type": "number",
      "required": true
     },
@@ -3507,7 +3507,7 @@
     },
     {
      "key": "gfa_sqm",
-     "label": "GFA m2",
+     "label": "GFA (m²)",
      "type": "number",
      "required": true
     },
@@ -3554,7 +3554,7 @@
     },
     {
      "key": "concrete_cum",
-     "label": "Concrete m3",
+     "label": "Concrete (m³)",
      "type": "number",
      "required": true
     },
@@ -3571,7 +3571,7 @@
    ],
    "balance": {
     "out": "concrete_cum",
-    "label": "Transfer slab concrete m3"
+    "label": "Transfer slab concrete (m³)"
    }
   },
   {
@@ -3766,13 +3766,13 @@
     },
     {
      "key": "fill_cum",
-     "label": "Fill m3",
+     "label": "Fill (m³)",
      "type": "number",
      "required": true
     },
     {
      "key": "cut_cum",
-     "label": "Cut m3",
+     "label": "Cut (m³)",
      "type": "number"
     },
     {
@@ -3789,7 +3789,7 @@
    ],
    "balance": {
     "out": "fill_cum",
-    "label": "Net fill m3"
+    "label": "Net fill (m³)"
    }
   },
   {
@@ -4715,7 +4715,7 @@
     },
     {
      "key": "spoil_cum",
-     "label": "Spoil removed m3",
+     "label": "Spoil removed (m³)",
      "type": "number",
      "required": true
     },
@@ -4732,7 +4732,7 @@
    ],
    "balance": {
     "out": "spoil_cum",
-    "label": "Spoil removed m3"
+    "label": "Spoil removed (m³)"
    }
   },
   {
@@ -5191,7 +5191,7 @@
     },
     {
      "key": "area_sqm",
-     "label": "Area paved m2",
+     "label": "Area paved (m²)",
      "type": "number",
      "required": true
     },
@@ -5212,7 +5212,7 @@
    ],
    "balance": {
     "out": "area_sqm",
-    "label": "Runway paved m2"
+    "label": "Runway paved (m²)"
    }
   },
   {
@@ -5494,7 +5494,7 @@
     },
     {
      "key": "volume_cum",
-     "label": "Volume dredged m3",
+     "label": "Volume dredged (m³)",
      "type": "number",
      "required": true
     },
@@ -5516,7 +5516,7 @@
    ],
    "balance": {
     "out": "volume_cum",
-    "label": "Volume dredged m3"
+    "label": "Volume dredged (m³)"
    }
   },
   {
@@ -5754,7 +5754,7 @@
     },
     {
      "key": "lift_cum",
-     "label": "Lift volume m3",
+     "label": "Lift volume (m³)",
      "type": "number",
      "required": true
     },
@@ -5775,7 +5775,7 @@
    ],
    "balance": {
     "out": "lift_cum",
-    "label": "Concrete placed m3"
+    "label": "Concrete placed (m³)"
    }
   },
   {
@@ -5863,7 +5863,7 @@
     },
     {
      "key": "flow_cumecs",
-     "label": "Flow passed m3/s",
+     "label": "Flow passed m³/s",
      "type": "number",
      "required": true
     },
@@ -6042,7 +6042,7 @@
     },
     {
      "key": "excavated_cum",
-     "label": "Excavated m3",
+     "label": "Excavated (m³)",
      "type": "number",
      "required": true
     },
@@ -6065,7 +6065,7 @@
    ],
    "balance": {
     "out": "excavated_cum",
-    "label": "Excavated m3"
+    "label": "Excavated (m³)"
    }
   },
   {
@@ -6083,7 +6083,7 @@
     },
     {
      "key": "lining_sqm",
-     "label": "Lining m2",
+     "label": "Lining (m²)",
      "type": "number",
      "required": true
     },
@@ -6106,7 +6106,7 @@
    ],
    "balance": {
     "out": "lining_sqm",
-    "label": "Lining placed m2"
+    "label": "Lining placed (m²)"
    }
   },
   {
@@ -6662,7 +6662,7 @@
     },
     {
      "key": "storage_cum",
-     "label": "Storage volume m3",
+     "label": "Storage volume (m³)",
      "type": "number",
      "required": true
     },
@@ -6684,7 +6684,7 @@
    ],
    "balance": {
     "out": "storage_cum",
-    "label": "Storage built m3"
+    "label": "Storage built (m³)"
    }
   },
   {
@@ -6833,7 +6833,7 @@
     },
     {
      "key": "fill_cum",
-     "label": "Fill placed m3",
+     "label": "Fill placed (m³)",
      "type": "number",
      "required": true
     },
@@ -6850,7 +6850,7 @@
    ],
    "balance": {
     "out": "fill_cum",
-    "label": "Fill placed m3"
+    "label": "Fill placed (m³)"
    }
   },
   {
@@ -7054,7 +7054,7 @@
     },
     {
      "key": "size_sqmm",
-     "label": "Size mm2",
+     "label": "Size (mm²)",
      "type": "number"
     },
     {
@@ -7636,7 +7636,7 @@
     },
     {
      "key": "duct_sqm",
-     "label": "Duct installed m2",
+     "label": "Duct installed (m²)",
      "type": "number",
      "required": true
     },
@@ -7658,7 +7658,7 @@
    ],
    "balance": {
     "out": "duct_sqm",
-    "label": "Ductwork m2"
+    "label": "Ductwork (m²)"
    }
   },
   {
@@ -7855,7 +7855,7 @@
     },
     {
      "key": "leak_ls",
-     "label": "Leakage l/s per m2",
+     "label": "Leakage l/s per m²",
      "type": "number",
      "required": true
     },
@@ -8427,7 +8427,7 @@
     },
     {
      "key": "area_sqm",
-     "label": "Area m2",
+     "label": "Area (m²)",
      "type": "number",
      "required": true
     },
@@ -8468,7 +8468,7 @@
     },
     {
      "key": "laid_sqm",
-     "label": "Laid m2",
+     "label": "Laid (m²)",
      "type": "number",
      "required": true
     },
@@ -8493,7 +8493,7 @@
    ],
    "balance": {
     "out": "laid_sqm",
-    "label": "Covering laid m2"
+    "label": "Covering laid (m²)"
    }
   },
   {
@@ -8511,7 +8511,7 @@
     },
     {
      "key": "area_tested_sqm",
-     "label": "Area tested m2",
+     "label": "Area tested (m²)",
      "type": "number",
      "required": true
     },
@@ -8533,7 +8533,7 @@
    ],
    "balance": {
     "out": "area_tested_sqm",
-    "label": "Area tested m2"
+    "label": "Area tested (m²)"
    }
   },
   {
@@ -8724,7 +8724,7 @@
     },
     {
      "key": "screed_sqm",
-     "label": "Screed m2",
+     "label": "Screed (m²)",
      "type": "number",
      "required": true
     },
@@ -8746,7 +8746,7 @@
    ],
    "balance": {
     "out": "screed_sqm",
-    "label": "Screed laid m2"
+    "label": "Screed laid (m²)"
    }
   },
   {
@@ -8764,7 +8764,7 @@
     },
     {
      "key": "installed_sqm",
-     "label": "Installed m2",
+     "label": "Installed (m²)",
      "type": "number",
      "required": true
     },
@@ -8789,7 +8789,7 @@
    ],
    "balance": {
     "out": "installed_sqm",
-    "label": "Covering installed m2"
+    "label": "Covering installed (m²)"
    }
   },
   {
@@ -8899,7 +8899,7 @@
     },
     {
      "key": "m_two_laid",
-     "label": "Area laid m2",
+     "label": "Area laid (m²)",
      "type": "number",
      "required": true
     },
@@ -8936,7 +8936,7 @@
     },
     {
      "key": "prepared_sqm",
-     "label": "Prepared m2",
+     "label": "Prepared (m²)",
      "type": "number",
      "required": true
     },
@@ -8965,7 +8965,7 @@
    ],
    "balance": {
     "out": "prepared_sqm",
-    "label": "Prepared m2"
+    "label": "Prepared (m²)"
    }
   },
   {
@@ -8983,7 +8983,7 @@
     },
     {
      "key": "painted_sqm",
-     "label": "Painted m2",
+     "label": "Painted (m²)",
      "type": "number",
      "required": true
     },
@@ -9007,7 +9007,7 @@
    ],
    "balance": {
     "out": "painted_sqm",
-    "label": "Painted m2"
+    "label": "Painted (m²)"
    }
   },
   {
@@ -9071,7 +9071,7 @@
     },
     {
      "key": "coverage_sqm",
-     "label": "Coverage m2",
+     "label": "Coverage (m²)",
      "type": "number"
     }
    ],
@@ -9186,7 +9186,7 @@
     },
     {
      "key": "area_sqm",
-     "label": "Area m2",
+     "label": "Area (m²)",
      "type": "number",
      "required": true
     },
@@ -9213,7 +9213,7 @@
    ],
    "balance": {
     "out": "area_sqm",
-    "label": "Tanking m2"
+    "label": "Tanking (m²)"
    }
   },
   {
@@ -9231,7 +9231,7 @@
     },
     {
      "key": "applied_sqm",
-     "label": "Applied m2",
+     "label": "Applied (m²)",
      "type": "number",
      "required": true
     },
@@ -9255,7 +9255,7 @@
    ],
    "balance": {
     "out": "applied_sqm",
-    "label": "Membrane applied m2"
+    "label": "Membrane applied (m²)"
    }
   },
   {
@@ -9437,7 +9437,7 @@
     },
     {
      "key": "area_sqm",
-     "label": "Area m2",
+     "label": "Area (m²)",
      "type": "number",
      "required": true
     },
@@ -9461,7 +9461,7 @@
    ],
    "balance": {
     "out": "area_sqm",
-    "label": "Glass installed m2"
+    "label": "Glass installed (m²)"
    }
   },
   {
@@ -10052,7 +10052,7 @@
     },
     {
      "key": "area_sqm",
-     "label": "Area m2",
+     "label": "Area (m²)",
      "type": "number"
     }
    ],
@@ -10169,7 +10169,7 @@
     },
     {
      "key": "area_m",
-     "label": "Area m2",
+     "label": "Area (m²)",
      "type": "number",
      "required": true
     },
@@ -10246,7 +10246,7 @@
     },
     {
      "key": "area_sqm",
-     "label": "Area m2",
+     "label": "Area (m²)",
      "type": "number",
      "required": true
     },
@@ -10270,7 +10270,7 @@
    ],
    "balance": {
     "out": "area_sqm",
-    "label": "Insulation m2"
+    "label": "Insulation (m²)"
    }
   },
   {
@@ -10329,7 +10329,7 @@
     },
     {
      "key": "result_mhm",
-     "label": "Result m3/h.m2",
+     "label": "Result m³/h.m²",
      "type": "number",
      "required": true
     },
@@ -10424,7 +10424,7 @@
     },
     {
      "key": "m_two",
-     "label": "Area m2",
+     "label": "Area (m²)",
      "type": "number"
     },
     {
@@ -10463,7 +10463,7 @@
     },
     {
      "key": "m_two",
-     "label": "Area affected m2",
+     "label": "Area affected (m²)",
      "type": "number",
      "required": true
     },
@@ -10542,7 +10542,7 @@
     },
     {
      "key": "paved_sqm",
-     "label": "Paved m2",
+     "label": "Paved (m²)",
      "type": "number",
      "required": true
     },
@@ -10565,7 +10565,7 @@
    ],
    "balance": {
     "out": "paved_sqm",
-    "label": "Paving m2"
+    "label": "Paving (m²)"
    }
   },
   {
@@ -10583,7 +10583,7 @@
     },
     {
      "key": "area_sqm",
-     "label": "Area m2",
+     "label": "Area (m²)",
      "type": "number",
      "required": true
     },
@@ -10605,7 +10605,7 @@
    ],
    "balance": {
     "out": "area_sqm",
-    "label": "Turf laid m2"
+    "label": "Turf laid (m²)"
    }
   },
   {
@@ -11448,7 +11448,7 @@
     },
     {
      "key": "incident_cal",
-     "label": "Incident energy cal/cm2",
+     "label": "Incident energy cal/cm²",
      "type": "number",
      "required": true
     },
@@ -11535,7 +11535,7 @@
     },
     {
      "key": "cut_fill_cum",
-     "label": "Net cut fill m3",
+     "label": "Net cut fill (m³)",
      "type": "number",
      "required": true
     },
@@ -11557,7 +11557,7 @@
    ],
    "balance": {
     "out": "cut_fill_cum",
-    "label": "Earthworks designed m3"
+    "label": "Earthworks designed (m³)"
    }
   },
   {
@@ -11591,7 +11591,7 @@
     },
     {
      "key": "storage_cum",
-     "label": "Storage m3",
+     "label": "Storage (m³)",
      "type": "number"
     }
    ],
@@ -12154,7 +12154,7 @@
     },
     {
      "key": "reading",
-     "label": "Reading dB or ug/m3",
+     "label": "Reading dB or ug/m³",
      "type": "number",
      "required": true
     },
@@ -12598,7 +12598,7 @@
     },
     {
      "key": "u_value",
-     "label": "U value W/m2K",
+     "label": "U value W/m²K",
      "type": "number",
      "required": true
     },
@@ -12645,7 +12645,7 @@
     },
     {
      "key": "eui",
-     "label": "Energy use kWh/m2",
+     "label": "Energy use kWh/m²",
      "type": "number"
     },
     {
@@ -13963,7 +13963,7 @@
     },
     {
      "key": "area_sqm",
-     "label": "Area m2",
+     "label": "Area (m²)",
      "type": "number",
      "required": true
     },
@@ -13974,13 +13974,13 @@
     },
     {
      "key": "brief_area_sqm",
-     "label": "Brief area m2",
+     "label": "Brief area (m²)",
      "type": "number"
     }
    ],
    "balance": {
     "out": "area_sqm",
-    "label": "Area scheduled m2"
+    "label": "Area scheduled (m²)"
    }
   },
   {
@@ -14579,7 +14579,7 @@
     },
     {
      "key": "rate_sqm",
-     "label": "Rate per m2 GIFA",
+     "label": "Rate per m² GIFA",
      "type": "number"
     }
    ],
@@ -14673,7 +14673,7 @@
     },
     {
      "key": "cost_sqm",
-     "label": "Cost per m2",
+     "label": "Cost per m²",
      "type": "number",
      "required": true
     },
@@ -15867,7 +15867,7 @@
     },
     {
      "key": "volume_cum",
-     "label": "Volume m3",
+     "label": "Volume (m³)",
      "type": "number",
      "required": true
     },
@@ -15891,7 +15891,7 @@
    ],
    "balance": {
     "out": "volume_cum",
-    "label": "Concrete supplied m3"
+    "label": "Concrete supplied (m³)"
    }
   },
   {
@@ -16629,7 +16629,7 @@
     },
     {
      "key": "area_sqm",
-     "label": "Area m2",
+     "label": "Area (m²)",
      "type": "number",
      "required": true
     },
@@ -16652,7 +16652,7 @@
    ],
    "balance": {
     "out": "area_sqm",
-    "label": "Area made good m2"
+    "label": "Area made good (m²)"
    }
   },
   {
