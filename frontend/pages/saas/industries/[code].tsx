@@ -37,7 +37,7 @@ function IndustryTemplate() {
   const { busy, run } = useSubmit();
 
   const load = () => rpc<Data | null>('core', 'industry_template', { p_code: code }, false)
-    .then((d) => { if (!d) setError('That industry was not found'); else { setData(d); setError(''); } })
+    .then((d) => { if (!d || !d.name) setError('That industry was not found. Pick yours from the Industries list.'); else { setData(d); setError(''); } })
     .catch((err) => setError(err.message));
   useEffect(() => { if (code) { setData(null); load(); } }, [code]);
 
