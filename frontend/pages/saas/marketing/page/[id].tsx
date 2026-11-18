@@ -12,7 +12,7 @@ import { toast } from '@/components/Toast';
 import { isUuid } from '@/lib/api';
 import { post } from '@/lib/connectClient';
 import { rpc } from '@/lib/db';
-import { FORM_FIELDS, FormField, PageBlock, dateTimeText, slugify } from '@/lib/marketing';
+import { BlockItem, FORM_FIELDS, FormField, PageBlock, dateTimeText, slugify } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
 
@@ -28,15 +28,50 @@ type Detail = {
 };
 type Form = { title: string; slug: string; description: string; thanks: string; utm_campaign: string; blocks: PageBlock[] };
 
-const LABEL: Record<PageBlock['type'], string> = { hero: 'Top section', text: 'Text', image: 'Image', form: 'Sign-up form' };
+const LABEL: Record<PageBlock['type'], string> = {
+  hero: 'Top section', text: 'Text', image: 'Image', features: 'Benefits', steps: 'How it works', proof: 'Customer quotes',
+  faq: 'Questions', cta: 'Call to action', form: 'Sign-up form'
+};
+// What the two inputs of each list item mean, per block
+const ITEM: Record<string, { title: string; text: string; add: string }> = {
+  features: { title: 'Benefit', text: 'How you deliver it', add: 'Add benefit' },
+  steps: { title: 'Step', text: 'What happens', add: 'Add step' },
+  faq: { title: 'Question', text: 'Answer', add: 'Add question' },
+  proof: { title: 'Their words (a real quote)', text: 'Who said it (first name, town)', add: 'Add quote' }
+};
 const NEW_BLOCK: Record<PageBlock['type'], PageBlock> = {
   hero: { type: 'hero', heading: '', text: '', button: 'Get started' },
   text: { type: 'text', heading: '', text: '' },
   image: { type: 'image', image: '', alt: '' },
+  features: { type: 'features', heading: 'What you get', items: [{ title: '', text: '' }, { title: '', text: '' }, { title: '', text: '' }] },
+  steps: { type: 'steps', heading: 'How it works', items: [{ title: 'Send the form', text: '' }, { title: '', text: '' }, { title: '', text: '' }] },
+  proof: { type: 'proof', heading: 'What customers say', text: 'Add 2-3 real quotes from customers.', items: [] },
+  faq: { type: 'faq', heading: 'Questions people ask first', items: [{ title: '', text: '' }] },
+  cta: { type: 'cta', heading: '', text: 'No obligation. We reply within [1 working day].', button: 'Get started' },
   form: { type: 'form', heading: 'Tell us where to reach you', fields: ['name', 'email'], button: 'Send', consent: 'Email me news and offers. You can unsubscribe at any time.' }
 };
 
 type CopyKind = 'heading' | 'text' | 'button';
+
+function Items({ kind, items, note, onChange }: { kind: string; items: BlockItem[]; note?: string; onChange: (items: BlockItem[]) => void }) {
+  const words = ITEM[kind];
+  const set = (n: number, patch: Partial<BlockItem>) => onChange(items.map((it, k) => (k === n ? { ...it, ...patch } : it)));
+  return (
+    <div className="stack" style={{ gap: 10 }}>
+      {note && <span className={m.hint}>{note} Only real quotes, with permission. Nothing shows on the live page until you add one.</span>}
+      {items.map((it, n) => (
+        <div key={n} className={m.fields} style={{ borderLeft: '2px solid var(--border)', paddingLeft: 10 }}>
+          <label>{words.title} {kind === 'steps' ? n + 1 : ''}<input value={it.title} maxLength={200} onChange={(e) => set(n, { title: e.target.value })} /></label>
+          <label>{words.text}{kind === 'faq' || kind === 'proof'
+            ? <textarea rows={kind === 'faq' ? 3 : 1} value={it.text} maxLength={1000} onChange={(e) => set(n, { text: e.target.value })} />
+            : <input value={it.text} maxLength={1000} onChange={(e) => set(n, { text: e.target.value })} />}</label>
+          <button type="button" className="ghost small" style={{ justifySelf: 'start' }} onClick={() => onChange(items.filter((_, k) => k !== n))}>Remove</button>
+        </div>
+      ))}
+      {items.length < 12 && <button type="button" className="small" style={{ justifySelf: 'start' }} onClick={() => onChange([...items, { title: '', text: '' }])}><Icon name="plus" size={14} /> {words.add}</button>}
+    </div>
+  );
+}
 
 // Asks Claude for three other wordings of one field; clicking one puts it in the field.
 function Suggest({ page, kind, current, onPick }: { page: string; kind: CopyKind; current: string; onPick: (text: string) => void }) {
@@ -171,11 +206,11 @@ function EditorApp() {
                     </>}
                   </div>
                   <fieldset disabled={!canEdit} className={m.fields}>
-                    {(b.type === 'hero' || b.type === 'text' || b.type === 'form') && (
+                    {b.type !== 'image' && (
                       <label>Heading<input value={b.heading || ''} maxLength={200} onChange={(e) => update(i, { heading: e.target.value })} />
                         {canEdit && <Suggest page={detail.page.id} kind="heading" current={b.heading || ''} onPick={(v) => update(i, { heading: v })} />}</label>
                     )}
-                    {(b.type === 'hero' || b.type === 'text') && (
+                    {(b.type === 'hero' || b.type === 'text' || b.type === 'cta') && (
                       <label>Text<textarea rows={b.type === 'text' ? 5 : 3} value={b.text || ''} maxLength={5000} onChange={(e) => update(i, { text: e.target.value })} />
                         {canEdit && <Suggest page={detail.page.id} kind="text" current={b.text || ''} onPick={(v) => update(i, { text: v })} />}</label>
                     )}
@@ -186,6 +221,12 @@ function EditorApp() {
                     {b.type === 'hero' && <label>Button<input value={b.button || ''} maxLength={60} placeholder="Leave empty for no button" onChange={(e) => update(i, { button: e.target.value })} />
                       <span className={m.hint}>Scrolls down to the form.</span>
                       {canEdit && <Suggest page={detail.page.id} kind="button" current={b.button || ''} onPick={(v) => update(i, { button: v })} />}</label>}
+                    {b.type === 'cta' && <label>Button<input value={b.button || ''} maxLength={60} onChange={(e) => update(i, { button: e.target.value })} />
+                      <span className={m.hint}>Scrolls down to the form.</span></label>}
+                    {(b.type === 'features' || b.type === 'steps' || b.type === 'faq' || b.type === 'proof') && (
+                      <Items kind={b.type} items={b.items || []} note={b.type === 'proof' ? b.text : undefined}
+                        onChange={(items) => update(i, { items } as Partial<PageBlock>)} />
+                    )}
                     {b.type === 'form' && <>
                       <div>
                         <span className="small">Ask for</span>

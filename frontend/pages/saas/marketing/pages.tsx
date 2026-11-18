@@ -9,7 +9,7 @@ import MarketingNav from '@/components/MarketingNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
-import { dayText, pctText } from '@/lib/marketing';
+import { PageBlock, dayText, pctText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
 
@@ -25,6 +25,53 @@ const STARTER = [
   { type: 'form', heading: 'Tell us where to reach you', fields: ['name', 'email', 'company'], button: 'Send', consent: 'Email me news and offers. You can unsubscribe at any time.' }
 ];
 
+type Template = { key: string; goal: string; title: string; description?: string; thanks?: string; blocks: PageBlock[] };
+type TradeTemplates = { code: string; name: string; templates: Template[] };
+
+// Pick a page built for the company's trade: each one follows the sequence that turns visitors into
+// sign-ups (outcome, problem, benefits, steps, proof, objections, risk reversal, short form).
+function TemplatePicker({ onPick, onClose, busy }: { onPick: (t: Template | null) => void; onClose: () => void; busy: boolean }) {
+  const [mine, setMine] = useState<TradeTemplates[] | null>(null);
+  const [all, setAll] = useState<{ code: string; name: string }[]>([]);
+  const [query, setQuery] = useState('');
+  const [picked, setPicked] = useState<TradeTemplates | null>(null);
+  useEffect(() => {
+    rpc<{ mine: TradeTemplates[]; all: { code: string; name: string }[] }>('marketing', 'landing_template_list', { p_code: null })
+      .then((d) => { setMine(d.mine); setAll(d.all); }).catch(() => setMine([]));
+  }, []);
+  const open = async (code: string) => {
+    try {
+      const d = await rpc<{ mine: TradeTemplates[] }>('marketing', 'landing_template_list', { p_code: code });
+      setPicked(d.mine.find((x) => x.code === code) || null);
+    } catch (err: any) { toast.error('That template didn’t load', { detail: err.message }); }
+  };
+  const q = query.trim().toLowerCase();
+  const found = q.length < 2 ? [] : all.filter((x) => x.name.toLowerCase().includes(q)).slice(0, 12);
+  const list = picked ? [picked] : mine || [];
+  return (
+    <div className="card stack">
+      <div className={m.row} style={{ justifyContent: 'space-between' }}>
+        <h3 className={m.title} style={{ margin: 0 }}>Start from a page built for your trade</h3>
+        <button className="ghost small" onClick={onClose}>Close</button>
+      </div>
+      <p className="muted small" style={{ margin: 0 }}>Each one is written to turn visitors into sign-ups: the result they want, the problem, what they get, how it works, real quotes, their questions, and a short form. Fill in the [brackets] with your own details.</p>
+      {mine === null ? <p className="muted">Loading…</p> : list.length === 0 && !picked ? <p className="muted small" style={{ margin: 0 }}>Set your industry in Settings to see pages for your trade first, or search below.</p> : (
+        <div className="stack" style={{ gap: 8 }}>
+          {list.map((trade) => trade.templates.map((tpl) => (
+            <div key={`${trade.code}-${tpl.key}`} className={m.row} style={{ justifyContent: 'space-between', border: '1px solid var(--border)', borderRadius: 12, padding: 12 }}>
+              <div><strong>{tpl.title}</strong><div className="muted small">{trade.name} · Goal: {tpl.goal}</div></div>
+              <button className="primary small" disabled={busy} onClick={() => onPick(tpl)}>Use this page</button>
+            </div>
+          )))}
+        </div>
+      )}
+      <label className="small">Another trade<input value={query} placeholder="Search, for example dentist, bakery, freight" onChange={(e) => { setQuery(e.target.value); setPicked(null); }} /></label>
+      {found.length > 0 && !picked && <div className={m.chips}>{found.map((x) => <button key={x.code} type="button" className="small" onClick={() => open(x.code)}>{x.name}</button>)}</div>}
+      <button className="ghost small" style={{ justifySelf: 'start' }} disabled={busy} onClick={() => onPick(null)}>Start with a blank page instead</button>
+    </div>
+  );
+}
+
 function PagesApp() {
   const router = useRouter();
   const account = useAccount();
@@ -32,6 +79,7 @@ function PagesApp() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
+  const [picking, setPicking] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -42,10 +90,12 @@ function PagesApp() {
   }, []);
   useEffect(() => { load(); }, [load]);
 
-  const create = () => run(async () => {
+  const create = () => setPicking(true);
+  const start = (tpl: Template | null) => run(async () => {
     try {
       const slug = `page-${Math.random().toString(36).slice(2, 8)}`;
-      const id = await rpc<string>('marketing', 'save_page', { p_id: null, p_data: { title: 'New landing page', slug, blocks: STARTER } });
+      const data = tpl ? { title: tpl.title, description: tpl.description || '', thanks: tpl.thanks || '', slug, blocks: tpl.blocks } : { title: 'New landing page', slug, blocks: STARTER };
+      const id = await rpc<string>('marketing', 'save_page', { p_id: null, p_data: data });
       router.push(`/saas/marketing/page/${id}`);
     } catch (err: any) { toast.error('Couldn’t start a page', { detail: err.message }); }
   });
@@ -63,6 +113,7 @@ function PagesApp() {
     <div className="stack">
       <MarketingNav />
       {head}
+      {picking && <TemplatePicker busy={busy} onPick={start} onClose={() => setPicking(false)} />}
       {rows.length === 0 ? (
         <div className="card"><EmptyState icon="lead" title="No landing pages yet" line="Make one for an ad, an event or a social post. It takes a couple of minutes."
           action={canEdit ? { label: 'New landing page', onClick: create } : undefined} /></div>

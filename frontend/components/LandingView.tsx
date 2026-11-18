@@ -55,6 +55,57 @@ export default function LandingView({ page, onSubmit, experience, onCta }: { pag
           // eslint-disable-next-line @next/next/no-img-element
           return block.image ? <section key={i} className={p.section}><img src={block.image} alt={block.alt || ''} /></section> : null;
         }
+        if (block.type === 'features' || block.type === 'steps') {
+          if (!block.items?.length) return null;
+          return (
+            <section key={i} className={p.wide}>
+              {block.heading && <h2>{block.heading}</h2>}
+              <div className={p.grid}>
+                {block.items.map((it, n) => (
+                  <div key={n} className={p.tile}>
+                    {block.type === 'steps' && <div className={p.stepNo}>{n + 1}</div>}
+                    <h3>{it.title}</h3>
+                    {it.text && <p>{it.text}</p>}
+                  </div>
+                ))}
+              </div>
+            </section>
+          );
+        }
+        if (block.type === 'proof') {
+          // Only real quotes the owner added are shown; an empty block shows its prompt in the builder only
+          const quotes = (block.items || []).filter((it) => it.title?.trim());
+          if (!quotes.length) return onSubmit ? null : <section key={i} className={p.wide}><div className={p.proofHint}>{block.text || 'Add real quotes from customers here.'} (Hidden until you add one.)</div></section>;
+          return (
+            <section key={i} className={p.wide}>
+              {block.heading && <h2>{block.heading}</h2>}
+              <div className={p.grid}>
+                {quotes.map((it, n) => <figure key={n} className={`${p.tile} ${p.quote}`}><blockquote>“{it.title}”</blockquote>{it.text && <figcaption>{it.text}</figcaption>}</figure>)}
+              </div>
+            </section>
+          );
+        }
+        if (block.type === 'faq') {
+          if (!block.items?.length) return null;
+          return (
+            <section key={i} className={p.faq}>
+              {block.heading && <h2>{block.heading}</h2>}
+              {block.items.map((it, n) => <details key={n}><summary>{it.title}</summary>{paragraphs(it.text).map((t, k) => <p key={k}>{t}</p>)}</details>)}
+            </section>
+          );
+        }
+        if (block.type === 'cta') {
+          return (
+            <section key={i} className={p.band}>
+              <div className={p.bandIn}>
+                {block.heading && <h2>{block.heading}</h2>}
+                {block.text && <p>{block.text}</p>}
+                {block.button && hasForm && <a className={p.cta} href="#signup">{block.button}</a>}
+              </div>
+            </section>
+          );
+        }
+        if (block.type !== 'form') return null;
         return <SignupForm key={i} block={block} thanks={page.thanks} onSubmit={onSubmit} />;
       })}
       <footer className={p.lpFoot}>{page.company}{page.address ? ` · ${page.address}` : ''}</footer>

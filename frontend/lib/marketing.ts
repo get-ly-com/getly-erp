@@ -11,7 +11,12 @@ export type PageBlock =
   | { type: 'hero'; heading: string; text?: string; image?: string; button?: string }
   | { type: 'text'; heading?: string; text: string }
   | { type: 'image'; image: string; alt?: string }
-  | { type: 'form'; heading?: string; fields: FormField[]; button?: string; consent?: string };
+  | { type: 'form'; heading?: string; fields: FormField[]; button?: string; consent?: string }
+  | { type: 'features' | 'steps' | 'faq' | 'proof'; heading?: string; text?: string; items: BlockItem[] }
+  | { type: 'cta'; heading?: string; text?: string; button?: string };
+
+// One entry in a list block: a benefit, a step, a question and its answer, or a quote and who said it
+export type BlockItem = { title: string; text: string };
 
 export type FormField = 'name' | 'email' | 'phone' | 'company' | 'message';
 export const FORM_FIELDS: { key: FormField; label: string }[] = [
