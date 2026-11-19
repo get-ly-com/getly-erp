@@ -12,6 +12,8 @@ import { parseCsv } from '@/lib/csv';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/subscriptions.module.css';
 
 // Internet and telecom providers: service plans, subscriber connections, usage and overage billing,
 // suspend and reconnect for non-payment, network assets and outages.
@@ -35,7 +37,8 @@ function IspApp() {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('connections');
   const [data, setData] = useState<any>(null);
-  const load = () => rpc('billing', 'isp_overview').then(setData).catch((err) => { toast.error(err.message); setData({ plans: [], assets: [], connections: [], usage: [], outages: [], settings: {} }); });
+  const [loadError, setLoadError] = useState('');
+  const load = () => rpc('billing', 'isp_overview').then((next) => { setData(next); setLoadError(''); }).catch((err) => { setLoadError(err.message); setData((prev: any) => prev || { plans: [], assets: [], connections: [], usage: [], outages: [], settings: {} }); });
   useEffect(() => { load(); }, []);
   useEffect(() => { const q = router.query.tab as Tab; if (TABS.some(([k]) => k === q)) setTab(q); }, [router.query.tab]);
   const c = data?.connections || [];
@@ -48,14 +51,30 @@ function IspApp() {
           <p className="muted">Every subscriber line with its router and login, data usage and extra-data billing, and cutting off and reconnecting for unpaid bills. <Link href="/saas/subscriptions/telecom">Telecom tools: network connections, calls and texts, numbers, SIMs, IP addresses and regulator returns</Link>.</p>
         </div>
       </div>
-      {data && (
-        <div className="stats">
-          <div className="card"><span className="muted">Active lines</span><strong>{c.filter((x: any) => x.status === 'active').length}</strong></div>
-          <div className="card"><span className="muted">Suspended</span><strong>{c.filter((x: any) => x.status === 'suspended').length}</strong></div>
-          <div className="card"><span className="muted">Overdue past {data.settings.grace_days} days</span><strong>{money(c.filter((x: any) => x.status === 'active').reduce((s: number, x: any) => s + num(x.overdue), 0))}</strong></div>
-          <div className="card"><span className="muted">Open outages</span><strong>{data.outages.filter((o: any) => !o.resolved_at).length}</strong></div>
-        </div>
-      )}
+      <ErrorNotice title="Internet service didn’t load" message={loadError} onRetry={load} />
+      {data && (() => {
+        const overdueLines = c.filter((x: any) => x.status === 'active' && num(x.overdue) > 0);
+        const outages = data.outages.filter((o: any) => !o.resolved_at);
+        const overCap = c.filter((x: any) => x.last_usage && x.data_cap_gb && num(x.last_usage.gb_used) > num(x.data_cap_gb));
+        return <>
+          <div className="stats">
+            <div className="card"><span className="stat-label">Active lines</span><span className="stat-value">{c.filter((x: any) => x.status === 'active').length}</span></div>
+            <div className="card"><span className="stat-label">Suspended</span><span className="stat-value">{c.filter((x: any) => x.status === 'suspended').length}</span></div>
+            <div className="card"><span className="stat-label">Overdue past {data.settings.grace_days} days</span><span className="stat-value">{money(overdueLines.reduce((s: number, x: any) => s + num(x.overdue), 0))}</span></div>
+            <div className="card"><span className="stat-label">Open outages</span><span className="stat-value">{outages.length}</span></div>
+          </div>
+          {(overdueLines.length > 0 || outages.length > 0 || overCap.length > 0) && (
+            <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+              <strong>Needs attention</strong>
+              <ul>
+                {outages.length > 0 && <li><b>{outages.length}</b> open {outages.length === 1 ? 'outage' : 'outages'}. <button type="button" className="link" onClick={() => setTab('network')}>See network</button></li>}
+                {overdueLines.length > 0 && <li><b>{overdueLines.length}</b> active {overdueLines.length === 1 ? 'line is' : 'lines are'} overdue. Chase or suspend. <button type="button" className="link" onClick={() => setTab('overdue')}>See unpaid</button></li>}
+                {overCap.length > 0 && <li><b>{overCap.length}</b> {overCap.length === 1 ? 'line went' : 'lines went'} over the data allowance. Bill the extra data. <button type="button" className="link" onClick={() => setTab('usage')}>See usage</button></li>}
+              </ul>
+            </div>
+          )}
+        </>;
+      })()}
       <div className="tabs" role="tablist" aria-label="Internet service">
         {TABS.map(([key, label]) => <button key={key} type="button" role="tab" aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>)}
       </div>
@@ -113,15 +132,15 @@ function Connections({ data, reload }: { data: any; reload: () => Promise<any> }
         <div className="card"><EmptyState icon="subscriptions" title="No subscriber lines yet" line="Add each line with its address, router serial and login. Link it to the customer's subscription so the monthly fee keeps billing as normal." /></div>
       ) : (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Subscriber</th><th>Address</th><th>Plan</th><th>Router and login</th><th>Last usage</th><th style={right}>Owed</th><th>Status</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Subscriber</th><th className={k.lo}>Address</th><th>Plan</th><th className={k.lo}>Router and login</th><th className={k.lo}>Last usage</th><th style={right}>Owed</th><th>Status</th><th /></tr></thead>
             <tbody>{shown.map((x: any) => (
               <tr key={x.id}>
                 <td><strong>{x.customer_name}</strong>{x.account_no && <span className="muted"> · {x.account_no}</span>}{x.subscription_id && <div><Link href={`/saas/subscriptions/${x.subscription_id}`} className="muted small">Subscription {x.subscription_number}</Link></div>}</td>
-                <td>{x.address}{x.area && <span className="muted"> · {x.area}</span>}</td>
+                <td className={k.lo}>{x.address}{x.area && <span className="muted"> · {x.area}</span>}</td>
                 <td>{x.plan_name || '—'}</td>
-                <td className="small">{x.device_serial || '—'}{x.username && <div className="muted">{x.username}{x.ip_address && ` · ${x.ip_address}`}</div>}</td>
-                <td>{x.last_usage ? `${num(x.last_usage.gb_used)} GB${x.data_cap_gb ? ` of ${num(x.data_cap_gb)}` : ''}` : '—'}</td>
+                <td className={`small ${k.lo}`}>{x.device_serial || '—'}{x.username && <div className="muted">{x.username}{x.ip_address && ` · ${x.ip_address}`}</div>}</td>
+                <td className={k.lo}>{x.last_usage ? `${num(x.last_usage.gb_used)} GB${x.data_cap_gb ? ` of ${num(x.data_cap_gb)}` : ''}` : '—'}</td>
                 <td style={right}>{money(x.balance)}{num(x.overdue) > 0 && <div className="badge danger">{money(x.overdue)} overdue</div>}</td>
                 <td><span className={`badge ${STATUS[x.status][1]}`}>{STATUS[x.status][0]}</span></td>
                 <td style={{ ...right, whiteSpace: 'nowrap' }}>
@@ -298,10 +317,10 @@ function Overdue({ data, reload }: { data: any; reload: () => Promise<any> }) {
         <div className="card"><EmptyState compact tone="done" icon="paid" title="Nobody is overdue" line={`No active line has bills more than ${data.settings.grace_days} days past due.`} /></div>
       ) : (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Subscriber</th><th>Address</th><th style={right}>Overdue</th><th>Oldest due</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Subscriber</th><th className={k.lo}>Address</th><th style={right}>Overdue</th><th>Oldest due</th><th /></tr></thead>
             <tbody>{list.map((x) => (
-              <tr key={x.id}><td><strong>{x.customer_name}</strong>{x.username && <span className="muted"> · {x.username}</span>}</td><td>{x.address}</td><td style={right}>{money(x.overdue)} <span className="muted">({x.invoices})</span></td>
+              <tr key={x.id}><td><strong>{x.customer_name}</strong>{x.username && <span className="muted"> · {x.username}</span>}</td><td className={k.lo}>{x.address}</td><td style={right}>{money(x.overdue)} <span className="muted">({x.invoices})</span></td>
                 <td>{formatDate(x.oldest_due)}</td><td style={right}><button className="link" disabled={busy} onClick={() => suspend(x)}>Suspend</button></td></tr>
             ))}</tbody>
           </table>

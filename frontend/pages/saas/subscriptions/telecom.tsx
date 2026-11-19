@@ -2,6 +2,7 @@ import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import { act, copyText, Field, origin, Table, Tabs, useRpc } from '@/components/IndustryTools';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -43,7 +44,7 @@ function TelecomApp() {
         </div>
       </div>
       <Tabs tabs={TABS} value={tab} onChange={setTab} label="Telecom tools" />
-      {data.error && <p className="error">{data.error}</p>}
+      <ErrorNotice title="Telecom tools didn’t load" message={data.error || ''} onRetry={data.reload} />
       {!data.data ? <SkeletonTable rows={4} columns={5} /> : (
         <>
           {tab === 'network' && <Network d={data.data} reload={data.reload} />}
