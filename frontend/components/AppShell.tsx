@@ -97,7 +97,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       try { sessionStorage.removeItem('getly:boot-retry'); } catch {}
       if (!data.session) {
         cached = null;
-        return router.replace('/login');
+        return router.replace(`/login?next=${encodeURIComponent(router.asPath)}`);
       }
       // Never show one person's account to another who signed in on the same tab
       if (cached && cached.userId !== data.session.user.id) {

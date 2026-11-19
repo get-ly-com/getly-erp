@@ -1,4 +1,5 @@
 import { useRouter } from 'next/router';
+import { afterSignIn } from '@/lib/landing';
 import { FormEvent, useEffect, useState } from 'react';
 import { getSupabase } from '@/lib/supabase';
 
@@ -47,9 +48,8 @@ export default function Login() {
       const { error } = await auth.signInWithPassword({ email, password });
       if (error) setError(error.message);
       else {
-        // Someone with two-factor on is asked for their code next
-        const { data: level } = await auth.mfa.getAuthenticatorAssuranceLevel();
-        router.push(level?.nextLevel === 'aal2' && level.currentLevel !== 'aal2' ? '/mfa?next=%2Fsaas%2Ftoday' : '/saas/today');
+        // Each person lands where their role starts; two-factor users give their code first
+        router.push(await afterSignIn(router.query.next));
       }
     }
 
@@ -69,7 +69,7 @@ export default function Login() {
       const { data } = await db.auth.getSession();
       if (!data.session) return;
       await db.schema('integrations').rpc('sso_join');
-      router.replace('/saas/today');
+      router.replace(await afterSignIn(router.query.next));
     })();
   }, [router.query.sso]);
 
@@ -126,6 +126,9 @@ export default function Login() {
       </p>
       {mode === 'signin' && (
         <p><button className="link" onClick={() => switchTo('reset')}>Forgot your password?</button></p>
+      )}
+      {mode === 'signin' && (
+        <p className="muted small">Customer or supplier? Use the sign-in link your company sent you. You don&apos;t need a password.</p>
       )}
     </div>
   );
