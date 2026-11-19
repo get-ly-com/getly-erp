@@ -48,7 +48,7 @@ export const currentCompanyId = async (): Promise<number> => {
         throw err;
       });
   }
-  return companyId;
+  return await companyId;
 };
 
 // A refusal from the Access layer ("Your access does not include crm.delete") is reported once so it shows in
