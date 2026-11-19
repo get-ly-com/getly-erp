@@ -795,7 +795,7 @@
      "type": "hero",
      "heading": "Turn what you know into a course people buy",
      "text": "For experts and trainers in [your topics]. Apply to teach, publish your course and reach learners without building your own site.",
-     "button": "Apply to teach"
+     "button": "Start my teacher application"
     },
     {
      "type": "text",
@@ -878,7 +878,7 @@
      "type": "cta",
      "heading": "Applying is free",
      "text": "No commitment until your course goes live. We reply [within 3 working days].",
-     "button": "Apply to teach"
+     "button": "Start my teacher application"
     },
     {
      "type": "form",
@@ -888,7 +888,7 @@
       "email",
       "message"
      ],
-     "button": "Apply to teach",
+     "button": "Start my teacher application",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1244,7 +1244,7 @@
      "type": "hero",
      "heading": "Learn a new skill in the time you actually have",
      "text": "For adults who want to learn [subjects] around work and family. Start free, no card needed.",
-     "button": "Start learning free"
+     "button": "Start my free course"
     },
     {
      "type": "text",
@@ -1327,7 +1327,7 @@
      "type": "cta",
      "heading": "Start now, decide later",
      "text": "Free to start, no card needed.",
-     "button": "Start learning free"
+     "button": "Start my free course"
     },
     {
      "type": "form",
@@ -1336,7 +1336,7 @@
       "name",
       "email"
      ],
-     "button": "Start learning free",
+     "button": "Start my free course",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1914,7 +1914,7 @@
      "type": "hero",
      "heading": "A degree that fits around the life you already have",
      "text": "For working adults who want a degree without moving or quitting their job. Speak to an adviser before you commit.",
-     "button": "Talk to an adviser"
+     "button": "Book my adviser call"
     },
     {
      "type": "text",
@@ -1997,7 +1997,7 @@
      "type": "cta",
      "heading": "Ask everything before enrolling",
      "text": "No obligation. An adviser replies [within 1 working day].",
-     "button": "Talk to an adviser"
+     "button": "Book my adviser call"
     },
     {
      "type": "form",
@@ -2008,7 +2008,7 @@
       "phone",
       "message"
      ],
-     "button": "Talk to an adviser",
+     "button": "Book my adviser call",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -3934,7 +3934,7 @@
      "type": "hero",
      "heading": "Get paid while you learn a trade",
      "text": "For school leavers and career changers wanting [trades]. Apply now and we match you with an employer.",
-     "button": "Apply now"
+     "button": "Start my application"
     },
     {
      "type": "text",
@@ -4017,7 +4017,7 @@
      "type": "cta",
      "heading": "Applying costs nothing",
      "text": "No commitment until you accept a placement. We reply [within 2 working days].",
-     "button": "Apply now"
+     "button": "Start my application"
     },
     {
      "type": "form",
@@ -4028,7 +4028,7 @@
       "phone",
       "message"
      ],
-     "button": "Apply now",
+     "button": "Start my application",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
