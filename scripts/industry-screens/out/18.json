@@ -22,14 +22,9 @@
       "Pressing",
       "Turndown",
       "Amenity",
-      "Transport"
+      "Transport",
+      "Other"
      ]
-    },
-    {
-     "key": "items_count",
-     "label": "Items count",
-     "type": "number",
-     "required": true
     },
     {
      "key": "completed_at",
@@ -45,6 +40,12 @@
       "Platinum",
       "Royal"
      ]
+    },
+    {
+     "key": "items_count",
+     "label": "Items count",
+     "type": "number",
+     "required": true
     }
    ],
    "balance": {
@@ -60,24 +61,25 @@
    "photos": true,
    "fields": [
     {
+     "key": "preferred_newspaper",
+     "label": "Preferred newspaper",
+     "type": "text"
+    },
+    {
      "key": "pillow_type",
      "label": "Pillow type",
      "type": "select",
      "options": [
       "Feather",
       "Memory foam",
-      "Hypoallergenic"
+      "Hypoallergenic",
+      "Other"
      ]
     },
     {
-     "key": "dietary_needs",
-     "label": "Dietary needs",
-     "type": "longtext"
-    },
-    {
-     "key": "preferred_newspaper",
-     "label": "Preferred newspaper",
-     "type": "text"
+     "key": "stays_count",
+     "label": "Stays count",
+     "type": "number"
     },
     {
      "key": "room_temperature",
@@ -86,9 +88,9 @@
      "required": true
     },
     {
-     "key": "stays_count",
-     "label": "Stays count",
-     "type": "number"
+     "key": "dietary_needs",
+     "label": "Dietary needs",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -110,6 +112,12 @@
      "required": true
     },
     {
+     "key": "checked_on",
+     "label": "Checked on",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "items_consumed",
      "label": "Items consumed",
      "type": "number",
@@ -124,12 +132,6 @@
      "key": "charge_amount",
      "label": "Charge amount",
      "type": "number"
-    },
-    {
-     "key": "checked_on",
-     "label": "Checked on",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -162,6 +164,12 @@
      ]
     },
     {
+     "key": "transfer_date",
+     "label": "Transfer date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "passengers",
      "label": "Passengers",
      "type": "number",
@@ -171,12 +179,6 @@
      "key": "flight_number",
      "label": "Flight number",
      "type": "text"
-    },
-    {
-     "key": "transfer_date",
-     "label": "Transfer date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -192,15 +194,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "zone",
+     "label": "Floor or zone",
+     "type": "text"
+    },
+    {
      "key": "drill_date",
      "label": "Drill date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "zone",
-     "label": "Floor or zone",
-     "type": "text"
     },
     {
      "key": "staff_present",
@@ -209,7 +211,7 @@
     },
     {
      "key": "evacuation_minutes",
-     "label": "Evacuation minutes",
+     "label": "Evacuation (minutes)",
      "type": "number"
     },
     {
@@ -236,10 +238,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
+     "key": "location",
+     "label": "Location",
+     "type": "text"
     },
     {
      "key": "incident_type",
@@ -250,13 +251,15 @@
       "Theft",
       "Medical",
       "Property damage",
-      "Complaint"
+      "Complaint",
+      "Other"
      ]
     },
     {
-     "key": "location",
-     "label": "Location",
-     "type": "text"
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "injuries",
@@ -287,25 +290,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "found_date",
-     "label": "Date found",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "item_description",
      "label": "Item",
      "type": "text"
-    },
-    {
-     "key": "found_location",
-     "label": "Where found",
-     "type": "text"
-    },
-    {
-     "key": "estimated_value",
-     "label": "Estimated value",
-     "type": "number"
     },
     {
      "key": "status",
@@ -317,6 +304,22 @@
       "Donated",
       "Disposed"
      ]
+    },
+    {
+     "key": "found_date",
+     "label": "Date found",
+     "type": "date",
+     "required": true
+    },
+    {
+     "key": "estimated_value",
+     "label": "Estimated value",
+     "type": "number"
+    },
+    {
+     "key": "found_location",
+     "label": "Where found",
+     "type": "text"
     }
    ],
    "balance": {
@@ -340,12 +343,6 @@
      "required": true
     },
     {
-     "key": "attendees",
-     "label": "Attendees",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "layout",
      "label": "Layout",
      "type": "select",
@@ -357,15 +354,21 @@
      ]
     },
     {
-     "key": "av_required",
-     "label": "Av required",
-     "type": "check"
-    },
-    {
      "key": "booking_date",
      "label": "Booking date",
      "type": "date",
      "required": true
+    },
+    {
+     "key": "attendees",
+     "label": "Attendees",
+     "type": "number",
+     "required": true
+    },
+    {
+     "key": "av_required",
+     "label": "Av required",
+     "type": "check"
     }
    ],
    "balance": {
@@ -387,6 +390,11 @@
      "required": true
     },
     {
+     "key": "valid_until",
+     "label": "Valid until",
+     "type": "date"
+    },
+    {
      "key": "negotiated_rate",
      "label": "Negotiated rate",
      "type": "number",
@@ -402,11 +410,6 @@
      "key": "room_nights_used",
      "label": "Room nights used",
      "type": "number"
-    },
-    {
-     "key": "valid_until",
-     "label": "Valid until",
-     "type": "date"
     }
    ],
    "balance": {
@@ -428,15 +431,15 @@
      "required": true
     },
     {
-     "key": "guests_admitted",
-     "label": "Guests admitted",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "access_date",
      "label": "Access date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "guests_admitted",
+     "label": "Guests admitted",
+     "type": "number",
      "required": true
     },
     {
@@ -470,14 +473,14 @@
      "required": true
     },
     {
-     "key": "approved",
-     "label": "Approved",
-     "type": "check"
-    },
-    {
      "key": "fee_charged",
      "label": "Fee charged",
      "type": "number"
+    },
+    {
+     "key": "approved",
+     "label": "Approved",
+     "type": "check"
     }
    ],
    "balance": {
@@ -493,15 +496,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "zone",
+     "label": "Floor or zone",
+     "type": "text"
+    },
+    {
      "key": "drill_date",
      "label": "Drill date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "zone",
-     "label": "Floor or zone",
-     "type": "text"
     },
     {
      "key": "staff_present",
@@ -510,7 +513,7 @@
     },
     {
      "key": "evacuation_minutes",
-     "label": "Evacuation minutes",
+     "label": "Evacuation (minutes)",
      "type": "number"
     },
     {
@@ -532,20 +535,15 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_date",
-     "label": "Check date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "room",
      "label": "Meeting room",
      "type": "text"
     },
     {
-     "key": "projector_ok",
-     "label": "Projector working",
-     "type": "check"
+     "key": "check_date",
+     "label": "Check date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "mic_count",
@@ -556,6 +554,11 @@
      "key": "faults",
      "label": "Faults found",
      "type": "number"
+    },
+    {
+     "key": "projector_ok",
+     "label": "Projector working",
+     "type": "check"
     },
     {
      "key": "fault_notes",
@@ -576,10 +579,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
+     "key": "location",
+     "label": "Location",
+     "type": "text"
     },
     {
      "key": "incident_type",
@@ -589,13 +591,15 @@
       "Slip or fall",
       "Theft",
       "Medical",
-      "Complaint"
+      "Complaint",
+      "Other"
      ]
     },
     {
-     "key": "location",
-     "label": "Location",
-     "type": "text"
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "injuries",
@@ -629,22 +633,6 @@
      "required": true
     },
     {
-     "key": "theme_style",
-     "label": "Theme style",
-     "type": "text"
-    },
-    {
-     "key": "art_pieces",
-     "label": "Art pieces",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "last_refreshed",
-     "label": "Last refreshed",
-     "type": "date"
-    },
-    {
      "key": "condition",
      "label": "Condition",
      "type": "select",
@@ -653,6 +641,22 @@
       "Good",
       "Needs work"
      ]
+    },
+    {
+     "key": "last_refreshed",
+     "label": "Last refreshed",
+     "type": "date"
+    },
+    {
+     "key": "art_pieces",
+     "label": "Art pieces",
+     "type": "number",
+     "required": true
+    },
+    {
+     "key": "theme_style",
+     "label": "Theme style",
+     "type": "text"
     }
    ],
    "balance": {
@@ -674,26 +678,26 @@
      "required": true
     },
     {
-     "key": "guests",
-     "label": "Guests",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "partner_vendor",
-     "label": "Partner vendor",
-     "type": "text"
-    },
-    {
      "key": "experience_date",
      "label": "Experience date",
      "type": "date",
      "required": true
     },
     {
+     "key": "guests",
+     "label": "Guests",
+     "type": "number",
+     "required": true
+    },
+    {
      "key": "commission",
      "label": "Commission",
      "type": "number"
+    },
+    {
+     "key": "partner_vendor",
+     "label": "Partner vendor",
+     "type": "text"
     }
    ],
    "balance": {
@@ -722,19 +726,20 @@
       "Wine",
       "Chocolates",
       "Flowers",
-      "Local snacks"
+      "Local snacks",
+      "Other"
      ]
-    },
-    {
-     "key": "units",
-     "label": "Units",
-     "type": "number",
-     "required": true
     },
     {
      "key": "placed_on",
      "label": "Placed on",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "units",
+     "label": "Units",
+     "type": "number",
      "required": true
     }
    ],
@@ -758,7 +763,8 @@
       "TripAdvisor",
       "Google",
       "Booking",
-      "Direct"
+      "Direct",
+      "Other"
      ]
     },
     {
@@ -804,7 +810,7 @@
     },
     {
      "key": "evacuation_minutes",
-     "label": "Evacuation minutes",
+     "label": "Evacuation (minutes)",
      "type": "number"
     },
     {
@@ -831,25 +837,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "found_date",
-     "label": "Date found",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "item_description",
      "label": "Item",
      "type": "text"
-    },
-    {
-     "key": "room",
-     "label": "Room",
-     "type": "text"
-    },
-    {
-     "key": "estimated_value",
-     "label": "Estimated value",
-     "type": "number"
     },
     {
      "key": "status",
@@ -860,6 +850,22 @@
       "Returned",
       "Disposed"
      ]
+    },
+    {
+     "key": "found_date",
+     "label": "Date found",
+     "type": "date",
+     "required": true
+    },
+    {
+     "key": "estimated_value",
+     "label": "Estimated value",
+     "type": "number"
+    },
+    {
+     "key": "room",
+     "label": "Room",
+     "type": "text"
     }
    ],
    "balance": {
@@ -877,6 +883,11 @@
    "photos": true,
    "fields": [
     {
+     "key": "instructor",
+     "label": "Instructor",
+     "type": "text"
+    },
+    {
      "key": "activity",
      "label": "Activity",
      "type": "select",
@@ -889,21 +900,16 @@
      ]
     },
     {
-     "key": "participants",
-     "label": "Participants",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "slot_date",
      "label": "Slot date",
      "type": "date",
      "required": true
     },
     {
-     "key": "instructor",
-     "label": "Instructor",
-     "type": "text"
+     "key": "participants",
+     "label": "Participants",
+     "type": "number",
+     "required": true
     },
     {
      "key": "paid",
@@ -930,6 +936,12 @@
      "required": true
     },
     {
+     "key": "log_date",
+     "label": "Log date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "cabanas_used",
      "label": "Cabanas used",
      "type": "number",
@@ -944,12 +956,6 @@
      "key": "towels_returned",
      "label": "Towels returned",
      "type": "number"
-    },
-    {
-     "key": "log_date",
-     "label": "Log date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -971,12 +977,6 @@
      "required": true
     },
     {
-     "key": "bands_issued",
-     "label": "Bands issued",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "band_tier",
      "label": "Band tier",
      "type": "select",
@@ -990,6 +990,12 @@
      "key": "issued_on",
      "label": "Issued on",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "bands_issued",
+     "label": "Bands issued",
+     "type": "number",
      "required": true
     }
    ],
@@ -1012,12 +1018,6 @@
      "required": true
     },
     {
-     "key": "age",
-     "label": "Age",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "session",
      "label": "Session",
      "type": "select",
@@ -1028,15 +1028,21 @@
      ]
     },
     {
-     "key": "allergies",
-     "label": "Allergies",
-     "type": "longtext"
+     "key": "age",
+     "label": "Age (years)",
+     "type": "number",
+     "required": true
     },
     {
      "key": "checked_in_by",
      "label": "Checked in by",
      "type": "text",
      "required": true
+    },
+    {
+     "key": "allergies",
+     "label": "Allergies",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -1053,15 +1059,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "pool",
+     "label": "Pool or beach",
+     "type": "text"
+    },
+    {
      "key": "log_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "pool",
-     "label": "Pool or beach",
-     "type": "text"
     },
     {
      "key": "lifeguards_on_duty",
@@ -1070,7 +1076,7 @@
     },
     {
      "key": "chlorine_ppm",
-     "label": "Free chlorine ppm",
+     "label": "Free chlorine (ppm)",
      "type": "number"
     },
     {
@@ -1097,10 +1103,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
+     "key": "location",
+     "label": "Location",
+     "type": "text"
     },
     {
      "key": "incident_type",
@@ -1111,13 +1116,15 @@
       "Slip or fall",
       "Medical",
       "Theft",
-      "Complaint"
+      "Complaint",
+      "Other"
      ]
     },
     {
-     "key": "location",
-     "label": "Location",
-     "type": "text"
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "injuries",
@@ -1143,15 +1150,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "zone",
+     "label": "Block or zone",
+     "type": "text"
+    },
+    {
      "key": "drill_date",
      "label": "Drill date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "zone",
-     "label": "Block or zone",
-     "type": "text"
     },
     {
      "key": "staff_present",
@@ -1160,7 +1167,7 @@
     },
     {
      "key": "evacuation_minutes",
-     "label": "Evacuation minutes",
+     "label": "Evacuation (minutes)",
      "type": "number"
     },
     {
@@ -1182,12 +1189,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "outlet",
      "label": "Outlet",
      "type": "text"
@@ -1198,8 +1199,14 @@
      "type": "text"
     },
     {
+     "key": "check_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "temperature_c",
-     "label": "Temperature C",
+     "label": "Temperature (°C)",
      "type": "number"
     },
     {
@@ -1241,6 +1248,12 @@
      "required": true
     },
     {
+     "key": "arrival_date",
+     "label": "Arrival date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "nights",
      "label": "Nights",
      "type": "number",
@@ -1248,14 +1261,8 @@
     },
     {
      "key": "id_verified",
-     "label": "Id verified",
+     "label": "ID verified",
      "type": "check"
-    },
-    {
-     "key": "arrival_date",
-     "label": "Arrival date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -1283,14 +1290,14 @@
      "required": true
     },
     {
-     "key": "cleaned_by",
-     "label": "Cleaned by",
-     "type": "text"
-    },
-    {
      "key": "linen_bags",
      "label": "Linen bags",
      "type": "number"
+    },
+    {
+     "key": "cleaned_by",
+     "label": "Cleaned by",
+     "type": "text"
     },
     {
      "key": "inspected",
@@ -1381,10 +1388,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_in_date",
-     "label": "Check-in date",
-     "type": "date",
-     "required": true
+     "key": "id_number",
+     "label": "ID number",
+     "type": "text"
     },
     {
      "key": "id_type",
@@ -1393,23 +1399,25 @@
      "options": [
       "Passport",
       "National ID",
-      "Driving licence"
+      "Driving licence",
+      "Other"
      ]
     },
     {
-     "key": "id_number",
-     "label": "ID number",
-     "type": "text"
-    },
-    {
-     "key": "vehicle_plate",
-     "label": "Vehicle plate",
-     "type": "text"
+     "key": "check_in_date",
+     "label": "Check-in date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "nights",
      "label": "Nights",
      "type": "number"
+    },
+    {
+     "key": "vehicle_plate",
+     "label": "Vehicle plate",
+     "type": "text"
     }
    ],
    "balance": {
@@ -1425,15 +1433,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "unit_number",
+     "label": "Unit",
+     "type": "text"
+    },
+    {
      "key": "test_date",
      "label": "Test date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "unit_number",
-     "label": "Unit",
-     "type": "text"
     },
     {
      "key": "alarms_tested",
@@ -1442,7 +1450,7 @@
     },
     {
      "key": "failed",
-     "label": "Failed",
+     "label": "Number failed",
      "type": "number"
     },
     {
@@ -1472,26 +1480,26 @@
      "required": true
     },
     {
-     "key": "bed_number",
-     "label": "Bed number",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "nights",
      "label": "Nights",
      "type": "number",
      "required": true
     },
     {
-     "key": "passport_checked",
-     "label": "Passport checked",
-     "type": "check"
+     "key": "bed_number",
+     "label": "Bed number",
+     "type": "number",
+     "required": true
     },
     {
      "key": "locker_assigned",
      "label": "Locker assigned",
      "type": "text"
+    },
+    {
+     "key": "passport_checked",
+     "label": "Passport checked",
+     "type": "check"
     }
    ],
    "balance": {
@@ -1548,6 +1556,12 @@
      "required": true
     },
     {
+     "key": "round_date",
+     "label": "Round date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "beds_stripped",
      "label": "Beds stripped",
      "type": "number",
@@ -1557,12 +1571,6 @@
      "key": "bathrooms_cleaned",
      "label": "Bathrooms cleaned",
      "type": "number"
-    },
-    {
-     "key": "round_date",
-     "label": "Round date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -1584,15 +1592,15 @@
      "required": true
     },
     {
-     "key": "participants",
-     "label": "Participants",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "event_date",
      "label": "Event date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "participants",
+     "label": "Participants",
+     "type": "number",
      "required": true
     },
     {
@@ -1614,12 +1622,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_in_date",
-     "label": "Check-in date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "nationality",
      "label": "Nationality",
      "type": "text"
@@ -1630,18 +1632,25 @@
      "type": "select",
      "options": [
       "Passport",
-      "National ID"
+      "National ID",
+      "Other"
      ]
     },
     {
-     "key": "id_number",
-     "label": "ID number",
-     "type": "text"
+     "key": "check_in_date",
+     "label": "Check-in date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "nights",
      "label": "Nights",
      "type": "number"
+    },
+    {
+     "key": "id_number",
+     "label": "ID number",
+     "type": "text"
     }
    ],
    "balance": {
@@ -1674,7 +1683,7 @@
     },
     {
      "key": "evacuation_minutes",
-     "label": "Evacuation minutes",
+     "label": "Evacuation (minutes)",
      "type": "number"
     },
     {
@@ -1696,12 +1705,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "visit_date",
-     "label": "Visit date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "contractor",
      "label": "Contractor",
      "type": "text"
@@ -1718,14 +1721,20 @@
      ]
     },
     {
-     "key": "beds_treated",
-     "label": "Beds treated",
-     "type": "number"
+     "key": "visit_date",
+     "label": "Visit date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "follow_up_date",
      "label": "Follow-up date",
      "type": "date"
+    },
+    {
+     "key": "beds_treated",
+     "label": "Beds treated",
+     "type": "number"
     }
    ],
    "balance": {
@@ -1749,22 +1758,21 @@
      "required": true
     },
     {
+     "key": "start_date",
+     "label": "Start date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "contract_months",
-     "label": "Contract months",
+     "label": "Contract (months)",
      "type": "number",
      "required": true
     },
     {
      "key": "monthly_rate",
      "label": "Monthly rate",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "start_date",
-     "label": "Start date",
-     "type": "date",
-     "required": true
+     "type": "number"
     },
     {
      "key": "deposit_held",
@@ -1797,8 +1805,15 @@
      "options": [
       "Light",
       "Full",
-      "Deep"
+      "Deep",
+      "Other"
      ]
+    },
+    {
+     "key": "service_date",
+     "label": "Service date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "hours_spent",
@@ -1810,12 +1825,6 @@
      "key": "linen_changed",
      "label": "Linen changed",
      "type": "check"
-    },
-    {
-     "key": "service_date",
-     "label": "Service date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -1837,21 +1846,21 @@
      "required": true
     },
     {
+     "key": "reading_date",
+     "label": "Reading date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "electricity_kwh",
-     "label": "Electricity kwh",
+     "label": "Electricity (kWh)",
      "type": "number",
      "required": true
     },
     {
      "key": "water_cubic_metres",
-     "label": "Water cubic metres",
+     "label": "Water cubic (metres)",
      "type": "number"
-    },
-    {
-     "key": "reading_date",
-     "label": "Reading date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -1873,6 +1882,17 @@
      "required": true
     },
     {
+     "key": "check_type",
+     "label": "Check type",
+     "type": "select",
+     "options": [
+      "Move in",
+      "Move out",
+      "Periodic",
+      "Other"
+     ]
+    },
+    {
      "key": "items_listed",
      "label": "Items listed",
      "type": "number",
@@ -1887,16 +1907,6 @@
      "key": "damage_found",
      "label": "Damage found",
      "type": "longtext"
-    },
-    {
-     "key": "check_type",
-     "label": "Check type",
-     "type": "select",
-     "options": [
-      "Move in",
-      "Move out",
-      "Periodic"
-     ]
     }
    ],
    "balance": {
@@ -1911,12 +1921,6 @@
    "sign": true,
    "photos": true,
    "fields": [
-    {
-     "key": "request_date",
-     "label": "Request date",
-     "type": "date",
-     "required": true
-    },
     {
      "key": "apartment",
      "label": "Apartment",
@@ -1933,6 +1937,12 @@
       "Appliance",
       "Other"
      ]
+    },
+    {
+     "key": "request_date",
+     "label": "Request date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "hours_spent",
@@ -1963,10 +1973,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "inspection_date",
-     "label": "Inspection date",
-     "type": "date",
-     "required": true
+     "key": "certificate_number",
+     "label": "Certificate number",
+     "type": "text"
     },
     {
      "key": "certificate_type",
@@ -1976,13 +1985,15 @@
       "Gas safety",
       "Electrical",
       "Fire alarm",
-      "PAT"
+      "PAT",
+      "Other"
      ]
     },
     {
-     "key": "certificate_number",
-     "label": "Certificate number",
-     "type": "text"
+     "key": "inspection_date",
+     "label": "Inspection date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "expiry_date",
@@ -2016,12 +2027,6 @@
      "required": true
     },
     {
-     "key": "nights_blocked",
-     "label": "Nights blocked",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "channel",
      "label": "Channel",
      "type": "select",
@@ -2029,13 +2034,20 @@
       "Airbnb",
       "Vrbo",
       "Booking",
-      "Direct"
+      "Direct",
+      "Other"
      ]
     },
     {
      "key": "start_date",
      "label": "Start date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "nights_blocked",
+     "label": "Nights blocked",
+     "type": "number",
      "required": true
     },
     {
@@ -2069,6 +2081,12 @@
      "required": true
     },
     {
+     "key": "changeover_date",
+     "label": "Changeover date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "hours",
      "label": "Hours",
      "type": "number",
@@ -2078,12 +2096,6 @@
      "key": "linen_sets",
      "label": "Linen sets",
      "type": "number"
-    },
-    {
-     "key": "changeover_date",
-     "label": "Changeover date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -2140,6 +2152,12 @@
      "required": true
     },
     {
+     "key": "statement_month",
+     "label": "Statement month",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "gross_rent",
      "label": "Gross rent",
      "type": "number",
@@ -2152,14 +2170,8 @@
     },
     {
      "key": "payout",
-     "label": "Payout",
+     "label": "Payout amount",
      "type": "number"
-    },
-    {
-     "key": "statement_month",
-     "label": "Statement month",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -2175,20 +2187,25 @@
    "photos": true,
    "fields": [
     {
-     "key": "claim_date",
-     "label": "Claim date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "booking_ref",
      "label": "Booking reference",
      "type": "text"
     },
     {
-     "key": "damage_description",
-     "label": "Damage",
-     "type": "longtext"
+     "key": "status",
+     "label": "Status",
+     "type": "select",
+     "options": [
+      "Open",
+      "Settled",
+      "Disputed"
+     ]
+    },
+    {
+     "key": "claim_date",
+     "label": "Claim date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "repair_cost",
@@ -2201,14 +2218,9 @@
      "type": "number"
     },
     {
-     "key": "status",
-     "label": "Status",
-     "type": "select",
-     "options": [
-      "Open",
-      "Settled",
-      "Disputed"
-     ]
+     "key": "damage_description",
+     "label": "Damage",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -2271,12 +2283,6 @@
      "required": true
     },
     {
-     "key": "covers",
-     "label": "Covers",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "dietary",
      "label": "Dietary",
      "type": "select",
@@ -2291,6 +2297,12 @@
      "key": "served_on",
      "label": "Served on",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "covers",
+     "label": "Covers",
+     "type": "number",
      "required": true
     }
    ],
@@ -2313,6 +2325,12 @@
      "required": true
     },
     {
+     "key": "issued_on",
+     "label": "Issued on",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "keys_issued",
      "label": "Keys issued",
      "type": "number",
@@ -2322,12 +2340,6 @@
      "key": "keys_returned",
      "label": "Keys returned",
      "type": "number"
-    },
-    {
-     "key": "issued_on",
-     "label": "Issued on",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -2349,14 +2361,15 @@
      "required": true
     },
     {
-     "key": "nationality",
-     "label": "Nationality",
-     "type": "text"
+     "key": "id_number",
+     "label": "ID number",
+     "type": "text",
+     "required": true
     },
     {
-     "key": "id_number",
-     "label": "Id number",
-     "type": "text",
+     "key": "arrival_date",
+     "label": "Arrival date",
+     "type": "date",
      "required": true
     },
     {
@@ -2366,10 +2379,9 @@
      "required": true
     },
     {
-     "key": "arrival_date",
-     "label": "Arrival date",
-     "type": "date",
-     "required": true
+     "key": "nationality",
+     "label": "Nationality",
+     "type": "text"
     }
    ],
    "balance": {
@@ -2391,12 +2403,6 @@
      "required": true
     },
     {
-     "key": "pieces",
-     "label": "Pieces",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "service",
      "label": "Service",
      "type": "select",
@@ -2407,8 +2413,14 @@
      ]
     },
     {
+     "key": "pieces",
+     "label": "Pieces",
+     "type": "number",
+     "required": true
+    },
+    {
      "key": "charge",
-     "label": "Charge",
+     "label": "Charge amount",
      "type": "number"
     },
     {
@@ -2469,10 +2481,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "service_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
+     "key": "alternative_served",
+     "label": "Alternative served",
+     "type": "text"
     },
     {
      "key": "allergen",
@@ -2488,14 +2499,15 @@
      ]
     },
     {
+     "key": "service_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "guests_affected",
      "label": "Guests",
      "type": "number"
-    },
-    {
-     "key": "alternative_served",
-     "label": "Alternative served",
-     "type": "text"
     }
    ],
    "balance": {
@@ -2519,26 +2531,26 @@
      "required": true
     },
     {
+     "key": "log_date",
+     "label": "Log date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "water_litres",
-     "label": "Water litres",
+     "label": "Water (litres)",
      "type": "number",
      "required": true
     },
     {
      "key": "solar_kwh",
-     "label": "Solar kwh",
+     "label": "Solar (kWh)",
      "type": "number"
     },
     {
      "key": "generator_hours",
-     "label": "Generator hours",
+     "label": "Generator (hours)",
      "type": "number"
-    },
-    {
-     "key": "log_date",
-     "label": "Log date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -2560,27 +2572,27 @@
      "required": true
     },
     {
-     "key": "guests",
-     "label": "Guests",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "guide",
      "label": "Guide",
      "type": "text",
      "required": true
     },
     {
-     "key": "wildlife_sighted",
-     "label": "Wildlife sighted",
-     "type": "longtext"
-    },
-    {
      "key": "walk_date",
      "label": "Walk date",
      "type": "date",
      "required": true
+    },
+    {
+     "key": "guests",
+     "label": "Guests",
+     "type": "number",
+     "required": true
+    },
+    {
+     "key": "wildlife_sighted",
+     "label": "Wildlife sighted",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -2596,6 +2608,11 @@
    "photos": true,
    "fields": [
     {
+     "key": "sorted_by",
+     "label": "Sorted by",
+     "type": "text"
+    },
+    {
      "key": "waste_stream",
      "label": "Waste stream",
      "type": "select",
@@ -2607,20 +2624,15 @@
      ]
     },
     {
-     "key": "weight_kg",
-     "label": "Weight kg",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "sorted_by",
-     "label": "Sorted by",
-     "type": "text"
-    },
-    {
      "key": "record_date",
      "label": "Record date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "weight_kg",
+     "label": "Weight (kg)",
+     "type": "number",
      "required": true
     }
    ],
@@ -2673,12 +2685,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "species",
      "label": "Species",
      "type": "text"
@@ -2691,8 +2697,15 @@
       "Sighting near camp",
       "Property damage",
       "Guest encounter",
-      "Injury"
+      "Injury",
+      "Other"
      ]
+    },
+    {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "guests_involved",
@@ -2718,15 +2731,20 @@
    "photos": true,
    "fields": [
     {
+     "key": "scheme",
+     "label": "Scheme",
+     "type": "text"
+    },
+    {
      "key": "audit_date",
      "label": "Audit date",
      "type": "date",
      "required": true
     },
     {
-     "key": "scheme",
-     "label": "Scheme",
-     "type": "text"
+     "key": "next_audit",
+     "label": "Next audit",
+     "type": "date"
     },
     {
      "key": "criteria_met",
@@ -2737,11 +2755,6 @@
      "key": "criteria_failed",
      "label": "Criteria failed",
      "type": "number"
-    },
-    {
-     "key": "next_audit",
-     "label": "Next audit",
-     "type": "date"
     }
    ],
    "balance": {
@@ -2757,15 +2770,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "source",
+     "label": "Source",
+     "type": "text"
+    },
+    {
      "key": "test_date",
      "label": "Test date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "source",
-     "label": "Source",
-     "type": "text"
     },
     {
      "key": "coliform_count",
@@ -2798,21 +2811,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "party_size",
-     "label": "Party size",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "table_number",
      "label": "Table number",
      "type": "text"
-    },
-    {
-     "key": "reservation_time",
-     "label": "Reservation time",
-     "type": "datetime",
-     "required": true
     },
     {
      "key": "occasion",
@@ -2826,8 +2827,20 @@
      ]
     },
     {
+     "key": "reservation_time",
+     "label": "Reservation time",
+     "type": "datetime",
+     "required": true
+    },
+    {
+     "key": "party_size",
+     "label": "Party size",
+     "type": "number",
+     "required": true
+    },
+    {
      "key": "deposit",
-     "label": "Deposit",
+     "label": "Deposit amount",
      "type": "number"
     }
    ],
@@ -2850,6 +2863,12 @@
      "required": true
     },
     {
+     "key": "prep_date",
+     "label": "Prep date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "portions_prepped",
      "label": "Portions prepped",
      "type": "number",
@@ -2864,12 +2883,6 @@
      "key": "prep_cook",
      "label": "Prep cook",
      "type": "text"
-    },
-    {
-     "key": "prep_date",
-     "label": "Prep date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -2885,6 +2898,12 @@
    "photos": true,
    "fields": [
     {
+     "key": "checked_by",
+     "label": "Checked by",
+     "type": "text",
+     "required": true
+    },
+    {
      "key": "unit",
      "label": "Unit",
      "type": "select",
@@ -2897,14 +2916,8 @@
     },
     {
      "key": "temperature_c",
-     "label": "Temperature c",
+     "label": "Temperature (°C)",
      "type": "number",
-     "required": true
-    },
-    {
-     "key": "checked_by",
-     "label": "Checked by",
-     "type": "text",
      "required": true
     },
     {
@@ -2933,6 +2946,12 @@
      "required": true
     },
     {
+     "key": "delivery_date",
+     "label": "Delivery date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "cases_received",
      "label": "Cases received",
      "type": "number",
@@ -2947,12 +2966,6 @@
      "key": "invoice_number",
      "label": "Invoice number",
      "type": "text"
-    },
-    {
-     "key": "delivery_date",
-     "label": "Delivery date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -2968,10 +2981,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "clean_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
+     "key": "chemical_used",
+     "label": "Chemical used",
+     "type": "text"
     },
     {
      "key": "area",
@@ -2986,14 +2998,15 @@
      ]
     },
     {
+     "key": "clean_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "tasks_completed",
      "label": "Tasks completed",
      "type": "number"
-    },
-    {
-     "key": "chemical_used",
-     "label": "Chemical used",
-     "type": "text"
     },
     {
      "key": "checked_by",
@@ -3020,9 +3033,9 @@
      "required": true
     },
     {
-     "key": "allergens",
-     "label": "Allergens present",
-     "type": "text"
+     "key": "reviewed_date",
+     "label": "Reviewed",
+     "type": "date"
     },
     {
      "key": "allergen_count",
@@ -3030,9 +3043,9 @@
      "type": "number"
     },
     {
-     "key": "reviewed_date",
-     "label": "Reviewed",
-     "type": "date"
+     "key": "allergens",
+     "label": "Allergens present",
+     "type": "text"
     }
    ],
    "balance": {
@@ -3048,15 +3061,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "contractor",
+     "label": "Contractor",
+     "type": "text"
+    },
+    {
      "key": "visit_date",
      "label": "Visit date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "contractor",
-     "label": "Contractor",
-     "type": "text"
     },
     {
      "key": "bait_points",
@@ -3087,12 +3100,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "training_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "staff_name",
      "label": "Staff member",
      "type": "text"
@@ -3108,14 +3115,20 @@
      ]
     },
     {
-     "key": "score",
-     "label": "Score",
-     "type": "number"
+     "key": "training_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "expiry_date",
      "label": "Expiry date",
      "type": "date"
+    },
+    {
+     "key": "score",
+     "label": "Score",
+     "type": "number"
     }
    ],
    "balance": {
@@ -3140,15 +3153,16 @@
      "required": true
     },
     {
+     "key": "service_date",
+     "label": "Service date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "courses",
      "label": "Courses",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "wine_pairing",
-     "label": "Wine pairing",
-     "type": "check"
     },
     {
      "key": "sommelier",
@@ -3156,10 +3170,9 @@
      "type": "text"
     },
     {
-     "key": "service_date",
-     "label": "Service date",
-     "type": "date",
-     "required": true
+     "key": "wine_pairing",
+     "label": "Wine pairing",
+     "type": "check"
     }
    ],
    "balance": {
@@ -3221,12 +3234,6 @@
      "required": true
     },
     {
-     "key": "allergens",
-     "label": "Allergens",
-     "type": "longtext",
-     "required": true
-    },
-    {
      "key": "severity",
      "label": "Severity",
      "type": "select",
@@ -3241,6 +3248,11 @@
      "label": "Covers",
      "type": "number",
      "required": true
+    },
+    {
+     "key": "allergens",
+     "label": "Allergens",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -3262,12 +3274,6 @@
      "required": true
     },
     {
-     "key": "guests",
-     "label": "Guests",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "menu_style",
      "label": "Menu style",
      "type": "select",
@@ -3281,6 +3287,12 @@
      "key": "booking_date",
      "label": "Booking date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "guests",
+     "label": "Guests",
+     "type": "number",
      "required": true
     }
    ],
@@ -3297,12 +3309,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "unit",
      "label": "Unit",
      "type": "select",
@@ -3314,8 +3320,14 @@
      ]
     },
     {
+     "key": "check_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "temperature_c",
-     "label": "Temperature C",
+     "label": "Temperature (°C)",
      "type": "number"
     },
     {
@@ -3343,12 +3355,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "delivery_date",
-     "label": "Delivery date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "supplier",
      "label": "Supplier",
      "type": "text"
@@ -3359,19 +3365,25 @@
      "type": "text"
     },
     {
-     "key": "lot_number",
-     "label": "Lot number",
-     "type": "text"
+     "key": "delivery_date",
+     "label": "Delivery date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "quantity_kg",
-     "label": "Quantity kg",
+     "label": "Quantity (kg)",
      "type": "number"
     },
     {
      "key": "delivery_temp_c",
-     "label": "Delivery temp C",
+     "label": "Delivery temp (°C)",
      "type": "number"
+    },
+    {
+     "key": "lot_number",
+     "label": "Lot number",
+     "type": "text"
     }
    ],
    "balance": {
@@ -3387,15 +3399,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "contractor",
+     "label": "Contractor",
+     "type": "text"
+    },
+    {
      "key": "visit_date",
      "label": "Visit date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "contractor",
-     "label": "Contractor",
-     "type": "text"
     },
     {
      "key": "bait_points",
@@ -3429,15 +3441,15 @@
      "required": true
     },
     {
-     "key": "covers_served",
-     "label": "Covers served",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "server",
      "label": "Server",
      "type": "text",
+     "required": true
+    },
+    {
+     "key": "shift_date",
+     "label": "Shift date",
+     "type": "date",
      "required": true
     },
     {
@@ -3450,9 +3462,9 @@
      ]
     },
     {
-     "key": "shift_date",
-     "label": "Shift date",
-     "type": "date",
+     "key": "covers_served",
+     "label": "Covers served",
+     "type": "number",
      "required": true
     }
    ],
@@ -3475,6 +3487,12 @@
      "required": true
     },
     {
+     "key": "order_date",
+     "label": "Order date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "kids_meals",
      "label": "Kids meals",
      "type": "number",
@@ -3484,12 +3502,6 @@
      "key": "crayons_given",
      "label": "Crayons given",
      "type": "check"
-    },
-    {
-     "key": "order_date",
-     "label": "Order date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -3511,6 +3523,16 @@
      "required": true
     },
     {
+     "key": "hour_slot",
+     "label": "Hour slot",
+     "type": "select",
+     "options": [
+      "4 to 5 pm",
+      "5 to 6 pm",
+      "6 to 7 pm"
+     ]
+    },
+    {
      "key": "units_sold",
      "label": "Units sold",
      "type": "number",
@@ -3520,16 +3542,6 @@
      "key": "promo_price",
      "label": "Promo price",
      "type": "number"
-    },
-    {
-     "key": "hour_slot",
-     "label": "Hour slot",
-     "type": "select",
-     "options": [
-      "4 to 5 pm",
-      "5 to 6 pm",
-      "6 to 7 pm"
-     ]
     }
    ],
    "balance": {
@@ -3586,12 +3598,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "unit",
      "label": "Unit",
      "type": "select",
@@ -3603,8 +3609,14 @@
      ]
     },
     {
+     "key": "check_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "temperature_c",
-     "label": "Temperature C",
+     "label": "Temperature (°C)",
      "type": "number"
     },
     {
@@ -3638,9 +3650,9 @@
      "required": true
     },
     {
-     "key": "allergens",
-     "label": "Allergens present",
-     "type": "text"
+     "key": "reviewed_date",
+     "label": "Reviewed",
+     "type": "date"
     },
     {
      "key": "allergen_count",
@@ -3648,9 +3660,9 @@
      "type": "number"
     },
     {
-     "key": "reviewed_date",
-     "label": "Reviewed",
-     "type": "date"
+     "key": "allergens",
+     "label": "Allergens present",
+     "type": "text"
     }
    ],
    "balance": {
@@ -3666,10 +3678,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "clean_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
+     "key": "checked_by",
+     "label": "Checked by",
+     "type": "text"
     },
     {
      "key": "area",
@@ -3683,14 +3694,15 @@
      ]
     },
     {
+     "key": "clean_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "tasks_completed",
      "label": "Tasks completed",
      "type": "number"
-    },
-    {
-     "key": "checked_by",
-     "label": "Checked by",
-     "type": "text"
     }
    ],
    "balance": {
@@ -3721,7 +3733,7 @@
     },
     {
      "key": "average_seconds",
-     "label": "Average seconds",
+     "label": "Average (seconds)",
      "type": "number"
     },
     {
@@ -3749,12 +3761,6 @@
      "required": true
     },
     {
-     "key": "litres_replaced",
-     "label": "Litres replaced",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "oil_quality",
      "label": "Oil quality",
      "type": "select",
@@ -3763,6 +3769,12 @@
       "Borderline",
       "Discard"
      ]
+    },
+    {
+     "key": "litres_replaced",
+     "label": "Litres replaced",
+     "type": "number",
+     "required": true
     },
     {
      "key": "changed_by",
@@ -3790,25 +3802,26 @@
      "required": true
     },
     {
-     "key": "units_discarded",
-     "label": "Units discarded",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "reason",
      "label": "Reason",
      "type": "select",
      "options": [
       "Hold time expired",
       "Dropped",
-      "Wrong order"
+      "Wrong order",
+      "Other"
      ]
     },
     {
      "key": "logged_at",
      "label": "Logged at",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "units_discarded",
+     "label": "Units discarded",
+     "type": "number",
      "required": true
     }
    ],
@@ -3825,6 +3838,12 @@
    "photos": true,
    "fields": [
     {
+     "key": "crew_member",
+     "label": "Crew member",
+     "type": "text",
+     "required": true
+    },
+    {
      "key": "station",
      "label": "Station",
      "type": "select",
@@ -3836,21 +3855,15 @@
      ]
     },
     {
-     "key": "tasks_completed",
-     "label": "Tasks completed",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "crew_member",
-     "label": "Crew member",
-     "type": "text",
-     "required": true
-    },
-    {
      "key": "shift_date",
      "label": "Shift date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "tasks_completed",
+     "label": "Tasks completed",
+     "type": "number",
      "required": true
     }
    ],
@@ -3867,19 +3880,19 @@
    "photos": true,
    "fields": [
     {
+     "key": "auditor",
+     "label": "Auditor",
+     "type": "text"
+    },
+    {
      "key": "audit_date",
      "label": "Audit date",
      "type": "date",
      "required": true
     },
     {
-     "key": "auditor",
-     "label": "Auditor",
-     "type": "text"
-    },
-    {
      "key": "score",
-     "label": "Score percent",
+     "label": "Score (%)",
      "type": "number"
     },
     {
@@ -3906,12 +3919,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "product",
      "label": "Product",
      "type": "select",
@@ -3924,8 +3931,14 @@
      ]
     },
     {
+     "key": "check_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "core_temp_c",
-     "label": "Core temp C",
+     "label": "Core temp (°C)",
      "type": "number"
     },
     {
@@ -3956,26 +3969,26 @@
      "required": true
     },
     {
+     "key": "stock_date",
+     "label": "Stock date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "baked",
-     "label": "Baked",
+     "label": "Units baked",
      "type": "number",
      "required": true
     },
     {
      "key": "sold",
-     "label": "Sold",
+     "label": "Units sold",
      "type": "number"
     },
     {
      "key": "wasted",
-     "label": "Wasted",
+     "label": "Units wasted",
      "type": "number"
-    },
-    {
-     "key": "stock_date",
-     "label": "Stock date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -3997,6 +4010,11 @@
      "required": true
     },
     {
+     "key": "last_visit",
+     "label": "Last visit",
+     "type": "date"
+    },
+    {
      "key": "stamps_added",
      "label": "Stamps added",
      "type": "number",
@@ -4006,11 +4024,6 @@
      "key": "stamps_redeemed",
      "label": "Stamps redeemed",
      "type": "number"
-    },
-    {
-     "key": "last_visit",
-     "label": "Last visit",
-     "type": "date"
     }
    ],
    "balance": {
@@ -4032,6 +4045,12 @@
      "required": true
     },
     {
+     "key": "log_date",
+     "label": "Log date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "turns",
      "label": "Turns",
      "type": "number",
@@ -4039,14 +4058,8 @@
     },
     {
      "key": "average_minutes",
-     "label": "Average minutes",
+     "label": "Average (minutes)",
      "type": "number"
-    },
-    {
-     "key": "log_date",
-     "label": "Log date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -4070,8 +4083,15 @@
       "Skim",
       "Oat",
       "Almond",
-      "Soy"
+      "Soy",
+      "Other"
      ]
+    },
+    {
+     "key": "usage_date",
+     "label": "Usage date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "litres_used",
@@ -4083,12 +4103,6 @@
      "key": "litres_received",
      "label": "Litres received",
      "type": "number"
-    },
-    {
-     "key": "usage_date",
-     "label": "Usage date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -4104,19 +4118,19 @@
    "photos": true,
    "fields": [
     {
+     "key": "unit",
+     "label": "Unit",
+     "type": "text"
+    },
+    {
      "key": "check_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "unit",
-     "label": "Unit",
-     "type": "text"
-    },
-    {
      "key": "temperature_c",
-     "label": "Temperature C",
+     "label": "Temperature (°C)",
      "type": "number"
     },
     {
@@ -4150,24 +4164,24 @@
      "required": true
     },
     {
+     "key": "reviewed_date",
+     "label": "Reviewed",
+     "type": "date"
+    },
+    {
+     "key": "allergen_count",
+     "label": "Allergens declared",
+     "type": "number"
+    },
+    {
      "key": "allergens",
      "label": "Allergens",
      "type": "text"
     },
     {
-     "key": "allergen_count",
-     "label": "Allergens",
-     "type": "number"
-    },
-    {
      "key": "label_printed",
      "label": "Label printed",
      "type": "check"
-    },
-    {
-     "key": "reviewed_date",
-     "label": "Reviewed",
-     "type": "date"
     }
    ],
    "balance": {
@@ -4204,7 +4218,7 @@
     },
     {
      "key": "shot_seconds",
-     "label": "Shot seconds",
+     "label": "Shot (seconds)",
      "type": "number"
     },
     {
@@ -4244,11 +4258,6 @@
      "required": true
     },
     {
-     "key": "kg_roasted",
-     "label": "Kg roasted",
-     "type": "number"
-    },
-    {
      "key": "process",
      "label": "Process",
      "type": "select",
@@ -4257,6 +4266,11 @@
       "Natural",
       "Honey"
      ]
+    },
+    {
+     "key": "kg_roasted",
+     "label": "Kg roasted",
+     "type": "number"
     }
    ],
    "balance": {
@@ -4278,12 +4292,6 @@
      "required": true
     },
     {
-     "key": "batch_kg",
-     "label": "Batch kg",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "roast_level",
      "label": "Roast level",
      "type": "select",
@@ -4294,15 +4302,21 @@
      ]
     },
     {
-     "key": "development_minutes",
-     "label": "Development minutes",
-     "type": "number"
-    },
-    {
      "key": "roasted_on",
      "label": "Roasted on",
      "type": "date",
      "required": true
+    },
+    {
+     "key": "batch_kg",
+     "label": "Batch (kg)",
+     "type": "number",
+     "required": true
+    },
+    {
+     "key": "development_minutes",
+     "label": "Development (minutes)",
+     "type": "number"
     }
    ],
    "balance": {
@@ -4324,12 +4338,6 @@
      "required": true
     },
     {
-     "key": "bags_shipped",
-     "label": "Bags shipped",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "grind",
      "label": "Grind",
      "type": "select",
@@ -4343,6 +4351,12 @@
      "key": "dispatch_date",
      "label": "Dispatch date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "bags_shipped",
+     "label": "Bags shipped",
+     "type": "number",
      "required": true
     }
    ],
@@ -4358,12 +4372,6 @@
    "sign": true,
    "photos": true,
    "fields": [
-    {
-     "key": "service_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
     {
      "key": "equipment",
      "label": "Equipment",
@@ -4386,6 +4394,12 @@
       "Filter change",
       "Gasket change"
      ]
+    },
+    {
+     "key": "service_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "shots_since_last",
@@ -4411,15 +4425,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "lot",
+     "label": "Coffee lot",
+     "type": "text"
+    },
+    {
      "key": "cupping_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "lot",
-     "label": "Coffee lot",
-     "type": "text"
     },
     {
      "key": "sca_score",
@@ -4427,14 +4441,14 @@
      "type": "number"
     },
     {
-     "key": "flavour_notes",
-     "label": "Flavour notes",
-     "type": "longtext"
-    },
-    {
      "key": "defects",
      "label": "Defect cups",
      "type": "number"
+    },
+    {
+     "key": "flavour_notes",
+     "label": "Flavour notes",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -4458,27 +4472,26 @@
      "required": true
     },
     {
+     "key": "baked_on",
+     "label": "Baked on",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "flour_kg",
-     "label": "Flour kg",
+     "label": "Flour (kg)",
      "type": "number",
      "required": true
     },
     {
      "key": "loaves_yield",
      "label": "Loaves yield",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "proof_minutes",
-     "label": "Proof minutes",
      "type": "number"
     },
     {
-     "key": "baked_on",
-     "label": "Baked on",
-     "type": "date",
-     "required": true
+     "key": "proof_minutes",
+     "label": "Proof (minutes)",
+     "type": "number"
     }
    ],
    "balance": {
@@ -4507,12 +4520,12 @@
     },
     {
      "key": "temperature_c",
-     "label": "Temperature c",
+     "label": "Temperature (°C)",
      "type": "number"
     },
     {
      "key": "bake_minutes",
-     "label": "Bake minutes",
+     "label": "Bake (minutes)",
      "type": "number"
     },
     {
@@ -4540,6 +4553,12 @@
      "required": true
     },
     {
+     "key": "stock_date",
+     "label": "Stock date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "units_marked_down",
      "label": "Units marked down",
      "type": "number",
@@ -4549,12 +4568,6 @@
      "key": "units_donated",
      "label": "Units donated",
      "type": "number"
-    },
-    {
-     "key": "stock_date",
-     "label": "Stock date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -4570,6 +4583,11 @@
    "photos": true,
    "fields": [
     {
+     "key": "inscription",
+     "label": "Inscription",
+     "type": "text"
+    },
+    {
      "key": "cake_type",
      "label": "Cake type",
      "type": "select",
@@ -4577,19 +4595,9 @@
       "Birthday",
       "Wedding",
       "Celebration",
-      "Custom"
+      "Custom",
+      "Other"
      ]
-    },
-    {
-     "key": "tiers",
-     "label": "Tiers",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "inscription",
-     "label": "Inscription",
-     "type": "text"
     },
     {
      "key": "pickup_date",
@@ -4598,8 +4606,14 @@
      "required": true
     },
     {
+     "key": "tiers",
+     "label": "Tiers",
+     "type": "number",
+     "required": true
+    },
+    {
      "key": "deposit",
-     "label": "Deposit",
+     "label": "Deposit amount",
      "type": "number"
     }
    ],
@@ -4622,24 +4636,24 @@
      "required": true
     },
     {
+     "key": "check_date",
+     "label": "Check date",
+     "type": "date"
+    },
+    {
+     "key": "allergen_count",
+     "label": "Allergens declared",
+     "type": "number"
+    },
+    {
      "key": "allergens",
      "label": "Allergens declared",
      "type": "text"
     },
     {
-     "key": "allergen_count",
-     "label": "Allergens",
-     "type": "number"
-    },
-    {
      "key": "label_checked",
      "label": "Label checked",
      "type": "check"
-    },
-    {
-     "key": "check_date",
-     "label": "Check date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -4655,12 +4669,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "equipment",
      "label": "Equipment",
      "type": "select",
@@ -4672,13 +4680,19 @@
      ]
     },
     {
+     "key": "check_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "set_temp_c",
-     "label": "Set temp C",
+     "label": "Set temp (°C)",
      "type": "number"
     },
     {
      "key": "actual_temp_c",
-     "label": "Actual temp C",
+     "label": "Actual temp (°C)",
      "type": "number"
     },
     {
@@ -4701,15 +4715,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "contractor",
+     "label": "Contractor",
+     "type": "text"
+    },
+    {
      "key": "visit_date",
      "label": "Visit date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "contractor",
-     "label": "Contractor",
-     "type": "text"
     },
     {
      "key": "bait_points",
@@ -4743,12 +4757,6 @@
      "required": true
     },
     {
-     "key": "guest_count",
-     "label": "Guest count",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "menu_package",
      "label": "Menu package",
      "type": "select",
@@ -4766,8 +4774,14 @@
      "required": true
     },
     {
+     "key": "guest_count",
+     "label": "Guest count",
+     "type": "number",
+     "required": true
+    },
+    {
      "key": "deposit",
-     "label": "Deposit",
+     "label": "Deposit amount",
      "type": "number"
     }
    ],
@@ -4825,6 +4839,12 @@
      "required": true
     },
     {
+     "key": "delivery_date",
+     "label": "Delivery date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "boxes_loaded",
      "label": "Boxes loaded",
      "type": "number",
@@ -4832,19 +4852,13 @@
     },
     {
      "key": "departure_temp_c",
-     "label": "Departure temp c",
+     "label": "Departure temp (°C)",
      "type": "number"
     },
     {
      "key": "arrival_temp_c",
-     "label": "Arrival temp c",
+     "label": "Arrival temp (°C)",
      "type": "number"
-    },
-    {
-     "key": "delivery_date",
-     "label": "Delivery date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -4866,6 +4880,12 @@
      "required": true
     },
     {
+     "key": "event_date",
+     "label": "Event date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "waiters",
      "label": "Waiters",
      "type": "number",
@@ -4880,12 +4900,6 @@
      "key": "hours",
      "label": "Hours",
      "type": "number"
-    },
-    {
-     "key": "event_date",
-     "label": "Event date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -4901,12 +4915,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "event",
      "label": "Event",
      "type": "text"
@@ -4917,8 +4925,14 @@
      "type": "text"
     },
     {
+     "key": "check_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "temperature_c",
-     "label": "Temperature C",
+     "label": "Temperature (°C)",
      "type": "number"
     },
     {
@@ -4941,15 +4955,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "event",
+     "label": "Event",
+     "type": "text"
+    },
+    {
      "key": "event_date",
      "label": "Event date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "event",
-     "label": "Event",
-     "type": "text"
     },
     {
      "key": "guests_with_allergies",
@@ -4986,11 +5000,6 @@
      "required": true
     },
     {
-     "key": "certificate",
-     "label": "Certificate",
-     "type": "text"
-    },
-    {
      "key": "issue_date",
      "label": "Issue date",
      "type": "date"
@@ -5002,8 +5011,13 @@
     },
     {
      "key": "hours",
-     "label": "Training hours",
+     "label": "Training (hours)",
      "type": "number"
+    },
+    {
+     "key": "certificate",
+     "label": "Certificate",
+     "type": "text"
     }
    ],
    "balance": {
@@ -5027,8 +5041,14 @@
      "required": true
     },
     {
+     "key": "trade_date",
+     "label": "Trade date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "trading_hours",
-     "label": "Trading hours",
+     "label": "Trading (hours)",
      "type": "number",
      "required": true
     },
@@ -5036,12 +5056,6 @@
      "key": "permit_number",
      "label": "Permit number",
      "type": "text"
-    },
-    {
-     "key": "trade_date",
-     "label": "Trade date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -5063,6 +5077,12 @@
      "required": true
     },
     {
+     "key": "load_date",
+     "label": "Load date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "units_loaded",
      "label": "Units loaded",
      "type": "number",
@@ -5072,12 +5092,6 @@
      "key": "units_returned",
      "label": "Units returned",
      "type": "number"
-    },
-    {
-     "key": "load_date",
-     "label": "Load date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -5093,6 +5107,11 @@
    "photos": true,
    "fields": [
     {
+     "key": "checked_on",
+     "label": "Checked on",
+     "type": "date"
+    },
+    {
      "key": "gas_bottles",
      "label": "Gas bottles",
      "type": "number",
@@ -5100,19 +5119,13 @@
     },
     {
      "key": "generator_hours",
-     "label": "Generator hours",
+     "label": "Generator (hours)",
      "type": "number"
     },
     {
      "key": "leak_test_passed",
      "label": "Leak test passed",
-     "type": "check",
-     "required": true
-    },
-    {
-     "key": "checked_on",
-     "label": "Checked on",
-     "type": "date"
+     "type": "check"
     }
    ],
    "balance": {
@@ -5134,6 +5147,12 @@
      "required": true
     },
     {
+     "key": "event_date",
+     "label": "Event date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "pitch_fee",
      "label": "Pitch fee",
      "type": "number",
@@ -5143,12 +5162,6 @@
      "key": "revenue",
      "label": "Revenue",
      "type": "number"
-    },
-    {
-     "key": "event_date",
-     "label": "Event date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -5164,12 +5177,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "unit",
      "label": "Unit",
      "type": "select",
@@ -5180,8 +5187,14 @@
      ]
     },
     {
+     "key": "check_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "temperature_c",
-     "label": "Temperature C",
+     "label": "Temperature (°C)",
      "type": "number"
     },
     {
@@ -5204,6 +5217,11 @@
    "photos": true,
    "fields": [
     {
+     "key": "issuer",
+     "label": "Issuer",
+     "type": "text"
+    },
+    {
      "key": "permit_type",
      "label": "Permit",
      "type": "select",
@@ -5213,18 +5231,9 @@
       "Food business",
       "Fire",
       "Gas safety",
-      "Event"
+      "Event",
+      "Other"
      ]
-    },
-    {
-     "key": "issuer",
-     "label": "Issuer",
-     "type": "text"
-    },
-    {
-     "key": "permit_number",
-     "label": "Permit number",
-     "type": "text"
     },
     {
      "key": "expiry_date",
@@ -5235,6 +5244,11 @@
      "key": "fee_paid",
      "label": "Fee paid",
      "type": "number"
+    },
+    {
+     "key": "permit_number",
+     "label": "Permit number",
+     "type": "text"
     }
    ],
    "balance": {
@@ -5260,8 +5274,15 @@
       "Deliveroo",
       "Uber Eats",
       "Careem",
-      "Direct"
+      "Direct",
+      "Other"
      ]
+    },
+    {
+     "key": "order_date",
+     "label": "Order date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "orders",
@@ -5271,19 +5292,13 @@
     },
     {
      "key": "cancelled",
-     "label": "Cancelled",
+     "label": "Number cancelled",
      "type": "number"
     },
     {
      "key": "commission",
      "label": "Commission",
      "type": "number"
-    },
-    {
-     "key": "order_date",
-     "label": "Order date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -5346,14 +5361,14 @@
      "required": true
     },
     {
+     "key": "handover_minutes",
+     "label": "Handover (minutes)",
+     "type": "number"
+    },
+    {
      "key": "rider_name",
      "label": "Rider name",
      "type": "text"
-    },
-    {
-     "key": "handover_minutes",
-     "label": "Handover minutes",
-     "type": "number"
     }
    ],
    "balance": {
@@ -5404,12 +5419,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "unit",
      "label": "Unit",
      "type": "select",
@@ -5421,8 +5430,14 @@
      ]
     },
     {
+     "key": "check_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "temperature_c",
-     "label": "Temperature C",
+     "label": "Temperature (°C)",
      "type": "number"
     },
     {
@@ -5456,19 +5471,19 @@
      "type": "text"
     },
     {
-     "key": "allergens",
-     "label": "Allergens",
-     "type": "text"
-    },
-    {
-     "key": "allergen_count",
-     "label": "Allergens",
-     "type": "number"
-    },
-    {
      "key": "reviewed_date",
      "label": "Reviewed",
      "type": "date"
+    },
+    {
+     "key": "allergen_count",
+     "label": "Allergens declared",
+     "type": "number"
+    },
+    {
+     "key": "allergens",
+     "label": "Allergens",
+     "type": "text"
     }
    ],
    "balance": {
@@ -5484,12 +5499,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "complaint_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "platform",
      "label": "Platform",
      "type": "text"
@@ -5503,12 +5512,19 @@
       "Cold food",
       "Wrong order",
       "Late",
-      "Quality"
+      "Quality",
+      "Other"
      ]
     },
     {
+     "key": "complaint_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "refund_amount",
-     "label": "Refund",
+     "label": "Refund amount",
      "type": "number"
     },
     {
@@ -5532,6 +5548,11 @@
    "photos": true,
    "fields": [
     {
+     "key": "replenished_by",
+     "label": "Replenished by",
+     "type": "text"
+    },
+    {
      "key": "station",
      "label": "Station",
      "type": "select",
@@ -5544,20 +5565,15 @@
      ]
     },
     {
-     "key": "trays_refilled",
-     "label": "Trays refilled",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "replenished_by",
-     "label": "Replenished by",
-     "type": "text"
-    },
-    {
      "key": "service_date",
      "label": "Service date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "trays_refilled",
+     "label": "Trays refilled",
+     "type": "number",
      "required": true
     }
    ],
@@ -5585,6 +5601,12 @@
      ]
     },
     {
+     "key": "service_date",
+     "label": "Service date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "adults",
      "label": "Adults",
      "type": "number",
@@ -5594,12 +5616,6 @@
      "key": "children",
      "label": "Children",
      "type": "number"
-    },
-    {
-     "key": "service_date",
-     "label": "Service date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -5621,21 +5637,21 @@
      "required": true
     },
     {
+     "key": "weigh_date",
+     "label": "Weigh date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "waste_kg",
-     "label": "Waste kg",
+     "label": "Waste (kg)",
      "type": "number",
      "required": true
     },
     {
      "key": "donated_kg",
-     "label": "Donated kg",
+     "label": "Donated (kg)",
      "type": "number"
-    },
-    {
-     "key": "weigh_date",
-     "label": "Weigh date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -5657,15 +5673,15 @@
      "required": true
     },
     {
-     "key": "temperature_c",
-     "label": "Temperature c",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "checked_at",
      "label": "Checked at",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "temperature_c",
+     "label": "Temperature (°C)",
+     "type": "number",
      "required": true
     },
     {
@@ -5688,15 +5704,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "station",
+     "label": "Station",
+     "type": "text"
+    },
+    {
      "key": "service_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "station",
-     "label": "Station",
-     "type": "text"
     },
     {
      "key": "dishes_labelled",
@@ -5727,10 +5743,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "clean_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
+     "key": "checked_by",
+     "label": "Checked by",
+     "type": "text"
     },
     {
      "key": "area",
@@ -5744,14 +5759,15 @@
      ]
     },
     {
+     "key": "clean_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "tasks_completed",
      "label": "Tasks completed",
      "type": "number"
-    },
-    {
-     "key": "checked_by",
-     "label": "Checked by",
-     "type": "text"
     }
    ],
    "balance": {
@@ -5775,17 +5791,6 @@
      "required": true
     },
     {
-     "key": "meals_served",
-     "label": "Meals served",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "special_diets",
-     "label": "Special diets",
-     "type": "number"
-    },
-    {
      "key": "meal",
      "label": "Meal",
      "type": "select",
@@ -5800,6 +5805,17 @@
      "label": "Serve date",
      "type": "date",
      "required": true
+    },
+    {
+     "key": "meals_served",
+     "label": "Meals served",
+     "type": "number",
+     "required": true
+    },
+    {
+     "key": "special_diets",
+     "label": "Special diets",
+     "type": "number"
     }
    ],
    "balance": {
@@ -5815,9 +5831,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "week_number",
-     "label": "Week number",
-     "type": "number",
+     "key": "main_dish",
+     "label": "Main dish",
+     "type": "text",
      "required": true
     },
     {
@@ -5835,15 +5851,15 @@
      ]
     },
     {
-     "key": "main_dish",
-     "label": "Main dish",
-     "type": "text",
-     "required": true
-    },
-    {
      "key": "calories",
      "label": "Calories",
      "type": "number"
+    },
+    {
+     "key": "week_number",
+     "label": "Week number",
+     "type": "number",
+     "required": true
     }
    ],
    "balance": {
@@ -5907,15 +5923,15 @@
      "required": true
     },
     {
-     "key": "sample_grams",
-     "label": "Sample grams",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "retained_until",
      "label": "Retained until",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "sample_grams",
+     "label": "Sample grams",
+     "type": "number",
      "required": true
     },
     {
@@ -5937,12 +5953,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "stage",
      "label": "Stage",
      "type": "select",
@@ -5955,8 +5965,14 @@
      ]
     },
     {
+     "key": "check_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "temperature_c",
-     "label": "Temperature C",
+     "label": "Temperature (°C)",
      "type": "number"
     },
     {
@@ -5984,15 +6000,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "inspector",
+     "label": "Inspector",
+     "type": "text"
+    },
+    {
      "key": "inspection_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "inspector",
-     "label": "Inspector",
-     "type": "text"
     },
     {
      "key": "rating",
@@ -6029,19 +6045,19 @@
      "required": true
     },
     {
-     "key": "allergens",
-     "label": "Allergens",
-     "type": "text"
-    },
-    {
-     "key": "allergen_count",
-     "label": "Allergens",
-     "type": "number"
-    },
-    {
      "key": "reviewed_date",
      "label": "Reviewed",
      "type": "date"
+    },
+    {
+     "key": "allergen_count",
+     "label": "Allergens declared",
+     "type": "number"
+    },
+    {
+     "key": "allergens",
+     "label": "Allergens",
+     "type": "text"
     }
    ],
    "balance": {
@@ -6063,13 +6079,13 @@
      "required": true
     },
     {
-     "key": "course",
-     "label": "Course",
-     "type": "text"
-    },
-    {
      "key": "training_date",
      "label": "Date",
+     "type": "date"
+    },
+    {
+     "key": "expiry_date",
+     "label": "Expiry",
      "type": "date"
     },
     {
@@ -6078,9 +6094,9 @@
      "type": "number"
     },
     {
-     "key": "expiry_date",
-     "label": "Expiry",
-     "type": "date"
+     "key": "course",
+     "label": "Course",
+     "type": "text"
     }
    ],
    "balance": {
@@ -6104,6 +6120,12 @@
      "required": true
     },
     {
+     "key": "delivery_time",
+     "label": "Delivery time",
+     "type": "datetime",
+     "required": true
+    },
+    {
      "key": "headcount",
      "label": "Headcount",
      "type": "number",
@@ -6113,12 +6135,6 @@
      "key": "menu_choice",
      "label": "Menu choice",
      "type": "text"
-    },
-    {
-     "key": "delivery_time",
-     "label": "Delivery time",
-     "type": "datetime",
-     "required": true
     },
     {
      "key": "cost_centre",
@@ -6145,6 +6161,12 @@
      "required": true
     },
     {
+     "key": "restock_date",
+     "label": "Restock date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "items_restocked",
      "label": "Items restocked",
      "type": "number",
@@ -6152,14 +6174,8 @@
     },
     {
      "key": "coffee_kg",
-     "label": "Coffee kg",
+     "label": "Coffee (kg)",
      "type": "number"
-    },
-    {
-     "key": "restock_date",
-     "label": "Restock date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -6181,12 +6197,6 @@
      "required": true
     },
     {
-     "key": "attendees",
-     "label": "Attendees",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "service",
      "label": "Service",
      "type": "select",
@@ -6200,6 +6210,12 @@
      "key": "service_date",
      "label": "Service date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "attendees",
+     "label": "Attendees",
+     "type": "number",
      "required": true
     }
    ],
@@ -6222,6 +6238,12 @@
      "required": true
     },
     {
+     "key": "billing_month",
+     "label": "Billing month",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "meals_billed",
      "label": "Meals billed",
      "type": "number",
@@ -6231,12 +6253,6 @@
      "key": "subsidy_amount",
      "label": "Subsidy amount",
      "type": "number"
-    },
-    {
-     "key": "billing_month",
-     "label": "Billing month",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -6252,19 +6268,19 @@
    "photos": true,
    "fields": [
     {
+     "key": "unit",
+     "label": "Unit",
+     "type": "text"
+    },
+    {
      "key": "check_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "unit",
-     "label": "Unit",
-     "type": "text"
-    },
-    {
      "key": "temperature_c",
-     "label": "Temperature C",
+     "label": "Temperature (°C)",
      "type": "number"
     },
     {
@@ -6293,19 +6309,19 @@
      "required": true
     },
     {
-     "key": "allergens",
-     "label": "Allergens",
-     "type": "text"
-    },
-    {
-     "key": "allergen_count",
-     "label": "Allergens",
-     "type": "number"
-    },
-    {
      "key": "reviewed_date",
      "label": "Reviewed",
      "type": "date"
+    },
+    {
+     "key": "allergen_count",
+     "label": "Allergens declared",
+     "type": "number"
+    },
+    {
+     "key": "allergens",
+     "label": "Allergens",
+     "type": "text"
     }
    ],
    "balance": {
@@ -6321,15 +6337,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "site",
+     "label": "Client site",
+     "type": "text"
+    },
+    {
      "key": "survey_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "site",
-     "label": "Client site",
-     "type": "text"
     },
     {
      "key": "responses",
@@ -6368,10 +6384,16 @@
      "required": true
     },
     {
-     "key": "travellers",
-     "label": "Travellers",
-     "type": "number",
-     "required": true
+     "key": "package_type",
+     "label": "Package type",
+     "type": "select",
+     "options": [
+      "Flight only",
+      "Hotel only",
+      "Package",
+      "Tailor made",
+      "Other"
+     ]
     },
     {
      "key": "departure_date",
@@ -6380,19 +6402,14 @@
      "required": true
     },
     {
-     "key": "package_type",
-     "label": "Package type",
-     "type": "select",
-     "options": [
-      "Flight only",
-      "Hotel only",
-      "Package",
-      "Tailor made"
-     ]
+     "key": "travellers",
+     "label": "Travellers",
+     "type": "number",
+     "required": true
     },
     {
      "key": "deposit",
-     "label": "Deposit",
+     "label": "Deposit amount",
      "type": "number"
     }
    ],
@@ -6421,15 +6438,15 @@
      "required": true
     },
     {
+     "key": "confirmed_on",
+     "label": "Confirmed on",
+     "type": "date"
+    },
+    {
      "key": "services_confirmed",
      "label": "Services confirmed",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "confirmed_on",
-     "label": "Confirmed on",
-     "type": "date"
     }
    ],
    "balance": {
@@ -6451,15 +6468,15 @@
      "required": true
     },
     {
-     "key": "tickets_issued",
-     "label": "Tickets issued",
-     "type": "number",
+     "key": "pnr",
+     "label": "PNR",
+     "type": "text",
      "required": true
     },
     {
-     "key": "pnr",
-     "label": "Pnr",
-     "type": "text",
+     "key": "tickets_issued",
+     "label": "Tickets issued",
+     "type": "number",
      "required": true
     },
     {
@@ -6487,6 +6504,11 @@
      "required": true
     },
     {
+     "key": "period",
+     "label": "Period",
+     "type": "date"
+    },
+    {
      "key": "commission_due",
      "label": "Commission due",
      "type": "number",
@@ -6496,11 +6518,6 @@
      "key": "commission_received",
      "label": "Commission received",
      "type": "number"
-    },
-    {
-     "key": "period",
-     "label": "Period",
-     "type": "date"
     }
    ],
    "balance": {
@@ -6516,12 +6533,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "payment_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "booking_file",
      "label": "Booking file",
      "type": "text"
@@ -6533,13 +6544,15 @@
      "options": [
       "Deposit",
       "Balance",
-      "Refund"
+      "Refund",
+      "Other"
      ]
     },
     {
-     "key": "amount",
-     "label": "Amount",
-     "type": "number"
+     "key": "payment_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "method",
@@ -6548,8 +6561,14 @@
      "options": [
       "Card",
       "Bank transfer",
-      "Cash"
+      "Cash",
+      "Other"
      ]
+    },
+    {
+     "key": "amount",
+     "label": "Amount",
+     "type": "number"
     }
    ],
    "balance": {
@@ -6565,6 +6584,11 @@
    "photos": true,
    "fields": [
     {
+     "key": "licence_number",
+     "label": "Number",
+     "type": "text"
+    },
+    {
      "key": "licence_type",
      "label": "Licence",
      "type": "select",
@@ -6573,13 +6597,9 @@
       "IATA",
       "Travel agent licence",
       "Consumer bond",
-      "ATOL"
+      "ATOL",
+      "Other"
      ]
-    },
-    {
-     "key": "licence_number",
-     "label": "Number",
-     "type": "text"
     },
     {
      "key": "expiry_date",
@@ -6613,6 +6633,12 @@
      "required": true
     },
     {
+     "key": "departure_date",
+     "label": "Departure date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "passengers",
      "label": "Passengers",
      "type": "number",
@@ -6622,12 +6648,6 @@
      "key": "guide",
      "label": "Guide",
      "type": "text"
-    },
-    {
-     "key": "departure_date",
-     "label": "Departure date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -6649,6 +6669,11 @@
      "required": true
     },
     {
+     "key": "release_date",
+     "label": "Release date",
+     "type": "date"
+    },
+    {
      "key": "rooms_contracted",
      "label": "Rooms contracted",
      "type": "number",
@@ -6658,11 +6683,6 @@
      "key": "rooms_released",
      "label": "Rooms released",
      "type": "number"
-    },
-    {
-     "key": "release_date",
-     "label": "Release date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -6728,6 +6748,12 @@
      "required": true
     },
     {
+     "key": "start_date",
+     "label": "Start date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "seats",
      "label": "Seats",
      "type": "number",
@@ -6742,12 +6768,6 @@
      "key": "rate",
      "label": "Rate",
      "type": "number"
-    },
-    {
-     "key": "start_date",
-     "label": "Start date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -6774,14 +6794,14 @@
      "type": "date"
     },
     {
-     "key": "protection_scheme",
-     "label": "Scheme",
-     "type": "text"
-    },
-    {
      "key": "passengers",
      "label": "Passengers",
      "type": "number"
+    },
+    {
+     "key": "protection_scheme",
+     "label": "Scheme",
+     "type": "text"
     },
     {
      "key": "certificate_issued",
@@ -6802,12 +6822,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "tour",
      "label": "Tour",
      "type": "text"
@@ -6823,6 +6837,12 @@
       "Delay",
       "Other"
      ]
+    },
+    {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "passengers_affected",
@@ -6848,12 +6868,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "audit_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "supplier",
      "label": "Supplier",
      "type": "text"
@@ -6866,8 +6880,15 @@
       "Hotel",
       "Coach",
       "Activity",
-      "Restaurant"
+      "Restaurant",
+      "Other"
      ]
+    },
+    {
+     "key": "audit_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "score",
@@ -6990,16 +7011,6 @@
      "required": true
     },
     {
-     "key": "passport_expiry",
-     "label": "Passport expiry",
-     "type": "date"
-    },
-    {
-     "key": "frequent_flyer",
-     "label": "Frequent flyer",
-     "type": "text"
-    },
-    {
      "key": "seat_preference",
      "label": "Seat preference",
      "type": "select",
@@ -7010,10 +7021,20 @@
      ]
     },
     {
+     "key": "passport_expiry",
+     "label": "Passport expiry",
+     "type": "date"
+    },
+    {
      "key": "trips_count",
      "label": "Trips count",
      "type": "number",
      "required": true
+    },
+    {
+     "key": "frequent_flyer",
+     "label": "Frequent flyer",
+     "type": "text"
     }
    ],
    "balance": {
@@ -7041,6 +7062,11 @@
      "required": true
     },
     {
+     "key": "expires_on",
+     "label": "Expires on",
+     "type": "date"
+    },
+    {
      "key": "credit_amount",
      "label": "Credit amount",
      "type": "number",
@@ -7050,11 +7076,6 @@
      "key": "credit_used",
      "label": "Credit used",
      "type": "number"
-    },
-    {
-     "key": "expires_on",
-     "label": "Expires on",
-     "type": "date"
     }
    ],
    "balance": {
@@ -7070,12 +7091,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "alert_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "destination",
      "label": "Destination",
      "type": "text"
@@ -7090,6 +7105,12 @@
       "High",
       "Extreme"
      ]
+    },
+    {
+     "key": "alert_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "travellers_affected",
@@ -7137,7 +7158,7 @@
     },
     {
      "key": "compliance_percent",
-     "label": "Policy compliance percent",
+     "label": "Policy compliance (%)",
      "type": "number"
     }
    ],
@@ -7162,15 +7183,16 @@
      "required": true
     },
     {
+     "key": "updated_on",
+     "label": "Updated on",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "photos_uploaded",
      "label": "Photos uploaded",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "description_updated",
-     "label": "Description updated",
-     "type": "check"
     },
     {
      "key": "channel_manager",
@@ -7178,10 +7200,9 @@
      "type": "text"
     },
     {
-     "key": "updated_on",
-     "label": "Updated on",
-     "type": "date",
-     "required": true
+     "key": "description_updated",
+     "label": "Description updated",
+     "type": "check"
     }
    ],
    "balance": {
@@ -7203,6 +7224,12 @@
      "required": true
     },
     {
+     "key": "check_date",
+     "label": "Check date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "our_rate",
      "label": "Our rate",
      "type": "number",
@@ -7217,12 +7244,6 @@
      "key": "disparity_found",
      "label": "Disparity found",
      "type": "check"
-    },
-    {
-     "key": "check_date",
-     "label": "Check date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -7252,7 +7273,8 @@
       "Date change",
       "Cancellation",
       "Name change",
-      "Upgrade"
+      "Upgrade",
+      "Other"
      ]
     },
     {
@@ -7292,7 +7314,8 @@
      "options": [
       "Chat",
       "Email",
-      "Phone"
+      "Phone",
+      "Other"
      ]
     },
     {
@@ -7320,12 +7343,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "review_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "booking_ref",
      "label": "Booking ref",
      "type": "text"
@@ -7338,13 +7355,15 @@
       "Fraud",
       "Not received",
       "Cancelled",
-      "Duplicate"
+      "Duplicate",
+      "Other"
      ]
     },
     {
-     "key": "amount",
-     "label": "Amount",
-     "type": "number"
+     "key": "review_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "outcome",
@@ -7355,6 +7374,11 @@
       "Lost",
       "Pending"
      ]
+    },
+    {
+     "key": "amount",
+     "label": "Amount",
+     "type": "number"
     }
    ],
    "balance": {
@@ -7370,15 +7394,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "partner",
+     "label": "Partner",
+     "type": "text"
+    },
+    {
      "key": "payout_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "partner",
-     "label": "Partner",
-     "type": "text"
     },
     {
      "key": "bookings",
@@ -7412,14 +7436,8 @@
    "fields": [
     {
      "key": "pnr",
-     "label": "Pnr",
+     "label": "PNR",
      "type": "text",
-     "required": true
-    },
-    {
-     "key": "passengers",
-     "label": "Passengers",
-     "type": "number",
      "required": true
     },
     {
@@ -7444,6 +7462,12 @@
       "Business",
       "First"
      ]
+    },
+    {
+     "key": "passengers",
+     "label": "Passengers",
+     "type": "number",
+     "required": true
     }
    ],
    "balance": {
@@ -7460,14 +7484,8 @@
    "fields": [
     {
      "key": "pnr",
-     "label": "Pnr",
+     "label": "PNR",
      "type": "text",
-     "required": true
-    },
-    {
-     "key": "seats_assigned",
-     "label": "Seats assigned",
-     "type": "number",
      "required": true
     },
     {
@@ -7481,6 +7499,12 @@
       "Kosher",
       "Child"
      ]
+    },
+    {
+     "key": "seats_assigned",
+     "label": "Seats assigned",
+     "type": "number",
+     "required": true
     },
     {
      "key": "wheelchair",
@@ -7542,6 +7566,12 @@
      "required": true
     },
     {
+     "key": "name_deadline",
+     "label": "Name deadline",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "seats_held",
      "label": "Seats held",
      "type": "number",
@@ -7551,12 +7581,6 @@
      "key": "seats_named",
      "label": "Seats named",
      "type": "number"
-    },
-    {
-     "key": "name_deadline",
-     "label": "Name deadline",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -7611,10 +7635,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "memo_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
+     "key": "airline",
+     "label": "Airline",
+     "type": "text"
     },
     {
      "key": "memo_type",
@@ -7622,23 +7645,25 @@
      "type": "select",
      "options": [
       "ADM",
-      "ACM"
+      "ACM",
+      "Other"
      ]
     },
     {
-     "key": "airline",
-     "label": "Airline",
-     "type": "text"
-    },
-    {
-     "key": "ticket_number",
-     "label": "Ticket",
-     "type": "text"
+     "key": "memo_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "amount",
      "label": "Amount",
      "type": "number"
+    },
+    {
+     "key": "ticket_number",
+     "label": "Ticket",
+     "type": "text"
     },
     {
      "key": "disputed",
@@ -7674,14 +7699,9 @@
       "Inside",
       "Ocean view",
       "Balcony",
-      "Suite"
+      "Suite",
+      "Other"
      ]
-    },
-    {
-     "key": "guests",
-     "label": "Guests",
-     "type": "number",
-     "required": true
     },
     {
      "key": "sailing_date",
@@ -7690,8 +7710,14 @@
      "required": true
     },
     {
+     "key": "guests",
+     "label": "Guests",
+     "type": "number",
+     "required": true
+    },
+    {
      "key": "deposit",
-     "label": "Deposit",
+     "label": "Deposit amount",
      "type": "number"
     }
    ],
@@ -7720,15 +7746,15 @@
      "required": true
     },
     {
+     "key": "excursion_date",
+     "label": "Excursion date",
+     "type": "date"
+    },
+    {
      "key": "guests",
      "label": "Guests",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "excursion_date",
-     "label": "Excursion date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -7785,15 +7811,15 @@
      "required": true
     },
     {
-     "key": "balance_due",
-     "label": "Balance due",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "due_date",
      "label": "Due date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "balance_due",
+     "label": "Balance due",
+     "type": "number",
      "required": true
     },
     {
@@ -7826,6 +7852,11 @@
      "type": "date"
     },
     {
+     "key": "passengers",
+     "label": "Passengers",
+     "type": "number"
+    },
+    {
      "key": "visa_required",
      "label": "Visa required",
      "type": "check"
@@ -7834,11 +7865,6 @@
      "key": "health_form",
      "label": "Health form submitted",
      "type": "check"
-    },
-    {
-     "key": "passengers",
-     "label": "Passengers",
-     "type": "number"
     }
    ],
    "balance": {
@@ -7854,15 +7880,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "cruise_line",
+     "label": "Cruise line",
+     "type": "text"
+    },
+    {
      "key": "sailing_date",
      "label": "Sailing date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "cruise_line",
-     "label": "Cruise line",
-     "type": "text"
     },
     {
      "key": "booking_value",
@@ -7901,12 +7927,6 @@
      "required": true
     },
     {
-     "key": "pax",
-     "label": "Pax",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "service",
      "label": "Service",
      "type": "select",
@@ -7921,6 +7941,12 @@
      "key": "job_date",
      "label": "Job date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "pax",
+     "label": "Guests (pax)",
+     "type": "number",
      "required": true
     }
    ],
@@ -7978,9 +8004,9 @@
      "required": true
     },
     {
-     "key": "service_type",
-     "label": "Service type",
-     "type": "text"
+     "key": "expiry_date",
+     "label": "Expiry date",
+     "type": "date"
     },
     {
      "key": "contract_value",
@@ -7989,9 +8015,9 @@
      "required": true
     },
     {
-     "key": "expiry_date",
-     "label": "Expiry date",
-     "type": "date"
+     "key": "service_type",
+     "label": "Service type",
+     "type": "text"
     }
    ],
    "balance": {
@@ -8013,6 +8039,11 @@
      "required": true
     },
     {
+     "key": "start_date",
+     "label": "Start date",
+     "type": "date"
+    },
+    {
      "key": "days",
      "label": "Days",
      "type": "number",
@@ -8028,11 +8059,6 @@
      "key": "theme",
      "label": "Theme",
      "type": "text"
-    },
-    {
-     "key": "start_date",
-     "label": "Start date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -8047,12 +8073,6 @@
    "sign": true,
    "photos": true,
    "fields": [
-    {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
     {
      "key": "programme",
      "label": "Programme",
@@ -8069,6 +8089,12 @@
       "Weather",
       "Other"
      ]
+    },
+    {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "guests_affected",
@@ -8094,15 +8120,20 @@
    "photos": true,
    "fields": [
     {
+     "key": "supplier",
+     "label": "Supplier",
+     "type": "text"
+    },
+    {
      "key": "audit_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "supplier",
-     "label": "Supplier",
-     "type": "text"
+     "key": "score",
+     "label": "Score",
+     "type": "number"
     },
     {
      "key": "insurance_valid",
@@ -8113,11 +8144,6 @@
      "key": "licence_valid",
      "label": "Licence valid",
      "type": "check"
-    },
-    {
-     "key": "score",
-     "label": "Score",
-     "type": "number"
     }
    ],
    "balance": {
@@ -8148,6 +8174,11 @@
      "required": true
     },
     {
+     "key": "submitted_on",
+     "label": "Submitted on",
+     "type": "date"
+    },
+    {
      "key": "visa_type",
      "label": "Visa type",
      "type": "select",
@@ -8156,7 +8187,8 @@
       "Business",
       "Student",
       "Work",
-      "Transit"
+      "Transit",
+      "Other"
      ]
     },
     {
@@ -8164,11 +8196,6 @@
      "label": "Fee",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "submitted_on",
-     "label": "Submitted on",
-     "type": "date"
     }
    ],
    "balance": {
@@ -8237,14 +8264,14 @@
      "required": true
     },
     {
-     "key": "biometrics_done",
-     "label": "Biometrics done",
-     "type": "check"
-    },
-    {
      "key": "queue_number",
      "label": "Queue number",
      "type": "number"
+    },
+    {
+     "key": "biometrics_done",
+     "label": "Biometrics done",
+     "type": "check"
     }
    ],
    "balance": {
@@ -8267,6 +8294,11 @@
      "required": true
     },
     {
+     "key": "collected_on",
+     "label": "Collected on",
+     "type": "date"
+    },
+    {
      "key": "passports_returned",
      "label": "Passports returned",
      "type": "number",
@@ -8276,11 +8308,6 @@
      "key": "visa_granted",
      "label": "Visa granted",
      "type": "check"
-    },
-    {
-     "key": "collected_on",
-     "label": "Collected on",
-     "type": "date"
     }
    ],
    "balance": {
@@ -8296,15 +8323,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "application_ref",
+     "label": "Application",
+     "type": "text"
+    },
+    {
      "key": "payment_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "application_ref",
-     "label": "Application",
-     "type": "text"
     },
     {
      "key": "embassy_fee",
@@ -8335,15 +8362,20 @@
    "photos": true,
    "fields": [
     {
+     "key": "applicant",
+     "label": "Applicant",
+     "type": "text"
+    },
+    {
      "key": "consent_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "applicant",
-     "label": "Applicant",
-     "type": "text"
+     "key": "deletion_date",
+     "label": "Deletion due",
+     "type": "date"
     },
     {
      "key": "documents_held",
@@ -8354,11 +8386,6 @@
      "key": "consent_given",
      "label": "Consent given",
      "type": "check"
-    },
-    {
-     "key": "deletion_date",
-     "label": "Deletion due",
-     "type": "date"
     }
    ],
    "balance": {
@@ -8393,12 +8420,6 @@
      ]
     },
     {
-     "key": "premium",
-     "label": "Premium",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "trip_start",
      "label": "Trip start",
      "type": "date",
@@ -8408,6 +8429,12 @@
      "key": "trip_end",
      "label": "Trip end",
      "type": "date"
+    },
+    {
+     "key": "premium",
+     "label": "Premium",
+     "type": "number",
+     "required": true
     }
    ],
    "balance": {
@@ -8436,7 +8463,8 @@
       "Medical",
       "Baggage",
       "Cancellation",
-      "Delay"
+      "Delay",
+      "Other"
      ]
     },
     {
@@ -8470,20 +8498,19 @@
      "required": true
     },
     {
-     "key": "conditions",
-     "label": "Conditions",
-     "type": "longtext",
-     "required": true
-    },
-    {
      "key": "loading_percent",
-     "label": "Loading percent",
+     "label": "Loading (%)",
      "type": "number"
     },
     {
      "key": "accepted",
      "label": "Accepted",
      "type": "check"
+    },
+    {
+     "key": "conditions",
+     "label": "Conditions",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -8513,7 +8540,7 @@
     },
     {
      "key": "call_minutes",
-     "label": "Call minutes",
+     "label": "Call (minutes)",
      "type": "number",
      "required": true
     },
@@ -8542,12 +8569,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "complaint_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "policy_number",
      "label": "Policy",
      "type": "text"
@@ -8560,8 +8581,15 @@
       "Claim decline",
       "Delay",
       "Service",
-      "Sales"
+      "Sales",
+      "Other"
      ]
+    },
+    {
+     "key": "complaint_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "compensation",
@@ -8587,15 +8615,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "insurer",
+     "label": "Insurer",
+     "type": "text"
+    },
+    {
      "key": "period",
      "label": "Period",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "insurer",
-     "label": "Insurer",
-     "type": "text"
     },
     {
      "key": "policies_sold",
@@ -8626,12 +8654,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "referral_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "claim_ref",
      "label": "Claim",
      "type": "text"
@@ -8648,9 +8670,10 @@
      ]
     },
     {
-     "key": "amount",
-     "label": "Amount",
-     "type": "number"
+     "key": "referral_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "outcome",
@@ -8661,6 +8684,11 @@
       "Declined",
       "Investigating"
      ]
+    },
+    {
+     "key": "amount",
+     "label": "Amount",
+     "type": "number"
     }
    ],
    "balance": {
@@ -8684,8 +8712,20 @@
      "required": true
     },
     {
+     "key": "activity",
+     "label": "Activity",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "activity_date",
+     "label": "Activity date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "age",
-     "label": "Age",
+     "label": "Age (years)",
      "type": "number",
      "required": true
     },
@@ -8697,20 +8737,7 @@
     {
      "key": "waiver_signed",
      "label": "Waiver signed",
-     "type": "check",
-     "required": true
-    },
-    {
-     "key": "activity",
-     "label": "Activity",
-     "type": "text",
-     "required": true
-    },
-    {
-     "key": "activity_date",
-     "label": "Activity date",
-     "type": "date",
-     "required": true
+     "type": "check"
     }
    ],
    "balance": {
@@ -8774,12 +8801,6 @@
      "required": true
     },
     {
-     "key": "participants",
-     "label": "Participants",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "guide",
      "label": "Guide",
      "type": "text",
@@ -8801,6 +8822,12 @@
       "Rain",
       "Storm"
      ]
+    },
+    {
+     "key": "participants",
+     "label": "Participants",
+     "type": "number",
+     "required": true
     }
    ],
    "balance": {
@@ -8822,6 +8849,11 @@
      "required": true
     },
     {
+     "key": "retire_date",
+     "label": "Retire date",
+     "type": "date"
+    },
+    {
      "key": "uses_since_inspection",
      "label": "Uses since inspection",
      "type": "number",
@@ -8831,11 +8863,6 @@
      "key": "passed",
      "label": "Passed",
      "type": "check"
-    },
-    {
-     "key": "retire_date",
-     "label": "Retire date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -8851,12 +8878,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "activity",
      "label": "Activity",
      "type": "text"
@@ -8871,6 +8892,12 @@
       "Serious",
       "Fatal"
      ]
+    },
+    {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "persons_involved",
@@ -8954,12 +8981,6 @@
      "required": true
     },
     {
-     "key": "guests",
-     "label": "Guests",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "language",
      "label": "Language",
      "type": "select",
@@ -8976,6 +8997,12 @@
      "label": "Walk date",
      "type": "date",
      "required": true
+    },
+    {
+     "key": "guests",
+     "label": "Guests",
+     "type": "number",
+     "required": true
     }
    ],
    "balance": {
@@ -8991,6 +9018,11 @@
    "photos": true,
    "fields": [
     {
+     "key": "artisan",
+     "label": "Artisan",
+     "type": "text"
+    },
+    {
      "key": "craft",
      "label": "Craft",
      "type": "select",
@@ -9003,20 +9035,15 @@
      ]
     },
     {
-     "key": "participants",
-     "label": "Participants",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "artisan",
-     "label": "Artisan",
-     "type": "text"
-    },
-    {
      "key": "session_date",
      "label": "Session date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "participants",
+     "label": "Participants",
+     "type": "number",
      "required": true
     }
    ],
@@ -9045,15 +9072,15 @@
      "required": true
     },
     {
+     "key": "licence_expiry",
+     "label": "Licence expiry",
+     "type": "date"
+    },
+    {
      "key": "languages",
      "label": "Languages",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "licence_expiry",
-     "label": "Licence expiry",
-     "type": "date"
     }
    ],
    "balance": {
@@ -9075,6 +9102,11 @@
      "required": true
     },
     {
+     "key": "event_date",
+     "label": "Event date",
+     "type": "date"
+    },
+    {
      "key": "tickets_sold",
      "label": "Tickets sold",
      "type": "number",
@@ -9084,11 +9116,6 @@
      "key": "ticket_price",
      "label": "Ticket price",
      "type": "number"
-    },
-    {
-     "key": "event_date",
-     "label": "Event date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -9104,15 +9131,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "tour",
+     "label": "Tour",
+     "type": "text"
+    },
+    {
      "key": "visit_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "tour",
-     "label": "Tour",
-     "type": "text"
     },
     {
      "key": "rating",
@@ -9139,12 +9166,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "tour",
      "label": "Tour",
      "type": "text"
@@ -9159,6 +9180,12 @@
       "Theft",
       "Other"
      ]
+    },
+    {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "guests_affected",
@@ -9233,15 +9260,15 @@
      "required": true
     },
     {
-     "key": "companions",
-     "label": "Companions",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "arrival_date",
      "label": "Arrival date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "companions",
+     "label": "Companions",
+     "type": "number",
      "required": true
     },
     {
@@ -9275,15 +9302,15 @@
      "required": true
     },
     {
+     "key": "quote_valid_until",
+     "label": "Quote valid until",
+     "type": "date"
+    },
+    {
      "key": "quote_amount",
      "label": "Quote amount",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "quote_valid_until",
-     "label": "Quote valid until",
-     "type": "date"
     }
    ],
    "balance": {
@@ -9305,12 +9332,6 @@
      "required": true
     },
     {
-     "key": "days_after_procedure",
-     "label": "Days after procedure",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "recovery",
      "label": "Recovery",
      "type": "select",
@@ -9319,6 +9340,12 @@
       "Concern",
       "Complication"
      ]
+    },
+    {
+     "key": "days_after_procedure",
+     "label": "Days after procedure",
+     "type": "number",
+     "required": true
     },
     {
      "key": "doctor_notes",
@@ -9339,15 +9366,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "records",
+     "label": "Records",
+     "type": "text"
+    },
+    {
      "key": "transfer_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "records",
-     "label": "Records",
-     "type": "text"
     },
     {
      "key": "pages",
@@ -9355,14 +9382,14 @@
      "type": "number"
     },
     {
-     "key": "consent_signed",
-     "label": "Patient consent signed",
-     "type": "check"
-    },
-    {
      "key": "sent_to",
      "label": "Sent to",
      "type": "text"
+    },
+    {
+     "key": "consent_signed",
+     "label": "Patient consent signed",
+     "type": "check"
     }
    ],
    "balance": {
@@ -9378,25 +9405,25 @@
    "photos": true,
    "fields": [
     {
+     "key": "procedure",
+     "label": "Procedure",
+     "type": "text"
+    },
+    {
      "key": "consent_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "procedure",
-     "label": "Procedure",
-     "type": "text"
+     "key": "facilitator_fee",
+     "label": "Facilitator fee",
+     "type": "number"
     },
     {
      "key": "risks_explained",
      "label": "Risks explained",
      "type": "check"
-    },
-    {
-     "key": "facilitator_fee",
-     "label": "Facilitator fee",
-     "type": "number"
     },
     {
      "key": "fee_disclosed",
@@ -9457,12 +9484,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "report_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "procedure",
      "label": "Procedure",
      "type": "text"
@@ -9474,8 +9495,15 @@
      "options": [
       "Complication",
       "Complaint",
-      "Readmission"
+      "Readmission",
+      "Other"
      ]
+    },
+    {
+     "key": "report_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "cost_incurred",
@@ -9551,6 +9579,12 @@
      "required": true
     },
     {
+     "key": "departure_date",
+     "label": "Departure date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "pilgrims",
      "label": "Pilgrims",
      "type": "number",
@@ -9565,12 +9599,6 @@
      "key": "hotel_madinah",
      "label": "Hotel madinah",
      "type": "text"
-    },
-    {
-     "key": "departure_date",
-     "label": "Departure date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -9592,12 +9620,6 @@
      "required": true
     },
     {
-     "key": "pilgrims_boarded",
-     "label": "Pilgrims boarded",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "route",
      "label": "Route",
      "type": "select",
@@ -9612,6 +9634,12 @@
      "key": "trip_date",
      "label": "Trip date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "pilgrims_boarded",
+     "label": "Pilgrims boarded",
+     "type": "number",
      "required": true
     }
    ],
@@ -9634,6 +9662,12 @@
      "required": true
     },
     {
+     "key": "tour_date",
+     "label": "Tour date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "pilgrims",
      "label": "Pilgrims",
      "type": "number",
@@ -9643,12 +9677,6 @@
      "key": "guide",
      "label": "Guide",
      "type": "text"
-    },
-    {
-     "key": "tour_date",
-     "label": "Tour date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -9670,19 +9698,19 @@
      "required": true
     },
     {
-     "key": "meningitis_vaccine",
-     "label": "Meningitis vaccine",
-     "type": "check"
-    },
-    {
      "key": "vaccine_date",
      "label": "Vaccine date",
      "type": "date"
     },
     {
      "key": "age",
-     "label": "Age",
+     "label": "Age (years)",
      "type": "number"
+    },
+    {
+     "key": "meningitis_vaccine",
+     "label": "Meningitis vaccine",
+     "type": "check"
     },
     {
      "key": "medical_conditions",
@@ -9704,12 +9732,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "group",
      "label": "Group",
      "type": "text"
@@ -9722,8 +9744,15 @@
       "Lost pilgrim",
       "Medical",
       "Heat stroke",
-      "Theft"
+      "Theft",
+      "Other"
      ]
+    },
+    {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "pilgrims_affected",
@@ -9755,9 +9784,9 @@
      "required": true
     },
     {
-     "key": "licence_number",
-     "label": "Licence",
-     "type": "text"
+     "key": "expiry_date",
+     "label": "Expiry",
+     "type": "date"
     },
     {
      "key": "quota_allocated",
@@ -9770,9 +9799,9 @@
      "type": "number"
     },
     {
-     "key": "expiry_date",
-     "label": "Expiry",
-     "type": "date"
+     "key": "licence_number",
+     "label": "Licence",
+     "type": "text"
     }
    ],
    "balance": {
@@ -9796,6 +9825,12 @@
      "required": true
     },
     {
+     "key": "log_date",
+     "label": "Log date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "visitors",
      "label": "Visitors",
      "type": "number",
@@ -9805,12 +9840,6 @@
      "key": "daily_limit",
      "label": "Daily limit",
      "type": "number"
-    },
-    {
-     "key": "log_date",
-     "label": "Log date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -9832,6 +9861,12 @@
      "required": true
     },
     {
+     "key": "sighting_date",
+     "label": "Sighting date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "individuals",
      "label": "Individuals",
      "type": "number",
@@ -9841,12 +9876,6 @@
      "key": "location",
      "label": "Location",
      "type": "text"
-    },
-    {
-     "key": "sighting_date",
-     "label": "Sighting date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -9868,6 +9897,11 @@
      "required": true
     },
     {
+     "key": "paid_on",
+     "label": "Paid on",
+     "type": "date"
+    },
+    {
      "key": "amount_paid",
      "label": "Amount paid",
      "type": "number",
@@ -9877,11 +9911,6 @@
      "key": "project_funded",
      "label": "Project funded",
      "type": "text"
-    },
-    {
-     "key": "paid_on",
-     "label": "Paid on",
-     "type": "date"
     }
    ],
    "balance": {
@@ -9903,6 +9932,12 @@
      "required": true
     },
     {
+     "key": "report_date",
+     "label": "Report date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "erosion_points",
      "label": "Erosion points",
      "type": "number",
@@ -9912,12 +9947,6 @@
      "key": "trail_closed",
      "label": "Trail closed",
      "type": "check"
-    },
-    {
-     "key": "report_date",
-     "label": "Report date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -9933,15 +9962,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "group",
+     "label": "Group",
+     "type": "text"
+    },
+    {
      "key": "visit_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "group",
-     "label": "Group",
-     "type": "text"
     },
     {
      "key": "visitors",
@@ -9978,24 +10007,24 @@
      "required": true
     },
     {
-     "key": "certificate",
-     "label": "Certificate",
-     "type": "text"
-    },
-    {
      "key": "expiry_date",
      "label": "Expiry",
      "type": "date"
     },
     {
-     "key": "first_aid_valid",
-     "label": "First aid valid",
-     "type": "check"
-    },
-    {
      "key": "hours_logged",
      "label": "Hours",
      "type": "number"
+    },
+    {
+     "key": "certificate",
+     "label": "Certificate",
+     "type": "text"
+    },
+    {
+     "key": "first_aid_valid",
+     "label": "First aid valid",
+     "type": "check"
     }
    ],
    "balance": {
@@ -10019,6 +10048,12 @@
      "required": true
     },
     {
+     "key": "start_date",
+     "label": "Start date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "days",
      "label": "Days",
      "type": "number",
@@ -10033,12 +10068,6 @@
      "key": "private_jet",
      "label": "Private jet",
      "type": "check"
-    },
-    {
-     "key": "start_date",
-     "label": "Start date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -10060,12 +10089,6 @@
      "required": true
     },
     {
-     "key": "request",
-     "label": "Request",
-     "type": "longtext",
-     "required": true
-    },
-    {
      "key": "vendors_contacted",
      "label": "Vendors contacted",
      "type": "number",
@@ -10075,6 +10098,11 @@
      "key": "fulfilled",
      "label": "Fulfilled",
      "type": "check"
+    },
+    {
+     "key": "request",
+     "label": "Request",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -10131,12 +10159,6 @@
      "required": true
     },
     {
-     "key": "preferences",
-     "label": "Preferences",
-     "type": "longtext",
-     "required": true
-    },
-    {
      "key": "trips_booked",
      "label": "Trips booked",
      "type": "number",
@@ -10146,6 +10168,11 @@
      "key": "favourite_destinations",
      "label": "Favourite destinations",
      "type": "text"
+    },
+    {
+     "key": "preferences",
+     "label": "Preferences",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -10161,25 +10188,25 @@
    "photos": true,
    "fields": [
     {
+     "key": "supplier",
+     "label": "Supplier",
+     "type": "text"
+    },
+    {
      "key": "vetting_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "supplier",
-     "label": "Supplier",
-     "type": "text"
+     "key": "inspection_score",
+     "label": "Inspection score",
+     "type": "number"
     },
     {
      "key": "insurance_valid",
      "label": "Insurance valid",
      "type": "check"
-    },
-    {
-     "key": "inspection_score",
-     "label": "Inspection score",
-     "type": "number"
     },
     {
      "key": "approved",
@@ -10201,25 +10228,25 @@
    "photos": true,
    "fields": [
     {
+     "key": "client",
+     "label": "Client",
+     "type": "text"
+    },
+    {
      "key": "signed_date",
      "label": "Signed",
      "type": "date",
      "required": true
     },
     {
-     "key": "client",
-     "label": "Client",
-     "type": "text"
+     "key": "expiry_date",
+     "label": "Expiry",
+     "type": "date"
     },
     {
      "key": "staff_bound",
      "label": "Staff bound",
      "type": "number"
-    },
-    {
-     "key": "expiry_date",
-     "label": "Expiry",
-     "type": "date"
     }
    ],
    "balance": {
@@ -10243,11 +10270,6 @@
      "required": true
     },
     {
-     "key": "company",
-     "label": "Company",
-     "type": "text"
-    },
-    {
      "key": "badge_type",
      "label": "Badge type",
      "type": "select",
@@ -10255,8 +10277,14 @@
       "Delegate",
       "Speaker",
       "Exhibitor",
-      "Press"
+      "Press",
+      "Other"
      ]
+    },
+    {
+     "key": "registered_on",
+     "label": "Registered on",
+     "type": "date"
     },
     {
      "key": "sessions",
@@ -10265,9 +10293,9 @@
      "required": true
     },
     {
-     "key": "registered_on",
-     "label": "Registered on",
-     "type": "date"
+     "key": "company",
+     "label": "Company",
+     "type": "text"
     }
    ],
    "balance": {
@@ -10295,14 +10323,14 @@
      "required": true
     },
     {
-     "key": "stand_number",
-     "label": "Stand number",
-     "type": "text"
-    },
-    {
      "key": "rate",
      "label": "Rate",
      "type": "number"
+    },
+    {
+     "key": "stand_number",
+     "label": "Stand number",
+     "type": "text"
     }
    ],
    "balance": {
@@ -10324,6 +10352,11 @@
      "required": true
     },
     {
+     "key": "cutoff_date",
+     "label": "Cutoff date",
+     "type": "date"
+    },
+    {
      "key": "rooms_blocked",
      "label": "Rooms blocked",
      "type": "number",
@@ -10333,11 +10366,6 @@
      "key": "rooms_picked_up",
      "label": "Rooms picked up",
      "type": "number"
-    },
-    {
-     "key": "cutoff_date",
-     "label": "Cutoff date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -10365,15 +10393,15 @@
      "required": true
     },
     {
-     "key": "passengers",
-     "label": "Passengers",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "arrival_date",
      "label": "Arrival date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "passengers",
+     "label": "Passengers",
+     "type": "number",
      "required": true
     }
    ],
@@ -10390,12 +10418,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "event_date",
-     "label": "Event date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "delegate",
      "label": "Delegate",
      "type": "text"
@@ -10409,8 +10431,15 @@
       "Speaker",
       "Exhibitor",
       "VIP",
-      "Press"
+      "Press",
+      "Other"
      ]
+    },
+    {
+     "key": "event_date",
+     "label": "Event date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "scans",
@@ -10431,15 +10460,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "venue",
+     "label": "Venue",
+     "type": "text"
+    },
+    {
      "key": "event_date",
      "label": "Event date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "venue",
-     "label": "Venue",
-     "type": "text"
     },
     {
      "key": "capacity",
@@ -10478,31 +10507,32 @@
      "required": true
     },
     {
-     "key": "fans",
-     "label": "Fans",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "ticket_category",
      "label": "Ticket category",
      "type": "select",
      "options": [
       "Standard",
       "Premium",
-      "Hospitality"
+      "Hospitality",
+      "Other"
      ]
-    },
-    {
-     "key": "package_price",
-     "label": "Package price",
-     "type": "number"
     },
     {
      "key": "event_date",
      "label": "Event date",
      "type": "date",
      "required": true
+    },
+    {
+     "key": "fans",
+     "label": "Fans",
+     "type": "number",
+     "required": true
+    },
+    {
+     "key": "package_price",
+     "label": "Package price",
+     "type": "number"
     }
    ],
    "balance": {
@@ -10524,6 +10554,12 @@
      "required": true
     },
     {
+     "key": "departure_date",
+     "label": "Departure date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "travelling_party",
      "label": "Travelling party",
      "type": "number",
@@ -10533,12 +10569,6 @@
      "key": "kit_bags",
      "label": "Kit bags",
      "type": "number"
-    },
-    {
-     "key": "departure_date",
-     "label": "Departure date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -10603,6 +10633,11 @@
      "required": true
     },
     {
+     "key": "match_date",
+     "label": "Match date",
+     "type": "date"
+    },
+    {
      "key": "capacity",
      "label": "Capacity",
      "type": "number",
@@ -10610,13 +10645,8 @@
     },
     {
      "key": "sold",
-     "label": "Sold",
+     "label": "Units sold",
      "type": "number"
-    },
-    {
-     "key": "match_date",
-     "label": "Match date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -10643,6 +10673,11 @@
      "type": "text"
     },
     {
+     "key": "age",
+     "label": "Age (years)",
+     "type": "number"
+    },
+    {
      "key": "waiver_signed",
      "label": "Waiver signed",
      "type": "check"
@@ -10651,11 +10686,6 @@
      "key": "medical_cleared",
      "label": "Medical cleared",
      "type": "check"
-    },
-    {
-     "key": "age",
-     "label": "Age",
-     "type": "number"
     }
    ],
    "balance": {
@@ -10672,12 +10702,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "group",
      "label": "Group",
      "type": "text"
@@ -10690,12 +10714,19 @@
       "Injury",
       "Delay",
       "Lost baggage",
-      "Medical"
+      "Medical",
+      "Other"
      ]
     },
     {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "persons_affected",
-     "label": "Persons",
+     "label": "People",
      "type": "number"
     },
     {
@@ -10725,6 +10756,12 @@
      "required": true
     },
     {
+     "key": "count_date",
+     "label": "Count date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "visitors",
      "label": "Visitors",
      "type": "number",
@@ -10734,12 +10771,6 @@
      "key": "school_groups",
      "label": "School groups",
      "type": "number"
-    },
-    {
-     "key": "count_date",
-     "label": "Count date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -10761,6 +10792,12 @@
      "required": true
     },
     {
+     "key": "inspection_date",
+     "label": "Inspection date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "defects_noted",
      "label": "Defects noted",
      "type": "number",
@@ -10770,12 +10807,6 @@
      "key": "reported_to_authority",
      "label": "Reported to authority",
      "type": "check"
-    },
-    {
-     "key": "inspection_date",
-     "label": "Inspection date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -10803,6 +10834,12 @@
      ]
     },
     {
+     "key": "rental_date",
+     "label": "Rental date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "units_out",
      "label": "Units out",
      "type": "number",
@@ -10812,12 +10849,6 @@
      "key": "units_returned",
      "label": "Units returned",
      "type": "number"
-    },
-    {
-     "key": "rental_date",
-     "label": "Rental date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -10845,15 +10876,15 @@
      "required": true
     },
     {
+     "key": "valid_until",
+     "label": "Valid until",
+     "type": "date"
+    },
+    {
      "key": "groups_allowed",
      "label": "Groups allowed",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "valid_until",
-     "label": "Valid until",
-     "type": "date"
     }
    ],
    "balance": {
@@ -10869,12 +10900,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "location",
      "label": "Location",
      "type": "text"
@@ -10887,12 +10912,19 @@
       "Fall",
       "Medical",
       "Vandalism",
-      "Theft"
+      "Theft",
+      "Other"
      ]
     },
     {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "persons_involved",
-     "label": "Persons",
+     "label": "People",
      "type": "number"
     },
     {
@@ -10914,12 +10946,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "survey_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "structure",
      "label": "Structure",
      "type": "text"
@@ -10936,13 +10962,19 @@
      ]
     },
     {
+     "key": "survey_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "cracks_recorded",
      "label": "Cracks recorded",
      "type": "number"
     },
     {
      "key": "humidity_percent",
-     "label": "Humidity percent",
+     "label": "Humidity (%)",
      "type": "number"
     }
    ],
@@ -10967,6 +10999,12 @@
      "required": true
     },
     {
+     "key": "trip_date",
+     "label": "Trip date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "guests",
      "label": "Guests",
      "type": "number",
@@ -10981,12 +11019,6 @@
      "key": "driver",
      "label": "Driver",
      "type": "text"
-    },
-    {
-     "key": "trip_date",
-     "label": "Trip date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -11008,8 +11040,14 @@
      "required": true
     },
     {
+     "key": "checked_on",
+     "label": "Checked on",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "tyre_pressure_psi",
-     "label": "Tyre pressure psi",
+     "label": "Tyre pressure (PSI)",
      "type": "number",
      "required": true
     },
@@ -11017,12 +11055,6 @@
      "key": "recovery_kit",
      "label": "Recovery kit",
      "type": "check"
-    },
-    {
-     "key": "checked_on",
-     "label": "Checked on",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -11044,6 +11076,12 @@
      "required": true
     },
     {
+     "key": "night_date",
+     "label": "Night date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "tents_occupied",
      "label": "Tents occupied",
      "type": "number",
@@ -11053,12 +11091,6 @@
      "key": "tents_total",
      "label": "Tents total",
      "type": "number"
-    },
-    {
-     "key": "night_date",
-     "label": "Night date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -11074,6 +11106,11 @@
    "photos": true,
    "fields": [
     {
+     "key": "handler",
+     "label": "Handler",
+     "type": "text"
+    },
+    {
      "key": "activity",
      "label": "Activity",
      "type": "select",
@@ -11085,20 +11122,15 @@
      ]
     },
     {
-     "key": "participants",
-     "label": "Participants",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "handler",
-     "label": "Handler",
-     "type": "text"
-    },
-    {
      "key": "session_date",
      "label": "Session date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "participants",
+     "label": "Participants",
+     "type": "number",
      "required": true
     }
    ],
@@ -11115,15 +11147,20 @@
    "photos": true,
    "fields": [
     {
+     "key": "guest",
+     "label": "Guest",
+     "type": "text"
+    },
+    {
      "key": "trip_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "guest",
-     "label": "Guest",
-     "type": "text"
+     "key": "passengers",
+     "label": "Passengers",
+     "type": "number"
     },
     {
      "key": "waiver_signed",
@@ -11134,11 +11171,6 @@
      "key": "health_declared",
      "label": "Health declared",
      "type": "check"
-    },
-    {
-     "key": "passengers",
-     "label": "Passengers",
-     "type": "number"
     }
    ],
    "balance": {
@@ -11154,12 +11186,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "vehicle",
      "label": "Vehicle",
      "type": "text"
@@ -11172,8 +11198,15 @@
       "Rollover",
       "Stuck",
       "Heat exhaustion",
-      "Animal injury"
+      "Animal injury",
+      "Other"
      ]
+    },
+    {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "persons_injured",
@@ -11253,14 +11286,9 @@
     },
     {
      "key": "max_depth_m",
-     "label": "Max depth m",
+     "label": "Max depth (m)",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "bottom_minutes",
-     "label": "Bottom minutes",
-     "type": "number"
     },
     {
      "key": "certification",
@@ -11272,6 +11300,11 @@
       "Rescue",
       "Divemaster"
      ]
+    },
+    {
+     "key": "bottom_minutes",
+     "label": "Bottom (minutes)",
+     "type": "number"
     }
    ],
    "balance": {
@@ -11294,6 +11327,12 @@
      "required": true
     },
     {
+     "key": "departure_time",
+     "label": "Departure time",
+     "type": "datetime",
+     "required": true
+    },
+    {
      "key": "passengers",
      "label": "Passengers",
      "type": "number",
@@ -11303,12 +11342,6 @@
      "key": "life_jackets_issued",
      "label": "Life jackets issued",
      "type": "number"
-    },
-    {
-     "key": "departure_time",
-     "label": "Departure time",
-     "type": "datetime",
-     "required": true
     }
    ],
    "balance": {
@@ -11330,12 +11363,6 @@
      "required": true
     },
     {
-     "key": "fill_bar",
-     "label": "Fill bar",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "gas",
      "label": "Gas",
      "type": "select",
@@ -11344,6 +11371,12 @@
       "Nitrox 32",
       "Nitrox 36"
      ]
+    },
+    {
+     "key": "fill_bar",
+     "label": "Fill bar",
+     "type": "number",
+     "required": true
     },
     {
      "key": "filled_by",
@@ -11370,12 +11403,6 @@
      "required": true
     },
     {
-     "key": "visibility_m",
-     "label": "Visibility m",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "current",
      "label": "Current",
      "type": "select",
@@ -11384,6 +11411,12 @@
       "Mild",
       "Strong"
      ]
+    },
+    {
+     "key": "visibility_m",
+     "label": "Visibility (m)",
+     "type": "number",
+     "required": true
     },
     {
      "key": "trip_cancelled",
@@ -11404,12 +11437,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "dive_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "diver",
      "label": "Diver",
      "type": "text"
@@ -11427,14 +11454,20 @@
      ]
     },
     {
-     "key": "medical_cleared",
-     "label": "Medical cleared",
-     "type": "check"
+     "key": "dive_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "dives_logged",
      "label": "Dives logged",
      "type": "number"
+    },
+    {
+     "key": "medical_cleared",
+     "label": "Medical cleared",
+     "type": "check"
     }
    ],
    "balance": {
@@ -11450,24 +11483,24 @@
    "photos": true,
    "fields": [
     {
+     "key": "compressor",
+     "label": "Compressor",
+     "type": "text"
+    },
+    {
      "key": "test_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "compressor",
-     "label": "Compressor",
-     "type": "text"
-    },
-    {
      "key": "co_ppm",
-     "label": "CO ppm",
+     "label": "CO (ppm)",
      "type": "number"
     },
     {
      "key": "filter_hours",
-     "label": "Filter hours",
+     "label": "Filter (hours)",
      "type": "number"
     },
     {
@@ -11489,12 +11522,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "site",
      "label": "Site",
      "type": "text"
@@ -11508,8 +11535,15 @@
       "DCS symptoms",
       "Lost diver",
       "Marine injury",
-      "Equipment failure"
+      "Equipment failure",
+      "Other"
      ]
+    },
+    {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "divers_affected",
@@ -11540,10 +11574,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "service_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
+     "key": "serial",
+     "label": "Serial",
+     "type": "text"
     },
     {
      "key": "equipment",
@@ -11557,19 +11590,20 @@
      ]
     },
     {
-     "key": "serial",
-     "label": "Serial",
-     "type": "text"
-    },
-    {
-     "key": "dives_since_service",
-     "label": "Dives since service",
-     "type": "number"
+     "key": "service_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "next_due",
      "label": "Next due",
      "type": "date"
+    },
+    {
+     "key": "dives_since_service",
+     "label": "Dives since service",
+     "type": "number"
     }
    ],
    "balance": {
@@ -11593,15 +11627,15 @@
      "required": true
     },
     {
-     "key": "cycles_run",
-     "label": "Cycles run",
-     "type": "number",
+     "key": "inspection_date",
+     "label": "Inspection date",
+     "type": "date",
      "required": true
     },
     {
-     "key": "passed",
-     "label": "Passed",
-     "type": "check",
+     "key": "cycles_run",
+     "label": "Cycles run",
+     "type": "number",
      "required": true
     },
     {
@@ -11610,10 +11644,9 @@
      "type": "text"
     },
     {
-     "key": "inspection_date",
-     "label": "Inspection date",
-     "type": "date",
-     "required": true
+     "key": "passed",
+     "label": "Passed",
+     "type": "check"
     }
    ],
    "balance": {
@@ -11635,6 +11668,12 @@
      "required": true
     },
     {
+     "key": "log_date",
+     "label": "Log date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "riders",
      "label": "Riders",
      "type": "number",
@@ -11642,14 +11681,8 @@
     },
     {
      "key": "downtime_minutes",
-     "label": "Downtime minutes",
+     "label": "Downtime (minutes)",
      "type": "number"
-    },
-    {
-     "key": "log_date",
-     "label": "Log date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -11671,12 +11704,6 @@
      "required": true
     },
     {
-     "key": "visits",
-     "label": "Visits",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "pass_tier",
      "label": "Pass tier",
      "type": "select",
@@ -11690,6 +11717,12 @@
      "key": "expiry",
      "label": "Expiry",
      "type": "date"
+    },
+    {
+     "key": "visits",
+     "label": "Visits",
+     "type": "number",
+     "required": true
     }
    ],
    "balance": {
@@ -11712,7 +11745,7 @@
     },
     {
      "key": "age",
-     "label": "Age",
+     "label": "Age (years)",
      "type": "number",
      "required": true
     },
@@ -11741,12 +11774,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "ride",
      "label": "Ride or area",
      "type": "text"
@@ -11759,12 +11786,19 @@
       "Minor",
       "First aid",
       "Hospital",
-      "Serious"
+      "Serious",
+      "Other"
      ]
     },
     {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "persons",
-     "label": "Persons",
+     "label": "People",
      "type": "number"
     },
     {
@@ -11797,11 +11831,6 @@
      "required": true
     },
     {
-     "key": "ride",
-     "label": "Ride",
-     "type": "text"
-    },
-    {
      "key": "training_date",
      "label": "Date",
      "type": "date"
@@ -11810,6 +11839,11 @@
      "key": "hours",
      "label": "Hours",
      "type": "number"
+    },
+    {
+     "key": "ride",
+     "label": "Ride",
+     "type": "text"
     },
     {
      "key": "signed_off",
@@ -11830,19 +11864,19 @@
    "photos": true,
    "fields": [
     {
+     "key": "outlet",
+     "label": "Outlet",
+     "type": "text"
+    },
+    {
      "key": "check_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "outlet",
-     "label": "Outlet",
-     "type": "text"
-    },
-    {
      "key": "temperature_c",
-     "label": "Temperature C",
+     "label": "Temperature (°C)",
      "type": "number"
     },
     {
@@ -11873,22 +11907,21 @@
      "required": true
     },
     {
+     "key": "tested_at",
+     "label": "Tested at",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "chlorine_ppm",
-     "label": "Chlorine ppm",
+     "label": "Chlorine (ppm)",
      "type": "number",
      "required": true
     },
     {
      "key": "ph",
-     "label": "Ph",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "tested_at",
-     "label": "Tested at",
-     "type": "date",
-     "required": true
+     "label": "pH",
+     "type": "number"
     },
     {
      "key": "tester",
@@ -11922,15 +11955,15 @@
      "required": true
     },
     {
-     "key": "minutes_on_station",
-     "label": "Minutes on station",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "shift_date",
      "label": "Shift date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "minutes_on_station",
+     "label": "Minutes on station",
+     "type": "number",
      "required": true
     }
    ],
@@ -11960,7 +11993,7 @@
     },
     {
      "key": "deposit",
-     "label": "Deposit",
+     "label": "Deposit amount",
      "type": "number"
     },
     {
@@ -11988,12 +12021,6 @@
      "required": true
     },
     {
-     "key": "closed_minutes",
-     "label": "Closed minutes",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "reason",
      "label": "Reason",
      "type": "select",
@@ -12001,13 +12028,20 @@
       "Weather",
       "Maintenance",
       "Incident",
-      "Water quality"
+      "Water quality",
+      "Other"
      ]
     },
     {
      "key": "closure_date",
      "label": "Closure date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "closed_minutes",
+     "label": "Closed (minutes)",
+     "type": "number",
      "required": true
     }
    ],
@@ -12024,12 +12058,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "attraction",
      "label": "Attraction",
      "type": "text"
@@ -12042,12 +12070,19 @@
       "Near drowning",
       "Abrasion",
       "Slip",
-      "Medical"
+      "Medical",
+      "Other"
      ]
     },
     {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "persons",
-     "label": "Persons",
+     "label": "People",
      "type": "number"
     },
     {
@@ -12080,19 +12115,19 @@
      "required": true
     },
     {
-     "key": "certificate",
-     "label": "Certificate",
-     "type": "text"
-    },
-    {
      "key": "expiry_date",
      "label": "Expiry",
      "type": "date"
     },
     {
      "key": "in_service_hours",
-     "label": "In-service training hours",
+     "label": "In-service training (hours)",
      "type": "number"
+    },
+    {
+     "key": "certificate",
+     "label": "Certificate",
+     "type": "text"
     },
     {
      "key": "cpr_valid",
@@ -12121,6 +12156,12 @@
      "required": true
     },
     {
+     "key": "stock_date",
+     "label": "Stock date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "prizes_issued",
      "label": "Prizes issued",
      "type": "number",
@@ -12130,12 +12171,6 @@
      "key": "prizes_received",
      "label": "Prizes received",
      "type": "number"
-    },
-    {
-     "key": "stock_date",
-     "label": "Stock date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -12157,6 +12192,12 @@
      "required": true
     },
     {
+     "key": "sale_date",
+     "label": "Sale date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "credits_loaded",
      "label": "Credits loaded",
      "type": "number",
@@ -12166,12 +12207,6 @@
      "key": "credits_used",
      "label": "Credits used",
      "type": "number"
-    },
-    {
-     "key": "sale_date",
-     "label": "Sale date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -12193,15 +12228,15 @@
      "required": true
     },
     {
-     "key": "checks_completed",
-     "label": "Checks completed",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "operator",
      "label": "Operator",
      "type": "text",
+     "required": true
+    },
+    {
+     "key": "checks_completed",
+     "label": "Checks completed",
+     "type": "number",
      "required": true
     },
     {
@@ -12229,6 +12264,12 @@
      "required": true
     },
     {
+     "key": "log_date",
+     "label": "Log date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "refusals",
      "label": "Refusals",
      "type": "number",
@@ -12236,14 +12277,8 @@
     },
     {
      "key": "min_height_cm",
-     "label": "Min height cm",
+     "label": "Min height (cm)",
      "type": "number"
-    },
-    {
-     "key": "log_date",
-     "label": "Log date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -12259,12 +12294,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "ride",
      "label": "Ride",
      "type": "text"
@@ -12276,12 +12305,19 @@
      "options": [
       "Minor",
       "First aid",
-      "Hospital"
+      "Hospital",
+      "Other"
      ]
     },
     {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "persons",
-     "label": "Persons",
+     "label": "People",
      "type": "number"
     },
     {
@@ -12303,12 +12339,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "inspection_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "ride",
      "label": "Ride",
      "type": "text"
@@ -12319,14 +12349,20 @@
      "type": "text"
     },
     {
-     "key": "defects",
-     "label": "Defects",
-     "type": "number"
+     "key": "inspection_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "certificate_expiry",
      "label": "Certificate expiry",
      "type": "date"
+    },
+    {
+     "key": "defects",
+     "label": "Defects",
+     "type": "number"
     }
    ],
    "balance": {
@@ -12350,15 +12386,16 @@
      "required": true
     },
     {
+     "key": "session_date",
+     "label": "Session date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "hours",
      "label": "Hours",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "game_title",
-     "label": "Game title",
-     "type": "text"
     },
     {
      "key": "rate",
@@ -12366,10 +12403,9 @@
      "type": "number"
     },
     {
-     "key": "session_date",
-     "label": "Session date",
-     "type": "date",
-     "required": true
+     "key": "game_title",
+     "label": "Game title",
+     "type": "text"
     }
    ],
    "balance": {
@@ -12391,6 +12427,11 @@
      "required": true
     },
     {
+     "key": "serviced_on",
+     "label": "Serviced on",
+     "type": "date"
+    },
+    {
      "key": "faults_found",
      "label": "Faults found",
      "type": "number",
@@ -12400,11 +12441,6 @@
      "key": "parts_replaced",
      "label": "Parts replaced",
      "type": "text"
-    },
-    {
-     "key": "serviced_on",
-     "label": "Serviced on",
-     "type": "date"
     }
    ],
    "balance": {
@@ -12462,6 +12498,11 @@
      "required": true
     },
     {
+     "key": "expiry",
+     "label": "Expiry",
+     "type": "date"
+    },
+    {
      "key": "hours_purchased",
      "label": "Hours purchased",
      "type": "number",
@@ -12471,11 +12512,6 @@
      "key": "hours_used",
      "label": "Hours used",
      "type": "number"
-    },
-    {
-     "key": "expiry",
-     "label": "Expiry",
-     "type": "date"
     }
    ],
    "balance": {
@@ -12490,12 +12526,6 @@
    "sign": true,
    "photos": true,
    "fields": [
-    {
-     "key": "check_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
     {
      "key": "game",
      "label": "Game",
@@ -12514,14 +12544,20 @@
      ]
     },
     {
-     "key": "age_verified",
-     "label": "Age verified",
-     "type": "check"
+     "key": "check_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "refusals",
      "label": "Refusals",
      "type": "number"
+    },
+    {
+     "key": "age_verified",
+     "label": "Age verified",
+     "type": "check"
     }
    ],
    "balance": {
@@ -12537,15 +12573,20 @@
    "photos": true,
    "fields": [
     {
+     "key": "station",
+     "label": "Station",
+     "type": "text"
+    },
+    {
      "key": "test_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "station",
-     "label": "Station",
-     "type": "text"
+     "key": "next_due",
+     "label": "Next due",
+     "type": "date"
     },
     {
      "key": "devices_tested",
@@ -12554,13 +12595,8 @@
     },
     {
      "key": "failed",
-     "label": "Failed",
+     "label": "Number failed",
      "type": "number"
-    },
-    {
-     "key": "next_due",
-     "label": "Next due",
-     "type": "date"
     }
    ],
    "balance": {
@@ -12578,6 +12614,12 @@
    "photos": true,
    "fields": [
     {
+     "key": "booking_time",
+     "label": "Booking time",
+     "type": "datetime",
+     "required": true
+    },
+    {
      "key": "lane_number",
      "label": "Lane number",
      "type": "number",
@@ -12593,12 +12635,6 @@
      "key": "games",
      "label": "Games",
      "type": "number"
-    },
-    {
-     "key": "booking_time",
-     "label": "Booking time",
-     "type": "datetime",
-     "required": true
     }
    ],
    "balance": {
@@ -12614,6 +12650,17 @@
    "photos": true,
    "fields": [
     {
+     "key": "parts_replaced",
+     "label": "Parts replaced",
+     "type": "text"
+    },
+    {
+     "key": "serviced_on",
+     "label": "Serviced on",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "lane_number",
      "label": "Lane number",
      "type": "number",
@@ -12623,17 +12670,6 @@
      "key": "breakdowns",
      "label": "Breakdowns",
      "type": "number",
-     "required": true
-    },
-    {
-     "key": "parts_replaced",
-     "label": "Parts replaced",
-     "type": "text"
-    },
-    {
-     "key": "serviced_on",
-     "label": "Serviced on",
-     "type": "date",
      "required": true
     }
    ],
@@ -12656,11 +12692,6 @@
      "required": true
     },
     {
-     "key": "league",
-     "label": "League",
-     "type": "text"
-    },
-    {
      "key": "games_bowled",
      "label": "Games bowled",
      "type": "number",
@@ -12673,8 +12704,13 @@
     },
     {
      "key": "average",
-     "label": "Average",
+     "label": "Average value",
      "type": "number"
+    },
+    {
+     "key": "league",
+     "label": "League",
+     "type": "text"
     }
    ],
    "balance": {
@@ -12689,6 +12725,12 @@
    "sign": true,
    "photos": true,
    "fields": [
+    {
+     "key": "rental_date",
+     "label": "Rental date",
+     "type": "date",
+     "required": true
+    },
     {
      "key": "shoe_size",
      "label": "Shoe size",
@@ -12705,12 +12747,6 @@
      "key": "pairs_returned",
      "label": "Pairs returned",
      "type": "number"
-    },
-    {
-     "key": "rental_date",
-     "label": "Rental date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -12725,12 +12761,6 @@
    "sign": true,
    "photos": true,
    "fields": [
-    {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
     {
      "key": "lane",
      "label": "Lane",
@@ -12748,8 +12778,14 @@
      ]
     },
     {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "persons",
-     "label": "Persons",
+     "label": "People",
      "type": "number"
     },
     {
@@ -12771,12 +12807,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "oil_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "lane",
      "label": "Lane",
      "type": "text"
@@ -12785,6 +12815,12 @@
      "key": "pattern",
      "label": "Pattern",
      "type": "text"
+    },
+    {
+     "key": "oil_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "oil_volume_ml",
@@ -12818,10 +12854,16 @@
      "required": true
     },
     {
-     "key": "screen_number",
-     "label": "Screen number",
-     "type": "number",
-     "required": true
+     "key": "format",
+     "label": "Format",
+     "type": "select",
+     "options": [
+      "2D",
+      "3D",
+      "IMAX",
+      "4DX",
+      "Other"
+     ]
     },
     {
      "key": "show_time",
@@ -12830,15 +12872,10 @@
      "required": true
     },
     {
-     "key": "format",
-     "label": "Format",
-     "type": "select",
-     "options": [
-      "2D",
-      "3D",
-      "IMAX",
-      "4DX"
-     ]
+     "key": "screen_number",
+     "label": "Screen number",
+     "type": "number",
+     "required": true
     }
    ],
    "balance": {
@@ -12855,6 +12892,12 @@
    "photos": true,
    "fields": [
     {
+     "key": "show_date",
+     "label": "Show date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "screen_number",
      "label": "Screen number",
      "type": "number",
@@ -12870,12 +12913,6 @@
      "key": "seats_total",
      "label": "Seats total",
      "type": "number"
-    },
-    {
-     "key": "show_date",
-     "label": "Show date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -12903,6 +12940,12 @@
      ]
     },
     {
+     "key": "stock_date",
+     "label": "Stock date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "units_sold",
      "label": "Units sold",
      "type": "number",
@@ -12912,12 +12955,6 @@
      "key": "units_received",
      "label": "Units received",
      "type": "number"
-    },
-    {
-     "key": "stock_date",
-     "label": "Stock date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -12946,7 +12983,7 @@
     },
     {
      "key": "distributor_share_percent",
-     "label": "Distributor share percent",
+     "label": "Distributor share (%)",
      "type": "number"
     },
     {
@@ -12968,20 +13005,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "service_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "screen",
      "label": "Screen",
      "type": "text"
-    },
-    {
-     "key": "lamp_hours",
-     "label": "Lamp or laser hours",
-     "type": "number"
     },
     {
      "key": "task",
@@ -12993,6 +13019,17 @@
       "Calibration",
       "Sound check"
      ]
+    },
+    {
+     "key": "service_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
+     "key": "lamp_hours",
+     "label": "Lamp or laser (hours)",
+     "type": "number"
     },
     {
      "key": "passed",
@@ -13013,12 +13050,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "refusal_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "film",
      "label": "Film",
      "type": "text"
@@ -13034,6 +13065,12 @@
       "15",
       "18"
      ]
+    },
+    {
+     "key": "refusal_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "refusals",
@@ -13054,15 +13091,20 @@
    "photos": true,
    "fields": [
     {
+     "key": "screen",
+     "label": "Screen",
+     "type": "text"
+    },
+    {
      "key": "check_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "screen",
-     "label": "Screen",
-     "type": "text"
+     "key": "staff_briefed",
+     "label": "Staff briefed",
+     "type": "number"
     },
     {
      "key": "exit_lights_ok",
@@ -13073,11 +13115,6 @@
      "key": "exits_clear",
      "label": "Exits clear",
      "type": "check"
-    },
-    {
-     "key": "staff_briefed",
-     "label": "Staff briefed",
-     "type": "number"
     }
    ],
    "balance": {
@@ -13107,15 +13144,15 @@
      ]
     },
     {
-     "key": "hours",
-     "label": "Hours",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "booking_date",
      "label": "Booking date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "hours",
+     "label": "Hours",
+     "type": "number",
      "required": true
     },
     {
@@ -13143,6 +13180,12 @@
      "required": true
     },
     {
+     "key": "log_date",
+     "label": "Log date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "hours",
      "label": "Hours",
      "type": "number",
@@ -13150,14 +13193,8 @@
     },
     {
      "key": "kwh",
-     "label": "Kwh",
+     "label": "kWh",
      "type": "number"
-    },
-    {
-     "key": "log_date",
-     "label": "Log date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -13179,12 +13216,6 @@
      "required": true
     },
     {
-     "key": "tasks_done",
-     "label": "Tasks done",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "task",
      "label": "Task",
      "type": "select",
@@ -13199,6 +13230,12 @@
      "key": "maintenance_date",
      "label": "Maintenance date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "tasks_done",
+     "label": "Tasks done",
+     "type": "number",
      "required": true
     }
    ],
@@ -13221,6 +13258,11 @@
      "required": true
     },
     {
+     "key": "loan_date",
+     "label": "Loan date",
+     "type": "date"
+    },
+    {
      "key": "units_out",
      "label": "Units out",
      "type": "number",
@@ -13230,11 +13272,6 @@
      "key": "units_returned",
      "label": "Units returned",
      "type": "number"
-    },
-    {
-     "key": "loan_date",
-     "label": "Loan date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -13249,12 +13286,6 @@
    "sign": true,
    "photos": true,
    "fields": [
-    {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
     {
      "key": "area",
      "label": "Area",
@@ -13273,8 +13304,14 @@
      ]
     },
     {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "persons",
-     "label": "Persons",
+     "label": "People",
      "type": "number"
     },
     {
@@ -13296,19 +13333,19 @@
    "photos": true,
    "fields": [
     {
+     "key": "location",
+     "label": "Location",
+     "type": "text"
+    },
+    {
      "key": "check_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "location",
-     "label": "Location",
-     "type": "text"
-    },
-    {
      "key": "battery_percent",
-     "label": "Battery percent",
+     "label": "Battery (%)",
      "type": "number"
     },
     {
@@ -13356,15 +13393,15 @@
      ]
     },
     {
+     "key": "start_date",
+     "label": "Start date",
+     "type": "date"
+    },
+    {
      "key": "sessions",
      "label": "Sessions",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "start_date",
-     "label": "Start date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -13386,6 +13423,12 @@
      "required": true
     },
     {
+     "key": "count_date",
+     "label": "Count date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "visitors",
      "label": "Visitors",
      "type": "number",
@@ -13395,12 +13438,6 @@
      "key": "peak_hour_count",
      "label": "Peak hour count",
      "type": "number"
-    },
-    {
-     "key": "count_date",
-     "label": "Count date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -13422,26 +13459,26 @@
      "required": true
     },
     {
-     "key": "hours",
-     "label": "Hours",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "purpose",
-     "label": "Purpose",
-     "type": "text"
-    },
-    {
      "key": "hire_date",
      "label": "Hire date",
      "type": "date",
      "required": true
     },
     {
+     "key": "hours",
+     "label": "Hours",
+     "type": "number",
+     "required": true
+    },
+    {
      "key": "fee",
      "label": "Fee",
      "type": "number"
+    },
+    {
+     "key": "purpose",
+     "label": "Purpose",
+     "type": "text"
     }
    ],
    "balance": {
@@ -13469,9 +13506,10 @@
      "required": true
     },
     {
-     "key": "treatment",
-     "label": "Treatment",
-     "type": "longtext"
+     "key": "incident_count",
+     "label": "Incident count",
+     "type": "number",
+     "required": true
     },
     {
      "key": "ambulance_called",
@@ -13479,10 +13517,9 @@
      "type": "check"
     },
     {
-     "key": "incident_count",
-     "label": "Incident count",
-     "type": "number",
-     "required": true
+     "key": "treatment",
+     "label": "Treatment",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -13510,7 +13547,8 @@
      "options": [
       "Criminal record",
       "Reference",
-      "Safeguarding training"
+      "Safeguarding training",
+      "Other"
      ]
     },
     {
@@ -13525,7 +13563,7 @@
     },
     {
      "key": "hours",
-     "label": "Training hours",
+     "label": "Training (hours)",
      "type": "number"
     }
    ],
@@ -13542,19 +13580,19 @@
    "photos": true,
    "fields": [
     {
+     "key": "pool",
+     "label": "Pool",
+     "type": "text"
+    },
+    {
      "key": "test_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "pool",
-     "label": "Pool",
-     "type": "text"
-    },
-    {
      "key": "chlorine_ppm",
-     "label": "Free chlorine ppm",
+     "label": "Free chlorine (ppm)",
      "type": "number"
     },
     {
@@ -13583,6 +13621,12 @@
    "photos": true,
    "fields": [
     {
+     "key": "instructor",
+     "label": "Instructor",
+     "type": "text",
+     "required": true
+    },
+    {
      "key": "activity",
      "label": "Activity",
      "type": "select",
@@ -13595,21 +13639,15 @@
      ]
     },
     {
-     "key": "participants",
-     "label": "Participants",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "instructor",
-     "label": "Instructor",
-     "type": "text",
-     "required": true
-    },
-    {
      "key": "session_date",
      "label": "Session date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "participants",
+     "label": "Participants",
+     "type": "number",
      "required": true
     }
    ],
@@ -13632,12 +13670,6 @@
      "required": true
     },
     {
-     "key": "wind_speed_kmh",
-     "label": "Wind speed kmh",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "decision",
      "label": "Decision",
      "type": "select",
@@ -13646,6 +13678,12 @@
       "Delay",
       "Cancel"
      ]
+    },
+    {
+     "key": "wind_speed_kmh",
+     "label": "Wind speed kmh",
+     "type": "number",
+     "required": true
     },
     {
      "key": "decided_by",
@@ -13678,15 +13716,15 @@
      "required": true
     },
     {
+     "key": "expiry",
+     "label": "Expiry",
+     "type": "date"
+    },
+    {
      "key": "hours_logged",
      "label": "Hours logged",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "expiry",
-     "label": "Expiry",
-     "type": "date"
     }
    ],
    "balance": {
@@ -13709,7 +13747,7 @@
     },
     {
      "key": "uses",
-     "label": "Uses",
+     "label": "Times used",
      "type": "number",
      "required": true
     },
@@ -13737,12 +13775,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "activity",
      "label": "Activity",
      "type": "text"
@@ -13758,8 +13790,14 @@
      ]
     },
     {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "persons",
-     "label": "Persons",
+     "label": "People",
      "type": "number"
     },
     {
@@ -13781,19 +13819,19 @@
    "photos": true,
    "fields": [
     {
+     "key": "participant",
+     "label": "Participant",
+     "type": "text"
+    },
+    {
      "key": "session_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "participant",
-     "label": "Participant",
-     "type": "text"
-    },
-    {
      "key": "age",
-     "label": "Age",
+     "label": "Age (years)",
      "type": "number"
     },
     {
@@ -13829,26 +13867,26 @@
      "required": true
     },
     {
-     "key": "guests",
-     "label": "Guests",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "hall",
-     "label": "Hall",
-     "type": "text"
-    },
-    {
      "key": "event_date",
      "label": "Event date",
      "type": "date",
      "required": true
     },
     {
+     "key": "guests",
+     "label": "Guests",
+     "type": "number",
+     "required": true
+    },
+    {
      "key": "deposit",
-     "label": "Deposit",
+     "label": "Deposit amount",
      "type": "number"
+    },
+    {
+     "key": "hall",
+     "label": "Hall",
+     "type": "text"
     }
    ],
    "balance": {
@@ -13870,6 +13908,12 @@
      "required": true
     },
     {
+     "key": "event_date",
+     "label": "Event date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "timing_cues",
      "label": "Timing cues",
      "type": "number",
@@ -13879,12 +13923,6 @@
      "key": "stage_manager",
      "label": "Stage manager",
      "type": "text"
-    },
-    {
-     "key": "event_date",
-     "label": "Event date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -13906,6 +13944,11 @@
      "required": true
     },
     {
+     "key": "event_date",
+     "label": "Event date",
+     "type": "date"
+    },
+    {
      "key": "units_set",
      "label": "Units set",
      "type": "number",
@@ -13915,11 +13958,6 @@
      "key": "units_struck",
      "label": "Units struck",
      "type": "number"
-    },
-    {
-     "key": "event_date",
-     "label": "Event date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -13941,6 +13979,12 @@
      "required": true
     },
     {
+     "key": "event_date",
+     "label": "Event date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "entries",
      "label": "Entries",
      "type": "number",
@@ -13950,12 +13994,6 @@
      "key": "exits",
      "label": "Exits",
      "type": "number"
-    },
-    {
-     "key": "event_date",
-     "label": "Event date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -13971,20 +14009,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "assessment_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "assessor",
      "label": "Assessor",
      "type": "text"
-    },
-    {
-     "key": "risks_found",
-     "label": "Risks found",
-     "type": "number"
     },
     {
      "key": "risk_level",
@@ -13997,9 +14024,20 @@
      ]
     },
     {
+     "key": "assessment_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "review_date",
      "label": "Review",
      "type": "date"
+    },
+    {
+     "key": "risks_found",
+     "label": "Risks found",
+     "type": "number"
     }
    ],
    "balance": {
@@ -14015,12 +14053,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "event",
      "label": "Event",
      "type": "text"
@@ -14033,12 +14065,19 @@
       "Medical",
       "Crowd",
       "Security",
-      "Damage"
+      "Damage",
+      "Other"
      ]
     },
     {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "persons",
-     "label": "Persons",
+     "label": "People",
      "type": "number"
     },
     {
@@ -14068,6 +14107,12 @@
      "required": true
     },
     {
+     "key": "count_time",
+     "label": "Count time",
+     "type": "datetime",
+     "required": true
+    },
+    {
      "key": "bays_occupied",
      "label": "Bays occupied",
      "type": "number",
@@ -14077,12 +14122,6 @@
      "key": "bays_total",
      "label": "Bays total",
      "type": "number"
-    },
-    {
-     "key": "count_time",
-     "label": "Count time",
-     "type": "datetime",
-     "required": true
     }
    ],
    "balance": {
@@ -14104,8 +14143,14 @@
      "required": true
     },
     {
+     "key": "expiry",
+     "label": "Expiry",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "permit_months",
-     "label": "Permit months",
+     "label": "Permit (months)",
      "type": "number",
      "required": true
     },
@@ -14113,12 +14158,6 @@
      "key": "fee",
      "label": "Fee",
      "type": "number"
-    },
-    {
-     "key": "expiry",
-     "label": "Expiry",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -14140,12 +14179,6 @@
      "required": true
     },
     {
-     "key": "faults",
-     "label": "Faults",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "fault_type",
      "label": "Fault type",
      "type": "select",
@@ -14153,8 +14186,15 @@
       "Ticket jam",
       "Card reader",
       "Arm",
-      "Power"
+      "Power",
+      "Other"
      ]
+    },
+    {
+     "key": "faults",
+     "label": "Faults",
+     "type": "number",
+     "required": true
     },
     {
      "key": "fixed",
@@ -14181,12 +14221,6 @@
      "required": true
     },
     {
-     "key": "penalty_amount",
-     "label": "Penalty amount",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "reason",
      "label": "Reason",
      "type": "select",
@@ -14194,8 +14228,15 @@
       "Overstay",
       "No ticket",
       "Wrong bay",
-      "Blocking"
+      "Blocking",
+      "Other"
      ]
+    },
+    {
+     "key": "penalty_amount",
+     "label": "Penalty amount",
+     "type": "number",
+     "required": true
     },
     {
      "key": "paid",
@@ -14216,24 +14257,24 @@
    "photos": true,
    "fields": [
     {
+     "key": "machine",
+     "label": "Pay machine",
+     "type": "text"
+    },
+    {
      "key": "collection_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "machine",
-     "label": "Pay machine",
-     "type": "text"
-    },
-    {
      "key": "expected",
-     "label": "Expected",
+     "label": "Number expected",
      "type": "number"
     },
     {
      "key": "counted",
-     "label": "Counted",
+     "label": "Number counted",
      "type": "number"
     },
     {
@@ -14255,12 +14296,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "bay",
      "label": "Bay",
      "type": "text"
@@ -14269,6 +14304,12 @@
      "key": "plate",
      "label": "Plate",
      "type": "text"
+    },
+    {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "claim_amount",
