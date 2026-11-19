@@ -307,7 +307,7 @@
     {
      "type": "cta",
      "heading": "No cost to see how we would build it",
-     "text": "A tender and logistics plan help you plan finance either way. We reply [within 2 working days].",
+     "text": "A tender and logistics plan cost you nothing and commit you to nothing. We reply [within 2 working days].",
      "button": "Get my tower tender"
     },
     {
@@ -634,7 +634,7 @@
     {
      "type": "cta",
      "heading": "Get a price before you order the machines",
-     "text": "Knowing the build cost and date early helps you plan the whole project. We reply [within 2 working days].",
+     "text": "The estimate is free and carries no obligation to build with us. We reply [within 2 working days].",
      "button": "Get my plant build price"
     },
     {
@@ -3190,7 +3190,7 @@
      "type": "hero",
      "heading": "The machine you need on site tomorrow morning",
      "text": "For contractors and builders. Tell us what you need and when, and we confirm availability, price and delivery.",
-     "button": "Check availability"
+     "button": "Check my dates"
     },
     {
      "type": "text",
@@ -3265,7 +3265,7 @@
      "type": "cta",
      "heading": "Asking costs nothing",
      "text": "We reply [within 2 working hours] on working days.",
-     "button": "Check availability"
+     "button": "Check my dates"
     },
     {
      "type": "form",
@@ -3277,7 +3277,7 @@
       "company",
       "message"
      ],
-     "button": "Check availability",
+     "button": "Check my dates",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -3816,7 +3816,7 @@
    "blocks": [
     {
      "type": "hero",
-     "heading": "Someone on your site who checks the work before it gets covered up",
+     "heading": "Work checked on site before it gets covered up",
      "text": "For owners, developers and lenders. Request a proposal for independent supervision with regular site reports.",
      "button": "Get my supervision proposal"
     },
