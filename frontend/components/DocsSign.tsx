@@ -67,9 +67,9 @@ function SignerRows({ signers, setSigners, ordered }: { signers: Signer[]; setSi
             </label>
           </div>
           <div className={d.inlineActions}>
-            {n > 0 && <button type="button" onClick={() => move(n, -1)}>Move up</button>}
-            {n < signers.length - 1 && <button type="button" onClick={() => move(n, 1)}>Move down</button>}
-            {signers.length > 1 && <button type="button" className="danger" onClick={() => setSigners(signers.filter((_, i) => i !== n))}>Remove</button>}
+            {n > 0 && <button type="button" aria-label={`Move signer ${n + 1} up`} onClick={() => move(n, -1)}>Move up</button>}
+            {n < signers.length - 1 && <button type="button" aria-label={`Move signer ${n + 1} down`} onClick={() => move(n, 1)}>Move down</button>}
+            {signers.length > 1 && <button type="button" className="danger" aria-label={`Remove signer ${n + 1}`} onClick={() => setSigners(signers.filter((_, i) => i !== n))}>Remove</button>}
           </div>
         </fieldset>
       ))}
@@ -162,7 +162,7 @@ export function SignForm({ request, onClose, onSaved }: { request?: any; onClose
         {extra.length > 0 && <p className="muted">{extra.length} more field{extra.length === 1 ? '' : 's'} from the template are kept as they are.</p>}
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy || (!request && !documentId)} className="primary">{request ? 'Save draft' : 'Create draft'}</button>
+          <button disabled={busy || (!request && !documentId)} aria-busy={busy} className="primary">{busy ? 'Saving…' : request ? 'Save draft' : 'Create draft'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -205,7 +205,7 @@ export function UseTemplate({ template, onClose, onSaved }: { template: any; onC
         ))}
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">Create draft</button>
+          <button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : 'Create draft'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -241,7 +241,7 @@ export function SaveTemplate({ request, onClose, onSaved }: { request: any; onCl
         ))}
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">Save template</button>
+          <button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : 'Save template'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

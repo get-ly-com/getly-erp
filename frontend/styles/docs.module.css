@@ -255,7 +255,7 @@ button.treeToggle:hover { background: var(--hover); color: var(--text); }
   width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; font-size: var(--text-xs); font-weight: 700;
   background: var(--sunken); color: var(--text-2);
 }
-.stepDone { background: var(--good); color: #fff; }
+.stepDone { background: var(--good); color: var(--on-solid); }
 
 .timeline { list-style: none; margin: 0; padding: 0 0 0 4px; display: grid; gap: 12px; position: relative; }
 .timeline li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 12px; position: relative; font-size: var(--text-sm); }
@@ -293,3 +293,41 @@ button.treeToggle:hover { background: var(--hover); color: var(--text); }
   .signerList li { grid-template-columns: auto minmax(0, 1fr); }
   .signerSide { grid-column: 2; justify-items: start; }
 }
+
+/* ---------- Page frame, filters and "needs attention" (shared by every Documents screen) ---------- */
+
+.page { min-width: 0; }
+.filterBar { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; min-width: 0; }
+.filterBar input[type="search"] { flex: 1 1 220px; min-width: 0; max-width: 420px; }
+.filterCount { color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; margin-left: auto; }
+
+.attention { display: grid; gap: var(--s-2); padding: var(--s-4) var(--s-5); border-left: 3px solid var(--warn); }
+.attention h2 { margin: 0; font-size: var(--text-md); display: flex; align-items: center; gap: 8px; }
+.attentionList { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.attentionList li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: var(--text-sm); }
+.attentionList a { font-weight: 600; }
+.allClear { border-left-color: var(--good); }
+
+/* Status words always travel with a symbol, so colour is never the only signal */
+.flag { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: var(--text-sm); }
+.flagWarn { color: var(--warn); }
+.flagBad { color: var(--danger); }
+.flagGood { color: var(--good); }
+
+@media (max-width: 720px) {
+  .calEmpty { display: none; }
+}
+
+@media (max-width: 640px) {
+  .hideSm { display: none; }
+  /* 44px touch targets on phones */
+  .page :global(button), .page :global(.button), .page :global(input:not([type="checkbox"]):not([type="radio"])), .page :global(select),
+  .page :global(.subnav a), .page :global([role="radio"]) { min-height: 44px; }
+  .page .treeToggle { width: 44px; height: 44px; }
+  .filterBar > * { flex: 1 1 100%; max-width: none; }
+  .filterBar input[type="search"] { max-width: none; }
+  .filterCount { margin-left: 0; }
+  .attention { padding: var(--s-3) var(--s-4); }
+}
+.showSm { display: none; }
+@media (max-width: 640px) { .showSm { display: block; } }
