@@ -5,6 +5,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import { CompareBars } from '@/components/ui/DataViz';
 import RevenueContractForm from '@/components/RevenueContractForm';
 import RevenueNav from '@/components/RevenueNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -86,6 +87,12 @@ function ContractApp() {
   const dueNow = lines.filter((l) => !l.posted && l.recognise_on <= today()).reduce((s, l) => s + Number(l.amount), 0);
   const obName = (oid: string) => data.obligations.find((o) => o.id === oid)?.name || '';
   const months = Array.from(new Set(lines.map((l) => l.period))).sort();
+  const dates = lines.map((l) => l.recognise_on).sort();
+  const t0 = dates.length ? new Date(`${c.start_date || dates[0]}T00:00:00`).getTime() : 0;
+  const t1 = dates.length ? new Date(`${dates[dates.length - 1]}T00:00:00`).getTime() : 0;
+  const elapsedPct = t1 > t0 ? ((Date.now() - t0) / (t1 - t0)) * 100 : 0;
+  const earnedPct = Number(c.transaction_price) ? ((earned + dueNow) / Number(c.transaction_price)) * 100 : 0;
+  const behind = elapsedPct - earnedPct > 10;
 
   return (
     <div className="stack">
@@ -119,6 +126,18 @@ function ContractApp() {
         <div className="card"><div className="stat-label">Earned and posted</div><div className="stat-value">{cur(earned, c.currency)}</div><span className="muted">{dueNow ? `${cur(dueNow, c.currency)} ready to post` : 'Up to date'}</span></div>
         <div className="card"><div className="stat-label">Deferred</div><div className="stat-value">{cur(billed - earned, c.currency)}</div><span className="muted">{billed - earned < 0 ? 'Earned ahead of billing' : 'Billed, not yet earned'}</span></div>
       </div>
+
+      {c.status !== 'draft' && dates.length > 0 && (
+        <section className="card" aria-labelledby="rc-term">
+          <h3 id="rc-term" className={r.title}>Term so far</h3>
+          <CompareBars rows={[
+            { label: 'Time elapsed', pct: elapsedPct, tone: 'neutral' },
+            { label: 'Revenue earned', pct: earnedPct, tone: behind ? 'warn' : 'good' },
+          ]} note={behind
+            ? <>Earning is behind the calendar: {Math.round(elapsedPct - earnedPct)} points. Check for obligations waiting to be marked delivered.</>
+            : <>Earning is on pace with the schedule, which runs to {day(dates[dates.length - 1])}.</>} />
+        </section>
+      )}
 
       {c.status === 'draft' && data.obligations.some((o) => o.ssp_missing) && (
         <p className="notice">Some obligations have no standalone selling price from the list, so the price on the line is used for now. Check them under Selling prices, or edit the draft, before starting.</p>
