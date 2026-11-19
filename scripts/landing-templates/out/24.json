@@ -121,7 +121,7 @@
      "type": "hero",
      "heading": "A delivery partner that is still there after the funding ends",
      "text": "For funders and companies backing development work in [your region]. Get our project portfolio and a call with the team that runs it.",
-     "button": "Request our portfolio"
+     "button": "Send me the portfolio"
     },
     {
      "type": "text",
@@ -204,7 +204,7 @@
      "type": "cta",
      "heading": "A conversation, not a contract",
      "text": "Asking for the portfolio commits you to nothing. We reply [within 2 working days] and only suggest projects that fit what you fund.",
-     "button": "Request our portfolio"
+     "button": "Send me the portfolio"
     },
     {
      "type": "form",
@@ -215,7 +215,7 @@
       "company",
       "message"
      ],
-     "button": "Request our portfolio",
+     "button": "Send me the portfolio",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -568,7 +568,7 @@
      "type": "hero",
      "heading": "Practical help when [your condition] changes your life",
      "text": "For patients, carers and families. Ask about support services and hardship grants. A real person reads every message.",
-     "button": "Ask about support"
+     "button": "Ask about my support"
     },
     {
      "type": "text",
@@ -651,7 +651,7 @@
      "type": "cta",
      "heading": "Asking is free and confidential",
      "text": "There is no obligation. We reply [within 2 working days], and you decide what support to take up.",
-     "button": "Ask about support"
+     "button": "Ask about my support"
     },
     {
      "type": "form",
@@ -662,7 +662,7 @@
       "phone",
       "message"
      ],
-     "button": "Ask about support",
+     "button": "Ask about my support",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -680,7 +680,7 @@
      "type": "hero",
      "heading": "Get water, food and shelter to families in [crisis location]",
      "text": "Your gift goes to the [your organisation] response team already working there. You will hear back on what it delivered.",
-     "button": "Give to the response"
+     "button": "Make my gift"
     },
     {
      "type": "text",
@@ -763,7 +763,7 @@
      "type": "cta",
      "heading": "Every gift is accounted for",
      "text": "Leaving your details commits you to nothing. We send the secure link [within 1 working day] and you decide the amount.",
-     "button": "Give to the response"
+     "button": "Make my gift"
     },
     {
      "type": "form",
@@ -772,7 +772,7 @@
       "name",
       "email"
      ],
-     "button": "Give to the response",
+     "button": "Make my gift",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -790,7 +790,7 @@
      "type": "hero",
      "heading": "Programmes delivered on time, on budget, in hard places",
      "text": "For donor agencies, foundations and companies funding work in [your countries]. Get our capability statement and a call with our team.",
-     "button": "Request a call"
+     "button": "Book my partnership call"
     },
     {
      "type": "text",
@@ -873,7 +873,7 @@
      "type": "cta",
      "heading": "No obligation, just a first call",
      "text": "Asking for the statement commits you to nothing. We reply [within 2 working days].",
-     "button": "Request a call"
+     "button": "Book my partnership call"
     },
     {
      "type": "form",
@@ -885,7 +885,7 @@
       "phone",
       "message"
      ],
-     "button": "Request a call",
+     "button": "Book my partnership call",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -903,7 +903,7 @@
      "type": "hero",
      "heading": "Fund your next study in [your research area]",
      "text": "For academic and independent researchers. Get open calls, eligibility and deadlines in one email, and ask about fit before you apply.",
-     "button": "Get open calls"
+     "button": "Send me open calls"
     },
     {
      "type": "text",
@@ -986,7 +986,7 @@
      "type": "cta",
      "heading": "Ask before you write",
      "text": "Getting call details commits you to nothing, and we reply [within 2 working days].",
-     "button": "Get open calls"
+     "button": "Send me open calls"
     },
     {
      "type": "form",
@@ -997,7 +997,7 @@
       "company",
       "message"
      ],
-     "button": "Get open calls",
+     "button": "Send me open calls",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1015,7 +1015,7 @@
      "type": "hero",
      "heading": "Make [your issue] impossible for decision makers to ignore",
      "text": "For people in [your area] who want change, not just outrage. Join the campaign and get one clear action at a time.",
-     "button": "Join the campaign"
+     "button": "Add my name"
     },
     {
      "type": "text",
@@ -1098,7 +1098,7 @@
      "type": "cta",
      "heading": "Joining takes a minute and costs nothing",
      "text": "No donation needed. We send your first action [within 1 working day], and you choose what to do.",
-     "button": "Join the campaign"
+     "button": "Add my name"
     },
     {
      "type": "form",
@@ -1108,7 +1108,7 @@
       "email",
       "message"
      ],
-     "button": "Join the campaign",
+     "button": "Add my name",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1238,7 +1238,7 @@
      "type": "hero",
      "heading": "A funeral that honours them, without hidden costs or pressure",
      "text": "For families arranging a funeral now or planning ahead in [your area]. Get an itemised estimate and a calm call back.",
-     "button": "Request a call back"
+     "button": "Request my call back"
     },
     {
      "type": "text",
@@ -1321,7 +1321,7 @@
      "type": "cta",
      "heading": "Ask now, decide in your own time",
      "text": "A call back commits you to nothing. We will answer your questions honestly and give you an estimate in writing.",
-     "button": "Request a call back"
+     "button": "Request my call back"
     },
     {
      "type": "form",
@@ -1332,7 +1332,7 @@
       "email",
       "message"
      ],
-     "button": "Request a call back",
+     "button": "Request my call back",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1573,7 +1573,7 @@
      "type": "hero",
      "heading": "Meet local businesses that buy from you and back you",
      "text": "For owners and managers of businesses in [your area]. Get the membership pack and a guest place at our next event.",
-     "button": "Get the membership pack"
+     "button": "Send me the membership pack"
     },
     {
      "type": "text",
@@ -1656,7 +1656,7 @@
      "type": "cta",
      "heading": "Look before you join",
      "text": "The pack and guest place cost nothing and commit you to nothing. We reply [within 1 working day].",
-     "button": "Get the membership pack"
+     "button": "Send me the membership pack"
     },
     {
      "type": "form",
@@ -1667,7 +1667,7 @@
       "company",
       "phone"
      ],
-     "button": "Get the membership pack",
+     "button": "Send me the membership pack",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1685,7 +1685,7 @@
      "type": "hero",
      "heading": "Own a share of the [your products or services] you already use",
      "text": "For people and businesses in [your area] who want a fair deal and a vote. Get the member guide and share terms.",
-     "button": "Get the member guide"
+     "button": "Send me the member guide"
     },
     {
      "type": "text",
@@ -1768,7 +1768,7 @@
      "type": "cta",
      "heading": "Read first, decide later",
      "text": "The guide is free and asking commits you to nothing. We reply [within 2 working days].",
-     "button": "Get the member guide"
+     "button": "Send me the member guide"
     },
     {
      "type": "form",
@@ -1779,7 +1779,7 @@
       "phone",
       "message"
      ],
-     "button": "Get the member guide",
+     "button": "Send me the member guide",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1797,7 +1797,7 @@
      "type": "hero",
      "heading": "Someone in your corner when work goes wrong",
      "text": "For people working in [your occupations]. Ask about joining and get a confidential call from an organiser.",
-     "button": "Ask about joining"
+     "button": "Tell me about joining"
     },
     {
      "type": "text",
@@ -1880,7 +1880,7 @@
      "type": "cta",
      "heading": "A confidential conversation, nothing more",
      "text": "Asking does not sign you up. An organiser contacts you [within 2 working days].",
-     "button": "Ask about joining"
+     "button": "Tell me about joining"
     },
     {
      "type": "form",
@@ -1891,7 +1891,7 @@
       "phone",
       "company"
      ],
-     "button": "Ask about joining",
+     "button": "Tell me about joining",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2021,7 +2021,7 @@
      "type": "hero",
      "heading": "Shape the rules in [your sector] before they shape you",
      "text": "For owners and managers of companies in [your sector]. Get company membership details and a call with our team.",
-     "button": "Request details"
+     "button": "Send me member details"
     },
     {
      "type": "text",
@@ -2104,7 +2104,7 @@
      "type": "cta",
      "heading": "Get the facts before you decide",
      "text": "Details and a call commit you to nothing. We reply [within 2 working days].",
-     "button": "Request details"
+     "button": "Send me member details"
     },
     {
      "type": "form",
@@ -2116,7 +2116,7 @@
       "phone",
       "message"
      ],
-     "button": "Request details",
+     "button": "Send me member details",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2134,7 +2134,7 @@
      "type": "hero",
      "heading": "Get the money to start or grow your small business",
      "text": "For traders and small business owners in [your area] who find banks hard to reach. Talk to a loan officer about what fits.",
-     "button": "Talk to a loan officer"
+     "button": "Book my loan officer call"
     },
     {
      "type": "text",
@@ -2217,7 +2217,7 @@
      "type": "cta",
      "heading": "Ask first, borrow only if it fits",
      "text": "An enquiry is not an application. We reply [within 2 working days] and never pressure you to borrow.",
-     "button": "Talk to a loan officer"
+     "button": "Book my loan officer call"
     },
     {
      "type": "form",
@@ -2228,7 +2228,7 @@
       "email",
       "message"
      ],
-     "button": "Talk to a loan officer",
+     "button": "Book my loan officer call",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
