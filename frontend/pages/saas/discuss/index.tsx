@@ -10,6 +10,7 @@ import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { Avatar } from '@/components/ProjectForms';
 import Skeleton from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
 import {
   Body, BrowseChannels, Channel, ChannelDetails, Glyph, Home, Message, NewChannel, NewDirect, Person, QUICK_EMOJI,
@@ -66,6 +67,7 @@ function DiscussApp() {
   const [dialog, setDialog] = useState<'browse' | 'create' | 'direct' | 'details' | null>(null);
   const [showPins, setShowPins] = useState(false);
   const [filter, setFilter] = useState('');
+  const [view, setView] = useState<'all' | 'unread' | 'mentions'>('all');
   const seqRef = useRef(0);
   const homeTimer = useRef<ReturnType<typeof setTimeout>>();
 
@@ -303,19 +305,58 @@ function DiscussApp() {
   const archived = home.channels.filter((c) => c.kind === 'channel' && c.archived);
   const directs = home.channels.filter((c) => c.kind !== 'channel');
   const q = filter.trim().toLowerCase().replace(/^#/, '');
-  const match = (c: Channel) => !q || channelTitle(c, people, me).toLowerCase().includes(q);
+  const unreadOf = (c: Channel) => (c.muted ? 0 : c.unread);
+  const inView = (c: Channel) => view === 'all' || (view === 'unread' ? unreadOf(c) > 0 || c.mentions > 0 : c.mentions > 0);
+  const match = (c: Channel) => inView(c) && (!q || channelTitle(c, people, me).toLowerCase().includes(q));
+  const live = home.channels.filter((c) => !c.archived);
+  const unreadChats = live.filter((c) => unreadOf(c) > 0 || c.mentions > 0);
+  const unreadTotal = live.reduce((sum, c) => sum + unreadOf(c), 0);
+  const mentionChats = live.filter((c) => c.mentions > 0);
+  const mentionTotal = mentionChats.reduce((sum, c) => sum + c.mentions, 0);
+  const filtering = view !== 'all' || !!q;
+  const clearFilters = () => { setView('all'); setFilter(''); };
+  const nothingShown = filtering && !home.channels.some(match);
+  // Mentions first, then the conversation with the most unread
+  const nextUp = [...unreadChats].sort((a, b) => (b.mentions - a.mentions) || (unreadOf(b) - unreadOf(a)))[0];
   const title = active ? channelTitle(active, people, me) : '';
   const showingConversation = !!activeId;
 
   return (
     <div className="stack">
       <Head onCreate={() => setDialog('create')} />
+      <p className={s.summary} role="status" aria-live="polite" aria-atomic="true">
+        <span>
+          <strong>{unreadChats.length === 0 ? 'You are all caught up' : `${unreadTotal} unread in ${unreadChats.length} ${unreadChats.length === 1 ? 'conversation' : 'conversations'}`}</strong>
+          {mentionTotal > 0 && <> · {mentionTotal} {mentionTotal === 1 ? 'mention' : 'mentions'} of you</>}
+        </span>
+        {nextUp && nextUp.id !== activeId && (
+          <span className={s.summaryLinks}>
+            <button type="button" className="small" onClick={() => open(nextUp.id)}>
+              Open {nextUp.kind === 'channel' ? '#' : ''}{channelTitle(nextUp, people, me)}{nextUp.mentions ? ` (${nextUp.mentions} @)` : ''}
+            </button>
+          </span>
+        )}
+      </p>
       <div className={`${s.frame} ${showingConversation ? s.isOpen : ''}`}>
         <aside className={s.side} aria-label="Conversations">
           <div className={s.sideTop}>
             <input type="search" aria-label="Find a conversation" placeholder="Find a conversation" value={filter} onChange={(e) => setFilter(e.target.value)} />
           </div>
-          <nav className={s.sideBody}>
+          <div className={s.sideFilter}>
+            <Segmented label="Show conversations" value={view} onChange={setView} size="sm"
+              options={[
+                { value: 'all', label: `All ${live.length}` },
+                { value: 'unread', label: `Unread ${unreadChats.length}` },
+                { value: 'mentions', label: `@ ${mentionChats.length}` }
+              ]} />
+          </div>
+          <nav className={s.sideBody} aria-label="Channels and direct messages">
+            {nothingShown && (
+              <div className={s.sideEmpty}>
+                <span>{view === 'all' ? 'No conversation has that name.' : view === 'unread' ? 'Nothing unread here.' : 'Nobody has mentioned you.'}</span>
+                <button type="button" className="small" onClick={clearFilters}>Clear filters</button>
+              </div>
+            )}
             <SideGroup label="Channels" action={{ label: 'Browse channels', onClick: () => setDialog('browse') }}>
               {channels.filter(match).map((c) => <SideRow key={c.id} channel={c} title={c.name || ''} active={c.id === activeId} people={people} me={me} />)}
               <li><button type="button" className={s.sideAdd} onClick={() => setDialog('browse')}><Icon name="plus" size={14} /> Browse channels</button></li>
@@ -412,7 +453,7 @@ function Head({ onCreate }: { onCreate: () => void }) {
         <h1>Team chat</h1>
         <p className="muted">Talk with your team in channels and direct messages.</p>
       </div>
-      <button className="primary" onClick={onCreate}><Icon name="plus" size={15} /> New channel</button>
+      <button type="button" onClick={onCreate}><Icon name="plus" size={15} /> New channel</button>
     </div>
   );
 }
@@ -449,9 +490,9 @@ function SideRow({ channel, title, active, people, me }: { channel: Channel; tit
             ) : <Glyph name="people" size={15} />}
         </span>
         <span className={s.rowName}>{title}</span>
-        {channel.muted && <Glyph name="mute" size={13} />}
-        {channel.mentions > 0 ? <span className={s.mentionBadge}>@{channel.mentions}</span>
-          : unread > 0 ? <span className={s.unreadBadge}>{unread > 99 ? '99+' : unread}</span> : null}
+        {channel.muted && <span aria-hidden="true"><Glyph name="mute" size={13} /></span>}
+        {channel.mentions > 0 ? <span className={s.mentionBadge} aria-hidden="true">@{channel.mentions}</span>
+          : unread > 0 ? <span className={s.unreadBadge} aria-hidden="true">{unread > 99 ? '99+' : unread}</span> : null}
       </Link>
     </li>
   );

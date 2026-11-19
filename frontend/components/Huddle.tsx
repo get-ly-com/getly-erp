@@ -65,6 +65,7 @@ export function useHuddles(channelId: string, me: string) {
     try { merge(await rpc('discuss', 'huddle_ping', { p_huddle: h.id, p_here: false })); } catch { /* ignore */ }
   };
   const end = async (h: Huddle) => {
+    if (!window.confirm('End this huddle for everyone? People still in the call are told it ended.')) return;
     try {
       merge(await rpc('discuss', 'end_huddle', { p_huddle: h.id }));
       setJoined(null);
@@ -98,15 +99,15 @@ export function HuddleButton({ huddles, disabled }: { huddles: ReturnType<typeof
   const { live, joined, starting, start, join } = huddles;
   if (live) {
     return (
-      <button type="button" className="small primary" onClick={() => join(live)} disabled={disabled || joined === live.id}
+      <button type="button" className="small always" onClick={() => join(live)} disabled={disabled || joined === live.id}
         aria-label={`Join the huddle, ${live.participants.length} in it`}>
         <Icon name="meetings" size={15} /> {joined === live.id ? 'In huddle' : 'Join huddle'} · {live.participants.length}
       </button>
     );
   }
   return (
-    <button type="button" className="ghost small" onClick={start} disabled={disabled || starting} title="Start a quick call in this conversation">
-      <Icon name="meetings" size={15} /> Start huddle
+    <button type="button" className="ghost small" onClick={start} disabled={disabled || starting} aria-busy={starting || undefined} title="Start a quick call in this conversation">
+      <Icon name="meetings" size={15} /> {starting ? 'Starting…' : 'Start huddle'}
     </button>
   );
 }
@@ -119,8 +120,8 @@ export function HuddleCard({ huddle: h, huddles, nameOf }: { huddle: Huddle; hud
     border: '1px solid var(--border)', borderRadius: 10, background: 'var(--surface-2, transparent)', maxWidth: 520 };
   if (h.ended_at) {
     return (
-      <div style={box} role="status">
-        <Icon name="meetings" size={15} />
+      <div style={box}>
+        <span aria-hidden="true"><Icon name="meetings" size={15} /></span>
         <span className="muted">Huddle ended · {minutesBetween(h.started_at, h.ended_at)} min{h.peak > 1 ? ` · up to ${h.peak} people` : ''}</span>
       </div>
     );
@@ -129,15 +130,15 @@ export function HuddleCard({ huddle: h, huddles, nameOf }: { huddle: Huddle; hud
   const inIt = joined === h.id;
   return (
     <div style={box}>
-      <Icon name="meetings" size={15} />
+      <span aria-hidden="true"><Icon name="meetings" size={15} /></span>
       <strong>Huddle live</strong>
-      <span className="muted" aria-live="polite">
+      <span className="muted">
         {names.length === 0 ? 'Nobody in it right now' : `${names.length} in it: ${names.slice(0, 4).join(', ')}${names.length > 4 ? ` and ${names.length - 4} more` : ''}`}
       </span>
       <span style={{ display: 'flex', gap: 6, marginLeft: 'auto' }}>
         {inIt
           ? <button type="button" className="small" onClick={() => leave(h)}>Leave</button>
-          : <button type="button" className="small primary" onClick={() => join(h)}>Join</button>}
+          : <button type="button" className="small always" onClick={() => join(h)} aria-label="Join the huddle (opens in a new tab)">Join</button>}
         <button type="button" className="small ghost" onClick={() => end(h)}>End for everyone</button>
       </span>
     </div>

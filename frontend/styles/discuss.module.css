@@ -40,7 +40,7 @@
 }
 .unreadBadge { background: var(--sunken); color: var(--text-2); }
 .rowUnread .unreadBadge { background: var(--accent); color: var(--accent-text); }
-.mentionBadge { background: var(--danger); color: #fff; }
+.mentionBadge { background: var(--danger); color: var(--accent-text); }
 .sideAdd {
   display: flex; align-items: center; gap: 8px; width: 100%; min-height: 30px; padding: 4px 10px; justify-content: flex-start;
   background: none; border: 0; box-shadow: none; color: var(--muted); font-size: var(--text-sm); font-weight: 500; border-radius: var(--r-sm);
@@ -263,4 +263,25 @@
   .composer { padding: 0 8px 8px; }
   .hint { display: none; }
   .jump { bottom: 72px; }
+}
+
+/* Headline above the frame and the side-list filter */
+.summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); margin: 0; color: var(--muted); font-size: var(--text-sm); }
+.summary strong { color: var(--text); font-size: var(--text-md); }
+.summaryLinks { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.sideFilter { padding: 0 8px 8px; }
+.sideFilter > [role='radiogroup'] { width: 100%; }
+.sideFilter > [role='radiogroup'] button { flex: 1; }
+.sideEmpty { padding: 12px; display: grid; gap: 8px; justify-items: start; color: var(--muted); font-size: var(--text-sm); }
+
+/* Phones and touch: 44px targets */
+@media (hover: none), (max-width: 720px) {
+  .tool { width: 44px; height: 44px; min-height: 44px; }
+  .iconButton, .back { width: 44px; height: 44px; min-height: 44px; }
+  .send { width: 44px; height: 44px; min-height: 44px; }
+  .reaction { min-height: 44px; height: 44px; padding: 0 12px; }
+  .sideAdd, .jump { min-height: 44px; }
+  .sideTop input { min-height: 44px; }
+  .convActions :global(button) { min-height: 44px; }
+  .olderRow :global(button), .archived :global(button), .editActions :global(button) { min-height: 44px; }
 }

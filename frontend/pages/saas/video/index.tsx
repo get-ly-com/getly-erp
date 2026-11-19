@@ -8,6 +8,8 @@ import MeetingOutcome from '@/components/MeetingOutcome';
 import Modal from '@/components/Modal';
 import { dayLabel } from '@/components/SchedulerNav';
 import Skeleton from '@/components/Skeleton';
+import { toast } from '@/components/Toast';
+import Segmented from '@/components/ui/Segmented';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/video.module.css';
@@ -24,6 +26,8 @@ function MeetingsApp() {
   const [error, setError] = useState('');
   const [copied, setCopied] = useState('');
   const [outcome, setOutcome] = useState<any>(null);
+  const [search, setSearch] = useState('');
+  const [counts, setCounts] = useState<{ upcoming?: number; past?: number }>({});
 
   const load = async () => {
     try {
@@ -33,6 +37,7 @@ function MeetingsApp() {
       ]);
       setSetup(overview);
       setMeetings(rows);
+      setCounts((cur) => ({ ...cur, [past ? 'past' : 'upcoming']: rows.length }));
       setError('');
     } catch (err: any) {
       setError(err.message);
@@ -61,9 +66,10 @@ function MeetingsApp() {
   });
 
   const cancel = (meeting: any) => once(async () => {
-    if (!window.confirm(`Cancel "${meeting.title}"?`)) return;
+    if (!window.confirm(`Cancel "${meeting.title}"? It moves to Past and cancelled.`)) return;
     try {
       await api.post(`/api/video/meetings/${meeting.id}/cancel`, {});
+      toast.success(`"${meeting.title}" cancelled`);
       load();
     } catch (err: any) {
       setError(err.message);
@@ -80,6 +86,13 @@ function MeetingsApp() {
     }
   };
 
+  const q = search.trim().toLowerCase();
+  const shown = (meetings || []).filter((m) => !q || `${m.title} ${m.host_name || ''} ${(m.contacts || []).map((x: any) => x.name).join(' ')}`.toLowerCase().includes(q));
+  const live = (meetings || []).filter((m) => m.is_live);
+  const next = !past ? live[0] || (meetings || []).find((m) => m.status === 'scheduled') : null;
+  const todayCount = (meetings || []).filter((m) => m.local_date === setup?.today && m.status === 'scheduled').length;
+  const switchTab = (value: 'upcoming' | 'past') => { if ((value === 'past') !== past) { setMeetings(null); setSearch(''); setPast(value === 'past'); } };
+
   const canChange = (meeting: any) => setup?.can_edit && !meeting.booking_id && meeting.status === 'scheduled'
     && (setup.is_manager || meeting.host_id === setup.me);
 
@@ -92,12 +105,24 @@ function MeetingsApp() {
         </div>
         {setup?.can_edit && (
           <div className="row-actions">
-            <button onClick={() => setEditing({ title: '', date: setup.today, time: '', duration_minutes: '30', notes: '', contacts: [] })}>Schedule a meeting</button>
-            <button disabled={busy} className="primary" onClick={startNow}><Icon name="meetings" size={16} />Start now</button>
+            <button type="button" onClick={() => setEditing({ title: '', date: setup.today, time: '', duration_minutes: '30', notes: '', contacts: [] })}>Schedule a meeting</button>
+            <button type="button" disabled={busy} aria-busy={busy || undefined} className="primary" onClick={startNow}><Icon name="meetings" size={16} />{busy ? 'Starting…' : 'Start now'}</button>
           </div>
         )}
       </div>
       {error && <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />}
+      {meetings === null && !past && !error && <Skeleton height={64} radius={12} />}
+
+      {next && (
+        <section className={`${s.next} ${next.is_live ? s.live : ''}`} aria-label="Your next meeting">
+          <div>
+            <h2>{next.is_live ? <span className={s.livePill}>Live now</span> : 'Next up:'} {next.title}</h2>
+            <p>{dayLabel(next.local_date, true)} at {next.start_time} · {next.duration_minutes} min
+              {live.length > 1 ? ` · ${live.length} meetings are live` : ''}{todayCount ? ` · ${todayCount} today` : ''}</p>
+          </div>
+          <a className="button always" href={next.room_url} target="_blank" rel="noopener noreferrer" aria-label={`Join ${next.title} (opens in a new tab)`}><Icon name="meetings" size={16} />Join</a>
+        </section>
+      )}
 
       {meetings && !past && meetings.length > 0 && (
         <div className="stats" aria-label="Meeting summary">
@@ -108,10 +133,23 @@ function MeetingsApp() {
         </div>
       )}
 
-      <div className="tabs" role="tablist" aria-label="Which meetings">
-        <button role="tab" aria-selected={!past} className={!past ? 'active' : ''} onClick={() => { setMeetings(null); setPast(false); }}>Upcoming</button>
-        <button role="tab" aria-selected={past} className={past ? 'active' : ''} onClick={() => { setMeetings(null); setPast(true); }}>Past and cancelled</button>
+      <div className={s.filters}>
+        <Segmented label="Which meetings" value={past ? 'past' : 'upcoming'} onChange={switchTab}
+          options={[
+            { value: 'upcoming', label: counts.upcoming === undefined ? 'Upcoming' : `Upcoming ${counts.upcoming}` },
+            { value: 'past', label: counts.past === undefined ? 'Past and cancelled' : `Past and cancelled ${counts.past}` }
+          ]} />
+        {meetings && meetings.length > 0 && (
+          <input type="search" aria-label="Search meetings" placeholder="Search title, host or contact" value={search} onChange={(e) => setSearch(e.target.value)} />
+        )}
+        {q && <button type="button" className="small ghost" onClick={() => setSearch('')}>Clear search</button>}
       </div>
+      <p className="sr-only" role="status" aria-live="polite">
+        {meetings === null ? '' : q ? `${shown.length} of ${meetings.length} meetings match` : `${meetings.length} meetings`}{copied ? '. Link copied' : ''}
+      </p>
+      {meetings && meetings.length > 0 && shown.length === 0 && (
+        <div className="card"><EmptyState icon="meetings" title="No meetings match" line="Try another title, host or contact name." action={{ label: 'Clear search', onClick: () => setSearch('') }} /></div>
+      )}
 
       {meetings === null && (
         <div className={s.meetings} aria-busy="true">
@@ -136,9 +174,9 @@ function MeetingsApp() {
         </div>
       )}
 
-      {meetings && meetings.length > 0 && (
-        <div className={s.meetings} aria-live="polite">
-          {meetings.map((meeting) => {
+      {shown.length > 0 && (
+        <div className={s.meetings}>
+          {shown.map((meeting) => {
             const date = new Date(`${meeting.local_date}T00:00:00Z`);
             return (
               <article key={meeting.id} className={`${s.meetingCard} ${meeting.is_live ? s.live : ''} ${meeting.status === 'cancelled' ? s.cancelled : ''}`} aria-label={`${meeting.title}, ${meeting.local_date} at ${meeting.start_time}`}>
@@ -169,16 +207,16 @@ function MeetingsApp() {
                   <div className={s.meetingActions}>
                     {canChange(meeting) && !past && (
                       <>
-                        <button type="button" className="ghost small" onClick={() => setEditing({ ...meeting, date: meeting.local_date, time: meeting.start_time, duration_minutes: String(meeting.duration_minutes) })}>Edit</button>
-                        <button type="button" className="ghost small danger" disabled={busy} onClick={() => cancel(meeting)}>Cancel</button>
+                        <button type="button" className="ghost small" aria-label={`Edit ${meeting.title}`} onClick={() => setEditing({ ...meeting, date: meeting.local_date, time: meeting.start_time, duration_minutes: String(meeting.duration_minutes) })}>Edit</button>
+                        <button type="button" className="ghost small danger" disabled={busy} aria-label={`Cancel ${meeting.title}`} onClick={() => cancel(meeting)}>Cancel</button>
                       </>
                     )}
-                    <button type="button" className="small always" onClick={() => setOutcome({ ...meeting, record: true })} title="Record the call from this browser, then get a transcript and notes"><Icon name="meetings" size={14} />Record</button>
-                    <button type="button" className="small always" onClick={() => setOutcome(meeting)}><Icon name="docs" size={14} />Notes and actions</button>
-                    <button type="button" className="small always" onClick={() => copyLink(meeting)} aria-live="polite">
+                    <button type="button" className="small always" aria-label={`Record ${meeting.title}`} onClick={() => setOutcome({ ...meeting, record: true })} title="Record the call from this browser, then get a transcript and notes"><Icon name="meetings" size={14} />Record</button>
+                    <button type="button" className="small always" aria-label={`Notes and actions for ${meeting.title}`} onClick={() => setOutcome(meeting)}><Icon name="docs" size={14} />Notes and actions</button>
+                    <button type="button" className="small always" onClick={() => copyLink(meeting)} aria-label={copied === meeting.id ? 'Link copied' : `Copy the link to ${meeting.title}`}>
                       <Icon name={copied === meeting.id ? 'check' : 'copy'} size={14} />{copied === meeting.id ? 'Copied' : 'Copy link'}
                     </button>
-                    <a className="button primary always" href={meeting.room_url} target="_blank" rel="noopener noreferrer"><Icon name="meetings" size={16} />Join</a>
+                    <a className="button always" href={meeting.room_url} target="_blank" rel="noopener noreferrer" aria-label={`Join ${meeting.title} (opens in a new tab)`}><Icon name="meetings" size={16} />Join</a>
                   </div>
                 )}
               </article>
@@ -252,7 +290,7 @@ function MeetingForm({ initial, timeZone, onClose, onSaved }: { initial: any; ti
           </div>
           <div className="starters" style={{ marginTop: 8 }}>
             {form.contacts.map((contact: any) => (
-              <span key={contact.id} className="badge">{contact.name} <button type="button" className="link" aria-label={`Remove ${contact.name}`}
+              <span key={contact.id} className="badge">{contact.name} <button type="button" className="link" style={{ minWidth: 24, minHeight: 24 }} aria-label={`Remove ${contact.name}`}
                 onClick={() => set('contacts', form.contacts.filter((c: any) => c.id !== contact.id))}>×</button></span>
             ))}
           </div>
@@ -261,7 +299,7 @@ function MeetingForm({ initial, timeZone, onClose, onSaved }: { initial: any; ti
         <label style={{ marginTop: 12 }}>Notes<textarea rows={2} maxLength={2000} value={form.notes || ''} onChange={(e) => set('notes', e.target.value)} /></label>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">{form.id ? 'Save' : 'Schedule'}</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{busy ? 'Saving…' : form.id ? 'Save' : 'Schedule'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

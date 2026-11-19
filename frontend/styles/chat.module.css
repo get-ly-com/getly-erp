@@ -195,3 +195,45 @@
   .dots i, .row { animation: none; }
 }
 .sendWide { width: 100%; }
+
+/* Headline: the one thing that needs doing next */
+.attention {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3);
+  padding: var(--s-3) var(--s-4); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-xs);
+}
+.attention.warn { border-left-color: var(--warn); }
+.attention.danger { border-left-color: var(--danger); }
+.attention.good { border-left-color: var(--good); }
+.attention p { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+.attentionTitle { margin: 0; font-size: var(--text-lg); display: flex; align-items: center; gap: var(--s-2); }
+.attentionActions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.filterBar { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.filterBar input[type='search'] { flex: 1 1 220px; min-width: 0; }
+.listHead > [role='radiogroup'] { width: 100%; }
+.listHead > [role='radiogroup'] button { flex: 1; }
+
+/* Phones: every control at least 44px tall, nothing wider than the screen */
+@media (max-width: 760px) {
+  .inbox button, .inbox select, .inbox input:not([type='checkbox']), .inbox :global(.button),
+  .side button, .side select, .composer button, .attention button, .attention :global(.button),
+  .filterBar input, .filterBar select, .filterBar button { min-height: 44px; }
+  .item { min-height: 56px; }
+  .listHead :global(label.check) { min-height: 44px; display: flex; align-items: center; }
+  .scoreRow { grid-template-columns: 64px 1fr 40px; }
+  .attention { padding: var(--s-3); }
+  .threadActions { width: 100%; }
+}
+
+/* Recent ratings: a stacked list on phones instead of a sideways-scrolling table */
+@media (max-width: 760px) {
+  .stackTable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .stackTable, .stackTable tbody, .stackTable tr, .stackTable td { display: block; width: 100%; }
+  .stackTable tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s-3); padding: var(--s-3) 0; border-bottom: 1px solid var(--border); }
+  .stackTable td { border: 0; padding: 0; }
+  .stackTable td:nth-child(1) { grid-column: 1 / -1; order: 3; color: var(--muted); font-size: var(--text-xs); }
+  .stackTable td:nth-child(2) { order: 1; font-weight: 600; }
+  .stackTable td:nth-child(3) { order: 2; text-align: right; }
+  .stackTable td:nth-child(4) { grid-column: 1 / -1; order: 4; }
+  .stackTable td[colspan] { grid-column: 1 / -1; }
+}

@@ -9,6 +9,8 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import Skeleton from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 import { toast } from '@/components/Toast';
 import { api, isUuid } from '@/lib/api';
 import c from '@/styles/chat.module.css';
@@ -97,6 +99,11 @@ function Tickets() {
   const personName = (userId: string | null) => (userId ? team.find((person) => person.id === userId)?.email || 'Someone who left' : 'Nobody yet');
   const canEdit = Boolean(overview?.can_reply);
   const allClear = !loading && filter === 'open' && !mine && !overdue && !query && list.length === 0;
+  const filtered = filter !== 'open' || mine || overdue || Boolean(query);
+  const clearFilters = () => { setFilter('open'); setMine(false); setOverdue(false); setSearch(''); setQuery(''); };
+  const lateCount = Number(overview?.tickets_overdue || 0);
+  const scope: 'all' | 'mine' | 'late' = overdue ? 'late' : mine ? 'mine' : 'all';
+  const setScope = (value: 'all' | 'mine' | 'late') => { setMine(value === 'mine'); setOverdue(value === 'late'); };
 
   return (
     <div className="stack">
@@ -109,30 +116,51 @@ function Tickets() {
         {canEdit && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} />New ticket</button>}
       </div>
       <ErrorNotice message={error} onRetry={() => { load(); }} />
-      {overview ? (
+      {overview ? (<>
+        <section className={`${c.attention} ${lateCount > 0 ? c.danger : Number(overview.tickets_open) > 0 ? c.warn : c.good}`} aria-label="What needs you now">
+          <div>
+            <h2 className={c.attentionTitle}>
+              {lateCount > 0 ? `${lateCount} ${lateCount === 1 ? 'ticket is' : 'tickets are'} past the response target`
+                : Number(overview.tickets_open) > 0 ? `${overview.tickets_open} open, none late` : 'Every ticket is solved'}
+            </h2>
+            <p>{lateCount > 0 ? 'Deal with these first. Tickets waiting on the customer are not counted as late.'
+              : Number(overview.tickets_mine) > 0 ? `${overview.tickets_mine} of them ${Number(overview.tickets_mine) === 1 ? 'is' : 'are'} given to you.` : 'Nothing is behind.'}</p>
+          </div>
+          {lateCount > 0 && !overdue && (
+            <div className={c.attentionActions}><button type="button" className="small" onClick={() => { setFilter('open'); setScope('late'); }}>Show late tickets</button></div>
+          )}
+        </section>
         <div className={c.statRow}>
-          <div className="card"><div className="stat-label">Open</div><div className="stat-value">{overview.tickets_open}</div></div>
-          <div className="card"><div className="stat-label">Late</div><div className="stat-value" style={Number(overview.tickets_overdue) > 0 ? { color: 'var(--danger)' } : undefined}>{overview.tickets_overdue}</div></div>
-          <div className="card"><div className="stat-label">Given to me</div><div className="stat-value">{overview.tickets_mine}</div></div>
+          <Stat label="Open" value={overview.tickets_open} />
+          <Stat label="Late" value={overview.tickets_overdue} tone={lateCount > 0 ? 'bad' : 'good'} note={lateCount > 0 ? 'Past the target' : 'On time'} />
+          <Stat label="Given to me" value={overview.tickets_mine} />
         </div>
-      ) : !error && (
-        <div className={c.statRow} aria-hidden="true">
-          {[0, 1, 2].map((n) => <div className="card" key={n}><Skeleton width="50%" height={11} /><Skeleton width="30%" height={20} style={{ marginTop: 8 }} /></div>)}
+      </>) : !error && (
+        <div className="stack" aria-hidden="true">
+          <Skeleton height={64} radius={12} />
+          <div className={c.statRow}>
+            {[0, 1, 2].map((n) => <div className="card" key={n}><Skeleton width="50%" height={11} /><Skeleton width="30%" height={20} style={{ marginTop: 8 }} /></div>)}
+          </div>
         </div>
       )}
 
       <div className={`${c.inbox} ${c.noSide} ${selected ? c.picked : ''}`}>
         <div className={c.list}>
           <div className={c.listHead}>
-            <select aria-label="Show" value={filter} onChange={(e) => setFilter(e.target.value)}>
-              {FILTERS.map(({ key, label }) => <option key={key} value={key}>{label}</option>)}
+            <Segmented label="Whose tickets" value={scope} onChange={setScope}
+              options={[
+                { value: 'all', label: overview ? `All ${overview.tickets_open}` : 'All' },
+                { value: 'mine', label: overview ? `Mine ${overview.tickets_mine}` : 'Mine' },
+                { value: 'late', label: overview ? `Late ${overview.tickets_overdue}` : 'Late' }
+              ]} />
+            <select id="ticket-status" aria-label="Status" value={filter} onChange={(e) => setFilter(e.target.value)}>
+              {FILTERS.map(({ key, label }) => <option key={key} value={key}>{key === 'open' ? 'Any open status' : label}</option>)}
             </select>
             <div className={c.search}>
               <Icon name="search" size={16} />
               <input type="search" aria-label="Search tickets" placeholder="Search number, subject, name or email" value={search} onChange={(e) => setSearch(e.target.value)} />
             </div>
-            <label className="check"><input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} /> Only tickets given to me</label>
-            <label className="check"><input type="checkbox" checked={overdue} onChange={(e) => setOverdue(e.target.checked)} /> Only late tickets</label>
+            {filtered && <button type="button" className="small ghost" onClick={clearFilters}>Clear filters</button>}
           </div>
           <p className="sr-only" role="status" aria-live="polite">{loading ? '' : `${list.length} ${list.length === 1 ? 'ticket' : 'tickets'}${query ? ' match' : ''}`}</p>
           <div className={c.items}>
@@ -146,7 +174,8 @@ function Tickets() {
                 line="Everything is solved. Time is yours again." action={{ label: 'Back to the inbox', href: '/saas/chat' }} />
             )}
             {!loading && !allClear && list.length === 0 && (
-              <EmptyState compact icon="invoice" title="No tickets here" line={query ? 'Try a different number, subject or name.' : 'Try another filter.'} />
+              <EmptyState compact icon="invoice" title="No tickets here" line={query ? 'Try a different number, subject or name.' : 'Nothing matches these filters.'}
+                action={filtered ? { label: 'Clear filters', onClick: clearFilters } : undefined} />
             )}
             {list.map((ticket) => {
               const due = dueText(ticket.due_at, ticket.status);
@@ -157,7 +186,7 @@ function Tickets() {
                   <span className={c.itemBody}>
                     <span className={c.itemTop}>
                       <strong>#{ticket.number} {ticket.subject}</strong>
-                      {due && <small className={late ? c.late : ''}>{due}</small>}
+                      {due && <small className={late ? c.late : ''}>{late && <Icon name="warn" size={12} />}{due}</small>}
                     </span>
                     <span className={c.itemText}>{ticket.customer_name || ticket.customer_email || personName(ticket.assigned_to)}</span>
                     <span className={c.itemFoot}>
@@ -376,7 +405,7 @@ function TicketView({ id, team, overview, personName, onChanged, onGone, onSolve
       {canEdit ? (
         <form className={c.composer} onSubmit={addNote}>
           <textarea rows={2} maxLength={2000} placeholder="Add a note for the team" value={note} onChange={(e) => setNote(e.target.value)} aria-label="Note" />
-          <div className={c.composerFoot}><span>Notes are only seen by your team.</span><button className="primary always" disabled={busy || !note.trim()}>Add note</button></div>
+          <div className={c.composerFoot}><span>Notes are only seen by your team.</span><button className="always" disabled={busy || !note.trim()} aria-busy={busy || undefined}>{busy ? 'Adding…' : 'Add note'}</button></div>
         </form>
       ) : <p className="muted small" style={{ padding: '10px 16px', margin: 0, borderTop: '1px solid var(--border)' }}>Your role can read tickets but not change them.</p>}
 
