@@ -40,13 +40,15 @@ function JewelleryMoreApp() {
       </div>
       <LoadState error={error} data={data} reload={load} what="Jewellery">
         {data && <>
-          <Tabs label="Jewellery tools" value={view} onChange={setView} tabs={[['hallmark', 'Hallmark and tags'], ['schemes', 'Gold schemes'], ['orders', 'Repairs and orders'], ['tax', 'Tax'], ['rates', 'Rate feed'], ['purity', 'Purity tests']]} />
-          {view === 'hallmark' && <Hallmark data={data} onDone={load} />}
-          {view === 'schemes' && <Schemes data={data} onDone={load} />}
-          {view === 'orders' && <Orders data={data} onDone={load} />}
-          {view === 'tax' && <Tax data={data} onDone={load} />}
-          {view === 'rates' && <RateFeed data={data} onDone={load} />}
-          {view === 'purity' && <Purity data={data} onDone={load} />}
+          <Tabs panelId="jewellery-more-panel" label="Jewellery tools" value={view} onChange={setView} tabs={[['hallmark', 'Hallmark and tags'], ['schemes', 'Gold schemes'], ['orders', 'Repairs and orders'], ['tax', 'Tax'], ['rates', 'Rate feed'], ['purity', 'Purity tests']]} />
+          <div role="tabpanel" id="jewellery-more-panel" aria-labelledby={`jewellery-more-panel-tab-${view}`}>
+            {view === 'hallmark' && <Hallmark data={data} onDone={load} />}
+            {view === 'schemes' && <Schemes data={data} onDone={load} />}
+            {view === 'orders' && <Orders data={data} onDone={load} />}
+            {view === 'tax' && <Tax data={data} onDone={load} />}
+            {view === 'rates' && <RateFeed data={data} onDone={load} />}
+            {view === 'purity' && <Purity data={data} onDone={load} />}
+          </div>
         </>}
       </LoadState>
     </div>

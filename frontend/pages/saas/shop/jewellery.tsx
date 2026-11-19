@@ -43,12 +43,14 @@ function JewelleryApp() {
               <div className="card" key={r.id}><span className="muted small">{r.karat} {r.metal}, per gram</span><strong>{amount(r.sell_rate, data.currency)}</strong><span className="muted small">We buy at {amount(r.buy_rate, data.currency)}</span></div>
             ))}
           </div>
-          <Tabs label="Jewellery" value={view} onChange={setView} tabs={[['sell', 'Sell'], ['stock', 'Stock'], ['rates', 'Rates'], ['oldgold', 'Old gold'], ['karigar', 'Karigar']]} />
-          {view === 'sell' && <Sell data={data} onDone={load} />}
-          {view === 'stock' && <Stock data={data} onDone={load} />}
-          {view === 'rates' && <Rates data={data} onDone={load} />}
-          {view === 'oldgold' && <OldGold data={data} onDone={load} />}
-          {view === 'karigar' && <Karigar data={data} onDone={load} />}
+          <Tabs panelId="jewellery-panel" label="Jewellery" value={view} onChange={setView} tabs={[['sell', 'Sell'], ['stock', 'Stock'], ['rates', 'Rates'], ['oldgold', 'Old gold'], ['karigar', 'Karigar']]} />
+          <div role="tabpanel" id="jewellery-panel" aria-labelledby={`jewellery-panel-tab-${view}`}>
+            {view === 'sell' && <Sell data={data} onDone={load} />}
+            {view === 'stock' && <Stock data={data} onDone={load} />}
+            {view === 'rates' && <Rates data={data} onDone={load} />}
+            {view === 'oldgold' && <OldGold data={data} onDone={load} />}
+            {view === 'karigar' && <Karigar data={data} onDone={load} />}
+          </div>
         </>}
       </LoadState>
     </div>
@@ -157,7 +159,8 @@ function Stock({ data, onDone }: { data: any; onDone: () => void }) {
       </section>
       <section className="card">
         <div className="page-head"><h2>Pieces</h2><button type="button" className="primary" onClick={() => setAdding(true)}>Add a piece</button></div>
-        <Tabs label="Pieces" value={show} onChange={setShow} tabs={[['in_stock', 'In stock'], ['sold', 'Sold']]} />
+        <Tabs panelId="jewellery-pieces-panel" label="Pieces" value={show} onChange={setShow} tabs={[['in_stock', 'In stock'], ['sold', 'Sold']]} />
+        <div role="tabpanel" id="jewellery-pieces-panel" aria-labelledby={`jewellery-pieces-panel-tab-${show}`}>
         {list.length === 0 ? <EmptyState compact icon="inbox" title="Nothing here" line="Pieces you add or receive from karigars show up here." /> : (
           <div className="table-wrap"><table>
             <thead><tr><th>Tag</th><th>Piece</th><th className="num">Gross</th><th className="num">Net</th><th>Making</th><th className="num">Stones</th><th className="num">{show === 'sold' ? 'Sold for' : 'Price today'}</th></tr></thead>
@@ -169,6 +172,7 @@ function Stock({ data, onDone }: { data: any; onDone: () => void }) {
             ))}</tbody>
           </table></div>
         )}
+        </div>
       </section>
       {adding && <PieceForm currency={data.currency} onClose={() => setAdding(false)} onSaved={() => { setAdding(false); onDone(); }} />}
       {adjust && <MetalAdjust onClose={() => setAdjust(false)} onSaved={() => { setAdjust(false); onDone(); }} />}

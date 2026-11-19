@@ -61,12 +61,14 @@ function EnergyApp() {
         );
       })()}
       {!error && <>
-      <Tabs tabs={TABS} tab={tab} setTab={setTab} label="Energy sales" />
-      {tab === 'tariffs' && <Tariffs d={d} reload={reload} />}
-      {tab === 'import' && <Import d={d} reload={reload} />}
-      {tab === 'agreements' && <Agreements d={d} reload={reload} />}
-      {tab === 'outages' && <Outages d={d} reload={reload} />}
-      {tab === 'certificates' && <Certificates d={d} reload={reload} />}
+      <Tabs panelId="energy-panel" tabs={TABS} tab={tab} setTab={setTab} label="Energy sales" />
+      <div role="tabpanel" id="energy-panel" aria-labelledby={`energy-panel-tab-${tab}`}>
+        {tab === 'tariffs' && <Tariffs d={d} reload={reload} />}
+        {tab === 'import' && <Import d={d} reload={reload} />}
+        {tab === 'agreements' && <Agreements d={d} reload={reload} />}
+        {tab === 'outages' && <Outages d={d} reload={reload} />}
+        {tab === 'certificates' && <Certificates d={d} reload={reload} />}
+      </div>
       </>}
     </div>
   );

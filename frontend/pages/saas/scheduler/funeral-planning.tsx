@@ -29,10 +29,12 @@ function PlanningApp() {
     <div className="stack">
       <SchedulerNav />
       <div className="page-head"><div><h1>Funeral planning</h1><p className="muted"><Link href="/saas/scheduler/funeral">Back to cases</Link></p></div></div>
-      <Tabs label="Funeral planning" value={tab} onChange={setTab} tabs={[['plans', 'Pre-need plans'], ['calendar', 'Vehicles and venues'], ['plots', 'Plot register']]} />
-      {tab === 'plans' && <Plans />}
-      {tab === 'calendar' && <Calendar />}
-      {tab === 'plots' && <Plots />}
+      <Tabs panelId="funeral-planning-panel" label="Funeral planning" value={tab} onChange={setTab} tabs={[['plans', 'Pre-need plans'], ['calendar', 'Vehicles and venues'], ['plots', 'Plot register']]} />
+      <div role="tabpanel" id="funeral-planning-panel" aria-labelledby={`funeral-planning-panel-tab-${tab}`}>
+        {tab === 'plans' && <Plans />}
+        {tab === 'calendar' && <Calendar />}
+        {tab === 'plots' && <Plots />}
+      </div>
     </div>
   );
 }

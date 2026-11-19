@@ -42,7 +42,8 @@ function TelecomApp() {
           <p className="muted">Connect your network systems, rate calls and texts, keep numbers, SIMs and IP addresses in order, and prepare regulator returns. Lines and plans are on <Link href="/saas/subscriptions/isp">Internet service</Link>.</p>
         </div>
       </div>
-      <Tabs tabs={TABS} value={tab} onChange={setTab} label="Telecom tools" />
+      <Tabs panelId="telecom-panel" tabs={TABS} value={tab} onChange={setTab} label="Telecom tools" />
+      <div role="tabpanel" id="telecom-panel" aria-labelledby={`telecom-panel-tab-${tab}`}>
       {data.error && <p className="error">{data.error}</p>}
       {!data.data ? <SkeletonTable rows={4} columns={5} /> : (
         <>
@@ -55,6 +56,7 @@ function TelecomApp() {
           {tab === 'portal' && <Portal d={data.data} reload={data.reload} />}
         </>
       )}
+      </div>
     </div>
   );
 }

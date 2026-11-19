@@ -54,10 +54,12 @@ function App() {
         );
       })()}
       {!error && <>
-      <Tabs tabs={TABS} tab={tab} setTab={setTab} label="Reserves and returns" />
-      {tab === 'reserves' && <Reserves d={d} reload={reload} />}
-      {tab === 'returns' && <Returns d={d} reload={reload} />}
-      {tab === 'hours' && <Hours d={d} reload={reload} />}
+      <Tabs panelId="reserves-returns-panel" tabs={TABS} tab={tab} setTab={setTab} label="Reserves and returns" />
+      <div role="tabpanel" id="reserves-returns-panel" aria-labelledby={`reserves-returns-panel-tab-${tab}`}>
+        {tab === 'reserves' && <Reserves d={d} reload={reload} />}
+        {tab === 'returns' && <Returns d={d} reload={reload} />}
+        {tab === 'hours' && <Hours d={d} reload={reload} />}
+      </div>
       </>}
     </div>
   );

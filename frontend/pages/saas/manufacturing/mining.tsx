@@ -54,11 +54,13 @@ function MiningApp() {
         );
       })()}
       {!error && <>
-      <Tabs tabs={TABS} tab={tab} setTab={setTab} label="Mine operations" />
-      {tab === 'grade' && <Grade d={d} reload={reload} />}
-      {tab === 'explosives' && <Explosives d={d} reload={reload} />}
-      {tab === 'plan' && <Plan d={d} reload={reload} />}
-      {tab === 'weighbridge' && <Weighbridge d={d} reload={reload} />}
+      <Tabs panelId="mining-panel" tabs={TABS} tab={tab} setTab={setTab} label="Mine operations" />
+      <div role="tabpanel" id="mining-panel" aria-labelledby={`mining-panel-tab-${tab}`}>
+        {tab === 'grade' && <Grade d={d} reload={reload} />}
+        {tab === 'explosives' && <Explosives d={d} reload={reload} />}
+        {tab === 'plan' && <Plan d={d} reload={reload} />}
+        {tab === 'weighbridge' && <Weighbridge d={d} reload={reload} />}
+      </div>
       </>}
     </div>
   );

@@ -42,7 +42,8 @@ function Tools() {
           <p className="muted">Book any property from one screen, hold rooms for groups, price by season and demand, reward repeat guests and see what each hotel earns. Properties and rooms are set up on <Link href="/saas/scheduler/chain">Hotel chain</Link>.</p>
         </div>
       </div>
-      <div className={sc.phoneTargets} style={{ overflowX: 'auto' }}><Tabs tabs={TABS} value={tab} onChange={pick} label="Hotel chain tools" /></div>
+      <div className={sc.phoneTargets} style={{ overflowX: 'auto' }}><Tabs panelId="chain-tools-panel" tabs={TABS} value={tab} onChange={pick} label="Hotel chain tools" /></div>
+      <div role="tabpanel" id="chain-tools-panel" aria-labelledby={`chain-tools-panel-tab-${tab}`}>
       <ErrorNotice title="Could not load the chain tools" message={pricing.error} onRetry={pricing.reload} />
       {!pricing.data ? (pricing.error ? null : <div role="status" aria-label="Loading"><SkeletonTable rows={4} columns={5} /></div>) : (
         <>
@@ -55,6 +56,7 @@ function Tools() {
           {tab === 'pnl' && <Pnl reloadSetup={pricing.reload} />}
         </>
       )}
+      </div>
     </div>
   );
 }

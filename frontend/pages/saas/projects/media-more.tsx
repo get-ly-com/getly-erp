@@ -41,13 +41,15 @@ function MediaTools() {
           <p className="muted">More for publishers, labels and producers. Contracts, licences and ad bookings are set up on <Link href="/saas/projects/media">Media</Link>.</p>
         </div>
       </div>
-      <Tabs tabs={TABS} value={tab} onChange={setTab} label="Media tools" />
-      {tab === 'royalties' && <RoyaltyTerms />}
-      {tab === 'statements' && <Statements />}
-      {tab === 'costs' && <Costs />}
-      {tab === 'rights' && <Rights />}
-      {tab === 'traffic' && <Traffic />}
-      {tab === 'residuals' && <Residuals />}
+      <Tabs panelId="media-more-panel" tabs={TABS} value={tab} onChange={setTab} label="Media tools" />
+      <div role="tabpanel" id="media-more-panel" aria-labelledby={`media-more-panel-tab-${tab}`}>
+        {tab === 'royalties' && <RoyaltyTerms />}
+        {tab === 'statements' && <Statements />}
+        {tab === 'costs' && <Costs />}
+        {tab === 'rights' && <Rights />}
+        {tab === 'traffic' && <Traffic />}
+        {tab === 'residuals' && <Residuals />}
+      </div>
     </div>
   );
 }

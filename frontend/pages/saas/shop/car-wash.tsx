@@ -34,10 +34,12 @@ function CarWashApp() {
             <div className="card"><span className="muted small">Cars done today</span><strong>{data.today_cars}</strong></div>
             <div className="card"><span className="muted small">Taken today (not on cards)</span><strong>{amount(data.today_takings, data.currency)}</strong></div>
           </div>
-          <Tabs label="Car wash" value={view} onChange={setView} tabs={[['queue', 'Queue board'], ['cards', 'Cards and memberships'], ['setup', 'Packages and plans']]} />
-          {view === 'queue' && <Queue data={data} onDone={load} />}
-          {view === 'cards' && <Cards data={data} onDone={load} />}
-          {view === 'setup' && <Setup data={data} onDone={load} />}
+          <Tabs panelId="car-wash-panel" label="Car wash" value={view} onChange={setView} tabs={[['queue', 'Queue board'], ['cards', 'Cards and memberships'], ['setup', 'Packages and plans']]} />
+          <div role="tabpanel" id="car-wash-panel" aria-labelledby={`car-wash-panel-tab-${view}`}>
+            {view === 'queue' && <Queue data={data} onDone={load} />}
+            {view === 'cards' && <Cards data={data} onDone={load} />}
+            {view === 'setup' && <Setup data={data} onDone={load} />}
+          </div>
         </>}
       </LoadState>
     </div>

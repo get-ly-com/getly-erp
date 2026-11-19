@@ -61,11 +61,13 @@ function OilGasApp() {
         );
       })()}
       {!error && <>
-      <Tabs tabs={TABS} tab={tab} setTab={setTab} label="Oil and gas" />
-      {tab === 'jv' && <Ventures d={d} reload={reload} />}
-      {tab === 'afe' && <Afes d={d} reload={reload} />}
-      {tab === 'psc' && <Psc d={d} reload={reload} />}
-      {tab === 'wells' && <Wells d={d} reload={reload} />}
+      <Tabs panelId="oil-gas-panel" tabs={TABS} tab={tab} setTab={setTab} label="Oil and gas" />
+      <div role="tabpanel" id="oil-gas-panel" aria-labelledby={`oil-gas-panel-tab-${tab}`}>
+        {tab === 'jv' && <Ventures d={d} reload={reload} />}
+        {tab === 'afe' && <Afes d={d} reload={reload} />}
+        {tab === 'psc' && <Psc d={d} reload={reload} />}
+        {tab === 'wells' && <Wells d={d} reload={reload} />}
+      </div>
       </>}
     </div>
   );

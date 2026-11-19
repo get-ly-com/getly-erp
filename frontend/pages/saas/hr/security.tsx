@@ -37,16 +37,18 @@ function SecurityApp() {
             <div className="card"><span className="muted small">Open incidents</span><strong className={open ? 'error' : ''}>{open}</strong></div>
             <div className="card"><span className="muted small">Hours not yet billed</span><strong>{data.sites.reduce((n: number, s: any) => n + Number(s.unbilled_hours), 0).toFixed(2)}</strong></div>
           </div>
-          <Tabs label="Guarding" value={view} onChange={setView} tabs={[['roster', 'Shifts'], ['sites', 'Sites and billing'], ['areas', 'Check-in areas'], ['patrols', 'Patrols'], ['alerts', 'Missed patrols'], ['incidents', `Incidents (${open})`], ['licences', 'Licences'], ['pay', 'Overtime and night pay'], ['clients', 'Client portal']]} />
-          {view === 'roster' && <Roster data={data} onDone={load} />}
-          {view === 'sites' && <Sites data={data} onDone={load} />}
-          {view === 'patrols' && <Patrols data={data} onDone={load} />}
-          {view === 'incidents' && <Incidents data={data} onDone={load} />}
-          {view === 'areas' && <SiteAreas sites={data.sites} canManage={data.can_manage} onDone={load} />}
-          {view === 'alerts' && <Alerts />}
-          {view === 'licences' && <Licences />}
-          {view === 'pay' && <PayRules />}
-          {view === 'clients' && <ClientLinks />}
+          <Tabs panelId="security-panel" label="Guarding" value={view} onChange={setView} tabs={[['roster', 'Shifts'], ['sites', 'Sites and billing'], ['areas', 'Check-in areas'], ['patrols', 'Patrols'], ['alerts', 'Missed patrols'], ['incidents', `Incidents (${open})`], ['licences', 'Licences'], ['pay', 'Overtime and night pay'], ['clients', 'Client portal']]} />
+          <div role="tabpanel" id="security-panel" aria-labelledby={`security-panel-tab-${view}`}>
+            {view === 'roster' && <Roster data={data} onDone={load} />}
+            {view === 'sites' && <Sites data={data} onDone={load} />}
+            {view === 'patrols' && <Patrols data={data} onDone={load} />}
+            {view === 'incidents' && <Incidents data={data} onDone={load} />}
+            {view === 'areas' && <SiteAreas sites={data.sites} canManage={data.can_manage} onDone={load} />}
+            {view === 'alerts' && <Alerts />}
+            {view === 'licences' && <Licences />}
+            {view === 'pay' && <PayRules />}
+            {view === 'clients' && <ClientLinks />}
+          </div>
         </>}
       </LoadState>
     </div>

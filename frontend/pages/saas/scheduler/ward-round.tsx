@@ -29,11 +29,13 @@ function WardRoundApp() {
     <div className="stack">
       <SchedulerNav />
       <div className="page-head"><div><h1>Ward round</h1><p className="muted">Medicines due, patients getting worse, the theatre list and new test results, across every ward.</p></div></div>
-      <Tabs label="Ward round" value={tab} onChange={setTab} tabs={[['drugs', 'Drug round'], ['warning', 'Early warning'], ['theatre', 'Theatre list'], ['results', 'Lab and imaging results'], ['billing', 'Ward billing']]} />
-      {(tab === 'drugs' || tab === 'warning') && <Round tab={tab} />}
-      {tab === 'theatre' && <Theatre />}
-      {tab === 'results' && <Results />}
-      {tab === 'billing' && <Billing />}
+      <Tabs panelId="ward-round-panel" label="Ward round" value={tab} onChange={setTab} tabs={[['drugs', 'Drug round'], ['warning', 'Early warning'], ['theatre', 'Theatre list'], ['results', 'Lab and imaging results'], ['billing', 'Ward billing']]} />
+      <div role="tabpanel" id="ward-round-panel" aria-labelledby={`ward-round-panel-tab-${tab}`}>
+        {(tab === 'drugs' || tab === 'warning') && <Round tab={tab} />}
+        {tab === 'theatre' && <Theatre />}
+        {tab === 'results' && <Results />}
+        {tab === 'billing' && <Billing />}
+      </div>
     </div>
   );
 }

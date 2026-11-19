@@ -35,11 +35,13 @@ function ParkingApp() {
             ))}
           </div>
           {data.lots.length === 0 && <div className="card"><EmptyState compact icon="inbox" title="Add your car park first" line="Set the spaces and the tariff." action={data.can_manage ? { label: 'Add a car park', onClick: () => setView('lots') } : undefined} /></div>}
-          <Tabs label="Parking" value={view} onChange={setView} tabs={[['gate', 'Gate'], ['inside', `Inside (${data.inside.length})`], ['passes', 'Monthly passes'], ['lots', 'Car parks and tariffs']]} />
-          {view === 'gate' && <Gate data={data} onDone={load} />}
-          {view === 'inside' && <Inside data={data} />}
-          {view === 'passes' && <Passes data={data} onDone={load} />}
-          {view === 'lots' && <Lots data={data} onDone={load} />}
+          <Tabs panelId="parking-panel" label="Parking" value={view} onChange={setView} tabs={[['gate', 'Gate'], ['inside', `Inside (${data.inside.length})`], ['passes', 'Monthly passes'], ['lots', 'Car parks and tariffs']]} />
+          <div role="tabpanel" id="parking-panel" aria-labelledby={`parking-panel-tab-${view}`}>
+            {view === 'gate' && <Gate data={data} onDone={load} />}
+            {view === 'inside' && <Inside data={data} />}
+            {view === 'passes' && <Passes data={data} onDone={load} />}
+            {view === 'lots' && <Lots data={data} onDone={load} />}
+          </div>
         </>}
       </LoadState>
     </div>
