@@ -22,8 +22,14 @@ export async function getTenantIdFromRequest(req: NextApiRequest): Promise<strin
   const token = authHeader.slice(7);
   const { data } = await supabase.auth.getUser(token);
 
-  if (!data.user?.user_metadata?.tenant_id) return null;
-  return data.user.user_metadata.tenant_id;
+  if (!data.user) return null;
+
+  // user_metadata can be edited by the user, so the company comes from membership only
+  const asked = typeof req.headers['x-tenant-id'] === 'string' ? req.headers['x-tenant-id'] : '';
+  let query = supabase.from('tenant_members').select('tenant_id').eq('user_id', data.user.id);
+  if (asked) query = query.eq('tenant_id', asked);
+  const { data: member } = await query.limit(1).maybeSingle();
+  return member?.tenant_id || null;
 }
 
 export async function verifyApiKey(key: string): Promise<{ tenant_id: string; rate_limit: number } | null> {
