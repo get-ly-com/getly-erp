@@ -10,6 +10,7 @@ import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { Plan, useComp } from '@/lib/comp';
 import useSubmit from '@/lib/useSubmit';
+import k from '@/styles/compensation.module.css';
 
 export default function CompBenefits() {
   return <AppShell><Benefits /></AppShell>;
@@ -65,6 +66,23 @@ function Benefits() {
 
       <ErrorNotice message={error} />
 
+      {data.plans.length > 0 && (() => {
+        const live = data.plans.filter((p) => p.is_active);
+        const empty = live.filter((p) => !Number(p.enrolled));
+        return <>
+          <div className="stats">
+            <div className="card"><span className="stat-label">Open plans</span><span className="stat-value">{live.length}</span></div>
+            <div className="card"><span className="stat-label">Enrolments</span><span className="stat-value">{live.reduce((s, p) => s + Number(p.enrolled || 0), 0)}</span><span className="muted">across open plans</span></div>
+          </div>
+          {empty.length > 0 && (
+            <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+              <strong>Needs attention</strong>
+              <ul><li>{empty.map((p) => p.name).join(', ')} {empty.length === 1 ? 'has' : 'have'} nobody enrolled. Enrol people from their HR record, or close the plan.</li></ul>
+            </div>
+          )}
+        </>;
+      })()}
+
       {form && (
         <form className="card" onSubmit={(e) => save(e)}>
           <h2>{form.id ? `Edit ${form.name}` : 'Add a plan'}</h2>
@@ -95,13 +113,13 @@ function Benefits() {
         {data.plans.length === 0 ? (
           <EmptyState compact icon="team" title="No benefit plans yet" line="Add the plans your company offers." />
         ) : (
-          <table>
-            <thead><tr><th>Plan</th><th>Type</th><th className="num">Employee pays</th><th className="num">Company pays</th><th className="num">Enrolled</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Plan</th><th className={k.lo}>Type</th><th className="num">Employee pays</th><th className="num">Company pays</th><th className="num">Enrolled</th><th /></tr></thead>
             <tbody>
               {data.plans.map((p) => (
                 <tr key={p.id} className={p.is_active ? '' : 'muted'} tabIndex={0} style={{ cursor: 'pointer' }} aria-label={`Open plan ${p.name}`} onClick={(e) => { if (!(e.target as HTMLElement).closest('button, a, input, select')) { setOpenId(p.id); } }} onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); setOpenId(p.id); } }}>
                   <td>{p.name} {p.provider && <span className="muted">{p.provider}</span>}{!p.is_active && <> <span className="badge closed">Closed</span></>}</td>
-                  <td>{KIND[p.kind] || p.kind}</td>
+                  <td className={k.lo}>{KIND[p.kind] || p.kind}</td>
                   <td className="num">{cost(p.cost_basis, p.employee_cost)}</td>
                   <td className="num">{cost(p.cost_basis, p.employer_cost)}</td>
                   <td className="num">{p.enrolled}</td>
@@ -109,7 +127,7 @@ function Benefits() {
                     {data.can_edit && (
                       <>
                         <button type="button" className="ghost small" onClick={() => setForm(toForm(p))}>Edit</button>
-                        <button type="button" className="ghost small" disabled={busy} onClick={(e) => { setForm(null); save(e as any, { ...toForm(p), is_active: !p.is_active }); }}>{p.is_active ? 'Close' : 'Reopen'}</button>
+                        <button type="button" className="ghost small" disabled={busy} onClick={(e) => { if (p.is_active && !window.confirm(`Close ${p.name}? Nobody new can join it.`)) return; setForm(null); save(e as any, { ...toForm(p), is_active: !p.is_active }); }}>{p.is_active ? 'Close' : 'Reopen'}</button>
                       </>
                     )}
                   </td>

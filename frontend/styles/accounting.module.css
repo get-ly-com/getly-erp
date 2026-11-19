@@ -100,3 +100,11 @@
 @media print {
   .statement .account:hover td { background: none !important; }
 }
+
+/* 5/5 kit: attention callout, list toolbar, phone column collapse */
+.attention { border-left: 3px solid var(--warn); }
+.attention ul { margin: var(--s-2) 0 0; padding-left: var(--s-4); display: grid; gap: var(--s-1); }
+.listBar { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; justify-content: space-between; padding: var(--s-3); }
+.search { flex: 1 1 220px; max-width: 360px; }
+.search input { width: 100%; min-height: 44px; }
+@media (max-width: 720px) { .collapse .lo { display: none; } }

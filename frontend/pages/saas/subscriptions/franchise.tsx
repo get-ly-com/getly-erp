@@ -8,6 +8,7 @@ import { toast } from '@/components/Toast';
 import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import s from '@/styles/subscriptions.module.css';
 
 export default function Franchise() {
   return <AppShell><FranchiseApp /></AppShell>;
@@ -53,18 +54,35 @@ function FranchiseApp() {
     <div className="stack">
       <SubscriptionsNav />
       {head}
+      {data.franchisees.length > 0 && (() => {
+        const live = data.franchisees.filter((f: any) => f.in_term);
+        const missing = live.filter((f: any) => f.sales == null && (Number(f.royalty_pct) > 0 || Number(f.marketing_pct) > 0));
+        const todo = live.filter((f: any) => !f.invoice_number);
+        return <>
+          <div className="stats">
+            <div className="card"><span className="stat-label">Invoiced this month</span><span className="stat-value">{money(live.reduce((sum: number, f: any) => sum + Number(f.invoiced || 0), 0), cur)}</span><span className="muted">{live.length - todo.length} of {live.length} franchisees</span></div>
+            <div className="card"><span className="stat-label">Sales reported</span><span className="stat-value">{money(live.reduce((sum: number, f: any) => sum + Number(f.sales || 0), 0), cur)}</span></div>
+          </div>
+          {missing.length > 0 && (
+            <div className={`card ${s.attention}`} role="note" aria-label="Needs attention">
+              <strong>Needs attention</strong>
+              <ul><li>{missing.map((f: any) => f.name).join(', ')} {missing.length === 1 ? 'hasn’t' : 'haven’t'} reported sales for this month, so {missing.length === 1 ? 'its' : 'their'} percent fees can’t be invoiced yet.</li></ul>
+            </div>
+          )}
+        </>;
+      })()}
       <section className="card">
         {data.franchisees.length === 0
           ? <EmptyState compact title="No franchisees yet" line="Add each franchisee with the fees in their agreement." action={isAdmin ? { label: 'Add a franchisee', onClick: () => setOpen({ kind: 'agreement' }) } : undefined} />
           : (
             <div className="table-wrap">
-              <table>
-                <thead><tr><th>Franchisee</th><th>Agreement</th><th className="num">Sales reported</th><th>This month</th><th /></tr></thead>
+              <table className={s.collapse}>
+                <thead><tr><th>Franchisee</th><th className={s.lo}>Agreement</th><th className="num">Sales reported</th><th>This month</th><th /></tr></thead>
                 <tbody>
                   {data.franchisees.map((f: any) => (
                     <tr key={f.id}>
                       <td><strong>{f.name}</strong>{f.territory && <div className="muted small">{f.territory}</div>}</td>
-                      <td className="small">
+                      <td className={`small ${s.lo}`}>
                         {[Number(f.royalty_pct) > 0 && `${Number(f.royalty_pct)}% royalty`, Number(f.marketing_pct) > 0 && `${Number(f.marketing_pct)}% marketing`, Number(f.fixed_fee) > 0 && `${money(f.fixed_fee, cur)} fixed`].filter(Boolean).join(' + ')}
                         <div className="muted">From {f.starts_on}{f.ends_on ? ` to ${f.ends_on}` : ''}{!f.is_active && ' · Stopped'}</div>
                       </td>

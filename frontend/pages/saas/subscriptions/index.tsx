@@ -12,6 +12,8 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import s from '@/styles/subscriptions.module.css';
+import { BarChart } from '@/components/ui/DataViz';
+import Segmented from '@/components/ui/Segmented';
 
 export default function SubscriptionsOverview() {
   return <AppShell><OverviewApp /></AppShell>;
@@ -40,6 +42,7 @@ const monthName = (key: string, style: 'short' | 'long' = 'short') => {
 function OverviewApp() {
   const router = useRouter();
   const canEdit = useAccount()?.canEdit;
+  const [span, setSpan] = useState<'6' | '12'>('12');
   const [month, setMonth] = useState(today().slice(0, 7));
   const [metrics, setMetrics] = useState<any>(null);
   const [subs, setSubs] = useState<any[] | null>(null);
@@ -90,7 +93,7 @@ function OverviewApp() {
   const empty = subs && subs.length === 0;
   const change = metrics ? Number(metrics.mrr) - Number(metrics.mrr_start) : 0;
   const trend: any[] = metrics?.trend || [];
-  const peak = Math.max(1, ...trend.map((row) => Number(row.mrr)));
+  const shownTrend = trend.slice(-Number(span));
   const reasons: any[] = metrics?.churn_reasons || [];
   const reasonMax = Math.max(1, ...reasons.map((row) => Number(row.count)));
   const cohorts: any[] = (metrics?.cohorts || []).filter((row: any) => Number(row.size) > 0);
@@ -122,7 +125,7 @@ function OverviewApp() {
       {canEdit && due.length > 0 && (
         <div className={`${s.banner} ${s.bannerWarn}`}>
           <p><Icon name="invoice" size={18} /><span><strong>{due.length} subscription{due.length === 1 ? ' is' : 's are'} due for billing.</strong> Create the invoices so nobody is missed.</span></p>
-          <button type="button" className="small primary" onClick={() => setBilling(true)}>Bill now</button>
+          <button type="button" className="small" onClick={() => setBilling(true)}>Bill now</button>
         </div>
       )}
 
@@ -182,17 +185,12 @@ function OverviewApp() {
           <div className={s.panels}>
             <section className={`card ${s.panel}`} aria-labelledby="mrr-trend">
               <div className={s.panelHead}>
-                <h2 id="mrr-trend">MRR over the last 12 months</h2>
-                <span className="muted small">{money(metrics.mrr, cur)} now</span>
+                <h2 id="mrr-trend">MRR over the last {span} months</h2>
               </div>
-              <div className={s.chart} role="img" aria-label={`Monthly recurring revenue: ${trend.map((row) => `${monthName(row.month)} ${money(row.mrr, cur)}`).join(', ')}`}>
-                {trend.map((row, index) => (
-                  <div key={row.month} className={`${s.bar} ${index === trend.length - 1 ? s.isNow : ''}`}>
-                    <span className={s.barFill} data-value={money(row.mrr, cur)} style={{ height: `${Math.max(1, (Number(row.mrr) / peak) * 100)}%` }} />
-                    <span className={s.barLabel}>{monthName(row.month).slice(0, 3)}</span>
-                  </div>
-                ))}
-              </div>
+              <BarChart label="Monthly recurring revenue by month" fmt={(n) => money(n, cur)}
+                rows={shownTrend.map((row) => ({ key: row.month, label: monthName(row.month).slice(0, 3), value: Number(row.mrr) }))}
+                summary={<><b>{money(metrics.mrr, cur)}</b> now</>}
+                toolbar={<Segmented label="Months shown" size="sm" value={span} onChange={setSpan} options={[{ value: '6', label: '6 mo' }, { value: '12', label: '12 mo' }]} />} />
             </section>
 
             <section className={`card ${s.panel}`} aria-labelledby="mrr-moves">
@@ -224,8 +222,8 @@ function OverviewApp() {
               <EmptyState compact tone="done" icon="paid" title="Everyone is paid up" line="No subscription invoice is past its due date." />
             ) : (
               <div className="table-wrap">
-                <table>
-                  <thead><tr><th>Customer</th><th>Invoice</th><th className="num">Owed</th><th>Late by</th><th>Next step</th></tr></thead>
+                <table className={s.collapse}>
+                  <thead><tr><th>Customer</th><th className={s.lo}>Invoice</th><th className="num">Owed</th><th>Late by</th><th>Next step</th></tr></thead>
                   <tbody>
                     {lateRows.map((row) => (
                       <tr key={row.invoice_id}>
@@ -235,7 +233,7 @@ function OverviewApp() {
                             <span className={s.sub}>{row.number}{row.customer_email ? ` · ${row.customer_email}` : ''}</span>
                           </div>
                         </td>
-                        <td>{row.invoice_number}<div className={s.sub}>Due {formatDate(row.due_date)}</div></td>
+                        <td className={s.lo}>{row.invoice_number}<div className={s.sub}>Due {formatDate(row.due_date)}</div></td>
                         <td className="num">{money(row.balance, row.currency)}</td>
                         <td><span className={row.days_overdue > (dunning?.dunning_days ?? 7) ? s.late : s.due}>{row.days_overdue} day{row.days_overdue === 1 ? '' : 's'}</span></td>
                         <td className="wrap">
@@ -269,7 +267,7 @@ function OverviewApp() {
                   <table>
                     <tbody>
                       {upcoming.map((row) => (
-                        <tr key={row.id} onClick={() => router.push(`/saas/subscriptions/${row.id}`)} style={{ cursor: 'pointer' }}>
+                        <tr key={row.id} onClick={(ev) => { if (!(ev.target as HTMLElement).closest('a')) router.push(`/saas/subscriptions/${row.id}`); }} style={{ cursor: 'pointer' }}>
                           <td className="wrap"><div className={s.name}><Link href={`/saas/subscriptions/${row.id}`}>{row.customer_name}</Link><span className={s.sub}>{row.number}</span></div></td>
                           <td><SubscriptionStatus sub={row} /></td>
                           <td>{formatDate(row.next_billing_date)}</td>

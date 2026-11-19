@@ -10,6 +10,8 @@ import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { TXN_STATUS, parseStatement, useSpend } from '@/lib/spend';
 import useSubmit from '@/lib/useSubmit';
+import Segmented from '@/components/ui/Segmented';
+import k from '@/styles/spend.module.css';
 
 export default function SpendTransactions() {
   return <AppShell><Transactions /></AppShell>;
@@ -17,11 +19,12 @@ export default function SpendTransactions() {
 
 const TXN_BADGE: Record<string, string> = { open: 'pending', posted: 'posted', personal: 'void', ignored: 'void', matched: 'approved', settled: 'paid' };
 
-const FILTERS = [['open', 'To review'], ['posted', 'Posted'], ['other', 'Personal and ignored'], ['all', 'All']];
+type Filter = 'open' | 'posted' | 'other' | 'all';
 
 function Transactions() {
   const { data, error, setError, load } = useSpend();
-  const [filter, setFilter] = useState('open');
+  const [filter, setFilter] = useState<Filter>('open');
+  const [q, setQ] = useState('');
   const [cardId, setCardId] = useState('');
   const [flip, setFlip] = useState(false);
   const [picked, setPicked] = useState<Record<string, string>>({});
@@ -62,8 +65,11 @@ function Transactions() {
     return <div className="stack"><SpendNav />{error ? <ErrorNotice title="Could not load spend" message={error} onRetry={() => load()} /> : <><SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></>}</div>;
   }
 
-  const shown = data.transactions.filter((t) =>
-    filter === 'all' ? true : filter === 'other' ? ['personal', 'ignored'].includes(t.status) : t.status === filter);
+  const inFilter = (t: { status: string }, f: Filter) => f === 'all' ? true : f === 'other' ? ['personal', 'ignored'].includes(t.status) : t.status === f;
+  const needle = q.trim().toLowerCase();
+  const shown = data.transactions.filter((t) => inFilter(t, filter) && (!needle || `${t.merchant} ${cardName[t.card_id] || ''}`.toLowerCase().includes(needle)));
+  const n = (f: Filter) => data.transactions.filter((t) => inFilter(t, f)).length;
+  const oldestOpen = data.transactions.filter((t) => t.status === 'open').reduce<string | null>((a, t) => (!a || t.txn_date < a ? t.txn_date : a), null);
   const catName = Object.fromEntries(data.categories.map((c) => [c.id, c.name]));
   const toReview = data.transactions.filter((t) => t.status === 'open');
   const postedTotal = data.transactions.filter((t) => t.status === 'posted').reduce((sum, t) => sum + Number(t.amount || 0), 0);
@@ -91,6 +97,13 @@ function Transactions() {
         <div className="card"><span className="stat-label">Cards</span><span className="stat-value">{cards.filter((c) => c.is_active).length}</span></div>
       </div>
 
+      {toReview.length > 0 && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul><li><b>{toReview.length}</b> {toReview.length === 1 ? 'charge is' : 'charges are'} waiting for a category{oldestOpen ? `, the oldest from ${formatDate(oldestOpen)}` : ''}. Unposted charges are missing from your expenses. <button type="button" className="link" onClick={() => setFilter('open')}>Review them</button></li></ul>
+        </div>
+      )}
+
       <div className="card">
         <h2>Import a statement</h2>
         {cards.length === 0 ? (
@@ -110,24 +123,25 @@ function Transactions() {
       </div>
 
       <div className="card table-wrap">
-        <div className="tabs" role="tablist" aria-label="Filter transactions">
-          {FILTERS.map(([key, label]) => (
-            <button key={key} type="button" role="tab" aria-selected={filter === key} className={filter === key ? 'active' : ''} onClick={() => setFilter(key)}>
-              {label}{key === 'open' ? ` (${data.transactions.filter((t) => t.status === 'open').length})` : ''}
-            </button>
-          ))}
+        <div className={k.listBar}>
+          <label className={k.search}><span className="sr-only">Search transactions</span>
+            <input type="search" placeholder="Search merchant or card" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+          <Segmented label="Show transactions" size="sm" value={filter} onChange={setFilter} options={[
+            { value: 'open', label: `To review ${n('open')}` }, { value: 'posted', label: `Posted ${n('posted')}` },
+            { value: 'other', label: `Personal/ignored ${n('other')}` }, { value: 'all', label: `All ${n('all')}` }]} />
         </div>
         {shown.length === 0 ? (
+          needle ? <EmptyState compact icon="search" title="No transactions match" line="Try another search." action={{ label: 'Clear search', onClick: () => setQ('') }} /> :
           <EmptyState compact icon="money" title={filter === 'open' ? 'All caught up' : 'No transactions here'} line={filter === 'open' ? 'Every imported charge has been sorted. Import the next statement above when it arrives.' : 'Import a card statement above and its lines appear here.'} />
         ) : (
-          <table>
-            <thead><tr><th>Date</th><th>Merchant</th><th>Card</th><th className="num">Amount</th><th>Category</th><th>Status</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Date</th><th>Merchant</th><th className={k.lo}>Card</th><th className="num">Amount</th><th>Category</th><th>Status</th><th /></tr></thead>
             <tbody>
               {shown.map((t) => (
                 <tr key={t.id}>
                   <td>{formatDate(t.txn_date)}</td>
                   <td><button type="button" className="link" onClick={() => setOpenId(t.id)} aria-label={`Open details for ${t.merchant}`}>{t.merchant}</button></td>
-                  <td className="muted">{cardName[t.card_id]}</td>
+                  <td className={`muted ${k.lo}`}>{cardName[t.card_id]}</td>
                   <td className="num">{money(t.amount)}</td>
                   <td>
                     {t.status === 'open' ? (
@@ -141,7 +155,7 @@ function Transactions() {
                   <td className="num">
                     {t.claim_id ? <span className="muted">On a claim</span> : t.status === 'open' ? (
                       <>
-                        <button type="button" className="primary small" disabled={busy || !picked[t.id]} onClick={() => review(t.id, 'posted')}>Post</button>
+                        <button type="button" className="small" disabled={busy || !picked[t.id]} onClick={() => review(t.id, 'posted')}>Post</button>
                         <button type="button" className="ghost small" disabled={busy} onClick={() => review(t.id, 'personal')}>Personal</button>
                         <button type="button" className="ghost small" disabled={busy} onClick={() => review(t.id, 'ignored')}>Ignore</button>
                       </>

@@ -11,6 +11,7 @@ import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/subscriptions.module.css';
+import Segmented from '@/components/ui/Segmented';
 
 export default function Plans() {
   return <AppShell><PlansApp /></AppShell>;
@@ -54,7 +55,9 @@ function PlansApp() {
 
   const active = (plans || []).filter((plan) => plan.is_active);
   const archived = (plans || []).filter((plan) => !plan.is_active);
-  const shown = showArchived ? plans || [] : active;
+  const [q, setQ] = useState('');
+  const shown = (showArchived ? plans || [] : active).filter((plan) => `${plan.name} ${plan.description || ''}`.toLowerCase().includes(q.trim().toLowerCase()));
+  const idle = active.filter((plan) => !plan.subscribers);
 
   return (
     <div className="stack">
@@ -70,12 +73,17 @@ function PlansApp() {
       <ErrorNotice title="Could not load plans" message={error} onRetry={load} />
       <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'plan' : 'plans'} shown</p>
 
-      {archived.length > 0 && (
+      {plans && plans.length > 0 && (
         <div className={s.toolbar}>
-          <div className={s.segmented} role="group" aria-label="Show">
-            <button type="button" aria-pressed={!showArchived} onClick={() => setShowArchived(false)}>For sale <span className="muted">{active.length}</span></button>
-            <button type="button" aria-pressed={showArchived} onClick={() => setShowArchived(true)}>Include archived <span className="muted">{archived.length}</span></button>
-          </div>
+          <input type="search" aria-label="Search plans" placeholder="Search plans" value={q} onChange={(e) => setQ(e.target.value)} style={{ minHeight: 44 }} />
+          {archived.length > 0 && <Segmented label="Show" size="sm" value={showArchived ? 'all' : 'sale'} onChange={(v) => setShowArchived(v === 'all')}
+            options={[{ value: 'sale', label: `For sale ${active.length}` }, { value: 'all', label: `Include archived ${archived.length}` }]} />}
+        </div>
+      )}
+      {plans && idle.length > 0 && active.length > 1 && (
+        <div className={`card ${s.attention}`} role="note" aria-label="Worth a look">
+          <strong>Worth a look</strong>
+          <ul><li>{idle.map((plan) => plan.name).join(', ')} {idle.length === 1 ? 'has' : 'have'} no subscribers. Promote {idle.length === 1 ? 'it' : 'them'} with a coupon, or archive to keep the price list short.</li></ul>
         </div>
       )}
 
@@ -89,7 +97,8 @@ function PlansApp() {
             action={canEdit ? { label: 'New plan', onClick: () => setEditing({}) } : undefined} />
         </div>
       ) : shown.length === 0 ? (
-        <div className="card"><EmptyState compact icon="money" title="Every plan is archived" line="Restore one or make a new plan to start selling again." action={{ label: 'Show archived', onClick: () => setShowArchived(true) }} /></div>
+        q ? <div className="card"><EmptyState compact icon="search" title="No plans match" line="Try another word." action={{ label: 'Clear search', onClick: () => setQ('') }} /></div>
+          : <div className="card"><EmptyState compact icon="money" title="Every plan is archived" line="Restore one or make a new plan to start selling again." action={{ label: 'Show archived', onClick: () => setShowArchived(true) }} /></div>
       ) : (
         <div className={s.plans}>
           {shown.map((plan) => {

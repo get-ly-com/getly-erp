@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import ErrorNotice from '@/components/ErrorNotice';
 import { useCallback, useEffect, useState } from 'react';
+import { BarChart } from '@/components/ui/DataViz';
+import Segmented from '@/components/ui/Segmented';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import RevenueNav from '@/components/RevenueNav';
@@ -55,11 +57,6 @@ function WaterfallApp() {
   const filters = (
     <div className="report-filters">
       <label>From<input type="month" value={from.slice(0, 7)} onChange={(e) => e.target.value && setFrom(`${e.target.value}-01`)} /></label>
-      <label>Months
-        <select value={months} onChange={(e) => setMonths(Number(e.target.value))}>
-          {[6, 12, 18, 24].map((n) => <option key={n} value={n}>{n}</option>)}
-        </select>
-      </label>
       {data && data.currencies.length > 1 && (
         <label>Currency
           <select value={currency} onChange={(e) => setCurrency(e.target.value)}>
@@ -75,7 +72,6 @@ function WaterfallApp() {
 
   const rows = data.rows.filter((x) => x.currency === currency);
   const contracts = data.contracts.filter((x) => x.currency === currency);
-  const peak = Math.max(1, ...rows.map((x) => Number(x.earned)));
   const thisMonth = startOf(0);
 
   return (
@@ -84,28 +80,31 @@ function WaterfallApp() {
       {head}
       {filters}
       <p className="sr-only" role="status" aria-live="polite">{rows.length} {rows.length === 1 ? 'month' : 'months'} in {currency}, {cur(rows.reduce((s, x) => s + Number(x.earned), 0), currency)} earned across {contracts.length} {contracts.length === 1 ? 'contract' : 'contracts'}</p>
+      {(() => {
+        const late = rows.filter((x) => x.month < thisMonth && Number(x.earned) > Number(x.posted));
+        const short = rows.filter((x) => Number(x.deferred_end) < 0);
+        if (!late.length && !short.length) return null;
+        return (
+          <div className={`card ${r.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul>
+              {late.length > 0 && <li>{cur(late.reduce((s, x) => s + Number(x.earned) - Number(x.posted), 0), currency)} earned in past months is not posted yet. <Link href="/saas/revenue">Post earned revenue</Link></li>}
+              {short.length > 0 && <li>Revenue is earned ahead of billing in {short.length} {short.length === 1 ? 'month' : 'months'} (deferred below zero, flagged in the table).</li>}
+            </ul>
+          </div>
+        );
+      })()}
       {rows.length === 0 ? (
         <div className="card"><EmptyState icon="clock" title="Nothing to show yet" line="Start a revenue contract and its schedule appears here." action={{ label: 'Revenue contracts', href: '/saas/revenue' }} /></div>
       ) : (
         <>
-          <section className="card">
-            <div className={r.between}>
-              <h3 className={r.title}>Earned by month <span className="muted small">{currency}</span></h3>
-              <div className={r.legend}><span><i className={r.swPosted} />Posted</span><span><i className={r.swScheduled} />Scheduled</span></div>
-            </div>
-            <div className={r.scroll}>
-              <div className={r.chart} role="img" aria-label={`Revenue earned each month in ${currency}: ${rows.map((x) => `${month(x.month)} ${cur(x.earned, currency)}, ${cur(x.posted, currency)} posted`).join('; ')}`}>
-                {rows.map((x) => (
-                  <div key={x.month} className={r.col} title={`${month(x.month)}: ${cur(x.earned, currency)} earned, ${cur(x.posted, currency)} posted`}>
-                    <div className={r.stackbar}>
-                      <span className={r.posted} style={{ height: `${(Number(x.posted) / peak) * 100}%` }} />
-                      <span className={r.scheduled} style={{ height: `${((Number(x.earned) - Number(x.posted)) / peak) * 100}%` }} />
-                    </div>
-                    <span className={r.collabel}>{month(x.month).split(' ')[0]}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <section className="card" aria-labelledby="wf-chart">
+            <h3 id="wf-chart" className={r.title}>Earned by month <span className="muted small">{currency}</span></h3>
+            <BarChart label={`Revenue earned each month in ${currency}`} fmt={(n) => cur(n, currency)}
+              rows={rows.map((x) => ({ key: x.month, label: month(x.month).split(' ')[0], value: Number(x.earned) }))}
+              summary={<><b>{cur(rows.reduce((s, x) => s + Number(x.earned), 0), currency)}</b> earned over {rows.length} months, {cur(rows.reduce((s, x) => s + Number(x.posted), 0), currency)} posted</>}
+              toolbar={<Segmented label="Months shown" size="sm" value={String(months) as '6' | '12' | '18' | '24'} onChange={(v) => setMonths(Number(v))}
+                options={[{ value: '6', label: '6 mo' }, { value: '12', label: '12 mo' }, { value: '18', label: '18 mo' }, { value: '24', label: '24 mo' }]} />} />
           </section>
 
           <section className="card table-wrap">
@@ -118,7 +117,7 @@ function WaterfallApp() {
                     <td className="num">{cur(x.billed, currency)}</td>
                     <td className="num">{cur(x.earned, currency)}</td>
                     <td className="num">{cur(x.posted, currency)}</td>
-                    <td className={`num ${Number(x.deferred_end) < 0 ? r.warn : ''}`}>{cur(x.deferred_end, currency)}</td>
+                    <td className={`num ${Number(x.deferred_end) < 0 ? r.warn : ''}`}>{Number(x.deferred_end) < 0 && <span className="badge warn">Ahead of billing</span>} {cur(x.deferred_end, currency)}</td>
                   </tr>
                 ))}
               </tbody>

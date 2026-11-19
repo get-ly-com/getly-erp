@@ -61,12 +61,31 @@ function UsageApp() {
       {head}
       <p className="sr-only" role="status" aria-live="polite">{data.unbilled.length} {data.unbilled.length === 1 ? 'subscription' : 'subscriptions'} with usage waiting for the next invoice, {data.recent.length} recent usage {data.recent.length === 1 ? 'record' : 'records'}</p>
 
+      {(() => {
+        const sums = data.unbilled.reduce<Record<string, number>>((m, u) => ({ ...m, [u.currency]: (m[u.currency] || 0) + Number(u.billing_charge || 0) }), {});
+        const noPrice = data.unbilled.filter((u) => u.billing_charge === null);
+        return <>
+          <div className="stats">
+            <div className="card"><div className="stat-label">Usage on next invoices</div>
+              <div className="stat-value">{Object.keys(sums).length ? Object.entries(sums).map(([c, v]) => cur(v, c)).join(' + ') : '0'}</div>
+              <span className="muted">{data.unbilled.length} {data.unbilled.length === 1 ? 'subscription line' : 'subscription lines'} waiting</span></div>
+            <div className="card"><div className="stat-label">Recorded recently</div><div className="stat-value">{data.recent.length}</div><span className="muted">usage records</span></div>
+          </div>
+          {noPrice.length > 0 && (
+            <div className={`card ${r.attention}`} role="note" aria-label="Needs attention">
+              <strong>Needs attention</strong>
+              <ul><li><b>{noPrice.length}</b> {noPrice.length === 1 ? 'line has' : 'lines have'} usage but no add-on price in the subscription’s currency, so {noPrice.length === 1 ? 'it' : 'they'} will bill nothing. Add a price to {Array.from(new Set(noPrice.map((u) => u.addon))).join(', ')} under Subscriptions.</li></ul>
+            </div>
+          )}
+        </>;
+      })()}
+
       <section className="card">
         <h3 className={r.title}>Waiting for the next invoice</h3>
         {data.unbilled.length === 0 ? <EmptyState compact tone="done" icon="check" title="Nothing waiting" line="All recorded usage has been billed." /> : (
           <div className="table-wrap">
-            <table>
-              <thead><tr><th>Subscription</th><th>Add-on</th><th className="num">Used</th><th className="num">Billed at add-on price</th><th className="num">With tiers</th><th>Next invoice</th></tr></thead>
+            <table className={r.collapse}>
+              <thead><tr><th>Subscription</th><th>Add-on</th><th className="num">Used</th><th className="num">Billed at add-on price</th><th className={`num ${r.lo}`}>With tiers</th><th className={r.lo}>Next invoice</th></tr></thead>
               <tbody>
                 {data.unbilled.map((u) => (
                   <tr key={`${u.subscription_id}-${u.addon_id}`} onClick={(ev) => { if (!(ev.target as HTMLElement).closest('a,button,input,select')) setPeek(u); }}
@@ -75,11 +94,11 @@ function UsageApp() {
                     <td><Link href={`/saas/subscriptions/${u.subscription_id}`}>#{u.number}</Link><div className="muted small">{u.customer}</div></td>
                     <td>{u.addon}</td>
                     <td className="num">{Number(u.quantity)} {u.unit_label}<div className="muted small">{u.records} {u.records === 1 ? 'record' : 'records'}</div></td>
-                    <td className="num">{u.billing_charge === null ? <span className="muted">No {u.currency} price</span> : cur(u.billing_charge, u.currency)}
+                    <td className="num">{u.billing_charge === null ? <span className="badge warn">No {u.currency} price</span> : cur(u.billing_charge, u.currency)}
                       {u.unit_price !== null && <div className="muted small">{cur(u.unit_price, u.currency)} each</div>}</td>
-                    <td className="num">{u.tiered_charge === null ? <span className="muted">No tiers</span> : cur(u.tiered_charge, u.currency)}
+                    <td className={`num ${r.lo}`}>{u.tiered_charge === null ? <span className="muted">No tiers</span> : cur(u.tiered_charge, u.currency)}
                       {u.tiered_charge !== null && u.billing_charge !== null && Number(u.tiered_charge) !== Number(u.billing_charge) && <div className="muted small">{cur(Number(u.tiered_charge) - Number(u.billing_charge), u.currency)} difference</div>}</td>
-                    <td>{day(u.next_billing_date)}</td>
+                    <td className={r.lo}>{day(u.next_billing_date)}</td>
                   </tr>
                 ))}
               </tbody>

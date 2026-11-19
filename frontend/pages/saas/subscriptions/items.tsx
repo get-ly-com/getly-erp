@@ -75,9 +75,16 @@ function ItemsApp() {
             action={canEdit ? { label: 'New rental item', onClick: () => setEditing({}) } : undefined} />
         </div>
       ) : (
+        <>
+        {items.some((item) => item.is_active && item.out_now >= item.units) && (
+          <div className={`card ${s.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul><li>{items.filter((item) => item.is_active && item.out_now >= item.units).map((item) => item.name).join(', ')} {items.filter((item) => item.is_active && item.out_now >= item.units).length === 1 ? 'is' : 'are'} fully booked. New bookings will wait until one comes back; consider buying more units.</li></ul>
+          </div>
+        )}
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Item</th><th>Prices</th><th className="num">Deposit</th><th className="num">Late fee</th><th>Out now</th><th /></tr></thead>
+          <table className={s.collapse}>
+            <thead><tr><th>Item</th><th className={s.lo}>Prices</th><th className={`num ${s.lo}`}>Deposit</th><th className={`num ${s.lo}`}>Late fee</th><th>Out now</th><th /></tr></thead>
             <tbody>
               {items.map((item) => (
                 <tr key={item.id} style={item.is_active ? undefined : { opacity: 0.7 }}>
@@ -87,9 +94,9 @@ function ItemsApp() {
                       <span className={s.sub}>{item.description || `${item.units} owned`}</span>
                     </div>
                   </td>
-                  <td className="wrap">{priceLine(item)}</td>
-                  <td className="num">{Number(item.deposit) ? money(item.deposit) : <span className="muted">—</span>}</td>
-                  <td className="num">{Number(item.late_fee_per_day) ? `${money(item.late_fee_per_day)}/day` : <span className="muted">—</span>}</td>
+                  <td className={`wrap ${s.lo}`}>{priceLine(item)}</td>
+                  <td className={`num ${s.lo}`}>{Number(item.deposit) ? money(item.deposit) : <span className="muted">—</span>}</td>
+                  <td className={`num ${s.lo}`}>{Number(item.late_fee_per_day) ? `${money(item.late_fee_per_day)}/day` : <span className="muted">—</span>}</td>
                   <td>
                     {item.is_active ? (
                       <span className={`badge ${item.out_now >= item.units ? 'overdue' : item.out_now ? 'in_progress' : 'active'}`}>{item.out_now} of {item.units} out</span>
@@ -108,6 +115,7 @@ function ItemsApp() {
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       {editing && <RentalItemForm item={editing.id ? editing : undefined} onClose={() => setEditing(null)} onSaved={load} />}

@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ShareBar } from '@/components/ui/DataViz';
+import Segmented from '@/components/ui/Segmented';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Drawer from '@/components/Drawer';
@@ -38,6 +40,8 @@ function RevenueApp() {
   const [adding, setAdding] = useState(false);
   const [peek, setPeek] = useState<Overview['contracts'][number] | null>(null);
   const [through, setThrough] = useState(today());
+  const [q, setQ] = useState('');
+  const [show, setShow] = useState<'all' | 'post' | 'active' | 'draft'>('all');
 
   const load = useCallback(async () => {
     try {
@@ -67,12 +71,23 @@ function RevenueApp() {
     </div>
   );
 
+  const list = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return (data?.contracts || []).filter((c) =>
+      (!needle || `${rcLabel(c.number)} ${c.name} ${c.customer}`.toLowerCase().includes(needle))
+      && (show === 'all' || (show === 'post' ? Number(c.due_to_post) > 0 : c.status === show)));
+  }, [data, q, show]);
+
   if (error && !data) return <div className="stack"><RevenueNav />{head}<ErrorNotice title="Revenue didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><RevenueNav />{head}<SkeletonStats count={4} /><SkeletonTable rows={5} columns={7} /></div>;
 
   const base = data.contracts.filter((c) => c.currency === data.base_currency && c.status !== 'cancelled');
   const sum = (key: 'transaction_price' | 'earned' | 'billed' | 'due_to_post') => base.reduce((s, c) => s + Number(c[key] || 0), 0);
   const deferred = sum('billed') - sum('earned');
+  const unbilled = Math.max(0, sum('transaction_price') - Math.max(sum('billed'), sum('earned')));
+  const count = (f: (c: Overview['contracts'][number]) => boolean) => data.contracts.filter(f).length;
+  const toPost = count((c) => Number(c.due_to_post) > 0);
+  const ahead = base.filter((c) => Number(c.earned) > Number(c.billed));
 
   return (
     <div className="stack">
@@ -86,6 +101,28 @@ function RevenueApp() {
         <div className="card"><div className="stat-label">Deferred</div><div className="stat-value">{cur(deferred, data.base_currency)}</div><span className="muted">{deferred < 0 ? 'Earned ahead of billing' : 'Billed, not yet earned'}</span></div>
         <div className="card"><div className="stat-label">Ready to post</div><div className="stat-value">{cur(sum('due_to_post'), data.base_currency)}</div><span className="muted">Earned up to today</span></div>
       </div>
+
+      {base.length > 0 && (
+        <div className="card">
+          <ShareBar title={`Where ${cur(sum('transaction_price'), data.base_currency)} of contract value stands`} total={sum('transaction_price')}
+            fmt={(n) => cur(n, data.base_currency)}
+            parts={[
+              { label: 'Earned', amount: sum('earned'), tone: 'good' },
+              { label: 'Deferred (billed, not earned)', amount: Math.max(0, deferred), tone: 'accent' },
+              { label: 'Not yet billed', amount: unbilled, tone: 'neutral' },
+            ]} />
+        </div>
+      )}
+
+      {(toPost > 0 || ahead.length > 0) && (
+        <div className={`card ${r.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {toPost > 0 && <li><b>{toPost}</b> {toPost === 1 ? 'contract has' : 'contracts have'} {cur(sum('due_to_post'), data.base_currency)} earned but not posted. {canEdit ? 'Post it below.' : ''} <button type="button" className="link" onClick={() => setShow('post')}>Show them</button></li>}
+            {ahead.length > 0 && <li><b>{ahead.length}</b> {ahead.length === 1 ? 'contract has' : 'contracts have'} earned more than was billed. Raise the next invoice.</li>}
+          </ul>
+        </div>
+      )}
 
       {canEdit && (
         <div className="card">
@@ -104,10 +141,24 @@ function RevenueApp() {
           action={canEdit ? { label: 'New contract', onClick: () => setAdding(true) } : undefined} /></div>
       ) : (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Contract</th><th>Customer</th><th>Starts</th><th className="num">Obligations</th><th className="num">Price</th><th className="num">Billed</th><th className="num">Earned</th><th>Progress</th><th>Status</th></tr></thead>
+          <div className={r.toolbar}>
+            <label className={r.search}><span className="sr-only">Search contracts</span>
+              <input type="search" placeholder="Search number, name or customer" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+            <Segmented label="Show contracts" size="sm" value={show} onChange={setShow} options={[
+              { value: 'all', label: `All ${data.contracts.length}` },
+              { value: 'post', label: `To post ${toPost}` },
+              { value: 'active', label: `Earning ${count((c) => c.status === 'active')}` },
+              { value: 'draft', label: `Draft ${count((c) => c.status === 'draft')}` },
+            ]} />
+          </div>
+          {list.length === 0 ? (
+            <EmptyState icon="search" title="No contracts match" line="Try another search or show all contracts."
+              action={{ label: 'Clear filters', onClick: () => { setQ(''); setShow('all'); } }} />
+          ) : (
+          <table className={r.collapse}>
+            <thead><tr><th>Contract</th><th>Customer</th><th className={r.lo}>Starts</th><th className={`num ${r.lo}`}>Obligations</th><th className="num">Price</th><th className={`num ${r.lo}`}>Billed</th><th className="num">Earned</th><th className={r.lo}>Progress</th><th>Status</th></tr></thead>
             <tbody>
-              {data.contracts.map((c) => {
+              {list.map((c) => {
                 const [cls, label] = pill(RC_STATUS, c.status);
                 const share = Number(c.transaction_price) ? Math.min(100, (Number(c.earned) / Number(c.transaction_price)) * 100) : 0;
                 return (
@@ -116,18 +167,19 @@ function RevenueApp() {
                     tabIndex={0} aria-label={`Open ${rcLabel(c.number)} details`} style={{ cursor: 'pointer' }}>
                     <td><Link href={`/saas/revenue/contracts/${c.id}`} onClick={(e) => e.stopPropagation()}><strong>{rcLabel(c.number)}</strong></Link><div className="muted small">{c.name}</div></td>
                     <td className="wrap">{c.customer}</td>
-                    <td>{day(c.start_date)}</td>
-                    <td className="num">{c.obligations}</td>
+                    <td className={r.lo}>{day(c.start_date)}</td>
+                    <td className={`num ${r.lo}`}>{c.obligations}</td>
                     <td className="num">{cur(c.transaction_price, c.currency)}</td>
-                    <td className="num">{cur(c.billed, c.currency)}</td>
+                    <td className={`num ${r.lo}`}>{cur(c.billed, c.currency)}</td>
                     <td className="num">{cur(c.earned, c.currency)}</td>
-                    <td><div className={r.bar} title={`${share.toFixed(0)}% earned`}><span style={{ width: `${share}%` }} /></div></td>
+                    <td className={r.lo}><div className={r.bar} role="img" aria-label={`${share.toFixed(0)}% earned`}><span style={{ width: `${share}%` }} /></div> <span className="muted small">{share.toFixed(0)}%</span></td>
                     <td><span className={`badge ${cls}`}>{label}</span></td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
+          )}
         </div>
       )}
 

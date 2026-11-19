@@ -10,6 +10,9 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { qrSvgPath } from '@/lib/qr';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import s from '@/styles/subscriptions.module.css';
 
 export default function Door() {
   return <AppShell><DoorApp /></AppShell>;
@@ -23,6 +26,7 @@ function DoorApp() {
   const [error, setError] = useState('');
   const [tablet, setTablet] = useState(false);
   const [search, setSearch] = useState('');
+  const [show, setShow] = useState<'all' | 'blocked' | 'nocard'>('all');
   const [card, setCard] = useState<any>(null);
 
   const load = async () => {
@@ -33,7 +37,7 @@ function DoorApp() {
   };
   useEffect(() => { load(); }, []);
 
-  const members = useMemo(() => (data?.members || []).filter((m: any) => !search || `${m.name} ${m.email || ''}`.toLowerCase().includes(search.toLowerCase())), [data, search]);
+  const members = useMemo(() => (data?.members || []).filter((m: any) => (show === 'all' || (show === 'blocked' ? !m.door?.allowed : !m.code)) && (!search || `${m.name} ${m.email || ''}`.toLowerCase().includes(search.toLowerCase()))), [data, search, show]);
 
   if (tablet) return <DoorTablet onExit={() => { setTablet(false); load(); }} />;
 
@@ -47,9 +51,15 @@ function DoorApp() {
         </div>
         {canEdit && <button className="primary" onClick={() => setTablet(true)}><Icon name="monitor" size={16} /> Open door screen</button>}
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title="Door check-in didn’t load" message={error} onRetry={load} />
       {!data ? (error ? null : <><SkeletonStats count={3} /><SkeletonTable rows={6} columns={5} /></>) : (
         <>
+          {Number(data.today_denied) > 0 && (
+            <div className={`card ${s.attention}`} role="note" aria-label="Needs attention">
+              <strong>Needs attention</strong>
+              <ul><li><b>{data.today_denied}</b> turned away today. Overdue or expired members can be won back with a renewal. <button type="button" className="link" onClick={() => setShow('blocked')}>Show blocked members</button></li></ul>
+            </div>
+          )}
           <div className="stats">
             <div className="card"><span className="stat-label">In today</span><span className="stat-value">{data.today_in}</span><span className="muted">Different members checked in</span></div>
             <div className="card"><span className="stat-label">Turned away today</span><span className="stat-value">{data.today_denied}</span><span className="muted">Expired, paused, overdue or unknown</span></div>
@@ -59,20 +69,25 @@ function DoorApp() {
           <div className="card stack">
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <h2 style={{ marginRight: 'auto' }}>Members</h2>
-              <input type="search" placeholder="Search members" value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 240 }} />
+              <input type="search" aria-label="Search members" placeholder="Search members" value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 240, minHeight: 44 }} />
+              <Segmented label="Show members" size="sm" value={show} onChange={setShow} options={[
+                { value: 'all', label: `All ${data.members.length}` },
+                { value: 'blocked', label: `Blocked ${data.members.filter((m: any) => !m.door?.allowed).length}` },
+                { value: 'nocard', label: `No card ${data.members.filter((m: any) => !m.code).length}` }]} />
             </div>
             {data.members.length === 0 ? (
               <EmptyState icon="subscriptions" title="No members yet" line="Anyone with a subscription shows up here. Add a membership plan and a subscription first." action={{ label: 'Subscriptions', href: '/saas/subscriptions/list' }} />
             ) : (
-              <div className="table-wrap"><table>
-                <thead><tr><th>Member</th><th>At the door</th><th>Card</th><th>Last visit</th><th /></tr></thead>
+              members.length === 0 ? <EmptyState compact icon="search" title="No members match" line="Try another search or show everyone." action={{ label: 'Clear filters', onClick: () => { setSearch(''); setShow('all'); } }} /> :
+              <div className="table-wrap"><table className={s.collapse}>
+                <thead><tr><th>Member</th><th>At the door</th><th className={s.lo}>Card</th><th className={s.lo}>Last visit</th><th /></tr></thead>
                 <tbody>
                   {members.map((m: any) => (
                     <tr key={m.customer_id}>
                       <td>{m.name}<div className="muted">{m.door?.plan || m.email || ''}</div></td>
                       <td><span className={`badge ${m.door?.allowed ? 'active' : 'overdue'}`}>{m.door?.allowed ? 'Can come in' : 'Blocked'}</span> <span className="muted">{m.door?.reason}</span></td>
-                      <td>{m.code ? <>{m.pass_active ? 'Card' : 'Card off'}{m.has_pin ? ' + PIN' : ''}</> : <span className="muted">None yet</span>}</td>
-                      <td>{when(m.last_visit)}</td>
+                      <td className={s.lo}>{m.code ? <>{m.pass_active ? 'Card' : 'Card off'}{m.has_pin ? ' + PIN' : ''}</> : <span className="muted">None yet</span>}</td>
+                      <td className={s.lo}>{when(m.last_visit)}</td>
                       <td style={{ textAlign: 'right' }}>{canEdit && <button className="small" onClick={() => setCard(m)}>{m.code ? 'Card and PIN' : 'Issue card'}</button>}</td>
                     </tr>
                   ))}
