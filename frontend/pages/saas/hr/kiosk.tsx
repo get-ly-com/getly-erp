@@ -120,7 +120,7 @@ export default function Kiosk() {
           {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((key) => (
             <button type="button" key={key} className="always" onClick={() => press(key)}>{key}</button>
           ))}
-          <button type="button" className="always" onClick={() => press('back')} aria-label="Delete">⌫</button>
+          <button type="button" className="always" onClick={() => press('back')} aria-label="Delete last digit">⌫</button>
           <button type="button" className="always" onClick={() => press('0')}>0</button>
           <button className="primary always" disabled={busy || (step === 'number' ? !number : pin.length < 4)}>{busy ? '…' : step === 'number' ? 'Next' : 'OK'}</button>
         </div>

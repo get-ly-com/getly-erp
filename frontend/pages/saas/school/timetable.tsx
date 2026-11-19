@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import Segmented from '@/components/ui/Segmented';
+import st from '@/styles/school.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -103,11 +105,11 @@ function TimetableApp() {
       ) : (
         <div className="card stack">
           <div className="form-grid">
-            <label>Show by
-              <select value={view.by} onChange={(e) => { const by = e.target.value as any; const first = by === 'class' ? setup.classes[0]?.id : by === 'teacher' ? setup.teachers[0]?.id : setup.rooms[0]?.id; setView({ by, id: first || '' }); }}>
-                <option value="class">Class</option><option value="teacher">Teacher</option><option value="room">Room</option>
-              </select>
-            </label>
+            <div className={st.filterField}>
+              <span className="stat-label">Show by</span>
+              <Segmented label="Show timetable by" value={view.by} onChange={(by: 'class' | 'teacher' | 'room') => { const first = by === 'class' ? setup.classes[0]?.id : by === 'teacher' ? setup.teachers[0]?.id : setup.rooms[0]?.id; setView({ by, id: first || '' }); }}
+                options={[{ value: 'class', label: 'Class' }, { value: 'teacher', label: 'Teacher' }, { value: 'room', label: 'Room' }]} />
+            </div>
             <label>{view.by === 'class' ? 'Class' : view.by === 'teacher' ? 'Teacher' : 'Room'}
               <select value={view.id} onChange={(e) => setView({ ...view, id: e.target.value })}>
                 {options.length === 0 && <option value="">None yet</option>}
@@ -116,7 +118,7 @@ function TimetableApp() {
             </label>
             <label>Days<select value={days} onChange={(e) => setDays(Number(e.target.value))}><option value={5}>Monday to Friday</option><option value={6}>Monday to Saturday</option><option value={7}>Every day</option></select></label>
           </div>
-          {overloads.length > 0 && <p className="error">Over their weekly limit: {overloads.map((o) => `${o.teacher} (${o.periods} of ${o.max})`).join(', ')}</p>}
+          {overloads.length > 0 && <p className="notice" role="status"><strong>Needs attention:</strong> over their weekly limit: {overloads.map((o) => `${o.teacher} (${o.periods} of ${o.max})`).join(', ')}</p>}
           {!slots ? <SkeletonTable rows={6} columns={6} /> : (
             <div className="table-wrap">
               <table>
