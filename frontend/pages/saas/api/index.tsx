@@ -141,7 +141,7 @@ function Usage({ billing, live }: { billing: any; live: boolean }) {
         <table>
           <thead><tr><th>Key</th><th className="num">Reads</th><th className="num">Writes</th><th>Last used</th></tr></thead>
           <tbody>
-            {billing.keys.length === 0 && <tr><td colSpan={4} className="empty">No keys yet</td></tr>}
+            {billing.keys.length === 0 && <tr><td colSpan={4} className="empty">No keys yet. <Link href="/saas/integrations/keys">Make an API key</Link> to start calling the API.</td></tr>}
             {billing.keys.map((k: any) => (
               <tr key={k.id} tabIndex={0} style={{ cursor: 'pointer' }} aria-label={`Open usage for ${k.name}`}
                 onClick={() => setOpenKey(k)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenKey(k); } }}><td><strong>{k.name}</strong> <code className="muted">{k.prefix}…</code>{k.revoked_at && <span className="badge cancelled" style={{ marginLeft: 6 }}>Revoked</span>}</td>

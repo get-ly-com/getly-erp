@@ -141,7 +141,7 @@ function AskForm({ vendors, onClose, onSaved }: { vendors: Data['vendors']; onCl
     return (
       <Modal title="Request ready" onClose={onClose}>
         <p>Send this private link to the supplier. Anyone with it can answer, so share it only with them.</p>
-        <input readOnly value={link} onFocus={(e) => e.target.select()} style={{ width: '100%' }} />
+        <input readOnly aria-label="Private link for the supplier" value={link} onFocus={(e) => e.target.select()} style={{ width: '100%' }} />
         <div className="form-actions">
           <button className="primary" onClick={() => navigator.clipboard.writeText(link).then(() => toast.success('Link copied')).catch(() => undefined)}>Copy link</button>
           <button onClick={onClose}>Done</button>

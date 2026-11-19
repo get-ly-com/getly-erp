@@ -360,7 +360,7 @@ function GuestLinks({ audit, links, onChanged }: { audit: string; links: Detail[
           <div className={g.section}>
             <span className="small"><strong>Copy it now.</strong> For safety it is only shown once.</span>
             <div className={g.token}>
-              <input readOnly value={made} onFocus={(e) => e.target.select()} />
+              <input readOnly aria-label="Auditor link" value={made} onFocus={(e) => e.target.select()} />
               <button type="button" className="always" onClick={() => navigator.clipboard?.writeText(made).then(() => toast.success('Link copied'))}>Copy</button>
             </div>
           </div>
