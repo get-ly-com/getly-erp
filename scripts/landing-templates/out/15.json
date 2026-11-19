@@ -3491,7 +3491,7 @@
      "type": "hero",
      "heading": "Know what is under your site before you design the foundations",
      "text": "For developers, engineers and landowners planning to build, dig or extract. We investigate the ground and report in plain terms your designers can use.",
-     "button": "Get my site investigation quote"
+     "button": "Get my site survey quote"
     },
     {
      "type": "text",
@@ -3570,7 +3570,7 @@
      "type": "cta",
      "heading": "Send the site details for a free quote",
      "text": "We reply [within 1 working day] with a price for the investigation or the questions we need answered, such as access and planned loads. No obligation.",
-     "button": "Get my site investigation quote"
+     "button": "Get my site survey quote"
     },
     {
      "type": "form",
@@ -3582,7 +3582,7 @@
       "company",
       "message"
      ],
-     "button": "Get my site investigation quote",
+     "button": "Get my site survey quote",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -4592,7 +4592,7 @@
      "type": "hero",
      "heading": "Handle a staff problem the right way, before it becomes a claim",
      "text": "For employers dealing with dismissals, grievances or tribunal claims, and employees who think they were treated unfairly. We explain your position and options.",
-     "button": "Book my employment consultation"
+     "button": "Book my consultation"
     },
     {
      "type": "text",
@@ -4675,7 +4675,7 @@
      "type": "cta",
      "heading": "Get advice before the next meeting",
      "text": "The first consultation does not commit you to us advising on the staff issue. We reply [within 1 working day]. This page is not legal advice.",
-     "button": "Book my employment consultation"
+     "button": "Book my consultation"
     },
     {
      "type": "form",
@@ -4686,7 +4686,7 @@
       "phone",
       "message"
      ],
-     "button": "Book my employment consultation",
+     "button": "Book my consultation",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -4929,7 +4929,7 @@
      "type": "hero",
      "heading": "Get a clear view of your dispute and what it will take",
      "text": "For businesses and individuals facing an unpaid debt, a broken contract or a claim against them. We assess your position and lay out the options and costs.",
-     "button": "Book my litigation consultation"
+     "button": "Book my consultation"
     },
     {
      "type": "text",
@@ -5012,7 +5012,7 @@
      "type": "cta",
      "heading": "Find out where you stand before the deadline",
      "text": "The first consultation does not commit you to bringing or defending a claim with us. We reply [within 1 working day]. This page is not legal advice.",
-     "button": "Book my litigation consultation"
+     "button": "Book my consultation"
     },
     {
      "type": "form",
@@ -5023,7 +5023,7 @@
       "phone",
       "message"
      ],
-     "button": "Book my litigation consultation",
+     "button": "Book my consultation",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -5154,7 +5154,7 @@
      "type": "hero",
      "heading": "Stay on the right side of your regulator",
      "text": "For businesses in regulated sectors facing new rules, an inspection or a regulator letter. We review your position and set out what needs to change.",
-     "button": "Book my compliance consultation"
+     "button": "Book my consultation"
     },
     {
      "type": "text",
@@ -5237,7 +5237,7 @@
      "type": "cta",
      "heading": "Get advice before you reply to the regulator",
      "text": "The first consultation does not commit you to us handling your regulator contact. We reply [within 1 working day]. This page is not legal advice.",
-     "button": "Book my compliance consultation"
+     "button": "Book my consultation"
     },
     {
      "type": "form",
@@ -5249,7 +5249,7 @@
       "company",
       "message"
      ],
-     "button": "Book my compliance consultation",
+     "button": "Book my consultation",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -5267,7 +5267,7 @@
      "type": "hero",
      "heading": "Get legal help when the tax authority comes calling",
      "text": "For businesses and individuals facing a tax enquiry, dispute or a complex transaction. We assess your position and represent you.",
-     "button": "Book my tax dispute consultation"
+     "button": "Book my consultation"
     },
     {
      "type": "text",
@@ -5350,7 +5350,7 @@
      "type": "cta",
      "heading": "Get advice before you answer the tax authority",
      "text": "The first consultation does not commit you to us dealing with the tax authority for you. We reply [within 1 working day]. This page is not legal advice.",
-     "button": "Book my tax dispute consultation"
+     "button": "Book my consultation"
     },
     {
      "type": "form",
@@ -5362,7 +5362,7 @@
       "company",
       "message"
      ],
-     "button": "Book my tax dispute consultation",
+     "button": "Book my consultation",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -5924,7 +5924,7 @@
      "type": "hero",
      "heading": "Know the market before you commit budget to it",
      "text": "For leadership and sales teams weighing a new market, segment or product. We size the opportunity, map competitors and talk to potential buyers.",
-     "button": "Get my market research proposal"
+     "button": "Get my research proposal"
     },
     {
      "type": "text",
@@ -6003,7 +6003,7 @@
      "type": "cta",
      "heading": "Ask before you commit the budget",
      "text": "A proposal is free and carries no obligation. We reply [within 1 working day] with the method and sample we would suggest.",
-     "button": "Get my market research proposal"
+     "button": "Get my research proposal"
     },
     {
      "type": "form",
@@ -6014,7 +6014,7 @@
       "company",
       "message"
      ],
-     "button": "Get my market research proposal",
+     "button": "Get my research proposal",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
