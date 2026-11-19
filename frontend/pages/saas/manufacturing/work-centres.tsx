@@ -5,7 +5,9 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import ManufacturingNav from '@/components/ManufacturingNav';
-import { WEEKDAYS, minutes, qty, text } from '@/components/MfgKit';
+import { Attention, WEEKDAYS, minutes, qty, text, withCount } from '@/components/MfgKit';
+import Segmented from '@/components/ui/Segmented';
+import { CompareBars } from '@/components/ui/DataViz';
 import { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { money } from '@/lib/api';
@@ -24,7 +26,8 @@ function WorkCentresApp() {
   const [equipment, setEquipment] = useState<any[]>([]);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState<any>(null);
-  const [showAll, setShowAll] = useState(false);
+  const [show, setShow] = useState<'active' | 'all'>('active');
+  const showAll = show === 'all';
 
   const load = async () => {
     try {
@@ -48,9 +51,18 @@ function WorkCentresApp() {
 
   const shown = (centres || []).filter((c) => showAll || c.active);
   const hidden = (centres || []).length - (centres || []).filter((c) => c.active).length;
+  const load_ = (c: any) => {
+    const days: number[] = (c.working_days || []).map(Number);
+    const weekMinutes = Number(c.capacity_hours) * 60 * days.length;
+    const booked = steps.filter((w) => w.work_centre_id === c.id)
+      .reduce((sum, w) => sum + Math.max(0, Number(w.planned_minutes) - Number(w.charged_minutes)), 0);
+    return { days, weekMinutes, booked, pct: weekMinutes > 0 ? Math.round((booked / weekMinutes) * 100) : 0 };
+  };
+  const activeCentres = (centres || []).filter((c) => c.active);
+  const over = activeCentres.filter((c) => load_(c).pct > 100);
 
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <ManufacturingNav />
       <div className="page-head">
         <div>
@@ -70,21 +82,33 @@ function WorkCentresApp() {
         </div>
       ) : (
         <>
+          <Attention tone="danger" title="Over capacity this week"
+            calm={activeCentres.length ? 'Every work centre has room for the work booked on it.' : undefined}
+            items={over.map((c) => ({
+              key: c.id, tag: `${load_(c).pct}% booked`,
+              text: <>{c.name}: {minutes(load_(c).booked)} booked against {minutes(load_(c).weekMinutes)} of hours. Move steps or add hours.</>,
+              onClick: canEdit ? () => setEditing(c) : undefined, action: 'Edit hours'
+            }))} />
+          {activeCentres.length > 0 && (
+            <section className="card" aria-label="Booked work against one week of hours">
+              <div className={s.sectionHead}><div><h2>Load this week</h2><p className="muted">Open work booked on each centre, as a share of one week of its hours.</p></div></div>
+              <CompareBars rows={activeCentres.map((c) => {
+                const { pct } = load_(c);
+                return { label: `${c.name}${pct > 100 ? ' · over' : ''}`, pct: Math.min(pct, 100), tone: pct > 100 ? 'danger' as const : pct > 80 ? 'warn' as const : 'good' as const };
+              })} note="Bars stop at 100%. A centre marked over has more work booked than hours." />
+            </section>
+          )}
           {hidden > 0 && (
             <div className={s.toolbar}>
-              <div className={s.segmented} role="group" aria-label="Show">
-                <button type="button" aria-pressed={!showAll} onClick={() => setShowAll(false)}>In use</button>
-                <button type="button" aria-pressed={showAll} onClick={() => setShowAll(true)}>All ({centres.length})</button>
-              </div>
+              <Segmented label="Show work centres" value={show} onChange={setShow} options={[
+                { value: 'active', label: withCount('In use', activeCentres.length) },
+                { value: 'all', label: withCount('All', centres.length) }
+              ]} />
             </div>
           )}
           <div className={s.grid}>
             {shown.map((c) => {
-              const days: number[] = (c.working_days || []).map(Number);
-              const weekMinutes = Number(c.capacity_hours) * 60 * days.length;
-              const booked = steps.filter((w) => w.work_centre_id === c.id)
-                .reduce((sum, w) => sum + Math.max(0, Number(w.planned_minutes) - Number(w.charged_minutes)), 0);
-              const pct = weekMinutes > 0 ? Math.round((booked / weekMinutes) * 100) : 0;
+              const { days, booked, pct } = load_(c);
               const machines = equipment.filter((e) => e.work_centre_id === c.id && e.status === 'active');
               const running = steps.filter((w) => w.work_centre_id === c.id && w.status === 'running').length;
               return (
@@ -106,13 +130,13 @@ function WorkCentresApp() {
                       aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(pct, 100)}>
                       <span style={{ width: `${Math.min(pct, 100)}%` }} />
                     </div>
-                    <span className={s.meterText}><span>{minutes(booked)} booked</span><span>{pct}% of a week</span></span>
+                    <span className={s.meterText}><span>{minutes(booked)} booked</span><span>{pct > 100 ? `Over · ${pct}%` : `${pct}% of a week`}</span></span>
                   </div>
                   {machines.length > 0 && <span className="muted" style={{ fontSize: 'var(--text-sm)' }}>{machines.map((m) => m.name).join(', ')}</span>}
                   {c.note && <span className="muted" style={{ fontSize: 'var(--text-sm)' }}>{c.note}</span>}
                   {canEdit && (
                     <div className="row-actions" style={{ justifyContent: 'flex-start' }}>
-                      <button type="button" onClick={() => setEditing(c)}>Edit</button>
+                      <button type="button" aria-label={`Edit ${c.name}`} onClick={() => setEditing(c)}>Edit</button>
                     </div>
                   )}
                 </article>
@@ -173,7 +197,7 @@ function WorkCentreForm({ centre, onClose, onSaved }: { centre?: any; onClose: (
             <legend>Working days</legend>
             <div className={s.days}>
               {WEEKDAYS.map((d, n) => (
-                <button key={d} type="button" className={s.day} aria-pressed={days.includes(n + 1)}
+                <button key={d} type="button" className={s.day} aria-label={d} aria-pressed={days.includes(n + 1)}
                   onClick={() => setDays((all) => (all.includes(n + 1) ? all.filter((x) => x !== n + 1) : [...all, n + 1].sort()))}>{d}</button>
               ))}
             </div>
@@ -188,7 +212,7 @@ function WorkCentreForm({ centre, onClose, onSaved }: { centre?: any; onClose: (
         <p className="muted">Efficiency above 100% means work here goes faster than planned; below 100% means slower.</p>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">{centre ? 'Save' : 'Add work centre'}</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{busy ? 'Saving…' : centre ? 'Save' : 'Add work centre'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

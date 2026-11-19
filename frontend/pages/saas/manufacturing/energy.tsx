@@ -2,6 +2,10 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import ManufacturingNav from '@/components/ManufacturingNav';
+import { Attention, OverviewState } from '@/components/MfgKit';
+import Stat from '@/components/ui/Stat';
+import { SkeletonStats } from '@/components/Skeleton';
+import ms from '@/styles/manufacturing.module.css';
 import { cash, CsvImport, date, FormButton, opts, pct, qty, Table, Tabs, useAct, useOverview } from '@/components/ResKit';
 import { today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -25,12 +29,36 @@ function EnergyApp() {
   useEffect(() => { const q = router.query.tab; if (typeof q === 'string' && TABS.some(([k]) => k === q)) setTab(q as Tab); }, [router.query.tab]);
   const d = data || {};
   return (
-    <div className="stack">
+    <div className={`stack ${ms.page}`}>
       <ManufacturingNav />
       <div className="page-head"><div>
         <h1>Energy sales</h1>
         <p className="muted">Price power by time of day or volume, bring in meter data, bill capacity and indexed prices, claim for curtailment, and track certificates.</p>
       </div></div>
+      <OverviewState data={data} reload={reload} />
+      {!data ? <SkeletonStats count={3} /> : Object.keys(d).length > 0 && (() => {
+        const unbilledMeters = (d.meters || []).filter((m: any) => Number(m.unbilled_quantity) > 0);
+        const openClaims = (d.claims || []).filter((c: any) => c.status !== 'invoiced' && c.status !== 'cancelled');
+        const unclaimed = (d.outages || []).filter((o: any) => !o.claim_id && (o.cause === 'curtailment' || o.cause === 'grid_outage'));
+        const missingIndex = (d.ppas || []).filter((p: any) => p.index_method === 'index' && p.factor_today === null);
+        const held = (d.certificates || []).filter((c: any) => c.status === 'held');
+        return (
+          <>
+            <div className={ms.tiles}>
+              <Stat label="Meters with unbilled usage" value={unbilledMeters.length} tone={unbilledMeters.length ? 'warn' : undefined}
+                note={unbilledMeters.length ? 'Bill these buyers under Tariffs and billing' : 'Everything metered has been billed'} />
+              <Stat label="Claims not yet invoiced" value={cash(openClaims.reduce((sum: number, c: any) => sum + Number(c.amount || 0), 0))}
+                note={`${openClaims.length} ${openClaims.length === 1 ? 'claim' : 'claims'}`} tone={openClaims.length ? 'warn' : undefined} />
+              <Stat label="Certificates held" value={held.length} note="Ready to sell or retire" />
+            </div>
+            <Attention items={[
+              ...missingIndex.map((p: any) => ({ key: `i-${p.id}`, tag: 'Index value missing', text: <>{p.name} cannot be priced until this month’s {p.index_name || 'index'} value is added</>, onClick: () => setTab('agreements'), action: 'Add index value' })),
+              ...openClaims.map((c: any) => ({ key: `c-${c.id}`, tag: 'Claim to invoice', text: <>{c.ppa} · {cash(c.amount)}</>, onClick: () => setTab('outages'), action: 'Invoice claim' })),
+              ...(unclaimed.length ? [{ key: 'unclaimed', tag: 'Not yet claimed', text: <>{unclaimed.length} grid {unclaimed.length === 1 ? 'event' : 'events'} logged but not claimed</>, onClick: () => setTab('outages'), action: 'Make a claim' }] : [])
+            ]} />
+          </>
+        );
+      })()}
       <Tabs tabs={TABS} tab={tab} setTab={setTab} label="Energy sales" />
       {tab === 'tariffs' && <Tariffs d={d} reload={reload} />}
       {tab === 'import' && <Import d={d} reload={reload} />}
@@ -57,7 +85,7 @@ function Tariffs({ d, reload }: P) {
           ['Pricing', (m) => MODES.find(([k]) => k === m.tariff_mode)?.[1]],
           ['Bands or steps', (m) => m.tariff_mode === 'flat' ? `${qty(m.tariff, 6)} per ${m.unit}` : (m.bands || []).map((b: any) => (
             <div key={b.id}>{b.name}: {m.tariff_mode === 'tou' ? `${b.start_hour}:00–${b.end_hour}:00 ${b.days === 'all' ? '' : b.days}` : `${qty(b.from_qty)} to ${b.to_qty === null ? 'and up' : qty(b.to_qty)}`} at {qty(b.rate, 6)}
-              {' '}<button className="link" disabled={busy} onClick={() => act(() => rpc('mfg', 'en_band_remove', { p_id: b.id }), 'Removed')}>Remove</button></div>))],
+              {' '}<button type="button" className="link" disabled={busy} aria-busy={busy || undefined} aria-label={`Remove ${b.name}`} onClick={() => act(() => rpc('mfg', 'en_band_remove', { p_id: b.id }), 'Removed', `Remove the ${b.name} band from ${m.name}?`)}>Remove</button></div>))],
           ['Unbilled', (m) => `${qty(m.unbilled_quantity)} ${m.unit}`, 'right'],
           ['', (m) => <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
             <FormButton small label="Pricing" title={`How ${m.name} is priced`} initial={{ tariff_mode: m.tariff_mode, ppa_id: m.ppa_id || '' }}
@@ -79,8 +107,8 @@ function Tariffs({ d, reload }: P) {
         <p className="muted">One invoice for all unbilled usage on the buyer's meters, priced by each meter's bands or steps, with agreement indexation applied.</p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'end' }}>
           <label>Buyer<select value={buyer} onChange={(e) => { setBuyer(e.target.value); setPreview(null); }}><option value="">Choose</option>{buyers.map(([id, name]: any) => <option key={id} value={id}>{name}</option>)}</select></label>
-          <button disabled={!buyer || busy} onClick={() => act(async () => setPreview(await rpc('mfg', 'en_bill_preview', { p_customer: buyer })))}>Preview</button>
-          <button className="primary" disabled={!buyer || busy} onClick={() => act(() => rpc('mfg', 'en_invoice', { p_customer: buyer, p_due_days: 15 }), 'Invoice sent', 'Send the invoice for all unbilled usage?').then(() => setPreview(null))}>Send invoice</button>
+          <button type="button" disabled={!buyer || busy} onClick={() => act(async () => setPreview(await rpc('mfg', 'en_bill_preview', { p_customer: buyer })))}>Preview</button>
+          <button type="button" className="primary" disabled={!buyer || busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'en_invoice', { p_customer: buyer, p_due_days: 15 }), 'Invoice sent', 'Send the invoice for all unbilled usage?').then(() => setPreview(null))}>Send invoice</button>
         </div>
         {preview && <Table rows={preview.lines} empty="No unbilled usage." cols={[['Line', (l) => l.description], ['Quantity', (l) => qty(l.quantity), 'right'], ['Price', (l) => qty(l.unit_price, 6), 'right'], ['Amount', (l) => cash(num2(l.quantity) * num2(l.unit_price)), 'right']]}>
           <p><strong>Total {cash(preview.total)}</strong></p></Table>}
@@ -112,7 +140,7 @@ function Import({ d, reload }: P) {
               fields={[{ key: 'iot_device_id', label: 'Device (add it under Connected devices to get its key)', type: 'select', options: opts(d.devices) },
                 { key: 'iot_metric', label: 'Metric name the system sends' }, { key: 'iot_kind', label: 'What the number is', type: 'select', options: [['interval', 'Usage in the period'], ['register', 'The meter register']], required: true }]}
               onSubmit={(f) => act(() => rpc('mfg', 'en_meter_setup', { p_meter: m.id, p_data: { ...f, tariff_mode: m.tariff_mode, ppa_id: m.ppa_id } }), 'Saved')} />
-            {m.iot_device_id && <button className="link" disabled={busy} onClick={() => act(() => rpc('mfg', 'en_device_pull', { p_meter: m.id }), (r) => `${r.added} new readings`)}>Fetch now</button>}
+            {m.iot_device_id && <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'en_device_pull', { p_meter: m.id }), (r) => `${r.added} new readings`)}>Fetch now</button>}
           </div>, 'right'],
         ]} />
       <p className="muted">Your AMR or SCADA system can post readings to the device's web address with its key. Direct connections to vendor head-end systems are not built in yet.</p>
@@ -154,7 +182,7 @@ function Agreements({ d, reload }: P) {
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'end' }}>
           <label>Month<input type="month" value={month} onChange={(e) => setMonth(e.target.value)} /></label>
           {(d.ppas || []).filter((p: any) => p.capacity_mw > 0).map((p: any) => (
-            <button key={p.id} disabled={busy} onClick={() => act(() => rpc('mfg', 'en_capacity_invoice', { p_ppa: p.id, p_month: `${month}-01` }), (r) => `Invoiced ${cash(r.amount)} (availability ${qty(r.availability_pct, 2)}%)`)}>Invoice {p.name}</button>
+            <button key={p.id} disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'en_capacity_invoice', { p_ppa: p.id, p_month: `${month}-01` }), (r) => `Invoiced ${cash(r.amount)} (availability ${qty(r.availability_pct, 2)}%)`)}>Invoice {p.name}</button>
           ))}
         </div>
         <Table rows={d.capacity_bills} empty="No capacity invoiced yet." cols={[['Month', (b) => String(b.month).slice(0, 7)], ['Agreement', (b) => b.ppa], ['MW', (b) => qty(b.capacity_mw), 'right'],
@@ -187,22 +215,22 @@ function Outages({ d, reload }: P) {
         actions={<FormButton primary label="Log an event" fields={fields} onSubmit={(f) => act(() => rpc('mfg', 'en_outage_save', { p_data: f }), 'Logged')} />}
         cols={[['Plant', (o) => o.site], ['What', (o) => CAUSES[o.cause]], ['Start', (o) => String(o.started_at).replace('T', ' ').slice(0, 16)], ['Hours', (o) => qty(o.hours, 2), 'right'],
           ['Energy lost (MWh)', (o) => qty(o.mwh), 'right'], ['Reference', (o) => o.reference || '—'],
-          ['', (o) => o.claim_id ? <span className="badge">Claimed</span> : <button className="link" disabled={busy} onClick={() => act(() => rpc('mfg', 'en_outage_remove', { p_id: o.id }), 'Removed', 'Remove this event?')}>Remove</button>, 'right']]} />
+          ['', (o) => o.claim_id ? <span className="badge">Claimed</span> : <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'en_outage_remove', { p_id: o.id }), 'Removed', 'Remove this event?')}>Remove</button>, 'right']]} />
       <div className="card stack">
         <h3 style={{ margin: 0 }}>Make a claim</h3>
         <p className="muted">Adds up grid curtailment and grid outages in the period for the agreement's plant and prices the lost energy. Our own breakdowns and maintenance reduce availability instead.</p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'end' }}>
           <label>From<input type="date" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} /></label>
           <label>To<input type="date" value={range.to} onChange={(e) => setRange({ ...range, to: e.target.value })} /></label>
-          {(d.ppas || []).map((p: any) => <button key={p.id} disabled={busy} onClick={() => act(() => rpc('mfg', 'en_claim_build', { p_ppa: p.id, p_from: range.from, p_to: range.to }), (r) => `Claim of ${cash(r.amount)} for ${qty(r.deemed_mwh)} MWh`)}>Claim under {p.name}</button>)}
+          {(d.ppas || []).map((p: any) => <button key={p.id} disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'en_claim_build', { p_ppa: p.id, p_from: range.from, p_to: range.to }), (r) => `Claim of ${cash(r.amount)} for ${qty(r.deemed_mwh)} MWh`)}>Claim under {p.name}</button>)}
         </div>
       </div>
       <Table title="Claims" rows={d.claims} empty="No claims yet."
         cols={[['Agreement', (c) => c.ppa], ['Period', (c) => `${date(c.period_from)} to ${date(c.period_to)}`], ['Events', (c) => c.events, 'right'], ['Deemed MWh', (c) => qty(c.deemed_mwh), 'right'],
           ['Price', (c) => qty(c.rate, 4), 'right'], ['Amount', (c) => cash(c.amount), 'right'], ['Availability', (c) => pct(c.availability_pct), 'right'],
           ['', (c) => c.status === 'invoiced' ? <span className="badge success">Invoiced</span> : <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-            <button className="link" disabled={busy} onClick={() => act(() => rpc('mfg', 'en_claim_invoice', { p_claim: c.id }), 'Claim invoiced')}>Invoice</button>
-            <button className="link" disabled={busy} onClick={() => act(() => rpc('mfg', 'en_claim_cancel', { p_claim: c.id }), 'Cancelled', 'Cancel this claim? The events go back to unclaimed.')}>Cancel</button></div>, 'right']]} />
+            <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'en_claim_invoice', { p_claim: c.id }), 'Claim invoiced')}>Invoice</button>
+            <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'en_claim_cancel', { p_claim: c.id }), 'Cancelled', 'Cancel this claim? The events go back to unclaimed.')}>Cancel</button></div>, 'right']]} />
     </div>
   );
 }

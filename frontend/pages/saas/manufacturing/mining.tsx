@@ -2,6 +2,10 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import ManufacturingNav from '@/components/ManufacturingNav';
+import { Attention, OverviewState } from '@/components/MfgKit';
+import Stat from '@/components/ui/Stat';
+import { SkeletonStats } from '@/components/Skeleton';
+import ms from '@/styles/manufacturing.module.css';
 import { CsvImport, date, Figures, FormButton, opts, pct, qty, Table, Tabs, useAct, useOverview } from '@/components/ResKit';
 import { today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -24,12 +28,30 @@ function MiningApp() {
   useEffect(() => { const q = router.query.tab; if (typeof q === 'string' && TABS.some(([k]) => k === q)) setTab(q as Tab); }, [router.query.tab]);
   const d = data || {};
   return (
-    <div className="stack">
+    <div className={`stack ${ms.page}`}>
       <ManufacturingNav />
       <div className="page-head"><div>
         <h1>Mine operations</h1>
         <p className="muted">Where every load went and at what grade, what the mill got, explosives in and out, the plan against actual, and weighbridge tickets.</p>
       </div></div>
+      <OverviewState data={data} reload={reload} />
+      {!data ? <SkeletonStats count={3} /> : Object.keys(d).length > 0 && (() => {
+        const negative = (d.magazines || []).flatMap((m: any) => (m.stock || []).filter((s: any) => Number(s.balance) < 0).map((s: any) => ({ ...s, magazine: m.name, id: `${m.id}-${s.product}` })));
+        const mining = (d.blocks || []).filter((b: any) => b.status === 'mining');
+        return (
+          <>
+            <div className={ms.tiles}>
+              <Stat label="Blocks being mined" value={mining.length} note={`${(d.blocks || []).length} blocks in the model`} />
+              <Stat label="Explosives magazines" value={(d.magazines || []).length} tone={negative.length ? 'bad' : undefined}
+                note={negative.length ? `${negative.length} stock ${negative.length === 1 ? 'line is' : 'lines are'} below zero` : 'Every balance adds up'} />
+              <Stat label="Weighbridge tickets" value={(d.tickets || []).length} note="Recorded loads" />
+            </div>
+            <Attention tone="danger" items={negative.map((s: any) => ({
+              key: s.id, tag: 'Register does not add up', text: <>{s.magazine}: {s.product} shows {qty(s.balance)} {s.unit}. Count it and record an adjustment.</>, onClick: () => setTab('explosives'), action: 'Open register'
+            }))} />
+          </>
+        );
+      })()}
       <Tabs tabs={TABS} tab={tab} setTab={setTab} label="Mine operations" />
       {tab === 'grade' && <Grade d={d} reload={reload} />}
       {tab === 'explosives' && <Explosives d={d} reload={reload} />}
@@ -81,7 +103,7 @@ function Grade({ d, reload }: P) {
         </>}
         cols={[['Date', (h) => date(h.haul_date)], ['From', (h) => h.block || h.from_pile], ['To', (h) => h.destination === 'stockpile' ? h.to_pile : DEST[h.destination]],
           ['Tonnes', (h) => qty(h.tonnes), 'right'], ['Grade', (h) => qty(h.grade, 4), 'right'],
-          ['', (h) => <button className="link" disabled={busy} onClick={() => act(() => rpc('mfg', 'mn_haul_remove', { p_id: h.id }), 'Removed', 'Remove this load?')}>Remove</button>, 'right']]} />
+          ['', (h) => <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'mn_haul_remove', { p_id: h.id }), 'Removed', 'Remove this load?')}>Remove</button>, 'right']]} />
       <div className="card stack">
         <h3 style={{ margin: 0 }}>Reconciliation</h3>
         <p className="muted">Compares the model with grade control on finished ore blocks (F1), and what was sent to the mill with what the mill measured (F2). A factor of 1 means they agree.</p>
@@ -89,7 +111,7 @@ function Grade({ d, reload }: P) {
           <label>Pit or quarry<select value={site} onChange={(e) => setSite(e.target.value)}><option value="">Choose</option>{mines(d).map((s: any) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
           <label>From<input type="date" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} /></label>
           <label>To<input type="date" value={range.to} onChange={(e) => setRange({ ...range, to: e.target.value })} /></label>
-          <button className="primary" disabled={!site || busy} onClick={() => act(async () => setRec(await rpc('mfg', 'mn_reconcile', { p_site: site, p_from: range.from, p_to: range.to })))}>Reconcile</button>
+          <button type="button" disabled={!site || busy} aria-busy={busy || undefined} onClick={() => act(async () => setRec(await rpc('mfg', 'mn_reconcile', { p_site: site, p_from: range.from, p_to: range.to })))}>Reconcile</button>
         </div>
         {rec && <Figures data={rec} name="reconciliation" />}
       </div>
@@ -115,7 +137,7 @@ function Explosives({ d, reload }: P) {
         cols={[['Magazine', (m) => <><strong>{m.name}</strong><div className="muted">{m.licence_no || 'No licence number'}{m.licence_expires ? ` · expires ${date(m.licence_expires)}` : ''}</div></>],
           ['Capacity', (m) => m.capacity_kg ? `${qty(m.capacity_kg)} kg` : '—', 'right'],
           ['In stock', (m) => (m.stock || []).filter((s: any) => Number(s.balance) !== 0).map((s: any) => <div key={s.product}>{s.product}: {qty(s.balance)} {s.unit}</div>)],
-          ['', (m) => <button className="link" disabled={busy} onClick={() => act(async () => setRegister({ name: m.name, rows: await rpc('mfg', 'mn_explosive_register', { p_magazine: m.id, p_from: null, p_to: null }) }))}>Register</button>, 'right']]} />
+          ['', (m) => <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(async () => setRegister({ name: m.name, rows: await rpc('mfg', 'mn_explosive_register', { p_magazine: m.id, p_from: null, p_to: null }) }))}>Register</button>, 'right']]} />
       <Table title="Blasts" rows={d.blasts} empty="No blasts recorded."
         actions={<>
           <FormButton label="Record blast" fields={[{ key: 'site_id', label: 'Site', type: 'select', options: opts(mines(d)), required: true }, { key: 'blasted_on', label: 'Date', type: 'date', required: true },
@@ -153,7 +175,7 @@ function Plan({ d, reload }: P) {
           <label>Pit or quarry<select value={site} onChange={(e) => setSite(e.target.value)}><option value="">Choose</option>{mines(d).map((s: any) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
           <label>From<input type="date" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} /></label>
           <label>To<input type="date" value={range.to} onChange={(e) => setRange({ ...range, to: e.target.value })} /></label>
-          <button className="primary" disabled={!site || busy} onClick={() => act(async () => setRows(await rpc('mfg', 'mn_plan_vs_actual', { p_site: site, p_from: range.from, p_to: range.to })))}>Compare</button>
+          <button type="button" disabled={!site || busy} aria-busy={busy || undefined} onClick={() => act(async () => setRows(await rpc('mfg', 'mn_plan_vs_actual', { p_site: site, p_from: range.from, p_to: range.to })))}>Compare</button>
         </div>
         {rows && <Table rows={rows} cols={[['Month', (r) => String(r.month).slice(0, 7)], ['Ore plan', (r) => qty(r.plan_ore), 'right'], ['Ore actual', (r) => qty(r.actual_ore), 'right'],
           ['% of plan', (r) => pct(r.ore_pct_of_plan), 'right'], ['Grade plan', (r) => qty(r.plan_grade, 4), 'right'], ['Grade actual', (r) => qty(r.actual_grade, 4), 'right'],
@@ -184,7 +206,7 @@ function Weighbridge({ d, reload }: P) {
             { key: 'device', label: 'Device (add it under Connected devices to get its key)', type: 'select', options: opts(d.devices) }, { key: 'metric', label: 'Metric with the net weight in kg' }] as any}
             initial={{ metric: 'net_kg' }} onSubmit={(f) => act(() => rpc('mfg', 'mn_weigh_device', { p_site: f.site, p_device: f.device || null, p_metric: f.metric }), 'Saved')} />
           {(d.sites || []).filter((s: any) => s.wb_device_id).map((s: any) => (
-            <button key={s.id} disabled={busy} onClick={() => act(() => rpc('mfg', 'mn_weigh_pull', { p_site: s.id }), (r) => `${r.added} new tickets from ${s.name}`)}>Fetch from {s.name}</button>))}
+            <button key={s.id} disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'mn_weigh_pull', { p_site: s.id }), (r) => `${r.added} new tickets from ${s.name}`)}>Fetch from {s.name}</button>))}
         </div>
       </div>
       <div className="card" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'end' }}>
@@ -196,7 +218,7 @@ function Weighbridge({ d, reload }: P) {
       <Table title="Tickets" rows={d.tickets} empty="No tickets yet."
         cols={[['Ticket', (t) => t.ticket_no], ['Weighed', (t) => String(t.weighed_at).replace('T', ' ').slice(0, 16)], ['Site', (t) => t.site], ['Direction', (t) => t.direction],
           ['Vehicle', (t) => t.vehicle || '—'], ['Customer', (t) => t.customer || '—'], ['Net (t)', (t) => qty(Number(t.net_kg) / 1000), 'right'], ['From', (t) => t.source],
-          ['', (t) => t.production_id ? <span className="badge">In production</span> : <button className="link" disabled={busy} onClick={() => act(() => rpc('mfg', 'mn_weigh_remove', { p_id: t.id }), 'Removed', 'Remove this ticket?')}>Remove</button>, 'right']]} />
+          ['', (t) => t.production_id ? <span className="badge">In production</span> : <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'mn_weigh_remove', { p_id: t.id }), 'Removed', 'Remove this ticket?')}>Remove</button>, 'right']]} />
       <p className="muted">Direct connections to weighbridge indicators are not built in yet. Use the CSV export, or have the weighbridge software post each weight to a connected device.</p>
     </div>
   );

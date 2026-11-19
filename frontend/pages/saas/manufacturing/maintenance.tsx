@@ -5,8 +5,9 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import ManufacturingNav from '@/components/ManufacturingNav';
-import { Lookups, PRIORITY, REQUEST_STATUS, Status, addDays, minutes, qty, ref, text, useLookups } from '@/components/MfgKit';
+import { Attention, withCount, Lookups, PRIORITY, REQUEST_STATUS, Status, addDays, minutes, qty, ref, text, useLookups } from '@/components/MfgKit';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
@@ -39,6 +40,8 @@ function MaintenanceApp() {
   const [scheduleForm, setScheduleForm] = useState<any>(null);
   const [logging, setLogging] = useState<any>(null);
   const { busy, run } = useSubmit();
+  const [search, setSearch] = useState('');
+  const [kind, setKind] = useState<'all' | 'corrective' | 'preventive'>('all');
 
   const load = async () => {
     try {
@@ -67,6 +70,8 @@ function MaintenanceApp() {
   const per = (id: string) => (metrics?.equipment || []).find((e: any) => e.equipment_id === id) || {};
 
   const move = (request: any, status: string) => run(async () => {
+    if ((status === 'scrapped' || status === 'cancelled') &&
+      !window.confirm(`${status === 'scrapped' ? 'Scrap' : 'Cancel'} ${ref('MR', request.number)} ${request.title}?`)) return;
     try {
       await rpc('mfg', 'move_request', { p_id: request.id, p_status: status });
       toast.success(`Moved to ${REQUEST_STATUS[status][0].toLowerCase()}`, { detail: `${ref('MR', request.number)} ${request.title}` });
@@ -96,9 +101,21 @@ function MaintenanceApp() {
 
   const open = requests.filter((r) => r.status === 'new' || r.status === 'in_progress');
   const overdue = open.filter((r) => r.scheduled_date && r.scheduled_date < today());
+  const words = search.trim().toLowerCase();
+  const shownRequests = requests
+    .filter((r) => kind === 'all' || r.kind === kind)
+    .filter((r) => !words || `${ref('MR', r.number)} ${r.title} ${machine(r.equipment_id)?.name || ''}`.toLowerCase().includes(words));
+  const clear = () => { setSearch(''); setKind('all'); };
+  const highOpen = open.filter((r) => r.priority === 'high' && !overdue.includes(r));
+  const dueSchedules = schedules.filter((sc) => {
+    if (!sc.active || !equipment) return false;
+    const { date, hoursLeft } = nextDue(sc);
+    const soon = (date && date <= addDays(today(), 14)) || (hoursLeft != null && hoursLeft <= Number(sc.every_hours) * 0.1);
+    return soon && !requests.some((r) => r.schedule_id === sc.id && (r.status === 'new' || r.status === 'in_progress'));
+  });
 
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <ManufacturingNav />
       <div className="page-head">
         <div>
@@ -109,6 +126,17 @@ function MaintenanceApp() {
       </div>
 
       <ErrorNotice message={error} onRetry={() => load()} />
+
+      {metrics && equipment && (
+        <Attention tone={overdue.length ? 'danger' : 'warn'}
+          calm={equipment.length ? 'Nothing overdue and every schedule due soon is already planned.' : undefined}
+          items={[
+            ...overdue.map((r) => ({ key: `o-${r.id}`, tag: 'Overdue', text: <>{ref('MR', r.number)} · {r.title} · was due {formatDate(r.scheduled_date)}</>, onClick: () => setRequestForm(r), action: 'Open' })),
+            ...highOpen.map((r) => ({ key: `h-${r.id}`, tag: 'High priority', text: <>{ref('MR', r.number)} · {r.title}</>, onClick: () => setRequestForm(r), action: 'Open' })),
+            ...dueSchedules.map((sc) => ({ key: `s-${sc.id}`, tag: 'Servicing due', text: <>{sc.name} on {machine(sc.equipment_id)?.name || 'equipment'} is due within 14 days and not planned</>,
+              onClick: canEdit ? plan : () => setTab('schedules'), action: canEdit ? 'Plan servicing' : 'See schedules' }))
+          ]} />
+      )}
 
       {!metrics ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>
@@ -147,13 +175,27 @@ function MaintenanceApp() {
             action={canEdit ? { label: 'Add equipment', onClick: () => setEquipmentForm({}) } : undefined} />
         </div>
       ) : tab === 'requests' ? (
+        <>
+        <div className={s.toolbar}>
+          <input type="search" aria-label="Search requests" placeholder="Search by number, problem or machine" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <Segmented label="Kind of request" value={kind} onChange={setKind} options={[
+            { value: 'all', label: withCount('All', requests.length) },
+            { value: 'corrective', label: withCount('Repairs', requests.filter((r) => r.kind !== 'preventive').length) },
+            { value: 'preventive', label: withCount('Planned', requests.filter((r) => r.kind === 'preventive').length) }
+          ]} />
+          {(search || kind !== 'all') && <button type="button" className="ghost small" onClick={clear}>Clear filters</button>}
+          <span className={s.toolbarEnd} aria-live="polite">{shownRequests.length} {shownRequests.length === 1 ? 'request' : 'requests'}</span>
+        </div>
+        {shownRequests.length === 0 && requests.length > 0 ? (
+          <div className="card"><EmptyState compact icon="search" title="No requests match" line="Try another word or show every kind." action={{ label: 'Clear filters', onClick: clear }} /></div>
+        ) : (
         <div className={s.board}>
           {COLUMNS.map((col) => {
-            const list = requests.filter((r) => col.statuses.includes(r.status));
+            const list = shownRequests.filter((r) => col.statuses.includes(r.status));
             return (
               <section key={col.key} className={s.column} style={{ ['--tone' as any]: col.tone }} aria-label={col.label}>
                 <div className={s.columnHead}><span className={s.stagePill}>{col.label}</span><span className={s.count}>{list.length}</span></div>
-                {list.length === 0 ? <div className={s.empty}>{col.key === 'new' ? 'No new requests' : 'None'}</div> : list.slice(0, 40).map((r) => {
+                {list.length === 0 ? <div className={s.empty}>{col.key === 'new' ? (canEdit ? <button type="button" className="ghost small" onClick={() => setRequestForm({})}>Log a request</button> : 'No new requests') : 'None'}</div> : list.slice(0, 40).map((r) => {
                   const late = (r.status === 'new' || r.status === 'in_progress') && r.scheduled_date && r.scheduled_date < today();
                   return (
                     <article key={r.id} className={`${s.card} ${late ? s.isLate : ''}`}>
@@ -165,7 +207,7 @@ function MaintenanceApp() {
                       <div className={s.cardMeta}>
                         <span>{machine(r.equipment_id)?.name || 'Equipment'}</span>
                         {r.priority === 'high' && <span className={s.late}>High priority</span>}
-                        {r.scheduled_date && <span className={late ? s.late : ''}><Icon name="clock" size={12} /> {formatDate(r.scheduled_date)}</span>}
+                        {r.scheduled_date && <span className={late ? s.late : ''}><Icon name="clock" size={12} /> {late ? 'Overdue · ' : ''}{formatDate(r.scheduled_date)}</span>}
                         {Number(r.cost) > 0 && <span>{money(r.cost)}</span>}
                       </div>
                       {canEdit && (
@@ -182,12 +224,14 @@ function MaintenanceApp() {
             );
           })}
         </div>
+        )}
+        </>
       ) : tab === 'equipment' ? (
         <>
           {canEdit && <div className={s.toolbar}><button type="button" onClick={() => setEquipmentForm({})}><Icon name="plus" size={14} /> Add equipment</button></div>}
           <div className="card table-wrap">
             <table>
-              <thead><tr><th>Equipment</th><th>Where</th><th className="num">Running hours</th><th className="num">Breakdowns</th><th>Warranty</th><th /></tr></thead>
+              <thead><tr><th>Equipment</th><th className={s.hideSm}>Where</th><th className="num">Running hours</th><th className={`num ${s.hideSm}`}>Breakdowns</th><th className={s.hideSm}>Warranty</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {equipment.map((e) => {
                   const m = per(e.id);
@@ -200,16 +244,16 @@ function MaintenanceApp() {
                           <span className={s.ref}>{[e.category, e.model, e.serial && `Serial ${e.serial}`].filter(Boolean).join(' · ')}</span>
                         </div>
                       </td>
-                      <td className="wrap">{e.work_centre_id ? lookups.centreName(e.work_centre_id) : <span className="muted">—</span>}</td>
+                      <td className={`wrap ${s.hideSm}`}>{e.work_centre_id ? lookups.centreName(e.work_centre_id) : <span className="muted">—</span>}</td>
                       <td className="num">{qty(e.usage_hours)}</td>
-                      <td className="num">{m.failures || 0}{m.mtbf_days ? <span className="muted"> · every {qty(m.mtbf_days)} d</span> : ''}</td>
-                      <td>{e.status === 'scrapped' ? <span className="badge failed">Scrapped</span> : warranty ? <span className="badge active">Until {formatDate(e.warranty_until)}</span> : <span className="muted">{e.warranty_until ? 'Ended' : '—'}</span>}</td>
+                      <td className={`num ${s.hideSm}`}>{m.failures || 0}{m.mtbf_days ? <span className="muted"> · every {qty(m.mtbf_days)} d</span> : ''}</td>
+                      <td className={s.hideSm}>{e.status === 'scrapped' ? <span className="badge failed">Scrapped</span> : warranty ? <span className="badge active">Until {formatDate(e.warranty_until)}</span> : <span className="muted">{e.warranty_until ? 'Ended' : '—'}</span>}</td>
                       <td>
                         {canEdit && (
                           <div className="row-actions">
-                            {e.status === 'active' && <button type="button" onClick={() => setLogging(e)}>Log hours</button>}
-                            <button type="button" onClick={() => setRequestForm({ equipment_id: e.id })}>Report a problem</button>
-                            <button type="button" onClick={() => setEquipmentForm(e)}>Edit</button>
+                            {e.status === 'active' && <button type="button" aria-label={`Log hours for ${e.name}`} onClick={() => setLogging(e)}>Log hours</button>}
+                            <button type="button" aria-label={`Report a problem with ${e.name}`} onClick={() => setRequestForm({ equipment_id: e.id })}>Report a problem</button>
+                            <button type="button" className="ghost" aria-label={`Edit ${e.name}`} onClick={() => setEquipmentForm(e)}>Edit</button>
                           </div>
                         )}
                       </td>
@@ -225,7 +269,7 @@ function MaintenanceApp() {
           {canEdit && (
             <div className={s.toolbar}>
               <button type="button" onClick={() => setScheduleForm({})}><Icon name="plus" size={14} /> New schedule</button>
-              {schedules.length > 0 && <button type="button" className="primary" disabled={busy} onClick={plan}><Icon name="scheduler" size={14} /> Plan the next 14 days</button>}
+              {schedules.length > 0 && <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={plan}><Icon name="scheduler" size={14} /> Plan the next 14 days</button>}
             </div>
           )}
           {schedules.length === 0 ? (
@@ -234,7 +278,7 @@ function MaintenanceApp() {
           ) : (
             <div className="card table-wrap">
               <table>
-                <thead><tr><th>Servicing</th><th>Every</th><th>Last done</th><th>Next due</th><th /></tr></thead>
+                <thead><tr><th>Servicing</th><th className={s.hideSm}>Every</th><th className={s.hideSm}>Last done</th><th>Next due</th><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>
                   {schedules.map((sc) => {
                     const { date, hoursLeft } = nextDue(sc);
@@ -243,16 +287,16 @@ function MaintenanceApp() {
                     return (
                       <tr key={sc.id} className={sc.active ? '' : s.inactive}>
                         <td className="wrap"><div className={s.name}><strong>{sc.name}</strong><span className={s.ref}>{machine(sc.equipment_id)?.name} · takes {minutes(sc.duration_minutes)}</span></div></td>
-                        <td>{[sc.every_days && `${sc.every_days} days`, sc.every_hours && `${qty(sc.every_hours)} running hours`].filter(Boolean).join(' or ')}</td>
-                        <td>{formatDate(sc.last_done_on)}</td>
+                        <td className={s.hideSm}>{[sc.every_days && `${sc.every_days} days`, sc.every_hours && `${qty(sc.every_hours)} running hours`].filter(Boolean).join(' or ')}</td>
+                        <td className={s.hideSm}>{formatDate(sc.last_done_on)}</td>
                         <td>
-                          <span className={dueSoon && !pending ? s.late : ''}>
+                          <span className={dueSoon && !pending ? s.late : ''}>{dueSoon && !pending ? 'Due soon · ' : ''}
                             {[date && formatDate(date), hoursLeft != null && `${qty(Math.max(0, Math.round(hoursLeft)))} hours left`].filter(Boolean).join(' · ')}
                           </span>
                           {pending && <span className="badge scheduled" style={{ marginLeft: 6 }}>Planned</span>}
                           {!sc.active && <span className="badge inactive" style={{ marginLeft: 6 }}>Paused</span>}
                         </td>
-                        <td>{canEdit && <div className="row-actions"><button type="button" onClick={() => setScheduleForm(sc)}>Edit</button></div>}</td>
+                        <td>{canEdit && <div className="row-actions"><button type="button" aria-label={`Edit ${sc.name}`} onClick={() => setScheduleForm(sc)}>Edit</button></div>}</td>
                       </tr>
                     );
                   })}
@@ -360,9 +404,9 @@ function RequestForm({ request, preset, equipment, vendors, onClose, onSaved }: 
         {request?.bill_id && <p className="muted"><Icon name="check" size={14} /> A bill was drafted in Accounting. Change the amount there.</p>}
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">{request ? 'Save' : 'Log request'}</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{request ? 'Save' : 'Log request'}</button>
           {request && !request.bill_id && Number(form.cost) > 0 && (form.vendor_id || machine?.vendor_id) && (
-            <button type="button" disabled={busy} onClick={bill}>Draft a bill for {money(form.cost)}</button>
+            <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={bill}>Draft a bill for {money(form.cost)}</button>
           )}
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
@@ -435,7 +479,7 @@ function EquipmentForm({ machine, lookups, vendors, onClose, onSaved }: { machin
         <p className="muted">Running hours go up on their own while a step runs at this machine’s work centre.</p>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">{machine ? 'Save' : 'Add equipment'}</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{machine ? 'Save' : 'Add equipment'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -494,7 +538,7 @@ function ScheduleForm({ schedule, equipment, onClose, onSaved }: { schedule?: an
         <p className="muted">Fill in days, running hours, or both. Whichever comes first sets when it is due.</p>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">{schedule ? 'Save' : 'Add schedule'}</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{schedule ? 'Save' : 'Add schedule'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -526,7 +570,7 @@ function LogHours({ machine, onClose, onSaved }: { machine: any; onClose: () => 
         <label>Hours it ran<input type="number" required min="0.01" step="0.01" inputMode="decimal" autoFocus value={hours} onChange={(e) => setHours(e.target.value)} /></label>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">Add hours</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">Add hours</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

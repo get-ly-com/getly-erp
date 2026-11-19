@@ -7,7 +7,8 @@ import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import ManufacturingNav from '@/components/ManufacturingNav';
-import { ORDER_STATUS, PartsPill, Progress, Status, addDays, qty, ref, useLookups } from '@/components/MfgKit';
+import { Attention, ORDER_STATUS, PartsPill, Progress, Status, addDays, qty, ref, useLookups, withCount } from '@/components/MfgKit';
+import Segmented from '@/components/ui/Segmented';
 import { OrderForm } from '@/components/MfgOrderForms';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -44,7 +45,8 @@ function OrdersApp() {
   const [view, setView] = useState<'board' | 'list'>('board');
   const [show, setShow] = useState('open');
   const [search, setSearch] = useState('');
-  const { run } = useSubmit();
+  const { run, busy } = useSubmit();
+  const [working, setWorking] = useState('');
 
   const load = async () => {
     try {
@@ -105,6 +107,7 @@ function OrdersApp() {
   }, [orders, search, lookups.items]);
 
   const open = (orders || []).filter((row) => OPEN.includes(row.status));
+  const total = (orders || []).length;
   const counts: Record<string, number> = {};
   for (const row of open) counts[row.status] = (counts[row.status] || 0) + 1;
   const short = open.filter((row) => row.status !== 'in_progress' && parts[row.id] && !parts[row.id].ready);
@@ -119,12 +122,15 @@ function OrdersApp() {
 
   const advance = (order: any) => run(async () => {
     const [action, label] = NEXT[order.status];
+    setWorking(order.id);
     try {
       await rpc('mfg', 'order_action', { p_order: order.id, p_action: action });
       toast.success(action === 'confirm' ? 'Order confirmed' : 'Order started', { detail: `${ref('MO', order.number)} · ${label === 'Start' ? 'Work can begin on the floor' : 'Parts are now set aside for it'}` });
       await load();
     } catch (err: any) {
       toast.error(err.message);
+    } finally {
+      setWorking('');
     }
   });
 
@@ -155,7 +161,10 @@ function OrdersApp() {
           <div className={s.cardFoot}>
             {row.status !== 'in_progress' ? <PartsPill availability={parts[row.id]} /> : <span />}
             {canEdit && NEXT[row.status] && (
-              <button type="button" className="small" onClick={() => advance(row)}>{NEXT[row.status][1]}</button>
+              <button type="button" className="small" disabled={busy} aria-busy={working === row.id || undefined}
+                aria-label={`${NEXT[row.status][1]} ${ref('MO', row.number)}`} onClick={() => advance(row)}>
+                {working === row.id ? 'Working…' : NEXT[row.status][1]}
+              </button>
             )}
           </div>
         )}
@@ -163,10 +172,8 @@ function OrdersApp() {
     );
   };
 
-  const total = (orders || []).length;
-
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <ManufacturingNav />
       <div className="page-head">
         <div>
@@ -177,6 +184,26 @@ function OrdersApp() {
       </div>
 
       <ErrorNotice message={error} onRetry={() => load()} />
+
+      {orders && (
+        <p className="sr-only" role="status">{open.length} open orders, {late.length} late, {short.length} waiting on parts.</p>
+      )}
+      {orders && (
+        <Attention tone={late.length ? 'danger' : 'warn'}
+          calm={open.length ? 'Nothing late and every order not yet started has its parts.' : undefined}
+          items={[
+            ...late.sort((a, b) => a.due_date.localeCompare(b.due_date)).map((row) => ({
+              key: `late-${row.id}`, tag: 'Late',
+              text: <>{ref('MO', row.number)} · {qty(row.quantity)} × {lookups.itemName(row.item_id)} was due {formatDate(row.due_date)}</>,
+              href: `/saas/manufacturing/orders/${row.id}`, action: 'Open order'
+            })),
+            ...short.map((row) => ({
+              key: `short-${row.id}`, tag: 'Parts short',
+              text: <>{ref('MO', row.number)} · {lookups.itemName(row.item_id)}: {Number(parts[row.id]?.missing || 0)} parts not in stock</>,
+              href: `/saas/manufacturing/orders/${row.id}`, action: 'See parts'
+            }))
+          ]} />
+      )}
 
       {!orders ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>
@@ -214,16 +241,19 @@ function OrdersApp() {
 
       <div className={s.toolbar}>
         <input type="search" aria-label="Search orders" placeholder="Search by number, product or what it is for" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <div className={s.segmented} role="group" aria-label="View">
-          <button type="button" aria-pressed={view === 'board'} onClick={() => setView('board')}>Board</button>
-          <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}>List</button>
-        </div>
+        <Segmented label="View" value={view} onChange={setView}
+          options={[{ value: 'board', label: 'Board' }, { value: 'list', label: 'List' }]} />
         {view === 'list' && (
-          <div className={s.segmented} role="group" aria-label="Show">
-            {[['open', 'Open'], ['done', 'Done'], ['cancelled', 'Cancelled'], ['all', 'All']].map(([key, label]) => (
-              <button key={key} type="button" aria-pressed={show === key} onClick={() => setShow(key)}>{label}</button>
-            ))}
-          </div>
+          <Segmented label="Show orders" value={show} onChange={setShow}
+            options={[
+              { value: 'open', label: withCount('Open', open.length) },
+              { value: 'done', label: withCount('Done', (orders || []).filter((row) => row.status === 'done').length) },
+              { value: 'cancelled', label: withCount('Cancelled', (orders || []).filter((row) => row.status === 'cancelled').length) },
+              { value: 'all', label: withCount('All', total) }
+            ]} />
+        )}
+        {(search || (view === 'list' && show !== 'open')) && (
+          <button type="button" className="ghost small" onClick={() => { setSearch(''); setShow('open'); }}>Clear filters</button>
         )}
         {orders && view === 'list' && <span className={s.toolbarEnd} aria-live="polite">{shown.length} {shown.length === 1 ? 'order' : 'orders'}</span>}
       </div>
@@ -252,12 +282,12 @@ function OrdersApp() {
           })}
         </div>
       ) : shown.length === 0 ? (
-        <div className="card"><EmptyState compact icon="search" title="Nothing matches" line="Try another word or show all orders." action={{ label: 'Show all', onClick: () => { setShow('all'); setSearch(''); } }} /></div>
+        <div className="card"><EmptyState compact icon="search" title="Nothing matches" line="Try another word or show all orders." action={{ label: 'Clear filters', onClick: () => { setShow('all'); setSearch(''); } }} /></div>
       ) : (
         <div className="card table-wrap">
           <table>
             <thead>
-              <tr><th>Order</th><th>Status</th><th>Parts</th><th>Made</th><th>Due</th><th className="num">Cost</th></tr>
+              <tr><th>Order</th><th>Status</th><th className={s.hideSm}>Parts</th><th className={s.hideSm}>Made</th><th>Due</th><th className={`num ${s.hideSm}`}>Cost</th></tr>
             </thead>
             <tbody>
               {shown.map((row) => {
@@ -272,10 +302,10 @@ function OrdersApp() {
                       </div>
                     </td>
                     <td><Status map={ORDER_STATUS} value={row.status} /></td>
-                    <td>{['draft', 'confirmed'].includes(row.status) ? <PartsPill availability={parts[row.id]} /> : <span className="muted">—</span>}</td>
-                    <td><Progress done={row.produced} total={row.quantity} label={`${ref('MO', row.number)} made`} /></td>
-                    <td>{row.due_date ? <span className={isLate ? s.late : ''}>{formatDate(row.due_date)}</span> : <span className="muted">—</span>}</td>
-                    <td className="num">{cost ? money(cost) : <span className="muted">—</span>}</td>
+                    <td className={s.hideSm}>{['draft', 'confirmed'].includes(row.status) ? <PartsPill availability={parts[row.id]} /> : <span className="muted">—</span>}</td>
+                    <td className={s.hideSm}><Progress done={row.produced} total={row.quantity} label={`${ref('MO', row.number)} made`} /></td>
+                    <td>{row.due_date ? <span className={isLate ? s.late : ''}>{isLate ? 'Late · ' : ''}{formatDate(row.due_date)}</span> : <span className="muted">—</span>}</td>
+                    <td className={`num ${s.hideSm}`}>{cost ? money(cost) : <span className="muted">—</span>}</td>
                   </tr>
                 );
               })}

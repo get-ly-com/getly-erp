@@ -2,6 +2,10 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import ManufacturingNav from '@/components/ManufacturingNav';
+import { Attention, OverviewState } from '@/components/MfgKit';
+import Stat from '@/components/ui/Stat';
+import { SkeletonStats } from '@/components/Skeleton';
+import ms from '@/styles/manufacturing.module.css';
 import { date, downloadCsv, Figures, FormButton, opts, qty, Table, Tabs, useAct, useOverview } from '@/components/ResKit';
 import { today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -24,12 +28,30 @@ function App() {
   useEffect(() => { const q = router.query.tab; if (typeof q === 'string' && TABS.some(([k]) => k === q)) setTab(q as Tab); }, [router.query.tab]);
   const d = data || {};
   return (
-    <div className="stack">
+    <div className={`stack ${ms.page}`}>
       <ManufacturingNav />
       <div className="page-head"><div>
         <h1>Reserves and returns</h1>
         <p className="muted">Reserve estimates by date and category, and the production, royalty and safety returns your regulator asks for.</p>
       </div></div>
+      <OverviewState data={data} reload={reload} />
+      {!data ? <SkeletonStats count={3} /> : Object.keys(d).length > 0 && (() => {
+        const drafts = (d.returns || []).filter((r: any) => r.status === 'draft');
+        const month = today().slice(0, 7);
+        const lastHours = (d.hours || []).map((h: any) => String(h.month).slice(0, 7)).sort().pop();
+        return (
+          <>
+            <div className={ms.tiles}>
+              <Stat label="Returns not yet filed" value={drafts.length} tone={drafts.length ? 'warn' : undefined} note={drafts.length ? 'File them, then record the reference' : 'Everything built has been filed'} />
+              <Stat label="Reserve estimates" value={(d.reserves || []).length} note={`${(d.sites || []).length} sites`} />
+              <Stat label="Hours worked entered to" value={lastHours || '—'} tone={lastHours && lastHours < month ? 'warn' : undefined} note="Safety rates use these" />
+            </div>
+            <Attention items={drafts.map((r: any) => ({
+              key: r.id, tag: 'Draft return', text: <>{KINDS[r.kind]} · {r.site || 'All sites'} · {date(r.period_from)} to {date(r.period_to)}</>, onClick: () => setTab('returns'), action: 'Open returns'
+            }))} />
+          </>
+        );
+      })()}
       <Tabs tabs={TABS} tab={tab} setTab={setTab} label="Reserves and returns" />
       {tab === 'reserves' && <Reserves d={d} reload={reload} />}
       {tab === 'returns' && <Returns d={d} reload={reload} />}
@@ -55,14 +77,14 @@ function Reserves({ d, reload }: P) {
           initial={{ as_of: today(), category: 'proved' }} onSubmit={(f) => act(() => rpc('mfg', 'res_reserve_save', { p_data: f }), 'Saved')} />}
         cols={[['Site', (r) => r.site], ['Date', (r) => date(r.as_of)], ['Category', (r) => CATS.find(([k]) => k === r.category)?.[1]], ['Product', (r) => r.product],
           ['Quantity', (r) => `${qty(r.quantity)} ${r.unit}`, 'right'], ['Grade', (r) => r.grade ? `${qty(r.grade, 4)} ${r.grade_unit || ''}` : '—', 'right'], ['Standard', (r) => r.standard || '—'],
-          ['', (r) => <button className="link" disabled={busy} onClick={() => act(() => rpc('mfg', 'res_reserve_remove', { p_id: r.id }), 'Removed', 'Remove this estimate?')}>Remove</button>, 'right']]} />
+          ['', (r) => <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'res_reserve_remove', { p_id: r.id }), 'Removed', 'Remove this estimate?')}>Remove</button>, 'right']]} />
       <div className="card stack">
         <h3 style={{ margin: 0 }}>Reserves report</h3>
         <p className="muted">Opening estimate, production logged since, revisions, and the closing estimate. Reserve life uses the production rate over the period.</p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'end' }}>
           <label>Opening date<input type="date" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} /></label>
           <label>Closing date<input type="date" value={range.to} onChange={(e) => setRange({ ...range, to: e.target.value })} /></label>
-          <button className="primary" disabled={busy} onClick={() => act(async () => setReport(await rpc('mfg', 'res_reserves_report', { p_from: range.from, p_to: range.to })))}>Run report</button>
+          <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={() => act(async () => setReport(await rpc('mfg', 'res_reserves_report', { p_from: range.from, p_to: range.to })))}>Run report</button>
         </div>
         {report && <Figures data={{ reserves: report }} name="reserves" />}
       </div>
@@ -84,11 +106,11 @@ function Returns({ d, reload }: P) {
         cols={[['Return', (r) => KINDS[r.kind]], ['Site', (r) => r.site || 'All sites'], ['Period', (r) => `${date(r.period_from)} to ${date(r.period_to)}`],
           ['Status', (r) => r.status === 'filed' ? <span className="badge success">Filed with {r.authority}{r.reference ? `, ref ${r.reference}` : ''} on {date(r.filed_on)}</span> : <span className="badge">Draft</span>],
           ['', (r) => <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-            <button className="link" onClick={() => setOpen(r)}>View</button>
+            <button type="button" className="link" aria-label={`View ${KINDS[r.kind]} for ${r.site || 'all sites'}`} onClick={() => setOpen(r)}>View</button>
             {r.status === 'draft' && <>
               <FormButton small label="Mark filed" fields={[{ key: 'authority', label: 'Filed with', required: true }, { key: 'reference', label: 'Their reference' }, { key: 'filed_on', label: 'Filed on', type: 'date', required: true }] as any}
                 initial={{ filed_on: today() }} onSubmit={(f) => act(() => rpc('mfg', 'res_return_file', { p_id: r.id, p_authority: f.authority, p_reference: f.reference, p_filed_on: f.filed_on }), 'Marked as filed')} />
-              <button className="link" disabled={busy} onClick={() => act(() => rpc('mfg', 'res_return_remove', { p_id: r.id }), 'Removed', 'Remove this draft?')}>Remove</button></>}
+              <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'res_return_remove', { p_id: r.id }), 'Removed', 'Remove this draft?')}>Remove</button></>}
           </div>, 'right']]} />
       {open && <div className="card stack">
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>

@@ -8,7 +8,8 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import ManufacturingNav from '@/components/ManufacturingNav';
-import { addDays, qty } from '@/components/MfgKit';
+import { Attention, addDays, qty, withCount } from '@/components/MfgKit';
+import Segmented from '@/components/ui/Segmented';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
@@ -74,16 +75,21 @@ function PlanningApp() {
   const [inputs, setInputs] = useState<any>(null);
   const [error, setError] = useState('');
   const [includeSent, setIncludeSent] = useState(false);
-  const [showAll, setShowAll] = useState(false);
+  const [show, setShow] = useState<'act' | 'activity' | 'all'>('activity');
+  const [search, setSearch] = useState('');
+  const [reloading, setReloading] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const [settings, setSettings] = useState<any>(null);
 
   const load = async (sent = includeSent) => {
+    setReloading(true);
     try {
       setInputs(await rpc('mfg', 'mrp_inputs', { p_include_sent: sent }));
       setError('');
     } catch (err: any) {
       setError(err.message);
+    } finally {
+      setReloading(false);
     }
   };
 
@@ -92,17 +98,21 @@ function PlanningApp() {
   }, [includeSent]);
 
   const plans = useMemo(() => buildPlans(inputs), [inputs]);
+  const active = (p: Plan) => p.suggest > 0 || p.demand > 0 || p.incoming > 0;
+  const words = search.trim().toLowerCase();
   const shown = plans
-    .filter((p) => showAll || p.suggest > 0 || p.demand > 0 || p.incoming > 0)
+    .filter((p) => show === 'all' || (show === 'act' ? p.suggest > 0 : active(p)))
+    .filter((p) => !words || `${p.item.name} ${p.item.sku || ''}`.toLowerCase().includes(words))
     .sort((a, b) => (b.suggest > 0 ? 1 : 0) - (a.suggest > 0 ? 1 : 0) || (a.startBy || '9999').localeCompare(b.startBy || '9999') || a.item.name.localeCompare(b.item.name));
   const toAct = plans.filter((p) => p.suggest > 0);
   const toMake = toAct.filter((p) => p.how === 'make');
   const toBuy = toAct.filter((p) => p.how === 'buy');
   const urgent = toAct.filter((p) => p.startBy && inputs && p.startBy <= inputs.today);
   const open = plans.find((p) => p.item.id === openId);
+  const clear = () => { setSearch(''); setShow('activity'); };
 
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <ManufacturingNav />
       <div className="page-head">
         <div>
@@ -110,13 +120,22 @@ function PlanningApp() {
           <p className="muted">What you will run short of, and when. It weighs open quotes, draft invoices and orders against stock and what is already coming in.</p>
         </div>
         <div className={s.heroActions}>
-          <button type="button" onClick={() => load()}><Icon name="today" size={16} /> Plan again</button>
+          <button type="button" disabled={reloading} aria-busy={reloading || undefined} onClick={() => load()}><Icon name="today" size={16} /> {reloading ? 'Planning…' : 'Plan again'}</button>
           {canEdit && <button className="primary" onClick={() => router.push('/saas/manufacturing?new=1')}><Icon name="plus" size={16} /> New order</button>}
         </div>
       </div>
 
-      <ErrorNotice message={error} />
+      <ErrorNotice message={error} onRetry={() => load()} />
       <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'plan' : 'plans'} shown</p>
+
+      {inputs && (
+        <Attention tone="danger" title="Start today" items={urgent.map((p) => ({
+          key: p.item.id, tag: p.how === 'make' ? 'Make' : 'Buy',
+          text: <>{qty(p.suggest)} × {p.item.name}{p.shortOn ? ` · runs out ${formatDate(p.shortOn)}` : ' · below minimum'}</>,
+          href: p.how === 'make' ? `/saas/manufacturing?item=${p.item.id}&qty=${p.suggest}${p.shortOn ? `&due=${p.shortOn < inputs.today ? inputs.today : p.shortOn}` : ''}` : '/saas/inventory/reorder',
+          action: p.how === 'make' ? 'Make now' : 'Reorder'
+        }))} />
+      )}
 
       {!inputs ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>
@@ -144,10 +163,13 @@ function PlanningApp() {
       )}
 
       <div className={s.toolbar}>
-        <div className={s.segmented} role="group" aria-label="Show">
-          <button type="button" aria-pressed={!showAll} onClick={() => setShowAll(false)}>With activity</button>
-          <button type="button" aria-pressed={showAll} onClick={() => setShowAll(true)}>All items</button>
-        </div>
+        <input type="search" aria-label="Search items" placeholder="Search items or SKU" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <Segmented label="Show items" value={show} onChange={setShow} options={[
+          { value: 'act', label: withCount('Needs action', toAct.length) },
+          { value: 'activity', label: withCount('With activity', plans.filter(active).length) },
+          { value: 'all', label: withCount('All', plans.length) }
+        ]} />
+        {(search || show !== 'activity') && <button type="button" className="ghost small" onClick={clear}>Clear filters</button>}
         <label className={s.check} style={{ fontSize: 'var(--text-sm)' }}>
           <input type="checkbox" checked={includeSent} onChange={(e) => setIncludeSent(e.target.checked)} /> Count quotes not yet accepted
         </label>
@@ -156,11 +178,12 @@ function PlanningApp() {
       {!inputs ? (error ? null : <SkeletonTable rows={5} columns={6} />) : (inputs.items || []).length === 0 ? (
         <div className="card"><EmptyState icon="inventory" title="No stock items" line="Planning works from your stock list. Add items in Inventory first." action={{ label: 'Open inventory', href: '/saas/inventory' }} /></div>
       ) : shown.length === 0 ? (
-        <div className="card"><EmptyState tone="done" icon="check" title="Nothing to plan" line="No open quotes, invoices or orders need stock right now." action={{ label: 'Show all items', onClick: () => setShowAll(true) }} /></div>
+        search ? <div className="card"><EmptyState compact icon="search" title="No items match" line="Try another word." action={{ label: 'Clear filters', onClick: clear }} /></div>
+          : <div className="card"><EmptyState tone="done" icon="check" title="Nothing to plan" line="No open quotes, invoices or orders need stock right now." action={{ label: 'Show all items', onClick: () => setShow('all') }} /></div>
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Item</th><th className="num">On hand</th><th className="num">Needed</th><th className="num">Coming in</th><th className="num">Ends at</th><th>Suggestion</th><th /></tr></thead>
+            <thead><tr><th>Item</th><th className={`num ${s.hideSm}`}>On hand</th><th className={`num ${s.hideSm}`}>Needed</th><th className={`num ${s.hideSm}`}>Coming in</th><th className="num">Ends at</th><th>Suggestion</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {shown.map((p) => {
                 const late = p.startBy && inputs && p.startBy <= inputs.today;
@@ -172,9 +195,9 @@ function PlanningApp() {
                         <span className={s.ref}>{p.item.sku}{p.item.lead_days ? ` · ${p.item.lead_days} days lead time` : ''}{Number(p.item.min_batch) > 1 ? ` · batches of ${p.item.min_batch}` : ''}</span>
                       </div>
                     </td>
-                    <td className="num">{qty(p.item.on_hand)}</td>
-                    <td className="num">{p.demand ? qty(p.demand) : <span className="muted">—</span>}</td>
-                    <td className="num">{p.incoming ? qty(p.incoming) : <span className="muted">—</span>}</td>
+                    <td className={`num ${s.hideSm}`}>{qty(p.item.on_hand)}</td>
+                    <td className={`num ${s.hideSm}`}>{p.demand ? qty(p.demand) : <span className="muted">—</span>}</td>
+                    <td className={`num ${s.hideSm}`}>{p.incoming ? qty(p.incoming) : <span className="muted">—</span>}</td>
                     <td className="num"><span className={p.projected < 0 ? s.bad : p.projected < Number(p.item.reorder_level || 0) ? s.late : s.good}>{qty(p.projected)}</span></td>
                     <td className="wrap">
                       {p.suggest > 0 ? (
@@ -187,9 +210,9 @@ function PlanningApp() {
                     <td>
                       <div className="row-actions">
                         {p.suggest > 0 && canEdit && (p.how === 'make'
-                          ? <Link href={`/saas/manufacturing?item=${p.item.id}&qty=${p.suggest}${p.shortOn ? `&due=${p.shortOn < inputs.today ? inputs.today : p.shortOn}` : ''}`} className="button primary">Make</Link>
-                          : <Link href="/saas/inventory/reorder" className="button">Buy</Link>)}
-                        {canEdit && <button type="button" onClick={() => setSettings(p.item)}>Settings</button>}
+                          ? <Link href={`/saas/manufacturing?item=${p.item.id}&qty=${p.suggest}${p.shortOn ? `&due=${p.shortOn < inputs.today ? inputs.today : p.shortOn}` : ''}`} className="button" aria-label={`Make ${qty(p.suggest)} ${p.item.name}`}>Make</Link>
+                          : <Link href="/saas/inventory/reorder" className="button" aria-label={`Buy ${qty(p.suggest)} ${p.item.name}`}>Buy</Link>)}
+                        {canEdit && <button type="button" className="ghost" aria-label={`Planning settings for ${p.item.name}`} onClick={() => setSettings(p.item)}>Settings</button>}
                       </div>
                     </td>
                   </tr>
@@ -257,7 +280,7 @@ function SettingsForm({ item, onClose, onSaved }: { item: any; onClose: () => vo
         <p className="muted">Lead time is how long it takes to make or receive it, so planning tells you to start that many days early. Suggestions are rounded up to the smallest batch.</p>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">Save</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{busy ? 'Saving…' : 'Save'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

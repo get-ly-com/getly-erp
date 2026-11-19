@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import { api } from '@/lib/api';
 import { rows } from '@/lib/db';
 import s from '@/styles/manufacturing.module.css';
@@ -192,3 +193,56 @@ export function PartsPill({ availability }: { availability?: any }) {
 
 // Numbers go to the database as text so its own checks read them the way they were typed
 export const text = (value: unknown) => (value === null || value === undefined ? '' : String(value));
+
+// "Needs attention": the one box that tells people what to act on next. Hidden when nothing is wrong
+// unless `calm` is given, which shows a quiet all-clear line instead.
+export type AttentionItem = { key: string; tag?: string; text: React.ReactNode; href?: string; onClick?: () => void; action?: string };
+
+export function Attention({ title = 'Needs attention', items, tone = 'warn', calm }: {
+  title?: string;
+  items: AttentionItem[];
+  tone?: 'warn' | 'danger';
+  calm?: string;
+}) {
+  if (!items.length) {
+    if (!calm) return null;
+    return (
+      <div className={`${s.attention} ${s.attnGood}`} role="status">
+        <span className={s.attnHead}><span aria-hidden="true">✓</span> {calm}</span>
+      </div>
+    );
+  }
+  return (
+    <section className={`${s.attention} ${tone === 'danger' ? s.attnDanger : ''}`} aria-label={title}>
+      <span className={s.attnHead}><span aria-hidden="true">!</span> {title} · {items.length}</span>
+      <ul className={s.attnList}>
+        {items.slice(0, 6).map((item) => (
+          <li key={item.key}>
+            {item.tag && <span className={s.attnTag}>{item.tag}</span>}
+            <span>{item.text}</span>
+            {item.href ? <Link href={item.href}>{item.action || 'Open'}</Link>
+              : item.onClick ? <button type="button" onClick={item.onClick}>{item.action || 'Open'}</button> : null}
+          </li>
+        ))}
+        {items.length > 6 && <li className="muted">and {items.length - 6} more</li>}
+      </ul>
+    </section>
+  );
+}
+
+// "Open 4" style option labels for Segmented filters
+export const withCount = (label: string, n: number | undefined) => (n === undefined ? label : `${label} ${n}`);
+
+// For the pages built on ResKit's useOverview: that hook swaps a failed load for an empty object,
+// so an empty object means the figures could not be loaded. Say so, with a way to try again.
+export function OverviewState({ data, reload }: { data: any; reload: () => Promise<any> }) {
+  const [busy, setBusy] = useState(false);
+  if (!data || Object.keys(data).length > 0) return null;
+  return (
+    <div className="error" role="alert" style={{ display: 'flex', alignItems: 'center', gap: 'var(--s-3)', flexWrap: 'wrap' }}>
+      <span style={{ flex: '1 1 auto' }}>These figures could not be loaded.</span>
+      <button type="button" className="small always" disabled={busy} aria-busy={busy || undefined}
+        onClick={async () => { setBusy(true); try { await reload(); } finally { setBusy(false); } }}>{busy ? 'Trying…' : 'Try again'}</button>
+    </div>
+  );
+}

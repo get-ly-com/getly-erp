@@ -6,8 +6,10 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import ManufacturingNav from '@/components/ManufacturingNav';
-import { ALERT_STATUS, CHECK_STATUS, CHECK_TYPES, ItemSelect, Lookups, PRIORITY, Status, TRIGGERS, qty, ref, text, useLookups } from '@/components/MfgKit';
+import { Attention, withCount, ALERT_STATUS, CHECK_STATUS, CHECK_TYPES, ItemSelect, Lookups, PRIORITY, Status, TRIGGERS, qty, ref, text, useLookups } from '@/components/MfgKit';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
+import { CompareBars } from '@/components/ui/DataViz';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
@@ -39,6 +41,8 @@ function QualityApp() {
   const [pointForm, setPointForm] = useState<any>(null);
   const [alertForm, setAlertForm] = useState<any>(null);
   const [adding, setAdding] = useState(false);
+  const [search, setSearch] = useState('');
+  const [result, setResult] = useState<'all' | 'pass' | 'fail'>('all');
 
   const load = async () => {
     try {
@@ -73,9 +77,22 @@ function QualityApp() {
   const done = checks.filter((c) => c.status !== 'todo');
   const openAlerts = alerts.filter((a) => a.status === 'new' || a.status === 'investigating');
   const rate = summary?.pass_rate;
+  const words = search.trim().toLowerCase();
+  const matches = (c: any) => !words || `${point(c.point_id)?.name || ''} ${c.item_id ? lookups.itemName(c.item_id) : ''} ${c.order_id ? orderRef(c.order_id) : ''}`.toLowerCase().includes(words);
+  const todoShown = todo.filter(matches);
+  const doneShown = done.filter((c) => result === 'all' || c.status === result).filter(matches);
+  const clear = () => { setSearch(''); setResult('all'); };
+  const urgentAlerts = openAlerts.filter((a) => a.priority === 'high' || a.status === 'new');
+  const searchBar = (
+    <>
+      <input type="search" aria-label="Search checks" placeholder="Search by check, product or order" value={search} onChange={(e) => setSearch(e.target.value)} />
+      {(search || result !== 'all') && <button type="button" className="ghost small" onClick={clear}>Clear filters</button>}
+    </>
+  );
+  const noMatch = <div className="card"><EmptyState compact icon="search" title="Nothing matches" line="Try another word or clear the filters." action={{ label: 'Clear filters', onClick: clear }} /></div>;
 
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <ManufacturingNav />
       <div className="page-head">
         <div>
@@ -87,11 +104,20 @@ function QualityApp() {
 
       <ErrorNotice message={error} onRetry={() => load()} />
 
+      {summary && (
+        <Attention tone="danger" items={urgentAlerts.map((a) => ({
+          key: a.id, tag: a.priority === 'high' ? 'High priority' : 'New alert',
+          text: <>{ref('QA', a.number)} · {a.title}{a.item_id ? ` · ${lookups.itemName(a.item_id)}` : ''}</>,
+          onClick: () => setAlertForm(a), action: 'Open alert'
+        }))} />
+      )}
+
       {!summary ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>
           <div className={`${s.tile} ${rate == null ? '' : rate >= 95 ? s.tileGood : rate >= 85 ? s.tileWarn : s.tileBad}`}>
             <span className={s.tileLabel}><Icon name="check" size={15} /> Pass rate</span>
             <span className={s.tileValue}>{rate == null ? '—' : `${qty(rate)}%`}</span>
+            {rate != null && <span className={s.tileNote}>{rate >= 95 ? 'On target (95% or better)' : rate >= 85 ? 'Below the 95% target' : 'Well below the 95% target'}</span>}
             <span className={s.tileNote}>{summary.checks} checks in 90 days</span>
           </div>
           <button type="button" className={`${s.tile} ${summary.todo ? s.tileWarn : ''}`} onClick={() => setTab('todo')}>
@@ -124,6 +150,7 @@ function QualityApp() {
           {canEdit && points.length > 0 && (
             <div className={s.toolbar}><button type="button" onClick={() => setAdding(true)}><Icon name="plus" size={14} /> Add a check</button></div>
           )}
+          {todo.length > 0 && <div className={s.toolbar}>{searchBar}<span className={s.toolbarEnd} aria-live="polite">{todoShown.length} to check</span></div>}
           {todo.length === 0 ? (
             <div className="card">
               {points.length === 0
@@ -131,20 +158,20 @@ function QualityApp() {
                   action={canEdit ? { label: 'New control point', onClick: () => setPointForm({}) } : undefined} />
                 : <EmptyState tone="done" icon="check" title="All checks done" line="New checks appear here when something is made or stock arrives." />}
             </div>
-          ) : (
+          ) : todoShown.length === 0 ? noMatch : (
             <div className="card table-wrap">
               <table>
-                <thead><tr><th>Check</th><th>Product</th><th>From</th><th>Added</th><th /></tr></thead>
+                <thead><tr><th>Check</th><th className={s.hideSm}>Product</th><th className={s.hideSm}>From</th><th className={s.hideSm}>Added</th><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>
-                  {todo.map((c) => {
+                  {todoShown.map((c) => {
                     const p = point(c.point_id);
                     return (
                       <tr key={c.id}>
                         <td className="wrap"><div className={s.name}><strong>{p?.name || 'Check'}</strong><span className={s.ref}>QC-{String(c.number).padStart(4, '0')} · {CHECK_TYPES[p?.check_type] || ''}</span></div></td>
-                        <td className="wrap">{c.item_id ? lookups.itemName(c.item_id) : <span className="muted">—</span>}</td>
-                        <td>{c.order_id ? <Link href={`/saas/manufacturing/orders/${c.order_id}`}>{orderRef(c.order_id)}</Link> : <span className="muted">{c.source === 'receipt' ? 'Stock arrived' : 'Added by hand'}</span>}</td>
-                        <td>{formatDate(c.created_at)}</td>
-                        <td>{canEdit && <div className="row-actions"><button type="button" className="primary" onClick={() => setRecording(c)}>Record</button></div>}</td>
+                        <td className={`wrap ${s.hideSm}`}>{c.item_id ? lookups.itemName(c.item_id) : <span className="muted">—</span>}</td>
+                        <td className={s.hideSm}>{c.order_id ? <Link href={`/saas/manufacturing/orders/${c.order_id}`}>{orderRef(c.order_id)}</Link> : <span className="muted">{c.source === 'receipt' ? 'Stock arrived' : 'Added by hand'}</span>}</td>
+                        <td className={s.hideSm}>{formatDate(c.created_at)}</td>
+                        <td>{canEdit && <div className="row-actions"><button type="button" aria-label={`Record result for ${p?.name || 'check'}`} onClick={() => setRecording(c)}>Record</button></div>}</td>
                       </tr>
                     );
                   })}
@@ -167,7 +194,7 @@ function QualityApp() {
                     <div className={s.columnHead}><span className={s.stagePill}>{ALERT_STATUS[col.key][0]}</span><span className={s.count}>{list.length}</span></div>
                     {list.length === 0 ? <div className={s.empty}>None</div> : list.map((a) => (
                       <article key={a.id} className={s.card}>
-                        <span className={s.ref}>{ref('QA', a.number)}{a.priority === 'high' ? ' · High' : ''}</span>
+                        <span className={s.ref}>{ref('QA', a.number)}{a.priority === 'high' ? ' · High priority' : ''}</span>
                         <button type="button" className={s.cardTitle} onClick={() => setAlertForm(a)}>{a.title}</button>
                         <div className={s.cardMeta}>
                           {a.item_id && <span>{lookups.itemName(a.item_id)}</span>}
@@ -189,15 +216,15 @@ function QualityApp() {
         ) : (
           <div className="card table-wrap">
             <table>
-              <thead><tr><th>Control point</th><th>Product</th><th>When</th><th>Type</th><th /></tr></thead>
+              <thead><tr><th>Control point</th><th className={s.hideSm}>Product</th><th className={s.hideSm}>When</th><th>Type</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {points.map((p) => (
                   <tr key={p.id} className={p.active ? '' : s.inactive}>
                     <td className="wrap"><div className={s.name}><strong>{p.name}</strong>{p.work_centre_id && <span className={s.ref}>At {lookups.centreName(p.work_centre_id)}</span>}</div></td>
-                    <td className="wrap">{p.item_id ? lookups.itemName(p.item_id) : <span className="muted">Every product</span>}</td>
-                    <td className="wrap">{TRIGGERS[p.trigger_on]}</td>
+                    <td className={`wrap ${s.hideSm}`}>{p.item_id ? lookups.itemName(p.item_id) : <span className="muted">Every product</span>}</td>
+                    <td className={`wrap ${s.hideSm}`}>{TRIGGERS[p.trigger_on]}</td>
                     <td>{CHECK_TYPES[p.check_type]}{p.check_type === 'measure' ? ` · ${qty(p.tol_min)}–${qty(p.tol_max)} ${p.unit || ''}` : ''}{!p.active && <> · <span className="badge inactive">Off</span></>}</td>
-                    <td>{canEdit && <div className="row-actions"><button type="button" onClick={() => setPointForm(p)}>Edit</button></div>}</td>
+                    <td>{canEdit && <div className="row-actions"><button type="button" aria-label={`Edit ${p.name}`} onClick={() => setPointForm(p)}>Edit</button></div>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -207,36 +234,55 @@ function QualityApp() {
       ) : (
         <>
           {summary?.by_product?.length > 0 && (
+            <section className="card" aria-label="Pass rate by product">
+              <div className={s.sectionHead}><div><h2>Pass rate by product</h2><p className="muted">Last 90 days. The table below has the counts.</p></div></div>
+              <CompareBars rows={summary.by_product.filter((row: any) => row.pass_rate != null).slice(0, 8).map((row: any) => ({
+                label: `${row.name}${row.pass_rate < 95 ? ' · below target' : ''}`, pct: Number(row.pass_rate),
+                tone: row.pass_rate >= 95 ? 'good' as const : row.pass_rate >= 85 ? 'warn' as const : 'danger' as const
+              }))} />
+            </section>
+          )}
+          {summary?.by_product?.length > 0 && (
             <div className="card table-wrap">
               <table>
-                <thead><tr><th>Product (90 days)</th><th className="num">Checks</th><th className="num">Failed</th><th className="num">Pass rate</th><th className="num">Open alerts</th></tr></thead>
+                <thead><tr><th>Product (90 days)</th><th className={`num ${s.hideSm}`}>Checks</th><th className="num">Failed</th><th className="num">Pass rate</th><th className={`num ${s.hideSm}`}>Open alerts</th></tr></thead>
                 <tbody>
                   {summary.by_product.map((row: any) => (
                     <tr key={row.item_id}>
                       <td className="wrap">{row.name}</td>
-                      <td className="num">{row.checks}</td>
+                      <td className={`num ${s.hideSm}`}>{row.checks}</td>
                       <td className="num">{row.failed ? <span className={s.bad}>{row.failed}</span> : 0}</td>
                       <td className="num">{row.pass_rate == null ? '—' : <span className={row.pass_rate >= 95 ? s.good : s.bad}>{qty(row.pass_rate)}%</span>}</td>
-                      <td className="num">{row.open_alerts}</td>
+                      <td className={`num ${s.hideSm}`}>{row.open_alerts}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           )}
-          {done.length === 0 ? <div className="card"><EmptyState compact icon="clock" title="No results yet" line="Recorded checks show here." /></div> : (
+          {done.length > 0 && (
+            <div className={s.toolbar}>
+              {searchBar}
+              <Segmented label="Result" value={result} onChange={setResult} options={[
+                { value: 'all', label: withCount('All', done.length) },
+                { value: 'pass', label: withCount('Passed', done.filter((c) => c.status === 'pass').length) },
+                { value: 'fail', label: withCount('Failed', done.filter((c) => c.status === 'fail').length) }
+              ]} />
+            </div>
+          )}
+          {done.length === 0 ? <div className="card"><EmptyState compact icon="clock" title="No results yet" line="Recorded checks show here." /></div> : doneShown.length === 0 ? noMatch : (
             <div className="card table-wrap">
               <table>
-                <thead><tr><th>Check</th><th>Result</th><th>Reading</th><th>From</th><th>Checked</th></tr></thead>
+                <thead><tr><th>Check</th><th>Result</th><th className={s.hideSm}>Reading</th><th className={s.hideSm}>From</th><th>Checked</th></tr></thead>
                 <tbody>
-                  {done.map((c) => {
+                  {doneShown.map((c) => {
                     const p = point(c.point_id);
                     return (
                       <tr key={c.id}>
                         <td className="wrap"><div className={s.name}><strong>{p?.name || 'Check'}</strong><span className={s.ref}>{c.item_id ? lookups.itemName(c.item_id) : ''}</span></div></td>
                         <td><Status map={CHECK_STATUS} value={c.status} /></td>
-                        <td className="wrap">{c.measured != null ? `${qty(c.measured)} ${p?.unit || ''}` : c.photo_url ? <a href={c.photo_url} target="_blank" rel="noreferrer noopener">Photo</a> : ''}{c.note ? <span className="muted"> {c.note}</span> : ''}</td>
-                        <td>{c.order_id ? <Link href={`/saas/manufacturing/orders/${c.order_id}`}>{orderRef(c.order_id)}</Link> : <span className="muted">—</span>}</td>
+                        <td className={`wrap ${s.hideSm}`}>{c.measured != null ? `${qty(c.measured)} ${p?.unit || ''}` : c.photo_url ? <a href={c.photo_url} target="_blank" rel="noreferrer noopener">Photo</a> : ''}{c.note ? <span className="muted"> {c.note}</span> : ''}</td>
+                        <td className={s.hideSm}>{c.order_id ? <Link href={`/saas/manufacturing/orders/${c.order_id}`}>{orderRef(c.order_id)}</Link> : <span className="muted">—</span>}</td>
                         <td>{formatDate(c.checked_at)}</td>
                       </tr>
                     );
@@ -310,7 +356,7 @@ function RecordCheck({ check, point, itemName, onClose, onSaved }: { check: any;
         </div>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy || (!isMeasure && !result)} className="primary">Save result</button>
+          <button disabled={busy || (!isMeasure && !result)} aria-busy={busy || undefined} className="primary">Save result</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -386,7 +432,7 @@ function PointForm({ lookups, point, onClose, onSaved }: { lookups: Lookups; poi
         </div>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">{point ? 'Save' : 'Add control point'}</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{point ? 'Save' : 'Add control point'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -442,7 +488,7 @@ function AlertForm({ lookups, alert, onClose, onSaved }: { lookups: Lookups; ale
         </div>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">{alert ? 'Save' : 'Raise alert'}</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{alert ? 'Save' : 'Raise alert'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -490,7 +536,7 @@ function AddCheck({ points, orders, lookups, onClose, onSaved }: { points: any[]
         </div>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy || !pointId} className="primary">Add check</button>
+          <button disabled={busy || !pointId} aria-busy={busy || undefined} className="primary">Add check</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

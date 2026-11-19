@@ -1,3 +1,4 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { FormEvent, useMemo, useState } from 'react';
 import Modal from '@/components/Modal';
@@ -99,9 +100,9 @@ export function OrderForm({ lookups, boms, order, preset, onClose, onSaved }: {
             <label style={{ gridColumn: '1 / -1' }}>Note<textarea rows={2} maxLength={1000} value={form.note} onChange={(e) => set('note', e.target.value)} /></label>
           </div>
           <p className="muted">The parts list and the work steps are worked out from the bill of materials. Nothing leaves stock until you record what was made.</p>
-          {error && <p className="error" role="alert">{error}</p>}
+          <ErrorNotice message={error} />
           <div className="form-actions">
-            <button disabled={busy} className="primary">{order ? 'Save' : 'Create order'}</button>
+            <button disabled={busy} aria-busy={busy || undefined} className="primary">{order ? 'Save' : 'Create order'}</button>
             <button type="button" onClick={onClose}>Cancel</button>
           </div>
         </form>
@@ -163,9 +164,9 @@ export function ProduceForm({ order, itemName, finish, onClose, onSaved }: {
         </div>
         <p className="muted">The parts are taken out of stock, the finished {itemName} go into stock at cost, and the cost is posted to your books.{closes ? ' The order will be marked done.' : ''}</p>
         {total > left && <p className="error">That is more than the {qty(left)} left on this order.</p>}
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy || total > left || (total === 0 && !done)} className="primary">{closes ? 'Record and finish' : 'Record'}</button>
+          <button disabled={busy || total > left || (total === 0 && !done)} aria-busy={busy || undefined} className="primary">{closes ? 'Record and finish' : 'Record'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

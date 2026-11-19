@@ -2,6 +2,10 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import ManufacturingNav from '@/components/ManufacturingNav';
+import { Attention, OverviewState } from '@/components/MfgKit';
+import Stat from '@/components/ui/Stat';
+import { SkeletonStats } from '@/components/Skeleton';
+import ms from '@/styles/manufacturing.module.css';
 import { cash, date, Figures, FormButton, opts, pct, qty, Table, Tabs, useAct, useOverview } from '@/components/ResKit';
 import { today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -24,12 +28,37 @@ function OilGasApp() {
   useEffect(() => { const q = router.query.tab; if (typeof q === 'string' && TABS.some(([k]) => k === q)) setTab(q as Tab); }, [router.query.tab]);
   const d = data || {};
   return (
-    <div className="stack">
+    <div className={`stack ${ms.page}`}>
       <ManufacturingNav />
       <div className="page-head"><div>
         <h1>Oil and gas ventures</h1>
         <p className="muted">Partners and cash calls, spending approvals (AFEs), cost recovery under a production sharing contract, and well-by-well volumes.</p>
       </div></div>
+      <OverviewState data={data} reload={reload} />
+      {!data ? <SkeletonStats count={3} /> : Object.keys(d).length > 0 && (() => {
+        const afes = d.afes || [];
+        const over = afes.filter((a: any) => a.over_budget);
+        const drafts = afes.filter((a: any) => a.status === 'draft');
+        const calls = (d.jvs || []).flatMap((j: any) => (j.calls || []).map((c: any) => ({ ...c, jv: j.name })));
+        const dueCalls = calls.filter((c: any) => c.due_date && String(c.due_date).slice(0, 10) < today() && !c.paid);
+        const approvedBudget = afes.filter((a: any) => a.status === 'approved').reduce((sum: number, a: any) => sum + Number(a.total_budget || 0), 0);
+        const approvedSpent = afes.filter((a: any) => a.status === 'approved').reduce((sum: number, a: any) => sum + Number(a.spent || 0), 0);
+        return (
+          <>
+            <div className={ms.tiles}>
+              <Stat label="AFEs over budget" value={over.length} tone={over.length ? 'bad' : afes.length ? 'good' : undefined}
+                note={over.length ? 'Ask partners for a supplement' : 'Every AFE is within budget'} />
+              <Stat label="Spent on approved AFEs" value={cash(approvedSpent)} note={`of ${cash(approvedBudget)} approved`} />
+              <Stat label="Joint ventures" value={(d.jvs || []).length} note={`${calls.length} cash ${calls.length === 1 ? 'call' : 'calls'} raised`} />
+            </div>
+            <Attention tone={over.length ? 'danger' : 'warn'} items={[
+              ...over.map((a: any) => ({ key: `o-${a.id}`, tag: 'Over budget', text: <>{a.number} {a.title} · {pct(a.used_pct)} of budget used</>, onClick: () => setTab('afe'), action: 'Open AFEs' })),
+              ...drafts.map((a: any) => ({ key: `d-${a.id}`, tag: 'Waiting for approval', text: <>{a.number} {a.title} · {cash(a.total_budget)}</>, onClick: () => setTab('afe'), action: 'Review' })),
+              ...dueCalls.map((c: any) => ({ key: `c-${c.id}`, tag: 'Cash call past due date', text: <>{c.jv} · {c.description} · {cash(c.total)}, due {date(c.due_date)}</>, onClick: () => setTab('jv'), action: 'Open venture' }))
+            ]} />
+          </>
+        );
+      })()}
       <Tabs tabs={TABS} tab={tab} setTab={setTab} label="Oil and gas" />
       {tab === 'jv' && <Ventures d={d} reload={reload} />}
       {tab === 'afe' && <Afes d={d} reload={reload} />}
@@ -67,7 +96,7 @@ function Ventures({ d, reload }: P) {
                 {j.we_operate && <FormButton primary label="Issue cash call" disabled={Math.abs(total - 100) > 0.0001} fields={[{ key: 'description', label: 'What it is for', required: true },
                   { key: 'total', label: 'Total called (100%)', type: 'number', required: true }, { key: 'due', label: 'Due', type: 'date', required: true }] as any}
                   onSubmit={(f) => act(() => rpc('mfg', 'og_cash_call_issue', { p_jv: j.id, p_total: Number(f.total), p_due: f.due, p_description: f.description }), (r) => `${r.invoices} partner invoices sent`)} />}
-                <button disabled={busy} onClick={() => act(async () => setStatement(await rpc('mfg', 'og_jv_statement', { p_jv: j.id })))}>Partner statement</button>
+                <button disabled={busy} aria-busy={busy || undefined} onClick={() => act(async () => setStatement(await rpc('mfg', 'og_jv_statement', { p_jv: j.id })))}>Partner statement</button>
               </>}
               cols={[['Partner', (p) => <>{p.name}{p.is_us && <span className="badge"> Us</span>}</>], ['Customer', (p) => p.customer || '—'], ['Working interest', (p) => pct(p.interest_pct), 'right']]}>
               {Math.abs(total - 100) > 0.0001 && <p className="muted">Working interests add up to {qty(total, 4)}%. They must total 100% before a cash call.</p>}
@@ -98,18 +127,18 @@ function Afes({ d, reload }: P) {
         ['Status', (a) => <span className={`badge ${a.status === 'approved' ? 'success' : ''}`}>{a.status}</span>],
         ['Budget', (a) => <>{cash(a.total_budget)}{Number(a.supplements) > 0 && <div className="muted">incl. {cash(a.supplements)} added</div>}</>, 'right'],
         ['Spent', (a) => cash(a.spent), 'right'],
-        ['Used', (a) => <span style={a.over_budget ? { color: 'var(--danger, #b00)', fontWeight: 600 } : undefined}>{pct(a.used_pct)}{a.over_budget ? ' over' : ''}</span>, 'right'],
+        ['Used', (a) => <span className={a.over_budget ? ms.bad : undefined}>{pct(a.used_pct)}{a.over_budget ? ' over' : ''}</span>, 'right'],
         ['', (a) => <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
           {a.status === 'draft' && <><FormButton small label="Edit" fields={fields} initial={a} onSubmit={(f) => act(() => rpc('mfg', 'og_afe_save', { p_id: a.id, p_data: f }), 'Saved')} />
-            <button className="link" disabled={busy} onClick={() => act(() => rpc('mfg', 'og_afe_status', { p_afe: a.id, p_status: 'approved' }), 'Approved')}>Approve</button></>}
+            <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'og_afe_status', { p_afe: a.id, p_status: 'approved' }), 'Approved')}>Approve</button></>}
           {a.status === 'approved' && <>
             <FormButton small label="Book cost" fields={[{ key: 'cost_date', label: 'Date', type: 'date', required: true }, { key: 'description', label: 'What for', required: true },
               { key: 'vendor', label: 'Supplier' }, { key: 'reference', label: 'Invoice or reference' }, { key: 'amount', label: 'Amount', type: 'number', required: true }] as any} initial={{ cost_date: today() }}
               onSubmit={(f) => act(() => rpc('mfg', 'og_afe_cost_add', { p_afe: a.id, p_data: f }), (r) => r.over_budget ? `Booked. This AFE is now ${qty(r.used_pct, 1)}% spent, over budget.` : 'Booked')} />
             <FormButton small label="Add budget" fields={[{ key: 'amount', label: 'Extra amount', type: 'number', required: true }, { key: 'reason', label: 'Why', required: true }] as any}
               onSubmit={(f) => act(() => rpc('mfg', 'og_afe_supplement', { p_afe: a.id, p_amount: Number(f.amount), p_reason: f.reason }), 'Supplement added')} />
-            <button className="link" disabled={busy} onClick={() => act(() => rpc('mfg', 'og_afe_status', { p_afe: a.id, p_status: 'closed' }), 'Closed')}>Close</button></>}
-          {a.status === 'closed' && <button className="link" disabled={busy} onClick={() => act(() => rpc('mfg', 'og_afe_status', { p_afe: a.id, p_status: 'approved' }), 'Reopened')}>Reopen</button>}
+            <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'og_afe_status', { p_afe: a.id, p_status: 'closed' }), 'Closed')}>Close</button></>}
+          {a.status === 'closed' && <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'og_afe_status', { p_afe: a.id, p_status: 'approved' }), 'Reopened')}>Reopen</button>}
         </div>, 'right'],
       ]} />
   );
@@ -140,9 +169,9 @@ function Psc({ d, reload }: P) {
               <FormButton label="Add cost" fields={[{ key: 'cost_date', label: 'Date', type: 'date', required: true }, { key: 'category', label: 'Type', type: 'select', options: COST_CATS, required: true },
                 { key: 'description', label: 'What for', required: true }, { key: 'amount', label: 'Amount', type: 'number', required: true }, { key: 'recoverable', label: 'Can be recovered under the contract', type: 'checkbox' }] as any}
                 initial={{ cost_date: today(), recoverable: true }} onSubmit={(f) => act(() => rpc('mfg', 'og_psc_cost_add', { p_psc: c.id, p_data: f }), 'Saved')} />
-              <button disabled={busy} onClick={() => act(async () => setPreview({ name: c.name, ...(await rpc('mfg', 'og_psc_run', { p_psc: c.id, p_from: range.from, p_to: range.to, p_save: false })) }))}>Work out period</button>
-              <button className="primary" disabled={busy} onClick={() => act(() => rpc('mfg', 'og_psc_run', { p_psc: c.id, p_from: range.from, p_to: range.to, p_save: true }), 'Period saved', 'Save this period? Later periods carry its unrecovered cost forward.').then(() => setPreview(null))}>Save period</button>
-              {(c.periods || []).length > 0 && <button className="link" disabled={busy} onClick={() => act(() => rpc('mfg', 'og_psc_undo_last', { p_psc: c.id }), 'Last period removed', 'Remove the last saved period?')}>Undo last</button>}
+              <button disabled={busy} aria-busy={busy || undefined} onClick={() => act(async () => setPreview({ name: c.name, ...(await rpc('mfg', 'og_psc_run', { p_psc: c.id, p_from: range.from, p_to: range.to, p_save: false })) }))}>Work out period</button>
+              <button className="primary" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'og_psc_run', { p_psc: c.id, p_from: range.from, p_to: range.to, p_save: true }), 'Period saved', 'Save this period? Later periods carry its unrecovered cost forward.').then(() => setPreview(null))}>Save period</button>
+              {(c.periods || []).length > 0 && <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'og_psc_undo_last', { p_psc: c.id }), 'Last period removed', 'Remove the last saved period?')}>Undo last</button>}
             </>}
             cols={[['Period', (p) => `${date(p.period_from)} to ${date(p.period_to)}`], ['Revenue', (p) => cash(p.gross_revenue), 'right'], ['Royalty', (p) => cash(p.royalty), 'right'],
               ['Cost oil', (p) => cash(p.cost_oil), 'right'], ['Carried forward', (p) => cash(p.carry_forward), 'right'], ['Profit oil', (p) => cash(p.profit_oil), 'right'],
@@ -183,13 +212,13 @@ function Wells({ d, reload }: P) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 8 }}>
           {wells.map((w: any) => <label key={w.id}>{w.name}: days on<input type="number" placeholder="not flowing" value={alloc.days[w.id] ?? ''} onChange={(e) => setAlloc({ ...alloc, days: { ...alloc.days, [w.id]: e.target.value } })} /></label>)}
         </div>
-        <div><button className="primary" disabled={busy} onClick={run}>Share out</button></div>
+        <div><button className="primary" disabled={busy} aria-busy={busy || undefined} onClick={run}>Share out</button></div>
       </div>
       {(d.allocations || []).map((a: any) => (
         <Table key={a.id} title={`${a.facility}: ${date(a.period_from)} to ${date(a.period_to)}`} rows={a.lines}
           actions={a.posted ? <span className="badge success">In production</span> : <>
-            <button className="primary" disabled={busy} onClick={() => act(() => rpc('mfg', 'og_allocation_post', { p_allocation: a.id }), (n) => `${n} wells added to production`)}>Add to production</button>
-            <button className="link" disabled={busy} onClick={() => act(() => rpc('mfg', 'og_allocation_remove', { p_allocation: a.id }), 'Removed', 'Remove this allocation?')}>Remove</button></>}
+            <button className="primary" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'og_allocation_post', { p_allocation: a.id }), (n) => `${n} wells added to production`)}>Add to production</button>
+            <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'og_allocation_remove', { p_allocation: a.id }), 'Removed', 'Remove this allocation?')}>Remove</button></>}
           cols={[['Well', (l) => l.well], ['Days on', (l) => qty(l.days_on), 'right'], ['Expected oil', (l) => qty(l.theo_oil), 'right'], ['Oil (bbl)', (l) => qty(l.oil_bbl), 'right'],
             ['Gas (mcf)', (l) => qty(l.gas_mcf), 'right'], ['Water (bbl)', (l) => qty(l.water_bbl), 'right']]}>
           <p className="muted">Factors: oil {qty(a.oil_factor, 4)}, gas {qty(a.gas_factor, 4)}, water {qty(a.water_factor, 4)}</p>

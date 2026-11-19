@@ -6,7 +6,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import ManufacturingNav from '@/components/ManufacturingNav';
-import { CHECK_STATUS, ORDER_STATUS, STEP_STATUS, Progress, Status, StockMeter, minutes, qty, ref, useLookups } from '@/components/MfgKit';
+import { Attention, CHECK_STATUS, ORDER_STATUS, STEP_STATUS, Progress, Status, StockMeter, minutes, qty, ref, useLookups } from '@/components/MfgKit';
 import { OrderForm, ProduceForm } from '@/components/MfgOrderForms';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -99,7 +99,7 @@ function OrderApp() {
   }
   if (!order) {
     return (
-      <div className="stack">
+      <div className={`stack ${s.page}`} aria-busy={!error || undefined}>
         <ManufacturingNav />
         {error ? <ErrorNotice message={error} onRetry={() => load()} /> : <><SkeletonStats count={4} /><SkeletonTable rows={3} columns={4} /></>}
       </div>
@@ -146,7 +146,7 @@ function OrderApp() {
   const step = FLOW.indexOf(order.status);
 
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <ManufacturingNav />
 
       <header className={s.hero}>
@@ -167,11 +167,11 @@ function OrderApp() {
           {canEdit && (
             <div className={s.heroActions}>
               {order.status === 'draft' && <button type="button" onClick={() => setEditing(true)}>Edit</button>}
-              {order.status === 'confirmed' && <button type="button" disabled={busy} onClick={() => act('draft')}>Back to draft</button>}
-              {isOpen && order.produced === 0 && order.scrapped === 0 && <button type="button" className="danger" disabled={busy} onClick={() => act('cancel')}>Cancel order</button>}
-              {order.status === 'draft' && <button type="button" disabled={busy} onClick={() => act('start')}>Start now</button>}
-              {order.status === 'draft' && <button type="button" className="primary" disabled={busy} onClick={() => act('confirm')}>Confirm</button>}
-              {order.status === 'confirmed' && <button type="button" disabled={busy} onClick={() => act('start')}>Start</button>}
+              {order.status === 'confirmed' && <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={() => act('draft')}>Back to draft</button>}
+              {isOpen && order.produced === 0 && order.scrapped === 0 && <button type="button" className="danger" disabled={busy} aria-busy={busy || undefined} onClick={() => act('cancel')}>Cancel order</button>}
+              {order.status === 'draft' && <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={() => act('start')}>Start now</button>}
+              {order.status === 'draft' && <button type="button" className="primary" disabled={busy} aria-busy={busy || undefined} onClick={() => act('confirm')}>Confirm</button>}
+              {order.status === 'confirmed' && <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={() => act('start')}>Start</button>}
               {canWork && left > 0 && <button type="button" onClick={() => setProducing('record')}>Record made</button>}
               {canWork && <button type="button" className="primary" onClick={() => setProducing('finish')}>Finish order</button>}
             </div>
@@ -190,6 +190,25 @@ function OrderApp() {
       </header>
 
       <ErrorNotice message={error} onRetry={() => load()} />
+
+      {isOpen && (
+        <Attention tone={isLate || (parts && !parts.ready) ? 'danger' : 'warn'}
+          calm={parts?.ready ? 'On track: parts are in stock and nothing is overdue.' : undefined}
+          items={[
+            ...(isLate ? [{ key: 'late', tag: 'Late', text: <>Was due {formatDate(order.due_date)}. {left > 0 ? `${qty(left)} ${unit} still to make.` : ''}</> }] : []),
+            ...(parts && !parts.ready ? (parts.lines || []).filter((line: any) => line.missing > 0).map((line: any) => ({
+              key: `part-${line.item_id}`, tag: 'Short', text: <>{line.name}: {qty(line.missing)} {line.unit} missing</>,
+              href: '/saas/inventory', action: 'Check stock'
+            })) : []),
+            ...steps.filter((item) => item.status !== 'done' && Number(item.planned_minutes) > 0 && loggedMinutes(item.id) > Number(item.planned_minutes)).map((item) => ({
+              key: `over-${item.id}`, tag: 'Over time', text: <>{item.name}: {minutes(loggedMinutes(item.id))} logged against {minutes(item.planned_minutes)} planned</>
+            })),
+            ...checks.filter((row) => row.status === 'fail' || row.status === 'todo').map((row) => ({
+              key: `qc-${row.id}`, tag: row.status === 'fail' ? 'Failed check' : 'Check to do', text: pointName(row.point_id),
+              href: '/saas/manufacturing/quality', action: 'Open quality'
+            }))
+          ]} />
+      )}
 
       <div className={s.tiles}>
         <div className={s.tile}>
@@ -232,7 +251,7 @@ function OrderApp() {
             {!parts?.lines?.length ? <p className="muted">No components.</p> : (
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>Component</th><th>Stock</th><th className="num">Short</th><th className="num">Used</th></tr></thead>
+                  <thead><tr><th>Component</th><th>Stock</th><th className="num">Short</th><th className={`num ${s.hideSm}`}>Used</th></tr></thead>
                   <tbody>
                     {parts.lines.map((line: any) => (
                       <tr key={line.item_id}>
@@ -244,7 +263,7 @@ function OrderApp() {
                         </td>
                         <td><StockMeter needed={line.needed} available={line.available} unit={line.unit} /></td>
                         <td className="num">{line.missing > 0 ? <span className={s.bad}>{qty(line.missing)}</span> : <span className={s.good}><Icon name="check" size={14} label="Enough" /></span>}</td>
-                        <td className="num">{qty(line.consumed)} / {qty(line.required)}</td>
+                        <td className={`num ${s.hideSm}`}>{qty(line.consumed)} / {qty(line.required)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -263,7 +282,7 @@ function OrderApp() {
             {steps.length === 0 ? <p className="muted">This product has no steps, so only the parts are counted.</p> : (
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>Step</th><th>Status</th><th>Time</th><th /></tr></thead>
+                  <thead><tr><th>Step</th><th className={s.hideSm}>Status</th><th>Time</th><th><span className="sr-only">Actions</span></th></tr></thead>
                   <tbody>
                     {steps.map((item) => {
                       const logged = loggedMinutes(item.id);
@@ -277,18 +296,18 @@ function OrderApp() {
                               <span className={s.ref}>{lookups.centreName(item.work_centre_id)}</span>
                             </div>
                           </td>
-                          <td>{running ? <span className={s.live}>Running</span> : <Status map={STEP_STATUS} value={item.status} />}</td>
+                          <td className={s.hideSm}>{running ? <span className={s.live}>Running</span> : <Status map={STEP_STATUS} value={item.status} />}</td>
                           <td>
-                            <span className={over ? s.late : ''}>{minutes(logged)}</span>
+                            <span className={over ? s.late : ''}>{minutes(logged)}{over ? ' · over plan' : ''}</span>
                             <span className="muted"> / {minutes(item.planned_minutes)}</span>
                           </td>
                           <td>
                             {canWork && item.status !== 'done' && (
                               <div className="row-actions">
                                 {running
-                                  ? <button type="button" disabled={busy} onClick={() => timer(item, 'pause')}>Pause</button>
-                                  : <button type="button" disabled={busy} onClick={() => timer(item, 'start')}>{item.status === 'paused' ? 'Resume' : 'Start'}</button>}
-                                <button type="button" disabled={busy} onClick={() => timer(item, 'finish')}>Done</button>
+                                  ? <button type="button" disabled={busy} aria-busy={busy || undefined} aria-label={`Pause ${item.name}`} onClick={() => timer(item, 'pause')}>Pause</button>
+                                  : <button type="button" disabled={busy} aria-busy={busy || undefined} aria-label={`${item.status === 'paused' ? 'Resume' : 'Start'} ${item.name}`} onClick={() => timer(item, 'start')}>{item.status === 'paused' ? 'Resume' : 'Start'}</button>}
+                                <button type="button" disabled={busy} aria-busy={busy || undefined} aria-label={`Mark ${item.name} done`} onClick={() => timer(item, 'finish')}>Done</button>
                               </div>
                             )}
                           </td>

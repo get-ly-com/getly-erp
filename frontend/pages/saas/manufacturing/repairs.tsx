@@ -7,8 +7,9 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import ManufacturingNav from '@/components/ManufacturingNav';
-import { ItemSelect, Lookups, REPAIR_STATUS, Status, qty, ref, text, useLookups } from '@/components/MfgKit';
+import { Attention, withCount, ItemSelect, Lookups, REPAIR_STATUS, Status, qty, ref, text, useLookups } from '@/components/MfgKit';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
@@ -89,6 +90,9 @@ function RepairsApp() {
   const ready = all.filter((r) => r.status === 'repaired');
   const late = all.filter((r) => ['quote', 'approved', 'in_repair'].includes(r.status) && r.promised_date && r.promised_date < today());
   const repair = all.find((r) => r.id === openId);
+  const countFor = (key: string) => key === 'all' ? all.length : key === 'open' ? all.filter((r) => OPEN.includes(r.status)).length
+    : key === 'quote' ? all.filter((r) => ['quote', 'approved'].includes(r.status)).length : all.filter((r) => r.status === key).length;
+  const clear = () => { setShow('open'); setSearch(''); };
 
   const act = (r: any, action: string) => run(async () => {
     if (action === 'cancel' && !window.confirm(`Cancel ${ref('RO', r.number)}?`)) return;
@@ -106,7 +110,7 @@ function RepairsApp() {
   });
 
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <ManufacturingNav />
       <div className="page-head">
         <div>
@@ -118,6 +122,13 @@ function RepairsApp() {
 
       <ErrorNotice message={error} onRetry={() => load()} />
       <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'repair' : 'repairs'} shown</p>
+
+      {repairs && (
+        <Attention tone={late.length ? 'danger' : 'warn'} items={[
+          ...late.map((r) => ({ key: `l-${r.id}`, tag: 'Past promised date', text: <>{ref('RO', r.number)} · {r.product_name || 'Product'} for {customerName(r.customer_id)} · promised {formatDate(r.promised_date)}</>, onClick: () => setOpenId(r.id), action: 'Open' })),
+          ...ready.map((r) => ({ key: `r-${r.id}`, tag: 'Ready to hand back', text: <>{ref('RO', r.number)} · {r.product_name || 'Product'} for {customerName(r.customer_id)}{r.under_warranty ? ' · warranty' : ` · ${money(totalOf(r))} to invoice`}</>, onClick: () => setOpenId(r.id), action: 'Open' }))
+        ]} />
+      )}
 
       {!repairs ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>
@@ -146,9 +157,9 @@ function RepairsApp() {
 
       <div className={s.toolbar}>
         <input type="search" aria-label="Search repairs" placeholder="Search by customer, product or serial" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <div className={s.segmented} role="group" aria-label="Show">
-          {FILTERS.map((f) => <button key={f.key} type="button" aria-pressed={show === f.key} onClick={() => setShow(f.key)}>{f.label}</button>)}
-        </div>
+        <Segmented label="Show repairs" value={show} onChange={setShow}
+          options={FILTERS.map((f) => ({ value: f.key, label: withCount(f.label, repairs ? countFor(f.key) : undefined) }))} />
+        {(search || show !== 'open') && <button type="button" className="ghost small" onClick={clear}>Clear filters</button>}
         {repairs && <span className={s.toolbarEnd}>{shown.length} of {all.length}</span>}
       </div>
 
@@ -158,11 +169,11 @@ function RepairsApp() {
             action={canEdit ? { label: 'New repair', onClick: () => setForm({}) } : undefined} />
         </div>
       ) : shown.length === 0 ? (
-        <div className="card"><EmptyState compact icon="search" title="Nothing matches" line="Try another word or show all repairs." action={{ label: 'Show all', onClick: () => { setShow('all'); setSearch(''); } }} /></div>
+        <div className="card"><EmptyState compact icon="search" title="Nothing matches" line="Try another word or show all repairs." action={{ label: 'Clear filters', onClick: () => { setShow('all'); setSearch(''); } }} /></div>
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Repair</th><th>Customer</th><th>Status</th><th>Promised</th><th className="num">Total</th></tr></thead>
+            <thead><tr><th>Repair</th><th className={s.hideSm}>Customer</th><th>Status</th><th className={s.hideSm}>Promised</th><th className="num">Total</th></tr></thead>
             <tbody>
               {shown.map((r) => {
                 const isLate = ['quote', 'approved', 'in_repair'].includes(r.status) && r.promised_date && r.promised_date < today();
@@ -174,9 +185,9 @@ function RepairsApp() {
                         <span className={s.ref}>{ref('RO', r.number)}{r.serial ? ` · ${r.serial}` : ''}</span>
                       </div>
                     </td>
-                    <td className="wrap">{customerName(r.customer_id)}</td>
+                    <td className={`wrap ${s.hideSm}`}>{customerName(r.customer_id)}</td>
                     <td><Status map={REPAIR_STATUS} value={r.status} />{r.under_warranty && <span className="badge info" style={{ marginLeft: 6 }}>Warranty</span>}</td>
-                    <td>{r.promised_date ? <span className={isLate ? s.late : ''}>{formatDate(r.promised_date)}</span> : <span className="muted">—</span>}</td>
+                    <td className={s.hideSm}>{r.promised_date ? <span className={isLate ? s.late : ''}>{isLate ? 'Late · ' : ''}{formatDate(r.promised_date)}</span> : <span className="muted">—</span>}</td>
                     <td className="num">{r.under_warranty ? <span className="muted">Free</span> : money(totalOf(r))}</td>
                   </tr>
                 );
@@ -192,7 +203,7 @@ function RepairsApp() {
         footer={repair && canEdit && (NEXT[repair.status] || ['quote', 'approved', 'in_repair'].includes(repair.status)) ? (
           <div className="row-actions" style={{ flexWrap: 'wrap', justifyContent: 'flex-start' }}>
             {(NEXT[repair.status] || []).map((n) => (
-              <button key={n.action} type="button" disabled={busy} className={n.primary ? 'primary' : n.danger ? 'danger' : ''} onClick={() => act(repair, n.action)}>{n.label}</button>
+              <button key={n.action} type="button" disabled={busy} aria-busy={busy || undefined} className={n.primary ? 'primary' : n.danger ? 'danger' : ''} onClick={() => act(repair, n.action)}>{n.label}</button>
             ))}
             {['quote', 'approved', 'in_repair'].includes(repair.status) && <button type="button" onClick={() => setForm({ ...repair, lines: linesOf(repair.id) })}>Edit</button>}
           </div>
@@ -338,7 +349,7 @@ function RepairForm({ repair, lookups, customers, onClose, onSaved }: { repair?:
         </div>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">{repair ? 'Save' : 'Log repair'}</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{repair ? 'Save' : 'Log repair'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

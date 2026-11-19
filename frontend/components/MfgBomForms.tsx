@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { FormEvent, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
@@ -193,9 +194,9 @@ export function BomForm({ mode, lookups, source, onClose, onSaved }: {
           )}
         </div>
         {mode === 'eco' && <p className="muted">Nothing changes until an owner or admin approves and applies it. Applying saves a new version and moves draft orders to it.</p>}
-        {error && <p className="error" role="alert">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">{mode === 'eco' ? (source?.id ? 'Save change' : 'Propose change') : mode === 'new' ? 'Create' : 'Save'}</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{mode === 'eco' ? (source?.id ? 'Save change' : 'Propose change') : mode === 'new' ? 'Create' : 'Save'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

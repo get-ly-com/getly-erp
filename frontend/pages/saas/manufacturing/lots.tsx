@@ -1,12 +1,14 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
 import Modal from '@/components/Modal';
 import ManufacturingNav from '@/components/ManufacturingNav';
-import { qty, ref, text, useLookups } from '@/components/MfgKit';
+import { Attention, addDays, qty, ref, text, useLookups, withCount } from '@/components/MfgKit';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import { api, formatDate } from '@/lib/api';
+import { api, formatDate, today } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/manufacturing.module.css';
@@ -31,6 +33,7 @@ function LotsApp() {
   const [tab, setTab] = useState<'trace' | 'coa'>('trace');
   const [batchOpen, setBatchOpen] = useState(false);
   const [error, setError] = useState('');
+  const [show, setShow] = useState<'all' | 'stock' | 'soon' | 'expired'>('all');
 
   const load = async () => {
     try {
@@ -42,13 +45,26 @@ function LotsApp() {
   };
   useEffect(() => { load(); }, []);
 
+  const now = today();
+  const soonCut = addDays(now, 30);
+  const isExpired = (l: any) => !!l.expiry_date && l.expiry_date < now && Number(l.quantity) > 0;
+  const isSoon = (l: any) => !!l.expiry_date && l.expiry_date >= now && l.expiry_date <= soonCut && Number(l.quantity) > 0;
   const shown = useMemo(() => {
     const term = search.trim().toLowerCase();
-    return (lots || []).filter((l) => !term || l.lot_number.toLowerCase().includes(term) || lookups.itemName(l.item_id).toLowerCase().includes(term));
-  }, [lots, search, lookups]);
+    return (lots || [])
+      .filter((l) => show === 'all' || (show === 'stock' ? Number(l.quantity) > 0 : show === 'soon' ? isSoon(l) : isExpired(l)))
+      .filter((l) => !term || l.lot_number.toLowerCase().includes(term) || lookups.itemName(l.item_id).toLowerCase().includes(term));
+  }, [lots, search, show, lookups]);
+  const expired = (lots || []).filter(isExpired);
+  const soon = (lots || []).filter(isSoon);
+  const clear = () => { setSearch(''); setShow('all'); };
+  const pick = (l: any, t: 'trace' | 'coa') => {
+    setSelected(l); setTab(t);
+    setTimeout(() => document.getElementById('lot-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  };
 
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <ManufacturingNav />
       <div className="page-head">
         <div>
@@ -57,31 +73,48 @@ function LotsApp() {
         </div>
         {canEdit && <button type="button" className="primary" onClick={() => setBatchOpen(true)}>Put made items into a lot</button>}
       </div>
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
+
+      {lots && (
+        <Attention tone={expired.length ? 'danger' : 'warn'} items={[
+          ...expired.map((l) => ({ key: `x-${l.id}`, tag: 'Expired, still in stock', text: <>Lot {l.lot_number} · {lookups.itemName(l.item_id)} · {qty(l.quantity)} left, expired {formatDate(l.expiry_date)}</>, onClick: () => pick(l, 'trace'), action: 'Trace' })),
+          ...soon.map((l) => ({ key: `s-${l.id}`, tag: 'Expires within 30 days', text: <>Lot {l.lot_number} · {lookups.itemName(l.item_id)} · {qty(l.quantity)} left, expires {formatDate(l.expiry_date)}</>, onClick: () => pick(l, 'trace'), action: 'Trace' }))
+        ]} />
+      )}
 
       <div className={s.toolbar}>
         <input type="search" placeholder="Find a lot number or item" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Find a lot" />
-        <span className={s.toolbarEnd}>{shown.length} lots</span>
+        <Segmented label="Show lots" value={show} onChange={setShow} options={[
+          { value: 'all', label: withCount('All', (lots || []).length) },
+          { value: 'stock', label: withCount('In stock', (lots || []).filter((l) => Number(l.quantity) > 0).length) },
+          { value: 'soon', label: withCount('Expiring', soon.length) },
+          { value: 'expired', label: withCount('Expired', expired.length) }
+        ]} />
+        {(search || show !== 'all') && <button type="button" className="ghost small" onClick={clear}>Clear filters</button>}
+        <span className={s.toolbarEnd} aria-live="polite">{shown.length} {shown.length === 1 ? 'lot' : 'lots'}</span>
       </div>
 
       {lots === null ? <div className="card"><SkeletonTable rows={6} columns={5} /></div> : lots.length === 0 ? (
-        <div className="card"><EmptyState icon="inventory" title="No lots yet" line="Lots appear when you receive stock for items that track lots, or when you put made items into a lot here." /></div>
+        <div className="card"><EmptyState icon="inventory" title="No lots yet" line="Lots appear when you receive stock for items that track lots, or when you put made items into a lot here."
+          action={canEdit ? { label: 'Put made items into a lot', onClick: () => setBatchOpen(true) } : undefined} /></div>
+      ) : shown.length === 0 ? (
+        <div className="card"><EmptyState compact icon="search" title="No lots match" line="Try another lot number or item." action={{ label: 'Clear filters', onClick: clear }} /></div>
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Lot</th><th>Item</th><th>Received or made</th><th>Expires</th><th className="num">On hand</th><th /></tr></thead>
+            <thead><tr><th>Lot</th><th className={s.hideSm}>Item</th><th className={s.hideSm}>Received or made</th><th>Expires</th><th className="num">On hand</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {shown.map((l) => (
                 <tr key={l.id} className={selected?.id === l.id ? 'selected' : ''}>
-                  <td><strong>{l.lot_number}</strong></td>
-                  <td className="wrap">{lookups.itemName(l.item_id)}</td>
-                  <td>{formatDate(l.received_on)}</td>
-                  <td>{l.expiry_date ? formatDate(l.expiry_date) : <span className="muted">—</span>}</td>
+                  <td><div className={s.name}><strong>{l.lot_number}</strong><span className={s.ref}>{lookups.itemName(l.item_id)}</span></div></td>
+                  <td className={`wrap ${s.hideSm}`}>{lookups.itemName(l.item_id)}</td>
+                  <td className={s.hideSm}>{formatDate(l.received_on)}</td>
+                  <td>{l.expiry_date ? <span className={isExpired(l) ? s.late : ''}>{isExpired(l) ? 'Expired · ' : isSoon(l) ? 'Soon · ' : ''}{formatDate(l.expiry_date)}</span> : <span className="muted">—</span>}</td>
                   <td className="num">{qty(l.quantity)}</td>
                   <td>
                     <div className="row-actions">
-                      <button type="button" onClick={() => { setSelected(l); setTab('trace'); }}>Recall trace</button>
-                      <button type="button" onClick={() => { setSelected(l); setTab('coa'); }}>Certificate</button>
+                      <button type="button" aria-label={`Recall trace for lot ${l.lot_number}`} onClick={() => pick(l, 'trace')}>Recall trace</button>
+                      <button type="button" className="ghost" aria-label={`Certificate for lot ${l.lot_number}`} onClick={() => pick(l, 'coa')}>Certificate</button>
                     </div>
                   </td>
                 </tr>
@@ -92,19 +125,18 @@ function LotsApp() {
       )}
 
       {selected && (
-        <div className="card stack" id="lot-detail">
+        <section className="card stack" id="lot-detail" aria-label={`Lot ${selected.lot_number}`}>
           <div className="page-head" style={{ margin: 0 }}>
             <div>
               <h2 style={{ margin: 0 }}>Lot {selected.lot_number}</h2>
               <p className="muted" style={{ margin: 0 }}>{lookups.itemName(selected.item_id)}</p>
             </div>
-            <div className={s.segmented} role="group" aria-label="Lot view">
-              <button type="button" aria-pressed={tab === 'trace'} onClick={() => setTab('trace')}>Recall trace</button>
-              <button type="button" aria-pressed={tab === 'coa'} onClick={() => setTab('coa')}>Certificate of analysis</button>
-            </div>
+            <Segmented label="Lot view" value={tab} onChange={setTab} options={[
+              { value: 'trace', label: 'Recall trace' }, { value: 'coa', label: 'Certificate of analysis' }
+            ]} />
           </div>
           {tab === 'trace' ? <Trace lot={selected} canEdit={!!canEdit} onChanged={load} /> : <Coa lot={selected} canEdit={!!canEdit} />}
-        </div>
+        </section>
       )}
 
       {batchOpen && <BatchForm lookups={lookups} lots={lots || []} onClose={() => setBatchOpen(false)} onSaved={load} />}
@@ -126,7 +158,7 @@ function Trace({ lot, canEdit, onChanged }: { lot: any; canEdit: boolean; onChan
   };
   useEffect(() => { setData(null); load(); }, [lot.id]);
 
-  if (error) return <p className="error" role="alert">{error}</p>;
+  if (error) return <ErrorNotice message={error} onRetry={() => load()} />;
   if (!data) return <SkeletonTable rows={3} columns={4} />;
 
   const csv = () => {
@@ -158,13 +190,13 @@ function Trace({ lot, canEdit, onChanged }: { lot: any; canEdit: boolean; onChan
       {data.shipments.length === 0 ? <p className="muted">Nothing from this lot (or lots made from it) has been sold yet.</p> : (
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Customer</th><th>Invoice</th><th>Lot</th><th className="num">Quantity</th></tr></thead>
+            <thead><tr><th>Customer</th><th>Invoice</th><th className={s.hideSm}>Lot</th><th className="num">Quantity</th></tr></thead>
             <tbody>
               {data.shipments.map((x: any, i: number) => (
                 <tr key={i}>
                   <td className="wrap"><div className={s.name}><strong>{x.customer || 'Unknown customer'}</strong><span className={s.ref}>{[x.email, x.phone].filter(Boolean).join(' · ')}</span></div></td>
                   <td>{x.invoice_number} <span className="muted">{formatDate(x.invoice_date)}</span></td>
-                  <td>{x.lot_number} <span className="muted">{x.item}</span></td>
+                  <td className={s.hideSm}>{x.lot_number} <span className="muted">{x.item}</span></td>
                   <td className="num">{qty(x.quantity)}</td>
                 </tr>
               ))}
@@ -180,12 +212,12 @@ function Trace({ lot, canEdit, onChanged }: { lot: any; canEdit: boolean; onChan
       {data.backward.length === 0 ? <p className="muted">No input lots are recorded for this lot. Bought-in lots show their supplier below once received through a purchase order.</p> : (
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Input lot</th><th>Went into</th><th className="num">Used</th><th>Supplier</th></tr></thead>
+            <thead><tr><th>Input lot</th><th className={s.hideSm}>Went into</th><th className="num">Used</th><th>Supplier</th></tr></thead>
             <tbody>
               {data.backward.map((x: any, i: number) => (
                 <tr key={i}>
                   <td className="wrap"><div className={s.name}><strong>{x.lot_number}</strong><span className={s.ref}>{x.item}</span></div></td>
-                  <td>{x.into_lot}</td>
+                  <td className={s.hideSm}>{x.into_lot}</td>
                   <td className="num">{qty(x.quantity)}</td>
                   <td className="wrap">{x.supplier ? <div className={s.name}><strong>{x.supplier}</strong><span className={s.ref}>{[x.po, x.receipt, x.supplier_email].filter(Boolean).join(' · ')}</span></div> : <span className="muted">Not received on a purchase order</span>}</td>
                 </tr>
@@ -232,8 +264,8 @@ function SaleForm({ lot, onClose, onSaved }: { lot: any; onClose: () => void; on
           </label>
           <label>How many<input required type="number" min={1} max={lot.quantity} value={count} onChange={(e) => setCount(e.target.value)} /></label>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
-        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Link sale</button></div>
+        <ErrorNotice message={error} />
+        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>Link sale</button></div>
       </form>
     </Modal>
   );
@@ -305,8 +337,8 @@ function BatchForm({ lookups, lots, onClose, onSaved }: { lookups: any; lots: an
             {usable.length > 0 && <div><button type="button" onClick={() => setInputs([...inputs, { lot_id: '', quantity: '' }])}>Add an input lot</button></div>}
           </div>
         )}
-        {error && <p className="error" role="alert">{error}</p>}
-        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save lot</button></div>
+        <ErrorNotice message={error} />
+        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>Save lot</button></div>
       </form>
     </Modal>
   );
@@ -346,7 +378,7 @@ function Coa({ lot, canEdit }: { lot: any; canEdit: boolean }) {
     }
   });
 
-  if (error) return <p className="error" role="alert">{error}</p>;
+  if (error) return <ErrorNotice message={error} onRetry={() => load()} />;
   if (!coa) return <SkeletonTable rows={3} columns={4} />;
   const limit = (t: any) => (t.kind === 'text' ? t.expected : [t.min_value != null && `min ${t.min_value}`, t.max_value != null && `max ${t.max_value}`].filter(Boolean).join(' · ')) + (t.unit ? ` ${t.unit}` : '');
 
@@ -356,10 +388,11 @@ function Coa({ lot, canEdit }: { lot: any; canEdit: boolean }) {
         <span className={VERDICT[coa.verdict]?.[1]}>{VERDICT[coa.verdict]?.[0]}</span>
         {canEdit && <button type="button" onClick={() => setSpecOpen({})}>Add a test for this item</button>}
         {coa.total > 0 && <button type="button" onClick={() => window.print()}>Print certificate</button>}
-        {canEdit && coa.total > 0 && <button type="button" className="primary" disabled={busy} onClick={save}>Save results</button>}
+        {canEdit && coa.total > 0 && <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={save}>{busy ? 'Saving…' : 'Save results'}</button>}
       </div>
       {coa.total === 0 ? (
-        <EmptyState compact icon="manufacturing" title="No tests for this item yet" line="Add the tests a lot must pass, like pH, moisture or appearance. Results are checked against the limits for you." />
+        <EmptyState compact icon="manufacturing" title="No tests for this item yet" line="Add the tests a lot must pass, like pH, moisture or appearance. Results are checked against the limits for you."
+          action={canEdit ? { label: 'Add a test', onClick: () => setSpecOpen({}) } : undefined} />
       ) : (
         <div className="coa-print">
           <div className="print-only" style={{ marginBottom: 12 }}>
@@ -373,12 +406,12 @@ function Coa({ lot, canEdit }: { lot: any; canEdit: boolean }) {
           </p>
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Test</th><th>Method</th><th>Limit</th><th>Result</th><th>Verdict</th></tr></thead>
+              <thead><tr><th>Test</th><th className={s.hideSm}>Method</th><th>Limit</th><th>Result</th><th>Verdict</th></tr></thead>
               <tbody>
                 {coa.tests.map((t: any) => (
                   <tr key={t.spec_id}>
-                    <td className="wrap"><strong>{t.name}</strong>{canEdit && <button type="button" className="link no-print" style={{ marginLeft: 6 }} onClick={() => setSpecOpen(specs.find((x) => x.id === t.spec_id))}>Edit</button>}</td>
-                    <td className="wrap">{t.method || <span className="muted">—</span>}</td>
+                    <td className="wrap"><strong>{t.name}</strong>{canEdit && <button type="button" className="link no-print" style={{ marginLeft: 6 }} aria-label={`Edit test ${t.name}`} onClick={() => setSpecOpen(specs.find((x) => x.id === t.spec_id))}>Edit</button>}</td>
+                    <td className={`wrap ${s.hideSm}`}>{t.method || <span className="muted">—</span>}</td>
                     <td>{limit(t)}</td>
                     <td>
                       {canEdit ? (
@@ -387,7 +420,7 @@ function Coa({ lot, canEdit }: { lot: any; canEdit: boolean }) {
                       ) : null}
                       <span className={canEdit ? 'print-only' : ''}>{t.kind === 'range' ? text(t.value) : text(t.text_value)} {t.kind === 'range' && t.value != null ? t.unit || '' : ''}</span>
                     </td>
-                    <td>{t.passed == null ? <span className="muted">Not tested</span> : t.passed ? <span className={s.good}>Pass</span> : <span className={s.bad}>Fail</span>}</td>
+                    <td>{t.passed == null ? <span className="muted">Not tested</span> : t.passed ? <span className={s.good}>✓ Pass</span> : <span className={s.bad}>✕ Fail</span>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -448,8 +481,8 @@ function SpecForm({ itemId, spec, onClose, onSaved }: { itemId: string; spec?: a
           )}
           {spec && <label><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} /> Still in use</label>}
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
-        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save test</button></div>
+        <ErrorNotice message={error} />
+        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>Save test</button></div>
       </form>
     </Modal>
   );

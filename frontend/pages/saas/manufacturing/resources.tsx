@@ -2,6 +2,11 @@ import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import { Attention, withCount } from '@/components/MfgKit';
+import Segmented from '@/components/ui/Segmented';
+import { BarChart } from '@/components/ui/DataViz';
+import ms from '@/styles/manufacturing.module.css';
 import ManufacturingNav from '@/components/ManufacturingNav';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -29,24 +34,41 @@ function ResourcesApp() {
   const [tab, setTab] = useState<Tab>('production');
   const [range, setRange] = useState({ from: monthStart(), to: today() });
   const [data, setData] = useState<any>(null);
-  const load = () => rpc('mfg', 'res_overview', { p_from: range.from, p_to: range.to }).then(setData).catch((err) => { toast.error(err.message); setData({ sites: [], production: [], equipment: [], hours: [], incidents: [], levy_rules: [], levy_runs: [], meters: [], readings: [], customers: [], safety: {} }); });
+  const [error, setError] = useState('');
+  const load = () => rpc('mfg', 'res_overview', { p_from: range.from, p_to: range.to }).then((d) => { setData(d); setError(''); }).catch((err) => { setError(err.message); setData({ sites: [], production: [], equipment: [], hours: [], incidents: [], levy_rules: [], levy_runs: [], meters: [], readings: [], customers: [], safety: {} }); });
   useEffect(() => { const q = router.query.tab; if (typeof q === 'string' && TABS.some(([k]) => k === q)) setTab(q as Tab); }, [router.query.tab]);
   useEffect(() => { load(); }, [range.from, range.to]);
 
+  const go = (t: Tab) => () => setTab(t);
+  const attention = !data ? [] : [
+    ...(data.equipment || []).filter((e: any) => e.next_service && num(e.next_service.hours_left) <= 0).map((e: any) => ({
+      key: `svc-${e.id}`, tag: 'Service overdue', text: <>{e.name}: {e.next_service.name} is {qty(-num(e.next_service.hours_left))} h overdue</>, href: '/saas/manufacturing/maintenance', action: 'Open maintenance'
+    })),
+    ...(num(data.safety?.actions_overdue) > 0 ? [{ key: 'hse', tag: 'Safety', text: <>{data.safety.actions_overdue} incident {num(data.safety.actions_overdue) === 1 ? 'action is' : 'actions are'} overdue</>, onClick: go('safety'), action: 'See incidents' }] : []),
+    ...(data.incidents || []).filter((i: any) => i.status !== 'closed' && (i.severity === 'high' || i.severity === 'critical')).map((i: any) => ({
+      key: `inc-${i.id}`, tag: `${i.severity} incident open`, text: <>{i.title}{i.site ? ` · ${i.site}` : ''}</>, onClick: go('safety'), action: 'See incidents'
+    })),
+    ...(data.sites || []).filter((s: any) => s.status === 'active' && !num(s.period_qty)).map((s: any) => ({
+      key: `site-${s.id}`, tag: 'No output logged', text: <>{s.name} has nothing logged in this period</>, onClick: go('production'), action: 'Log production'
+    }))
+  ];
+
   return (
-    <div className="stack">
+    <div className={`stack ${ms.page}`}>
       <ManufacturingNav />
       <div className="page-head">
         <div>
           <h1>Sites and production</h1>
           <p className="muted">Mines, wells and plants: what each one produced, machine hours, safety, royalties and energy sold.</p>
         </div>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'end' }}>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'end', flexWrap: 'wrap' }}>
           <label>From<input type="date" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} /></label>
           <label>To<input type="date" value={range.to} onChange={(e) => setRange({ ...range, to: e.target.value })} /></label>
         </div>
       </div>
-      <div className="tabs" role="tablist" aria-label="Sites and production">
+      <ErrorNotice message={error} onRetry={() => { setData(null); load(); }} />
+      {data && !error && <Attention tone="danger" items={attention} />}
+      <div className="tabs" role="tablist" aria-label="Sites and production" style={{ overflowX: 'auto' }}>
         {TABS.map(([key, label]) => <button key={key} type="button" role="tab" aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>)}
       </div>
       {!data ? <div className="card"><SkeletonTable rows={4} columns={6} /></div>
@@ -61,7 +83,7 @@ function ResourcesApp() {
 
 type P = { data: any; reload: () => Promise<any> };
 const Actions = ({ onClose, busy, label = 'Save' }: { onClose: () => void; busy: boolean; label?: string }) => (
-  <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>{label}</button></div>
+  <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Saving…' : label}</button></div>
 );
 
 function useForm(initial: Record<string, any>) {
@@ -75,7 +97,11 @@ function useForm(initial: Record<string, any>) {
 function Production({ data, reload }: P) {
   const [site, setSite] = useState<any>(null);
   const [logging, setLogging] = useState(false);
+  const [search, setSearch] = useState('');
   const { busy, run } = useSubmit();
+  const words = search.trim().toLowerCase();
+  const log = data.production.filter((p: any) => !words || `${p.site} ${p.shift || ''} ${p.grade || ''}`.toLowerCase().includes(words));
+  const totalValue = data.sites.reduce((sum: number, s: any) => sum + num(s.period_value), 0);
   const remove = (p: any) => run(async () => {
     if (!window.confirm(`Remove ${qty(p.quantity)} ${p.unit} logged for ${p.site} on ${formatDate(p.log_date)}?`)) return;
     try { await rpc('mfg', 'res_production_remove', { p_id: p.id }); await reload(); } catch (err: any) { toast.error(err.message); }
@@ -83,42 +109,57 @@ function Production({ data, reload }: P) {
   return (
     <div className="stack">
       <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-        <button onClick={() => setSite({ kind: 'mine', unit: 'tonne', status: 'active' })}>New site</button>
+        <button type="button" onClick={() => setSite({ kind: 'mine', unit: 'tonne', status: 'active' })}>New site</button>
         <button className="primary" disabled={data.sites.length === 0} onClick={() => setLogging(true)}>Log production</button>
       </div>
       {data.sites.length === 0 ? (
-        <div className="card"><EmptyState icon="manufacturing" title="No sites yet" line="Add each mine, well or plant with the unit it produces in, such as tonnes, barrels or MWh." /></div>
+        <div className="card"><EmptyState icon="manufacturing" title="No sites yet" line="Add each mine, well or plant with the unit it produces in, such as tonnes, barrels or MWh."
+          action={{ label: 'New site', onClick: () => setSite({ kind: 'mine', unit: 'tonne', status: 'active' }) }} /></div>
       ) : (
+        <>
+        <section className="card" aria-label="Production value by site">
+          <BarChart label="Production value by site in this period" fmt={money}
+            rows={data.sites.map((s: any) => ({ key: s.id, label: s.name, value: num(s.period_value) }))}
+            summary={<><b>{money(totalValue)}</b> produced across {data.sites.length} {data.sites.length === 1 ? 'site' : 'sites'}</>} />
+        </section>
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Site</th><th>Type</th><th>Licence</th><th style={{ textAlign: 'right' }}>Produced in period</th><th style={{ textAlign: 'right' }}>Value</th><th>Last log</th><th>Status</th><th /></tr></thead>
+            <thead><tr><th>Site</th><th className={ms.hideSm}>Type</th><th className={ms.hideSm}>Licence</th><th className="num">Produced in period</th><th className="num">Value</th><th className={ms.hideSm}>Last log</th><th className={ms.hideSm}>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>{data.sites.map((s: any) => (
               <tr key={s.id}>
                 <td><strong>{s.name}</strong>{s.location && <span className="muted"> · {s.location}</span>}</td>
-                <td>{KINDS[s.kind]}</td><td>{s.licence_ref || '—'}</td>
-                <td style={{ textAlign: 'right' }}>{qty(s.period_qty)} {s.unit}</td>
-                <td style={{ textAlign: 'right' }}>{money(s.period_value)}</td>
-                <td>{s.last_log ? formatDate(s.last_log) : '—'}</td>
-                <td><span className={`badge ${s.status === 'active' ? 'success' : ''}`}>{s.status}</span></td>
-                <td style={{ textAlign: 'right' }}><button className="link" onClick={() => setSite(s)}>Edit</button></td>
+                <td className={ms.hideSm}>{KINDS[s.kind]}</td><td className={ms.hideSm}>{s.licence_ref || '—'}</td>
+                <td className="num">{qty(s.period_qty)} {s.unit}</td>
+                <td className="num">{money(s.period_value)}</td>
+                <td className={ms.hideSm}>{s.last_log ? formatDate(s.last_log) : '—'}</td>
+                <td className={ms.hideSm}><span className={`badge ${s.status === 'active' ? 'success' : ''}`}>{s.status}</span></td>
+                <td className="num"><button type="button" className="link" aria-label={`Edit ${s.name}`} onClick={() => setSite(s)}>Edit</button></td>
               </tr>
             ))}</tbody>
           </table>
         </div>
+        </>
       )}
       {data.production.length > 0 && (
         <div className="card table-wrap">
           <h3 style={{ marginTop: 0 }}>Production log</h3>
+          <div className={ms.toolbar} style={{ marginBottom: 8 }}>
+            <input type="search" aria-label="Search production log" placeholder="Search by site, shift or grade" value={search} onChange={(e) => setSearch(e.target.value)} />
+            {search && <button type="button" className="ghost small" onClick={() => setSearch('')}>Clear filters</button>}
+            <span className={ms.toolbarEnd} aria-live="polite">{log.length} {log.length === 1 ? 'entry' : 'entries'}</span>
+          </div>
+          {log.length === 0 ? <EmptyState compact icon="search" title="No entries match" action={{ label: 'Clear filters', onClick: () => setSearch('') }} /> : (
           <table>
-            <thead><tr><th>Date</th><th>Site</th><th>Shift</th><th>Grade</th><th style={{ textAlign: 'right' }}>Quantity</th><th style={{ textAlign: 'right' }}>Value</th><th /></tr></thead>
-            <tbody>{data.production.map((p: any) => (
+            <thead><tr><th>Date</th><th>Site</th><th className={ms.hideSm}>Shift</th><th className={ms.hideSm}>Grade</th><th className="num">Quantity</th><th className={`num ${ms.hideSm}`}>Value</th><th><span className="sr-only">Actions</span></th></tr></thead>
+            <tbody>{log.map((p: any) => (
               <tr key={p.id}>
-                <td>{formatDate(p.log_date)}</td><td>{p.site}</td><td>{p.shift || '—'}</td><td>{p.grade || '—'}</td>
-                <td style={{ textAlign: 'right' }}>{qty(p.quantity)} {p.unit}</td><td style={{ textAlign: 'right' }}>{money(p.value)}</td>
-                <td style={{ textAlign: 'right' }}>{p.levied ? <span className="badge">Royalty posted</span> : <button className="link" disabled={busy} onClick={() => remove(p)}>Remove</button>}</td>
+                <td>{formatDate(p.log_date)}</td><td>{p.site}</td><td className={ms.hideSm}>{p.shift || '—'}</td><td className={ms.hideSm}>{p.grade || '—'}</td>
+                <td className="num">{qty(p.quantity)} {p.unit}</td><td className={`num ${ms.hideSm}`}>{money(p.value)}</td>
+                <td className="num">{p.levied ? <span className="badge">Royalty posted</span> : <button type="button" className="link" disabled={busy} aria-busy={busy || undefined} aria-label={`Remove ${p.site} entry for ${formatDate(p.log_date)}`} onClick={() => remove(p)}>Remove</button>}</td>
               </tr>
             ))}</tbody>
           </table>
+          )}
         </div>
       )}
       {site && <SiteForm row={site} onClose={() => setSite(null)} onSaved={reload} />}
@@ -202,7 +243,7 @@ function Hours({ data, reload }: P) {
       setForm({ ...form, hours: '' }); await reload();
     } catch (err: any) { toast.error(err.message); }
   }); };
-  if (data.equipment.length === 0) return <div className="card"><EmptyState icon="manufacturing" title="No equipment yet" line="Add your trucks, rigs, pumps and generators under Maintenance, with a service every so many hours. Then log their running hours here." /></div>;
+  if (data.equipment.length === 0) return <div className="card"><EmptyState icon="manufacturing" title="No equipment yet" line="Add your trucks, rigs, pumps and generators under Maintenance, with a service every so many hours. Then log their running hours here." action={{ label: 'Open maintenance', href: '/saas/manufacturing/maintenance' }} /></div>;
   return (
     <div className="stack">
       <form className="card stack" onSubmit={submit}>
@@ -213,20 +254,20 @@ function Hours({ data, reload }: P) {
           <label>Hours run<input type="number" min="0.1" max="24" step="0.1" value={form.hours} onChange={set('hours')} required /></label>
           <label>Operator<input value={form.operator} onChange={set('operator')} maxLength={120} /></label>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'flex-end' }}><button className="primary" disabled={busy}>Log hours</button></div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end' }}><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Log hours'}</button></div>
       </form>
       <div className="card table-wrap">
         <table>
-          <thead><tr><th>Equipment</th><th style={{ textAlign: 'right' }}>Total hours</th><th style={{ textAlign: 'right' }}>Hours in period</th><th>Next service</th><th>Open requests</th></tr></thead>
+          <thead><tr><th>Equipment</th><th className={`num ${ms.hideSm}`}>Total hours</th><th className={`num ${ms.hideSm}`}>Hours in period</th><th>Next service</th><th className={ms.hideSm}>Open requests</th></tr></thead>
           <tbody>{data.equipment.map((e: any) => {
             const left = e.next_service ? num(e.next_service.hours_left) : null;
             return (
               <tr key={e.id}>
                 <td><strong>{e.name}</strong>{e.category && <span className="muted"> · {e.category}</span>}</td>
-                <td style={{ textAlign: 'right' }}>{qty(e.usage_hours)}</td>
-                <td style={{ textAlign: 'right' }}>{qty(e.period_hours)}</td>
+                <td className={`num ${ms.hideSm}`}>{qty(e.usage_hours)}</td>
+                <td className={`num ${ms.hideSm}`}>{qty(e.period_hours)}</td>
                 <td>{e.next_service ? <span className={`badge ${left! <= 0 ? 'danger' : left! < 50 ? 'warning' : ''}`}>{e.next_service.name}: {left! <= 0 ? `${qty(-left!)} h overdue` : `in ${qty(left)} h`}</span> : <span className="muted">No hours-based service set</span>}</td>
-                <td>{num(e.open_requests) > 0 ? <a href="/saas/manufacturing/maintenance">{e.open_requests} open</a> : '—'}</td>
+                <td className={ms.hideSm}>{num(e.open_requests) > 0 ? <a href="/saas/manufacturing/maintenance">{e.open_requests} open</a> : '—'}</td>
               </tr>
             );
           })}</tbody>
@@ -235,8 +276,8 @@ function Hours({ data, reload }: P) {
       {data.hours.length > 0 && (
         <div className="card table-wrap">
           <h3 style={{ marginTop: 0 }}>Hours logged</h3>
-          <table><thead><tr><th>Date</th><th>Equipment</th><th>Site</th><th>Operator</th><th style={{ textAlign: 'right' }}>Hours</th></tr></thead>
-            <tbody>{data.hours.map((h: any) => <tr key={h.id}><td>{formatDate(h.log_date)}</td><td>{h.equipment}</td><td>{h.site || '—'}</td><td>{h.operator || '—'}</td><td style={{ textAlign: 'right' }}>{qty(h.hours)}</td></tr>)}</tbody>
+          <table><thead><tr><th>Date</th><th>Equipment</th><th className={ms.hideSm}>Site</th><th className={ms.hideSm}>Operator</th><th className="num">Hours</th></tr></thead>
+            <tbody>{data.hours.map((h: any) => <tr key={h.id}><td>{formatDate(h.log_date)}</td><td>{h.equipment}</td><td className={ms.hideSm}>{h.site || '—'}</td><td className={ms.hideSm}>{h.operator || '—'}</td><td className="num">{qty(h.hours)}</td></tr>)}</tbody>
           </table>
         </div>
       )}
@@ -252,30 +293,39 @@ const SEVERITY_BADGE: Record<string, string> = { low: '', medium: 'warning', hig
 function Safety({ data, reload }: P) {
   const [editing, setEditing] = useState<any>(null);
   const [actionsFor, setActionsFor] = useState<any>(null);
+  const [show, setShow] = useState<'open' | 'closed' | 'all'>('open');
   const s = data.safety || {};
+  const incidents = data.incidents.filter((i: any) => show === 'all' || (show === 'closed' ? i.status === 'closed' : i.status !== 'closed'));
   return (
     <div className="stack">
       <div className="stats">
         <div className="card"><span className="muted">Days since a lost-time incident</span><strong>{s.days_since_lost_time ?? 'None recorded'}</strong></div>
         <div className="card"><span className="muted">Open incidents</span><strong>{s.open || 0}</strong></div>
-        <div className="card"><span className="muted">Actions overdue</span><strong>{s.actions_overdue || 0}</strong></div>
+        <div className="card"><span className="muted">Actions overdue</span><strong className={num(s.actions_overdue) > 0 ? ms.bad : ''}>{s.actions_overdue || 0}{num(s.actions_overdue) > 0 ? ' · act now' : ''}</strong></div>
         <div className="card"><span className="muted">Days lost this year</span><strong>{s.year_lost_days || 0}</strong></div>
       </div>
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}><button className="primary" onClick={() => setEditing({ occurred_on: today(), kind: 'injury', severity: 'low', status: 'open', people_hurt: 0, lost_days: 0 })}>Report incident</button></div>
-      {data.incidents.length === 0 ? <div className="card"><EmptyState icon="manufacturing" title="No incidents recorded" line="Log injuries, near misses, spills and fires with what will be done so it does not happen again." /></div> : (
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+        <Segmented label="Show incidents" value={show} onChange={setShow} options={[
+          { value: 'open', label: withCount('Open', data.incidents.filter((i: any) => i.status !== 'closed').length) },
+          { value: 'closed', label: withCount('Closed', data.incidents.filter((i: any) => i.status === 'closed').length) },
+          { value: 'all', label: withCount('All', data.incidents.length) }
+        ]} />
+        <button type="button" className="primary" onClick={() => setEditing({ occurred_on: today(), kind: 'injury', severity: 'low', status: 'open', people_hurt: 0, lost_days: 0 })}>Report incident</button></div>
+      {data.incidents.length === 0 ? <div className="card"><EmptyState icon="manufacturing" title="No incidents recorded" line="Log injuries, near misses, spills and fires with what will be done so it does not happen again." /></div>
+        : incidents.length === 0 ? <div className="card"><EmptyState compact tone="done" icon="check" title={show === 'open' ? 'No open incidents' : 'Nothing here'} action={{ label: 'Show all', onClick: () => setShow('all') }} /></div> : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Date</th><th>What happened</th><th>Site</th><th>Type</th><th>Severity</th><th style={{ textAlign: 'right' }}>Hurt</th><th style={{ textAlign: 'right' }}>Days lost</th><th>Actions</th><th>Status</th><th /></tr></thead>
-            <tbody>{data.incidents.map((i: any) => {
+            <thead><tr><th className={ms.hideSm}>Date</th><th>What happened</th><th className={ms.hideSm}>Site</th><th className={ms.hideSm}>Type</th><th>Severity</th><th className={`num ${ms.hideSm}`}>Hurt</th><th className={`num ${ms.hideSm}`}>Days lost</th><th className={ms.hideSm}>Actions</th><th className={ms.hideSm}>Status</th><th><span className="sr-only">Manage</span></th></tr></thead>
+            <tbody>{incidents.map((i: any) => {
               const open = i.actions.filter((a: any) => !a.done_on).length;
               return (
                 <tr key={i.id}>
-                  <td>{formatDate(i.occurred_on)}</td><td><strong>{i.title}</strong></td><td>{i.site || '—'}</td><td>{INCIDENT_KINDS[i.kind]}</td>
+                  <td className={ms.hideSm}>{formatDate(i.occurred_on)}</td><td><strong>{i.title}</strong></td><td className={ms.hideSm}>{i.site || '—'}</td><td className={ms.hideSm}>{INCIDENT_KINDS[i.kind]}</td>
                   <td><span className={`badge ${SEVERITY_BADGE[i.severity]}`}>{i.severity}</span></td>
-                  <td style={{ textAlign: 'right' }}>{i.people_hurt}</td><td style={{ textAlign: 'right' }}>{i.lost_days}</td>
-                  <td>{i.actions.length === 0 ? <span className="muted">None</span> : `${i.actions.length - open} of ${i.actions.length} done`}</td>
-                  <td><span className={`badge ${i.status === 'closed' ? 'success' : ''}`}>{i.status}</span></td>
-                  <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}><button className="link" onClick={() => setActionsFor(i)}>Actions</button>{' '}<button className="link" onClick={() => setEditing(i)}>Edit</button></td>
+                  <td className={`num ${ms.hideSm}`}>{i.people_hurt}</td><td className={`num ${ms.hideSm}`}>{i.lost_days}</td>
+                  <td className={ms.hideSm}>{i.actions.length === 0 ? <span className="muted">None</span> : `${i.actions.length - open} of ${i.actions.length} done`}</td>
+                  <td className={ms.hideSm}><span className={`badge ${i.status === 'closed' ? 'success' : ''}`}>{i.status}</span></td>
+                  <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}><button type="button" className="link" aria-label={`Actions for ${i.title}`} onClick={() => setActionsFor(i)}>Actions</button>{' '}<button type="button" className="link" aria-label={`Edit ${i.title}`} onClick={() => setEditing(i)}>Edit</button></td>
                 </tr>
               );
             })}</tbody>
@@ -337,8 +387,8 @@ function IncidentActions({ incident, onClose, onChanged }: { incident: any; onCl
           <div className="table-wrap"><table><thead><tr><th>Action</th><th>Who</th><th>Due</th><th /></tr></thead>
             <tbody>{incident.actions.map((a: any) => (
               <tr key={a.id}><td>{a.done_on ? <s>{a.action}</s> : a.action}</td><td>{a.owner_name || '—'}</td>
-                <td>{a.due_on ? <span className={!a.done_on && a.due_on < today() ? 'badge danger' : ''}>{formatDate(a.due_on)}</span> : '—'}</td>
-                <td style={{ textAlign: 'right' }}><button className="link" disabled={busy} onClick={() => toggle(a)}>{a.done_on ? 'Reopen' : 'Mark done'}</button></td></tr>
+                <td>{a.due_on ? <span className={!a.done_on && a.due_on < today() ? 'badge danger' : ''}>{!a.done_on && a.due_on < today() ? 'Overdue · ' : ''}{formatDate(a.due_on)}</span> : '—'}</td>
+                <td className="num"><button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => toggle(a)}>{a.done_on ? 'Reopen' : 'Mark done'}</button></td></tr>
             ))}</tbody></table></div>
         )}
         <form className="stack" onSubmit={add}>
@@ -347,7 +397,7 @@ function IncidentActions({ incident, onClose, onChanged }: { incident: any; onCl
             <label>Who<input value={form.owner} onChange={set('owner')} maxLength={120} /></label>
             <label>Due<input type="date" value={form.due} onChange={set('due')} /></label>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}><button className="primary" disabled={busy}>Add action</button></div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end' }}><button className="primary" disabled={busy} aria-busy={busy || undefined}>Add action</button></div>
         </form>
       </div>
     </Modal>
@@ -372,33 +422,35 @@ function Royalties({ data, reload, range }: P & { range: { from: string; to: str
         <p className="muted" style={{ margin: 0 }}>Enter each royalty, levy or tax exactly as your licence, lease or the law sets it. GET-LY does not supply rates. Posting records Royalties and Levies (expense) against Royalties and Levies Payable; pay it later as a normal bill or payment.</p>
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>{data.can_post && <button onClick={() => setEditing({ basis: 'percent_of_value', active: true })}>New rule</button>}</div>
         {data.levy_rules.length === 0 ? <p className="muted">No rules yet.</p> : (
-          <div className="table-wrap"><table><thead><tr><th>Name</th><th>Applies to</th><th>Worked out as</th><th>Paid to</th><th>Status</th><th /></tr></thead>
+          <div className="table-wrap"><table><thead><tr><th>Name</th><th className={ms.hideSm}>Applies to</th><th>Worked out as</th><th className={ms.hideSm}>Paid to</th><th className={ms.hideSm}>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>{data.levy_rules.map((r: any) => (
-              <tr key={r.id}><td><strong>{r.name}</strong></td><td>{r.site || 'All sites'}</td>
+              <tr key={r.id}><td><strong>{r.name}</strong></td><td className={ms.hideSm}>{r.site || 'All sites'}</td>
                 <td>{r.basis === 'per_unit' ? `${money(r.rate)} per unit produced` : `${num(r.rate)}% of production value`}</td>
-                <td>{r.payable_to || '—'}</td><td><span className={`badge ${r.active ? 'success' : ''}`}>{r.active ? 'On' : 'Off'}</span></td>
-                <td style={{ textAlign: 'right' }}>{data.can_post && <button className="link" onClick={() => setEditing(r)}>Edit</button>}</td></tr>
+                <td className={ms.hideSm}>{r.payable_to || '—'}</td><td className={ms.hideSm}><span className={`badge ${r.active ? 'success' : ''}`}>{r.active ? 'On' : 'Off'}</span></td>
+                <td className="num">{data.can_post && <button type="button" className="link" aria-label={`Edit ${r.name}`} onClick={() => setEditing(r)}>Edit</button>}</td></tr>
             ))}</tbody></table></div>
         )}
       </div>
       <div className="card stack">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <strong>Production {formatDate(range.from)} to {formatDate(range.to)} not yet charged</strong>
-          <button disabled={busy || data.levy_rules.length === 0} onClick={work}>Work it out</button>
+          <button type="button" disabled={busy || data.levy_rules.length === 0} aria-busy={busy || undefined} onClick={work}>Work it out</button>
         </div>
+        <div aria-live="polite">
         {preview && (preview.lines.length === 0 ? <p className="muted">Nothing new to charge in this period.</p> : (
           <>
-            <div className="table-wrap"><table><thead><tr><th>Rule</th><th>Site</th><th style={{ textAlign: 'right' }}>Quantity</th><th style={{ textAlign: 'right' }}>Value</th><th style={{ textAlign: 'right' }}>Amount</th></tr></thead>
-              <tbody>{preview.lines.map((l: any, i: number) => <tr key={i}><td>{l.rule}</td><td>{l.site}</td><td style={{ textAlign: 'right' }}>{qty(l.quantity)} {l.unit}</td><td style={{ textAlign: 'right' }}>{money(l.value)}</td><td style={{ textAlign: 'right' }}>{money(l.amount)}</td></tr>)}
-                <tr><td colSpan={4}><strong>Total</strong></td><td style={{ textAlign: 'right' }}><strong>{money(preview.total)}</strong></td></tr></tbody></table></div>
-            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>{data.can_post ? <button className="primary" disabled={busy} onClick={post}>Post to the books</button> : <span className="muted">An owner or admin posts this.</span>}</div>
+            <div className="table-wrap"><table><thead><tr><th>Rule</th><th className={ms.hideSm}>Site</th><th className="num">Quantity</th><th className="num">Value</th><th className="num">Amount</th></tr></thead>
+              <tbody>{preview.lines.map((l: any, i: number) => <tr key={i}><td>{l.rule}</td><td className={ms.hideSm}>{l.site}</td><td className="num">{qty(l.quantity)} {l.unit}</td><td className="num">{money(l.value)}</td><td className="num">{money(l.amount)}</td></tr>)}
+                <tr><td colSpan={3}><strong>Total</strong></td><td className={ms.hideSm} /><td className="num"><strong>{money(preview.total)}</strong></td></tr></tbody></table></div>
+            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>{data.can_post ? <button type="button" className="primary" disabled={busy} aria-busy={busy || undefined} onClick={post}>Post to the books</button> : <span className="muted">An owner or admin posts this.</span>}</div>
           </>
         ))}
+        </div>
       </div>
       {data.levy_runs.length > 0 && (
         <div className="card table-wrap"><h3 style={{ marginTop: 0 }}>Posted</h3>
-          <table><thead><tr><th>Period</th><th>Posted on</th><th style={{ textAlign: 'right' }}>Total</th></tr></thead>
-            <tbody>{data.levy_runs.map((r: any) => <tr key={r.id}><td>{formatDate(r.period_from)} to {formatDate(r.period_to)}</td><td>{formatDate(r.created_at)}</td><td style={{ textAlign: 'right' }}>{money(r.total)}</td></tr>)}</tbody></table></div>
+          <table><thead><tr><th>Period</th><th>Posted on</th><th className="num">Total</th></tr></thead>
+            <tbody>{data.levy_runs.map((r: any) => <tr key={r.id}><td>{formatDate(r.period_from)} to {formatDate(r.period_to)}</td><td>{formatDate(r.created_at)}</td><td className="num">{money(r.total)}</td></tr>)}</tbody></table></div>
       )}
       {editing && <LevyForm row={editing} sites={data.sites} onClose={() => setEditing(null)} onSaved={reload} />}
     </div>
@@ -444,32 +496,35 @@ function Meters({ data, reload }: P) {
     if (!window.confirm(`Send an invoice to ${c.name} for about ${money(c.amount)} of unbilled readings? It goes to receivables straight away.`)) return;
     try { await rpc('mfg', 'res_energy_invoice', { p_customer: c.id }); toast.success(`Invoice sent to ${c.name}`); await reload(); } catch (err: any) { toast.error(err.message); }
   });
+  const unbilled = byCustomer.reduce((sum, c) => sum + c.amount, 0);
   return (
     <div className="stack">
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>{data.can_post && <button className="primary" disabled={data.customers.length === 0} onClick={() => setEditing({ unit: 'kWh', multiplier: 1, opening_reading: 0, active: true })}>New meter</button>}</div>
-      {data.meters.length === 0 ? <div className="card"><EmptyState icon="manufacturing" title="No meters yet" line="Add a meter for each customer or offtaker you sell energy to, with the agreed price per unit. Readings then turn into invoices." /></div> : (
+      {unbilled > 0 && <Attention title="Ready to bill" items={[{ key: 'bill', tag: 'Unbilled', text: <>{money(unbilled)} of readings across {byCustomer.filter((c) => c.amount > 0).length} customers not yet invoiced</> }]} />}
+      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>{data.can_post && <button type="button" className="primary" disabled={data.customers.length === 0} onClick={() => setEditing({ unit: 'kWh', multiplier: 1, opening_reading: 0, active: true })}>New meter</button>}</div>
+      {data.meters.length === 0 ? <div className="card"><EmptyState icon="manufacturing" title="No meters yet" line={data.customers.length === 0 ? 'Add a customer in Sales first, then a meter for each one you sell energy to.' : 'Add a meter for each customer or offtaker you sell energy to, with the agreed price per unit. Readings then turn into invoices.'}
+        action={data.can_post && data.customers.length > 0 ? { label: 'New meter', onClick: () => setEditing({ unit: 'kWh', multiplier: 1, opening_reading: 0, active: true }) } : undefined} /></div> : (
         <>
           <div className="card table-wrap">
-            <table><thead><tr><th>Meter</th><th>Customer</th><th>Site</th><th style={{ textAlign: 'right' }}>Price per unit</th><th style={{ textAlign: 'right' }}>Last reading</th><th style={{ textAlign: 'right' }}>Unbilled</th><th /></tr></thead>
+            <table><thead><tr><th>Meter</th><th>Customer</th><th className={ms.hideSm}>Site</th><th className={`num ${ms.hideSm}`}>Price per unit</th><th className={`num ${ms.hideSm}`}>Last reading</th><th className="num">Unbilled</th><th /></tr></thead>
               <tbody>{data.meters.map((m: any) => (
-                <tr key={m.id}><td><strong>{m.name}</strong>{num(m.multiplier) !== 1 && <span className="muted"> × {num(m.multiplier)}</span>}</td><td>{m.customer}</td><td>{m.site || '—'}</td>
-                  <td style={{ textAlign: 'right' }}>{money(m.tariff)}/{m.unit}</td>
-                  <td style={{ textAlign: 'right' }}>{m.last_reading == null ? <span className="muted">Opening {qty(m.opening_reading)}</span> : <>{qty(m.last_reading)} <span className="muted">{formatDate(m.last_read_on)}</span></>}</td>
-                  <td style={{ textAlign: 'right' }}>{qty(m.unbilled)} {m.unit}</td>
-                  <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}><button className="link" onClick={() => setReading(m)}>Add reading</button>{data.can_post && <>{' '}<button className="link" onClick={() => setEditing(m)}>Edit</button></>}</td></tr>
+                <tr key={m.id}><td><strong>{m.name}</strong>{num(m.multiplier) !== 1 && <span className="muted"> × {num(m.multiplier)}</span>}</td><td>{m.customer}</td><td className={ms.hideSm}>{m.site || '—'}</td>
+                  <td className={`num ${ms.hideSm}`}>{money(m.tariff)}/{m.unit}</td>
+                  <td className={`num ${ms.hideSm}`}>{m.last_reading == null ? <span className="muted">Opening {qty(m.opening_reading)}</span> : <>{qty(m.last_reading)} <span className="muted">{formatDate(m.last_read_on)}</span></>}</td>
+                  <td className="num">{qty(m.unbilled)} {m.unit}</td>
+                  <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}><button type="button" className="link" aria-label={`Add reading for ${m.name}`} onClick={() => setReading(m)}>Add reading</button>{data.can_post && <>{' '}<button type="button" className="link" aria-label={`Edit ${m.name}`} onClick={() => setEditing(m)}>Edit</button></>}</td></tr>
               ))}</tbody></table>
           </div>
           <div className="card table-wrap"><h3 style={{ marginTop: 0 }}>Ready to bill</h3>
-            <table><thead><tr><th>Customer</th><th style={{ textAlign: 'right' }}>Unbilled amount</th><th /></tr></thead>
-              <tbody>{byCustomer.map((c) => <tr key={c.id}><td>{c.name}</td><td style={{ textAlign: 'right' }}>{money(c.amount)}</td>
-                <td style={{ textAlign: 'right' }}>{c.amount > 0 && (data.can_post ? <button className="link" disabled={busy} onClick={() => bill(c)}>Send invoice</button> : <span className="muted">An owner or admin bills</span>)}</td></tr>)}</tbody></table>
+            <table><thead><tr><th>Customer</th><th className="num">Unbilled amount</th><th /></tr></thead>
+              <tbody>{byCustomer.map((c) => <tr key={c.id}><td>{c.name}</td><td className="num">{money(c.amount)}</td>
+                <td className="num">{c.amount > 0 && (data.can_post ? <button type="button" className="link" disabled={busy} aria-busy={busy || undefined} aria-label={`Send invoice to ${c.name}`} onClick={() => bill(c)}>Send invoice</button> : <span className="muted">An owner or admin bills</span>)}</td></tr>)}</tbody></table>
           </div>
         </>
       )}
       {data.readings.length > 0 && (
         <div className="card table-wrap"><h3 style={{ marginTop: 0 }}>Readings</h3>
-          <table><thead><tr><th>Date</th><th>Meter</th><th style={{ textAlign: 'right' }}>Previous</th><th style={{ textAlign: 'right' }}>Reading</th><th style={{ textAlign: 'right' }}>Used</th><th>Billed</th></tr></thead>
-            <tbody>{data.readings.map((r: any) => <tr key={r.id}><td>{formatDate(r.read_on)}</td><td>{r.meter}</td><td style={{ textAlign: 'right' }}>{qty(r.previous)}</td><td style={{ textAlign: 'right' }}>{qty(r.reading)}</td><td style={{ textAlign: 'right' }}>{qty(r.consumption)} {r.unit}</td>
+          <table><thead><tr><th>Date</th><th>Meter</th><th className={`num ${ms.hideSm}`}>Previous</th><th className={`num ${ms.hideSm}`}>Reading</th><th className="num">Used</th><th>Billed</th></tr></thead>
+            <tbody>{data.readings.map((r: any) => <tr key={r.id}><td>{formatDate(r.read_on)}</td><td>{r.meter}</td><td className={`num ${ms.hideSm}`}>{qty(r.previous)}</td><td className={`num ${ms.hideSm}`}>{qty(r.reading)}</td><td className="num">{qty(r.consumption)} {r.unit}</td>
               <td>{r.invoice_id ? <a href={`/saas/accounting/invoice/${r.invoice_id}`}>Invoiced</a> : <span className="muted">Not yet</span>}</td></tr>)}</tbody></table></div>
       )}
       {editing && <MeterForm row={editing} data={data} onClose={() => setEditing(null)} onSaved={reload} />}

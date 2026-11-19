@@ -8,7 +8,8 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import ManufacturingNav from '@/components/ManufacturingNav';
 import { BomForm, BomMode } from '@/components/MfgBomForms';
-import { ECO_STATUS, Status, minutes, qty, ref, useLookups } from '@/components/MfgKit';
+import { Attention, ECO_STATUS, Status, minutes, qty, ref, useLookups, withCount } from '@/components/MfgKit';
+import Segmented from '@/components/ui/Segmented';
 import { SkeletonTable, SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
@@ -34,6 +35,8 @@ function BomsApp() {
   const [error, setError] = useState('');
   const [tab, setTab] = useState<'boms' | 'changes'>('boms');
   const [search, setSearch] = useState('');
+  const [kind, setKind] = useState<'all' | 'normal' | 'kit'>('all');
+  const [ecoShow, setEcoShow] = useState<'open' | 'all'>('open');
   const [openBom, setOpenBom] = useState<string | null>(null);
   const [openEco, setOpenEco] = useState<string | null>(null);
   const [tree, setTree] = useState<any>(null);
@@ -83,20 +86,27 @@ function BomsApp() {
   });
 
   // One row per product: its active version (or newest) and how many versions it has
-  const products = useMemo(() => {
-    const words = search.trim().toLowerCase();
+  const allProducts = useMemo(() => {
     const byItem = new Map<string, any[]>();
     for (const b of boms || []) byItem.set(b.item_id, [...(byItem.get(b.item_id) || []), b]);
     return Array.from(byItem.entries())
-      .map(([itemId, versions]) => ({ itemId, versions, main: versions.find((v) => v.active) || versions[0] }))
+      .map(([itemId, versions]) => ({ itemId, versions, main: versions.find((v) => v.active) || versions[0] }));
+  }, [boms]);
+  const products = useMemo(() => {
+    const words = search.trim().toLowerCase();
+    return allProducts
+      .filter((row) => kind === 'all' || row.main.kind === kind)
       .filter((row) => !words || lookups.itemName(row.itemId).toLowerCase().includes(words))
       .sort((a, b) => lookups.itemName(a.itemId).localeCompare(lookups.itemName(b.itemId)));
-  }, [boms, search, lookups.items]);
+  }, [allProducts, kind, search, lookups.items]);
 
   const bom = (boms || []).find((b) => b.id === openBom);
   const inUse = (id: string) => orders.some((o) => o.bom_id === id && o.status !== 'draft') || ecos.some((e) => e.bom_id === id || e.new_bom_id === id);
   const eco = ecos.find((e) => e.id === openEco);
   const waiting = ecos.filter((e) => e.status === 'proposed' || e.status === 'approved').length;
+  const shownEcos = ecoShow === 'open' ? ecos.filter((e) => e.status === 'proposed' || e.status === 'approved') : ecos;
+  const noActive = allProducts.filter((row) => !row.main.active);
+  const clear = () => { setSearch(''); setKind('all'); };
 
   const closeBom = () => {
     setOpenBom(null);
@@ -182,7 +192,7 @@ function BomsApp() {
   const versionsOf = bom ? (boms || []).filter((b) => b.item_id === bom.item_id) : [];
 
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <ManufacturingNav />
       <div className="page-head">
         <div>
@@ -193,6 +203,23 @@ function BomsApp() {
       </div>
 
       <ErrorNotice message={error} onRetry={() => load()} />
+
+      {boms && (
+        <Attention items={[
+          ...ecos.filter((e) => e.status === 'proposed').map((e) => ({
+            key: `eco-${e.id}`, tag: 'Waiting for approval', text: <>{ref('ECO', e.number)} · {e.title}</>,
+            onClick: () => { setTab('changes'); setOpenEco(e.id); }, action: 'Review'
+          })),
+          ...ecos.filter((e) => e.status === 'approved').map((e) => ({
+            key: `apply-${e.id}`, tag: 'Approved, not applied', text: <>{ref('ECO', e.number)} · {e.title}</>,
+            onClick: () => { setTab('changes'); setOpenEco(e.id); }, action: 'Apply'
+          })),
+          ...noActive.map((row) => ({
+            key: `none-${row.itemId}`, tag: 'No version in use', text: <>{lookups.itemName(row.itemId)} cannot be ordered until a version is in use</>,
+            onClick: () => setOpenBom(row.main.id), action: 'Choose version'
+          }))
+        ]} />
+      )}
 
       <div className="tabs" role="tablist">
         <button role="tab" aria-selected={tab === 'boms'} className={tab === 'boms' ? 'active' : ''} onClick={() => setTab('boms')}>Products</button>
@@ -212,11 +239,20 @@ function BomsApp() {
           <>
             <div className={s.toolbar}>
               <input type="search" aria-label="Search products" placeholder="Search products" value={search} onChange={(e) => setSearch(e.target.value)} />
-              <span className={s.toolbarEnd}>{products.length} {products.length === 1 ? 'product' : 'products'}</span>
+              <Segmented label="Type" value={kind} onChange={setKind} options={[
+                { value: 'all', label: withCount('All', allProducts.length) },
+                { value: 'normal', label: withCount('Made', allProducts.filter((row) => row.main.kind !== 'kit').length) },
+                { value: 'kit', label: withCount('Kits', allProducts.filter((row) => row.main.kind === 'kit').length) }
+              ]} />
+              {(search || kind !== 'all') && <button type="button" className="ghost small" onClick={clear}>Clear filters</button>}
+              <span className={s.toolbarEnd} aria-live="polite">{products.length} {products.length === 1 ? 'product' : 'products'}</span>
             </div>
+            {products.length === 0 ? (
+              <div className="card"><EmptyState compact icon="search" title="No products match" line="Try another word or show every type." action={{ label: 'Clear filters', onClick: clear }} /></div>
+            ) : (
             <div className="card table-wrap">
               <table>
-                <thead><tr><th>Product</th><th>Type</th><th>Batch</th><th>Components</th><th>Steps</th><th>Versions</th></tr></thead>
+                <thead><tr><th>Product</th><th className={s.hideSm}>Type</th><th>Batch</th><th className={s.hideSm}>Components</th><th className={s.hideSm}>Steps</th><th className={s.hideSm}>Versions</th></tr></thead>
                 <tbody>
                   {products.map(({ itemId, versions, main }) => {
                     const stepCount = ops.filter((o) => o.bom_id === main.id).length;
@@ -226,20 +262,21 @@ function BomsApp() {
                         <td className="wrap">
                           <div className={s.name}>
                             <button type="button" className="link" style={{ textAlign: 'left', fontWeight: 600 }} onClick={(e) => { e.stopPropagation(); setOpenBom(main.id); }}>{lookups.itemName(itemId)}</button>
-                            <span className={s.ref}>{main.active ? `Version ${main.version} in use` : 'No active version'}</span>
+                            <span className={main.active ? s.ref : s.late}>{main.active ? `Version ${main.version} in use` : 'No version in use'}</span>
                           </div>
                         </td>
-                        <td>{main.kind === 'kit' ? <span className="badge">Kit</span> : <span className="badge scheduled">Made</span>}</td>
+                        <td className={s.hideSm}>{main.kind === 'kit' ? <span className="badge">Kit</span> : <span className="badge scheduled">Made</span>}</td>
                         <td>{qty(main.output_qty)} {lookups.item(itemId)?.unit || ''}</td>
-                        <td>{lines.filter((l) => l.bom_id === main.id).length}</td>
-                        <td>{stepCount ? `${stepCount} · ${minutes(mins)}` : <span className="muted">—</span>}</td>
-                        <td>{versions.length}</td>
+                        <td className={`num ${s.hideSm}`}>{lines.filter((l) => l.bom_id === main.id).length}</td>
+                        <td className={s.hideSm}>{stepCount ? `${stepCount} · ${minutes(mins)}` : <span className="muted">—</span>}</td>
+                        <td className={`num ${s.hideSm}`}>{versions.length}</td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
             </div>
+            )}
           </>
         )
       ) : !boms ? <SkeletonTable rows={3} columns={4} /> : ecos.length === 0 ? (
@@ -249,11 +286,21 @@ function BomsApp() {
             action={boms.length ? { label: 'Open a bill of materials', onClick: () => { setTab('boms'); setOpenBom((boms.find((b) => b.active) || boms[0]).id); } } : undefined} />
         </div>
       ) : (
+        <>
+        <div className={s.toolbar}>
+          <Segmented label="Show changes" value={ecoShow} onChange={setEcoShow} options={[
+            { value: 'open', label: withCount('To decide or apply', waiting) },
+            { value: 'all', label: withCount('All', ecos.length) }
+          ]} />
+        </div>
+        {shownEcos.length === 0 ? (
+          <div className="card"><EmptyState compact tone="done" icon="inbox" title="Nothing waiting" line="Every proposed change has been decided and applied." action={{ label: 'Show all changes', onClick: () => setEcoShow('all') }} /></div>
+        ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Change</th><th>Product</th><th>Status</th><th>Proposed</th></tr></thead>
+            <thead><tr><th>Change</th><th className={s.hideSm}>Product</th><th>Status</th><th className={s.hideSm}>Proposed</th></tr></thead>
             <tbody>
-              {ecos.map((row) => {
+              {shownEcos.map((row) => {
                 const base = (boms || []).find((b) => b.id === row.bom_id);
                 return (
                   <tr key={row.id} className={s.clickRow} onClick={() => setOpenEco(row.id)}>
@@ -263,15 +310,17 @@ function BomsApp() {
                         <span className={s.ref}>{ref('ECO', row.number)}</span>
                       </div>
                     </td>
-                    <td className="wrap">{base ? `${lookups.itemName(base.item_id)} v${base.version}` : '—'}</td>
+                    <td className={`wrap ${s.hideSm}`}>{base ? `${lookups.itemName(base.item_id)} v${base.version}` : '—'}</td>
                     <td><Status map={ECO_STATUS} value={row.status} /></td>
-                    <td>{formatDate(row.proposed_at)}</td>
+                    <td className={s.hideSm}>{formatDate(row.proposed_at)}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </div>
+        )}
+        </>
       )}
 
       <Drawer open={!!bom} onClose={closeBom} width={600}
@@ -279,7 +328,7 @@ function BomsApp() {
         subtitle={bom ? `Version ${bom.version}${bom.active ? ' · in use' : ''} · one batch makes ${qty(bom.output_qty)}` : undefined}
         footer={bom && canEdit ? (
           <div className="row-actions" style={{ flexWrap: 'wrap', justifyContent: 'flex-start' }}>
-            {!bom.active && <button type="button" className="primary" disabled={busy} onClick={() => activate(bom.id)}>Use this version</button>}
+            {!bom.active && <button type="button" className="primary" disabled={busy} aria-busy={busy || undefined} onClick={() => activate(bom.id)}>Use this version</button>}
             {!inUse(bom.id) && <button type="button" onClick={() => setForm({ mode: 'edit', source: source(bom) })}>Edit</button>}
             <button type="button" onClick={() => setForm({ mode: 'version', source: source(bom) })}>New version</button>
             {bom.kind === 'normal' && <button type="button" onClick={() => setForm({ mode: 'eco', source: { ...source(bom), bom_id: bom.id, id: undefined, title: '', reason: '' } })}>Propose a change</button>}
@@ -341,9 +390,9 @@ function BomsApp() {
         subtitle={eco ? `${ref('ECO', eco.number)} · ${ECO_STATUS[eco.status]?.[0] || eco.status}` : undefined}
         footer={eco && canEdit ? (
           <div className="row-actions" style={{ flexWrap: 'wrap', justifyContent: 'flex-start' }}>
-            {eco.status === 'proposed' && isManager && <button type="button" className="primary" disabled={busy} onClick={() => decide(true)}>Approve</button>}
-            {eco.status === 'proposed' && isManager && <button type="button" className="danger" disabled={busy} onClick={() => decide(false)}>Reject</button>}
-            {eco.status === 'approved' && isManager && <button type="button" className="primary" disabled={busy} onClick={apply}>Apply as new version</button>}
+            {eco.status === 'proposed' && isManager && <button type="button" className="primary" disabled={busy} aria-busy={busy || undefined} onClick={() => decide(true)}>Approve</button>}
+            {eco.status === 'proposed' && isManager && <button type="button" className="danger" disabled={busy} aria-busy={busy || undefined} onClick={() => decide(false)}>Reject</button>}
+            {eco.status === 'approved' && isManager && <button type="button" className="primary" disabled={busy} aria-busy={busy || undefined} onClick={apply}>Apply as new version</button>}
             {eco.status === 'proposed' && (
               <button type="button" onClick={() => {
                 const base = (boms || []).find((b) => b.id === eco.bom_id);

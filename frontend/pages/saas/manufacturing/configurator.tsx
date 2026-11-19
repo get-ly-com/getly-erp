@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import ManufacturingNav from '@/components/ManufacturingNav';
 import { ItemSelect, qty, text, useLookups } from '@/components/MfgKit';
@@ -46,7 +47,7 @@ function ConfiguratorApp() {
   const product = (products || []).find((p) => p.id === chosen);
 
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <ManufacturingNav />
       <div className="page-head">
         <div>
@@ -55,7 +56,7 @@ function ConfiguratorApp() {
         </div>
         {canEdit && <button type="button" onClick={() => setEditing({})}>New configurable product</button>}
       </div>
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
       {products === null ? <div className="card"><SkeletonTable rows={3} columns={3} /></div> : products.length === 0 ? (
         <div className="card"><EmptyState icon="manufacturing" title="No configurable products yet" line="Start with a product that has a bill of materials, then add option groups like Size, Finish or Motor, each with a price add-on and the parts it adds."
           action={canEdit ? { label: 'New configurable product', onClick: () => setEditing({}) } : undefined} /></div>
@@ -67,7 +68,7 @@ function ConfiguratorApp() {
                 {products.map((p) => <option key={p.id} value={p.id}>{p.name}{p.active ? '' : ' (paused)'}</option>)}
               </select>
             </label>
-            {canEdit && product && <button type="button" onClick={() => setEditing(product)}>Edit options</button>}
+            {canEdit && product && <button type="button" id="cfg-edit" onClick={() => setEditing(product)}>Edit options</button>}
           </div>
           {product && <Builder key={product.id} product={product} options={options.filter((o) => o.product_id === product.id)} canEdit={!!canEdit} />}
         </>
@@ -121,7 +122,10 @@ function Builder({ product, options, canEdit }: { product: any; options: any[]; 
 
   return (
     <div className="card stack">
-      {groups.length === 0 && <p className="muted">This product has no options yet.</p>}
+      {groups.length === 0 && (
+        <EmptyState compact icon="manufacturing" title="No options yet" line="Add option groups like Size or Finish so people can build this product."
+          action={canEdit ? { label: 'Edit options', onClick: () => document.getElementById('cfg-edit')?.click() } : undefined} />
+      )}
       <div className="form-grid">
         {groups.map(([group, list]) => (
           <label key={group}>{group}{product.required_groups?.includes(group) ? '' : ' (optional)'}
@@ -134,22 +138,27 @@ function Builder({ product, options, canEdit }: { product: any; options: any[]; 
         <label>Quantity<input type="number" min={1} value={count} onChange={(e) => setCount(e.target.value)} /></label>
       </div>
       {check && (
-        <div className={s.tiles}>
+        <div className={s.tiles} aria-live="polite">
           <div className={`${s.tile} ${check.ok ? s.tileGood : s.tileWarn}`}>
-            <span className={s.tileLabel}>{check.ok ? 'Ready to quote' : 'Not buildable yet'}</span>
+            <span className={s.tileLabel}>{check.ok ? '✓ Ready to quote' : '! Not buildable yet'}</span>
             <span className={s.tileValue}>{money(check.total ?? 0)}</span>
             <span className={s.tileNote}>{money(check.unit_price ?? 0)} each · {check.summary}</span>
           </div>
         </div>
       )}
-      {check?.problems?.length > 0 && <ul className="error" role="alert">{check.problems.map((p: string) => <li key={p}>{p}</li>)}</ul>}
+      {check?.problems?.length > 0 && (
+        <section className={`${s.attention} ${s.attnDanger}`} aria-label="What stops this build" role="alert">
+          <span className={s.attnHead}><span aria-hidden="true">!</span> Fix {check.problems.length === 1 ? 'this' : `these ${check.problems.length}`} to quote</span>
+          <ul className={s.attnList}>{check.problems.map((p: string) => <li key={p}>{p}</li>)}</ul>
+        </section>
+      )}
       {canEdit && check?.ok && (
         <form onSubmit={make} className={s.toolbar}>
           <select required aria-label="Customer contact" value={contact} onChange={(e) => setContact(e.target.value)}>
             <option value="">Choose who the quote is for</option>
             {contacts.map((c) => <option key={c.id} value={c.id}>{c.name}{c.email ? ` · ${c.email}` : ''}</option>)}
           </select>
-          <button className="primary" disabled={busy}>Make quote and bill of materials</button>
+          <button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Making…' : 'Make quote and bill of materials'}</button>
           {made && <Link href={`/saas/crm/quote/${made.quote_id}`}>Open {made.quote_number}</Link>}
           {made?.bom_id && <Link href="/saas/manufacturing/boms">See BOM version {made.bom_version}</Link>}
         </form>
@@ -237,8 +246,8 @@ function ProductForm({ product, options, rules, lookups, onClose, onSaved }: { p
         ))}
         <button type="button" onClick={() => setRuleRows([...ruleRows, { kind: 'excludes', option: '', other: '' }])}>Add a rule</button>
         <p className="muted">{qty(rows_.length)} options. The bill of materials for each build starts from the product&apos;s active one.</p>
-        {error && <p className="error" role="alert">{error}</p>}
-        <div className="form-actions"><button className="primary" disabled={busy}>Save product</button><button type="button" onClick={onClose}>Cancel</button></div>
+        <ErrorNotice message={error} />
+        <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy || undefined}>Save product</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import ManufacturingNav from '@/components/ManufacturingNav';
 import { ItemSelect, text, useLookups } from '@/components/MfgKit';
@@ -38,7 +39,7 @@ function CalculatorApp() {
   const formula = (formulas || []).find((f) => f.id === chosen);
 
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <ManufacturingNav />
       <div className="page-head">
         <div>
@@ -47,7 +48,7 @@ function CalculatorApp() {
         </div>
         {canEdit && <button type="button" onClick={() => setEditing({})}>New price formula</button>}
       </div>
-      {error && <p className="error" role="alert">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
       {formulas === null ? <div className="card"><SkeletonTable rows={3} columns={3} /></div> : formulas.length === 0 ? (
         <div className="card"><EmptyState icon="manufacturing" title="No price formulas yet" line="Set your setup fee, price per square metre for each material, price per colour and quantity discounts once. Every quote after that takes seconds."
           action={canEdit ? { label: 'New price formula', onClick: () => setEditing({}) } : undefined} /></div>
@@ -115,8 +116,8 @@ function Calculator({ formula, canEdit }: { formula: any; canEdit: boolean }) {
   return (
     <div className="card stack">
       <div className="form-grid">
-        <label>Width ({formula.size_unit})<input inputMode="decimal" value={input.width} onChange={(e) => setInput({ ...input, width: e.target.value })} /></label>
-        <label>Height ({formula.size_unit})<input inputMode="decimal" value={input.height} onChange={(e) => setInput({ ...input, height: e.target.value })} /></label>
+        <label>Width ({formula.size_unit})<input required inputMode="decimal" value={input.width} onChange={(e) => setInput({ ...input, width: e.target.value })} /></label>
+        <label>Height ({formula.size_unit})<input required inputMode="decimal" value={input.height} onChange={(e) => setInput({ ...input, height: e.target.value })} /></label>
         <label>Material
           <select value={input.material} onChange={(e) => setInput({ ...input, material: e.target.value })}>
             {(formula.materials || []).map((m: any) => <option key={m.name} value={m.name}>{m.name}</option>)}
@@ -125,9 +126,20 @@ function Calculator({ formula, canEdit }: { formula: any; canEdit: boolean }) {
         <label>Colours<input type="number" min={0} max={formula.max_colours} value={input.colours} onChange={(e) => setInput({ ...input, colours: e.target.value })} /></label>
         <label>Quantity<input type="number" min={1} value={input.quantity} onChange={(e) => setInput({ ...input, quantity: e.target.value })} /></label>
       </div>
-      {problem && <p className="error" role="alert">{problem}</p>}
+      <ErrorNotice message={problem} />
+      {!result && !problem && <p className="muted" style={{ margin: 0 }}>Enter a width, height and quantity to see the price.</p>}
+      {result && (() => {
+        const next = (formula.qty_breaks || []).map((b: any) => ({ min: Number(b.min_qty), pct: Number(b.discount_pct) }))
+          .filter((b: any) => b.min > Number(input.quantity) && b.pct > Number(result.discount_pct)).sort((a: any, b: any) => a.min - b.min)[0];
+        return next ? (
+          <div className={s.attention} role="note">
+            <span className={s.attnHead}><span aria-hidden="true">!</span> Order {(next.min - Number(input.quantity)).toLocaleString()} more to reach {next.min.toLocaleString()} and get {next.pct}% off</span>
+            <ul className={s.attnList}><li><button type="button" onClick={() => setInput({ ...input, quantity: String(next.min) })}>Price {next.min.toLocaleString()} instead</button></li></ul>
+          </div>
+        ) : null;
+      })()}
       {result && (
-        <div className={s.tiles}>
+        <div className={s.tiles} aria-live="polite">
           <div className={s.tile}><span className={s.tileLabel}>Total</span><span className={s.tileValue}>{money(result.total)}</span><span className={s.tileNote}>{result.min_charge_applied ? 'Minimum charge applies' : `${money(result.unit_price)} each`}</span></div>
           <div className={s.tile}><span className={s.tileLabel}>Per piece before discount</span><span className={s.tileValue}>{money(result.per_piece)}</span><span className={s.tileNote}>{Number(result.area).toFixed(4)} {result.area_unit} each</span></div>
           <div className={s.tile}><span className={s.tileLabel}>Quantity discount</span><span className={s.tileValue}>{Number(result.discount_pct)}%</span><span className={s.tileNote}>Setup {money(result.setup_fee)}</span></div>
@@ -139,7 +151,7 @@ function Calculator({ formula, canEdit }: { formula: any; canEdit: boolean }) {
             <option value="">Choose who the quote is for</option>
             {contacts.map((c) => <option key={c.id} value={c.id}>{c.name}{c.email ? ` · ${c.email}` : ''}</option>)}
           </select>
-          <button className="primary" disabled={busy}>Make a quote</button>
+          <button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Making quote…' : 'Make a quote'}</button>
           {made && <Link href={`/saas/crm/quote/${made.quote_id}`}>Open {made.quote_number}</Link>}
         </form>
       )}
@@ -204,8 +216,8 @@ function FormulaForm({ formula, lookups, onClose, onSaved }: { formula?: any; lo
           </div>
         ))}
         <button type="button" onClick={() => setBreaks([...breaks, { min_qty: '', discount_pct: '' }])}>Add a price break</button>
-        {error && <p className="error" role="alert">{error}</p>}
-        <div className="form-actions"><button className="primary" disabled={busy}>Save formula</button><button type="button" onClick={onClose}>Cancel</button></div>
+        <ErrorNotice message={error} />
+        <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy || undefined}>Save formula</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );
