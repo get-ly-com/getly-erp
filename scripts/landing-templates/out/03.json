@@ -338,7 +338,7 @@
      "type": "hero",
      "heading": "Low-carbon power around the clock, on terms you can plan around",
      "text": "For utilities, data centres and heavy industry that need firm low-carbon electricity for many years. Request a call with our commercial team, with no commitment.",
-     "button": "Request a supply call"
+     "button": "Request my supply call"
     },
     {
      "type": "text",
@@ -417,7 +417,7 @@
      "type": "cta",
      "heading": "A first call commits you to nothing",
      "text": "Use the form to arrange a call. We reply [within 3 working days] and keep your details confidential.",
-     "button": "Request a supply call"
+     "button": "Request my supply call"
     },
     {
      "type": "form",
@@ -429,7 +429,7 @@
       "phone",
       "message"
      ],
-     "button": "Request a supply call",
+     "button": "Request my supply call",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1537,7 +1537,7 @@
      "type": "hero",
      "heading": "Get a fair price for every megawatt hour you produce",
      "text": "For independent generators and large buyers who need access to wholesale markets. Talk to our desk about route-to-market and hedging, with no commitment.",
-     "button": "Talk to the trading desk"
+     "button": "Book my trading call"
     },
     {
      "type": "text",
@@ -1616,7 +1616,7 @@
      "type": "cta",
      "heading": "A call costs nothing",
      "text": "Talking to the desk carries no obligation. We reply [within 1 working day].",
-     "button": "Talk to the trading desk"
+     "button": "Book my trading call"
     },
     {
      "type": "form",
@@ -1628,7 +1628,7 @@
       "phone",
       "message"
      ],
-     "button": "Talk to the trading desk",
+     "button": "Book my trading call",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -3390,7 +3390,7 @@
      "type": "hero",
      "heading": "Keep your offshore turbines turning and your campaigns on schedule",
      "text": "For offshore wind developers and operators needing installation, maintenance or marine support. Request a meeting, no obligation.",
-     "button": "Request a meeting"
+     "button": "Book my project meeting"
     },
     {
      "type": "text",
@@ -3469,7 +3469,7 @@
      "type": "cta",
      "heading": "Start the conversation",
      "text": "A meeting carries no obligation. We reply [within 2 working days].",
-     "button": "Request a meeting"
+     "button": "Book my project meeting"
     },
     {
      "type": "form",
@@ -3481,7 +3481,7 @@
       "phone",
       "message"
      ],
-     "button": "Request a meeting",
+     "button": "Book my project meeting",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -3826,7 +3826,7 @@
      "type": "hero",
      "heading": "Power you can forecast years ahead, from the tides",
      "text": "For island communities, ports, utilities and investors looking at tidal power. Request a call with our project team, no commitment.",
-     "button": "Request a partnership call"
+     "button": "Book my partnership call"
     },
     {
      "type": "text",
@@ -3905,7 +3905,7 @@
      "type": "cta",
      "heading": "A call commits you to nothing",
      "text": "Request a call with no obligation. We reply [within 3 working days].",
-     "button": "Request a partnership call"
+     "button": "Book my partnership call"
     },
     {
      "type": "form",
@@ -3917,7 +3917,7 @@
       "phone",
       "message"
      ],
-     "button": "Request a partnership call",
+     "button": "Book my partnership call",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -3935,7 +3935,7 @@
      "type": "hero",
      "heading": "Power offshore equipment and coastal sites from the waves",
      "text": "For fish farms, offshore operators, coastal communities and research groups. Discuss a wave energy pilot, no commitment.",
-     "button": "Discuss a pilot"
+     "button": "Discuss my pilot"
     },
     {
      "type": "text",
@@ -4014,7 +4014,7 @@
      "type": "cta",
      "heading": "Start with a conversation",
      "text": "A pilot discussion carries no obligation. We reply [within 3 working days].",
-     "button": "Discuss a pilot"
+     "button": "Discuss my pilot"
     },
     {
      "type": "form",
@@ -4026,7 +4026,7 @@
       "phone",
       "message"
      ],
-     "button": "Discuss a pilot",
+     "button": "Discuss my pilot",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
