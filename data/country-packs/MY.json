@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "country": "MY",
+  "name": "Malaysia",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "MYR",
+    "languages": [
+      "ms",
+      "en",
+      "zh",
+      "ta"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": null,
+    "week_start": "monday",
+    "timezone": "Asia/Kuala_Lumpur"
+  },
+  "gaap": {
+    "framework": "MFRS (IFRS-equivalent)",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1000",
+      "name": "Cash and bank balances",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Fixed deposits",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1210",
+      "name": "Amount due from related companies",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1250",
+      "name": "Prepayments and deposits",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Input sales tax recoverable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventories",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1800",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1810",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accruals",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries and wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "EPF, SOCSO and EIS payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Sales and service tax payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Provision for income tax",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Bank overdraft and short-term borrowings",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other payables and deposits",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term borrowings",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provision for employee end-of-service benefits",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Administrative and operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Staff costs and salaries",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "SST",
+      "name": "Sales and Service Tax (sales tax and service tax)",
+      "kind": "sales_tax",
+      "filing_frequency": null,
+      "registration_threshold": null,
+      "reverse_charge_b2b": null,
+      "rates": [
+        {
+          "category": "standard",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ]
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": 10,
+      "note": "Withholding tax on services by non-residents; verify rate and treaty relief"
+    },
+    {
+      "service": "non_resident_royalties",
+      "rate": 10,
+      "note": "Verify"
+    },
+    {
+      "service": "non_resident_technical_fees",
+      "rate": 10,
+      "note": "Verify"
+    },
+    {
+      "service": "non_resident_interest",
+      "rate": 15,
+      "note": "Verify"
+    },
+    {
+      "service": "non_resident_directors_fees",
+      "rate": 10,
+      "note": "Verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 24,
+    "threshold": null,
+    "note": "Standard rate for companies; SME tiered rate 15% on first RM150,000 chargeable income (2023-2026 assessment years) and 17% on next RM450,000 — verify for 2027 and later."
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "MyInvois (LHDN)",
+    "from": null,
+    "format": "UBL 2.1 JSON/XML",
+    "aggregator_supported": true
+  },
+  "invoice_requirements": [
+    "seller TIN",
+    "buyer TIN for B2B",
+    "SST registration number if registered",
+    "invoice date and sequential number",
+    "description, quantity, unit price",
+    "tax type and amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "EPF (KWSP) – employer",
+        "employer_pct": 13,
+        "employee_pct": 11
+      },
+      {
+        "name": "SOCSO (PERKESO) – employment injury and invalidity",
+        "employer_pct": null,
+        "employee_pct": null
+      },
+      {
+        "name": "EIS (SIP) – employment insurance",
+        "employer_pct": 0.2,
+        "employee_pct": 0.2
+      }
+    ],
+    "end_of_service": "No statutory end-of-service gratuity for most employees; Employment Act 1955 requires gratuity on termination for certain service periods (verify)",
+    "income_tax": "PCB/MTD monthly tax deduction by LHDN"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-02-01",
+      "name": "Federal Territory Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-06-01",
+      "name": "Agong's Birthday (verify date; often 1st Monday of June)"
+    },
+    {
+      "date": "2027-08-31",
+      "name": "National Day (Merdeka)"
+    },
+    {
+      "date": "2027-09-16",
+      "name": "Malaysia Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "IBG (Interbank GIRO)",
+      "JomPAY",
+      "DuitNow"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://mysst.customs.gov.my",
+    "https://www.hasil.gov.my",
+    "https://www.myinvois.hasil.gov.my",
+    "https://www.kwsp.gov.my",
+    "https://www.perkeso.gov.my"
+  ],
+  "verify_notes": [
+    "SST: the 2025 expansion (sales tax 5%/10% on taxable goods, service tax 6% on prescribed services) is not reflected in numeric rates; verify current standard rates and effective date before use. Left null.",
+    "SST registration threshold and filing frequency unknown; left null.",
+    "Corporate tax SME tiers and threshold field left null/approximate; verify for 2027.",
+    "Withholding rates are approximate; verify treaty relief and rates.",
+    "Holiday list: Agong's Birthday and state holidays vary; Hari Raya, Deepavali, Wesak, CNY and Awal Muharram are lunar and omitted.",
+    "e-invoicing: MyInvois phased rollout by turnover; start date for the 2027 phase unknown, left null.",
+    "Payroll: SOCSO and EIS rates are wage-band based; percentages left null/approximate. Gratuity rule needs verification.",
+    "Fiscal year start, IBAN and payment formats not confirmed; left null or best guess."
+  ]
+}

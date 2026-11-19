@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "country": "NC",
+  "name": "New Caledonia",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "XPF",
+    "languages": [
+      "fr"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Pacific/Noumea"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": "permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "512",
+      "name": "Banques (bank accounts)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "530",
+      "name": "Caisse (cash in hand)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "411",
+      "name": "Clients (trade receivables)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "4456",
+      "name": "TVA déductible (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "409",
+      "name": "Fournisseurs débiteurs (supplier advances)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "486",
+      "name": "Charges constatées d'avance (prepaid expenses)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "31",
+      "name": "Marchandises (goods inventory)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "21",
+      "name": "Immobilisations corporelles (tangible fixed assets)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "28",
+      "name": "Amortissements (accumulated depreciation)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "205",
+      "name": "Logiciels et concessions (intangibles)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "401",
+      "name": "Fournisseurs (trade payables)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "408",
+      "name": "Fournisseurs - factures non parvenues (accrued supplier invoices)",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "428",
+      "name": "Personnel - charges à payer (accrued payroll)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "421",
+      "name": "Personnel - rémunérations dues (salaries payable)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "431",
+      "name": "Sécurité sociale (social security payable)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "4457",
+      "name": "TVA collectée (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "444",
+      "name": "État - impôt sur les bénéfices (corporate tax payable)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "519",
+      "name": "Concours bancaires courants (short-term bank loans)",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "164",
+      "name": "Emprunts auprès des établissements de crédit (long-term loans)",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "151",
+      "name": "Provisions pour risques et charges (provisions incl. end-of-service)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "101",
+      "name": "Capital social (share capital)",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "106",
+      "name": "Réserves (reserves)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "120",
+      "name": "Résultat de l'exercice (retained earnings / profit)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "707",
+      "name": "Ventes de marchandises (sales of goods)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "706",
+      "name": "Prestations de services (service revenue)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "771",
+      "name": "Produits financiers (interest and other finance income)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "607",
+      "name": "Achats de marchandises (purchases of goods)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "603",
+      "name": "Variation de stocks (change in inventory)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "641",
+      "name": "Rémunérations du personnel (salaries)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "645",
+      "name": "Charges de sécurité sociale (employer social charges)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "613",
+      "name": "Locations (rent and leases)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "606",
+      "name": "Énergie, eau et fournitures (utilities)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "604",
+      "name": "Achats d'études et prestations de services (operating expenses)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "681",
+      "name": "Dotations aux amortissements (depreciation expense)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "666",
+      "name": "Pertes de change (foreign exchange losses)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "667",
+      "name": "Charges financières (interest expense)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "695",
+      "name": "Impôts sur les bénéfices (income tax expense)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TGC",
+      "name": "Taxe générale sur la consommation (TGC, sales tax)",
+      "kind": "sales_tax",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "reverse_charge_b2b": null,
+      "filing_frequency": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Unverified; check Code des impôts NC"
+    },
+    {
+      "service": "dividends",
+      "rate": null,
+      "note": "Unverified"
+    },
+    {
+      "service": "royalties",
+      "rate": null,
+      "note": "Unverified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "Corporate income tax in New Caledonia (impôt sur les sociétés) rate not verified; check Direction des services fiscaux (DSF) and Code des impôts de la Nouvelle-Calédonie."
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller name and address",
+    "seller RIDET number",
+    "buyer name and address",
+    "invoice date and sequential number",
+    "description, quantity, unit price",
+    "TGC amount where applicable (to verify)"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "CAFAT (pension, health, family, work accident; rates to verify)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-05-08",
+      "name": "Victory in Europe Day"
+    },
+    {
+      "date": "2027-07-14",
+      "name": "Bastille Day"
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Assumption Day"
+    },
+    {
+      "date": "2027-11-01",
+      "name": "All Saints' Day"
+    },
+    {
+      "date": "2027-11-11",
+      "name": "Armistice Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "iban": false,
+    "payment_file_formats": []
+  },
+  "sources": [
+    "https://www.gouv.nc",
+    "https://www.dsf.gouv.nc",
+    "https://www.cafat.nc"
+  ],
+  "verify_notes": [
+    "No national VAT: New Caledonia uses the TGC (sales tax), and the rate is not verified; rates left null. Confirm current rate(s) and categories with DSF.",
+    "Corporate income tax rate and threshold not verified.",
+    "Withholding rates not verified.",
+    "CAFAT contribution rates and end-of-service rules not verified.",
+    "E-invoicing mandate status unknown.",
+    "Bank formats and IBAN usage not verified; iban set false as a guess.",
+    "Holidays: only fixed-date entries listed. Local public holidays (e.g. Fête du Territoire, 24 September, and others) not confirmed for 2027; verify. Lunar holidays omitted.",
+    "Currency XPF and fiscal year (calendar year) assumed; not verified against official sources."
+  ]
+}

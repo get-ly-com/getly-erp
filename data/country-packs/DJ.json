@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "country": "DJ",
+  "name": "Djibouti",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "DJF",
+    "languages": [
+      "fr",
+      "ar"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "saturday",
+    "timezone": "Africa/Djibouti"
+  },
+  "gaap": {
+    "framework": "SYSCOHADA-style local GAAP (Djibouti uses OHADA-based/French PCG-derived chart; unverified)",
+    "ifrs_status": null,
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "512",
+      "name": "Banques (bank accounts)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "531",
+      "name": "Caisse (cash on hand)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "411",
+      "name": "Clients (trade receivables)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "409",
+      "name": "Fournisseurs débiteurs (supplier advances)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "445",
+      "name": "État - TVA déductible (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "370",
+      "name": "Stocks de marchandises (inventory)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "211",
+      "name": "Terrains (land)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "218",
+      "name": "Matériel et mobilier (equipment)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "280",
+      "name": "Amortissements des immobilisations (accumulated depreciation)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "201",
+      "name": "Logiciels et concessions (intangibles)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "401",
+      "name": "Fournisseurs (trade payables)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "408",
+      "name": "Fournisseurs - factures non parvenues (accrued supplier invoices)",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "421",
+      "name": "Personnel - rémunérations dues (payroll payable)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "431",
+      "name": "Sécurité sociale (social security payable)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "443",
+      "name": "État - TVA facturée (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "444",
+      "name": "État - impôt sur les bénéfices à payer",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "519",
+      "name": "Concours bancaires / short-term loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "269",
+      "name": "Autres dettes courantes (other current liabilities)",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "164",
+      "name": "Emprunts (long-term loans)",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "153",
+      "name": "Provisions pour indemnités de fin de service",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "101",
+      "name": "Capital social (share capital)",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "119",
+      "name": "Report à nouveau et réserves (retained earnings)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "701",
+      "name": "Ventes de marchandises (revenue)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "771",
+      "name": "Produits financiers (interest and other income)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "601",
+      "name": "Achats de marchandises (cost of sales)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "611",
+      "name": "Services extérieurs (operating expenses)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "641",
+      "name": "Rémunérations du personnel (salaries)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "613",
+      "name": "Locations et charges locatives (rent and utilities)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "676",
+      "name": "Écarts de change (FX differences)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "661",
+      "name": "Charges d'intérêts (finance costs)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "891",
+      "name": "Impôt sur les bénéfices (income tax expense)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TVA",
+      "name": "Taxe sur la valeur ajoutée (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 18,
+          "from": null
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "management_or_professional_fees",
+      "rate": null,
+      "note": "Unverified; check Djibouti tax code"
+    },
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Unverified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "Not verified; Djibouti corporate income tax rate believed to be 25% for standard companies but not confirmed; check current code"
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller tax ID (NIF)",
+    "invoice date and sequential number",
+    "buyer identification for B2B",
+    "tax amount per line (to verify)"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "CNSS (Caisse Nationale de Sécurité Sociale)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-06-27",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.impots.dj",
+    "https://www.cnss.dj",
+    "https://www.banque-centrale.dj"
+  ],
+  "verify_notes": [
+    "VAT standard rate 18% is unverified from memory; confirm current rate and effective date, and whether reduced/zero rates exist.",
+    "Corporate income tax rate, threshold and withholding rates not confirmed; left null.",
+    "Chart of accounts is PCG/OHADA-style from memory; confirm local codes and whether SYSCOHADA applies.",
+    "Payroll: CNSS contribution rates, end-of-service rules and income tax (IRPP/PAYE) not confirmed; left null.",
+    "E-invoicing mandate status unknown; no system or date recorded.",
+    "Banking: IBAN usage and payment file formats unknown; left empty.",
+    "Holidays: 2027 dates limited to fixed-date ones; Islamic holidays (Eid, Mawlid) are lunar and omitted. Verify Djibouti decree dates, including whether 1 May and 27 June are observed as stated.",
+    "Fiscal year start (01-01), week start (saturday) and timezone assumed; verify."
+  ]
+}

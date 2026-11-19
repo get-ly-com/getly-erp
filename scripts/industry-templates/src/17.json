@@ -1,0 +1,323 @@
+{
+"sector": "marketing_17",
+"name": "Marketing, Advertising, Sales & Public Relations",
+"items": [
+{
+"code": "marketing_17.digital_marketing",
+"name": "Digital Marketing",
+"pack": "agency",
+"level": 2
+},
+{
+"code": "marketing_17.digital_marketing.search_engine_optimization",
+"name": "Search engine optimization",
+"industry": "Digital Marketing",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.digital_marketing.search_engine_marketing",
+"name": "Search engine marketing",
+"industry": "Digital Marketing",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.digital_marketing.social_media_marketing",
+"name": "Social media marketing",
+"industry": "Digital Marketing",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.digital_marketing.content_marketing",
+"name": "Content marketing",
+"industry": "Digital Marketing",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.digital_marketing.email_marketing",
+"name": "Email marketing",
+"industry": "Digital Marketing",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.digital_marketing.affiliate_marketing",
+"name": "Affiliate marketing",
+"industry": "Digital Marketing",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.digital_marketing.influencer_marketing",
+"name": "Influencer marketing",
+"industry": "Digital Marketing",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.digital_marketing.performance_marketing",
+"name": "Performance marketing",
+"industry": "Digital Marketing",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.digital_marketing.mobile_marketing",
+"name": "Mobile marketing",
+"industry": "Digital Marketing",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.digital_marketing.conversion_optimization",
+"name": "Conversion optimization",
+"industry": "Digital Marketing",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.advertising",
+"name": "Advertising",
+"pack": "agency",
+"level": 2
+},
+{
+"code": "marketing_17.advertising.creative_agencies",
+"name": "Creative agencies",
+"industry": "Advertising",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.advertising.advertising_agencies",
+"name": "Advertising agencies",
+"industry": "Advertising",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.advertising.media_buying",
+"name": "Media buying",
+"industry": "Advertising",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.advertising.outdoor_advertising",
+"name": "Outdoor advertising",
+"industry": "Advertising",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.advertising.television_advertising",
+"name": "Television advertising",
+"industry": "Advertising",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.advertising.radio_advertising",
+"name": "Radio advertising",
+"industry": "Advertising",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.advertising.print_advertising",
+"name": "Print advertising",
+"industry": "Advertising",
+"pack": "print_packaging",
+"level": 3
+},
+{
+"code": "marketing_17.advertising.digital_advertising",
+"name": "Digital advertising",
+"industry": "Advertising",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.advertising.experiential_advertising",
+"name": "Experiential advertising",
+"industry": "Advertising",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.public_relations",
+"name": "Public Relations",
+"pack": "agency",
+"level": 2
+},
+{
+"code": "marketing_17.public_relations.corporate_pr",
+"name": "Corporate PR",
+"industry": "Public Relations",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.public_relations.crisis_communications",
+"name": "Crisis communications",
+"industry": "Public Relations",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.public_relations.media_relations",
+"name": "Media relations",
+"industry": "Public Relations",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.public_relations.investor_relations",
+"name": "Investor relations",
+"industry": "Public Relations",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.public_relations.government_relations",
+"name": "Government relations",
+"industry": "Public Relations",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.public_relations.reputation_management",
+"name": "Reputation management",
+"industry": "Public Relations",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.public_relations.public_affairs",
+"name": "Public affairs",
+"industry": "Public Relations",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.sales_services",
+"name": "Sales Services",
+"pack": "agency",
+"level": 2
+},
+{
+"code": "marketing_17.sales_services.sales_outsourcing",
+"name": "Sales outsourcing",
+"industry": "Sales Services",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.sales_services.lead_generation",
+"name": "Lead generation",
+"industry": "Sales Services",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.sales_services.appointment_setting",
+"name": "Appointment setting",
+"industry": "Sales Services",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.sales_services.telemarketing",
+"name": "Telemarketing",
+"industry": "Sales Services",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.sales_services.business_development",
+"name": "Business development",
+"industry": "Sales Services",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.sales_services.channel_management",
+"name": "Channel management",
+"industry": "Sales Services",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.sales_services.sales_enablement",
+"name": "Sales enablement",
+"industry": "Sales Services",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "marketing_17.sales_services.crm_consulting",
+"name": "CRM consulting",
+"industry": "Sales Services",
+"pack": "it_msp",
+"level": 3
+},
+{
+"code": "marketing_17.market_intelligence",
+"name": "Market Intelligence",
+"pack": "services",
+"level": 2
+},
+{
+"code": "marketing_17.market_intelligence.market_research",
+"name": "Market research",
+"industry": "Market Intelligence",
+"pack": "services",
+"level": 3
+},
+{
+"code": "marketing_17.market_intelligence.competitor_intelligence",
+"name": "Competitor intelligence",
+"industry": "Market Intelligence",
+"pack": "services",
+"level": 3
+},
+{
+"code": "marketing_17.market_intelligence.customer_analytics",
+"name": "Customer analytics",
+"industry": "Market Intelligence",
+"pack": "services",
+"level": 3
+},
+{
+"code": "marketing_17.market_intelligence.brand_research",
+"name": "Brand research",
+"industry": "Market Intelligence",
+"pack": "services",
+"level": 3
+},
+{
+"code": "marketing_17.market_intelligence.consumer_behavior_analysis",
+"name": "Consumer behavior analysis",
+"industry": "Market Intelligence",
+"pack": "services",
+"level": 3
+},
+{
+"code": "marketing_17.market_intelligence.industry_research",
+"name": "Industry research",
+"industry": "Market Intelligence",
+"pack": "services",
+"level": 3
+},
+{
+"code": "marketing_17.market_intelligence.pricing_intelligence",
+"name": "Pricing intelligence",
+"industry": "Market Intelligence",
+"pack": "services",
+"level": 3
+}
+]
+}
