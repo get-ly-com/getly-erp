@@ -41,7 +41,7 @@ function headline(p: Pulse, m: (n?: number) => string, who = 'customer'): string
   if (p.money_visible && (p.payables_late_count || 0) > 0) parts.push(`${plural(p.payables_late_count!, 'bill')} past due`);
   const change = p.money_visible ? pct(p.sales_mtd, p.sales_last_mtd) : null;
   const trend = change === null ? '' : change >= 0 ? `Sales are up ${change}% on last month. ` : `Sales are down ${Math.abs(change)}% on last month. `;
-  if (!parts.length) return `${trend}Nothing needs you right now.`;
+  if (!parts.length) return `${trend}Money is in order: nothing late to collect or pay.`;
   return `${trend}${parts.slice(0, 3).join(', ')}.`.replace(/^./, (c) => c.toUpperCase());
 }
 
