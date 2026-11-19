@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { FilterPills, PageHead, rowOpener } from '@/components/AccountingKit';
+import { DrawerHero, DrawerSection, FilterPills, PageHead, rowOpener } from '@/components/AccountingKit';
 import ErrorNotice from '@/components/ErrorNotice';
 import Stat from '@/components/ui/Stat';
 import x from '@/styles/industryScreens.module.css';
@@ -252,15 +252,22 @@ function RecordsApp() {
 function RecordDrawer({ record, rt, canEdit, busy, onClose, onChanged, onEdit, onSign }: {
   record: any | null; rt?: RecType; canEdit: boolean; busy: boolean; onClose: () => void; onChanged: () => void; onEdit: () => void; onSign: (meaning: string) => void;
 }) {
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<any[] | null>(null);
+  const [historyError, setHistoryError] = useState('');
   const [urls, setUrls] = useState<Record<string, string>>({});
   const [meaning, setMeaning] = useState('');
-  const [uploading, setUploading] = useState(false);
+  const [uploading, setUploading] = useState(0);
+
+  const loadHistory = () => {
+    if (!record) return;
+    setHistory(null); setHistoryError('');
+    rpc<any[]>('commerce', 'ir_history', { p_id: record.id }).then(setHistory).catch((err) => { setHistory([]); setHistoryError(err.message); });
+  };
 
   useEffect(() => {
     if (!record) return;
     setMeaning(record.signatures?.length ? 'Approved' : 'Done by');
-    rpc<any[]>('commerce', 'ir_history', { p_id: record.id }).then(setHistory).catch(() => setHistory([]));
+    loadHistory();
     if (record.photos?.length) {
       getSupabase().storage.from(BUCKET).createSignedUrls(record.photos, 3600).then(({ data }) => {
         const out: Record<string, string> = {};
@@ -268,65 +275,108 @@ function RecordDrawer({ record, rt, canEdit, busy, onClose, onChanged, onEdit, o
         setUrls(out);
       });
     } else setUrls({});
-  }, [record?.id, record?.updated_at]);
+  }, [record?.id, record?.updated_at]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const upload = async (files: FileList | null) => {
     if (!files?.length || !record) return;
-    setUploading(true);
+    const list = Array.from(files);
+    setUploading(list.length);
     try {
       const tenant = await currentTenantId();
-      for (const file of Array.from(files)) {
+      for (const file of list) {
         const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
         const path = `${tenant}/${record.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
         const { error } = await getSupabase().storage.from(BUCKET).upload(path, file, { contentType: file.type || undefined, upsert: false });
-        if (error) throw new Error('The file did not upload. Pictures and PDFs up to 8 MB.');
+        if (error) throw new Error(`${file.name} did not upload. Pictures and PDFs up to 8 MB.`);
         await rpc('commerce', 'ir_photo', { p_id: record.id, p_path: path, p_add: true });
       }
-      toast.success('Added'); onChanged();
+      toast.success(list.length === 1 ? 'File added' : `${list.length} files added`); onChanged();
     } catch (err: any) { toast.error('Could not add the file', { detail: err.message }); }
-    finally { setUploading(false); }
+    finally { setUploading(0); }
+  };
+
+  // Signing locks the record for good, so say so and ask first.
+  const signNow = () => {
+    const text = record.locked
+      ? `Add your approval as "${meaning}" to ${rt?.name.toLowerCase()} ${record.number}?`
+      : `Sign ${rt?.name.toLowerCase()} ${record.number} as "${meaning}"? It will be locked and can no longer be edited.`;
+    if (window.confirm(text)) onSign(meaning);
   };
 
   if (!rt) return null;
+  const today = new Date().toISOString().slice(0, 10);
+  const late = record && record.status === 'open' && record.due_on && String(record.due_on).slice(0, 10) < today;
+  const files: string[] = record?.photos || [];
+  const next = !record ? null
+    : late ? { tone: 'danger', text: `Past due since ${formatDate(record.due_on)}. Finish it or move the due date.` }
+    : record.status === 'failed' ? { tone: 'danger', text: 'Marked failed. Record the follow-up, or add a new record once it is fixed.' }
+    : rt.sign && record.status === 'done' && !record.locked ? { tone: 'warn', text: 'Done but not signed. Sign it to lock it.' }
+    : record.locked ? { tone: 'good', text: 'Signed and locked. To correct it, add a new record.' }
+    : record.status === 'open' ? { tone: '', text: record.due_on ? `Due ${formatDate(record.due_on)}.` : 'Open. Set a due date so it shows up when late.' }
+    : null;
+
   return (
     <Drawer open={!!record} title={record ? `${rt.name} ${record.number}` : ''} subtitle={record ? (record.customer || record.item || record.title || '') : ''} onClose={onClose}
       footer={record && canEdit ? (
-        <div className="actions" style={{ width: '100%' }}>
-          {!record.locked && <button onClick={onEdit}>Edit</button>}
+        <div className={x.drawerFoot}>
+          {!record.locked && <button type="button" onClick={onEdit}>Edit</button>}
           {rt.sign && (
-            <span style={{ display: 'flex', gap: 8, marginLeft: 'auto' }}>
-              <input aria-label="Signature meaning" value={meaning} onChange={(e) => setMeaning(e.target.value)} style={{ width: 140 }} />
-              <button className="primary" disabled={busy} onClick={() => onSign(meaning)}>{record.locked ? 'Add approval' : 'Sign and lock'}</button>
-            </span>
+            <div className={x.signRow}>
+              <label className="field">Sign as
+                <input value={meaning} onChange={(e) => setMeaning(e.target.value)} list="sign-meanings" required />
+                <datalist id="sign-meanings"><option value="Done by" /><option value="Checked by" /><option value="Approved" /><option value="Reviewed" /></datalist>
+              </label>
+              <button type="button" className="primary" disabled={busy || !meaning.trim()} aria-busy={busy} onClick={signNow}>
+                {busy ? 'Signing…' : record.locked ? 'Add approval' : 'Sign and lock'}
+              </button>
+            </div>
           )}
         </div>
       ) : undefined}>
       {record && (
         <div className="stack">
-          <dl className="details">
-            {rt.fields.map((f) => <div key={f.key}><dt>{f.label}</dt><dd style={{ whiteSpace: f.type === 'longtext' ? 'pre-wrap' : undefined }}>{show(f, record.data?.[f.key])}</dd></div>)}
-            {rt.delta && <div><dt>{rt.delta.label}</dt><dd>{record.data?._usage ?? 'First reading'}{record.data?._previous != null && <span className="muted"> (last reading {record.data._previous})</span>}</dd></div>}
-            <div><dt>Status</dt><dd>{STATUS[record.status]}</dd></div>
-            {record.due_on && <div><dt>Due</dt><dd>{formatDate(record.due_on)}</dd></div>}
-          </dl>
+          <DrawerHero label={rt.name} value={record.number}
+            pill={<span className={`badge ${record.status === 'done' ? 'success' : record.status === 'failed' || late ? 'danger' : ''}`}>{late ? 'Past due' : STATUS[record.status]}{record.locked ? ' · Signed' : ''}</span>}
+            line={`Added ${formatDate(record.created_at)}${record.due_on ? ` · Due ${formatDate(record.due_on)}` : ''}`} />
+
+          {next && <p className={`${x.callout} ${next.tone ? x[next.tone] : ''}`} role="note">{next.text}</p>}
+
+          <DrawerSection title="Details">
+            <dl className={x.facts}>
+              {rt.fields.map((f) => (
+                <div key={f.key}><dt>{f.label}</dt>
+                  <dd className={f.type === 'number' ? x.num : undefined} style={{ whiteSpace: f.type === 'longtext' ? 'pre-wrap' : undefined }}>{show(f, record.data?.[f.key])}</dd></div>))}
+              {rt.delta && <div><dt>{rt.delta.label}</dt><dd className={x.num}>{record.data?._usage ?? 'First reading'}{record.data?._previous != null && <span className="muted"> (last reading {record.data._previous})</span>}</dd></div>}
+            </dl>
+          </DrawerSection>
 
           {record.signatures?.length > 0 && (
-            <div><h3>Signatures</h3>
-              <ul className="plain">{record.signatures.map((s: any, n: number) => <li key={n}><strong>{s.meaning}</strong>: {s.name} · {new Date(s.at).toLocaleString()}</li>)}</ul>
-              <p className="muted small">This record is locked. To correct it, add a new record.</p>
-            </div>
+            <DrawerSection title="Signatures">
+              <ol className={x.timeline}>{record.signatures.map((s: any, n: number) => (
+                <li key={n}><strong>{s.meaning}</strong> · {s.name}<br /><time className="muted small" dateTime={s.at}>{new Date(s.at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</time></li>))}</ol>
+            </DrawerSection>
           )}
 
           {rt.photos && (
-            <div><h3>Photos and files</h3>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                {(record.photos || []).map((p: string) => urls[p] ? (
-                  p.endsWith('.pdf') ? <a key={p} href={urls[p]} target="_blank" rel="noreferrer">PDF</a>
-                    : <a key={p} href={urls[p]} target="_blank" rel="noreferrer"><img src={urls[p]} alt="" style={{ width: 96, height: 96, objectFit: 'cover', borderRadius: 8 }} /></a>
-                ) : null)}
-              </div>
-              {canEdit && <label className="field">Add photos or PDFs<input type="file" accept="image/*,application/pdf" capture="environment" multiple disabled={uploading} onChange={(e) => upload(e.target.files)} /></label>}
-            </div>
+            <DrawerSection title={`Photos and files${files.length ? ` (${files.length})` : ''}`}>
+              {files.length === 0 ? <p className="muted small">No photos or files yet.{canEdit ? ' Add a picture of the work or a signed PDF.' : ''}</p> : (
+                <ul className={x.thumbs}>
+                  {files.map((p, n) => (
+                    <li key={p}>{urls[p] ? (
+                      p.endsWith('.pdf')
+                        ? <a href={urls[p]} target="_blank" rel="noreferrer" className={x.pdf}>PDF {n + 1}<span className="sr-only"> (opens in a new tab)</span></a>
+                        : <a href={urls[p]} target="_blank" rel="noreferrer"><img src={urls[p]} alt={`Photo ${n + 1} of ${rt.name.toLowerCase()} ${record.number}`} loading="lazy" width={96} height={96} /></a>
+                    ) : <span className={x.thumbWait} aria-label="Loading file" />}</li>))}
+                </ul>
+              )}
+              {canEdit && (
+                <label className={`button ${x.fileButton}`} aria-disabled={uploading > 0}>
+                  {uploading ? `Uploading ${uploading} ${uploading === 1 ? 'file' : 'files'}…` : 'Add photos or PDFs'}
+                  <input type="file" className="sr-only" accept="image/*,application/pdf" capture="environment" multiple disabled={uploading > 0} onChange={(e) => { upload(e.target.files); e.target.value = ''; }} />
+                </label>
+              )}
+              <span className="sr-only" role="status" aria-live="polite">{uploading ? 'Uploading' : ''}</span>
+            </DrawerSection>
           )}
 
           {rt.code === 'cutting_list' && <NestingPanel record={record} />}
@@ -335,9 +385,13 @@ function RecordDrawer({ record, rt, canEdit, busy, onClose, onChanged, onEdit, o
 
           {record.billed_invoice_id && <p className="muted small">Billed on an invoice. <a href={`/saas/accounting/invoice/${record.billed_invoice_id}`}>Open invoice</a></p>}
 
-          <div><h3>History</h3>
-            <ul className="plain small">{history.map((h, n) => <li key={n}>{new Date(h.at).toLocaleString()} · {h.by || 'Someone'} · {h.action.replace('_', ' ')}</li>)}</ul>
-          </div>
+          <DrawerSection title="History">
+            {historyError ? <ErrorNotice title="History didn’t load" message={historyError} onRetry={loadHistory} />
+              : !history ? <div role="status" aria-label="Loading history"><SkeletonTable rows={3} columns={2} /></div>
+              : history.length === 0 ? <p className="muted small">No changes recorded yet.</p>
+              : <ol className={x.timeline}>{history.map((h, n) => (
+                  <li key={n}><strong>{String(h.action).replace(/_/g, ' ')}</strong> · {h.by || 'Someone'}<br /><time className="muted small" dateTime={h.at}>{new Date(h.at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</time></li>))}</ol>}
+          </DrawerSection>
         </div>
       )}
     </Drawer>
@@ -346,39 +400,107 @@ function RecordDrawer({ record, rt, canEdit, busy, onClose, onChanged, onEdit, o
 
 function ImportCsv({ rt, onClose, onDone }: { rt: RecType; onClose: () => void; onDone: () => void }) {
   const [rows, setRows] = useState<any[] | null>(null);
+  const [head, setHead] = useState<string[]>([]);
+  const [fileName, setFileName] = useState('');
+  const [readError, setReadError] = useState('');
   const [result, setResult] = useState<any | null>(null);
   const { busy, run } = useSubmit();
   const linkCols = rt.link === 'customer' ? ['customer', 'phone'] : rt.link === 'item' ? ['sku'] : [];
   const columns = [...linkCols, ...rt.fields.map((f) => f.key), 'status'];
+  const needed = [...(rt.link === 'customer' ? ['customer'] : rt.link === 'item' ? ['sku'] : []), ...rt.fields.filter((f) => f.required).map((f) => f.key)];
+  const missing = rows ? needed.filter((c) => !head.includes(c)) : [];
+  const unknown = rows ? head.filter((c) => !columns.includes(c)) : [];
+
+  const template = () => {
+    const blob = new Blob([`${columns.join(',')}\n`], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `${rt.code}-template.csv`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
 
   const read = async (file?: File) => {
     if (!file) return;
+    setFileName(file.name); setReadError(''); setRows(null);
     const table = parseCsv(await file.text()).filter((r) => r.some((c) => c.trim()));
-    if (table.length < 2) { toast.error('The file needs a header row and at least one row'); return; }
-    const head = table[0].map((h) => h.trim().toLowerCase().replace(/\s+/g, '_'));
-    setRows(table.slice(1).map((r) => Object.fromEntries(head.map((h, n) => [h, (r[n] ?? '').trim()]))));
+    if (table.length < 2) { setReadError('The file needs a header row and at least one row of data.'); return; }
+    if (table.length > 2001) { setReadError(`The file has ${(table.length - 1).toLocaleString()} rows. Import up to 2,000 at a time.`); return; }
+    const h = table[0].map((c) => c.trim().toLowerCase().replace(/\s+/g, '_'));
+    setHead(h);
+    setRows(table.slice(1).map((r) => Object.fromEntries(h.map((c, n) => [c, (r[n] ?? '').trim()]))));
   };
   const go = () => run(async () => {
     try { setResult(await rpc('commerce', 'ir_import', { p_type: rt.code, p_rows: rows })); }
     catch (err: any) { toast.error('Import failed', { detail: err.message }); }
   });
 
+  const shownCols = head.filter((c) => columns.includes(c)).slice(0, 4);
+
   return (
     <Modal title={`Import ${rt.name.toLowerCase()} records`} onClose={onClose}>
       <div className="stack">
-        <p className="muted">Use a CSV with these columns: <code>{columns.join(', ')}</code>. Up to 2000 rows at a time.{rt.link === 'customer' ? ' New customer names are added as customers.' : ''}</p>
-        {!result && <input type="file" accept=".csv,text/csv" onChange={(e) => read(e.target.files?.[0])} />}
-        {rows && !result && <p><strong>{rows.length}</strong> rows ready.</p>}
-        {result && (
-          <div>
-            <p><strong>{result.saved}</strong> of {result.rows} rows saved.</p>
-            {result.failed.length > 0 && <ul className="plain small">{result.failed.slice(0, 50).map((f: any) => <li key={f.row}>Row {f.row + 1}: {f.error}</li>)}</ul>}
+        {!result && (
+          <>
+            <ol className={x.steps}>
+              <li>Download the template, or use your own CSV with these column names: <code>{columns.join(', ')}</code>.{needed.length ? <> Required: <code>{needed.join(', ')}</code>.</> : null}</li>
+              <li>Up to 2,000 rows at a time.{rt.link === 'customer' ? ' New customer names are added as customers.' : ''}</li>
+            </ol>
+            <div className={x.toolbar}>
+              <button type="button" onClick={template}>Download template</button>
+              <label className={`button ${x.fileButton}`}>{fileName ? 'Choose another file' : 'Choose CSV file'}
+                <input type="file" className="sr-only" accept=".csv,text/csv" onChange={(e) => { read(e.target.files?.[0]); e.target.value = ''; }} />
+              </label>
+              {fileName && <span className="muted small">{fileName}</span>}
+            </div>
+          </>
+        )}
+
+        <div role="status" aria-live="polite">
+          {readError && <p className={`${x.callout} ${x.danger}`}>{readError}</p>}
+          {rows && !result && (
+            <p><strong>{rows.length.toLocaleString()}</strong> {rows.length === 1 ? 'row' : 'rows'} ready to import.</p>
+          )}
+          {result && (
+            <p className={`${x.callout} ${result.failed.length ? x.warn : x.good}`}>
+              <strong>{result.saved.toLocaleString()}</strong> of {result.rows.toLocaleString()} rows saved.{result.failed.length ? ` ${result.failed.length} need fixing; correct them in the file and import just those rows again.` : ' All rows imported.'}
+            </p>
+          )}
+        </div>
+
+        {rows && !result && missing.length > 0 && (
+          <p className={`${x.callout} ${x.danger}`} role="alert">Missing required {missing.length === 1 ? 'column' : 'columns'}: <code>{missing.join(', ')}</code>. Add {missing.length === 1 ? 'it' : 'them'} to the header row and choose the file again.</p>
+        )}
+        {rows && !result && unknown.length > 0 && (
+          <p className={`${x.callout} ${x.warn}`}>These columns will be ignored: <code>{unknown.join(', ')}</code>.</p>
+        )}
+
+        {rows && !result && shownCols.length > 0 && (
+          <div className="table-wrap">
+            <table>
+              <caption className="sr-only">First rows of {fileName}</caption>
+              <thead><tr><th scope="col" className="num">Row</th>{shownCols.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+              <tbody>{rows.slice(0, 5).map((r, n) => <tr key={n}><td className="num">{n + 1}</td>{shownCols.map((c) => <td key={c} className="wrap">{r[c] || <span className="muted">—</span>}</td>)}</tr>)}</tbody>
+            </table>
+            {rows.length > 5 && <p className="muted small">Showing the first 5 of {rows.length.toLocaleString()} rows.</p>}
           </div>
         )}
+
+        {result?.failed.length > 0 && (
+          <div className="table-wrap">
+            <table>
+              <caption className="sr-only">Rows that were not saved</caption>
+              <thead><tr><th scope="col" className="num">Row</th><th scope="col">Problem</th></tr></thead>
+              <tbody>{result.failed.slice(0, 50).map((f: any) => <tr key={f.row}><td className="num">{f.row + 1}</td><td className="wrap">{f.error}</td></tr>)}</tbody>
+            </table>
+            {result.failed.length > 50 && <p className="muted small">Showing the first 50 of {result.failed.length} problems.</p>}
+          </div>
+        )}
+
         <div className="actions">
-          {result ? <button className="primary" onClick={onDone}>Done</button> : (<>
+          {result ? <button type="button" className="primary" onClick={onDone}>Done</button> : (<>
             <button type="button" onClick={onClose}>Cancel</button>
-            <button className="primary" disabled={!rows?.length || busy} onClick={go}>{busy ? 'Importing…' : 'Import'}</button></>)}
+            <button type="button" className="primary" disabled={!rows?.length || missing.length > 0 || busy} aria-busy={busy} onClick={go}>
+              {busy ? 'Importing…' : rows?.length ? `Import ${rows.length.toLocaleString()} ${rows.length === 1 ? 'row' : 'rows'}` : 'Import'}
+            </button></>)}
         </div>
       </div>
     </Modal>
