@@ -13,6 +13,9 @@ import { TagChips, TagFilter, tagNames, useTags } from '@/components/Tags';
 import { api, today } from '@/lib/api';
 import { downloadCsv } from '@/lib/csv';
 import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import styles from '@/styles/crm.module.css';
 
 export default function Companies() {
   return <AppShell><CompaniesApp /></AppShell>;
@@ -27,6 +30,7 @@ function CompaniesApp() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
+  const [view, setView] = useState<'all' | 'deals' | 'nobody'>('all');
 
   const load = async () => {
     try {
@@ -43,7 +47,14 @@ function CompaniesApp() {
     load();
   }, []);
 
-  const visible = companies.filter((company) => matchesFilters(company, filters, fields, [company.name, company.industry]));
+  const people = (company: any) => company.contacts?.[0]?.count ?? 0;
+  const dealCount = (company: any) => company.deals?.[0]?.count ?? 0;
+  const inView = (company: any, which = view) => which === 'all' || (which === 'deals' ? dealCount(company) > 0 : people(company) === 0);
+  const visible = companies.filter((company) => inView(company) && matchesFilters(company, filters, fields, [company.name, company.industry]));
+  const withDeals = companies.filter((company) => inView(company, 'deals')).length;
+  const nobody = companies.filter((company) => inView(company, 'nobody')).length;
+  const filtered = view !== 'all' || Object.values(filters).some(Boolean);
+  const clearFilters = () => { setFilters({}); setView('all'); };
   const selection = useSelection(visible.map(({ id }) => id));
   const ownerName = (id: string) => members.find(({ user_id }) => user_id === id)?.email || (id ? 'Former member' : 'Unassigned');
 
@@ -68,10 +79,26 @@ function CompaniesApp() {
 
       <ErrorNotice message={error} onRetry={load} />
 
+      {!loading && companies.length > 0 && (
+        <div className="stats">
+          <Stat label="Companies" value={companies.length} />
+          <Stat label="With deals" value={withDeals} note={`${Math.round((withDeals / companies.length) * 100)}% of accounts`} />
+          <Stat label="No contacts linked" value={nobody} tone={nobody ? 'warn' : undefined} note={nobody ? 'Add a person so you can reach them' : 'Every company has a contact'} />
+        </div>
+      )}
+
       <div className="card stack">
+        <div className={styles.listTools}>
+          <Segmented label="Show companies" value={view} onChange={setView} options={[
+            { value: 'all', label: `All ${companies.length}` },
+            { value: 'deals', label: `With deals ${withDeals}` },
+            { value: 'nobody', label: `No contacts ${nobody}` }
+          ]} />
+          <span className={styles.resultCount} aria-live="polite">{loading ? 'Loading…' : `${visible.length} shown`}{filtered && <> · <button type="button" className="link" onClick={clearFilters}>Clear filters</button></>}</span>
+        </div>
         <SavedViews entity="company" filters={filters} onApply={setFilters} />
         <div className="form-grid">
-          <label>Search<input aria-label="Filter companies" placeholder="Name or industry" value={filters.search || ''} onChange={(e) => setFilters({ ...filters, search: e.target.value })} /></label>
+          <label>Search<input type="search" aria-label="Filter companies" placeholder="Name or industry" value={filters.search || ''} onChange={(e) => setFilters({ ...filters, search: e.target.value })} /></label>
           <TagFilter value={filters.tag || ''} onChange={(tag) => setFilters({ ...filters, tag })} tags={tags} />
           <ListFilters filters={filters} onChange={setFilters} members={members} fields={fields} />
         </div>
@@ -83,12 +110,12 @@ function CompaniesApp() {
       {loading ? <SkeletonTable rows={8} columns={6} /> : (
         <div className="card table-wrap" aria-live="polite" aria-busy={loading}>
           <table>
-            <thead><tr><th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th><th>Name</th><th>Industry</th><th>Phone</th><th>Tags</th><th className="num">Contacts</th><th className="num">Deals</th></tr></thead>
+            <thead><tr><th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th><th>Name</th><th className={styles.hideSm}>Industry</th><th className={styles.hideSm}>Phone</th><th className={styles.hideSm}>Tags</th><th className="num">Contacts</th><th className="num">Deals</th></tr></thead>
             <tbody>
               {visible.length === 0 && (
                 <tr><td colSpan={7}>
                   {companies.length
-                    ? <EmptyState compact icon="search" title="No companies match" line="Try a different search or clear a filter." />
+                    ? <EmptyState compact icon="search" title="No companies match" line="Try a different search, or clear the filters to see every company." action={{ label: 'Clear filters', onClick: clearFilters }} />
                     : <EmptyState compact icon="company" title="No companies yet" line="Add the businesses you work with and link people to them." action={{ label: 'New company', onClick: () => setAdding(true) }} />}
                 </td></tr>
               )}
@@ -96,10 +123,10 @@ function CompaniesApp() {
                 <tr key={company.id} className={selection.has(company.id) ? 'picked' : ''}>
                   <td className="pick"><input type="checkbox" aria-label={`Select ${company.name}`} checked={selection.has(company.id)} onChange={() => selection.toggle(company.id)} /></td>
                   <td className="wrap"><Link href={`/saas/crm/company/${company.id}`}>{company.name}</Link></td>
-                  <td className="wrap">{company.industry || '—'}</td>
-                  <td>{company.phone || '—'}</td>
-                  <td className="wrap"><TagChips ids={company.tags} tags={tags} /></td>
-                  <td className="num">{company.contacts?.[0]?.count ?? 0}</td>
+                  <td className={`wrap ${styles.hideSm}`}>{company.industry || '—'}</td>
+                  <td className={styles.hideSm}>{company.phone || '—'}</td>
+                  <td className={`wrap ${styles.hideSm}`}><TagChips ids={company.tags} tags={tags} /></td>
+                  <td className="num">{people(company) === 0 ? <span className="badge waiting">None</span> : people(company)}</td>
                   <td className="num">{company.deals?.[0]?.count ?? 0}</td>
                 </tr>
               ))}

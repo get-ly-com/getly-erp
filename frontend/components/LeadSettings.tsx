@@ -129,7 +129,7 @@ export default function LeadSettings() {
         <div><button disabled={busy} type="button" onClick={newKey}>New form address</button></div>
       </div>
 
-      <div><button disabled={busy} className="primary">Save lead settings</button></div>
+      <div><button disabled={busy} aria-busy={busy || undefined} className="primary">{busy ? 'Saving…' : 'Save lead settings'}</button></div>
     </form>
   );
 }

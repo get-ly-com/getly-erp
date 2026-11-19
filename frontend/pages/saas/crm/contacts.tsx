@@ -15,6 +15,8 @@ import { api, formatDate, today } from '@/lib/api';
 import styles from '@/styles/crm.module.css';
 import { downloadCsv, readPeople } from '@/lib/csv';
 import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 
 export default function Contacts() {
   return <AppShell><ContactsApp /></AppShell>;
@@ -30,6 +32,7 @@ function ContactsApp() {
   const [error, setError] = useState('');
   const [opened, setOpened] = useState<any>(null);
   const [form, setForm] = useState<any>(null);
+  const [view, setView] = useState<'all' | 'nocompany' | 'unreachable'>('all');
 
   const load = async () => {
     try {
@@ -59,7 +62,12 @@ function ContactsApp() {
     }
   };
 
-  const visible = contacts.filter((contact) => matchesFilters(contact, filters, fields, [contact.name, contact.email, contact.company?.name]));
+  const inView = (contact: any, which = view) => which === 'all' || (which === 'nocompany' ? !contact.company : !contact.email && !contact.phone);
+  const noCompany = contacts.filter((contact) => inView(contact, 'nocompany')).length;
+  const unreachable = contacts.filter((contact) => inView(contact, 'unreachable')).length;
+  const filtered = view !== 'all' || Object.values(filters).some(Boolean);
+  const clearFilters = () => { setFilters({}); setView('all'); };
+  const visible = contacts.filter((contact) => inView(contact) && matchesFilters(contact, filters, fields, [contact.name, contact.email, contact.company?.name]));
   const selection = useSelection(visible.map(({ id }) => id));
   const ownerName = (id: string) => members.find(({ user_id }) => user_id === id)?.email || (id ? 'Former member' : 'Unassigned');
 
@@ -85,10 +93,26 @@ function ContactsApp() {
 
       <ErrorNotice message={error} onRetry={load} />
 
+      {!loading && contacts.length > 0 && (
+        <div className="stats">
+          <Stat label="Contacts" value={contacts.length} />
+          <Stat label="No way to reach" value={unreachable} tone={unreachable ? 'warn' : undefined} note={unreachable ? 'No email or phone on file' : 'Everyone has an email or phone'} />
+          <Stat label="Not linked to a company" value={noCompany} note="Link them so deals roll up" />
+        </div>
+      )}
+
       <div className="card stack">
+        <div className={styles.listTools}>
+          <Segmented label="Show contacts" value={view} onChange={setView} options={[
+            { value: 'all', label: `All ${contacts.length}` },
+            { value: 'unreachable', label: `No email or phone ${unreachable}` },
+            { value: 'nocompany', label: `No company ${noCompany}` }
+          ]} />
+          <span className={styles.resultCount} aria-live="polite">{loading ? 'Loading…' : `${visible.length} shown`}{filtered && <> · <button type="button" className="link" onClick={clearFilters}>Clear filters</button></>}</span>
+        </div>
         <SavedViews entity="contact" filters={filters} onApply={setFilters} />
         <div className="form-grid">
-          <label>Search<input aria-label="Filter contacts" placeholder="Name, email or company" value={filters.search || ''} onChange={(e) => setFilters({ ...filters, search: e.target.value })} /></label>
+          <label>Search<input type="search" aria-label="Filter contacts" placeholder="Name, email or company" value={filters.search || ''} onChange={(e) => setFilters({ ...filters, search: e.target.value })} /></label>
           <TagFilter value={filters.tag || ''} onChange={(tag) => setFilters({ ...filters, tag })} tags={tags} />
           <ListFilters filters={filters} onChange={setFilters} members={members} fields={fields} />
         </div>
@@ -100,12 +124,12 @@ function ContactsApp() {
       {loading ? <SkeletonTable rows={8} columns={7} /> : (
         <div className="card table-wrap" aria-live="polite" aria-busy={loading}>
           <table>
-            <thead><tr><th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th><th>Name</th><th>Job title</th><th>Company</th><th>Email</th><th>Phone</th><th>Tags</th></tr></thead>
+            <thead><tr><th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th><th>Name</th><th className={styles.hideSm}>Job title</th><th>Company</th><th className={styles.hideSm}>Email</th><th className={styles.hideSm}>Phone</th><th className={styles.hideSm}>Tags</th></tr></thead>
             <tbody>
               {visible.length === 0 && (
                 <tr><td colSpan={7}>
                   {contacts.length
-                    ? <EmptyState compact icon="search" title="No contacts match" line="Try a different search or clear a filter." />
+                    ? <EmptyState compact icon="search" title="No contacts match" line="Try a different search, or clear the filters to see everyone." action={{ label: 'Clear filters', onClick: clearFilters }} />
                     : <EmptyState compact icon="contact" title="No contacts yet" line="Add someone you sell to, or import a CSV from your old tool." action={{ label: 'New contact', onClick: () => setForm({}) }} />}
                 </td></tr>
               )}
@@ -113,11 +137,11 @@ function ContactsApp() {
                 <tr key={contact.id} className={selection.has(contact.id) ? 'picked' : ''}>
                   <td className="pick"><input type="checkbox" aria-label={`Select ${contact.name}`} checked={selection.has(contact.id)} onChange={() => selection.toggle(contact.id)} /></td>
                   <td className="wrap"><Link href={`/saas/crm/contact/${contact.id}`} className={styles.rowOpen} onClick={openInDrawer(() => setOpened(contact))}>{contact.name}</Link></td>
-                  <td className="wrap">{contact.job_title || '—'}</td>
+                  <td className={`wrap ${styles.hideSm}`}>{contact.job_title || '—'}</td>
                   <td className="wrap">{contact.company ? <Link href={`/saas/crm/company/${contact.company.id}`}>{contact.company.name}</Link> : '—'}</td>
-                  <td>{contact.email || '—'}</td>
-                  <td>{contact.phone || '—'}</td>
-                  <td className="wrap"><TagChips ids={contact.tags} tags={tags} /></td>
+                  <td className={styles.hideSm}>{contact.email || '—'}</td>
+                  <td className={styles.hideSm}>{contact.phone || '—'}</td>
+                  <td className={`wrap ${styles.hideSm}`}><TagChips ids={contact.tags} tags={tags} /></td>
                 </tr>
               ))}
             </tbody>

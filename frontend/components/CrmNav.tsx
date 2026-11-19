@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 import { api } from '@/lib/api';
+import styles from '@/styles/crm.module.css';
 
 export const SECTIONS = [
   { name: 'Today', path: '/saas/crm' },
@@ -20,19 +21,34 @@ export const SECTIONS = [
   { name: 'Settings', path: '/saas/crm/settings' }
 ];
 
+type Hit = { id: string; label: string; kind: string; href: string };
+
 export default function CrmNav() {
-  const { pathname } = useRouter();
+  const { pathname, push } = useRouter();
+  const listId = useId();
+  const box = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<any>(null);
+  const [searching, setSearching] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
 
   useEffect(() => {
     const text = query.trim();
-    if (text.length < 2) return setResults(null);
+    if (text.length < 2) {
+      setResults(null);
+      setSearching(false);
+      setFailed(false);
+      return;
+    }
     let current = true;
+    setSearching(true);
     const timer = setTimeout(() => {
       api.get(`/api/crm/search?q=${encodeURIComponent(text)}`)
-        .then((found) => current && setResults(found))
-        .catch(() => current && setResults(null));
+        .then((found) => { if (current) { setResults(found); setFailed(false); setActive(-1); } })
+        .catch(() => { if (current) { setResults(null); setFailed(true); } })
+        .finally(() => current && setSearching(false));
     }, 250);
     return () => {
       current = false;
@@ -40,24 +56,72 @@ export default function CrmNav() {
     };
   }, [query]);
 
-  const empty = results && !results.contacts.length && !results.companies.length && !results.deals.length && !results.leads.length;
+  // Close the results when focus or a click leaves the search box.
+  useEffect(() => {
+    const away = (event: MouseEvent) => { if (box.current && !box.current.contains(event.target as Node)) setOpen(false); };
+    document.addEventListener('mousedown', away);
+    return () => document.removeEventListener('mousedown', away);
+  }, []);
+
+  const hits: Hit[] = results ? [
+    ...(results.leads || []).map((row: any) => ({ id: row.id, label: row.name, kind: 'Lead', href: `/saas/crm/lead/${row.id}` })),
+    ...(results.contacts || []).map((row: any) => ({ id: row.id, label: row.name, kind: 'Contact', href: `/saas/crm/contact/${row.id}` })),
+    ...(results.companies || []).map((row: any) => ({ id: row.id, label: row.name, kind: 'Company', href: `/saas/crm/company/${row.id}` })),
+    ...(results.deals || []).map((row: any) => ({ id: row.id, label: row.title, kind: 'Deal', href: `/saas/crm/deal/${row.id}` }))
+  ] : [];
+  const showing = open && query.trim().length >= 2 && (results || failed || searching);
+  const status = query.trim().length < 2 ? '' : searching ? 'Searching…' : failed ? 'Search failed. Keep typing to try again.'
+    : results ? (hits.length ? `${hits.length} ${hits.length === 1 ? 'match' : 'matches'}` : `No matches for “${query.trim()}”`) : '';
+
+  const keys = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Escape') {
+      if (open && query) { event.preventDefault(); setOpen(false); }
+      return;
+    }
+    if (!hits.length) return;
+    if (event.key === 'ArrowDown') { event.preventDefault(); setOpen(true); setActive((at) => (at + 1) % hits.length); }
+    else if (event.key === 'ArrowUp') { event.preventDefault(); setActive((at) => (at <= 0 ? hits.length - 1 : at - 1)); }
+    else if (event.key === 'Enter' && active >= 0) { event.preventDefault(); setOpen(false); push(hits[active].href); }
+  };
 
   return (
     <div className="crm-nav">
-      <nav className="subnav">
-        {SECTIONS.map(({ name, path }) => (
-          <Link key={path} href={path} className={pathname === path ? 'active' : ''}>{name}</Link>
-        ))}
+      <nav className={`subnav ${styles.crmSubnav}`} aria-label="CRM sections">
+        {SECTIONS.map(({ name, path }) => {
+          const here = pathname === path;
+          return <Link key={path} href={path} className={here ? 'active' : ''} aria-current={here ? 'page' : undefined}>{name}</Link>;
+        })}
       </nav>
-      <div className="crm-search">
-        <input aria-label="Search the CRM" placeholder="Search the CRM" value={query} onChange={(e) => setQuery(e.target.value)} />
-        {results && (
+      <div className={`crm-search ${styles.crmSearch}`} ref={box}>
+        <input
+          type="search"
+          role="combobox"
+          aria-label="Search leads, contacts, companies and deals"
+          aria-expanded={Boolean(showing && hits.length)}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={active >= 0 && hits[active] ? `${listId}-${active}` : undefined}
+          placeholder="Search the CRM"
+          value={query}
+          onFocus={() => setOpen(true)}
+          onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
+          onKeyDown={keys}
+        />
+        <span className="sr-only" role="status" aria-live="polite">{status}</span>
+        {showing && (
           <div className="crm-results">
-            {empty && <p className="muted">No matches</p>}
-            {results.leads.map((row: any) => <Link key={row.id} href={`/saas/crm/lead/${row.id}`}>{row.name}<span className="muted"> · lead</span></Link>)}
-            {results.contacts.map((row: any) => <Link key={row.id} href={`/saas/crm/contact/${row.id}`}>{row.name}<span className="muted"> · contact</span></Link>)}
-            {results.companies.map((row: any) => <Link key={row.id} href={`/saas/crm/company/${row.id}`}>{row.name}<span className="muted"> · company</span></Link>)}
-            {results.deals.map((row: any) => <Link key={row.id} href={`/saas/crm/deal/${row.id}`}>{row.title}<span className="muted"> · deal</span></Link>)}
+            {searching && !results && <p className="muted">Searching…</p>}
+            {failed && <p className="muted">Search failed. Keep typing to try again.</p>}
+            {results && !hits.length && <p className="muted">No matches. Try part of a name, an email or a company.</p>}
+            <ul id={listId} role="listbox" aria-label="Search results" className={styles.searchList}>
+              {hits.map((hit, i) => (
+                <li key={`${hit.kind}-${hit.id}`} id={`${listId}-${i}`} role="option" aria-selected={i === active}>
+                  <Link href={hit.href} className={i === active ? styles.searchActive : ''} onClick={() => setOpen(false)}>
+                    <span className={styles.searchLabel}>{hit.label}</span><span className={styles.searchKind}>{hit.kind}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </div>

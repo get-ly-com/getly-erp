@@ -44,7 +44,7 @@ export default function AddToSequence({ contactId, onClose }: { contactId: strin
         )}
         {error && <p className="error">{error}</p>}
         <div className="form-actions">
-          <button className="primary" disabled={busy || !chosen}>Add</button>
+          <button className="primary" disabled={busy || !chosen} aria-busy={busy || undefined}>{busy ? 'Adding…' : 'Add'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

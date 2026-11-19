@@ -129,7 +129,7 @@ export function ConvertForm({ lead, matches, onClose }: { lead: any; matches: an
         )}
         {error && <p className="error">{error}</p>}
         <div className="form-actions">
-          <button disabled={busy} className="primary">Convert</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{busy ? 'Converting…' : 'Convert'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

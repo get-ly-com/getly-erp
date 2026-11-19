@@ -64,6 +64,15 @@ function TodayApp() {
   const decided = data ? Number(data.won_90) + Number(data.lost_90) : 0;
   const tasks: any[] = data?.my_tasks || [];
   const overdue = tasks.filter((task) => task.due_on && task.due_on < today()).length;
+  const quiet = data ? data.stale_deals.length : 0;
+  const late = data ? Number(data.late_deals) : 0;
+  const waitingLeads = leads ? Number(leads.new) : 0;
+  const focus = [
+    overdue > 0 && { text: `${plural(overdue, 'activity', 'activities')} overdue`, href: '/saas/crm/tasks' },
+    late > 0 && { text: `${plural(late, 'deal')} past expected close`, href: '/saas/crm/pipeline' },
+    quiet > 0 && { text: `${plural(quiet, 'deal')} going quiet`, href: '#attention-title' },
+    waitingLeads > 0 && { text: `${plural(waitingLeads, 'new lead')} to contact`, href: '/saas/crm/leads' }
+  ].filter(Boolean) as { text: string; href: string }[];
   const stageMax = data ? Math.max(0, ...data.stages.map((stage: any) => Number(stage.value || 0))) : 0;
 
   return (
@@ -86,6 +95,14 @@ function TodayApp() {
         </>
       ) : (
         <>
+          <div className={`${styles.attention} ${focus.length ? '' : styles.attentionGood}`} role="status" aria-live="polite">
+            <span className="grow">
+              {focus.length ? <><strong>Start here:</strong> {focus.map((item, i) => (
+                <span key={item.text}>{i > 0 && ' · '}<Link href={item.href}>{item.text}</Link></span>
+              ))}</> : <><strong>Nothing is slipping.</strong> No overdue activities, late deals or new leads waiting.</>}
+            </span>
+          </div>
+
           <div className="stats">
             <StatTile label="Open pipeline" icon="deal" href="/saas/crm/pipeline" value={money(data.open_value)} note={plural(Number(data.open_count), 'deal')} />
             <StatTile label="Weighted forecast" icon="target" href="/saas/crm/forecast" value={money(data.weighted_value)} note="Value × stage chance" />
@@ -100,7 +117,7 @@ function TodayApp() {
                 <p className="muted">Due today and overdue. Tick one off when it&apos;s done.</p>
               </div>
               <div className="row-actions">
-                {tasks.length > 0 && !cleared && <span className="count-pill" title={overdue ? `${overdue} overdue` : undefined}>{tasks.length}</span>}
+                {tasks.length > 0 && !cleared && <span className="count-pill" aria-label={`${tasks.length} due${overdue ? `, ${overdue} overdue` : ''}`}>{tasks.length}{overdue > 0 && ` · ${overdue} late`}</span>}
                 <Link href="/saas/crm/tasks" className="button ghost small always">All activities</Link>
               </div>
             </div>
@@ -137,7 +154,7 @@ function TodayApp() {
                   {leads.top.map((row: any) => (
                     <tr key={row.id}>
                       <td className="wrap"><Link href={`/saas/crm/lead/${row.id}`} className={styles.rowOpen} onClick={openInDrawer(() => setLead(row))}>{row.name}</Link></td>
-                      <td className="wrap">{row.company_name || '—'}</td>
+                      <td className={`wrap ${styles.hideSm}`}>{row.company_name || '—'}</td>
                       <td className="num">{row.score} <span className={`badge ${scoreBadge(row.score)}`}>{scoreLabel(row.score)}</span></td>
                     </tr>
                   ))}
@@ -157,12 +174,12 @@ function TodayApp() {
               </div>
               {data.stale_deals.length > 0 && (
                 <table>
-                  <thead><tr><th>Going quiet</th><th>Stage</th><th>Last touched</th><th className="num">Value</th></tr></thead>
+                  <thead><tr><th>Going quiet</th><th className={styles.hideSm}>Stage</th><th>Last touched</th><th className="num">Value</th></tr></thead>
                   <tbody>
                     {data.stale_deals.map((deal: any) => (
                       <tr key={deal.id} className="stale">
                         <td className="wrap"><Link href={`/saas/crm/deal/${deal.id}`}>{deal.title}</Link></td>
-                        <td>{deal.stage_name}</td>
+                        <td className={styles.hideSm}>{deal.stage_name}</td>
                         <td>{formatDate(deal.last_touch)}</td>
                         <td className="num">{money(deal.value)}</td>
                       </tr>
