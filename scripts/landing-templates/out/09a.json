@@ -3153,7 +3153,7 @@
      "type": "hero",
      "heading": "Get clear answers after a breach or suspicious incident",
      "text": "For businesses facing a hacked account, data theft, staff misconduct or ransomware. Our investigators preserve the evidence, find out what happened and explain it in plain words.",
-     "button": "Get help now"
+     "button": "Get me help now"
     },
     {
      "type": "text",
@@ -3240,7 +3240,7 @@
      "type": "cta",
      "heading": "Talking to us is confidential",
      "text": "Getting advice commits you to nothing, and it is confidential. Send the form or call [your emergency number].",
-     "button": "Get help now"
+     "button": "Get me help now"
     },
     {
      "type": "form",
@@ -3252,7 +3252,7 @@
       "company",
       "message"
      ],
-     "button": "Get help now",
+     "button": "Get me help now",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
