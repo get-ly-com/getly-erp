@@ -36,7 +36,7 @@ async function post(body: Record<string, unknown>) {
   return result;
 }
 
-const CUSTOMER_TABS = ['Overview', 'Invoices', 'Statement', 'Payments', 'Help'] as const;
+const CUSTOMER_TABS = ['Overview', 'Quotes', 'Invoices', 'Statement', 'Payments', 'Help'] as const;
 const SUPPLIER_TABS = ['Overview', 'Orders', 'Bills', 'Payments', 'Your details'] as const;
 
 const invoiceBadge = (i: Invoice) => (i.status === 'paid' ? ['paid', 'Paid'] : i.overdue ? ['overdue', 'Overdue'] : i.status === 'partial' ? ['partial', 'Part paid'] : ['sent', 'Open']);
@@ -171,9 +171,55 @@ function Customer({ me, tab, setTab, onError }: { me: Me; tab: string; setTab: (
   if (tab === 'Invoices') {
     return <section className="card">{!invoices ? <SkeletonTable rows={5} columns={6} /> : invoices.length === 0 ? <EmptyState compact icon="invoice" title="No invoices yet" /> : <InvoiceTable rows={invoices} />}</section>;
   }
+  if (tab === 'Quotes') return <Quotes me={me} onError={onError} />;
   if (tab === 'Statement') return <Statement onError={onError} />;
   if (tab === 'Payments') return <Payments onError={onError} />;
   return <Help me={me} onError={onError} />;
+}
+
+// Quotes sent to this customer: accept or decline the open ones
+function Quotes({ me, onError }: { me: Me; onError: (e: any) => void }) {
+  const [rows, setRows] = useState<any[] | null>(null);
+  const [busy, setBusy] = useState('');
+  const load = () => get<any[]>('quotes').then(setRows, onError);
+  useEffect(() => { load(); }, []);
+  const decide = async (q: any, accept: boolean) => {
+    const note = accept ? '' : (window.prompt('Anything you’d like us to know? (optional)') ?? null);
+    if (note === null) return;
+    if (accept && !window.confirm(`Accept quote ${q.number} for ${moneyText(q.total, q.currency)}?`)) return;
+    setBusy(q.id);
+    try {
+      await post({ action: 'quote', id: q.id, accept, note });
+      await load();
+    } catch (err) { onError(err); } finally { setBusy(''); }
+  };
+  const label: Record<string, [string, string]> = {
+    sent: ['pending', 'Waiting for your answer'], accepted: ['paid', 'Accepted'], declined: ['overdue', 'Declined'], expired: ['partial', 'Expired']
+  };
+  return (
+    <section className="card">
+      {!rows ? <SkeletonTable rows={4} columns={5} /> : rows.length === 0 ? <EmptyState compact icon="quote" title="No quotes yet" line={`Quotes from ${me.company} will show here.`} /> : (
+        <div className="table-wrap"><table>
+          <thead><tr><th>Quote</th><th>Date</th><th>Valid until</th><th>Status</th><th className="num">Total</th><th /></tr></thead>
+          <tbody>{rows.map((q) => {
+            const [badge, text] = label[q.status] || ['pending', q.status];
+            return (
+              <tr key={q.id}>
+                <td className="wrap"><strong>{q.number}</strong>{(q.lines || []).length > 0 && <div className="muted small">{q.lines.map((l: any) => l.description || l.name).filter(Boolean).slice(0, 3).join(', ')}</div>}</td>
+                <td>{dayText(q.date)}</td><td>{dayText(q.valid_until)}</td>
+                <td><span className={`badge ${badge}`}>{text}</span></td>
+                <td className="num">{moneyText(q.total, q.currency)}</td>
+                <td className="row-actions">{q.status === 'sent' && !me.preview && (<>
+                  <button className="small ghost" disabled={busy === q.id} onClick={() => decide(q, false)}>Decline</button>
+                  <button className="small primary always" disabled={busy === q.id} onClick={() => decide(q, true)}>Accept</button>
+                </>)}</td>
+              </tr>
+            );
+          })}</tbody>
+        </table></div>
+      )}
+    </section>
+  );
 }
 
 function Statement({ onError }: { onError: (e: any) => void }) {
@@ -310,12 +356,14 @@ function Supplier({ me, tab, onError }: { me: Me; tab: string; onError: (e: any)
       <section className="card">
         {orders.length === 0 ? <EmptyState compact icon="item" title="No purchase orders yet" /> : (
           <div className="table-wrap"><table>
-            <thead><tr><th>Order</th><th>Ordered</th><th>Expected</th><th>Status</th><th className="num">Amount</th></tr></thead>
+            <thead><tr><th>Order</th><th>Ordered</th><th>Expected</th><th>Status</th><th className="num">Amount</th><th /></tr></thead>
             <tbody>{orders.map((o) => (
               <tr key={o.id}><td className="wrap"><strong>{o.number}</strong>{(o.lines || []).length > 0 && <div className="muted small">{o.lines.map((l: any) => l.description || l.name).filter(Boolean).slice(0, 3).join(', ')}</div>}</td>
-                <td>{dayText(o.date)}</td><td>{dayText(o.expected)}</td>
-                <td><span className={`badge ${o.status === 'billed' ? 'paid' : o.status === 'pending' ? 'pending' : 'scheduled'}`}>{o.status === 'billed' ? 'Billed' : o.status === 'pending' ? 'Waiting for approval' : o.status}</span></td>
-                <td className="num">{moneyText(o.amount, o.currency)}</td></tr>
+                <td>{dayText(o.date)}</td><td>{dayText(o.expected)}{o.promised && <div className="muted small">You promised {dayText(o.promised)}</div>}</td>
+                <td><span className={`badge ${o.status === 'billed' ? 'paid' : o.status === 'pending' ? 'pending' : o.confirmed_at ? 'paid' : 'scheduled'}`}>
+                  {o.status === 'billed' ? 'Billed' : o.status === 'pending' ? 'Waiting for approval' : o.status === 'approved' ? (o.confirmed_at ? 'Confirmed' : 'Please confirm') : o.status}</span></td>
+                <td className="num">{moneyText(o.amount, o.currency)}</td>
+                <td className="row-actions">{o.status === 'approved' && !o.confirmed_at && !me.preview && <ConfirmOrder order={o} onDone={load} onError={onError} />}</td></tr>
             ))}</tbody>
           </table></div>
         )}
@@ -323,6 +371,26 @@ function Supplier({ me, tab, onError }: { me: Me; tab: string; onError: (e: any)
     );
   }
   return <Details me={me} vendor={data.vendor} onSaved={load} />;
+}
+
+// Supplier confirms an approved order and the day they'll deliver it
+function ConfirmOrder({ order, onDone, onError }: { order: any; onDone: () => void; onError: (e: any) => void }) {
+  const todayText = new Date().toISOString().slice(0, 10);
+  const [open, setOpen] = useState(false);
+  const [promised, setPromised] = useState(order.expected && order.expected >= todayText ? order.expected : todayText);
+  const [busy, setBusy] = useState(false);
+  if (!open) return <button className="small primary always" onClick={() => setOpen(true)}>Confirm</button>;
+  const send = async (event: FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    try { await post({ action: 'po_confirm', id: order.id, promised }); onDone(); } catch (err) { onError(err); setBusy(false); }
+  };
+  return (
+    <form onSubmit={send} style={{ display: 'flex', gap: 6, alignItems: 'center', justifyContent: 'flex-end' }}>
+      <label className="small">Deliver by <input type="date" required min={todayText} value={promised} onChange={(e) => setPromised(e.target.value)} /></label>
+      <button className="small primary always" disabled={busy}>Send</button>
+    </form>
+  );
 }
 
 function Details({ me, vendor, onSaved }: { me: Me; vendor: any; onSaved: () => void }) {

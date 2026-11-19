@@ -1,7 +1,10 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { noStore, portalSession, sameOrigin, serverRpc } from '@/lib/serverRpc';
 
-// Changes a portal user can make: raise a support request, or (suppliers) update their details
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Changes a portal user can make: raise a support request, answer a quote (customers),
+// confirm an order or update their details (suppliers)
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   noStore(res);
   if (req.method !== 'POST') {
@@ -22,6 +25,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       p_session: session,
       p_data: { email: text(body.email, 254), phone: text(body.phone, 40), address: text(body.address, 500) }
     });
+  } else if (body.action === 'quote') {
+    // Customers: accept or decline one of their own sent quotes
+    if (!UUID.test(String(body.id || '')) || typeof body.accept !== 'boolean') return res.status(400).json({ error: 'Quote not found' });
+    result = await serverRpc('portal_quote_decide', { p_session: session, p_quote: body.id, p_accept: body.accept, p_note: text(body.note, 1000) });
+  } else if (body.action === 'po_confirm') {
+    // Suppliers: confirm an approved order and the day they'll deliver
+    if (!UUID.test(String(body.id || ''))) return res.status(400).json({ error: 'Order not found' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(body.promised || ''))) return res.status(400).json({ error: 'Choose the date you will deliver' });
+    result = await serverRpc('portal_po_confirm', { p_session: session, p_po: body.id, p_promised: body.promised, p_note: text(body.note, 1000) });
   } else {
     return res.status(400).json({ error: 'Unknown action' });
   }
