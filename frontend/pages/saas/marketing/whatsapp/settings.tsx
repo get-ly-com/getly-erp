@@ -2,7 +2,6 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
-import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -61,7 +60,7 @@ function SettingsApp() {
   });
 
   const head = <PageHead title="WhatsApp connection" line="Your WhatsApp Business number from Meta, and what each message costs you." />;
-  if (error) return <div className="stack"><MarketingNav /><WhatsAppTabs />{head}<div className="card"><EmptyState icon="error" title="Settings didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><MarketingNav /><WhatsAppTabs />{head}<ErrorNotice title="Settings didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><MarketingNav /><WhatsAppTabs />{head}<SkeletonTable rows={4} columns={2} /></div>;
 
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://api.get-ly.com';

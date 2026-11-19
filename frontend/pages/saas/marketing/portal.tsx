@@ -108,7 +108,7 @@ function PortalApp() {
     </PageHead>
   );
 
-  if (error) return <div className="stack"><MarketingNav />{head}<div className="card"><EmptyState icon="error" title="The portal didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><MarketingNav />{head}<ErrorNotice title="The portal didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><MarketingNav />{head}<SkeletonTable rows={4} columns={5} /></div>;
 
   return (
@@ -143,7 +143,7 @@ function PortalApp() {
           action={canEdit ? { label: 'New portal user', onClick: () => setInviting(true) } : undefined} /></div>
       ) : (
         <><div className="card table-wrap"><table>
-          <thead><tr><th>Person</th><th>Account</th><th>Status</th><th>Last signed in</th><th /></tr></thead>
+          <thead><tr><th scope="col">Person</th><th scope="col">Account</th><th scope="col">Status</th><th scope="col">Last signed in</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>{data.users.map((u) => (
             <tr key={u.id} {...rowOpener(() => setPeek(u))} tabIndex={0} aria-label={`Open ${u.name}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(u); } }}>
               <td><div className={m.who}><strong>{u.name}</strong><span>{u.email}</span></div></td>

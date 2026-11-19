@@ -101,13 +101,13 @@ function ConsentApp() {
           <option value="">Everyone</option><option value="opted_in">Opted in</option><option value="opted_out">Opted out</option><option value="unknown">No answer</option>
         </select>
       </div>
-      {error ? <div className="card"><EmptyState icon="error" title="Consent didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
+      {error ? <ErrorNotice title="Consent didn’t load" message={error} onRetry={load} />
         : !rows ? <SkeletonTable rows={5} columns={4} />
         : rows.length === 0 ? <div className="card"><EmptyState icon="inbox" title="No numbers here" line="Import a CSV of people who agreed to WhatsApp messages, or add one by hand." /></div>
         : (
           <div className="card table-wrap">
             <table>
-              <thead><tr><th>Number</th><th>Status</th><th>How</th><th>When</th><th /></tr></thead>
+              <thead><tr><th scope="col">Number</th><th scope="col">Status</th><th scope="col">How</th><th scope="col">When</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {rows.map((r) => {
                   const l = LABEL[r.status] || LABEL.unknown;

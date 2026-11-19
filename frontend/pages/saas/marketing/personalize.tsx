@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { PageHead, Facts, rowOpener } from '@/components/AccountingKit';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Stat from '@/components/ui/Stat';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
@@ -96,13 +97,13 @@ function PersonalizeApp() {
       </nav>
 
       {tab === 'experiences' && (error ? (
-        <div className="card"><EmptyState icon="error" title="Experiences didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
+        <ErrorNotice title="Experiences didn’t load" message={error} onRetry={load} />
       ) : !list ? <SkeletonTable rows={3} columns={5} /> : list.length === 0 ? (
         <div className="card"><EmptyState icon="inbox" title="No experiences yet" line="Make one to greet people who came from LinkedIn differently, win back people who went quiet, or push leads toward a demo."
           action={canEdit ? { label: 'New experience', onClick: () => setEditing('new') } : undefined} /></div>
       ) : (
         <div className="card table-wrap"><table>
-          <thead><tr><th>Experience</th><th>Who</th><th>Channels</th><th>Shown</th><th>Clicked</th><th /></tr></thead>
+          <thead><tr><th scope="col">Experience</th><th scope="col">Who</th><th scope="col">Channels</th><th scope="col">Shown</th><th scope="col">Clicked</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>{list.map((e) => (
             <tr key={e.id} {...rowOpener(() => canEdit && setEditing(e))} tabIndex={0}>
               <td><strong>{e.name}</strong><div className="muted small"><span className={`badge ${e.status === 'live' ? 'paid' : e.status === 'paused' ? 'cancelled' : 'draft'}`}>{e.status === 'live' ? 'Live' : e.status === 'paused' ? 'Paused' : 'Draft'}</span> · order {e.priority}</div></td>
@@ -271,7 +272,7 @@ function People() {
     catch (err: any) { toast.error('Couldn’t open the profile', { detail: err.message }); }
   };
 
-  if (error) return <div className="card"><EmptyState icon="error" title="People didn’t load" line={error} /></div>;
+  if (error) return <ErrorNotice title="People didn’t load" message={error} />;
   return (
     <>
       <div className="report-filters"><input aria-label="Search" placeholder="Search by email, phone or visitor" value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 320 }} /></div>
@@ -279,7 +280,7 @@ function People() {
         <div className="card"><EmptyState icon="inbox" title={search ? 'No matches' : 'Nobody yet'} line="People show up here once they get an email, visit a landing page or opt in to SMS or WhatsApp." /></div>
       ) : (
         <div className="card table-wrap"><table>
-          <thead><tr><th>Person</th><th>Stage</th><th>Score</th><th>Best channel</th><th>Last seen</th></tr></thead>
+          <thead><tr><th scope="col">Person</th><th scope="col">Stage</th><th scope="col">Score</th><th scope="col">Best channel</th><th scope="col">Last seen</th></tr></thead>
           <tbody>{rows.map((r) => (
             <tr key={r.key} {...rowOpener(() => open(r.key))} tabIndex={0}>
               <td><strong>{r.name || r.email || r.phone || 'Anonymous visitor'}</strong>{(r.name || !r.email) && <div className="muted small">{r.email || r.phone || r.key.slice(0, 12)}</div>}</td>
@@ -441,8 +442,8 @@ function AdAudiences() {
           {error && <ErrorNotice message={error} />}
           <div className="form-actions"><button className="primary" onClick={build} disabled={busy}>Count people</button></div>
           {result && <div className="stats">
-            <div className="card"><div className="stat-label">In the segment</div><div className="stat-value">{result.matched}</div></div>
-            <div className="card"><div className="stat-label">Matchable</div><div className="stat-value">{result.rows.length}</div><span className="muted">Email or phone, not unsubscribed</span></div>
+            <Stat label="In the segment" value={result.matched} />
+            <Stat label="Matchable" value={result.rows.length} note={<>Email or phone, not unsubscribed</>} />
           </div>}
         </div></div>
         <div className="card"><div className={m.fields}>
@@ -473,7 +474,7 @@ function AdAudiences() {
       </div>
       {!!state?.syncs.length && (
         <div className="card table-wrap"><table>
-          <thead><tr><th>Audience</th><th>Platform</th><th>Uploaded</th><th>When</th><th>Result</th></tr></thead>
+          <thead><tr><th scope="col">Audience</th><th scope="col">Platform</th><th scope="col">Uploaded</th><th scope="col">When</th><th scope="col">Result</th></tr></thead>
           <tbody>{state.syncs.map((s) => (
             <tr key={s.id}>
               <td><strong>{s.name}</strong></td>

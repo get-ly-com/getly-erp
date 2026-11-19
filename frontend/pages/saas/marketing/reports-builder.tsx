@@ -60,7 +60,7 @@ function ReportsBuilderApp() {
       <PageHead title="Custom Reports" line="Build reports with any dimensions and metrics.">
         {canEdit && <button className="primary" onClick={() => setEditing({ id: '', name: '', dimensions: [], visualization_type: 'table', updated_at: '' })}>New report</button>}
       </PageHead>
-      {error ? <div className="card"><EmptyState icon="error" title="Couldn't load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
+      {error ? <ErrorNotice title="Couldn't load" message={error} onRetry={load} />
         : !reports ? <SkeletonTable rows={4} columns={2} />
         : reports.length === 0 ? <div className="card"><EmptyState icon="chart" title="No custom reports" line="Create a report to visualize any combination of dimensions and metrics." action={canEdit ? { label: 'Create report', onClick: () => setEditing({ id: '', name: '', dimensions: [], visualization_type: 'table', updated_at: '' }) } : undefined} /></div>
         : (

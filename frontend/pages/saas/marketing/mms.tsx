@@ -37,12 +37,12 @@ function MMSApp() {
       <PageHead title="MMS" line="Send multimedia messages with images and video.">
         {canEdit && <button className="primary" onClick={() => setEditing({ id: '', name: '', message: '', status: 'draft', stats: { sent: 0 }, created_at: '' })}>New campaign</button>}
       </PageHead>
-      {error ? <div className="card"><EmptyState icon="error" title="Couldn't load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
+      {error ? <ErrorNotice title="Couldn't load" message={error} onRetry={load} />
         : !campaigns ? <SkeletonTable rows={4} columns={3} />
         : campaigns.length === 0 ? <div className="card"><EmptyState icon="image" title="No MMS campaigns" line="Create a campaign with images or video." action={canEdit ? { label: 'Create campaign', onClick: () => setEditing({ id: '', name: '', message: '', status: 'draft', stats: { sent: 0 }, created_at: '' }) } : undefined} /></div>
         : (
           <div className="card table-wrap"><table>
-            <thead><tr><th>Name</th><th>Status</th><th>Sent</th><th>Delivered</th></tr></thead>
+            <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Sent</th><th scope="col">Delivered</th></tr></thead>
             <tbody>{campaigns.map((c) => (
               <tr key={c.id} {...rowOpener(() => canEdit && setEditing(c))} style={{ cursor: canEdit ? 'pointer' : undefined }}>
                 <td><strong>{c.name}</strong></td>

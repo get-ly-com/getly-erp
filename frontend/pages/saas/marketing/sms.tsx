@@ -106,7 +106,7 @@ function SmsApp() {
       {canEdit && data && <button className="primary" onClick={() => setEditing({})}>New text campaign</button>}
     </PageHead>
   );
-  if (error) return <div className="stack"><MarketingNav />{head}<div className="card"><EmptyState icon="error" title="SMS didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><MarketingNav />{head}<ErrorNotice title="SMS didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><MarketingNav />{head}<SkeletonTable rows={5} columns={5} /></div>;
 
   const c = data.connection;
@@ -133,7 +133,7 @@ function SmsApp() {
         ) : (
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Campaign</th><th>Who</th><th>Status</th><th className="num">Sent</th><th className="num">Delivered</th><th className="num">Failed</th><th className="num">Parts</th><th /></tr></thead>
+              <thead><tr><th scope="col">Campaign</th><th scope="col">Who</th><th scope="col">Status</th><th scope="col" className="num">Sent</th><th scope="col" className="num">Delivered</th><th scope="col" className="num">Failed</th><th scope="col" className="num">Parts</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {data.campaigns.map((k) => (
                   <tr key={k.id}>
@@ -231,7 +231,7 @@ function CampaignDetail({ id, onClose }: { id: string; onClose: () => void }) {
           <div className="card" style={{ whiteSpace: 'pre-wrap' }}>{d.preview}</div>
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Number</th><th>Status</th><th>Sent</th><th /></tr></thead>
+              <thead><tr><th scope="col">Number</th><th scope="col">Status</th><th scope="col">Sent</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {d.messages.map((x: any) => (
                   <tr key={x.phone}>
@@ -321,7 +321,7 @@ function ConsentCard({ canEdit, admin, onChanged }: { canEdit: boolean; admin: b
       {!rows ? <SkeletonTable rows={3} columns={3} /> : rows.length === 0 ? <p className="muted small">No numbers yet.</p> : (
         <div className="table-wrap" style={{ maxHeight: 360, overflow: 'auto' }}>
           <table>
-            <thead><tr><th>Number</th><th>Status</th><th>How</th>{canEdit && <th />}</tr></thead>
+            <thead><tr><th scope="col">Number</th><th scope="col">Status</th><th scope="col">How</th>{canEdit && <th scope="col"><span className="sr-only">Actions</span></th>}</tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.phone}>

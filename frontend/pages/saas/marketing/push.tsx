@@ -37,12 +37,12 @@ function PushApp() {
       <PageHead title="Mobile Push" line="Send push notifications to app users via Firebase and APNs.">
         {canEdit && <button className="primary" onClick={() => setEditing({ id: '', name: '', title: '', message: '', status: 'draft', stats: { sent: 0, opened: 0, clicked: 0 }, created_at: '' })}>New campaign</button>}
       </PageHead>
-      {error ? <div className="card"><EmptyState icon="error" title="Couldn't load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
+      {error ? <ErrorNotice title="Couldn't load" message={error} onRetry={load} />
         : !campaigns ? <SkeletonTable rows={4} columns={4} />
         : campaigns.length === 0 ? <div className="card"><EmptyState icon="bell" title="No push campaigns" line="Create a campaign to send push notifications to your app." action={canEdit ? { label: 'Create campaign', onClick: () => setEditing({ id: '', name: '', title: '', message: '', status: 'draft', stats: { sent: 0, opened: 0, clicked: 0 }, created_at: '' }) } : undefined} /></div>
         : (
           <div className="card table-wrap"><table>
-            <thead><tr><th>Name</th><th>Status</th><th>Sent</th><th>Opened</th><th>Clicked</th></tr></thead>
+            <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Sent</th><th scope="col">Opened</th><th scope="col">Clicked</th></tr></thead>
             <tbody>{campaigns.map((c) => (
               <tr key={c.id} {...rowOpener(() => canEdit && setEditing(c))} style={{ cursor: canEdit ? 'pointer' : undefined }}>
                 <td><strong>{c.name}</strong></td>

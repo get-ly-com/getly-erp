@@ -46,7 +46,7 @@ function TemplatesApp() {
     </PageHead>
   );
   const top = <><MarketingNav /><WhatsAppTabs />{head}</>;
-  if (error) return <div className="stack">{top}<div className="card"><EmptyState icon="error" title="Templates didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack">{top}<ErrorNotice title="Templates didn’t load" message={error} onRetry={load} /></div>;
   if (!rows) return <div className="stack">{top}<SkeletonTable rows={3} columns={4} /></div>;
 
   return (
@@ -58,7 +58,7 @@ function TemplatesApp() {
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Name</th><th>Language</th><th>Kind</th><th>Text</th><th /></tr></thead>
+            <thead><tr><th scope="col">Name</th><th scope="col">Language</th><th scope="col">Kind</th><th scope="col">Text</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {rows.map((t) => (
                 <tr key={t.id} {...rowOpener(() => setPeek(t))} tabIndex={0} aria-label={`Open ${t.name}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(t); } }}>

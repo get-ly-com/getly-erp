@@ -3,7 +3,8 @@ import { useRouter } from 'next/router';
 import { useCallback, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
-import EmptyState from '@/components/EmptyState';
+import Stat from '@/components/ui/Stat';
+import ErrorNotice from '@/components/ErrorNotice';
 import MarketingNav from '@/components/MarketingNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -61,7 +62,7 @@ function CampaignApp() {
   });
 
   const back = <Link href="/saas/marketing/whatsapp" className="muted small">All WhatsApp campaigns</Link>;
-  if (error) return <div className="stack"><MarketingNav /><WhatsAppTabs />{back}<div className="card"><EmptyState icon="error" title="This campaign didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><MarketingNav /><WhatsAppTabs />{back}<ErrorNotice title="This campaign didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><MarketingNav /><WhatsAppTabs />{back}<SkeletonStats count={4} /><SkeletonTable rows={5} columns={5} /></div>;
 
   const c = data.counts;
@@ -104,10 +105,10 @@ function CampaignApp() {
       ) : (
         <>
           <div className="stats">
-            <div className="card"><div className="stat-label">Sent</div><div className="stat-value">{c.sent}</div><span className="muted">{c.queued ? `${c.queued} still waiting` : `Finished ${whenText(data.campaign.finished_at)}`}</span></div>
-            <div className="card"><div className="stat-label">Delivered</div><div className="stat-value">{c.delivered}</div><span className="muted">{c.sent ? Math.round((c.delivered / c.sent) * 100) : 0}% of sent</span></div>
-            <div className="card"><div className="stat-label">Read</div><div className="stat-value">{c.read}</div><span className="muted">{c.delivered ? Math.round((c.read / c.delivered) * 100) : 0}% of delivered</span></div>
-            <div className="card"><div className="stat-label">Not sent</div><div className="stat-value">{c.failed + c.skipped}</div><span className="muted">{c.skipped} opted out before sending</span></div>
+            <Stat label="Sent" value={c.sent} note={<>{c.queued ? `${c.queued} still waiting` : `Finished ${whenText(data.campaign.finished_at)}`}</>} />
+            <Stat label="Delivered" value={c.delivered} note={<>{c.sent ? Math.round((c.delivered / c.sent) * 100) : 0}% of sent</>} />
+            <Stat label="Read" value={c.read} note={<>{c.delivered ? Math.round((c.read / c.delivered) * 100) : 0}% of delivered</>} />
+            <Stat label="Not sent" value={c.failed + c.skipped} note={<>{c.skipped} opted out before sending</>} />
           </div>
 
           <section className="card">
@@ -120,7 +121,7 @@ function CampaignApp() {
             )}
             {data.sales.length > 0 && (
               <div className="table-wrap"><table>
-                <thead><tr><th>Sale</th><th>Phone</th><th>When</th><th className="num">Amount</th></tr></thead>
+                <thead><tr><th scope="col">Sale</th><th scope="col">Phone</th><th scope="col">When</th><th scope="col" className="num">Amount</th></tr></thead>
                 <tbody>{data.sales.map((s) => (
                   <tr key={s.kind + s.ref_id}><td>{s.kind === 'invoice' ? <Link href={`/saas/accounting/invoice/${s.ref_id}`}>{s.label}</Link> : s.label}</td><td>{s.phone}</td><td>{whenText(s.occurred_at)}</td><td className="num">{money(s.amount, s.currency)}</td></tr>
                 ))}</tbody>
@@ -130,7 +131,7 @@ function CampaignApp() {
 
           <div className="card table-wrap">
             <table>
-              <thead><tr><th>Person</th><th>Status</th><th>Sent</th><th>Delivered</th><th>Read</th><th>Note</th></tr></thead>
+              <thead><tr><th scope="col">Person</th><th scope="col">Status</th><th scope="col">Sent</th><th scope="col">Delivered</th><th scope="col">Read</th><th scope="col">Note</th></tr></thead>
               <tbody>
                 {data.messages.map((msg) => {
                   const ms = MESSAGE_STATUS[msg.status] || MESSAGE_STATUS.queued;

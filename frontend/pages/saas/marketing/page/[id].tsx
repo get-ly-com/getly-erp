@@ -262,7 +262,7 @@ function EditorApp() {
             <h3 className={m.title}>Recent sign-ups</h3>
             {detail.leads.length === 0 ? <p className="muted" style={{ margin: 0 }}>No sign-ups yet. Share the page to get the first one.</p> : (
               <div className="table-wrap"><table>
-                <thead><tr><th>Lead</th><th>From</th><th>When</th></tr></thead>
+                <thead><tr><th scope="col">Lead</th><th scope="col">From</th><th scope="col">When</th></tr></thead>
                 <tbody>{detail.leads.map((l) => (
                   <tr key={`${l.id}-${l.at}`}><td><Link href={`/saas/crm/lead/${l.id}`}><strong>{l.name}</strong></Link><div className="muted small">{l.email}</div></td>
                     <td>{l.utm_source || 'direct'}{l.utm_campaign ? <div className="muted small">{l.utm_campaign}</div> : null}</td><td>{dateTimeText(l.at)}</td></tr>
@@ -273,7 +273,7 @@ function EditorApp() {
               <div style={{ marginTop: 'var(--s-3)' }}>
                 <h4 className="small muted" style={{ margin: '0 0 6px' }}>Where visitors came from</h4>
                 <div className="table-wrap"><table>
-                  <thead><tr><th>Source</th><th className="num">Visits</th><th className="num">Sign-ups</th></tr></thead>
+                  <thead><tr><th scope="col">Source</th><th scope="col" className="num">Visits</th><th scope="col" className="num">Sign-ups</th></tr></thead>
                   <tbody>{detail.sources.map((s) => <tr key={s.source}><td>{s.source}</td><td className="num">{s.visits}</td><td className="num">{s.leads}</td></tr>)}</tbody>
                 </table></div>
               </div>

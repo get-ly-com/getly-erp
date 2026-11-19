@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { PageHead, FilterPills } from '@/components/AccountingKit';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
+import Stat from '@/components/ui/Stat';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -60,10 +61,10 @@ function BehaviourApp() {
       {error && <ErrorNotice message={error} />}
       {!data ? <SkeletonTable rows={4} columns={4} /> : <>
         <div className="stats">
-          <div className="card"><div className="stat-label">On your site now</div><div className="stat-value">{data.live}</div><span className="muted">Last 5 minutes</span></div>
-          <div className="card"><div className="stat-label">Visitors</div><div className="stat-value">{data.visitors}</div><span className="muted">{data.identified} known by email</span></div>
-          <div className="card"><div className="stat-label">Sessions</div><div className="stat-value">{data.sessions}</div></div>
-          <div className="card"><div className="stat-label">Events</div><div className="stat-value">{data.events}</div></div>
+          <Stat label="On your site now" value={data.live} note={<>Last 5 minutes</>} />
+          <Stat label="Visitors" value={data.visitors} note={<>{data.identified} known by email</>} />
+          <Stat label="Sessions" value={data.sessions} />
+          <Stat label="Events" value={data.events} />
         </div>
 
         {data.events === 0 && (
@@ -80,14 +81,14 @@ function BehaviourApp() {
           <div className="card table-wrap">
             <h3 className={m.title}>Top events</h3>
             {data.top.length === 0 ? <p className="muted small">Nothing yet.</p> : <table>
-              <thead><tr><th>Event</th><th>Times</th><th>People</th></tr></thead>
+              <thead><tr><th scope="col">Event</th><th scope="col">Times</th><th scope="col">People</th></tr></thead>
               <tbody>{data.top.map((t) => <tr key={t.name}><td><code>{t.name}</code></td><td>{t.n}</td><td>{t.people}</td></tr>)}</tbody>
             </table>}
           </div>
           <div className="card table-wrap">
             <h3 className={m.title}>Pages and drop-off <span className="muted">exit = last page of a visit</span></h3>
             {data.pages.length === 0 ? <p className="muted small">Nothing yet.</p> : <table>
-              <thead><tr><th>Page</th><th>Views</th><th>Exit rate</th></tr></thead>
+              <thead><tr><th scope="col">Page</th><th scope="col">Views</th><th scope="col">Exit rate</th></tr></thead>
               <tbody>{data.pages.map((p) => <tr key={p.url}><td className="small">{p.url.replace(/^https?:\/\//, '')}</td><td>{p.n}</td><td>{pctText(p.exits, p.n)}</td></tr>)}</tbody>
             </table>}
           </div>

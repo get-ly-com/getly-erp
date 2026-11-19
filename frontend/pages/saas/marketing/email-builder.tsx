@@ -56,7 +56,7 @@ function EmailBuilderApp() {
       <PageHead title="Email Builder" line="Drag-and-drop templates with personalization.">
         {canEdit && <button className="primary" onClick={() => setEditing({ id: '', name: '', subject: '', blocks: [], updated_at: '' })}>New template</button>}
       </PageHead>
-      {error ? <div className="card"><EmptyState icon="error" title="Couldn't load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
+      {error ? <ErrorNotice title="Couldn't load" message={error} onRetry={load} />
         : !templates ? <SkeletonTable rows={4} columns={2} />
         : templates.length === 0 ? <div className="card"><EmptyState icon="envelope" title="No templates yet" line="Create an email template and customize it for campaigns and journeys." action={canEdit ? { label: 'Create template', onClick: () => setEditing({ id: '', name: '', subject: '', blocks: [], updated_at: '' }) } : undefined} /></div>
         : (

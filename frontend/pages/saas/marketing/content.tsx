@@ -65,7 +65,7 @@ function ContentApp() {
         <FilterPills label="Type" value={kind} onChange={(v) => setKind(v as any)} options={KINDS} />
         <input aria-label="Search" placeholder="Search name, folder or tag" value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 260 }} />
       </div>
-      {error ? <div className="card"><EmptyState icon="error" title="The library didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
+      {error ? <ErrorNotice title="The library didn’t load" message={error} onRetry={load} />
         : !items ? <SkeletonTable rows={4} columns={3} />
         : items.length === 0 ? <div className="card"><EmptyState icon="inbox" title={search || kind ? 'Nothing matches' : 'The library is empty'} line="Save the emails, texts, images and blocks you use again and again." action={canEdit ? { label: 'Add content', onClick: () => setEditing({ kind: kind || 'email', data: {}, tags: [] }) } : undefined} /></div>
         : (

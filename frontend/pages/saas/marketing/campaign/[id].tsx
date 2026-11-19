@@ -5,6 +5,7 @@ import { PageHead } from '@/components/AccountingKit';
 import AbTestCard, { AbTest } from '@/components/AbTestCard';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Stat from '@/components/ui/Stat';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import MarketingNav from '@/components/MarketingNav';
@@ -357,10 +358,10 @@ function Results({ detail }: { detail: Detail }) {
   return (
     <>
       <div className="stats">
-        <div className="card"><div className="stat-label">People</div><div className="stat-value">{s.recipients}</div><span className="muted">{s.queued ? `${s.queued} still waiting` : s.skipped ? `${s.skipped} skipped, unsubscribed` : 'All sent'}</span></div>
-        <div className="card"><div className="stat-label">Opened</div><div className="stat-value">{pctText(s.opened, s.delivered)}</div><span className="muted">{s.opened} of {s.delivered} delivered</span></div>
-        <div className="card"><div className="stat-label">Clicked</div><div className="stat-value">{pctText(s.clicked, s.delivered)}</div><span className="muted">{s.clicked} people</span></div>
-        <div className="card"><div className="stat-label">Unsubscribed</div><div className="stat-value">{s.unsubscribed}</div><span className="muted">{s.bounced} bounced{s.failed ? `, ${s.failed} not sent` : ''}</span></div>
+        <Stat label="People" value={s.recipients} note={<>{s.queued ? `${s.queued} still waiting` : s.skipped ? `${s.skipped} skipped, unsubscribed` : 'All sent'}</>} />
+        <Stat label="Opened" value={pctText(s.opened, s.delivered)} note={<>{s.opened} of {s.delivered} delivered</>} />
+        <Stat label="Clicked" value={pctText(s.clicked, s.delivered)} note={<>{s.clicked} people</>} />
+        <Stat label="Unsubscribed" value={s.unsubscribed} note={<>{s.bounced} bounced{s.failed ? `, ${s.failed} not sent` : ''}</>} />
       </div>
       <div className={m.grid}>
         <section className="card">
@@ -375,7 +376,7 @@ function Results({ detail }: { detail: Detail }) {
           <h3 className={m.title}>Links clicked</h3>
           {detail.links.length === 0 ? <p className="muted" style={{ margin: 0 }}>This email has no links.</p> : (
             <div className="table-wrap"><table>
-              <thead><tr><th>Link</th><th className="num">People</th><th className="num">Clicks</th></tr></thead>
+              <thead><tr><th scope="col">Link</th><th scope="col" className="num">People</th><th scope="col" className="num">Clicks</th></tr></thead>
               <tbody>{detail.links.map((l, i) => <tr key={i}><td className="wrap"><strong>{l.label}</strong><div className="muted small">{l.url}</div></td><td className="num">{l.people}</td><td className="num">{l.clicks}</td></tr>)}</tbody>
             </table></div>
           )}
@@ -384,7 +385,7 @@ function Results({ detail }: { detail: Detail }) {
       <section className="card">
         <h3 className={m.title}>People <span className="muted small">Most recent activity first</span></h3>
         <div className="table-wrap"><table>
-          <thead><tr><th>Person</th><th>Status</th><th>Opened</th><th>Clicked</th></tr></thead>
+          <thead><tr><th scope="col">Person</th><th scope="col">Status</th><th scope="col">Opened</th><th scope="col">Clicked</th></tr></thead>
           <tbody>{detail.recent.map((r) => {
             const sst = r.unsubscribed_at ? { label: 'Unsubscribed', badge: 'cancelled' } : SEND_STATUS[r.status] || SEND_STATUS.queued;
             return (

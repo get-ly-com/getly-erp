@@ -125,7 +125,7 @@ function JourneysApp() {
       <PageHead title="Journeys" line="Automatic, multi-step messages across email, SMS, WhatsApp and in-app. Something starts it, then waits, branches and messages run on their own.">
         {canEdit && <button className="primary" onClick={() => setEditing({ name: '', trigger: { type: 'form' }, steps: [] })}>New journey</button>}
       </PageHead>
-      {error ? <div className="card"><EmptyState icon="error" title="Journeys didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
+      {error ? <ErrorNotice title="Journeys didn’t load" message={error} onRetry={load} />
         : !list ? <SkeletonTable rows={3} columns={5} />
         : list.length === 0 ? (
           <div className="stack">
@@ -140,7 +140,7 @@ function JourneysApp() {
           </div>
         ) : (
           <div className="card table-wrap"><table>
-            <thead><tr><th>Journey</th><th>Starts when</th><th>In it now</th><th>Finished</th><th>Email opens</th><th /></tr></thead>
+            <thead><tr><th scope="col">Journey</th><th scope="col">Starts when</th><th scope="col">In it now</th><th scope="col">Finished</th><th scope="col">Email opens</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>{list.map((j) => (
               <tr key={j.id} {...rowOpener(() => setPeek(j))} tabIndex={0}>
                 <td><strong>{j.name}</strong><div className="muted small"><span className={`badge ${j.status === 'active' ? 'paid' : j.status === 'paused' ? 'cancelled' : 'draft'}`}>{j.status === 'active' ? 'Running' : j.status === 'paused' ? 'Paused' : 'Draft'}</span> · {j.steps.length} steps</div></td>
