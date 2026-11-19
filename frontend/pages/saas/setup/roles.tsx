@@ -5,14 +5,32 @@ import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import SetupNav from '@/components/SetupNav';
 import Modal from '@/components/Modal';
 import s from '@/styles/setup.module.css';
-import { ROLE_DISPLAY_NAMES, type RoleSlug, type UserRole, ROLE_HIERARCHY } from '@/lib/types/roles';
+import { ROLE_DISPLAY_NAMES, type RoleSlug } from '@/lib/types/roles';
 
-interface UserWithRole extends UserRole {
+interface UserWithRole {
+  id: number;
+  user_id: string;
+  company_id: number;
+  role_id: number;
+  assigned_by: string;
+  assigned_at: string;
+  expires_at?: string;
+  team_id?: number;
+  region_code?: string;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
   user_email?: string;
   user_name?: string;
+  role?: {
+    id: number;
+    slug: RoleSlug;
+    name: string;
+    role_type: string;
+    priority: number;
+  };
 }
 
 export default function RolesPage() {
@@ -51,7 +69,7 @@ export default function RolesPage() {
     load();
   }, []);
 
-  const assignRole = async (userId: string, roleSlug: RoleSlug, teamId?: number, regionCode?: string, expiresAt?: Date) => {
+  const assignRole = async (userId: string, roleSlug: RoleSlug, teamId?: number, regionCode?: string, expiresAt?: string) => {
     try {
       const companyId = await currentTenantId();
       await rpc('setup', 'assign_user_role', {
@@ -60,7 +78,7 @@ export default function RolesPage() {
         p_role_slug: roleSlug,
         p_team_id: teamId,
         p_region_code: regionCode,
-        p_expires_at: expiresAt?.toISOString(),
+        p_expires_at: expiresAt,
       });
       toast.success(`Role assigned: ${ROLE_DISPLAY_NAMES[roleSlug]}`);
       await load();
@@ -87,7 +105,6 @@ export default function RolesPage() {
 
   return (
     <div className="stack">
-      <SetupNav current="roles" />
 
       <div className={s.head}>
         <div>
@@ -141,7 +158,7 @@ export default function RolesPage() {
                       {u.expires_at ? (
                         <>
                           <span className={new Date(u.expires_at) < new Date() ? 'danger' : ''}>
-                            {formatDate(new Date(u.expires_at))}
+                            {formatDate(u.expires_at)}
                           </span>
                           {new Date(u.expires_at) < new Date() && <span className="badge danger">Expired</span>}
                         </>
@@ -149,7 +166,7 @@ export default function RolesPage() {
                         '—'
                       )}
                     </td>
-                    <td className="small">{formatDate(new Date(u.assigned_at))}</td>
+                    <td className="small">{formatDate(u.assigned_at)}</td>
                     <td>
                       <button className="link" onClick={() => setEditing(u)}>
                         Edit
@@ -193,7 +210,7 @@ export default function RolesPage() {
 
 interface RoleAssignmentModalProps {
   user: UserWithRole;
-  onAssign: (userId: string, role: RoleSlug, teamId?: number, region?: string, expires?: Date) => Promise<void>;
+  onAssign: (userId: string, role: RoleSlug, teamId?: number, region?: string, expires?: string) => Promise<void>;
   onClose: () => void;
 }
 
@@ -203,21 +220,23 @@ function RoleAssignmentModal({ user, onAssign, onClose }: RoleAssignmentModalPro
   const [region, setRegion] = useState(user.region_code || '');
   const [expiryType, setExpiryType] = useState<'none' | 'days' | 'date'>(user.expires_at ? 'date' : 'none');
   const [expiryDays, setExpiryDays] = useState(30);
+  const [expiryDate, setExpiryDate] = useState(user.expires_at || '');
   const [loading, setLoading] = useState(false);
 
   const handleAssign = async () => {
     setLoading(true);
     try {
-      let expiresAt: Date | undefined;
+      let expiresAt: string | undefined;
       if (expiryType === 'days') {
-        expiresAt = new Date();
-        expiresAt.setDate(expiresAt.getDate() + expiryDays);
-      } else if (expiryType === 'date' && user.expires_at) {
-        expiresAt = new Date(user.expires_at);
+        const d = new Date();
+        d.setDate(d.getDate() + expiryDays);
+        expiresAt = d.toISOString();
+      } else if (expiryType === 'date' && expiryDate) {
+        expiresAt = expiryDate;
       }
 
       await onAssign(
-        user.user_id || '',
+        user.user_id,
         role,
         role === 'field_supervisor' ? (teamId || undefined) : undefined,
         role === 'field_supervisor' ? region : undefined,
@@ -314,7 +333,9 @@ function RoleAssignmentModal({ user, onAssign, onClose }: RoleAssignmentModalPro
                 Expiry Date
                 <input
                   type="date"
-                  defaultValue={user.expires_at ? new Date(user.expires_at).toISOString().split('T')[0] : ''}
+                  value={expiryDate}
+                  onChange={(e) => setExpiryDate(e.target.value)}
+                  defaultValue={user.expires_at ? user.expires_at.split('T')[0] : ''}
                 />
               </label>
             )}
@@ -341,7 +362,7 @@ interface AuditLogModalProps {
 
 function AuditLogModal({ log, onClose }: AuditLogModalProps) {
   return (
-    <Modal title="Role Audit Log" onClose={onClose} style={{ maxWidth: '90vw' }}>
+    <Modal title="Role Audit Log" onClose={onClose}>
       <div className="table-wrap" style={{ maxHeight: '70vh', overflowY: 'auto' }}>
         <table>
           <thead>
@@ -357,7 +378,7 @@ function AuditLogModal({ log, onClose }: AuditLogModalProps) {
           <tbody>
             {log.map((entry, i) => (
               <tr key={i}>
-                <td className="small">{formatDate(new Date(entry.created_at))}</td>
+                <td className="small">{formatDate(entry.created_at)}</td>
                 <td className="small">{entry.user_id}</td>
                 <td>
                   <span
