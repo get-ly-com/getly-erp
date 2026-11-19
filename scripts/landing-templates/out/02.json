@@ -2897,7 +2897,7 @@
      "type": "hero",
      "heading": "Uranium concentrate supply planned years ahead",
      "text": "For utilities, converters and licensed traders planning long-term fuel. Share your volumes and timing and our team will open a discussion.",
-     "button": "Request a supply discussion"
+     "button": "Request my supply call"
     },
     {
      "type": "text",
@@ -2917,8 +2917,8 @@
        "text": "We work within [your national regulator] rules and share required records."
       },
       {
-       "title": "Licensed transport",
-       "text": "Shipment through approved carriers and routes."
+       "title": "Transport planned with you",
+       "text": "Shipment through carriers and routes approved under [your licences]."
       },
       {
        "title": "Clear delivery points",
@@ -2976,7 +2976,7 @@
      "type": "cta",
      "heading": "Ask for a uranium concentrate offer, with no commitment",
      "text": "Asking for a uranium concentrate offer does not commit you to buy. We reply in writing [within 2 working days].",
-     "button": "Request a supply discussion"
+     "button": "Request my supply call"
     },
     {
      "type": "form",
@@ -2988,7 +2988,7 @@
       "company",
       "message"
      ],
-     "button": "Request a supply discussion",
+     "button": "Request my supply call",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
