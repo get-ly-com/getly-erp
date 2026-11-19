@@ -1887,7 +1887,7 @@
         },
         {
           "type": "text",
-          "heading": "What goes wrong",
+          "heading": "When the ply changes, your customers notice first",
           "text": "The paper weight or ply changes between deliveries and customers complain.\n\nSupply stops when raw paper prices move, and your shelves go empty."
         },
         {
@@ -2589,7 +2589,7 @@
         },
         {
           "type": "text",
-          "heading": "What goes wrong",
+          "heading": "Scratched crystals and slow movements come back as returns",
           "text": "Crystals scratch, crowns leak and movements lose time.\n\nSmall brands face huge minimums and long silence from factories."
         },
         {
@@ -4105,7 +4105,7 @@
           "type": "hero",
           "heading": "Vaccine supply your programme can plan around",
           "text": "For health ministries, procurement agencies and distributors. Send your needs and get availability, documentation and cold chain details.",
-          "button": "Request supply information"
+          "button": "Get my supply information"
         },
         {
           "type": "text",
@@ -4192,7 +4192,7 @@
           "type": "cta",
           "heading": "Ask for information, no commitment",
           "text": "Information requests are free and have no obligation. We reply [within 2 working days] and treat your procurement plans as confidential.",
-          "button": "Request supply information"
+          "button": "Get my supply information"
         },
         {
           "type": "form",
@@ -4204,7 +4204,7 @@
             "company",
             "message"
           ],
-          "button": "Request supply information",
+          "button": "Get my supply information",
           "consent": "Email me news and offers. You can unsubscribe at any time."
         }
       ]
@@ -4577,7 +4577,7 @@
         },
         {
           "type": "text",
-          "heading": "What goes wrong",
+          "heading": "Inconsistent sizing sends pairs straight back",
           "text": "Sizes run inconsistent and customers return pairs that do not fit.\n\nSoles separate and stitching fails soon after sale."
         },
         {
@@ -5162,7 +5162,7 @@
         },
         {
           "type": "text",
-          "heading": "What goes wrong",
+          "heading": "Prints that crack in the wash cost you reorders",
           "text": "Prints crack and fade after washing.\n\nFabric holds sweat and seams rub during training."
         },
         {
