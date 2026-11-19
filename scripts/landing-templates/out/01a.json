@@ -2839,7 +2839,7 @@
      "type": "hero",
      "heading": "Camel milk and animals from a herd you can see",
      "text": "For families, shops and buyers looking for fresh camel milk or healthy breeding and riding camels. Ask about supply or animals today.",
-     "button": "Ask about supply"
+     "button": "Ask about my camel order"
     },
     {
      "type": "text",
@@ -2922,7 +2922,7 @@
      "type": "cta",
      "heading": "Ask now, decide after you see the herd",
      "text": "No obligation. We reply [within 1 working day].",
-     "button": "Ask about supply"
+     "button": "Ask about my camel order"
     },
     {
      "type": "form",
@@ -2933,7 +2933,7 @@
       "phone",
       "message"
      ],
-     "button": "Ask about supply",
+     "button": "Ask about my camel order",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -3400,7 +3400,7 @@
      "type": "hero",
      "heading": "Healthy goats and goat produce from a herd you can meet",
      "text": "For smallholders buying breeding stock, and households or shops wanting goat milk or meat. Ask what is available now.",
-     "button": "Ask what is available"
+     "button": "Check goats for me"
     },
     {
      "type": "text",
@@ -3483,7 +3483,7 @@
      "type": "cta",
      "heading": "Ask now, decide after you visit",
      "text": "No obligation. We reply [within 1 working day].",
-     "button": "Ask what is available"
+     "button": "Check goats for me"
     },
     {
      "type": "form",
@@ -3494,7 +3494,7 @@
       "phone",
       "message"
      ],
-     "button": "Ask what is available",
+     "button": "Check goats for me",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -3512,7 +3512,7 @@
      "type": "hero",
      "heading": "A well-bred horse with a known start in life",
      "text": "For riders, breeders and mare owners. See our young horses or book your mare to our stallion, with bloodlines and records shared.",
-     "button": "Ask about a horse"
+     "button": "Ask about my horse"
     },
     {
      "type": "text",
@@ -3595,7 +3595,7 @@
      "type": "cta",
      "heading": "Ask now and visit before deciding",
      "text": "No obligation. We reply [within 1 working day].",
-     "button": "Ask about a horse"
+     "button": "Ask about my horse"
     },
     {
      "type": "form",
@@ -3606,7 +3606,7 @@
       "phone",
       "message"
      ],
-     "button": "Ask about a horse",
+     "button": "Ask about my horse",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
