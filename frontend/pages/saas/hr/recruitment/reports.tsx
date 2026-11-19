@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Segmented from '@/components/ui/Segmented';
 import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -62,11 +63,7 @@ function ReportsApp() {
           <h1 style={{ margin: '4px 0' }}>Hiring reports</h1>
           <p className="muted">How fast you hire, where people get stuck, and which sources bring in the people you hire. Counts people who applied in the period.</p>
         </div>
-        <div className="tabs" role="tablist">
-          {RANGES.map((r) => (
-            <button key={r.key} role="tab" aria-selected={range === r.key} className={range === r.key ? 'active' : ''} onClick={() => setRange(r.key)}>{r.label}</button>
-          ))}
-        </div>
+        <Segmented label="Report period" size="sm" value={range} onChange={setRange} options={RANGES.map((r) => ({ value: r.key, label: r.label }))} />
       </div>
 
       {error && <ErrorNotice message={error} />}

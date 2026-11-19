@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Segmented from '@/components/ui/Segmented';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -87,16 +88,17 @@ function ContractorsApp() {
 
   const liveWork = (id: string) => engagements.filter((row) => row.contractor_id === id && ['planned', 'active'].includes(row.status));
 
+  const passes = (row: any, key: string) => {
+        if (key === 'current') return row.status !== 'inactive';
+        if (key === 'onboarding') return row.status !== 'inactive' && onboardingCount(onboarding[row.id]) < ONBOARDING_STEPS.length;
+        if (key === 'risk') return row.status !== 'inactive' && ['medium', 'high'].includes(risks[row.id]?.level);
+        if (key === 'inactive') return row.status === 'inactive';
+        return true;
+  };
   const shown = useMemo(() => {
     const words = search.trim().toLowerCase();
     return (contractors || [])
-      .filter((row) => {
-        if (show === 'current') return row.status !== 'inactive';
-        if (show === 'onboarding') return row.status !== 'inactive' && onboardingCount(onboarding[row.id]) < ONBOARDING_STEPS.length;
-        if (show === 'risk') return row.status !== 'inactive' && ['medium', 'high'].includes(risks[row.id]?.level);
-        if (show === 'inactive') return row.status === 'inactive';
-        return true;
-      })
+      .filter((row) => passes(row, show))
       .filter((row) => !words || `${row.full_name} ${row.email} ${row.country} ${(row.skills || []).join(' ')}`.toLowerCase().includes(words));
   }, [contractors, show, search, onboarding, risks]);
   const total = (contractors || []).length;
@@ -117,11 +119,8 @@ function ContractorsApp() {
 
       <div className={s.toolbar}>
         <input type="search" aria-label="Search contractors" placeholder="Search by name, email or skill" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <div className="tabs" role="tablist" aria-label="Show">
-          {FILTERS.map((item) => (
-            <button key={item.key} type="button" role="tab" aria-selected={show === item.key} className={show === item.key ? 'active' : ''} onClick={() => setShow(item.key)}>{item.label}</button>
-          ))}
-        </div>
+        <Segmented label="Show contractors" value={show} onChange={setShow}
+          options={FILTERS.map((item) => ({ value: item.key, label: `${item.label} ${(contractors || []).filter((row) => passes(row, item.key)).length}` }))} />
         {contractors && <span className={s.toolbarEnd} aria-live="polite">{shown.length} of {total}</span>}
       </div>
 

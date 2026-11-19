@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Segmented from '@/components/ui/Segmented';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -69,16 +70,17 @@ function RequestsApp() {
     return result;
   }, [candidates]);
 
+  const passes = (row: any, key: string) => {
+        if (key === 'open') return OPEN.includes(row.status);
+        if (key === 'waiting') return row.status === 'submitted';
+        if (key === 'sourcing') return ['approved', 'sourcing'].includes(row.status);
+        if (key === 'filled') return row.status === 'filled';
+        return true;
+  };
   const shown = useMemo(() => {
     const words = search.trim().toLowerCase();
     return (requests || [])
-      .filter((row) => {
-        if (show === 'open') return OPEN.includes(row.status);
-        if (show === 'waiting') return row.status === 'submitted';
-        if (show === 'sourcing') return ['approved', 'sourcing'].includes(row.status);
-        if (show === 'filled') return row.status === 'filled';
-        return true;
-      })
+      .filter((row) => passes(row, show))
       .filter((row) => !words || `${row.request_number} ${row.role} ${row.project} ${(row.skills || []).join(' ')}`.toLowerCase().includes(words));
   }, [requests, show, search]);
   const total = (requests || []).length;
@@ -98,11 +100,8 @@ function RequestsApp() {
 
       <div className={s.toolbar}>
         <input type="search" aria-label="Search job requests" placeholder="Search by role, number or skill" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <div className="tabs" role="tablist" aria-label="Show">
-          {FILTERS.map((item) => (
-            <button key={item.key} type="button" role="tab" aria-selected={show === item.key} className={show === item.key ? 'active' : ''} onClick={() => setShow(item.key)}>{item.label}</button>
-          ))}
-        </div>
+        <Segmented label="Show requests" value={show} onChange={setShow}
+          options={FILTERS.map((item) => ({ value: item.key, label: `${item.label} ${(requests || []).filter((row) => passes(row, item.key)).length}` }))} />
         {requests && <span className={s.toolbarEnd} aria-live="polite">{shown.length} of {total}</span>}
       </div>
 

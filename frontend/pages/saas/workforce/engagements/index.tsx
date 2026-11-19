@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Segmented from '@/components/ui/Segmented';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -70,18 +71,19 @@ function EngagementsApp() {
     load();
   }, []);
 
+  const passes = (row: any, key: string) => {
+        const live = LIVE.includes(row.status);
+        if (key === 'live') return live;
+        if (key === 'ending') return live && daysUntil(row.end_date) >= 0 && daysUntil(row.end_date) <= warnDays;
+        if (key === 'approve') return Number(totals[row.id]?.to_approve || 0) > 0;
+        if (key === 'bill') return Number(totals[row.id]?.ready_to_bill || 0) > 0;
+        if (key === 'ended') return ['ended', 'cancelled'].includes(row.status);
+        return true;
+  };
   const shown = useMemo(() => {
     const words = search.trim().toLowerCase();
     return (engagements || [])
-      .filter((row) => {
-        const live = LIVE.includes(row.status);
-        if (show === 'live') return live;
-        if (show === 'ending') return live && daysUntil(row.end_date) >= 0 && daysUntil(row.end_date) <= warnDays;
-        if (show === 'approve') return Number(totals[row.id]?.to_approve || 0) > 0;
-        if (show === 'bill') return Number(totals[row.id]?.ready_to_bill || 0) > 0;
-        if (show === 'ended') return ['ended', 'cancelled'].includes(row.status);
-        return true;
-      })
+      .filter((row) => passes(row, show))
       .filter((row) => !words || `${row.title} ${row.role} ${row.project} ${people[row.contractor_id]?.full_name || ''}`.toLowerCase().includes(words));
   }, [engagements, show, search, totals, people, warnDays]);
   const total = (engagements || []).length;
@@ -101,11 +103,8 @@ function EngagementsApp() {
 
       <div className={s.toolbar}>
         <input type="search" aria-label="Search engagements" placeholder="Search by title, contractor or project" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <div className="tabs" role="tablist" aria-label="Show">
-          {FILTERS.map((item) => (
-            <button key={item.key} type="button" role="tab" aria-selected={show === item.key} className={show === item.key ? 'active' : ''} onClick={() => setShow(item.key)}>{item.label}</button>
-          ))}
-        </div>
+        <Segmented label="Show engagements" value={show} onChange={setShow}
+          options={FILTERS.map((item) => ({ value: item.key, label: `${item.label} ${(engagements || []).filter((row) => passes(row, item.key)).length}` }))} />
         {engagements && <span className={s.toolbarEnd} aria-live="polite">{shown.length} of {total}</span>}
       </div>
 
