@@ -1,0 +1,5012 @@
+{
+ "real_6.commercial_real_estate.business_parks": [
+  {
+   "key": "book_viewing",
+   "goal": "Book a unit viewing",
+   "title": "Business park units to let with parking, loading and room to grow",
+   "description": "Offices, studios and light industrial units in one managed business park. Book a viewing and see units that fit your team, your vans and your budget.",
+   "thanks": "Thanks. We will check which units match your size and move-in date and reply [within 1 working day] with a shortlist and viewing times. Bring your floor area needs and we will walk you round the park, parking and loading bays.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A unit your team can grow into, with parking at the door",
+     "text": "For small firms that have outgrown the spare room or the high street. Tell us your size and date and we line up units to view. Flexible terms on [your lease options].",
+     "button": "Book my viewing"
+    },
+    {
+     "type": "text",
+     "heading": "Most business space makes you choose",
+     "text": "You find a unit you like, then learn parking is one space per three staff, deliveries block the road and the lease ties you in for years.\n\nOr you move, grow six months later and face the whole search and fit-out again."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you move into the park",
+     "items": [
+      {
+       "title": "Parking that fits your staff",
+       "text": "Allocated and visitor spaces are set out per unit before you sign, so you know the numbers up front."
+      },
+      {
+       "title": "Move up without moving out",
+       "text": "When you need more room, we offer the next size unit in the same park first, so your address stays put."
+      },
+      {
+       "title": "Deliveries that do not jam the road",
+       "text": "Loading bays and estate roads are laid out for vans and small lorries."
+      },
+      {
+       "title": "One bill for the estate",
+       "text": "Service charge covers estate roads, landscaping, lighting and [your included services], shown line by line."
+      },
+      {
+       "title": "Mixed use allowed",
+       "text": "Office, studio, showroom and light production units sit side by side under [your permitted uses]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us floor area, use, number of staff and move-in date."
+      },
+      {
+       "title": "Get a shortlist",
+       "text": "We send matching units with plans, rent and service charge, then fix a viewing time."
+      },
+      {
+       "title": "View and agree terms",
+       "text": "Walk the units and the estate, then agree heads of terms with us."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Firms already based here",
+     "text": "Add 2-3 short quotes from current tenants with first name and business type, a site map, and photos of parking, loading bays and a fitted unit.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost per year?",
+       "text": "Rent depends on unit size and term. Current ranges are [your rent range] plus a service charge of [your service charge]. We send exact figures with the shortlist."
+      },
+      {
+       "title": "How long is the lease?",
+       "text": "We offer [your lease terms]. Ask about break clauses when we talk."
+      },
+      {
+       "title": "Can I fit out the unit?",
+       "text": "Yes, within [your fit-out rules]. We will tell you what needs our consent before you start."
+      },
+      {
+       "title": "Is there 24 hour access?",
+       "text": "Access hours are [your access hours]. Ask about out-of-hours arrangements."
+      },
+      {
+       "title": "How quickly can I move in?",
+       "text": "Vacant units can usually be ready in [your typical lead time] after terms are signed."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See the units before you decide anything",
+     "text": "A viewing costs nothing and commits you to nothing. We reply [within 1 working day] with units that match.",
+     "button": "Book my viewing"
+    },
+    {
+     "type": "form",
+     "heading": "Book a viewing of units that fit your business",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my viewing",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.commercial_real_estate.data_center_properties": [
+  {
+   "key": "request_capacity",
+   "goal": "Request a capacity proposal",
+   "title": "Data centre space and power for your racks, with a proposal built to your load",
+   "description": "Colocation cages, suites and powered shells. Tell us your power, rack count and timing and get a written capacity proposal and a site tour.",
+   "thanks": "Thanks. Our team will review your power, cooling and connectivity needs and reply [within 1 working day] to book a short scoping call. After it you get a written proposal with space, power and cross-connect options and a date for a site tour.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Power and space for your racks, ready when your project is",
+     "text": "For IT, cloud and infrastructure teams that need racks, cages or a suite. Share your kW and timeline and we send a proposal built to your load, with a tour before you commit.",
+     "button": "Get my capacity proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Finding real capacity takes too long",
+     "text": "You ask for power and get a brochure. Quotes come back weeks later, priced per rack with power, cross-connects and remote hands buried in the small print.\n\nAnd when you are ready to deploy, the space you were shown has gone or the power is not there."
+    },
+    {
+     "type": "features",
+     "heading": "What you get in the proposal",
+     "items": [
+      {
+       "title": "Power sized to your load",
+       "text": "We quote by contracted kW per rack or per suite, with [your redundancy design] described plainly."
+      },
+      {
+       "title": "Clear total cost",
+       "text": "Space, power, cross-connects and remote hands listed separately, so you can compare like for like."
+      },
+      {
+       "title": "Carrier choice on site",
+       "text": "See which carriers and exchanges are present at [your site] before you sign."
+      },
+      {
+       "title": "Room to scale",
+       "text": "Reserve adjacent racks or cage space with [your reservation terms]."
+      },
+      {
+       "title": "Access you can audit",
+       "text": "Access procedures, logs and [your security measures] explained on the tour."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share racks, kW, connectivity needs and your target live date."
+      },
+      {
+       "title": "Scoping call",
+       "text": "We confirm technical details and check capacity at [your sites]."
+      },
+      {
+       "title": "Proposal and tour",
+       "text": "You get a written proposal and walk the hall before signing."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Teams already deployed here",
+     "text": "Add a short quote from an IT manager with first name and company type, photos of the data hall and meet-me room, and the standards your site is audited against, only if you hold them.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the minimum contract?",
+       "text": "Terms start at [your minimum term]. We explain options in the proposal."
+      },
+      {
+       "title": "Can you support high density racks?",
+       "text": "Density per rack is [your max density]. Tell us your load and we will say plainly if it fits."
+      },
+      {
+       "title": "How fast can we go live?",
+       "text": "Standard space can be ready in [your lead time]. Custom cages take longer, and we give a date in writing."
+      },
+      {
+       "title": "Is remote hands included?",
+       "text": "Remote hands is [your remote hands terms]. Hourly rates are listed in the proposal."
+      },
+      {
+       "title": "Can we visit before signing?",
+       "text": "Yes. A site tour is part of every proposal."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get the numbers before you commit to anything",
+     "text": "A proposal is free and does not reserve or bind you. We reply [within 1 working day].",
+     "button": "Get my capacity proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a capacity proposal for your deployment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my capacity proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.commercial_real_estate.industrial_properties": [
+  {
+   "key": "book_viewing",
+   "goal": "Book a site viewing",
+   "title": "Industrial units with the power, height and yard your operation needs",
+   "description": "Factory and workshop units to let or buy. Tell us your power, eaves height and yard needs and we will shortlist sites and book viewings.",
+   "thanks": "Thanks. We will match your power, height, floor loading and yard needs against available sites and reply [within 1 working day] with a shortlist and viewing slots. Each site sheet lists the specs you asked about.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "An industrial unit that fits your machines, not the other way round",
+     "text": "For manufacturers and trade businesses that need real power, height and yard space. Send your specs and get sites that meet them before you travel to see any.",
+     "button": "Book my site viewing"
+    },
+    {
+     "type": "text",
+     "heading": "The listing never tells you what matters",
+     "text": "Brochures show floor area and a photo. They skip three-phase power, floor loading, eaves height and how a lorry turns in the yard.\n\nSo you drive out to sites that were never going to work, or sign and then pay to upgrade the supply."
+    },
+    {
+     "type": "features",
+     "heading": "What you get before the first viewing",
+     "items": [
+      {
+       "title": "Specs that answer your questions",
+       "text": "Each site sheet states power supply, eaves height, floor loading, door sizes and yard depth."
+      },
+      {
+       "title": "Only sites that fit",
+       "text": "We filter out units that fail your must-haves, so you view fewer and better."
+      },
+      {
+       "title": "Lease or buy options",
+       "text": "Where the owner allows, see both [your tenure options] side by side."
+      },
+      {
+       "title": "Planning use made clear",
+       "text": "We confirm the permitted use for your process before you view."
+      },
+      {
+       "title": "Help with fit-out",
+       "text": "Mezzanines, cranes and extraction can be discussed with the landlord under [your fit-out terms]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "List power, height, floor area, yard and the process you run."
+      },
+      {
+       "title": "Get matched sites",
+       "text": "We send site sheets with specs, rent or price and viewing times."
+      },
+      {
+       "title": "View and agree terms",
+       "text": "Walk the units with us and agree heads of terms."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Businesses that moved in",
+     "text": "Add 2-3 quotes from occupiers with first name and trade, plus photos of the yard, loading doors and power board.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What power is available?",
+       "text": "Supply varies by site. We list the current supply on each sheet and can ask about upgrades."
+      },
+      {
+       "title": "Can I run heavy machinery?",
+       "text": "Floor loading is listed per unit. Share your machine weights and we will check."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Rent or price depends on size and spec. Current ranges are [your price range]."
+      },
+      {
+       "title": "How long is the lease?",
+       "text": "Typical terms are [your lease terms]. Break options can be discussed."
+      },
+      {
+       "title": "Do you cover my area?",
+       "text": "We currently have sites in [your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Know a site fits before you drive out",
+     "text": "No cost and no obligation. We reply [within 1 working day] with matching sites.",
+     "button": "Book my site viewing"
+    },
+    {
+     "type": "form",
+     "heading": "Book viewings of sites that meet your specs",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my site viewing",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.commercial_real_estate.logistics_parks": [
+  {
+   "key": "request_proposal",
+   "goal": "Request a logistics space proposal",
+   "title": "Logistics park space near your routes, with docks and yard for your fleet",
+   "description": "Distribution and cross-dock space in a managed logistics park. Tell us your volumes, docks and routes and get a space proposal and site tour.",
+   "thanks": "Thanks. We will review your pallet volumes, dock needs and delivery routes and reply [within 1 working day] to arrange a short call. You then get a proposal with unit options, yard layout and a tour date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Faster drops from a park built around your routes",
+     "text": "For distributors, 3PLs and online sellers that need docks, yard and road access. Share your volumes and get a proposal with drive times to [your key routes].",
+     "button": "Get my space proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Location sounds good until the trucks arrive",
+     "text": "Sites are sold on miles to the motorway, but you find a single gate, narrow roads and nowhere to park trailers.\n\nWhen volumes climb at peak, there is no spare space on the park, so you rent overflow across town."
+    },
+    {
+     "type": "features",
+     "heading": "What the park gives your operation",
+     "items": [
+      {
+       "title": "Docks matched to your flow",
+       "text": "Dock levellers and level-access doors per unit are listed, so you can plan inbound and outbound."
+      },
+      {
+       "title": "Yard for trailers",
+       "text": "Trailer parking and turning circles are shown on the site plan before you visit."
+      },
+      {
+       "title": "Peak overflow on site",
+       "text": "Ask about short-term space within the park under [your flexible space terms]."
+      },
+      {
+       "title": "Gate and estate security",
+       "text": "Gatehouse, CCTV and [your security setup] are covered by the estate charge."
+      },
+      {
+       "title": "Drive times you can check",
+       "text": "We give route maps to [your key routes] so you can test them yourself."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share pallet volumes, docks, trailer count and target date."
+      },
+      {
+       "title": "Scoping call",
+       "text": "We confirm your flow and check which units fit."
+      },
+      {
+       "title": "Proposal and tour",
+       "text": "Get unit options and costs, then walk the yard and docks."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Operators on the park",
+     "text": "Add a quote from a logistics or warehouse manager with first name and company type, an aerial photo of the park, and a route map.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does space cost?",
+       "text": "Rent depends on unit size and term. Current ranges are [your rent range], plus [your estate charge]."
+      },
+      {
+       "title": "Is the park open around the clock?",
+       "text": "Operating hours are [your operating hours]."
+      },
+      {
+       "title": "Can we take short-term space for peak?",
+       "text": "Where units are free, we can offer [your short-term terms]."
+      },
+      {
+       "title": "What height and docks do units have?",
+       "text": "Each unit sheet lists clear height and door count."
+      },
+      {
+       "title": "How long until we can move in?",
+       "text": "Available units can be ready in [your lead time]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check the fit before you plan the move",
+     "text": "The proposal is free and does not hold you to anything. We reply [within 1 working day].",
+     "button": "Get my space proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a space proposal for your operation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my space proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.commercial_real_estate.office_buildings": [
+  {
+   "key": "book_tour",
+   "goal": "Book an office tour",
+   "title": "Offices to let that your team will actually want to come into",
+   "description": "Office floors and suites to let, from small teams to whole floors. Book a tour and see spaces matched to your headcount, budget and move date.",
+   "thanks": "Thanks. We will match your headcount, budget and move date to available suites and reply [within 1 working day] with options and tour times. On the tour you will see the space, shared areas and what is included.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "An office your team chooses to come into",
+     "text": "For growing teams that need a proper office without a decade-long lease. Tell us headcount and budget and we arrange a tour of suites that fit.",
+     "button": "Book my office tour"
+    },
+    {
+     "type": "text",
+     "heading": "Office hunting eats weeks",
+     "text": "Listings quote rent per square foot, then service charge, rates, cleaning and fit-out turn up later and the real cost is far higher.\n\nThe space looks fine on paper, but the light, noise and lift queues only show up once you move in."
+    },
+    {
+     "type": "features",
+     "heading": "What makes moving here easier",
+     "items": [
+      {
+       "title": "One clear monthly cost",
+       "text": "We show rent, service charge and [your included services] together so you can budget."
+      },
+      {
+       "title": "Fitted or blank floor",
+       "text": "Choose a ready fitted suite or a shell to fit out under [your fit-out terms]."
+      },
+      {
+       "title": "Terms that match your plans",
+       "text": "Lease lengths and breaks set around [your lease options]."
+      },
+      {
+       "title": "Shared spaces that save you rent",
+       "text": "Meeting rooms, reception and [your shared amenities] reduce what you need inside your suite."
+      },
+      {
+       "title": "Easy for staff to reach",
+       "text": "We share transport links, cycle storage and parking for each building."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share headcount, budget, area and move date."
+      },
+      {
+       "title": "Get a shortlist",
+       "text": "We send suites with plans, total monthly cost and tour times."
+      },
+      {
+       "title": "Tour and agree terms",
+       "text": "See the suites in person, then agree terms."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Teams who work here",
+     "text": "Add 2-3 quotes from tenant office managers with first name and company type, and photos of a fitted suite, reception and meeting rooms.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What will it cost in total?",
+       "text": "Total cost depends on size and building. We give a full monthly figure, including [your included costs], for each option."
+      },
+      {
+       "title": "How long do I have to commit?",
+       "text": "Terms are [your lease terms]. Ask about breaks."
+      },
+      {
+       "title": "Can I bring my own furniture?",
+       "text": "Yes. Suites can be fitted or unfurnished."
+      },
+      {
+       "title": "When could we move in?",
+       "text": "Ready suites can be available in [your lead time]."
+      },
+      {
+       "title": "Can we expand later?",
+       "text": "Where space allows we offer neighbouring suites first."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A tour takes an hour and costs nothing",
+     "text": "No obligation and no pressure. We reply [within 1 working day].",
+     "button": "Book my office tour"
+    },
+    {
+     "type": "form",
+     "heading": "Book a tour of offices that fit your team",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my office tour",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.commercial_real_estate.retail_properties": [
+  {
+   "key": "book_viewing",
+   "goal": "Book a shop unit viewing",
+   "title": "Shop units to let on streets where your customers already walk",
+   "description": "High street and retail park units to let. Tell us your trade, size and budget and we will show units with the footfall and frontage you need.",
+   "thanks": "Thanks. We will check which units suit your trade and budget and reply [within 1 working day] with options, rent and viewing times. Ask us about footfall information for each location.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A shop front where your customers already walk past",
+     "text": "For independent retailers, cafes and service shops looking for a unit. Share your trade and budget and view units that fit, on terms explained in plain words.",
+     "button": "Book my viewing"
+    },
+    {
+     "type": "text",
+     "heading": "Picking a shop unit is a gamble",
+     "text": "You pay for frontage you cannot judge from a listing. Neighbouring shops, parking and who walks past only show up after you sign.\n\nThen come rates, service charge and use rules, and suddenly the unit is not what you budgeted."
+    },
+    {
+     "type": "features",
+     "heading": "What we do before you view",
+     "items": [
+      {
+       "title": "Trade fit checked",
+       "text": "We confirm the unit's permitted use allows your trade, including food or late opening."
+      },
+      {
+       "title": "Full cost shown",
+       "text": "Rent, service charge and estimated rates listed together for each unit."
+      },
+      {
+       "title": "Location facts",
+       "text": "We share what we know about footfall and neighbours for [your locations]."
+      },
+      {
+       "title": "Shorter terms for new shops",
+       "text": "Ask about [your flexible lease options] for first-time retailers."
+      },
+      {
+       "title": "Shop fit help",
+       "text": "Signage, shop front and fit-out rules explained before you commit."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your trade, size, budget and preferred streets."
+      },
+      {
+       "title": "Get options",
+       "text": "We send units with costs and viewing slots."
+      },
+      {
+       "title": "View and agree terms",
+       "text": "Visit the units and agree heads of terms."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Shops trading in our units",
+     "text": "Add 2-3 quotes from current shop tenants with first name and trade, and photos of shop fronts on the street.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What will it cost?",
+       "text": "Rents range from [your rent range]. We send the full cost per unit."
+      },
+      {
+       "title": "Can I open a cafe or takeaway?",
+       "text": "It depends on the unit's permitted use. We check this for you."
+      },
+      {
+       "title": "How long is the lease?",
+       "text": "Leases run [your lease terms]."
+      },
+      {
+       "title": "Can I put up signage?",
+       "text": "Signage is allowed within [your signage rules] and any local consent."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "We have units in [your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See the street before you sign",
+     "text": "Viewings are free and you are not committed. We reply [within 1 working day].",
+     "button": "Book my viewing"
+    },
+    {
+     "type": "form",
+     "heading": "Book viewings of shop units for your trade",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my viewing",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.commercial_real_estate.shopping_malls": [
+  {
+   "key": "leasing_enquiry",
+   "goal": "Ask about leasing a unit or kiosk",
+   "title": "Shop units, kiosks and pop-up space in a busy shopping centre",
+   "description": "Lease a unit, kiosk or short-term pop-up in our shopping centre. Tell us your brand and space needs and get leasing options and a walk-round.",
+   "thanks": "Thanks. Our leasing team will review your brand and space needs and reply [within 1 working day] with available units, kiosks or pop-up dates and an offer to walk the centre with you.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Put your brand in front of shoppers who came to buy",
+     "text": "For retailers, food brands and pop-ups that want a spot in [your centre name]. Send your concept and we reply with units, kiosks or short-term dates that suit.",
+     "button": "Get my leasing options"
+    },
+    {
+     "type": "text",
+     "heading": "Centre leasing can feel closed to smaller brands",
+     "text": "Big names get the best spots, and smaller brands get offered whatever is left, with long terms they cannot risk.\n\nService charge, marketing levy and turnover rent are hard to compare until late in the talks."
+    },
+    {
+     "type": "features",
+     "heading": "Ways to start trading here",
+     "items": [
+      {
+       "title": "Pop-up first",
+       "text": "Test the centre with a short-term unit or kiosk under [your pop-up terms] before a long lease."
+      },
+      {
+       "title": "Spots matched to your shoppers",
+       "text": "We suggest locations near brands your customers already visit."
+      },
+      {
+       "title": "Costs set out plainly",
+       "text": "Base rent, service charge and [your marketing levy] shown per option."
+      },
+      {
+       "title": "Centre marketing",
+       "text": "Be included in events and promotions run by [your centre marketing team]."
+      },
+      {
+       "title": "Fit-out support",
+       "text": "Design rules and fit-out periods explained at the start."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your brand, category and the space you need."
+      },
+      {
+       "title": "Get options",
+       "text": "We send units, kiosks or pop-up dates with costs."
+      },
+      {
+       "title": "Walk the centre",
+       "text": "Tour the spaces with our leasing team and agree terms."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Brands trading here",
+     "text": "Add quotes from 2-3 current retailers with first name and brand type, and photos of the mall, kiosks and pop-up units.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How short can a lease be?",
+       "text": "Pop-ups and kiosks can run from [your shortest term]."
+      },
+      {
+       "title": "Is there turnover rent?",
+       "text": "Some units include it. We will tell you which ones and how it works."
+      },
+      {
+       "title": "What hours must I trade?",
+       "text": "Trading hours follow centre opening times, [your hours]."
+      },
+      {
+       "title": "How long is fit-out?",
+       "text": "Fit-out periods are agreed per unit, usually [your fit-out period]."
+      },
+      {
+       "title": "Can food brands take a unit?",
+       "text": "Yes, in units with the right services. Tell us your concept."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide later",
+     "text": "Leasing options are free and carry no obligation. We reply [within 1 working day].",
+     "button": "Get my leasing options"
+    },
+    {
+     "type": "form",
+     "heading": "Get leasing options for your brand",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my leasing options",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.commercial_real_estate.warehouses": [
+  {
+   "key": "request_quote",
+   "goal": "Get a warehouse space quote",
+   "title": "Warehouse space to rent, by the pallet, the bay or the whole unit",
+   "description": "Warehouse space to let or rent flexibly. Tell us your pallets, height and term and get a quote with clear costs and a viewing time.",
+   "thanks": "Thanks. We will check space against your pallet count, racking and access needs and reply [within 1 working day] with a written quote and a time to view the warehouse.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Warehouse space that fits your stock this season and next",
+     "text": "For businesses whose stock has outgrown the back room. Tell us pallets and term and get a quote for a bay, a section or a whole unit.",
+     "button": "Get my warehouse quote"
+    },
+    {
+     "type": "text",
+     "heading": "Warehouse space is all or nothing",
+     "text": "Most landlords want a full unit on a long lease, while you just need room for a few hundred pallets through peak.\n\nOthers quote a low rate, then charge for racking, forklift time and access outside office hours."
+    },
+    {
+     "type": "features",
+     "heading": "How the space works for you",
+     "items": [
+      {
+       "title": "Rent only what you use",
+       "text": "Take [your space units] and add more as stock grows."
+      },
+      {
+       "title": "Racking ready",
+       "text": "Pallet racking, shelving or floor space depending on your goods."
+      },
+      {
+       "title": "Clear access",
+       "text": "Dock or level-access loading, with access hours of [your access hours]."
+      },
+      {
+       "title": "Costs in one place",
+       "text": "Rent, rates, utilities and [your add-on services] listed in the quote."
+      },
+      {
+       "title": "Secure storage",
+       "text": "CCTV, alarms and [your security measures] on site."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share pallet count, goods type, height and term."
+      },
+      {
+       "title": "Get your quote",
+       "text": "We send space options and costs in writing."
+      },
+      {
+       "title": "View and move in",
+       "text": "See the warehouse, sign and book your first delivery."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Businesses storing with us",
+     "text": "Add 2-3 quotes from tenants with first name and goods type, and photos of racking, loading doors and the yard.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the shortest term?",
+       "text": "Terms start at [your minimum term]."
+      },
+      {
+       "title": "Can I store any goods?",
+       "text": "Most goods, yes. Hazardous or chilled goods follow [your rules]. Tell us what you store."
+      },
+      {
+       "title": "Is insurance included?",
+       "text": "Building insurance is covered. Your stock needs your own cover."
+      },
+      {
+       "title": "How quickly can I start?",
+       "text": "Space can often be ready in [your lead time]."
+      },
+      {
+       "title": "Do you handle goods for me?",
+       "text": "We offer [your handling services] if you need them."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get the price before you plan anything",
+     "text": "A quote is free and does not hold you to anything. We reply [within 1 working day].",
+     "button": "Get my warehouse quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for warehouse space",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my warehouse quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.facilities_management.building_maintenance": [
+  {
+   "key": "request_survey",
+   "goal": "Book a building condition survey",
+   "title": "Planned and reactive building maintenance with one number to call",
+   "description": "Repairs, planned maintenance and compliance checks for offices, shops and blocks. Book a site survey and get a maintenance plan and quote.",
+   "thanks": "Thanks. We will call to arrange a site survey at a time that suits you, usually [within 2 working days]. After the walk-round you get a written maintenance plan with priorities and a quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Repairs done before they turn into closures",
+     "text": "For building owners and office managers tired of chasing trades. Book a free site survey and get one plan covering roofs, doors, plumbing and fabric repairs.",
+     "button": "Book my site survey"
+    },
+    {
+     "type": "text",
+     "heading": "Maintenance becomes firefighting",
+     "text": "A leak, a broken door closer, a blown light, each one needs a different trade who turns up when they can.\n\nNothing is planned, so small faults grow into big bills and you never know what was checked or when."
+    },
+    {
+     "type": "features",
+     "heading": "What you get with a plan",
+     "items": [
+      {
+       "title": "One contact for every repair",
+       "text": "Log a job once and we send the right trade, from roofer to locksmith."
+      },
+      {
+       "title": "Response times agreed in writing",
+       "text": "Emergency and routine response set at [your response times]."
+      },
+      {
+       "title": "Planned work on a calendar",
+       "text": "Gutters, roofs, fire doors and decoration scheduled before they fail."
+      },
+      {
+       "title": "A record of every visit",
+       "text": "Photos and job notes for each visit, ready for insurers and auditors."
+      },
+      {
+       "title": "Costs you can forecast",
+       "text": "Planned work priced up front, reactive work at [your rates]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the building type, size and current issues."
+      },
+      {
+       "title": "Site survey",
+       "text": "We walk the building and note condition and risks."
+      },
+      {
+       "title": "Plan and quote",
+       "text": "Get a prioritised maintenance plan and a written quote."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Buildings we look after",
+     "text": "Add 2-3 quotes from property or office managers with first name and building type, and before and after photos of repairs.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you handle emergencies?",
+       "text": "Yes, with an out-of-hours line [your emergency hours]."
+      },
+      {
+       "title": "What does a plan cost?",
+       "text": "It depends on building size and scope. You get a fixed quote after the survey."
+      },
+      {
+       "title": "Can you work around our tenants?",
+       "text": "We plan noisy work for [your quiet hours] and give notice."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "We cover [your service area]."
+      },
+      {
+       "title": "Is the survey really free?",
+       "text": "Yes, and you are not obliged to sign a contract."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out what needs doing first",
+     "text": "The survey is free, with no obligation. We reply [within 1 working day].",
+     "button": "Book my site survey"
+    },
+    {
+     "type": "form",
+     "heading": "Book a free building survey",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my site survey",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.facilities_management.cleaning": [
+  {
+   "key": "request_quote",
+   "goal": "Get a cleaning quote",
+   "title": "Commercial cleaning on your schedule, checked every visit",
+   "description": "Office, shop and common area cleaning, daily, weekly or out of hours. Get a fixed quote after a short site visit.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to book a short site visit. You then get a fixed quote with a cleaning schedule listing every task and frequency.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Walk into a clean workplace every morning",
+     "text": "For offices, shops, clinics and shared buildings. Tell us your space and hours and get a fixed price with a written task list, cleaned outside your working day if you prefer.",
+     "button": "Get my cleaning quote"
+    },
+    {
+     "type": "text",
+     "heading": "Cleaners who come and go",
+     "text": "Bins emptied but desks left, a new face each week, and no one to call when the kitchen is missed.\n\nYou end up checking the work yourself, which is exactly what you paid to stop doing."
+    },
+    {
+     "type": "features",
+     "heading": "What changes with us",
+     "items": [
+      {
+       "title": "A written task list",
+       "text": "Every room, task and frequency agreed and posted on site."
+      },
+      {
+       "title": "The same team where we can",
+       "text": "Regular cleaners who learn your building and alarm codes."
+      },
+      {
+       "title": "Spot checks",
+       "text": "A supervisor checks work against the list at [your check frequency]."
+      },
+      {
+       "title": "Cleaning around your day",
+       "text": "Early morning, evening or weekend visits so staff are not disturbed."
+      },
+      {
+       "title": "Supplies included",
+       "text": "Consumables like soap and bin liners can be added under [your supply terms]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your space type, size and preferred times."
+      },
+      {
+       "title": "Short site visit",
+       "text": "We walk round and note what needs cleaning and how often."
+      },
+      {
+       "title": "Fixed quote and start",
+       "text": "Agree the schedule and we start on your chosen date."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Workplaces we clean",
+     "text": "Add 2-3 quotes from office or facilities managers with first name and business type, and photos of a cleaned kitchen, washroom and reception.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much will it cost?",
+       "text": "Price depends on size and frequency. You get a fixed monthly figure after the visit."
+      },
+      {
+       "title": "Are your cleaners vetted?",
+       "text": "Staff go through [your vetting checks] before working on site."
+      },
+      {
+       "title": "What if something is missed?",
+       "text": "Tell us and we return to fix it [within your response time]."
+      },
+      {
+       "title": "Is there a contract term?",
+       "text": "Agreements run [your contract terms] with notice of [your notice period]."
+      },
+      {
+       "title": "Do you supply equipment?",
+       "text": "Yes, we bring our own equipment and products."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try it with no long tie-in",
+     "text": "The visit and quote are free. We reply [within 1 working day].",
+     "button": "Get my cleaning quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a fixed cleaning quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my cleaning quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.facilities_management.energy_management": [
+  {
+   "key": "book_energy_review",
+   "goal": "Book an energy review",
+   "title": "Lower energy bills in your building, backed by meter data",
+   "description": "Energy audits, metering and controls for commercial buildings. Book an energy review and see where your building wastes power.",
+   "thanks": "Thanks. We will ask for recent bills and meter data and reply [within 2 working days] to book a site review. You then get a report showing where energy is used and the measures worth doing first.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Find where your building is wasting energy",
+     "text": "For owners and operators facing rising energy bills. Share your bills and we review metering, heating and lighting, then show which fixes pay back and which do not.",
+     "button": "Book my energy review"
+    },
+    {
+     "type": "text",
+     "heading": "You pay the bill but cannot see the waste",
+     "text": "Energy bills arrive as one number. Heating runs all weekend, lights stay on in empty floors, and nobody knows which plant is the worst offender.\n\nSuppliers pitch kit, but no one shows you the data first."
+    },
+    {
+     "type": "features",
+     "heading": "What the review shows you",
+     "items": [
+      {
+       "title": "Where every kWh goes",
+       "text": "Sub-metering and bill analysis split use by floor, plant and time of day."
+      },
+      {
+       "title": "Fixes ranked by payback",
+       "text": "Each measure listed with estimated cost and saving range, so you pick."
+      },
+      {
+       "title": "Controls that match occupancy",
+       "text": "Heating, cooling and lighting set to when people are actually in."
+      },
+      {
+       "title": "Ongoing monitoring",
+       "text": "Monthly reports flag spikes before the next bill [optional service]."
+      },
+      {
+       "title": "Help with reporting",
+       "text": "Data organised for [your local energy reporting rules] where they apply."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about the building and attach or describe recent bills."
+      },
+      {
+       "title": "Site review",
+       "text": "We inspect plant, controls and meters."
+      },
+      {
+       "title": "Your report",
+       "text": "Get a ranked list of measures and a quote for any you choose."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Buildings we have reviewed",
+     "text": "Add before and after energy figures from real clients, only with their permission, plus a quote from a building manager with first name and building type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need to buy equipment?",
+       "text": "No. The review comes first. Any kit is optional and quoted separately."
+      },
+      {
+       "title": "What does a review cost?",
+       "text": "Reviews are priced at [your review price] depending on building size."
+      },
+      {
+       "title": "How much will I save?",
+       "text": "It depends on the building. We give estimated ranges, not promises."
+      },
+      {
+       "title": "Will it disrupt staff?",
+       "text": "Site work is usually short and done at [your visit times]."
+      },
+      {
+       "title": "What data do you need?",
+       "text": "Recent bills and any meter readings you have."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See the data before you spend anything",
+     "text": "No obligation to buy any measure. We reply [within 2 working days].",
+     "button": "Book my energy review"
+    },
+    {
+     "type": "form",
+     "heading": "Book an energy review for your building",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my energy review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.facilities_management.hard_facilities_management": [
+  {
+   "key": "request_proposal",
+   "goal": "Request a hard FM proposal",
+   "title": "Planned maintenance for your building's plant, fire and electrical systems",
+   "description": "Hard facilities management: mechanical, electrical, fire, water and lift maintenance under one contract. Get a proposal after a site audit.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to book an asset audit. You then get a proposal with a planned maintenance schedule and costs for each system.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Every system in your building tested, logged and running",
+     "text": "For property and facilities managers responsible for plant and compliance. Book an audit and get one schedule for electrical, mechanical, fire and water systems.",
+     "button": "Get my FM proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Compliance gaps hide between contractors",
+     "text": "Fire alarms with one firm, generators with another, water checks with a third. Certificates live in different inboxes.\n\nWhen an auditor or insurer asks, you spend days finding proof, and some tests turn out overdue."
+    },
+    {
+     "type": "features",
+     "heading": "What one contract gives you",
+     "items": [
+      {
+       "title": "An asset register",
+       "text": "Every plant item recorded with location, condition and service dates."
+      },
+      {
+       "title": "Planned maintenance on schedule",
+       "text": "Tests and services scheduled to [your maintenance standard]."
+      },
+      {
+       "title": "Certificates in one place",
+       "text": "Fire, electrical, water and gas records stored and shared with you."
+      },
+      {
+       "title": "Reactive cover",
+       "text": "Breakdowns handled at [your response times]."
+      },
+      {
+       "title": "Lifecycle planning",
+       "text": "Replacement forecasts so capital spend does not surprise you."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share building type, size and current contracts."
+      },
+      {
+       "title": "Asset audit",
+       "text": "We record plant and compliance status on site."
+      },
+      {
+       "title": "Proposal",
+       "text": "Get a schedule, costs and a mobilisation date."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Sites we maintain",
+     "text": "Add a quote from a facilities manager with first name and sector, and a sample of an anonymised compliance dashboard or asset register.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you take over mid-contract?",
+       "text": "Yes. We plan handover with your current providers."
+      },
+      {
+       "title": "Do you use subcontractors?",
+       "text": "Specialist work such as [your specialist trades] may be subcontracted, and we manage it."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Costs depend on assets and scope, and are fixed in the proposal."
+      },
+      {
+       "title": "Which regions do you cover?",
+       "text": "We cover [your service area]."
+      },
+      {
+       "title": "How are engineers qualified?",
+       "text": "Engineers hold [your qualifications]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Know your compliance status this month",
+     "text": "The audit and proposal carry no obligation. We reply [within 1 working day].",
+     "button": "Get my FM proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a hard FM proposal",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my FM proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.facilities_management.hvac_maintenance": [
+  {
+   "key": "book_service",
+   "goal": "Book an HVAC service visit",
+   "title": "Commercial heating, ventilation and air conditioning serviced before it fails",
+   "description": "HVAC servicing, repairs and maintenance contracts for offices, shops and restaurants. Book a service visit or ask for a contract quote.",
+   "thanks": "Thanks. We will call [within 1 working day] to book a service visit. The engineer checks your units, tells you what was found and sends a report with any repair quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Comfortable rooms all year, without the breakdown call",
+     "text": "For businesses that rely on air conditioning or heating to stay open. Book a service visit and get a report on every unit, plus a quote for a planned contract if you want one.",
+     "button": "Book my service visit"
+    },
+    {
+     "type": "text",
+     "heading": "Air conditioning fails on the hottest day",
+     "text": "Filters go unchanged, gas runs low and the unit stops just when staff and customers need it.\n\nEmergency callouts cost more, and parts can take days."
+    },
+    {
+     "type": "features",
+     "heading": "What servicing does for you",
+     "items": [
+      {
+       "title": "Fewer breakdowns",
+       "text": "Filters, coils, drains and refrigerant checked at each visit."
+      },
+      {
+       "title": "Clean air for staff",
+       "text": "Filter changes and duct checks at [your service frequency]."
+      },
+      {
+       "title": "Lower running costs",
+       "text": "Units that are clean and balanced use less power."
+      },
+      {
+       "title": "A report for every unit",
+       "text": "Condition, readings and photos sent after each visit."
+      },
+      {
+       "title": "Priority callouts",
+       "text": "Contract customers get [your priority response time]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your site and the number and type of units."
+      },
+      {
+       "title": "Service visit",
+       "text": "An engineer services and tests each unit."
+      },
+      {
+       "title": "Report and plan",
+       "text": "Get a report and an optional maintenance contract quote."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Businesses we keep cool",
+     "text": "Add 2-3 quotes from site managers with first name and business type, and photos of serviced units and a sample report.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How often should units be serviced?",
+       "text": "Most commercial units need servicing [your recommended frequency], depending on use."
+      },
+      {
+       "title": "What does a visit cost?",
+       "text": "Prices start at [your visit price] depending on unit count."
+      },
+      {
+       "title": "Do you work on all brands?",
+       "text": "We service [your brands covered]. Tell us what you have."
+      },
+      {
+       "title": "Are engineers certified for refrigerants?",
+       "text": "Engineers hold [your qualifications]."
+      },
+      {
+       "title": "Can you come outside opening hours?",
+       "text": "Yes, visits can be booked for [your out-of-hours times]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Book before the next heatwave",
+     "text": "No contract needed for a one-off visit. We reply [within 1 working day].",
+     "button": "Book my service visit"
+    },
+    {
+     "type": "form",
+     "heading": "Book an HVAC service visit",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my service visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.facilities_management.integrated_facilities_management": [
+  {
+   "key": "request_proposal",
+   "goal": "Request an IFM proposal",
+   "title": "One partner for maintenance, cleaning, security and workplace services",
+   "description": "Integrated facilities management that replaces many contracts with one team, one helpdesk and one report. Request a proposal for your sites.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to arrange a discovery call and site visits. You then get a proposal covering scope, service levels, staffing and a transition plan.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "One contract and one report for every building service",
+     "text": "For operations and procurement leads juggling many FM suppliers. Tell us your sites and services and get a proposal that brings them under one team.",
+     "button": "Get my IFM proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Too many suppliers, too little control",
+     "text": "Cleaning, maintenance, security and catering each have their own contract, invoice and excuse.\n\nWhen something goes wrong, every supplier points to the other and you lose a week sorting it out."
+    },
+    {
+     "type": "features",
+     "heading": "What one partner changes",
+     "items": [
+      {
+       "title": "One helpdesk for every request",
+       "text": "Staff log any issue in one place and it reaches the right team."
+      },
+      {
+       "title": "One set of service levels",
+       "text": "Response and quality targets agreed across all services."
+      },
+      {
+       "title": "Monthly performance reports",
+       "text": "Jobs, response times and costs for each site in one report."
+      },
+      {
+       "title": "Fewer invoices",
+       "text": "Consolidated billing by site or cost centre."
+      },
+      {
+       "title": "Smooth transition",
+       "text": "A planned handover from current suppliers with [your transition approach]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your sites, services and current contracts."
+      },
+      {
+       "title": "Discovery and visits",
+       "text": "We review sites and staff needs."
+      },
+      {
+       "title": "Proposal",
+       "text": "Get scope, service levels, costs and a start plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Organisations we serve",
+     "text": "Add a short quote from an operations or procurement lead with first name and sector, and an anonymised sample monthly report.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can we start with some services?",
+       "text": "Yes. Many clients start with [your typical starting services] and add more."
+      },
+      {
+       "title": "Will you keep our current staff?",
+       "text": "Staff transfer is handled under [your local employment rules]."
+      },
+      {
+       "title": "How long is a contract?",
+       "text": "Contracts usually run [your contract terms]."
+      },
+      {
+       "title": "How do you price?",
+       "text": "Pricing is fixed for planned services and agreed rates for extra work."
+      },
+      {
+       "title": "Which sites can you cover?",
+       "text": "We support sites in [your service area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Compare before you change anything",
+     "text": "The proposal is free and does not commit you. We reply [within 1 working day].",
+     "button": "Get my IFM proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request an integrated FM proposal",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my IFM proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.facilities_management.landscaping": [
+  {
+   "key": "request_quote",
+   "goal": "Get a grounds maintenance quote",
+   "title": "Grounds maintenance that keeps your site looking cared for",
+   "description": "Commercial landscaping and grounds care for business parks, offices, housing and schools. Get a quote after a free site walk.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to arrange a site walk. You then get a quote with a seasonal plan covering mowing, hedges, planting and litter picks.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Grounds that make a good first impression every season",
+     "text": "For site managers and property owners. Book a site walk and get a seasonal grounds plan with a fixed price, including winter gritting if you need it.",
+     "button": "Get my grounds quote"
+    },
+    {
+     "type": "text",
+     "heading": "Grounds are the first thing visitors see",
+     "text": "Overgrown verges, weeds in paving and leaves blocking drains tell visitors no one cares.\n\nMost contractors mow and leave, with no plan for the seasons and no one checking."
+    },
+    {
+     "type": "features",
+     "heading": "What your site gets",
+     "items": [
+      {
+       "title": "A seasonal plan",
+       "text": "Mowing, pruning, weeding and planting set out month by month."
+      },
+      {
+       "title": "Clear paths and drains",
+       "text": "Leaf clearance and litter picks keep access safe."
+      },
+      {
+       "title": "Winter cover",
+       "text": "Gritting and snow clearance on [your winter service terms]."
+      },
+      {
+       "title": "Planting that suits the site",
+       "text": "Low-maintenance beds chosen for your soil and use."
+      },
+      {
+       "title": "Visit reports",
+       "text": "Photos after each visit so you see the work."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your site, its size and what you need."
+      },
+      {
+       "title": "Site walk",
+       "text": "We look at lawns, beds, hedges and hard areas."
+      },
+      {
+       "title": "Quote and plan",
+       "text": "Get a fixed price and a seasonal schedule."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Sites we look after",
+     "text": "Add before and after photos of real sites and 2-3 quotes from site managers with first name and site type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How often will you visit?",
+       "text": "Visits are set to the season, usually [your visit frequency]."
+      },
+      {
+       "title": "Do you remove green waste?",
+       "text": "Yes, waste removal is [your waste terms]."
+      },
+      {
+       "title": "Can you do one-off clear-ups?",
+       "text": "Yes, we quote one-off work separately."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Price depends on site size and tasks. You get a fixed annual or monthly figure."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See the plan before you commit",
+     "text": "The site walk and quote are free. We reply [within 1 working day].",
+     "button": "Get my grounds quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a grounds maintenance quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my grounds quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.facilities_management.security": [
+  {
+   "key": "request_assessment",
+   "goal": "Book a site security assessment",
+   "title": "Site security guarding, patrols and monitoring matched to your risks",
+   "description": "Manned guarding, mobile patrols, key holding and alarm response for commercial sites. Book a security assessment and get a written plan.",
+   "thanks": "Thanks. A security adviser will contact you [within 1 working day] to arrange a site assessment. You then get a written plan with recommended guarding, patrol or monitoring options and costs.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know your site is watched when you are not there",
+     "text": "For site and facilities managers worried about break-ins, theft or vandalism. Book an assessment and get a plan sized to your actual risk, not a standard package.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Security that does not match the risk",
+     "text": "You pay for a guard who sits in a hut, or for nothing at all until the night of a break-in.\n\nPatrol reports are vague and you cannot tell if anyone checked the gates."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A plan based on your risk",
+       "text": "Entry points, lighting and past incidents reviewed before we recommend anything."
+      },
+      {
+       "title": "Proof of every patrol",
+       "text": "Patrol checks logged with times at each point you choose."
+      },
+      {
+       "title": "Alarm response and key holding",
+       "text": "Officers respond to alarms at [your response times]."
+      },
+      {
+       "title": "Licensed officers",
+       "text": "Officers hold [your licensing requirements]."
+      },
+      {
+       "title": "Incident reports you can use",
+       "text": "Written reports with photos for police or insurers."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your site type, hours and concerns."
+      },
+      {
+       "title": "Site assessment",
+       "text": "An adviser reviews risks on site."
+      },
+      {
+       "title": "Plan and quote",
+       "text": "Get recommended options and costs."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Sites we protect",
+     "text": "Add quotes from 2-3 site managers with first name and site type, and a sample of an anonymised patrol report.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does guarding cost?",
+       "text": "It depends on hours and service. You get a written quote after the assessment."
+      },
+      {
+       "title": "Can you start quickly?",
+       "text": "Short-notice cover is possible within [your mobilisation time]."
+      },
+      {
+       "title": "Are officers vetted?",
+       "text": "Officers pass [your vetting checks] and hold [your licence]."
+      },
+      {
+       "title": "Can we mix guards and patrols?",
+       "text": "Yes. Many sites combine options."
+      },
+      {
+       "title": "What area do you cover?",
+       "text": "We serve [your service area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find your weak spots before someone else does",
+     "text": "The assessment is free and carries no obligation. We reply [within 1 working day].",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book a free site security assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.facilities_management.soft_facilities_management": [
+  {
+   "key": "request_proposal",
+   "goal": "Request a soft FM proposal",
+   "title": "Reception, cleaning, mailroom and catering staff for your building",
+   "description": "Soft facilities management: front of house, cleaning, post, waste and catering under one service. Request a proposal for your site.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to arrange a call and a walk-round. You then get a proposal with staffing, service hours and costs.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A building that welcomes people and runs smoothly every day",
+     "text": "For office and building managers who want the daily services handled. Tell us your site and services and get a proposal for reception, cleaning, post and catering together.",
+     "button": "Get my soft FM proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Daily services fall through the cracks",
+     "text": "Reception cover gaps at lunch, post sits unopened, recycling overflows and the kitchen runs out of milk.\n\nEach issue is small, but your team notices all of them."
+    },
+    {
+     "type": "features",
+     "heading": "What daily services look like with us",
+     "items": [
+      {
+       "title": "Front of house covered",
+       "text": "Reception and visitor sign-in staffed for [your service hours], including breaks."
+      },
+      {
+       "title": "Post and deliveries handled",
+       "text": "Incoming parcels logged and delivered to desks."
+      },
+      {
+       "title": "Waste and recycling sorted",
+       "text": "Bins collected and recycling separated on a set schedule."
+      },
+      {
+       "title": "Kitchen and catering",
+       "text": "Supplies stocked and catering arranged for meetings."
+      },
+      {
+       "title": "One supervisor on site",
+       "text": "A named contact who manages all daily staff."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your site, headcount and services needed."
+      },
+      {
+       "title": "Walk-round",
+       "text": "We see how the building runs day to day."
+      },
+      {
+       "title": "Proposal",
+       "text": "Get staffing, hours and costs in writing."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Workplaces we support",
+     "text": "Add a quote from an office or workplace manager with first name and sector, and photos of your team at reception or in the mailroom.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can we choose only some services?",
+       "text": "Yes. Pick the services you need."
+      },
+      {
+       "title": "What if a staff member is off sick?",
+       "text": "We provide cover from [your relief team]."
+      },
+      {
+       "title": "How do you price?",
+       "text": "Based on staff hours and supplies, fixed in the proposal."
+      },
+      {
+       "title": "Do staff wear our branding?",
+       "text": "Uniforms can follow [your uniform options]."
+      },
+      {
+       "title": "How long is the contract?",
+       "text": "Contracts run [your contract terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a plan for your building",
+     "text": "The proposal is free and does not commit you. We reply [within 1 working day].",
+     "button": "Get my soft FM proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a soft FM proposal",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my soft FM proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.facilities_management.workplace_management": [
+  {
+   "key": "book_consultation",
+   "goal": "Book a workplace review",
+   "title": "A workplace your team uses well, with desks and rooms sized to real use",
+   "description": "Workplace management: desk booking, space planning, moves and occupancy data. Book a workplace review and see how your office is really used.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to book a review call. We then study how your space is used and send recommendations for layout, booking and moves.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "An office sized to how your team actually works",
+     "text": "For HR and operations leads with hybrid teams and half-empty floors. Book a review and get occupancy findings and a practical plan for desks, rooms and moves.",
+     "button": "Book my workplace review"
+    },
+    {
+     "type": "text",
+     "heading": "Empty desks, full meeting rooms",
+     "text": "Since hybrid work, some days nobody comes in and others there are not enough rooms.\n\nYou pay for space you cannot measure, and moving teams around feels like a project nobody owns."
+    },
+    {
+     "type": "features",
+     "heading": "What the review gives you",
+     "items": [
+      {
+       "title": "Real occupancy data",
+       "text": "Desk and room use measured over [your study period]."
+      },
+      {
+       "title": "A layout plan",
+       "text": "Neighbourhoods, quiet zones and meeting rooms set to team needs."
+      },
+      {
+       "title": "Desk and room booking",
+       "text": "Booking rules and tools set up so people find space quickly."
+      },
+      {
+       "title": "Moves handled",
+       "text": "Team moves planned and run out of hours."
+      },
+      {
+       "title": "Space cost clarity",
+       "text": "See cost per desk and where to consolidate."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your offices, headcount and hybrid policy."
+      },
+      {
+       "title": "Study and interviews",
+       "text": "We measure use and talk to team leads."
+      },
+      {
+       "title": "Recommendations",
+       "text": "Get a plan with options and costs."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Teams we have helped",
+     "text": "Add a quote from an HR or operations lead with first name and sector, and before and after floor plans used with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long does a review take?",
+       "text": "Usually [your typical review length]."
+      },
+      {
+       "title": "Do you install sensors?",
+       "text": "Sensors are optional. We can also use badge data or surveys."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Reviews are priced at [your review price] by site size."
+      },
+      {
+       "title": "Will staff be disturbed?",
+       "text": "Study work is light and mostly done in the background."
+      },
+      {
+       "title": "Can you run the moves too?",
+       "text": "Yes, moves are quoted separately."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See how your space is really used",
+     "text": "The review call is free and carries no obligation. We reply [within 1 working day].",
+     "button": "Book my workplace review"
+    },
+    {
+     "type": "form",
+     "heading": "Book a workplace review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my workplace review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.hospitality_real_estate.holiday_homes": [
+  {
+   "key": "check_availability",
+   "goal": "Check dates and book a stay",
+   "title": "Holiday homes with a kitchen, a garden and room for the whole family",
+   "description": "Self-catering holiday homes for families and groups. Send your dates and group size and we confirm availability and the full price.",
+   "thanks": "Thanks. We will check your dates and reply [within 1 working day] with available homes, the full price for your stay and how to secure the booking.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A holiday home where everyone has room to breathe",
+     "text": "For families and friends who want space, a kitchen and a garden, not two cramped hotel rooms. Send your dates and we confirm the total price with no hidden extras.",
+     "button": "Check my dates"
+    },
+    {
+     "type": "text",
+     "heading": "Holiday rentals rarely match the photos",
+     "text": "Wide-angle photos, a bed in the lounge counted as a bedroom, and a cleaning fee added at the last step.\n\nThen you arrive late and cannot reach anyone for the key."
+    },
+    {
+     "type": "features",
+     "heading": "What your stay includes",
+     "items": [
+      {
+       "title": "Real bedroom counts",
+       "text": "Each home lists proper bedrooms and beds, with photos of every room."
+      },
+      {
+       "title": "One total price",
+       "text": "Cleaning, linen and [your included extras] shown before you book."
+      },
+      {
+       "title": "Easy arrival",
+       "text": "Self check-in or a local host, with instructions sent [before arrival]."
+      },
+      {
+       "title": "A kitchen you can cook in",
+       "text": "Full kitchens with the basics, so meals out are a choice."
+      },
+      {
+       "title": "Local help",
+       "text": "A contact for anything that goes wrong during your stay."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us dates, group size and any needs like pets."
+      },
+      {
+       "title": "Get options",
+       "text": "We confirm homes free on your dates with the total price."
+      },
+      {
+       "title": "Secure and arrive",
+       "text": "Pay [your deposit terms] and get arrival details."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Guests who stayed",
+     "text": "Add 2-3 guest quotes with first name and home town, your rating on your booking platforms, and real photos of each home.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are pets allowed?",
+       "text": "Some homes accept pets under [your pet policy]."
+      },
+      {
+       "title": "What is the cancellation policy?",
+       "text": "Cancellations follow [your cancellation terms]."
+      },
+      {
+       "title": "Is there a minimum stay?",
+       "text": "Minimum stays are [your minimum nights], longer in peak season."
+      },
+      {
+       "title": "What should we bring?",
+       "text": "Linen and towels are [your linen policy]. We send a list before arrival."
+      },
+      {
+       "title": "Is there a deposit?",
+       "text": "A security deposit of [your deposit] may apply."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask about your dates now",
+     "text": "Checking dates is free and does not hold or charge anything. We reply [within 1 working day].",
+     "button": "Check my dates"
+    },
+    {
+     "type": "form",
+     "heading": "Check holiday home availability for your dates",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check my dates",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.hospitality_real_estate.hotels": [
+  {
+   "key": "request_offer",
+   "goal": "Request a hotel investment or sale discussion",
+   "title": "Buying, selling or repositioning a hotel, with advice built on trading figures",
+   "description": "Hotel transactions and asset advice for owners and investors. Share your hotel or brief and book a confidential first discussion.",
+   "thanks": "Thanks. A member of our hotels team will contact you [within 1 working day] to book a confidential call. We will ask for the details we need and set out next steps and any fees in writing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get a clear view of what your hotel is worth to buyers",
+     "text": "For hotel owners thinking of selling, refinancing or repositioning, and investors looking for hotels. Book a confidential call and get an honest first view.",
+     "button": "Book my confidential call"
+    },
+    {
+     "type": "text",
+     "heading": "Hotel deals are hard to read",
+     "text": "Buyers look at trading, not just bricks. Room rates, occupancy, brand terms and capital spend all shape the price.\n\nGeneral agents often miss these, and owners leave value on the table or a sale drags on."
+    },
+    {
+     "type": "features",
+     "heading": "What our hotels team brings",
+     "items": [
+      {
+       "title": "Trading-led view",
+       "text": "We look at occupancy, rate and costs, not only the building."
+      },
+      {
+       "title": "Discreet marketing",
+       "text": "Hotels offered quietly to qualified buyers under confidentiality."
+      },
+      {
+       "title": "Brand and operator options",
+       "text": "Advice on franchise, management or independent routes."
+      },
+      {
+       "title": "Capital spend planning",
+       "text": "We flag works buyers will price in."
+      },
+      {
+       "title": "Investor briefs",
+       "text": "For buyers, we search for hotels matching your brief."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us whether you are selling, buying or reviewing."
+      },
+      {
+       "title": "Confidential call",
+       "text": "We discuss your goals and the information needed."
+      },
+      {
+       "title": "Written next steps",
+       "text": "Get our proposed approach and fees in writing."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Owners we have advised",
+     "text": "Add a quote from a hotel owner or investor with first name and hotel type, only with permission, and summaries of completed deals you can share.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the first call confidential?",
+       "text": "Yes, and we can sign a confidentiality agreement before you share figures."
+      },
+      {
+       "title": "What are your fees?",
+       "text": "Fees are [your fee structure], agreed in writing first."
+      },
+      {
+       "title": "How long does a sale take?",
+       "text": "It depends on the hotel and market, often [your typical timeline]."
+      },
+      {
+       "title": "Do you work with branded hotels?",
+       "text": "Yes, including franchise and managed hotels."
+      },
+      {
+       "title": "Which markets do you cover?",
+       "text": "We work in [your markets]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A first conversation commits you to nothing",
+     "text": "Calls are confidential and free. We reply [within 1 working day].",
+     "button": "Book my confidential call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a confidential hotel discussion",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my confidential call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.hospitality_real_estate.resorts": [
+  {
+   "key": "book_stay",
+   "goal": "Ask about a resort stay or package",
+   "title": "A resort break where meals, pools and activities are already planned",
+   "description": "Resort stays with rooms, villas, dining and activities on site. Send your dates and get a package price and room options.",
+   "thanks": "Thanks. Our reservations team will reply [within 1 working day] with rooms or villas free on your dates, package options and the full price.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A break where everything you need is already on site",
+     "text": "For couples, families and groups who want to unpack once and relax. Send your dates and get room options and a full package price before you decide.",
+     "button": "Get my resort options"
+    },
+    {
+     "type": "text",
+     "heading": "Holidays become logistics",
+     "text": "You book a room, then dinner, then transfers, then activities, and each one costs more than you thought.\n\nWhen you arrive, the pool is full and the restaurant is booked out."
+    },
+    {
+     "type": "features",
+     "heading": "What your stay can include",
+     "items": [
+      {
+       "title": "Package prices up front",
+       "text": "Room, meals and [your package inclusions] shown as one figure."
+      },
+      {
+       "title": "Rooms or villas for every group",
+       "text": "Choose from [your room types] by group size."
+      },
+      {
+       "title": "Activities for all ages",
+       "text": "Kids clubs, spa and sports planned around your days."
+      },
+      {
+       "title": "Transfers arranged",
+       "text": "Airport or station transfers on request."
+      },
+      {
+       "title": "Special requests noted",
+       "text": "Celebrations, dietary needs and accessibility logged before you arrive."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share dates, guests and any requests."
+      },
+      {
+       "title": "Get options",
+       "text": "We send rooms and package prices."
+      },
+      {
+       "title": "Confirm and arrive",
+       "text": "Book with [your deposit terms] and get your welcome pack."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Guests who stayed",
+     "text": "Add guest quotes with first name and home town, your rating on review sites, and real photos of rooms, pools and dining.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is included in the package?",
+       "text": "Packages include [your package inclusions]. We list everything in the offer."
+      },
+      {
+       "title": "Can we cancel?",
+       "text": "Cancellations follow [your cancellation policy]."
+      },
+      {
+       "title": "Is the resort family friendly?",
+       "text": "We offer [your family facilities]."
+      },
+      {
+       "title": "Do you take groups and events?",
+       "text": "Yes, ask for a group quote."
+      },
+      {
+       "title": "When is check-in?",
+       "text": "Check-in is [your check-in time]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, book only if it suits you",
+     "text": "Getting options is free and holds nothing. We reply [within 1 working day].",
+     "button": "Get my resort options"
+    },
+    {
+     "type": "form",
+     "heading": "Get resort options for your dates",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my resort options",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.hospitality_real_estate.serviced_apartments": [
+  {
+   "key": "request_quote",
+   "goal": "Request a serviced apartment quote",
+   "title": "Serviced apartments for stays of a week, a month or longer",
+   "description": "Furnished serviced apartments with kitchen, Wi-Fi and cleaning, for business trips, relocations and project teams. Get a quote for your dates.",
+   "thanks": "Thanks. We will check apartments for your dates and reply [within 1 working day] with options and a full price. For company bookings we can also set up invoicing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Feel at home on a long stay, not in a hotel room",
+     "text": "For business travellers, relocating families and project teams. Get a quote for a furnished apartment with kitchen and weekly cleaning, priced better for longer stays.",
+     "button": "Get my apartment quote"
+    },
+    {
+     "type": "text",
+     "heading": "Long stays in hotels wear you down",
+     "text": "Weeks of eating out, no space to work and laundry bags at reception.\n\nShort-let flats look cheaper, but nobody answers when the boiler fails."
+    },
+    {
+     "type": "features",
+     "heading": "What each apartment gives you",
+     "items": [
+      {
+       "title": "A real kitchen",
+       "text": "Cook your own meals with a fully equipped kitchen."
+      },
+      {
+       "title": "Space to work",
+       "text": "A desk and fast Wi-Fi in every apartment."
+      },
+      {
+       "title": "Cleaning and linen",
+       "text": "Housekeeping at [your cleaning frequency]."
+      },
+      {
+       "title": "Lower rates for longer stays",
+       "text": "Weekly and monthly rates under [your rate terms]."
+      },
+      {
+       "title": "Company billing",
+       "text": "One invoice for teams and travellers."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share dates, guests and location."
+      },
+      {
+       "title": "Get a quote",
+       "text": "We send apartments and the full price."
+      },
+      {
+       "title": "Confirm and check in",
+       "text": "Book and get arrival details."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Guests and companies who stayed",
+     "text": "Add quotes from guests or travel managers with first name and company type, plus real photos of apartments and your review platform rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the minimum stay?",
+       "text": "Stays start from [your minimum nights]."
+      },
+      {
+       "title": "Are bills included?",
+       "text": "Utilities and Wi-Fi are included in the price."
+      },
+      {
+       "title": "Can my company pay directly?",
+       "text": "Yes, with [your invoicing terms]."
+      },
+      {
+       "title": "Is there parking?",
+       "text": "Parking is [your parking options]."
+      },
+      {
+       "title": "Can I extend my stay?",
+       "text": "Yes, subject to availability."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get the price for your dates",
+     "text": "A quote is free and holds nothing. We reply [within 1 working day].",
+     "button": "Get my apartment quote"
+    },
+    {
+     "type": "form",
+     "heading": "Request a serviced apartment quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my apartment quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.hospitality_real_estate.timeshare_properties": [
+  {
+   "key": "request_info",
+   "goal": "Request a plain-language ownership pack",
+   "title": "Holiday ownership explained in plain words before you decide",
+   "description": "Shared holiday ownership with clear costs, fees and exit terms. Request an information pack and ask questions with no pressure.",
+   "thanks": "Thanks. We will email the information pack [within 1 working day], including annual fees, booking rules and exit terms. You can then book a call to ask questions. There is no presentation to attend.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know every cost of holiday ownership before you sign",
+     "text": "For families who holiday every year and want to understand shared ownership properly. Get a written pack with fees, rules and exit terms, and no sales event to sit through.",
+     "button": "Send me the pack"
+    },
+    {
+     "type": "text",
+     "heading": "Timeshare has a bad name for a reason",
+     "text": "Long presentations, pressure to sign the same day and annual fees that rise every year.\n\nMany owners later find they cannot sell or exit, and nobody explained that up front."
+    },
+    {
+     "type": "features",
+     "heading": "What we show you up front",
+     "items": [
+      {
+       "title": "Every fee in writing",
+       "text": "Purchase price, annual fees and how they change, set out in [your pack]."
+      },
+      {
+       "title": "Booking rules explained",
+       "text": "How weeks or points work and when you can book."
+      },
+      {
+       "title": "Clear exit terms",
+       "text": "How to leave or sell, under [your exit terms]."
+      },
+      {
+       "title": "Cooling-off rights",
+       "text": "Your right to cancel under [your local cooling-off rules]."
+      },
+      {
+       "title": "No same-day pressure",
+       "text": "Take the pack home and decide in your own time."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us how and when you like to holiday."
+      },
+      {
+       "title": "Read the pack",
+       "text": "Review fees, rules and exit terms at home."
+      },
+      {
+       "title": "Ask questions",
+       "text": "Book a call if you want to go further."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Owners who chose us",
+     "text": "Add quotes from owners with first name and home town about how booking works for them, and a sample fee table.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What are the annual fees?",
+       "text": "Fees are [your annual fees] and are explained in the pack."
+      },
+      {
+       "title": "Can I exit later?",
+       "text": "Exit options are [your exit terms]."
+      },
+      {
+       "title": "Is there a cooling-off period?",
+       "text": "Yes, under [your cooling-off rules]."
+      },
+      {
+       "title": "Can I swap destinations?",
+       "text": "Exchange is possible under [your exchange options]."
+      },
+      {
+       "title": "Do I have to attend a presentation?",
+       "text": "No."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Read first, decide later",
+     "text": "The pack is free and you owe nothing. We reply [within 1 working day].",
+     "button": "Send me the pack"
+    },
+    {
+     "type": "form",
+     "heading": "Get the plain-language ownership pack",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Send me the pack",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.hospitality_real_estate.vacation_properties": [
+  {
+   "key": "owner_management",
+   "goal": "Get a rental income estimate for your holiday property",
+   "title": "Holiday property management that keeps your calendar full and your home cared for",
+   "description": "Letting and management for owners of holiday properties: listings, guests, cleaning and maintenance. Get a rental estimate for your property.",
+   "thanks": "Thanks. We will look at your property and local demand and reply [within 2 working days] with a rental estimate range, our management fee and what we would handle for you.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Earn from your holiday property without running it yourself",
+     "text": "For owners of holiday homes and cottages who let them out. Get an estimate of rental income and a clear fee, then hand over guests, cleaning and repairs.",
+     "button": "Get my rental estimate"
+    },
+    {
+     "type": "text",
+     "heading": "Letting a holiday home is a second job",
+     "text": "Guest messages at midnight, changeovers on Saturday and reviews to answer.\n\nAnd you never know if your price is right or if the cleaner turned up."
+    },
+    {
+     "type": "features",
+     "heading": "What we handle",
+     "items": [
+      {
+       "title": "Listings and pricing",
+       "text": "Your home listed on [your channels] with prices set to season and demand."
+      },
+      {
+       "title": "Guests from booking to checkout",
+       "text": "Messages, check-in and issues handled by us."
+      },
+      {
+       "title": "Changeovers and linen",
+       "text": "Cleaning and linen after every stay."
+      },
+      {
+       "title": "Repairs and checks",
+       "text": "Inspections and repairs logged with photos."
+      },
+      {
+       "title": "Owner statements",
+       "text": "Monthly statements with bookings, income and costs."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about the property and location."
+      },
+      {
+       "title": "Rental estimate",
+       "text": "We send an income range and our fee."
+      },
+      {
+       "title": "Onboard",
+       "text": "We photograph, list and start taking bookings."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Owners we work with",
+     "text": "Add 2-3 quotes from property owners with first name and area, with permission, and photos of homes you manage.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is your fee?",
+       "text": "Our fee is [your management fee] of bookings."
+      },
+      {
+       "title": "Can I still use my home?",
+       "text": "Yes, block your own dates any time."
+      },
+      {
+       "title": "Who pays for repairs?",
+       "text": "Repairs are charged to owners at cost, with approval above [your limit]."
+      },
+      {
+       "title": "How are guests vetted?",
+       "text": "Guests are checked through [your guest screening]."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "We manage homes in [your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See the numbers before you sign up",
+     "text": "The estimate is free with no obligation. We reply [within 2 working days].",
+     "button": "Get my rental estimate"
+    },
+    {
+     "type": "form",
+     "heading": "Get a rental estimate for your property",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my rental estimate",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.real_estate_services.leasing": [
+  {
+   "key": "find_space",
+   "goal": "Get a shortlist of spaces to lease",
+   "title": "Find and lease the right space with a tenant-side adviser",
+   "description": "Tenant representation for businesses leasing offices, shops or industrial units. Share your brief and get a shortlist and lease advice.",
+   "thanks": "Thanks. We will review your brief and reply [within 1 working day] to book a call. We then search the market and send a shortlist with costs and lease terms compared.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Lease the right space on terms that work for you",
+     "text": "For businesses looking for new premises or renewing a lease. Share your brief and we find options, compare total cost and negotiate terms on your side.",
+     "button": "Get my shortlist"
+    },
+    {
+     "type": "text",
+     "heading": "Leasing alone puts you at a disadvantage",
+     "text": "Landlord agents work for the landlord. You see what they choose to show, and terms like rent reviews, repairs and dilapidations hide real costs.\n\nRenewals are often rolled over without anyone checking the market."
+    },
+    {
+     "type": "features",
+     "heading": "What a tenant adviser does",
+     "items": [
+      {
+       "title": "Wider search",
+       "text": "We look at listed and off-market space in [your area]."
+      },
+      {
+       "title": "Total cost compared",
+       "text": "Rent, service charge, rates and fit-out side by side."
+      },
+      {
+       "title": "Lease terms explained",
+       "text": "Breaks, repairs and rent reviews in plain words."
+      },
+      {
+       "title": "Negotiation on your side",
+       "text": "We push for rent-free periods and better terms."
+      },
+      {
+       "title": "Renewal reviews",
+       "text": "Check your current lease against the market before renewal."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share size, area, budget and timing."
+      },
+      {
+       "title": "Shortlist",
+       "text": "We send matched spaces with costs compared."
+      },
+      {
+       "title": "Negotiate and sign",
+       "text": "We agree terms and hand over to your solicitor."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Businesses we have placed",
+     "text": "Add 2-3 quotes from business owners with first name and sector, and short examples of terms you have negotiated, with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How are you paid?",
+       "text": "Our fee is [your fee structure], agreed up front."
+      },
+      {
+       "title": "Do you only cover offices?",
+       "text": "We cover [your property types]."
+      },
+      {
+       "title": "How long does a search take?",
+       "text": "Usually [your typical search time]."
+      },
+      {
+       "title": "Can you review our renewal?",
+       "text": "Yes, we review current terms against the market."
+      },
+      {
+       "title": "Do you give legal advice?",
+       "text": "No. We work alongside your solicitor."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with a conversation",
+     "text": "The first call is free, with no obligation. We reply [within 1 working day].",
+     "button": "Get my shortlist"
+    },
+    {
+     "type": "form",
+     "heading": "Get a shortlist of spaces to lease",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my shortlist",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.real_estate_services.property_auctions": [
+  {
+   "key": "free_appraisal",
+   "goal": "Get a free auction appraisal",
+   "title": "Sell your property at auction with a fixed completion date",
+   "description": "Property auctions for sellers and buyers. Get a free auction appraisal and guide price, or register to bid on upcoming lots.",
+   "thanks": "Thanks. An auction valuer will contact you [within 1 working day] to arrange an appraisal. You then get a suggested guide and reserve price, auction dates and fees in writing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A sale date you can count on",
+     "text": "For owners who want speed and certainty, including properties needing work. Get a free appraisal with a guide price, auction dates and fees set out up front.",
+     "button": "Get my appraisal"
+    },
+    {
+     "type": "text",
+     "heading": "Private sales drag on and fall through",
+     "text": "Offers come, chains break and buyers drop out after months.\n\nProperties needing work sit unsold because mortgage lenders will not lend."
+    },
+    {
+     "type": "features",
+     "heading": "Why auction can suit you",
+     "items": [
+      {
+       "title": "A fixed timeline",
+       "text": "Contracts exchange when the hammer falls, with completion in [your completion period]."
+      },
+      {
+       "title": "Buyers with funds ready",
+       "text": "Bidders register and are ready to proceed."
+      },
+      {
+       "title": "Properties needing work welcome",
+       "text": "Auction buyers often look for renovation projects."
+      },
+      {
+       "title": "A reserve to protect you",
+       "text": "You set a minimum price below which it will not sell."
+      },
+      {
+       "title": "Legal pack prepared early",
+       "text": "We help gather documents so buyers bid with confidence."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about the property and your timing."
+      },
+      {
+       "title": "Appraisal",
+       "text": "We visit and suggest guide and reserve prices."
+      },
+      {
+       "title": "List and sell",
+       "text": "Your property is marketed and offered on auction day."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Sellers who used auction",
+     "text": "Add 2-3 seller quotes with first name and town, and examples of past lots with your results, only if real.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What are the fees?",
+       "text": "Fees are [your seller fees], set out before you commit."
+      },
+      {
+       "title": "What if it does not sell?",
+       "text": "Unsold lots can be offered after auction or in [your next auction]."
+      },
+      {
+       "title": "Can I set a minimum price?",
+       "text": "Yes, the reserve is agreed with you."
+      },
+      {
+       "title": "How soon is the next auction?",
+       "text": "Upcoming dates are [your auction dates]."
+      },
+      {
+       "title": "Do you sell land and commercial lots?",
+       "text": "We sell [your lot types]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out what auction could do for you",
+     "text": "The appraisal is free and does not commit you to sell. We reply [within 1 working day].",
+     "button": "Get my appraisal"
+    },
+    {
+     "type": "form",
+     "heading": "Get a free auction appraisal",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my appraisal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.real_estate_services.property_brokerage": [
+  {
+   "key": "brokerage_consultation",
+   "goal": "Book a buy or sell consultation",
+   "title": "Commercial property brokerage for buying, selling or investing",
+   "description": "Brokerage for commercial buyers and sellers: offices, retail, industrial and land. Book a consultation and get a market view and a plan.",
+   "thanks": "Thanks. A broker will contact you [within 1 working day] to book a consultation. We then share a market view, a pricing approach and our terms in writing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Buy or sell commercial property with a broker on your side",
+     "text": "For owners, occupiers and investors in commercial property. Book a consultation and get a frank market view and a plan for your deal.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Commercial deals are slow and opaque",
+     "text": "Comparable sales are hard to find, buyers ask for data you do not have ready, and deals stall in due diligence.\n\nYou are left unsure if the price was right."
+    },
+    {
+     "type": "features",
+     "heading": "What a broker does for you",
+     "items": [
+      {
+       "title": "Market evidence",
+       "text": "Recent deals and demand in [your market] to back the price."
+      },
+      {
+       "title": "Prepared marketing",
+       "text": "Data room, floor plans and tenancy schedules ready for buyers."
+      },
+      {
+       "title": "Targeted buyers",
+       "text": "We approach buyers and investors who fit the asset."
+      },
+      {
+       "title": "Negotiation",
+       "text": "Offers compared on price, conditions and certainty."
+      },
+      {
+       "title": "Deal management",
+       "text": "We keep solicitors, surveyors and lenders on track."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about the property and goal."
+      },
+      {
+       "title": "Consultation",
+       "text": "We review the asset and market."
+      },
+      {
+       "title": "Plan and terms",
+       "text": "Get a pricing plan and our terms."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Clients we have advised",
+     "text": "Add 2-3 quotes from clients with first name and investor type, and summaries of completed deals you can share.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is your fee?",
+       "text": "Fees are [your fee structure]."
+      },
+      {
+       "title": "Do you act for buyers too?",
+       "text": "Yes, we can search for you."
+      },
+      {
+       "title": "How long will a sale take?",
+       "text": "It depends on the asset, usually [your typical timeline]."
+      },
+      {
+       "title": "Is my information kept private?",
+       "text": "Yes, and we can sign confidentiality agreements."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "We cover [your markets]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a market view first",
+     "text": "The consultation is free and does not bind you. We reply [within 1 working day].",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book a property brokerage consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.real_estate_services.property_development": [
+  {
+   "key": "register_interest",
+   "goal": "Register interest in a new development",
+   "title": "New homes and spaces from a developer that keeps you updated at every stage",
+   "description": "Register interest in our upcoming developments for first access to plans, prices and release dates.",
+   "thanks": "Thanks. We will send the development brochure [within 1 working day] and add you to the early release list. You will hear about plans, prices and launch dates before public release.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Be first in line when the best plots are released",
+     "text": "For buyers and investors interested in our new developments. Register now for floor plans, specs and first access to prices when units launch.",
+     "button": "Register my interest"
+    },
+    {
+     "type": "text",
+     "heading": "Buying off-plan feels uncertain",
+     "text": "Plans change, completion dates slip and the specification you were sold is not what you get.\n\nThe best units go to people who heard first."
+    },
+    {
+     "type": "features",
+     "heading": "What registering gives you",
+     "items": [
+      {
+       "title": "Early release access",
+       "text": "See prices and choose units before public launch."
+      },
+      {
+       "title": "Full specification",
+       "text": "Finishes, layouts and [your spec details] in writing."
+      },
+      {
+       "title": "Build updates",
+       "text": "Progress photos and timeline updates."
+      },
+      {
+       "title": "Clear payment stages",
+       "text": "Deposits and stage payments explained under [your payment terms]."
+      },
+      {
+       "title": "Site visits",
+       "text": "Visit the show home or site office when open."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us which development and unit type interest you."
+      },
+      {
+       "title": "Get the brochure",
+       "text": "Receive plans, specs and timelines."
+      },
+      {
+       "title": "Reserve early",
+       "text": "Choose your unit at the early release."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Buyers in our developments",
+     "text": "Add quotes from buyers of past developments with first name and town, and photos of completed schemes.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "When will prices be released?",
+       "text": "Prices are released at [your launch date]."
+      },
+      {
+       "title": "What deposit is needed?",
+       "text": "Deposits are [your deposit terms]."
+      },
+      {
+       "title": "What if completion is delayed?",
+       "text": "Your contract sets out [your delay terms]."
+      },
+      {
+       "title": "Is there a warranty?",
+       "text": "New homes come with [your warranty cover]."
+      },
+      {
+       "title": "Can investors buy?",
+       "text": "Yes, subject to [your buyer rules]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Registering costs nothing",
+     "text": "No commitment and no deposit. We send the brochure [within 1 working day].",
+     "button": "Register my interest"
+    },
+    {
+     "type": "form",
+     "heading": "Register interest in our development",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Register my interest",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.real_estate_services.property_investment": [
+  {
+   "key": "investor_call",
+   "goal": "Book an investor discovery call",
+   "title": "Property investments explained with full figures and risks",
+   "description": "Property investment opportunities for private and company investors. Book a call to discuss goals, see current deals and understand the risks.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to book a discovery call. We will discuss your goals and send details of any opportunities that fit, with full costs and risks in writing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Property investments where you see every number first",
+     "text": "For investors who want property in their portfolio and want to understand it properly. Book a call to see current opportunities with costs, assumptions and risks written down.",
+     "button": "Book my discovery call"
+    },
+    {
+     "type": "text",
+     "heading": "Property pitches skip the hard parts",
+     "text": "Glossy brochures promise yields with no costs, void periods or exit plan.\n\nYou are rushed to commit before checking anything."
+    },
+    {
+     "type": "features",
+     "heading": "How we present opportunities",
+     "items": [
+      {
+       "title": "Full cost breakdown",
+       "text": "Purchase, fees, works and running costs listed."
+      },
+      {
+       "title": "Stated assumptions",
+       "text": "Rent, occupancy and exit assumptions shown so you can test them."
+      },
+      {
+       "title": "Risks named plainly",
+       "text": "What could go wrong, written in the pack."
+      },
+      {
+       "title": "Your own due diligence",
+       "text": "Time and documents to check with your advisers."
+      },
+      {
+       "title": "Ongoing reporting",
+       "text": "Regular updates under [your reporting terms]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your goals and budget range."
+      },
+      {
+       "title": "Discovery call",
+       "text": "We talk through options and your questions."
+      },
+      {
+       "title": "Review the pack",
+       "text": "Get full figures and risks to check at your pace."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Investors we work with",
+     "text": "Add quotes from investors with first name, with permission, and summaries of completed projects. Do not show past returns as a promise.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this financial advice?",
+       "text": "No. We share information about opportunities. Speak to a qualified adviser."
+      },
+      {
+       "title": "What is the minimum investment?",
+       "text": "Minimums are [your minimum]."
+      },
+      {
+       "title": "Can I lose money?",
+       "text": "Yes. Property values and rents can fall."
+      },
+      {
+       "title": "How long is my money tied up?",
+       "text": "Typical terms are [your holding period]."
+      },
+      {
+       "title": "Are you regulated?",
+       "text": "Our status is [your regulatory status]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask questions before anything else",
+     "text": "The call is free and you are under no obligation. We reply [within 1 working day].",
+     "button": "Book my discovery call"
+    },
+    {
+     "type": "form",
+     "heading": "Book an investor discovery call",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my discovery call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.real_estate_services.property_management": [
+  {
+   "key": "management_quote",
+   "goal": "Get a property management quote",
+   "title": "Property management that handles tenants, rent and repairs for you",
+   "description": "Lettings and property management for landlords: tenant finding, rent collection, repairs and compliance. Get a management quote.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to learn about your property. You then get a quote with our fee, services and an estimated rent range.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Rent paid, repairs handled, and no midnight calls",
+     "text": "For landlords with one home or a whole portfolio. Get a quote and hand over tenants, rent collection, repairs and safety checks.",
+     "button": "Get my management quote"
+    },
+    {
+     "type": "text",
+     "heading": "Managing tenants takes over your evenings",
+     "text": "Late rent, repair calls, safety certificates and rules that keep changing.\n\nOne missed check can mean a fine, and one bad tenant can cost months of rent."
+    },
+    {
+     "type": "features",
+     "heading": "What we manage",
+     "items": [
+      {
+       "title": "Tenant finding and checks",
+       "text": "Advertising, viewings and [your referencing checks]."
+      },
+      {
+       "title": "Rent collected and chased",
+       "text": "Rent paid to you on [your payment schedule], with arrears chased."
+      },
+      {
+       "title": "Repairs handled",
+       "text": "Trusted trades sent, with approval above [your limit]."
+      },
+      {
+       "title": "Safety checks on time",
+       "text": "Gas, electrical and other checks booked before they lapse."
+      },
+      {
+       "title": "An online statement",
+       "text": "Income, costs and documents in one place."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your property or portfolio."
+      },
+      {
+       "title": "Get a quote",
+       "text": "We send our fee, services and a rent range."
+      },
+      {
+       "title": "Hand over",
+       "text": "We take over tenants, rent and repairs."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Landlords we work with",
+     "text": "Add 2-3 landlord quotes with first name and town, and your rating on review sites.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is your fee?",
+       "text": "Fees are [your management fee]."
+      },
+      {
+       "title": "Can you take over existing tenants?",
+       "text": "Yes, we handle the handover."
+      },
+      {
+       "title": "Who chooses the tradespeople?",
+       "text": "We use vetted trades, or yours if you prefer."
+      },
+      {
+       "title": "How quickly do I get paid?",
+       "text": "Rent is paid within [your payment time]."
+      },
+      {
+       "title": "Is there a minimum contract?",
+       "text": "Contracts run [your contract terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See the fee before you decide",
+     "text": "The quote is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my management quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a property management quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my management quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.real_estate_services.property_valuation": [
+  {
+   "key": "book_valuation",
+   "goal": "Book a property valuation",
+   "title": "Independent property valuations for sale, lending, tax or disputes",
+   "description": "Formal and market valuations for homes and commercial property. Tell us the property and purpose and get a fee quote and appointment.",
+   "thanks": "Thanks. We will reply [within 1 working day] with a fee quote and appointment times. After the inspection you get a written valuation report by [your report time].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A valuation figure you can rely on and explain",
+     "text": "For owners, buyers, lenders and solicitors who need a supported valuation. Tell us the purpose and get a fixed fee and an inspection date.",
+     "button": "Book my valuation"
+    },
+    {
+     "type": "text",
+     "heading": "Online estimates are not enough",
+     "text": "Automated figures ignore condition, extensions and the street.\n\nWhen a lender, tax office or court needs a number, it has to be backed by evidence and a qualified valuer."
+    },
+    {
+     "type": "features",
+     "heading": "What your valuation includes",
+     "items": [
+      {
+       "title": "Inspection on site",
+       "text": "The valuer inspects inside and out."
+      },
+      {
+       "title": "Evidence-backed figure",
+       "text": "Comparable sales and rents in the report."
+      },
+      {
+       "title": "Fit for purpose",
+       "text": "Report format for [your valuation purposes]."
+      },
+      {
+       "title": "Qualified valuers",
+       "text": "Valuations by [your qualifications]."
+      },
+      {
+       "title": "Clear timescales",
+       "text": "Report delivered by [your report time]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the property and why you need the valuation."
+      },
+      {
+       "title": "Inspection",
+       "text": "We agree a fee and visit."
+      },
+      {
+       "title": "Report",
+       "text": "Get the written valuation."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Clients who used our valuations",
+     "text": "Add quotes from solicitors, lenders or owners with first name and role, and a sample report page with details removed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "Fees depend on property and purpose, from [your fee range]."
+      },
+      {
+       "title": "How soon can you inspect?",
+       "text": "Usually within [your lead time]."
+      },
+      {
+       "title": "Is it accepted by lenders?",
+       "text": "It depends on the lender's panel. Ask us first."
+      },
+      {
+       "title": "Do you value commercial property?",
+       "text": "We value [your property types]."
+      },
+      {
+       "title": "Can you value for probate or divorce?",
+       "text": "Yes, ask for the right report type."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a fixed fee first",
+     "text": "The quote is free and does not commit you. We reply [within 1 working day].",
+     "button": "Book my valuation"
+    },
+    {
+     "type": "form",
+     "heading": "Book a property valuation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my valuation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.real_estate_services.real_estate_agencies": [
+  {
+   "key": "free_valuation",
+   "goal": "Book a free market appraisal",
+   "title": "Sell your home with an agent who tells you the real asking price",
+   "description": "Estate agency for sellers and landlords. Book a free market appraisal and get an honest price, a marketing plan and our fee.",
+   "thanks": "Thanks. A local agent will call [within 1 working day] to book your appraisal. After the visit you get a suggested price range, marketing plan and our fee in writing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Sell your home at the right price, without the guesswork",
+     "text": "For homeowners in [your area] thinking of selling. Book a free appraisal and get a price backed by local sales, not just a number to win your business.",
+     "button": "Book my appraisal"
+    },
+    {
+     "type": "text",
+     "heading": "Agents tell you what you want to hear",
+     "text": "Some quote high to get the listing, then push for reductions months later.\n\nOthers go quiet after the photos and you hear nothing about viewings."
+    },
+    {
+     "type": "features",
+     "heading": "What selling with us looks like",
+     "items": [
+      {
+       "title": "Honest pricing",
+       "text": "Price range backed by recent local sales."
+      },
+      {
+       "title": "Marketing that shows the home",
+       "text": "Photos, floor plans and listings on [your portals]."
+      },
+      {
+       "title": "Viewing feedback",
+       "text": "Feedback after every viewing."
+      },
+      {
+       "title": "Sale progressed",
+       "text": "We chase solicitors and buyers to completion."
+      },
+      {
+       "title": "Local knowledge",
+       "text": "Agents who sell in [your area]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your home and timing."
+      },
+      {
+       "title": "Appraisal",
+       "text": "An agent visits and suggests a price."
+      },
+      {
+       "title": "Go to market",
+       "text": "Agree terms and we list your home."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Sellers we have helped",
+     "text": "Add 2-3 seller quotes with first name and street area, and your rating on review sites.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is your fee?",
+       "text": "Our fee is [your fee] with [your contract terms]."
+      },
+      {
+       "title": "Is there a tie-in?",
+       "text": "Agreements run [your tie-in period]."
+      },
+      {
+       "title": "How long to sell?",
+       "text": "It depends on price and market."
+      },
+      {
+       "title": "Do you do viewings?",
+       "text": "Yes, accompanied viewings by our team."
+      },
+      {
+       "title": "Do you also let homes?",
+       "text": "We offer [your lettings services]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out what your home is worth",
+     "text": "The appraisal is free and carries no obligation. We reply [within 1 working day].",
+     "button": "Book my appraisal"
+    },
+    {
+     "type": "form",
+     "heading": "Book a free market appraisal",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my appraisal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.real_estate_services.real_estate_financing": [
+  {
+   "key": "finance_enquiry",
+   "goal": "Request a property finance discussion",
+   "title": "Property finance for purchases, refinancing and development",
+   "description": "Property finance for buyers, investors and developers. Share your deal and get a first view of options. Not financial advice.",
+   "thanks": "Thanks. A finance specialist will contact you [within 1 working day] to discuss your deal. We will explain options that may fit and what documents are needed. Any offer depends on full checks.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Find finance options that fit your property deal",
+     "text": "For buyers, landlords and developers who need funding for a purchase or project. Share the deal and get a first view of options and the documents lenders will ask for.",
+     "button": "Get my finance options"
+    },
+    {
+     "type": "text",
+     "heading": "Property finance is confusing and slow",
+     "text": "Lenders ask for different documents, terms change at the last minute and fees are hard to compare.\n\nWhen timing matters, a slow answer can cost the deal."
+    },
+    {
+     "type": "features",
+     "heading": "What we help with",
+     "items": [
+      {
+       "title": "Options compared",
+       "text": "We set out options from [your lender panel] side by side."
+      },
+      {
+       "title": "Fees shown",
+       "text": "Arrangement, valuation and exit fees listed."
+      },
+      {
+       "title": "Document checklist",
+       "text": "What lenders need, sent at the start."
+      },
+      {
+       "title": "Updates through the process",
+       "text": "We chase valuations and underwriting."
+      },
+      {
+       "title": "Deal types covered",
+       "text": "Purchase, refinance, bridging and [your finance types]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share the deal, amount and timing."
+      },
+      {
+       "title": "Discussion",
+       "text": "We review it and explain options."
+      },
+      {
+       "title": "Application",
+       "text": "If you choose to proceed, we help with the application."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Clients we have helped",
+     "text": "Add quotes from clients with first name and deal type, with permission, and your regulatory status. Do not show rates as promises.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this financial advice?",
+       "text": "No. We explain options. Speak to a qualified adviser for advice."
+      },
+      {
+       "title": "What are the fees?",
+       "text": "Fees are [your fee structure]."
+      },
+      {
+       "title": "How fast can funds be released?",
+       "text": "It depends on the lender and checks."
+      },
+      {
+       "title": "Is my property at risk?",
+       "text": "Your property may be at risk if you do not keep up repayments."
+      },
+      {
+       "title": "Are you regulated?",
+       "text": "Our status is [your regulatory status]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talk it through first",
+     "text": "The discussion is free and does not commit you to anything. We reply [within 1 working day].",
+     "button": "Get my finance options"
+    },
+    {
+     "type": "form",
+     "heading": "Request a property finance discussion",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my finance options",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.real_estate_services.real_estate_investment_trusts": [
+  {
+   "key": "investor_info",
+   "goal": "Request investor information",
+   "title": "Investor information for our property trust, in plain language",
+   "description": "Request the investor pack for our real estate investment trust: portfolio, strategy, fees and risks. Not financial advice.",
+   "thanks": "Thanks. We will email the investor pack [within 1 working day], including portfolio details, published reports and risk information. Our investor relations team can answer questions after you read it.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Understand our property portfolio before you invest",
+     "text": "For private and professional investors researching our trust. Request the investor pack to see properties, strategy, fees and risks in one place.",
+     "button": "Send me the pack"
+    },
+    {
+     "type": "text",
+     "heading": "Trust reports can be hard to follow",
+     "text": "Annual reports run to many pages and the key points get lost.\n\nYou want to know what the trust owns, how it is managed, what it costs and what could go wrong."
+    },
+    {
+     "type": "features",
+     "heading": "What the pack covers",
+     "items": [
+      {
+       "title": "The portfolio",
+       "text": "Property types, locations and tenants described."
+      },
+      {
+       "title": "Strategy",
+       "text": "How assets are bought, managed and sold."
+      },
+      {
+       "title": "Fees and costs",
+       "text": "Management and other costs listed."
+      },
+      {
+       "title": "Risks",
+       "text": "Main risks, including value falls and vacancy."
+      },
+      {
+       "title": "Published reports",
+       "text": "Links to [your published reports]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Request the pack."
+      },
+      {
+       "title": "Read the pack",
+       "text": "Review portfolio, fees and risks."
+      },
+      {
+       "title": "Ask questions",
+       "text": "Contact investor relations if you want to know more."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Information investors use",
+     "text": "Add links to published reports, factsheets and regulatory filings. Do not add performance claims outside official documents.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this financial advice?",
+       "text": "No. Speak to a qualified adviser."
+      },
+      {
+       "title": "Can I lose money?",
+       "text": "Yes. Share prices and property values can fall."
+      },
+      {
+       "title": "How do I invest?",
+       "text": "Through [your investment channels]."
+      },
+      {
+       "title": "How often are distributions paid?",
+       "text": "According to [your distribution policy]."
+      },
+      {
+       "title": "Where are reports published?",
+       "text": "At [your investor relations page]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Read the facts first",
+     "text": "The pack is free and does not commit you. We reply [within 1 working day].",
+     "button": "Send me the pack"
+    },
+    {
+     "type": "form",
+     "heading": "Request the investor information pack",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Send me the pack",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.residential_real_estate.affordable_housing": [
+  {
+   "key": "check_eligibility",
+   "goal": "Check eligibility for a home",
+   "title": "Affordable homes to rent or part-buy, with eligibility checked for you",
+   "description": "Affordable rent and shared ownership homes. Send a few details and we will tell you which schemes you may qualify for and what comes next.",
+   "thanks": "Thanks. We will review your details and reply [within 2 working days] to explain which schemes you may be eligible for, what documents to prepare and when homes are next released.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A home you can afford, with the rules explained",
+     "text": "For people and families priced out of the open market. Send a few details and we tell you which affordable rent or part-buy schemes you may qualify for.",
+     "button": "Check my eligibility"
+    },
+    {
+     "type": "text",
+     "heading": "The process feels built to confuse",
+     "text": "Eligibility rules, income limits, waiting lists and different schemes, each with its own forms.\n\nYou are not sure if you qualify, so you never apply."
+    },
+    {
+     "type": "features",
+     "heading": "How we make it simpler",
+     "items": [
+      {
+       "title": "Eligibility explained",
+       "text": "We set out the rules for [your schemes] in plain words."
+      },
+      {
+       "title": "One list of documents",
+       "text": "Know exactly what to prepare before applying."
+      },
+      {
+       "title": "Release alerts",
+       "text": "Hear when homes in [your area] become available."
+      },
+      {
+       "title": "Real monthly costs",
+       "text": "Rent, service charge and any mortgage shown together."
+      },
+      {
+       "title": "Help with the application",
+       "text": "Our team answers questions as you go."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share household size, area and rough income."
+      },
+      {
+       "title": "Eligibility check",
+       "text": "We tell you which schemes may fit."
+      },
+      {
+       "title": "Apply",
+       "text": "Prepare documents and apply when homes are released."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Residents in our homes",
+     "text": "Add 2-3 resident quotes with first name and area, with permission, and photos of homes and shared spaces.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who is eligible?",
+       "text": "It depends on [your eligibility rules], such as income and local connection."
+      },
+      {
+       "title": "How long is the wait?",
+       "text": "Waiting times vary by area and home size."
+      },
+      {
+       "title": "What will it cost each month?",
+       "text": "Costs depend on the home. We share figures when homes are released."
+      },
+      {
+       "title": "Can I part-buy and increase my share?",
+       "text": "Shared ownership may allow this under [your scheme rules]."
+      },
+      {
+       "title": "Are pets allowed?",
+       "text": "Pets follow [your pet policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out where you stand",
+     "text": "Checking is free and does not commit you. We reply [within 2 working days].",
+     "button": "Check my eligibility"
+    },
+    {
+     "type": "form",
+     "heading": "Check your eligibility for an affordable home",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check my eligibility",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.residential_real_estate.apartments": [
+  {
+   "key": "book_viewing",
+   "goal": "Book an apartment viewing",
+   "title": "Apartments to rent with clear costs and a landlord who answers",
+   "description": "Rental apartments managed by an on-site or local team. Tell us your budget and move date and book a viewing.",
+   "thanks": "Thanks. We will check apartments for your budget and move date and reply [within 1 working day] with options and viewing times.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "An apartment that feels like home from the first week",
+     "text": "For renters who want a well-kept apartment and a landlord who fixes things. Tell us your budget and date and book a viewing of apartments that fit.",
+     "button": "Book my viewing"
+    },
+    {
+     "type": "text",
+     "heading": "Renting can feel like a gamble",
+     "text": "Photos hide damp, fees appear at signing and repairs take weeks.\n\nYou move in hoping the landlord answers the phone."
+    },
+    {
+     "type": "features",
+     "heading": "What renting with us means",
+     "items": [
+      {
+       "title": "Costs up front",
+       "text": "Rent, deposit and [your included bills] stated before you view."
+      },
+      {
+       "title": "Repairs reported online",
+       "text": "Log a repair and track it to completion."
+      },
+      {
+       "title": "Well-kept buildings",
+       "text": "Common areas cleaned and checked on schedule."
+      },
+      {
+       "title": "Flexible terms",
+       "text": "Tenancies of [your tenancy lengths]."
+      },
+      {
+       "title": "A team you can reach",
+       "text": "A named contact for your building."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share budget, bedrooms and move date."
+      },
+      {
+       "title": "View",
+       "text": "Visit apartments that fit."
+      },
+      {
+       "title": "Apply and move in",
+       "text": "Pass checks, sign and collect your keys."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Residents who live here",
+     "text": "Add 2-3 resident quotes with first name, and real photos of apartments and shared areas.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the rent?",
+       "text": "Rents range from [your rent range]."
+      },
+      {
+       "title": "What deposit is needed?",
+       "text": "The deposit is [your deposit terms]."
+      },
+      {
+       "title": "Are pets allowed?",
+       "text": "Pets follow [your pet policy]."
+      },
+      {
+       "title": "What checks do you run?",
+       "text": "We carry out [your referencing checks]."
+      },
+      {
+       "title": "Is parking included?",
+       "text": "Parking is [your parking options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it before you commit",
+     "text": "Viewings are free with no obligation. We reply [within 1 working day].",
+     "button": "Book my viewing"
+    },
+    {
+     "type": "form",
+     "heading": "Book an apartment viewing",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my viewing",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.residential_real_estate.co_living": [
+  {
+   "key": "book_tour",
+   "goal": "Book a co-living tour",
+   "title": "Furnished co-living rooms with bills included and people to meet",
+   "description": "Furnished private rooms with shared kitchens, lounges and events. One monthly price including bills. Book a tour.",
+   "thanks": "Thanks. We will reply [within 1 working day] with rooms free around your move date and tour times. You can tour in person or by video.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Move into a new city and have people to come home to",
+     "text": "For newcomers and young professionals who want a furnished room, bills in one price and a community. Book a tour in person or by video.",
+     "button": "Book my tour"
+    },
+    {
+     "type": "text",
+     "heading": "Moving to a new city is lonely and expensive",
+     "text": "House shares with strangers, deposits, furniture, bills and broadband set-up.\n\nAnd you still know nobody after months."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "One monthly price",
+       "text": "Rent, bills, Wi-Fi and cleaning of shared areas together."
+      },
+      {
+       "title": "Move in with a suitcase",
+       "text": "Rooms come furnished."
+      },
+      {
+       "title": "Shared spaces",
+       "text": "Kitchens, lounges and [your amenities]."
+      },
+      {
+       "title": "Events",
+       "text": "Community events at [your event frequency]."
+      },
+      {
+       "title": "Flexible stays",
+       "text": "Terms from [your minimum stay]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your move date and budget."
+      },
+      {
+       "title": "Tour",
+       "text": "Visit or join a video tour."
+      },
+      {
+       "title": "Move in",
+       "text": "Sign, pay and collect your key."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Members who live here",
+     "text": "Add 2-3 member quotes with first name and where they moved from, and photos of rooms and shared spaces.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the monthly price?",
+       "text": "Rooms start at [your price range] including bills."
+      },
+      {
+       "title": "How long must I stay?",
+       "text": "Stays start at [your minimum stay]."
+      },
+      {
+       "title": "Is my room private?",
+       "text": "Yes, with [your room options]."
+      },
+      {
+       "title": "Can friends visit?",
+       "text": "Guests follow [your guest policy]."
+      },
+      {
+       "title": "What deposit is needed?",
+       "text": "The deposit is [your deposit terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Look around before deciding",
+     "text": "Tours are free with no obligation. We reply [within 1 working day].",
+     "button": "Book my tour"
+    },
+    {
+     "type": "form",
+     "heading": "Book a co-living tour",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my tour",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.residential_real_estate.luxury_housing": [
+  {
+   "key": "private_viewing",
+   "goal": "Arrange a private viewing",
+   "title": "Private viewings of luxury homes, arranged around you",
+   "description": "Exceptional homes for sale, presented discreetly. Share your brief and arrange a private viewing, including homes not on public listings.",
+   "thanks": "Thanks. A senior adviser will contact you personally [within 1 working day] to understand your brief and arrange private viewings at times that suit you.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The home you have in mind, viewed privately",
+     "text": "For buyers looking for an exceptional home. Share your brief and we arrange private viewings, including homes offered discreetly.",
+     "button": "Arrange my viewing"
+    },
+    {
+     "type": "text",
+     "heading": "Searching at this level is time-consuming",
+     "text": "Many of the best homes never reach public listings.\n\nViewings are hard to fit around your schedule, and you want discretion throughout."
+    },
+    {
+     "type": "features",
+     "heading": "How we work with you",
+     "items": [
+      {
+       "title": "One senior adviser",
+       "text": "A single point of contact for your search."
+      },
+      {
+       "title": "Discreet listings",
+       "text": "Access to homes offered off-market."
+      },
+      {
+       "title": "Viewings to your schedule",
+       "text": "Evening, weekend or virtual viewings."
+      },
+      {
+       "title": "Detailed property files",
+       "text": "Plans, history and specification ready before viewing."
+      },
+      {
+       "title": "Trusted introductions",
+       "text": "Introductions to [your partner professionals]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your brief and timing."
+      },
+      {
+       "title": "Private consultation",
+       "text": "We refine your search."
+      },
+      {
+       "title": "Viewings",
+       "text": "We arrange private viewings."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Clients we have represented",
+     "text": "Add discreet quotes with first initial and area, with permission, and photography of homes sold.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is my enquiry confidential?",
+       "text": "Yes, and we can sign confidentiality agreements."
+      },
+      {
+       "title": "Do you have off-market homes?",
+       "text": "Some homes are offered privately. Share your brief."
+      },
+      {
+       "title": "Can viewings be virtual?",
+       "text": "Yes."
+      },
+      {
+       "title": "Do you act for sellers too?",
+       "text": "Yes, ask about private sale."
+      },
+      {
+       "title": "What areas do you cover?",
+       "text": "We work in [your areas]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Begin with a private conversation",
+     "text": "There is no obligation. We reply personally [within 1 working day].",
+     "button": "Arrange my viewing"
+    },
+    {
+     "type": "form",
+     "heading": "Arrange a private viewing",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Arrange my viewing",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.residential_real_estate.residential_compounds": [
+  {
+   "key": "book_visit",
+   "goal": "Book a compound visit",
+   "title": "A gated community with security, gardens and facilities for families",
+   "description": "Villas and apartments in a gated residential compound with pool, gym, play areas and round-the-clock security. Book a visit.",
+   "thanks": "Thanks. We will reply [within 1 working day] with available homes and visit times. On the visit you can see homes and the shared facilities.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A safe, green place for your family to live",
+     "text": "For families who want security, space for children and facilities on the doorstep. Book a visit to see homes and amenities in [your compound name].",
+     "button": "Book my visit"
+    },
+    {
+     "type": "text",
+     "heading": "Family life in the city is cramped",
+     "text": "No safe space for children to play, gyms across town and security you worry about.\n\nMaintenance issues sit unresolved for weeks."
+    },
+    {
+     "type": "features",
+     "heading": "Life inside the compound",
+     "items": [
+      {
+       "title": "Security at the gate",
+       "text": "Gate control and patrols under [your security arrangements]."
+      },
+      {
+       "title": "Facilities on site",
+       "text": "Pool, gym, play areas and [your amenities]."
+      },
+      {
+       "title": "Maintenance team",
+       "text": "On-site team for repairs."
+      },
+      {
+       "title": "Community",
+       "text": "Neighbours and events for families."
+      },
+      {
+       "title": "Homes for each stage",
+       "text": "Apartments and villas in [your unit types]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share family size, budget and move date."
+      },
+      {
+       "title": "Visit",
+       "text": "Tour homes and facilities."
+      },
+      {
+       "title": "Reserve",
+       "text": "Agree terms and reserve your home."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Families who live here",
+     "text": "Add 2-3 resident quotes with first name, and photos of homes, pool and play areas.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is it rent or buy?",
+       "text": "We offer [your tenure options]."
+      },
+      {
+       "title": "What are the service charges?",
+       "text": "Service charges are [your service charge]."
+      },
+      {
+       "title": "Are schools nearby?",
+       "text": "Nearby schools include [your nearby schools]."
+      },
+      {
+       "title": "Are pets allowed?",
+       "text": "Pets follow [your pet policy]."
+      },
+      {
+       "title": "What does security cover?",
+       "text": "Security covers [your security arrangements]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it with your family",
+     "text": "Visits are free with no obligation. We reply [within 1 working day].",
+     "button": "Book my visit"
+    },
+    {
+     "type": "form",
+     "heading": "Book a visit to the compound",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.residential_real_estate.senior_living": [
+  {
+   "key": "book_visit",
+   "goal": "Book a visit or request a brochure",
+   "title": "Independent senior living with support close by when you want it",
+   "description": "Retirement apartments and senior living with shared spaces, activities and support options. Book a visit or request a brochure.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to arrange a visit or send the brochure. Family members are welcome to join the visit.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your own front door, with company and help nearby",
+     "text": "For older adults and their families exploring a move. Book a visit or get a brochure with costs and support options explained clearly.",
+     "button": "Book my visit"
+    },
+    {
+     "type": "text",
+     "heading": "Choosing where to live later in life is hard",
+     "text": "Homes become too big, families live far away and costs of care options are confusing.\n\nYou want independence, but also reassurance."
+    },
+    {
+     "type": "features",
+     "heading": "What living here offers",
+     "items": [
+      {
+       "title": "Independent homes",
+       "text": "Private apartments with your own front door."
+      },
+      {
+       "title": "Support if needed",
+       "text": "Optional support from [your qualified staff]."
+      },
+      {
+       "title": "Company",
+       "text": "Shared lounges, gardens and activities."
+      },
+      {
+       "title": "Clear costs",
+       "text": "Purchase or rent, service charge and support listed."
+      },
+      {
+       "title": "Family welcome",
+       "text": "Guest rooms and visiting under [your guest policy]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share what you are looking for."
+      },
+      {
+       "title": "Visit",
+       "text": "Tour with family and ask questions."
+      },
+      {
+       "title": "Decide in your time",
+       "text": "Take the brochure home and decide."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Residents and families",
+     "text": "Add 2-3 quotes from residents or relatives with first name and town, with permission, and photos of apartments and gardens.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is care provided?",
+       "text": "Support options are [your support services]. We do not replace medical advice."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Costs are [your costs], explained in the brochure."
+      },
+      {
+       "title": "Can I bring my pet?",
+       "text": "Pets follow [your pet policy]."
+      },
+      {
+       "title": "What is the minimum age?",
+       "text": "Residents are usually [your minimum age]."
+      },
+      {
+       "title": "Can family stay over?",
+       "text": "Yes, under [your guest policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Visit with no pressure",
+     "text": "Visits and brochures are free. We reply [within 1 working day].",
+     "button": "Book my visit"
+    },
+    {
+     "type": "form",
+     "heading": "Book a visit or request a brochure",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.residential_real_estate.student_accommodation": [
+  {
+   "key": "book_room",
+   "goal": "Reserve a student room",
+   "title": "Student rooms near campus with bills, Wi-Fi and security included",
+   "description": "Student accommodation with ensuite and studio rooms near [your university]. Bills included. Reserve your room for the academic year.",
+   "thanks": "Thanks. We will reply [within 1 working day] with available rooms for your dates, the full price and how to reserve. Parents or guarantors can be copied in.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A room near campus, sorted before term starts",
+     "text": "For students heading to [your university]. Reserve an ensuite or studio with bills, Wi-Fi and security included, and stop worrying about where you will live.",
+     "button": "Reserve my room"
+    },
+    {
+     "type": "text",
+     "heading": "Finding student housing is stressful",
+     "text": "Rooms go fast, private lets ask for guarantors and bills split between flatmates cause arguments.\n\nYou may not even be in the city to view."
+    },
+    {
+     "type": "features",
+     "heading": "What your room includes",
+     "items": [
+      {
+       "title": "Bills included",
+       "text": "Energy, water and Wi-Fi in one price."
+      },
+      {
+       "title": "Close to campus",
+       "text": "[your walking time] to campus."
+      },
+      {
+       "title": "Secure building",
+       "text": "Key-card entry and [your security]."
+      },
+      {
+       "title": "Study and social spaces",
+       "text": "Study rooms and common areas."
+      },
+      {
+       "title": "Virtual tours",
+       "text": "See rooms online if you cannot visit."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your university and room preference."
+      },
+      {
+       "title": "Choose a room",
+       "text": "See rooms and prices."
+      },
+      {
+       "title": "Reserve",
+       "text": "Pay [your reservation fee] and sign."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Students who lived here",
+     "text": "Add 2-3 student quotes with first name and course, and real photos of rooms and common areas.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "Rooms range from [your price range]."
+      },
+      {
+       "title": "Do I need a guarantor?",
+       "text": "Guarantor rules are [your guarantor policy]."
+      },
+      {
+       "title": "Can I cancel?",
+       "text": "Cancellations follow [your cancellation policy]."
+      },
+      {
+       "title": "How long is the tenancy?",
+       "text": "Tenancies are [your tenancy lengths]."
+      },
+      {
+       "title": "Can I view online?",
+       "text": "Yes, virtual tours are available."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Secure a room before they go",
+     "text": "Asking is free. We reply [within 1 working day].",
+     "button": "Reserve my room"
+    },
+    {
+     "type": "form",
+     "heading": "Reserve your student room",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Reserve my room",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.residential_real_estate.townhouses": [
+  {
+   "key": "book_viewing",
+   "goal": "Book a townhouse viewing",
+   "title": "Townhouses with room for a family, a garden and parking",
+   "description": "New and resale townhouses across several floors with private gardens and parking. Book a viewing of homes that fit your family.",
+   "thanks": "Thanks. We will reply [within 1 working day] with townhouses for your budget and viewing times.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "More room on every floor, with a garden of your own",
+     "text": "For growing families moving up from an apartment. Book a viewing of townhouses with space to spread out, a garden and parking.",
+     "button": "Book my viewing"
+    },
+    {
+     "type": "text",
+     "heading": "Apartment living is getting tight",
+     "text": "Kids share rooms, the home office is the kitchen table and there is nowhere outside to play.\n\nDetached houses are out of budget."
+    },
+    {
+     "type": "features",
+     "heading": "What a townhouse gives you",
+     "items": [
+      {
+       "title": "Space across floors",
+       "text": "Living, sleeping and working spaces kept apart."
+      },
+      {
+       "title": "Private garden",
+       "text": "Outdoor space for children and pets."
+      },
+      {
+       "title": "Parking",
+       "text": "Garage or driveway on [your homes]."
+      },
+      {
+       "title": "Lower upkeep",
+       "text": "Shared walls and smaller plots mean less maintenance."
+      },
+      {
+       "title": "Near schools",
+       "text": "Located close to [your local schools]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share budget, bedrooms and timing."
+      },
+      {
+       "title": "View",
+       "text": "Tour homes that fit."
+      },
+      {
+       "title": "Reserve",
+       "text": "Make an offer or reserve."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Families who moved in",
+     "text": "Add 2-3 buyer quotes with first name and town, and photos of homes and gardens.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the price range?",
+       "text": "Prices are [your price range]."
+      },
+      {
+       "title": "Are there service charges?",
+       "text": "Some homes have [your service charges]."
+      },
+      {
+       "title": "Can I part-exchange?",
+       "text": "Ask about [your part-exchange options]."
+      },
+      {
+       "title": "When can we move in?",
+       "text": "Move-in dates are [your completion dates]."
+      },
+      {
+       "title": "Is there a warranty?",
+       "text": "New homes come with [your warranty cover]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it before you decide",
+     "text": "Viewings are free with no obligation. We reply [within 1 working day].",
+     "button": "Book my viewing"
+    },
+    {
+     "type": "form",
+     "heading": "Book a townhouse viewing",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my viewing",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "real_6.residential_real_estate.villas": [
+  {
+   "key": "book_viewing",
+   "goal": "Book a villa viewing",
+   "title": "Private villas with outdoor space, pools and room to entertain",
+   "description": "Villas for sale or rent with gardens, terraces and private pools. Share your brief and book a viewing.",
+   "thanks": "Thanks. We will reply [within 1 working day] with villas matching your brief and viewing times, including virtual tours if you are overseas.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Space, privacy and a pool of your own",
+     "text": "For families and buyers who want a private villa with outdoor living. Share your brief and book in-person or virtual viewings.",
+     "button": "Book my viewing"
+    },
+    {
+     "type": "text",
+     "heading": "Villa searches waste time",
+     "text": "Listings hide road noise, maintenance costs and pool upkeep.\n\nBuying from abroad, you cannot easily visit."
+    },
+    {
+     "type": "features",
+     "heading": "What we offer",
+     "items": [
+      {
+       "title": "Full details",
+       "text": "Plot size, layout and upkeep costs listed."
+      },
+      {
+       "title": "Virtual tours",
+       "text": "Live video viewings for overseas buyers."
+      },
+      {
+       "title": "Sale or rental",
+       "text": "Options under [your tenure options]."
+      },
+      {
+       "title": "Running costs",
+       "text": "Pool, garden and service costs explained."
+      },
+      {
+       "title": "Local guidance",
+       "text": "Help with [your buying process]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your brief and budget."
+      },
+      {
+       "title": "View",
+       "text": "Tour villas in person or by video."
+      },
+      {
+       "title": "Offer",
+       "text": "Agree terms and reserve."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Owners who bought with us",
+     "text": "Add 2-3 buyer quotes with first name and home country, and photos of villas, gardens and pools.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the price range?",
+       "text": "Prices are [your price range]."
+      },
+      {
+       "title": "Can foreigners buy?",
+       "text": "It depends on [your local ownership rules]."
+      },
+      {
+       "title": "Can I rent out the villa?",
+       "text": "Rental is allowed under [your rental rules]."
+      },
+      {
+       "title": "Who maintains the pool and garden?",
+       "text": "We can arrange [your maintenance services]."
+      },
+      {
+       "title": "Can I view remotely?",
+       "text": "Yes, with live video tours."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with a viewing",
+     "text": "Viewings are free with no obligation. We reply [within 1 working day].",
+     "button": "Book my viewing"
+    },
+    {
+     "type": "form",
+     "heading": "Book a villa viewing",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my viewing",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

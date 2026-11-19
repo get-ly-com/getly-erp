@@ -1,0 +1,4789 @@
+{
+ "telecommunications_10.advertising_technology.adtech": [
+  {
+   "key": "book_demo",
+   "goal": "Book a platform demo",
+   "title": "Ad technology that shows where every ad dollar went",
+   "description": "See how our ad platform connects your campaigns, inventory and reporting in one place. Book a demo built around your current stack.",
+   "thanks": "Thanks. A product specialist will reply [within 1 working day] to set a demo time. Before the call we will ask which ad servers and channels you use so the demo runs on a setup like yours.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know exactly where your ad spend goes",
+     "text": "For marketing and media teams running paid campaigns across several channels. See a live walkthrough on a setup close to yours, with no commitment to buy.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Too many tools, not enough answers",
+     "text": "You log into one tool to set up a campaign, another to check delivery and a spreadsheet to reconcile invoices. Nobody agrees on which number is right.\n\nWhen a campaign underdelivers, you find out after the budget is gone. Changing vendors feels risky because your tags and data are tied to the old setup."
+    },
+    {
+     "type": "features",
+     "heading": "What changes for your team",
+     "items": [
+      {
+       "title": "One view of delivery and spend",
+       "text": "Impressions, clicks and cost from each channel land in the same report, refreshed through the day."
+      },
+      {
+       "title": "Problems flagged while you can still act",
+       "text": "Pacing and delivery alerts fire when a line item drifts from plan, not at month end."
+      },
+      {
+       "title": "Migration without losing history",
+       "text": "We map your existing tags and campaign data so past results stay comparable."
+      },
+      {
+       "title": "Billing that matches delivery",
+       "text": "Invoiced volumes are reconciled against logged impressions before they reach finance."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your channels, monthly volume range and the tools you use today."
+      },
+      {
+       "title": "Get a tailored demo",
+       "text": "We walk through the platform using campaign types like yours and answer integration questions."
+      },
+      {
+       "title": "Pilot on a live campaign",
+       "text": "Run one campaign through the platform and compare reporting side by side with your current setup."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What other teams found",
+     "text": "Add 2-3 short quotes from marketing or media leads, with role and company type, plus a before-and-after example of reporting time from a real client who agreed to be named.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long does setup take?",
+       "text": "It depends on how many channels and tags you have. We give you a plan after the demo, usually within [your typical setup time]."
+      },
+      {
+       "title": "Do we have to replace our ad server?",
+       "text": "Not always. We connect to [your supported integrations] and can run alongside what you use today."
+      },
+      {
+       "title": "How is pricing set?",
+       "text": "Pricing depends on volume and features. We share a written quote after we understand your setup."
+      },
+      {
+       "title": "Who owns the data?",
+       "text": "Your campaign data stays yours. Ask us for [your data and privacy terms] during the demo."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A demo costs you one call",
+     "text": "No contract, no card. A specialist replies [within 1 working day] and the demo is shaped around your channels.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo of the ad platform",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.advertising_technology.advertising_networks": [
+  {
+   "key": "join_network",
+   "goal": "Apply to advertise or publish",
+   "title": "Reach the right audience through our advertising network",
+   "description": "Advertisers reach relevant sites and apps; publishers fill their inventory with suitable ads. Tell us which side you are on and we will reply with next steps.",
+   "thanks": "Thanks. Our partnerships team reviews each application and replies [within 2 working days]. Advertisers get a media plan outline; publishers get an inventory review and onboarding steps.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Put your ads on sites your buyers actually read",
+     "text": "For brands that want placements on relevant sites and for publishers who want steady, suitable demand. Applying is free and there is no minimum to start talking.",
+     "button": "Start my publisher application"
+    },
+    {
+     "type": "text",
+     "heading": "Networks that hide where ads run",
+     "text": "As an advertiser you get a list of placements after the money is spent, and some of them have nothing to do with your audience.\n\nAs a publisher you get unpredictable fill and ads that annoy your readers, and payouts arrive late with little explanation."
+    },
+    {
+     "type": "features",
+     "heading": "Why advertisers and publishers join",
+     "items": [
+      {
+       "title": "Placement lists before you spend",
+       "text": "Advertisers see the site and app categories in a plan before a campaign goes live."
+      },
+      {
+       "title": "Category and brand controls",
+       "text": "Block categories and competitors per campaign, and publishers can block ad types they do not want."
+      },
+      {
+       "title": "Clear payout statements",
+       "text": "Publishers get line-by-line earnings by placement and date."
+      },
+      {
+       "title": "One contact for both sides",
+       "text": "A named account manager handles setup, questions and disputes."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us whether you advertise or publish, your audience and your monthly volume range."
+      },
+      {
+       "title": "Review and plan",
+       "text": "We check fit and send a media plan or an inventory review."
+      },
+      {
+       "title": "Go live",
+       "text": "Tags or creatives go in, and you see delivery in your reports from the first day."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Who already works with you",
+     "text": "Add logos or names of advertisers and publishers who agreed to be shown, and one short quote from each side about results or payouts.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a minimum spend or traffic level?",
+       "text": "We share [your minimums] after we see your application. Smaller partners are reviewed case by case."
+      },
+      {
+       "title": "How are publishers paid?",
+       "text": "Payouts follow [your payment terms and model]. Statements show each placement."
+      },
+      {
+       "title": "Can I control where my ads appear?",
+       "text": "Yes. You set category and site exclusions before launch and can change them during the campaign."
+      },
+      {
+       "title": "How do you handle invalid traffic?",
+       "text": "We filter suspicious traffic using [your fraud-filtering method] and adjust billing for traffic we remove."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Applying commits you to nothing",
+     "text": "We review fit first. You only sign when you have seen a plan or payout terms you like.",
+     "button": "Start my publisher application"
+    },
+    {
+     "type": "form",
+     "heading": "Apply to the advertising network",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Start my publisher application",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.advertising_technology.audience_analytics": [
+  {
+   "key": "get_audit",
+   "goal": "Get an audience audit",
+   "title": "Find out who your audience really is and what they respond to",
+   "description": "Audience analytics for brands and publishers. Get an audit of your current data that shows the segments you are missing and the ones costing you money.",
+   "thanks": "Thanks. An analyst will reply [within 2 working days] with a short questionnaire and a request for read-only data access. The audit summary follows once we have looked at your data.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See which audiences actually buy from you",
+     "text": "For marketing teams sitting on web, app and campaign data they cannot fully use. Start with an audit of your existing data, with no obligation to buy anything afterwards.",
+     "button": "Get my audience audit"
+    },
+    {
+     "type": "text",
+     "heading": "Data everywhere, insight nowhere",
+     "text": "Your analytics show visits, your ad platform shows clicks and your CRM shows customers. None of them tell you who those people are or which group grows revenue.\n\nEvery new report asks the same question again, and decisions still come down to gut feel because the segments never line up across tools."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from the audit",
+     "items": [
+      {
+       "title": "Segments based on behaviour",
+       "text": "We group your audience by what they do, not just age and location."
+      },
+      {
+       "title": "One audience joined across tools",
+       "text": "Web, app, campaign and customer records are matched where your consent setup allows."
+      },
+      {
+       "title": "Spend mapped to segments",
+       "text": "See which segments your budget reaches and which ones convert."
+      },
+      {
+       "title": "Next tests to run",
+       "text": "Each finding comes with a specific campaign or content test to try."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your data sources and the question you most need answered."
+      },
+      {
+       "title": "Share read-only access",
+       "text": "We work from a secure, read-only connection or an export you choose."
+      },
+      {
+       "title": "Receive your audit",
+       "text": "You get a written summary and a walkthrough call with the analyst."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the decisions it changed",
+     "text": "Add an anonymised example of an audit finding and what the client did next, and 2-3 quotes from marketing leads with role and industry.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is our data safe with you?",
+       "text": "Access is read-only and handled under [your data protection terms]. You can revoke it at any time."
+      },
+      {
+       "title": "Do we need a data team?",
+       "text": "No. The audit is written for marketing and leadership readers."
+      },
+      {
+       "title": "What does the audit cost?",
+       "text": "We confirm [your audit pricing] once we know your data sources."
+      },
+      {
+       "title": "How long until we see results?",
+       "text": "The audit usually takes [your audit turnaround] after access is granted."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with what you already have",
+     "text": "No new tags and no contract to begin. An analyst replies [within 2 working days].",
+     "button": "Get my audience audit"
+    },
+    {
+     "type": "form",
+     "heading": "Request your audience audit",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my audience audit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.advertising_technology.demand_side_platforms": [
+  {
+   "key": "book_demo",
+   "goal": "Book a DSP demo",
+   "title": "A demand-side platform you can actually see inside",
+   "description": "Buy display, video and connected TV inventory from one console with transparent fees and bid logs. Book a demo on your own campaign types.",
+   "thanks": "Thanks. A platform specialist replies [within 1 working day] to book your demo. Tell us your main channels and we will prepare inventory examples for them.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Buy programmatic media with fees you can see",
+     "text": "For agencies and in-house trading teams buying display, video and CTV. See the console on campaigns like yours, with no commitment.",
+     "button": "Book my DSP demo"
+    },
+    {
+     "type": "text",
+     "heading": "Black boxes and hidden margins",
+     "text": "Your current platform reports a cost, but you cannot see what the publisher received or why a bid won or lost.\n\nSetting up a campaign takes too many screens, and optimisation means waiting for the next report instead of acting today."
+    },
+    {
+     "type": "features",
+     "heading": "Why traders switch",
+     "items": [
+      {
+       "title": "Fee breakdown per impression",
+       "text": "See media cost and platform fee as separate lines in reporting."
+      },
+      {
+       "title": "Bid logs on request",
+       "text": "Export win and loss data to understand pricing and adjust strategy."
+      },
+      {
+       "title": "Supply you choose",
+       "text": "Pick exchanges, deals and private marketplaces per line item."
+      },
+      {
+       "title": "Brand safety controls built in",
+       "text": "Apply category, keyword and site lists across every channel in one place."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your channels, monthly spend range and current platform."
+      },
+      {
+       "title": "See the console",
+       "text": "A specialist runs a demo using campaign setups like yours."
+      },
+      {
+       "title": "Trial a campaign",
+       "text": "Run a test line item and compare cost and delivery with your current DSP."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof traders trust",
+     "text": "Add a short case with a named agency or brand (with permission) comparing cost and delivery before and after, plus 2 quotes from traders.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a minimum spend?",
+       "text": "We share [your minimum spend] in the quote. Some features depend on volume."
+      },
+      {
+       "title": "Which supply sources do you connect to?",
+       "text": "We connect to [your supported exchanges and SSPs]. Ask about any specific one in the demo."
+      },
+      {
+       "title": "Can we self-serve or is it managed?",
+       "text": "Both options exist: [your service models]."
+      },
+      {
+       "title": "How quickly can we launch?",
+       "text": "After contract and setup, campaigns can go live in [your onboarding time]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it before you move budget",
+     "text": "A demo is free and a test campaign is small. A specialist replies [within 1 working day].",
+     "button": "Book my DSP demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo of the DSP",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my DSP demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.advertising_technology.digital_media_buying": [
+  {
+   "key": "get_media_plan",
+   "goal": "Get a media plan",
+   "title": "Media buying that spends your budget where your customers are",
+   "description": "We plan and buy digital media across search, social, display and video. Get a media plan built around your goal and budget before you commit.",
+   "thanks": "Thanks. A media planner will reply [within 2 working days] with a few questions, then send a draft plan with channel split, timing and the measures we would report on.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get more customers from the same ad budget",
+     "text": "For businesses spending on digital ads without a clear plan. Get a free draft media plan first, then decide.",
+     "button": "Get my media plan"
+    },
+    {
+     "type": "text",
+     "heading": "Spending without a plan",
+     "text": "You boost posts, try a few search ads and run a display campaign someone recommended. Each one reports success in its own way.\n\nYou cannot tell which channel brought customers, and agencies send reports full of reach numbers that never mention sales."
+    },
+    {
+     "type": "features",
+     "heading": "What our buying changes",
+     "items": [
+      {
+       "title": "Budget split by goal",
+       "text": "Each channel gets a role and a share of budget tied to what you want: leads, sales or awareness."
+      },
+      {
+       "title": "Negotiated placements",
+       "text": "We buy direct deals and private marketplace inventory where it beats open auction."
+      },
+      {
+       "title": "Reports in your terms",
+       "text": "Weekly reports show cost per lead or sale, not just impressions."
+      },
+      {
+       "title": "Changes during the flight",
+       "text": "Budget moves to what works while the campaign is running."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your goal, budget range and dates."
+      },
+      {
+       "title": "Review the draft plan",
+       "text": "We send a channel plan and talk it through with you."
+      },
+      {
+       "title": "Launch and report",
+       "text": "We buy the media and send reports on the schedule you choose."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show results from real plans",
+     "text": "Add 2-3 quotes from clients with business type and town, and one example plan showing goal, channels and what changed after launch.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What budget do I need?",
+       "text": "We work with [your minimum budget]. The plan shows what that budget can realistically achieve."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "Fees follow [your fee model]. Media costs are shown separately."
+      },
+      {
+       "title": "Do I own the ad accounts?",
+       "text": "We recommend you own them and give us access. Ask us about [your account policy]."
+      },
+      {
+       "title": "Can I stop at any time?",
+       "text": "Notice terms are [your notice period] and are set out before you sign."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The plan is yours to keep",
+     "text": "No fee for the draft and no obligation to buy through us. A planner replies [within 2 working days].",
+     "button": "Get my media plan"
+    },
+    {
+     "type": "form",
+     "heading": "Get your free draft media plan",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my media plan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.advertising_technology.marketing_technology": [
+  {
+   "key": "book_assessment",
+   "goal": "Book a martech assessment",
+   "title": "Make your marketing tools work together instead of against you",
+   "description": "We set up, connect and tidy marketing technology: email, CRM, automation and analytics. Book an assessment of your current stack.",
+   "thanks": "Thanks. A consultant will reply [within 1 working day] to book a call. Please have a list of your marketing tools and their owners ready; we will never ask for passwords.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stop paying for tools nobody uses properly",
+     "text": "For marketing teams with an email tool, a CRM, forms and analytics that do not talk to each other. Start with an assessment call, free and without obligation.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "A stack that grew by accident",
+     "text": "Leads from forms land in one tool and never reach sales. Contacts are duplicated, and nobody trusts the numbers in the dashboard.\n\nYou pay for features you never switched on, and every new campaign needs a manual export and import."
+    },
+    {
+     "type": "features",
+     "heading": "What we fix",
+     "items": [
+      {
+       "title": "Leads that reach sales",
+       "text": "Forms, CRM and email are connected so each lead is routed and followed up."
+      },
+      {
+       "title": "One clean contact list",
+       "text": "Duplicates merged, fields agreed and consent recorded properly."
+      },
+      {
+       "title": "Automations that save hours",
+       "text": "Welcome, nurture and re-engagement flows built on your real customer journey."
+      },
+      {
+       "title": "Licences trimmed",
+       "text": "We list overlapping tools so you can cancel what you do not need."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "List the tools you use and what is not working."
+      },
+      {
+       "title": "Assessment call",
+       "text": "We map your stack and the gaps on a single call."
+      },
+      {
+       "title": "Get a written plan",
+       "text": "You receive priorities, effort and cost ranges for each fix."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show before-and-after stacks",
+     "text": "Add a before-and-after diagram of a client stack (with permission) and 2 quotes from marketing managers about what changed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you only work with certain tools?",
+       "text": "We mostly work with [your supported platforms], and will say so if your tool is outside our experience."
+      },
+      {
+       "title": "What does the assessment cost?",
+       "text": "The first call is free. Deeper audits are [your audit pricing]."
+      },
+      {
+       "title": "Will you need admin access?",
+       "text": "Only once you approve the plan, through user accounts you create and can remove."
+      },
+      {
+       "title": "How long does a typical project take?",
+       "text": "It depends on scope; the written plan gives a timeline."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "One call, a clear list of fixes",
+     "text": "You leave with a plan whether you hire us or not. We reply [within 1 working day].",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book your marketing stack assessment",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.advertising_technology.programmatic_advertising": [
+  {
+   "key": "get_proposal",
+   "goal": "Get a programmatic proposal",
+   "title": "Programmatic campaigns that reach buyers, not bots",
+   "description": "Managed programmatic advertising across display, video, audio and connected TV, with audience targeting and fraud filtering. Get a proposal for your next campaign.",
+   "thanks": "Thanks. A campaign manager will reply [within 2 working days] to confirm goals and audiences, then send a proposal with channels, targeting and reporting.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Reach the right people across screens without wasting spend",
+     "text": "For brands and agencies that want programmatic reach without running a trading desk. Get a written proposal first, with no commitment.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Programmatic that went wrong before",
+     "text": "You tried programmatic and got cheap impressions on sites you would never choose, with clicks that never turned into anything.\n\nReports were full of jargon and nobody could explain which audiences worked or why the budget ran out early."
+    },
+    {
+     "type": "features",
+     "heading": "How we run it",
+     "items": [
+      {
+       "title": "Audiences built from your goals",
+       "text": "Contextual, first-party and partner audiences picked for each campaign."
+      },
+      {
+       "title": "Fraud and viewability filters",
+       "text": "Invalid traffic is filtered and low-visibility placements excluded."
+      },
+      {
+       "title": "Frequency caps across channels",
+       "text": "People see your ad enough times to remember it, not enough to resent it."
+      },
+      {
+       "title": "Plain-language reports",
+       "text": "Each report says what worked, what did not and what we change next."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share the campaign goal, budget range, dates and target audience."
+      },
+      {
+       "title": "Receive a proposal",
+       "text": "Channels, targeting, estimated reach and reporting plan in writing."
+      },
+      {
+       "title": "Launch and optimise",
+       "text": "We trade the campaign daily and report on your schedule."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof buyers ask for",
+     "text": "Add one campaign summary with goal and outcome a client agreed to share, and 2 quotes from marketing leads with role and sector.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the minimum budget?",
+       "text": "We work with campaigns from [your minimum budget]."
+      },
+      {
+       "title": "Which channels can you run?",
+       "text": "Display, video, audio and CTV through [your supported platforms]."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[your fee model]. Media cost and fees are listed separately."
+      },
+      {
+       "title": "Can we use our own customer list?",
+       "text": "Yes, if it was collected with suitable consent; we handle it under [your data terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A proposal is free",
+     "text": "You see the plan before any money moves. We reply [within 2 working days].",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Get a programmatic campaign proposal",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.advertising_technology.supply_side_platforms": [
+  {
+   "key": "book_yield_review",
+   "goal": "Book a yield review",
+   "title": "Earn more from your ad inventory without hurting your readers",
+   "description": "A supply-side platform for publishers and app developers. Book a yield review and see how your inventory could be packaged and priced.",
+   "thanks": "Thanks. A publisher manager will reply [within 1 working day] to book your review. We will ask for a recent revenue report so we can compare like with like.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get more from every ad slot you already have",
+     "text": "For publishers and app owners selling ad inventory. Start with a yield review of your current setup, free and with no lock-in.",
+     "button": "Book my yield review"
+    },
+    {
+     "type": "text",
+     "heading": "Inventory sold short",
+     "text": "Your ad revenue drops and you do not know whether it is traffic, demand or your setup. Floor prices were set once and never touched.\n\nAd slots slow your pages, buyers you do not want appear on your site and payment reports arrive weeks late."
+    },
+    {
+     "type": "features",
+     "heading": "What publishers get",
+     "items": [
+      {
+       "title": "Floor prices that adjust",
+       "text": "Price floors set per slot, device and country based on real bid data."
+      },
+      {
+       "title": "More demand competing",
+       "text": "Your inventory is offered to [your connected buyers] in the same auction."
+      },
+      {
+       "title": "Control over who buys",
+       "text": "Block advertisers and categories, and create private deals for direct buyers."
+      },
+      {
+       "title": "Lighter page impact",
+       "text": "Ad calls tuned so ads load without slowing your content."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your site or app, traffic range and current ad setup."
+      },
+      {
+       "title": "Yield review",
+       "text": "We compare your current revenue with what our demand could bid."
+      },
+      {
+       "title": "Test on part of traffic",
+       "text": "Run a split test before moving everything."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof publishers trust",
+     "text": "Add a split-test result from a publisher who agreed to share it, and 2 quotes from ad operations leads about payouts and support.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a traffic minimum?",
+       "text": "We work with publishers from [your minimum traffic]."
+      },
+      {
+       "title": "How and when are we paid?",
+       "text": "Payments follow [your payment terms]."
+      },
+      {
+       "title": "Will we need to change our ad server?",
+       "text": "Usually not. We connect through [your integration options]."
+      },
+      {
+       "title": "Can we leave if it does not work?",
+       "text": "Notice terms are [your notice period]. A split test lets you decide with your own data."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A review shows the gap, at no cost",
+     "text": "No contract to start. A publisher manager replies [within 1 working day].",
+     "button": "Book my yield review"
+    },
+    {
+     "type": "form",
+     "heading": "Book a free yield review",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my yield review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.content_production.animation": [
+  {
+   "key": "get_quote",
+   "goal": "Get an animation quote",
+   "title": "Animated videos that explain what words cannot",
+   "description": "2D and 3D animation for explainers, product launches and training. Send your brief and get a quote with a script and style approach.",
+   "thanks": "Thanks. A producer will reply [within 2 working days] with questions about length, style and deadline, then send a quote with a timeline and the number of revision rounds.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Explain your product in a video people watch to the end",
+     "text": "For companies that need explainer, product or training animation. Send a short brief and get a costed proposal, with no obligation.",
+     "button": "Get my animation quote"
+    },
+    {
+     "type": "text",
+     "heading": "Animation projects that drag on",
+     "text": "You get a quote for a style, then the storyboard looks nothing like what you pictured. Every change costs extra and the deadline slips.\n\nOr the finished video looks good but nobody understands the message, because the script was rushed to get to the drawing."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Script before pictures",
+       "text": "We agree the message and voiceover text before any frame is drawn."
+      },
+      {
+       "title": "Style frames you approve",
+       "text": "See a few still frames in the final look before animation starts."
+      },
+      {
+       "title": "Fixed revision rounds",
+       "text": "Each stage has a set number of changes agreed in the quote."
+      },
+      {
+       "title": "Files for every channel",
+       "text": "Versions cut for web, social and presentations, with captions."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share what the video must explain, the audience, length and deadline."
+      },
+      {
+       "title": "Get a quote and approach",
+       "text": "We send cost, timeline, and a style reference."
+      },
+      {
+       "title": "Script, storyboard, animate",
+       "text": "You approve each stage before we move on."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show your reel",
+     "text": "Add your showreel and 2-3 finished client videos with a short quote from each client about the process.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does an animated video cost?",
+       "text": "It depends on length, style and complexity. Our quote gives a fixed price for the agreed scope; typical projects start at [your starting price]."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Usually [your typical timeline] from approved script to final file."
+      },
+      {
+       "title": "Can you do the voiceover?",
+       "text": "Yes, we can cast and record voices in [your languages], or use your own."
+      },
+      {
+       "title": "Who owns the final video?",
+       "text": "Usage rights are set out in the quote: [your rights terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote is free and specific",
+     "text": "You see cost, style and timeline before you agree to anything. Reply [within 2 working days].",
+     "button": "Get my animation quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your animation",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my animation quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.content_production.audio_production": [
+  {
+   "key": "book_session",
+   "goal": "Book a studio session",
+   "title": "Clear, professional sound for your voice, podcast or ad",
+   "description": "Recording, editing and mixing for voiceovers, podcasts, audiobooks and radio ads. Book a session or send your files for a mix quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] with available studio times or a mix quote. If you are sending files, we will send an upload link.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Sound like a professional, not a phone in a kitchen",
+     "text": "For voice artists, podcasters, authors and businesses who need clean audio. Book studio time or a remote edit, and pay only for the session you book.",
+     "button": "Book my session"
+    },
+    {
+     "type": "text",
+     "heading": "Audio that lets you down",
+     "text": "You recorded at home and the room echo, hum and background noise are all over it. Fixing it yourself takes hours and still sounds off.\n\nOr a studio rushed you through a session, and the files came back at the wrong levels for the platform you publish on."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A treated room and good microphones",
+       "text": "Record in [your studio] with an engineer watching levels."
+      },
+      {
+       "title": "Edit and clean-up",
+       "text": "Breaths, clicks and mistakes removed so it sounds natural."
+      },
+      {
+       "title": "Mix to platform specs",
+       "text": "Loudness set for podcasts, broadcast, audiobooks or ads."
+      },
+      {
+       "title": "Remote options",
+       "text": "Record from home with live direction, or send files for editing."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what you are recording, length and preferred dates."
+      },
+      {
+       "title": "Confirm the session",
+       "text": "We send times and what to prepare."
+      },
+      {
+       "title": "Record and receive files",
+       "text": "You get mixed files in the formats you need."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let people hear it",
+     "text": "Add before-and-after audio clips and 2-3 quotes from podcasters or voice clients with first name and project type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a session cost?",
+       "text": "Studio time is [your hourly or session rates]. Editing and mixing are quoted per project."
+      },
+      {
+       "title": "Can I bring my own engineer?",
+       "text": "Ask us; it depends on [your studio policy]."
+      },
+      {
+       "title": "How soon do I get the files?",
+       "text": "Edited files usually arrive in [your turnaround]."
+      },
+      {
+       "title": "What if I need to cancel?",
+       "text": "Our cancellation terms are [your cancellation policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Booking is simple and clear",
+     "text": "You see rates and times before you confirm. We reply [within 1 working day].",
+     "button": "Book my session"
+    },
+    {
+     "type": "form",
+     "heading": "Book your recording session",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my session",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.content_production.film_production": [
+  {
+   "key": "discuss_project",
+   "goal": "Discuss a film project",
+   "title": "A film crew that turns your story into something people remember",
+   "description": "Production for brand films, documentaries and commercials, from idea to delivery. Tell us about your project and get a production approach and budget range.",
+   "thanks": "Thanks. A producer will reply [within 2 working days] to set up a call about your story, audience and budget, then follow with a production approach.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get a film that looks the way you imagined it",
+     "text": "For brands, charities and agencies planning a film shoot. Start with a call and a budget range before you commit.",
+     "button": "Discuss my film"
+    },
+    {
+     "type": "text",
+     "heading": "Films that cost more and say less",
+     "text": "Budgets grow halfway through the shoot, and nobody told you what a day on location really costs.\n\nOr the film looks polished but the story is flat, because the planning went into the gear and not the idea."
+    },
+    {
+     "type": "features",
+     "heading": "How we make films",
+     "items": [
+      {
+       "title": "Story first",
+       "text": "Treatment and script agreed before we book a single crew day."
+      },
+      {
+       "title": "Budget broken down",
+       "text": "Crew, locations, kit and post-production costs listed line by line."
+      },
+      {
+       "title": "Production handled",
+       "text": "Permits, casting, locations and schedules organised for you."
+      },
+      {
+       "title": "Cut for every use",
+       "text": "Hero film plus shorter edits for ads, social and events."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about the film, audience, timing and budget range."
+      },
+      {
+       "title": "Treatment and budget",
+       "text": "We send a written approach and a line-item budget."
+      },
+      {
+       "title": "Shoot and deliver",
+       "text": "Pre-production, shoot days and edit, with your approval at each stage."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show your films",
+     "text": "Add 2-3 films with client name (with permission), the brief in one line and a quote from the client.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What budget do I need?",
+       "text": "Films vary widely. We give a budget range after the first call; projects usually start at [your starting budget]."
+      },
+      {
+       "title": "How far ahead should we plan?",
+       "text": "Allow [your typical lead time] for pre-production."
+      },
+      {
+       "title": "Do you handle locations and permits?",
+       "text": "Yes, we arrange them in [your working areas]."
+      },
+      {
+       "title": "Who owns the footage?",
+       "text": "Rights are set in the contract: [your rights terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call costs nothing",
+     "text": "Talk your idea through with a producer before any budget is spent. We reply [within 2 working days].",
+     "button": "Discuss my film"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your film",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Discuss my film",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.content_production.motion_graphics": [
+  {
+   "key": "get_quote",
+   "goal": "Get a motion graphics quote",
+   "title": "Motion graphics that make your numbers and ideas move",
+   "description": "Animated titles, data visuals, logo animations and social clips. Send your brief and get a quote with turnaround.",
+   "thanks": "Thanks. A motion designer will reply [within 1 working day] with questions about your brand assets and formats, then a quote and delivery date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Make your message stand out the moment it appears",
+     "text": "For marketing teams, agencies and video editors who need on-brand animated graphics. Send your brief for a fixed quote.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Static content in a moving feed",
+     "text": "Your social posts and presentations look flat next to everyone else's video, and data heavy slides lose the room.\n\nFreelancers come and go, and every new one gets your fonts, colours and logo animation slightly wrong."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Brand-matched templates",
+       "text": "Lower thirds, titles and end cards built once and reused."
+      },
+      {
+       "title": "Data that animates",
+       "text": "Charts and figures you supply turned into clear animated visuals."
+      },
+      {
+       "title": "Every aspect ratio",
+       "text": "Square, vertical and wide versions from one project."
+      },
+      {
+       "title": "Editable files",
+       "text": "Templates you can update for future videos where agreed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share the brief, brand assets and formats you need."
+      },
+      {
+       "title": "Quote and style test",
+       "text": "We confirm price and show a short style test."
+      },
+      {
+       "title": "Animate and deliver",
+       "text": "Rendered files and editable versions as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show motion in motion",
+     "text": "Add a short reel and 2 client quotes with company type and what the graphics were used for.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is pricing set?",
+       "text": "By length, complexity and formats; [your rate guide]."
+      },
+      {
+       "title": "How fast can you deliver?",
+       "text": "Simple pieces in [your fast turnaround], larger packs in [your standard turnaround]."
+      },
+      {
+       "title": "Can you work inside our editor's timeline?",
+       "text": "Yes, we deliver templates for [your supported editing software]."
+      },
+      {
+       "title": "How many revisions are included?",
+       "text": "[your revision rounds] per stage."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Quotes are fixed before work starts",
+     "text": "No surprise invoices. A designer replies [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your motion graphics",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.content_production.music_production": [
+  {
+   "key": "book_session",
+   "goal": "Book a production session",
+   "title": "Turn your song idea into a finished, release-ready track",
+   "description": "Music production, arrangement, recording, mixing and mastering for artists and bands. Book a session or send a demo for a quote.",
+   "thanks": "Thanks. A producer will listen to anything you sent and reply [within 2 working days] with session options and a quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your song sounding the way it does in your head",
+     "text": "For solo artists, bands and songwriters ready to record. Send a demo and get an honest plan and price, with no pressure to book.",
+     "button": "Book my session"
+    },
+    {
+     "type": "text",
+     "heading": "Songs stuck at demo stage",
+     "text": "You have songs on a phone recording, but every attempt to finish them at home sounds thin next to tracks on streaming services.\n\nStudios quote by the hour without saying how many hours your song really needs, and the bill grows with every take."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A plan for each song",
+       "text": "Arrangement ideas and session time estimated before you book."
+      },
+      {
+       "title": "Recording with direction",
+       "text": "A producer who helps with takes, tuning and tone."
+      },
+      {
+       "title": "Mix and master for streaming",
+       "text": "Final files prepared for distribution platforms."
+      },
+      {
+       "title": "Stems you keep",
+       "text": "Separate tracks for future remixes, live use or sync."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about the song and share a demo link if you have one."
+      },
+      {
+       "title": "Get a plan and price",
+       "text": "We reply with session options and a quote."
+      },
+      {
+       "title": "Record, mix, master",
+       "text": "Finish in the studio and leave with release files."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let artists speak",
+     "text": "Add links to 2-3 released tracks you produced (with permission) and short quotes from the artists.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a song cost to produce?",
+       "text": "It depends on arrangement and session time. Rates are [your rates]; we quote per song after hearing the demo."
+      },
+      {
+       "title": "Do I need a full band?",
+       "text": "No. We can programme or bring in [your session musicians]."
+      },
+      {
+       "title": "Who owns the master?",
+       "text": "Ownership and splits are agreed in writing: [your ownership terms]."
+      },
+      {
+       "title": "Can I pay in stages?",
+       "text": "Payment terms are [your payment terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Hear the plan before you pay",
+     "text": "Send a demo, get honest feedback and a quote. We reply [within 2 working days].",
+     "button": "Book my session"
+    },
+    {
+     "type": "form",
+     "heading": "Book your music production session",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my session",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.content_production.photography": [
+  {
+   "key": "book_shoot",
+   "goal": "Book a photo shoot",
+   "title": "Photos that make people stop scrolling and start buying",
+   "description": "Product, portrait, event and brand photography. Tell us what you need and get a shoot plan and price.",
+   "thanks": "Thanks. The photographer will reply [within 1 working day] to confirm the date, location and shot list, and send a quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Show your business at its best in every photo",
+     "text": "For businesses, families and events in [your area]. Send the details and get a clear price before you book.",
+     "button": "Book my shoot"
+    },
+    {
+     "type": "text",
+     "heading": "Photos that do not do you justice",
+     "text": "Phone pictures make your products look cheaper than they are, and stock photos look like everyone else.\n\nBooking a photographer feels uncertain: what is included, how many images you get and when they arrive is rarely clear up front."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A shot list agreed in advance",
+       "text": "We plan every image you need before the day."
+      },
+      {
+       "title": "Edited images ready to use",
+       "text": "Colour corrected and retouched, sized for web, print and social."
+      },
+      {
+       "title": "Clear usage rights",
+       "text": "You know where you can use the photos before you book."
+      },
+      {
+       "title": "Fast online gallery",
+       "text": "Choose and download your images from a private gallery."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what to photograph, where and when."
+      },
+      {
+       "title": "Plan and price",
+       "text": "We confirm the shot list, timing and quote."
+      },
+      {
+       "title": "Shoot and receive",
+       "text": "Edited images arrive in your gallery within [your delivery time]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let the photos do the talking",
+     "text": "Add a gallery of 6-12 of your best images by type, and 2-3 quotes from clients with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a shoot cost?",
+       "text": "Prices start at [your starting price] and depend on time, location and number of edited images."
+      },
+      {
+       "title": "How many photos will I get?",
+       "text": "We agree the number of edited images in the quote."
+      },
+      {
+       "title": "Do you travel?",
+       "text": "We cover [your area]; travel beyond that is [your travel fee]."
+      },
+      {
+       "title": "What if the weather is bad?",
+       "text": "For outdoor shoots we offer [your reschedule policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask for a price, no obligation",
+     "text": "You get a written quote before anything is booked. We reply [within 1 working day].",
+     "button": "Book my shoot"
+    },
+    {
+     "type": "form",
+     "heading": "Book your photo shoot",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my shoot",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.content_production.post_production": [
+  {
+   "key": "get_quote",
+   "goal": "Get a post-production quote",
+   "title": "Finish your footage on time, with sound and colour that hold up",
+   "description": "Editing, colour grading, sound mix, VFX and delivery for film, TV and online. Send your project details for a quote and schedule.",
+   "thanks": "Thanks. A post supervisor will reply [within 1 working day] with questions about footage, formats and delivery specs, then a quote and schedule.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Deliver a finished film that passes every spec check",
+     "text": "For producers, directors and agencies with footage that needs finishing. Get a quote and schedule before you lock picture.",
+     "button": "Get my post quote"
+    },
+    {
+     "type": "text",
+     "heading": "Post that becomes the bottleneck",
+     "text": "The shoot finished on time, but the edit, grade and mix pile up and delivery dates slip.\n\nBroadcaster or platform specs get rejected late, and fixing them costs more than doing them right the first time."
+    },
+    {
+     "type": "features",
+     "heading": "What we handle",
+     "items": [
+      {
+       "title": "Edit to locked picture",
+       "text": "Offline and online edit with clear review rounds."
+      },
+      {
+       "title": "Colour and sound finish",
+       "text": "Grade and mix to the look and loudness your platform needs."
+      },
+      {
+       "title": "Delivery to spec",
+       "text": "Masters, captions and versions prepared to each distributor's checklist."
+      },
+      {
+       "title": "Secure footage handling",
+       "text": "Media stored and transferred under [your security process]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share footage volume, format, running time and deadline."
+      },
+      {
+       "title": "Quote and schedule",
+       "text": "We confirm costs and a booking plan."
+      },
+      {
+       "title": "Finish and deliver",
+       "text": "Reviews at each stage, then final deliverables."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show finished work",
+     "text": "Add credits from 3-5 productions you finished (with permission) and a quote from a producer about schedule and quality.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do you price post?",
+       "text": "By days per stage or a project fee: [your pricing model]."
+      },
+      {
+       "title": "Can you work with our editor?",
+       "text": "Yes. We can take an edit at any stage and conform it."
+      },
+      {
+       "title": "Which deliverable specs do you cover?",
+       "text": "We deliver to [your supported specs]."
+      },
+      {
+       "title": "How do we review cuts?",
+       "text": "Online review links with time-coded notes."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Quotes include every stage",
+     "text": "No hidden conform or delivery fees. We reply [within 1 working day].",
+     "button": "Get my post quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a post-production quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my post quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.content_production.television_production": [
+  {
+   "key": "pitch_project",
+   "goal": "Discuss a TV project",
+   "title": "A production partner that gets your show from idea to air",
+   "description": "Television production for broadcasters, channels and brands: series, factual, entertainment and branded content. Tell us about your project.",
+   "thanks": "Thanks. A development producer will reply [within 2 working days] to arrange a call about format, commissioner and budget.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your show made on budget and on schedule",
+     "text": "For commissioners, channels and brands developing TV content. Start with a development call, with no commitment.",
+     "button": "Discuss my project"
+    },
+    {
+     "type": "text",
+     "heading": "TV production risks",
+     "text": "Formats look good on paper but fall apart when they meet a real schedule and budget.\n\nDeliverables fail compliance late, and the production company you hired goes quiet once the contract is signed."
+    },
+    {
+     "type": "features",
+     "heading": "What we bring",
+     "items": [
+      {
+       "title": "Format development",
+       "text": "Treatments, taster tapes and episode outlines that commissioners can judge."
+      },
+      {
+       "title": "Budget and schedule control",
+       "text": "Cost reports at every stage of production."
+      },
+      {
+       "title": "Compliance from day one",
+       "text": "Releases, music clearances and legal checks tracked as we shoot."
+      },
+      {
+       "title": "Delivery to broadcaster specs",
+       "text": "Masters, paperwork and versions ready for transmission."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the idea, channel or commissioner and timing."
+      },
+      {
+       "title": "Development call",
+       "text": "We talk format, budget and team."
+      },
+      {
+       "title": "Production plan",
+       "text": "A written plan with budget, schedule and team."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show your credits",
+     "text": "Add programme credits and channels you have produced for (with permission), plus one quote from a commissioner or executive producer.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you take unsolicited ideas?",
+       "text": "Ask us; our policy is [your ideas policy]."
+      },
+      {
+       "title": "What budgets do you work with?",
+       "text": "Depends on format; we discuss [your budget range] on the call."
+      },
+      {
+       "title": "Can you co-produce?",
+       "text": "Yes, on terms agreed per project."
+      },
+      {
+       "title": "Who holds the rights?",
+       "text": "Rights and fees are set in the production agreement."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A first conversation is free",
+     "text": "Talk it through before any paper is signed. We reply [within 2 working days].",
+     "button": "Discuss my project"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your TV project",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Discuss my project",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.content_production.video_production": [
+  {
+   "key": "get_quote",
+   "goal": "Get a video quote",
+   "title": "Business videos that bring you enquiries, not just views",
+   "description": "Corporate, product, testimonial and social videos, filmed and edited for you. Send your idea and get a fixed quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] with a few questions and a fixed quote with filming day, edit time and delivery date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get a video that makes customers call you",
+     "text": "For businesses that need product, company or social videos without running a production. Fixed price, agreed before we film.",
+     "button": "Get my video quote"
+    },
+    {
+     "type": "text",
+     "heading": "Video that never gets made",
+     "text": "You know you need video, but quotes are vague, and you worry about looking awkward on camera.\n\nOr you paid for a video that is too long, says too little and does not fit the places you post."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A plan written for your goal",
+       "text": "We script it around the action you want viewers to take."
+      },
+      {
+       "title": "Help on camera",
+       "text": "Simple direction so you and your team look natural."
+      },
+      {
+       "title": "Edits for each platform",
+       "text": "Long version for your site, short cuts for social."
+      },
+      {
+       "title": "Fixed price",
+       "text": "Filming, editing and revisions agreed before we start."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what the video is for and when you need it."
+      },
+      {
+       "title": "Fixed quote and plan",
+       "text": "We send cost, script outline and filming date."
+      },
+      {
+       "title": "Film and deliver",
+       "text": "We film, edit and send final files."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show real client videos",
+     "text": "Add 2-3 client videos with business name and a quote about the result they saw.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a video cost?",
+       "text": "Our videos start at [your starting price]; the quote is fixed for the agreed scope."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Usually [your typical turnaround] from filming to final."
+      },
+      {
+       "title": "Do you come to us?",
+       "text": "Yes, within [your area]."
+      },
+      {
+       "title": "Can we use it anywhere?",
+       "text": "Yes, you can use it across your own channels: [your usage terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A fixed quote, no strings",
+     "text": "Know the full cost before you decide. We reply [within 1 working day].",
+     "button": "Get my video quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a fixed quote for your video",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my video quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.digital_media.digital_content_networks": [
+  {
+   "key": "get_media_kit",
+   "goal": "Get the media kit",
+   "title": "Reach audiences across a network of content sites",
+   "description": "Advertise and run sponsored content across our network of niche content sites. Request the media kit with audiences and formats.",
+   "thanks": "Thanks. Our partnerships team will send the media kit and reply [within 2 working days] to discuss the sites that fit your audience.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Reach the readers who care about your category",
+     "text": "For brands and agencies that want content placements across related sites in one booking. Get the media kit first; there is no obligation.",
+     "button": "Send me the media kit"
+    },
+    {
+     "type": "text",
+     "heading": "Buying content one site at a time",
+     "text": "You negotiate with each site separately, each with its own formats, rates and reports.\n\nSponsored articles get published, then disappear without any sign of who read them."
+    },
+    {
+     "type": "features",
+     "heading": "Why book through the network",
+     "items": [
+      {
+       "title": "One booking, many sites",
+       "text": "Choose a mix of sites by topic and audience in one order."
+      },
+      {
+       "title": "Content that fits each site",
+       "text": "Our editors adapt sponsored pieces to each site's tone."
+      },
+      {
+       "title": "Combined reporting",
+       "text": "Reads, time spent and clicks across all sites in one report."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience, dates and budget range."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "We send placements, formats and expected delivery."
+      },
+      {
+       "title": "Book and run",
+       "text": "Your campaign goes live and you get reports as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show advertisers who returned",
+     "text": "Add brand names who agreed to be shown and one short case about a sponsored series.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What formats can I book?",
+       "text": "[your formats], from sponsored articles to display and newsletters."
+      },
+      {
+       "title": "Which sites are included?",
+       "text": "The media kit lists [your sites] with audience profiles."
+      },
+      {
+       "title": "How are rates set?",
+       "text": "Rates are in the media kit; packages are quoted per campaign."
+      },
+      {
+       "title": "Do you label sponsored content?",
+       "text": "Yes, sponsored content is always clearly labelled."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The media kit is free",
+     "text": "See audiences and rates before you talk to anyone. We reply [within 2 working days].",
+     "button": "Send me the media kit"
+    },
+    {
+     "type": "form",
+     "heading": "Request the network media kit",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Send me the media kit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.digital_media.digital_news": [
+  {
+   "key": "advertise",
+   "goal": "Advertise with us",
+   "title": "Put your brand next to news your audience trusts",
+   "description": "Advertising and sponsorship on a digital news outlet: display, newsletter, sponsored sections and events. Request rates and audience details.",
+   "thanks": "Thanks. Our advertising team will reply [within 2 working days] with rates, audience details and suggested placements.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Be seen by readers who check the news every day",
+     "text": "For local and national businesses that want to reach engaged news readers. Ask for rates and audience details, with no obligation.",
+     "button": "Send me the rates"
+    },
+    {
+     "type": "text",
+     "heading": "Advertising that lands in the wrong place",
+     "text": "Ads on social feeds sit next to anything, and your brand gets lost among scams and arguments.\n\nPrint rates no longer match how people read, and reach numbers are hard to verify."
+    },
+    {
+     "type": "features",
+     "heading": "What advertisers get",
+     "items": [
+      {
+       "title": "Brand-safe placements",
+       "text": "Choose sections and keep ads away from topics you exclude."
+      },
+      {
+       "title": "Newsletter slots",
+       "text": "Reach readers in their inbox, in a format they opted into."
+      },
+      {
+       "title": "Section sponsorships",
+       "text": "Own a section like local business or sport for a set period."
+      },
+      {
+       "title": "Editorial independence",
+       "text": "Advertising never decides coverage, which is why readers trust the page."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience, dates and budget range."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "We send placements, formats and expected delivery."
+      },
+      {
+       "title": "Book and run",
+       "text": "Your campaign goes live and you get reports as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show readers and advertisers",
+     "text": "Add your readership figures from [your analytics source] and 2 quotes from local advertisers.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who reads your site?",
+       "text": "Audience details are in [your audience report]."
+      },
+      {
+       "title": "Can you write about my business?",
+       "text": "Editorial decisions are separate from advertising; sponsored content is always labelled."
+      },
+      {
+       "title": "What do ads cost?",
+       "text": "Rates are [your rate card]; packages are quoted per campaign."
+      },
+      {
+       "title": "Can I target a local area?",
+       "text": "Yes, by [your targeting options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Rates first, decide later",
+     "text": "No commitment to ask. Our team replies [within 2 working days].",
+     "button": "Send me the rates"
+    },
+    {
+     "type": "form",
+     "heading": "Ask for advertising rates",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Send me the rates",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.digital_media.influencer_media": [
+  {
+   "key": "plan_campaign",
+   "goal": "Plan an influencer campaign",
+   "title": "Influencer campaigns with creators your customers already follow",
+   "description": "We match brands with creators, manage briefs, contracts and content, and report on results. Get a campaign plan with creator suggestions.",
+   "thanks": "Thanks. A campaign manager will reply [within 2 working days] with questions about your product and audience, then a plan with suggested creators and costs.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your product recommended by creators your buyers follow",
+     "text": "For brands that want influencer content without chasing creators one by one. Get a plan with suggested creators before you commit.",
+     "button": "Plan my campaign"
+    },
+    {
+     "type": "text",
+     "heading": "Influencer marketing that felt like a gamble",
+     "text": "You paid a creator with a big following and the post got few clicks, because the audience was not yours.\n\nContracts were vague, posts went up late and nobody tracked what came back."
+    },
+    {
+     "type": "features",
+     "heading": "How we run it",
+     "items": [
+      {
+       "title": "Creators matched on audience",
+       "text": "We check audience location and interests before we suggest anyone."
+      },
+      {
+       "title": "Contracts and disclosure handled",
+       "text": "Usage rights, deadlines and ad disclosure are written into each agreement."
+      },
+      {
+       "title": "Content reviewed before posting",
+       "text": "You approve every post against the brief."
+      },
+      {
+       "title": "Results tracked",
+       "text": "Codes and links show sales and sign-ups per creator."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your product, audience and budget range."
+      },
+      {
+       "title": "Review the plan",
+       "text": "See suggested creators, content ideas and costs."
+      },
+      {
+       "title": "Launch and track",
+       "text": "We brief creators, approve content with you and report results."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show creator campaigns",
+     "text": "Add 2 campaign examples with brand name and creator type (with permission), plus a quote from a brand manager.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What budget do I need?",
+       "text": "Campaigns usually start at [your minimum budget], including creator fees."
+      },
+      {
+       "title": "Do you work with small creators?",
+       "text": "Yes, smaller creators often have closer audiences."
+      },
+      {
+       "title": "Who owns the content?",
+       "text": "Usage rights are set per creator in the contract."
+      },
+      {
+       "title": "How do you choose creators?",
+       "text": "By audience match, past content and brand fit, never on follower count alone."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See the creators before you spend",
+     "text": "The plan is free. A campaign manager replies [within 2 working days].",
+     "button": "Plan my campaign"
+    },
+    {
+     "type": "form",
+     "heading": "Get your influencer campaign plan",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Plan my campaign",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.digital_media.online_communities": [
+  {
+   "key": "sponsor_community",
+   "goal": "Partner with the community",
+   "title": "Reach an active community that talks about your category",
+   "description": "Sponsor discussions, events and content in an online community where members ask for recommendations. Ask for partnership options.",
+   "thanks": "Thanks. Our community partnerships lead will reply [within 2 working days] with partnership options and the community guidelines sponsors follow.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Be part of the conversation where people decide what to buy",
+     "text": "For brands that want to support a community, not just interrupt it. Ask about partnership options with no commitment.",
+     "button": "Show me partnership options"
+    },
+    {
+     "type": "text",
+     "heading": "Ads that communities ignore",
+     "text": "Banner ads in forums get blocked or ignored, and members distrust brands that show up only to sell.\n\nRunning your own community takes staff and time you do not have."
+    },
+    {
+     "type": "features",
+     "heading": "What partners get",
+     "items": [
+      {
+       "title": "Sponsored threads and AMAs",
+       "text": "Answer member questions directly, with moderators keeping it on topic."
+      },
+      {
+       "title": "Event sponsorship",
+       "text": "Support meetups or online sessions members already attend."
+      },
+      {
+       "title": "Honest feedback",
+       "text": "Learn what members think of your category, with consent."
+      },
+      {
+       "title": "Guidelines that protect trust",
+       "text": "Clear rules so sponsorship helps the community."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience, dates and budget range."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "We send placements, formats and expected delivery."
+      },
+      {
+       "title": "Book and run",
+       "text": "Your campaign goes live and you get reports as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show partners and members",
+     "text": "Add partner names who agreed to be shown, and a member quote about a sponsored session they found useful.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How big is the community?",
+       "text": "Membership and activity figures are in [your community report]."
+      },
+      {
+       "title": "Can we post promotions?",
+       "text": "Only within [your sponsor guidelines], always labelled."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Partnership options are priced per package: [your rates]."
+      },
+      {
+       "title": "Can members criticise us?",
+       "text": "Yes. Open discussion is why members trust the space."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask first, decide later",
+     "text": "We share options and guidelines before any contract. We reply [within 2 working days].",
+     "button": "Show me partnership options"
+    },
+    {
+     "type": "form",
+     "heading": "Ask about community partnerships",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Show me partnership options",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.digital_media.online_publications": [
+  {
+   "key": "advertise",
+   "goal": "Advertise in the publication",
+   "title": "Reach specialist readers through an online publication they value",
+   "description": "Display, newsletter and sponsored features in a specialist online publication. Request the media kit and upcoming editorial calendar.",
+   "thanks": "Thanks. We will send the media kit and editorial calendar and reply [within 2 working days] with placements suited to your goals.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get in front of readers who know your field",
+     "text": "For companies selling to the readers of a specialist publication. Ask for the media kit and calendar, with no obligation.",
+     "button": "Send me the media kit"
+    },
+    {
+     "type": "text",
+     "heading": "Hard to reach specialists",
+     "text": "General ad platforms show your ads to everyone, so you pay for reach you do not need.\n\nYour specialist buyers ignore cold emails but read the publications they trust."
+    },
+    {
+     "type": "features",
+     "heading": "What advertisers get",
+     "items": [
+      {
+       "title": "Editorial calendar",
+       "text": "Book placements alongside the topics your buyers care about."
+      },
+      {
+       "title": "Sponsored features",
+       "text": "Expert articles written with our editors and clearly labelled."
+      },
+      {
+       "title": "Newsletter placements",
+       "text": "Reach subscribers who chose to receive our coverage."
+      },
+      {
+       "title": "Lead generation options",
+       "text": "Gated reports and webinars with opted-in registrations."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience, dates and budget range."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "We send placements, formats and expected delivery."
+      },
+      {
+       "title": "Book and run",
+       "text": "Your campaign goes live and you get reports as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show advertisers in your field",
+     "text": "Add names of advertisers who agreed to be shown and one quote about leads or awareness from a sponsorship.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who reads the publication?",
+       "text": "Readership by role and sector is in [your media kit]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Rates are listed in the media kit; packages are quoted."
+      },
+      {
+       "title": "Can we choose the topic of a feature?",
+       "text": "Topics are agreed with our editors to fit the readership."
+      },
+      {
+       "title": "When are the deadlines?",
+       "text": "Booking deadlines are in [your editorial calendar]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The media kit is free",
+     "text": "Plan with real dates and audiences. We reply [within 2 working days].",
+     "button": "Send me the media kit"
+    },
+    {
+     "type": "form",
+     "heading": "Request the media kit",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Send me the media kit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.digital_media.podcasts": [
+  {
+   "key": "sponsor_show",
+   "goal": "Sponsor the podcast",
+   "title": "Host-read ads to listeners who never skip the show",
+   "description": "Podcast sponsorship with host-read ads, segment sponsorships and branded episodes. Ask for listener details and available slots.",
+   "thanks": "Thanks. We will reply [within 2 working days] with listener details, available episodes and ad formats.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Reach listeners who trust the host's recommendations",
+     "text": "For brands that want their product introduced in the host's own words. Ask for listener details and dates, with no commitment.",
+     "button": "Ask about my sponsorship"
+    },
+    {
+     "type": "text",
+     "heading": "Audio ads people tune out",
+     "text": "Generic radio-style ads get skipped, and network buys spread your budget across shows that do not fit.\n\nYou are not sure how to measure a podcast ad, so it is hard to justify the spend."
+    },
+    {
+     "type": "features",
+     "heading": "What sponsors get",
+     "items": [
+      {
+       "title": "Host-read ads",
+       "text": "The host talks about your product in the show's voice."
+      },
+      {
+       "title": "Measurable responses",
+       "text": "Custom codes and links track listeners who act."
+      },
+      {
+       "title": "Back catalogue reach",
+       "text": "Ads can stay in episodes people keep downloading, where agreed."
+      },
+      {
+       "title": "Content fit",
+       "text": "We only take sponsors the host can talk about honestly."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience, dates and budget range."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "We send placements, formats and expected delivery."
+      },
+      {
+       "title": "Book and run",
+       "text": "Your campaign goes live and you get reports as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the show's reach",
+     "text": "Add download figures from [your hosting platform] and a quote from a previous sponsor.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How many people listen?",
+       "text": "Listener figures from [your hosting platform] are shared on request."
+      },
+      {
+       "title": "What does an ad cost?",
+       "text": "Rates are [your rates] by format and episode count."
+      },
+      {
+       "title": "Can we write the script?",
+       "text": "You give key points; the host reads in their own words."
+      },
+      {
+       "title": "When will the ad run?",
+       "text": "Available dates are listed with the rates."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No commitment to ask",
+     "text": "See listener details and dates first. We reply [within 2 working days].",
+     "button": "Ask about my sponsorship"
+    },
+    {
+     "type": "form",
+     "heading": "Ask about sponsoring the podcast",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Ask about my sponsorship",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.digital_media.social_media_platforms": [
+  {
+   "key": "advertise",
+   "goal": "Advertise on the platform",
+   "title": "Grow your business with ads on a social platform your customers use",
+   "description": "Self-serve and managed advertising on our social platform, with targeting by interest and location. Talk to us about your first campaign.",
+   "thanks": "Thanks. An advertising specialist will reply [within 1 working day] to help set up your account and first campaign.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Find new customers where they spend their free time",
+     "text": "For businesses of any size that want to reach people on our platform. Get help with your first campaign at no extra cost.",
+     "button": "Start my first campaign"
+    },
+    {
+     "type": "text",
+     "heading": "Social ads that waste money",
+     "text": "On big platforms, small advertisers compete with huge budgets and costs climb.\n\nSetting up targeting is confusing and support is hard to reach when something goes wrong."
+    },
+    {
+     "type": "features",
+     "heading": "What advertisers get",
+     "items": [
+      {
+       "title": "Targeting by interest and place",
+       "text": "Reach people by what they follow and where they are."
+      },
+      {
+       "title": "Help with the first campaign",
+       "text": "A specialist helps you set it up."
+      },
+      {
+       "title": "Simple reporting",
+       "text": "See cost, clicks and results in one dashboard."
+      },
+      {
+       "title": "Ad formats for small budgets",
+       "text": "Run image, video and story ads with budgets you control."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience, dates and budget range."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "We send placements, formats and expected delivery."
+      },
+      {
+       "title": "Book and run",
+       "text": "Your campaign goes live and you get reports as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show advertisers like them",
+     "text": "Add 2 case examples from small advertisers who agreed to share results, with business type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the minimum budget?",
+       "text": "[your minimum budget]."
+      },
+      {
+       "title": "Can I pause anytime?",
+       "text": "Yes, campaigns can be paused or stopped from your dashboard."
+      },
+      {
+       "title": "Who sees my ads?",
+       "text": "People matching your targeting; you can review audience settings before launch."
+      },
+      {
+       "title": "What content is allowed?",
+       "text": "Ads follow [your advertising policies]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start small, stop anytime",
+     "text": "Budgets are in your control. We reply [within 1 working day].",
+     "button": "Start my first campaign"
+    },
+    {
+     "type": "form",
+     "heading": "Talk to us about advertising",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Start my first campaign",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.digital_media.video_platforms": [
+  {
+   "key": "partner",
+   "goal": "Become a partner",
+   "title": "Get your videos seen by viewers who watch your kind of content",
+   "description": "Video platform partnerships for creators, studios and advertisers: hosting, monetisation and ad placements. Tell us how you want to work with us.",
+   "thanks": "Thanks. Our partnerships team will reply [within 2 working days] with the partner options that fit your goals.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Reach viewers and earn from your videos",
+     "text": "For creators, studios and brands looking for a video partner. Tell us your goals and we will show you the options.",
+     "button": "Start my partner application"
+    },
+    {
+     "type": "text",
+     "heading": "Platforms that change the rules",
+     "text": "Your earnings drop when the algorithm changes, and you cannot reach a person to ask why.\n\nAdvertisers worry about where their ads appear, and creators worry about getting paid on time."
+    },
+    {
+     "type": "features",
+     "heading": "What partners get",
+     "items": [
+      {
+       "title": "Clear revenue terms",
+       "text": "Revenue share and payment dates in writing."
+      },
+      {
+       "title": "A named partner manager",
+       "text": "A person to talk to about growth and problems."
+      },
+      {
+       "title": "Brand-safe ad placement",
+       "text": "Advertisers choose content categories for their ads."
+      },
+      {
+       "title": "Viewer analytics",
+       "text": "See who watches, for how long and where they drop off."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience, dates and budget range."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "We send placements, formats and expected delivery."
+      },
+      {
+       "title": "Book and run",
+       "text": "Your campaign goes live and you get reports as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show partner results",
+     "text": "Add 2 partner stories (creator and advertiser) with permission and a quote from each.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who can become a partner?",
+       "text": "Requirements are listed in [your partner criteria]."
+      },
+      {
+       "title": "How do payments work?",
+       "text": "Payouts follow [your payment terms]."
+      },
+      {
+       "title": "Can I keep my channel on other platforms?",
+       "text": "Exclusivity terms are [your exclusivity policy]."
+      },
+      {
+       "title": "How do advertisers buy?",
+       "text": "Through [your ad buying options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs nothing",
+     "text": "See the terms before you sign up. We reply [within 2 working days].",
+     "button": "Start my partner application"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us how you want to partner",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Start my partner application",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.media_broadcasting.cable_television": [
+  {
+   "key": "advertise",
+   "goal": "Advertise on cable TV",
+   "title": "Local TV ads that reach households in the areas you serve",
+   "description": "Cable television advertising with zone targeting by area and channel. Get a schedule and cost for your next campaign.",
+   "thanks": "Thanks. A media consultant will reply [within 1 working day] with a suggested schedule, channels and cost for your area.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your business on TV in the neighbourhoods you serve",
+     "text": "For local and regional businesses that want TV reach without national prices. Get a schedule and quote before you commit.",
+     "button": "Get my TV schedule"
+    },
+    {
+     "type": "text",
+     "heading": "TV seems out of reach",
+     "text": "You assume TV is only for national brands, and paying for viewers outside your area makes no sense.\n\nProducing a TV ad sounds expensive and complicated."
+    },
+    {
+     "type": "features",
+     "heading": "What advertisers get",
+     "items": [
+      {
+       "title": "Zone targeting",
+       "text": "Run ads only in the cable zones near your locations."
+      },
+      {
+       "title": "Channel choice",
+       "text": "Pick channels and times that suit your customers."
+      },
+      {
+       "title": "Help with the ad",
+       "text": "We can produce a simple spot through [your production partners]."
+      },
+      {
+       "title": "Proof of airing",
+       "text": "Reports show when each spot aired."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience, dates and budget range."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "We send placements, formats and expected delivery."
+      },
+      {
+       "title": "Book and run",
+       "text": "Your campaign goes live and you get reports as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show local advertisers",
+     "text": "Add 2 local advertisers who agreed to be named and a quote about calls or footfall.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a campaign cost?",
+       "text": "Depends on zones, channels and length; [your starting rates]."
+      },
+      {
+       "title": "Do I need an ad already?",
+       "text": "No, we can help you make one."
+      },
+      {
+       "title": "How long should I run?",
+       "text": "We suggest a schedule in the proposal."
+      },
+      {
+       "title": "Which areas can you reach?",
+       "text": "Our zones cover [your coverage area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A schedule and quote, no obligation",
+     "text": "We reply [within 1 working day].",
+     "button": "Get my TV schedule"
+    },
+    {
+     "type": "form",
+     "heading": "Get a cable TV schedule and quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my TV schedule",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.media_broadcasting.digital_broadcasting": [
+  {
+   "key": "advertise",
+   "goal": "Advertise or carry a channel",
+   "title": "Reach viewers across digital broadcast channels",
+   "description": "Advertising and channel carriage on digital broadcast multiplexes and services. Tell us whether you want to advertise or carry content.",
+   "thanks": "Thanks. Our commercial team will reply [within 2 working days] with options, coverage details and next steps.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Reach viewers on digital broadcast without guesswork",
+     "text": "For advertisers and channel owners using digital terrestrial or IP broadcast. Ask about coverage and terms with no commitment.",
+     "button": "Show me my options"
+    },
+    {
+     "type": "text",
+     "heading": "Unclear coverage and terms",
+     "text": "You do not know exactly which homes receive the channel, and carriage terms are hard to compare.\n\nMoving from analogue thinking to digital channels leaves gaps in reporting."
+    },
+    {
+     "type": "features",
+     "heading": "What we offer",
+     "items": [
+      {
+       "title": "Clear coverage maps",
+       "text": "See transmitter coverage by area."
+      },
+      {
+       "title": "Carriage and advertising",
+       "text": "Options for channel owners and advertisers in one place."
+      },
+      {
+       "title": "Technical onboarding",
+       "text": "Encoding and delivery specs handled with your team."
+      },
+      {
+       "title": "Airtime reports",
+       "text": "Logs showing what aired and when."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience, dates and budget range."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "We send placements, formats and expected delivery."
+      },
+      {
+       "title": "Book and run",
+       "text": "Your campaign goes live and you get reports as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show partners on air",
+     "text": "Add channel and advertiser names who agreed to be shown and one partner quote.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What coverage do you have?",
+       "text": "Coverage is listed in [your coverage map]."
+      },
+      {
+       "title": "What are the technical requirements?",
+       "text": "See [your delivery specs]."
+      },
+      {
+       "title": "How is pricing set?",
+       "text": "By slot, duration and coverage: [your rate card]."
+      },
+      {
+       "title": "How long are carriage contracts?",
+       "text": "Terms are [your contract terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Questions answered first",
+     "text": "No commitment to ask. We reply [within 2 working days].",
+     "button": "Show me my options"
+    },
+    {
+     "type": "form",
+     "heading": "Ask about broadcast options",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Show me my options",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.media_broadcasting.news_broadcasting": [
+  {
+   "key": "advertise",
+   "goal": "Advertise around the news",
+   "title": "Advertise next to the news programmes viewers watch every day",
+   "description": "Airtime and sponsorship around news bulletins, weather and local reports. Ask for slots and rates.",
+   "thanks": "Thanks. Our sales team will reply [within 1 working day] with available slots, rates and sponsorship options.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Be seen by viewers who tune in for the news",
+     "text": "For businesses that want to reach a loyal, regular news audience. Get slots and rates with no obligation.",
+     "button": "Get my news slot prices"
+    },
+    {
+     "type": "text",
+     "heading": "Reaching a regular audience",
+     "text": "Social reach rises and falls, but your customers still watch the news at the same times.\n\nSponsorships look complex and you do not know what is allowed next to news."
+    },
+    {
+     "type": "features",
+     "heading": "What advertisers get",
+     "items": [
+      {
+       "title": "Spots around bulletins",
+       "text": "Book airtime before, during and after news programmes."
+      },
+      {
+       "title": "Weather and traffic sponsorship",
+       "text": "A short sponsor credit around segments viewers rely on."
+      },
+      {
+       "title": "Clear separation from news",
+       "text": "Editorial is independent; ads never shape coverage."
+      },
+      {
+       "title": "Transmission reports",
+       "text": "Confirmation of every spot aired."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience, dates and budget range."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "We send placements, formats and expected delivery."
+      },
+      {
+       "title": "Book and run",
+       "text": "Your campaign goes live and you get reports as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show advertisers",
+     "text": "Add 2 advertisers who agreed to be named and a quote about response.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does airtime cost?",
+       "text": "Rates by slot are [your rate card]."
+      },
+      {
+       "title": "Can we sponsor the weather?",
+       "text": "Ask about [your sponsorship options]."
+      },
+      {
+       "title": "Are there content rules?",
+       "text": "Yes, ads follow [your broadcast advertising code]."
+      },
+      {
+       "title": "Can you help make the ad?",
+       "text": "Through [your production options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask for slots, no commitment",
+     "text": "We reply [within 1 working day].",
+     "button": "Get my news slot prices"
+    },
+    {
+     "type": "form",
+     "heading": "Ask for news airtime and sponsorship",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my news slot prices",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.media_broadcasting.radio_broadcasting": [
+  {
+   "key": "advertise",
+   "goal": "Advertise on the radio",
+   "title": "Radio ads that get your business named in local cars and kitchens",
+   "description": "Radio advertising and sponsorship on our station, with ad production available. Get a schedule and price.",
+   "thanks": "Thanks. Our sales team will reply [within 1 working day] with a suggested schedule, a script idea and a price.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get local people saying your business name",
+     "text": "For local businesses that want to be heard where customers drive, cook and work. Get a schedule and script idea before you pay anything.",
+     "button": "Get my radio plan"
+    },
+    {
+     "type": "text",
+     "heading": "Advertising that nobody hears",
+     "text": "Social posts vanish in the feed and flyers end up in the bin.\n\nYou are not sure what to say in a short radio ad, or which times your customers listen."
+    },
+    {
+     "type": "features",
+     "heading": "What advertisers get",
+     "items": [
+      {
+       "title": "Ads written and voiced for you",
+       "text": "We write and produce the spot with [your production team]."
+      },
+      {
+       "title": "Schedules by daypart",
+       "text": "Reach commuters, workers or evening listeners."
+      },
+      {
+       "title": "Presenter mentions",
+       "text": "Live reads and sponsorships where available."
+      },
+      {
+       "title": "Airing confirmation",
+       "text": "A log of when each ad played."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience, dates and budget range."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "We send placements, formats and expected delivery."
+      },
+      {
+       "title": "Book and run",
+       "text": "Your campaign goes live and you get reports as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show local advertisers",
+     "text": "Add 2-3 local advertisers who agreed to be named and a quote about calls or visits.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does radio cost?",
+       "text": "Rates are [your rate card]; we quote a schedule to fit your budget."
+      },
+      {
+       "title": "How long is an ad?",
+       "text": "Typical spots are [your standard ad lengths]."
+      },
+      {
+       "title": "Do I have to make the ad?",
+       "text": "No, we can write and produce it."
+      },
+      {
+       "title": "How long before it airs?",
+       "text": "Usually [your lead time] after approval."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask for a plan, no obligation",
+     "text": "See the schedule and script idea first. We reply [within 1 working day].",
+     "button": "Get my radio plan"
+    },
+    {
+     "type": "form",
+     "heading": "Get your radio advertising plan",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my radio plan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.media_broadcasting.satellite_television": [
+  {
+   "key": "advertise",
+   "goal": "Advertise or carry a channel",
+   "title": "Reach satellite TV viewers across wide regions",
+   "description": "Advertising and channel distribution on satellite television. Ask about footprint, channels and terms.",
+   "thanks": "Thanks. Our commercial team will reply [within 2 working days] with footprint details, channel options and pricing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Reach viewers across regions with one booking",
+     "text": "For advertisers and channel owners targeting wide regions or diaspora audiences. Ask about footprint and terms first.",
+     "button": "Check my satellite options"
+    },
+    {
+     "type": "text",
+     "heading": "Hard to reach spread-out viewers",
+     "text": "Your audience lives across countries and regions, and local media cannot reach them all.\n\nSatellite terms and technical specs are hard to compare between providers."
+    },
+    {
+     "type": "features",
+     "heading": "What we offer",
+     "items": [
+      {
+       "title": "Wide footprint",
+       "text": "Reach homes across [your footprint]."
+      },
+      {
+       "title": "Channel distribution",
+       "text": "Uplink, carriage and EPG listing for channel owners."
+      },
+      {
+       "title": "Advertising slots",
+       "text": "Airtime across channels that suit your audience."
+      },
+      {
+       "title": "Technical support",
+       "text": "Encoding and delivery handled with your engineers."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience, dates and budget range."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "We send placements, formats and expected delivery."
+      },
+      {
+       "title": "Book and run",
+       "text": "Your campaign goes live and you get reports as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show channels and advertisers",
+     "text": "Add channels or advertisers who agreed to be shown and one quote about reach.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is your footprint?",
+       "text": "See [your footprint map]."
+      },
+      {
+       "title": "What does carriage cost?",
+       "text": "Quoted per channel: [your pricing approach]."
+      },
+      {
+       "title": "Which languages do channels use?",
+       "text": "Channels broadcast in [your languages]."
+      },
+      {
+       "title": "How do you report airing?",
+       "text": "With transmission logs per spot."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask first, sign later",
+     "text": "Asking about packages is free and commits you to nothing. We reply [within 2 working days].",
+     "button": "Check my satellite options"
+    },
+    {
+     "type": "form",
+     "heading": "Ask about satellite TV options",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Check my satellite options",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.media_broadcasting.sports_broadcasting": [
+  {
+   "key": "sponsor",
+   "goal": "Sponsor or advertise in sport",
+   "title": "Put your brand in front of fans during the games they love",
+   "description": "Airtime and sponsorship around live sport and highlights. Ask for upcoming fixtures, formats and rates.",
+   "thanks": "Thanks. Our sports sales team will reply [within 1 working day] with upcoming fixtures, sponsorship formats and prices.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your brand seen during the moments fans never miss",
+     "text": "For brands that want to reach sports fans live. Ask for the fixtures and formats, no commitment.",
+     "button": "Show me sports packages"
+    },
+    {
+     "type": "text",
+     "heading": "Fans skip ads, except during live sport",
+     "text": "Recorded content is fast-forwarded, but live games hold attention.\n\nBig sponsorships look out of reach, and you do not know which smaller formats exist."
+    },
+    {
+     "type": "features",
+     "heading": "What sponsors get",
+     "items": [
+      {
+       "title": "Live game spots",
+       "text": "Airtime in breaks during live events."
+      },
+      {
+       "title": "Segment sponsorship",
+       "text": "Half-time, highlights or player of the match credits."
+      },
+      {
+       "title": "On-screen branding",
+       "text": "Graphics placements where rights allow."
+      },
+      {
+       "title": "Fixtures calendar",
+       "text": "Plan around the matches your customers watch."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience, dates and budget range."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "We send placements, formats and expected delivery."
+      },
+      {
+       "title": "Book and run",
+       "text": "Your campaign goes live and you get reports as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show sponsors",
+     "text": "Add sponsor names who agreed to be shown and one quote about the campaign.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which sports do you cover?",
+       "text": "We broadcast [your sports and leagues]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Depends on event and format: [your rate card]."
+      },
+      {
+       "title": "Can we sponsor one match?",
+       "text": "Yes, ask about [your single-event options]."
+      },
+      {
+       "title": "Are there brand restrictions?",
+       "text": "Some categories are limited by [your rights and advertising rules]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See fixtures before you decide",
+     "text": "The package list is free and you sign nothing until you have seen it. We reply [within 1 working day].",
+     "button": "Show me sports packages"
+    },
+    {
+     "type": "form",
+     "heading": "Ask about sports sponsorship",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Show me sports packages",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.media_broadcasting.streaming_platforms": [
+  {
+   "key": "partner",
+   "goal": "Advertise or license content",
+   "title": "Reach streaming viewers with ads they cannot skip past",
+   "description": "Advertising on our streaming service and content licensing for producers. Tell us which you want to talk about.",
+   "thanks": "Thanks. Our team will reply [within 2 working days] with ad formats and audience details, or licensing terms for your content.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Reach cord-cutters who watch on their own schedule",
+     "text": "For advertisers reaching streaming viewers and producers looking to license content. Start with a conversation, no commitment.",
+     "button": "Book my content call"
+    },
+    {
+     "type": "text",
+     "heading": "Viewers left traditional TV",
+     "text": "Your TV ads no longer reach younger households, and online video ads get skipped.\n\nProducers struggle to know what platforms pay and how content is promoted."
+    },
+    {
+     "type": "features",
+     "heading": "What we offer",
+     "items": [
+      {
+       "title": "Ads on connected TV",
+       "text": "Spots shown on big screens in streaming sessions."
+      },
+      {
+       "title": "Targeting by household",
+       "text": "Reach viewers by area and interests where consent allows."
+      },
+      {
+       "title": "Content licensing",
+       "text": "Clear licence windows, territories and terms."
+      },
+      {
+       "title": "Viewing reports",
+       "text": "Completed views and reach in your reports."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience, dates and budget range."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "We send placements, formats and expected delivery."
+      },
+      {
+       "title": "Book and run",
+       "text": "Your campaign goes live and you get reports as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show partners",
+     "text": "Add advertisers and producers who agreed to be named and one quote from each.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What formats can I buy?",
+       "text": "[your ad formats]."
+      },
+      {
+       "title": "Who watches?",
+       "text": "See [your audience profile]."
+      },
+      {
+       "title": "How are licence fees set?",
+       "text": "Per title, territory and window."
+      },
+      {
+       "title": "Can we pick shows?",
+       "text": "Advertisers can choose genres or shows by [your targeting options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talk first, commit later",
+     "text": "A first call costs nothing and comes with no licence commitment. We reply [within 2 working days].",
+     "button": "Book my content call"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us what you want to discuss",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my content call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.media_broadcasting.television_broadcasting": [
+  {
+   "key": "advertise",
+   "goal": "Advertise on TV",
+   "title": "TV advertising that makes your brand a household name",
+   "description": "Airtime, sponsorships and programme partnerships on our television channels. Get a schedule built around your budget.",
+   "thanks": "Thanks. Our sales team will reply [within 1 working day] with a suggested schedule, channels and price.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your brand on the main screen in people's homes",
+     "text": "For brands that want broad reach and credibility. Get a schedule and quote before committing.",
+     "button": "Get my TV plan"
+    },
+    {
+     "type": "text",
+     "heading": "TV feels complex",
+     "text": "Rate cards, dayparts and ratings make it hard to tell what you are buying.\n\nYou worry about spending heavily and not knowing what the ad delivered."
+    },
+    {
+     "type": "features",
+     "heading": "What advertisers get",
+     "items": [
+      {
+       "title": "Schedule built to your budget",
+       "text": "We plan spots across dayparts and programmes."
+      },
+      {
+       "title": "Programme sponsorship",
+       "text": "Sponsor credits around shows that fit your brand."
+      },
+      {
+       "title": "Production help",
+       "text": "Spots produced through [your production options]."
+      },
+      {
+       "title": "Post-campaign report",
+       "text": "Airings and audience estimates after the campaign."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience, dates and budget range."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "We send placements, formats and expected delivery."
+      },
+      {
+       "title": "Book and run",
+       "text": "Your campaign goes live and you get reports as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show TV advertisers",
+     "text": "Add advertisers who agreed to be named and a quote about the campaign.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does TV cost?",
+       "text": "Depends on time and programme: [your rate card]."
+      },
+      {
+       "title": "What length should our ad be?",
+       "text": "Typical lengths are [your spot lengths]."
+      },
+      {
+       "title": "How soon can we be on air?",
+       "text": "Usually [your lead time] after approval and clearance."
+      },
+      {
+       "title": "Do ads need approval?",
+       "text": "Yes, all ads are cleared under [your advertising code]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A plan first, no commitment",
+     "text": "We reply [within 1 working day].",
+     "button": "Get my TV plan"
+    },
+    {
+     "type": "form",
+     "heading": "Get your TV advertising plan",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my TV plan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.telecommunications.5g_networks": [
+  {
+   "key": "book_assessment",
+   "goal": "Book a 5G site assessment",
+   "title": "Private and business 5G that keeps your site connected",
+   "description": "5G connectivity and private networks for factories, warehouses, ports and campuses. Book a site assessment.",
+   "thanks": "Thanks. A network engineer will reply [within 2 working days] to plan a site visit and ask for floor plans and the devices you want to connect.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Connect every machine and handheld on your site reliably",
+     "text": "For operations managers at sites where Wi-Fi drops out. Start with a site assessment, no obligation.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Wi-Fi that cannot keep up",
+     "text": "Handhelds lose connection in aisles and yards, and robots or sensors stop when the signal does.\n\nRunning cables to every corner is slow and costly, and public mobile coverage indoors is patchy."
+    },
+    {
+     "type": "features",
+     "heading": "What 5G gives your site",
+     "items": [
+      {
+       "title": "Coverage where you work",
+       "text": "Radio planned around racking, metal and outdoor areas."
+      },
+      {
+       "title": "Capacity for many devices",
+       "text": "Sensors, scanners and cameras on one managed network."
+      },
+      {
+       "title": "Traffic kept on site",
+       "text": "Private network options keep data inside your premises."
+      },
+      {
+       "title": "Managed for you",
+       "text": "Monitoring and support under [your service levels]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your site, size and devices."
+      },
+      {
+       "title": "Site survey",
+       "text": "An engineer measures coverage and plans the design."
+      },
+      {
+       "title": "Design and quote",
+       "text": "You get a network design, timeline and cost."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show sites already running",
+     "text": "Add a short case of a site you connected (with permission) and a quote from the operations lead.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do we need a spectrum licence?",
+       "text": "It depends on country and design; we explain [your spectrum options]."
+      },
+      {
+       "title": "Will our devices work?",
+       "text": "We check compatibility during the survey."
+      },
+      {
+       "title": "How long does deployment take?",
+       "text": "Typically [your deployment time] after design approval."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Quoted after the survey based on coverage and devices."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The survey tells you if it fits",
+     "text": "No obligation to buy. We reply [within 2 working days].",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book a 5G site assessment",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.telecommunications.6g_research": [
+  {
+   "key": "partner_research",
+   "goal": "Discuss a research partnership",
+   "title": "Shape the next generation of wireless with us",
+   "description": "6G research partnerships for operators, vendors and universities: testbeds, joint projects and trials. Tell us your research interest.",
+   "thanks": "Thanks. A research lead will reply [within 5 working days] to discuss topics, funding routes and how a partnership could work.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get early access to the research that will define 6G",
+     "text": "For operators, equipment makers and research groups. Start with a conversation about shared topics, no commitment.",
+     "button": "Book my research call"
+    },
+    {
+     "type": "text",
+     "heading": "Research in isolation",
+     "text": "Running your own testbed is expensive, and findings take years to reach standards bodies.\n\nPartnerships stall over IP terms and unclear roles."
+    },
+    {
+     "type": "features",
+     "heading": "What partners get",
+     "items": [
+      {
+       "title": "Shared testbed access",
+       "text": "Run experiments on [your testbed facilities]."
+      },
+      {
+       "title": "Joint projects",
+       "text": "Co-authored work on topics like sub-THz radio, sensing and AI-native networks."
+      },
+      {
+       "title": "Clear IP terms",
+       "text": "Rights agreed before work starts."
+      },
+      {
+       "title": "Funding support",
+       "text": "Help with joint bids to [your funding programmes]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your organisation and research interests."
+      },
+      {
+       "title": "Scoping call",
+       "text": "We match topics and possible formats."
+      },
+      {
+       "title": "Partnership proposal",
+       "text": "A written proposal with scope, roles and terms."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the research",
+     "text": "Add links to published papers and partner institutions who agreed to be listed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who can partner?",
+       "text": "Operators, vendors, universities and [your other partner types]."
+      },
+      {
+       "title": "How is IP handled?",
+       "text": "Under [your IP policy], agreed per project."
+      },
+      {
+       "title": "Is funding required?",
+       "text": "Not always; we discuss options on the call."
+      },
+      {
+       "title": "Can students join?",
+       "text": "Ask about [your student programmes]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call is the only commitment",
+     "text": "No fee and no agreement needed to discuss scope. We reply [within 5 working days].",
+     "button": "Book my research call"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your research interest",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my research call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.telecommunications.fiber_broadband": [
+  {
+   "key": "check_availability",
+   "goal": "Check fibre availability",
+   "title": "Fast, steady fibre broadband at your address",
+   "description": "Full fibre broadband for homes and businesses. Check if your address can connect and get a price.",
+   "thanks": "Thanks. We will check your address and reply [within 1 working day] with availability, packages and the earliest installation date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stop waiting for things to load",
+     "text": "For homes and businesses tired of slow or dropping internet. Check your address for free; no commitment.",
+     "button": "Check my address"
+    },
+    {
+     "type": "text",
+     "heading": "Internet that lets you down",
+     "text": "Video calls freeze, streams buffer at night and uploads take forever.\n\nSpeeds on the advert are not what you get, and the old line drops whenever it rains."
+    },
+    {
+     "type": "features",
+     "heading": "Why switch to fibre",
+     "items": [
+      {
+       "title": "Fibre to your door",
+       "text": "A fibre line to your premises, not copper on the last stretch."
+      },
+      {
+       "title": "Upload speeds that keep up",
+       "text": "Send large files and run video calls at the same time."
+      },
+      {
+       "title": "Simple installation",
+       "text": "An engineer fits the line and router in one visit where possible."
+      },
+      {
+       "title": "Local support",
+       "text": "Talk to [your support team] when you need help."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Give your address and whether it is a home or business."
+      },
+      {
+       "title": "Check and offer",
+       "text": "We confirm availability and suggest a package."
+      },
+      {
+       "title": "Install",
+       "text": "An engineer connects you on a date you choose."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show neighbours who switched",
+     "text": "Add 2-3 quotes from customers with first name and area, and your review rating on [your review site].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "Packages start at [your starting price]; installation is [your installation fee]."
+      },
+      {
+       "title": "Is there a contract?",
+       "text": "Contract length is [your contract terms]."
+      },
+      {
+       "title": "Do I need to be home for installation?",
+       "text": "Yes, an adult needs to be present."
+      },
+      {
+       "title": "Can I keep my phone number?",
+       "text": "Ask about [your voice options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Checking is free",
+     "text": "No credit check to see availability. We reply [within 1 working day].",
+     "button": "Check my address"
+    },
+    {
+     "type": "form",
+     "heading": "Check fibre at your address",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check my address",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.telecommunications.fixed_line_operators": [
+  {
+   "key": "get_quote",
+   "goal": "Get a business line quote",
+   "title": "Business phone lines that just work, every day",
+   "description": "Business landlines, SIP trunks and number porting with local support. Get a quote for your lines.",
+   "thanks": "Thanks. An account manager will reply [within 1 working day] with questions about your current lines and a quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Keep your business reachable on numbers customers know",
+     "text": "For businesses with landlines, switchboards or phone systems. Get a quote and keep your numbers.",
+     "button": "Get my line quote"
+    },
+    {
+     "type": "text",
+     "heading": "Phone lines nobody wants to deal with",
+     "text": "Old analogue lines are being switched off and you are unsure what to move to.\n\nBills are confusing and support queues are long when a line goes down."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Keep your numbers",
+       "text": "We port existing numbers to the new service."
+      },
+      {
+       "title": "Lines for your phone system",
+       "text": "SIP trunks or lines that work with your current setup."
+      },
+      {
+       "title": "Clear monthly bills",
+       "text": "Line rental and calls set out simply."
+      },
+      {
+       "title": "Fault support",
+       "text": "Repairs reported and tracked through [your support process]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us how many lines and numbers you have."
+      },
+      {
+       "title": "Review and quote",
+       "text": "We check your setup and send a quote."
+      },
+      {
+       "title": "Switch over",
+       "text": "We port numbers and switch with minimal downtime."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show business customers",
+     "text": "Add 2 business customer quotes with business type and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What happens with the analogue switch-off?",
+       "text": "We explain your options for moving to digital lines."
+      },
+      {
+       "title": "Will we lose calls during switching?",
+       "text": "We plan the switch to keep downtime as short as possible."
+      },
+      {
+       "title": "What do lines cost?",
+       "text": "[your line prices]."
+      },
+      {
+       "title": "Is there a contract?",
+       "text": "[your contract terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote is free",
+     "text": "See exact costs before moving. We reply [within 1 working day].",
+     "button": "Get my line quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your business lines",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my line quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.telecommunications.internet_service_providers": [
+  {
+   "key": "check_availability",
+   "goal": "Check service at your address",
+   "title": "Reliable internet with support you can actually reach",
+   "description": "Home and business internet plans with local support. Check what is available at your address.",
+   "thanks": "Thanks. We will check your address and reply [within 1 working day] with available plans and installation dates.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get internet that works when everyone is online",
+     "text": "For homes and small businesses in [your area]. Check your address and see plans, no commitment.",
+     "button": "Check my address"
+    },
+    {
+     "type": "text",
+     "heading": "The usual internet headaches",
+     "text": "Introductory prices jump after a year and support means hours on hold.\n\nYou do not know which plan you actually need."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Plans in plain language",
+       "text": "We help you choose by how you use the internet."
+      },
+      {
+       "title": "Prices you can see",
+       "text": "Monthly price shown including [your included extras]."
+      },
+      {
+       "title": "Router set up",
+       "text": "We supply and configure the router."
+      },
+      {
+       "title": "Reachable support",
+       "text": "Help by [your support channels]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Give your address and how you use the internet."
+      },
+      {
+       "title": "Plan suggestion",
+       "text": "We confirm availability and recommend a plan."
+      },
+      {
+       "title": "Get connected",
+       "text": "We install or ship the router on your chosen date."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show local customers",
+     "text": "Add 2-3 quotes from customers with first name and area and your rating on [your review site].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is it?",
+       "text": "Plans start at [your starting price]."
+      },
+      {
+       "title": "Is there a contract?",
+       "text": "[your contract terms]."
+      },
+      {
+       "title": "How fast is installation?",
+       "text": "Usually [your installation lead time]."
+      },
+      {
+       "title": "What if it is slow?",
+       "text": "Contact support and we will test the line."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Checking is free and quick",
+     "text": "We reply [within 1 working day].",
+     "button": "Check my address"
+    },
+    {
+     "type": "form",
+     "heading": "Check internet plans at your address",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check my address",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.telecommunications.managed_telecom_services": [
+  {
+   "key": "book_review",
+   "goal": "Book a telecom review",
+   "title": "One partner to run your phones, lines and connectivity",
+   "description": "Managed telecom for multi-site businesses: connectivity, voice, mobile and support under one contract. Book a review of your current services.",
+   "thanks": "Thanks. A consultant will reply [within 1 working day] to book a review. Please gather recent telecom bills so we can compare.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stop juggling telecom suppliers and bills",
+     "text": "For IT and operations managers handling several sites and providers. Start with a free review of what you pay today.",
+     "button": "Book my review"
+    },
+    {
+     "type": "text",
+     "heading": "Too many suppliers",
+     "text": "Each site has a different provider, contract end date and support number.\n\nWhen something breaks, suppliers blame each other and you chase the fix."
+    },
+    {
+     "type": "features",
+     "heading": "What changes",
+     "items": [
+      {
+       "title": "One contract and bill",
+       "text": "All sites and services under one agreement."
+      },
+      {
+       "title": "Single support desk",
+       "text": "One number, one ticket, tracked to the fix."
+      },
+      {
+       "title": "Contract dates tracked",
+       "text": "No more surprise renewals."
+      },
+      {
+       "title": "Usage reports",
+       "text": "See costs by site and service each month."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your sites and services."
+      },
+      {
+       "title": "Bill review",
+       "text": "We analyse your current contracts and spend."
+      },
+      {
+       "title": "Proposal",
+       "text": "A written plan with costs and migration steps."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show managed clients",
+     "text": "Add a short case of a multi-site client (with permission) and an IT manager quote.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can we move before contracts end?",
+       "text": "We map end dates and plan the migration around them."
+      },
+      {
+       "title": "Do you replace our equipment?",
+       "text": "Only where needed; we reuse what works."
+      },
+      {
+       "title": "What service levels do you offer?",
+       "text": "[your service levels]."
+      },
+      {
+       "title": "How is pricing structured?",
+       "text": "Per site and service: [your pricing model]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The review costs nothing",
+     "text": "Keep the findings even if you stay put. We reply [within 1 working day].",
+     "button": "Book my review"
+    },
+    {
+     "type": "form",
+     "heading": "Book a free telecom review",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.telecommunications.mobile_network_operators": [
+  {
+   "key": "get_business_quote",
+   "goal": "Get a business mobile quote",
+   "title": "Mobile plans for your team without the bill shock",
+   "description": "Business mobile plans, SIMs and devices with shared data and team management. Get a quote for your team.",
+   "thanks": "Thanks. A business advisor will reply [within 1 working day] with questions about your team size and usage, then a quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Keep your team connected on one simple mobile plan",
+     "text": "For businesses giving phones to staff. Get a quote for your team, no obligation.",
+     "button": "Get my mobile quote"
+    },
+    {
+     "type": "text",
+     "heading": "Mobile costs that drift",
+     "text": "Each phone is on a different contract, and roaming or overage charges appear out of nowhere.\n\nAdding or removing a user takes calls and forms."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Shared data",
+       "text": "One pool of data for the whole team."
+      },
+      {
+       "title": "Spending caps",
+       "text": "Set limits per user to stop surprises."
+      },
+      {
+       "title": "Easy user changes",
+       "text": "Add, move or suspend SIMs from [your business portal]."
+      },
+      {
+       "title": "Device options",
+       "text": "Buy or lease handsets with the plan."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us team size and usage."
+      },
+      {
+       "title": "Quote",
+       "text": "We suggest a plan and devices."
+      },
+      {
+       "title": "Activate",
+       "text": "SIMs and devices delivered, numbers ported."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show business customers",
+     "text": "Add 2 quotes from business customers with team size range and sector.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can we keep our numbers?",
+       "text": "Yes, we port existing numbers."
+      },
+      {
+       "title": "What about roaming?",
+       "text": "Roaming is [your roaming terms]."
+      },
+      {
+       "title": "How long is the contract?",
+       "text": "[your contract terms]."
+      },
+      {
+       "title": "What coverage do you have?",
+       "text": "Check [your coverage map]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote is free",
+     "text": "Compare before you switch. We reply [within 1 working day].",
+     "button": "Get my mobile quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a business mobile quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my mobile quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.telecommunications.network_equipment": [
+  {
+   "key": "request_quote",
+   "goal": "Request an equipment quote",
+   "title": "Network equipment specified for your network, delivered on time",
+   "description": "Routers, switches, optical and radio equipment for operators and enterprises, with design help and support. Request a quote.",
+   "thanks": "Thanks. A solutions engineer will reply [within 2 working days] to confirm requirements and send a quote with lead times.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get the right network kit without over-buying",
+     "text": "For network engineers and procurement teams. Send requirements and get a quote with lead times.",
+     "button": "Request my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Buying kit is slow and risky",
+     "text": "Lead times shift after you order, and compatibility problems appear at installation.\n\nSpecs from different vendors are hard to compare."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Design check",
+       "text": "An engineer reviews your requirements and compatibility."
+      },
+      {
+       "title": "Lead times in writing",
+       "text": "Delivery dates confirmed on the quote."
+      },
+      {
+       "title": "Staging and configuration",
+       "text": "Equipment pre-configured before shipping, if needed."
+      },
+      {
+       "title": "Support contracts",
+       "text": "Hardware replacement and support under [your support terms]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your requirements or bill of materials."
+      },
+      {
+       "title": "Engineer review",
+       "text": "We confirm the right models and quantities."
+      },
+      {
+       "title": "Quote and delivery",
+       "text": "You receive a quote and agreed delivery plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show deployments",
+     "text": "Add deployments you supplied (with permission) and a quote from a network lead.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which vendors do you supply?",
+       "text": "[your vendors and product lines]."
+      },
+      {
+       "title": "What are lead times?",
+       "text": "Shown per item on the quote."
+      },
+      {
+       "title": "Do you offer installation?",
+       "text": "Ask about [your installation services]."
+      },
+      {
+       "title": "What warranty applies?",
+       "text": "Manufacturer warranty plus [your support options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote costs nothing",
+     "text": "We reply [within 2 working days].",
+     "button": "Request my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Request an equipment quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Request my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.telecommunications.satellite_communications": [
+  {
+   "key": "get_quote",
+   "goal": "Get a satellite connectivity quote",
+   "title": "Connectivity anywhere, even where cables do not reach",
+   "description": "Satellite internet and communications for remote sites, vessels and backup. Get a quote for your location.",
+   "thanks": "Thanks. A specialist will reply [within 1 working day] to confirm your location and needs, then a quote with equipment and service.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stay connected at remote sites and on the move",
+     "text": "For remote operations, vessels, events and backup links. Get a quote for your location.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "No connection, no work",
+     "text": "Remote sites lose data and communication when the only line drops.\n\nSatellite seems complex, with confusing terminals and plans."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Coverage check",
+       "text": "We confirm service at your coordinates."
+      },
+      {
+       "title": "Equipment supplied",
+       "text": "Terminals and mounting suited to your site or vessel."
+      },
+      {
+       "title": "Plans by usage",
+       "text": "Data plans matched to how you work."
+      },
+      {
+       "title": "Backup option",
+       "text": "Automatic failover for sites with a main line."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share location, use and data needs."
+      },
+      {
+       "title": "Coverage and quote",
+       "text": "We confirm service and send a quote."
+      },
+      {
+       "title": "Install and connect",
+       "text": "Terminals installed or shipped and activated."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show connected sites",
+     "text": "Add a remote site or vessel example (with permission) and a customer quote.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "Equipment and plans: [your pricing]."
+      },
+      {
+       "title": "Does weather affect it?",
+       "text": "Heavy weather can affect signal; we explain what to expect."
+      },
+      {
+       "title": "How fast is installation?",
+       "text": "[your installation lead time]."
+      },
+      {
+       "title": "Can we use it on the move?",
+       "text": "Yes, with [your mobility options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Coverage check is free",
+     "text": "We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a satellite connectivity quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.telecommunications.telecom_infrastructure": [
+  {
+   "key": "request_proposal",
+   "goal": "Request a build proposal",
+   "title": "Telecom infrastructure built on schedule and to spec",
+   "description": "Design, civil works and installation for fibre, mobile sites and network rollouts. Request a proposal for your project.",
+   "thanks": "Thanks. A project manager will reply [within 2 working days] to review your scope and plan a site walk or desktop survey.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your network rollout built without delays",
+     "text": "For operators and developers planning fibre or site builds. Request a proposal for your scope.",
+     "button": "Request my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Rollouts behind schedule",
+     "text": "Permits and civil works hold up builds, and subcontractors miss dates.\n\nQuality issues found at handover mean costly rework."
+    },
+    {
+     "type": "features",
+     "heading": "What we deliver",
+     "items": [
+      {
+       "title": "Survey and design",
+       "text": "Routes and site designs ready for permits."
+      },
+      {
+       "title": "Permits handled",
+       "text": "Wayleaves and permissions managed with landowners and authorities."
+      },
+      {
+       "title": "Civil and install crews",
+       "text": "Trenching, ducting, cabling and installation."
+      },
+      {
+       "title": "As-built documentation",
+       "text": "Records delivered at handover."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share scope, locations and timeline."
+      },
+      {
+       "title": "Survey",
+       "text": "We review routes or sites."
+      },
+      {
+       "title": "Proposal",
+       "text": "Costed plan with schedule."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show builds",
+     "text": "Add project examples (with permission) and a quote from a client project lead.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which regions do you cover?",
+       "text": "[your coverage regions]."
+      },
+      {
+       "title": "Do you handle permits?",
+       "text": "Yes, as part of the scope where agreed."
+      },
+      {
+       "title": "How is pricing set?",
+       "text": "Per scope, route length or site: [your pricing model]."
+      },
+      {
+       "title": "What standards do you build to?",
+       "text": "Your specifications and [your applicable standards]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A proposal is free",
+     "text": "We reply [within 2 working days].",
+     "button": "Request my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a build proposal",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Request my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "telecommunications_10.telecommunications.tower_companies": [
+  {
+   "key": "lease_site",
+   "goal": "Ask about site leasing",
+   "title": "Tower space where you need coverage, ready to lease",
+   "description": "Tower and rooftop site leasing for mobile operators, broadcasters and fixed wireless providers. Ask about sites in your target area.",
+   "thanks": "Thanks. Our leasing team will reply [within 2 working days] with sites near your target locations and the leasing process.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get coverage in new areas faster with existing towers",
+     "text": "For operators and wireless providers planning coverage. Send your target areas and see available sites.",
+     "button": "Find my sites"
+    },
+    {
+     "type": "text",
+     "heading": "Slow site acquisition",
+     "text": "Building a new tower takes years of permits and landlord talks.\n\nLease terms vary site to site and are hard to compare."
+    },
+    {
+     "type": "features",
+     "heading": "What tenants get",
+     "items": [
+      {
+       "title": "Sites near your targets",
+       "text": "A list of towers and rooftops by location."
+      },
+      {
+       "title": "Structural checks",
+       "text": "Load assessments for your equipment."
+      },
+      {
+       "title": "Standard lease terms",
+       "text": "Clear, consistent terms across sites."
+      },
+      {
+       "title": "Access and maintenance",
+       "text": "Site access managed by [your operations team]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share target areas and equipment plan."
+      },
+      {
+       "title": "Site list",
+       "text": "We send matching sites and availability."
+      },
+      {
+       "title": "Lease and install",
+       "text": "Agree terms and schedule installation."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show tenants",
+     "text": "Add tenant names who agreed to be shown and a quote about the process.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Where are your sites?",
+       "text": "See [your site map]."
+      },
+      {
+       "title": "What does leasing cost?",
+       "text": "Rents depend on site and load: [your pricing approach]."
+      },
+      {
+       "title": "How long are leases?",
+       "text": "[your lease terms]."
+      },
+      {
+       "title": "Can you build a new site?",
+       "text": "Ask about [your build-to-suit options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask for sites, no commitment",
+     "text": "We reply [within 2 working days].",
+     "button": "Find my sites"
+    },
+    {
+     "type": "form",
+     "heading": "Ask about tower sites in your area",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Find my sites",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

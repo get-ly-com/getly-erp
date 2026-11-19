@@ -1,0 +1,4902 @@
+{
+ "energy_3.conventional_energy.coal_fired_power_generation": [
+  {
+   "key": "request_supply_quote",
+   "goal": "Request a power and steam supply quote",
+   "title": "Baseload power and process steam for industrial sites | [Your plant name]",
+   "description": "Firm baseload electricity and process steam for factories and industrial parks near [your region]. Send your load profile and get a written supply offer.",
+   "thanks": "Thanks. An account manager will study your load profile and call you [within 2 working days] to confirm volumes, delivery point and contract length. You then get a written supply offer to review with your team.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Steady power your production line can count on, day and night",
+     "text": "For factories and industrial parks that need firm baseload electricity and process steam. Send your load profile and we reply with a written offer, with no commitment.",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "text",
+     "heading": "When supply wobbles, your output stops",
+     "text": "You plan shifts around a supply that should be there, then a dip or a curtailment halts a line and spoils a batch. Retail tariffs move every quarter, so your cost per tonne is a guess.\n\nYou may also need steam as well as power, and buying both from separate suppliers means two contracts, two invoices and nobody owning the whole picture."
+    },
+    {
+     "type": "features",
+     "heading": "What a direct supply contract gives your site",
+     "items": [
+      {
+       "title": "Firm baseload hours",
+       "text": "Units run continuously at [your available capacity], so your site gets a flat, predictable supply instead of spot exposure."
+      },
+      {
+       "title": "Power and steam from one plant",
+       "text": "Where your site is close enough, we deliver process steam from the same units under the same contract."
+      },
+      {
+       "title": "Fuel cost set out clearly",
+       "text": "Your price formula shows how coal and transport costs pass through, so finance can model the next year."
+      },
+      {
+       "title": "Planned outages shared early",
+       "text": "You get the maintenance calendar in advance so you can schedule your own shutdowns around it."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your load profile",
+       "text": "Tell us your site, typical demand in MW, hours of operation and whether you need steam."
+      },
+      {
+       "title": "We check the connection",
+       "text": "Our team reviews grid access, delivery point and capacity and calls you to confirm the details."
+      },
+      {
+       "title": "Review your written offer",
+       "text": "You receive volumes, price formula and term in writing to take to your board."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 short quotes from industrial customers you supply, with company type and region, and a photo of your plant control room.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long are supply contracts?",
+       "text": "Terms usually run [your typical term]. We can discuss shorter pilots for a part of your load."
+      },
+      {
+       "title": "What about emissions reporting?",
+       "text": "We share the emissions data for the power you buy so you can include it in your own reporting. Ask us what format your auditors need."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on your annual volume, load shape, delivery point and contract length. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking for an offer costs you nothing",
+     "text": "Send your details and we reply [within 2 working days]. There is no obligation and your data stays with our commercial team.",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a written supply offer for your site",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my supply quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.conventional_energy.combined_cycle_power_plants": [
+  {
+   "key": "request_offtake_quote",
+   "goal": "Request a flexible power offtake quote",
+   "title": "Flexible gas and steam turbine power for large buyers | [Your plant name]",
+   "description": "Combined cycle power that ramps with your demand. Utilities, retailers and large industrial buyers can request a shaped offtake quote.",
+   "thanks": "Thanks. Our trading desk will look at the shape you need and contact you [within 2 working days] to discuss block sizes, ramp windows and pricing basis before sending a written term sheet.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Power that follows your demand curve, not a flat block",
+     "text": "For retailers, utilities and large industrial buyers who need shaped supply. Our combined cycle units ramp quickly, and a quote request is free.",
+     "button": "Get my offtake quote"
+    },
+    {
+     "type": "text",
+     "heading": "Flat blocks leave you buying the gaps at spot prices",
+     "text": "Your demand peaks in the morning and evening, yet most offers sell you a flat block. You end up topping up at the worst hours and selling surplus at the cheapest.\n\nRenewable-heavy portfolios add another problem: when the wind drops, you need fast cover, and slow units cannot respond in time."
+    },
+    {
+     "type": "features",
+     "heading": "Why a combined cycle offtake fits shaped demand",
+     "items": [
+      {
+       "title": "Shaped blocks",
+       "text": "We match peak, shoulder and off-peak volumes to your profile, so you buy fewer top-ups."
+      },
+      {
+       "title": "Fast ramping",
+       "text": "Gas turbines respond within [your ramp time], which covers gaps in wind and solar output."
+      },
+      {
+       "title": "Efficient fuel use",
+       "text": "Waste heat from the gas turbine drives a steam turbine, so more of each unit of gas becomes electricity you buy."
+      },
+      {
+       "title": "Clear dispatch notice",
+       "text": "You get agreed nomination windows so your schedulers know exactly when to call on capacity."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Share your demand shape",
+       "text": "Send your hourly or monthly profile and the period you want covered."
+      },
+      {
+       "title": "Our desk models it",
+       "text": "We match it to our unit availability and gas position and call you to talk through options."
+      },
+      {
+       "title": "Sign off the term sheet",
+       "text": "You get a written term sheet with volumes, price basis and nomination rules."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from offtakers or trading partners, with their role and market, and a chart of your plant availability you are happy to publish.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you price against a gas index?",
+       "text": "Yes, we can link price to [your gas index] plus a fixed element, or offer a fixed price. We explain both in the term sheet."
+      },
+      {
+       "title": "What notice do you need to change nominations?",
+       "text": "Nomination windows are [your notice period]. We set them out clearly before you sign."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on the volume, shape, tenor and price basis you choose. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talk to the desk before you commit",
+     "text": "A quote request is free and has no obligation. Expect a reply [within 2 working days].",
+     "button": "Get my offtake quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a shaped offtake quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my offtake quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.conventional_energy.gas_fired_power_generation": [
+  {
+   "key": "request_capacity_quote",
+   "goal": "Request a peaking capacity quote",
+   "title": "Peaking and standby gas power for grid and industrial buyers | [Your plant name]",
+   "description": "Gas-fired units for peak cover, standby capacity and balancing. Request a quote for the hours and megawatts you need.",
+   "thanks": "Thanks. We will review the hours and megawatts you need and contact you [within 2 working days] with availability. A written capacity offer follows once we agree the basics.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Megawatts ready for your peak hours, when you call for them",
+     "text": "For grid operators, retailers and large sites that need peak cover or standby capacity. Tell us your hours and we send a written quote with no commitment.",
+     "button": "Get my capacity quote"
+    },
+    {
+     "type": "text",
+     "heading": "Peaks are short, but they set your costs",
+     "text": "A few hours a year at peak can drive most of your power bill or your balancing exposure. Buying that cover on the day is expensive and uncertain.\n\nStandby arrangements often fail when tested, because units were not kept warm or fuel was not secured in advance."
+    },
+    {
+     "type": "features",
+     "heading": "What our gas capacity gives you",
+     "items": [
+      {
+       "title": "Quick start units",
+       "text": "Our units reach load in [your start-up time], so you can call them close to real time."
+      },
+      {
+       "title": "Fuel secured ahead",
+       "text": "We hold gas capacity for contracted hours, so a cold snap does not leave your cover without fuel."
+      },
+      {
+       "title": "Test runs you can watch",
+       "text": "We run agreed availability tests and share the logs, so you know the capacity is real."
+      },
+      {
+       "title": "Pay for what you reserve",
+       "text": "Capacity and energy are priced separately, so quiet years cost you less."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your peak hours",
+       "text": "Send the megawatts, months and call pattern you need."
+      },
+      {
+       "title": "We confirm availability",
+       "text": "We check unit schedules and fuel and call you to agree the call-off rules."
+      },
+      {
+       "title": "Receive your capacity offer",
+       "text": "You get reservation and energy prices in writing."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from buyers who called on your capacity during a real peak, with their role, and your published availability record if you keep one.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How quickly can you dispatch?",
+       "text": "Start-up time depends on unit state. Ours is [your start-up time] from a warm start. We state it in the contract."
+      },
+      {
+       "title": "What if a unit fails when I call it?",
+       "text": "The contract sets out what happens if capacity is not delivered. We will walk you through those terms before you sign."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on the megawatts reserved, the number of call hours and the season. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get your peak covered before the season starts",
+     "text": "Ask for a quote today with no obligation. We reply [within 2 working days].",
+     "button": "Get my capacity quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for peak and standby capacity",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my capacity quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.conventional_energy.nuclear_power_generation": [
+  {
+   "key": "request_long_term_supply",
+   "goal": "Request a long-term low-carbon supply call",
+   "title": "Long-term low-carbon baseload supply for large buyers | [Your plant name]",
+   "description": "Round-the-clock low-carbon electricity on long-term contracts for utilities, data centres and heavy industry. Request a call with our commercial team.",
+   "thanks": "Thanks. A member of our commercial team will contact you [within 3 working days] to understand your volumes and timeline. Because nuclear supply runs on long terms, the first step is a call, then a written outline.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Low-carbon power around the clock, on terms you can plan around",
+     "text": "For utilities, data centres and heavy industry that need firm low-carbon electricity for many years. Request a call with our commercial team, with no commitment.",
+     "button": "Request my supply call"
+    },
+    {
+     "type": "text",
+     "heading": "Low-carbon targets meet intermittent supply",
+     "text": "You have committed to cut emissions, but wind and solar alone cannot cover a site that runs every hour. Pairing them with fossil backup keeps your carbon figure high.\n\nLong-term planning is hard when supply prices are tied to fuel markets that change every month."
+    },
+    {
+     "type": "features",
+     "heading": "What long-term nuclear supply offers",
+     "items": [
+      {
+       "title": "Every-hour output",
+       "text": "Our units run continuously outside planned refuelling, so your supply matches a 24-hour load."
+      },
+      {
+       "title": "Low-carbon source data",
+       "text": "We provide generation source data for your power so you can report it accurately."
+      },
+      {
+       "title": "Long planning horizon",
+       "text": "Terms can run [your typical term], giving your finance team a stable base."
+      },
+      {
+       "title": "Refuelling known in advance",
+       "text": "Outage dates are planned well ahead and shared with you so you can arrange cover."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a call",
+       "text": "Tell us your site, annual volume and when you want supply to start."
+      },
+      {
+       "title": "Discuss structure",
+       "text": "Our team explains contract options, delivery and reporting on a call."
+      },
+      {
+       "title": "Receive a written outline",
+       "text": "You get an outline of terms to review with your board and advisers."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 statements from current offtakers who agree to be named, and links to your published safety and performance reports.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who oversees plant safety?",
+       "text": "Plant safety is overseen by [your national regulator]. We can share our public reports and answer your team's questions."
+      },
+      {
+       "title": "Why are terms so long?",
+       "text": "Plants are built to run for decades, so long terms let us offer a stable price. We can discuss shorter portions where possible."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on volume, term length, delivery point and reporting needs. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A first call commits you to nothing",
+     "text": "Use the form to arrange a call. We reply [within 3 working days] and keep your details confidential.",
+     "button": "Request my supply call"
+    },
+    {
+     "type": "form",
+     "heading": "Arrange a call about long-term supply",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Request my supply call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.conventional_energy.oil_fired_power_generation": [
+  {
+   "key": "request_backup_supply_quote",
+   "goal": "Request a remote or backup power quote",
+   "title": "Oil-fired power for islands, remote sites and grid backup | [Your company]",
+   "description": "Dependable oil-fired generation for islands, mines, remote towns and grid emergencies. Tell us your load and get a written quote.",
+   "thanks": "Thanks. An engineer will look at your load and location and call you [within 1 working day] to discuss fuel logistics and run hours. A written quote follows.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Power where the grid does not reach, or when it fails",
+     "text": "For islands, remote mines, resorts and grid operators who need dependable generation. Send your load and location, and we quote with no commitment.",
+     "button": "Get my power quote"
+    },
+    {
+     "type": "text",
+     "heading": "Remote sites live with fragile supply",
+     "text": "Your site is far from the grid, so every outage means lost production or guests in the dark. Fuel deliveries are late and nobody plans them around your demand.\n\nWhen the grid does fail, emergency power is often found at the last minute, at whatever price is on offer."
+    },
+    {
+     "type": "features",
+     "heading": "What our oil-fired plant does for your site",
+     "items": [
+      {
+       "title": "Fuel logistics planned for you",
+       "text": "We schedule fuel deliveries and storage to your run hours so supply never hangs on one tanker."
+      },
+      {
+       "title": "Black start capable",
+       "text": "Our units can start without grid power, which helps restore a network after a blackout."
+      },
+      {
+       "title": "Sized to your load",
+       "text": "We match units to your peak and night demand so you do not pay to run idle capacity."
+      },
+      {
+       "title": "Ready to pair with solar",
+       "text": "We can run alongside your solar or batteries to cut how much fuel you burn."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your load and location",
+       "text": "Tell us your peak demand, run hours and how fuel reaches your site."
+      },
+      {
+       "title": "We plan fuel and units",
+       "text": "An engineer checks logistics and unit sizing and calls you."
+      },
+      {
+       "title": "Get your written quote",
+       "text": "You receive capacity, fuel arrangement and price in writing."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from remote sites or island operators you supply, with site type and region, and photos of your installed units.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who handles fuel supply?",
+       "text": "We can manage fuel purchase and delivery, or work with your supplier. We agree this in the quote."
+      },
+      {
+       "title": "Can you cut our fuel use over time?",
+       "text": "Yes, we can plan solar or battery additions alongside the plant. We will explain the options on the call."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on your load, run hours, fuel route and contract length. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Plan your power before the next outage",
+     "text": "Asking is free and carries no obligation. Expect a call [within 1 working day].",
+     "button": "Get my power quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a power quote for your site",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my power quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.conventional_energy.thermal_power_plants": [
+  {
+   "key": "request_heat_power_quote",
+   "goal": "Request a combined heat and power quote",
+   "title": "Electricity and heat from one thermal plant for your site | [Your plant name]",
+   "description": "Thermal generation supplying electricity, steam and hot water to industrial parks and large sites. Send your heat and power needs for a written quote.",
+   "thanks": "Thanks. Our engineers will review your heat and power demand and contact you [within 2 working days] to arrange a site discussion. You then receive a written quote covering both.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your site's heat and power from one dependable source",
+     "text": "For industrial parks, hospitals and processing plants that need both electricity and heat. Tell us your demand and get a written quote, with no obligation.",
+     "button": "Get my heat and power quote"
+    },
+    {
+     "type": "text",
+     "heading": "Buying heat and power separately wastes money",
+     "text": "Your boilers burn fuel for heat while you pay full price for grid power. Each runs on its own, and you lose the value of the waste heat.\n\nOld boilers need constant maintenance, and when one fails you face a production stop or a cold building."
+    },
+    {
+     "type": "features",
+     "heading": "What a thermal supply contract does for you",
+     "items": [
+      {
+       "title": "Heat put to use",
+       "text": "We use exhaust heat to make your steam or hot water, so you stop paying for it twice."
+      },
+      {
+       "title": "Matched to your heat load",
+       "text": "Units are sized to your steam pressure and temperature, not a standard catalogue."
+      },
+      {
+       "title": "Maintenance on us",
+       "text": "We run and maintain the plant, so your team stops chasing boiler repairs."
+      },
+      {
+       "title": "One bill for both",
+       "text": "Electricity and heat appear on one statement with clear unit prices."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Describe your demand",
+       "text": "Send your electricity use, heat needs and operating hours."
+      },
+      {
+       "title": "We visit or review data",
+       "text": "Our engineers study your load and confirm what supply makes sense."
+      },
+      {
+       "title": "Receive your quote",
+       "text": "You get a written quote covering heat, power and term."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from sites you supply with heat and power, with site type and town, and a photo of a delivered steam line.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do we need to replace our boilers?",
+       "text": "Not always. We can keep your boilers as backup. We will say what makes sense after reviewing your site."
+      },
+      {
+       "title": "How far can heat travel?",
+       "text": "Steam and hot water lose heat over distance, so supply works best for sites near the plant. Tell us your location."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on your heat and power demand, distance from the plant and term. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out what your waste heat is worth",
+     "text": "Request a quote with no obligation. We reply [within 2 working days].",
+     "button": "Get my heat and power quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for heat and power",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my heat and power quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.electricity_infrastructure.battery_storage": [
+  {
+   "key": "request_storage_assessment",
+   "goal": "Request a battery storage assessment",
+   "title": "Battery storage for businesses: cut peak charges and keep running | [Your company]",
+   "description": "Battery systems for factories, warehouses and commercial buildings. Send your electricity bills and get a free assessment of what storage could save.",
+   "thanks": "Thanks. We will review your bills and load data and send a written assessment [within 5 working days], showing battery size, expected use and payback range. A call follows to talk it through.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stop paying peak charges for a few busy hours",
+     "text": "For factories, warehouses and commercial buildings with high demand charges or outage worries. Send your bills and get a free storage assessment.",
+     "button": "Get my storage assessment"
+    },
+    {
+     "type": "text",
+     "heading": "A few peaks set your whole bill",
+     "text": "Your demand charge is set by your busiest few minutes, so one morning start-up can cost you all month. You also pay top rates when everyone else is using power.\n\nWhen the grid drops, even for seconds, machines trip and restart, and you lose production."
+    },
+    {
+     "type": "features",
+     "heading": "What a battery does on your site",
+     "items": [
+      {
+       "title": "Shaves your peaks",
+       "text": "The battery discharges during your busiest minutes so your measured demand stays lower."
+      },
+      {
+       "title": "Shifts cheap energy",
+       "text": "It charges when rates are low or your solar is producing and runs your site when rates are high."
+      },
+      {
+       "title": "Rides through dips",
+       "text": "Critical loads keep running through short outages while backup starts or the grid returns."
+      },
+      {
+       "title": "Sized from your data",
+       "text": "We size the system from your real interval data, not a rule of thumb."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your bills",
+       "text": "Upload or describe a year of bills and any interval data you have."
+      },
+      {
+       "title": "We model your site",
+       "text": "Our engineers simulate battery sizes against your actual demand."
+      },
+      {
+       "title": "Review the assessment",
+       "text": "You get a written report with size, savings range and next steps."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from sites where you installed batteries, with business type and town, and a before-and-after demand chart you have permission to share.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long do batteries last?",
+       "text": "Life depends on chemistry and how hard they cycle. We state the expected life and warranty for the system we propose."
+      },
+      {
+       "title": "Is it safe in our building?",
+       "text": "We design for fire separation and ventilation in line with [your local code]. Placement is part of the assessment."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on battery size, your site connection and installation conditions. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See the numbers before you decide",
+     "text": "The assessment is free and carries no obligation. Expect it [within 5 working days].",
+     "button": "Get my storage assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Get a free battery storage assessment",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my storage assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.electricity_infrastructure.electrical_substations": [
+  {
+   "key": "request_substation_quote",
+   "goal": "Request a substation design and build quote",
+   "title": "Substation design, build and maintenance for industrial and utility sites | [Your company]",
+   "description": "Medium and high voltage substations for factories, solar farms, data centres and utilities. Send your project details for a written quote.",
+   "thanks": "Thanks. A project engineer will review your voltage levels, capacity and timeline and contact you [within 2 working days]. We may ask for a single line diagram before sending the written quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your site connected and energised on schedule",
+     "text": "For developers, factories and utilities that need a new or upgraded substation. Send your project details and receive a written quote, with no obligation.",
+     "button": "Get my substation quote"
+    },
+    {
+     "type": "text",
+     "heading": "Substation delays hold up the whole project",
+     "text": "Your plant, solar farm or data centre is ready, but energisation waits on switchgear lead times and grid approvals. Every month of delay costs you revenue.\n\nSplitting design, civil works and electrical install between contractors means gaps, rework and finger-pointing when tests fail."
+    },
+    {
+     "type": "features",
+     "heading": "How we keep your substation on track",
+     "items": [
+      {
+       "title": "Design to energisation in one contract",
+       "text": "We handle design, civil works, equipment, install and testing, so one team owns the result."
+      },
+      {
+       "title": "Long-lead items ordered early",
+       "text": "Transformers and switchgear are ordered as soon as the design is fixed to protect your date."
+      },
+      {
+       "title": "Grid paperwork handled",
+       "text": "We prepare the technical documents your network operator asks for and attend witness tests."
+      },
+      {
+       "title": "Maintenance after handover",
+       "text": "Planned inspections, thermal scans and protection testing keep it running."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your project details",
+       "text": "Voltage levels, capacity, location and target date."
+      },
+      {
+       "title": "We review and scope",
+       "text": "An engineer checks the scope, may ask for drawings and calls you."
+      },
+      {
+       "title": "Receive the written quote",
+       "text": "You get scope, programme and price to compare."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from clients whose substations you energised, with project type and voltage, and photos of completed sites.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long does a substation take?",
+       "text": "It depends on voltage and equipment lead times. We give you a programme with the quote."
+      },
+      {
+       "title": "Do you work with our network operator?",
+       "text": "Yes. We coordinate with [your network operator] on connection design and testing."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on voltage level, capacity, site conditions and equipment choices. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a firm scope before you commit",
+     "text": "A quote request is free. We reply [within 2 working days] and keep your project details confidential.",
+     "button": "Get my substation quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your substation",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my substation quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.electricity_infrastructure.electricity_distribution": [
+  {
+   "key": "request_new_connection",
+   "goal": "Apply for a new or upgraded connection",
+   "title": "New and upgraded electricity connections for homes and businesses | [Your network name]",
+   "description": "Apply for a new supply, more capacity or a moved meter on our local network. Tell us about your site and get a connection offer.",
+   "thanks": "Thanks. We have logged your request. A connections officer will contact you [within 5 working days] to confirm the load, may arrange a site survey, and then send a written connection offer.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get the power connection your building needs, without the runaround",
+     "text": "For builders, businesses and property owners who need a new supply, more capacity or a moved service. Start your request online and we guide you from there.",
+     "button": "Start my connection request"
+    },
+    {
+     "type": "text",
+     "heading": "Connections feel slow and unclear",
+     "text": "You do not know who to call, what forms to fill or how long it will take. Your build programme waits on a date nobody will give you.\n\nCosts arrive late and the scope changes after a survey, so your budget is never settled."
+    },
+    {
+     "type": "features",
+     "heading": "How we make your connection simpler",
+     "items": [
+      {
+       "title": "One named contact",
+       "text": "A connections officer follows your request from application to energisation."
+      },
+      {
+       "title": "Survey booked early",
+       "text": "We book site surveys quickly so your offer is based on real conditions."
+      },
+      {
+       "title": "Clear written offer",
+       "text": "Your offer sets out the works, who does what and the cost before you accept."
+      },
+      {
+       "title": "Progress you can follow",
+       "text": "You get updates at each stage, from design to the day your supply goes live."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Start your request",
+       "text": "Tell us the address, load needed and target date."
+      },
+      {
+       "title": "Survey and design",
+       "text": "We check the network near you and design the connection."
+      },
+      {
+       "title": "Accept and connect",
+       "text": "Accept the offer and we schedule the works and switch-on."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Connections we have delivered",
+     "text": "Add 2-3 quotes from builders or business owners you connected, with first name and town, and your average connection time if you publish it.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need an electrician first?",
+       "text": "For most connections you need your own electrician to prepare the inside wiring. We explain what is needed in your offer."
+      },
+      {
+       "title": "Can I use an independent contractor?",
+       "text": "In many areas parts of the work can be done by an accredited contractor. Ask us what applies in [your network area]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on the load you need, distance to the network and the works involved. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Starting a request is free",
+     "text": "There is no charge to apply and no obligation to accept the offer. We reply [within 5 working days].",
+     "button": "Start my connection request"
+    },
+    {
+     "type": "form",
+     "heading": "Start your connection request",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Start my connection request",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.electricity_infrastructure.electricity_transmission": [
+  {
+   "key": "request_grid_connection_study",
+   "goal": "Request a transmission connection study",
+   "title": "High voltage transmission connections and line works for large projects | [Your company]",
+   "description": "Transmission line, tower and interconnection works for generators, large loads and utilities. Request a connection study or a project quote.",
+   "thanks": "Thanks. A transmission engineer will review your project size and location and contact you [within 3 working days] to scope a study. We then send a written proposal with scope, programme and fee.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Move your large project onto the high voltage grid",
+     "text": "For generators, large industrial loads and utilities that need transmission works. Request a connection study and get a written proposal, with no obligation.",
+     "button": "Request my connection study"
+    },
+    {
+     "type": "text",
+     "heading": "The grid connection decides if your project happens",
+     "text": "Your wind farm or factory depends on a high voltage connection, but queue positions, studies and line routes are slow and hard to read.\n\nLine works cross land, rivers and roads, and a weak route plan leads to permits held up and costs that grow mid-build."
+    },
+    {
+     "type": "features",
+     "heading": "What we do for your transmission project",
+     "items": [
+      {
+       "title": "Connection studies",
+       "text": "We run load flow and fault studies so your application to the grid operator is complete."
+      },
+      {
+       "title": "Route and permits planned",
+       "text": "We plan line routes and gather the land and permit information early."
+      },
+      {
+       "title": "Towers and lines built",
+       "text": "Our crews erect towers, string conductors and commission the line."
+      },
+      {
+       "title": "Outage windows coordinated",
+       "text": "We plan tie-ins with the system operator to keep outages short."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Describe your project",
+       "text": "Send capacity, location, voltage and timeline."
+      },
+      {
+       "title": "We scope the study",
+       "text": "An engineer agrees the study scope and data needed."
+      },
+      {
+       "title": "Receive the proposal",
+       "text": "You get scope, programme and fee in writing."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from developers or utilities you worked with, with project type and voltage, and photos of lines you built.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long do connection studies take?",
+       "text": "Usually [your typical study time], depending on data and the operator's rules."
+      },
+      {
+       "title": "Do you handle land access?",
+       "text": "We can prepare route and land information and work with your land agents. Final permits depend on [your authority]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on voltage, line length, terrain and study scope. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get clarity before you join the queue",
+     "text": "Request a proposal with no obligation. We reply [within 3 working days].",
+     "button": "Request my connection study"
+    },
+    {
+     "type": "form",
+     "heading": "Request a transmission connection study",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Request my connection study",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.electricity_infrastructure.energy_storage": [
+  {
+   "key": "request_storage_project_proposal",
+   "goal": "Request a grid-scale storage proposal",
+   "title": "Grid-scale energy storage projects for developers and utilities | [Your company]",
+   "description": "Design, supply and operation of large storage systems paired with solar, wind or the grid. Send your site and goals for a written proposal.",
+   "thanks": "Thanks. A project developer will review your site, connection and revenue goals and contact you [within 3 working days]. A written proposal with system options follows.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Turn surplus energy into power you can sell when prices rise",
+     "text": "For developers, utilities and generators planning storage at megawatt scale. Send your site details and get a written proposal, with no commitment.",
+     "button": "Get my storage proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Curtailed energy is lost revenue",
+     "text": "Your solar or wind site is told to cut output when the grid is full, and that energy is simply thrown away. Evening prices climb while your assets sit idle.\n\nStorage projects stall on unclear revenue models, connection terms and who will operate the system after it is built."
+    },
+    {
+     "type": "features",
+     "heading": "What a storage project gives your portfolio",
+     "items": [
+      {
+       "title": "Captured surplus",
+       "text": "Storage soaks up curtailed output and releases it when the grid wants it."
+      },
+      {
+       "title": "Several revenue streams",
+       "text": "We model energy shifting, capacity and grid services for your market."
+      },
+      {
+       "title": "Technology matched to duration",
+       "text": "We compare battery, thermal or other storage against the hours you need to cover."
+      },
+      {
+       "title": "Operation after handover",
+       "text": "Our control team can run dispatch so your system earns from day one."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your site details",
+       "text": "Location, connection capacity and what you want storage to do."
+      },
+      {
+       "title": "We model the project",
+       "text": "We test sizes and durations against your market and call you."
+      },
+      {
+       "title": "Receive your proposal",
+       "text": "You get system options, programme and commercial structure in writing."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from developers or utilities whose storage you delivered, with project size and market, and photos of the installed system.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can storage share our existing grid connection?",
+       "text": "Often it can, subject to [your network operator]'s rules. We check this early."
+      },
+      {
+       "title": "Who operates the system?",
+       "text": "You can operate it yourself or let us run dispatch under a service agreement."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on megawatts, storage hours, technology and connection works. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See if storage pays on your site",
+     "text": "Requesting a proposal is free and carries no obligation. We reply [within 3 working days].",
+     "button": "Get my storage proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Get a storage project proposal",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my storage proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.electricity_infrastructure.grid_management": [
+  {
+   "key": "book_grid_ops_demo",
+   "goal": "Book a grid operations walkthrough",
+   "title": "Grid operations and outage management services for network operators | [Your company]",
+   "description": "Control room support, outage management and network monitoring for distribution and transmission operators. Book a walkthrough with our team.",
+   "thanks": "Thanks. We will contact you [within 2 working days] to schedule a walkthrough at a time that suits your control room team, and ask a few questions about your network first.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See faults sooner and restore customers faster",
+     "text": "For network operators and municipal utilities who manage outages, switching and load. Book a walkthrough of how we support your control room.",
+     "button": "Book my walkthrough"
+    },
+    {
+     "type": "text",
+     "heading": "Your control room runs on phone calls and spreadsheets",
+     "text": "When a fault hits, your operators wait for customer calls to know where it is. Crews are sent without clear switching plans, and restoration drags.\n\nPlanned work, faults and load data all sit in different places, so nobody sees the whole network at once."
+    },
+    {
+     "type": "features",
+     "heading": "What we bring to your network operations",
+     "items": [
+      {
+       "title": "Faults located faster",
+       "text": "Network monitoring flags where a fault sits so crews go to the right section."
+      },
+      {
+       "title": "Switching planned in advance",
+       "text": "Switching sequences are prepared and checked before crews arrive."
+      },
+      {
+       "title": "Planned work coordinated",
+       "text": "Outage requests from field teams are scheduled to avoid overlaps."
+      },
+      {
+       "title": "Reporting for your regulator",
+       "text": "Outage records are kept ready for [your regulator] reporting."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book your walkthrough",
+       "text": "Tell us about your network size and current tools."
+      },
+      {
+       "title": "See it on your scenarios",
+       "text": "We walk your team through how we handle faults and planned work."
+      },
+      {
+       "title": "Get a written proposal",
+       "text": "You receive scope and service options to review."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from network operators you support, with their role and region, and a short case summary of an outage you helped restore.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Does this replace our control system?",
+       "text": "Not necessarily. We can work alongside your existing systems. We will discuss this in the walkthrough."
+      },
+      {
+       "title": "Can you cover nights and weekends?",
+       "text": "We offer support hours of [your support hours]. Tell us what cover you need."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on network size, service hours and the systems involved. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A walkthrough costs nothing",
+     "text": "Book a slot with no obligation. We reply [within 2 working days].",
+     "button": "Book my walkthrough"
+    },
+    {
+     "type": "form",
+     "heading": "Book a grid operations walkthrough",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my walkthrough",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.electricity_infrastructure.microgrids": [
+  {
+   "key": "request_microgrid_feasibility",
+   "goal": "Request a microgrid feasibility review",
+   "title": "Microgrids for campuses, industrial sites and remote communities | [Your company]",
+   "description": "Solar, storage and generation combined into a microgrid that keeps your site running when the main grid does not. Request a feasibility review.",
+   "thanks": "Thanks. An engineer will review your loads and site and contact you [within 3 working days] to gather data. You then receive a written feasibility review with a proposed design.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Keep your site powered even when the main grid goes down",
+     "text": "For campuses, factories, ports and remote communities that cannot afford outages. Request a feasibility review, with no commitment.",
+     "button": "Get my feasibility review"
+    },
+    {
+     "type": "text",
+     "heading": "One grid connection is a single point of failure",
+     "text": "When the grid fails, your whole site stops, and backup generators only cover a few loads. Fuel costs and noise make running them for long hard to accept.\n\nYou may already have solar or a generator, but they do not work together, so you get little resilience from them."
+    },
+    {
+     "type": "features",
+     "heading": "What a microgrid does for your site",
+     "items": [
+      {
+       "title": "Island mode",
+       "text": "Your site disconnects from the grid during faults and keeps critical loads running."
+      },
+      {
+       "title": "Existing assets joined up",
+       "text": "We combine your solar, batteries and generators under one controller."
+      },
+      {
+       "title": "Lower running costs",
+       "text": "The controller picks the cheapest source each hour."
+      },
+      {
+       "title": "Built around your critical loads",
+       "text": "We map which loads must stay on and design for those first."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us about your site",
+       "text": "Loads, existing assets and how often outages hit."
+      },
+      {
+       "title": "We assess feasibility",
+       "text": "Our engineers model resilience and cost options."
+      },
+      {
+       "title": "Review the design",
+       "text": "You get a written review with a proposed layout and budget range."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from sites running your microgrids, with site type and region, and a short story of an outage your microgrid rode through.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can we use our existing generator?",
+       "text": "Usually yes. We check its condition and controls during the review."
+      },
+      {
+       "title": "Do we need grid operator approval?",
+       "text": "Connecting a microgrid usually needs approval from [your network operator]. We prepare the application."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on your loads, existing assets and the resilience level you want. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out what resilience would cost you",
+     "text": "The review request is free and carries no obligation. We reply [within 3 working days].",
+     "button": "Get my feasibility review"
+    },
+    {
+     "type": "form",
+     "heading": "Get a microgrid feasibility review",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my feasibility review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.electricity_infrastructure.power_generation": [
+  {
+   "key": "request_onsite_generation_quote",
+   "goal": "Request an on-site generation quote",
+   "title": "On-site power generation for factories and commercial sites | [Your company]",
+   "description": "Gas engines, generators and hybrid systems installed and run on your premises. Send your load and get a written quote.",
+   "thanks": "Thanks. An engineer will review your load and site and contact you [within 2 working days] to arrange a survey. A written quote with options follows.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Make your own power and stop depending on grid price swings",
+     "text": "For factories, hotels, hospitals and farms that want to generate power on site. Send your load details and get a written quote, with no obligation.",
+     "button": "Get my generation quote"
+    },
+    {
+     "type": "text",
+     "heading": "Grid costs and outages are out of your hands",
+     "text": "Your power bill rises every year and you have no say in it. Outages hit at the worst times and your backup only covers a fraction of the site.\n\nBuying generation equipment yourself means managing fuel, servicing and spare parts your team does not have time for."
+    },
+    {
+     "type": "features",
+     "heading": "What on-site generation gives you",
+     "items": [
+      {
+       "title": "Power sized to your load",
+       "text": "We size engines or generators to your base and peak demand."
+      },
+      {
+       "title": "Supply or own options",
+       "text": "Buy the plant, or pay per unit of power under a supply agreement."
+      },
+      {
+       "title": "Servicing included",
+       "text": "Planned maintenance and remote monitoring keep units available."
+      },
+      {
+       "title": "Heat recovery where it fits",
+       "text": "Engine heat can feed your hot water or process needs."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your load",
+       "text": "Demand, hours and fuel available at your site."
+      },
+      {
+       "title": "Site survey",
+       "text": "We check space, fuel connection and grid interface."
+      },
+      {
+       "title": "Receive your quote",
+       "text": "You get options with costs and terms in writing."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from sites where you installed generation, with business type and town, and photos of the installed plant.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can we still use the grid?",
+       "text": "Yes, most sites stay connected for top-up and backup. We design the interface with [your network operator]."
+      },
+      {
+       "title": "Which fuels can you use?",
+       "text": "Natural gas, diesel, biogas or hybrid with solar, depending on your site."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on system size, fuel, ownership model and installation. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Compare your options before you decide",
+     "text": "Asking for a quote is free with no obligation. We reply [within 2 working days].",
+     "button": "Get my generation quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for on-site generation",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my generation quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.electricity_infrastructure.power_trading": [
+  {
+   "key": "request_trading_call",
+   "goal": "Request a call with the trading desk",
+   "title": "Wholesale power trading and route-to-market for generators | [Your company]",
+   "description": "Route-to-market, balancing and wholesale trading for independent generators and large buyers. Request a call with our desk.",
+   "thanks": "Thanks. A trader will contact you [within 1 working day] to understand your assets or demand and the markets you are in. A written offer follows.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get a fair price for every megawatt hour you produce",
+     "text": "For independent generators and large buyers who need access to wholesale markets. Talk to our desk about route-to-market and hedging, with no commitment.",
+     "button": "Book my trading call"
+    },
+    {
+     "type": "text",
+     "heading": "Markets are complex and margins are thin",
+     "text": "You run a wind farm or solar park, not a trading floor. Balancing charges, imbalance penalties and forecasting errors eat into your revenue.\n\nFixed offtake deals hide their margins, so you never know if you got a fair price."
+    },
+    {
+     "type": "features",
+     "heading": "What our desk does for you",
+     "items": [
+      {
+       "title": "Route-to-market",
+       "text": "We sell your output into the day-ahead and intraday markets."
+      },
+      {
+       "title": "Forecasting and balancing",
+       "text": "We forecast your generation and manage imbalance to cut penalties."
+      },
+      {
+       "title": "Hedging choices",
+       "text": "Fixed, floating or floor structures, explained in plain terms."
+      },
+      {
+       "title": "Clear settlement statements",
+       "text": "You see volumes, prices and fees line by line."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a call",
+       "text": "Tell us your assets or demand and current arrangements."
+      },
+      {
+       "title": "We review your position",
+       "text": "A trader models options for your market."
+      },
+      {
+       "title": "Receive your offer",
+       "text": "You get structure, fees and terms in writing."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from generators or buyers you trade for, with asset type and market, and a sample settlement statement with names removed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which markets do you trade?",
+       "text": "We trade in [your markets]. Ask about others."
+      },
+      {
+       "title": "Can we leave if it does not work out?",
+       "text": "Notice terms are [your notice period] and are stated in the contract."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on your volumes, the structure you choose and the services included. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call costs nothing",
+     "text": "Talking to the desk carries no obligation. We reply [within 1 working day].",
+     "button": "Book my trading call"
+    },
+    {
+     "type": "form",
+     "heading": "Talk to our trading desk",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my trading call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.electricity_infrastructure.smart_grids": [
+  {
+   "key": "request_smart_grid_pilot",
+   "goal": "Request a smart grid pilot proposal",
+   "title": "Smart meters, sensors and grid automation for utilities | [Your company]",
+   "description": "Smart metering, sensors and automation that give utilities live visibility of their networks. Request a pilot proposal.",
+   "thanks": "Thanks. We will contact you [within 3 working days] to understand your network and goals, then send a written pilot proposal covering area, devices and timeline.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See what is happening on your network, feeder by feeder",
+     "text": "For utilities and cooperatives that want live network data and fewer truck rolls. Start with a pilot on part of your network, with no long commitment.",
+     "button": "Plan my pilot"
+    },
+    {
+     "type": "text",
+     "heading": "You manage a network you cannot see",
+     "text": "Meter reads come monthly, faults are found by complaints, and voltage problems only show up when equipment fails.\n\nLarge technology projects feel risky because you cannot test them before committing the whole network."
+    },
+    {
+     "type": "features",
+     "heading": "What a smart grid pilot gives you",
+     "items": [
+      {
+       "title": "Live meter data",
+       "text": "Smart meters send readings so billing and losses become clear."
+      },
+      {
+       "title": "Feeder sensors",
+       "text": "Sensors show load and voltage on lines in real time."
+      },
+      {
+       "title": "Automatic switching",
+       "text": "Automated switches isolate faults and restore healthy sections."
+      },
+      {
+       "title": "Small start",
+       "text": "A pilot on one area shows results before you scale."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your goals",
+       "text": "Network area, current metering and main problems."
+      },
+      {
+       "title": "Pilot design",
+       "text": "We propose devices, area and success measures."
+      },
+      {
+       "title": "Run and review",
+       "text": "We install, run the pilot and review results with you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from utilities that ran pilots with you, with their region, and a short summary of what each pilot found.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will it work with our billing system?",
+       "text": "We check integration with your billing and control systems during pilot design."
+      },
+      {
+       "title": "How is customer data protected?",
+       "text": "Data handling follows [your data protection rules]. We explain it in the proposal."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on pilot area, number of devices and integration work. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Test before you commit",
+     "text": "A pilot proposal is free with no obligation. We reply [within 3 working days].",
+     "button": "Plan my pilot"
+    },
+    {
+     "type": "form",
+     "heading": "Plan a smart grid pilot",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Plan my pilot",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.energy_services.carbon_management": [
+  {
+   "key": "request_carbon_baseline",
+   "goal": "Request a carbon footprint baseline",
+   "title": "Carbon footprint measurement and reduction plans for businesses | [Your company]",
+   "description": "Measure your business emissions, set a reduction plan and prepare reports customers and lenders ask for. Request a baseline proposal.",
+   "thanks": "Thanks. A consultant will contact you [within 2 working days] to ask about your sites and data, then send a fixed-scope proposal for your carbon baseline.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Answer your customers' carbon questions with real numbers",
+     "text": "For businesses asked by customers, lenders or tenders to report emissions. We measure your footprint and build a plan, starting with a free proposal.",
+     "button": "Get my carbon baseline"
+    },
+    {
+     "type": "text",
+     "heading": "Carbon questions arrive before you have answers",
+     "text": "A big customer sends a supplier questionnaire asking for your emissions, and you have no figures. Tenders now ask for reduction targets you have not set.\n\nOnline calculators give a number, but not one you could defend if someone checks."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from a carbon baseline",
+     "items": [
+      {
+       "title": "Scope 1, 2 and 3 measured",
+       "text": "We calculate emissions from fuel, electricity and your supply chain."
+      },
+      {
+       "title": "Data gathered with you",
+       "text": "We tell you exactly which bills and records to pull, and do the rest."
+      },
+      {
+       "title": "Reduction plan you can act on",
+       "text": "Actions ranked by cost and impact for your business."
+      },
+      {
+       "title": "Reports ready to send",
+       "text": "Outputs formatted for supplier questionnaires and tenders."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us about your business",
+       "text": "Sites, sector and why you need figures."
+      },
+      {
+       "title": "We gather and calculate",
+       "text": "We collect your data and build the baseline."
+      },
+      {
+       "title": "Receive your report",
+       "text": "You get your footprint and a reduction plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from businesses you measured, with sector and town, and an example of a report page with names removed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What standard do you follow?",
+       "text": "We work to [your reporting standard]. We explain what that means for your report."
+      },
+      {
+       "title": "Do you sell offsets?",
+       "text": "Our focus is measuring and cutting emissions. Ask us if you want advice on offsets."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on the number of sites, scopes covered and data available. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a clear scope first",
+     "text": "The proposal is free with no obligation. We reply [within 2 working days].",
+     "button": "Get my carbon baseline"
+    },
+    {
+     "type": "form",
+     "heading": "Get your carbon baseline proposal",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my carbon baseline",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.energy_services.energy_auditing": [
+  {
+   "key": "book_energy_audit",
+   "goal": "Book an energy audit",
+   "title": "Energy audits for factories, offices and commercial buildings | [Your company]",
+   "description": "An on-site energy audit that finds where your building wastes power and fuel, with a priced list of fixes. Book your audit.",
+   "thanks": "Thanks. We will call you [within 1 working day] to agree an audit date and ask for a year of energy bills. After the visit you get a written report with ranked savings measures.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Find out exactly where your energy money goes",
+     "text": "For factories, offices, shops and hotels with high energy bills. Book an on-site audit and get a written list of fixes ranked by payback.",
+     "button": "Book my energy audit"
+    },
+    {
+     "type": "text",
+     "heading": "Your bills rise and you do not know why",
+     "text": "You see one total on the bill but not which machines, rooms or hours drive it. Suppliers pitch products without knowing your building.\n\nSome sites must also complete mandatory audits, and it is hard to know what counts."
+    },
+    {
+     "type": "features",
+     "heading": "What the audit gives you",
+     "items": [
+      {
+       "title": "Measured on site",
+       "text": "We log real consumption of lighting, motors, heating and compressed air."
+      },
+      {
+       "title": "Ranked fixes",
+       "text": "Each measure shows cost, saving range and payback."
+      },
+      {
+       "title": "No product pushing",
+       "text": "Recommendations are independent of what anyone sells."
+      },
+      {
+       "title": "Compliance support",
+       "text": "Where audits are required, we prepare the paperwork for [your regulator]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book your audit",
+       "text": "Send your site details and bills."
+      },
+      {
+       "title": "On-site visit",
+       "text": "An auditor inspects and measures your equipment."
+      },
+      {
+       "title": "Get your report",
+       "text": "You receive findings and a ranked action list."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from sites you audited, with business type and town, and a sample report page with names removed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long is the visit?",
+       "text": "Typically [your visit length], depending on site size."
+      },
+      {
+       "title": "Will it disrupt our operations?",
+       "text": "We work around your hours and only need brief access to plant rooms."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on site size, number of buildings and depth of measurement. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Know your savings before you spend",
+     "text": "Booking carries no obligation and we confirm a date [within 1 working day].",
+     "button": "Book my energy audit"
+    },
+    {
+     "type": "form",
+     "heading": "Book your energy audit",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my energy audit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.energy_services.energy_brokerage": [
+  {
+   "key": "request_tariff_comparison",
+   "goal": "Request a business energy tariff comparison",
+   "title": "Business electricity and gas contract comparison | [Your company]",
+   "description": "We compare business electricity and gas contracts from several suppliers and handle the switch. Send a recent bill to start.",
+   "thanks": "Thanks. We will review your bill and contract dates and send you a comparison of available offers [within 2 working days], with our commission shown. Nothing changes until you choose.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A better energy contract for your business, without the phone calls",
+     "text": "For shops, restaurants, offices and small factories on business energy contracts. Send a recent bill and we compare supplier offers for you, free to ask.",
+     "button": "Compare my tariffs"
+    },
+    {
+     "type": "text",
+     "heading": "Renewals catch you out",
+     "text": "Your fixed contract ends, you miss the renewal window and get rolled onto a costly rate. Comparing suppliers means hours on the phone.\n\nYou are also unsure how brokers get paid and whether you are seeing the full market."
+    },
+    {
+     "type": "features",
+     "heading": "How we handle your contract",
+     "items": [
+      {
+       "title": "Several suppliers compared",
+       "text": "We collect offers from [your supplier panel] side by side."
+      },
+      {
+       "title": "Commission shown",
+       "text": "You see what we earn on each offer before you choose."
+      },
+      {
+       "title": "Renewal dates tracked",
+       "text": "We remind you well before your contract ends."
+      },
+      {
+       "title": "Switch handled",
+       "text": "We complete the paperwork with old and new suppliers."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send a recent bill",
+       "text": "Upload or describe your bill and contract end date."
+      },
+      {
+       "title": "We compare offers",
+       "text": "We gather quotes for your usage."
+      },
+      {
+       "title": "Choose and switch",
+       "text": "Pick an offer and we manage the switch."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from business clients, with first name, business type and town, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a fee?",
+       "text": "We are paid by [your payment model]. We show the amount on each offer."
+      },
+      {
+       "title": "Will my supply be cut during the switch?",
+       "text": "No. Switching is a paperwork change and your supply continues."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on how we are paid and the contract you choose. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Comparing costs you nothing",
+     "text": "Send a bill with no obligation to switch. We reply [within 2 working days].",
+     "button": "Compare my tariffs"
+    },
+    {
+     "type": "form",
+     "heading": "Compare your business energy tariffs",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Compare my tariffs",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.energy_services.energy_consulting": [
+  {
+   "key": "book_strategy_call",
+   "goal": "Book an energy strategy call",
+   "title": "Energy strategy advice for growing businesses and estates | [Your company]",
+   "description": "Independent advice on energy buying, on-site generation, electrification and net zero planning. Book a strategy call.",
+   "thanks": "Thanks. A consultant will contact you [within 2 working days] to schedule your call and ask for a few background documents so the time is useful.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A clear energy plan your board can approve",
+     "text": "For finance and operations leads facing rising energy costs and net zero pressure. Book a strategy call with an independent adviser, no obligation.",
+     "button": "Book my strategy call"
+    },
+    {
+     "type": "text",
+     "heading": "Too many options, no clear plan",
+     "text": "Solar, batteries, heat pumps, new contracts, carbon targets: every vendor says theirs comes first. You need an order of priorities, not more pitches.\n\nWithout a plan, money goes on projects that do not fit together."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from working with us",
+     "items": [
+      {
+       "title": "Independent view",
+       "text": "We do not sell equipment, so advice follows your numbers."
+      },
+      {
+       "title": "A sequenced roadmap",
+       "text": "Projects ordered by cost, savings and dependency."
+      },
+      {
+       "title": "Business cases written",
+       "text": "Clear cases your board or lender can review."
+      },
+      {
+       "title": "Delivery support",
+       "text": "We help write specs and compare contractor bids."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book your call",
+       "text": "Tell us your sites and main concerns."
+      },
+      {
+       "title": "Strategy session",
+       "text": "We discuss priorities and what data we need."
+      },
+      {
+       "title": "Receive a proposal",
+       "text": "You get a scope and fee for the work."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from clients whose energy plans you shaped, with role and sector, and a short case summary.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do you charge?",
+       "text": "Fixed fee per project or a day rate of [your day rate]. We agree it upfront."
+      },
+      {
+       "title": "Do you take commission from suppliers?",
+       "text": "State your policy here: [your commission policy]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on the scope of work and number of sites. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "One call, no commitment",
+     "text": "Book a call with no obligation. We reply [within 2 working days].",
+     "button": "Book my strategy call"
+    },
+    {
+     "type": "form",
+     "heading": "Book an energy strategy call",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my strategy call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.energy_services.energy_efficiency": [
+  {
+   "key": "request_efficiency_upgrade_quote",
+   "goal": "Request an efficiency upgrade quote",
+   "title": "LED, controls, motor and insulation upgrades for business premises | [Your company]",
+   "description": "Efficiency upgrades that cut your running costs: LED lighting, smart controls, drives and insulation. Request a site quote.",
+   "thanks": "Thanks. We will contact you [within 2 working days] to book a site survey. You then receive a written quote with savings estimates for each upgrade.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Lower running costs without changing how you work",
+     "text": "For warehouses, shops, offices and factories that want lower bills. Get a quote for upgrades that pay back, with a free site survey.",
+     "button": "Get my upgrade quote"
+    },
+    {
+     "type": "text",
+     "heading": "You pay to light and heat empty spaces",
+     "text": "Lights stay on in empty aisles, heating runs at weekends, and old motors run flat out whatever the load.\n\nYou know upgrades would help but cannot spare the cash or downtime to find out which ones."
+    },
+    {
+     "type": "features",
+     "heading": "Upgrades we install",
+     "items": [
+      {
+       "title": "LED lighting with sensors",
+       "text": "Lights come on only where people are working."
+      },
+      {
+       "title": "Heating and cooling controls",
+       "text": "Schedules and zones match your actual hours."
+      },
+      {
+       "title": "Variable speed drives",
+       "text": "Motors and pumps slow down when full speed is not needed."
+      },
+      {
+       "title": "Out-of-hours installation",
+       "text": "We fit around your shifts to avoid downtime."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request your survey",
+       "text": "Tell us your premises and hours."
+      },
+      {
+       "title": "Free site survey",
+       "text": "We inspect lighting, controls and plant."
+      },
+      {
+       "title": "Get your quote",
+       "text": "You get prices and savings estimates per upgrade."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from premises you upgraded, with business type and town, and before-and-after photos.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can we spread the cost?",
+       "text": "Ask about [your finance options]. Some clients pay from savings."
+      },
+      {
+       "title": "Are there grants?",
+       "text": "Some areas offer support. We check what applies at [your region]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on the upgrades chosen and the size of your premises. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The survey is free",
+     "text": "Book a survey with no obligation. We reply [within 2 working days].",
+     "button": "Get my upgrade quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for efficiency upgrades",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my upgrade quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.energy_services.energy_equipment_installation": [
+  {
+   "key": "request_installation_quote",
+   "goal": "Request an equipment installation quote",
+   "title": "Installation of boilers, chillers, heat pumps and generators for businesses | [Your company]",
+   "description": "Supply and installation of energy plant for commercial and industrial sites, with commissioning and servicing. Request a quote.",
+   "thanks": "Thanks. An engineer will contact you [within 1 working day] to understand the equipment and site access, and arrange a survey before sending a written quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "New plant installed and running, with minimum downtime",
+     "text": "For facility managers replacing boilers, chillers, heat pumps or generators. Send details for a written installation quote, no obligation.",
+     "button": "Get my install quote"
+    },
+    {
+     "type": "text",
+     "heading": "Plant replacement disrupts everything",
+     "text": "Your old boiler or chiller is failing and the building cannot be without heating or cooling for long. Contractors give vague dates.\n\nCrane lifts, permits and commissioning are split between firms, and handover documents never arrive."
+    },
+    {
+     "type": "features",
+     "heading": "How we handle your installation",
+     "items": [
+      {
+       "title": "Planned changeover",
+       "text": "We plan temporary plant where needed so the building keeps running."
+      },
+      {
+       "title": "Lifts and access arranged",
+       "text": "Cranes, permits and site logistics handled by us."
+      },
+      {
+       "title": "Commissioned and documented",
+       "text": "You get test records, manuals and as-built drawings."
+      },
+      {
+       "title": "Servicing afterwards",
+       "text": "Planned maintenance keeps warranties valid."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your details",
+       "text": "Equipment type, site and timing."
+      },
+      {
+       "title": "Site survey",
+       "text": "We check access, connections and loads."
+      },
+      {
+       "title": "Receive your quote",
+       "text": "You get scope, programme and price."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from facility managers whose plant you installed, with building type and town, and photos of completed plant rooms.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which brands do you install?",
+       "text": "We install [your brands]. We can also work to your specification."
+      },
+      {
+       "title": "Can you remove the old plant?",
+       "text": "Yes, removal and disposal can be included in the quote."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on equipment, access, lifting and connection works. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a firm price before plant fails",
+     "text": "Request a quote with no obligation. We reply [within 1 working day].",
+     "button": "Get my install quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get an installation quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my install quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.energy_services.energy_management_systems": [
+  {
+   "key": "book_ems_demo",
+   "goal": "Book an energy monitoring demo",
+   "title": "Energy monitoring and building controls for multi-site businesses | [Your company]",
+   "description": "Meters, sensors and a dashboard that show energy use by site, building and machine, with alerts when something runs out of hours. Book a demo.",
+   "thanks": "Thanks. We will contact you [within 2 working days] to book a demo on your own site types and ask which meters you already have.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See every site's energy use on one screen",
+     "text": "For operations and facility managers running several sites or a large plant. Book a demo using examples like your own buildings, no obligation.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "You find waste only when the bill arrives",
+     "text": "Bills arrive a month late and show one number per site. A chiller left running all weekend is invisible until it is paid for.\n\nEach site has different meters and nobody has time to collect readings."
+    },
+    {
+     "type": "features",
+     "heading": "What monitoring gives your team",
+     "items": [
+      {
+       "title": "Sub-metering by area",
+       "text": "Meters on key circuits show which areas and machines use the most."
+      },
+      {
+       "title": "Out-of-hours alerts",
+       "text": "You get alerts when equipment runs outside agreed hours."
+      },
+      {
+       "title": "Sites compared",
+       "text": "Benchmark similar sites to find the outliers."
+      },
+      {
+       "title": "Works with existing meters",
+       "text": "We connect the meters you already have where possible."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book your demo",
+       "text": "Tell us your sites and current metering."
+      },
+      {
+       "title": "See the dashboard",
+       "text": "We show how alerts and reports would look for you."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "You receive hardware, software and install costs."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from facility managers using your system, with sector, and a screenshot of a dashboard with names removed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a monthly fee?",
+       "text": "Pricing is [your pricing model]. We show it clearly in the proposal."
+      },
+      {
+       "title": "Who owns the data?",
+       "text": "Your data belongs to you and can be exported at any time."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on number of sites, meters and the software plan. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A demo costs nothing",
+     "text": "Book a demo with no obligation. We reply [within 2 working days].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book an energy monitoring demo",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.energy_services.energy_procurement": [
+  {
+   "key": "request_procurement_review",
+   "goal": "Request an energy procurement review",
+   "title": "Energy procurement strategy and tenders for large energy users | [Your company]",
+   "description": "Flexible purchasing, supplier tenders and risk management for organisations with large electricity and gas spend. Request a review.",
+   "thanks": "Thanks. A procurement specialist will contact you [within 2 working days] to understand your contracts and volumes, then send a written review proposal.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Buy energy on a plan, not on renewal day",
+     "text": "For procurement and finance teams with large multi-site energy spend. Request a review of how you buy, with no obligation.",
+     "button": "Get my procurement review"
+    },
+    {
+     "type": "text",
+     "heading": "Buying at one moment exposes your budget",
+     "text": "Signing your whole volume on one day means one bad market week sets your costs for years.\n\nSupplier tenders are slow to run and hard to compare like for like."
+    },
+    {
+     "type": "features",
+     "heading": "How we manage your procurement",
+     "items": [
+      {
+       "title": "Flexible purchasing",
+       "text": "Buy in tranches against agreed price triggers."
+      },
+      {
+       "title": "Tenders run for you",
+       "text": "We write the specification and compare bids like for like."
+      },
+      {
+       "title": "Risk policy agreed",
+       "text": "A written policy sets who decides and when."
+      },
+      {
+       "title": "Invoice checking",
+       "text": "Bills are checked against contracts and errors raised."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a review",
+       "text": "Send volumes, sites and contract dates."
+      },
+      {
+       "title": "We assess your position",
+       "text": "We review contracts and market exposure."
+      },
+      {
+       "title": "Receive recommendations",
+       "text": "You get a strategy and service proposal."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from procurement leads you support, with sector, and a short case summary of a tender you ran.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How are you paid?",
+       "text": "Fees are [your fee model], disclosed upfront."
+      },
+      {
+       "title": "Can we keep our current supplier?",
+       "text": "Yes, if they win the tender or fit the strategy."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on your volume, number of sites and service level. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A review commits you to nothing",
+     "text": "Request a review with no obligation. We reply [within 2 working days].",
+     "button": "Get my procurement review"
+    },
+    {
+     "type": "form",
+     "heading": "Get an energy procurement review",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my procurement review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.energy_services.ev_charging_infrastructure": [
+  {
+   "key": "request_charging_site_survey",
+   "goal": "Request an EV charging site survey",
+   "title": "EV chargers for workplaces, fleets, car parks and retail sites | [Your company]",
+   "description": "Workplace, fleet and public EV charging installed, connected and maintained. Request a site survey and quote.",
+   "thanks": "Thanks. We will contact you [within 2 working days] to arrange a site survey, check your electrical capacity and then send a written quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Charge your fleet, staff and customers on your own site",
+     "text": "For fleet operators, employers, hotels and retailers adding EV charging. Request a site survey and a written quote, no obligation.",
+     "button": "Get my site survey"
+    },
+    {
+     "type": "text",
+     "heading": "Charging projects stall on power and paperwork",
+     "text": "You want chargers, but nobody can tell you if your supply is big enough or what an upgrade costs.\n\nOnce installed, broken chargers and confusing payment apps annoy drivers."
+    },
+    {
+     "type": "features",
+     "heading": "What we deliver",
+     "items": [
+      {
+       "title": "Capacity checked first",
+       "text": "We assess your supply and use load management to avoid costly upgrades where possible."
+      },
+      {
+       "title": "Chargers matched to dwell time",
+       "text": "Fast chargers for short stops, slower units for all-day parking."
+      },
+      {
+       "title": "Access and billing set up",
+       "text": "Control who charges and how they pay."
+      },
+      {
+       "title": "Maintenance and uptime",
+       "text": "Remote monitoring and repairs keep chargers working."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a survey",
+       "text": "Tell us your site and number of vehicles."
+      },
+      {
+       "title": "Site survey",
+       "text": "We check power, parking layout and cable routes."
+      },
+      {
+       "title": "Receive your quote",
+       "text": "You get hardware, install and service costs."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from sites where you installed chargers, with site type and town, and photos of the bays.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are grants available?",
+       "text": "Support varies. We check what applies at [your region]."
+      },
+      {
+       "title": "Can we charge drivers a fee?",
+       "text": "Yes, you set prices for public or staff use."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on number of chargers, power upgrades and groundworks. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out what your site can support",
+     "text": "The survey request is free with no obligation. We reply [within 2 working days].",
+     "button": "Get my site survey"
+    },
+    {
+     "type": "form",
+     "heading": "Get an EV charging site survey",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my site survey",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.energy_services.solar_installation": [
+  {
+   "key": "request_solar_quote",
+   "goal": "Request a rooftop solar quote",
+   "title": "Rooftop solar panels for homes and businesses | [Your company]",
+   "description": "Solar panels designed for your roof and usage, installed by our own team. Send your address and bill for a free quote.",
+   "thanks": "Thanks. We will look at your roof using satellite images and your bill, then call you [within 2 working days] to book a survey. Your written quote follows the survey.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Make your own electricity from the roof you already have",
+     "text": "For homeowners and businesses who want lower bills. Send your address and a recent bill for a free, no-pressure quote.",
+     "button": "Get my solar quote"
+    },
+    {
+     "type": "text",
+     "heading": "Solar quotes are confusing",
+     "text": "Three installers, three different panel counts, three different savings claims. You cannot tell who is being honest.\n\nYou also worry about roof damage, pushy sales visits and who to call if something breaks."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Designed for your roof",
+       "text": "Panel layout based on your roof angle, shading and usage."
+      },
+      {
+       "title": "Plain savings estimate",
+       "text": "We show our assumptions so you can check them."
+      },
+      {
+       "title": "Neat, careful installation",
+       "text": "Our own team fits panels, inverter and wiring."
+      },
+      {
+       "title": "Aftercare",
+       "text": "Monitoring and a contact for any fault."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your details",
+       "text": "Address and a recent bill."
+      },
+      {
+       "title": "Roof survey",
+       "text": "We confirm space, shading and structure."
+      },
+      {
+       "title": "Receive your quote",
+       "text": "You get a design, price and savings estimate."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from customers, with first name and town, photos of finished roofs, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will it work on a cloudy day?",
+       "text": "Panels still produce in cloud, just less. Your estimate accounts for local weather."
+      },
+      {
+       "title": "Do I need a battery?",
+       "text": "Not always. We explain if a battery would help with your usage."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on system size, roof type and whether you add a battery. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No pressure, no obligation",
+     "text": "Ask for a quote and decide in your own time. We reply [within 2 working days].",
+     "button": "Get my solar quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your free solar quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my solar quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.renewable_energy.biogas": [
+  {
+   "key": "request_feedstock_assessment",
+   "goal": "Request a biogas feedstock assessment",
+   "title": "Biogas plants that turn farm and food waste into energy | [Your company]",
+   "description": "Anaerobic digestion for farms, food processors and municipalities. Turn manure and food waste into gas, power and fertiliser. Request a feedstock assessment.",
+   "thanks": "Thanks. A process engineer will contact you [within 3 working days] to ask about your waste streams and may request a sample. You then get a written feasibility outline.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Turn your waste into gas, power and fertiliser",
+     "text": "For farms, food processors and councils with organic waste. Request a feedstock assessment and see what a digester could produce, with no obligation.",
+     "button": "Assess my feedstock"
+    },
+    {
+     "type": "text",
+     "heading": "Waste costs you twice",
+     "text": "You pay to haul manure, food waste or sludge away, while buying energy and fertiliser.\n\nOdour complaints and tighter disposal rules make the problem harder every year."
+    },
+    {
+     "type": "features",
+     "heading": "What a biogas plant does for you",
+     "items": [
+      {
+       "title": "Gas from your waste",
+       "text": "Digesters convert organic waste into biogas for heat, power or upgrading."
+      },
+      {
+       "title": "Digestate as fertiliser",
+       "text": "The residue can return to land as nutrient-rich fertiliser."
+      },
+      {
+       "title": "Less hauling",
+       "text": "Waste is treated on site rather than trucked away."
+      },
+      {
+       "title": "Sized to your feedstock",
+       "text": "We design around your actual volumes and mix."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Describe your waste",
+       "text": "Types, volumes and seasonality."
+      },
+      {
+       "title": "Feedstock assessment",
+       "text": "We test gas potential and size options."
+      },
+      {
+       "title": "Feasibility outline",
+       "text": "You get layout, outputs and budget range."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from farms or plants running your digesters, with region, and photos of the installed plant.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will it smell?",
+       "text": "Sealed digesters reduce odour. We explain controls in the design."
+      },
+      {
+       "title": "What permits are needed?",
+       "text": "Permits depend on [your environmental authority]. We help prepare applications."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on feedstock volume, plant size and use of the gas. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out what your waste is worth",
+     "text": "The assessment request carries no obligation. We reply [within 3 working days].",
+     "button": "Assess my feedstock"
+    },
+    {
+     "type": "form",
+     "heading": "Get a biogas feedstock assessment",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Assess my feedstock",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.renewable_energy.biomass_energy": [
+  {
+   "key": "request_biomass_heat_quote",
+   "goal": "Request a biomass boiler or fuel quote",
+   "title": "Biomass boilers and wood fuel supply for estates and businesses | [Your company]",
+   "description": "Biomass heating systems and dependable wood chip or pellet supply for farms, schools, hotels and industry. Request a quote.",
+   "thanks": "Thanks. We will contact you [within 2 working days] to discuss your heat demand and fuel storage, then arrange a survey and written quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Heat your buildings with wood fuel you can count on",
+     "text": "For estates, farms, schools and processors wanting lower-carbon heat. Get a quote for boilers, fuel supply, or both, with no obligation.",
+     "button": "Get my biomass quote"
+    },
+    {
+     "type": "text",
+     "heading": "Heating oil and gas prices keep you guessing",
+     "text": "Fossil heating bills swing with markets you cannot control.\n\nBiomass sounds attractive, but you worry about fuel quality, deliveries and boiler breakdowns."
+    },
+    {
+     "type": "features",
+     "heading": "What we provide",
+     "items": [
+      {
+       "title": "Boilers sized to your heat load",
+       "text": "Designed for your buildings and hot water needs."
+      },
+      {
+       "title": "Fuel to specification",
+       "text": "Chip or pellets supplied at the moisture your boiler needs."
+      },
+      {
+       "title": "Deliveries planned",
+       "text": "Scheduled drops based on your store size and use."
+      },
+      {
+       "title": "Servicing",
+       "text": "Planned maintenance and ash handling."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your heat needs",
+       "text": "Buildings, current fuel and space for storage."
+      },
+      {
+       "title": "Survey",
+       "text": "We check boiler room, store and access."
+      },
+      {
+       "title": "Get your quote",
+       "text": "You receive system and fuel prices."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from sites you heat, with building type and region, and photos of boiler rooms and fuel stores.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Where does the fuel come from?",
+       "text": "Our fuel comes from [your fuel sources]. Ask us about sourcing."
+      },
+      {
+       "title": "Do you supply fuel only?",
+       "text": "Yes, we can supply fuel for existing boilers."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on boiler size, fuel volume and storage. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a clear price first",
+     "text": "Ask for a quote with no obligation. We reply [within 2 working days].",
+     "button": "Get my biomass quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a biomass heating quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my biomass quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.renewable_energy.geothermal_energy": [
+  {
+   "key": "request_ground_source_survey",
+   "goal": "Request a geothermal heating survey",
+   "title": "Ground source and geothermal heating for buildings and estates | [Your company]",
+   "description": "Ground source heat pumps and geothermal systems for homes, offices and campuses. Request a site survey and design.",
+   "thanks": "Thanks. We will contact you [within 3 working days] to understand your building and ground conditions, then book a survey. A written design and quote follow.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Steady heating and cooling from the ground beneath you",
+     "text": "For building owners and developers wanting low running costs and steady heat. Request a site survey and design quote, no obligation.",
+     "button": "Get my geothermal survey"
+    },
+    {
+     "type": "text",
+     "heading": "Heating costs rise and air systems struggle in cold weather",
+     "text": "Fuel bills climb every winter and boilers wear out.\n\nGround systems sound good, but drilling, space and upfront cost make you hesitate."
+    },
+    {
+     "type": "features",
+     "heading": "What a ground source system offers",
+     "items": [
+      {
+       "title": "Stable ground temperatures",
+       "text": "Heat comes from the ground, which stays steady through the year."
+      },
+      {
+       "title": "Heating and cooling",
+       "text": "One system can warm in winter and cool in summer."
+      },
+      {
+       "title": "Boreholes or trenches",
+       "text": "We choose the loop type that fits your land."
+      },
+      {
+       "title": "Long equipment life",
+       "text": "Ground loops last decades with little maintenance."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send building details",
+       "text": "Size, current heating and outdoor space."
+      },
+      {
+       "title": "Ground survey",
+       "text": "We assess geology and access for drilling."
+      },
+      {
+       "title": "Design and quote",
+       "text": "You get a loop design and written price."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from building owners using your systems, with building type and town, and photos of drilling and plant rooms.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will drilling damage my land?",
+       "text": "Drilling leaves a small footprint and we restore the ground afterwards."
+      },
+      {
+       "title": "Do I need permission?",
+       "text": "Some areas need permits for boreholes. We check with [your local authority]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on building size, ground conditions and loop type. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Know your options first",
+     "text": "A survey request is free with no obligation. We reply [within 3 working days].",
+     "button": "Get my geothermal survey"
+    },
+    {
+     "type": "form",
+     "heading": "Get a geothermal heating survey",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my geothermal survey",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.renewable_energy.green_hydrogen": [
+  {
+   "key": "request_hydrogen_supply_discussion",
+   "goal": "Request a green hydrogen supply discussion",
+   "title": "Green hydrogen supply and electrolyser projects for industry and transport | [Your company]",
+   "description": "Hydrogen made from renewable electricity for industrial users, fleets and refuelling. Request a supply or project discussion.",
+   "thanks": "Thanks. Our commercial team will contact you [within 3 working days] to understand your volumes, purity and delivery needs, and outline supply options in writing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Cut emissions from processes electricity alone cannot reach",
+     "text": "For industrial users, bus and truck fleets and ports exploring hydrogen. Discuss your volumes and timeline with us, no commitment.",
+     "button": "Discuss my hydrogen needs"
+    },
+    {
+     "type": "text",
+     "heading": "Hard-to-electrify processes block your targets",
+     "text": "High-heat processes and heavy vehicles still run on fossil fuels, and your carbon target will not move without them.\n\nHydrogen offers feel uncertain on supply, cost and delivery."
+    },
+    {
+     "type": "features",
+     "heading": "What we offer",
+     "items": [
+      {
+       "title": "Renewable-powered production",
+       "text": "Electrolysers run on [your renewable source]."
+      },
+      {
+       "title": "Delivery or on-site",
+       "text": "Tube trailer delivery or an electrolyser at your site."
+      },
+      {
+       "title": "Purity for your use",
+       "text": "Supply matched to fuel cell or process requirements."
+      },
+      {
+       "title": "Phased volumes",
+       "text": "Start small and scale as demand grows."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Share your needs",
+       "text": "Volumes, purity, location and timeline."
+      },
+      {
+       "title": "Supply options",
+       "text": "We model delivery and on-site production."
+      },
+      {
+       "title": "Written outline",
+       "text": "You receive supply structure and indicative terms."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 statements from offtakers or partners who agree to be named, and photos of your electrolyser site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is hydrogen safe to handle on site?",
+       "text": "It needs proper storage and procedures. We advise on requirements under [your safety rules]."
+      },
+      {
+       "title": "When can supply start?",
+       "text": "Timing depends on volumes and route. We give a schedule in the outline."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on volume, purity, delivery method and term. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Explore before you commit",
+     "text": "A discussion carries no obligation. We reply [within 3 working days].",
+     "button": "Discuss my hydrogen needs"
+    },
+    {
+     "type": "form",
+     "heading": "Discuss your hydrogen supply needs",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Discuss my hydrogen needs",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.renewable_energy.hydroelectric_power": [
+  {
+   "key": "request_hydro_feasibility",
+   "goal": "Request a hydro feasibility study",
+   "title": "Small and run-of-river hydro schemes for landowners and communities | [Your company]",
+   "description": "Feasibility, design and build of hydro schemes on rivers, streams and weirs. Request a feasibility study.",
+   "thanks": "Thanks. An engineer will contact you [within 3 working days] about your watercourse and may ask for photos and flow data. A written feasibility proposal follows.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Make steady power from the water running past your land",
+     "text": "For landowners, estates, mills and communities with a river or weir. Request a feasibility study, no obligation.",
+     "button": "Get my hydro study"
+    },
+    {
+     "type": "text",
+     "heading": "Your river runs every day, unused",
+     "text": "You have a watercourse with fall and flow, but no idea if a scheme would pay.\n\nWater licences, fish passage and grid connection make it feel too complex to start."
+    },
+    {
+     "type": "features",
+     "heading": "What we do",
+     "items": [
+      {
+       "title": "Flow and head measured",
+       "text": "We assess how much power your site could make through the year."
+      },
+      {
+       "title": "Licences prepared",
+       "text": "We prepare applications to [your water authority]."
+      },
+      {
+       "title": "Fish-friendly design",
+       "text": "Intakes and passes designed for river life."
+      },
+      {
+       "title": "Grid or local use",
+       "text": "Export, use on site, or both."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Describe your site",
+       "text": "Location, photos and any flow data."
+      },
+      {
+       "title": "Feasibility study",
+       "text": "We assess output, cost and permits."
+      },
+      {
+       "title": "Decide next steps",
+       "text": "You get a report to decide on design."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from scheme owners, with region, and photos of intakes and turbine houses.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much water do I need?",
+       "text": "Output depends on both flow and drop. The study tells you what your site can do."
+      },
+      {
+       "title": "Will it harm the river?",
+       "text": "Schemes are designed to leave a protected flow and allow fish passage."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on head, flow, civil works and grid connection. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out what your river could produce",
+     "text": "Requesting a study carries no obligation. We reply [within 3 working days].",
+     "button": "Get my hydro study"
+    },
+    {
+     "type": "form",
+     "heading": "Get a hydro feasibility study",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my hydro study",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.renewable_energy.offshore_wind": [
+  {
+   "key": "request_supplier_meeting",
+   "goal": "Request an offshore wind services meeting",
+   "title": "Offshore wind installation, operations and marine services | [Your company]",
+   "description": "Vessels, technicians and engineering for offshore wind developers and operators. Request a meeting to discuss your project.",
+   "thanks": "Thanks. Our business development team will contact you [within 2 working days] to understand your project phase and scope, then propose a meeting.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Keep your offshore turbines turning and your campaigns on schedule",
+     "text": "For offshore wind developers and operators needing installation, maintenance or marine support. Request a meeting, no obligation.",
+     "button": "Book my project meeting"
+    },
+    {
+     "type": "text",
+     "heading": "Weather windows and vessel gaps cost you",
+     "text": "A missed weather window can push a campaign back weeks, and vessel availability is tight.\n\nTurbine faults offshore mean lost output while you wait for technicians and transfer."
+    },
+    {
+     "type": "features",
+     "heading": "What we provide",
+     "items": [
+      {
+       "title": "Technician teams",
+       "text": "Trained crews for blade, electrical and mechanical work."
+      },
+      {
+       "title": "Vessel support",
+       "text": "Crew transfer and support vessels coordinated with your schedule."
+      },
+      {
+       "title": "Campaign planning",
+       "text": "Work planned around weather forecasts to use every window."
+      },
+      {
+       "title": "Inspection data",
+       "text": "Clear reports with findings and repair plans."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a meeting",
+       "text": "Tell us your wind farm and scope."
+      },
+      {
+       "title": "Scope discussion",
+       "text": "We review needs and availability."
+      },
+      {
+       "title": "Receive a proposal",
+       "text": "You get resources, schedule and rates."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from developers or operators you served, with project region, and photos of crews at work.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What training do your technicians hold?",
+       "text": "Our teams hold [your qualifications]. We share records on request."
+      },
+      {
+       "title": "Can you start at short notice?",
+       "text": "Mobilisation time is [your mobilisation time], depending on scope."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on scope, crew size, vessels and campaign length. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start the conversation",
+     "text": "A meeting carries no obligation. We reply [within 2 working days].",
+     "button": "Book my project meeting"
+    },
+    {
+     "type": "form",
+     "heading": "Request an offshore wind services meeting",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my project meeting",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.renewable_energy.onshore_wind": [
+  {
+   "key": "request_land_assessment",
+   "goal": "Request a wind site assessment",
+   "title": "Onshore wind turbines for landowners, farms and businesses | [Your company]",
+   "description": "Site assessment, planning and installation of onshore wind turbines, from single turbines to small farms. Request a land assessment.",
+   "thanks": "Thanks. We will contact you [within 3 working days] to discuss your land and run a desk check of wind and constraints. A written assessment follows.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Earn from the wind that crosses your land",
+     "text": "For farmers, landowners and businesses with open, windy sites. Request a free land assessment, no commitment.",
+     "button": "Assess my land"
+    },
+    {
+     "type": "text",
+     "heading": "You do not know if your land is suitable",
+     "text": "Developers approach you with offers but you cannot tell if they are fair.\n\nPlanning, neighbours and grid connection feel like hurdles you cannot judge."
+    },
+    {
+     "type": "features",
+     "heading": "What we do",
+     "items": [
+      {
+       "title": "Wind and constraints checked",
+       "text": "We review wind data, homes nearby and protected areas."
+      },
+      {
+       "title": "Planning handled",
+       "text": "We prepare studies and the planning application."
+      },
+      {
+       "title": "Ownership options",
+       "text": "Own the turbine, lease land, or share in a project."
+      },
+      {
+       "title": "Built and maintained",
+       "text": "We install and service turbines."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us about your land",
+       "text": "Location and size."
+      },
+      {
+       "title": "Desk assessment",
+       "text": "We check wind, grid and planning constraints."
+      },
+      {
+       "title": "Receive your assessment",
+       "text": "You get findings and options."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from landowners hosting your turbines, with region, and photos of installed turbines.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will turbines affect farming?",
+       "text": "Turbines take a small footprint and most land stays in use."
+      },
+      {
+       "title": "How long does planning take?",
+       "text": "Timescales depend on [your planning authority]. We explain the steps."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on turbine size, ground works and grid connection. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "An assessment is free",
+     "text": "No obligation. We reply [within 3 working days].",
+     "button": "Assess my land"
+    },
+    {
+     "type": "form",
+     "heading": "Get a wind site assessment",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Assess my land",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.renewable_energy.solar_photovoltaic": [
+  {
+   "key": "request_solar_farm_proposal",
+   "goal": "Request a solar farm or land lease proposal",
+   "title": "Ground-mounted solar farms and commercial solar power supply | [Your company]",
+   "description": "Ground-mounted solar for landowners, and solar power supply agreements for businesses. Request a proposal.",
+   "thanks": "Thanks. We will contact you [within 3 working days] to check your land or demand and send a written proposal with options.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Turn spare land or roof space into steady solar income",
+     "text": "For landowners with open land and businesses wanting solar power under contract. Request a proposal, no obligation.",
+     "button": "Get my solar proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Solar offers are hard to compare",
+     "text": "Lease offers vary widely and the terms run for decades.\n\nBusinesses want solar power but do not want to own or maintain panels."
+    },
+    {
+     "type": "features",
+     "heading": "What we offer",
+     "items": [
+      {
+       "title": "Land lease or partnership",
+       "text": "Choose fixed rent or a share in the project."
+      },
+      {
+       "title": "Power supply agreements",
+       "text": "Buy solar power at agreed rates without owning panels."
+      },
+      {
+       "title": "Grazing-friendly layouts",
+       "text": "Panels spaced to allow sheep grazing where suitable."
+      },
+      {
+       "title": "Operation and maintenance",
+       "text": "We run and maintain the site."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your land or demand",
+       "text": "Location, size or energy use."
+      },
+      {
+       "title": "Assessment",
+       "text": "We check grid, planning and layout."
+      },
+      {
+       "title": "Proposal",
+       "text": "You get terms and options in writing."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from landowners or offtakers you work with, with region, and aerial photos of your solar sites.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What happens at the end of the lease?",
+       "text": "Leases set out decommissioning and land restoration. We explain this upfront."
+      },
+      {
+       "title": "How much land is needed?",
+       "text": "It depends on capacity. We tell you what fits your site."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on site size, grid connection and the structure you choose. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get clear terms before deciding",
+     "text": "A proposal carries no obligation. We reply [within 3 working days].",
+     "button": "Get my solar proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Get a solar farm proposal",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my solar proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.renewable_energy.solar_thermal": [
+  {
+   "key": "request_solar_hot_water_quote",
+   "goal": "Request a solar hot water quote",
+   "title": "Solar hot water systems for hotels, farms, gyms and homes | [Your company]",
+   "description": "Solar thermal collectors that heat your water from the sun, for buildings that use a lot of hot water. Request a quote.",
+   "thanks": "Thanks. We will contact you [within 2 working days] to ask about your hot water use and roof, then book a survey and send a written quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Heat your water from the sun and burn less fuel",
+     "text": "For hotels, care homes, gyms, dairies and households with high hot water use. Request a quote with a free survey, no obligation.",
+     "button": "Get my hot water quote"
+    },
+    {
+     "type": "text",
+     "heading": "Hot water quietly drives your fuel bill",
+     "text": "Showers, laundry, kitchens and wash-down run all day, and every litre is heated with gas, oil or electricity.\n\nYou hear about solar hot water but are unsure it suits your climate or roof."
+    },
+    {
+     "type": "features",
+     "heading": "What a solar hot water system does",
+     "items": [
+      {
+       "title": "Collectors sized to demand",
+       "text": "Matched to how many litres you use each day."
+      },
+      {
+       "title": "Works with your boiler",
+       "text": "Your existing heater tops up when the sun is weak."
+      },
+      {
+       "title": "Storage tanks fitted",
+       "text": "Hot water is stored for evening and morning peaks."
+      },
+      {
+       "title": "Frost and overheat protection",
+       "text": "Systems designed for your local climate."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your use",
+       "text": "Building type, hot water demand and current heater."
+      },
+      {
+       "title": "Survey",
+       "text": "We check roof, plant room and pipe runs."
+      },
+      {
+       "title": "Get your quote",
+       "text": "You receive design, price and fuel saving estimate."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from hotels, farms or households using your systems, with first name or business type and town, and photos of installed collectors.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Does it work in winter?",
+       "text": "Output drops in winter, and your boiler covers the gap. Your estimate shows the yearly picture."
+      },
+      {
+       "title": "How is it different from solar panels?",
+       "text": "Solar thermal heats water directly. Solar panels make electricity."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on collector area, tank size and plumbing work. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A survey is free",
+     "text": "Ask for a quote with no obligation. We reply [within 2 working days].",
+     "button": "Get my hot water quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a solar hot water quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my hot water quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.renewable_energy.tidal_energy": [
+  {
+   "key": "request_tidal_partnership_call",
+   "goal": "Request a tidal project partnership call",
+   "title": "Tidal stream energy projects for ports, islands and investors | [Your company]",
+   "description": "Predictable power from tidal currents. Ports, island communities, utilities and investors can request a partnership call.",
+   "thanks": "Thanks. Our project team will contact you [within 3 working days] to understand your interest, site or investment criteria, and arrange a call.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Power you can forecast years ahead, from the tides",
+     "text": "For island communities, ports, utilities and investors looking at tidal power. Request a call with our project team, no commitment.",
+     "button": "Book my partnership call"
+    },
+    {
+     "type": "text",
+     "heading": "Renewables you cannot predict are hard to plan around",
+     "text": "Wind and sun vary day to day, so you still need backup. Tides follow a known timetable.\n\nTidal projects are still young, and it is hard to find clear information on sites, risks and partners."
+    },
+    {
+     "type": "features",
+     "heading": "What we bring to a partnership",
+     "items": [
+      {
+       "title": "Predictable output",
+       "text": "Generation follows the tide tables, so forecasts are known well ahead."
+      },
+      {
+       "title": "Site assessment",
+       "text": "We assess current speed, depth and seabed at your site."
+      },
+      {
+       "title": "Consenting support",
+       "text": "We work through marine licensing with [your marine authority]."
+      },
+      {
+       "title": "Local supply options",
+       "text": "Power for islands and ports, reducing diesel use."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a call",
+       "text": "Tell us your site, community or investment interest."
+      },
+      {
+       "title": "Discussion",
+       "text": "We explain project stages and roles."
+      },
+      {
+       "title": "Next steps in writing",
+       "text": "You get an outline of how we could work together."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 statements from partners who agree to be named, and photos or video of your deployed turbines.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What about marine life?",
+       "text": "Projects include environmental monitoring as required by [your marine authority]."
+      },
+      {
+       "title": "How mature is the technology?",
+       "text": "Tell readers honestly about your project stage: [your project stage]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on project size, site and partnership structure. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call commits you to nothing",
+     "text": "Request a call with no obligation. We reply [within 3 working days].",
+     "button": "Book my partnership call"
+    },
+    {
+     "type": "form",
+     "heading": "Request a tidal partnership call",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my partnership call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.renewable_energy.wave_energy": [
+  {
+   "key": "request_wave_pilot_call",
+   "goal": "Request a wave energy pilot discussion",
+   "title": "Wave energy pilots for coastal sites, aquaculture and offshore users | [Your company]",
+   "description": "Wave energy converters powering coastal communities, fish farms and offshore equipment. Request a pilot discussion.",
+   "thanks": "Thanks. Our team will contact you [within 3 working days] to understand your site and power needs, and propose a call to discuss a pilot.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Power offshore equipment and coastal sites from the waves",
+     "text": "For fish farms, offshore operators, coastal communities and research groups. Discuss a wave energy pilot, no commitment.",
+     "button": "Discuss my pilot"
+    },
+    {
+     "type": "text",
+     "heading": "Diesel at sea is costly and messy",
+     "text": "Fish farms, buoys and offshore sensors run on diesel or batteries that need regular boat trips to refuel or swap.\n\nYou would like a cleaner source but cannot risk your operation on untested kit."
+    },
+    {
+     "type": "features",
+     "heading": "What a wave pilot gives you",
+     "items": [
+      {
+       "title": "Power at the point of use",
+       "text": "Devices sit near your equipment and supply it directly."
+      },
+      {
+       "title": "Fewer service trips",
+       "text": "Less refuelling and battery swapping by boat."
+      },
+      {
+       "title": "Small-scale start",
+       "text": "A pilot proves performance at your site first."
+      },
+      {
+       "title": "Data you keep",
+       "text": "You get the output and sea-state data from the pilot."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your site",
+       "text": "Location, power need and equipment."
+      },
+      {
+       "title": "Pilot design",
+       "text": "We propose device, mooring and monitoring."
+      },
+      {
+       "title": "Run and review",
+       "text": "We deploy and review results with you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 statements from pilot partners who agree to be named, and photos of devices at sea.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do devices handle storms?",
+       "text": "Explain your survival approach: [your storm design]. We discuss it for your site."
+      },
+      {
+       "title": "What permits are needed?",
+       "text": "Deployment needs consent from [your marine authority]. We help prepare it."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on device size, mooring and pilot length. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with a conversation",
+     "text": "A pilot discussion carries no obligation. We reply [within 3 working days].",
+     "button": "Discuss my pilot"
+    },
+    {
+     "type": "form",
+     "heading": "Discuss a wave energy pilot",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Discuss my pilot",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.renewable_energy.wind_energy": [
+  {
+   "key": "request_wind_service_quote",
+   "goal": "Request a wind turbine service quote",
+   "title": "Wind turbine maintenance, repairs and blade services for owners | [Your company]",
+   "description": "Independent servicing, inspections, blade repair and spare parts for wind turbine owners. Request a service quote.",
+   "thanks": "Thanks. We will contact you [within 2 working days] to ask about your turbine models and history, then send a written service quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "More hours turning, fewer days waiting for repairs",
+     "text": "For farm, community and commercial owners of wind turbines out of warranty. Request a service quote, no obligation.",
+     "button": "Get my service quote"
+    },
+    {
+     "type": "text",
+     "heading": "Downtime eats your income",
+     "text": "When a turbine stops, you wait weeks for parts or a technician, and every windy day lost is income gone.\n\nManufacturer service contracts can be costly once warranty ends, and smaller owners get low priority."
+    },
+    {
+     "type": "features",
+     "heading": "What our service covers",
+     "items": [
+      {
+       "title": "Scheduled maintenance",
+       "text": "Planned servicing to your turbine model's requirements."
+      },
+      {
+       "title": "Fault response",
+       "text": "Remote checks and site visits when alarms trip."
+      },
+      {
+       "title": "Blade inspection and repair",
+       "text": "Drone and rope access inspections with repairs."
+      },
+      {
+       "title": "Parts sourcing",
+       "text": "We find parts for older and less common models."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send turbine details",
+       "text": "Models, number and service history."
+      },
+      {
+       "title": "Review",
+       "text": "We assess condition and needs."
+      },
+      {
+       "title": "Receive your quote",
+       "text": "You get scope, response times and price."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from turbine owners you service, with first name and region, and photos of your technicians at work.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which models do you service?",
+       "text": "We service [your turbine models]. Ask about others."
+      },
+      {
+       "title": "How fast do you respond to faults?",
+       "text": "Response time is [your response time], set out in the contract."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on number of turbines, models and level of cover. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Compare before you renew",
+     "text": "A quote is free with no obligation. We reply [within 2 working days].",
+     "button": "Get my service quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a wind turbine service quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my service quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.utilities.district_cooling": [
+  {
+   "key": "request_cooling_connection",
+   "goal": "Request a district cooling connection offer",
+   "title": "District cooling connections for offices, malls, hotels and developments | [Your company]",
+   "description": "Chilled water supply from a central plant, so your building runs without its own chillers. Request a connection offer.",
+   "thanks": "Thanks. Our connections team will contact you [within 3 working days] to understand your cooling load and location, and then send a written connection offer.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Cool your building without running your own chillers",
+     "text": "For developers and owners of offices, malls, hotels and residential towers. Request a connection offer, no obligation.",
+     "button": "Get my cooling offer"
+    },
+    {
+     "type": "text",
+     "heading": "Chillers take space, money and attention",
+     "text": "Chillers fill your roof and plant rooms, need constant maintenance, and fail on the hottest days.\n\nTheir electricity use drives up your bills and your tenants' service charges."
+    },
+    {
+     "type": "features",
+     "heading": "What a district cooling connection gives you",
+     "items": [
+      {
+       "title": "No chillers on site",
+       "text": "Chilled water arrives by pipe, freeing plant room and roof space."
+      },
+      {
+       "title": "Central plant maintenance",
+       "text": "We run and maintain the plant so your team does not."
+      },
+      {
+       "title": "Capacity for peak days",
+       "text": "Supply is sized for the hottest days in [your city]."
+      },
+      {
+       "title": "Metered and billed clearly",
+       "text": "You pay for the cooling you use, shown on a clear bill."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your building details",
+       "text": "Location, floor area and cooling load."
+      },
+      {
+       "title": "Connection study",
+       "text": "We check network capacity and routing."
+      },
+      {
+       "title": "Receive your offer",
+       "text": "You get connection and supply terms."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from building owners connected to your network, with building type, and photos of your central plant.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What if supply is interrupted?",
+       "text": "Explain your backup arrangements: [your resilience measures]."
+      },
+      {
+       "title": "Can existing buildings connect?",
+       "text": "Often yes, if they are near the network. We check during the study."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on cooling load, connection distance and contract term. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask before you buy chillers",
+     "text": "Requesting an offer carries no obligation. We reply [within 3 working days].",
+     "button": "Get my cooling offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get a district cooling connection offer",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my cooling offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.utilities.district_heating": [
+  {
+   "key": "request_heat_connection",
+   "goal": "Request a district heating connection",
+   "title": "District heating connections for homes, landlords and businesses | [Your network name]",
+   "description": "Connect your home, building or development to our heat network. Request a connection quote.",
+   "thanks": "Thanks. We will contact you [within 5 working days] to confirm your property and heat needs, check network capacity and send a written connection quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Warm rooms and hot water without a boiler of your own",
+     "text": "For homeowners, landlords, developers and businesses near our heat network. Request a connection quote, no obligation.",
+     "button": "Request my heat connection"
+    },
+    {
+     "type": "text",
+     "heading": "Boilers break and bills are unpredictable",
+     "text": "Boilers need yearly servicing and fail in winter when you need them most.\n\nYou hear about heat networks but do not know if your street is covered or what it costs."
+    },
+    {
+     "type": "features",
+     "heading": "What a heat connection gives you",
+     "items": [
+      {
+       "title": "No boiler to maintain",
+       "text": "A compact heat unit replaces your boiler."
+      },
+      {
+       "title": "Heat and hot water",
+       "text": "Supply covers radiators and taps."
+      },
+      {
+       "title": "Clear metered billing",
+       "text": "You pay for the heat you use, with clear statements."
+      },
+      {
+       "title": "Support line",
+       "text": "Call [your support line] if something goes wrong."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a connection",
+       "text": "Tell us your address and property type."
+      },
+      {
+       "title": "Check and survey",
+       "text": "We confirm network capacity and survey your property."
+      },
+      {
+       "title": "Connect",
+       "text": "Accept the quote and we schedule the works."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from connected customers, with first name and street or area, and photos of a typical heat unit installation.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is my area covered?",
+       "text": "Our network covers [your network area]. Tell us your address and we check."
+      },
+      {
+       "title": "How are prices set?",
+       "text": "Explain your tariff and any price protection: [your tariff details]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on your property, distance to the network and the works needed. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Checking costs nothing",
+     "text": "No obligation to connect. We reply [within 5 working days].",
+     "button": "Request my heat connection"
+    },
+    {
+     "type": "form",
+     "heading": "Request a district heating connection",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Request my heat connection",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.utilities.electricity_utilities": [
+  {
+   "key": "start_supply_signup",
+   "goal": "Start a new electricity supply",
+   "title": "Electricity supply for homes and small businesses | [Your utility name]",
+   "description": "Switch or start your electricity supply with clear tariffs and local support. Tell us your address to get started.",
+   "thanks": "Thanks. We will contact you [within 2 working days] to confirm your address, meter details and tariff choice. Your supply start date is confirmed in writing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Electricity with tariffs you understand and people you can reach",
+     "text": "For households and small businesses moving in or switching supplier. Start your supply in minutes, and a person helps you finish.",
+     "button": "Start my supply"
+    },
+    {
+     "type": "text",
+     "heading": "Bills you cannot read, calls nobody answers",
+     "text": "Your bill is full of codes and estimates, and the total never matches what you expected.\n\nWhen something goes wrong, you wait on hold for an answer."
+    },
+    {
+     "type": "features",
+     "heading": "What you get with us",
+     "items": [
+      {
+       "title": "Plain tariffs",
+       "text": "Each tariff shows unit rate and standing charge in plain terms."
+      },
+      {
+       "title": "Accurate bills",
+       "text": "We use meter readings, not guesses, wherever possible."
+      },
+      {
+       "title": "Local support",
+       "text": "Reach [your support team] by phone or email."
+      },
+      {
+       "title": "Moving-home help",
+       "text": "We set up supply for your move-in date."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your details",
+       "text": "Address and whether you are moving or switching."
+      },
+      {
+       "title": "Confirm tariff",
+       "text": "We confirm meter details and your tariff choice."
+      },
+      {
+       "title": "Supply starts",
+       "text": "You get a written start date and first reading reminder."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from customers, with first name and town, and your rating on Google or a review site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will my power be cut when I switch?",
+       "text": "No. Switching changes who bills you, not the wires."
+      },
+      {
+       "title": "Can I pay monthly?",
+       "text": "Yes, payment options are [your payment options]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on the tariff you choose and how much you use. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Starting is simple",
+     "text": "No obligation until you confirm a tariff. We reply [within 2 working days].",
+     "button": "Start my supply"
+    },
+    {
+     "type": "form",
+     "heading": "Start your electricity supply",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Start my supply",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.utilities.energy_distribution": [
+  {
+   "key": "request_fuel_delivery_account",
+   "goal": "Open a fuel delivery account",
+   "title": "Heating oil, LPG and fuel delivery for homes, farms and businesses | [Your company]",
+   "description": "Scheduled and on-demand delivery of heating oil, LPG and fuels. Open an account and get your first delivery booked.",
+   "thanks": "Thanks. We will call you [within 1 working day] to confirm your address, tank size and fuel type, give you today's price and book your first delivery.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Never run out of heating fuel again",
+     "text": "For homes, farms and businesses off the gas grid. Open an account for scheduled or on-demand delivery, no contract needed to ask.",
+     "button": "Open my account"
+    },
+    {
+     "type": "text",
+     "heading": "Running dry is costly and cold",
+     "text": "Your tank runs low on a cold weekend and emergency deliveries cost extra.\n\nPrices change daily, and you never know if you got a fair one."
+    },
+    {
+     "type": "features",
+     "heading": "How deliveries work with us",
+     "items": [
+      {
+       "title": "Automatic top-ups",
+       "text": "We schedule deliveries from your usage or a tank gauge."
+      },
+      {
+       "title": "Price confirmed before delivery",
+       "text": "You hear the price before we dispatch."
+      },
+      {
+       "title": "Farm and business fuels",
+       "text": "Heating oil, LPG and other fuels from one supplier."
+      },
+      {
+       "title": "Delivery windows",
+       "text": "Deliveries in [your delivery window] with notice."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Open your account",
+       "text": "Address, tank size and fuel type."
+      },
+      {
+       "title": "We confirm details",
+       "text": "We call with the price and a delivery slot."
+      },
+      {
+       "title": "Fuel delivered",
+       "text": "Delivery arrives and you get a receipt."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from customers, with first name and village or town, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a minimum order?",
+       "text": "Minimum delivery is [your minimum order]."
+      },
+      {
+       "title": "Which areas do you deliver to?",
+       "text": "We deliver across [your delivery area]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on fuel type, volume and the daily price. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Opening an account is free",
+     "text": "No obligation to order. We reply [within 1 working day].",
+     "button": "Open my account"
+    },
+    {
+     "type": "form",
+     "heading": "Open a fuel delivery account",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Open my account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.utilities.gas_utilities": [
+  {
+   "key": "request_gas_connection",
+   "goal": "Request a gas connection or supply",
+   "title": "Gas connections and supply for homes and businesses | [Your utility name]",
+   "description": "New gas connections, meter moves and supply for homes and businesses. Request a connection quote.",
+   "thanks": "Thanks. We will contact you [within 3 working days] to confirm your address and gas needs, then arrange a survey and send a written quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get gas to your property, with clear costs and dates",
+     "text": "For homeowners, builders and businesses needing a new gas supply or meter move. Request a quote, no obligation.",
+     "button": "Request my gas connection"
+    },
+    {
+     "type": "text",
+     "heading": "Connections drag and quotes surprise",
+     "text": "You are ready to fit a new boiler or open a kitchen, but nobody gives a connection date.\n\nQuotes change after a survey and you cannot plan your budget."
+    },
+    {
+     "type": "features",
+     "heading": "How we handle your connection",
+     "items": [
+      {
+       "title": "One contact",
+       "text": "A connections officer follows your job."
+      },
+      {
+       "title": "Survey before final quote",
+       "text": "We price based on real site conditions."
+      },
+      {
+       "title": "Safety checks",
+       "text": "Connections tested before gas is turned on."
+      },
+      {
+       "title": "Meter moves",
+       "text": "We relocate meters for renovations."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a quote",
+       "text": "Address and what you need."
+      },
+      {
+       "title": "Survey",
+       "text": "We check the main, route and meter position."
+      },
+      {
+       "title": "Connect",
+       "text": "Accept the quote and we book the works."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from customers or builders you connected, with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What should I do if I smell gas?",
+       "text": "Leave the property and call [your emergency number] straight away. Do not use this form."
+      },
+      {
+       "title": "Do I need a registered fitter inside?",
+       "text": "Yes, appliances must be fitted by a registered engineer under [your safety rules]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on distance to the main, ground works and meter type. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote is free",
+     "text": "No obligation. We reply [within 3 working days].",
+     "button": "Request my gas connection"
+    },
+    {
+     "type": "form",
+     "heading": "Request a gas connection quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Request my gas connection",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.utilities.wastewater_utilities": [
+  {
+   "key": "request_trade_effluent_consent",
+   "goal": "Request a trade effluent or sewer connection",
+   "title": "Sewer connections and trade effluent services for businesses and developers | [Your utility name]",
+   "description": "Apply for a new sewer connection or a trade effluent consent for your business. Start your application online.",
+   "thanks": "Thanks. We will contact you [within 5 working days] to confirm your site and discharge details and tell you what information the application needs.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your site connected and your discharge approved",
+     "text": "For developers, food producers, laundries and factories discharging to sewer. Start your application and we guide you through it.",
+     "button": "Start my application"
+    },
+    {
+     "type": "text",
+     "heading": "Discharge rules feel opaque",
+     "text": "You need a sewer connection or consent before you can open, but the forms and limits are confusing.\n\nSurprise charges or a rejected application can delay your project."
+    },
+    {
+     "type": "features",
+     "heading": "How we help",
+     "items": [
+      {
+       "title": "Clear application steps",
+       "text": "We tell you exactly what information we need."
+      },
+      {
+       "title": "Sampling arranged",
+       "text": "We arrange discharge sampling where required."
+      },
+      {
+       "title": "Charges explained",
+       "text": "Trade effluent charges set out before you discharge."
+      },
+      {
+       "title": "Developer connections",
+       "text": "New sewer connections for building projects."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Start your application",
+       "text": "Site, use and expected discharge."
+      },
+      {
+       "title": "Assessment",
+       "text": "We review capacity and discharge quality."
+      },
+      {
+       "title": "Consent or connection",
+       "text": "You receive consent terms or a connection offer."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from businesses or developers you connected, with business type and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What can I discharge?",
+       "text": "Limits depend on your consent and [your discharge rules]. We explain them."
+      },
+      {
+       "title": "How long does approval take?",
+       "text": "Typical time is [your approval time], depending on complexity."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on discharge volume, strength and connection works. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Starting is free",
+     "text": "No obligation. We reply [within 5 working days].",
+     "button": "Start my application"
+    },
+    {
+     "type": "form",
+     "heading": "Start your sewer or trade effluent application",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Start my application",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "energy_3.utilities.water_utilities": [
+  {
+   "key": "request_water_connection",
+   "goal": "Request a new water connection",
+   "title": "New water connections and meter services for homes and businesses | [Your utility name]",
+   "description": "Apply for a new water supply, larger connection or meter for your home, business or development.",
+   "thanks": "Thanks. We will contact you [within 5 working days] to confirm your address and supply needs, arrange a survey and send a written quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get water to your property, on a date you can plan around",
+     "text": "For homeowners, builders and businesses needing a new or larger water supply. Request a connection quote, no obligation.",
+     "button": "Request my water connection"
+    },
+    {
+     "type": "text",
+     "heading": "Waiting on water holds up your project",
+     "text": "Your build is nearly done, but the water connection date keeps moving.\n\nQuotes and requirements are hard to understand, and you do not know who to call."
+    },
+    {
+     "type": "features",
+     "heading": "How we handle your connection",
+     "items": [
+      {
+       "title": "Named contact",
+       "text": "One person follows your connection."
+      },
+      {
+       "title": "Survey and design",
+       "text": "We check mains, pressure and route."
+      },
+      {
+       "title": "Meter fitted",
+       "text": "Meters installed with the connection."
+      },
+      {
+       "title": "Updates by email",
+       "text": "You hear at each stage."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a connection",
+       "text": "Address, property type and use."
+      },
+      {
+       "title": "Survey",
+       "text": "We check the main and plan works."
+      },
+      {
+       "title": "Connect",
+       "text": "Accept the quote and we schedule the works."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for sites like yours",
+     "text": "Add 2-3 quotes from builders or customers you connected, with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long will it take?",
+       "text": "Timing is [your typical timescale] after acceptance, depending on works."
+      },
+      {
+       "title": "Can I report a leak here?",
+       "text": "For leaks or no water, call [your emergency number]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on pipe size, distance to the main and road works. We give you a written figure after we have looked at your details. Typical work starts from [your starting price]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote is free",
+     "text": "No obligation. We reply [within 5 working days].",
+     "button": "Request my water connection"
+    },
+    {
+     "type": "form",
+     "heading": "Request a water connection quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Request my water connection",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

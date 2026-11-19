@@ -1,0 +1,1860 @@
+{
+ "legal_25.compliance_services.anti_money_laundering_services": [
+  {
+   "key": "aml_review",
+   "goal": "Request an AML programme review",
+   "title": "AML programme reviews and outsourced compliance support for regulated firms",
+   "description": "Find the gaps in your anti-money laundering controls before your regulator does. Risk assessment, policies, screening and staff training, scoped to your firm.",
+   "thanks": "Thanks. [Your name or team] will read your note and reply [within 1 working day] to arrange a short scoping call. Have your current AML policy and latest risk assessment to hand if you can.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know your AML controls will stand up to an inspection",
+     "text": "For regulated firms that need their anti-money laundering programme checked or run. We start with a fixed-scope review, so you see the gaps before you commit to more.",
+     "button": "Request my AML review"
+    },
+    {
+     "type": "text",
+     "heading": "Where AML programmes usually fall short",
+     "text": "Your policy was written years ago and no longer matches how you onboard clients. Suspicious activity decisions sit in inboxes with no clear record of who decided what.\n\nWhen the regulator writes, you have days to show a current business-wide risk assessment, and the person who knew it all has left."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from the review",
+     "items": [
+      {
+       "title": "A risk assessment that fits your business",
+       "text": "We map your products, channels, client types and countries, and rate each risk so your controls match where the exposure really is."
+      },
+      {
+       "title": "Policies your staff can follow",
+       "text": "Procedures rewritten in plain steps for onboarding, ongoing monitoring and escalation, matched to [your jurisdiction's rules]."
+      },
+      {
+       "title": "A clear trail for every SAR decision",
+       "text": "A simple log for internal reports, the MLRO's decision and the reason, so you can show your reasoning later."
+      },
+      {
+       "title": "Training people remember",
+       "text": "Short sessions built on cases from your own sector, with records of who attended."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your firm type, size and what prompted the review."
+      },
+      {
+       "title": "Scoping call",
+       "text": "We agree what to test, what documents we need and the timeline in writing."
+      },
+      {
+       "title": "Findings and fix plan",
+       "text": "You get a gap report ranked by risk and a practical plan to close each gap."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 short quotes from compliance officers or MLROs you have worked with, with role and firm type, plus any memberships listed as [your professional bodies].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a review cost?",
+       "text": "It depends on your size and how many business lines are in scope. We quote a fixed fee after the scoping call, from [your starting fee]."
+      },
+      {
+       "title": "Can you act as our MLRO?",
+       "text": "Some firms use us for outsourced MLRO support where the rules allow it. We will say on the call whether that fits your situation."
+      },
+      {
+       "title": "We have an inspection soon. Can you help in time?",
+       "text": "Tell us the date in the form. We will be honest about what can be done before it and what to prioritise."
+      },
+      {
+       "title": "Do you give legal advice?",
+       "text": "We advise on compliance controls. Where a question needs a lawyer, we will tell you and can work alongside your counsel."
+      },
+      {
+       "title": "Which sectors do you cover?",
+       "text": "We work with [your sectors, e.g. accountants, estate agents, payment firms]. Ask if yours is not listed."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out where you stand, with no obligation",
+     "text": "The scoping call is free and does not commit you to anything. We reply [within 1 working day].",
+     "button": "Request my AML review"
+    },
+    {
+     "type": "form",
+     "heading": "Request your AML programme review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my AML review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_services.background_verification": [
+  {
+   "key": "screening_quote",
+   "goal": "Get a screening quote",
+   "title": "Pre-employment background checks for hiring teams",
+   "description": "Identity, right to work, employment history, education and criminal record checks where lawful, with candidate consent built in and clear turnaround.",
+   "thanks": "Thanks. We will send a quote for your roles and volumes [within 1 working day], with a sample report and how candidates give consent.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Hire faster without skipping the checks that matter",
+     "text": "For HR and hiring managers who need reliable checks on new starters. Tell us the roles and we suggest only the checks each one needs.",
+     "button": "Get my screening quote"
+    },
+    {
+     "type": "text",
+     "heading": "Why screening slows hiring down",
+     "text": "Offers sit on hold for weeks while references go unanswered. Candidates drop out because nobody tells them what is happening.\n\nAnd when a check comes back with a gap, you get a raw document instead of a clear answer you can act on."
+    },
+    {
+     "type": "features",
+     "heading": "Checks that keep your offers moving",
+     "items": [
+      {
+       "title": "Checks matched to each role",
+       "text": "A finance role and a warehouse role need different checks. We set a package per role so you do not pay for what you do not need."
+      },
+      {
+       "title": "Candidates kept in the loop",
+       "text": "Candidates get a secure link to give consent and upload documents, with reminders so files do not stall."
+      },
+      {
+       "title": "Reports you can read in a minute",
+       "text": "Each report shows verified, unverified or needs review, with notes on any discrepancy."
+      },
+      {
+       "title": "Consent and data handled properly",
+       "text": "Checks run only with candidate consent and within [your local screening and data rules], and records are kept for a set period only."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your roles, hiring volume and countries."
+      },
+      {
+       "title": "Get your package and quote",
+       "text": "We propose a check package per role and set up your account."
+      },
+      {
+       "title": "Start screening",
+       "text": "Add a candidate, they complete their part, and you get the report in your dashboard."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from HR managers about turnaround and candidate experience, with role and company type, plus your typical turnaround as [your turnaround].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long does a check take?",
+       "text": "Simple identity checks are quick. Employment and education checks depend on how fast past employers and schools reply, typically [your typical range]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It is priced per check or per package. We quote after we know your roles and volumes."
+      },
+      {
+       "title": "Can you check candidates abroad?",
+       "text": "We can run checks in [your countries covered]. Some countries take longer or limit what can be checked."
+      },
+      {
+       "title": "What if a check finds something?",
+       "text": "You see it in the report with context. Decisions stay with you, and candidates can respond where the law requires."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide later",
+     "text": "A quote costs nothing and there is no minimum term. We reply [within 1 working day].",
+     "button": "Get my screening quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your hiring checks",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my screening quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_services.certification_and_accreditation": [
+  {
+   "key": "readiness_call",
+   "goal": "Book a certification readiness call",
+   "title": "Get ready for ISO and sector certification audits",
+   "description": "Readiness checks, documentation and audit preparation so your first certification audit is not a surprise. Scoped to your standard and site count.",
+   "thanks": "Thanks. We will reply [within 1 working day] to book a readiness call. If you have a target audit date or a customer deadline, mention it so we can plan backwards from it.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Pass your certification audit at the first attempt",
+     "text": "For businesses asked by customers or tenders to hold a certificate. We check how ready you are against the standard and plan the work to your audit date.",
+     "button": "Book my readiness call"
+    },
+    {
+     "type": "text",
+     "heading": "Why certification projects drag",
+     "text": "A customer asks for a certificate and nobody internally has done it before. You buy template manuals that do not describe how you really work.\n\nThen the auditor raises findings on records you did not know you needed, and the tender deadline passes."
+    },
+    {
+     "type": "features",
+     "heading": "How we get you audit-ready",
+     "items": [
+      {
+       "title": "A gap check against your standard",
+       "text": "We review your current processes against [the standard you need] and list what is missing, in order of effort."
+      },
+      {
+       "title": "Documents that describe your real work",
+       "text": "Procedures written from how your team already works, so staff can follow them and the auditor sees them in practice."
+      },
+      {
+       "title": "An internal audit before the real one",
+       "text": "We run a practice audit and management review so findings are closed before the certification body arrives."
+      },
+      {
+       "title": "Support on audit day",
+       "text": "We help you prepare people and records, and respond to any findings afterwards."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the standard, sites and any deadline."
+      },
+      {
+       "title": "Readiness call",
+       "text": "We agree the gap check scope and timeline."
+      },
+      {
+       "title": "Audit-ready plan",
+       "text": "You get a gap report and a plan through to the certification audit."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from quality or operations managers you helped through an audit, and name the standards you work with as [your standards].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you issue the certificate?",
+       "text": "No. Certificates are issued by an independent certification body. We help you prepare so the audit goes smoothly."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "It depends on how much is already in place and your size. We give a realistic timeline after the gap check."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "We quote a fixed fee for the gap check, then for the work you choose, from [your starting fee]."
+      },
+      {
+       "title": "Can you help us keep the certificate?",
+       "text": "Yes, we can support internal audits and surveillance visits after certification."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Know your gaps before the auditor does",
+     "text": "The readiness call is free and carries no obligation. We reply [within 1 working day].",
+     "button": "Book my readiness call"
+    },
+    {
+     "type": "form",
+     "heading": "Book your certification readiness call",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my readiness call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_services.corporate_compliance": [
+  {
+   "key": "compliance_review",
+   "goal": "Request a compliance programme review",
+   "title": "Corporate compliance programmes for growing companies",
+   "description": "Policies, training, reporting lines and monitoring that match your size and risks: anti-bribery, conflicts, gifts, whistleblowing and more.",
+   "thanks": "Thanks. We will reply [within 1 working day] to set up a call with your general counsel, compliance lead or founder, and send a short list of documents worth sharing beforehand.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A compliance programme your board can rely on",
+     "text": "For growing companies that have outgrown a handful of policies. We review what you have and build a programme sized to your real risks.",
+     "button": "Request my review"
+    },
+    {
+     "type": "text",
+     "heading": "What happens without a working programme",
+     "text": "Policies exist but nobody reads them, and you cannot show who was trained or when. Gifts, conflicts and third-party payments are approved by habit.\n\nWhen a board member or investor asks how compliance is monitored, the honest answer is that it is not."
+    },
+    {
+     "type": "features",
+     "heading": "What a working programme gives you",
+     "items": [
+      {
+       "title": "Risks ranked, not guessed",
+       "text": "A compliance risk assessment across bribery, conflicts, sanctions, competition and data, so effort goes where exposure is."
+      },
+      {
+       "title": "A code and policies in plain words",
+       "text": "A code of conduct and core policies written for your staff, with clear approval routes."
+      },
+      {
+       "title": "A speak-up channel people trust",
+       "text": "A whistleblowing process with a confidential route and a fair way to handle reports."
+      },
+      {
+       "title": "Reporting the board can read",
+       "text": "A short regular report on training, incidents and open actions."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your size, sectors and countries."
+      },
+      {
+       "title": "Review call",
+       "text": "We agree scope and timing with your lead contact."
+      },
+      {
+       "title": "Programme plan",
+       "text": "You get a gap review and a roadmap you can deliver in stages."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from general counsel, CFOs or compliance leads, with role and company size, plus [your professional memberships].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "We are small. Do we really need this?",
+       "text": "The programme should fit your size. We focus on the few risks that matter most for you."
+      },
+      {
+       "title": "Do you replace our lawyers?",
+       "text": "No. We build the programme and processes. Legal questions go to your counsel, and we work with them."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "We quote a fixed fee after the review call, from [your starting fee]."
+      },
+      {
+       "title": "Can you run training for us?",
+       "text": "Yes, in person or online, with attendance records you keep."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A first conversation costs nothing",
+     "text": "No obligation and no long contract. We reply [within 1 working day].",
+     "button": "Request my review"
+    },
+    {
+     "type": "form",
+     "heading": "Request your compliance programme review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_services.corporate_due_diligence": [
+  {
+   "key": "dd_scope",
+   "goal": "Scope a due diligence project",
+   "title": "Corporate due diligence on targets, partners and suppliers",
+   "description": "Ownership, litigation, sanctions, reputation and compliance checks on companies you plan to buy, invest in or partner with, with clear red-flag reporting.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm scope, timing and confidentiality terms. Do not include sensitive deal details in the form; we will agree a secure channel first.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know who you are really dealing with before you sign",
+     "text": "For deal teams, investors and procurement leads. We check the company and the people behind it, and flag what needs a closer look.",
+     "button": "Scope my due diligence"
+    },
+    {
+     "type": "text",
+     "heading": "Why standard checks miss things",
+     "text": "A registry printout tells you the company exists, not who really controls it. Negative press in local languages never reaches your desk.\n\nAnd the deal timetable leaves no room to dig once something odd appears in the data room."
+    },
+    {
+     "type": "features",
+     "heading": "What our due diligence covers",
+     "items": [
+      {
+       "title": "Who really owns and controls it",
+       "text": "We trace shareholders and controllers through [the registries and sources available] to find the people behind the structure."
+      },
+      {
+       "title": "Litigation, sanctions and enforcement",
+       "text": "Checks against court records, sanctions lists and regulator actions where these are searchable."
+      },
+      {
+       "title": "Reputation in the right languages",
+       "text": "Media and online research in the languages of the countries the target operates in."
+      },
+      {
+       "title": "Findings ranked by deal risk",
+       "text": "A report that separates red flags from noise, with sources for each point."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the target type, countries and deadline, without confidential detail."
+      },
+      {
+       "title": "Agree scope securely",
+       "text": "We sign confidentiality terms and set depth and timing."
+      },
+      {
+       "title": "Receive the report",
+       "text": "You get ranked findings and a call to walk through them."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from deal leads or investors about speed and clarity, using role and sector only, plus [your memberships or standards].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How fast can you report?",
+       "text": "It depends on the countries and depth. Tell us your deadline and we will say honestly what fits."
+      },
+      {
+       "title": "Is our enquiry confidential?",
+       "text": "Yes. We agree confidentiality before any detail is shared and keep the work need-to-know."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "We quote per target based on scope and jurisdictions, from [your starting fee]."
+      },
+      {
+       "title": "Do you contact the target?",
+       "text": "Not unless you ask us to. Most research uses public and licensed sources."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check before you commit",
+     "text": "Scoping is free and confidential. We reply [within 1 working day].",
+     "button": "Scope my due diligence"
+    },
+    {
+     "type": "form",
+     "heading": "Scope your due diligence",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Scope my due diligence",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_services.corporate_investigations": [
+  {
+   "key": "confidential_consult",
+   "goal": "Arrange a confidential consultation",
+   "title": "Independent internal investigations for companies",
+   "description": "Fact-finding into misconduct, fraud or whistleblower reports, run discreetly and fairly, with findings your board and lawyers can rely on.",
+   "thanks": "Thanks. A member of [your team] will contact you [within 1 working day] using the details you gave. Please keep sensitive specifics out of the form; we will agree a secure way to talk.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Find out what really happened, quietly and fairly",
+     "text": "For boards, HR and legal teams facing an allegation. We gather the facts independently so you can decide what to do next.",
+     "button": "Arrange my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Why handling it in-house goes wrong",
+     "text": "The people asked to investigate may be close to those involved. Evidence on laptops and phones gets lost or handled in a way that cannot be used later.\n\nRumours spread, and the person accused feels the process was unfair before it starts."
+    },
+    {
+     "type": "features",
+     "heading": "How we run an investigation",
+     "items": [
+      {
+       "title": "Independence you can show",
+       "text": "An investigator with no link to the people involved, working to terms of reference you approve."
+      },
+      {
+       "title": "Evidence kept intact",
+       "text": "Documents and devices preserved and logged so the record holds up if it is later challenged."
+      },
+      {
+       "title": "Fair interviews",
+       "text": "Interviews planned and recorded, with people told what to expect and given a chance to respond."
+      },
+      {
+       "title": "A report that separates fact from opinion",
+       "text": "Clear findings on each allegation, with the evidence behind them."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Give us a contact and a general description, nothing sensitive."
+      },
+      {
+       "title": "Confidential consultation",
+       "text": "We agree scope, terms of reference and who sees what."
+      },
+      {
+       "title": "Investigation and report",
+       "text": "We gather evidence, interview, and deliver findings."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add a note on how you keep work confidential and list [your investigators' qualifications]. Client quotes in this trade should be anonymous and approved in writing.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will this stay confidential?",
+       "text": "Yes. We agree who is told what before work starts, and keep the circle small."
+      },
+      {
+       "title": "Should our lawyers be involved?",
+       "text": "Often yes, and sometimes the work should be instructed through them. We will raise this on the first call."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "It depends on the number of people and documents. We give an estimate once scope is set."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "We quote on scope, often with an estimated range, from [your starting fee]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talk it through before you decide",
+     "text": "The first consultation is confidential and carries no obligation. We reply [within 1 working day].",
+     "button": "Arrange my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Arrange a confidential consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company"
+     ],
+     "button": "Arrange my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_services.data_privacy_consulting": [
+  {
+   "key": "privacy_audit",
+   "goal": "Book a privacy gap check",
+   "title": "Data privacy consulting for small and mid-size businesses",
+   "description": "Find out how you collect, use and share personal data, fix the gaps against [your data protection law], and keep records you can show.",
+   "thanks": "Thanks. We will reply [within 1 working day] to book a short call about your data, systems and any requests or incidents you are dealing with now.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Handle customer data with confidence, not guesswork",
+     "text": "For businesses that hold customer or staff data and are not sure they meet the rules. We map your data first, then fix what matters.",
+     "button": "Book my privacy check"
+    },
+    {
+     "type": "text",
+     "heading": "Where privacy goes wrong in practice",
+     "text": "A customer asks for all the data you hold on them and nobody knows where it lives. Your privacy notice was copied from another site.\n\nNew software gets switched on without anyone checking where the data goes or for how long it is kept."
+    },
+    {
+     "type": "features",
+     "heading": "What the gap check covers",
+     "items": [
+      {
+       "title": "A map of your personal data",
+       "text": "Which data you hold, where it sits, who sees it and which suppliers receive it."
+      },
+      {
+       "title": "Notices and consent that match reality",
+       "text": "Privacy notices and cookie consent rewritten to describe what you actually do."
+      },
+      {
+       "title": "A routine for data requests",
+       "text": "A simple process and templates to answer access and deletion requests on time."
+      },
+      {
+       "title": "Breach steps ready before you need them",
+       "text": "A short plan for what to do, who to tell and how to record an incident."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your business, systems and main concern."
+      },
+      {
+       "title": "Discovery call",
+       "text": "We agree what to review and how long it takes."
+      },
+      {
+       "title": "Gap report and fixes",
+       "text": "You get prioritised gaps and the documents to close them."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from business owners or IT leads, with role and sector, and list [your privacy qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this legal advice?",
+       "text": "We advise on privacy compliance in practice. If a point needs a lawyer, we will say so."
+      },
+      {
+       "title": "We had a data breach. Can you help now?",
+       "text": "Tell us in the form and call [your phone]. Reporting deadlines can be short, so we will prioritise it."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "A fixed fee for the gap check, from [your starting fee], then you choose what to fix with us."
+      },
+      {
+       "title": "Can you act as our data protection officer?",
+       "text": "Where the rules allow an external DPO, we can discuss it on the call."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get clear on your data, with no obligation",
+     "text": "The first call is free. We reply [within 1 working day].",
+     "button": "Book my privacy check"
+    },
+    {
+     "type": "form",
+     "heading": "Book your privacy gap check",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my privacy check",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_services.forensic_investigation": [
+  {
+   "key": "forensic_consult",
+   "goal": "Request a forensic consultation",
+   "title": "Forensic accounting and digital forensics for disputes and fraud",
+   "description": "Trace money, recover deleted records and preserve digital evidence properly, with findings written to be understood by lawyers, boards and courts.",
+   "thanks": "Thanks. [Your team] will contact you [within 1 working day]. If devices or systems are involved, avoid switching them on or off until we speak.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get evidence that holds up when it is tested",
+     "text": "For lawyers, finance directors and owners facing a dispute or suspected fraud. We find, preserve and explain the evidence.",
+     "button": "Request my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Why evidence gets lost",
+     "text": "Someone well-meaning opens the laptop and changes the data. Accounts are reviewed by people too close to them.\n\nAnd the numbers are buried in spreadsheets no judge or board member can follow."
+    },
+    {
+     "type": "features",
+     "heading": "What forensic work gives you",
+     "items": [
+      {
+       "title": "Devices imaged the right way",
+       "text": "Phones, laptops and cloud accounts captured with a documented chain of custody."
+      },
+      {
+       "title": "Money traced through the books",
+       "text": "Transactions followed across accounts and entities to show where funds went."
+      },
+      {
+       "title": "Deleted and hidden data recovered",
+       "text": "Recovery of emails, files and messages where the technology allows."
+      },
+      {
+       "title": "Findings explained in plain words",
+       "text": "Reports and charts written for non-specialists, with [your expert witness experience] where needed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the issue in general terms and any urgent deadline."
+      },
+      {
+       "title": "Consultation and preservation plan",
+       "text": "We agree scope and secure evidence first."
+      },
+      {
+       "title": "Analysis and report",
+       "text": "We analyse and deliver findings you can act on."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add your experts' credentials as [your qualifications] and, with permission, anonymous quotes from law firms or finance directors.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you start urgently?",
+       "text": "Often yes. Say so in the form and we will prioritise preserving evidence."
+      },
+      {
+       "title": "Will our findings be usable in court?",
+       "text": "We work to recognised handling practice, but whether evidence is admitted is for the court. Your lawyers should advise."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "We quote on scope, often as an estimate with stages, from [your starting fee]."
+      },
+      {
+       "title": "Do you work through lawyers?",
+       "text": "Often, and it can help with privilege. We are happy to be instructed by your counsel."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Speak to us before anything is touched",
+     "text": "The consultation is confidential and without obligation. We reply [within 1 working day].",
+     "button": "Request my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Request a forensic consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_services.fraud_prevention": [
+  {
+   "key": "fraud_risk_review",
+   "goal": "Book a fraud risk review",
+   "title": "Fraud prevention for finance teams and growing businesses",
+   "description": "Find the weak points in payments, purchasing and payroll, and put simple controls in place before money goes missing.",
+   "thanks": "Thanks. We will reply [within 1 working day] to book a review call with your finance lead. A list of your payment approval steps helps us prepare.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stop fraud before it costs you",
+     "text": "For finance managers and owners who know their controls have gaps. We look at how money leaves your business and close the easy routes.",
+     "button": "Book my fraud review"
+    },
+    {
+     "type": "text",
+     "heading": "How fraud usually gets in",
+     "text": "A supplier email asks you to change bank details and the payment goes out. One person can set up a supplier and approve their invoices.\n\nNobody checks payroll changes or expense claims until the year-end audit."
+    },
+    {
+     "type": "features",
+     "heading": "What the fraud risk review covers",
+     "items": [
+      {
+       "title": "Payment and bank detail controls",
+       "text": "Call-back checks and approval steps for supplier changes and urgent payment requests."
+      },
+      {
+       "title": "Duties split where it counts",
+       "text": "We find where one person controls too much, and suggest a fix that fits a small team."
+      },
+      {
+       "title": "Data checks that spot odd patterns",
+       "text": "Simple tests on your ledger for duplicate payments, ghost suppliers and round-sum expenses."
+      },
+      {
+       "title": "Staff who recognise the tricks",
+       "text": "Short training on invoice scams, impersonation and phishing aimed at your finance team."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your size, systems and main worry."
+      },
+      {
+       "title": "Review call",
+       "text": "We agree which processes to test."
+      },
+      {
+       "title": "Findings and fixes",
+       "text": "You get a ranked list of weak points and practical controls."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from finance managers or owners, with role and sector, and list [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "We think fraud already happened. Is this the right service?",
+       "text": "If you suspect a live loss, say so. That needs an investigation first, and we will point you the right way."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "A fixed fee for the review, from [your starting fee]."
+      },
+      {
+       "title": "Will this slow down our payments?",
+       "text": "The aim is a few targeted checks, not more paperwork. We design them around your team."
+      },
+      {
+       "title": "Which accounting systems do you work with?",
+       "text": "We work with [your supported systems] and can read exports from most others."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find the gaps on your terms",
+     "text": "The review call is free and there is no obligation. We reply [within 1 working day].",
+     "button": "Book my fraud review"
+    },
+    {
+     "type": "form",
+     "heading": "Book your fraud risk review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my fraud review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_services.information_security_compliance": [
+  {
+   "key": "security_readiness",
+   "goal": "Request a security compliance assessment",
+   "title": "Information security compliance for audits and customer questionnaires",
+   "description": "Prepare for ISO 27001, SOC 2 or customer security reviews with a gap assessment, policies and evidence your auditors and clients will accept.",
+   "thanks": "Thanks. We will reply [within 1 working day] to set up a call about the framework you need, your systems and any customer deadline.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Answer every customer security question with evidence",
+     "text": "For software and service companies blocked by security reviews. We prepare you for the framework your customers ask for.",
+     "button": "Request my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Why security reviews stall deals",
+     "text": "A big customer sends a long questionnaire and your engineers lose a week answering it. You have controls, but no evidence they run.\n\nAn audit is required, and nobody knows which framework or where to begin."
+    },
+    {
+     "type": "features",
+     "heading": "How we get you ready",
+     "items": [
+      {
+       "title": "The right framework for your buyers",
+       "text": "We help you choose between [frameworks such as ISO 27001 or SOC 2] based on who you sell to."
+      },
+      {
+       "title": "Controls mapped to what you already do",
+       "text": "We map your existing tools and practices to the controls so you only build the missing pieces."
+      },
+      {
+       "title": "Evidence collected as you go",
+       "text": "A simple routine for access reviews, backups and change records, so audit evidence is ready."
+      },
+      {
+       "title": "Questionnaires answered once",
+       "text": "A reusable answer library and security pack for sales."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your product, stack and target framework."
+      },
+      {
+       "title": "Gap assessment",
+       "text": "We assess where you stand and agree the plan."
+      },
+      {
+       "title": "Audit-ready",
+       "text": "You close gaps and walk into the audit prepared."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from CTOs or founders about deals unblocked, with role and company type, and list [your certifications or partner auditors].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you do the audit itself?",
+       "text": "No. An independent auditor or certification body does that. We get you ready for it."
+      },
+      {
+       "title": "How long until we are ready?",
+       "text": "It depends on your team and starting point. We give an honest timeline after the gap assessment."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "A fixed fee for the assessment, from [your starting fee], then you choose the support level."
+      },
+      {
+       "title": "Will this tie up our engineers?",
+       "text": "We do the writing and organising, and keep engineer time to the technical work only."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See your gaps before your customer does",
+     "text": "The first call is free, with no obligation. We reply [within 1 working day].",
+     "button": "Request my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Request your security compliance assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_services.intellectual_property_protection": [
+  {
+   "key": "ip_review",
+   "goal": "Book an IP protection review",
+   "title": "Protecting brands, designs and know-how for growing businesses",
+   "description": "Find out what you own, register what matters, and watch for copies, with coordination through [your partner attorneys] where filings are needed.",
+   "thanks": "Thanks. We will reply [within 1 working day] to book a review. Please do not send confidential inventions or designs in the form; we will agree how to share them safely.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Keep competitors from copying what you built",
+     "text": "For businesses with a brand, product or method worth protecting. We review what you have and what is at risk.",
+     "button": "Book my IP review"
+    },
+    {
+     "type": "text",
+     "heading": "Why IP protection gets left too late",
+     "text": "You launch the brand and only then find someone registered a similar name. Staff and contractors leave with designs and know-how because nothing was signed.\n\nCopies appear on marketplaces and you do not know where to start."
+    },
+    {
+     "type": "features",
+     "heading": "What the IP review gives you",
+     "items": [
+      {
+       "title": "A list of what you actually own",
+       "text": "Brands, designs, content, software and know-how, and who holds the rights to each."
+      },
+      {
+       "title": "Registrations prioritised by market",
+       "text": "A plan for which marks or designs to register, and in which countries."
+      },
+      {
+       "title": "Contracts that keep rights with you",
+       "text": "Checks on staff, contractor and supplier agreements so ownership is clear."
+      },
+      {
+       "title": "Watching for copies",
+       "text": "Monitoring of marketplaces and registers, with a clear route when something appears."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what you sell and where."
+      },
+      {
+       "title": "Review call",
+       "text": "We look at your assets and agreements."
+      },
+      {
+       "title": "Protection plan",
+       "text": "You get priorities, likely costs and next steps."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from founders or brand owners, with sector, and list [your registered attorney or partner details].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you file trade marks and patents?",
+       "text": "Filings are made through [your qualified attorneys or partner firm]. We will explain who does what."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "The review has a fixed fee, from [your starting fee]. Official filing fees vary by country."
+      },
+      {
+       "title": "Someone is copying us now. Can you help?",
+       "text": "Tell us in the form. We will help you gather evidence and connect you with the right legal route."
+      },
+      {
+       "title": "Is my idea protectable?",
+       "text": "It depends on what it is and whether it has been disclosed. Avoid sharing details publicly until we speak."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Protect it before someone else claims it",
+     "text": "The review call has no obligation. We reply [within 1 working day].",
+     "button": "Book my IP review"
+    },
+    {
+     "type": "form",
+     "heading": "Book your IP protection review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my IP review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_services.know_your_customer_services": [
+  {
+   "key": "kyc_demo",
+   "goal": "Book a KYC onboarding demo",
+   "title": "Outsourced KYC checks and client onboarding for regulated firms",
+   "description": "Identity verification, beneficial ownership, sanctions and PEP screening, done for you or alongside your team, with files ready for review.",
+   "thanks": "Thanks. We will reply [within 1 working day] to book a demo and walk through how a client file would look for your business.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Onboard clients faster, with files that pass review",
+     "text": "For banks, fintechs, advisers and other regulated firms. We run KYC checks so clients are approved faster and files are complete.",
+     "button": "Book my KYC demo"
+    },
+    {
+     "type": "text",
+     "heading": "Why onboarding stalls",
+     "text": "Clients send documents by email in pieces and wait weeks for an answer. Your team chases the same missing items again and again.\n\nAnd periodic reviews pile up because nobody has time beyond new clients."
+    },
+    {
+     "type": "features",
+     "heading": "How our KYC service helps",
+     "items": [
+      {
+       "title": "One link for the client",
+       "text": "Clients upload ID and company documents through a secure link with clear instructions."
+      },
+      {
+       "title": "Ownership traced to real people",
+       "text": "Beneficial owners identified through company layers and verified."
+      },
+      {
+       "title": "Screening with decisions recorded",
+       "text": "Sanctions, PEP and adverse media checks, with each match reviewed and the reason noted."
+      },
+      {
+       "title": "Periodic reviews kept on schedule",
+       "text": "Refreshes triggered by risk rating, so the backlog does not build up."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your client types and monthly volumes."
+      },
+      {
+       "title": "Demo and setup",
+       "text": "We show a sample file and agree your risk rules."
+      },
+      {
+       "title": "Start onboarding",
+       "text": "Send clients the link and receive completed files."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from compliance or operations leads about onboarding time, with role and firm type, plus [your memberships].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who makes the final approval?",
+       "text": "You do. We prepare the file and flag risks, and your firm keeps the decision."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Priced per file or per month by volume. We quote after the demo."
+      },
+      {
+       "title": "Which countries can you verify?",
+       "text": "We cover [your countries covered]. Some document types take longer."
+      },
+      {
+       "title": "How is client data protected?",
+       "text": "Data is held [in your hosting region] with access controls and set retention."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See a sample file first",
+     "text": "The demo is free and there is no minimum term. We reply [within 1 working day].",
+     "button": "Book my KYC demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book your KYC onboarding demo",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my KYC demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_services.regulatory_consulting": [
+  {
+   "key": "regulatory_consult",
+   "goal": "Book a regulatory consultation",
+   "title": "Regulatory consulting for licences, rule changes and supervisor requests",
+   "description": "Plan licence applications, respond to supervisor requests and prepare for new rules, with someone who knows how [your regulator] works.",
+   "thanks": "Thanks. We will reply [within 1 working day] to arrange a call. Mention any deadline from your regulator so we can plan around it.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Deal with your regulator with a plan, not panic",
+     "text": "For firms applying for a licence, facing a new rule, or answering a supervisor letter. We help you prepare and respond.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Why regulatory work gets stressful",
+     "text": "A letter arrives with a short deadline and nobody knows what the regulator really wants. A licence application gets sent back for missing detail.\n\nNew rules are announced and you cannot tell which ones apply to you."
+    },
+    {
+     "type": "features",
+     "heading": "Where we help",
+     "items": [
+      {
+       "title": "Licence and permission applications",
+       "text": "Business plans, policies and forms prepared to what [your regulator] expects."
+      },
+      {
+       "title": "Answers to supervisor requests",
+       "text": "Responses that address the question directly, with evidence attached."
+      },
+      {
+       "title": "New rules turned into actions",
+       "text": "A short impact note on what changes for you and a plan to meet the deadline."
+      },
+      {
+       "title": "Regular regulatory updates",
+       "text": "A brief on rule changes relevant to your sector."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your sector, regulator and the issue."
+      },
+      {
+       "title": "Consultation",
+       "text": "We agree what is needed and by when."
+      },
+      {
+       "title": "Plan and delivery",
+       "text": "We prepare the work with you and support any follow-up."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from compliance or managing directors, with role and sector, and list [your regulatory experience].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you guarantee our licence?",
+       "text": "No one can. We help you submit a complete, well-prepared application."
+      },
+      {
+       "title": "Do you give legal advice?",
+       "text": "We give regulatory compliance advice. Where a legal opinion is needed, we will say so."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "We quote per project or monthly retainer, from [your starting fee]."
+      },
+      {
+       "title": "Which sectors do you cover?",
+       "text": "We work with [your sectors]. Ask if yours is not listed."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talk it through before the deadline",
+     "text": "The first call has no obligation. We reply [within 1 working day].",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book your regulatory consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_services.standards_compliance": [
+  {
+   "key": "standards_assessment",
+   "goal": "Request a standards gap assessment",
+   "title": "Product and process standards compliance for manufacturers and suppliers",
+   "description": "Check your products and processes against the technical standards your market requires, prepare technical files and get ready for testing.",
+   "thanks": "Thanks. We will reply [within 1 working day] to arrange a call. Product type, target markets and any test reports you have help us prepare.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your product to market without compliance surprises",
+     "text": "For manufacturers, importers and suppliers selling into regulated markets. We find which standards apply and what you must show.",
+     "button": "Request my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Why standards trip products up",
+     "text": "You find out a standard applies only when a buyer or customs asks for proof. Test labs fail the product for things a design review would have caught.\n\nTechnical files are scattered across suppliers and email."
+    },
+    {
+     "type": "features",
+     "heading": "What the gap assessment covers",
+     "items": [
+      {
+       "title": "The standards that really apply",
+       "text": "A list of the standards and marking rules for your product in [your target markets]."
+      },
+      {
+       "title": "Design checked before testing",
+       "text": "A review of design and materials to spot likely test failures early."
+      },
+      {
+       "title": "A complete technical file",
+       "text": "Declarations, test reports and supplier documents gathered in one file."
+      },
+      {
+       "title": "Supplier evidence collected",
+       "text": "Requests to your suppliers for the certificates and data you need."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your product and markets."
+      },
+      {
+       "title": "Assessment call",
+       "text": "We confirm scope and documents needed."
+      },
+      {
+       "title": "Gap report",
+       "text": "You get a list of gaps and a route to testing and marking."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from product or quality managers, with sector, and list [the standards and markets you cover].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you test the products?",
+       "text": "Testing is done by accredited labs. We prepare you and coordinate with [your partner labs]."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "It depends on the product and whether testing is needed. We give a timeline after the assessment."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "A fixed fee for the assessment, from [your starting fee]. Lab fees are separate."
+      },
+      {
+       "title": "We sell in several countries. Can you cover them all?",
+       "text": "We cover [your markets]. Where rules differ, we show the differences side by side."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out before your buyer asks",
+     "text": "The first call is free with no obligation. We reply [within 1 working day].",
+     "button": "Request my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Request your standards gap assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_technology.electronic_discovery": [
+  {
+   "key": "ediscovery_quote",
+   "goal": "Get an eDiscovery quote",
+   "title": "eDiscovery collection, processing and review for litigation and investigations",
+   "description": "Collect email, chat and files defensibly, cut data volumes before review, and produce documents in the format the other side asks for.",
+   "thanks": "Thanks. We will reply [within 1 working day] with questions on data sources and volumes, then a written quote. Do not include case details in the form.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Review fewer documents and meet your disclosure deadline",
+     "text": "For law firms and in-house legal teams with disclosure duties. We collect, filter and host data so your reviewers see only what matters.",
+     "button": "Get my eDiscovery quote"
+    },
+    {
+     "type": "text",
+     "heading": "Why disclosure overruns",
+     "text": "Data sits in email, chat tools, shared drives and phones, each exported differently. Review costs balloon because duplicates and irrelevant files were never removed.\n\nAnd the production deadline arrives before the review is done."
+    },
+    {
+     "type": "features",
+     "heading": "How we keep disclosure under control",
+     "items": [
+      {
+       "title": "Defensible collection",
+       "text": "Data collected from [email, chat, cloud drives and devices] with a documented chain of custody."
+      },
+      {
+       "title": "Volumes reduced before review",
+       "text": "Duplicates, system files and out-of-range dates removed, with search terms tested on the data."
+      },
+      {
+       "title": "Review your team can run",
+       "text": "A hosted review platform with tagging, privilege marking and reviewer progress."
+      },
+      {
+       "title": "Productions in the right format",
+       "text": "Load files and redactions prepared to the agreed specification."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us data sources, rough volume and deadline."
+      },
+      {
+       "title": "Scope and quote",
+       "text": "We agree collection, processing and hosting in writing."
+      },
+      {
+       "title": "Collect, process, review",
+       "text": "Data is loaded and your team starts review."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from litigation partners or legal ops managers, with role only, and list [your security certifications and platforms].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is pricing worked out?",
+       "text": "Usually by data volume and hosting time, plus any review support. We quote after scoping."
+      },
+      {
+       "title": "How fast can you collect?",
+       "text": "It depends on sources and access. Tell us your deadline and we will be honest about what fits."
+      },
+      {
+       "title": "Is our data secure?",
+       "text": "Data is held [in your hosting region] with access controls and audit logs."
+      },
+      {
+       "title": "Can you supply reviewers?",
+       "text": "We can arrange [your review support], or your own team can review."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a quote before you commit",
+     "text": "Scoping is free and confidential. We reply [within 1 working day].",
+     "button": "Get my eDiscovery quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your eDiscovery quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my eDiscovery quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_technology.governance_risk_and_compliance_software": [
+  {
+   "key": "grc_demo",
+   "goal": "Book a GRC software demo",
+   "title": "Governance, risk and compliance software for growing companies",
+   "description": "Keep risks, controls, policies and audit evidence in one place instead of spreadsheets, with owners, reminders and board-ready reports.",
+   "thanks": "Thanks. We will reply [within 1 working day] to book a demo. Tell us which framework or regulation you track so we show a relevant setup.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Replace compliance spreadsheets with one live register",
+     "text": "For risk and compliance leads who track everything in spreadsheets. See your risks, controls and evidence in one place.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Why spreadsheets break down",
+     "text": "Several versions of the risk register exist and none is current. Control owners forget their checks until the auditor asks for evidence.\n\nPreparing the board report takes days of chasing people for updates."
+    },
+    {
+     "type": "features",
+     "heading": "What the software gives you",
+     "items": [
+      {
+       "title": "One risk and control register",
+       "text": "Risks linked to controls, owners and evidence, always current."
+      },
+      {
+       "title": "Reminders that chase owners for you",
+       "text": "Owners get tasks and reminders when a control check or policy review is due."
+      },
+      {
+       "title": "Evidence stored with the control",
+       "text": "Upload proof once and find it again at audit time."
+      },
+      {
+       "title": "Board reports in a few clicks",
+       "text": "Risk heat maps and status reports built from live data."
+      },
+      {
+       "title": "Frameworks mapped once",
+       "text": "Map one control to several frameworks, such as [frameworks you support]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your framework and team size."
+      },
+      {
+       "title": "Live demo",
+       "text": "We show the tool set up for a company like yours."
+      },
+      {
+       "title": "Trial and import",
+       "text": "Import your existing register and try it with your team."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from risk or compliance managers about time saved, with role and company type, plus your security certifications as [your certifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can we import our current spreadsheets?",
+       "text": "Yes, we help import your existing risk register and controls."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Priced by users and modules. We quote after the demo."
+      },
+      {
+       "title": "Where is our data held?",
+       "text": "In [your hosting region], with access controls and audit logs."
+      },
+      {
+       "title": "How long does setup take?",
+       "text": "It depends on how much you import. We agree a setup plan after the demo."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it with your own frameworks",
+     "text": "The demo is free with no obligation. We reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book your GRC software demo",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "legal_25.compliance_technology.legal_technology": [
+  {
+   "key": "legal_tech_demo",
+   "goal": "Book a legal tech demo",
+   "title": "Legal technology for law firms and in-house legal teams",
+   "description": "Matter management, document automation and contract tracking that cut admin time for lawyers, set up around how your team works.",
+   "thanks": "Thanks. We will reply [within 1 working day] to book a demo. Tell us your practice areas and current tools so we show the right workflow.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Spend less time on admin and more on legal work",
+     "text": "For small law firms and in-house teams buried in documents and email. See matters, templates and deadlines in one place.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Where legal teams lose time",
+     "text": "Lawyers retype the same clauses into new documents every week. Contract renewal dates live in someone's calendar.\n\nAnd requests from the business arrive by email, so nobody can see what is open or overdue."
+    },
+    {
+     "type": "features",
+     "heading": "What the software does for your team",
+     "items": [
+      {
+       "title": "Documents drafted from templates",
+       "text": "Answer a few questions and get a first draft with the right clauses."
+      },
+      {
+       "title": "Every matter in one place",
+       "text": "Documents, emails, tasks and deadlines held against the matter."
+      },
+      {
+       "title": "Contract dates you will not miss",
+       "text": "Renewal and notice dates pulled into a calendar with reminders."
+      },
+      {
+       "title": "A front door for legal requests",
+       "text": "The business submits requests through one form, so you can see workload and priorities."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your team size and practice areas."
+      },
+      {
+       "title": "Live demo",
+       "text": "We show the workflow that fits your team."
+      },
+      {
+       "title": "Pilot",
+       "text": "Try it on real matters with a small group."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from partners or heads of legal about hours saved, with role and firm type, plus your security credentials as [your certifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Does it work with Word and Outlook?",
+       "text": "It works with [your supported tools]. We will show this in the demo."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Priced per user per month. We quote after the demo."
+      },
+      {
+       "title": "Is client data secure and confidential?",
+       "text": "Data is held in [your hosting region] with access controls, encryption and audit logs."
+      },
+      {
+       "title": "How long does it take to get going?",
+       "text": "A small team can start with templates quickly. Larger rollouts are planned with you."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it before you decide",
+     "text": "The demo is free and there is no obligation. We reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book your legal tech demo",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

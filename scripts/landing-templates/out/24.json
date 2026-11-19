@@ -1,0 +1,2349 @@
+{
+ "nonprofit_24.charities_foundations.charitable_organizations": [
+  {
+   "key": "start_giving",
+   "goal": "Start a monthly gift",
+   "title": "Give monthly to [your cause] and see where every gift goes",
+   "description": "Set up a monthly gift to [your charity] in a few clicks. Change or pause it any time, and get a plain update on what your support paid for.",
+   "thanks": "Thank you. We will email you within [1 working day] with a secure link to set your monthly amount, plus our latest update from [your project]. You can change or stop your gift at any time by replying to that email.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Help [your cause] every month without thinking about it",
+     "text": "For people who want their giving to add up. Start with any amount, pause whenever you need to.",
+     "button": "Start my monthly gift"
+    },
+    {
+     "type": "text",
+     "heading": "You want to give, but you want to know it matters",
+     "text": "You have given before and never heard back. Or you got a stream of appeals asking for more, with no word on what your last gift did.\n\nYou also want to change your amount or stop without a phone call or a guilt trip. Most charities make that harder than it should be."
+    },
+    {
+     "type": "features",
+     "heading": "What monthly giving with us looks like",
+     "items": [
+      {
+       "title": "You see what your money did",
+       "text": "Every [quarter] you get a short update from [your project]: what was done, where, and what is next."
+      },
+      {
+       "title": "You stay in control",
+       "text": "Change your amount, skip a month or stop by replying to one email."
+      },
+      {
+       "title": "Steady gifts let us plan",
+       "text": "Regular income lets [your charity] commit to [your programme] months ahead instead of chasing one-off appeals."
+      },
+      {
+       "title": "Fewer appeals in your inbox",
+       "text": "Monthly donors get updates, not repeated asks for more."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your name and email. No payment details on this page."
+      },
+      {
+       "title": "Choose your amount",
+       "text": "We send a secure link where you pick a monthly amount and payment method."
+      },
+      {
+       "title": "Get your first update",
+       "text": "Within [your timeframe] you receive your first report from the work you are funding."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Why people give to [your charity]",
+     "text": "Add 2-3 short quotes from current donors or volunteers with first name and town, a photo from [your project], and your charity registration number.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much should I give?",
+       "text": "Any amount helps. Most people choose what they would not miss each month. You set it, and you can change it later."
+      },
+      {
+       "title": "Can I stop at any time?",
+       "text": "Yes. Reply to any of our emails or use the link in your receipt. There is no notice period."
+      },
+      {
+       "title": "How much of my gift reaches the work?",
+       "text": "We publish our accounts at [your link]. Ask us and we will tell you how [your charity] spends each donation."
+      },
+      {
+       "title": "Can you claim tax relief on my gift?",
+       "text": "Depending on where you live, [your tax relief scheme] may apply. We will explain what you need to do when you set up your gift."
+      },
+      {
+       "title": "Will you share my details?",
+       "text": "No. We use your details only to manage your gift and send updates you agreed to."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start small. Change your mind any time.",
+     "text": "Sending this form commits you to nothing. We reply [within 1 working day] with a link, and you choose the amount only when you are ready.",
+     "button": "Start my monthly gift"
+    },
+    {
+     "type": "form",
+     "heading": "Start your monthly gift to [your cause]",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Start my monthly gift",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.charities_foundations.development_ngos": [
+  {
+   "key": "partner_enquiry",
+   "goal": "Discuss a partnership",
+   "title": "Partner with [your NGO] on long-term development projects in [your region]",
+   "description": "For funders, companies and institutions looking for a delivery partner on livelihoods, water, education or health programmes in [your region]. Ask for our project portfolio.",
+   "thanks": "Thank you. Our partnerships lead will reply [within 2 working days] with our current project portfolio for [your region] and suggest a short call to understand your funding priorities and reporting needs.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A delivery partner that is still there after the funding ends",
+     "text": "For funders and companies backing development work in [your region]. Get our project portfolio and a call with the team that runs it.",
+     "button": "Send me the portfolio"
+    },
+    {
+     "type": "text",
+     "heading": "Funding development work is easy. Seeing it last is not",
+     "text": "You have funded projects that looked good at handover and were gone two years later. Wells that broke, training nobody used, groups that folded when the grant stopped.\n\nAnd your board wants evidence, but partners send glossy reports with no baseline, no local ownership and no honest account of what failed."
+    },
+    {
+     "type": "features",
+     "heading": "How we run development programmes",
+     "items": [
+      {
+       "title": "Communities own it from day one",
+       "text": "Local committees in [your region] plan, co-fund and manage each project, so it does not depend on us to keep running."
+      },
+      {
+       "title": "Baselines before we start",
+       "text": "We measure the starting point with the community, so later reports compare like with like."
+      },
+      {
+       "title": "Reports your board can use",
+       "text": "Budget against spend, activities against plan, and what did not work, in the format and timing you need."
+      },
+      {
+       "title": "Local staff, local knowledge",
+       "text": "Our field teams are from [your region] and work in [your languages]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your organisation and the themes or places you fund."
+      },
+      {
+       "title": "Get our portfolio",
+       "text": "We share current and past projects that match, with budgets and reports."
+      },
+      {
+       "title": "Shape a project together",
+       "text": "We agree scope, targets and reporting, then start with the community."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the work, not the logo",
+     "text": "Add photos and a short case study from [your project], a quote from a community committee member with first name and village, and links to your published accounts and audits.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which countries and themes do you work in?",
+       "text": "We work in [your countries] on [your themes]. If your interest is elsewhere we will tell you honestly and may suggest another partner."
+      },
+      {
+       "title": "What is the minimum funding size?",
+       "text": "It depends on the project. Our typical range is [your range]. We also co-fund with other partners."
+      },
+      {
+       "title": "How do you report?",
+       "text": "We agree the format with you: usually [quarterly] narrative and financial reports plus field visits on request."
+      },
+      {
+       "title": "Can our staff visit?",
+       "text": "Yes. We arrange visits with community consent and in line with local safety advice."
+      },
+      {
+       "title": "How do you handle safeguarding and fraud risk?",
+       "text": "Our policies are at [your link]. We share them and our audit reports before any agreement."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A conversation, not a contract",
+     "text": "Asking for the portfolio commits you to nothing. We reply [within 2 working days] and only suggest projects that fit what you fund.",
+     "button": "Send me the portfolio"
+    },
+    {
+     "type": "form",
+     "heading": "Get our project portfolio for [your region]",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Send me the portfolio",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.charities_foundations.educational_foundations": [
+  {
+   "key": "apply_or_fund",
+   "goal": "Ask about scholarships or funding",
+   "title": "Scholarships and school funding from [your foundation]: find out how to apply",
+   "description": "Students, families and schools in [your area]: check if you are eligible for support from [your foundation] and get the application guide and deadlines.",
+   "thanks": "Thank you. We will email you the eligibility guide and the next deadline [within 2 working days]. If you asked a question, a member of our grants team will answer it in the same email.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Pay for your education without guessing if you qualify",
+     "text": "For students and schools in [your area]. Get the eligibility guide and deadlines before you spend hours on an application.",
+     "button": "Send me the guide"
+    },
+    {
+     "type": "text",
+     "heading": "Applying for funding should not feel like a second exam",
+     "text": "You find a scholarship, then lose an evening to a long form only to learn you were never eligible. Or deadlines change and nobody tells you.\n\nFamilies and schools also hear nothing back for months, with no idea if the application was even read."
+    },
+    {
+     "type": "features",
+     "heading": "What makes applying to us simpler",
+     "items": [
+      {
+       "title": "Know before you apply",
+       "text": "A one-page eligibility check tells you in minutes whether to go ahead."
+      },
+      {
+       "title": "Clear deadlines",
+       "text": "We email you the dates for the next round and remind you before they close."
+      },
+      {
+       "title": "A person to ask",
+       "text": "Our grants team answers questions by email before you submit."
+      },
+      {
+       "title": "A decision date you can plan around",
+       "text": "Every round has a published decision date, [your timeframe] after closing."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us if you are a student, parent or school."
+      },
+      {
+       "title": "Get the guide",
+       "text": "Check eligibility and see what documents you need for the next round."
+      },
+      {
+       "title": "Apply and hear back",
+       "text": "Submit by the deadline and get a decision by the published date."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let past recipients speak",
+     "text": "Add 2-3 short stories from past scholarship holders or schools, with first name and what they studied or built, and photos with their permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who can apply?",
+       "text": "Support is for [your eligibility: age, area, field of study]. The guide sets it out in full."
+      },
+      {
+       "title": "How much funding is available?",
+       "text": "Awards depend on the round and need. See [your link] for current amounts."
+      },
+      {
+       "title": "Do I have to pay anything back?",
+       "text": "Our scholarships are [grants / loans]. The guide explains any conditions."
+      },
+      {
+       "title": "What if I miss the deadline?",
+       "text": "We run [your number of] rounds a year. We will email you the next one."
+      },
+      {
+       "title": "Can schools apply for equipment or programmes?",
+       "text": "Yes, if they meet [your criteria]. Mention you are a school in the form and we send the school guide."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Checking costs you nothing",
+     "text": "You get the guide and dates by email. No obligation to apply, and we reply [within 2 working days].",
+     "button": "Send me the guide"
+    },
+    {
+     "type": "form",
+     "heading": "Get the eligibility guide and next deadline",
+     "fields": [
+      "name",
+      "email",
+      "message"
+     ],
+     "button": "Send me the guide",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.charities_foundations.environmental_ngos": [
+  {
+   "key": "join_action",
+   "goal": "Join a local action",
+   "title": "Join [your NGO] on hands-on nature projects near [your area]",
+   "description": "Plant trees, clean rivers and survey wildlife with [your NGO]. Sign up for the next local action day. No experience needed, tools provided.",
+   "thanks": "Thanks for signing up. We will email the next action dates near you [within 2 working days], with the meeting point, what to wear and how long it runs. Reply to that email to pick a date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Do something real for nature near you this month",
+     "text": "For people tired of only signing petitions. Join a local action day with [your NGO]. Tools and training provided.",
+     "button": "Sign me up"
+    },
+    {
+     "type": "text",
+     "heading": "You care about the environment but do not know where to start",
+     "text": "News about climate and nature leaves you feeling powerless. Online campaigns ask for clicks and money, and you never see the result.\n\nLocal groups can be hard to find, and you worry you will turn up without the right gear or knowledge."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from an action day",
+     "items": [
+      {
+       "title": "Visible results",
+       "text": "You leave with trees in the ground, a cleaner riverbank or wildlife records that feed into [your survey]."
+      },
+      {
+       "title": "No experience needed",
+       "text": "A team leader shows you what to do and why it matters on that site."
+      },
+      {
+       "title": "Kit provided",
+       "text": "Gloves, tools and refreshments are there. Bring weather clothing and water."
+      },
+      {
+       "title": "Pick your level",
+       "text": "Short family sessions, full days, or regular roles like site monitor."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your name, email and nearest area."
+      },
+      {
+       "title": "Pick a date",
+       "text": "We send upcoming actions near you. Choose one that fits."
+      },
+      {
+       "title": "Turn up and get stuck in",
+       "text": "Meet the team, get a short briefing, and start work."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the sites, before and after",
+     "text": "Add before-and-after photos from your sites, a quote from a regular volunteer with first name and town, and what your group has planted, cleared or recorded, in your own verified figures.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need to be fit?",
+       "text": "Most tasks can be done at your own pace. Tell us any needs and we will suggest the right role."
+      },
+      {
+       "title": "Can I bring my children?",
+       "text": "Yes, at family sessions. Children under [your age] must come with an adult."
+      },
+      {
+       "title": "Is there a cost?",
+       "text": "Action days are free. Donations are welcome but never expected."
+      },
+      {
+       "title": "What if the weather is bad?",
+       "text": "We go ahead in light rain. If we cancel, we email you by [your time] on the day."
+      },
+      {
+       "title": "Can my company volunteer as a team?",
+       "text": "Yes. Mention it in the form and we will send team day options."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "One morning, no long commitment",
+     "text": "Signing up only gets you the dates. You choose if and when to come, and we reply [within 2 working days].",
+     "button": "Sign me up"
+    },
+    {
+     "type": "form",
+     "heading": "Get the next action dates near you",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Sign me up",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.charities_foundations.foundations": [
+  {
+   "key": "grant_enquiry",
+   "goal": "Ask about a grant",
+   "title": "Grants from [your foundation] for organisations working on [your focus]",
+   "description": "Charities and community groups working on [your focus] in [your area]: check if your project fits our funding priorities before you write a full application.",
+   "thanks": "Thank you. A grants officer will read your project summary and reply [within 5 working days] to say whether it fits our current priorities, and if so, send the application pack and deadline.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Find out if your project fits before you write the bid",
+     "text": "For charities and community groups working on [your focus]. Send a short summary and we will tell you honestly if it fits.",
+     "button": "Check my project"
+    },
+    {
+     "type": "text",
+     "heading": "Grant applications eat time small teams do not have",
+     "text": "You spend days on a bid, wait months, then get a standard rejection with no reason. Priorities are vague, so you never know if it was worth trying.\n\nWhen you are funded, reporting forms can ask for more than the grant was worth."
+    },
+    {
+     "type": "features",
+     "heading": "How we try to fund differently",
+     "items": [
+      {
+       "title": "A quick fit check first",
+       "text": "Send a short summary. We tell you whether to apply before you write anything long."
+      },
+      {
+       "title": "Clear priorities",
+       "text": "Our priorities for this round are [your focus areas], written in plain language."
+      },
+      {
+       "title": "Feedback when we say no",
+       "text": "Unsuccessful applicants get a short reason so the next bid is easier."
+      },
+      {
+       "title": "Proportionate reporting",
+       "text": "Light reporting for small grants, agreed at the start."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send a short summary",
+       "text": "Tell us your organisation and the project in a few lines."
+      },
+      {
+       "title": "Get our answer",
+       "text": "A grants officer replies on fit and sends the pack if it matches."
+      },
+      {
+       "title": "Apply and hear back",
+       "text": "Submit by the deadline and get a decision by [your decision date]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show who you have funded",
+     "text": "Add short case studies from grantees with their permission, your grants register or annual report link, and a quote from a grantee about the process.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who can apply?",
+       "text": "Registered charities and community groups in [your area] working on [your focus]. See [your link] for full criteria."
+      },
+      {
+       "title": "How big are the grants?",
+       "text": "Grant sizes vary by round. Current ranges are at [your link]."
+      },
+      {
+       "title": "Do you fund core costs?",
+       "text": "[Yes / In some cases]. Tell us in the summary what you need funding for."
+      },
+      {
+       "title": "How long does a decision take?",
+       "text": "Usually [your timeframe] after the round closes."
+      },
+      {
+       "title": "Can we apply again if refused?",
+       "text": "Yes. We will tell you whether to wait a round."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A short summary costs you nothing",
+     "text": "No forms to download yet. We reply [within 5 working days] and only ask for a full bid if your project fits.",
+     "button": "Check my project"
+    },
+    {
+     "type": "form",
+     "heading": "Send your project for a fit check",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Check my project",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.charities_foundations.healthcare_foundations": [
+  {
+   "key": "support_request",
+   "goal": "Ask about support",
+   "title": "Support from [your foundation] for patients and families affected by [your condition]",
+   "description": "Patients, carers and families living with [your condition]: ask about our support services, grants and information. A member of our team will get back to you.",
+   "thanks": "Thank you for getting in touch. A member of our support team will reply [within 2 working days] with information about the services and grants that may help, and how to apply. We do not give medical advice. If you need urgent care, contact [your local emergency number].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Practical help when [your condition] changes your life",
+     "text": "For patients, carers and families. Ask about support services and hardship grants. A real person reads every message.",
+     "button": "Ask about my support"
+    },
+    {
+     "type": "text",
+     "heading": "A diagnosis brings questions nobody seems to answer",
+     "text": "Doctors focus on treatment, but you are left with the rest: travel costs, time off work, explaining it to your children, finding others who understand.\n\nSearching online gives you a mix of fear and adverts, and charity websites often send you round in circles."
+    },
+    {
+     "type": "features",
+     "heading": "How we can help",
+     "items": [
+      {
+       "title": "A named contact",
+       "text": "One person from our team helps you find what is relevant, so you do not repeat your story."
+      },
+      {
+       "title": "Hardship grants",
+       "text": "Help with costs linked to [your condition], such as [travel / equipment], for those who meet [your criteria]."
+      },
+      {
+       "title": "Information you can trust",
+       "text": "Plain-language guides reviewed by [your qualifications], to read alongside your care team's advice."
+      },
+      {
+       "title": "Peer support",
+       "text": "Groups and online meetups with others affected by [your condition]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us briefly what you need. Share only what you are comfortable with."
+      },
+      {
+       "title": "Hear from our team",
+       "text": "We reply with the services and grants that fit your situation."
+      },
+      {
+       "title": "Get support",
+       "text": "Join a group, apply for a grant, or speak to our team."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let families tell it",
+     "text": "Add 2-3 short quotes from people you have supported, with first name only and their permission, and your charity registration number.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you give medical advice?",
+       "text": "No. We share information and support. Please speak to your doctor or care team about treatment."
+      },
+      {
+       "title": "Who is eligible for grants?",
+       "text": "Grants are for [your criteria]. We will check this with you before you apply."
+      },
+      {
+       "title": "Is there a cost?",
+       "text": "Our support services are free."
+      },
+      {
+       "title": "Will my information be kept private?",
+       "text": "Yes. We use it only to support you and never share it without your permission."
+      },
+      {
+       "title": "Can carers contact you too?",
+       "text": "Yes. Support is for anyone affected, including partners, parents and children."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking is free and confidential",
+     "text": "There is no obligation. We reply [within 2 working days], and you decide what support to take up.",
+     "button": "Ask about my support"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us what would help",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Ask about my support",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.charities_foundations.humanitarian_organizations": [
+  {
+   "key": "emergency_gift",
+   "goal": "Give to the emergency response",
+   "title": "Give to the [your organisation] emergency response in [crisis location]",
+   "description": "Your gift funds [water, food, shelter] for families affected by [crisis] in [crisis location]. Get updates on how your money is used on the ground.",
+   "thanks": "Thank you. We will email you a secure link to complete your gift [within 1 working day], followed by updates from our team in [crisis location] on what has been delivered.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get water, food and shelter to families in [crisis location]",
+     "text": "Your gift goes to the [your organisation] response team already working there. You will hear back on what it delivered.",
+     "button": "Make my gift"
+    },
+    {
+     "type": "text",
+     "heading": "In a crisis, you want to help but worry where money goes",
+     "text": "Images on the news make you want to act, but there are dozens of appeals and no way to tell which ones reach people.\n\nYou also hear about aid stuck in warehouses or swallowed by overheads, and you never hear what happened after you gave."
+    },
+    {
+     "type": "features",
+     "heading": "How your gift is used",
+     "items": [
+      {
+       "title": "Teams already in place",
+       "text": "Our staff and local partners in [crisis location] are distributing [your aid] now."
+      },
+      {
+       "title": "Updates from the field",
+       "text": "You get short reports on what was delivered and where, as it happens."
+      },
+      {
+       "title": "Open accounts",
+       "text": "Our spending on this response is published at [your link]."
+      },
+      {
+       "title": "Unspent funds go to the next need",
+       "text": "If this appeal is over-funded, we tell you and explain how the rest is used."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Leave your name and email. No card details here."
+      },
+      {
+       "title": "Complete your gift",
+       "text": "Use our secure link to choose an amount."
+      },
+      {
+       "title": "Follow the response",
+       "text": "Get updates on deliveries and the next phase."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the response itself",
+     "text": "Add recent photos and a short field report from [crisis location] with consent of those pictured, and your charity registration and audit links.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How quickly does money reach the field?",
+       "text": "Funds are released to the response [within your timeframe]. Our update emails show when supplies arrive."
+      },
+      {
+       "title": "Can I choose where my gift goes?",
+       "text": "This appeal funds the [crisis] response. For other work, see [your link]."
+      },
+      {
+       "title": "Is my gift tax-deductible?",
+       "text": "It may be, depending on where you live. We send a receipt for [your tax scheme]."
+      },
+      {
+       "title": "Can I give supplies instead of money?",
+       "text": "Usually money is faster and cheaper to deliver. If we need specific items, we say so at [your link]."
+      },
+      {
+       "title": "Will you keep asking me for more?",
+       "text": "You will get updates. You can opt out of appeals at any time."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Every gift is accounted for",
+     "text": "Leaving your details commits you to nothing. We send the secure link [within 1 working day] and you decide the amount.",
+     "button": "Make my gift"
+    },
+    {
+     "type": "form",
+     "heading": "Give to the [crisis] response",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Make my gift",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.charities_foundations.international_aid_organizations": [
+  {
+   "key": "institutional_partnership",
+   "goal": "Request a partnership call",
+   "title": "Programme delivery partner for [your sectors] in [your countries]",
+   "description": "Donor agencies, foundations and companies: work with [your organisation] to deliver aid programmes in [your countries]. Request a call with our partnerships team.",
+   "thanks": "Thank you. Our partnerships team will reply [within 2 working days] with a capability statement for [your countries] and proposed times for a call to discuss your programme.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Programmes delivered on time, on budget, in hard places",
+     "text": "For donor agencies, foundations and companies funding work in [your countries]. Get our capability statement and a call with our team.",
+     "button": "Book my partnership call"
+    },
+    {
+     "type": "text",
+     "heading": "Delivering aid across borders is full of risk",
+     "text": "Your partner in-country changes staff every six months. Logistics slip, customs hold up supplies, and compliance gaps surface only at audit.\n\nYou need a partner that can report to your standards and still work where access is hard."
+    },
+    {
+     "type": "features",
+     "heading": "What we bring to a programme",
+     "items": [
+      {
+       "title": "Country offices",
+       "text": "Registered presence and local teams in [your countries], with access agreements in place."
+      },
+      {
+       "title": "Supply chain and logistics",
+       "text": "Procurement, warehousing and last-mile delivery managed by our own staff."
+      },
+      {
+       "title": "Donor-grade compliance",
+       "text": "Financial controls, audits and safeguarding aligned to [your donor standards]."
+      },
+      {
+       "title": "Consortium experience",
+       "text": "We can lead or join consortia and sub-grant to local partners."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your organisation and the programme you have in mind."
+      },
+      {
+       "title": "Get our capability statement",
+       "text": "We send country, sector and compliance details."
+      },
+      {
+       "title": "Plan the programme together",
+       "text": "A call to scope design, budget and reporting."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show track record the safe way",
+     "text": "Add a short list of past programmes with donor permission, country photos, and links to your audits, annual report and safeguarding policy.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which countries do you work in?",
+       "text": "We have offices in [your countries] and partners in [other countries]."
+      },
+      {
+       "title": "Can you meet our donor rules?",
+       "text": "We work to [your donor standards]. Tell us yours and we will confirm before going further."
+      },
+      {
+       "title": "What size of programme do you take on?",
+       "text": "Typically [your range], alone or in consortium."
+      },
+      {
+       "title": "How do you manage security risk?",
+       "text": "We have a security plan for each country. We share it under confidentiality."
+      },
+      {
+       "title": "How quickly can you start?",
+       "text": "It depends on the country and approvals. We will give an honest timeline on the call."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No obligation, just a first call",
+     "text": "Asking for the statement commits you to nothing. We reply [within 2 working days].",
+     "button": "Book my partnership call"
+    },
+    {
+     "type": "form",
+     "heading": "Get our capability statement",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my partnership call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.charities_foundations.research_foundations": [
+  {
+   "key": "research_funding",
+   "goal": "Get funding call details",
+   "title": "Research funding from [your foundation] for work on [your research area]",
+   "description": "Researchers and institutions working on [your research area]: get details of open funding calls, eligibility and deadlines from [your foundation].",
+   "thanks": "Thank you. We will email you the open calls, eligibility rules and deadlines [within 2 working days]. If you sent a question about fit, our research programme team will answer it in that email.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Fund your next study in [your research area]",
+     "text": "For academic and independent researchers. Get open calls, eligibility and deadlines in one email, and ask about fit before you apply.",
+     "button": "Send me open calls"
+    },
+    {
+     "type": "text",
+     "heading": "Finding the right funder takes time away from research",
+     "text": "Calls are scattered, eligibility is buried in long PDFs, and you only discover a mismatch after drafting a proposal.\n\nReview takes months, with little feedback when you are turned down."
+    },
+    {
+     "type": "features",
+     "heading": "How we support researchers",
+     "items": [
+      {
+       "title": "Focused calls",
+       "text": "Each call states the questions we want answered in [your research area]."
+      },
+      {
+       "title": "Early fit check",
+       "text": "Send a short abstract and we tell you if it fits before you write the full proposal."
+      },
+      {
+       "title": "Published review timelines",
+       "text": "Decision dates are set at launch so you can plan your project."
+      },
+      {
+       "title": "Reviewer feedback",
+       "text": "Unsuccessful applicants get review comments."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your institution and research topic."
+      },
+      {
+       "title": "Get the open calls",
+       "text": "We send calls, rules and dates that fit."
+      },
+      {
+       "title": "Apply and get a decision",
+       "text": "Submit a proposal and receive a decision with feedback."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show what you funded",
+     "text": "Add a list of funded projects and publications with researchers' permission, your peer review process, and your grants register link.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who can apply?",
+       "text": "Researchers at [your eligible institutions / countries]. Full rules are in each call."
+      },
+      {
+       "title": "Do you fund early-career researchers?",
+       "text": "[Yes, through your scheme]. See the call for details."
+      },
+      {
+       "title": "Can you fund overheads?",
+       "text": "Our policy on indirect costs is at [your link]."
+      },
+      {
+       "title": "How is review done?",
+       "text": "Proposals go to [your review process]. Conflicts of interest are declared."
+      },
+      {
+       "title": "Who owns the results?",
+       "text": "Our terms on data and publication are at [your link]. We support open publication where possible."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask before you write",
+     "text": "Getting call details commits you to nothing, and we reply [within 2 working days].",
+     "button": "Send me open calls"
+    },
+    {
+     "type": "form",
+     "heading": "Get open research calls",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Send me open calls",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.community_faith.advocacy_organizations": [
+  {
+   "key": "join_campaign",
+   "goal": "Join the campaign",
+   "title": "Join the [your organisation] campaign for [your issue] in [your area]",
+   "description": "Add your name to the campaign for [your issue]. Get clear actions you can take in minutes, and hear when decision makers respond.",
+   "thanks": "Thank you for joining. We will email you [within 1 working day] with the first action you can take and what the campaign is asking decision makers to do. You will hear from us only when there is something useful to do or report.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Make [your issue] impossible for decision makers to ignore",
+     "text": "For people in [your area] who want change, not just outrage. Join the campaign and get one clear action at a time.",
+     "button": "Add my name"
+    },
+    {
+     "type": "text",
+     "heading": "You care, but campaigns often feel like shouting into the void",
+     "text": "You sign petitions and never hear what happened. Emails flood in asking for money, with little sign that anything moved.\n\nIt is also hard to know who actually decides on [your issue] and what would change their mind."
+    },
+    {
+     "type": "features",
+     "heading": "How this campaign works",
+     "items": [
+      {
+       "title": "One clear ask",
+       "text": "We are asking [your decision maker] to [your specific change]. Every action points at that."
+      },
+      {
+       "title": "Actions that take minutes",
+       "text": "Pre-written emails, meeting dates and consultation replies you can adapt in your own words."
+      },
+      {
+       "title": "Reports back",
+       "text": "When a council, minister or company responds, we tell you what they said."
+      },
+      {
+       "title": "Local groups",
+       "text": "Meet others in [your area] working on the same issue."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Add your name, email and area."
+      },
+      {
+       "title": "Take your first action",
+       "text": "We send one short, specific action."
+      },
+      {
+       "title": "See what changes",
+       "text": "Get updates when decision makers respond."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show campaign momentum honestly",
+     "text": "Add a short timeline of what the campaign has achieved, links to press coverage, and a quote from a local supporter with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this party political?",
+       "text": "We are [non-partisan / your stance]. We work with anyone willing to act on [your issue]."
+      },
+      {
+       "title": "What will you do with my details?",
+       "text": "Use them to send campaign actions and updates. We never sell or share them."
+      },
+      {
+       "title": "Do I have to donate?",
+       "text": "No. Donations help, but taking action is free."
+      },
+      {
+       "title": "How often will you email me?",
+       "text": "Only when there is an action or a result, usually [your frequency]."
+      },
+      {
+       "title": "Can I leave the campaign?",
+       "text": "Yes. Unsubscribe from any email in one click."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Joining takes a minute and costs nothing",
+     "text": "No donation needed. We send your first action [within 1 working day], and you choose what to do.",
+     "button": "Add my name"
+    },
+    {
+     "type": "form",
+     "heading": "Add your name to the campaign",
+     "fields": [
+      "name",
+      "email",
+      "message"
+     ],
+     "button": "Add my name",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.community_faith.community_organizations": [
+  {
+   "key": "get_involved",
+   "goal": "Get involved locally",
+   "title": "Get involved with [your organisation] in [your neighbourhood]",
+   "description": "Activities, help and volunteering in [your neighbourhood]. Tell us what you are looking for and we will point you to the right group or service.",
+   "thanks": "Thanks for getting in touch. Someone from [your organisation] will reply [within 2 working days] with the activities or support that match what you told us, including times and where to find us.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Find your people and your place in [your neighbourhood]",
+     "text": "For residents of all ages. Clubs, help with everyday problems and ways to give a few hours. Tell us what you need.",
+     "button": "Find my place"
+    },
+    {
+     "type": "text",
+     "heading": "Living somewhere is not the same as belonging there",
+     "text": "You may know your street but not your neighbours. Notices for local clubs get lost, and you are not sure if anything is meant for someone like you.\n\nWhen you need help with a form, a bill or a lonely week, it is hard to know where to start."
+    },
+    {
+     "type": "features",
+     "heading": "What happens at [your organisation]",
+     "items": [
+      {
+       "title": "Something for each age",
+       "text": "Toddler groups, youth sessions, adult classes and lunch clubs at [your venue]."
+      },
+      {
+       "title": "Help with everyday problems",
+       "text": "Drop-in support with forms, benefits and letters from trained volunteers."
+      },
+      {
+       "title": "Ways to give back",
+       "text": "Volunteer an hour a week or help at one event."
+      },
+      {
+       "title": "A room for your group",
+       "text": "Book space at [your venue] for your own local activity."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what you are looking for."
+      },
+      {
+       "title": "Hear back from us",
+       "text": "We send matching activities, times and contacts."
+      },
+      {
+       "title": "Come along",
+       "text": "Drop in, meet the team and see if it fits."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the community, not the logo",
+     "text": "Add photos from recent sessions with permission, a quote from a regular with first name, and your weekly timetable.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I have to live in [your neighbourhood]?",
+       "text": "Most activities are for local residents, but everyone is welcome to ask."
+      },
+      {
+       "title": "Is it free?",
+       "text": "Many activities are free. Some charge a small fee of [your price] to cover costs."
+      },
+      {
+       "title": "Is the venue accessible?",
+       "text": "[Your accessibility details]. Tell us your needs and we will help."
+      },
+      {
+       "title": "I do not speak much English. Can I come?",
+       "text": "Yes. We have volunteers who speak [your languages]."
+      },
+      {
+       "title": "Can I just turn up?",
+       "text": "Many sessions are drop-in. Some need booking. We will tell you which."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No sign-up fees, no pressure",
+     "text": "Just tell us what you want. We reply [within 2 working days] and you decide what to try.",
+     "button": "Find my place"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us what you are looking for",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Find my place",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.community_faith.funeral_services": [
+  {
+   "key": "arrange_funeral",
+   "goal": "Arrange a funeral or plan ahead",
+   "title": "Funeral arrangements in [your area], explained clearly and calmly",
+   "description": "Arrange a funeral or plan your own with [your funeral home]. Clear itemised costs, guidance on every step, and someone to call any time.",
+   "thanks": "Thank you. A funeral arranger will call you back [within your response time] at the number you gave. If someone has died and you need us now, please call [your phone number] at any hour.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A funeral that honours them, without hidden costs or pressure",
+     "text": "For families arranging a funeral now or planning ahead in [your area]. Get an itemised estimate and a calm call back.",
+     "button": "Request my call back"
+    },
+    {
+     "type": "text",
+     "heading": "When someone dies, everything happens at once",
+     "text": "You are grieving and suddenly have dozens of decisions to make, often within days. Paperwork, family wishes and costs all land on you.\n\nMany families feel rushed, upsold, or surprised by the final bill."
+    },
+    {
+     "type": "features",
+     "heading": "How we support you",
+     "items": [
+      {
+       "title": "An itemised estimate",
+       "text": "Every cost listed in writing before you agree, including third-party fees like [cremation / burial fees]."
+      },
+      {
+       "title": "One arranger throughout",
+       "text": "The same person guides you from first call to the day itself."
+      },
+      {
+       "title": "Your beliefs and wishes",
+       "text": "Religious, non-religious and cultural services, including [your traditions]."
+      },
+      {
+       "title": "Paperwork handled",
+       "text": "We help with registration steps, notices and coordinating with [cemetery / crematorium]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form or call",
+       "text": "Leave your number, or call [your phone number] at any hour."
+      },
+      {
+       "title": "Talk it through",
+       "text": "An arranger explains options and sends an itemised estimate."
+      },
+      {
+       "title": "We take care of the rest",
+       "text": "We arrange each detail and keep you informed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show care through families' words",
+     "text": "Add 2-3 short thank-you messages from families with permission and first name only, photos of your premises and vehicles, and your membership of [your trade association].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a funeral cost?",
+       "text": "It depends on your choices. We give you an itemised estimate in writing, with our prices at [your link]."
+      },
+      {
+       "title": "Someone has just died. What should I do first?",
+       "text": "Call us on [your phone number] at any time. We will explain the first steps and can collect your loved one when you are ready."
+      },
+      {
+       "title": "Can I plan my own funeral?",
+       "text": "Yes. We can record your wishes and explain options for paying ahead through [your plan provider]."
+      },
+      {
+       "title": "Do you offer direct cremation?",
+       "text": "[Yes / Your options]. We will explain what is and is not included."
+      },
+      {
+       "title": "Can we hold the service at our place of worship?",
+       "text": "Yes. We work with [your local places of worship] and other venues."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide in your own time",
+     "text": "A call back commits you to nothing. We will answer your questions honestly and give you an estimate in writing.",
+     "button": "Request my call back"
+    },
+    {
+     "type": "form",
+     "heading": "Request a call back from a funeral arranger",
+     "fields": [
+      "name",
+      "phone",
+      "email",
+      "message"
+     ],
+     "button": "Request my call back",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.community_faith.religious_organizations": [
+  {
+   "key": "visit_service",
+   "goal": "Plan a first visit",
+   "title": "Visit [your congregation] in [your area]: what to expect on your first visit",
+   "description": "Thinking about coming to [your place of worship]? Tell us you are coming and we will meet you, show you around and answer your questions.",
+   "thanks": "Thank you. Someone from [your congregation] will email you [within 2 working days] with service times, where to park, and the name of the person who will meet you at the door.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Come as you are, and someone will meet you",
+     "text": "For anyone curious about [your faith] or looking for a community in [your area]. Let us know you are visiting.",
+     "button": "Plan my visit"
+    },
+    {
+     "type": "text",
+     "heading": "Walking in for the first time can feel hard",
+     "text": "You are not sure what to wear, when to stand or sit, or whether people will notice you are new. Some places feel closed to outsiders.\n\nYou may also have questions about belief that you do not want to ask in front of a crowd."
+    },
+    {
+     "type": "features",
+     "heading": "What your first visit looks like",
+     "items": [
+      {
+       "title": "Someone to meet you",
+       "text": "A named member greets you, finds you a seat and explains what happens."
+      },
+      {
+       "title": "Plain guidance",
+       "text": "We tell you what to wear, how long the service lasts and what is in [your language]."
+      },
+      {
+       "title": "Children welcome",
+       "text": "[Your children's programme] runs during [your service time]."
+      },
+      {
+       "title": "Time to talk",
+       "text": "Stay after for [tea / food] and ask questions with no pressure."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us when you plan to come."
+      },
+      {
+       "title": "Get a welcome note",
+       "text": "Times, parking, and who will meet you."
+      },
+      {
+       "title": "Visit and meet us",
+       "text": "Come along and join in as much or little as you like."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the community warmly",
+     "text": "Add photos of gatherings with permission, a short welcome from [your leader], and a quote from a newer member with first name.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need to be a member to attend?",
+       "text": "No. Everyone is welcome at [your services]."
+      },
+      {
+       "title": "What should I wear?",
+       "text": "[Your dress guidance]. Most people come in everyday clothes."
+      },
+      {
+       "title": "Will I be asked for money?",
+       "text": "There is a collection, but visitors are not expected to give."
+      },
+      {
+       "title": "Is there parking or public transport?",
+       "text": "[Your parking and transport details]."
+      },
+      {
+       "title": "Can I talk to someone privately?",
+       "text": "Yes. Mention it on the form and [your leader] will arrange a time."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No commitment, just a welcome",
+     "text": "Telling us you are coming is all it takes. We reply [within 2 working days].",
+     "button": "Plan my visit"
+    },
+    {
+     "type": "form",
+     "heading": "Let us know you are coming",
+     "fields": [
+      "name",
+      "email",
+      "message"
+     ],
+     "button": "Plan my visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.community_faith.volunteer_organizations": [
+  {
+   "key": "volunteer_signup",
+   "goal": "Sign up to volunteer",
+   "title": "Volunteer with [your organisation] in [your area]: roles that fit your week",
+   "description": "Find a volunteer role that fits your time and skills. Tell us what you can offer and we will match you with a role and a short induction.",
+   "thanks": "Thank you for offering your time. Our volunteer coordinator will email you [within 2 working days] with roles that fit your availability, what each involves, and the next induction date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Give a few hours a week and see the difference you make",
+     "text": "For people with time, skills or both. Tell us what fits and we will match you to a role with training.",
+     "button": "Find my role"
+    },
+    {
+     "type": "text",
+     "heading": "You want to volunteer, but it is hard to find the right fit",
+     "text": "Some places ask for a fixed weekly commitment you cannot keep. Others take your details and never call back.\n\nYou also want to know you will be trained and that your time will be used well."
+    },
+    {
+     "type": "features",
+     "heading": "How volunteering with us works",
+     "items": [
+      {
+       "title": "Roles matched to you",
+       "text": "Driving, befriending, events, admin or skilled work like [your skilled roles]."
+      },
+      {
+       "title": "Flexible hours",
+       "text": "Regular slots, one-off events or remote tasks. You set the time."
+      },
+      {
+       "title": "Induction and support",
+       "text": "A short induction, a named coordinator and someone to call with questions."
+      },
+      {
+       "title": "Checks handled for you",
+       "text": "Where a role needs [background checks], we arrange them at no cost to you."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your availability and interests."
+      },
+      {
+       "title": "Get matched",
+       "text": "We suggest roles and an induction date."
+      },
+      {
+       "title": "Start volunteering",
+       "text": "Do your first session with support from the team."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let volunteers make the case",
+     "text": "Add 2-3 short quotes from volunteers with first name and role, and photos of volunteers at work with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much time do I need to give?",
+       "text": "As little as [your minimum] a month. Many roles are flexible."
+      },
+      {
+       "title": "Do I need experience?",
+       "text": "No for most roles. We train you."
+      },
+      {
+       "title": "Will I need a background check?",
+       "text": "Only for roles involving [vulnerable groups]. We arrange it."
+      },
+      {
+       "title": "Are expenses covered?",
+       "text": "We cover [your expenses policy], such as travel."
+      },
+      {
+       "title": "Can I volunteer as a group or company?",
+       "text": "Yes. Tell us in the form and we will suggest team days."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Offer your time without obligation",
+     "text": "You can say no to any role we suggest. We reply [within 2 working days].",
+     "button": "Find my role"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us how you would like to help",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Find my role",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.member_organizations.chambers_of_commerce": [
+  {
+   "key": "membership_enquiry",
+   "goal": "Ask about membership",
+   "title": "Join [your chamber]: connections, advice and a voice for business in [your area]",
+   "description": "Local businesses in [your area]: see what chamber membership includes, from networking events to export documents and policy lobbying. Request the membership pack.",
+   "thanks": "Thank you. Our membership team will email the membership pack [within 1 working day] and offer you a free place at our next networking event so you can see it first-hand.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Meet local businesses that buy from you and back you",
+     "text": "For owners and managers of businesses in [your area]. Get the membership pack and a guest place at our next event.",
+     "button": "Send me the membership pack"
+    },
+    {
+     "type": "text",
+     "heading": "Running a local business can be lonely",
+     "text": "You have nobody to ask about new rules, export paperwork or a tricky supplier. Networking events feel like sales pitches.\n\nAnd when local decisions affect trade, such as roads, parking or rates, nobody asks businesses like yours."
+    },
+    {
+     "type": "features",
+     "heading": "What members use most",
+     "items": [
+      {
+       "title": "Introductions that lead somewhere",
+       "text": "Regular events and direct introductions to members in [your sectors]."
+      },
+      {
+       "title": "Trade documents",
+       "text": "Certificates of origin and export paperwork through [your chamber service]."
+      },
+      {
+       "title": "Answers on rules",
+       "text": "Helplines and briefings on employment, tax and trade changes."
+      },
+      {
+       "title": "A voice with decision makers",
+       "text": "We put members' concerns to [your council / government] on issues like [your issue]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your business and what you need most."
+      },
+      {
+       "title": "Get the pack and a guest place",
+       "text": "See benefits, fees and the next event."
+      },
+      {
+       "title": "Join and start using it",
+       "text": "Become a member and get introductions straight away."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show members, with their permission",
+     "text": "Add 2-3 short quotes from member businesses with name, company and town, logos of members who agree, and photos from your events.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does membership cost?",
+       "text": "Fees depend on business size. Current rates are in the pack and at [your link]."
+      },
+      {
+       "title": "Is it worth it for a very small business?",
+       "text": "Tell us what you need and we will say honestly which benefits you would use."
+      },
+      {
+       "title": "Can I attend an event before joining?",
+       "text": "Yes. The pack includes a guest place."
+      },
+      {
+       "title": "Do you help with exporting?",
+       "text": "Yes, through [your export services]."
+      },
+      {
+       "title": "Can I cancel?",
+       "text": "Membership runs for [your term]. See our terms at [your link]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Look before you join",
+     "text": "The pack and guest place cost nothing and commit you to nothing. We reply [within 1 working day].",
+     "button": "Send me the membership pack"
+    },
+    {
+     "type": "form",
+     "heading": "Get the membership pack and a guest place",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone"
+     ],
+     "button": "Send me the membership pack",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.member_organizations.cooperatives": [
+  {
+   "key": "become_member",
+   "goal": "Become a member",
+   "title": "Become a member-owner of [your cooperative]",
+   "description": "Join [your cooperative] as a member-owner. Get a say in how it is run, a share of [benefits] and the [your products or services] you use anyway. Request the member guide.",
+   "thanks": "Thank you. We will email you the member guide, share terms and how voting works [within 2 working days]. A member of the team can answer questions before you join.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Own a share of the [your products or services] you already use",
+     "text": "For people and businesses in [your area] who want a fair deal and a vote. Get the member guide and share terms.",
+     "button": "Send me the member guide"
+    },
+    {
+     "type": "text",
+     "heading": "Most businesses you use do not answer to you",
+     "text": "Prices rise, services change and profits go to people you never meet. You have no say in any of it.\n\nCooperatives sound good, but you are unsure what owning a share actually means, or what you sign up to."
+    },
+    {
+     "type": "features",
+     "heading": "What being a member means",
+     "items": [
+      {
+       "title": "One member, one vote",
+       "text": "Every member votes on [your decisions] at the general meeting, whatever the size of their share."
+      },
+      {
+       "title": "Share of the surplus",
+       "text": "When there is a surplus, members may receive [your dividend or rebate rules]."
+      },
+      {
+       "title": "Better terms",
+       "text": "Members get [your member benefits]."
+      },
+      {
+       "title": "Clear rules",
+       "text": "Our rules are published at [your link], in plain language."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us who you are and your interest."
+      },
+      {
+       "title": "Read the guide",
+       "text": "See share terms, rights and duties."
+      },
+      {
+       "title": "Buy your share",
+       "text": "Join and get your member number and voting rights."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show ownership in practice",
+     "text": "Add quotes from members with first name and town, photos from your general meeting, and a link to your published accounts and rules.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a share cost?",
+       "text": "The minimum share is [your share price]. Details are in the guide."
+      },
+      {
+       "title": "Can I get my money back if I leave?",
+       "text": "Our rules on withdrawing shares are at [your link]. We explain them before you join."
+      },
+      {
+       "title": "Is my share an investment?",
+       "text": "Shares are for membership, not speculation. Please read the guide and seek independent advice if unsure."
+      },
+      {
+       "title": "Can businesses join?",
+       "text": "[Yes / Your rules]."
+      },
+      {
+       "title": "What do members have to do?",
+       "text": "Nothing beyond our rules. Taking part in meetings is encouraged, not required."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Read first, decide later",
+     "text": "The guide is free and asking commits you to nothing. We reply [within 2 working days].",
+     "button": "Send me the member guide"
+    },
+    {
+     "type": "form",
+     "heading": "Get the member guide and share terms",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Send me the member guide",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.member_organizations.labor_unions": [
+  {
+   "key": "join_union",
+   "goal": "Join the union",
+   "title": "Join [your union]: support at work for [your occupations]",
+   "description": "Workers in [your occupations]: get representation, legal help at work and a voice in pay talks. Ask about joining [your union] and a rep will contact you.",
+   "thanks": "Thank you. A [your union] organiser will contact you [within 2 working days] to explain membership, fees for your pay band, and how to reach your workplace rep. Your details stay confidential and are not shared with your employer.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Someone in your corner when work goes wrong",
+     "text": "For people working in [your occupations]. Ask about joining and get a confidential call from an organiser.",
+     "button": "Tell me about joining"
+    },
+    {
+     "type": "text",
+     "heading": "Facing problems at work alone is hard",
+     "text": "You may be dealing with unfair shifts, unpaid hours, a disciplinary or a pay offer that does not keep up. Raising it alone feels risky.\n\nWhen things go wrong, legal advice is expensive and hard to find quickly."
+    },
+    {
+     "type": "features",
+     "heading": "What membership gives you",
+     "items": [
+      {
+       "title": "A rep at meetings",
+       "text": "A trained rep can come with you to grievance and disciplinary meetings."
+      },
+      {
+       "title": "Legal help on work issues",
+       "text": "Access to [your legal support] for work-related problems, within our rules."
+      },
+      {
+       "title": "A say in pay talks",
+       "text": "Members vote on claims and offers at [your employer / sector]."
+      },
+      {
+       "title": "Training and advice",
+       "text": "Courses and guidance on your rights at work in [your country]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us where you work. It stays confidential."
+      },
+      {
+       "title": "Talk to an organiser",
+       "text": "Learn about fees, cover and your workplace rep."
+      },
+      {
+       "title": "Join and get support",
+       "text": "Become a member and get help when you need it."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let members explain it",
+     "text": "Add quotes from members with first name and workplace type, with permission, and a short outline of recent agreements reached.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much are union fees?",
+       "text": "Fees depend on your pay. See [your link] or ask the organiser."
+      },
+      {
+       "title": "Will my employer know?",
+       "text": "Not from us. Your details are confidential."
+      },
+      {
+       "title": "Can you help with a problem I already have?",
+       "text": "Some support only applies to issues that start after you join. The organiser will explain."
+      },
+      {
+       "title": "Can I join if I am part-time or on a temporary contract?",
+       "text": "Yes, if you work in [your occupations]."
+      },
+      {
+       "title": "Do I have to strike?",
+       "text": "Members vote on any action. We explain your rights and options."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A confidential conversation, nothing more",
+     "text": "Asking does not sign you up. An organiser contacts you [within 2 working days].",
+     "button": "Tell me about joining"
+    },
+    {
+     "type": "form",
+     "heading": "Ask about joining [your union]",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company"
+     ],
+     "button": "Tell me about joining",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.member_organizations.professional_associations": [
+  {
+   "key": "member_application",
+   "goal": "Apply for membership",
+   "title": "Join [your association]: recognition, learning and a network for [your profession]",
+   "description": "Professionals in [your profession]: see membership grades, CPD and events, and check which grade you qualify for before you apply.",
+   "thanks": "Thank you. We will email the membership grades and entry criteria [within 2 working days], with a note on which grade looks right based on what you told us.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Grow your standing in [your profession], with peers who get it",
+     "text": "For practising and early-career [your profession] professionals. Find your membership grade before you apply.",
+     "button": "Check my grade"
+    },
+    {
+     "type": "text",
+     "heading": "Staying current in your profession is a job in itself",
+     "text": "Rules and practice change, and courses are scattered and costly. Employers and clients want proof that you are keeping up.\n\nYou also want peers to ask, not just a newsletter and an invoice."
+    },
+    {
+     "type": "features",
+     "heading": "What members use",
+     "items": [
+      {
+       "title": "Recognised grades",
+       "text": "Post-nominals and grades that show your level in [your profession]."
+      },
+      {
+       "title": "CPD in one place",
+       "text": "Courses, webinars and a log to record your learning hours."
+      },
+      {
+       "title": "Events and peer groups",
+       "text": "Local and online groups by specialism."
+      },
+      {
+       "title": "Practice guidance",
+       "text": "Standards and guides updated as [your profession] changes."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your role and experience."
+      },
+      {
+       "title": "Get your grade advice",
+       "text": "We tell you which grade fits and what to send."
+      },
+      {
+       "title": "Apply and join",
+       "text": "Submit your application and start using member resources."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the network",
+     "text": "Add quotes from members with name, role and grade, with permission, and photos from your conference or local events.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which grade should I apply for?",
+       "text": "It depends on your qualifications and experience. We will advise after you send the form."
+      },
+      {
+       "title": "How much does it cost?",
+       "text": "Fees by grade are at [your link]."
+      },
+      {
+       "title": "Do I need a degree?",
+       "text": "Routes for [your entry routes] are in the criteria."
+      },
+      {
+       "title": "Will my employer pay?",
+       "text": "Many employers do. We can send an invoice to your company."
+      },
+      {
+       "title": "How long does approval take?",
+       "text": "Usually [your timeframe] once we have your documents."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out where you fit first",
+     "text": "Grade advice is free and commits you to nothing. We reply [within 2 working days].",
+     "button": "Check my grade"
+    },
+    {
+     "type": "form",
+     "heading": "Find your membership grade",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Check my grade",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.member_organizations.trade_associations": [
+  {
+   "key": "company_membership",
+   "goal": "Request company membership details",
+   "title": "Membership of [your association] for companies in [your sector]",
+   "description": "Companies in [your sector]: get market data, standards input, representation with regulators and buyer introductions. Request company membership details and a call.",
+   "thanks": "Thank you. Our membership manager will email company membership details and fee bands [within 2 working days] and suggest a short call to understand your priorities.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Shape the rules in [your sector] before they shape you",
+     "text": "For owners and managers of companies in [your sector]. Get company membership details and a call with our team.",
+     "button": "Send me member details"
+    },
+    {
+     "type": "text",
+     "heading": "Regulation and market shifts hit smaller firms hardest",
+     "text": "New standards appear with little warning, and large competitors are already in the room when they are written.\n\nMarket data is expensive, and finding new buyers or export partners takes time you do not have."
+    },
+    {
+     "type": "features",
+     "heading": "What companies get",
+     "items": [
+      {
+       "title": "A seat in policy talks",
+       "text": "Working groups that respond to [your regulators] on rules affecting [your sector]."
+      },
+      {
+       "title": "Sector data",
+       "text": "Member-only reports on [your market data]."
+      },
+      {
+       "title": "Standards and guidance",
+       "text": "Early sight of new standards and practical guides to meet them."
+      },
+      {
+       "title": "Buyer and trade introductions",
+       "text": "Trade shows, buyer meetings and export missions with [your partners]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your company and priorities."
+      },
+      {
+       "title": "Get details and a call",
+       "text": "Fee band, benefits and the groups that fit."
+      },
+      {
+       "title": "Join and take part",
+       "text": "Start attending groups and using member services."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the companies behind the association",
+     "text": "Add member logos with permission, a quote from a member director with name and company, and recent policy responses you have published.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How are fees set?",
+       "text": "By company size or turnover. Bands are at [your link]."
+      },
+      {
+       "title": "Is there a minimum company size?",
+       "text": "No. [Your eligibility]."
+      },
+      {
+       "title": "Can we join a working group straight away?",
+       "text": "Yes, once membership is active."
+      },
+      {
+       "title": "Do you represent us with regulators?",
+       "text": "We represent sector views. Individual disputes are outside our role."
+      },
+      {
+       "title": "Can we cancel?",
+       "text": "Membership is annual. Terms are at [your link]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get the facts before you decide",
+     "text": "Details and a call commit you to nothing. We reply [within 2 working days].",
+     "button": "Send me member details"
+    },
+    {
+     "type": "form",
+     "heading": "Get company membership details",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Send me member details",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.social_enterprise.microfinance_organizations": [
+  {
+   "key": "loan_enquiry",
+   "goal": "Ask about a small business loan",
+   "title": "Small business loans from [your organisation] for entrepreneurs in [your area]",
+   "description": "Ask about a small loan to start or grow your business in [your area]. A loan officer will explain eligibility, repayments and what you need to apply.",
+   "thanks": "Thank you. A loan officer will call or email you [within 2 working days] to explain eligibility, how repayments work and which documents to bring. Sending this form is not a loan application and does not affect your credit record.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get the money to start or grow your small business",
+     "text": "For traders and small business owners in [your area] who find banks hard to reach. Talk to a loan officer about what fits.",
+     "button": "Book my loan officer call"
+    },
+    {
+     "type": "text",
+     "heading": "Banks often say no to small businesses like yours",
+     "text": "You need a modest amount to buy stock, tools or a stall, but banks ask for collateral, credit history or paperwork you do not have.\n\nInformal lenders are quick, but the cost can trap you."
+    },
+    {
+     "type": "features",
+     "heading": "How our loans work",
+     "items": [
+      {
+       "title": "Sized for small businesses",
+       "text": "Loans from [your loan range] matched to what your business can repay."
+      },
+      {
+       "title": "Repayments explained up front",
+       "text": "You see every repayment and any fee in writing before you sign."
+      },
+      {
+       "title": "Group or individual options",
+       "text": "Join a lending group or borrow alone, depending on [your criteria]."
+      },
+      {
+       "title": "Training alongside",
+       "text": "Optional sessions on bookkeeping, pricing and saving."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your business. No commitment."
+      },
+      {
+       "title": "Meet a loan officer",
+       "text": "Talk through eligibility, costs and documents."
+      },
+      {
+       "title": "Apply and get a decision",
+       "text": "Submit your application and hear back within [your timeframe]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show borrowers, carefully",
+     "text": "Add short stories from borrowers with first name, trade and permission, photos of their businesses, and your registration with [your regulator]. Do not show loan outcomes as guarantees.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who can apply?",
+       "text": "[Your eligibility]. The loan officer will check this with you."
+      },
+      {
+       "title": "What does the loan cost?",
+       "text": "Interest and fees are shown in writing before you agree. Our rates are at [your link]."
+      },
+      {
+       "title": "Do I need collateral?",
+       "text": "[Your collateral policy]."
+      },
+      {
+       "title": "What if I cannot repay on time?",
+       "text": "Talk to us early. We will explain your options under [your policy]."
+      },
+      {
+       "title": "Will this affect my credit record?",
+       "text": "This enquiry does not. A full application may be checked with [your credit bureau]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask first, borrow only if it fits",
+     "text": "An enquiry is not an application. We reply [within 2 working days] and never pressure you to borrow.",
+     "button": "Book my loan officer call"
+    },
+    {
+     "type": "form",
+     "heading": "Talk to a loan officer about your business",
+     "fields": [
+      "name",
+      "phone",
+      "email",
+      "message"
+     ],
+     "button": "Book my loan officer call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "nonprofit_24.social_enterprise.social_enterprises": [
+  {
+   "key": "buy_with_purpose",
+   "goal": "Request a quote",
+   "title": "[Your products or services] from a social enterprise that [your social mission]",
+   "description": "Buy [your products or services] for your business or home, and every order funds [your social mission]. Request a quote or a sample.",
+   "thanks": "Thank you. We will reply [within 2 working days] with a quote or sample details and a short note on how your order supports [your social mission].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Buy what you need and fund [your social mission] too",
+     "text": "For businesses and households buying [your products or services]. Ask for a quote. Same standard, extra purpose.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Buying ethically should not mean paying more for less",
+     "text": "You want your spending to do some good, but ethical options can be hard to find, slower to deliver or vague about where the money goes.\n\nFor businesses, procurement wants a fair price and reliable supply, not just a good story."
+    },
+    {
+     "type": "features",
+     "heading": "Why buyers choose us",
+     "items": [
+      {
+       "title": "Competitive quotes",
+       "text": "Priced against mainstream suppliers for [your products or services]."
+      },
+      {
+       "title": "Clear social return",
+       "text": "Each order funds [your social mission], reported in your [annual impact statement]."
+      },
+      {
+       "title": "Reliable supply",
+       "text": "Agreed delivery dates and a named account contact."
+      },
+      {
+       "title": "Supports your own reporting",
+       "text": "Impact data you can use in your company's [ESG / social value] reporting."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what you need and how much."
+      },
+      {
+       "title": "Get a quote or sample",
+       "text": "We send prices, timing and impact details."
+      },
+      {
+       "title": "Order and see the impact",
+       "text": "Place your order and get updates on what it funded."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the people behind the product",
+     "text": "Add photos of your team at work with permission, a quote from a business customer with name and company, and your social enterprise status or [your accreditation].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do your prices compare?",
+       "text": "Ask for a quote and compare. We aim to be competitive for [your products or services]."
+      },
+      {
+       "title": "How does my order help?",
+       "text": "[Your mission model], explained at [your link]."
+      },
+      {
+       "title": "Can you supply in volume?",
+       "text": "Yes, up to [your capacity]. Tell us your quantities."
+      },
+      {
+       "title": "Do you deliver to [your area]?",
+       "text": "We deliver to [your delivery area]."
+      },
+      {
+       "title": "Can we get impact figures for our report?",
+       "text": "Yes, we provide a short impact summary for business buyers."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote costs nothing",
+     "text": "No obligation to order. We reply [within 2 working days].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your quote for [your products or services]",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

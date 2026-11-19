@@ -1,0 +1,5326 @@
+{
+ "wholesale_7.distribution.authorized_distributors": [
+  {
+   "key": "request_trade_account",
+   "goal": "Request a trade account",
+   "title": "Genuine stock from an authorised distributor for [brand names]",
+   "description": "Buy genuine [brand names] stock with full manufacturer warranty, traceable serial numbers and trade pricing. Request a trade account in a few minutes.",
+   "thanks": "Thanks. Our trade desk checks your details and replies [within 1 working day] with your account form, price list for [brand names] and the name of your account manager. Once approved you can order the same day.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Genuine stock with the manufacturer warranty intact",
+     "text": "For resellers, installers and contractors who buy [brand names]. Open a trade account with no minimum first order.",
+     "button": "Open my trade account"
+    },
+    {
+     "type": "text",
+     "heading": "Grey stock costs you more than it saves",
+     "text": "You buy from a cheaper source and then find the warranty is void, the serial number does not register, or the box is a different regional version.\n\nWhen something fails, the manufacturer sends you back to the seller and the seller stops answering. Your customer blames you."
+    },
+    {
+     "type": "features",
+     "heading": "What you get buying through an authorised channel",
+     "items": [
+      {
+       "title": "Warranty claims that get honoured",
+       "text": "Every unit is supplied through the manufacturer's official channel, so returns and repairs go through the normal process."
+      },
+      {
+       "title": "Serial numbers you can trace",
+       "text": "Invoices list serial or batch numbers, so you can prove origin to your own customer or an auditor."
+      },
+      {
+       "title": "Launch stock and allocations",
+       "text": "As an official partner we receive new models and allocated items for [brand names] through the manufacturer's channel."
+      },
+      {
+       "title": "Technical help from the source",
+       "text": "Product questions go to staff trained by the manufacturer, not a call centre reading a spec sheet."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your business, the brands you buy and roughly how much each month."
+      },
+      {
+       "title": "Get your account and price list",
+       "text": "We set up your trade terms and send the current price list for your brands."
+      },
+      {
+       "title": "Order and receive",
+       "text": "Order online, by phone or email and get delivery to [your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Why resellers trust the channel",
+     "text": "Add your authorisation letters or partner logos as the brands allow you to show them, plus 2-3 quotes from trade customers with their first name and business type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do I know the stock is genuine?",
+       "text": "We buy directly from [brand names] or their official regional office. Ask us for the authorisation letter for any brand."
+      },
+      {
+       "title": "Is there a minimum order?",
+       "text": "[your minimum order policy]. Your account manager can explain the pricing tiers."
+      },
+      {
+       "title": "Do you offer credit terms?",
+       "text": "Trade credit is available after a credit check. New accounts usually start on [your starting terms]."
+      },
+      {
+       "title": "How fast is delivery?",
+       "text": "Stocked items ship [your dispatch time] to [your delivery area]. Back orders are confirmed with a date."
+      },
+      {
+       "title": "Who handles warranty returns?",
+       "text": "Send faulty units back to us with the invoice number and we manage the claim with the manufacturer."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask for an account with no commitment",
+     "text": "Opening an account costs nothing and you are not obliged to order. We reply [within 1 working day].",
+     "button": "Open my trade account"
+    },
+    {
+     "type": "form",
+     "heading": "Open your trade account for [brand names]",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Open my trade account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.distribution.dealer_networks": [
+  {
+   "key": "become_dealer",
+   "goal": "Apply to become a dealer",
+   "title": "Become a [brand] dealer in your area",
+   "description": "Join the [brand] dealer network: protected territory, dealer pricing, marketing support and stock on demand. Apply online and talk to our dealer team.",
+   "thanks": "Thanks for applying. Our dealer development team reviews your area and business, then calls you [within 2 working days] to talk through territory, dealer terms and next steps. No commitment until you sign a dealer agreement.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Sell a brand your customers already ask for, in your own area",
+     "text": "For shops, workshops and showrooms that want to add [brand] to their range. We check territory availability before anything else.",
+     "button": "Start my dealer application"
+    },
+    {
+     "type": "text",
+     "heading": "Most dealer programmes leave you on your own",
+     "text": "You sign up, buy a starter pack and then the leads go to the dealer down the road, or straight to the brand's website.\n\nDemo stock sits on your floor, price lists change without notice and nobody answers when a customer needs a part."
+    },
+    {
+     "type": "features",
+     "heading": "What dealers get from the network",
+     "items": [
+      {
+       "title": "A territory that is yours",
+       "text": "Enquiries from your area are passed to you, and we limit how many dealers we sign per region: [your territory policy]."
+      },
+      {
+       "title": "Leads from the brand website",
+       "text": "Customers who use the dealer finder on [brand] are sent to your shop with their contact details."
+      },
+      {
+       "title": "Dealer pricing with clear margins",
+       "text": "One published dealer price list, with changes announced [your notice period] in advance."
+      },
+      {
+       "title": "Point-of-sale and training",
+       "text": "Displays, brochures and product training for your staff, so they can sell and service the range."
+      },
+      {
+       "title": "Parts and stock on call",
+       "text": "Order stock and spare parts from one portal and track every order to your door."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Apply with the form",
+       "text": "Tell us your business, location and what you sell today."
+      },
+      {
+       "title": "Territory and terms call",
+       "text": "We check your area and walk you through the dealer agreement and opening order."
+      },
+      {
+       "title": "Launch as a dealer",
+       "text": "We set up your listing on the dealer finder and ship your display and first stock."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What current dealers say",
+     "text": "Add 2-3 short quotes from existing dealers with their first name and town, and a map of the areas you already cover.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a joining fee?",
+       "text": "[your joining fee or opening order policy]. We explain every cost before you sign."
+      },
+      {
+       "title": "Is my area still open?",
+       "text": "Send the form with your location and we check territory availability first."
+      },
+      {
+       "title": "What do I have to stock?",
+       "text": "Dealers usually carry [your minimum display range]. We help you choose based on your customers."
+      },
+      {
+       "title": "Can I sell other brands too?",
+       "text": "[your exclusivity policy]. We will be clear about it in the agreement."
+      },
+      {
+       "title": "How long does approval take?",
+       "text": "Usually [your approval time] once we have your details."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out if your area is open",
+     "text": "Applying is free and does not commit you to anything. We reply [within 2 working days].",
+     "button": "Start my dealer application"
+    },
+    {
+     "type": "form",
+     "heading": "Apply to join the [brand] dealer network",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Start my dealer application",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.distribution.exclusive_distributors": [
+  {
+   "key": "partner_enquiry",
+   "goal": "Request a partnership call",
+   "title": "Exclusive distribution for brands entering [your country or region]",
+   "description": "One committed distributor for your brand in [your region]: import, warehousing, sales to retail and trade, and market reporting. Book a partner call.",
+   "thanks": "Thanks. Our business development lead reviews your brand and replies [within 2 working days] to arrange a call. Please have your current markets, price structure and product catalogue ready to share.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "One partner who builds your brand in [your region]",
+     "text": "For manufacturers and brand owners looking for a single exclusive distributor in [your region]. We start with a no-obligation market review.",
+     "button": "Book my partner call"
+    },
+    {
+     "type": "text",
+     "heading": "Non-exclusive distributors treat your brand as one line among hundreds",
+     "text": "You sign several distributors, and they compete on price with each other until your brand loses its margin and its shelf space.\n\nNobody invests in marketing a brand they do not own, and you get no clear picture of where your product actually sells."
+    },
+    {
+     "type": "features",
+     "heading": "What an exclusive partner does for your brand",
+     "items": [
+      {
+       "title": "One price in the market",
+       "text": "With a single distributor there is no undercutting between resellers, so your price positioning holds."
+      },
+      {
+       "title": "Investment in launch",
+       "text": "We fund listings, trade promotions and sales visits because the market is ours to build: [your launch plan]."
+      },
+      {
+       "title": "Registration and compliance handled",
+       "text": "Labelling, product registration and import paperwork for [your region] are managed by our team."
+      },
+      {
+       "title": "Sell-out reports you can read",
+       "text": "Monthly reports by account and product, so you see what sells, not just what we bought."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your brand, range and the markets you sell in today."
+      },
+      {
+       "title": "Partner call and market review",
+       "text": "We look at fit, demand and the channels we would open for you."
+      },
+      {
+       "title": "Agreement and launch plan",
+       "text": "We agree targets, territory and the first order, then start listing your range."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Brands we represent",
+     "text": "Add the logos of brands you represent (with their permission) and a short quote from a brand owner about how you launched them.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What territory do you cover?",
+       "text": "[your territory and channels]. We will say clearly if a market is outside our reach."
+      },
+      {
+       "title": "Do you commit to sales targets?",
+       "text": "Exclusive agreements normally include agreed targets and review points. We set these together."
+      },
+      {
+       "title": "Who owns the customer relationships?",
+       "text": "[your policy]. We agree this in the contract before launch."
+      },
+      {
+       "title": "How long are agreements?",
+       "text": "Usually [your typical term], with performance clauses for both sides."
+      },
+      {
+       "title": "Do you buy stock or sell on consignment?",
+       "text": "[your buying model]. We explain it on the first call."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talk it through before you commit",
+     "text": "A first call costs nothing and creates no obligation. We reply [within 2 working days].",
+     "button": "Book my partner call"
+    },
+    {
+     "type": "form",
+     "heading": "Request a partner call for your brand",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my partner call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.distribution.exporters": [
+  {
+   "key": "export_quote",
+   "goal": "Request an export quote",
+   "title": "Export supply of [your products] with documents done right",
+   "description": "Buy [your products] for export with clear Incoterms, full shipping documents and container loads planned around your market. Request a quote.",
+   "thanks": "Thanks. Our export desk reviews your product, quantity and destination and sends a quote with Incoterms, lead time and document list [within 1 working day]. We may ask about your import licence or labelling needs.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Containers that arrive with the right papers and the right goods",
+     "text": "For importers and buyers sourcing [your products] from [your country]. Quotes include Incoterms and the documents you will receive.",
+     "button": "Get my export quote"
+    },
+    {
+     "type": "text",
+     "heading": "Buying across borders goes wrong in the paperwork",
+     "text": "Goods arrive and sit at customs because a certificate is missing or the invoice does not match the packing list. You pay storage while emails go back and forth.\n\nOr the supplier promised one loading date, the vessel left without your container, and nobody told you."
+    },
+    {
+     "type": "features",
+     "heading": "How we make exporting predictable",
+     "items": [
+      {
+       "title": "Quotes in your Incoterm",
+       "text": "We price FOB, CIF or [your Incoterms], so you compare like for like with other suppliers."
+      },
+      {
+       "title": "Documents checked before loading",
+       "text": "Commercial invoice, packing list, certificate of origin and [your other documents] are checked against your import rules."
+      },
+      {
+       "title": "Loading photos and tracking",
+       "text": "You receive photos of your goods being loaded and the container and vessel details as soon as it sails."
+      },
+      {
+       "title": "Labelling for your market",
+       "text": "Language, units and labels prepared for the destination where you tell us the requirements."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the product, quantity, destination port and your preferred Incoterm."
+      },
+      {
+       "title": "Receive the quote and samples",
+       "text": "We send pricing, lead time and, if needed, samples or specs to approve."
+      },
+      {
+       "title": "Confirm and ship",
+       "text": "After order confirmation we produce, load and send your documents."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Markets we ship to",
+     "text": "Add the countries you ship to, photos of real loadings, and 2-3 quotes from overseas buyers with their first name and country.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the minimum order?",
+       "text": "Usually [your minimum, e.g. one pallet or one container]. Ask about mixed loads."
+      },
+      {
+       "title": "What payment terms do you accept?",
+       "text": "[your payment terms, e.g. deposit and balance against documents, letter of credit]."
+      },
+      {
+       "title": "How long until shipment?",
+       "text": "Typically [your lead time] after order confirmation, depending on product and season."
+      },
+      {
+       "title": "Can you arrange freight?",
+       "text": "Yes for CIF or [your options]. If you have a forwarder we work with them."
+      },
+      {
+       "title": "Can I see samples first?",
+       "text": "Samples can be sent [your sample policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a quote you can compare",
+     "text": "A quote costs nothing and does not commit you to order. We reply [within 1 working day].",
+     "button": "Get my export quote"
+    },
+    {
+     "type": "form",
+     "heading": "Request an export quote for [your products]",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my export quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.distribution.franchise_distribution": [
+  {
+   "key": "franchise_supply_account",
+   "goal": "Request a supply account",
+   "title": "Approved supplies for [franchise brand] franchisees",
+   "description": "Order approved products, packaging and equipment for your [franchise brand] outlet from one supplier. Scheduled delivery and brand-compliant stock.",
+   "thanks": "Thanks. We match your outlet to your franchise agreement and send your account details, order schedule and approved product list [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Every approved item for your outlet, delivered on a fixed day",
+     "text": "For franchisees of [franchise brand]. We stock the approved list, so you never fail an audit for the wrong supplies.",
+     "button": "Get my supply terms"
+    },
+    {
+     "type": "text",
+     "heading": "Running a franchise outlet is hard enough without chasing supplies",
+     "text": "You order from three or four suppliers, one is out of the branded packaging, and you end up buying a substitute that the area manager flags at the next visit.\n\nDeliveries turn up at peak trading hours, and invoices do not match what came off the truck."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when one supplier knows your brand",
+     "items": [
+      {
+       "title": "Only approved items",
+       "text": "Our catalogue for your outlet shows only products approved by [franchise brand], so the wrong item cannot be ordered."
+      },
+      {
+       "title": "Fixed delivery slots",
+       "text": "Deliveries arrive on your chosen day and time window, outside your peak hours."
+      },
+      {
+       "title": "Suggested orders",
+       "text": "Your order is pre-filled from your usual usage, so you adjust instead of starting from scratch."
+      },
+      {
+       "title": "Invoices that match",
+       "text": "Short or damaged items are credited on the delivery note, so your accounts reconcile."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your outlet, location and franchise agreement number."
+      },
+      {
+       "title": "We set up your account",
+       "text": "You get your approved list, pricing and delivery day."
+      },
+      {
+       "title": "Order and receive",
+       "text": "Order through the portal or by phone and receive on your scheduled day."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Outlets we supply",
+     "text": "Add the franchise brands and number of outlets you are allowed to name, plus 2-3 quotes from franchisees with their first name and outlet town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are your prices the franchise-agreed prices?",
+       "text": "Pricing follows [your agreement with the franchisor]. Ask us for the current list."
+      },
+      {
+       "title": "What if I need something urgently?",
+       "text": "[your urgent delivery option]."
+      },
+      {
+       "title": "Do you deliver to my area?",
+       "text": "We deliver to [your delivery area]. Send your postcode and we confirm."
+      },
+      {
+       "title": "Can I order equipment and spare parts?",
+       "text": "Yes, approved equipment and [your parts range] are in the same catalogue."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Set up your outlet with no paperwork hassle",
+     "text": "Opening a supply account is free and you can change your delivery day later. We reply [within 1 working day].",
+     "button": "Get my supply terms"
+    },
+    {
+     "type": "form",
+     "heading": "Request supply terms for your outlet",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my supply terms",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.distribution.importers": [
+  {
+   "key": "import_quote",
+   "goal": "Request a supply quote",
+   "title": "Imported [your product category] landed in [your country], duty paid",
+   "description": "Buy imported [your product category] from local stock or by container, with duties, customs and compliance handled. Request a supply quote.",
+   "thanks": "Thanks. Our sales team checks stock and incoming shipments and sends a quote with landed price and availability [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Imported goods without the customs headache",
+     "text": "For retailers, wholesalers and manufacturers buying [your product category]. Buy from local stock in local currency, duty already paid.",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "text",
+     "heading": "Importing yourself ties up cash and time",
+     "text": "You pay the overseas supplier months before the goods arrive, then face duty, port charges and exchange rate swings you did not budget for.\n\nIf a shipment is held at customs, your shelves sit empty and you have no one local to call."
+    },
+    {
+     "type": "features",
+     "heading": "What buying from a local importer gives you",
+     "items": [
+      {
+       "title": "One landed price",
+       "text": "Our price includes freight, duty and clearance, so you know the cost per unit before you order."
+      },
+      {
+       "title": "Buy what you need, not a container",
+       "text": "Order by carton or pallet from our warehouse instead of committing to a full shipment."
+      },
+      {
+       "title": "Local invoices and terms",
+       "text": "Pay in [your currency] on [your payment terms], with a local tax invoice."
+      },
+      {
+       "title": "Compliance already checked",
+       "text": "Products are labelled and registered for [your country] where required: [your compliance scope]."
+      },
+      {
+       "title": "Incoming stock you can reserve",
+       "text": "See what is on the water and reserve it before it lands."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the products and quantities you need."
+      },
+      {
+       "title": "Get a landed quote",
+       "text": "We confirm price, stock and arrival dates for anything incoming."
+      },
+      {
+       "title": "Order and receive",
+       "text": "Collect from our warehouse or get delivery to [your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Who we import for",
+     "text": "Add the origin countries and brands you import, and 2-3 quotes from trade buyers with their first name and business type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a minimum order?",
+       "text": "[your minimum order]. Many customers start with a mixed pallet."
+      },
+      {
+       "title": "Can you import something you do not stock?",
+       "text": "Often yes, on indent. Tell us the product and volume and we check lead time."
+      },
+      {
+       "title": "What payment terms do you offer?",
+       "text": "[your payment terms]. Credit is available after a credit check."
+      },
+      {
+       "title": "How do you handle damaged goods?",
+       "text": "Report damage on delivery and we replace or credit under [your returns policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Compare our landed price with yours",
+     "text": "A quote is free and does not oblige you to buy. We reply [within 1 working day].",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a landed supply quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my supply quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.distribution.master_distributors": [
+  {
+   "key": "reseller_account",
+   "goal": "Apply for a reseller account",
+   "title": "Master distributor for [brand names]: stock and support for resellers",
+   "description": "Resellers and sub-distributors buy [brand names] from one master distributor: deep stock, tiered pricing, technical support and fast dispatch.",
+   "thanks": "Thanks. We review your business and reply [within 1 working day] with your account approval, pricing tier and access to our stock portal.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Deep stock behind your business, so you never lose a sale",
+     "text": "For resellers, sub-distributors and integrators who sell [brand names]. Get tiered pricing and live stock levels from day one.",
+     "button": "Open my account"
+    },
+    {
+     "type": "text",
+     "heading": "Small distributors run out exactly when you need them",
+     "text": "Your customer wants an order this week, your supplier is out of stock and cannot say when it comes back.\n\nYou are buying at the same price as a reseller twice your size, and nobody helps when a technical question comes up before the sale."
+    },
+    {
+     "type": "features",
+     "heading": "What a master distributor adds",
+     "items": [
+      {
+       "title": "Stock levels you can see",
+       "text": "Live stock and incoming quantities for every line in the portal, so you quote with confidence."
+      },
+      {
+       "title": "Pricing that grows with you",
+       "text": "Price tiers based on your volume: [your tier structure]."
+      },
+      {
+       "title": "Pre-sales technical support",
+       "text": "Product specialists help you spec a job before you quote it."
+      },
+      {
+       "title": "Blind shipping",
+       "text": "We can ship to your customer with your paperwork and no mention of us."
+      },
+      {
+       "title": "Project pricing",
+       "text": "Ask for special pricing on large jobs and we request it from the manufacturer."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your business, the brands you sell and your customers."
+      },
+      {
+       "title": "Get your tier and portal access",
+       "text": "We confirm your pricing tier and open your account."
+      },
+      {
+       "title": "Order and ship",
+       "text": "Order online or by phone, collect or ship to you or your customer."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "The brands and resellers behind us",
+     "text": "Add the brands you are master distributor for (with permission), and 2-3 quotes from resellers with first name and company type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need a minimum annual volume?",
+       "text": "[your volume requirement]. Smaller resellers can start on [your entry tier]."
+      },
+      {
+       "title": "Do you sell to end users?",
+       "text": "[your channel policy]. We protect our reseller accounts."
+      },
+      {
+       "title": "What are the payment terms?",
+       "text": "[your payment terms] after a credit check."
+      },
+      {
+       "title": "How fast do you dispatch?",
+       "text": "Orders before [your cut-off time] usually ship the same day."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get your account with nothing to lose",
+     "text": "An account is free and you only pay for what you order. We reply [within 1 working day].",
+     "button": "Open my account"
+    },
+    {
+     "type": "form",
+     "heading": "Apply for a reseller account",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Open my account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.distribution.national_distributors": [
+  {
+   "key": "national_supply_quote",
+   "goal": "Request a supply quote",
+   "title": "National distribution of [your product range] to every branch",
+   "description": "One supplier for [your product range] across all your sites in [your country]: consolidated invoicing, delivery to each branch and one account team.",
+   "thanks": "Thanks. An account manager reviews your sites and volumes and replies [within 1 working day] to arrange a call and build your quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "One supplier for every site you run, nationwide",
+     "text": "For retail chains, multi-site operators and contractors buying [your product range]. One contract, one invoice, delivered to each branch.",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "text",
+     "heading": "Using a different supplier in each region is costing you",
+     "text": "Your branches pay different prices for the same product, and head office cannot see who ordered what.\n\nEvery region has its own delivery problems, its own invoices and its own contact who is never available."
+    },
+    {
+     "type": "features",
+     "heading": "What a national distributor gives a multi-site buyer",
+     "items": [
+      {
+       "title": "Same price at every site",
+       "text": "One agreed price list applies to all branches, so there is no regional drift."
+      },
+      {
+       "title": "Delivery to each location",
+       "text": "We deliver from [your depots] to each branch on its own schedule."
+      },
+      {
+       "title": "Consolidated invoicing",
+       "text": "One monthly statement for head office, with detail by site and cost centre."
+      },
+      {
+       "title": "Spend reporting",
+       "text": "Reports by branch and product, so you can spot overuse and plan budgets."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us how many sites you run, where, and what you buy."
+      },
+      {
+       "title": "Account call and quote",
+       "text": "We review volumes and build a price list and delivery plan."
+      },
+      {
+       "title": "Roll out site by site",
+       "text": "We onboard your branches and start deliveries on agreed dates."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Coverage you can check",
+     "text": "Add a map of your depots and delivery coverage, plus 2-3 quotes from multi-site customers with first name and job title.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you cover our whole network?",
+       "text": "We deliver to [your coverage area]. Send your site list and we confirm each one."
+      },
+      {
+       "title": "Can branches order on their own?",
+       "text": "Yes, each site can order within limits set by head office."
+      },
+      {
+       "title": "How are prices fixed?",
+       "text": "[your pricing review policy]. We agree review dates in the contract."
+      },
+      {
+       "title": "Can we start with a few sites?",
+       "text": "Yes, many customers start with a pilot region."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See what one supplier would cost you",
+     "text": "A quote is free and you do not have to switch every site at once. We reply [within 1 working day].",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a national supply quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my supply quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.distribution.regional_distributors": [
+  {
+   "key": "open_trade_account",
+   "goal": "Open a trade account",
+   "title": "Your local distributor for [your product range] in [your region]",
+   "description": "Local delivery of [your product range] across [your region], with a rep who visits and a depot you can collect from. Open a trade account.",
+   "thanks": "Thanks. Your local rep calls you [within 1 working day] to set up your account and agree your delivery day.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Local stock, local delivery, and a rep who knows your shop",
+     "text": "For shops, workshops and caterers in [your region]. Order today for delivery [your delivery promise], or collect from our depot.",
+     "button": "Open my account"
+    },
+    {
+     "type": "text",
+     "heading": "Big national suppliers do not know your area",
+     "text": "You wait a week for a delivery because your town is not on their route, and minimum order values force you to overstock.\n\nWhen something goes wrong you call a national number and explain everything from the beginning."
+    },
+    {
+     "type": "features",
+     "heading": "Why buy from a regional distributor",
+     "items": [
+      {
+       "title": "Delivery on your local route",
+       "text": "Our vans run [your delivery days] through [your towns], so small top-up orders are worthwhile."
+      },
+      {
+       "title": "A rep who visits",
+       "text": "Your rep checks your stock, suggests orders and brings new lines to you."
+      },
+      {
+       "title": "Collect from the depot",
+       "text": "Need something now? Collect from [your depot address] during [your opening hours]."
+      },
+      {
+       "title": "Local lines and brands",
+       "text": "We carry regional products the national suppliers do not list."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your business and where you are."
+      },
+      {
+       "title": "Rep call and account set-up",
+       "text": "We agree your delivery day and send your price list."
+      },
+      {
+       "title": "Order and receive",
+       "text": "Order by phone, app or through your rep."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Businesses near you that buy from us",
+     "text": "Add 2-3 quotes from local trade customers with first name and town, and a map of your delivery routes.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is your minimum order?",
+       "text": "[your minimum order for delivery]."
+      },
+      {
+       "title": "Which towns do you deliver to?",
+       "text": "We cover [your delivery area]. Send your address to check."
+      },
+      {
+       "title": "Do you offer credit?",
+       "text": "Trade credit is available after a credit check on [your terms]."
+      },
+      {
+       "title": "What if a delivery is short?",
+       "text": "Tell the driver or call us and we credit or resend on the next route."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try us on your next order",
+     "text": "Opening an account is free and there is no contract. We reply [within 1 working day].",
+     "button": "Open my account"
+    },
+    {
+     "type": "form",
+     "heading": "Open a trade account in [your region]",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Open my account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.distribution.sales_agents": [
+  {
+   "key": "representation_enquiry",
+   "goal": "Request a representation call",
+   "title": "Sales agency representing [your product category] brands in [your territory]",
+   "description": "A commission-based sales agency that gets your products in front of buyers in [your territory]. Book a call to talk about representation.",
+   "thanks": "Thanks. We look at your range and current distribution and reply [within 2 working days] to set up a call. If your range does not fit our buyers, we will say so plainly.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A sales team in [your territory], paid only when it sells",
+     "text": "For manufacturers and brands who want buyers in [your territory] without hiring a sales force. We work on commission.",
+     "button": "Discuss my territory"
+    },
+    {
+     "type": "text",
+     "heading": "Hiring your own sales team in a new territory is slow and expensive",
+     "text": "Recruiting, salaries, cars and expenses add up long before the first order comes in.\n\nAnd a new hire does not know the buyers. It takes a long time just to get the meetings."
+    },
+    {
+     "type": "features",
+     "heading": "What an agency brings to your brand",
+     "items": [
+      {
+       "title": "Buyers we already visit",
+       "text": "We call on [your buyer types] in [your territory] every month, so your range gets seen quickly."
+      },
+      {
+       "title": "Paid on results",
+       "text": "Commission on orders shipped: [your commission structure]. No salary to carry."
+      },
+      {
+       "title": "Trade shows covered",
+       "text": "We show your range at [your trade shows] alongside complementary brands."
+      },
+      {
+       "title": "Field reports",
+       "text": "Monthly reports on visits, orders, feedback and competitor pricing."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your range, prices and where you sell today."
+      },
+      {
+       "title": "Fit call",
+       "text": "We check whether your range suits our buyers and agree terms."
+      },
+      {
+       "title": "Launch in the territory",
+       "text": "We take samples and start presenting your range to buyers."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Brands we represent",
+     "text": "Add the brands you represent (with permission) and a short quote from a principal about the accounts you opened.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What commission do you charge?",
+       "text": "[your commission rate and structure], agreed in writing."
+      },
+      {
+       "title": "Do you represent competing brands?",
+       "text": "[your conflict policy]. We do not take directly competing lines without telling you."
+      },
+      {
+       "title": "Who handles orders and delivery?",
+       "text": "[your model]. Usually orders come to you and you ship and invoice."
+      },
+      {
+       "title": "How long is the agreement?",
+       "text": "[your typical term] with notice periods for both sides."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call costs you nothing",
+     "text": "Talking about representation is free and creates no obligation. We reply [within 2 working days].",
+     "button": "Discuss my territory"
+    },
+    {
+     "type": "form",
+     "heading": "Talk to us about representing your brand",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Discuss my territory",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.e_commerce.b2b_e_commerce": [
+  {
+   "key": "trade_portal_access",
+   "goal": "Request trade portal access",
+   "title": "Order [your product range] online at your trade prices",
+   "description": "A trade ordering portal for [your product range]: your own prices, reorder in a few clicks, live stock and invoices on account. Request access.",
+   "thanks": "Thanks. We check your business details and send your login with your account pricing [within 1 working day]. If you already buy from us, your order history will be waiting.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Reorder your regular stock in minutes, at your own prices",
+     "text": "For businesses that buy [your product range] every week or month. Get a login that shows your negotiated prices and lets you order on account.",
+     "button": "Get my trade login"
+    },
+    {
+     "type": "text",
+     "heading": "Ordering by email and phone wastes your morning",
+     "text": "You send an order by email, wait for a pro forma, then find out by phone that two lines are out of stock.\n\nPublic websites show retail prices, not yours, so you cannot check costs without asking a rep."
+    },
+    {
+     "type": "features",
+     "heading": "What the trade portal does for your buyers",
+     "items": [
+      {
+       "title": "Your prices, not list prices",
+       "text": "Every product shows your account price and quantity breaks once you log in."
+      },
+      {
+       "title": "Quick reorder",
+       "text": "Repeat a past order or upload a list of codes and quantities."
+      },
+      {
+       "title": "Live stock before you order",
+       "text": "See stock and expected dates per line, so there are no surprises after checkout."
+      },
+      {
+       "title": "Pay on account",
+       "text": "Order against your credit terms and download invoices and statements any time."
+      },
+      {
+       "title": "Several buyers, one account",
+       "text": "Add colleagues with their own logins and approval limits."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your company and who will be ordering."
+      },
+      {
+       "title": "Get your login",
+       "text": "We link your account pricing and send access details."
+      },
+      {
+       "title": "Place your first order",
+       "text": "Reorder or browse, and track delivery from the portal."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Businesses that order this way",
+     "text": "Add 2-3 quotes from trade buyers with first name and job title, and screenshots of the portal with your own products.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need an existing account?",
+       "text": "No. New businesses can apply and we set up terms after a credit check."
+      },
+      {
+       "title": "Is there a minimum order online?",
+       "text": "[your minimum order value]."
+      },
+      {
+       "title": "Can I still order by phone?",
+       "text": "Yes. Phone and email orders appear in the same order history."
+      },
+      {
+       "title": "Does the portal connect to our purchasing system?",
+       "text": "[your integration options, e.g. CSV upload or punchout]. Ask us on the call."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try the portal on your next order",
+     "text": "Access is free and does not change your terms. We reply [within 1 working day].",
+     "button": "Get my trade login"
+    },
+    {
+     "type": "form",
+     "heading": "Request your trade portal login",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my trade login",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.e_commerce.b2c_e_commerce": [
+  {
+   "key": "first_order_offer",
+   "goal": "Get a first-order offer by email",
+   "title": "[Your shop name]: [your product category] delivered to your door",
+   "description": "Shop [your product category] online with clear delivery dates and easy returns. Sign up and get [your first-order offer] by email.",
+   "thanks": "Thanks. Your [first-order offer] is on its way to your inbox. If you do not see it in a few minutes, check your promotions or spam folder.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "[Your product category] you will want to keep, delivered fast",
+     "text": "For people who want [your product category] without the trip to the shops. Sign up for [your first-order offer] and free returns on your first order.",
+     "button": "Send me the offer"
+    },
+    {
+     "type": "text",
+     "heading": "Buying online should not be a gamble",
+     "text": "The photo looks great, then the item arrives smaller, a different colour, or a week later than promised.\n\nReturning it means printing labels, finding a drop-off point and waiting for a refund that takes forever."
+    },
+    {
+     "type": "features",
+     "heading": "Why people shop with us",
+     "items": [
+      {
+       "title": "Photos and sizes you can trust",
+       "text": "Every product has real photos and measurements, so you know what will arrive."
+      },
+      {
+       "title": "A delivery date at checkout",
+       "text": "You see the expected delivery day before you pay, and tracking once it ships."
+      },
+      {
+       "title": "Returns without the hassle",
+       "text": "Return within [your return window] with a prepaid label: [your returns policy]."
+      },
+      {
+       "title": "Real people answer",
+       "text": "Questions go to our team by email or chat during [your support hours]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Enter your name and email."
+      },
+      {
+       "title": "Get your offer",
+       "text": "We email your [first-order offer] code straight away."
+      },
+      {
+       "title": "Shop and receive",
+       "text": "Use the code at checkout and track your order to your door."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What customers say",
+     "text": "Add 3-4 real product reviews with first name and town, and your rating from your review platform.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is delivery?",
+       "text": "[your delivery prices and free delivery threshold]."
+      },
+      {
+       "title": "How long does delivery take?",
+       "text": "Usually [your delivery time] to [your delivery countries]."
+      },
+      {
+       "title": "Can I return something?",
+       "text": "Yes, within [your return window]. Items need to be unused and in original packaging."
+      },
+      {
+       "title": "Will you send lots of emails?",
+       "text": "We send [your email frequency]. Unsubscribe any time with one click."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Nothing to lose",
+     "text": "Signing up is free, the offer has no catch, and you can unsubscribe whenever you like.",
+     "button": "Send me the offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get [your first-order offer] by email",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Send me the offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.e_commerce.c2c_marketplaces": [
+  {
+   "key": "seller_signup",
+   "goal": "Join as a seller",
+   "title": "Sell your [item type] to buyers nearby on [your marketplace]",
+   "description": "List your used [item type] in minutes and sell to buyers near you. Protected payments and simple shipping. Join the waiting list to start selling.",
+   "thanks": "Thanks. We have sent you a link to set up your seller profile. It takes a few minutes, then you can post your first listing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Turn the [item type] you no longer use into money",
+     "text": "For people clearing out [item type]. List in a few minutes from your phone, and get paid only when the buyer confirms.",
+     "button": "Start my shop"
+    },
+    {
+     "type": "text",
+     "heading": "Selling second-hand is often more trouble than it is worth",
+     "text": "On general classifieds you get time-wasters, lowball offers and people who never show up.\n\nAnd when you ship to a stranger, you worry about payment scams and buyers who claim it never arrived."
+    },
+    {
+     "type": "features",
+     "heading": "How we make selling easier",
+     "items": [
+      {
+       "title": "Listings in minutes",
+       "text": "Take photos, pick a category and suggested price, and post."
+      },
+      {
+       "title": "Payments held safely",
+       "text": "The buyer pays through the platform and the money is released to you when the item is received: [your payment process]."
+      },
+      {
+       "title": "Prepaid shipping labels",
+       "text": "Print or show a label code at a drop-off point, no weighing parcels."
+      },
+      {
+       "title": "Buyers who mean it",
+       "text": "Messages come from buyers with verified accounts and ratings."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Enter your name and email."
+      },
+      {
+       "title": "Set up your profile",
+       "text": "Add your payout details and post your first listing."
+      },
+      {
+       "title": "Sell and get paid",
+       "text": "Ship or meet the buyer, and get your money once they confirm."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Sellers like you",
+     "text": "Add 2-3 quotes from sellers with first name and town, and screenshots of real sold listings.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost to sell?",
+       "text": "[your seller fees]. You see the fee before you list."
+      },
+      {
+       "title": "When do I get paid?",
+       "text": "[your payout timing] after the buyer confirms."
+      },
+      {
+       "title": "What if there is a dispute?",
+       "text": "Our team reviews it using messages and tracking under [your dispute policy]."
+      },
+      {
+       "title": "What can I not sell?",
+       "text": "See [your prohibited items list]. Counterfeits and unsafe items are removed."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "List your first item today",
+     "text": "Joining is free and you only pay a fee when something sells.",
+     "button": "Start my shop"
+    },
+    {
+     "type": "form",
+     "heading": "Start selling your [item type]",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Start my shop",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.e_commerce.cross_border_e_commerce": [
+  {
+   "key": "duty_paid_order_signup",
+   "goal": "Get delivery and duty details",
+   "title": "Shop [your product category] from [origin country], duties included",
+   "description": "Order [your product category] from [origin country] with duties and taxes shown at checkout, tracked international delivery and local returns.",
+   "thanks": "Thanks. We have emailed you the delivery times and duty rules for your country, plus [your welcome offer]. Reply to that email with any question.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Order from [origin country] with no surprise fees at the door",
+     "text": "For shoppers in [your target countries] who want [your product category] from [origin country]. The price you see includes duties and taxes.",
+     "button": "Send me the details"
+    },
+    {
+     "type": "text",
+     "heading": "Ordering from abroad usually comes with a nasty surprise",
+     "text": "The parcel arrives and the courier asks for import tax and a handling fee before handing it over.\n\nTracking stops at the border for days, and returning an item means paying international postage yourself."
+    },
+    {
+     "type": "features",
+     "heading": "How we make buying from abroad simple",
+     "items": [
+      {
+       "title": "Duties paid at checkout",
+       "text": "Taxes and duties for [your target countries] are shown and paid at checkout, so nothing is due on delivery."
+      },
+      {
+       "title": "Prices in your currency",
+       "text": "See and pay in your local currency, with the exchange rate fixed at checkout."
+      },
+      {
+       "title": "Tracking end to end",
+       "text": "One tracking number from our warehouse to your door."
+      },
+      {
+       "title": "Local returns address",
+       "text": "Return to an address in [your returns country] where available: [your returns policy]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Enter your name and email."
+      },
+      {
+       "title": "Get your country details",
+       "text": "We email delivery times and duty rules for where you live."
+      },
+      {
+       "title": "Order and receive",
+       "text": "Pay once at checkout and track to your door."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Customers in your country",
+     "text": "Add 3-4 reviews from customers in each target country, with first name and country.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which countries do you ship to?",
+       "text": "[your shipping countries]."
+      },
+      {
+       "title": "How long does delivery take?",
+       "text": "Usually [your delivery time] depending on the country."
+      },
+      {
+       "title": "Will I pay anything on delivery?",
+       "text": "For [your duty-paid countries], no. Duties are included in the checkout price."
+      },
+      {
+       "title": "How do returns work?",
+       "text": "[your returns policy and window]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check your country first",
+     "text": "It costs nothing to get the details, and you decide after you see them.",
+     "button": "Send me the details"
+    },
+    {
+     "type": "form",
+     "heading": "Get delivery and duty details for your country",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Send me the details",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.e_commerce.digital_product_stores": [
+  {
+   "key": "free_sample_download",
+   "goal": "Get a free sample",
+   "title": "[Your digital product]: try a free sample before you buy",
+   "description": "Download a free sample of [your digital product]. See the format, quality and content before buying. Instant delivery by email.",
+   "thanks": "Thanks. Your sample download link is in your inbox now. The link works for [your link validity]. If you like it, the full version is one click away.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See exactly what you get before you pay",
+     "text": "For [your buyer type] who need [what the product does]. Download a free sample and check the files work for you.",
+     "button": "Send me the sample"
+    },
+    {
+     "type": "text",
+     "heading": "Buying digital files blind is frustrating",
+     "text": "You pay, download, and find the files are the wrong format, low quality, or not what the preview showed.\n\nRefunds on digital products are rare, so you end up stuck with something you cannot use."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A real sample, not a teaser",
+       "text": "The sample contains [sample contents] from the full product, in the same format."
+      },
+      {
+       "title": "Formats listed up front",
+       "text": "Every product shows its file types, sizes and what software opens them."
+      },
+      {
+       "title": "Instant download",
+       "text": "Files are delivered by email and to your account the moment you pay."
+      },
+      {
+       "title": "Updates included",
+       "text": "Buyers get updated versions of the same product: [your update policy]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Enter your name and email."
+      },
+      {
+       "title": "Download the sample",
+       "text": "Open the email and download the files."
+      },
+      {
+       "title": "Buy the full version",
+       "text": "If it suits you, buy and download instantly."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers made with it",
+     "text": "Add 2-3 quotes from buyers with first name and what they used the product for, plus examples of their results.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What file formats are included?",
+       "text": "[your file formats]."
+      },
+      {
+       "title": "Can I use it commercially?",
+       "text": "See [your licence terms]. Each product page states the licence."
+      },
+      {
+       "title": "Do you offer refunds?",
+       "text": "[your refund policy]. That is why we offer a sample first."
+      },
+      {
+       "title": "Will I lose access later?",
+       "text": "Purchases stay in your account for [your access period]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try it first",
+     "text": "The sample is free, with no card needed.",
+     "button": "Send me the sample"
+    },
+    {
+     "type": "form",
+     "heading": "Get your free sample of [your digital product]",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Send me the sample",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.e_commerce.direct_to_consumer_brands": [
+  {
+   "key": "join_launch_list",
+   "goal": "Join the list for a welcome offer",
+   "title": "[Your brand]: [your product] made by us, sold straight to you",
+   "description": "[Your product] made by [your brand] and sold direct, without retail markup. Join the list for [your welcome offer] and early access to new drops.",
+   "thanks": "Thanks for joining. Your [welcome offer] is in your inbox. You will also be first to hear about new [your product] drops.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "[Your product] you can trust, without the shop markup",
+     "text": "For people who care how their [your product] is made. Join the list for [your welcome offer] and a [your trial period] trial.",
+     "button": "Join and get my offer"
+    },
+    {
+     "type": "text",
+     "heading": "Big brands sell you the logo, not the product",
+     "text": "You pay for shelf space, ads and middlemen, and the product is built to a price.\n\nWhen something goes wrong, you are sent back to the shop that sold it, which sends you back to the brand."
+    },
+    {
+     "type": "features",
+     "heading": "Why buying direct is different",
+     "items": [
+      {
+       "title": "You know who made it",
+       "text": "We design and make [your product] at [your production location], and say so on every product page."
+      },
+      {
+       "title": "No retail markup",
+       "text": "Selling direct means the price pays for materials and making, not shelf space."
+      },
+      {
+       "title": "Try it at home",
+       "text": "Use it for [your trial period]. If it is not right, send it back: [your trial terms]."
+      },
+      {
+       "title": "Talk to the makers",
+       "text": "Questions go to our own team, who know the product inside out."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Enter your name and email."
+      },
+      {
+       "title": "Get your welcome offer",
+       "text": "Your code arrives by email straight away."
+      },
+      {
+       "title": "Order and try it",
+       "text": "Order online and try it at home."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "People who switched",
+     "text": "Add 3-4 reviews with first name and photos of the product in use, and any press mentions you are allowed to show.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Where is it made?",
+       "text": "[your production location and materials]."
+      },
+      {
+       "title": "How does the trial work?",
+       "text": "[your trial terms]."
+      },
+      {
+       "title": "How long does delivery take?",
+       "text": "[your delivery time]."
+      },
+      {
+       "title": "Can I buy it in shops?",
+       "text": "[your retail policy]. Mostly we sell direct only."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Join with nothing to lose",
+     "text": "It is free to join and you can unsubscribe any time.",
+     "button": "Join and get my offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get [your welcome offer] on [your product]",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Join and get my offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.e_commerce.dropshipping": [
+  {
+   "key": "product_alert_signup",
+   "goal": "Get offers by email",
+   "title": "[Your store]: [your niche] products, shipped to your door",
+   "description": "Shop [your niche] products with honest delivery times, tracking on every order and a clear returns policy. Sign up for [your welcome offer].",
+   "thanks": "Thanks. Your [welcome offer] code is in your inbox, along with the delivery times for your country.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "[Your niche] finds with honest delivery times",
+     "text": "For shoppers looking for [your niche] products. Sign up for [your welcome offer] and see real delivery estimates before you order.",
+     "button": "Send me the deals"
+    },
+    {
+     "type": "text",
+     "heading": "Online stores often hide how long delivery really takes",
+     "text": "The order page says fast shipping, then the parcel takes weeks and the tracking number does nothing.\n\nWhen you ask for help, the replies are copy-pasted and the refund never comes."
+    },
+    {
+     "type": "features",
+     "heading": "How we do it differently",
+     "items": [
+      {
+       "title": "Real delivery estimates",
+       "text": "Each product shows the expected delivery window for your country: [your delivery times]."
+      },
+      {
+       "title": "Tracking that works",
+       "text": "A tracking link on every order, updated from the moment it ships."
+      },
+      {
+       "title": "A clear refund promise",
+       "text": "If an order does not arrive within [your window], we refund or resend under [your refund policy]."
+      },
+      {
+       "title": "Answers from a person",
+       "text": "Our team replies to every message within [your reply time]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Enter your name and email."
+      },
+      {
+       "title": "Get your code",
+       "text": "We email your [welcome offer] code."
+      },
+      {
+       "title": "Order and track",
+       "text": "Order and follow your parcel to your door."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What customers say",
+     "text": "Add 3-4 product reviews with first name, country and the delivery time they actually had.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long will my order take?",
+       "text": "[your delivery times by country]."
+      },
+      {
+       "title": "Where does it ship from?",
+       "text": "[your shipping origin]."
+      },
+      {
+       "title": "What if it does not arrive?",
+       "text": "[your refund or resend policy]."
+      },
+      {
+       "title": "Can I return it?",
+       "text": "[your returns policy and window]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try one order",
+     "text": "Signing up is free and you can unsubscribe at any time.",
+     "button": "Send me the deals"
+    },
+    {
+     "type": "form",
+     "heading": "Get [your welcome offer] on [your niche] products",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Send me the deals",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.e_commerce.online_grocery": [
+  {
+   "key": "first_delivery_offer",
+   "goal": "Get a first delivery offer",
+   "title": "Groceries delivered in [your area] in a slot that suits you",
+   "description": "Order fresh food and household essentials online in [your area]. Pick a delivery slot, get substitutions you approve and [your first-order offer].",
+   "thanks": "Thanks. We have emailed your [first-order offer] and confirmed whether we deliver to your address. Book your first slot from the link in the email.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your weekly shop at the door, fresh and on time",
+     "text": "For households in [your area]. Choose a delivery slot, approve any swaps, and get [your first-order offer].",
+     "button": "Get my first delivery"
+    },
+    {
+     "type": "text",
+     "heading": "Online grocery shopping has its own headaches",
+     "text": "The slot you need is never free, and the bag arrives with soft fruit and short-dated milk.\n\nItems are swapped for things you would never buy, and you only find out when you unpack."
+    },
+    {
+     "type": "features",
+     "heading": "How we deliver your shop",
+     "items": [
+      {
+       "title": "Slots that fit your week",
+       "text": "[your slot length] delivery windows, with [your booking horizon] booking ahead."
+      },
+      {
+       "title": "Fresh picked for you",
+       "text": "Pickers choose fresh items with the longest dates we have, and dates are listed on your receipt."
+      },
+      {
+       "title": "Swaps you approve",
+       "text": "If something is out, we suggest a swap and you accept or reject it before delivery."
+      },
+      {
+       "title": "Save your usual list",
+       "text": "Your regular items are saved, so next week's order takes minutes."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Enter your name, email and phone."
+      },
+      {
+       "title": "Check your area and book",
+       "text": "We confirm delivery to your postcode and send your offer."
+      },
+      {
+       "title": "Receive your shop",
+       "text": "The driver brings it to your door in your slot."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Neighbours who shop with us",
+     "text": "Add 2-3 quotes from customers with first name and neighbourhood, and your app or Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you deliver to my address?",
+       "text": "We cover [your delivery area]. Send the form to check."
+      },
+      {
+       "title": "How much is delivery?",
+       "text": "[your delivery charges and minimum basket]."
+      },
+      {
+       "title": "What if something is missing or damaged?",
+       "text": "Tell us [within your claim window] and we refund it."
+      },
+      {
+       "title": "Can I change my order?",
+       "text": "Yes, until [your order cut-off]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try one delivery",
+     "text": "There is no subscription and no commitment. You can cancel a booked slot up to [your cut-off].",
+     "button": "Get my first delivery"
+    },
+    {
+     "type": "form",
+     "heading": "Get [your first-order offer] on your first delivery",
+     "fields": [
+      "name",
+      "email",
+      "phone"
+     ],
+     "button": "Get my first delivery",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.e_commerce.online_marketplaces": [
+  {
+   "key": "seller_application",
+   "goal": "Apply to sell on the marketplace",
+   "title": "Sell [your category] on [your marketplace] to buyers looking for it",
+   "description": "Reach buyers searching for [your category]. Apply to sell on [your marketplace]: simple listing tools, clear fees and payouts on a schedule.",
+   "thanks": "Thanks for applying. Our seller team reviews your business and products and replies [within 2 working days] with next steps to set up your store.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Put your [your category] in front of buyers already shopping for it",
+     "text": "For brands and small businesses selling [your category]. Apply in a few minutes, with fees shown before you list anything.",
+     "button": "Start my seller application"
+    },
+    {
+     "type": "text",
+     "heading": "Large marketplaces bury small sellers",
+     "text": "Your listings sit on page ten behind sellers who pay for ads, and fees change without much warning.\n\nWhen a buyer opens a dispute, you get an automated email and no one to talk to."
+    },
+    {
+     "type": "features",
+     "heading": "What sellers get",
+     "items": [
+      {
+       "title": "A focused audience",
+       "text": "Buyers come to [your marketplace] for [your category] only, so your listings are not lost among everything else."
+      },
+      {
+       "title": "Fees you can plan with",
+       "text": "[your fee structure], shown before you publish a listing."
+      },
+      {
+       "title": "Scheduled payouts",
+       "text": "Payouts every [your payout schedule] with a statement per order."
+      },
+      {
+       "title": "A seller contact",
+       "text": "A named seller support contact for disputes and questions."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Apply with the form",
+       "text": "Tell us your business and what you sell."
+      },
+      {
+       "title": "Approval and store set-up",
+       "text": "We review and help you list your first products."
+      },
+      {
+       "title": "Start selling",
+       "text": "Your listings go live and orders arrive in your seller dashboard."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Sellers on the marketplace",
+     "text": "Add 2-3 quotes from sellers with first name and shop name, and the categories they sell in.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "[your fees]. There is no charge to apply."
+      },
+      {
+       "title": "Who handles shipping?",
+       "text": "[your fulfilment model]."
+      },
+      {
+       "title": "How long does approval take?",
+       "text": "Usually [your approval time]."
+      },
+      {
+       "title": "Can I sell elsewhere too?",
+       "text": "Yes, unless [your exclusivity rules]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Applying is free",
+     "text": "You pay nothing until you sell. We reply [within 2 working days].",
+     "button": "Start my seller application"
+    },
+    {
+     "type": "form",
+     "heading": "Apply to sell on [your marketplace]",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Start my seller application",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.e_commerce.social_commerce": [
+  {
+   "key": "live_drop_alert",
+   "goal": "Get notified about live sales and drops",
+   "title": "[Your shop]: shop our live sales and drops first",
+   "description": "Get a message before our next live sale or product drop, with the items held for you to buy first. Simple checkout, tracked delivery.",
+   "thanks": "Thanks. You are on the list. We will email you before the next live sale or drop with the date, time and a link to join.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Be first in line when the next drop goes live",
+     "text": "For followers who keep missing out on [your products]. Get a message before each live sale and an early link to buy.",
+     "button": "Notify me"
+    },
+    {
+     "type": "text",
+     "heading": "Social shopping is fun until it sells out",
+     "text": "You see the post too late and everything is gone, or you comment to buy and never hear back.\n\nPaying through messages feels risky, and you are not sure the parcel will ever come."
+    },
+    {
+     "type": "features",
+     "heading": "How we make it easy",
+     "items": [
+      {
+       "title": "Early notice",
+       "text": "We tell you the date and time of each live sale [your notice time] before."
+      },
+      {
+       "title": "Proper checkout",
+       "text": "Every item has a checkout link with a receipt, not a payment by message."
+      },
+      {
+       "title": "Tracked delivery",
+       "text": "Tracking for every order, sent by email."
+      },
+      {
+       "title": "Clear sizing and photos",
+       "text": "Measurements and real photos for each item shown in the live."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Enter your name and email."
+      },
+      {
+       "title": "Get the alert",
+       "text": "We message you before the next live sale or drop."
+      },
+      {
+       "title": "Join and buy",
+       "text": "Watch, check out with the link and track your order."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "From our community",
+     "text": "Add 3-4 short comments from real customers with first name, and photos of buyers with their orders, with their permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Where do the live sales happen?",
+       "text": "On [your social channels] at [your usual times]."
+      },
+      {
+       "title": "How do I pay?",
+       "text": "Through our checkout link with [your payment methods]."
+      },
+      {
+       "title": "How long is delivery?",
+       "text": "[your delivery time]."
+      },
+      {
+       "title": "Can I return items from a live sale?",
+       "text": "[your returns policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Never miss a drop",
+     "text": "It is free and you can unsubscribe any time.",
+     "button": "Notify me"
+    },
+    {
+     "type": "form",
+     "heading": "Get notified before our next live sale",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Notify me",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.e_commerce.subscription_commerce": [
+  {
+   "key": "first_box_signup",
+   "goal": "Start a first box",
+   "title": "[Your subscription box]: [your products] delivered every [your frequency]",
+   "description": "[Your products] chosen for you and delivered every [your frequency]. Skip, pause or cancel online. Get [your first-box offer].",
+   "thanks": "Thanks. We have emailed your [first-box offer] and a short quiz so we can match your first box to you. You can skip or cancel from your account any time.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "[Your products] that arrive before you run out",
+     "text": "For people who want [your products] without remembering to reorder. Get [your first-box offer], and skip or cancel online whenever you like.",
+     "button": "Start my first box"
+    },
+    {
+     "type": "text",
+     "heading": "Subscriptions often feel like a trap",
+     "text": "Signing up takes a minute, but cancelling means hunting for a hidden link or calling during office hours.\n\nAnd the box keeps arriving when you still have last month's sitting in the cupboard."
+    },
+    {
+     "type": "features",
+     "heading": "A subscription you stay in control of",
+     "items": [
+      {
+       "title": "Skip or pause in one click",
+       "text": "Change your next delivery date from your account up to [your cut-off]."
+      },
+      {
+       "title": "Cancel online",
+       "text": "No calls and no forms. Cancel from your account page."
+      },
+      {
+       "title": "Matched to you",
+       "text": "A short quiz and your ratings shape what goes in each box."
+      },
+      {
+       "title": "A reminder before each box",
+       "text": "We email [your reminder time] before charging, so there are no surprises."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Enter your name and email."
+      },
+      {
+       "title": "Tell us your preferences",
+       "text": "Take the quick quiz from the email."
+      },
+      {
+       "title": "Get your first box",
+       "text": "We ship it and remind you before the next one."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What subscribers say",
+     "text": "Add 3-4 quotes from subscribers with first name and how long they have subscribed, plus unboxing photos.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "[your subscription price and delivery charge]."
+      },
+      {
+       "title": "Can I cancel any time?",
+       "text": "Yes, from your account. [your cancellation terms]."
+      },
+      {
+       "title": "What if I do not like something?",
+       "text": "Tell us and we adjust future boxes: [your replacement policy]."
+      },
+      {
+       "title": "When will I be charged?",
+       "text": "[your billing day], with an email reminder before."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try one box",
+     "text": "Cancel online any time, with no phone call needed.",
+     "button": "Start my first box"
+    },
+    {
+     "type": "form",
+     "heading": "Get [your first-box offer]",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Start my first box",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.automotive_dealerships": [
+  {
+   "key": "book_test_drive",
+   "goal": "Book a test drive",
+   "title": "Book a test drive at [your dealership] in [your town]",
+   "description": "Test drive new and used cars at [your dealership]. Choose the car and time, get a part-exchange valuation and finance options explained with no pressure.",
+   "thanks": "Thanks. A sales advisor calls or emails you [within 1 working day] to confirm the car and time. Please bring your driving licence. If you have a part-exchange, bring its details too.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Drive the car before you decide, at a time that suits you",
+     "text": "For anyone choosing their next new or used car in [your area]. Book a test drive and get a part-exchange valuation on the same visit.",
+     "button": "Book my test drive"
+    },
+    {
+     "type": "text",
+     "heading": "Car buying often feels like a battle",
+     "text": "You turn up and the car you saw online has gone, or it is parked behind six others and not ready to drive.\n\nThen comes the pressure: a deal that is only good today, and a part-exchange figure nobody explains."
+    },
+    {
+     "type": "features",
+     "heading": "What your visit includes",
+     "items": [
+      {
+       "title": "The car ready when you arrive",
+       "text": "We confirm the exact car and have it cleaned and fuelled for your slot."
+      },
+      {
+       "title": "A proper drive",
+       "text": "A route that includes town and faster roads, long enough to know the car."
+      },
+      {
+       "title": "A written part-exchange valuation",
+       "text": "We value your current car on the day and put the figure in writing."
+      },
+      {
+       "title": "Finance explained plainly",
+       "text": "If you want finance, we show the total cost and the monthly payment side by side."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the car you are interested in and when you can come."
+      },
+      {
+       "title": "Confirm the slot",
+       "text": "An advisor confirms the car and time by phone or email."
+      },
+      {
+       "title": "Drive and decide",
+       "text": "Take the drive, get your valuation, and decide in your own time."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What drivers say",
+     "text": "Add 2-3 recent reviews from buyers with first name and the car they bought, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need to bring anything?",
+       "text": "Your driving licence and, if you have one, your part-exchange car and its documents."
+      },
+      {
+       "title": "How long does a test drive take?",
+       "text": "Allow about [your typical visit length] including paperwork."
+      },
+      {
+       "title": "Can I test drive without buying?",
+       "text": "Yes. A test drive is not a commitment to buy."
+      },
+      {
+       "title": "Do you offer finance?",
+       "text": "[your finance options]. Finance is subject to status."
+      },
+      {
+       "title": "Is the online car still available?",
+       "text": "We check before confirming your slot."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No pressure, no obligation",
+     "text": "Booking a drive commits you to nothing. We reply [within 1 working day].",
+     "button": "Book my test drive"
+    },
+    {
+     "type": "form",
+     "heading": "Book your test drive",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my test drive",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.convenience_stores": [
+  {
+   "key": "join_local_club",
+   "goal": "Join the local offers list",
+   "title": "[Your store], [your street]: weekly offers for neighbours",
+   "description": "Get the weekly offers from [your store] on [your street], plus opening hours and services like parcels and top-ups. Sign up by email.",
+   "thanks": "Thanks. This week's offers are in your inbox. Show the email at the till to get the members' prices.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The weekly offers at your corner shop, in your inbox",
+     "text": "For people living and working near [your street]. Get our weekly offers by email, and show it at the till.",
+     "button": "Send me local offers"
+    },
+    {
+     "type": "text",
+     "heading": "Your local shop should not cost you more",
+     "text": "Popping in for milk and bread is handy, but the prices feel higher than the big supermarket.\n\nAnd you never know which day the fresh bread arrives or whether we take parcels."
+    },
+    {
+     "type": "features",
+     "heading": "What you get as a neighbour",
+     "items": [
+      {
+       "title": "Weekly members' prices",
+       "text": "A short list of deals each week on the things you buy most."
+      },
+      {
+       "title": "Open when you need us",
+       "text": "Open [your opening hours], including [your late or weekend hours]."
+      },
+      {
+       "title": "Services under one roof",
+       "text": "Parcels, top-ups, bill payments and [your other services]."
+      },
+      {
+       "title": "Ask us to stock it",
+       "text": "Tell us what you want on the shelf and we will try to get it in."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Enter your name and email."
+      },
+      {
+       "title": "Get this week's offers",
+       "text": "The list arrives by email every [your send day]."
+      },
+      {
+       "title": "Show it at the till",
+       "text": "Show the email to get the members' prices."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Your neighbours",
+     "text": "Add 2-3 short quotes from regular customers with first name and street, and photos of your shop and team.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is it free?",
+       "text": "Yes, signing up costs nothing."
+      },
+      {
+       "title": "How often will you email?",
+       "text": "[your email frequency]."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "[your delivery service, if any]."
+      },
+      {
+       "title": "Can I order something special?",
+       "text": "Ask at the till and we will tell you if we can get it."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Takes ten seconds",
+     "text": "It is free and you can unsubscribe at any time.",
+     "button": "Send me local offers"
+    },
+    {
+     "type": "form",
+     "heading": "Get the weekly offers from [your store]",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Send me local offers",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.department_stores": [
+  {
+   "key": "personal_shopping_booking",
+   "goal": "Book a personal shopping appointment",
+   "title": "Book a free personal shopping appointment at [your store]",
+   "description": "Meet a personal shopper at [your store] who pulls options from every department for your occasion, size and budget. Book your appointment online.",
+   "thanks": "Thanks. Our personal shopping team will contact you [within 1 working day] to confirm your appointment and ask a few questions about your occasion, sizes and budget, so the fitting room is ready when you arrive.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Everything for your occasion, gathered in one fitting room",
+     "text": "For anyone shopping for a wedding, new job, holiday or gift list. Book a personal shopper who pulls from every floor, at no charge.",
+     "button": "Book my appointment"
+    },
+    {
+     "type": "text",
+     "heading": "A big store can be overwhelming",
+     "text": "You walk five floors, carry armfuls of clothes between fitting rooms and leave with nothing that goes together.\n\nWhen you need help, staff belong to one brand counter and cannot tell you what is upstairs."
+    },
+    {
+     "type": "features",
+     "heading": "What your appointment includes",
+     "items": [
+      {
+       "title": "A shopper who knows every floor",
+       "text": "Your personal shopper picks across fashion, shoes, accessories and home."
+      },
+      {
+       "title": "A private fitting room ready",
+       "text": "Options in your size are waiting before you arrive."
+      },
+      {
+       "title": "Your budget respected",
+       "text": "Tell us your limit and we stay inside it."
+      },
+      {
+       "title": "Gift lists handled",
+       "text": "We can find gifts for a list of people and wrap them: [your gift wrap service]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the occasion and when you would like to come."
+      },
+      {
+       "title": "Short call",
+       "text": "We ask about sizes, style and budget."
+      },
+      {
+       "title": "Your appointment",
+       "text": "Try everything in one place and buy only what you love."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "People who used the service",
+     "text": "Add 2-3 quotes from clients with first name and the occasion they shopped for.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a charge?",
+       "text": "[your personal shopping fee policy]."
+      },
+      {
+       "title": "Do I have to buy anything?",
+       "text": "No. You buy only what you want."
+      },
+      {
+       "title": "How long is an appointment?",
+       "text": "Usually [your appointment length]."
+      },
+      {
+       "title": "Can I come with someone?",
+       "text": "Yes, bring a friend or partner."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Nothing to lose",
+     "text": "The appointment is free to book and there is no obligation to buy. We reply [within 1 working day].",
+     "button": "Book my appointment"
+    },
+    {
+     "type": "form",
+     "heading": "Book your personal shopping appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my appointment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.discount_retailers": [
+  {
+   "key": "weekly_deals_signup",
+   "goal": "Get the weekly deals",
+   "title": "[Your store] weekly deals: big brands at lower prices",
+   "description": "Get the weekly deals from [your store] by email: new arrivals, clearance lines and limited stock, before they sell out.",
+   "thanks": "Thanks. You will receive this week's deals shortly and every [your send day] after that.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know what is in before the best deals sell out",
+     "text": "For shoppers who like a bargain on [your categories]. Get the weekly deals list before new stock hits the shelves.",
+     "button": "Send me the deals"
+    },
+    {
+     "type": "text",
+     "heading": "The best deals go fast",
+     "text": "You hear about a bargain from a friend, go to the store, and it has already gone.\n\nAnd you are never sure if a deal is actually cheaper or just looks it."
+    },
+    {
+     "type": "features",
+     "heading": "What the deals list gives you",
+     "items": [
+      {
+       "title": "New stock before it lands",
+       "text": "See what arrives each week and plan your trip."
+      },
+      {
+       "title": "Prices you can compare",
+       "text": "We show the usual price next to ours where we can: [your price comparison policy]."
+      },
+      {
+       "title": "Clearance alerts",
+       "text": "Limited lines and end-of-season clearance flagged first."
+      },
+      {
+       "title": "Store-by-store stock",
+       "text": "Where possible, we say which stores have each deal."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Enter your name and email."
+      },
+      {
+       "title": "Get the list",
+       "text": "Deals arrive every [your send day]."
+      },
+      {
+       "title": "Shop early",
+       "text": "Visit your store or order online before it sells out."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What shoppers say",
+     "text": "Add 2-3 quotes from shoppers with first name and town, and photos of real in-store deals.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are these genuine brands?",
+       "text": "Yes, we buy end-of-line and surplus stock from [your sourcing]."
+      },
+      {
+       "title": "Can I reserve a deal?",
+       "text": "[your reservation policy]."
+      },
+      {
+       "title": "Can I return items?",
+       "text": "[your returns policy]."
+      },
+      {
+       "title": "How often will you email?",
+       "text": "Once a week, on [your send day]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "It is free",
+     "text": "Unsubscribe any time with one click.",
+     "button": "Send me the deals"
+    },
+    {
+     "type": "form",
+     "heading": "Get this week's deals",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Send me the deals",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.electronics_stores": [
+  {
+   "key": "setup_advice_booking",
+   "goal": "Book a buying and setup consultation",
+   "title": "Get help choosing and setting up [your product types] at [your store]",
+   "description": "Book a session with our staff to choose the right laptop, TV or phone, move your data and set it up before you leave the store.",
+   "thanks": "Thanks. We will confirm your session time [within 1 working day]. If you are moving data from an old device, bring it with its charger and passwords.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Walk out with a device that is set up and working",
+     "text": "For anyone buying a laptop, phone, TV or home Wi-Fi kit. Book a session to compare models and leave with it set up.",
+     "button": "Book my advice session"
+    },
+    {
+     "type": "text",
+     "heading": "Spec sheets do not tell you what you need",
+     "text": "Every box lists numbers you cannot compare, and online reviews disagree with each other.\n\nThen you get it home and spend an evening moving photos, setting up accounts and fixing the Wi-Fi."
+    },
+    {
+     "type": "features",
+     "heading": "What the session covers",
+     "items": [
+      {
+       "title": "Choose for how you use it",
+       "text": "We ask what you do with it and narrow the shelf to two or three models."
+      },
+      {
+       "title": "Data moved for you",
+       "text": "Photos, contacts and files moved from your old device: [your data transfer service]."
+      },
+      {
+       "title": "Set up before you leave",
+       "text": "Accounts, updates and apps installed, ready to use."
+      },
+      {
+       "title": "Compare cover options",
+       "text": "We explain the manufacturer warranty and any extra cover, so you decide."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what you want to buy and when you can come."
+      },
+      {
+       "title": "Confirm your session",
+       "text": "We book a staff member for your time."
+      },
+      {
+       "title": "Choose and set up",
+       "text": "Pick your device and leave with it ready."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Customers we have helped",
+     "text": "Add 2-3 quotes from customers with first name and what they bought, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the advice free?",
+       "text": "[your session fee policy, e.g. free with purchase]."
+      },
+      {
+       "title": "Do I have to buy on the day?",
+       "text": "No. Advice comes with no obligation."
+      },
+      {
+       "title": "Can you set up a device I bought elsewhere?",
+       "text": "[your setup policy]."
+      },
+      {
+       "title": "What about my old device?",
+       "text": "Ask about [your trade-in or recycling options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No obligation to buy",
+     "text": "Booking is free and there is no pressure to buy. We reply [within 1 working day].",
+     "button": "Book my advice session"
+    },
+    {
+     "type": "form",
+     "heading": "Book a buying and setup session",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my advice session",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.fashion_stores": [
+  {
+   "key": "style_appointment",
+   "goal": "Book a styling appointment",
+   "title": "Book a styling appointment at [your boutique]",
+   "description": "Book a one-to-one styling session at [your boutique]. We pull pieces in your size for the look you want, so you try on what suits you.",
+   "thanks": "Thanks. We will confirm your styling time [within 1 working day] and ask your sizes and what you are shopping for, so the rail is ready.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Outfits that fit and suit you, chosen before you arrive",
+     "text": "For anyone tired of guessing what works. Book a styling slot and try a rail picked for you, with no obligation.",
+     "button": "Book my styling"
+    },
+    {
+     "type": "text",
+     "heading": "Clothes shopping wastes too much time",
+     "text": "Sizes vary between brands, the fitting room queue is long and nothing seems to go with what you already own.\n\nYou end up buying something safe or nothing at all."
+    },
+    {
+     "type": "features",
+     "heading": "What styling at [your boutique] gives you",
+     "items": [
+      {
+       "title": "A rail in your size",
+       "text": "We pull pieces in your sizes before you arrive."
+      },
+      {
+       "title": "Built around your wardrobe",
+       "text": "Bring a photo of what you own and we style around it."
+      },
+      {
+       "title": "Honest feedback",
+       "text": "We tell you what works and what does not."
+      },
+      {
+       "title": "Alterations on site",
+       "text": "Hems and small adjustments: [your alterations service]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what you are shopping for and when."
+      },
+      {
+       "title": "We prepare your rail",
+       "text": "We pick pieces in your sizes."
+      },
+      {
+       "title": "Try and decide",
+       "text": "Try on, get advice, and buy only what you love."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Clients in our pieces",
+     "text": "Add photos of real clients in outfits (with permission) and 2-3 quotes with first name.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a charge?",
+       "text": "[your styling fee policy]."
+      },
+      {
+       "title": "Do I have to buy?",
+       "text": "No."
+      },
+      {
+       "title": "What sizes do you carry?",
+       "text": "[your size range]."
+      },
+      {
+       "title": "Can I return items?",
+       "text": "[your returns policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free to book",
+     "text": "No obligation to buy. We reply [within 1 working day].",
+     "button": "Book my styling"
+    },
+    {
+     "type": "form",
+     "heading": "Book your styling appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my styling",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.footwear_stores": [
+  {
+   "key": "fitting_booking",
+   "goal": "Book a shoe fitting",
+   "title": "Book a proper shoe fitting at [your store]",
+   "description": "Get your feet measured for length and width at [your store] and try shoes that fit how you walk, work or run. Book a fitting online.",
+   "thanks": "Thanks. We will confirm your fitting time [within 1 working day]. Bring the socks you normally wear and, if you have them, your current shoes.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Shoes that fit from the first day, not after weeks of pain",
+     "text": "For adults and children who are tired of shoes that pinch or rub. Book a fitting with length and width measured.",
+     "button": "Book my fitting"
+    },
+    {
+     "type": "text",
+     "heading": "Most shoes are bought on size alone",
+     "text": "You know your size, but every brand fits differently and width is never mentioned.\n\nSo you buy, wear them twice, get blisters and they end up at the back of the cupboard."
+    },
+    {
+     "type": "features",
+     "heading": "What a fitting includes",
+     "items": [
+      {
+       "title": "Length and width measured",
+       "text": "Both feet measured, because most people have one larger foot."
+      },
+      {
+       "title": "Fitted for your use",
+       "text": "We ask how you will wear them: work, sport, walking or school."
+      },
+      {
+       "title": "Several brands compared",
+       "text": "Try styles from different brands in your fit side by side."
+      },
+      {
+       "title": "Children's growth checks",
+       "text": "Book a check for children every [your recommended interval]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us who needs fitting and when."
+      },
+      {
+       "title": "We confirm your slot",
+       "text": "A fitter is booked for you."
+      },
+      {
+       "title": "Get measured and try",
+       "text": "Walk in the shoes and choose the pair that fits."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Happy feet",
+     "text": "Add 2-3 quotes from customers with first name, including parents of children you fit, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the fitting free?",
+       "text": "[your fitting fee policy]."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "About [your fitting length]."
+      },
+      {
+       "title": "Do you have wide fittings?",
+       "text": "We stock [your width range]."
+      },
+      {
+       "title": "Can I exchange if they do not fit?",
+       "text": "[your exchange policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free to book",
+     "text": "No obligation to buy. We reply [within 1 working day].",
+     "button": "Book my fitting"
+    },
+    {
+     "type": "form",
+     "heading": "Book your shoe fitting",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my fitting",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.furniture_stores": [
+  {
+   "key": "design_consultation",
+   "goal": "Book a room planning consultation",
+   "title": "Plan your room with [your store] before you buy",
+   "description": "Book a room planning consultation at [your store]. Bring your measurements and we show how sofas, tables and storage fit your space.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to book a time. Bring your room measurements, door widths and a few photos.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Furniture that fits your room and your doorway",
+     "text": "For anyone furnishing a living room, bedroom or dining room. Book a planning session and see the layout before you commit.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Big furniture purchases are easy to get wrong",
+     "text": "The sofa looked right in the showroom, then it arrives too big for the room or will not go up the stairs.\n\nDelivery dates slip by weeks, and nobody tells you until the day."
+    },
+    {
+     "type": "features",
+     "heading": "What the consultation gives you",
+     "items": [
+      {
+       "title": "A plan of your room",
+       "text": "We draw your room to scale with the pieces you like."
+      },
+      {
+       "title": "Doorway and stair check",
+       "text": "We check sizes against your door, hall and stair measurements before ordering."
+      },
+      {
+       "title": "Fabric and finish samples",
+       "text": "Take swatches home to see them in your light."
+      },
+      {
+       "title": "A delivery date in writing",
+       "text": "We confirm lead time on order and update you if it changes."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the room and when you can come."
+      },
+      {
+       "title": "Bring your measurements",
+       "text": "We plan the room with you in store."
+      },
+      {
+       "title": "Order with confidence",
+       "text": "Choose your pieces and book delivery."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Rooms we have furnished",
+     "text": "Add photos of real customer rooms (with permission) and 2-3 quotes with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the consultation free?",
+       "text": "[your consultation fee policy]."
+      },
+      {
+       "title": "How long does delivery take?",
+       "text": "[your typical lead times] depending on the item."
+      },
+      {
+       "title": "Do you take away old furniture?",
+       "text": "[your removal service]."
+      },
+      {
+       "title": "Can I pay in instalments?",
+       "text": "[your payment options]. Credit is subject to status."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Plan first, buy later",
+     "text": "Booking is free and there is no obligation to buy. We reply [within 1 working day].",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book your room planning consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.grocery_stores": [
+  {
+   "key": "weekly_specials",
+   "goal": "Get the weekly specials",
+   "title": "[Your grocery store] weekly specials and fresh arrivals",
+   "description": "Get [your grocery store]'s weekly specials, fresh arrivals and local produce by email, so you can plan meals and save on your shop.",
+   "thanks": "Thanks. This week's specials are in your inbox. A new list comes every [your send day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Plan this week's meals around what is fresh and on offer",
+     "text": "For families shopping in [your area]. Get our specials and fresh arrivals by email every [your send day].",
+     "button": "Send me the specials"
+    },
+    {
+     "type": "text",
+     "heading": "Shopping without a plan costs more",
+     "text": "You buy what looks good, then throw half of it away because it did not fit the week's meals.\n\nAnd you only find the special offers once you are at the till."
+    },
+    {
+     "type": "features",
+     "heading": "What you get each week",
+     "items": [
+      {
+       "title": "Specials before you shop",
+       "text": "The week's deals on meat, produce and staples."
+      },
+      {
+       "title": "Fresh and local first",
+       "text": "What arrived from [your local suppliers] this week."
+      },
+      {
+       "title": "Meal ideas",
+       "text": "A few simple meals built from that week's specials."
+      },
+      {
+       "title": "Ordering for collection",
+       "text": "Phone or email an order and collect it: [your collection service]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Enter your name and email."
+      },
+      {
+       "title": "Get the specials",
+       "text": "The list arrives every [your send day]."
+      },
+      {
+       "title": "Shop and save",
+       "text": "Plan your list and shop in store."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Local families",
+     "text": "Add 2-3 quotes from regular shoppers with first name and neighbourhood, and photos of your produce section.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is it free?",
+       "text": "Yes."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "[your delivery service]."
+      },
+      {
+       "title": "Where do you source produce?",
+       "text": "[your suppliers]."
+      },
+      {
+       "title": "What are your opening hours?",
+       "text": "[your opening hours]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free and easy",
+     "text": "Unsubscribe any time.",
+     "button": "Send me the specials"
+    },
+    {
+     "type": "form",
+     "heading": "Get the weekly specials",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Send me the specials",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.home_improvement_stores": [
+  {
+   "key": "project_quote",
+   "goal": "Get a project materials list and quote",
+   "title": "Get a materials list and quote for your home project",
+   "description": "Send us your project, from decking to a bathroom refit, and get a full materials list with quantities and a quote from [your store].",
+   "thanks": "Thanks. Our project desk will reply [within 1 working day] with questions or a materials list and quote. Photos and measurements help us get it right first time.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Buy the right materials once, not three trips later",
+     "text": "For homeowners and DIYers planning [project types]. Send your plans and get a full materials list with quantities.",
+     "button": "Get my materials quote"
+    },
+    {
+     "type": "text",
+     "heading": "DIY projects stall at the shopping list",
+     "text": "You guess quantities, buy too little and lose a Saturday going back, or buy too much and cannot return cut timber.\n\nAnd you never know which fixings, adhesives or tools the job really needs."
+    },
+    {
+     "type": "features",
+     "heading": "How we help",
+     "items": [
+      {
+       "title": "Quantities worked out",
+       "text": "We calculate quantities from your measurements, with sensible spares."
+      },
+      {
+       "title": "Everything for the job",
+       "text": "Fixings, adhesives and tools listed alongside the main materials."
+      },
+      {
+       "title": "Delivery to site",
+       "text": "Large orders delivered to your driveway: [your delivery options]."
+      },
+      {
+       "title": "Cutting service",
+       "text": "Timber and sheet materials cut to size: [your cutting service]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Describe your project and add measurements."
+      },
+      {
+       "title": "Get your list and quote",
+       "text": "We send a materials list and price."
+      },
+      {
+       "title": "Order and build",
+       "text": "Collect or get delivery, and start the job."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Projects our customers built",
+     "text": "Add photos of real customer projects (with permission) and 2-3 quotes with first name and project type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the quote free?",
+       "text": "Yes, with no obligation."
+      },
+      {
+       "title": "Can I return unused items?",
+       "text": "[your returns policy]. Cut items cannot usually be returned."
+      },
+      {
+       "title": "Do you recommend tradespeople?",
+       "text": "[your trade referral policy]."
+      },
+      {
+       "title": "How much is delivery?",
+       "text": "[your delivery charges]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote costs nothing",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my materials quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a materials list for your project",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my materials quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.hypermarkets": [
+  {
+   "key": "click_collect_offer",
+   "goal": "Get a first click and collect offer",
+   "title": "[Your hypermarket]: order online, collect in minutes",
+   "description": "Order food, household and electronics online from [your hypermarket] and collect at a time that suits you. Sign up for [your first-order offer].",
+   "thanks": "Thanks. Your [first-order offer] is in your inbox with a link to book your first collection slot.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your whole shop ready to collect, no trolley needed",
+     "text": "For families who do one big shop a week. Order online, pick a slot and we load it into your car.",
+     "button": "Get my offer"
+    },
+    {
+     "type": "text",
+     "heading": "The big weekly shop takes half a day",
+     "text": "Finding parking, walking every aisle and queueing at the tills eats into your weekend.\n\nWith children in tow, it is even longer."
+    },
+    {
+     "type": "features",
+     "heading": "What click and collect gives you",
+     "items": [
+      {
+       "title": "Everything in one order",
+       "text": "Food, household, clothing and electronics on one basket."
+      },
+      {
+       "title": "Choose your slot",
+       "text": "Collection slots [your collection hours]."
+      },
+      {
+       "title": "Loaded for you",
+       "text": "Staff bring your shop to your car at the collection point."
+      },
+      {
+       "title": "Your usual list saved",
+       "text": "Reorder last week's shop in a few clicks."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Enter your name, email and phone."
+      },
+      {
+       "title": "Get your offer and book",
+       "text": "We send your code and slot link."
+      },
+      {
+       "title": "Collect",
+       "text": "Drive to the collection point and we load it up."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Shoppers who switched",
+     "text": "Add 2-3 quotes from customers with first name and town, and your app rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a charge for collection?",
+       "text": "[your collection charge and minimum basket]."
+      },
+      {
+       "title": "What if items are out of stock?",
+       "text": "We suggest swaps you can accept or reject."
+      },
+      {
+       "title": "How late can I change my order?",
+       "text": "Until [your order cut-off]."
+      },
+      {
+       "title": "Do you also deliver?",
+       "text": "[your delivery service]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try it once",
+     "text": "No subscription. Cancel a slot up to [your cut-off].",
+     "button": "Get my offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get [your first-order offer] on click and collect",
+     "fields": [
+      "name",
+      "email",
+      "phone"
+     ],
+     "button": "Get my offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.jewelry_stores": [
+  {
+   "key": "private_viewing",
+   "goal": "Book a private viewing",
+   "title": "Book a private viewing at [your jeweller]",
+   "description": "View engagement rings, wedding bands and fine jewellery in private at [your jeweller]. Talk through stones, metals and budget with no pressure.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to arrange your viewing and ask what you are looking for and your budget, so we can prepare pieces.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Choose the ring with time, privacy and honest advice",
+     "text": "For couples and gift buyers choosing engagement rings, wedding bands or a special piece. Book a private viewing with no obligation.",
+     "button": "Book my viewing"
+    },
+    {
+     "type": "text",
+     "heading": "Buying jewellery can feel intimidating",
+     "text": "You do not know what to ask about stones, and you worry about paying too much or being upsold.\n\nA busy shop counter is not where you want to make a decision this personal."
+    },
+    {
+     "type": "features",
+     "heading": "What your viewing includes",
+     "items": [
+      {
+       "title": "Time in private",
+       "text": "A quiet appointment with pieces prepared in your price range."
+      },
+      {
+       "title": "Stones explained",
+       "text": "We explain cut, colour, clarity and carat with the stones in front of you, and share any grading reports the stone comes with."
+      },
+      {
+       "title": "Ring sizing",
+       "text": "We size fingers properly and explain resizing options."
+      },
+      {
+       "title": "Bespoke if you want it",
+       "text": "Talk through a custom design: [your bespoke service]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what you are looking for and when."
+      },
+      {
+       "title": "We prepare pieces",
+       "text": "We pull options in your budget."
+      },
+      {
+       "title": "View and decide",
+       "text": "See, try and ask questions in private."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Couples we helped",
+     "text": "Add photos of real rings worn by clients (with permission) and 2-3 quotes with first name.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the viewing free?",
+       "text": "Yes, with no obligation."
+      },
+      {
+       "title": "Do you offer finance?",
+       "text": "[your finance options]. Credit is subject to status."
+      },
+      {
+       "title": "Can you resize later?",
+       "text": "[your resizing policy]."
+      },
+      {
+       "title": "How long does bespoke take?",
+       "text": "Usually [your bespoke lead time]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No pressure",
+     "text": "Book freely and decide in your own time. We reply [within 1 working day].",
+     "button": "Book my viewing"
+    },
+    {
+     "type": "form",
+     "heading": "Book your private viewing",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my viewing",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.optical_stores": [
+  {
+   "key": "eye_test_booking",
+   "goal": "Book an eye test",
+   "title": "Book an eye test at [your opticians] in [your town]",
+   "description": "Book an eye test at [your opticians] with [your qualifications] staff, then choose frames with fitting advice. Online booking, reminder before your visit.",
+   "thanks": "Thanks. We will confirm your appointment [within 1 working day]. Bring your current glasses or contact lenses and a list of any medicines you take.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clear sight, and frames you are happy to wear",
+     "text": "For adults and children due an eye test or new glasses. Book online and get a reminder before your visit.",
+     "button": "Book my eye test"
+    },
+    {
+     "type": "text",
+     "heading": "Getting new glasses should not be a chore",
+     "text": "Appointments are hard to get, and the test feels rushed.\n\nThen you are left alone with a wall of frames and no idea which suits you or fits your prescription."
+    },
+    {
+     "type": "features",
+     "heading": "What your visit includes",
+     "items": [
+      {
+       "title": "An unhurried test",
+       "text": "Time to explain any changes to your vision with [your qualifications] staff."
+      },
+      {
+       "title": "Help choosing frames",
+       "text": "Staff help you pick frames that suit your face and your lenses."
+      },
+      {
+       "title": "Lens options explained",
+       "text": "Thinner lenses, coatings and varifocals explained with prices shown first."
+      },
+      {
+       "title": "Fitting and adjustments",
+       "text": "Frames fitted on collection and adjusted later: [your adjustment policy]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us who needs a test and when."
+      },
+      {
+       "title": "We confirm",
+       "text": "We book your appointment and send a reminder."
+      },
+      {
+       "title": "Test and choose",
+       "text": "Have your test and choose frames if you need them."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Patients we see",
+     "text": "Add 2-3 quotes from patients with first name and town, and your Google rating. Do not include clinical claims.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is an eye test?",
+       "text": "[your eye test fee] and [any funded test eligibility]."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "About [your appointment length]."
+      },
+      {
+       "title": "Do I have to buy glasses here?",
+       "text": "No. You get your prescription either way."
+      },
+      {
+       "title": "Do you test children?",
+       "text": "[your children's test policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Book with confidence",
+     "text": "You can change or cancel up to [your cancellation notice]. We reply [within 1 working day].",
+     "button": "Book my eye test"
+    },
+    {
+     "type": "form",
+     "heading": "Book your eye test",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my eye test",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.pharmacies": [
+  {
+   "key": "prescription_service_signup",
+   "goal": "Sign up for repeat prescription collection",
+   "title": "Repeat prescriptions ready when you need them at [your pharmacy]",
+   "description": "Let [your pharmacy] manage your repeat prescriptions: we order from your surgery and text you when they are ready to collect or deliver.",
+   "thanks": "Thanks. A member of our pharmacy team will call you [within 1 working day] to confirm your surgery and the medicines you collect, and to explain how we will contact you.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your repeat prescriptions, ready without the chasing",
+     "text": "For people who collect regular medicines from [your pharmacy]. We request your repeats and tell you when they are ready.",
+     "button": "Sign me up"
+    },
+    {
+     "type": "text",
+     "heading": "Managing repeats takes too much effort",
+     "text": "You order from the surgery, then wait and call the pharmacy to see if it has arrived.\n\nSometimes you turn up and it is not ready, or one item is missing."
+    },
+    {
+     "type": "features",
+     "heading": "How the service helps",
+     "items": [
+      {
+       "title": "We request it for you",
+       "text": "We send your repeat request to your surgery at the right time: [your process]."
+      },
+      {
+       "title": "A message when ready",
+       "text": "We text or email when your medicines are ready."
+      },
+      {
+       "title": "Delivery option",
+       "text": "Home delivery in [your delivery area] where available."
+      },
+      {
+       "title": "Talk to a pharmacist",
+       "text": "Questions about your medicines can be discussed with our [your qualifications] pharmacist."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Enter your name, email and phone."
+      },
+      {
+       "title": "We call to set it up",
+       "text": "We confirm your surgery and the medicines you collect."
+      },
+      {
+       "title": "Collect or receive",
+       "text": "We tell you when each repeat is ready."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "People we look after",
+     "text": "Add 2-3 quotes from customers with first name about the service, and your Google rating. Do not include health outcome claims.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a charge?",
+       "text": "[your service charges]. Prescription charges still apply where relevant."
+      },
+      {
+       "title": "Which surgeries do you work with?",
+       "text": "[your surgeries]."
+      },
+      {
+       "title": "Can someone collect for me?",
+       "text": "Yes, [your collection rules]."
+      },
+      {
+       "title": "Is my information private?",
+       "text": "Yes. We handle your details under [your privacy policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Easy to set up, easy to stop",
+     "text": "There is no commitment and you can stop at any time. We reply [within 1 working day].",
+     "button": "Sign me up"
+    },
+    {
+     "type": "form",
+     "heading": "Sign up for repeat prescriptions",
+     "fields": [
+      "name",
+      "email",
+      "phone"
+     ],
+     "button": "Sign me up",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.specialty_retailers": [
+  {
+   "key": "expert_advice_request",
+   "goal": "Ask an expert",
+   "title": "Ask a [your specialty] expert at [your store]",
+   "description": "Tell us what you are looking for and our [your specialty] specialists will recommend options that suit you, in stock or ordered in.",
+   "thanks": "Thanks. One of our specialists will reply [within 1 working day] with recommendations, and can hold items for you to see in store.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The right [your specialty] gear, recommended by someone who uses it",
+     "text": "For enthusiasts and beginners buying [your specialty]. Tell us what you need and get a personal recommendation.",
+     "button": "Ask my question"
+    },
+    {
+     "type": "text",
+     "heading": "General shops do not know your hobby",
+     "text": "Big stores carry a narrow range and staff cannot answer detailed questions.\n\nOnline forums give ten different answers, and you buy something that is not right for you."
+    },
+    {
+     "type": "features",
+     "heading": "What specialist advice gives you",
+     "items": [
+      {
+       "title": "Advice from enthusiasts",
+       "text": "Our staff use [your specialty] products themselves."
+      },
+      {
+       "title": "Ranges the big shops skip",
+       "text": "We stock [your specialist brands or lines]."
+      },
+      {
+       "title": "Items held for you",
+       "text": "We hold recommended items for [your hold period] so you can see them."
+      },
+      {
+       "title": "Ordered in",
+       "text": "If it is not in stock, we order it: [your special order policy]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what you are looking for."
+      },
+      {
+       "title": "Get recommendations",
+       "text": "A specialist replies with options."
+      },
+      {
+       "title": "See and buy",
+       "text": "Visit to try or order for delivery."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Our customers",
+     "text": "Add 2-3 quotes from customers with first name and what they bought, and photos of them using it.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is advice free?",
+       "text": "Yes."
+      },
+      {
+       "title": "Do you ship?",
+       "text": "[your shipping options]."
+      },
+      {
+       "title": "Can I try before I buy?",
+       "text": "[your try-before-you-buy policy]."
+      },
+      {
+       "title": "Do you buy back or trade in?",
+       "text": "[your trade-in policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask anything",
+     "text": "No obligation to buy. We reply [within 1 working day].",
+     "button": "Ask my question"
+    },
+    {
+     "type": "form",
+     "heading": "Ask a [your specialty] expert",
+     "fields": [
+      "name",
+      "email",
+      "message"
+     ],
+     "button": "Ask my question",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.retail_trade.supermarkets": [
+  {
+   "key": "loyalty_signup",
+   "goal": "Join the loyalty scheme",
+   "title": "Join [your supermarket] rewards and save on your weekly shop",
+   "description": "Join [your supermarket]'s rewards scheme for member prices, points on every shop and personal offers on the things you buy.",
+   "thanks": "Thanks for joining. Your digital card and first offers are in your inbox. Show the card at the till or add it to the app.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Member prices on the groceries you already buy",
+     "text": "For anyone who shops at [your supermarket]. Join free and get member prices from your next shop.",
+     "button": "Join and get my offers"
+    },
+    {
+     "type": "text",
+     "heading": "Your grocery bill keeps going up",
+     "text": "Prices rise every few months, and most offers are on things you would never buy.\n\nKeeping track of vouchers and paper coupons is more trouble than it is worth."
+    },
+    {
+     "type": "features",
+     "heading": "What members get",
+     "items": [
+      {
+       "title": "Member prices",
+       "text": "Lower prices on selected lines every week."
+      },
+      {
+       "title": "Offers on what you buy",
+       "text": "Personal offers based on your usual shop."
+      },
+      {
+       "title": "Points that add up",
+       "text": "Collect points on every shop: [your points scheme]."
+      },
+      {
+       "title": "Digital card",
+       "text": "Use it on your phone, no paper vouchers."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Enter your name and email."
+      },
+      {
+       "title": "Get your card",
+       "text": "Your digital card arrives by email."
+      },
+      {
+       "title": "Shop and save",
+       "text": "Show it at the till or online."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Members' savings",
+     "text": "Add 2-3 quotes from members with first name and town about what they saved, in their own words.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is it free?",
+       "text": "Yes."
+      },
+      {
+       "title": "What do you do with my data?",
+       "text": "See [your privacy policy]. You can opt out of personal offers."
+      },
+      {
+       "title": "Can I use it online?",
+       "text": "[your online use policy]."
+      },
+      {
+       "title": "Do points expire?",
+       "text": "[your points expiry rules]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Join in a minute",
+     "text": "It is free and you can leave at any time.",
+     "button": "Join and get my offers"
+    },
+    {
+     "type": "form",
+     "heading": "Join [your supermarket] rewards",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Join and get my offers",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.wholesale_trade.agricultural_wholesale": [
+  {
+   "key": "farm_supply_quote",
+   "goal": "Request a farm supply quote",
+   "title": "Wholesale seed, feed and fertiliser for farms and agri-dealers in [your region]",
+   "description": "Buy seed, feed, fertiliser and crop inputs in bulk with delivery to farm or store before the season. Request a quote from [your business].",
+   "thanks": "Thanks. Our agronomy sales team reviews your crops and volumes and replies [within 1 working day] with a quote and delivery dates for the season.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Inputs on the farm before the planting window closes",
+     "text": "For farms, cooperatives and agri-dealers buying seed, feed and fertiliser in volume. Book season supply early and fix delivery dates.",
+     "button": "Get my farm quote"
+    },
+    {
+     "type": "text",
+     "heading": "A late delivery can cost you a season",
+     "text": "Seed or fertiliser that arrives a week late means planting late, and there is no getting that time back.\n\nPrices move with the market, and you find out the new price only when the invoice arrives."
+    },
+    {
+     "type": "features",
+     "heading": "How we supply farms",
+     "items": [
+      {
+       "title": "Season supply booked ahead",
+       "text": "Reserve volumes before the season and fix your delivery windows."
+      },
+      {
+       "title": "Delivered to farm or store",
+       "text": "Bulk, bagged or pallet delivery to [your delivery area]."
+      },
+      {
+       "title": "Batch and analysis papers",
+       "text": "Seed lot details and fertiliser analysis supplied with each delivery where the producer provides them."
+      },
+      {
+       "title": "Advice from agronomists",
+       "text": "Product choice discussed with [your qualifications] staff, not just a price list."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your crops, area or herd, and what you need."
+      },
+      {
+       "title": "Get a season quote",
+       "text": "We confirm prices, volumes and delivery dates."
+      },
+      {
+       "title": "Receive on time",
+       "text": "We deliver on the agreed dates and confirm by phone the day before."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Buyers who order from us",
+     "text": "Add 2-3 quotes from farmers or dealers with first name and district, and photos of real deliveries.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you fix prices for the season?",
+       "text": "[your forward pricing policy]."
+      },
+      {
+       "title": "Do you deliver to remote farms?",
+       "text": "We cover [your delivery area]. Send your location to check."
+      },
+      {
+       "title": "What are the payment terms?",
+       "text": "[your payment terms, e.g. harvest terms] after a credit check."
+      },
+      {
+       "title": "Do you handle small orders?",
+       "text": "[your minimum order]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Book early, decide calmly",
+     "text": "A quote costs nothing and does not commit you. We reply [within 1 working day].",
+     "button": "Get my farm quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a season supply quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my farm quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.wholesale_trade.automotive_parts_wholesale": [
+  {
+   "key": "garage_trade_account",
+   "goal": "Open a garage trade account",
+   "title": "Trade parts for garages and workshops in [your area], delivered fast",
+   "description": "Car and commercial vehicle parts for garages: lookup by registration or VIN, trade prices and frequent local delivery runs. Open a trade account.",
+   "thanks": "Thanks. Our trade counter sets up your account and replies [within 1 working day] with your login, prices and delivery run times.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The right part on the ramp before the customer calls",
+     "text": "For independent garages, fleet workshops and body shops. Look up by registration or VIN and get parts on our next delivery run.",
+     "button": "Open my trade account"
+    },
+    {
+     "type": "text",
+     "heading": "A car on the ramp waiting for parts costs you money",
+     "text": "The supplier sends the wrong part for the model year, and the bay stays blocked for another day.\n\nReturns take ages to credit, and you are never sure when the van will turn up."
+    },
+    {
+     "type": "features",
+     "heading": "What a parts partner should do",
+     "items": [
+      {
+       "title": "Lookup by registration or VIN",
+       "text": "Part numbers matched to the exact vehicle, so fewer wrong parts."
+      },
+      {
+       "title": "Delivery runs through the day",
+       "text": "Vans run [your delivery schedule] across [your area]."
+      },
+      {
+       "title": "Fast returns credit",
+       "text": "Wrong or unused parts collected and credited under [your returns policy]."
+      },
+      {
+       "title": "Brands you choose",
+       "text": "OE, OE-matching and budget options with clear trade prices."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your garage and the vehicles you work on."
+      },
+      {
+       "title": "Get your account",
+       "text": "We send your login and trade prices."
+      },
+      {
+       "title": "Order and fit",
+       "text": "Order by portal or phone and receive on the next run."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Buyers who order from us",
+     "text": "Add 2-3 quotes from garage owners with first name and town, and photos of your vans and warehouse.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you deliver several times a day?",
+       "text": "[your delivery runs and cut-off times]."
+      },
+      {
+       "title": "What brands do you stock?",
+       "text": "[your brands]."
+      },
+      {
+       "title": "What are the payment terms?",
+       "text": "[your terms] after a credit check."
+      },
+      {
+       "title": "What about warranty claims?",
+       "text": "We handle claims with the manufacturer under [your warranty process]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try us on a job this week",
+     "text": "An account is free and you only pay for parts you order. We reply [within 1 working day].",
+     "button": "Open my trade account"
+    },
+    {
+     "type": "form",
+     "heading": "Open a garage trade account",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Open my trade account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.wholesale_trade.beverage_wholesale": [
+  {
+   "key": "venue_supply_quote",
+   "goal": "Request a venue supply quote",
+   "title": "Drinks wholesale for bars, restaurants and shops in [your area]",
+   "description": "Soft drinks, beer, wine and spirits for venues and retailers, with weekly delivery and a rep who helps with your range. Request a quote.",
+   "thanks": "Thanks. Your area rep reviews your venue and current range and replies [within 1 working day] with a quote and delivery day. We will ask for your licence details before supplying alcohol.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A full bar on Friday, without running out on Saturday",
+     "text": "For bars, restaurants, hotels and shops buying drinks. One supplier, a fixed delivery day and a range that suits your customers.",
+     "button": "Get my drinks quote"
+    },
+    {
+     "type": "text",
+     "heading": "Running out of the bestseller is the worst kind of busy",
+     "text": "You order from several suppliers, one misses delivery, and your best-selling lager is gone by Saturday night.\n\nCases arrive broken or short, and getting a credit takes weeks."
+    },
+    {
+     "type": "features",
+     "heading": "What we do for venues",
+     "items": [
+      {
+       "title": "One delivery for the whole bar",
+       "text": "Soft drinks, beer, wine and spirits in one weekly drop."
+      },
+      {
+       "title": "Range advice",
+       "text": "Your rep helps you plan the range by season and venue type."
+      },
+      {
+       "title": "Breakages credited fast",
+       "text": "Report short or broken stock at delivery and it is credited on the next invoice."
+      },
+      {
+       "title": "Licensing checked",
+       "text": "We confirm licence details on your account before supplying alcohol, as the law requires."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your venue and what you sell now."
+      },
+      {
+       "title": "Rep visit and quote",
+       "text": "We review your range and send a price list."
+      },
+      {
+       "title": "Weekly delivery",
+       "text": "Order by your cut-off and receive on your day."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Buyers who order from us",
+     "text": "Add 2-3 quotes from venue owners with first name and venue type, and logos of brands you carry with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need a licence?",
+       "text": "For alcohol, yes. We need your licence details before supplying."
+      },
+      {
+       "title": "Is there a minimum order?",
+       "text": "[your minimum order]."
+      },
+      {
+       "title": "Which day do you deliver?",
+       "text": "[your delivery days] for [your area]."
+      },
+      {
+       "title": "Do you supply draught equipment?",
+       "text": "[your draught and equipment service]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Compare your drinks costs",
+     "text": "A quote is free and creates no obligation. We reply [within 1 working day].",
+     "button": "Get my drinks quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a drinks supply quote for your venue",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my drinks quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.wholesale_trade.chemical_wholesale": [
+  {
+   "key": "chemical_supply_quote",
+   "goal": "Request a chemical supply quote",
+   "title": "Industrial chemicals supplied with safety data sheets and compliant transport",
+   "description": "Buy industrial and process chemicals in drums, IBCs or bulk, with safety data sheets, labelled packaging and compliant delivery. Request a quote.",
+   "thanks": "Thanks. Our technical sales team reviews the products, grades and volumes you need and replies [within 1 working day] with a quote, safety data sheets and delivery options.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The right grade, safely delivered, with every document in place",
+     "text": "For manufacturers, water treatment, cleaning and process plants. Drums, IBCs or bulk, with safety data sheets on every product.",
+     "button": "Get my chemicals quote"
+    },
+    {
+     "type": "text",
+     "heading": "Chemical supply problems become safety and audit problems",
+     "text": "A drum arrives without a current safety data sheet, or with the wrong grade, and production stops while you sort it out.\n\nAuditors ask for certificates of analysis that your supplier cannot find."
+    },
+    {
+     "type": "features",
+     "heading": "How we supply chemicals",
+     "items": [
+      {
+       "title": "Grade and spec confirmed",
+       "text": "We confirm grade and specification against your requirement before quoting."
+      },
+      {
+       "title": "Documents with every delivery",
+       "text": "Safety data sheets and, where available, certificates of analysis for each batch."
+      },
+      {
+       "title": "Compliant transport",
+       "text": "Dangerous goods moved by [your transport arrangements] with correct labels and paperwork."
+      },
+      {
+       "title": "Pack sizes that fit",
+       "text": "Drums, IBCs or bulk tanker: [your pack sizes]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "List the products, grades and volumes you need."
+      },
+      {
+       "title": "Get a quote and SDS",
+       "text": "We send pricing, lead time and safety data sheets."
+      },
+      {
+       "title": "Receive safely",
+       "text": "We deliver with the documents your site needs."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Buyers who order from us",
+     "text": "Add 2-3 quotes from site or procurement managers with first name and industry, and the standards you work to, only if you hold them.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you supply small quantities?",
+       "text": "[your minimum order and pack sizes]."
+      },
+      {
+       "title": "Do you collect empty IBCs?",
+       "text": "[your container return policy]."
+      },
+      {
+       "title": "What lead time should I expect?",
+       "text": "Usually [your lead time] for stocked products."
+      },
+      {
+       "title": "Do you provide technical support?",
+       "text": "[your technical support], including help with product selection."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask for a quote with the documents",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my chemicals quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a chemical supply quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my chemicals quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.wholesale_trade.construction_materials_wholesale": [
+  {
+   "key": "materials_takeoff_quote",
+   "goal": "Request a materials quote",
+   "title": "Building materials delivered to site, quoted from your drawings",
+   "description": "Send drawings or a materials list and get a quote for blocks, cement, steel, timber and more, with site delivery from [your business].",
+   "thanks": "Thanks. Our estimating team reviews your drawings or list and replies [within 1 working day] with a quote and delivery plan. Tell us about any site access restrictions.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Materials on site when the crew needs them, not a day late",
+     "text": "For contractors, builders and developers. Send drawings or a list and get a priced quote with phased site delivery.",
+     "button": "Get my materials quote"
+    },
+    {
+     "type": "text",
+     "heading": "Late or short deliveries leave a crew standing",
+     "text": "The wagon turns up without the steel, or arrives when no one can unload it, and you are paying a crew to wait.\n\nPrices quoted at tender change by the time you order."
+    },
+    {
+     "type": "features",
+     "heading": "How we supply your site",
+     "items": [
+      {
+       "title": "Quotes from drawings",
+       "text": "Our estimators take off quantities from your plans, so the quote matches the job."
+      },
+      {
+       "title": "Phased deliveries",
+       "text": "Materials delivered by stage, so you are not storing everything on site."
+      },
+      {
+       "title": "Crane or forklift offload",
+       "text": "Delivery vehicles with [your offload options]."
+      },
+      {
+       "title": "Prices held for the job",
+       "text": "[your price validity] on quoted materials."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Attach drawings or a list, and the site location."
+      },
+      {
+       "title": "Get the quote",
+       "text": "We price materials and plan deliveries."
+      },
+      {
+       "title": "Deliver to site",
+       "text": "We deliver by stage and confirm each drop."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Buyers who order from us",
+     "text": "Add photos of real site deliveries and 2-3 quotes from contractors with first name and project type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long is the quote valid?",
+       "text": "[your quote validity]."
+      },
+      {
+       "title": "Do you deliver to restricted sites?",
+       "text": "Tell us the access and we plan vehicle size and timing."
+      },
+      {
+       "title": "What payment terms do you offer?",
+       "text": "[your terms] after a credit check."
+      },
+      {
+       "title": "Can you supply on short notice?",
+       "text": "[your short-notice options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get the quote before you tender",
+     "text": "Free and no obligation. We reply [within 1 working day].",
+     "button": "Get my materials quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a materials quote for your project",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my materials quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.wholesale_trade.consumer_goods_wholesale": [
+  {
+   "key": "retailer_trade_account",
+   "goal": "Open a retailer trade account",
+   "title": "Wholesale household and personal care goods for independent retailers",
+   "description": "Stock your shop with household, personal care and everyday goods at trade prices. Mixed cases, low minimums and delivery to your door.",
+   "thanks": "Thanks. We check your business details and send your trade account and price list [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Fill your shelves with mixed cases, not full pallets",
+     "text": "For independent shops and mini-markets. Buy everyday household and personal care lines in mixed cases at trade prices.",
+     "button": "Open my trade account"
+    },
+    {
+     "type": "text",
+     "heading": "Small shops pay too much for stock",
+     "text": "Big suppliers want full pallets, so you buy from cash and carry and lose half a day each week.\n\nPromotions from the brands never reach small shops like yours."
+    },
+    {
+     "type": "features",
+     "heading": "What we offer independent retailers",
+     "items": [
+      {
+       "title": "Mixed cases",
+       "text": "Combine lines in one case so you can stock wider without overbuying."
+      },
+      {
+       "title": "Promotions passed on",
+       "text": "Brand deals offered to your shop: [your promotion policy]."
+      },
+      {
+       "title": "Delivered to your door",
+       "text": "Delivery to [your delivery area] on [your delivery days]."
+      },
+      {
+       "title": "Order by app or rep",
+       "text": "Order when it suits you."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your shop and what you stock."
+      },
+      {
+       "title": "Get your account",
+       "text": "We send your price list and login."
+      },
+      {
+       "title": "Order and receive",
+       "text": "Order and get delivery on your day."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Buyers who order from us",
+     "text": "Add 2-3 quotes from shop owners with first name and town, and photos of shelves stocked from your range.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the minimum order?",
+       "text": "[your minimum order]."
+      },
+      {
+       "title": "Do I need a business registration?",
+       "text": "[your trade account requirements]."
+      },
+      {
+       "title": "How do I pay?",
+       "text": "[your payment options]."
+      },
+      {
+       "title": "Can I return slow lines?",
+       "text": "[your returns policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Open an account for free",
+     "text": "No contract. We reply [within 1 working day].",
+     "button": "Open my trade account"
+    },
+    {
+     "type": "form",
+     "heading": "Open a retailer trade account",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Open my trade account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.wholesale_trade.electronics_wholesale": [
+  {
+   "key": "reseller_quote",
+   "goal": "Request a reseller quote",
+   "title": "Wholesale electronics and components for resellers and installers",
+   "description": "Buy consumer electronics, components and accessories at trade prices, with warranty support and fast dispatch. Request a reseller quote.",
+   "thanks": "Thanks. Our sales team checks stock and pricing for your list and replies [within 1 working day] with a quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stock you can sell, at margins that make sense",
+     "text": "For resellers, installers and repair shops buying electronics and components. Send your list for trade pricing and stock levels.",
+     "button": "Get my reseller quote"
+    },
+    {
+     "type": "text",
+     "heading": "Electronics stock goes out of date fast",
+     "text": "You buy a model just before it is replaced and are left with stock no one wants.\n\nWarranty returns bounce between supplier and manufacturer while your customer waits."
+    },
+    {
+     "type": "features",
+     "heading": "How we support resellers",
+     "items": [
+      {
+       "title": "Model change warnings",
+       "text": "We tell you when a line is being replaced, before you reorder."
+      },
+      {
+       "title": "Warranty returns handled",
+       "text": "Return faulty units to us and we manage the claim: [your RMA process]."
+      },
+      {
+       "title": "Components and accessories too",
+       "text": "Cables, mounts and parts alongside finished goods."
+      },
+      {
+       "title": "Same-day dispatch",
+       "text": "Orders before [your cut-off time] ship the same day."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Send your product list and volumes."
+      },
+      {
+       "title": "Get your quote",
+       "text": "We confirm prices and stock."
+      },
+      {
+       "title": "Order and ship",
+       "text": "Order and receive with tracking."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Buyers who order from us",
+     "text": "Add the brands you carry (with permission) and 2-3 quotes from resellers with first name and business type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you sell genuine stock?",
+       "text": "We source from [your sourcing]. Ask for origin details on any line."
+      },
+      {
+       "title": "Minimum order?",
+       "text": "[your minimum order]."
+      },
+      {
+       "title": "Payment terms?",
+       "text": "[your terms] after a credit check."
+      },
+      {
+       "title": "Do you ship abroad?",
+       "text": "[your export policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Price your list for free",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my reseller quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a reseller quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my reseller quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.wholesale_trade.food_wholesale": [
+  {
+   "key": "kitchen_supply_account",
+   "goal": "Open a food supply account",
+   "title": "Food wholesale for restaurants, cafes and caterers in [your area]",
+   "description": "Fresh, chilled, frozen and dry goods for kitchens, delivered in temperature-controlled vans with traceable batches. Open a food supply account.",
+   "thanks": "Thanks. Your account manager calls [within 1 working day] to set up your account, delivery days and order cut-off.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Every ingredient for tomorrow's service, delivered cold and on time",
+     "text": "For restaurants, cafes, schools and caterers. Fresh, chilled, frozen and dry goods in one delivery, ordered by [your cut-off].",
+     "button": "Open my food account"
+    },
+    {
+     "type": "text",
+     "heading": "One late delivery ruins a service",
+     "text": "Produce arrives tired, chilled goods arrive warm, and you are rewriting the menu at lunchtime.\n\nWhen the food safety inspector asks for batch details, you have to dig through delivery notes."
+    },
+    {
+     "type": "features",
+     "heading": "How we supply kitchens",
+     "items": [
+      {
+       "title": "Cold chain to your door",
+       "text": "Temperature-controlled vans, with delivery temperatures recorded: [your cold chain process]."
+      },
+      {
+       "title": "Batch and allergen information",
+       "text": "Batch numbers on invoices and allergen details for every product."
+      },
+      {
+       "title": "Late order cut-off",
+       "text": "Order by [your cut-off] for next-day delivery."
+      },
+      {
+       "title": "One delivery for everything",
+       "text": "Fresh, chilled, frozen and dry on one drop."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your kitchen and what you buy."
+      },
+      {
+       "title": "Set up the account",
+       "text": "We agree delivery days and send your price list."
+      },
+      {
+       "title": "Order and cook",
+       "text": "Order by the cut-off and receive next day."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Buyers who order from us",
+     "text": "Add 2-3 quotes from chefs or kitchen managers with first name and venue type, and photos of your vans and warehouse.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Minimum order?",
+       "text": "[your minimum order]."
+      },
+      {
+       "title": "Do you deliver every day?",
+       "text": "[your delivery days] for [your area]."
+      },
+      {
+       "title": "What if something is not right?",
+       "text": "Tell the driver or call by [your claim deadline] and we credit or replace."
+      },
+      {
+       "title": "Do you supply allergen sheets?",
+       "text": "Yes, for every product we sell."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try us for a week",
+     "text": "No contract. We reply [within 1 working day].",
+     "button": "Open my food account"
+    },
+    {
+     "type": "form",
+     "heading": "Open a food supply account",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Open my food account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.wholesale_trade.industrial_equipment_wholesale": [
+  {
+   "key": "equipment_quote",
+   "goal": "Request an equipment quote",
+   "title": "Industrial equipment and spare parts for plants and workshops",
+   "description": "Pumps, motors, compressors, bearings and spare parts at trade prices, with technical selection help and fast dispatch for breakdowns.",
+   "thanks": "Thanks. A technical sales engineer reviews your requirement and replies [within 1 working day] with options and a quote. For breakdowns, call [your phone number].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get the line running again, and keep it running",
+     "text": "For maintenance managers and engineers. Send the model or duty and get matched equipment and spares with lead times.",
+     "button": "Get my equipment quote"
+    },
+    {
+     "type": "text",
+     "heading": "Downtime is the most expensive thing on your site",
+     "text": "A motor or pump fails and the replacement has a long lead time, or the supplier cannot match the old model.\n\nYou keep too many spares because you cannot trust anyone to deliver fast."
+    },
+    {
+     "type": "features",
+     "heading": "How we help engineers",
+     "items": [
+      {
+       "title": "Matched to your duty",
+       "text": "Engineers match replacement equipment to your duty point and fittings."
+      },
+      {
+       "title": "Breakdown dispatch",
+       "text": "Stocked items dispatched [your emergency dispatch time]."
+      },
+      {
+       "title": "Spares planning",
+       "text": "We help you decide which critical spares to hold."
+      },
+      {
+       "title": "Old models cross-referenced",
+       "text": "We find current equivalents for obsolete units."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Send the model, nameplate photo or duty."
+      },
+      {
+       "title": "Get options and quote",
+       "text": "We send matched options with lead time."
+      },
+      {
+       "title": "Install and run",
+       "text": "We dispatch and support commissioning if needed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Buyers who order from us",
+     "text": "Add 2-3 quotes from maintenance managers with first name and industry, and the brands you supply with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you match an old unit?",
+       "text": "Usually, from the nameplate or drawings."
+      },
+      {
+       "title": "Do you install?",
+       "text": "[your installation service or partners]."
+      },
+      {
+       "title": "Lead times?",
+       "text": "[your stocked and ordered lead times]."
+      },
+      {
+       "title": "Payment terms?",
+       "text": "[your terms] after a credit check."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Send your nameplate photo",
+     "text": "Free and no obligation. We reply [within 1 working day].",
+     "button": "Get my equipment quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get an equipment quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my equipment quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.wholesale_trade.medical_supplies_wholesale": [
+  {
+   "key": "clinic_supply_quote",
+   "goal": "Request a clinic supply quote",
+   "title": "Medical consumables and equipment for clinics and care homes",
+   "description": "Gloves, dressings, diagnostics and clinical consumables for clinics, practices and care homes, with batch traceability and scheduled delivery.",
+   "thanks": "Thanks. Our healthcare sales team reviews your list and replies [within 1 working day] with pricing and delivery options. We may ask for your registration details before supplying some items.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clinical supplies on the shelf before the store cupboard runs low",
+     "text": "For clinics, dental practices and care homes. Scheduled delivery of consumables with batch and expiry details on every order.",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "text",
+     "heading": "Running out of basics affects patient care",
+     "text": "Gloves or dressings run out mid-week, and staff borrow from other rooms or buy from the high street.\n\nExpiry dates are short on arrival, and recalls are hard to trace."
+    },
+    {
+     "type": "features",
+     "heading": "How we supply care settings",
+     "items": [
+      {
+       "title": "Scheduled top-ups",
+       "text": "Regular orders on a set day, adjusted to your usage."
+      },
+      {
+       "title": "Batch and expiry on invoices",
+       "text": "Every line shows batch and expiry, so recalls are easy to trace."
+      },
+      {
+       "title": "Products from known manufacturers",
+       "text": "Supplied through [your sourcing], with product documentation available."
+      },
+      {
+       "title": "One catalogue",
+       "text": "Consumables, diagnostics and small equipment together."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Send your list and usual monthly use."
+      },
+      {
+       "title": "Get your quote",
+       "text": "We confirm prices and a delivery day."
+      },
+      {
+       "title": "Receive on schedule",
+       "text": "Supplies arrive on your set day."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Buyers who order from us",
+     "text": "Add 2-3 quotes from practice or care home managers with first name and setting type. Do not include clinical outcome claims.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you need our registration?",
+       "text": "For some products, yes: [your requirements]."
+      },
+      {
+       "title": "What is the minimum order?",
+       "text": "[your minimum order]."
+      },
+      {
+       "title": "Can you deliver urgently?",
+       "text": "[your urgent delivery option]."
+      },
+      {
+       "title": "How are recalls handled?",
+       "text": "We notify affected customers using batch records."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check your costs",
+     "text": "A quote is free and creates no obligation. We reply [within 1 working day].",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a clinic supply quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my supply quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.wholesale_trade.pharmaceutical_wholesale": [
+  {
+   "key": "pharmacy_account",
+   "goal": "Apply for a pharmacy wholesale account",
+   "title": "Licensed pharmaceutical wholesale for pharmacies and dispensing practices",
+   "description": "Medicines supplied to pharmacies and dispensing practices under [your licence details], with frequent deliveries and cold chain handling.",
+   "thanks": "Thanks. Our account team will contact you [within 2 working days] to verify your premises registration and responsible person details before opening your account.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Medicines on your shelf for every prescription, with the paperwork right",
+     "text": "For pharmacies and dispensing practices. Apply for an account; we verify your registration before any supply.",
+     "button": "Open my account"
+    },
+    {
+     "type": "text",
+     "heading": "Shortages and missed deliveries leave patients waiting",
+     "text": "A prescription cannot be dispensed because an item is out, and the patient has to come back.\n\nCold chain items arrive without records, and you are left wondering whether to use them."
+    },
+    {
+     "type": "features",
+     "heading": "How we support dispensers",
+     "items": [
+      {
+       "title": "Frequent deliveries",
+       "text": "Deliveries [your delivery frequency] to [your area]."
+      },
+      {
+       "title": "Shortage alerts",
+       "text": "We tell you about supply problems and available alternatives in stock."
+      },
+      {
+       "title": "Cold chain records",
+       "text": "Fridge lines delivered with temperature records: [your cold chain process]."
+      },
+      {
+       "title": "Licensed handling",
+       "text": "We operate under [your licence details] and keep records as required."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Apply with the form",
+       "text": "Tell us your pharmacy and registration details."
+      },
+      {
+       "title": "Verification",
+       "text": "We check your registration and responsible person."
+      },
+      {
+       "title": "Order and receive",
+       "text": "Order by [your cut-off] for the next delivery."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Buyers who order from us",
+     "text": "Add your licence details as a factual statement, and 2-3 quotes from pharmacists with first name and town. No clinical claims.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who can open an account?",
+       "text": "Only registered pharmacies and practices authorised to buy medicines."
+      },
+      {
+       "title": "How often do you deliver?",
+       "text": "[your delivery frequency]."
+      },
+      {
+       "title": "How are returns handled?",
+       "text": "Under [your returns policy] and the applicable rules."
+      },
+      {
+       "title": "Do you supply controlled drugs?",
+       "text": "[your controlled drugs policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with a quick application",
+     "text": "No obligation. We reply [within 2 working days].",
+     "button": "Open my account"
+    },
+    {
+     "type": "form",
+     "heading": "Apply for a pharmacy wholesale account",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Open my account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "wholesale_7.wholesale_trade.textile_wholesale": [
+  {
+   "key": "fabric_sample_request",
+   "goal": "Request fabric samples and a quote",
+   "title": "Wholesale fabrics and yarns for brands, makers and workshops",
+   "description": "Order fabric samples and get bulk pricing on cotton, linen, synthetics and blends by the roll. Colour cards and lead times on request.",
+   "thanks": "Thanks. We will post your samples or colour cards and email a bulk quote [within 1 working day]. Tell us your end use so we can suggest suitable weights.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Feel the fabric before you commit to the roll",
+     "text": "For clothing brands, upholsterers and workshops buying fabric by the roll. Request samples and bulk pricing.",
+     "button": "Get my samples"
+    },
+    {
+     "type": "text",
+     "heading": "Buying fabric from photos is risky",
+     "text": "The colour on screen is not the colour on the roll, and the weight feels nothing like the spec.\n\nMinimums are too high for a small collection, and reorders do not match the first batch."
+    },
+    {
+     "type": "features",
+     "heading": "How we supply makers",
+     "items": [
+      {
+       "title": "Samples first",
+       "text": "Swatches or colour cards posted before you order."
+      },
+      {
+       "title": "Low roll minimums",
+       "text": "Buy from [your minimum quantity] per colour."
+      },
+      {
+       "title": "Dye lot matching",
+       "text": "Reorders matched to the same dye lot where stock allows."
+      },
+      {
+       "title": "Specs you can trust",
+       "text": "Weight, width and composition listed on every fabric."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the fabrics, colours and end use."
+      },
+      {
+       "title": "Receive samples and quote",
+       "text": "We post samples and send pricing."
+      },
+      {
+       "title": "Order the rolls",
+       "text": "Confirm and receive your bulk order."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Buyers who order from us",
+     "text": "Add photos of products customers made with your fabrics (with permission) and 2-3 quotes with first name and brand type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are samples free?",
+       "text": "[your sample policy]."
+      },
+      {
+       "title": "Minimum order?",
+       "text": "[your minimum per colour]."
+      },
+      {
+       "title": "Lead times?",
+       "text": "[your lead times] for stocked and made-to-order."
+      },
+      {
+       "title": "Do you ship abroad?",
+       "text": "[your shipping options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it before you buy",
+     "text": "Samples come with no obligation to order. We reply [within 1 working day].",
+     "button": "Get my samples"
+    },
+    {
+     "type": "form",
+     "heading": "Get fabric samples and a bulk quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my samples",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}
