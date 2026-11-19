@@ -1248,7 +1248,7 @@
      "type": "hero",
      "heading": "Capacity and structure that fit your book",
      "text": "For underwriting, finance and capital managers at insurers, MGAs and captives. Share your programme outline and we arrange a discussion on structure and capacity. No obligation.",
-     "button": "Request a discussion"
+     "button": "Book my treaty discussion"
     },
     {
      "type": "text",
@@ -1331,7 +1331,7 @@
      "type": "cta",
      "heading": "Start early, keep options open",
      "text": "A first discussion is free and non-binding. [Your reinsurance team] replies [within 2 working days].",
-     "button": "Request a discussion"
+     "button": "Book my treaty discussion"
     },
     {
      "type": "form",
@@ -1343,7 +1343,7 @@
       "company",
       "message"
      ],
-     "button": "Request a discussion",
+     "button": "Book my treaty discussion",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1698,7 +1698,7 @@
      "type": "hero",
      "heading": "Get your claim moving, without doing it alone",
      "text": "For homeowners and businesses dealing with fire, flood, theft or business interruption claims. Tell us what happened and we explain how we can help. No obligation.",
-     "button": "Get claim help"
+     "button": "Get help with my claim"
     },
     {
      "type": "text",
@@ -1781,7 +1781,7 @@
      "type": "cta",
      "heading": "Talk to us before you reply to the insurer",
      "text": "There is no obligation. [Your claims team] replies [within 1 working day].",
-     "button": "Get claim help"
+     "button": "Get help with my claim"
     },
     {
      "type": "form",
@@ -1792,7 +1792,7 @@
       "phone",
       "message"
      ],
-     "button": "Get claim help",
+     "button": "Get help with my claim",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
