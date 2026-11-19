@@ -1,0 +1,55 @@
+{
+ "country": "ML",
+ "taxes": [
+  {
+   "code": "TVA",
+   "kind": "vat",
+   "name": "Taxe sur la valeur ajoutee",
+   "rates": [
+    {
+     "from": null,
+     "rate": 18,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 30,
+  "note": "Believed; not confirmed.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Not confirmed.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "INPS pensions 5.4%/3.6%, family 8%, AT/MP 1-4% (min used), ANPE 1%; no ceiling",
+    "employee_pct": 3.6,
+    "employer_pct": 15.4
+   },
+   {
+    "name": "AMO health insurance (CANAM)",
+    "employee_pct": 3.06,
+    "employer_pct": 3.5
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.cleiss.fr/docs/cotisations/mali.html (rates from 1 Jan 2025, total employer 18.9-21.9%, employee 6.66%; opened, checked 2026-11-18)"
+ ],
+ "verify_notes": "2026-11-18: social security confirmed (CLEISS, 1 Jan 2025): employer 18.9-21.9% by risk class, employee 6.66%, no ceiling. VAT 18% and CIT 30% still unverified (no DGI Mali / CGI text opened; PwC 404). CGI amended by ordinance 5 Mar 2025 (mining minimum rate 5%->3%, news snippet). Payroll ITS, WHT, e-invoicing unknown.",
+ "confidence": "low"
+}

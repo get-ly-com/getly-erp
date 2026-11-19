@@ -1,0 +1,78 @@
+{
+ "country": "SK",
+ "taxes": [
+  {
+   "code": "DPH",
+   "kind": "vat",
+   "name": "Dan z pridanej hodnoty (DPH)",
+   "rates": [
+    {
+     "from": null,
+     "rate": 23,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 19,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 5,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "exempt"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": true,
+   "registration_threshold": "EUR 50,000"
+  }
+ ],
+ "corporate_tax": {
+  "rate": 21,
+  "note": "From 2025: 10% on taxable income up to EUR 100,000 (as PwC states), 21% standard, 24% above EUR 5m. Minimum tax EUR 340-11,520 by bracket (2026 adds top bracket).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "19% up to 176.8x subsistence minimum (EUR 48,441.43) in 2025, 25% above. 2026: 25% from 154.8x, 30% from 212.4x, 35% from 264.0x subsistence minimum.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Employer social + health insurance combined (employee share not confirmed); plus 0.8% injury insurance uncapped; social base cap EUR 16,764/month in 2026",
+    "employee_pct": 0,
+    "employer_pct": 36.2
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Dividends to individuals (profits from 2025)",
+   "rate": 7,
+   "note": "35% to non-cooperative jurisdictions"
+  },
+  {
+   "service": "Interest and royalties",
+   "rate": 19,
+   "note": "35% to non-cooperative jurisdictions; treaty/EU relief possible"
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/slovak-republic/corporate/other-taxes (VAT 23/19/5, threshold EUR 50,000/62,500, domestic reverse charge, employer 36.2%, caps; checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/slovak-republic/corporate/taxes-on-corporate-income (CIT 10/21/24, minimum tax, WHT 7/19/35; checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/slovak-republic/individual/taxes-on-personal-income (PIT 2025/2026 bands; checked 2026-11-18)"
+ ],
+ "verify_notes": "Confirmed (PwC): VAT 23% standard and 19%/5% reduced, EUR 50,000 threshold, domestic reverse charge, CIT tiers, WHT, PIT bands, employer 36.2%. Not confirmed: employee contribution total, VAT filing frequency, e-invoicing mandate date.",
+ "confidence": "medium"
+}

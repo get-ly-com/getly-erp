@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "country": "KR",
+  "name": "South Korea",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "KRW",
+    "languages": [
+      "ko",
+      "en"
+    ],
+    "date_format": "YYYY-MM-DD",
+    "number_format": "1,234,567.89",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Asia/Seoul"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1100",
+      "name": "Cash and bank deposits",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1110",
+      "name": "Short-term financial instruments",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1120",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1130",
+      "name": "Notes receivable",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1160",
+      "name": "Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1170",
+      "name": "Input VAT receivable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1200",
+      "name": "Merchandise and finished goods",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1210",
+      "name": "Raw materials and work in progress",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1300",
+      "name": "Land, buildings and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1310",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1320",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2100",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2110",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2120",
+      "name": "Wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2130",
+      "name": "Social insurance payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2140",
+      "name": "Output VAT payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2150",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2200",
+      "name": "Short-term borrowings",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2300",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2400",
+      "name": "Long-term borrowings",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2500",
+      "name": "Severance benefit liability",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4100",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4200",
+      "name": "Interest and other income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5100",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6100",
+      "name": "Selling and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6200",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6300",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Interest expense",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8100",
+      "name": "Corporate income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value-added tax (부가가치세)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 10,
+          "from": "1977-07-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "1977-07-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "1977-07-01"
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": "semi-annual with quarterly preliminary returns",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "business_income_(freelance)",
+      "rate": 3.3,
+      "note": "Includes 3% income tax plus 0.3% local income tax; verify"
+    },
+    {
+      "service": "dividends_non_resident",
+      "rate": 20,
+      "note": "Standard domestic rate; treaty rates may apply; verify"
+    },
+    {
+      "service": "interest_non_resident",
+      "rate": 20,
+      "note": "Standard rate; treaty rates may apply; verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 9,
+    "threshold": 200000000,
+    "note": "Progressive: 9% up to KRW 200M taxable income; 19% to 20B; 21% to 300B; 24% above. Top rate shown as bracket note only. Verify current brackets and local income tax (10% surcharge)."
+  },
+  "einvoicing": {
+    "mandate": "live",
+    "system": "National Tax Service e-tax invoice (전자세금계산서)",
+    "from": "2011-01-01",
+    "format": "NTS XML",
+    "aggregator_supported": true
+  },
+  "invoice_requirements": [
+    "supplier business registration number",
+    "buyer business registration number for B2B",
+    "issue date",
+    "supply value and VAT amount",
+    "sequential invoice number",
+    "item description and quantity"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "National Pension",
+        "employer_pct": 4.75,
+        "employee_pct": 4.75
+      },
+      {
+        "name": "Health insurance",
+        "employer_pct": 3.545,
+        "employee_pct": 3.545
+      },
+      {
+        "name": "Long-term care insurance",
+        "employer_pct": 0.4591,
+        "employee_pct": 0.4591
+      },
+      {
+        "name": "Employment insurance",
+        "employer_pct": 1.15,
+        "employee_pct": 0.9
+      },
+      {
+        "name": "Industrial accident insurance",
+        "employer_pct": null,
+        "employee_pct": 0
+      }
+    ],
+    "end_of_service": "Severance pay: 30 days average wage per year of service (statutory; verify)",
+    "income_tax": "Progressive withholding income tax (verify current table)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-03-01",
+      "name": "Independence Movement Day"
+    },
+    {
+      "date": "2027-05-05",
+      "name": "Children's Day"
+    },
+    {
+      "date": "2027-06-06",
+      "name": "Memorial Day"
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Liberation Day"
+    },
+    {
+      "date": "2027-10-03",
+      "name": "National Foundation Day"
+    },
+    {
+      "date": "2027-10-09",
+      "name": "Hangul Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "KFTC standard banking file (verify)"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.nts.go.kr",
+    "https://www.hometax.go.kr"
+  ],
+  "verify_notes": [
+    "Lunar holidays omitted for 2027 (Seollal, Buddha's Birthday, Chuseok) — dates set by lunar calendar; verify and add.",
+    "Substitute holiday rules (대체공휴일) may apply to 2027 holidays falling on weekends; not modeled.",
+    "Corporate tax brackets and local income tax surcharge not fully verified; threshold field holds the 9% bracket limit only.",
+    "Account codes and names are illustrative starter codes, not an official statutory chart; verify with a Korean accountant.",
+    "Withholding rates for freelance income, dividends and interest are from memory; verify, and check treaty relief.",
+    "Payroll rates (social insurance, employment insurance, severance) are 2025-era values; verify for 2026-11-10.",
+    "VAT registration threshold not applicable (all businesses register); filing frequency and reverse-charge treatment need confirmation.",
+    "Payment file format and IBAN usage for Korea unverified."
+  ]
+}
