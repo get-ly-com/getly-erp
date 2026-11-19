@@ -178,6 +178,19 @@ BEGIN
     EXCEPTION WHEN others THEN passed := passed + 1; END;
     IF jsonb_array_length(commerce.ir_start(rt_tenant) -> 'types') = 1 THEN passed := passed + 1;
     ELSE failed := failed || E'\n- records page shows screen-A role more than its screen'; END IF;
+
+    -- ready-made industry roles (migration 480): installed once, and they limit the job
+    PERFORM set_config('request.jwt.claims', json_build_object('sub', rt_owner, 'role', 'authenticated')::text, true);
+    DELETE FROM access.roles WHERE tenant_id = rt_tenant AND name IN ('Supervisor', 'Customer desk', 'Operations', 'Billing', 'Staff');
+    IF public.access_install_industry_roles(rt_tenant) = 5 AND public.access_install_industry_roles(rt_tenant) = 0 THEN passed := passed + 1;
+    ELSE failed := failed || E'\n- industry roles did not install exactly once'; END IF;
+    DELETE FROM access.member_roles WHERE tenant_id = rt_tenant AND user_id = u;
+    INSERT INTO access.member_roles(tenant_id, user_id, role_id) SELECT rt_tenant, u, id FROM access.roles WHERE tenant_id = rt_tenant AND name = 'Staff';
+    PERFORM set_config('request.jwt.claims', json_build_object('sub', u, 'role', 'authenticated')::text, true);
+    IF public.access_can(rt_tenant, 'payroll.view') OR public.access_can(rt_tenant, 'accounting.view') OR access.records_can(rt_tenant, rt_a, 'approve') THEN
+      failed := failed || E'\n- the Staff role reaches payroll, accounting or approvals';
+    ELSE passed := passed + 1; END IF;
+    IF access.records_can(rt_tenant, rt_a, 'create') THEN passed := passed + 1; ELSE failed := failed || E'\n- the Staff role cannot add records'; END IF;
   END IF;
 
   -- new menu modules exist, and viewers get view on them like every other module

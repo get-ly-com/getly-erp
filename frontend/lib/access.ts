@@ -54,6 +54,8 @@ export const accessApi = {
   updateApiKey: (key: string, resources: string[], expires: string | null, revoke = false) =>
     call('access_api_key_update', { p_key: key, p_resources: resources, p_expires: expires || null, p_revoke: revoke }),
   installTemplate: (industry: string) => call<number>('access_install_template', { p_industry: industry }),
+  // Supervisor, Customer desk, Operations, Billing and Staff, built from this company's own industry screens
+  installIndustryRoles: () => call<number>('access_install_industry_roles'),
   startReview: (name: string) => call('access_start_review', { p_name: name }),
   reviewDecide: (review: string, user: string, decision: 'keep' | 'revoke') =>
     call('access_review_decide', { p_review: review, p_user: user, p_decision: decision })

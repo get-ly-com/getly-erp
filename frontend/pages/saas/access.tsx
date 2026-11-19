@@ -250,8 +250,13 @@ function RolesTab({ data, run, busy }: Ctx) {
             <button className="primary"><Icon name="plus" size={16} />Draft role</button>
           </form>
           <label style={{ flex: '1 1 200px' }}>Install an industry pack
-            <select value="" onChange={(e) => e.target.value && run(() => accessApi.installTemplate(e.target.value), 'Roles added')}>
+            <select value="" onChange={(e) => {
+              const v = e.target.value;
+              if (!v) return;
+              run(() => (v === '__own__' ? accessApi.installIndustryRoles() : accessApi.installTemplate(v)), 'Roles added');
+            }}>
               <option value="">Choose…</option>
+              <option value="__own__">Your industry: Supervisor, Customer desk, Operations, Billing, Staff</option>
               {data.templates.map((t: string) => <option key={t} value={t}>{t}</option>)}
             </select>
           </label>
