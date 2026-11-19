@@ -1,6 +1,5 @@
-import { ReactNode, useCallback, useEffect, useState } from 'react';
+import { KeyboardEvent, ReactNode, useCallback, useEffect, useState } from 'react';
 import UiStat from '@/components/ui/Stat';
-import { tabKeys } from '@/components/SectorKit';
 import { toast } from '@/components/Toast';
 import { parseCsv } from '@/lib/csv';
 import { rpc } from '@/lib/db';
@@ -52,6 +51,18 @@ export function CsvButton({ label, onRows, disabled }: { label: string; onRows: 
 export function Stat({ label, value, line }: { label: string; value: ReactNode; line?: ReactNode }) {
   return <UiStat label={label} value={value} note={line} />;
 }
+
+// Arrow keys, Home and End move between tabs; only the chosen tab is in the Tab order.
+const tabKeys = (keys: string[], value: string, onChange: (v: any) => void) => (event: KeyboardEvent<HTMLDivElement>) => {
+  const at = Math.max(0, keys.indexOf(value));
+  const next = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? (at + 1) % keys.length
+    : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? (at - 1 + keys.length) % keys.length
+    : event.key === 'Home' ? 0 : event.key === 'End' ? keys.length - 1 : -1;
+  if (next < 0) return;
+  event.preventDefault();
+  onChange(keys[next]);
+  event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+};
 
 export function Tabs<T extends string>({ value, options, onChange }: { value: T; options: [T, string][]; onChange: (v: any) => void }) {
   return (
