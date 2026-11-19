@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { PageHead, styles } from '@/components/AccountingKit';
+import EmptyState from '@/components/EmptyState';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import FieldError from '@/components/FieldError';
@@ -103,7 +104,7 @@ function ConsolidationApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={6} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Consolidation didn’t load" message={error} onRetry={load} /> : <SkeletonTable rows={6} columns={5} />}</div>;
   }
 
   const companies = data.companies || [];
@@ -150,10 +151,18 @@ function ConsolidationApp() {
       <AccountingNav />
       <PageHead title="Consolidation" line="Group accounts under IFRS 10, IFRS 3 and IAS 21: translate each company, take out intercompany balances and trading, and replace the investment with goodwill and non-controlling interests. Nothing here posts to any company's books." />
 
-      {error && <ErrorNotice message={error} onRetry={load} />}
+      {error && <ErrorNotice title="Consolidation didn’t load" message={error} onRetry={load} />}
+
+      {sheet && !sheet.balanced && (
+        <div className={`card ${styles.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul><li>The worksheet is out by {money(sheet.check_difference, sheet.currency || data.group?.currency)}. Check intercompany balances and acquisition entries before relying on these figures.</li></ul>
+        </div>
+      )}
 
       {!data.group ? (
-        <div className="card"><p className="muted">This company is not in a group. Set one up under Group companies first.</p></div>
+        <div className="card"><EmptyState icon="accounting" title="Not in a group" line="This company is not in a group. Set one up under Group companies first."
+          action={{ label: 'Open group companies', href: '/saas/accounting/group' }} /></div>
       ) : !data.is_parent ? (
         <div className="card"><p className="muted">{data.group.name}: open this page from the parent company{data.parent_name ? ` (${data.parent_name})` : ''}.</p></div>
       ) : (
@@ -330,7 +339,7 @@ function ConsolidationApp() {
                         <td className="num">{num(i.recoverable_amount)}</td><td className="num">{num(i.goodwill_before)}</td>
                         <td className="num"><strong>{num(i.impairment_loss)}</strong></td>
                         <td className="num">{edit && <button type="button" className="ghost small" disabled={busy}
-                          onClick={() => act(() => rpc('accounting', 'delete_goodwill_impairment', { p_impairment: i.id }), 'Impairment test removed')}>Remove</button>}</td>
+                          aria-label={`Remove impairment test for ${i.subsidiary}`} onClick={() => { if (window.confirm(`Remove the impairment test for ${i.subsidiary}?`)) act(() => rpc('accounting', 'delete_goodwill_impairment', { p_impairment: i.id }), 'Impairment test removed'); }}>Remove</button>}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -356,13 +365,13 @@ function ConsolidationApp() {
                       const set = (patch: Partial<AdjLine>) => setAdj({ ...adj, lines: adj.lines.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
                       return (
                         <tr key={i}>
-                          <td><input required value={l.code} style={{ width: '6rem' }} onChange={(e) => set({ code: e.target.value })} /></td>
-                          <td><input value={l.name} onChange={(e) => set({ name: e.target.value })} /></td>
-                          <td><select value={l.type} onChange={(e) => set({ type: e.target.value })}>
+                          <td><input required aria-label={`Line ${i + 1} code`} value={l.code} style={{ width: '6rem' }} onChange={(e) => set({ code: e.target.value })} /></td>
+                          <td><input aria-label={`Line ${i + 1} name`} value={l.name} onChange={(e) => set({ name: e.target.value })} /></td>
+                          <td><select aria-label={`Line ${i + 1} type`} value={l.type} onChange={(e) => set({ type: e.target.value })}>
                             {Object.entries(TYPE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                           </select></td>
-                          <td className="num"><input type="number" step="0.01" min="0" style={{ width: '8rem' }} value={l.debit || ''} onChange={(e) => set({ debit: Number(e.target.value) })} /></td>
-                          <td className="num"><input type="number" step="0.01" min="0" style={{ width: '8rem' }} value={l.credit || ''} onChange={(e) => set({ credit: Number(e.target.value) })} /></td>
+                          <td className="num"><input type="number" step="0.01" min="0" aria-label={`Line ${i + 1} debit`} style={{ width: '8rem' }} value={l.debit || ''} onChange={(e) => set({ debit: Number(e.target.value) })} /></td>
+                          <td className="num"><input type="number" step="0.01" min="0" aria-label={`Line ${i + 1} credit`} style={{ width: '8rem' }} value={l.credit || ''} onChange={(e) => set({ credit: Number(e.target.value) })} /></td>
                         </tr>
                       );
                     })}
@@ -382,7 +391,7 @@ function ConsolidationApp() {
                     <td>{formatDate(a.date)}</td><td>{a.memo}</td>
                     <td>{a.lines.map((l) => `${l.code} ${l.debit ? `Dr ${m(l.debit)}` : `Cr ${m(l.credit)}`}`).join(', ')}</td>
                     <td className="num">{edit && <button type="button" className="ghost small" disabled={busy}
-                      onClick={() => act(() => rpc('accounting', 'delete_consolidation_adjustment', { p_adjustment: a.id }), 'Adjustment removed')}>Remove</button>}</td>
+                      aria-label={`Remove adjustment ${a.memo}`} onClick={() => { if (window.confirm(`Remove the adjustment “${a.memo}”?`)) act(() => rpc('accounting', 'delete_consolidation_adjustment', { p_adjustment: a.id }), 'Adjustment removed'); }}>Remove</button>}</td>
                   </tr>
                 ))}
                 {!(data.adjustments || []).length && <tr><td colSpan={4} className="muted">No adjustments.</td></tr>}

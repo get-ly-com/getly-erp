@@ -9,6 +9,8 @@ import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import Segmented from '@/components/ui/Segmented';
+import k from '@/styles/accounting.module.css';
 
 const TABLE_NAMES: Record<string, string> = {
   invoices: 'Invoice',
@@ -69,6 +71,8 @@ function ControlsApp() {
   const [audit, setAudit] = useState<any[]>([]);
   const [error, setError] = useState('');
   const [loaded, setLoaded] = useState(false);
+  const [auditKind, setAuditKind] = useState<'all' | 'insert' | 'update' | 'delete'>('all');
+  const [q, setQ] = useState('');
   const closeButton = useRef<HTMLButtonElement>(null);
 
   const load = async () => {
@@ -130,6 +134,11 @@ function ControlsApp() {
   };
 
   const manager = ['owner', 'admin'].includes(role);
+  const ac = (kind: string) => kind === 'all' ? audit.length : audit.filter((row) => row.action === kind).length;
+  const needle = q.trim().toLowerCase();
+  const shownAudit = audit.filter((row) => (auditKind === 'all' || row.action === auditKind)
+    && (!needle || [row.user_email, row.label, TABLE_NAMES[row.table_name] || row.table_name].some((v) => String(v || '').toLowerCase().includes(needle))));
+  const lastYearEnd = `${Number(today().slice(0, 4)) - 1}-12-31`;
 
   return (
     <div className="stack">
@@ -137,6 +146,17 @@ function ControlsApp() {
       <PageHead title="Controls" line="Lock finished periods, set who approves bills, and close the year." />
 
       {error && <ErrorNotice message={error} onRetry={load} />}
+
+      {loaded && manager && (!lockDate || lockDate < lastYearEnd || ac('delete') > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {!lockDate && <li>No period is locked, so anyone can still post into finished months. Lock through the last month you’ve reconciled.</li>}
+            {lockDate && lockDate < lastYearEnd && <li>Books are only locked through <b>{formatDate(lockDate)}</b>, before last year end ({formatDate(lastYearEnd)}). Close or lock the year once it’s final.</li>}
+            {ac('delete') > 0 && <li><b>{ac('delete')}</b> {ac('delete') === 1 ? 'deletion is' : 'deletions are'} in the latest audit trail. <button type="button" className="link" onClick={() => setAuditKind('delete')}>Review them</button></li>}
+          </ul>
+        </div>
+      )}
 
       {!loaded ? (
         <>
@@ -161,7 +181,7 @@ function ControlsApp() {
             <div className="form-actions">
               <button className="primary" disabled={busy || !newLock} onClick={() => run(() => api.put('/api/accounting/books/lock', { lock_date: newLock }), `Locked through ${formatDate(newLock)}`, 'Nothing can be posted on or before that date.')}>Lock</button>
               {role === 'owner' && lockDate && (
-                <button disabled={busy} onClick={() => run(() => api.put('/api/accounting/books/lock', { lock_date: null }), 'All periods reopened', 'You can post to any date again.')}>Reopen all</button>
+                <button disabled={busy} onClick={() => window.confirm('Reopen every period? Anyone who can post will be able to change past months.') && run(() => api.put('/api/accounting/books/lock', { lock_date: null }), 'All periods reopened', 'You can post to any date again.')}>Reopen all</button>
               )}
             </div>
           </>
@@ -176,7 +196,7 @@ function ControlsApp() {
             <label>Limit<input type="number" min="0" step="0.01" placeholder="No limit" value={limit} onChange={(e) => setLimit(e.target.value)} /></label>
           </div>
           <div className="form-actions">
-            <button className="primary" disabled={busy} onClick={() => saveLimit(limit, savedLimit)}>Save limit</button>
+            <button disabled={busy} onClick={() => saveLimit(limit, savedLimit)}>Save limit</button>
           </div>
         </div>
       )}
@@ -188,7 +208,7 @@ function ControlsApp() {
           <div className="report-filters">
             <label>Year end<input type="date" value={yearEnd} onChange={(e) => setYearEnd(e.target.value)} /></label>
           </div>
-          <div className="form-actions"><button ref={closeButton} className="primary" disabled={busy || !yearEnd} onClick={closeYear}>Close year</button></div>
+          <div className="form-actions"><button ref={closeButton} disabled={busy || !yearEnd} onClick={closeYear}>Close year</button></div>
         </div>
       )}
 
@@ -196,17 +216,28 @@ function ControlsApp() {
         <div className="card table-wrap" aria-live="polite">
           <h2>Audit trail</h2>
           <p className="muted">The latest 200 changes in accounting and to your team. This record can't be edited or deleted by anyone.</p>
-          {audit.length === 0 ? <EmptyState compact icon="clock" title="No changes recorded yet" line="Every change in accounting shows up here, with who made it." /> : (
-          <table>
-            <thead><tr><th>When</th><th>Who</th><th>What</th><th>Record</th><th>Details</th></tr></thead>
+          {audit.length > 0 && (
+            <div className={k.listBar}>
+              <label className={k.search}><span className="sr-only">Search the audit trail</span>
+                <input type="search" placeholder="Search person, record or area" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+              <Segmented label="Show changes" size="sm" value={auditKind} onChange={setAuditKind} options={[
+                { value: 'all', label: `All ${ac('all')}` }, { value: 'insert', label: `Created ${ac('insert')}` },
+                { value: 'update', label: `Changed ${ac('update')}` }, { value: 'delete', label: `Deleted ${ac('delete')}` }]} />
+            </div>
+          )}
+          {audit.length === 0 ? <EmptyState compact icon="clock" title="No changes recorded yet" line="Every change in accounting shows up here, with who made it." /> : shownAudit.length === 0 ? (
+            <EmptyState compact icon="search" title="No changes match" line="Try another search or filter." action={{ label: 'Clear filters', onClick: () => { setQ(''); setAuditKind('all'); } }} />
+          ) : (
+          <table className={k.collapse}>
+            <thead><tr><th className={k.lo}>When</th><th>Who</th><th>What</th><th>Record</th><th className={k.lo}>Details</th></tr></thead>
             <tbody>
-              {audit.map((row) => (
+              {shownAudit.map((row) => (
                 <tr key={row.id}>
-                  <td>{new Date(`${row.created_at}Z`).toLocaleString()}</td>
+                  <td className={k.lo}>{new Date(`${row.created_at}Z`).toLocaleString()}</td>
                   <td>{row.user_email || 'System'}</td>
                   <td>{ACTIONS[row.action]} {(TABLE_NAMES[row.table_name] || row.table_name).toLowerCase()}</td>
                   <td className="wrap">{row.label || '—'}</td>
-                  <td className="wrap">{describe(row)}</td>
+                  <td className={`wrap ${k.lo}`}>{describe(row)}</td>
                 </tr>
               ))}
             </tbody>

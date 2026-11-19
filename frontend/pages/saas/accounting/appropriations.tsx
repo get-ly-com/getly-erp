@@ -4,6 +4,9 @@ import AccountingNav from '@/components/AccountingNav';
 import { Amount, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import { CompareBars } from '@/components/ui/DataViz';
+import k from '@/styles/accounting.module.css';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -81,6 +84,10 @@ function AppropriationsApp() {
   const lines: any[] = data?.lines || [];
   const sum = (key: string) => lines.reduce((n, l) => n + Number(l[key] || 0), 0);
   const s = data?.settings;
+  const usedPct = (l: any) => Number(l.budget) > 0 ? Math.round(((Number(l.committed) + Number(l.spent)) / Number(l.budget)) * 100) : 0;
+  const over = lines.filter((l) => usedPct(l) > 100);
+  const near = lines.filter((l) => { const u = usedPct(l); return u >= 90 && u <= 100; });
+  const unbudgeted: any[] = data?.unbudgeted || [];
 
   return (
     <div className="stack">
@@ -89,7 +96,7 @@ function AppropriationsApp() {
         {data?.can_edit && <button onClick={() => setSettings({ ...s })}>Budget control</button>}
         {data?.can_edit && data.funds.length > 0 && <button className="primary" onClick={() => setAdding({ fund_id: data.funds[0].id, account_id: '' })}>Add budget line</button>}
       </PageHead>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice title="Appropriations didn’t load" message={error} onRetry={() => load()} />}
 
       {data && (
         <div className="form-grid no-print">
@@ -118,25 +125,42 @@ function AppropriationsApp() {
             <div className="card"><span className="muted small">Spent</span><strong style={{ display: 'block', fontSize: 'var(--text-xl)' }}><Amount value={sum('spent')} /></strong></div>
             <div className="card"><span className="muted small">Available</span><strong style={{ display: 'block', fontSize: 'var(--text-xl)' }}><Amount value={sum('available')} /></strong></div>
           </div>
+          {(over.length > 0 || near.length > 0 || unbudgeted.length > 0) && (
+            <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+              <strong>Needs attention</strong>
+              <ul>
+                {over.length > 0 && <li><b>{over.length}</b> {over.length === 1 ? 'budget line is' : 'budget lines are'} over budget: {over.slice(0, 3).map((l) => `${l.fund}: ${l.account}`).join(', ')}{over.length > 3 ? '…' : ''}. Amend the budget or hold further orders.</li>}
+                {near.length > 0 && <li><b>{near.length}</b> {near.length === 1 ? 'line has' : 'lines have'} used 90% or more of the budget.</li>}
+                {unbudgeted.length > 0 && <li><b>{unbudgeted.length}</b> fund {unbudgeted.length === 1 ? 'account has' : 'accounts have'} spending with no budget line. {data.can_edit && <button type="button" className="link" onClick={() => setAdding({ fund_id: data.funds[0].id, account_id: '' })}>Add a budget line</button>}</li>}
+              </ul>
+            </div>
+          )}
+          {lines.length > 1 && (
+            <div className="card">
+              <h2>Budget used by line</h2>
+              <CompareBars rows={[...lines].sort((a, b) => usedPct(b) - usedPct(a)).slice(0, 8).map((l) => { const u = usedPct(l); return { label: `${l.fund}: ${l.account}`, pct: u, tone: u > 100 ? 'danger' : u >= 90 ? 'warn' : 'good' }; })}
+                note="Committed plus spent, as a share of the budget. The eight most used lines; the full list is in the table below." />
+            </div>
+          )}
           <div className="card table-wrap">
             <h2>Fund accounting, fiscal year {fy}</h2>
-            <table>
-              <thead><tr><th>Fund</th><th>Cost line</th><th>Adopted</th><th>Changes</th><th>Budget</th><th>Committed</th><th>Spent</th><th>Available</th><th>Used</th><th className="no-print" /></tr></thead>
+            <table className={k.collapse}>
+              <thead><tr><th>Fund</th><th>Cost line</th><th className={k.lo}>Adopted</th><th className={k.lo}>Changes</th><th>Budget</th><th>Committed</th><th>Spent</th><th>Available</th><th>Used</th><th className="no-print" /></tr></thead>
               <tbody>
                 {lines.map((l) => {
-                  const used = Number(l.budget) > 0 ? Math.round(((Number(l.committed) + Number(l.spent)) / Number(l.budget)) * 100) : 0;
+                  const used = usedPct(l);
                   return (
                     <tr key={l.id}>
                       <td>{l.fund}</td>
                       <td>{l.account}{l.label && <div className="muted small">{l.label}</div>}</td>
-                      <td><Amount value={l.original} /></td>
-                      <td title={l.amendments.map((m: any) => `${m.change > 0 ? '+' : ''}${m.change}: ${m.reason}`).join('\n')}><Amount value={l.amended} blankZero /></td>
+                      <td className={k.lo}><Amount value={l.original} /></td>
+                      <td className={k.lo} title={l.amendments.map((m: any) => `${m.change > 0 ? '+' : ''}${m.change}: ${m.reason}`).join('\n')}><Amount value={l.amended} blankZero /></td>
                       <td><Amount value={l.budget} /></td>
                       <td><Amount value={l.committed} blankZero /></td>
                       <td><Amount value={l.spent} blankZero /></td>
                       <td><Amount value={l.available} strong /></td>
-                      <td><span className={`badge ${used > 100 ? 'danger' : used >= 90 ? 'warning' : ''}`}>{used}%</span></td>
-                      <td className="no-print">{data.can_edit && <button className="ghost" onClick={() => setAmending({ id: l.id, account: `${l.fund}: ${l.account}`, direction: 'add', change: '', reason: '' })}>Amend</button>}</td>
+                      <td><span className={`badge ${used > 100 ? 'danger' : used >= 90 ? 'warning' : ''}`}>{used}%{used > 100 ? ' over' : used >= 90 ? ' near limit' : ''}</span></td>
+                      <td className="no-print">{data.can_edit && <button className="ghost small" aria-label={`Amend ${l.fund}: ${l.account}`} onClick={() => setAmending({ id: l.id, account: `${l.fund}: ${l.account}`, direction: 'add', change: '', reason: '' })}>Amend</button>}</td>
                     </tr>
                   );
                 })}

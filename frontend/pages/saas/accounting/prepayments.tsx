@@ -4,6 +4,7 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -58,7 +59,7 @@ function PrepaymentsApp() {
   });
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Prepayments didn’t load" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
   const savePrepayment = (event: FormEvent) => {
@@ -140,10 +141,21 @@ function PrepaymentsApp() {
       <div className="card">
         <p>Prepayments (1250) <strong>{money(data.balance_1250)}</strong> · Accrued expenses (2550) <strong>{money(data.balance_2550)}</strong>
           {due > 0 && <> · <strong>{due}</strong> month{due === 1 ? '' : 's'} due to release</>}</p>
-        <div className="report-filters">
-          <button type="button" className={tab === 'prepayments' ? 'primary small' : 'ghost small'} onClick={() => setTab('prepayments')}>Prepayments</button>
-          <button type="button" className={tab === 'accruals' ? 'primary small' : 'ghost small'} onClick={() => setTab('accruals')}>Accruals</button>
+      </div>
+
+      {(due > 0 || data.templates.some((t) => t.active && (!t.last_accrued || t.last_accrued < endOfMonth.slice(0, 8) + '01'))) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {due > 0 && <li><b>{due}</b> prepayment month{due === 1 ? ' is' : 's are'} due to release to expense ({money(data.upcoming.filter((u) => u.overdue).reduce((n, u) => n + Number(u.amount), 0))}). <button type="button" className="link" disabled={busy} onClick={() => { setTab('prepayments'); release(); }}>Release them</button></li>}
+            {data.templates.some((t) => t.active && (!t.last_accrued || t.last_accrued < endOfMonth.slice(0, 8) + '01')) && <li>Some monthly accruals haven’t been accrued for last month end yet. <button type="button" className="link" onClick={() => setTab('accruals')}>Go to accruals</button></li>}
+          </ul>
         </div>
+      )}
+
+      <div className="tabs" role="tablist" aria-label="Prepayments or accruals">
+        <button type="button" role="tab" aria-selected={tab === 'prepayments'} className={tab === 'prepayments' ? 'active' : ''} onClick={() => setTab('prepayments')}>Prepayments</button>
+        <button type="button" role="tab" aria-selected={tab === 'accruals'} className={tab === 'accruals' ? 'active' : ''} onClick={() => setTab('accruals')}>Accruals</button>
       </div>
 
       {tab === 'prepayments' && (
@@ -151,7 +163,7 @@ function PrepaymentsApp() {
           <div className="card">
             <div className="report-filters">
               <label>Release through<input type="date" max={today()} value={through} onChange={(e) => setThrough(e.target.value)} /></label>
-              <button className="primary small" disabled={busy} onClick={release}>Release due months</button>
+              <button className="small" disabled={busy} onClick={release}>Release due months</button>
               <span className="muted">Posts every month ending on or before this date. Safe to run again: months already posted are skipped.</span>
             </div>
           </div>
@@ -206,21 +218,21 @@ function PrepaymentsApp() {
             {data.prepayments.length === 0 ? (
               <EmptyState compact icon="money" title="No prepayments" line="Insurance, rent or subscriptions paid in advance show here." />
             ) : (
-              <table>
-                <thead><tr><th>Prepayment</th><th>Covers</th><th className="num">Amount</th><th className="num">Released</th><th className="num">Left</th><th>Status</th><th /></tr></thead>
+              <table className={k.collapse}>
+                <thead><tr><th>Prepayment</th><th className={k.lo}>Covers</th><th className={`num ${k.lo}`}>Amount</th><th className={`num ${k.lo}`}>Released</th><th className="num">Left</th><th>Status</th><th /></tr></thead>
                 <tbody>
                   {data.prepayments.map((p) => (
                     <Fragment key={p.id}>
                       <tr className={p.status === 'active' ? '' : 'muted'}>
                         <td><strong>{p.name}</strong><div className="muted">{p.expense_account}{p.source ? ` · ${p.source}` : ''}</div></td>
-                        <td>{formatDate(p.start_date)} – {formatDate(p.end_date)}<div className="muted">{p.posted_months} of {p.months} months released</div></td>
-                        <td className="num">{money(p.amount)}</td>
-                        <td className="num">{money(p.released)}</td>
+                        <td className={k.lo}>{formatDate(p.start_date)} – {formatDate(p.end_date)}<div className="muted">{p.posted_months} of {p.months} months released</div></td>
+                        <td className={`num ${k.lo}`}>{money(p.amount)}</td>
+                        <td className={`num ${k.lo}`}>{money(p.released)}</td>
                         <td className="num">{money(p.remaining)}</td>
                         <td>{STATUS[p.status]}{p.status === 'cancelled' && Number(p.written_off) > 0 && <div className="muted">{money(p.written_off)} written off</div>}
                           {Number(p.due_months) > 0 && <div className="muted">{p.due_months} due</div>}</td>
                         <td className="num">
-                          <button type="button" className="ghost small" onClick={() => setOpen(open === p.id ? null : p.id)}>{open === p.id ? 'Hide' : 'Schedule'}</button>
+                          <button type="button" className="ghost small" aria-expanded={open === p.id} onClick={() => setOpen(open === p.id ? null : p.id)}>{open === p.id ? 'Hide' : 'Schedule'}</button>
                           {p.status === 'active' && p.posted_months === 0 && <button type="button" className="ghost small" disabled={busy} onClick={() => remove(p)}>Delete</button>}
                           {p.status === 'active' && <button type="button" className="ghost small" disabled={busy} onClick={() => cancel(p)}>Write off</button>}
                         </td>
@@ -292,7 +304,7 @@ function PrepaymentsApp() {
               <>
                 <div className="report-filters">
                   <label>Accrue month ends through<input type="date" max={endOfMonth} value={through} onChange={(e) => setThrough(e.target.value)} /></label>
-                  <button className="primary small" disabled={busy} onClick={runTemplates}>Accrue month ends</button>
+                  <button className="small" disabled={busy} onClick={runTemplates}>Accrue month ends</button>
                   <span className="muted">Months already accrued are skipped.</span>
                 </div>
                 <table><thead><tr><th>Name</th><th>Expense account</th><th className="num">Each month</th><th>Since</th><th>Last accrued</th><th /></tr></thead>
@@ -315,12 +327,12 @@ function PrepaymentsApp() {
             {data.accruals.length === 0 ? (
               <EmptyState compact icon="money" title="No accruals" line="Costs you have incurred at a period end but not yet been billed for show here." />
             ) : (
-              <table><thead><tr><th>Accrual</th><th>Period end</th><th>Reverses on</th><th className="num">Amount</th><th>Status</th></tr></thead>
+              <table className={k.collapse}><thead><tr><th>Accrual</th><th>Period end</th><th className={k.lo}>Reverses on</th><th className="num">Amount</th><th>Status</th></tr></thead>
                 <tbody>{data.accruals.map((a) => (
                   <tr key={a.id}>
                     <td><strong>{a.name}</strong><div className="muted">{a.expense_account}{a.template_id ? ' · monthly' : ''}</div></td>
                     <td>{formatDate(a.accrual_date)}</td>
-                    <td>{formatDate(a.reversal_date)}</td>
+                    <td className={k.lo}>{formatDate(a.reversal_date)}</td>
                     <td className="num">{money(a.amount)}</td>
                     <td>{a.status === 'reversed' ? 'Reversed' : a.status === 'accrued' ? 'Accrued' : 'Accrued, reversal scheduled'}</td>
                   </tr>

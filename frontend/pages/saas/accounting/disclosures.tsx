@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import { ShareBar } from '@/components/ui/DataViz';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -77,10 +79,12 @@ function Notes() {
   });
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={8} columns={4} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Disclosure notes didn’t load" message={error} onRetry={load} /> : <SkeletonTable rows={8} columns={4} />}</div>;
   }
 
   const { credit_risk: cr, liquidity_risk: lr, hedging: h, treasury: tr } = data;
+  const missingTexts = TEXTS.filter((t) => !(data.texts[t.key] || '').trim());
+  const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   return (
     <div className="stack">
@@ -97,6 +101,17 @@ function Notes() {
       </div>
 
       {error && <ErrorNotice message={error} onRetry={load} />}
+
+      {(missingTexts.length > 0 || cr.matrix.length === 0 || Number(lr.payables.overdue) > 0) && (
+        <div className={`card ${k.attention} no-print`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {missingTexts.length > 0 && <li><b>{missingTexts.length}</b> narrative {missingTexts.length === 1 ? 'note is' : 'notes are'} still empty: {missingTexts.map((t) => t.title).join(', ')}. <button type="button" className="link" onClick={() => goTo('narrative-notes')}>Write them</button></li>}
+            {cr.matrix.length === 0 && <li>No expected credit loss rates are set, so the credit risk matrix is empty. Set them on the Period end page.</li>}
+            {Number(lr.payables.overdue) > 0 && <li><b>{money(lr.payables.overdue)}</b> of trade payables is overdue at this date.</li>}
+          </ul>
+        </div>
+      )}
 
       <div className="card table-wrap" aria-live="polite">
         <h2>1. Categories of financial instruments</h2>
@@ -140,6 +155,10 @@ function Notes() {
       <div className="card table-wrap">
         <h2>3. Liquidity risk</h2>
         <p className="muted">Contractual maturities. Lease amounts are undiscounted, so they differ from the carrying amount.</p>
+        {Number(lr.payables.total) > 0 && <ShareBar title="Trade payables by maturity" total={Number(lr.payables.total)} fmt={(v) => money(v)} parts={[
+          { label: 'Overdue', amount: Number(lr.payables.overdue), tone: 'danger' as const }, { label: 'Within 30 days', amount: Number(lr.payables.within_30), tone: 'warn' as const },
+          { label: '31 to 90 days', amount: Number(lr.payables.days_31_90), tone: 'accent' as const }, { label: '91 days to 1 year', amount: Number(lr.payables.days_91_365), tone: 'neutral' as const },
+          { label: 'Over 1 year', amount: Number(lr.payables.over_1_year), tone: 'good' as const }].filter((x) => x.amount > 0)} />}
         <table>
           <thead><tr><th /><th className="num">Overdue</th><th className="num">Within 30 days</th><th className="num">31 to 90 days</th><th className="num">91 days to 1 year</th><th className="num">Over 1 year</th><th className="num">Total</th></tr></thead>
           <tbody>
@@ -210,13 +229,13 @@ function Notes() {
           Derivative assets {money(h.derivative_assets)}, derivative liabilities {money(h.derivative_liabilities)}.</p>
       </div>
 
-      <div className="card stack">
+      <div className="card stack" id="narrative-notes">
         <h2>6. Narrative notes</h2>
         {TEXTS.map((t) => (
           <label key={t.key}>
             <strong>{t.title}</strong> <span className="muted">{t.hint}</span>
             <textarea rows={4} maxLength={8000} value={drafts[t.key] || ''} onChange={(e) => setDrafts({ ...drafts, [t.key]: e.target.value })} />
-            <button type="button" className="ghost small" disabled={busy || (drafts[t.key] || '') === (data.texts[t.key] || '')} onClick={() => save(t.key)}>Save</button>
+            <button type="button" className="ghost small" disabled={busy || (drafts[t.key] || '') === (data.texts[t.key] || '')} onClick={() => save(t.key)} aria-label={`Save ${t.title}`}>Save</button>
           </label>
         ))}
       </div>

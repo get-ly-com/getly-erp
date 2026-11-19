@@ -4,6 +4,9 @@ import AccountingNav from '@/components/AccountingNav';
 import { Amount, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import { ShareBar } from '@/components/ui/DataViz';
+import k from '@/styles/accounting.module.css';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -81,7 +84,7 @@ function FundsApp() {
       <PageHead title="Funds" line="Keep restricted gifts apart from general money. Tag donations and programme costs to a fund, then see what each fund has left.">
         {report?.can_edit && <button className="primary" onClick={() => setEditing({ kind: 'restricted' })}>New fund</button>}
       </PageHead>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice title="Funds didn’t load" message={error} onRetry={load} />}
 
       <div className="form-grid no-print">
         <label>From<input type="date" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} /></label>
@@ -99,20 +102,40 @@ function FundsApp() {
             <div className="card"><span className="muted small">Unrestricted funds left</span><strong style={{ display: 'block', fontSize: 'var(--text-xl)' }}><Amount value={unrestricted} /></strong></div>
             <div className="card"><span className="muted small">Not tagged to a fund this period</span><strong style={{ display: 'block', fontSize: 'var(--text-xl)' }}><Amount value={Number(report.untagged.income) - Number(report.untagged.costs)} /></strong><span className="muted small">Income <Amount value={report.untagged.income} /> · costs <Amount value={report.untagged.costs} /></span></div>
           </div>
+          {(() => {
+            const overspent = funds.filter((f) => f.kind === 'restricted' && Number(f.closing) < 0);
+            const untaggedCount = untagged?.length || 0;
+            if (!overspent.length && !untaggedCount) return null;
+            return (
+              <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+                <strong>Needs attention</strong>
+                <ul>
+                  {overspent.length > 0 && <li><b>{overspent.length}</b> restricted {overspent.length === 1 ? 'fund has' : 'funds have'} spent more than received: {overspent.map((f) => f.name).join(', ')}.</li>}
+                  {untaggedCount > 0 && <li><b>{untaggedCount}</b> {untaggedCount === 1 ? 'entry is' : 'entries are'} not tagged to a fund this period. Tag them in the list below.</li>}
+                </ul>
+              </div>
+            );
+          })()}
+          {funds.filter((f) => Number(f.closing) > 0).length > 1 && (
+            <div className="card">
+              <ShareBar title="Closing balances by fund" total={funds.reduce((n, f) => n + Math.max(0, Number(f.closing)), 0)}
+                parts={funds.filter((f) => Number(f.closing) > 0).map((f, i) => ({ label: f.name, amount: Number(f.closing), tone: f.kind === 'restricted' ? (['accent', 'warn', 'neutral'] as const)[i % 3] : 'good' }))} />
+            </div>
+          )}
           <div className="card table-wrap">
             <h2>Fund balances, {formatDate(range.from)} to {formatDate(range.to)}</h2>
-            <table>
-              <thead><tr><th>Fund</th><th>Type</th><th>Opening</th><th>Donations and income</th><th>Programme costs</th><th>Closing balance</th><th /></tr></thead>
+            <table className={k.collapse}>
+              <thead><tr><th>Fund</th><th className={k.lo}>Type</th><th className={k.lo}>Opening</th><th>Donations and income</th><th>Programme costs</th><th>Closing balance</th><th /></tr></thead>
               <tbody>
                 {funds.map((f) => (
                   <tr key={f.id}>
                     <td><strong>{f.name}</strong> <span className="muted small">{f.code}</span>{f.donor && <div className="muted small">From {f.donor}</div>}{!f.is_active && <span className="badge">Closed</span>}</td>
-                    <td><span className="badge">{f.kind === 'restricted' ? 'Restricted' : 'Unrestricted'}</span></td>
-                    <td><Amount value={f.opening} /></td>
+                    <td className={k.lo}><span className="badge">{f.kind === 'restricted' ? 'Restricted' : 'Unrestricted'}</span></td>
+                    <td className={k.lo}><Amount value={f.opening} /></td>
                     <td><Amount value={f.income} /></td>
                     <td><Amount value={f.costs} /></td>
-                    <td><Amount value={f.closing} strong /></td>
-                    <td className="no-print">{report.can_edit && <button className="ghost" onClick={() => setEditing(f)}>Edit</button>}</td>
+                    <td><Amount value={f.closing} strong />{f.kind === 'restricted' && Number(f.closing) < 0 && <span className="badge danger" style={{ marginLeft: 6 }}>Overspent</span>}</td>
+                    <td className="no-print">{report.can_edit && <button className="ghost small" aria-label={`Edit ${f.name}`} onClick={() => setEditing(f)}>Edit</button>}</td>
                   </tr>
                 ))}
               </tbody>

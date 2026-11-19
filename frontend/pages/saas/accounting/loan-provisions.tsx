@@ -3,6 +3,9 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import { ShareBar } from '@/components/ui/DataViz';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -50,7 +53,7 @@ function LoanProvisionsApp() {
     });
   };
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={6} columns={5} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Loan provisions didn’t load" message={error} onRetry={() => load()} /> : <SkeletonTable rows={6} columns={5} />}</div>;
   const change = Number(data.required) - Number(data.allowance);
 
   return (
@@ -61,7 +64,7 @@ function LoanProvisionsApp() {
         <button onClick={() => setRates(Object.fromEntries(data.bands.map((b) => [b.bucket, String(b.rate)])))}>Set rates</button>
         {data.rates_set && Math.abs(change) >= 0.005 && <button className="primary" disabled={busy} onClick={post}>Post provision</button>}
       </PageHead>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice title="Something went wrong" message={error} onRetry={() => load()} />}
 
       <div className="stats">
         <div className="card"><span className="muted small">Principal outstanding</span><strong>{money(data.outstanding)}</strong></div>
@@ -81,7 +84,18 @@ function LoanProvisionsApp() {
         </form>
       )}
 
-      {!data.rates_set && <p className="muted">Set your provision rates first. Until then every band uses 0%.</p>}
+      {(() => {
+        const late = data.loans.filter((l) => l.days > 90).length;
+        const items = [
+          !data.rates_set && <li key="r">Provision rates aren’t set, so every band uses 0%. <button type="button" className="link" onClick={() => setRates(Object.fromEntries(data.bands.map((b) => [b.bucket, String(b.rate)])))}>Set rates</button></li>,
+          data.rates_set && Math.abs(change) >= 0.005 && <li key="c">The allowance is <b>{money(Math.abs(change))}</b> {change > 0 ? 'short of' : 'above'} what’s needed. Post the provision to bring it in line.</li>,
+          late > 0 && <li key="l"><b>{late}</b> {late === 1 ? 'loan is' : 'loans are'} more than 90 days late.</li>,
+        ].filter(Boolean);
+        return items.length > 0 && <div className={`card ${k.attention}`} role="note" aria-label="Needs attention"><strong>Needs attention</strong><ul>{items}</ul></div>;
+      })()}
+
+      {Number(data.outstanding) > 0 && <ShareBar title="Outstanding principal by age band" total={Number(data.outstanding)} fmt={(v) => money(v)}
+        parts={data.bands.filter((b) => Number(b.outstanding) > 0).map((b) => ({ label: LABEL[b.bucket], amount: Number(b.outstanding), tone: b.bucket === 'current' ? 'good' as const : b.bucket === 'd1_30' || b.bucket === 'd31_60' ? 'warn' as const : 'danger' as const }))} />}
 
       <div className="card table-wrap">
         <table>
@@ -94,10 +108,10 @@ function LoanProvisionsApp() {
 
       {data.loans.length === 0 ? <EmptyState title="No active loans" line="Loans you pay out on the Loans page show here, aged by how late their repayments are." /> : (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Loan</th><th>Borrower</th><th className="num">Principal left</th><th className="num">Days late</th><th>Band</th><th className="num">Provision</th></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Loan</th><th>Borrower</th><th className="num">Principal left</th><th className="num">Days late</th><th className={k.lo}>Band</th><th className="num">Provision</th></tr></thead>
             <tbody>{data.loans.map((l) => (
-              <tr key={l.id}><td>{l.number}</td><td>{l.borrower}</td><td className="num">{money(l.principal_left)}</td><td className="num">{l.days > 0 ? l.days : '—'}</td><td>{LABEL[l.bucket]}</td><td className="num">{money(l.provision)}</td></tr>))}
+              <tr key={l.id}><td>{l.number}</td><td>{l.borrower}</td><td className="num">{money(l.principal_left)}</td><td className="num">{l.days > 0 ? l.days : '—'}</td><td className={k.lo}>{LABEL[l.bucket]}</td><td className="num">{money(l.provision)}</td></tr>))}
             </tbody>
           </table>
         </div>

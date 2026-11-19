@@ -3,6 +3,8 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import { pct, Stat, Tabs, useAccountingData, useAction } from '@/components/IndustryKit';
+import ErrorNotice from '@/components/ErrorNotice';
+import kit from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { downloadCsv } from '@/lib/csv';
 import { formatDate, money, today } from '@/lib/api';
@@ -23,9 +25,13 @@ function Ifrs17App() {
   const [solv, setSolv] = useState<any | null>(null);
 
   const r = m.data; const v = s.data;
-  if (!r || !v) return <div className="stack"><AccountingNav />{m.error || s.error ? <p className="error">{m.error || s.error}</p> : <SkeletonTable rows={6} columns={6} />}</div>;
+  if (!r || !v) return <div className="stack"><AccountingNav />{m.error || s.error ? <ErrorNotice title="IFRS 17 didn’t load" message={m.error || s.error} onRetry={() => { m.reload(); s.reload(); }} /> : <SkeletonTable rows={6} columns={6} />}</div>;
   const t = r.totals; const b = r.booked;
   const out = Math.abs(t.ibnr - b.ibnr) + Math.abs(t.ra - b.ra) + Math.abs(t.loss_component - b.loss_component) >= 0.01;
+
+  const onerous = r.groups.filter((g: any) => g.onerous);
+  const below = v.ratio !== null && Number(v.ratio) < Number(v.settings.min_ratio);
+  const drafts = v.returns.filter((x: any) => x.status === 'draft');
 
   const exportReturn = async (id: string) => {
     const x = await rpc<any>('accounting', 'reg_return', { p_id: id }); const d = x.data;
@@ -43,6 +49,17 @@ function Ifrs17App() {
       <PageHead title="IFRS 17 and solvency" line="Your insurance contracts measured under IFRS 17 (premium allocation approach), and the solvency figures your regulator asks for.">
         <label className="small">As of <input type="date" max={today()} value={asOf} onChange={(e) => setAsOf(e.target.value)} /></label>
       </PageHead>
+      {(out || onerous.length > 0 || below || drafts.length > 0) && (
+        <div className={`card ${kit.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {out && <li>Books differ from the measurement as of {formatDate(asOf)} <button type="button" className="small ghost" onClick={() => setTab('ifrs17')}>Review</button></li>}
+            {onerous.length > 0 && <li>{onerous.length} onerous group{onerous.length === 1 ? '' : 's'}: {onerous.map((g: any) => `${g.line} · ${g.cohort}`).join(', ')}</li>}
+            {below && <li>Solvency ratio {pct(v.ratio)} is below the minimum {pct(v.settings.min_ratio)} <button type="button" className="small ghost" onClick={() => setTab('solvency')}>See solvency</button></li>}
+            {drafts.length > 0 && <li>{drafts.length} regulator return{drafts.length === 1 ? '' : 's'} still in draft</li>}
+          </ul>
+        </div>
+      )}
       <Tabs value={tab} onChange={setTab} options={[['ifrs17', 'IFRS 17 measurement'], ['solvency', 'Solvency return']]} />
 
       {tab === 'ifrs17' && <>
@@ -111,7 +128,7 @@ function Ifrs17App() {
           <table><thead><tr><th>Line</th><th className="num">Policies</th><th className="num">Written</th><th className="num">Ceded</th><th className="num">Claims paid</th><th className="num">Outstanding</th></tr></thead>
             <tbody>{v.by_line.map((l: any) => <tr key={l.line}><td>{l.line}</td><td className="num">{l.policies}</td><td className="num">{money(l.written_12m)}</td><td className="num">{money(l.ceded_12m)}</td><td className="num">{money(l.claims_paid_12m)}</td><td className="num">{money(l.outstanding)}</td></tr>)}</tbody></table>
         </div>
-        {v.is_manager && <button className="primary" disabled={busy} onClick={() => act(() => rpc('accounting', 'make_reg_return', { p_kind: 'insurer_solvency', p_as_of: asOf }), 'Return prepared')}>Prepare return as of {formatDate(asOf)}</button>}
+        {v.is_manager && <button disabled={busy} onClick={() => act(() => rpc('accounting', 'make_reg_return', { p_kind: 'insurer_solvency', p_as_of: asOf }), 'Return prepared')}>Prepare return as of {formatDate(asOf)}</button>}
         <div className="card table-wrap">
           <table><thead><tr><th>As of</th><th>Status</th><th>Reference</th><th /></tr></thead>
             <tbody>{v.returns.map((x: any) => (

@@ -4,6 +4,8 @@ import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
+import k from '@/styles/accounting.module.css';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money } from '@/lib/api';
 import { gocardlessApi } from '@/lib/connectClient';
@@ -334,6 +336,9 @@ function Feeds() {
     return <div className="stack"><AccountingNav /><p className="notice">Add a bank or cash account to your chart of accounts first.</p></div>;
   }
   const feeds = data.connections.filter((c) => c.account_id === account);
+  const broken = data.connections.filter((c) => c.status === 'reconnect' || !!c.last_error);
+  const waiting = data.cash_accounts.filter((a) => Number(a.to_review) > 0);
+  const waitingTotal = waiting.reduce((n, a) => n + Number(a.to_review || 0), 0);
   const setPick = (id: string, patch: object) => setPicks((p) => ({ ...p, [id]: { ...p[id], ...patch } }));
 
   return (
@@ -348,6 +353,16 @@ function Feeds() {
           {data.cash_accounts.map((a) => <option key={a.id} value={a.id}>{a.label}{a.to_review ? ` (${a.to_review} to review)` : ''}</option>)}
         </select>
       </div>
+
+      {(broken.length > 0 || waitingTotal > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {broken.map((c) => <li key={c.id}>{c.account_label}: {c.status === 'reconnect' ? 'reconnect needed' : 'last sync failed'}{c.account_id !== account && <> <button type="button" className="small ghost" onClick={() => setAccount(c.account_id)}>Open</button></>}</li>)}
+            {waitingTotal > 0 && <li>{waitingTotal} bank line{waitingTotal === 1 ? '' : 's'} to review across {waiting.length} account{waiting.length === 1 ? '' : 's'}{waiting.length === 1 && waiting[0].id !== account && <> <button type="button" className="small ghost" onClick={() => { setAccount(waiting[0].id); setStatus('review'); }}>Open</button></>}</li>}
+          </ul>
+        </div>
+      )}
 
       <div className="card">
         <h2>Connections</h2>
@@ -404,13 +419,12 @@ function Feeds() {
       <div className="card">
         <div className="page-head">
           <h2>Review queue</h2>
-          <select aria-label="Show" value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="review">To review</option><option value="posted">Posted</option><option value="matched">Matched</option><option value="ignored">Ignored</option>
-          </select>
+          <Segmented label="Show" size="sm" value={status} onChange={setStatus}
+            options={[{ value: 'review', label: 'To review' }, { value: 'posted', label: 'Posted' }, { value: 'matched', label: 'Matched' }, { value: 'ignored', label: 'Ignored' }]} />
         </div>
         {lines && <p className="sr-only" role="status" aria-live="polite">{`${lines.length} ${lines.length === 1 ? 'line' : 'lines'}`}</p>}
         {!lines ? <SkeletonTable rows={5} columns={4} /> : lines.length === 0 ? <EmptyState compact icon="inbox" title="Nothing here" line="No bank lines with this status." /> : (
-          <div className="table-wrap"><table>
+          <div className="table-wrap"><table className={k.collapse}>
             <thead><tr><th>Date</th><th>Description</th><th className="num">Amount</th><th>What it is</th></tr></thead>
             <tbody>{lines.map((l) => {
               const p = picks[l.id] || {};
@@ -430,7 +444,7 @@ function Feeds() {
                         {(l.candidates || []).map((c) => (
                           <div key={c.target_id} className="row-actions">
                             <span className="small">{c.label} · owed {money(c.owed)} · <strong>{c.confidence}%</strong></span>
-                            <button className="small primary" disabled={busy}
+                            <button className="small" disabled={busy}
                               onClick={() => accept(l, c.kind === 'invoice' ? { invoice: c.target_id } : { bill: c.target_id })}>Match</button>
                           </div>
                         ))}

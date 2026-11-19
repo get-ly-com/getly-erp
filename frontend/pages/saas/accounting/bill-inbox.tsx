@@ -2,7 +2,10 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import kit from '@/styles/accounting.module.css';
 import FieldError from '@/components/FieldError';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -64,13 +67,14 @@ function WhatsAppSenders() {
     catch (err: any) { toast.error(err.message); }
   });
   const remove = (p: string) => run(async () => {
+    if (!window.confirm(`Unlink +${p}? Bills sent from it will no longer arrive here.`)) return;
     try { await rpc('accounting', 'bill_capture_whatsapp_remove', { p_phone: p }); await load(); } catch (err: any) { toast.error(err.message); }
   });
   return (
     <div className="card">
       <strong>WhatsApp bills in</strong>
       <p className="muted">Link your team’s numbers, then send a photo or PDF{WHATSAPP_NUMBER ? <> to <code>{WHATSAPP_NUMBER}</code></> : ''} on WhatsApp. It lands here, already read.</p>
-      {phones.length > 0 && <p>{phones.map((p) => <span key={p} style={{ marginRight: 12 }}>+{p} <button type="button" className="link always" disabled={busy} onClick={() => remove(p)}>remove</button></span>)}</p>}
+      {phones.length > 0 && <p>{phones.map((p) => <span key={p} style={{ marginRight: 12 }}>+{p} <button type="button" className="link always" disabled={busy} onClick={() => remove(p)} aria-label={`Remove +${p}`}>remove</button></span>)}</p>}
       <div className="actions">
         <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+44 7700 900123" aria-label="WhatsApp number" />
         <button type="button" className="ghost" disabled={busy || !phone} onClick={add}>Link number</button>
@@ -203,28 +207,35 @@ function Inbox() {
 
       {WHATSAPP && <WhatsAppSenders />}
 
-      <div className="actions" role="tablist">
-        {TABS.map((t) => (
-          <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? 'primary' : 'ghost'} onClick={() => setTab(t)}>
-            {t === 'all' ? 'All' : LABEL[t]}{t !== 'all' && counts[t] ? ` (${counts[t]})` : ''}
-          </button>
-        ))}
-      </div>
+      {((counts.needs_review || 0) > 0 || (counts.new || 0) > 0) && (
+        <div className={`card ${kit.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {(counts.needs_review || 0) > 0 && <li>{counts.needs_review} bill{counts.needs_review === 1 ? '' : 's'} need a check before they can be created <button type="button" className="small ghost" onClick={() => setTab('needs_review')}>Show them</button></li>}
+            {(counts.new || 0) > 0 && <li>{counts.new} bill{counts.new === 1 ? ' has' : 's have'} not been read yet <button type="button" className="small ghost" onClick={() => setTab('new')}>Show them</button></li>}
+          </ul>
+        </div>
+      )}
+
+      <Segmented label="Show bills" size="sm" value={tab} onChange={setTab}
+        options={TABS.map((t) => ({ value: t, label: `${t === 'all' ? 'All' : LABEL[t]}${t !== 'all' && counts[t] ? ` (${counts[t]})` : ''}` }))} />
 
       {error && <ErrorNotice message={error} onRetry={load} />}
       {!items ? <SkeletonTable rows={6} columns={6} /> : !items.length ? (
-        <div className="card"><p className="muted">Nothing here yet. Add a bill to get started.</p></div>
+        <div className="card">{tab === 'all'
+          ? <EmptyState icon="inbox" title="Nothing here yet" line="Add a bill to get started." action={{ label: 'Add bills', onClick: () => input.current?.click() }} />
+          : <EmptyState icon="search" title={`No bills marked ${LABEL[tab as Status].toLowerCase()}`} line="Try another status." action={{ label: 'Show all', onClick: () => setTab('all') }} />}</div>
       ) : (
         <div className="card table-wrap" aria-live="polite">
-          <table>
-            <thead><tr><th>Document</th><th>Vendor</th><th>Number</th><th>Date</th><th className="num">Total</th><th>Status</th></tr></thead>
+          <table className={kit.collapse}>
+            <thead><tr><th>Document</th><th>Vendor</th><th className={kit.lo}>Number</th><th className={kit.lo}>Date</th><th className="num">Total</th><th>Status</th></tr></thead>
             <tbody>
               {items.map((i) => (
                 <tr key={i.id}>
                   <td><button type="button" className="link always" onClick={() => setOpenId(i.id)}>{i.file_name}</button>{i.source !== 'upload' && <span className="muted"> · {i.source}</span>}{kinds[i.id] === 'expense' && <span className="muted"> · expense</span>}</td>
                   <td>{i.vendor_name || <span className="muted">Not read</span>}{i.vendor_name && !i.vendor_matched && <span className="muted"> (new?)</span>}</td>
-                  <td>{i.bill_number || '—'}</td>
-                  <td>{i.bill_date ? formatDate(i.bill_date) : '—'}</td>
+                  <td className={kit.lo}>{i.bill_number || '—'}</td>
+                  <td className={kit.lo}>{i.bill_date ? formatDate(i.bill_date) : '—'}</td>
                   <td className="num">{amountOf(i.total, i.currency)}</td>
                   <td>{LABEL[i.status]}{i.duplicate && i.status !== 'created' && i.status !== 'rejected' && <FieldError> · possible duplicate</FieldError>}</td>
                 </tr>

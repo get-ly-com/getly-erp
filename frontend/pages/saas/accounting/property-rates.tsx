@@ -3,6 +3,9 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import { CsvButton, pct, Stat, Tabs, useAccountingData, useAction } from '@/components/IndustryKit';
+import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import kit from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -21,9 +24,11 @@ function RatesApp() {
   const [run, setRun] = useState<any | null>(null);
   const [q, setQ] = useState('');
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={5} columns={6} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Property rates didn’t load" message={error} onRetry={reload} /> : <SkeletonTable rows={5} columns={6} />}</div>;
   const shown = data.properties.filter((p: any) => !q || `${p.reference} ${p.address} ${p.owner}`.toLowerCase().includes(q.toLowerCase()));
   const arrears = data.properties.reduce((n: number, p: any) => n + Number(p.arrears), 0);
+  const owing = data.properties.filter((p: any) => Number(p.arrears) > 0);
+  const unbilled = !data.runs.some((r: any) => Number(r.fiscal_year) === Number(data.fiscal_year)) && data.properties.length > 0;
   const preview = async (form: any) => {
     try { setRun({ ...form, result: await rpc('accounting', 'ps_rates_run', { p_fy: Number(form.fy), p_instalments: Number(form.instalments), p_first_due: form.first_due, p_apply: false }) }); }
     catch (err: any) { window.alert(err.message); }
@@ -38,13 +43,22 @@ function RatesApp() {
         <Stat label="Yearly rates (current register)" value={money(data.properties.reduce((n: number, p: any) => n + (p.active ? Number(p.annual) : 0), 0))} />
         <Stat label="Overdue rates" value={money(arrears)} />
       </div>
+      {(owing.length > 0 || unbilled) && (
+        <div className={`card ${kit.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {owing.length > 0 && <li>{owing.length} propert{owing.length === 1 ? 'y has' : 'ies have'} overdue rates ({money(arrears)}) <button type="button" className="small ghost" onClick={() => { setTab('properties'); setQ(''); }}>See register</button></li>}
+            {unbilled && <li>No billing run yet for {data.fiscal_year} <button type="button" className="small ghost" onClick={() => setTab('billing')}>Go to billing</button></li>}
+          </ul>
+        </div>
+      )}
       <Tabs value={tab} onChange={setTab} options={[['properties', 'Property register'], ['categories', 'Rating categories'], ['billing', 'Billing']]} />
 
       {tab === 'properties' && <>
         <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
           {data.can_edit && <button onClick={() => setProp({ exemption_pct: 0 })} disabled={data.categories.length === 0}>Add property</button>}
           {data.can_edit && <CsvButton label="Import properties (CSV)" disabled={data.categories.length === 0} onRows={(rows) => act(() => rpc('accounting', 'ps_property_import', { p_rows: rows }), 'Properties imported')} />}
-          <input placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} />
+          <label className={kit.search}><span className="sr-only">Search properties</span><input type="search" placeholder="Search reference, address or owner" value={q} onChange={(e) => setQ(e.target.value)} /></label>
         </div>
         <p className="muted small">CSV columns: reference, address, owner_name, owner_email, category, valuation, exemption_pct, exemption_reason. A reference already in the register is updated.</p>
         {prop && (
@@ -62,12 +76,13 @@ function RatesApp() {
           </form>
         )}
         <div className="card table-wrap">
-          <table><thead><tr><th>Reference</th><th>Address</th><th>Owner</th><th>Category</th><th className="num">Valuation</th><th className="num">Yearly rates</th><th className="num">Overdue</th><th /></tr></thead>
+          <table className={kit.collapse}><thead><tr><th>Reference</th><th>Address</th><th className={kit.lo}>Owner</th><th className={kit.lo}>Category</th><th className={`num ${kit.lo}`}>Valuation</th><th className="num">Yearly rates</th><th className="num">Overdue</th><th /></tr></thead>
             <tbody>{shown.map((p: any) => (
-              <tr key={p.id}><td>{p.reference}</td><td>{p.address}</td><td>{p.owner}</td><td>{p.category}{Number(p.exemption_pct) > 0 && <div className="muted small">{pct(p.exemption_pct)} relief</div>}</td>
-                <td className="num">{money(p.valuation)}</td><td className="num">{money(p.annual)}</td><td className="num">{Number(p.arrears) > 0 ? money(p.arrears) : '—'}</td>
+              <tr key={p.id}><td>{p.reference}</td><td>{p.address}</td><td className={kit.lo}>{p.owner}</td><td className={kit.lo}>{p.category}{Number(p.exemption_pct) > 0 && <div className="muted small">{pct(p.exemption_pct)} relief</div>}</td>
+                <td className={`num ${kit.lo}`}>{money(p.valuation)}</td><td className="num">{money(p.annual)}</td><td className="num">{Number(p.arrears) > 0 ? money(p.arrears) : '—'}</td>
                 <td>{data.can_edit && <button className="small" onClick={() => setProp(p)}>Edit</button>}</td></tr>
             ))}</tbody></table>
+          {data.properties.length > 0 && shown.length === 0 && <EmptyState icon="search" title="No properties match" line={`Nothing matches “${q}”.`} action={{ label: 'Clear search', onClick: () => setQ('') }} />}
           {data.properties.length === 0 && <p className="muted">{data.categories.length === 0 ? 'Add a rating category first.' : 'No properties yet.'}</p>}
         </div>
       </>}

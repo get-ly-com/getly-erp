@@ -8,8 +8,10 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
+import { ShareBar } from '@/components/ui/DataViz';
+import k from '@/styles/accounting.module.css';
 import { toast } from '@/components/Toast';
-import { api, formatDate, today } from '@/lib/api';
+import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 
 // Opens the side panel on click, Enter or Space, so the row works without a mouse
@@ -82,11 +84,19 @@ function RevenueApp() {
     }
   });
 
+  const live = schedules.filter((x) => x.status === 'active');
+  const behind = live.filter((x) => {
+    const end = new Date(x.start_date); end.setMonth(end.getMonth() + Number(x.months || 0));
+    return Number(x.deferred) > 0 && end.toISOString().slice(0, 10) <= today();
+  });
+  const earnedTotal = live.reduce((n, x) => n + Number(x.earned || 0), 0);
+  const deferredTotal = live.reduce((n, x) => n + Number(x.deferred || 0), 0);
+
   return (
     <div className="stack">
       <AccountingNav />
       <PageHead title="Revenue schedules" line="For work delivered over time, such as a yearly subscription. The sale moves to Deferred Revenue, then is earned evenly month by month.">
-        <button className="primary" onClick={() => setAdding(true)}>New schedule</button>
+        {canEdit && <button className="primary" onClick={() => setAdding(true)}>New schedule</button>}
       </PageHead>
 
       <Drawer open={!!open} title={open?.invoice_number || ''} subtitle={open?.customer_name} onClose={() => setOpen(null)}
@@ -99,11 +109,28 @@ function RevenueApp() {
       {!loading && <p className="sr-only" role="status" aria-live="polite">{`${schedules.length} ${schedules.length === 1 ? 'revenue schedule' : 'revenue schedules'}`}</p>}
       <ErrorNotice message={error} onRetry={() => { load(); }} />
 
+      {(behind.length > 0 || invoices.length > 0) && !loading && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {behind.length > 0 && <li>{behind.length} schedule{behind.length === 1 ? ' has' : 's have'} run its full term but still holds deferred revenue. Recognize revenue through today to post it.</li>}
+            {invoices.length > 0 && canEdit && <li>{invoices.length} sent invoice{invoices.length === 1 ? ' has' : 's have'} no schedule. Add one if the work is delivered over time. <button type="button" className="small ghost" onClick={() => setAdding(true)}>New schedule</button></li>}
+          </ul>
+        </div>
+      )}
+
+      {live.length > 0 && (
+        <div className="card">
+          <ShareBar title="Active schedules: earned vs still deferred" total={earnedTotal + deferredTotal} fmt={(n) => money(n)}
+            parts={[{ label: 'Earned', amount: earnedTotal, tone: 'good' }, { label: 'Deferred', amount: deferredTotal, tone: 'accent' }]} />
+        </div>
+      )}
+
       <div className="card">
         <div className="report-filters">
           <label>Recognize through<input type="date" value={through} onChange={(e) => setThrough(e.target.value)} /></label>
         </div>
-        <div className="form-actions"><button className="primary" disabled={!through} onClick={recognize}>Recognize revenue</button></div>
+        <div className="form-actions"><button disabled={!through || busy || !canEdit} onClick={recognize}>Recognize revenue</button></div>
       </div>
 
       {loading ? <SkeletonTable rows={4} columns={8} /> : schedules.length === 0 ? (
@@ -113,32 +140,33 @@ function RevenueApp() {
         </div>
       ) : (
         <div className="card table-wrap">
-          <table>
+          <table className={k.collapse}>
             <thead>
-              <tr><th>Invoice</th><th>Customer</th><th>From</th><th className="num">Months</th><th className="num">Total</th><th className="num">Earned</th><th className="num">Deferred</th><th>Status</th><th /></tr>
+              <tr><th>Invoice</th><th>Customer</th><th className={k.lo}>From</th><th className={`num ${k.lo}`}>Months</th><th className={`num ${k.lo}`}>Total</th><th className={`num ${k.lo}`}>Earned</th><th className="num">Deferred</th><th>Status</th><th /></tr>
             </thead>
             <tbody>
               {schedules.map((schedule) => (
                 <tr key={schedule.id} {...openable(`Open revenue schedule for ${schedule.invoice_number}`, () => setOpen(schedule))}>
                   <td>{schedule.invoice_number}</td>
                   <td className="wrap">{schedule.customer_name}</td>
-                  <td>{formatDate(schedule.start_date)}</td>
-                  <td className="num">{schedule.months}</td>
-                  <td className="num"><Amount value={schedule.total} /></td>
-                  <td className="num"><Amount value={schedule.earned} /></td>
+                  <td className={k.lo}>{formatDate(schedule.start_date)}</td>
+                  <td className={`num ${k.lo}`}>{schedule.months}</td>
+                  <td className={`num ${k.lo}`}><Amount value={schedule.total} /></td>
+                  <td className={`num ${k.lo}`}><Amount value={schedule.earned} /></td>
                   <td className="num"><Amount value={schedule.deferred} /></td>
                   <td><StatusPill status={schedule.status === 'completed' ? 'completed' : schedule.status} /></td>
                   <td>
                     {schedule.status === 'active' && (
-                      <div className="row-actions"><button disabled={busy} className="danger" onClick={() => cancel(schedule)}>Cancel</button></div>
+                      <div className="row-actions"><button disabled={busy} className="danger small" onClick={(e) => { e.stopPropagation(); cancel(schedule); }}>Cancel</button></div>
                     )}
                   </td>
                 </tr>
               ))}
               <tr className={styles.totalRow}>
-                <td colSpan={4}>Total</td>
-                <td className="num"><Amount value={schedules.reduce((sum, row) => sum + Number(row.total || 0), 0)} /></td>
-                <td className="num"><Amount value={schedules.reduce((sum, row) => sum + Number(row.earned || 0), 0)} /></td>
+                <td colSpan={2}>Total</td>
+                <td className={k.lo} colSpan={2} />
+                <td className={`num ${k.lo}`}><Amount value={schedules.reduce((sum, row) => sum + Number(row.total || 0), 0)} /></td>
+                <td className={`num ${k.lo}`}><Amount value={schedules.reduce((sum, row) => sum + Number(row.earned || 0), 0)} /></td>
                 <td className="num"><Amount value={schedules.reduce((sum, row) => sum + Number(row.deferred || 0), 0)} strong /></td>
                 <td colSpan={2} />
               </tr>

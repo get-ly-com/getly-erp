@@ -5,6 +5,7 @@ import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
+import Segmented from '@/components/ui/Segmented';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -241,6 +242,11 @@ function DeskApp() {
   const bookPct = startValue ? (totalToday / startValue) * 100 : 0;
   const openOrders = data.orders.filter((o) => o.status === 'open');
   const held = rows.length;
+  const nearLimit = openOrders.filter((o) => {
+    const q = live[o.symbol];
+    return q && o.limit_price && Math.abs((q.price - Number(o.limit_price)) / Number(o.limit_price)) <= 0.01;
+  });
+  const bigMovers = rows.filter((r) => r.price !== null && r.prev && Math.abs(r.price / r.prev - 1) >= 0.05);
 
   const actions = (
     <div className={d.actions}>
@@ -288,6 +294,17 @@ function DeskApp() {
           note={bench?.time ? `Last price ${etTime(bench.time, !sameDay)}` : 'Regular hours 9:30 AM to 4:00 PM ET'} />
       </div>
 
+      {(nearLimit.length > 0 || bigMovers.length > 0 || missing.length > 0) && (
+        <div className={`card ${s.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {nearLimit.length > 0 && <li>{nearLimit.map((o) => o.symbol).join(', ')} {nearLimit.length === 1 ? 'is' : 'are'} within 1% of {nearLimit.length === 1 ? 'its' : 'their'} limit price. <button type="button" className="small" onClick={() => setView('orders')}>See orders</button></li>}
+            {bigMovers.length > 0 && <li>{bigMovers.map((r) => r.symbol).join(', ')} moved 5% or more {sameDay ? 'today' : 'last session'}.</li>}
+            {missing.length > 0 && <li>No live price for {missing.join(', ')}, so {missing.length === 1 ? 'it is' : 'they are'} valued at cost.</li>}
+          </ul>
+        </div>
+      )}
+
       <Tabs<View> value={view} onChange={setView} options={tabs} />
 
       {view === 'overview' && (
@@ -332,11 +349,11 @@ function Blotter({ rows, base, full, canEdit, onOrder, total, totalToday, bookPc
 }) {
   return (
     <div className="card table-wrap">
-      <table>
+      <table className={s.collapse}>
         <thead>
           <tr>
-            <th>Holding</th><th className="num">Shares</th><th className="num">Last</th><th className="num">Change</th>
-            <th>Today</th><th className="num">P&L today</th><th className="num">Value</th>
+            <th>Holding</th><th className={`num ${s.lo}`}>Shares</th><th className="num">Last</th><th className={`num ${s.lo}`}>Change</th>
+            <th className={s.lo}>Today</th><th className="num">P&L today</th><th className="num">Value</th>
             {full && <><th className="num">Weight</th><th className="num">Average cost</th><th className="num">Gain since bought</th></>}
             {canEdit && <th />}
           </tr>
@@ -348,10 +365,10 @@ function Blotter({ rows, base, full, canEdit, onOrder, total, totalToday, bookPc
             return (
               <tr key={r.symbol}>
                 <td><strong>{r.symbol}</strong> <span className="muted small">{r.name}</span></td>
-                <td className="num">{shares(r.quantity)}</td>
+                <td className={`num ${s.lo}`}>{shares(r.quantity)}</td>
                 <td className="num">{r.price !== null ? money(r.price, base, 2) : <span className="muted">at cost</span>}</td>
-                <td className={`num ${d.nowrap}`}><Signed value={change}>{signedMoney(change, base, 2)} <span className="small">{pct(changePct)}</span></Signed></td>
-                <td><Spark values={r.bars.map(([, v]) => v)} baseline={r.prev} /></td>
+                <td className={`num ${d.nowrap} ${s.lo}`}><Signed value={change}>{signedMoney(change, base, 2)} <span className="small">{pct(changePct)}</span></Signed></td>
+                <td className={s.lo}><Spark values={r.bars.map(([, v]) => v)} baseline={r.prev} /></td>
                 <td className="num"><Signed value={r.today}>{signedMoney(r.today, base)}</Signed></td>
                 <td className="num">{money(r.value, base)}</td>
                 {full && (
@@ -368,7 +385,7 @@ function Blotter({ rows, base, full, canEdit, onOrder, total, totalToday, bookPc
         </tbody>
         <tfoot>
           <tr>
-            <th colSpan={5}>Total</th>
+            <th colSpan={2}>Total</th><th className={s.lo} /><th className={s.lo} /><th className={s.lo} />
             <th className="num"><Signed value={totalToday}>{signedMoney(totalToday, base)}</Signed> <span className="small">{pct(bookPct)}</span></th>
             <th className="num">{money(total, base)}</th>
             {full && <th colSpan={3} />}
@@ -513,9 +530,9 @@ function Watchlist({ items, quotes, live, base, canEdit, reload, onOrder, compac
       {addForm}
       <ErrorNotice message={error} />
       {rows.length === 0 ? empty : (
-        <table>
+        <table className={s.collapse}>
           <thead>
-            <tr><th>Ticker</th><th className="num">Last</th><th className="num">Today</th><th>Intraday</th><th>1 month</th><th className="num">1 month change</th><th>Added</th>{canEdit && <th />}</tr>
+            <tr><th>Ticker</th><th className="num">Last</th><th className="num">Today</th><th className={s.lo}>Intraday</th><th className={s.lo}>1 month</th><th className="num">1 month change</th><th className={s.lo}>Added</th>{canEdit && <th />}</tr>
           </thead>
           <tbody>
             {rows.map((r) => (
@@ -523,14 +540,14 @@ function Watchlist({ items, quotes, live, base, canEdit, reload, onOrder, compac
                 <td><strong>{r.symbol}</strong> <span className="muted small">{r.q?.name ?? ''}</span></td>
                 <td className="num">{r.q ? money(r.q.price, base, 2) : <span className="muted">No price</span>}</td>
                 <td className="num">{r.dayPct !== null ? <Signed value={r.dayPct}>{pct(r.dayPct)}</Signed> : '-'}</td>
-                <td><Spark values={r.bars.map(([, v]) => v)} baseline={r.q?.prev} /></td>
-                <td><Spark values={r.history.map(([, v]) => v)} /></td>
+                <td className={s.lo}><Spark values={r.bars.map(([, v]) => v)} baseline={r.q?.prev} /></td>
+                <td className={s.lo}><Spark values={r.history.map(([, v]) => v)} /></td>
                 <td className="num">{r.monthPct !== null ? <Signed value={r.monthPct}>{pct(r.monthPct, 1)}</Signed> : '-'}</td>
-                <td className="muted small">{shortDay(r.added_at.slice(0, 10))}</td>
+                <td className={`muted small ${s.lo}`}>{shortDay(r.added_at.slice(0, 10))}</td>
                 {canEdit && (
                   <td><div className={s.rowActions}>
                     <button className="small" onClick={() => onOrder({ symbol: r.symbol, side: 'buy' })}>Buy</button>
-                    <button className="small" disabled={busy} onClick={() => remove(r.symbol)}>Remove</button>
+                    <button className="small" disabled={busy} onClick={() => { if (window.confirm(`Take ${r.symbol} off the watchlist?`)) remove(r.symbol); }}>Remove</button>
                   </div></td>
                 )}
               </tr>
@@ -548,6 +565,8 @@ function Orders({ orders, live, base, canEdit, reload, onOrder, title }: {
   orders: DeskOrder[]; live: Record<string, LiveQuote>; base: string; canEdit: boolean; reload: () => void; onOrder: (p: Preset) => void; title: string;
 }) {
   const { busy, run } = useSubmit();
+  const [status, setStatus] = useState<'all' | 'open' | 'filled' | 'cancelled'>('all');
+  const shown = status === 'all' ? orders : orders.filter((o) => o.status === status);
   const cancel = (o: DeskOrder) => {
     if (!window.confirm(`Cancel the ${o.side} limit order for ${shares(o.quantity)} ${o.symbol}?`)) return;
     run(async () => {
@@ -572,20 +591,33 @@ function Orders({ orders, live, base, canEdit, reload, onOrder, title }: {
   return (
     <div className="card table-wrap">
       <h3 className={s.cardTitle}>{title}<span>Recorded in Get-ly, not sent to a broker</span></h3>
-      <table>
+      {orders.length > 8 && (
+        <div className={s.listBar}>
+          <Segmented size="sm" label="Order status" value={status} onChange={setStatus} options={[
+            { value: 'all', label: `All ${orders.length}` },
+            { value: 'open', label: `Open ${orders.filter((o) => o.status === 'open').length}` },
+            { value: 'filled', label: `Filled ${orders.filter((o) => o.status === 'filled').length}` },
+            { value: 'cancelled', label: `Cancelled ${orders.filter((o) => o.status === 'cancelled').length}` }
+          ]} />
+        </div>
+      )}
+      {shown.length === 0 ? (
+        <EmptyState compact icon="search" title="No orders with that status" action={{ label: 'Show all orders', onClick: () => setStatus('all') }} />
+      ) : (
+      <table className={s.collapse}>
         <thead>
-          <tr><th>Placed</th><th>Order</th><th className="num">Shares</th><th className="num">Limit</th><th className="num">Last</th><th>Status</th><th className="num">Fill</th><th>Note</th>{canEdit && <th />}</tr>
+          <tr><th className={s.lo}>Placed</th><th>Order</th><th className="num">Shares</th><th className={`num ${s.lo}`}>Limit</th><th className="num">Last</th><th>Status</th><th className="num">Fill</th><th className={s.lo}>Note</th>{canEdit && <th />}</tr>
         </thead>
         <tbody>
-          {orders.map((o) => {
+          {shown.map((o) => {
             const q = live[o.symbol];
             const away = o.status === 'open' && q && o.limit_price ? ((q.price - Number(o.limit_price)) / Number(o.limit_price)) * 100 : null;
             return (
               <tr key={o.id}>
-                <td className={d.nowrap}>{shortDay(o.created_at.slice(0, 10))} <span className="muted small">{o.created_at.slice(0, 4)}</span></td>
+                <td className={`${d.nowrap} ${s.lo}`}>{shortDay(o.created_at.slice(0, 10))} <span className="muted small">{o.created_at.slice(0, 4)}</span></td>
                 <td className={d.nowrap}><span className={`badge ${o.side === 'buy' ? 'active' : 'due'}`}>{o.side === 'buy' ? 'Buy' : 'Sell'}</span> <strong>{o.symbol}</strong> <span className="muted small">{o.order_type === 'market' ? 'market' : 'limit'}</span></td>
                 <td className="num">{shares(o.quantity)}</td>
-                <td className="num">{o.limit_price ? money(Number(o.limit_price), base, 2) : '-'}</td>
+                <td className={`num ${s.lo}`}>{o.limit_price ? money(Number(o.limit_price), base, 2) : '-'}</td>
                 <td className="num">
                   {o.status === 'open' && q ? <>{money(q.price, base, 2)}{away !== null && <div className="muted small">{Math.abs(away).toFixed(1)}% {o.side === 'buy' ? (away > 0 ? 'above limit' : 'below limit') : (away < 0 ? 'below limit' : 'above limit')}</div>}</> : '-'}
                 </td>
@@ -595,13 +627,14 @@ function Orders({ orders, live, base, canEdit, reload, onOrder, title }: {
                     ? <>{money(Number(o.fill_price), base, 2)}<div className="muted small">{o.filled_at ? shortDay(o.filled_at.slice(0, 10)) : ''}{o.trade_id ? '' : ', trade deleted'}</div></>
                     : o.status === 'cancelled' && o.cancelled_at ? <span className="muted small">{shortDay(o.cancelled_at.slice(0, 10))}</span> : '-'}
                 </td>
-                <td className="muted small">{o.status === 'cancelled' && o.cancel_reason && o.cancel_reason !== 'Cancelled' ? o.cancel_reason : o.note}</td>
+                <td className={`muted small ${s.lo}`}>{o.status === 'cancelled' && o.cancel_reason && o.cancel_reason !== 'Cancelled' ? o.cancel_reason : o.note}</td>
                 {canEdit && <td>{o.status === 'open' && <div className={s.rowActions}><button className="small" disabled={busy} onClick={() => cancel(o)}>Cancel</button></div>}</td>}
               </tr>
             );
           })}
         </tbody>
       </table>
+      )}
     </div>
   );
 }

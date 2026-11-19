@@ -13,6 +13,7 @@ import { api, ApiError, formatDate, money, today } from '@/lib/api';
 import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
+import Segmented from '@/components/ui/Segmented';
 
 export default function Banking() {
   return <AppShell><BankingApp /></AppShell>;
@@ -53,14 +54,14 @@ function BankingApp() {
         </label>
       </div>
 
-      <div className="tabs">
-        <button className={tab === 'lines' ? 'active' : ''} onClick={() => setTab('lines')}>Statement lines</button>
-        <button className={tab === 'reconcile' ? 'active' : ''} onClick={() => setTab('reconcile')}>Reconcile</button>
-        <button className={tab === 'rules' ? 'active' : ''} onClick={() => setTab('rules')}>Rules</button>
-        <button className={tab === 'feeds' ? 'active' : ''} onClick={() => setTab('feeds')}>Bank feeds</button>
+      <div className="tabs" role="tablist" aria-label="Banking">
+        <button role="tab" aria-selected={tab === 'lines'} className={tab === 'lines' ? 'active' : ''} onClick={() => setTab('lines')}>Statement lines</button>
+        <button role="tab" aria-selected={tab === 'reconcile'} className={tab === 'reconcile' ? 'active' : ''} onClick={() => setTab('reconcile')}>Reconcile</button>
+        <button role="tab" aria-selected={tab === 'rules'} className={tab === 'rules' ? 'active' : ''} onClick={() => setTab('rules')}>Rules</button>
+        <button role="tab" aria-selected={tab === 'feeds'} className={tab === 'feeds' ? 'active' : ''} onClick={() => setTab('feeds')}>Bank feeds</button>
       </div>
 
-      {error && <ErrorNotice message={error} />}
+      {error && <ErrorNotice title="Bank accounts didn’t load" message={error} />}
 
       {!ready && <SkeletonTable rows={6} columns={4} />}
       {ready && !accountId && tab !== 'rules' && tab !== 'feeds' && (
@@ -93,6 +94,8 @@ function StatementLines({ accountId, accounts }: { accountId: string; accounts: 
   const [posting, setPosting] = useState<any>(null);
   const [ruleHits, setRuleHits] = useState<Record<string, any>>({});
   const [suggestions, setSuggestions] = useState<any[]>([]);
+  const [show, setShow] = useState<'all' | 'unmatched' | 'matched' | 'ignored'>('all');
+  const [q, setQ] = useState('');
   const head = useRef<HTMLDivElement>(null);
 
   const load = async () => {
@@ -178,6 +181,11 @@ function StatementLines({ accountId, accounts }: { accountId: string; accounts: 
 
   const toReview = unmatchedIn(lines);
   const hitCount = Object.keys(ruleHits).length;
+  const needle = q.trim().toLowerCase();
+  const shownLines = lines.filter((line) => (show === 'all' || line.status === show)
+    && (!needle || `${line.description || ''} ${line.amount}`.toLowerCase().includes(needle)));
+  const staleCutoff = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+  const stale = lines.filter((line) => line.status === 'unmatched' && String(line.line_date) < staleCutoff).length;
 
   return (
     <>
@@ -210,7 +218,17 @@ function StatementLines({ accountId, accounts }: { accountId: string; accounts: 
         </div>
       </div>
 
-      {error && <ErrorNotice message={error} onRetry={load} />}
+      {error && <ErrorNotice title="Statement lines didn’t load" message={error} onRetry={load} />}
+
+      {!loading && (stale > 0 || hitCount > 0) && (
+        <div className={`card ${styles.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {stale > 0 && <li>{stale} unmatched {stale === 1 ? 'line is' : 'lines are'} over 30 days old. <button type="button" className="small" onClick={() => { setShow('unmatched'); setQ(''); }}>Show unmatched</button></li>}
+            {hitCount > 0 && <li>{hitCount} {hitCount === 1 ? 'line matches' : 'lines match'} a bank rule and can be posted in one go.</li>}
+          </ul>
+        </div>
+      )}
 
       {suggestions.length > 0 && (
         <div className="card table-wrap" aria-live="polite">
@@ -231,7 +249,7 @@ function StatementLines({ accountId, accounts }: { accountId: string; accounts: 
                   <td>
                     {canEdit && (
                       <div className="row-actions">
-                        <button className="small primary" disabled={busy} onClick={() => decide(s, true)}>Accept</button>
+                        <button className="small" disabled={busy} onClick={() => decide(s, true)}>Accept</button>
                         <button className="small ghost" disabled={busy} onClick={() => decide(s, false)}>Reject</button>
                       </div>
                     )}
@@ -254,12 +272,27 @@ function StatementLines({ accountId, accounts }: { accountId: string; accounts: 
         </div>
       ) : (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Date</th><th>Description</th><th className="num">Amount</th><th>Status</th><th /></tr></thead>
+          <div className={styles.listBar}>
+            <label className={styles.search}><span className="sr-only">Search statement lines</span>
+              <input type="search" placeholder="Search description or amount" value={q} onChange={(e) => setQ(e.target.value)} />
+            </label>
+            <Segmented size="sm" label="Line status" value={show} onChange={setShow} options={[
+              { value: 'all', label: `All ${lines.length}` },
+              { value: 'unmatched', label: `To review ${toReview}` },
+              { value: 'matched', label: `Matched ${lines.filter((line) => line.status === 'matched').length}` },
+              { value: 'ignored', label: `Ignored ${lines.filter((line) => line.status === 'ignored').length}` }
+            ]} />
+          </div>
+          {shownLines.length === 0 ? (
+            <EmptyState compact icon="search" title="No lines match" line="Try another search or status."
+              action={{ label: 'Clear filters', onClick: () => { setQ(''); setShow('all'); } }} />
+          ) : (
+          <table className={styles.collapse}>
+            <thead><tr><th className={styles.lo}>Date</th><th>Description</th><th className="num">Amount</th><th>Status</th><th /></tr></thead>
             <tbody>
-              {lines.map((line) => (
+              {shownLines.map((line) => (
                 <tr key={line.id}>
-                  <td>{formatDate(line.line_date)}</td>
+                  <td className={styles.lo}>{formatDate(line.line_date)}</td>
                   <td className="wrap">
                     {line.description}
                     {line.status === 'matched' && <span className={styles.rowSub}>{line.matched_memo}</span>}
@@ -295,6 +328,7 @@ function StatementLines({ accountId, accounts }: { accountId: string; accounts: 
               ))}
             </tbody>
           </table>
+          )}
         </div>
       )}
 
@@ -587,7 +621,7 @@ function Rules({ accounts }: { accounts: any[] }) {
                         position: String(rule.position)
                       })}>Edit</button>
                       <button disabled={busy} onClick={() => setActive(rule, !rule.is_active)}>{rule.is_active ? 'Pause' : 'Resume'}</button>
-                      <button className="danger" onClick={() => {
+                      <button className="small danger" onClick={() => {
                         if (window.confirm(`Delete the rule "${rule.name}"? Lines already posted stay as they are.`)) {
                           run(() => api.delete(`/api/accounting/bank/rules/${rule.id}`), 'Rule deleted', 'Lines it already posted stay as they are.');
                         }
@@ -820,7 +854,7 @@ function Feeds({ onSynced }: { onSynced: (accountId?: string) => void }) {
                   <td>
                     <div className="row-actions">
                       {f.account_id && f.status === 'connected' && <button className="small" disabled={busy} onClick={() => sync(f)}>Sync</button>}
-                      {f.status === 'reconnect' && manager && <button className="small primary" disabled={busy} onClick={connect}>Reconnect</button>}
+                      {f.status === 'reconnect' && manager && <button className="small" disabled={busy} onClick={connect}>Reconnect</button>}
                       {manager && <button className="small ghost" disabled={busy} onClick={() => remove(f)}>Remove</button>}
                     </div>
                   </td>

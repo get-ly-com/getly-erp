@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState, KeyboardEvent } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
+import kit from '@/styles/accounting.module.css';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead, Facts, rowOpener } from '@/components/AccountingKit';
 import Drawer from '@/components/Drawer';
@@ -108,6 +109,8 @@ function RelatedPartiesApp() {
     </label>
   );
 
+  const unlinked = data.parties.filter((p) => !p.customer_id && !p.vendor_id && !p.employee_id);
+
   return (
     <div className="stack">
       <AccountingNav />
@@ -116,6 +119,15 @@ function RelatedPartiesApp() {
       </PageHead>
 
       <ErrorNotice message={error} onRetry={() => { load(); }} />
+
+      {unlinked.length > 0 && (
+        <div className={`card ${kit.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            <li>{unlinked.length} related part{unlinked.length === 1 ? 'y is' : 'ies are'} not linked to a customer, vendor or employee, so nothing is disclosed for {unlinked.length === 1 ? 'it' : 'them'}: {unlinked.slice(0, 3).map((p) => p.name).join(', ')}{unlinked.length > 3 ? '…' : ''} <button type="button" className="small ghost" onClick={() => edit(unlinked[0])}>Link {unlinked[0].name}</button></li>
+          </ul>
+        </div>
+      )}
 
       <div className="card">
         <div className="report-filters">
@@ -164,22 +176,22 @@ function RelatedPartiesApp() {
         </div>
       ) : (
         <div className="card table-wrap">
-          <table>
+          <table className={kit.collapse}>
             <thead>
-              <tr><th>Related party</th><th>Linked to</th><th className="num">Sales</th><th className="num">Purchases</th>
-                <th className="num">Receivable</th><th className="num">Payable</th><th className="num">Compensation</th><th /></tr>
+              <tr><th>Related party</th><th className={kit.lo}>Linked to</th><th className="num">Sales</th><th className={`num ${kit.lo}`}>Purchases</th>
+                <th className="num">Receivable</th><th className={`num ${kit.lo}`}>Payable</th><th className={`num ${kit.lo}`}>Compensation</th><th /></tr>
             </thead>
             <tbody>
               {data.parties.map((p) => (
                 <tr key={p.id} {...openable(`Open related party ${p.name}`, () => setOpen(p))}>
                   <td><strong>{p.name}</strong> <span className="muted">{RELATIONSHIP[p.relationship]}</span>{p.notes && <div className="muted">{p.notes}</div>}</td>
-                  <td className="muted">{[p.customer_name && `Customer: ${p.customer_name}`, p.vendor_name && `Vendor: ${p.vendor_name}`,
+                  <td className={`muted ${kit.lo}`}>{[p.customer_name && `Customer: ${p.customer_name}`, p.vendor_name && `Vendor: ${p.vendor_name}`,
                     p.employee_name && `Employee: ${p.employee_name}`].filter(Boolean).map((s) => <div key={s as string}>{s}</div>)}</td>
                   <td className="num">{money(p.sales)}</td>
-                  <td className="num">{money(p.purchases)}</td>
+                  <td className={`num ${kit.lo}`}>{money(p.purchases)}</td>
                   <td className="num">{money(p.receivable)}</td>
-                  <td className="num">{money(p.payable)}</td>
-                  <td className="num">{p.compensation === null ? '—' : money(p.compensation)}</td>
+                  <td className={`num ${kit.lo}`}>{money(p.payable)}</td>
+                  <td className={`num ${kit.lo}`}>{p.compensation === null ? '—' : money(p.compensation)}</td>
                   <td className="num">
                     <button type="button" className="ghost small" onClick={() => edit(p)}>Edit</button>
                     <button type="button" className="ghost small" onClick={() => remove(p)}>Remove</button>

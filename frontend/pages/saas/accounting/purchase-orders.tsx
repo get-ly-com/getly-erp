@@ -7,6 +7,8 @@ import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CurrencyFields from '@/components/CurrencyFields';
 import EmptyState from '@/components/EmptyState';
+import Segmented from '@/components/ui/Segmented';
+import k from '@/styles/accounting.module.css';
 import Modal from '@/components/Modal';
 import PreparedNote from '@/components/PreparedNote';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -47,6 +49,8 @@ function OrdersApp() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [form, setForm] = useState<any>(null);
+  const [status, setStatus] = useState<string>('all');
+  const [q, setQ] = useState('');
   const canEdit = useAccount()?.canEdit;
   const newOrder = () => setForm({ ...blankOrder, order_date: today() });
   // From the command palette: a filled-in order to check
@@ -105,6 +109,10 @@ function OrdersApp() {
   };
 
   const manager = ['owner', 'admin'].includes(role);
+  const sc = (st: string) => st === 'all' ? orders.length : orders.filter((order) => order.status === st).length;
+  const needle = q.trim().toLowerCase();
+  const shown = orders.filter((order) => (status === 'all' || order.status === status)
+    && (!needle || [order.po_number, order.vendor?.name, order.notes].some((v) => String(v || '').toLowerCase().includes(needle))));
 
   return (
     <div className="stack">
@@ -123,6 +131,17 @@ function OrdersApp() {
       {!loading && <p className="sr-only" role="status" aria-live="polite">{`${orders.length} ${orders.length === 1 ? 'purchase order' : 'purchase orders'}`}</p>}
       <ErrorNotice message={error} onRetry={() => { load(); }} />
 
+      {!loading && ((manager && sc('pending') > 0) || sc('approved') > 0 || sc('rejected') > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {manager && sc('pending') > 0 && <li><b>{sc('pending')}</b> {sc('pending') === 1 ? 'order is' : 'orders are'} waiting for your approval. <button type="button" className="link" onClick={() => setStatus('pending')}>Review them</button></li>}
+            {sc('approved') > 0 && <li><b>{sc('approved')}</b> approved {sc('approved') === 1 ? 'order hasn’t' : 'orders haven’t'} been turned into a bill yet. <button type="button" className="link" onClick={() => setStatus('approved')}>Show them</button></li>}
+            {sc('rejected') > 0 && <li><b>{sc('rejected')}</b> {sc('rejected') === 1 ? 'order was' : 'orders were'} rejected. Edit and resend, or delete. <button type="button" className="link" onClick={() => setStatus('rejected')}>Show them</button></li>}
+          </ul>
+        </div>
+      )}
+
       {loading ? <SkeletonTable rows={5} columns={6} /> : orders.length === 0 ? (
         <div className="card">
           <EmptyState icon="quote" title="No purchase orders yet" line="Raise an order before you buy, get it approved, then turn it into a bill in one click."
@@ -130,35 +149,43 @@ function OrdersApp() {
         </div>
       ) : (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Order</th><th>Vendor</th><th>Date</th><th>Status</th><th className="num">Amount</th><th /></tr></thead>
+          <div className={k.listBar}>
+            <label className={k.search}><span className="sr-only">Search purchase orders</span>
+              <input type="search" placeholder="Search order number or vendor" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+            <Segmented label="Show orders" size="sm" value={status} onChange={setStatus} options={[
+              { value: 'all', label: `All ${sc('all')}` }, { value: 'draft', label: `Draft ${sc('draft')}` }, { value: 'pending', label: `Waiting ${sc('pending')}` },
+              { value: 'approved', label: `Approved ${sc('approved')}` }, { value: 'billed', label: `Billed ${sc('billed')}` }, { value: 'rejected', label: `Rejected ${sc('rejected')}` }]} />
+          </div>
+          {shown.length === 0 ? <EmptyState compact icon="search" title="No orders match" line="Try another search or status." action={{ label: 'Clear filters', onClick: () => { setQ(''); setStatus('all'); } }} /> : (
+          <table className={k.collapse}>
+            <thead><tr><th>Order</th><th>Vendor</th><th className={k.lo}>Date</th><th>Status</th><th className="num">Amount</th><th /></tr></thead>
             <tbody>
-              {orders.map((order) => (
+              {shown.map((order) => (
                 <tr key={order.id} {...openable(`Open purchase order ${order.po_number}`, () => setOpen(order))}>
                   <td>{order.po_number}</td>
                   <td className="wrap">{order.vendor?.name}{order.decision_note && <div className="muted">{order.decision_note}</div>}</td>
-                  <td>{formatDate(order.order_date)}</td>
+                  <td className={k.lo}>{formatDate(order.order_date)}</td>
                   <td><StatusPill status={order.status} label={order.status === 'pending' ? 'Waiting for approval' : undefined} /></td>
                   <td className="num"><Amount value={order.amount} currency={order.currency} /></td>
                   <td>
                     <div className="row-actions">
                       <TraceButton kind="po" id={order.id} label={order.po_number} />
                       {order.status === 'draft' && (
-                        <button onClick={() => run(() => api.post(`/api/accounting/purchase-orders/${order.id}/submit`, {}), 'Sent for approval', `${order.po_number} is waiting for an owner or admin`)}>Send for approval</button>
+                        <button className="small" onClick={() => run(() => api.post(`/api/accounting/purchase-orders/${order.id}/submit`, {}), 'Sent for approval', `${order.po_number} is waiting for an owner or admin`)}>Send for approval</button>
                       )}
                       {order.status === 'pending' && manager && (
                         <>
-                          <button onClick={() => run(() => api.post(`/api/accounting/purchase-orders/${order.id}/decide`, { approve: true }), 'Order approved', `${order.po_number} can now become a bill`)}>Approve</button>
-                          <button className="danger" onClick={() => reject(order)}>Reject</button>
+                          <button className="small" onClick={() => run(() => api.post(`/api/accounting/purchase-orders/${order.id}/decide`, { approve: true }), 'Order approved', `${order.po_number} can now become a bill`)}>Approve</button>
+                          <button className="small danger" onClick={() => reject(order)}>Reject</button>
                         </>
                       )}
                       {order.status === 'approved' && (
-                        <button onClick={() => run(() => api.post(`/api/accounting/purchase-orders/${order.id}/bill`, {}), 'Draft bill created', `${order.po_number} is now a draft bill. Approve it under Bills.`)}>Create bill</button>
+                        <button className="small" onClick={() => run(() => api.post(`/api/accounting/purchase-orders/${order.id}/bill`, {}), 'Draft bill created', `${order.po_number} is now a draft bill. Approve it under Bills.`)}>Create bill</button>
                       )}
                       {['draft', 'rejected'].includes(order.status) && (
                         <>
-                          <button onClick={() => setForm({ ...order, expected_date: order.expected_date || '', notes: order.notes || '' })}>Edit</button>
-                          <button className="danger" onClick={() => remove(order)}>Delete</button>
+                          <button className="small" onClick={() => setForm({ ...order, expected_date: order.expected_date || '', notes: order.notes || '' })}>Edit</button>
+                          <button className="small danger" onClick={() => remove(order)}>Delete</button>
                         </>
                       )}
                     </div>
@@ -167,6 +194,7 @@ function OrdersApp() {
               ))}
             </tbody>
           </table>
+          )}
         </div>
       )}
 

@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import { Amount } from '@/components/AccountingKit';
+import { Amount, styles } from '@/components/AccountingKit';
+import ErrorNotice from '@/components/ErrorNotice';
+import { CompareBars, type Tone } from '@/components/ui/DataViz';
 import AppShell from '@/components/AppShell';
 import { SkeletonTable } from '@/components/Skeleton';
 import { formatDate, queryId } from '@/lib/api';
@@ -18,10 +20,12 @@ function GrantReportApp() {
   const [r, setR] = useState<any | null>(null);
   const [error, setError] = useState('');
 
-  useEffect(() => {
+  const load = () => {
     if (!id) return;
+    setError('');
     rpc('accounting', 'grant_report', { p_grant: id }).then(setR).catch((err) => setError(err.message));
-  }, [id]);
+  };
+  useEffect(load, [id]);
 
   const pct = (spent: number, budget: number) => (Number(budget) > 0 ? `${Math.round((100 * Number(spent)) / Number(budget))}%` : '—');
 
@@ -31,7 +35,7 @@ function GrantReportApp() {
         <Link href="/saas/accounting/grants">Back to grants</Link>
         <button className="primary" onClick={() => window.print()}>Print</button>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice title="Grant report didn’t load" message={error} onRetry={load} />}
       {!r ? (error ? null : <SkeletonTable rows={6} columns={5} />) : (
         <article className="card stack">
           <header>
@@ -51,15 +55,35 @@ function GrantReportApp() {
             <div className="card"><span className="muted small">Budget left</span><strong style={{ display: 'block', fontSize: 'var(--text-xl)' }}><Amount value={Number(r.budget) - Number(r.spent)} /></strong></div>
           </div>
 
+          {(() => {
+            const over = r.lines.filter((l: any) => Number(l.budget) > 0 && Number(l.spent) > Number(l.budget));
+            return (over.length > 0 || r.unbudgeted.length > 0) && (
+              <div className={`card no-print ${styles.attention}`} role="note" aria-label="Needs attention">
+                <strong>Needs attention</strong>
+                <ul>
+                  {over.length > 0 && <li>{over.length} budget {over.length === 1 ? 'line is' : 'lines are'} overspent: {over.map((l: any) => l.label || l.account).join(', ')}.</li>}
+                  {r.unbudgeted.length > 0 && <li>{r.unbudgeted.length} {r.unbudgeted.length === 1 ? 'account has' : 'accounts have'} spend with no budget line. Funders may question these.</li>}
+                </ul>
+              </div>
+            );
+          })()}
+
+          {r.lines.some((l: any) => Number(l.budget) > 0) && (
+            <CompareBars rows={r.lines.filter((l: any) => Number(l.budget) > 0).map((l: any) => {
+              const used = (100 * Number(l.spent)) / Number(l.budget);
+              return { label: l.label || l.account, pct: used, tone: (used > 100 ? 'danger' : used > 85 ? 'warn' : 'good') as Tone };
+            })} note="Share of each budget line spent so far." />
+          )}
+
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Budget line</th><th>Budget</th><th>Spent</th><th>Used</th><th>Left</th></tr></thead>
+              <thead><tr><th>Budget line</th><th className="num">Budget</th><th className="num">Spent</th><th className="num">Used</th><th className="num">Left</th></tr></thead>
               <tbody>
                 {r.lines.length === 0 && <tr><td colSpan={5} className="muted">No budget lines yet.</td></tr>}
                 {r.lines.map((l: any) => (
                   <tr key={l.account}>
                     <td>{l.label ? <><strong>{l.label}</strong> <span className="muted small">{l.account}</span></> : l.account}</td>
-                    <td><Amount value={l.budget} /></td><td><Amount value={l.spent} /></td><td>{pct(l.spent, l.budget)}</td><td><Amount value={l.remaining} strong /></td>
+                    <td className="num"><Amount value={l.budget} /></td><td className="num"><Amount value={l.spent} /></td><td className="num">{pct(l.spent, l.budget)}</td><td className="num"><Amount value={l.remaining} strong /></td>
                   </tr>
                 ))}
                 {r.unbudgeted.map((l: any) => (

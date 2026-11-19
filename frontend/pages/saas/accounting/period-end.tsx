@@ -3,7 +3,8 @@ import ErrorNotice from '@/components/ErrorNotice';
 import FieldError from '@/components/FieldError';
 import { useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { PageHead, styles } from '@/components/AccountingKit';
+import { ShareBar, type Tone } from '@/components/ui/DataViz';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
@@ -134,7 +135,7 @@ function PeriodEndApp() {
     setBands(bands.map((band, i) => (i === index ? { ...band, ...patch } : band)));
 
   if (!data) {
-    return error ? <div className="stack"><AccountingNav /><ErrorNotice message={error} /></div> : (
+    return error ? <div className="stack"><AccountingNav /><ErrorNotice title="Period end didn’t load" message={error} onRetry={() => { load(); }} /></div> : (
       <div className="stack" role="status" aria-label="Loading">
         <AccountingNav />
         <Skeleton width={180} height={26} />
@@ -149,6 +150,16 @@ function PeriodEndApp() {
   const allowance = ecl.reduce((sum: number, row: any) => sum + Number(row.allowance), 0);
   const fxNet = fx.reduce((sum: number, row: any) => sum + Number(row.change) * (row.kind === 'payable' ? -1 : 1), 0);
   const revalued = (data.fx_runs || []).some((row: any) => row.as_of === asOf);
+  const eclDone = (data.ecl_runs || []).some((row: any) => row.as_of === asOf);
+  const bankDone = !bank || !bank.accounts.some((a) => a.currency) || bank.runs.some((r) => r.as_of === asOf);
+  const noRate = bank ? bank.accounts.filter((a) => a.currency && a.closing_rate === null).length : 0;
+  const todo = [
+    fx.length > 0 && !revalued && 'Post the foreign currency revaluation for open invoices and bills.',
+    !bankDone && 'Post the bank account revaluation.',
+    noRate > 0 && `${noRate} foreign currency bank ${noRate === 1 ? 'account has' : 'accounts have'} no closing rate. Save it on Currencies first.`,
+    exposure > 0 && !eclDone && 'Update the credit-loss allowance.'
+  ].filter(Boolean) as string[];
+  const BAND_TONES: Tone[] = ['good', 'accent', 'warn', 'danger', 'danger', 'danger'];
 
   return (
     <div className="stack">
@@ -156,6 +167,13 @@ function PeriodEndApp() {
       <PageHead title="Period end" line="Credit-loss allowance (IFRS 9) and foreign currency revaluation (IAS 21). Run both before you lock the period." />
 
       <ErrorNotice message={error} onRetry={() => { load(); }} />
+
+      {todo.length > 0 && (
+        <div className={`card ${styles.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention before you lock {formatDate(asOf)}</strong>
+          <ul>{todo.map((line) => <li key={line}>{line}</li>)}</ul>
+        </div>
+      )}
 
       <div className="card">
         <div className="report-filters">
@@ -170,8 +188,8 @@ function PeriodEndApp() {
         {fx.length === 0 ? (
           <EmptyState compact icon="money" title="No open foreign-currency balances" line={`Nothing to revalue at ${formatDate(asOf)}.`} />
         ) : (
-          <table>
-            <thead><tr><th>Document</th><th>Currency</th><th className="num">Open</th><th className="num">Booked</th><th className="num">Closing rate</th><th className="num">Restated</th><th className="num">Gain or loss</th></tr></thead>
+          <table className={styles.collapse}>
+            <thead><tr><th>Document</th><th>Currency</th><th className="num">Open</th><th className={`num ${styles.lo}`}>Booked</th><th className={`num ${styles.lo}`}>Closing rate</th><th className="num">Restated</th><th className="num">Gain or loss</th></tr></thead>
             <tbody>
               {fx.map((row: any) => {
                 const effect = Number(row.change) * (row.kind === 'payable' ? -1 : 1);
@@ -180,14 +198,14 @@ function PeriodEndApp() {
                     <td>{row.doc_number} <span className="muted">{row.kind === 'payable' ? 'bill' : 'invoice'}</span></td>
                     <td>{row.currency}</td>
                     <td className="num">{money(row.foreign_open, row.currency)}</td>
-                    <td className="num">{money(row.booked_base)}</td>
-                    <td className="num">{Number(row.closing_rate)}</td>
+                    <td className={`num ${styles.lo}`}>{money(row.booked_base)}</td>
+                    <td className={`num ${styles.lo}`}>{Number(row.closing_rate)}</td>
                     <td className="num">{money(row.revalued_base)}</td>
                     <td className="num">{money(effect)}</td>
                   </tr>
                 );
               })}
-              <tr><td colSpan={6}><strong>Net gain or loss</strong></td><td className="num"><strong>{money(fxNet)}</strong></td></tr>
+              <tr><td colSpan={4}><strong>Net gain or loss</strong></td><td className={styles.lo} /><td className={styles.lo} /><td className="num"><strong>{money(fxNet)}</strong></td></tr>
             </tbody>
           </table>
         )}
@@ -244,15 +262,21 @@ function PeriodEndApp() {
             <tbody>
               {bands.map((band, i) => (
                 <tr key={i}>
-                  <td><input type="number" min="0" value={band.min_days} disabled={i === 0} onChange={(e) => setBand(i, { min_days: Number(e.target.value) })} /></td>
-                  <td><input value={band.label} onChange={(e) => setBand(i, { label: e.target.value })} /></td>
-                  <td className="num"><input type="number" min="0" max="100" step="any" value={band.rate_percent} onChange={(e) => setBand(i, { rate_percent: e.target.value })} /></td>
-                  <td>{i > 0 && <button type="button" onClick={() => setBands(bands.filter((_, j) => j !== i))}>Remove</button>}</td>
+                  <td><input aria-label={`Band ${i + 1} from days past due`} type="number" min="0" value={band.min_days} disabled={i === 0} onChange={(e) => setBand(i, { min_days: Number(e.target.value) })} /></td>
+                  <td><input aria-label={`Band ${i + 1} label`} value={band.label} onChange={(e) => setBand(i, { label: e.target.value })} /></td>
+                  <td className="num"><input aria-label={`Band ${i + 1} loss rate percent`} type="number" min="0" max="100" step="any" value={band.rate_percent} onChange={(e) => setBand(i, { rate_percent: e.target.value })} /></td>
+                  <td>{i > 0 && <button type="button" className="small ghost" onClick={() => setBands(bands.filter((_, j) => j !== i))}>Remove</button>}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         ) : (
+          <>
+          {exposure > 0 && (
+            <ShareBar title="What customers owe, by days overdue" total={exposure}
+              parts={ecl.map((row: any, i: number) => ({ label: row.label, amount: Number(row.exposure), tone: BAND_TONES[Math.min(i, BAND_TONES.length - 1)] }))}
+              fmt={(n) => money(n)} />
+          )}
           <table>
             <thead><tr><th>Band</th><th className="num">Owed</th><th className="num">Loss rate</th><th className="num">Allowance</th></tr></thead>
             <tbody>
@@ -267,6 +291,7 @@ function PeriodEndApp() {
               <tr><td><strong>Total</strong></td><td className="num"><strong>{money(exposure)}</strong></td><td /><td className="num"><strong>{money(allowance)}</strong></td></tr>
             </tbody>
           </table>
+          </>
         )}
         <div className="form-actions">
           {editing ? (

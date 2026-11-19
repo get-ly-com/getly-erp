@@ -3,6 +3,8 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -64,10 +66,12 @@ function ClaimsApp() {
     });
   };
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={5} columns={6} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Claims didn’t load" message={error} onRetry={load} /> : <SkeletonTable rows={5} columns={6} />}</div>;
   const policies = data.policies;
   const openClaims = data.claims.filter((c) => c.status === 'notified' || c.status === 'approved');
   const cash = data.cash_accounts[0]?.id || '';
+  const unreserved = data.claims.filter((c) => c.status === 'notified' && !Number(c.reserve));
+  const toPay = data.claims.filter((c) => c.status === 'approved');
 
   return (
     <div className="stack">
@@ -75,7 +79,16 @@ function ClaimsApp() {
       <PageHead title="Claims" line={`Claims on your policies. Approving more than ${money(data.claim_approval_limit)} needs someone other than the person who recorded the claim.`}>
         {policies.length > 0 && <button className="primary" onClick={() => setNotify({ policy_id: policies[0].id, loss_date: '', notified_on: today(), description: '', claimed_amount: '' })}>Record a claim</button>}
       </PageHead>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
+      {(unreserved.length > 0 || toPay.length > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {unreserved.length > 0 && <li>{unreserved.length} open claim{unreserved.length === 1 ? '' : 's'} with no reserve set</li>}
+            {toPay.length > 0 && <li>{toPay.length} approved claim{toPay.length === 1 ? '' : 's'} waiting to be paid ({money(toPay.reduce((a, c) => a + Number(c.approved_amount || 0), 0))})</li>}
+          </ul>
+        </div>
+      )}
 
       <div className="stats">
         <div className="card"><span className="muted small">Open claims</span><strong>{openClaims.length}</strong></div>
@@ -140,13 +153,13 @@ function ClaimsApp() {
         <EmptyState title={policies.length ? 'No claims yet' : 'Issue a policy first'} line="Claims are recorded against a policy on the Insurance page, then reserved, decided and paid here." />
       ) : (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Claim</th><th>Policyholder</th><th>Loss</th><th className="num">Claimed</th><th className="num">Reserve</th><th className="num">Approved / paid</th><th></th></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Claim</th><th>Policyholder</th><th className={k.lo}>Loss</th><th className="num">Claimed</th><th className="num">Reserve</th><th className="num">Approved / paid</th><th></th></tr></thead>
             <tbody>{data.claims.map((c) => (
               <tr key={c.id} className={c.status === 'paid' || c.status === 'rejected' ? 'muted' : ''}>
                 <td><strong>{c.number}</strong> <span className="badge">{STATUS[c.status]}</span><div className="muted small">Policy {c.policy} · {c.description.slice(0, 80)}</div></td>
                 <td>{c.insured}</td>
-                <td>{formatDate(c.loss_date)}</td>
+                <td className={k.lo}>{formatDate(c.loss_date)}</td>
                 <td className="num">{c.claimed_amount == null ? '—' : money(c.claimed_amount)}</td>
                 <td className="num">{money(c.reserve)}</td>
                 <td className="num">{c.status === 'paid' ? <>{money(c.paid_amount || 0)}<div className="muted small">{c.paid_on ? formatDate(c.paid_on) : ''}{Number(c.recovery) > 0 ? ` · ${money(c.recovery)} from reinsurers` : ''}</div></> : c.approved_amount != null ? money(c.approved_amount) : '—'}</td>

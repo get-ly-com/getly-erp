@@ -4,6 +4,8 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import { copyText, publicLink, Tabs, useAccountingData, useAction } from '@/components/IndustryKit';
+import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -22,13 +24,25 @@ function InspectionsApp() {
   const [form, setForm] = useState<any | null>(null);
   const [result, setResult] = useState<any | null>(null);
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={5} columns={6} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Inspections didn’t load" message={error} onRetry={reload} /> : <SkeletonTable rows={5} columns={6} />}</div>;
   const online = data.online || { auto_remind: false, remind_days: 30, permit_portal_token: null };
+
+  const late = data.inspections.filter((i: any) => i.status === 'scheduled' && i.scheduled_on < today());
+  const bounced = data.emails.filter((m: any) => m.error);
 
   return (
     <div className="stack">
       <AccountingNav />
       <PageHead title="Inspections and online permits" line="Book site visits against permits, take applications and fees online, and send renewal reminders automatically." />
+      {(late.length > 0 || bounced.length > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {late.length > 0 && <li>{late.length} past visit{late.length === 1 ? '' : 's'} still waiting for a result</li>}
+            {bounced.length > 0 && <li>{bounced.length} reminder email{bounced.length === 1 ? '' : 's'} failed to send</li>}
+          </ul>
+        </div>
+      )}
       <Tabs value={tab} onChange={setTab} options={[['visits', 'Inspections'], ['online', 'Online applications and reminders']]} />
 
       {tab === 'visits' && <>
@@ -57,13 +71,13 @@ function InspectionsApp() {
           </form>
         )}
         <div className="card table-wrap">
-          <table><thead><tr><th>Date</th><th>Permit</th><th>Visit</th><th>Inspector</th><th>Status</th><th /></tr></thead>
+          <table className={k.collapse}><thead><tr><th>Date</th><th>Permit</th><th className={k.lo}>Visit</th><th className={k.lo}>Inspector</th><th>Status</th><th /></tr></thead>
             <tbody>{data.inspections.map((i: any) => (
-              <tr key={i.id}><td>{formatDate(i.scheduled_on)}</td><td>{i.permit}<div className="muted small">{i.site}</div></td><td>{i.kind}</td><td>{i.inspector || '—'}</td>
+              <tr key={i.id}><td>{formatDate(i.scheduled_on)}</td><td>{i.permit}<div className="muted small">{i.site}</div></td><td className={k.lo}>{i.kind}</td><td className={k.lo}>{i.inspector || '—'}</td>
                 <td>{STATUS[i.status]}{i.findings && <div className="muted small">{i.findings}</div>}</td>
                 <td>{i.status === 'scheduled' && <span className="row" style={{ gap: 6 }}>
                   <button className="small" onClick={() => setResult({ id: i.id, permit: i.permit, result: 'passed' })}>Record result</button>
-                  <button className="small" onClick={() => act(() => rpc('accounting', 'ps_inspection_save', { p_data: { id: i.id, scheduled_on: i.scheduled_on, kind: i.kind, inspector: i.inspector, status: 'cancelled' } }), 'Visit cancelled')}>Cancel</button></span>}</td></tr>
+                  <button className="small" onClick={() => window.confirm(`Cancel the ${i.kind} for ${i.permit}?`) && act(() => rpc('accounting', 'ps_inspection_save', { p_data: { id: i.id, scheduled_on: i.scheduled_on, kind: i.kind, inspector: i.inspector, status: 'cancelled' } }), 'Visit cancelled')}>Cancel</button></span>}</td></tr>
             ))}</tbody></table>
           {data.inspections.length === 0 && <p className="muted">No visits booked yet.</p>}
         </div>

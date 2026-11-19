@@ -3,6 +3,7 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import EmptyState from '@/components/EmptyState';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -61,7 +62,7 @@ function CurrenciesApp() {
   });
 
   if (!overview) {
-    return error ? <ErrorNotice message={error} onRetry={load} /> : (
+    return error ? <div className="stack"><AccountingNav /><ErrorNotice title="Currencies didn’t load" message={error} onRetry={load} /></div> : (
       <div className="stack" role="status" aria-label="Loading">
         <AccountingNav />
         <Skeleton width={180} height={26} />
@@ -71,12 +72,24 @@ function CurrenciesApp() {
     );
   }
 
+  const staleCutoff = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+  const stale: any[] = overview.rates.filter((row: any) => String(row.rate_date).slice(0, 10) < staleCutoff);
+
   return (
     <div className="stack">
       <AccountingNav />
       <PageHead title="Currencies" line="Invoice and pay in other currencies. Rates turn them into your base currency." />
 
       {error && <ErrorNotice message={error} onRetry={load} />}
+
+      {stale.length > 0 && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            <li><b>{stale.length}</b> {stale.length === 1 ? 'rate is' : 'rates are'} more than 30 days old ({stale.slice(0, 5).map((row) => row.currency).join(', ')}). Add a fresh rate below so new invoices and bills convert at today’s value.</li>
+          </ul>
+        </div>
+      )}
 
       <div className="card">
         <h2>Base currency: {overview.base}</h2>
@@ -86,7 +99,7 @@ function CurrenciesApp() {
             <div className="report-filters">
               <label>Currency code<input maxLength={3} value={base} onChange={(e) => setBase(e.target.value.toUpperCase())} /></label>
             </div>
-            <div className="form-actions"><button disabled={busy} className="primary" onClick={saveBase}>Set base currency</button></div>
+            <div className="form-actions"><button disabled={busy} onClick={() => window.confirm(`Keep your books in ${base.toUpperCase()}? It can't be changed once anything is recorded.`) && saveBase()}>Set base currency</button></div>
           </>
         )}
       </div>
@@ -114,7 +127,7 @@ function CurrenciesApp() {
             {overview.rates.map((row: any) => (
               <tr key={row.currency}>
                 <td>{row.currency}</td>
-                <td>{formatDate(row.rate_date)}</td>
+                <td>{formatDate(row.rate_date)}{String(row.rate_date).slice(0, 10) < staleCutoff && <span className="badge warning" style={{ marginLeft: 6 }}>Over 30 days old</span>}</td>
                 <td className="num">{Number(row.rate)}</td>
               </tr>
             ))}

@@ -4,6 +4,10 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import { copyText, CsvButton, publicLink, Stat, Tabs, useAccountingData, useAction } from '@/components/IndustryKit';
+import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { downloadCsv } from '@/lib/csv';
 import { formatDate, money } from '@/lib/api';
@@ -24,11 +28,21 @@ function BankComplianceApp() {
   const [tab, setTab] = useState<Tab>('members');
   const [kyc, setKyc] = useState<any | null>(null);
   const [order, setOrder] = useState<any | null>(null);
+  const [kycFilter, setKycFilter] = useState<'all' | 'none' | 'review'>('all');
+  const [q, setQ] = useState('');
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={5} columns={6} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Compliance didn’t load" message={error} onRetry={reload} /> : <SkeletonTable rows={5} columns={6} />}</div>;
   const s = data.settings;
   const openHits = data.hits.filter((h: any) => h.status === 'open').length;
   const openAlerts = data.alerts.filter((a: any) => a.status === 'open').length;
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const kycOf = (m: any, f: string) => f === 'all' ? true : f === 'none' ? !m.kyc : !!m.kyc?.next_review && String(m.kyc.next_review).slice(0, 10) <= todayIso;
+  const kc = (f: string) => data.members.filter((m: any) => kycOf(m, f)).length;
+  const needle = q.trim().toLowerCase();
+  const members = data.members.filter((m: any) => kycOf(m, kycFilter) && (!needle || String(m.name || '').toLowerCase().includes(needle)
+    || (m.accounts || []).some((a: any) => String(a.number).includes(needle))));
+  const waitingOrders = data.orders.filter((o: any) => o.status === 'draft').length;
+  const openRequests = data.requests.filter((x: any) => x.status === 'open').length;
   const exportRail = async (rail: string) => {
     const r = await act(() => rpc('accounting', 'export_payment_orders', { p_rail: rail }), 'Transfers exported');
     if (!r) return;
@@ -45,6 +59,19 @@ function BankComplianceApp() {
         <Stat label="Open alerts" value={openAlerts} />
         <Stat label="Transfers waiting" value={data.orders.filter((o: any) => o.status === 'draft').length} />
       </div>
+      {(openHits > 0 || openAlerts > 0 || waitingOrders > 0 || kc('none') > 0 || kc('review') > 0 || openRequests > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {openHits > 0 && <li><b>{openHits}</b> watchlist {openHits === 1 ? 'match needs' : 'matches need'} a decision. <button type="button" className="link" onClick={() => setTab('screening')}>Review</button></li>}
+            {openAlerts > 0 && <li><b>{openAlerts}</b> money-laundering {openAlerts === 1 ? 'alert is' : 'alerts are'} open. <button type="button" className="link" onClick={() => setTab('screening')}>Review</button></li>}
+            {waitingOrders > 0 && <li><b>{waitingOrders}</b> {waitingOrders === 1 ? 'transfer is' : 'transfers are'} waiting for approval. <button type="button" className="link" onClick={() => setTab('transfers')}>Show</button></li>}
+            {kc('none') > 0 && <li><b>{kc('none')}</b> {kc('none') === 1 ? 'member has' : 'members have'} no KYC record. <button type="button" className="link" onClick={() => { setTab('members'); setKycFilter('none'); }}>Show</button></li>}
+            {kc('review') > 0 && <li><b>{kc('review')}</b> KYC {kc('review') === 1 ? 'review is' : 'reviews are'} due. <button type="button" className="link" onClick={() => { setTab('members'); setKycFilter('review'); }}>Show</button></li>}
+            {openRequests > 0 && <li><b>{openRequests}</b> member {openRequests === 1 ? 'request is' : 'requests are'} open. <button type="button" className="link" onClick={() => setTab('requests')}>Show</button></li>}
+          </ul>
+        </div>
+      )}
       <Tabs value={tab} onChange={setTab} options={[['members', 'Members and KYC'], ['screening', 'Screening and alerts'], ['transfers', 'Transfers'], ['files', 'Card, ATM and settings'], ['requests', 'Member requests']]} />
 
       {tab === 'members' && <>
@@ -66,19 +93,27 @@ function BankComplianceApp() {
           </form>
         )}
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Member</th><th>Accounts</th><th>KYC</th><th>Next review</th><th>Web page</th><th /></tr></thead>
-            <tbody>{data.members.map((m: any) => (
+          <div className={k.listBar}>
+            <label className={k.search}><span className="sr-only">Search members</span>
+              <input type="search" placeholder="Search member or account number" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+            <Segmented label="Filter by KYC" size="sm" value={kycFilter} onChange={setKycFilter} options={[
+              { value: 'all', label: `All ${kc('all')}` }, { value: 'none', label: `No KYC ${kc('none')}` }, { value: 'review', label: `Review due ${kc('review')}` }]} />
+          </div>
+          {members.length === 0 ? <EmptyState compact icon="search" title="No members match" line="Try another search or filter." action={{ label: 'Clear filters', onClick: () => { setQ(''); setKycFilter('all'); } }} /> : (
+          <table className={k.collapse}>
+            <thead><tr><th>Member</th><th className={k.lo}>Accounts</th><th>KYC</th><th className={k.lo}>Next review</th><th className={k.lo}>Web page</th><th /></tr></thead>
+            <tbody>{members.map((m: any) => (
               <tr key={m.contact_id}><td>{m.name}{m.open_hits > 0 && <strong> · {m.open_hits} match</strong>}</td>
-                <td>{(m.accounts || []).map((a: any) => `${a.number} (${money(a.balance)})`).join(', ') || '—'}</td>
+                <td className={k.lo}>{(m.accounts || []).map((a: any) => `${a.number} (${money(a.balance)})`).join(', ') || '—'}</td>
                 <td>{m.kyc ? `${m.kyc.status} · ${m.kyc.risk_rating} risk` : 'Not started'}</td>
-                <td>{m.kyc?.next_review ? formatDate(m.kyc.next_review) : '—'}</td>
-                <td>{m.link ? <button className="small" onClick={() => copyText(publicLink(`/member/${m.link}`))}>Copy link</button> : data.is_manager &&
+                <td className={k.lo}>{m.kyc?.next_review ? formatDate(m.kyc.next_review) : '—'}</td>
+                <td className={k.lo}>{m.link ? <button className="small" onClick={() => copyText(publicLink(`/member/${m.link}`))}>Copy link</button> : data.is_manager &&
                   <button className="small" onClick={() => act(() => rpc('accounting', 'member_link', { p_contact: m.contact_id, p_active: true }), 'Web page made')}>Make page</button>}
-                  {m.link && data.is_manager && <button className="small" onClick={() => act(() => rpc('accounting', 'member_link', { p_contact: m.contact_id, p_active: false }), 'Link turned off')}>Turn off</button>}</td>
-                <td><button className="small" onClick={() => setKyc({ contact_id: m.contact_id, name: m.name, status: 'pending', risk_rating: 'medium', ...(m.kyc || {}) })}>KYC</button></td></tr>
+                  {m.link && data.is_manager && <button className="small" onClick={() => window.confirm(`Turn off ${m.name}'s web page? The current link stops working.`) && act(() => rpc('accounting', 'member_link', { p_contact: m.contact_id, p_active: false }), 'Link turned off')}>Turn off</button>}</td>
+                <td><button className="small" aria-label={`KYC for ${m.name}`} onClick={() => setKyc({ contact_id: m.contact_id, name: m.name, status: 'pending', risk_rating: 'medium', ...(m.kyc || {}) })}>KYC</button></td></tr>
             ))}</tbody>
           </table>
+          )}
         </div>
       </>}
 
@@ -138,7 +173,7 @@ function BankComplianceApp() {
                 <td>{o.rail.toUpperCase()}</td><td className="num">{money(o.amount)}</td><td>{o.status}{o.reject_reason && <div className="muted small">{o.reject_reason}</div>}</td>
                 <td>{data.is_manager && o.status === 'draft' && <span className="row" style={{ gap: 6 }}>
                   <button className="small" onClick={() => act(() => rpc('accounting', 'decide_payment_order', { p_order: o.id, p_approve: true }), 'Approved, money taken from the account')}>Approve</button>
-                  <button className="small" onClick={() => act(() => rpc('accounting', 'decide_payment_order', { p_order: o.id, p_approve: false }), 'Cancelled')}>Cancel</button></span>}</td></tr>
+                  <button className="small" onClick={() => window.confirm(`Cancel transfer PO${o.number} of ${money(o.amount)}?`) && act(() => rpc('accounting', 'decide_payment_order', { p_order: o.id, p_approve: false }), 'Cancelled')}>Cancel</button></span>}</td></tr>
             ))}</tbody></table>
         </div>
       </>}

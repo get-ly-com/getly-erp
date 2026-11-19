@@ -2,7 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import FieldError from '@/components/FieldError';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { PageHead, styles } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -114,7 +114,7 @@ function IncomeTaxApp() {
     });
   };
 
-  const removeDiff = (d: Difference) => act(async () => {
+  const removeDiff = (d: Difference) => window.confirm(`Remove ${d.name}? The next deferred tax run will no longer include it.`) && act(async () => {
     await rpc('accounting', 'remove_temporary_difference', { p_id: d.id });
     toast.success(`Removed ${d.name}`);
   });
@@ -146,7 +146,7 @@ function IncomeTaxApp() {
     });
   };
 
-  const removeLoss = (l: Loss) => act(async () => {
+  const removeLoss = (l: Loss) => window.confirm(`Remove the ${l.year} tax loss?`) && act(async () => {
     await rpc('accounting', 'remove_tax_loss', { p_id: l.id });
     toast.success(`Removed the ${l.year} loss`);
   });
@@ -160,13 +160,15 @@ function IncomeTaxApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Income tax didn’t load" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
   const r = data.rate === null ? null : Number(data.rate);
   const taxable = data.differences.reduce((s, d) => s + Math.max(Number(d.difference), 0), 0);
   const deductible = data.differences.reduce((s, d) => s + Math.max(-Number(d.difference), 0), 0);
   const latest = data.periods[0];
+  const inYear = new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10);
+  const expiring = data.tax_losses.filter((l) => !l.expired && l.expiry_date && l.expiry_date <= inYear && Number(l.remaining) > 0);
 
   return (
     <div className="stack">
@@ -174,6 +176,17 @@ function IncomeTaxApp() {
       <PageHead title="Income tax" line="IAS 12: book current tax on this period's taxable profit, and deferred tax on the differences between what your books and the tax authority say assets and liabilities are worth." />
 
       <ErrorNotice message={error} onRetry={() => { load(); }} />
+
+      {(r === null || Number(data.balances.payable) > 0 || expiring.length > 0) && (
+        <div className={`card ${styles.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {r === null && <li>No tax rate set. Current and deferred tax can’t be calculated until you save one below.</li>}
+            {Number(data.balances.payable) > 0 && <li>{money(data.balances.payable)} of income tax is payable. <button type="button" className="small" onClick={() => setPay({ amount: String(data.balances.payable), date: today(), cash: data.cash_accounts[0]?.id || '', note: '' })}>Pay tax</button></li>}
+            {expiring.length > 0 && <li>{expiring.length} tax {expiring.length === 1 ? 'loss expires' : 'losses expire'} within 12 months with {money(expiring.reduce((n, l) => n + Number(l.remaining), 0))} unused.</li>}
+          </ul>
+        </div>
+      )}
 
       <div className="card">
         <p>Income tax payable <strong>{money(data.balances.payable)}</strong> · deferred tax asset <strong>{money(data.balances.dta)}</strong>{Number(data.balances.dta_losses) !== 0 && <> (on tax losses {money(data.balances.dta_losses)})</>} · deferred tax liability <strong>{money(data.balances.dtl)}</strong></p>
@@ -184,7 +197,7 @@ function IncomeTaxApp() {
         <div className="form-grid">
           <label>Corporate income tax rate (%)<input required type="number" min="0" max="100" step="0.001" value={rate} onChange={(e) => setRate(e.target.value)} /></label>
         </div>
-        <div className="form-actions"><button className="primary" disabled={busy}>Save rate</button></div>
+        <div className="form-actions"><button disabled={busy}>Save rate</button></div>
       </form>
 
       <form className="card" onSubmit={runCurrent}>
@@ -256,7 +269,7 @@ function IncomeTaxApp() {
           </div>
           <div className="form-actions">
             <button type="button" className="ghost" onClick={() => setLoss({ id: null, source: 'manual', year: String(Number(today().slice(0, 4)) - 1), amount: '', expiry: '', note: '' })}>Add brought-forward loss</button>
-            <button className="primary" disabled={busy || r === null}>{r === null ? 'Set a rate first' : 'Save carry-forward period'}</button>
+            <button disabled={busy || r === null}>{r === null ? 'Set a rate first' : 'Save carry-forward period'}</button>
           </div>
         </form>
         {loss && (
@@ -305,7 +318,7 @@ function IncomeTaxApp() {
             <label>As at<input required type="date" max={today()} value={ldt.date} onChange={(e) => setLdt({ ...ldt, date: e.target.value })} /></label>
             <label><span><input type="checkbox" checked={ldt.probable} onChange={(e) => setLdt({ ...ldt, probable: e.target.checked })} /> Future taxable profit is probable, so recognise the deferred tax asset on losses</span></label>
           </div>
-          <div className="form-actions"><button className="primary" disabled={busy || r === null}>Run deferred tax on losses</button></div>
+          <div className="form-actions"><button disabled={busy || r === null}>Run deferred tax on losses</button></div>
         </form>
         {data.loss_runs.length > 0 && (
           <table>
@@ -327,7 +340,7 @@ function IncomeTaxApp() {
         <h2>Temporary differences</h2>
         <p className="muted">For an asset, a carrying amount above its tax base is a taxable difference (deferred tax liability); below it, a deductible one (deferred tax asset). For a liability it is the other way round.</p>
         <div className="form-actions">
-          <button type="button" className="primary" onClick={() => setDiff({ id: null, name: '', kind: 'asset', carrying: '', base: '', as_at: today(), asset: null })}>Add difference</button>
+          <button type="button" onClick={() => setDiff({ id: null, name: '', kind: 'asset', carrying: '', base: '', as_at: today(), asset: null })}>Add difference</button>
         </div>
         {data.asset_suggestions.length > 0 && (
           <p className="muted">From fixed assets:{' '}
@@ -362,15 +375,15 @@ function IncomeTaxApp() {
         {data.differences.length === 0 ? (
           <EmptyState compact icon="money" title="No temporary differences" line="Add items where book value and tax value differ, such as fixed assets with faster tax depreciation." />
         ) : (
-          <table>
-            <thead><tr><th>Item</th><th>As at</th><th className="num">Carrying</th><th className="num">Tax base</th><th className="num">Difference</th><th className="num">Deferred tax</th><th /></tr></thead>
+          <table className={styles.collapse}>
+            <thead><tr><th>Item</th><th className={styles.lo}>As at</th><th className={`num ${styles.lo}`}>Carrying</th><th className={`num ${styles.lo}`}>Tax base</th><th className="num">Difference</th><th className="num">Deferred tax</th><th /></tr></thead>
             <tbody>
               {data.differences.map((d) => (
                 <tr key={d.id}>
                   <td><strong>{d.name}</strong> <span className="muted">{d.kind === 'asset' ? 'Asset' : 'Liability'}</span></td>
-                  <td>{formatDate(d.as_at)}</td>
-                  <td className="num">{money(d.carrying_amount)}</td>
-                  <td className="num">{money(d.tax_base)}</td>
+                  <td className={styles.lo}>{formatDate(d.as_at)}</td>
+                  <td className={`num ${styles.lo}`}>{money(d.carrying_amount)}</td>
+                  <td className={`num ${styles.lo}`}>{money(d.tax_base)}</td>
                   <td className="num">{money(Math.abs(d.difference))} <span className="muted">{Number(d.difference) >= 0 ? 'taxable' : 'deductible'}</span></td>
                   <td className="num">{d.deferred_tax === null ? '—' : `${money(Math.abs(d.deferred_tax))} ${Number(d.deferred_tax) >= 0 ? 'DTL' : 'DTA'}`}</td>
                   <td className="num">
@@ -394,7 +407,7 @@ function IncomeTaxApp() {
           <label>As at<input required type="date" max={today()} value={dt.date} onChange={(e) => setDt({ ...dt, date: e.target.value })} /></label>
           <label><span><input type="checkbox" checked={dt.probable} onChange={(e) => setDt({ ...dt, probable: e.target.checked })} /> Future taxable profit is probable, so recognise the deferred tax asset</span></label>
         </div>
-        <div className="form-actions"><button className="primary" disabled={busy || r === null}>Run deferred tax</button></div>
+        <div className="form-actions"><button disabled={busy || r === null}>Run deferred tax</button></div>
       </form>
 
       <div className="card table-wrap">

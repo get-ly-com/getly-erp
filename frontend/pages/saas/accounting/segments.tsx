@@ -1,5 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
+import { ShareBar } from '@/components/ui/DataViz';
+import k from '@/styles/accounting.module.css';
 import FieldError from '@/components/FieldError';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
@@ -72,11 +74,13 @@ function SegmentsApp() {
   });
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={6} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Segments didn’t load" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={6} />}</div>;
   }
 
   const toggle = (id: string) => form && setForm({ ...form, centers: form.centers.includes(id) ? form.centers.filter((c) => c !== id) : [...form.centers, id] });
   const tests = (s: Segment) => [s.by_revenue && 'revenue', s.by_profit && 'profit', s.by_assets && 'assets'].filter(Boolean).join(', ');
+
+  const unmapped = data.cost_centers.filter((c) => !c.segment_id).length;
 
   return (
     <div className="stack">
@@ -86,6 +90,17 @@ function SegmentsApp() {
       </PageHead>
 
       <ErrorNotice message={error} onRetry={() => { load(); }} />
+
+      {(data.coverage_warning || !data.reconciled || (unmapped > 0 && data.segments.length > 0)) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {data.coverage_warning && <li>Reportable segments carry only <b>{pct(data.reportable_coverage_pct)}</b> of revenue. IFRS 8 needs at least 75%: add segments or map more cost centres.</li>}
+            {!data.reconciled && <li>Segments plus unallocated <b>do not reconcile</b> to the P&amp;L profit of {money(data.pl_profit)}.</li>}
+            {unmapped > 0 && data.segments.length > 0 && <li><b>{unmapped}</b> cost {unmapped === 1 ? 'centre is' : 'centres are'} not in any segment, so {unmapped === 1 ? 'its' : 'their'} results show as unallocated.</li>}
+          </ul>
+        </div>
+      )}
 
       <div className="card">
         <div className="report-filters">
@@ -132,46 +147,55 @@ function SegmentsApp() {
             action={{ label: 'Add segment', onClick: () => setForm({ id: null, name: '', centers: [] }) }} />
         </div>
       ) : (
+        <>
+        {Number(data.total.revenue) > 0 && (
+          <div className="card">
+            <ShareBar title="Revenue by segment" total={Number(data.total.revenue)} fmt={(n: number) => money(n)}
+              parts={[...data.segments.filter((s) => Number(s.revenue) > 0).map((s) => ({ label: `${s.name}${s.reportable ? '' : ' (not reportable)'}`, amount: Number(s.revenue), tone: (s.reportable ? 'accent' : 'neutral') as 'accent' | 'neutral' })),
+                ...(Number(data.unallocated.revenue) > 0 ? [{ label: 'Unallocated', amount: Number(data.unallocated.revenue), tone: 'warn' as const }] : [])]} />
+          </div>
+        )}
         <div className="card table-wrap" aria-live="polite">
-          <table>
+          <table className={k.collapse}>
             <thead>
-              <tr><th>Segment</th><th className="num">Revenue</th><th className="num">Expenses</th><th className="num">Profit</th><th className="num">Assets</th>
-                <th>Share (rev / profit / assets)</th><th>Reportable</th><th /></tr>
+              <tr><th>Segment</th><th className="num">Revenue</th><th className={`num ${k.lo}`}>Expenses</th><th className="num">Profit</th><th className={`num ${k.lo}`}>Assets</th>
+                <th className={k.lo}>Share (rev / profit / assets)</th><th>Reportable</th><th /></tr>
             </thead>
             <tbody>
               {data.segments.map((s) => (
                 <tr key={s.id}>
                   <td><strong>{s.name}</strong><div className="muted">{s.cost_centers.map((c) => c.code).join(', ') || 'No cost centres'}</div></td>
                   <td className="num">{money(s.revenue)}</td>
-                  <td className="num">{money(s.expenses)}</td>
+                  <td className={`num ${k.lo}`}>{money(s.expenses)}</td>
                   <td className="num">{money(s.profit)}</td>
-                  <td className="num">{money(s.assets)}</td>
-                  <td className="muted">{pct(s.revenue_pct)} / {pct(s.profit_pct)} / {pct(s.assets_pct)}</td>
+                  <td className={`num ${k.lo}`}>{money(s.assets)}</td>
+                  <td className={`muted ${k.lo}`}>{pct(s.revenue_pct)} / {pct(s.profit_pct)} / {pct(s.assets_pct)}</td>
                   <td>{s.reportable ? <>Yes <span className="muted">({tests(s)})</span></> : <span className="muted">No</span>}</td>
                   <td className="num">
-                    <button type="button" className="ghost small" onClick={() => setForm({ id: s.id, name: s.name, centers: s.cost_centers.map((c) => c.id) })}>Edit</button>
-                    <button type="button" className="ghost small" onClick={() => remove(s)}>Delete</button>
+                    <button type="button" className="ghost small" aria-label={`Edit ${s.name}`} onClick={() => setForm({ id: s.id, name: s.name, centers: s.cost_centers.map((c) => c.id) })}>Edit</button>
+                    <button type="button" className="ghost small danger" aria-label={`Delete ${s.name}`} onClick={() => remove(s)}>Delete</button>
                   </td>
                 </tr>
               ))}
               <tr className="muted">
                 <td>Unallocated <div className="muted">No cost centre, or one not in a segment</div></td>
                 <td className="num">{money(data.unallocated.revenue)}</td>
-                <td className="num">{money(data.unallocated.expenses)}</td>
+                <td className={`num ${k.lo}`}>{money(data.unallocated.expenses)}</td>
                 <td className="num">{money(data.unallocated.profit)}</td>
-                <td className="num">{money(data.unallocated.assets || 0)}</td>
+                <td className={`num ${k.lo}`}>{money(data.unallocated.assets || 0)}</td>
                 <td colSpan={3} />
               </tr>
               <tr>
                 <td><strong>Total</strong></td>
                 <td className="num"><strong>{money(data.total.revenue)}</strong></td>
-                <td className="num"><strong>{money(data.total.expenses)}</strong></td>
+                <td className={`num ${k.lo}`}><strong>{money(data.total.expenses)}</strong></td>
                 <td className="num"><strong>{money(data.total.profit)}</strong></td>
                 <td colSpan={4} />
               </tr>
             </tbody>
           </table>
         </div>
+        </>
       )}
     </div>
   );

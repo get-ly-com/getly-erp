@@ -1,9 +1,12 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { Amount, FilterPills, PageHead } from '@/components/AccountingKit';
+import { Amount, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import k from '@/styles/accounting.module.css';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -23,6 +26,7 @@ function PermitsApp() {
   const [data, setData] = useState<any | null>(null);
   const [error, setError] = useState('');
   const [view, setView] = useState<View>('all');
+  const [q, setQ] = useState('');
   const [applying, setApplying] = useState<any | null>(null);
   const [typeForm, setTypeForm] = useState<any | null>(null);
   const [deciding, setDeciding] = useState<any | null>(null);
@@ -63,7 +67,12 @@ function PermitsApp() {
 
   const permits: any[] = data?.permits || [];
   const due = permits.filter((p) => p.due_for_renewal);
-  const shown = permits.filter((p) => view === 'all' ? true : view === 'renewal' ? p.due_for_renewal : view === 'closed' ? ['rejected', 'expired', 'renewed', 'revoked'].includes(p.status) : p.status === view);
+  const inView = (p: any, v: View) => v === 'all' ? true : v === 'renewal' ? p.due_for_renewal : v === 'closed' ? ['rejected', 'expired', 'renewed', 'revoked'].includes(p.status) : p.status === v;
+  const vc = (v: View) => permits.filter((p) => inView(p, v)).length;
+  const needle = q.trim().toLowerCase();
+  const shown = permits.filter((p) => inView(p, view) && (!needle || [p.number, p.type, p.applicant, p.site].some((v) => String(v || '').toLowerCase().includes(needle))));
+  const waiting = permits.filter((p) => p.status === 'applied').length;
+  const uninvoiced = permits.filter((p) => !p.invoice_id && Number(p.fee) > 0 && !['rejected', 'revoked'].includes(p.status)).length;
   const activeTypes = (data?.types || []).filter((t: any) => t.is_active);
 
   return (
@@ -73,12 +82,16 @@ function PermitsApp() {
         {data?.can_edit && <button onClick={() => setTypeForm({ fee: '', valid_months: 12 })}>New permit type</button>}
         {activeTypes.length > 0 && data.customers.length > 0 && <button className="primary" onClick={() => setApplying({ type_id: activeTypes[0].id, customer_id: '', invoice: true })}>New application</button>}
       </PageHead>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice title="Permits didn’t load" message={error} onRetry={load} />}
 
-      {data && due.length > 0 && (
-        <div className="card">
-          <strong>{due.length} permit{due.length === 1 ? '' : 's'} expire within {data.remind_days} days.</strong>{' '}
-          <button className="ghost" onClick={() => remind(due)}>Email the holders</button>
+      {data && (due.length > 0 || waiting > 0 || uninvoiced > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {due.length > 0 && <li><b>{due.length}</b> permit{due.length === 1 ? '' : 's'} expire within {data.remind_days} days. <button type="button" className="link" onClick={() => remind(due)}>Email the holders</button> · <button type="button" className="link" onClick={() => setView('renewal')}>Show them</button></li>}
+            {waiting > 0 && <li><b>{waiting}</b> {waiting === 1 ? 'application is' : 'applications are'} waiting for a decision. <button type="button" className="link" onClick={() => setView('applied')}>Show them</button></li>}
+            {uninvoiced > 0 && <li><b>{uninvoiced}</b> {uninvoiced === 1 ? 'fee has' : 'fees have'} not been invoiced yet.</li>}
+          </ul>
         </div>
       )}
 
@@ -99,26 +112,31 @@ function PermitsApp() {
             </table>
           </div>
 
-          <FilterPills<View> value={view} onChange={setView} label="Show"
-            options={[{ id: 'all' as View, label: 'All' }, { id: 'applied' as View, label: 'Waiting' }, { id: 'approved' as View, label: 'Approved' }, { id: 'renewal' as View, label: 'Due for renewal', count: due.length }, { id: 'closed' as View, label: 'Closed' }]} />
+          <div className={k.listBar}>
+            <label className={k.search}><span className="sr-only">Search permits</span>
+              <input type="search" placeholder="Search number, type, holder or place" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+            <Segmented<View> label="Show permits" size="sm" value={view} onChange={setView} options={[
+              { value: 'all', label: `All ${vc('all')}` }, { value: 'applied', label: `Waiting ${vc('applied')}` }, { value: 'approved', label: `Approved ${vc('approved')}` },
+              { value: 'renewal', label: `Due for renewal ${vc('renewal')}` }, { value: 'closed', label: `Closed ${vc('closed')}` }]} />
+          </div>
 
           {data.customers.length === 0 ? (
             <div className="card"><EmptyState icon="contact" title="Add the applicant first" line="Applicants are billed as customers, so the fee invoice and payments land in the books." action={{ label: 'Go to customers', href: '/saas/accounting/customers' }} /></div>
           ) : shown.length === 0 ? (
-            <div className="card"><p className="muted">Nothing here.</p></div>
+            <div className="card"><EmptyState compact icon="search" title="No permits match" line="Try another search or view." action={{ label: 'Clear filters', onClick: () => { setQ(''); setView('all'); } }} /></div>
           ) : (
             <div className="card table-wrap">
-              <table>
-                <thead><tr><th>Number</th><th>Type</th><th>Holder</th><th>Status</th><th>Valid</th><th>Fee</th><th /></tr></thead>
+              <table className={k.collapse}>
+                <thead><tr><th>Number</th><th className={k.lo}>Type</th><th>Holder</th><th>Status</th><th className={k.lo}>Valid</th><th className={k.lo}>Fee</th><th /></tr></thead>
                 <tbody>{shown.map((p) => (
                   <tr key={p.id}>
                     <td><strong>{p.number}</strong><div className="muted small">Applied {formatDate(p.applied_on)}</div></td>
-                    <td>{p.type}{p.site && <div className="muted small">{p.site}</div>}</td>
+                    <td className={k.lo}>{p.type}{p.site && <div className="muted small">{p.site}</div>}</td>
                     <td>{p.applicant}</td>
                     <td><span className={`badge ${p.status === 'approved' ? (p.due_for_renewal ? 'warning' : 'success') : ['rejected', 'revoked', 'expired'].includes(p.status) ? 'danger' : ''}`}>{p.due_for_renewal && p.status === 'approved' ? 'Due for renewal' : LABEL[p.status]}</span>
                       {p.decision_note && <div className="muted small">{p.decision_note}</div>}{p.reminded_at && <div className="muted small">Reminded {formatDate(p.reminded_at)}</div>}</td>
-                    <td className="small">{p.starts_on ? `${formatDate(p.starts_on)} to ${p.expires_on ? formatDate(p.expires_on) : 'no end'}` : '—'}</td>
-                    <td><Amount value={p.fee} />{p.invoice_number ? <div className="small"><Link href={`/saas/accounting/invoice/${p.invoice_id}`}>{p.invoice_number}</Link> <span className="muted">{p.invoice_status}</span></div> : Number(p.fee) > 0 && <div className="muted small">Not invoiced</div>}</td>
+                    <td className={`small ${k.lo}`}>{p.starts_on ? `${formatDate(p.starts_on)} to ${p.expires_on ? formatDate(p.expires_on) : 'no end'}` : '—'}</td>
+                    <td className={k.lo}><Amount value={p.fee} />{p.invoice_number ? <div className="small"><Link href={`/saas/accounting/invoice/${p.invoice_id}`}>{p.invoice_number}</Link> <span className="muted">{p.invoice_status}</span></div> : Number(p.fee) > 0 && <div className="muted small">Not invoiced</div>}</td>
                     <td>{data.can_edit && (
                       <div className="actions">
                         {p.status === 'applied' && <button className="ghost" onClick={() => setDeciding({ id: p.id, number: p.number, decision: 'approve' })}>Decide</button>}

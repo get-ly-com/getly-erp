@@ -2,7 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -173,6 +175,10 @@ function Detector() {
   }
 
   const openTotal = (data.by_severity.high || 0) + (data.by_severity.medium || 0) + (data.by_severity.low || 0);
+  const highOpen = data.by_severity.high || 0;
+  const newCount = data.by_status.new || 0;
+  const stale = !data.last_run || (Date.now() - new Date(data.last_run.at).getTime()) > 30 * 86400000;
+  const clearFilters = () => { setDetector(''); setSeverity(''); setStatus('open'); setSearch(''); };
 
   return (
     <div className="stack">
@@ -195,6 +201,17 @@ function Detector() {
 
       {error && <ErrorNotice message={error} onRetry={load} />}
 
+      {(highOpen > 0 || newCount > 0 || stale) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {highOpen > 0 && <li>{highOpen} high-risk finding{highOpen === 1 ? '' : 's'} open <button type="button" className="small ghost" onClick={() => { clearFilters(); setSeverity('high'); }}>Show them</button></li>}
+            {newCount > 0 && <li>{newCount} new finding{newCount === 1 ? '' : 's'} nobody has started reviewing <button type="button" className="small ghost" onClick={() => { clearFilters(); setStatus('new'); }}>Show them</button></li>}
+            {stale && <li>{data.last_run ? `Last scan was ${formatDate(data.last_run.at)}, over 30 days ago` : 'No scan has been run yet'}. Run a scan to check recent activity.</li>}
+          </ul>
+        </div>
+      )}
+
       <div className="stats">
         <div className="card"><div className="stat-label">Open findings</div><div className="stat-value">{openTotal}</div></div>
         <div className="card"><div className="stat-label">High risk</div><div className="stat-value" style={{ color: SEV_COLOR.high }}>{data.by_severity.high || 0}</div></div>
@@ -208,7 +225,7 @@ function Detector() {
           const c = data.by_detector[d.key] || { open: 0, total: 0, high: 0 };
           return (
             <button key={d.key} type="button" className="card" style={{ textAlign: 'left', cursor: 'pointer', outline: detector === d.key ? '2px solid var(--accent)' : undefined }}
-              onClick={() => setDetector(detector === d.key ? '' : d.key)} title={d.hint}>
+              onClick={() => setDetector(detector === d.key ? '' : d.key)} title={d.hint} aria-pressed={detector === d.key}>
               <div className="stat-label">{d.label}</div>
               <div className="stat-value">{c.open}</div>
               <div className="muted" style={{ fontSize: 12 }}>{c.high > 0 ? `${c.high} high risk, ` : ''}{c.total} found in total</div>
@@ -238,13 +255,15 @@ function Detector() {
             <option value="dismissed">Dismissed</option>
             <option value="all">All</option>
           </select>
-          <input type="search" placeholder="Search reasons" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <label className={k.search}><span className="sr-only">Search findings</span><input type="search" placeholder="Search reasons" value={search} onChange={(e) => setSearch(e.target.value)} /></label>
         </div>
         {rows.length === 0 ? (
-          <p className="muted">{data.findings.length === 0 ? 'Nothing flagged yet. Choose a date range and run a scan.' : 'No findings match these filters.'}</p>
+          data.findings.length === 0
+            ? <EmptyState icon="search" title="Nothing flagged yet" line="Choose a date range and run a scan." />
+            : <EmptyState icon="search" title="No findings match these filters" line="Try another check, risk or status." action={{ label: 'Clear filters', onClick: clearFilters }} />
         ) : (
-          <table>
-            <thead><tr><th>Risk</th><th>Finding</th><th>Check</th><th>Date</th><th className="num">Amount</th><th>Status</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Risk</th><th>Finding</th><th className={k.lo}>Check</th><th className={k.lo}>Date</th><th className="num">Amount</th><th>Status</th><th /></tr></thead>
             <tbody>
               {rows.map((f) => (
                 <FindingRow key={f.id} f={f} expanded={open === f.id} busy={busy} note={note} setNote={setNote}
@@ -302,11 +321,11 @@ function FindingRow({ f, expanded, busy, note, setNote, onToggle, onReview }: {
       <tr>
         <td><span style={{ color: SEV_COLOR[f.severity], fontWeight: 600 }}>{f.severity === 'high' ? 'High' : f.severity === 'medium' ? 'Medium' : 'Low'}</span> <span className="muted">{f.score}</span></td>
         <td><strong>{f.title}</strong><div className="muted" style={{ fontSize: 13 }}>{f.reason}</div></td>
-        <td>{LABEL[f.detector] || f.detector}</td>
-        <td>{f.record_date ? formatDate(f.record_date) : '-'}</td>
+        <td className={k.lo}>{LABEL[f.detector] || f.detector}</td>
+        <td className={k.lo}>{f.record_date ? formatDate(f.record_date) : '-'}</td>
         <td className="num">{f.amount != null ? money(f.amount) : '-'}</td>
         <td>{STATUS_LABEL[f.status]}</td>
-        <td><button type="button" className="ghost" onClick={onToggle}>{expanded ? 'Close' : 'Review'}</button></td>
+        <td><button type="button" className="ghost small" onClick={onToggle} aria-expanded={expanded}>{expanded ? 'Close' : 'Review'}</button></td>
       </tr>
       {expanded && (
         <tr>

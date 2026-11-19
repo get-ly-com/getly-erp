@@ -4,6 +4,8 @@ import AccountingNav from '@/components/AccountingNav';
 import { FilterPills, PageHead, StatusPill } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -52,6 +54,7 @@ function InstalmentsApp() {
   const [open, setOpen] = useState<string | null>(null);
   const [stage, setStage] = useState<{ project: string; name: string; on: string } | null>(null);
   const [show, setShow] = useState<'active' | 'all'>('active');
+  const [q, setQ] = useState('');
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -74,7 +77,9 @@ function InstalmentsApp() {
     }
   });
 
-  const plans = useMemo(() => (data?.plans || []).filter((p) => show === 'all' || p.status === 'active'), [data, show]);
+  const needle = q.trim().toLowerCase();
+  const plans = useMemo(() => (data?.plans || []).filter((p) => show === 'all' || p.status === 'active')
+    .filter((p) => !needle || [p.buyer, p.unit, p.project, p.buyer_email].some((v) => String(v || '').toLowerCase().includes(needle))), [data, show, needle]);
   const live = (data?.plans || []).filter((p) => p.status === 'active');
   const all = live.flatMap((p) => p.milestones);
   const overdue = all.filter((m) => m.state === 'overdue');
@@ -163,7 +168,7 @@ function InstalmentsApp() {
     });
   };
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={6} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Instalment plans didn’t load" message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={6} />}</div>;
 
   const unit = data.units.find((u) => u.id === form?.unit_id);
 
@@ -178,7 +183,17 @@ function InstalmentsApp() {
         </>}
       </PageHead>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
+
+      {(overdue.length > 0 || readyToInvoice > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {overdue.length > 0 && <li><b>{overdue.length}</b> {overdue.length === 1 ? 'instalment is' : 'instalments are'} overdue, {money(overdue.reduce((s, m) => s + Number(m.amount) - Number(m.paid), 0))} in all. Chase the buyers below.</li>}
+            {readyToInvoice > 0 && <li><b>{readyToInvoice}</b> {readyToInvoice === 1 ? 'milestone is' : 'milestones are'} due but not invoiced yet. {canEdit && <button type="button" className="link" disabled={busy} onClick={runDue}>Raise due invoices</button>}</li>}
+          </ul>
+        </div>
+      )}
 
       <div className="stats">
         <div className="card"><span className="stat-label">Due in the next 30 days</span><strong className="stat-value">{money(dueSoon.reduce((s, m) => s + Number(m.amount) - Number(m.paid), 0))}</strong><span className="muted small">{dueSoon.length} milestones</span></div>
@@ -285,12 +300,16 @@ function InstalmentsApp() {
         <div className="card">
           <div className="row" style={{ justifyContent: 'space-between', marginBottom: 8 }}>
             <h2 style={{ margin: 0 }}>Buyers</h2>
+            <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+            {data.plans.length > 8 && <label className={k.search}><span className="sr-only">Search plans</span>
+              <input type="search" placeholder="Search buyer, unit or project" value={q} onChange={(e) => setQ(e.target.value)} /></label>}
             <FilterPills label="Show" value={show} onChange={(v) => setShow(v as 'active' | 'all')} options={[{ id: 'active', label: 'Active', count: live.length }, { id: 'all', label: 'All', count: data.plans.length }]} />
+            </div>
           </div>
-          {plans.length === 0 ? <EmptyState compact icon="money" title="No plans here" line={canEdit ? 'Start a plan for a buyer with New plan.' : 'Nothing to show.'} /> : (
+          {plans.length === 0 && needle ? <EmptyState compact icon="search" title="No plans match" line="Try another search." action={{ label: 'Clear filters', onClick: () => { setQ(''); setShow('all'); } }} /> : plans.length === 0 ? <EmptyState compact icon="money" title="No plans here" line={canEdit ? 'Start a plan for a buyer with New plan.' : 'Nothing to show.'} /> : (
             <div className="table-wrap">
-              <table>
-                <thead><tr><th>Buyer</th><th>Unit</th><th>Plan</th><th className="num">Price</th><th className="num">Paid</th><th>Next</th></tr></thead>
+              <table className={k.collapse}>
+                <thead><tr><th>Buyer</th><th>Unit</th><th className={k.lo}>Plan</th><th className={`num ${k.lo}`}>Price</th><th className="num">Paid</th><th>Next</th></tr></thead>
                 <tbody>
                   {plans.map((p) => {
                     const next = p.milestones.find((m) => m.state !== 'paid');
@@ -300,8 +319,8 @@ function InstalmentsApp() {
                       <tr key={p.id} style={{ cursor: 'pointer' }} onClick={() => setOpen(isOpen ? null : p.id)} aria-expanded={isOpen}>
                         <td><button type="button" className="link" style={{ fontWeight: 600, padding: 0 }} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : p.id); }}>{p.buyer}</button></td>
                         <td>{p.project} · {p.unit} <StatusPill status={p.unit_status === 'sold' ? 'paid' : 'pending'} label={p.unit_status === 'sold' ? 'Sold' : p.unit_status === 'reserved' ? 'Reserved' : 'Available'} /></td>
-                        <td><StatusPill status={p.status} /></td>
-                        <td className="num">{money(p.price)}</td>
+                        <td className={k.lo}><StatusPill status={p.status} /></td>
+                        <td className={`num ${k.lo}`}>{money(p.price)}</td>
                         <td className="num">{money(p.paid)} <span className="muted small">{pct}%</span></td>
                         <td>{next ? <>{next.name} <StatusPill status={STATE_CLASS[next.state] || next.state} label={STATE_LABEL[next.state]} />{next.due_date && <span className="muted small"> {formatDate(next.due_date)}</span>}</> : <span className="muted">Fully paid</span>}</td>
                       </tr>,

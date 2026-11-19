@@ -1,6 +1,8 @@
 import { FormEvent, Fragment, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { PageHead, styles } from '@/components/AccountingKit';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -42,6 +44,8 @@ function RentRollApp() {
   const [deposit, setDeposit] = useState<null | { lease: Lease; kind: string; amount: string; date: string; cash: string; note: string }>(null);
   const [month, setMonth] = useState(today().slice(0, 7));
   const [open, setOpen] = useState<{ id: string; detail: Detail | null } | null>(null);
+  const [show, setShow] = useState<'all' | 'let' | 'vacant' | 'overdue'>('all');
+  const [q, setQ] = useState('');
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -99,11 +103,20 @@ function RentRollApp() {
     try { setOpen({ id, detail: await rpc<Detail>('accounting', 'lease_detail', { p_lease: id }) }); } catch (err: any) { setError(err.message); setOpen(null); }
   };
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={5} columns={6} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Rent roll didn’t load" message={error} onRetry={load} /> : <SkeletonTable rows={5} columns={6} />}</div>;
 
   const rentals = data.properties.filter((p) => p.kind === 'rental');
   const t = data.totals;
   const occupancy = Number(t.units) ? Math.round((Number(t.occupied) / Number(t.units)) * 100) : 0;
+  const late = data.units.filter((u) => u.lease && Number(u.lease.arrears) > 0);
+  const shortDeposit = data.units.filter((u) => u.lease && Number(u.lease.deposit_held) < Number(u.lease.deposit_required)).length;
+  const monthOut = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+  const ending = data.units.filter((u) => u.lease?.end_date && u.lease.end_date <= monthOut).length;
+  const depositOff = Math.abs(Number(t.deposits_held) - Number(data.deposit_ledger)) >= 0.005;
+  const letCount = data.units.filter((u) => u.lease).length;
+  const needle = q.trim().toLowerCase();
+  const shownUnits = data.units.filter((u) => (show === 'all' || (show === 'let' ? !!u.lease : show === 'vacant' ? !u.lease : !!u.lease && Number(u.lease.arrears) > 0))
+    && (!needle || `${u.property} ${u.name} ${u.lease?.tenant || ''}`.toLowerCase().includes(needle)));
 
   return (
     <div className="stack">
@@ -113,7 +126,19 @@ function RentRollApp() {
         {rentals.length > 0 && <button className="primary" onClick={() => setUnit({ property_id: rentals[0].id, name: '', unit_type: '', market_rent: '' })}>Add unit</button>}
       </PageHead>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
+
+      {(late.length > 0 || shortDeposit > 0 || ending > 0 || depositOff) && (
+        <div className={`card ${styles.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {late.length > 0 && <li>{late.length} {late.length === 1 ? 'tenant is' : 'tenants are'} behind on rent, {money(t.arrears)} in all. <button type="button" className="small" onClick={() => { setShow('overdue'); setQ(''); }}>Show them</button></li>}
+            {shortDeposit > 0 && <li>{shortDeposit} {shortDeposit === 1 ? 'lease has' : 'leases have'} less deposit held than asked for.</li>}
+            {ending > 0 && <li>{ending} {ending === 1 ? 'lease ends' : 'leases end'} within 30 days. Renew or plan the move-out.</li>}
+            {depositOff && <li>Deposits held ({money(t.deposits_held)}) don’t match the Tenant Deposits account ({money(data.deposit_ledger)}).</li>}
+          </ul>
+        </div>
+      )}
 
       <div className="stats">
         <div className="card"><span className="muted small">Occupancy</span><strong>{occupancy}%</strong><span className="muted small">{t.occupied} of {t.units} units let</span></div>
@@ -126,7 +151,7 @@ function RentRollApp() {
       {data.units.some((u) => u.lease) && (
         <div className="card report-filters">
           <label>Bill rent for<input type="month" value={month} onChange={(e) => setMonth(e.target.value)} /></label>
-          <button className="primary small" disabled={busy} onClick={bill}>Send rent invoices</button>
+          <button className="small" disabled={busy} onClick={bill}>Send rent invoices</button>
           <span className="muted">One invoice per tenant per month. Running it twice never bills anyone twice.</span>
         </div>
       )}
@@ -195,21 +220,36 @@ function RentRollApp() {
       )}
 
       {data.units.length === 0 ? (
-        <EmptyState title={rentals.length ? 'Add your first unit' : 'Add your first rental property'}
+        <EmptyState icon="company" title={rentals.length ? 'Add your first unit' : 'Add your first rental property'}
           line="Add a property, then its units. Start a lease on a unit to bill rent and hold a deposit." />
       ) : (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Unit</th><th>Tenant</th><th className="num">Rent</th><th className="num">Deposit held</th><th className="num">Owed</th><th className="num">Overdue</th><th></th></tr></thead>
+          <div className={styles.listBar}>
+            <label className={styles.search}><span className="sr-only">Search units</span>
+              <input type="search" placeholder="Search property, unit or tenant" value={q} onChange={(e) => setQ(e.target.value)} />
+            </label>
+            <Segmented size="sm" label="Show units" value={show} onChange={setShow} options={[
+              { value: 'all', label: `All ${data.units.length}` },
+              { value: 'let', label: `Let ${letCount}` },
+              { value: 'vacant', label: `Vacant ${data.units.length - letCount}` },
+              { value: 'overdue', label: `Overdue ${late.length}` }
+            ]} />
+          </div>
+          {shownUnits.length === 0 ? (
+            <EmptyState compact icon="search" title="No units match" line="Try another search or filter."
+              action={{ label: 'Clear filters', onClick: () => { setQ(''); setShow('all'); } }} />
+          ) : (
+          <table className={styles.collapse}>
+            <thead><tr><th>Unit</th><th>Tenant</th><th className="num">Rent</th><th className={`num ${styles.lo}`}>Deposit held</th><th className={`num ${styles.lo}`}>Owed</th><th className="num">Overdue</th><th></th></tr></thead>
             <tbody>
-              {data.units.map((u) => (
+              {shownUnits.map((u) => (
                 <Fragment key={u.id}>
                   <tr>
                     <td><strong>{u.property} {u.name}</strong>{u.unit_type && <div className="muted small">{u.unit_type}</div>}</td>
                     <td>{u.lease ? <>{u.lease.tenant}<div className="muted small">Since {formatDate(u.lease.start_date)}{u.lease.end_date ? ` · ends ${formatDate(u.lease.end_date)}` : ''}</div></> : <span className="badge">Vacant</span>}</td>
                     <td className="num">{u.lease ? money(u.lease.rent) : u.market_rent ? <span className="muted">asking {money(u.market_rent)}</span> : '—'}</td>
-                    <td className="num">{u.lease ? <>{money(u.lease.deposit_held)}{Number(u.lease.deposit_held) < Number(u.lease.deposit_required) && <div className="muted small">of {money(u.lease.deposit_required)}</div>}</> : '—'}</td>
-                    <td className="num">{u.lease ? money(u.lease.balance) : '—'}</td>
+                    <td className={`num ${styles.lo}`}>{u.lease ? <>{money(u.lease.deposit_held)}{Number(u.lease.deposit_held) < Number(u.lease.deposit_required) && <div className="muted small">of {money(u.lease.deposit_required)}</div>}</> : '—'}</td>
+                    <td className={`num ${styles.lo}`}>{u.lease ? money(u.lease.balance) : '—'}</td>
                     <td className="num">{u.lease && Number(u.lease.arrears) > 0 ? <><strong>{money(u.lease.arrears)}</strong><div className="muted small">{u.lease.days_late} days late</div></> : '—'}</td>
                     <td className="num">
                       {u.lease ? (
@@ -240,6 +280,7 @@ function RentRollApp() {
               ))}
             </tbody>
           </table>
+          )}
         </div>
       )}
     </div>

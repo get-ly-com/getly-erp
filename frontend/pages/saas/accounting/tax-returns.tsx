@@ -17,6 +17,7 @@ import { rpc } from '@/lib/db';
 import { categoryName } from '@/lib/einvoice';
 import useSubmit from '@/lib/useSubmit';
 import e from '@/styles/einvoice.module.css';
+import k from '@/styles/accounting.module.css';
 
 // VAT returns worked out from the ledger. Sales tax by address (US-style) is not covered here.
 
@@ -86,7 +87,7 @@ function TaxReturnsApp() {
     </PageHead>
   );
 
-  if (error) return <div className="stack"><AccountingNav />{head}<div className="card"><EmptyState icon="error" title="Tax returns didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><AccountingNav />{head}<ErrorNotice title="Tax returns didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><AccountingNav />{head}<SkeletonTable rows={4} columns={5} /></div>;
 
   return (
@@ -97,21 +98,33 @@ function TaxReturnsApp() {
         <ReturnView id={id} canEdit={canEdit} isManager={account?.isManager !== false} onBack={() => { openReturn(null); load(); }} onChanged={load} />
       ) : (
         <>
+          {(() => {
+            const drafts = data.returns.filter((r) => r.status === 'draft');
+            if (!drafts.length) return null;
+            return (
+              <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+                <strong>Needs attention</strong>
+                <ul>
+                  <li><b>{drafts.length}</b> {drafts.length === 1 ? 'return is' : 'returns are'} still a draft: {drafts.slice(0, 3).map((r) => `${formatDate(r.period_from)} to ${formatDate(r.period_to)}`).join('; ')}. File {drafts.length === 1 ? 'it' : 'them'} with the tax office, then record as filed to lock the period. <button type="button" className="link" onClick={() => openReturn(drafts[0].id)}>Open the oldest</button></li>
+                </ul>
+              </div>
+            );
+          })()}
           <section className="card">
             {data.returns.length === 0 ? (
               <EmptyState icon="invoice" title="No returns yet" line="Start one for last month or last quarter. It fills itself in from your ledger." action={canEdit ? { label: 'New return', onClick: () => setCreating(true) } : undefined} />
             ) : (
               <div className="table-wrap">
-                <table>
-                  <thead><tr><th>Period</th><th>Return</th><th>Status</th><th>Filed</th><th>Reference</th><th className="num">Net VAT</th></tr></thead>
+                <table className={k.collapse}>
+                  <thead><tr><th>Period</th><th className={k.lo}>Return</th><th>Status</th><th className={k.lo}>Filed</th><th className={k.lo}>Reference</th><th className="num">Net VAT</th></tr></thead>
                   <tbody>
                     {data.returns.map((r) => (
                       <tr key={r.id} {...rowOpener(() => openReturn(r.id))}>
                         <td><strong>{formatDate(r.period_from)} to {formatDate(r.period_to)}</strong></td>
-                        <td>{LAYOUTS[r.layout]}</td>
+                        <td className={k.lo}>{LAYOUTS[r.layout]}</td>
                         <td><span className={`badge ${r.status === 'filed' ? 'approved' : ''}`}>{r.status === 'filed' ? 'Filed' : 'Draft'}</span></td>
-                        <td>{r.filed_on ? formatDate(r.filed_on) : ''}</td>
-                        <td>{r.filed_reference || ''}</td>
+                        <td className={k.lo}>{r.filed_on ? formatDate(r.filed_on) : ''}</td>
+                        <td className={k.lo}>{r.filed_reference || ''}</td>
                         <td className="num">{r.net !== null ? <Amount value={r.net} currency={r.currency || data.base_currency} /> : <span className="muted small">Open to see</span>}</td>
                       </tr>
                     ))}
@@ -234,7 +247,7 @@ function ReturnView({ id, canEdit, isManager, onBack, onChanged }: { id: string;
   }, [id]);
   useEffect(() => { load(); }, [load]);
 
-  if (error) return <div className="card"><EmptyState icon="error" title="That return didn’t load" line={error} action={{ label: 'Back to returns', onClick: onBack }} /></div>;
+  if (error) return <div className="stack"><ErrorNotice title="That return didn’t load" message={error} onRetry={load} /><div><button className="always" onClick={onBack}>All returns</button></div></div>;
   if (!r) return <SkeletonTable rows={10} columns={5} />;
 
   const f = r.figures;
@@ -250,7 +263,7 @@ function ReturnView({ id, canEdit, isManager, onBack, onChanged }: { id: string;
   const saveInputs = () => run(async () => {
     try { await rpc('einvoice', 'save_tax_return', { p_id: r.id, p_data: inputs }); toast.success('Saved'); load(); } catch (err: any) { toast.error('Not saved', { detail: err.message }); }
   });
-  const remove = () => run(async () => {
+  const remove = () => window.confirm(`Delete the draft return for ${formatDate(r.period_from)} to ${formatDate(r.period_to)}? You can start it again from the ledger.`) && run(async () => {
     try { await rpc('einvoice', 'delete_tax_return', { p_id: r.id }); toast.info('Draft deleted'); onChanged(); onBack(); } catch (err: any) { toast.error('Not deleted', { detail: err.message }); }
   });
   const exportCsv = () => {
@@ -266,7 +279,7 @@ function ReturnView({ id, canEdit, isManager, onBack, onChanged }: { id: string;
       <div className="row-actions">
         <button className="always" onClick={onBack}>All returns</button>
         <button className="always" onClick={exportCsv}>Export CSV</button>
-        {draft && canEdit && <button onClick={remove} disabled={busy}>Delete draft</button>}
+        {draft && canEdit && <button className="danger" onClick={remove} disabled={busy}>Delete draft</button>}
         {draft && canEdit && isManager && <button className="primary" onClick={() => setFiling(true)}>Record as filed</button>}
       </div>
 

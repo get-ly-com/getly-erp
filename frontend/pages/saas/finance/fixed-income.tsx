@@ -5,6 +5,7 @@ import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
+import { ShareBar } from '@/components/ui/DataViz';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -128,6 +129,34 @@ function FixedIncomeApp() {
         <Stat label="DV01" value={money(dv01, base)} note="Value lost if rates rise 0.01%" />
       </div>
 
+      {(() => {
+        const soon = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
+        const maturing = rows.filter((r) => r.maturity <= soon);
+        const unpriced = etfs.filter((e) => e.price === null);
+        const losers = rows.filter((r) => r.value > 0 && r.unrealised < -0.05 * r.value);
+        if (!maturing.length && !unpriced.length && !losers.length && !matured.length) return null;
+        return (
+          <div className={`card ${s.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul>
+              {maturing.length > 0 && <li><b>{maturing.length}</b> {maturing.length === 1 ? 'holding matures' : 'holdings mature'} in the next 90 days ({money(maturing.reduce((n, r) => n + r.value, 0), base)}). Plan where the cash goes. <button type="button" className="link" onClick={() => setView('cash')}>See the ladder</button></li>}
+              {losers.length > 0 && <li><b>{losers.length}</b> {losers.length === 1 ? 'bond is' : 'bonds are'} more than 5% below the price paid: {losers.map((r) => r.name).join(', ')}.</li>}
+              {matured.length > 0 && <li><b>{matured.length}</b> matured {matured.length === 1 ? 'holding is' : 'holdings are'} still on the list. Remove {matured.length === 1 ? 'it' : 'them'} once the principal has arrived.</li>}
+              {unpriced.length > 0 && <li><b>{unpriced.length}</b> bond {unpriced.length === 1 ? 'fund has' : 'funds have'} no price right now, so {unpriced.length === 1 ? 'it counts' : 'they count'} as zero: {unpriced.map((e) => e.symbol).join(', ')}.</li>}
+            </ul>
+          </div>
+        );
+      })()}
+
+      {total > 0 && (() => {
+        const byType: Record<string, number> = {};
+        rows.forEach((r) => { const key = ISSUER_LABEL[r.issuer_type] || r.issuer_type; byType[key] = (byType[key] || 0) + r.value; });
+        if (etfValue > 0) byType['Bond funds'] = etfValue;
+        const tones = ['accent', 'good', 'warn', 'neutral', 'danger'] as const;
+        const parts = Object.entries(byType).filter(([, v]) => v > 0).map(([label, amount], i) => ({ label, amount, tone: tones[i % tones.length] }));
+        return parts.length > 1 ? <ShareBar title="Market value by issuer" total={total} parts={parts} fmt={(v) => money(v, base)} /> : null;
+      })()}
+
       <Tabs<View> value={view} onChange={setView} options={[
         { id: 'holdings', label: 'Holdings' },
         { id: 'cash', label: 'Cash flows and maturities' },
@@ -178,18 +207,18 @@ function HoldingsView({ rows, etfs, matured, base, marked, canEdit, onEdit, relo
     <>
       {rows.length > 0 && (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Holding</th><th className="num">Face</th><th className="num">Coupon</th><th>Matures</th><th className="num">Price</th><th className="num">Yield</th><th className="num">Duration</th><th className="num">Market value</th><th className="num">Gain since bought</th></tr></thead>
+          <table className={s.collapse}>
+            <thead><tr><th>Holding</th><th className={`num ${s.lo}`}>Face</th><th className={`num ${s.lo}`}>Coupon</th><th>Matures</th><th className={`num ${s.lo}`}>Price</th><th className="num">Yield</th><th className={`num ${s.lo}`}>Duration</th><th className="num">Market value</th><th className="num">Gain since bought</th></tr></thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id} className={`${s.clickRow} ${chosen?.id === r.id ? s.selectedRow : ''}`} onClick={() => setChosenId(r.id)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setChosenId(r.id)}>
+                <tr key={r.id} className={`${s.clickRow} ${chosen?.id === r.id ? s.selectedRow : ''}`} onClick={() => setChosenId(r.id)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setChosenId(r.id)} aria-label={`Show details for ${r.name}`} aria-selected={chosen?.id === r.id}>
                   <td><strong>{r.name}</strong><span className={f.sub}>{ISSUER_LABEL[r.issuer_type]}{r.rating ? ` · ${r.rating}` : ''}{r.identifier ? ` · ${r.identifier}` : ''}</span></td>
-                  <td className="num">{money(Number(r.face), base)}</td>
-                  <td className="num">{Number(r.coupon) ? pct(Number(r.coupon), 3) : 'Discount'}</td>
+                  <td className={`num ${s.lo}`}>{money(Number(r.face), base)}</td>
+                  <td className={`num ${s.lo}`}>{Number(r.coupon) ? pct(Number(r.coupon), 3) : 'Discount'}</td>
                   <td>{fullDay(r.maturity)}</td>
-                  <td className="num">{r.clean.toFixed(3)}</td>
+                  <td className={`num ${s.lo}`}>{r.clean.toFixed(3)}</td>
                   <td className="num">{pct(r.ytm)}</td>
-                  <td className="num">{r.modified.toFixed(2)}</td>
+                  <td className={`num ${s.lo}`}>{r.modified.toFixed(2)}</td>
                   <td className="num">{money(r.value, base)}</td>
                   <td className="num"><Signed value={r.unrealised}>{r.unrealised >= 0 ? '+' : '-'}{money(Math.abs(r.unrealised), base)}</Signed></td>
                 </tr>
@@ -209,7 +238,7 @@ function HoldingsView({ rows, etfs, matured, base, marked, canEdit, onEdit, relo
           <Card title={chosen.name} aside={canEdit ? (
             <span className={s.rowActions}>
               <button className="small" disabled={busy} onClick={() => onEdit(chosen)}>Edit</button>
-              <button className="small" disabled={busy} onClick={() => remove(chosen)}>Delete</button>
+              <button className="small" disabled={busy} onClick={() => remove(chosen)} aria-label={`Delete ${chosen.name}`}>Delete</button>
             </span>
           ) : 'Click a row to switch'}>
             <dl className={s.kv}>

@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
-import FieldError from '@/components/FieldError';
+import k from '@/styles/accounting.module.css';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
@@ -102,6 +102,7 @@ function IntangiblesApp() {
   const saveAction = (event: FormEvent) => {
     event.preventDefault();
     if (!action) return;
+    if (action.kind === 'dispose' && !window.confirm(`Dispose of ${action.a.name}? This posts the gain or loss to your books.`)) return;
     return run(async () => {
       try {
         if (action.kind === 'test') {
@@ -122,6 +123,7 @@ function IntangiblesApp() {
   };
 
   const remove = (a: Intangible) => run(async () => {
+    if (!window.confirm(`Delete ${a.name}? This can't be undone.`)) return;
     try {
       await rpc('accounting', 'delete_intangible', { p_id: a.id });
       toast.success('Deleted');
@@ -150,11 +152,20 @@ function IntangiblesApp() {
 
       <ErrorNotice message={error} onRetry={() => { load(); }} />
 
+      {(testsDue.length > 0 || due > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {due > 0 && <li>{due} month{due === 1 ? '' : 's'} of amortisation not posted yet. Run amortisation below.</li>}
+            {testsDue.length > 0 && <li>{testsDue.length} yearly impairment test{testsDue.length === 1 ? '' : 's'} due: {testsDue.map((a) => a.name).join(', ')}</li>}
+          </ul>
+        </div>
+      )}
+
       <div className="card">
         <p>Cost <strong>{money(held.reduce((s, a) => s + Number(a.cost), 0))}</strong> · accumulated amortisation and impairment{' '}
           <strong>{money(held.reduce((s, a) => s + Number(a.amortised) + Number(a.impaired), 0))}</strong> · carrying amount{' '}
           <strong>{money(held.reduce((s, a) => s + Number(a.carrying), 0))}</strong></p>
-        {testsDue.length > 0 && <FieldError block>Yearly impairment test due: {testsDue.map((a) => a.name).join(', ')}</FieldError>}
         <div className="report-filters">
           <label>Amortise through<input type="date" max={today()} value={through} onChange={(e) => setThrough(e.target.value)} /></label>
           <button className="primary" disabled={busy} onClick={amortise}>Run amortisation{due ? ` (${due} due)` : ''}</button>
@@ -247,17 +258,17 @@ function IntangiblesApp() {
         {held.length === 0 ? (
           <EmptyState compact icon="money" title="No intangible assets" line="Software, licences, patents and capitalised development costs show here." />
         ) : (
-          <table>
-            <thead><tr><th>Asset</th><th>Life</th><th className="num">Cost</th><th className="num">Amortised</th><th className="num">Impaired</th><th className="num">Carrying</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Asset</th><th className={k.lo}>Life</th><th className="num">Cost</th><th className={`num ${k.lo}`}>Amortised</th><th className={`num ${k.lo}`}>Impaired</th><th className="num">Carrying</th><th /></tr></thead>
             <tbody>{held.map((a) => (
               <tr key={a.id}>
                 <td><strong>{a.name}</strong> <span className="muted">{KIND[a.kind]}</span>
                   {a.criteria_met_date && <div className="muted">Criteria met {formatDate(a.criteria_met_date)}{Number(a.expensed_cost) > 0 ? ` · ${money(a.expensed_cost)} expensed before` : ''}</div>}
                   <div className="muted">From {formatDate(a.start_date)}{a.test_due ? ' · impairment test due' : a.last_tested ? ` · tested ${formatDate(a.last_tested)}` : ''}</div></td>
-                <td>{a.life_months ? <>{a.life_months} months<div className="muted">to {formatDate(a.end_date!)} · {a.months_posted}/{a.life_months} posted</div></> : 'Indefinite'}</td>
+                <td className={k.lo}>{a.life_months ? <>{a.life_months} months<div className="muted">to {formatDate(a.end_date!)} · {a.months_posted}/{a.life_months} posted</div></> : 'Indefinite'}</td>
                 <td className="num">{money(a.cost)}</td>
-                <td className="num">{money(a.amortised)}</td>
-                <td className="num">{money(a.impaired)}</td>
+                <td className={`num ${k.lo}`}>{money(a.amortised)}</td>
+                <td className={`num ${k.lo}`}>{money(a.impaired)}</td>
                 <td className="num"><strong>{money(a.carrying)}</strong></td>
                 <td className="num">
                   <button type="button" className="ghost small" onClick={() => setAction({ a, kind: 'test', amount: '', date: today(), cash: '' })}>Test</button>

@@ -39,7 +39,7 @@ function GroupApp() {
     <div className="stack">
       <AccountingNav />
       <PageHead title="Company group" line="Report several of your companies together, in one currency." />
-      {error && <ErrorNotice message={error} onRetry={load} />}
+      {error && <ErrorNotice title="Company group didn’t load" message={error} onRetry={load} />}
       {!overview && !error && <SkeletonTable rows={3} columns={3} />}
       {overview && !overview.group && <CreateGroup overview={overview} onSaved={load} />}
       {overview?.group && overview.access === false && (
@@ -47,8 +47,8 @@ function GroupApp() {
       )}
       {overview?.group && overview.access && (
         <>
-          <div className="tabs no-print">
-            {TABS.map((name) => <button key={name} className={name === tab ? 'active' : ''} onClick={() => setTab(name)}>{name}</button>)}
+          <div className="tabs no-print" role="tablist" aria-label="Company group">
+            {TABS.map((name) => <button key={name} role="tab" aria-selected={name === tab} className={name === tab ? 'active' : ''} onClick={() => setTab(name)}>{name}</button>)}
           </div>
           {tab === 'Companies' && <Companies overview={overview} onSaved={load} />}
           {tab === 'Intercompany' && <Intercompany overview={overview} onSaved={load} />}
@@ -127,9 +127,19 @@ function Companies({ overview, onSaved }: { overview: any; onSaved: () => void }
     }, 'Rate saved', `${rate.currency} rates from ${formatDate(rate.rate_date)}`);
   };
 
+  const missingRates = Array.from(new Set<string>(companies.map((company: any) => company.currency)))
+    .filter((currency) => currency !== group.currency && !rates.some((row: any) => row.currency === currency));
+
   return (
     <>
       {error && <ErrorNotice message={error} />}
+
+      {missingRates.length > 0 && (
+        <div className={`card ${styles.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul><li>{missingRates.length} company {missingRates.length === 1 ? 'currency has' : 'currencies have'} no reporting rate ({missingRates.join(', ')}). Group reports can’t translate {missingRates.length === 1 ? 'it' : 'them'} until you add one below.</li></ul>
+        </div>
+      )}
 
       <div className="card table-wrap" aria-live="polite">
         <h2>{group.name} · reports in {group.currency}</h2>
@@ -140,7 +150,7 @@ function Companies({ overview, onSaved }: { overview: any; onSaved: () => void }
               <tr key={company.id}>
                 <td className="wrap">{company.name}</td>
                 <td>{company.currency}</td>
-                <td><div className="row-actions"><button className="danger" onClick={() => remove(company)}>Remove</button></div></td>
+                <td><div className="row-actions"><button className="small danger" onClick={() => remove(company)}>Remove</button></div></td>
               </tr>
             ))}
           </tbody>
@@ -156,7 +166,7 @@ function Companies({ overview, onSaved }: { overview: any; onSaved: () => void }
               </label>
             </div>
             <div className="form-actions">
-              <button className="primary" disabled={!adding} onClick={() => run(async () => {
+              <button disabled={!adding || busy} onClick={() => run(async () => {
                 await api.post('/api/accounting/group/companies', { company_id: adding });
                 setAdding('');
               }, 'Company added', `${addable.find((company: any) => company.id === adding)?.name || 'The company'} now reports with ${group.name}`)}>Add company</button>
@@ -230,21 +240,21 @@ function Intercompany({ overview, onSaved }: { overview: any; onSaved: () => voi
         {entries.length === 0 ? (
           <EmptyState icon="company" title="No intercompany entries yet" line="Record loans, charges and repayments between your companies, posted to both sets of books at once." />
         ) : (
-        <table>
-          <thead><tr><th>Date</th><th>Type</th><th>From</th><th>To</th><th>Description</th><th className="num">Amount</th><th /></tr></thead>
+        <table className={styles.collapse}>
+          <thead><tr><th>Date</th><th className={styles.lo}>Type</th><th>From</th><th>To</th><th className={styles.lo}>Description</th><th className="num">Amount</th><th /></tr></thead>
           <tbody>
             {entries.map((entry: any) => (
               <tr key={entry.id}>
                 <td>{formatDate(entry.entry_date)}</td>
-                <td>{KINDS[entry.kind] || entry.kind}</td>
+                <td className={styles.lo}>{KINDS[entry.kind] || entry.kind}</td>
                 <td className="wrap">{entry.from_name}</td>
                 <td className="wrap">{entry.to_name}</td>
-                <td className="wrap">{entry.memo}</td>
+                <td className={`wrap ${styles.lo}`}>{entry.memo}</td>
                 <td className="num"><Amount value={entry.from_amount} currency={currencyOf(entry.from_tenant)} /></td>
                 <td>
                   {entry.voided_at
                     ? <StatusPill status="void" />
-                    : <div className="row-actions"><button disabled={busy} className="danger" onClick={() => voidEntry(entry)}>Void</button></div>}
+                    : <div className="row-actions"><button disabled={busy} className="small danger" onClick={() => voidEntry(entry)}>Void</button></div>}
                 </td>
               </tr>
             ))}

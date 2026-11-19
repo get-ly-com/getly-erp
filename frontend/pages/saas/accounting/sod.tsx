@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import { PageHead, styles } from '@/components/AccountingKit';
+import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, today } from '@/lib/api';
@@ -67,26 +69,36 @@ function Sod() {
   });
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={8} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Segregation of duties didn’t load" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={8} columns={5} />}</div>;
   }
 
   const dutyName = (c: string) => data.duties.find((d) => d.code === c)?.name || c;
   const who = (email: string | null, id: string) => email || id.slice(0, 8);
+  const serious = data.conflicts.filter((c) => ['high', 'critical'].includes(c.severity) && c.mode !== 'block' && !c.mitigation).length;
+  const weak = data.controls.filter((c) => c.deficiency === 'significant' || c.deficiency === 'material_weakness').length;
+  const untested = data.controls.filter((c) => c.tests.length === 0).length;
 
   return (
     <div className="stack">
       <AccountingNav />
-      <div className="page-head">
-        <div>
-          <h1>Segregation of duties</h1>
-          <p className="muted">Who may do what in finance, which combinations are risky, where the same person did both sides of a transaction, and the controls that cover it.</p>
-        </div>
-      </div>
+      <PageHead title="Segregation of duties" line="Who may do what in finance, which combinations are risky, where the same person did both sides of a transaction, and the controls that cover it." />
       <ErrorNotice message={error} onRetry={() => { load(); }} />
 
-      <div className="actions">
+      {(data.violations.length > 0 || serious > 0 || weak > 0 || untested > 0) && (
+        <div className={`card ${styles.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {data.violations.length > 0 && <li>{data.violations.length} {data.violations.length === 1 ? 'record shows' : 'records show'} the same person doing both sides. <button type="button" className="small" onClick={() => setTab('violations')}>Review violations</button></li>}
+            {serious > 0 && <li>{serious} high or critical {serious === 1 ? 'conflict has' : 'conflicts have'} no mitigating control and isn’t blocked. <button type="button" className="small" onClick={() => setTab('conflicts')}>See conflicts</button></li>}
+            {weak > 0 && <li>{weak} {weak === 1 ? 'control has' : 'controls have'} a significant deficiency or material weakness.</li>}
+            {untested > 0 && <li>{untested} {untested === 1 ? 'control has' : 'controls have'} never been tested. <button type="button" className="small" onClick={() => setTab('controls')}>Open control testing</button></li>}
+          </ul>
+        </div>
+      )}
+
+      <div className="tabs" role="tablist" aria-label="Segregation of duties">
         {TABS.map((t) => (
-          <button key={t.key} type="button" className={tab === t.key ? '' : 'ghost'} onClick={() => setTab(t.key)}>
+          <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} className={tab === t.key ? 'active' : ''} onClick={() => setTab(t.key)}>
             {t.label}
             {t.key === 'conflicts' && data.conflicts.length > 0 && ` (${data.conflicts.length})`}
             {t.key === 'violations' && data.violations.length > 0 && ` (${data.violations.length})`}
@@ -111,9 +123,9 @@ function Sod() {
                     const over = m.overrides.includes(d.code);
                     return (
                       <td key={m.user_id}>
-                        <input type="checkbox" checked={on} disabled={!data.can_manage || busy}
+                        <input type="checkbox" aria-label={`${who(m.email, m.user_id)}: ${d.name}`} checked={on} disabled={!data.can_manage || busy}
                           onChange={() => act(() => rpc('accounting', 'sod_set_duty', { p_user: m.user_id, p_duty: d.code, p_allowed: !on }), 'Duty updated')} />
-                        {over && <> * <button type="button" className="ghost" disabled={!data.can_manage || busy}
+                        {over && <> * <button type="button" className="ghost small" aria-label={`Reset ${d.name} for ${who(m.email, m.user_id)} to role default`} disabled={!data.can_manage || busy}
                           onClick={() => act(() => rpc('accounting', 'sod_set_duty', { p_user: m.user_id, p_duty: d.code, p_allowed: null }), 'Back to role default')}>Reset</button></>}
                       </td>
                     );
@@ -138,7 +150,7 @@ function Sod() {
           </div>
           <div className="card table-wrap">
             <h2>People with conflicting duties</h2>
-            {data.conflicts.length === 0 ? <p className="muted">Nobody holds both sides of an active rule.</p> : (
+            {data.conflicts.length === 0 ? <EmptyState compact tone="done" icon="check" title="No conflicts" line="Nobody holds both sides of an active rule." /> : (
               <table>
                 <thead><tr><th>Person</th><th>Role</th><th>Holds both</th><th>Severity</th><th>Mitigation</th></tr></thead>
                 <tbody>{data.conflicts.map((c) => (
@@ -159,14 +171,14 @@ function Sod() {
         <div className="card table-wrap">
           <h2>Actual violations</h2>
           <p className="muted">Records where history shows the same person did both sides (from the audit log, bill approvals, payment runs and vendor bank changes).</p>
-          {data.violations.length === 0 ? <p className="muted">No violations found.</p> : (
-            <table>
-              <thead><tr><th>When</th><th>Rule</th><th>Person</th><th>Record</th><th>Severity</th></tr></thead>
+          {data.violations.length === 0 ? <EmptyState compact tone="done" icon="check" title="No violations found" line="Nobody did both sides of a transaction." /> : (
+            <table className={styles.collapse}>
+              <thead><tr><th className={styles.lo}>When</th><th>Rule</th><th>Person</th><th>Record</th><th>Severity</th></tr></thead>
               <tbody>{data.violations.map((v, i) => {
                 const rule = data.rules.find((r) => r.code === v.rule_code);
                 return (
                   <tr key={i}>
-                    <td>{v.happened_at ? formatDate(v.happened_at) : '-'}</td>
+                    <td className={styles.lo}>{v.happened_at ? formatDate(v.happened_at) : '-'}</td>
                     <td>{rule ? `${dutyName(rule.duty_a)} + ${dutyName(rule.duty_b)}` : v.rule_code}</td>
                     <td>{who(v.email, v.user_id)}</td>
                     <td>{v.record_type.replace('_', ' ')} {v.record_label}</td>
@@ -200,21 +212,21 @@ function RuleRow({ rule, dutyName, disabled, onSave }: { rule: Rule; dutyName: (
     <tr>
       <td>{dutyName(rule.duty_a)}<br />vs {dutyName(rule.duty_b)}</td>
       <td>
-        <select value={rule.severity} disabled={disabled} onChange={(e) => save({ p_severity: e.target.value })}>
+        <select aria-label="Severity" value={rule.severity} disabled={disabled} onChange={(e) => save({ p_severity: e.target.value })}>
           {['low', 'medium', 'high', 'critical'].map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
       </td>
       <td>
-        <textarea rows={2} value={mitigation} disabled={disabled} onChange={(e) => setMitigation(e.target.value)} />
-        {mitigation !== (rule.mitigation || '') && <button type="button" disabled={disabled} onClick={() => save({})}>Save</button>}
+        <textarea aria-label="Mitigating control" rows={2} value={mitigation} disabled={disabled} onChange={(e) => setMitigation(e.target.value)} />
+        {mitigation !== (rule.mitigation || '') && <button type="button" className="small" disabled={disabled} onClick={() => save({})}>Save</button>}
       </td>
       <td>
-        <select value={rule.mode} disabled={disabled} onChange={(e) => save({ p_mode: e.target.value })}>
+        <select aria-label="Mode" value={rule.mode} disabled={disabled} onChange={(e) => save({ p_mode: e.target.value })}>
           <option value="report">Report only</option>
           <option value="block">Block</option>
         </select>
       </td>
-      <td><input type="checkbox" checked={rule.is_active} disabled={disabled} onChange={() => save({ p_active: !rule.is_active })} /></td>
+      <td><input type="checkbox" aria-label="Rule active" checked={rule.is_active} disabled={disabled} onChange={() => save({ p_active: !rule.is_active })} /></td>
     </tr>
   );
 }
@@ -240,7 +252,7 @@ function Controls({ data, busy, act }: { data: Data; busy: boolean; act: ActFn }
               <tr key={c.id}>
                 <td><strong>{c.code}</strong> {c.title}<br /><span className="muted">{c.objective}</span></td>
                 <td>
-                  <select value={c.owner_user || ''} disabled={disabled}
+                  <select aria-label={`Owner of ${c.code}`} value={c.owner_user || ''} disabled={disabled}
                     onChange={(e) => act(() => rpc('accounting', 'sod_save_control', { p_id: c.id, p_code: c.code, p_title: c.title, p_objective: c.objective,
                       p_owner: e.target.value || null, p_frequency: c.frequency, p_test_steps: c.test_steps, p_deficiency: c.deficiency }), 'Owner set')}>
                     <option value="">No owner</option>
@@ -250,7 +262,7 @@ function Controls({ data, busy, act }: { data: Data; busy: boolean; act: ActFn }
                 <td>{c.frequency.replace('_', ' ')}</td>
                 <td>{last ? `${formatDate(last.tested_on)}: ${last.result.replace('_', ' ')}` : 'Not tested'}</td>
                 <td>{DEFICIENCY[c.deficiency]}</td>
-                <td><button type="button" className="ghost" onClick={() => setOpen(open === c.id ? null : c.id)}>{open === c.id ? 'Close' : 'Test'}</button></td>
+                <td><button type="button" className="ghost small" onClick={() => setOpen(open === c.id ? null : c.id)}>{open === c.id ? 'Close' : 'Test'}</button></td>
               </tr>,
               open === c.id && (
                 <tr key={c.id + '-t'}>
@@ -265,7 +277,7 @@ function Controls({ data, busy, act }: { data: Data; busy: boolean; act: ActFn }
                         {Object.entries(DEFICIENCY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                       </select></label>
                     </div>
-                    <textarea rows={2} placeholder="Evidence: what you looked at and what you found" value={test.evidence}
+                    <textarea aria-label="Evidence" rows={2} placeholder="Evidence: what you looked at and what you found" value={test.evidence}
                       onChange={(e) => setTest({ ...test, evidence: e.target.value })} />
                     <button type="button" disabled={disabled} onClick={() => act(() => rpc('accounting', 'sod_record_test', {
                       p_control: c.id, p_tested_on: test.date, p_result: test.result, p_evidence: test.evidence, p_deficiency: test.deficiency
@@ -290,12 +302,12 @@ function Controls({ data, busy, act }: { data: Data; busy: boolean; act: ActFn }
         <div className="stack">
           <h3>Add a control</h3>
           <div className="actions">
-            <input placeholder="Control title" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
-            <select value={draft.frequency} onChange={(e) => setDraft({ ...draft, frequency: e.target.value })}>
+            <input aria-label="Control title" placeholder="Control title" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
+            <select aria-label="Frequency" value={draft.frequency} onChange={(e) => setDraft({ ...draft, frequency: e.target.value })}>
               {['daily', 'weekly', 'monthly', 'quarterly', 'annually', 'per_event'].map((f) => <option key={f} value={f}>{f.replace('_', ' ')}</option>)}
             </select>
           </div>
-          <textarea rows={2} placeholder="Test steps" value={draft.steps} onChange={(e) => setDraft({ ...draft, steps: e.target.value })} />
+          <textarea aria-label="Test steps" rows={2} placeholder="Test steps" value={draft.steps} onChange={(e) => setDraft({ ...draft, steps: e.target.value })} />
           <button type="button" disabled={busy || !draft.title.trim()} onClick={() => act(async () => {
             await rpc('accounting', 'sod_save_control', { p_id: null, p_code: null, p_title: draft.title, p_objective: null,
               p_owner: null, p_frequency: draft.frequency, p_test_steps: draft.steps, p_deficiency: 'none' });
@@ -338,10 +350,10 @@ function AccessReview({ data, busy, act, dutyName }: { data: Data; busy: boolean
                 <td>
                   {i.decision !== 'pending' ? <>{i.decision}{i.note ? `: ${i.note}` : ''}</> : rv.status === 'open' && (
                     <>
-                      <input placeholder="Note" value={notes[i.id] || ''} onChange={(e) => setNotes({ ...notes, [i.id]: e.target.value })} />
+                      <input aria-label={`Note for ${i.email || i.user_id.slice(0, 8)}`} placeholder="Note" value={notes[i.id] || ''} onChange={(e) => setNotes({ ...notes, [i.id]: e.target.value })} />
                       {(['keep', 'change', 'revoke'] as const).map((d) => (
-                        <button key={d} type="button" className={d === 'keep' ? '' : 'ghost'} disabled={disabled}
-                          onClick={() => act(() => rpc('accounting', 'sod_sign_review_item', { p_item: i.id, p_decision: d, p_note: notes[i.id] || null }), 'Signed off')}>
+                        <button key={d} type="button" className={d === 'revoke' ? 'small danger' : 'small'} disabled={disabled}
+                          onClick={() => (d !== 'revoke' || window.confirm(`Mark access for ${i.email || 'this person'} to be revoked?`)) && act(() => rpc('accounting', 'sod_sign_review_item', { p_item: i.id, p_decision: d, p_note: notes[i.id] || null }), 'Signed off')}>
                           {d === 'keep' ? 'Keep' : d === 'change' ? 'Needs change' : 'Revoke'}
                         </button>
                       ))}

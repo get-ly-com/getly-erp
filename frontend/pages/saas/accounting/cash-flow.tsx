@@ -7,6 +7,8 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { styles as k } from '@/components/AccountingKit';
+import { BarChart } from '@/components/ui/DataViz';
 
 export default function CashFlowPage() {
   return <AppShell><CashFlow /></AppShell>;
@@ -43,9 +45,9 @@ function CashFlow() {
   return (
     <div className="stack">
       <AccountingNav />
-      <div className="row">
-        <button className={tab === 'statement' ? 'primary' : ''} onClick={() => setTab('statement')}>Statement of cash flows</button>
-        <button className={tab === 'forecast' ? 'primary' : ''} onClick={() => setTab('forecast')}>13-week cash forecast</button>
+      <div className="tabs" role="tablist" aria-label="Cash flow">
+        <button role="tab" aria-selected={tab === 'statement'} className={tab === 'statement' ? 'active' : ''} onClick={() => setTab('statement')}>Statement of cash flows</button>
+        <button role="tab" aria-selected={tab === 'forecast'} className={tab === 'forecast' ? 'active' : ''} onClick={() => setTab('forecast')}>13-week cash forecast</button>
       </div>
       {tab === 'statement' ? <StatementView /> : <ForecastView />}
     </div>
@@ -98,7 +100,7 @@ function StatementView() {
         <label>To <input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>
         <button onClick={() => window.print()}>Print</button>
       </div>
-      {error && <ErrorNotice message={error} onRetry={load} />}
+      {error && <ErrorNotice title="Cash flow statement didn’t load" message={error} onRetry={load} />}
       {!data ? <SkeletonTable rows={10} columns={2} /> : (
         <>
           <div className="card">
@@ -117,7 +119,7 @@ function StatementView() {
                 <tr><td>Cash per ledger at the end of the period</td><td className="num">{money(data.closing_cash)}</td></tr>
                 <tr>
                   <td>Reconciliation difference</td>
-                  <td className="num" style={{ color: Number(data.reconciliation_difference) === 0 ? undefined : 'crimson' }}>
+                  <td className="num" style={{ color: Number(data.reconciliation_difference) === 0 ? undefined : 'var(--danger)' }}>
                     {money(data.reconciliation_difference)}{Number(data.reconciliation_difference) === 0 ? ' (balanced)' : ''}
                   </td>
                 </tr>
@@ -218,6 +220,7 @@ function ForecastView() {
   });
 
   const remove = (id: string) => run(async () => {
+    if (!window.confirm('Remove this adjustment from the forecast?')) return;
     try {
       await rpc('accounting', 'delete_cash_forecast_adjustment', { p_id: id });
       toast.success('Adjustment removed');
@@ -227,42 +230,57 @@ function ForecastView() {
     }
   });
 
-  if (!data) return error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={13} columns={9} />;
+  if (!data) return error ? <ErrorNotice title="Cash forecast didn’t load" message={error} onRetry={load} /> : <SkeletonTable rows={13} columns={9} />;
 
   const low = data.lowest;
+  const shortWeeks = data.weeks.filter((w) => Number(w.closing) < 0);
   return (
     <div className="stack">
-      {error && <ErrorNotice message={error} onRetry={load} />}
+      {error && <ErrorNotice title="Cash forecast didn’t load" message={error} onRetry={load} />}
+      {shortWeeks.length > 0 && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            <li>Cash goes below zero in {shortWeeks.length} of 13 {shortWeeks.length === 1 ? 'week' : 'weeks'}, first in week {shortWeeks[0].week} (from {formatDate(shortWeeks[0].start)}). Chase receipts, delay payments or add funding below.</li>
+          </ul>
+        </div>
+      )}
+      {shortWeeks.length === 0 && data.weeks.length > 0 && (
+        <div className="card">
+          <BarChart label="Closing cash by week" rows={data.weeks.map((w) => ({ key: String(w.week), label: `W${w.week}`, value: Number(w.closing) }))}
+            fmt={(n) => money(n)} summary={low ? <>Lowest {money(low.closing)} in week {low.week}</> : undefined} />
+        </div>
+      )}
       <div className="card">
         <h2>13-week cash forecast</h2>
         <p className="muted">{formatDate(data.start)} to {formatDate(data.end)} · {data.currency}. Starts from today's cash of {money(data.opening_cash)}.
           Customer and supplier balances are placed in the week they fall due (overdue items in week 1). Payroll is estimated
           at {money(data.payroll_estimate)} a month from recent pay runs.</p>
         {low && (
-          <p style={{ color: Number(low.closing) < 0 ? 'crimson' : undefined }}>
+          <p style={{ color: Number(low.closing) < 0 ? 'var(--danger)' : undefined }}>
             Lowest point: <strong>{money(low.closing)}</strong> in week {low.week} (from {formatDate(low.start)}).
           </p>
         )}
-        <div style={{ overflowX: 'auto' }}>
-          <table>
+        <div className="table-wrap">
+          <table className={k.collapse}>
             <thead>
-              <tr><th>Week</th><th className="num">Opening</th><th className="num">Customer receipts</th><th className="num">Recurring invoices</th>
-                <th className="num">Supplier payments</th><th className="num">Lease payments</th><th className="num">Payroll</th>
-                <th className="num">Adjustments</th><th className="num">Net</th><th className="num">Closing</th></tr>
+              <tr><th>Week</th><th className={`num ${k.lo}`}>Opening</th><th className="num">Customer receipts</th><th className={`num ${k.lo}`}>Recurring invoices</th>
+                <th className="num">Supplier payments</th><th className={`num ${k.lo}`}>Lease payments</th><th className="num">Payroll</th>
+                <th className={`num ${k.lo}`}>Adjustments</th><th className="num">Net</th><th className="num">Closing</th></tr>
             </thead>
             <tbody>
               {data.weeks.map((w) => (
                 <tr key={w.week} style={low && low.week === w.week ? { fontWeight: 600 } : undefined}>
                   <td>{w.week} · {formatDate(w.start)}</td>
-                  <td className="num">{money(w.opening)}</td>
+                  <td className={`num ${k.lo}`}>{money(w.opening)}</td>
                   <td className="num">{money(w.receipts)}</td>
-                  <td className="num">{money(w.recurring)}</td>
+                  <td className={`num ${k.lo}`}>{money(w.recurring)}</td>
                   <td className="num">{money(w.payables)}</td>
-                  <td className="num">{money(w.leases)}</td>
+                  <td className={`num ${k.lo}`}>{money(w.leases)}</td>
                   <td className="num">{money(w.payroll)}</td>
-                  <td className="num">{money(w.manual)}</td>
+                  <td className={`num ${k.lo}`}>{money(w.manual)}</td>
                   <td className="num">{money(w.net)}</td>
-                  <td className="num" style={{ color: Number(w.closing) < 0 ? 'crimson' : undefined }}>{money(w.closing)}</td>
+                  <td className="num" style={{ color: Number(w.closing) < 0 ? 'var(--danger)' : undefined }}>{money(w.closing)}</td>
                 </tr>
               ))}
             </tbody>
@@ -277,7 +295,7 @@ function ForecastView() {
           <label>Date <input type="date" value={onDate} onChange={(e) => setOnDate(e.target.value)} /></label>
           <label>Description <input value={description} maxLength={200} onChange={(e) => setDescription(e.target.value)} /></label>
           <label>Amount <input type="number" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} /></label>
-          <button className="primary" disabled={busy || !description.trim() || !Number(amount)} onClick={add}>Add</button>
+          <button disabled={busy || !description.trim() || !Number(amount)} onClick={add}>Add adjustment</button>
         </div>
         {data.adjustments.length > 0 && (
           <table>
@@ -286,7 +304,7 @@ function ForecastView() {
               {data.adjustments.map((a) => (
                 <tr key={a.id}>
                   <td>{formatDate(a.on_date)}</td><td>{a.description}</td><td className="num">{money(a.amount)}</td>
-                  <td><button disabled={busy} onClick={() => remove(a.id)}>Remove</button></td>
+                  <td><button className="small ghost" disabled={busy} onClick={() => remove(a.id)} aria-label={`Remove ${a.description}`}>Remove</button></td>
                 </tr>
               ))}
             </tbody>

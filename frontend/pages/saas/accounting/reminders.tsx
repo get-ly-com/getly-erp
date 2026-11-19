@@ -12,6 +12,8 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/reminders.module.css';
+import k from '@/styles/accounting.module.css';
+import Segmented from '@/components/ui/Segmented';
 
 export default function Reminders() {
   return <AppShell><RemindersApp /></AppShell>;
@@ -41,6 +43,7 @@ function RemindersApp() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
   const [preview, setPreview] = useState<Upcoming | null>(null);
+  const [logShow, setLogShow] = useState<'all' | 'failed'>('all');
 
   const load = useCallback(async () => {
     try {
@@ -54,13 +57,15 @@ function RemindersApp() {
     <PageHead title="Automatic reminders" line="Customers get a polite email before an invoice is due, on the day, and on each follow-up step after, with a link to pay online. You don’t have to remember to chase." />
   );
 
-  if (error) return <div className="stack"><AccountingNav />{head}<div className="card"><EmptyState icon="error" title="Reminders didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><AccountingNav />{head}<ErrorNotice title="Reminders didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><AccountingNav />{head}<SkeletonStats count={4} /><SkeletonTable rows={5} columns={5} /></div>;
 
   const noEmail = data.upcoming.filter((u) => !u.email);
   const sent = data.log.filter((l) => l.status === 'sent').length;
   const res = data.results;
   const live = data.settings.enabled && data.email_connected && !data.is_demo;
+  const failed = data.log.filter((l) => l.status === 'failed');
+  const logRows = logShow === 'failed' ? failed : data.log;
 
   return (
     <div className="stack">
@@ -68,6 +73,18 @@ function RemindersApp() {
       {head}
 
       {data.is_demo && <p className="notice">This is the demo account, so reminders are never actually emailed. Everything else here works as it would for your company.</p>}
+
+      {(failed.length > 0 || noEmail.length > 0 || (data.settings.enabled && !data.email_connected) || !data.settings.enabled) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {!data.settings.enabled && <li>Reminders are <b>off</b>, so nobody is chased automatically. Turn them on in the settings below.</li>}
+            {data.settings.enabled && !data.email_connected && <li>Reminders are on but email sending is <b>not connected</b>, so nothing goes out yet.</li>}
+            {failed.length > 0 && <li><b>{failed.length}</b> {failed.length === 1 ? 'reminder was' : 'reminders were'} not sent. <button type="button" className="link" onClick={() => setLogShow('failed')}>Show them</button></li>}
+            {noEmail.length > 0 && <li><b>{noEmail.length}</b> planned {noEmail.length === 1 ? 'reminder has' : 'reminders have'} no customer email. <Link href="/saas/accounting/customers">Add emails</Link></li>}
+          </ul>
+        </div>
+      )}
 
       <div className="stats">
         <div className="card"><div className="stat-label">Status</div><div className="stat-value">{live ? 'On' : data.settings.enabled ? 'On, not sending yet' : 'Off'}</div><span className="muted">{live ? `Sending about ${data.settings.send_hour}:00 UTC daily` : data.settings.enabled ? 'See the checklist below' : 'Turn on below'}</span></div>
@@ -112,18 +129,18 @@ function RemindersApp() {
           ? <EmptyState compact tone="done" icon="check" title="Nothing to send" line="No open invoice reaches a reminder step in the next 14 days." />
           : (
             <div className="table-wrap">
-              <table>
-                <thead><tr><th>Sends</th><th>Invoice</th><th>Customer</th><th>Reminder</th><th className="num">Owed</th><th>To</th><th /></tr></thead>
+              <table className={k.collapse}>
+                <thead><tr><th>Sends</th><th>Invoice</th><th>Customer</th><th className={k.lo}>Reminder</th><th className="num">Owed</th><th>To</th><th /></tr></thead>
                 <tbody>
                   {data.upcoming.map((u) => (
                     <tr key={u.invoice_id}>
                       <td>{day(u.send_on)}{u.catching_up && <div className="muted small">next run</div>}</td>
                       <td><strong>{u.number}</strong><div className="muted small">due {day(u.due)}</div></td>
                       <td>{u.customer}</td>
-                      <td>{u.step_label}</td>
+                      <td className={k.lo}>{u.step_label}</td>
                       <td className="num">{amount(u.amount, u.currency)}</td>
                       <td>{u.email || <span className="badge failed">No email</span>}</td>
-                      <td><button className="small" onClick={() => setPreview(u)}>Preview</button></td>
+                      <td><button className="small" aria-label={`Preview reminder for ${u.number}`} onClick={() => setPreview(u)}>Preview</button></td>
                     </tr>
                   ))}
                 </tbody>
@@ -134,19 +151,25 @@ function RemindersApp() {
 
       <section className="card">
         <h3 className={r.title}>Sent</h3>
+        {failed.length > 0 && (
+          <div className={k.listBar}>
+            <Segmented label="Show sent reminders" size="sm" value={logShow} onChange={setLogShow}
+              options={[{ value: 'all', label: `All ${data.log.length}` }, { value: 'failed', label: `Not sent ${failed.length}` }]} />
+          </div>
+        )}
         {data.log.length === 0
           ? <p className="muted" style={{ margin: 0 }}>No reminders have gone out yet.</p>
           : (
             <div className="table-wrap">
-              <table>
-                <thead><tr><th>When</th><th>Invoice</th><th>Reminder</th><th>To</th><th>Status</th></tr></thead>
+              <table className={k.collapse}>
+                <thead><tr><th>When</th><th>Invoice</th><th className={k.lo}>Reminder</th><th className={k.lo}>To</th><th>Status</th></tr></thead>
                 <tbody>
-                  {data.log.map((l) => (
+                  {logRows.map((l) => (
                     <tr key={l.id}>
                       <td>{day(l.sent_at || l.created_at)}</td>
                       <td>{l.number}</td>
-                      <td>{l.step_label}</td>
-                      <td>{l.to_address}</td>
+                      <td className={k.lo}>{l.step_label}</td>
+                      <td className={k.lo}>{l.to_address}</td>
                       <td><span className={`badge ${STATUS[l.status].badge}`}>{STATUS[l.status].label}</span>{l.error && <div className="muted small">{plainError(l.error)}</div>}</td>
                     </tr>
                   ))}

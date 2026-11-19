@@ -3,7 +3,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import {
-  Amount, CreateMenu, DrawerActions, DrawerHero, DrawerSection, Facts, FilterPills, PageHead, StatusPill,
+  Amount, CreateMenu, DrawerActions, DrawerHero, DrawerSection, Facts, PageHead, StatusPill,
   isOverdue, rowOpener, shownStatus, styles
 } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
@@ -22,6 +22,8 @@ import { api, formatDate, money, today } from '@/lib/api';
 import { usePrefill } from '@/lib/prefill';
 import useSubmit from '@/lib/useSubmit';
 import PreparedNote from '@/components/PreparedNote';
+import Segmented from '@/components/ui/Segmented';
+import k from '@/styles/accounting.module.css';
 
 const blankLine = { description: '', quantity: '1', unit_price: '', tax_rate_id: '' };
 // New lines start on the company's standard rate (the highest active one, e.g. UAE VAT 5%) so tax is not forgotten
@@ -74,6 +76,7 @@ function AccountingApp() {
   const canEdit = account?.canEdit !== false;
   const [tab, setTab] = useState<'invoices' | 'expenses'>('invoices');
   const [filter, setFilter] = useState<Filter>('all');
+  const [q, setQ] = useState('');
   const [invoices, setInvoices] = useState<any[]>([]);
   const [expenses, setExpenses] = useState<any[]>([]);
   const [summary, setSummary] = useState<any>(null);
@@ -179,7 +182,8 @@ function AccountingApp() {
     open();
   };
 
-  const shown = invoices.filter(FILTERS[filter]);
+  const needle = q.trim().toLowerCase();
+  const shown = invoices.filter(FILTERS[filter]).filter((invoice) => !needle || [invoice.invoice_number, invoice.customer_name].some((v) => String(v || '').toLowerCase().includes(needle)));
   const counts = (Object.keys(FILTERS) as Filter[]).reduce((all, key) => ({ ...all, [key]: invoices.filter(FILTERS[key]).length }), {} as Record<Filter, number>);
   const listCurrency = sharedCurrency(shown);
   const openInvoice = invoices.find((invoice) => invoice.id === openId);
@@ -213,35 +217,41 @@ function AccountingApp() {
         </div>
       )}
 
+      {!loading && (counts.overdue > 0 || counts.draft > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {counts.overdue > 0 && <li><b>{counts.overdue}</b> {counts.overdue === 1 ? 'invoice is' : 'invoices are'} overdue. <button type="button" className="link" onClick={() => { setTab('invoices'); setFilter('overdue'); }}>Chase them</button></li>}
+            {counts.draft > 0 && <li><b>{counts.draft}</b> draft {counts.draft === 1 ? 'invoice hasn’t' : 'invoices haven’t'} been sent. <button type="button" className="link" onClick={() => { setTab('invoices'); setFilter('draft'); }}>Review drafts</button></li>}
+          </ul>
+        </div>
+      )}
+
       <div className="tabs">
         <button className={tab === 'invoices' ? 'active' : ''} onClick={() => setTab('invoices')}>Invoices</button>
         <button className={tab === 'expenses' ? 'active' : ''} onClick={() => setTab('expenses')}>Expenses</button>
       </div>
 
       {tab === 'invoices' && !loading && invoices.length > 0 && (
-        <FilterPills<Filter>
-          label="Show invoices"
-          value={filter}
-          onChange={setFilter}
-          options={[
-            { id: 'all', label: 'All', count: counts.all },
-            { id: 'draft', label: 'Drafts', count: counts.draft },
-            { id: 'unpaid', label: 'Awaiting payment', count: counts.unpaid },
-            { id: 'overdue', label: 'Overdue', count: counts.overdue },
-            { id: 'paid', label: 'Paid', count: counts.paid }
-          ]}
-        />
+        <div className={k.listBar}>
+          <label className={k.search}><span className="sr-only">Search invoices</span>
+            <input type="search" placeholder="Search invoice number or customer" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+          <Segmented<Filter> label="Show invoices" size="sm" value={filter} onChange={setFilter} options={[
+            { value: 'all', label: `All ${counts.all}` }, { value: 'draft', label: `Drafts ${counts.draft}` },
+            { value: 'unpaid', label: `Awaiting payment ${counts.unpaid}` }, { value: 'overdue', label: `Overdue ${counts.overdue}` }, { value: 'paid', label: `Paid ${counts.paid}` }]} />
+        </div>
       )}
 
       {!loading && tab === 'invoices' && <p className="sr-only" role="status" aria-live="polite">{`${shown.length} ${shown.length === 1 ? 'invoice' : 'invoices'}`}</p>}
       {loading ? <SkeletonTable rows={7} columns={6} /> : tab === 'invoices' ? (
         shown.length === 0 ? (
+          needle ? <div className="card"><EmptyState compact icon="search" title="No invoices match" line="Try another search." action={{ label: 'Clear filters', onClick: () => { setQ(''); setFilter('all'); } }} /></div> :
           <div className="card"><InvoicesEmpty filter={filter} hasAny={invoices.length > 0} onNew={canEdit ? newInvoice : undefined} onAll={() => setFilter('all')} /></div>
         ) : (
           <div className="card table-wrap">
-            <table>
+            <table className={k.collapse}>
               <thead>
-                <tr><th>Invoice</th><th>Customer</th><th>Due</th><th>Status</th><th className="num">Amount</th><th className="num">Balance</th><th /></tr>
+                <tr><th>Invoice</th><th>Customer</th><th className={k.lo}>Due</th><th>Status</th><th className={`num ${k.lo}`}>Amount</th><th className="num">Balance</th><th /></tr>
               </thead>
               <tbody>
                 {shown.map((invoice) => {
@@ -253,12 +263,12 @@ function AccountingApp() {
                         <span className={styles.rowSub}>{formatDate(invoice.invoice_date)}</span>
                       </td>
                       <td className="wrap">{invoice.customer_name}</td>
-                      <td>
+                      <td className={k.lo}>
                         {formatDate(invoice.due_date)}
                         {note && <span className={styles.rowSub} style={isOverdue(invoice) ? { color: 'var(--danger)' } : undefined}>{note}</span>}
                       </td>
                       <td><StatusPill status={shownStatus(invoice)} /></td>
-                      <td className="num"><Amount value={invoice.amount} currency={invoice.currency} /></td>
+                      <td className={`num ${k.lo}`}><Amount value={invoice.amount} currency={invoice.currency} /></td>
                       <td className="num">
                         {invoice.status === 'void' || invoice.status === 'draft'
                           ? null
@@ -296,16 +306,16 @@ function AccountingApp() {
         </div>
       ) : (
         <div className="card table-wrap">
-          <table>
+          <table className={k.collapse}>
             <thead>
-              <tr><th>Date</th><th>Account</th><th>Category</th><th>Description</th><th className="num">Amount</th><th /></tr>
+              <tr><th>Date</th><th className={k.lo}>Account</th><th className={k.lo}>Category</th><th>Description</th><th className="num">Amount</th><th /></tr>
             </thead>
             <tbody>
               {expenses.map((expense) => (
                 <tr key={expense.id}>
                   <td>{formatDate(expense.expense_date)}</td>
-                  <td>{expense.account ? `${expense.account.code} ${expense.account.name}` : <span className="muted">General Expenses</span>}</td>
-                  <td>{expense.category || <span className="muted">None</span>}</td>
+                  <td className={k.lo}>{expense.account ? `${expense.account.code} ${expense.account.name}` : <span className="muted">General Expenses</span>}</td>
+                  <td className={k.lo}>{expense.category || <span className="muted">None</span>}</td>
                   <td className="wrap">{expense.description || <span className="muted">None</span>}</td>
                   <td className="num"><Amount value={expense.amount} /></td>
                   <td>

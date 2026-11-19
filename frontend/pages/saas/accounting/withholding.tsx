@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
+import Segmented from '@/components/ui/Segmented';
 import ErrorNotice from '@/components/ErrorNotice';
 import FieldError from '@/components/FieldError';
 import AccountingNav from '@/components/AccountingNav';
@@ -11,6 +12,7 @@ import { downloadCsv } from '@/lib/csv';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import k from '@/styles/accounting.module.css';
 
 export default function Withholding() {
   return <AppShell><WithholdingApp /></AppShell>;
@@ -67,7 +69,22 @@ function WithholdingApp() {
       <FilterPills<Tab> label="Section" value={tab} onChange={setTab} options={[
         { id: 'pay', label: 'Pay a bill' }, { id: 'rules', label: 'Rules' }, { id: 'vendors', label: 'Vendors' },
         { id: 'certificates', label: 'Certificates' }, { id: 'remit', label: 'Pay to authority' }, { id: '1099', label: '1099' }]} />
-      <ErrorNotice message={error} onRetry={() => { load(); }} />
+      <ErrorNotice title="Withholding tax didn’t load" message={error} onRetry={() => { load(); }} />
+      {data && (() => {
+        const noCert = data.deductions.filter((d) => !d.certificate).length;
+        const noTin = data.vendors.filter((v) => v.is_1099 && !v.tin).length;
+        if (!(Number(data.unremitted) > 0) && !noCert && !noTin) return null;
+        return (
+          <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul>
+              {Number(data.unremitted) > 0 && <li><b>{money(data.unremitted)}</b> withheld but not yet paid to the tax authority. <button type="button" className="link" onClick={() => setTab('remit')}>Pay it over</button></li>}
+              {noCert > 0 && <li><b>{noCert}</b> {noCert === 1 ? 'deduction has' : 'deductions have'} no certificate issued to the vendor. <button type="button" className="link" onClick={() => setTab('certificates')}>Issue certificates</button></li>}
+              {noTin > 0 && <li><b>{noTin}</b> 1099 {noTin === 1 ? 'vendor is' : 'vendors are'} missing a TIN. <button type="button" className="link" onClick={() => setTab('vendors')}>Add them</button></li>}
+            </ul>
+          </div>
+        );
+      })()}
       {!data ? <SkeletonTable rows={6} columns={5} /> : (
         <>
           {tab === 'pay' && <PayBill data={data} canEdit={canEdit} onDone={load} />}
@@ -151,12 +168,12 @@ function PayBill({ data, canEdit, onDone }: { data: Overview; canEdit: boolean; 
       <div className="card table-wrap" aria-live="polite">
         <h2>Withholding history</h2>
         {data.deductions.length === 0 ? <EmptyState compact icon="money" title="Nothing withheld yet" line="Tax withheld from vendor payments shows here." /> : (
-          <table>
-            <thead><tr><th>Date</th><th>Bill</th><th>Vendor</th><th className="num">Settled</th><th className="num">Rate</th><th className="num">Withheld</th><th className="num">Paid</th><th>Certificate</th><th>Paid over</th></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Date</th><th className={k.lo}>Bill</th><th>Vendor</th><th className={`num ${k.lo}`}>Settled</th><th className={`num ${k.lo}`}>Rate</th><th className="num">Withheld</th><th className={`num ${k.lo}`}>Paid</th><th>Certificate</th><th>Paid over</th></tr></thead>
             <tbody>{data.deductions.map((d) => (
               <tr key={d.id}>
-                <td>{formatDate(d.pay_date)}</td><td>{d.bill_number}</td><td>{d.vendor}</td><td className="num">{money(d.gross)}</td>
-                <td className="num">{Number(d.rate)}%</td><td className="num">{money(d.wht)}</td><td className="num">{money(d.net)}</td>
+                <td>{formatDate(d.pay_date)}</td><td className={k.lo}>{d.bill_number}</td><td>{d.vendor}</td><td className={`num ${k.lo}`}>{money(d.gross)}</td>
+                <td className={`num ${k.lo}`}>{Number(d.rate)}%</td><td className="num">{money(d.wht)}</td><td className={`num ${k.lo}`}>{money(d.net)}</td>
                 <td>{d.certificate || '—'}</td><td>{d.remittance || '—'}</td>
               </tr>
             ))}</tbody>
@@ -224,7 +241,13 @@ function Rules({ data, canEdit, onDone }: { data: Overview; canEdit: boolean; on
 
 function Vendors({ data, canEdit, onDone }: { data: Overview; canEdit: boolean; onDone: () => void }) {
   const [edit, setEdit] = useState<Vendor | null>(null);
+  const [q, setQ] = useState('');
+  const [show, setShow] = useState<'all' | '1099' | 'exempt'>('all');
   const { busy, run } = useSubmit();
+  const needle = q.trim().toLowerCase();
+  const inShow = (v: Vendor, f: string) => f === 'all' ? true : f === '1099' ? v.is_1099 : v.wht_exempt;
+  const vc = (f: string) => data.vendors.filter((v) => inShow(v, f)).length;
+  const vendors = data.vendors.filter((v) => inShow(v, show) && (!needle || [v.name, v.tin, v.country, v.service_category].some((x) => String(x || '').toLowerCase().includes(needle))));
   const save = () => run(async () => {
     if (!edit) return;
     try {
@@ -238,35 +261,43 @@ function Vendors({ data, canEdit, onDone }: { data: Overview; canEdit: boolean; 
   });
   return (
     <div className="card table-wrap">
-      <table>
-        <thead><tr><th>Vendor</th><th>Type</th><th>Country</th><th>Service</th><th>Exempt</th><th>1099</th><th>TIN</th><th>Form / box</th><th /></tr></thead>
-        <tbody>{data.vendors.map((v) => edit?.id === v.id ? (
+      <div className={k.listBar}>
+        <label className={k.search}><span className="sr-only">Search vendors</span>
+          <input type="search" placeholder="Search vendor, TIN or country" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+        <Segmented label="Show vendors" size="sm" value={show} onChange={setShow} options={[
+          { value: 'all', label: `All ${vc('all')}` }, { value: '1099', label: `1099 ${vc('1099')}` }, { value: 'exempt', label: `Exempt ${vc('exempt')}` }]} />
+      </div>
+      {vendors.length === 0 ? <EmptyState compact icon="search" title="No vendors match" line="Try another search or filter." action={{ label: 'Clear filters', onClick: () => { setQ(''); setShow('all'); } }} /> : (
+      <table className={edit ? undefined : k.collapse}>
+        <thead><tr><th>Vendor</th><th>Type</th><th className={k.lo}>Country</th><th className={k.lo}>Service</th><th>Exempt</th><th>1099</th><th>TIN</th><th className={k.lo}>Form / box</th><th /></tr></thead>
+        <tbody>{vendors.map((v) => edit?.id === v.id ? (
           <tr key={v.id}>
             <td>{v.name}</td>
-            <td><select value={edit.vendor_type} onChange={(e) => setEdit({ ...edit, vendor_type: e.target.value })}>
+            <td><select aria-label="Vendor type" value={edit.vendor_type} onChange={(e) => setEdit({ ...edit, vendor_type: e.target.value })}>
               {VENDOR_TYPES.map((t) => <option key={t} value={t}>{label(t)}</option>)}</select></td>
-            <td><input maxLength={2} value={edit.country || ''} onChange={(e) => setEdit({ ...edit, country: e.target.value.toUpperCase() })} /></td>
-            <td><input value={edit.service_category || ''} onChange={(e) => setEdit({ ...edit, service_category: e.target.value })} /></td>
-            <td><input type="checkbox" checked={edit.wht_exempt} onChange={(e) => setEdit({ ...edit, wht_exempt: e.target.checked })} /></td>
-            <td><input type="checkbox" checked={edit.is_1099} onChange={(e) => setEdit({ ...edit, is_1099: e.target.checked })} /></td>
-            <td><input value={edit.tin || ''} onChange={(e) => setEdit({ ...edit, tin: e.target.value })} /></td>
-            <td>
-              <select value={edit.form_1099} onChange={(e) => setEdit({ ...edit, form_1099: e.target.value, box_1099: e.target.value === 'NEC' ? '1' : '7' })}>
+            <td className={k.lo}><input aria-label="Country" maxLength={2} value={edit.country || ''} onChange={(e) => setEdit({ ...edit, country: e.target.value.toUpperCase() })} /></td>
+            <td className={k.lo}><input aria-label="Service category" value={edit.service_category || ''} onChange={(e) => setEdit({ ...edit, service_category: e.target.value })} /></td>
+            <td><input type="checkbox" aria-label="Exempt from withholding" checked={edit.wht_exempt} onChange={(e) => setEdit({ ...edit, wht_exempt: e.target.checked })} /></td>
+            <td><input type="checkbox" aria-label="1099 vendor" checked={edit.is_1099} onChange={(e) => setEdit({ ...edit, is_1099: e.target.checked })} /></td>
+            <td><input aria-label="TIN" value={edit.tin || ''} onChange={(e) => setEdit({ ...edit, tin: e.target.value })} /></td>
+            <td className={k.lo}>
+              <select aria-label="1099 form" value={edit.form_1099} onChange={(e) => setEdit({ ...edit, form_1099: e.target.value, box_1099: e.target.value === 'NEC' ? '1' : '7' })}>
                 <option value="NEC">1099-NEC</option><option value="MISC">1099-MISC</option>
               </select>
-              <input aria-label="Box" value={edit.box_1099} onChange={(e) => setEdit({ ...edit, box_1099: e.target.value })} />
+              <input aria-label="1099 box" value={edit.box_1099} onChange={(e) => setEdit({ ...edit, box_1099: e.target.value })} />
             </td>
-            <td><div className="row-actions"><button className="primary" disabled={busy} onClick={save}>Save</button><button onClick={() => setEdit(null)}>Cancel</button></div></td>
+            <td><div className="row-actions"><button className="small primary" disabled={busy} onClick={save}>Save</button><button className="small" onClick={() => setEdit(null)}>Cancel</button></div></td>
           </tr>
         ) : (
           <tr key={v.id}>
-            <td>{v.name}</td><td>{label(v.vendor_type)}</td><td>{v.country || ''}</td><td>{v.service_category || ''}</td>
+            <td>{v.name}</td><td>{label(v.vendor_type)}</td><td className={k.lo}>{v.country || ''}</td><td className={k.lo}>{v.service_category || ''}</td>
             <td>{v.wht_exempt ? 'Yes' : ''}</td><td>{v.is_1099 ? 'Yes' : ''}</td><td>{v.tin || ''}</td>
-            <td>{v.is_1099 ? `${v.form_1099} box ${v.box_1099}` : ''}</td>
-            <td>{canEdit && <button onClick={() => setEdit(v)}>Edit</button>}</td>
+            <td className={k.lo}>{v.is_1099 ? `${v.form_1099} box ${v.box_1099}` : ''}</td>
+            <td>{canEdit && <button className="small" onClick={() => setEdit(v)} aria-label={`Edit tax details for ${v.name}`}>Edit</button>}</td>
           </tr>
         ))}</tbody>
       </table>
+      )}
     </div>
   );
 }

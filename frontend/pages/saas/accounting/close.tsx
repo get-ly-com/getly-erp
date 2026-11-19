@@ -7,6 +7,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import k from '@/styles/accounting.module.css';
 
 export default function ClosePage() {
   return <AppShell><MonthEndClose /></AppShell>;
@@ -86,6 +87,10 @@ function MonthEndClose() {
   const period = data.period;
   const closed = period?.status === 'closed';
   const c = data.counts;
+  const recsLeft = c.recs - c.recs_reviewed;
+  const tasksLeft = c.tasks - c.tasks_reviewed;
+  const fluxLeft = c.flagged - c.flagged_explained;
+  const stale = data.recs.filter((r) => r.stale).length;
 
   return (
     <div className="stack">
@@ -103,16 +108,28 @@ function MonthEndClose() {
 
       {error && <ErrorNotice message={error} onRetry={load} />}
 
+      {period && !closed && (tasksLeft > 0 || recsLeft > 0 || fluxLeft > 0 || stale > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention before you can close</strong>
+          <ul>
+            {tasksLeft > 0 && <li><b>{tasksLeft}</b> checklist {tasksLeft === 1 ? 'task is' : 'tasks are'} not reviewed yet. <button type="button" className="link" onClick={() => setTab('tasks')}>Show checklist</button></li>}
+            {recsLeft > 0 && <li><b>{recsLeft}</b> {recsLeft === 1 ? 'reconciliation is' : 'reconciliations are'} not reviewed yet. <button type="button" className="link" onClick={() => setTab('recs')}>Show reconciliations</button></li>}
+            {stale > 0 && <li><b>{stale}</b> prepared {stale === 1 ? 'reconciliation has' : 'reconciliations have'} a changed balance and must be prepared again.</li>}
+            {fluxLeft > 0 && <li><b>{fluxLeft}</b> flagged {fluxLeft === 1 ? 'change needs' : 'changes need'} an explanation. <button type="button" className="link" onClick={() => setTab('flux')}>Show flux</button></li>}
+          </ul>
+        </div>
+      )}
+
       <div className="card stack">
         {!period ? (
           <div>
             <p>This month has no close yet. Starting it creates the standard checklist for your team.</p>
-            <button type="button" disabled={busy} onClick={() => act('close_start_period', { p_month: `${month}-01` }, 'Close started')}>Start close for this month</button>
+            <button type="button" className="primary" disabled={busy} onClick={() => act('close_start_period', { p_month: `${month}-01` }, 'Close started')}>Start close for this month</button>
           </div>
         ) : (
           <>
             <h2>{closed ? 'Closed' : 'In progress'}: {data.progress}% complete</h2>
-            <div style={{ background: 'var(--border)', borderRadius: 6, height: 10 }}>
+            <div role="progressbar" aria-label="Close progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={data.progress} style={{ background: 'var(--border)', borderRadius: 6, height: 10 }}>
               <div style={{ width: `${data.progress}%`, background: closed ? 'var(--success)' : 'var(--primary)', height: 10, borderRadius: 6 }} />
             </div>
             <p className="muted">
@@ -121,11 +138,11 @@ function MonthEndClose() {
             {closed ? (
               <p>Closed by {who(period.closed_by)} on {formatDate(period.closed_at)}.{' '}
                 <button type="button" className="ghost small" disabled={busy}
-                  onClick={() => act('close_reopen', { p_period: period.id }, 'Period reopened. Move the lock date back on the Lock date page if you need to post.')}>Reopen</button></p>
+                  onClick={() => window.confirm('Reopen this month? It will need to be reviewed and closed again.') && act('close_reopen', { p_period: period.id }, 'Period reopened. Move the lock date back on the Lock date page if you need to post.')}>Reopen</button></p>
             ) : (
               <div>
-                <button type="button" disabled={busy || !data.ready}
-                  onClick={() => act('close_complete', { p_period: period.id }, 'Month closed and ledger locked')}>Complete close and lock the ledger</button>
+                <button type="button" className="primary" disabled={busy || !data.ready}
+                  onClick={() => window.confirm('Complete the close and lock the ledger through this month?') && act('close_complete', { p_period: period.id }, 'Month closed and ledger locked')}>Complete close and lock the ledger</button>
                 {!data.ready && <span className="muted"> Every task and reconciliation must be reviewed and every flagged change explained first.</span>}
               </div>
             )}
@@ -133,10 +150,10 @@ function MonthEndClose() {
         )}
       </div>
 
-      <div className="actions">
-        <button type="button" className={tab === 'tasks' ? '' : 'ghost'} onClick={() => setTab('tasks')}>Checklist</button>
-        <button type="button" className={tab === 'recs' ? '' : 'ghost'} onClick={() => setTab('recs')}>Reconciliations</button>
-        <button type="button" className={tab === 'flux' ? '' : 'ghost'} onClick={() => setTab('flux')}>Flux analysis</button>
+      <div className="tabs" role="tablist" aria-label="Close sections">
+        {([['tasks', `Checklist ${c.tasks_reviewed}/${c.tasks}`], ['recs', `Reconciliations ${c.recs_reviewed}/${c.recs}`], ['flux', `Flux analysis${c.flagged ? ` ${c.flagged_explained}/${c.flagged}` : ''}`]] as const).map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>{label}</button>
+        ))}
       </div>
 
       {tab === 'tasks' && period && (
@@ -200,10 +217,10 @@ function MonthEndClose() {
                   <tr key={r.code}>
                     <td>{r.code} {r.name}</td>
                     <td className="num">{money(r.ledger_balance)}</td>
-                    <td className="num"><input type="number" step="0.01" value={sup} disabled={!period || closed}
+                    <td className="num"><input type="number" step="0.01" aria-label={`Supporting balance for ${r.code} ${r.name}`} value={sup} disabled={!period || closed}
                       onChange={(e) => setSupport({ ...support, [r.code]: e.target.value })} /></td>
                     <td className="num">{diff === null ? '' : money(diff)}</td>
-                    <td><input value={recNotes[r.code] || ''} disabled={!period || closed}
+                    <td><input aria-label={`Notes for ${r.code} ${r.name}`} value={recNotes[r.code] || ''} disabled={!period || closed}
                       onChange={(e) => setRecNotes({ ...recNotes, [r.code]: e.target.value })} /></td>
                     <td>{r.stale ? 'Balance changed, prepare again' : r.status === 'not_started' ? 'Not started' : r.status === 'prepared' ? `Prepared by ${who(r.prepared_by)}` : `Reviewed by ${who(r.reviewed_by)}`}</td>
                     <td>
@@ -233,9 +250,9 @@ function MonthEndClose() {
             <button type="button" className="ghost small" disabled={busy}
               onClick={() => act('close_save_settings', { p_flux_pct: Number(thPct) / 100, p_flux_abs: Number(thAbs) }, 'Thresholds saved')}>Save thresholds</button>
           </div>
-          <table>
-            <thead><tr><th>Account</th><th className="num">This month</th><th className="num">Last month</th><th className="num">Change</th>
-              <th className="num">Same month last year</th><th className="num">Change</th><th>Explanation</th></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Account</th><th className="num">This month</th><th className={`num ${k.lo}`}>Last month</th><th className="num">Change</th>
+              <th className={`num ${k.lo}`}>Same month last year</th><th className={`num ${k.lo}`}>Change</th><th>Explanation</th></tr></thead>
             <tbody>
               {['balance_sheet', 'profit_and_loss'].map((sec) => [
                 <tr key={sec}><td colSpan={7}><strong>{sec === 'balance_sheet' ? 'Balance sheet' : 'Profit and loss'}</strong></td></tr>,
@@ -243,14 +260,14 @@ function MonthEndClose() {
                   <tr key={f.code} style={f.flagged && !f.explanation ? { background: 'var(--warning-bg)' } : undefined}>
                     <td>{f.flagged ? 'Flagged: ' : ''}{f.code} {f.name}</td>
                     <td className="num">{money(f.current)}</td>
-                    <td className="num">{money(f.prior_month)}</td>
+                    <td className={`num ${k.lo}`}>{money(f.prior_month)}</td>
                     <td className="num">{money(f.change_pm)} <span className="muted">{pct(f.pct_pm)}</span></td>
-                    <td className="num">{money(f.prior_year)}</td>
-                    <td className="num">{money(f.change_py)} <span className="muted">{pct(f.pct_py)}</span></td>
+                    <td className={`num ${k.lo}`}>{money(f.prior_year)}</td>
+                    <td className={`num ${k.lo}`}>{money(f.change_py)} <span className="muted">{pct(f.pct_py)}</span></td>
                     <td>
                       {f.flagged || f.explanation ? (
                         <div className="actions">
-                          <input value={explain[f.code] || ''} disabled={!period || closed} placeholder={f.flagged ? 'Required' : ''}
+                          <input aria-label={`Explanation for ${f.code} ${f.name}`} value={explain[f.code] || ''} disabled={!period || closed} placeholder={f.flagged ? 'Required' : ''}
                             onChange={(e) => setExplain({ ...explain, [f.code]: e.target.value })} />
                           {period && !closed && <button type="button" className="ghost small" disabled={busy || (explain[f.code] || '') === (f.explanation || '')}
                             onClick={() => act('close_explain_flux', { p_period: period.id, p_code: f.code, p_explanation: explain[f.code] || '' }, 'Explanation saved')}>Save</button>}

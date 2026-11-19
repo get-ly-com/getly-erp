@@ -3,6 +3,10 @@ import AccountingNav from '@/components/AccountingNav';
 import { Amount, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import { ShareBar } from '@/components/ui/DataViz';
+import k from '@/styles/accounting.module.css';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -22,6 +26,8 @@ function AwardsApp() {
   const [editing, setEditing] = useState<any | null>(null);
   const [paying, setPaying] = useState<any | null>(null);
   const { busy, run } = useSubmit();
+  const [filter, setFilter] = useState<string>('all');
+  const [q, setQ] = useState('');
 
   const load = async () => {
     try { setData(await rpc('accounting', 'ps_awards_list')); setError(''); } catch (err: any) { setError(err.message); }
@@ -63,6 +69,11 @@ function AwardsApp() {
   const awards: any[] = data?.awards || [];
   const total = awards.filter((a) => a.status !== 'cancelled').reduce((n, a) => n + Number(a.amount), 0);
   const paid = awards.reduce((n, a) => n + Number(a.paid), 0);
+  const unpaid = awards.filter((a) => a.status === 'awarded');
+  const count = (st: string) => st === 'all' ? awards.length : awards.filter((a) => a.status === st).length;
+  const needle = q.trim().toLowerCase();
+  const shown = awards.filter((a) => (filter === 'all' || a.status === filter)
+    && (!needle || [a.number, a.recipient, a.purpose, a.programme, a.fund].some((v) => String(v || '').toLowerCase().includes(needle))));
 
   return (
     <div className="stack">
@@ -70,7 +81,7 @@ function AwardsApp() {
       <PageHead title="Grants we award" line="Grants paid out to community groups, businesses and residents. Each payment is checked against the fund’s budget and posted to the books.">
         {data?.can_edit && data.funds.length > 0 && <button className="primary" onClick={() => setEditing(blank())}>Award a grant</button>}
       </PageHead>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice title="Grants didn’t load" message={error} onRetry={load} />}
 
       {data && (
         <div className="card stack">
@@ -97,24 +108,40 @@ function AwardsApp() {
             <div className="card"><span className="muted small">Paid</span><strong style={{ display: 'block', fontSize: 'var(--text-xl)' }}><Amount value={paid} /></strong></div>
             <div className="card"><span className="muted small">Still to pay</span><strong style={{ display: 'block', fontSize: 'var(--text-xl)' }}><Amount value={total - paid} /></strong></div>
           </div>
+          {total > 0 && <ShareBar title="Awarded grants" total={total} parts={[{ label: 'Paid', amount: paid, tone: 'good' }, { label: 'Still to pay', amount: Math.max(total - paid, 0), tone: 'warn' }]} fmt={(v) => v.toLocaleString(undefined, { maximumFractionDigits: 0 })} />}
+          {unpaid.length > 0 && (
+            <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+              <strong>Needs attention</strong>
+              <ul><li><b>{unpaid.length}</b> {unpaid.length === 1 ? 'grant is' : 'grants are'} awarded but not fully paid. <button type="button" className="link" onClick={() => setFilter('awarded')}>Show them</button></li></ul>
+            </div>
+          )}
           <div className="card table-wrap">
-            <table>
-              <thead><tr><th>Number</th><th>Recipient</th><th>Purpose</th><th>Fund</th><th>Awarded</th><th>Paid</th><th>Status</th><th /></tr></thead>
-              <tbody>{awards.map((a) => (
+            <div className={k.listBar}>
+              <label className={k.search}><span className="sr-only">Search grants</span>
+                <input type="search" placeholder="Search number, recipient or purpose" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+              <Segmented label="Show grants" size="sm" value={filter} onChange={setFilter} options={[
+                { value: 'all', label: `All ${count('all')}` }, { value: 'awarded', label: `To pay ${count('awarded')}` },
+                { value: 'paid', label: `Paid ${count('paid')}` }, { value: 'cancelled', label: `Cancelled ${count('cancelled')}` }]} />
+            </div>
+            {shown.length === 0 ? <EmptyState compact icon="search" title="No grants match" line="Try another search or status." action={{ label: 'Clear filters', onClick: () => { setQ(''); setFilter('all'); } }} /> : (
+            <table className={k.collapse}>
+              <thead><tr><th>Number</th><th>Recipient</th><th className={k.lo}>Purpose</th><th className={k.lo}>Fund</th><th>Awarded</th><th className={k.lo}>Paid</th><th>Status</th><th /></tr></thead>
+              <tbody>{shown.map((a) => (
                 <tr key={a.id}>
                   <td><strong>{a.number}</strong><div className="muted small">{formatDate(a.awarded_on)}</div></td>
                   <td>{a.recipient}{a.recipient_kind === 'individual' && <div className="muted small">Individual</div>}</td>
-                  <td>{a.purpose}{a.programme && <div className="muted small">{a.programme}</div>}</td>
-                  <td>{a.fund}<div className="muted small">{a.account}</div></td>
+                  <td className={k.lo}>{a.purpose}{a.programme && <div className="muted small">{a.programme}</div>}</td>
+                  <td className={k.lo}>{a.fund}<div className="muted small">{a.account}</div></td>
                   <td><Amount value={a.amount} /></td>
-                  <td><Amount value={a.paid} blankZero /></td>
+                  <td className={k.lo}><Amount value={a.paid} blankZero /></td>
                   <td><span className={`badge ${a.status === 'paid' ? 'success' : a.status === 'cancelled' ? 'danger' : ''}`}>{a.status === 'paid' ? 'Paid' : a.status === 'cancelled' ? 'Cancelled' : 'Awarded'}</span>{!a.is_public && <div className="muted small">Not public</div>}</td>
                   <td>{data.can_edit && <div className="actions">
-                    {a.status === 'awarded' && <button className="ghost" onClick={() => setPaying({ id: a.id, number: a.number, recipient: a.recipient, amount: String(Number(a.amount) - Number(a.paid)), bank: data.banks[0]?.id || '', date: today() })}>Pay</button>}
+                    {a.status === 'awarded' && <button className="ghost" aria-label={`Pay ${a.number}`} onClick={() => setPaying({ id: a.id, number: a.number, recipient: a.recipient, amount: String(Number(a.amount) - Number(a.paid)), bank: data.banks[0]?.id || '', date: today() })}>Pay</button>}
                     <button className="ghost" onClick={() => setEditing({ ...a })}>Edit</button></div>}</td>
                 </tr>
               ))}</tbody>
             </table>
+            )}
           </div>
         </>
       )}

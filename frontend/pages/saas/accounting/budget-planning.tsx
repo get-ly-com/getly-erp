@@ -3,6 +3,8 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import { Tabs, useAccountingData, useAction } from '@/components/IndustryKit';
+import ErrorNotice from '@/components/ErrorNotice';
+import kit from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -24,15 +26,27 @@ function PlanningApp() {
   const [rules, setRules] = useState<any[] | null>(null);
   const [transfer, setTransfer] = useState<any | null>(null);
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={5} columns={6} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Budget planning didn’t load" message={error} onRetry={reload} /> : <SkeletonTable rows={5} columns={6} />}</div>;
   const fy = data.fiscal_year;
   const lineLabel = (l: any) => `${l.fiscal_year} · ${l.fund} · ${l.account} (${money(l.available)} free)`;
   const years = (p: any) => Array.from({ length: Math.max(0, Number(p.end_fy) - Number(p.start_fy) + 1) }, (_, i) => Number(p.start_fy) + i);
+
+  const mine = data.transfers.filter((t: any) => t.can_decide);
+  const unadopted = data.projects.filter((p: any) => p.phases.some((h: any) => Number(h.fiscal_year) === Number(fy) && !h.adopted && Number(h.amount) > 0));
 
   return (
     <div className="stack">
       <AccountingNav />
       <PageHead title="Multi-year budgets and transfers" line="Capital projects phased over several years, carry-forward of unspent money, and budget transfers with approvals." />
+      {(mine.length > 0 || unadopted.length > 0) && (
+        <div className={`card ${kit.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {mine.length > 0 && <li>{mine.length} budget transfer{mine.length === 1 ? '' : 's'} waiting for your approval <button type="button" className="small ghost" onClick={() => setTab('transfers')}>Review</button></li>}
+            {unadopted.length > 0 && <li>{unadopted.length} capital project{unadopted.length === 1 ? ' has' : 's have'} {fy} money not yet in the budget <button type="button" className="small ghost" onClick={() => setTab('projects')}>See projects</button></li>}
+          </ul>
+        </div>
+      )}
       <Tabs value={tab} onChange={setTab} options={[['projects', 'Capital projects'], ['carry', 'Carry forward'], ['transfers', 'Transfers']]} />
 
       {tab === 'projects' && <>
@@ -121,15 +135,15 @@ function PlanningApp() {
           </form>
         )}
         <div className="card table-wrap">
-          <table><thead><tr><th>#</th><th>From → to</th><th className="num">Amount</th><th>Reason</th><th>Approvals</th><th /></tr></thead>
+          <table className={kit.collapse}><thead><tr><th className={kit.lo}>#</th><th>From → to</th><th className="num">Amount</th><th className={kit.lo}>Reason</th><th>Approvals</th><th /></tr></thead>
             <tbody>{data.transfers.map((t: any) => (
-              <tr key={t.id}><td>{t.number}</td><td>{t.from}<div className="muted small">→ {t.to}</div></td><td className="num">{money(t.amount)}</td><td>{t.reason}</td>
+              <tr key={t.id}><td className={kit.lo}>{t.number}</td><td>{t.from}<div className="muted small">→ {t.to}</div></td><td className="num">{money(t.amount)}</td><td className={kit.lo}>{t.reason}</td>
                 <td>{t.status === 'pending' ? `Step ${t.current_step} of ${t.steps.length}: ${t.steps[t.current_step - 1]?.label}` : t.status}
                   {t.approvals.map((a: any, i: number) => <div key={i} className="muted small">Step {a.step} {a.decision}{a.note ? ` · ${a.note}` : ''}</div>)}</td>
                 <td>{t.can_decide && <span className="row" style={{ gap: 6 }}>
                   <button className="small" onClick={() => act(() => rpc('accounting', 'ps_transfer_decide', { p_id: t.id, p_approve: true, p_note: null }), 'Approved')}>Approve</button>
                   <button className="small" onClick={() => { const n = window.prompt('Why turn it down?'); if (n) act(() => rpc('accounting', 'ps_transfer_decide', { p_id: t.id, p_approve: false, p_note: n }), 'Turned down'); }}>Turn down</button></span>}
-                  {t.status === 'pending' && t.requested_by === data.me && <button className="small" onClick={() => act(() => rpc('accounting', 'ps_transfer_decide', { p_id: t.id, p_approve: false, p_note: null }), 'Withdrawn')}>Withdraw</button>}</td></tr>
+                  {t.status === 'pending' && t.requested_by === data.me && <button className="small" onClick={() => window.confirm(`Withdraw transfer ${t.number}?`) && act(() => rpc('accounting', 'ps_transfer_decide', { p_id: t.id, p_approve: false, p_note: null }), 'Withdrawn')}>Withdraw</button>}</td></tr>
             ))}</tbody></table>
           {data.transfers.length === 0 && <p className="muted">No transfers yet.</p>}
         </div>

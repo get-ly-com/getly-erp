@@ -3,7 +3,9 @@ import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -136,12 +138,12 @@ function PlanningApp() {
         {canEdit && <button className="primary" onClick={() => setPlanForm({ name: '', start: today().slice(0, 8) + '01', months: 12 })}>New plan</button>}
       </PageHead>
 
-      <ErrorNotice message={error} />
+      <ErrorNotice title={overview ? undefined : 'Planning didn’t load'} message={error} onRetry={() => { loadOverview(); }} />
 
-      {!overview ? <SkeletonTable rows={5} columns={6} /> : overview.plans.length === 0 ? (
+      {!overview ? (error ? null : <SkeletonTable rows={5} columns={6} />) : overview.plans.length === 0 ? (
         <div className="card">
-          <h2>No plans yet</h2>
-          <p className="muted">A plan covers up to 36 months. Start with a base version, add drivers such as units and price, then lines like revenue = units * price.</p>
+          <EmptyState icon="chart" title="No plans yet" line="A plan covers up to 36 months. Start with a base version, add drivers such as units and price, then lines like revenue = units * price."
+            action={canEdit ? { label: 'New plan', onClick: () => setPlanForm({ name: '', start: today().slice(0, 8) + '01', months: 12 }) } : undefined} />
         </div>
       ) : (
         <>
@@ -184,10 +186,10 @@ function PlanningApp() {
             </div>
           )}
 
-          <div className="form-actions">
-            <button className={tab === 'grid' ? 'primary' : ''} onClick={() => setTab('grid')}>Plan grid</button>
-            <button className={tab === 'variance' ? 'primary' : ''} onClick={() => setTab('variance')}>Budget vs actual</button>
-            <button className={tab === 'compare' ? 'primary' : ''} onClick={() => setTab('compare')}>Compare scenarios</button>
+          <div className="tabs" role="tablist" aria-label="Planning views">
+            {([['grid', 'Plan grid'], ['variance', 'Budget vs actual'], ['compare', 'Compare scenarios']] as const).map(([id, label]) => (
+              <button key={id} type="button" role="tab" aria-selected={tab === id} className={`${tab === id ? 'active' : ''} always`} onClick={() => setTab(id)}>{label}</button>
+            ))}
           </div>
 
           {tab === 'grid' && (!grid ? <SkeletonTable rows={6} columns={8} /> : (
@@ -203,7 +205,7 @@ function PlanningApp() {
                       <option value="actual">Actuals only</option>
                     </select>
                   </label>
-                  {editable && <button className="primary" onClick={() => setLineForm({ code: '', account_id: '', cost_center_id: '', method: 'fixed', values: [], base_amount: '', growth_pct: '', formula: '' })}>Add line</button>}
+                  {editable && <button onClick={() => setLineForm({ code: '', account_id: '', cost_center_id: '', method: 'fixed', values: [], base_amount: '', growth_pct: '', formula: '' })}>Add line</button>}
                 </div>
                 <LineGrid grid={grid} view={view} editable={editable} onEdit={(l) => setLineForm({ ...l, cost_center_id: l.cost_center_id || '' })} />
               </div>
@@ -343,31 +345,42 @@ function VarianceReport({ versionId, through }: { versionId: string; through: st
       </div>
       <ErrorNotice message={error} />
       {data && <p className="sr-only" role="status" aria-live="polite">{`${rows.length} ${rows.length === 1 ? 'line' : 'lines'}`} in {period}</p>}
-      {!data ? <SkeletonTable rows={5} columns={8} /> : rows.length === 0 ? <p className="muted">No lines in this period.</p> : (
-        <table>
+      {data && (() => {
+        const over = rows.filter((r) => !r.favorable && r.var_forecast_pct !== null && Math.abs(Number(r.var_forecast_pct)) >= 10);
+        return over.length > 0 && (
+          <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul>
+              <li>{over.length} line{over.length === 1 ? ' is' : 's are'} forecast 10% or more worse than budget in {period}: {over.slice(0, 4).map((r) => r.code).join(', ')}{over.length > 4 ? '…' : ''}</li>
+            </ul>
+          </div>
+        );
+      })()}
+      {!data ? <SkeletonTable rows={5} columns={8} /> : rows.length === 0 ? <EmptyState compact icon="search" title="No lines in this period" line="Pick another period." /> : (
+        <table className={k.collapse}>
           <thead>
-            <tr><th>Line</th><th className="num">Budget</th><th className="num">Budget to date</th><th className="num">Actual</th>
-              <th className="num">Actual vs budget</th><th className="num">Forecast</th><th className="num">Forecast vs budget</th></tr>
+            <tr><th>Line</th><th className="num">Budget</th><th className={`num ${k.lo}`}>Budget to date</th><th className="num">Actual</th>
+              <th className={`num ${k.lo}`}>Actual vs budget</th><th className="num">Forecast</th><th className="num">Forecast vs budget</th></tr>
           </thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.line_id}>
                 <td className="wrap"><code>{r.code}</code> <span className="muted">{r.account_code}</span> {r.account_name}</td>
                 <td className="num">{money(r.budget)}</td>
-                <td className="num">{r.budget_to_date === null ? '' : money(r.budget_to_date)}</td>
+                <td className={`num ${k.lo}`}>{r.budget_to_date === null ? '' : money(r.budget_to_date)}</td>
                 <td className="num">{r.actual === null ? <span className="muted">Not closed</span> : <button className="link" onClick={() => openDrill(r)}>{money(r.actual)}</button>}</td>
-                <td className="num">{r.var_actual === null ? '' : `${money(r.var_actual)} ${pct(r.var_actual_pct)}`}</td>
+                <td className={`num ${k.lo}`}>{r.var_actual === null ? '' : `${money(r.var_actual)} ${pct(r.var_actual_pct)}`}</td>
                 <td className="num">{money(r.forecast)}</td>
-                <td className="num" style={{ color: r.favorable ? 'var(--success, green)' : 'var(--danger, crimson)' }}>{money(r.var_forecast)} {pct(r.var_forecast_pct)}</td>
+                <td className="num" style={{ color: r.favorable ? 'var(--success)' : 'var(--danger)' }}>{money(r.var_forecast)} {pct(r.var_forecast_pct)} <span className="small">{r.favorable ? 'Better' : 'Worse'}</span></td>
               </tr>
             ))}
             {net && (
               <tr>
                 <td><strong>Net (income less expenses)</strong></td>
                 <td className="num"><strong>{money(net.budget)}</strong></td>
-                <td className="num"><strong>{net.budget_to_date === null ? '' : money(net.budget_to_date)}</strong></td>
+                <td className={`num ${k.lo}`}><strong>{net.budget_to_date === null ? '' : money(net.budget_to_date)}</strong></td>
                 <td className="num"><strong>{net.actual === null ? '' : money(net.actual)}</strong></td>
-                <td />
+                <td className={k.lo} />
                 <td className="num"><strong>{money(net.forecast)}</strong></td>
                 <td className="num"><strong>{money(net.var_forecast)} {pct(net.var_forecast_pct)}</strong></td>
               </tr>
