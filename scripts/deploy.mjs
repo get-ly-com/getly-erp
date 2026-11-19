@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+// Deploy api.get-ly.com, but only after the role access tests pass.
+//   node scripts/deploy.mjs            run the role tests, then deploy to production
+//   node scripts/deploy.mjs --check    run the role tests only
+//
+// The tests live in the database (migration 486). This asks for a fresh run through
+// public.role_tests_gate() with the site's public key from frontend/.env.local: no database password or
+// service key is needed on this machine. If any check fails, nothing is deployed.
+import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+function env(name) {
+  if (process.env[name]) return process.env[name];
+  try {
+    const line = readFileSync(join(root, 'frontend', '.env.local'), 'utf8').split(/\r?\n/).find((l) => l.startsWith(`${name}=`));
+    return line ? line.slice(name.length + 1).replace(/^["']|["']$/g, '').trim() : '';
+  } catch {
+    return '';
+  }
+}
+
+// Exit by setting the code, not process.exit(): on Windows, exiting right after fetch() can crash Node
+async function main() {
+  const url = env('NEXT_PUBLIC_SUPABASE_URL');
+  const key = env('NEXT_PUBLIC_SUPABASE_ANON_KEY');
+  if (!url || !key) {
+    console.error('Role tests: NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY are needed (frontend/.env.local). Not deploying.');
+    return 1;
+  }
+
+  console.log('Role tests: running…');
+  let result;
+  try {
+    const res = await fetch(`${url}/rest/v1/rpc/role_tests_gate`, {
+      method: 'POST',
+      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: '{}'
+    });
+    result = await res.json();
+    if (!res.ok) throw new Error(result?.message || `HTTP ${res.status}`);
+  } catch (err) {
+    console.error(`Role tests: could not run (${err.message}). Not deploying.`);
+    return 1;
+  }
+
+  if (!result.ok) {
+    console.error(`Role tests FAILED: ${result.passed} passed, ${result.failed.length} failed:`);
+    for (const f of result.failed) console.error(`  - ${f}`);
+    console.error('Not deploying. Fix these first.');
+    return 1;
+  }
+  console.log(`Role tests: all ${result.passed} passed${result.fresh ? '' : ' (run in the last minute)'}.`);
+
+  if (process.argv.includes('--check')) return 0;
+
+  console.log('Deploying to production…');
+  execSync('vercel deploy --prod --yes --archive=tgz', { cwd: root, stdio: 'inherit' });
+  return 0;
+}
+
+process.exitCode = await main();
