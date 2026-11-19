@@ -15,7 +15,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Demo videos do not show your aisles and dock doors",
           "text": "You have seen the demo videos, but nobody will say how a robot handles your narrow aisles, mixed traffic and dock doors. Vendors quote a fleet before they have walked your site.\n\nAnd once a pilot starts, it is hard to know if it worked. Safety sign-off, Wi-Fi gaps and shift handover problems tend to show up late, after the money is spent."
         },
         {
@@ -124,7 +124,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Reconciling the same record across three partners",
           "text": "You are tired of reconciling the same shipment, payment or certificate across three partner systems. Someone suggested blockchain, but every pitch skips the cost of running nodes and getting partners to join.\n\nYou also worry about locking into one chain, or storing data on a ledger you cannot change later."
         },
         {
@@ -232,7 +232,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Testing changes on the real line is costly",
           "text": "You have sensors, a maintenance system and drawings, but none of it talks. Testing a layout change or a new schedule still means trying it on the real line and hoping.\n\nTwin projects you have heard about ended as nice 3D models nobody used after the launch meeting."
         },
         {
@@ -340,7 +340,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Cloud bills climb and the site goes blind offline",
           "text": "Your cameras and machines send everything to the cloud, so bandwidth bills climb and decisions lag. When the link drops, the site goes blind.\n\nYou also have small boxes scattered across sites with no central patching, and nobody is quite sure what runs where."
         },
         {
@@ -449,7 +449,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "You find the failed freezer when it is too late",
           "text": "You find out about a failed freezer, an empty tank or an overheating motor when someone walks past, often too late. Paper logs get filled in after the fact.\n\nOther IoT offers left you with a dashboard full of numbers, no alerts that matter, and sensors with flat batteries nobody replaced."
         },
         {
@@ -558,7 +558,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Weeks of shadowing before a technician works alone",
           "text": "New technicians learn from thick manuals and shadowing, so training takes weeks and mistakes still reach the customer. Your best experts spend their day on the phone or travelling to sites.\n\nHeadset pilots you have tried looked impressive once, then sat in a cupboard because the content was hard to update."
         },
         {
@@ -666,7 +666,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Nobody can say if quantum fits your problem yet",
           "text": "The board asks about quantum, but the material you find is either academic or pure marketing. You cannot tell if your routing, portfolio or chemistry problem is a fit, or how far away it is.\n\nYou also hear about quantum risks to encryption and do not know where to start on that."
         },
         {
@@ -774,7 +774,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Fit problems found late, on the physical sample",
           "text": "Design reviews still happen over screenshots and flat screens, so scale and fit problems are found late, on the physical sample. Remote stakeholders struggle to follow.\n\nSpatial headsets are new, and you are not sure which device to back or how your CAD files will survive the trip."
         },
         {
@@ -882,7 +882,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Some emergencies cannot be practised for real",
           "text": "Some tasks cannot be practised safely: working at height, emergency shutdowns, handling a fire. So staff learn from slides and hope they remember on the day.\n\nTraining days also mean taking equipment out of service and flying people in, which costs more every year."
         },
         {
@@ -990,7 +990,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Users drop off at the first wallet pop-up",
           "text": "Your users get stuck at the first wallet pop-up, so sign-ups die before they start. Gas fees and confusing approvals make support tickets pile up.\n\nYou also know one contract bug can drain funds, and you are unsure which parts of your plan need legal advice."
         },
         {
@@ -1098,7 +1098,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "One air conditioner and one power feed",
           "text": "Your servers sit in an office room with a domestic air conditioner and one power feed. Every heatwave or building outage is a scare.\n\nOther providers quote by the rack but leave out charges for power, cross-connects and remote hands until the first bill."
         },
         {
@@ -1207,7 +1207,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Your users find outages before you do",
           "text": "Your users are your monitoring. By the time the phone rings, the disk is full or the link has been down for an hour.\n\nWhen alerts do exist, there are hundreds a day, so the team mutes them and real problems slip through."
         },
         {
@@ -1316,7 +1316,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Lost laptops, unused licences, surprise renewals",
           "text": "Laptops leave with staff who never return them, and you keep paying for licences nobody uses. Renewal dates surprise you every quarter.\n\nWhen an auditor or software vendor asks for proof of what you own, someone spends a week in spreadsheets."
         },
         {
@@ -1424,7 +1424,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "New laptops eat days of setup time",
           "text": "You buy laptops from a website, then someone in the office spends days installing software and joining them to the network. Specs end up too weak or wildly over the top.\n\nWhen something breaks, you are left chasing the manufacturer for warranty on your own."
         },
         {
@@ -1533,7 +1533,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Updates postponed, backups never tested",
           "text": "Updates get postponed for months because nobody wants a reboot mid-week. Backups are assumed to work until the day you need one.\n\nWhen a server or switch finally fails, it happens at the worst time and costs far more than a regular check would have."
         },
         {
@@ -1642,7 +1642,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Staff stuck waiting for the one person who knows IT",
           "text": "Your staff lose hours stuck on a frozen laptop or a missing printer while waiting for the one person who knows IT. Calling a contractor means waiting days.\n\nWhen you do get help, nobody writes anything down, so the same problem comes back next month."
         },
         {
@@ -1751,7 +1751,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Nobody owns security, backups or the IT plan",
           "text": "IT is handled by whoever is least busy, plus a contractor you call when it breaks. Nobody owns security, backups or the plan for next year.\n\nCosts jump around month to month, and every new hire or office move becomes an IT project."
         },
         {
@@ -1860,7 +1860,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Wi-Fi drops and a cabinet nobody dares touch",
           "text": "Wi-Fi drops in the meeting room and the warehouse, and staff work around it with phone hotspots. The comms cabinet is a tangle nobody dares to touch.\n\nAdding a desk, camera or new site turns into a guessing game because nothing is labelled or documented."
         },
         {
@@ -1969,7 +1969,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "An old server everyone is afraid to replace",
           "text": "Your main server is past warranty and running slower each month. Everyone knows it needs replacing, but nobody knows what runs on it or how to move it safely.\n\nYou are also unsure whether to buy new hardware or move some of it to the cloud."
         },
         {
@@ -2078,7 +2078,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Drives full again and files slow to open",
           "text": "Shared drives fill up every few months, and someone has to delete old projects to make room. Opening large files across the network takes ages.\n\nYou are not sure your backups would bring everything back after a disk failure or ransomware."
         },
         {
@@ -2187,7 +2187,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "One idle server per app, a day to restore each",
           "text": "You have a server per application, most of them idle, all needing power, patches and warranty. Restoring one after a failure takes a day.\n\nHypervisor licensing changes may have pushed your costs up, and moving platforms feels risky."
         },
         {
@@ -2295,7 +2295,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Month end spent matching bank lines by hand",
           "text": "Month end means exporting bank statements, matching lines by hand and fixing formulas someone changed. Invoices go out late because the data lives in three places.\n\nWhen the owner asks for cash position or profit by job, it takes days to answer."
         },
         {
@@ -2403,7 +2403,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Leads nobody owns, deals that go cold",
           "text": "Leads arrive by email, phone and web form and nobody owns them. Follow-ups depend on memory, so deals go cold.\n\nThe last CRM you tried was so slow to update that sales stopped using it, and the forecast became guesswork again."
         },
         {
@@ -2511,7 +2511,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "A program nobody left can fix or update",
           "text": "Your team depends on a desktop program written years ago by someone who has left. It crashes on new Windows versions and nobody can change it.\n\nWeb apps do not fit, because you need offline work, local files or a connection to scanners, scales or instruments."
         },
         {
@@ -2619,7 +2619,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "No group view, approvals stuck in email",
           "text": "Each division runs its own tools, so getting a group view means chasing reports. Approvals stall in email because nobody knows who signs next.\n\nLarge vendors promise everything but need years and armies of consultants to deliver."
         },
         {
@@ -2727,7 +2727,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Every order typed three times, stock never matches",
           "text": "Sales takes an order, someone rekeys it for the warehouse, and finance types it again for the invoice. Stock figures never match the shelf.\n\nPast ERP projects you have heard about ran over budget, so you worry about the switch."
         },
         {
@@ -2835,7 +2835,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Leave tracked by email, starters with no laptop",
           "text": "Leave requests come by email and the calendar is always out of date. New starters arrive with no laptop and no contract signed.\n\nEmployee files are scattered across folders, which worries you every time someone asks for their data."
         },
         {
@@ -2943,7 +2943,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Idle hardware or cloud bills you cannot read",
           "text": "Buying physical servers means long lead times and hardware sitting idle. Big cloud bills are hard to read and keep growing.\n\nYou want clear pricing, a region close to your users and a person to call when something breaks."
         },
         {
@@ -3051,7 +3051,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Generic tools and a spreadsheet on the side",
           "text": "Generic tools make you rename fields, build workarounds and keep a spreadsheet on the side for the parts they miss. Staff end up learning two systems.\n\nIndustry rules and paperwork change, and generic vendors do not keep up."
         },
         {
@@ -3159,7 +3159,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Fragile macros because the dev team is booked",
           "text": "Every department wants a small app or workflow, but the dev team is booked for months. So people build fragile spreadsheets and macros instead.\n\nYou worry that giving everyone a builder tool will create a mess of ungoverned apps."
         },
         {
@@ -3267,7 +3267,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "App quotes that range wildly with no reason given",
           "text": "You have an app idea, but quotes range from very cheap to eye-watering, and nobody explains why. Some agencies start coding before agreeing what the first version needs.\n\nYou also worry about app store rejections, and who maintains the app after launch."
         },
         {
@@ -3375,7 +3375,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Five people overwriting the same spreadsheet",
           "text": "Your business runs on a spreadsheet five people edit at once. Someone always overwrites a row, and nobody can use it properly on a phone.\n\nHiring a developer for a simple tracker feels too slow and too expensive."
         },
         {
@@ -3483,7 +3483,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Developers busy with servers instead of features",
           "text": "Your developers spend days on server setup, certificates and scaling scripts instead of features. One person knows how production really works, and they want a holiday.\n\nYou want the ease of a platform without losing control over cost or data location."
         },
         {
@@ -3591,7 +3591,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "A plan that is out of date after kickoff",
           "text": "Plans live in a spreadsheet that is out of date the day after kickoff. Status meetings take an hour because nobody knows who is doing what.\n\nYou only find out a project is over budget when the invoice is already late."
         },
         {
@@ -3699,7 +3699,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Trials that end before you have set them up",
           "text": "Free trials end before you have had time to set them up properly, then the sales emails begin. Demos show perfect data that looks nothing like yours.\n\nYou also need to know about data security, and how hard it is to leave, before your team gets used to it."
         },
         {
@@ -3807,7 +3807,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Chasing suppliers for dates by email",
           "text": "You chase suppliers by email for delivery dates and still get surprised by late containers. Stock is too high on some lines and out on others.\n\nPlanning is done in a spreadsheet only one person understands."
         },
         {
@@ -3915,7 +3915,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "The missing feature you work around every day",
           "text": "Off-the-shelf tools cover most of what you need, but the missing part means manual work every day. Previous developers delivered late and left you unable to change anything.\n\nYou are not sure how to judge quotes when every agency describes the job differently."
         },
         {
@@ -4023,7 +4023,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Partners fed by CSV files and fragile one-offs",
           "text": "Partners keep asking for data, so your team sends CSV files by email or builds one-off connections that break. Nobody documented the old endpoints.\n\nYou worry about exposing too much data or letting a partner overload your systems."
         },
         {
@@ -4131,7 +4131,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Workarounds and code nobody else can maintain",
           "text": "Packaged software forces you into workarounds, and the spreadsheet beside it keeps growing. A past custom project ran over and left code nobody else could maintain.\n\nYou want a partner who tells you what it will cost and keeps you in the loop."
         },
         {
@@ -4239,7 +4239,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Manual releases that eat an evening",
           "text": "Releases are manual, take a whole evening, and someone always forgets a step. Staging never matches production, so bugs appear only after go-live.\n\nOne engineer holds the deployment knowledge, and the team is stuck when they are away."
         },
         {
@@ -4347,7 +4347,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Security findings dumped right before release",
           "text": "Security reviews happen at the end, so findings arrive as a long list right before release. Developers ignore scanners that flag hundreds of false positives.\n\nYou are not sure if secrets have leaked into your repositories, or which dependencies carry known vulnerabilities."
         },
         {
@@ -4455,7 +4455,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Orders retyped into three systems",
           "text": "Orders come in by phone and email, get written on paper and typed again into three systems. Mistakes and delays are normal.\n\nYou have heard about big transformation programmes that produced reports, not results, and you cannot afford that."
         },
         {
@@ -4564,7 +4564,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Every vendor says their product is the answer",
           "text": "Every vendor says their product is the answer, and you have no one neutral to ask. Decisions get made on the last sales pitch you heard.\n\nYour IT spend keeps rising, but you cannot tell what is essential and what is waste."
         },
         {
@@ -4673,7 +4673,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Rushed testing, bugs found by customers",
           "text": "Testing happens in a rush the day before release, so bugs slip through and support tickets spike. Developers test their own work and miss the same things.\n\nNobody knows which features were actually checked before go-live."
         },
         {
@@ -4781,7 +4781,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Paid for months ago, still on spreadsheets",
           "text": "You signed the contract months ago, but the software is half set up and staff still use spreadsheets. Data migration keeps being pushed back.\n\nThe vendor sells licences, not help, and your team has a day job."
         },
         {
@@ -4889,7 +4889,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Launching without testing on real phones or load",
           "text": "You are about to launch, and nobody has tested on older phones, slow networks or real load. One bad launch day can undo months of work.\n\nYour regression testing is manual, so every release takes longer to check."
         },
         {
@@ -4997,7 +4997,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Orders retyped and stock a day behind",
           "text": "Orders come into the web shop, someone types them into the ERP, and stock updates the next morning. Customer details differ in every system.\n\nPrevious connectors broke silently, and you only found out when a customer complained."
         },
         {
@@ -5105,7 +5105,7 @@
         },
         {
           "type": "text",
-          "heading": "Why this is harder than it should be",
+          "heading": "Tickets pulling developers off the roadmap",
           "text": "Support tickets land on your developers, so features slip and customers wait. Nights and weekends go uncovered.\n\nYou worry an outside team will not understand your product or will annoy your customers."
         },
         {
