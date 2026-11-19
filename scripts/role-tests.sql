@@ -11,6 +11,7 @@
 --   Staff self  My Work returns only the person's own HR items; strangers get nothing
 --   Customer    sees and answers only their own quotes, once; can't use supplier views
 --   Supplier    confirms only their own approved orders, no past dates; can't read customer quotes
+--   Records     industry screens follow per-screen rules (rec_<code>.<action>) and the records module
 
 BEGIN;
 
@@ -20,6 +21,7 @@ DECLARE
   failed text := '';
   t_a uuid; t_b uuid; owner_a uuid; outsider uuid; viewer uuid; admin_id uuid;
   emp record; q record; po record; u uuid; n int; ok boolean; j jsonb;
+  rt_tenant uuid; rt_owner uuid; rt_types jsonb; rt_a text; rt_b text; rt_role uuid;
   tok_c text := repeat('a', 64); tok_c2 text := repeat('b', 64); tok_s text := repeat('c', 64);
 
 BEGIN
@@ -147,6 +149,38 @@ BEGIN
     BEGIN PERFORM marketing.portal_quotes(tok_s); failed := failed || E'\n- a supplier could read customer quotes';
     EXCEPTION WHEN others THEN passed := passed + 1; END;
   END IF;
+
+  -- ========== Industry record screens (per-screen permissions, migration 478) ==========
+  SELECT tm.tenant_id, tm.user_id INTO rt_tenant, rt_owner FROM public.tenant_members tm
+    WHERE tm.role = 'owner' AND EXISTS (SELECT 1 FROM core.tenant_classification c WHERE c.tenant_id = tm.tenant_id) LIMIT 1;
+  IF rt_tenant IS NOT NULL THEN
+    PERFORM set_config('request.jwt.claims', json_build_object('sub', rt_owner, 'role', 'authenticated')::text, true);
+    rt_types := commerce.ir_types(rt_tenant);
+    rt_a := rt_types -> 0 ->> 'code'; rt_b := rt_types -> 1 ->> 'code';
+    IF cardinality(public.records_allowed_types(rt_tenant)) = jsonb_array_length(rt_types) THEN passed := passed + 1;
+    ELSE failed := failed || E'\n- owner cannot open every record screen'; END IF;
+    SELECT id INTO u FROM auth.users WHERE id NOT IN (SELECT user_id FROM public.tenant_members WHERE tenant_id = rt_tenant) LIMIT 1;
+    INSERT INTO public.tenant_members(tenant_id, user_id, role) VALUES (rt_tenant, u, 'viewer');
+    PERFORM set_config('request.jwt.claims', json_build_object('sub', u, 'role', 'authenticated')::text, true);
+    BEGIN PERFORM commerce.ir_list(rt_tenant, rt_a, NULL); passed := passed + 1;
+    EXCEPTION WHEN others THEN failed := failed || E'\n- viewer could not list records: ' || sqlerrm; END;
+    BEGIN PERFORM commerce.ir_save(rt_tenant, NULL, rt_a, NULL, NULL, 'role test', '{}'::jsonb, 'open', NULL); failed := failed || E'\n- viewer could create a record';
+    EXCEPTION WHEN others THEN passed := passed + 1; END;
+    -- "only screen A" role: allow rec_A.*, deny every other record screen
+    INSERT INTO access.roles(tenant_id, name, tier) VALUES (rt_tenant, 'Role test: screen A only', 'staff') RETURNING id INTO rt_role;
+    INSERT INTO access.role_permissions(role_id, perm_key, effect) VALUES (rt_role, 'rec_' || rt_a || '.*', 'allow'), (rt_role, 'records.*', 'deny');
+    INSERT INTO access.member_roles(tenant_id, user_id, role_id) VALUES (rt_tenant, u, rt_role);
+    IF access.records_can(rt_tenant, rt_a, 'edit') THEN passed := passed + 1; ELSE failed := failed || E'\n- screen-A role could not edit screen A'; END IF;
+    IF access.records_can(rt_tenant, rt_b, 'view') THEN failed := failed || E'\n- screen-A role could see screen B'; ELSE passed := passed + 1; END IF;
+    IF cardinality(public.records_allowed_types(rt_tenant)) = 1 THEN passed := passed + 1;
+    ELSE failed := failed || E'\n- screen-A role sees more than one record screen'; END IF;
+    BEGIN PERFORM commerce.ir_list(rt_tenant, rt_b, NULL); failed := failed || E'\n- screen-A role could list screen B';
+    EXCEPTION WHEN others THEN passed := passed + 1; END;
+  END IF;
+
+  -- new menu modules exist, and viewers get view on them like every other module
+  IF (SELECT count(DISTINCT module) FROM access.permissions WHERE module IN ('records','pos','tax','contracts','sustainability','meetings','marketplace','school')) = 8
+  THEN passed := passed + 1; ELSE failed := failed || E'\n- a menu permission module is missing'; END IF;
 
   IF failed <> '' THEN
     RAISE EXCEPTION 'ROLE TESTS FAILED (% passed):%', passed, failed;

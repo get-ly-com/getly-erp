@@ -337,7 +337,7 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
             </ul>
           </div>
         )}
-        {moreOpen && <IndustriesGroup collapsed={collapsed} onNavigate={onNavigate} />}
+        {moreOpen && <IndustriesGroup collapsed={collapsed} onNavigate={onNavigate} allowed={allowed} />}
         {moreOpen && others.map((group) => (
           <div className="side-group" key={group.label}>
             <div className="side-group-label">{group.label}</div>
@@ -377,13 +377,13 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
 }
 
 // Every industry pack, grouped by sector; an industry expands to its own pages and modules
-function IndustriesGroup({ collapsed, onNavigate }: { collapsed: boolean; onNavigate: () => void }) {
+function IndustriesGroup({ collapsed, onNavigate, allowed }: { collapsed: boolean; onNavigate: () => void; allowed: Set<string> | null }) {
   const { asPath } = useRouter();
   const [list, setList] = useState<CatalogIndustry[]>(industryList || []);
   const [open, setOpen] = useState(false);
   const [sector, setSectorState] = useState(industryPicked.sector);
   const [code, setCodeState] = useState(industryPicked.code);
-  const [pages, setPages] = useState<IndustryPage[] | undefined>(industryPages[industryPicked.code]);
+  const [pagesAll, setPages] = useState<IndustryPage[] | undefined>(industryPages[industryPicked.code]);
   const remember = () => { try { window.localStorage.setItem(INDUSTRY_PICK_KEY, JSON.stringify(industryPicked)); } catch { /* preference only */ } };
   const setSector = (s: string) => { industryPicked.sector = s; setSectorState(s); remember(); };
   const setCode = (c: string) => { industryPicked.code = c; setCodeState(c); remember(); };
@@ -419,7 +419,9 @@ function IndustriesGroup({ collapsed, onNavigate }: { collapsed: boolean; onNavi
   const here = (href: string) => asPath === href || asPath.split('?')[0] === href;
 
   const industryItems = (i: CatalogIndustry) => {
-    const modules = i.modules.map((key) => ALL_PRODUCTS.find((p) => p.key === key)).filter((p): p is NavProduct => !!p);
+    // only the modules and pages this person's role can open
+    const modules = i.modules.map((key) => ALL_PRODUCTS.find((p) => p.key === key)).filter((p): p is NavProduct => !!p && canSee(p.key, allowed));
+    const pages = (pagesAll || []).filter((w) => { const owner = productFor(w.href.split('?')[0]); return !owner || canSee(owner.key, allowed); });
     // several checklist steps share one page; light up only the first
     const links = [...(pages || []).map((w) => w.href), ...modules.map((p) => p.path)];
     const activeAt = links.findIndex(here);

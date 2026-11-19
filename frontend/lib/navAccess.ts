@@ -11,12 +11,17 @@ const PERM_MODULES: Record<string, string[]> = {
   access: ['access'], accounting: ['accounting'], analytics: ['analytics'], brain: ['brain'], chat: ['chat'],
   compensation: ['compensation', 'payroll'], crm: ['crm'], discovery: ['crm'], discuss: ['discuss'], docs: ['docs'],
   ecommerce: ['commerce', 'shop'], shop: ['shop', 'commerce'], field: ['field'], finance: ['finance'],
-  planning: ['finance'], forecasting: ['finance'], scenarios: ['finance'], tax: ['accounting', 'finance'],
+  planning: ['finance'], forecasting: ['finance'], scenarios: ['finance'], tax: ['tax', 'accounting'],
   governance: ['governance'], compliance: ['governance'], audit: ['governance'],
   hr: ['hr', 'payroll'], learning: ['hr'], integrations: ['integrations'], inventory: ['inventory'], iot: ['iot'],
   manufacturing: ['manufacturing'], marketing: ['marketing'], partners: ['partners'], projects: ['projects'],
   revenue: ['revenue'], scheduler: ['scheduler'], social: ['social'], spend: ['spend'], procurement: ['spend'],
-  subscriptions: ['subscriptions'], team: ['team'], travel: ['travel', 'spend'], workforce: ['workforce']
+  subscriptions: ['subscriptions'], team: ['team'], travel: ['travel', 'spend'], workforce: ['workforce'],
+  // menu items that got their own permission module in migration 478
+  pos: ['pos'], contracts: ['contracts'], sustainability: ['sustainability'], meetings: ['meetings'],
+  marketplace: ['marketplace'], school: ['school'], industries: ['records'],
+  // admin pages ride on the module they manage (Security stays: it is everyone's own two-factor set-up)
+  import: ['integrations'], countries: ['accounting', 'tax']
 };
 
 const cache = new Map<string, Set<string> | null>();

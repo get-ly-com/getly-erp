@@ -94,7 +94,7 @@ function RecordsApp() {
   const filtered = !!search || status !== 'all';
   const clearFilters = () => { setSearch(''); setStatus('all'); };
   const open = (rows || []).find((r) => r.id === openId) || null;
-  const canEdit = !!start?.can_edit;
+  const canEdit = rt ? (rt as any).can_edit ?? !!start?.can_edit : !!start?.can_edit;
 
   const save = (event: FormEvent) => {
     event.preventDefault();
