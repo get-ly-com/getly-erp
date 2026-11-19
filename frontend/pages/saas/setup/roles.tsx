@@ -46,7 +46,10 @@ export default function RolesPage() {
     try {
       const companyId = await currentTenantId();
       console.log('Loading roles for company:', companyId, 'type:', typeof companyId);
-      const list = await rpc<UserWithRole[]>('setup', 'list_user_roles', { p_company_id: companyId }, false);
+      if (!companyId) {
+        throw new Error('Company ID not found - user may not be signed in to a company');
+      }
+      const list = await rpc<UserWithRole[]>('setup', 'list_user_roles', { p_company_id: Number(companyId) }, false);
       console.log('Roles loaded:', list);
       setUsers(list);
       setError('');
@@ -61,7 +64,11 @@ export default function RolesPage() {
   const loadAuditLog = async () => {
     try {
       const companyId = await currentTenantId();
-      const log = await rpc<any[]>('setup', 'get_role_audit_log', { p_company_id: companyId, p_limit: 100 }, false);
+      if (!companyId) {
+        toast.error('Company ID not found');
+        return;
+      }
+      const log = await rpc<any[]>('setup', 'get_role_audit_log', { p_company_id: Number(companyId), p_limit: 100 }, false);
       setAuditLog(log);
     } catch (err: any) {
       toast.error('Failed to load audit log');
@@ -75,9 +82,13 @@ export default function RolesPage() {
   const assignRole = async (userId: string, roleSlug: RoleSlug, teamId?: number, regionCode?: string, expiresAt?: string) => {
     try {
       const companyId = await currentTenantId();
+      if (!companyId) {
+        toast.error('Company ID not found');
+        return;
+      }
       await rpc('setup', 'assign_user_role', {
         p_user_id: userId,
-        p_company_id: companyId,
+        p_company_id: Number(companyId),
         p_role_slug: roleSlug,
         p_team_id: teamId,
         p_region_code: regionCode,
@@ -95,9 +106,13 @@ export default function RolesPage() {
     if (!confirm('Remove this role assignment?')) return;
     try {
       const companyId = await currentTenantId();
+      if (!companyId) {
+        toast.error('Company ID not found');
+        return;
+      }
       await rpc('setup', 'revoke_user_role', {
         p_user_role_id: userRoleId,
-        p_company_id: companyId,
+        p_company_id: Number(companyId),
       }, false);
       toast.success('Role removed');
       await load();

@@ -23,7 +23,8 @@ export default function ApprovalGate({
       try {
         const userId = (await (window as any).supabase?.auth?.getUser?.())?.data?.user?.id;
         const companyId = await currentTenantId();
-        if (!userId) {
+        if (!userId || !companyId) {
+          console.warn('ApprovalGate: Missing userId or companyId', { userId, companyId });
           setApproval({ gate: 0, required: amount > 0 });
           return;
         }
@@ -34,7 +35,7 @@ export default function ApprovalGate({
         }>(
           'setup',
           'can_user_perform',
-          { p_user_id: userId, p_company_id: companyId, p_resource: resource, p_action: action },
+          { p_user_id: userId, p_company_id: Number(companyId), p_resource: resource, p_action: action },
           false
         );
 
