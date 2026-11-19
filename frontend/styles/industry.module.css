@@ -1,0 +1,27 @@
+.box { display: grid; gap: var(--s-3); padding: 16px 18px; margin: 0 0 var(--s-5); border: 1px solid var(--border); border-radius: var(--r-lg, 12px); background: var(--surface, transparent); }
+.box:has(> div:first-child > strong) { grid-template-columns: 1fr auto; align-items: center; }
+.head { display: flex; justify-content: space-between; align-items: start; gap: var(--s-3); }
+.title { margin: 0; font-size: var(--text-lg, 18px); }
+.muted { margin: 0; color: var(--text-2); font-size: var(--text-sm, 13px); }
+.bar { height: 6px; border-radius: 99px; background: var(--sunken); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--good); transition: width var(--dur-2, .15s) ease; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.steps label { display: flex; gap: 8px; align-items: start; cursor: pointer; }
+.step { display: flex; gap: 8px; align-items: start; }
+.step input { margin-top: 3px; }
+.step a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.step a:hover { text-decoration-color: currentColor; }
+.auto { font-size: var(--text-xs, 12px); color: var(--good); border: 1px solid var(--good); border-radius: 99px; padding: 0 6px; white-space: nowrap; }
+.kpis { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.kpi { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-md, 8px); }
+.kpiLabel { font-size: var(--text-sm, 13px); color: var(--text-2); }
+.kpiValue { font-size: var(--text-xl, 20px); font-variant-numeric: tabular-nums; }
+.kpiNone { color: var(--text-2); font-weight: 500; }
+.done { color: var(--text-2); text-decoration: line-through; }
+.sector { display: grid; gap: var(--s-2); }
+.sector h3 { margin: var(--s-3) 0 0; font-size: var(--text-sm, 13px); text-transform: uppercase; letter-spacing: .05em; color: var(--text-2); }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.card { text-align: left; display: grid; gap: 6px; align-content: start; }
+.badge { justify-self: start; font-size: var(--text-xs, 12px); padding: 2px 8px; border-radius: 99px; border: 1px solid var(--border); color: var(--text-2); }
+.ready { border-color: var(--good); color: var(--good); }
+@media (max-width: 520px) { .box:has(> div:first-child > strong) { grid-template-columns: 1fr; } }
