@@ -84,6 +84,13 @@ function AnnouncementsApp() {
         {manager && <button className="primary" onClick={() => setEditing({})}>New announcement</button>}
       </div>
       {error && <ErrorNotice message={error} onRetry={() => load()} />}
+      {(() => {
+        const toConfirm = list.filter((a: any) => a.require_ack && a.for_me && !a.scheduled && !a.acked_at);
+        const lowReads = manager ? list.filter((a: any) => a.require_ack && !a.scheduled && a.audience > 0 && a.acks < a.audience) : [];
+        const parts = [toConfirm.length > 0 && `${toConfirm.length} ${toConfirm.length === 1 ? 'announcement asks' : 'announcements ask'} you to confirm you have read ${toConfirm.length === 1 ? 'it' : 'them'}`,
+          lowReads.length > 0 && `${lowReads.length} still ${lowReads.length === 1 ? 'has' : 'have'} people who have not confirmed`].filter(Boolean);
+        return parts.length > 0 && <p className="notice" role="status"><strong>Needs attention:</strong> {parts.join('; ')}.</p>;
+      })()}
 
       {!data ? <SkeletonTable rows={3} columns={2} /> : list.length === 0 ? (
         <div className="card">
@@ -105,17 +112,17 @@ function AnnouncementsApp() {
               {a.scheduled && <span className="badge new">Scheduled</span>}
               {a.require_ack && a.for_me && !a.scheduled && (a.acked_at
                 ? <span className="badge active">You confirmed</span>
-                : <button className="primary small" disabled={busy} onClick={() => acknowledge(a)}>I have read this</button>)}
+                : <button className="small" disabled={busy} aria-label={`I have read ${a.title}`} onClick={() => acknowledge(a)}>I have read this</button>)}
             </div>
           </div>
           {a.body && <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{a.body}</p>}
           {manager && (
             <div className="row-actions" style={{ marginTop: 12, justifyContent: 'flex-start' }}>
-              <button className="ghost small" onClick={() => showReaders(a)}>
+              <button className="ghost small" aria-label={`Who has read ${a.title}: ${a.reads} of ${a.audience}`} onClick={() => showReaders(a)}>
                 Read by {a.reads} of {a.audience}{a.require_ack ? ` · ${a.acks} confirmed` : ''}
               </button>
-              <button className="ghost small" onClick={() => setEditing(a)}>Edit</button>
-              <button className="ghost small danger" disabled={busy} onClick={() => remove(a)}>Delete</button>
+              <button className="ghost small" aria-label={`Edit ${a.title}`} onClick={() => setEditing(a)}>Edit</button>
+              <button className="ghost small danger" aria-label={`Delete ${a.title}`} disabled={busy} onClick={() => remove(a)}>Delete</button>
             </div>
           )}
         </article>
