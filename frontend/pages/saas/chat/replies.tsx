@@ -9,6 +9,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import c from '@/styles/chat.module.css';
 
 export default function ChatReplies() {
   return <AppShell><Replies /></AppShell>;
@@ -44,7 +45,7 @@ function Replies() {
 
   const { busy, run: once } = useSubmit();
   const remove = (row: Reply) => once(async () => {
-    if (!window.confirm(`Delete the saved reply /${row.shortcut}?`)) return;
+    if (!window.confirm(`Delete the saved reply /${row.shortcut}? This can't be undone.`)) return;
     try {
       await api.delete(`/api/chatbot/canned/${row.id}`);
       toast.success(`/${row.shortcut} deleted`);
@@ -76,20 +77,30 @@ function Replies() {
             action={canEdit ? { label: 'New saved reply', onClick: () => setEditing({ shortcut: '', body: '' }) } : undefined} />
         </div>
       ) : (<>
-      <div className="report-filters"><input type="search" aria-label="Search saved replies" placeholder="Search saved replies" value={search} onChange={(e) => setSearch(e.target.value)} /></div>
+      <section className={`${c.attention} ${rows.length >= 190 ? c.warn : c.good}`} aria-label="Saved replies in use">
+        <div>
+          <h2 className={c.attentionTitle}>{rows.length} of 200 saved replies</h2>
+          <p>{rows.length >= 200 ? 'The list is full. Delete one you no longer use to add another.'
+            : rows.length >= 190 ? `Only ${200 - rows.length} left. Tidy up the ones nobody uses.` : 'Type / in any chat reply to use them.'}</p>
+        </div>
+      </section>
+      <div className={c.filterBar}>
+        <input type="search" aria-label="Search saved replies" placeholder="Search saved replies" value={search} onChange={(e) => setSearch(e.target.value)} />
+        {query && <button type="button" className="small ghost" onClick={() => setSearch('')}>Clear search</button>}
+      </div>
       <div className="card table-wrap">
         <table>
-          <thead><tr><th>Shortcut</th><th>Reply</th><th /></tr></thead>
+          <thead><tr><th>Shortcut</th><th>Reply</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
-            {shown.length === 0 && <tr><td colSpan={3} className="empty">No saved replies match your search</td></tr>}
+            {shown.length === 0 && <tr><td colSpan={3} className="empty">No saved replies match. <button type="button" className="link" onClick={() => setSearch('')}>Clear search</button></td></tr>}
             {shown.map((row) => (
               <tr key={row.id}>
                 <td><span className="chip" style={{ fontFamily: 'var(--font-mono)' }}>/{row.shortcut}</span></td>
                 <td className="wrap">{row.body}</td>
                 <td>{canEdit && (
                   <div className="row-actions">
-                    <button className="small" onClick={() => setEditing(row)}>Edit</button>
-                    <button disabled={busy} className="small ghost danger" onClick={() => remove(row)}>Delete</button>
+                    <button className="small" onClick={() => setEditing(row)} aria-label={`Edit /${row.shortcut}`}>Edit</button>
+                    <button disabled={busy} className="small ghost danger" onClick={() => remove(row)} aria-label={`Delete /${row.shortcut}`}>Delete</button>
                   </div>
                 )}</td>
               </tr>

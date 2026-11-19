@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
 import { QUESTIONS, Result, SUGGESTIONS } from '@/lib/askCatalogue';
@@ -30,6 +31,7 @@ export default function BrainAsk() {
   const [pending, setPending] = useState('');
   const [error, setError] = useState('');
   const [ai, setAi] = useState<Reply['ai'] | null>(null);
+  const [failed, setFailed] = useState<{ text: string; key?: string } | null>(null);
   const { busy, run } = useSubmit();
   const end = useRef<HTMLDivElement>(null);
 
@@ -37,6 +39,7 @@ export default function BrainAsk() {
 
   const ask = (text: string, key?: string) => run(async () => {
     setError('');
+    setFailed(null);
     setPending(text);
     try {
       const reply = await intelligence<Reply>('ask', key ? { key, question: text } : { question: text });
@@ -45,6 +48,7 @@ export default function BrainAsk() {
       if (text === question.trim()) setQuestion('');
     } catch (err: any) {
       setError(err.message);
+      setFailed({ text, key });
     } finally {
       setPending('');
     }
@@ -76,7 +80,7 @@ export default function BrainAsk() {
           <h2 id="business-ask-title">Ask your business</h2>
           <p className="muted">Answers come only from your company’s own records, and show the rows they came from.</p>
         </div>
-        <span className={`${p.aiState} ${ai === 'on' ? p.on : ''}`} title={aiLine}><i />{ai === 'on' ? 'AI on' : ai ? 'AI off' : ''}</span>
+        <span className={`${p.aiState} ${ai === 'on' ? p.on : ''}`} title={aiLine}><i aria-hidden="true" />{ai === 'on' ? 'AI on' : ai ? 'AI off' : ''}</span>
       </div>
 
       {(turns.length > 0 || pending) && (
@@ -108,9 +112,9 @@ export default function BrainAsk() {
           placeholder="Ask anything, like: who owes us the most?" />
         <div className={p.composerFoot}>
           <span className="muted small">{aiLine}</span>
-          <button className="primary small always" disabled={busy}>{busy ? 'Looking…' : 'Ask'}<Icon name="arrow-right" size={14} /></button>
+          <button className="primary small always" disabled={busy} aria-busy={busy}>{busy ? 'Looking…' : 'Ask'}<Icon name="arrow-right" size={14} /></button>
         </div>
-        {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
+        <ErrorNotice message={error} onRetry={failed ? () => ask(failed.text, failed.key) : undefined} />
         <details>
           <summary className="small muted">Questions it can answer</summary>
           <div className={p.suggestions} style={{ padding: '8px 0 0' }}>
@@ -138,7 +142,7 @@ function TurnView({ turn }: { turn: Turn }) {
               <span><Icon name="info" size={12} /> {r.title}{r.params?.from && !['overdue_invoices', 'bills_due', 'cash_runway', 'stock_to_reorder', 'pipeline_by_stage'].includes(r.question)
                 ? `, ${new Date(`${r.params.from}T00:00:00`).toLocaleDateString()} to ${new Date(`${r.params.to}T00:00:00`).toLocaleDateString()}` : ''}</span>
               <span>Source: {r.source}</span>
-              <button type="button" className="link small always" onClick={() => setRows((v) => !v)}>{rows ? 'Hide' : 'Show'} the {r.rows.length} {r.rows.length === 1 ? 'row' : 'rows'}</button>
+              <button type="button" className="link small always" aria-expanded={rows} onClick={() => setRows((v) => !v)}>{rows ? 'Hide' : 'Show'} the {r.rows.length} {r.rows.length === 1 ? 'row' : 'rows'}</button>
               {r.link && <Link href={r.link} className="small">Open in Get-ly</Link>}
             </div>
             {rows && (

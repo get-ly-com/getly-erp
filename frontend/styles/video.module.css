@@ -27,3 +27,19 @@
   .meetingCard { grid-template-columns: 52px minmax(0, 1fr); }
   .meetingActions { grid-column: 1 / -1; justify-content: flex-start; }
 }
+
+/* Headline: what is next */
+.next {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-3);
+  padding: var(--s-3) var(--s-4); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-xs);
+}
+.next.live { border-left-color: var(--good); }
+.next h2 { margin: 0; font-size: var(--text-lg); display: flex; gap: var(--s-2); align-items: center; flex-wrap: wrap; }
+.next p { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+.filters { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.filters input[type='search'] { flex: 1 1 220px; min-width: 0; }
+@media (max-width: 760px) {
+  .meetingActions button, .meetingActions :global(.button), .next button, .next :global(.button), .filters input { min-height: 44px; }
+  .meetingCard { padding: var(--s-3); gap: var(--s-3); }
+}

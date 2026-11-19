@@ -4,7 +4,11 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import DocsNav from '@/components/DocsNav';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
-import { SkeletonTable } from '@/components/Skeleton';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
+import Icon from '@/components/Icon';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import d from '@/styles/docs.module.css';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { KIND_LABEL, errorText } from '@/lib/revenue';
@@ -23,6 +27,7 @@ function TemplatesApp() {
   const [data, setData] = useState<Clm | null>(null);
   const [error, setError] = useState('');
   const [tab, setTab] = useState<'templates' | 'clauses'>('templates');
+  const [search, setSearch] = useState('');
   const [editing, setEditing] = useState<{ kind: 'template' | 'clause'; row?: any } | null>(null);
 
   const load = useCallback(async () => {
@@ -43,35 +48,69 @@ function TemplatesApp() {
     </div>
   );
 
-  if (error && !data) return <div className="stack"><DocsNav />{head}<div className="card"><EmptyState icon="error" title="This didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
-  if (!data) return <div className="stack"><DocsNav />{head}<SkeletonTable rows={5} columns={4} /></div>;
+  if (error && !data) return <div className={`stack ${d.page}`}><DocsNav />{head}<ErrorNotice title="Clauses and templates didn’t load" message={error} onRetry={load} /></div>;
+  if (!data) return <div className={`stack ${d.page}`} aria-busy="true"><DocsNav />{head}<SkeletonStats count={3} /><SkeletonTable rows={5} columns={4} /></div>;
+
+  const q = search.trim().toLowerCase();
+  const clauseById = new Map(data.clauses.map((c) => [c.id, c]));
+  // A template is broken when one of its clauses was deleted or switched off
+  const brokenTemplate = (t: Clm['templates'][number]) => t.is_active && t.clause_ids.some((id) => !clauseById.get(id)?.is_active);
+  const broken = data.templates.filter(brokenTemplate);
+  const unused = data.clauses.filter((c) => c.is_active && c.used_in === 0);
+  const templates = data.templates.filter((t) => !q || `${t.name} ${KIND_LABEL[t.kind]}`.toLowerCase().includes(q));
+  const clauses = data.clauses.filter((c) => !q || `${c.title} ${c.category} ${c.body}`.toLowerCase().includes(q));
+  const shownCount = tab === 'templates' ? templates.length : clauses.length;
 
   return (
-    <div className="stack">
+    <div className={`stack ${d.page}`}>
       <DocsNav />
       {head}
-      <div className="tabs" role="tablist">
-        <button role="tab" aria-selected={tab === 'templates'} className={tab === 'templates' ? 'active' : ''} onClick={() => setTab('templates')}>Templates</button>
-        <button role="tab" aria-selected={tab === 'clauses'} className={tab === 'clauses' ? 'active' : ''} onClick={() => setTab('clauses')}>Clause library</button>
+      <div className="stats">
+        <Stat label="Templates in use" value={data.templates.filter((t) => t.is_active).length} note={`${data.templates.length} in total`} />
+        <Stat label="Clauses" value={data.clauses.filter((c) => c.is_active).length} note={`${unused.length} not in any template`} />
+        <Stat label="Templates to fix" value={broken.length} tone={broken.length ? 'warn' : 'good'} note={broken.length ? 'Use a clause that is off or gone' : 'Every template is complete'} />
+      </div>
+
+      {broken.length > 0 && (
+        <section className={`card ${d.attention}`} aria-labelledby="tpl-attention">
+          <h2 id="tpl-attention"><Icon name="warn" size={16} /> Needs attention</h2>
+          <ul className={d.attentionList}>
+            {broken.map((t) => (
+              <li key={t.id}><span className={`${d.flag} ${d.flagWarn}`}>Clause off or missing</span><strong>{t.name}</strong>
+                {canEdit && <button type="button" className={`small ${d.linkButton}`} onClick={() => { setTab('templates'); setEditing({ kind: 'template', row: t }); }}>Fix template</button>}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div className={d.filterBar}>
+        <Segmented<'templates' | 'clauses'> label="Show" value={tab} onChange={setTab}
+          options={[{ value: 'templates', label: `Templates ${templates.length}` }, { value: 'clauses', label: `Clause library ${clauses.length}` }]} />
+        <input type="search" aria-label={tab === 'templates' ? 'Search templates' : 'Search clauses'} placeholder={tab === 'templates' ? 'Search templates' : 'Search clause title or text'} value={search} onChange={(e) => setSearch(e.target.value)} />
+        <span className={d.filterCount} role="status" aria-live="polite">{shownCount} shown</span>
       </div>
 
       {tab === 'templates' ? (data.templates.length === 0 ? (
         <div className="card"><EmptyState icon="docs" title="No templates yet" line={data.clauses.length ? 'Pick clauses in the order they should appear.' : 'Add some clauses first, then build a template from them.'}
           action={canEdit ? { label: data.clauses.length ? 'New template' : 'New clause', onClick: () => { if (!data.clauses.length) setTab('clauses'); setEditing({ kind: data.clauses.length ? 'template' : 'clause' }); } } : undefined} /></div>
+      ) : templates.length === 0 ? (
+        <div className="card"><EmptyState compact icon="search" title="No templates match" line="Try another word." action={{ label: 'Clear search', onClick: () => setSearch('') }} /></div>
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Template</th><th>Kind</th><th className="num">Clauses</th><th>Term</th><th>Renewal</th><th /></tr></thead>
+            <caption className="sr-only">Contract templates</caption>
+            <thead><tr><th scope="col">Template</th><th scope="col" className={d.hideSm}>Kind</th><th scope="col" className="num">Clauses</th><th scope="col" className={d.hideSm}>Term</th><th scope="col" className={d.hideSm}>Renewal</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
-              {data.templates.map((t) => (
+              {templates.map((t) => (
                 <tr key={t.id}>
                   <td><strong>{t.name}</strong>{!t.is_active && <> <span className="badge inactive">Off</span></>}
+                    {brokenTemplate(t) && <div className={`${d.flag} ${d.flagWarn}`}><Icon name="warn" size={14} /> A clause is off or missing</div>}
                     {t.variables.length > 0 && <div className="muted small">Asks for {t.variables.map((v) => v.label || v.key).join(', ')}</div>}</td>
-                  <td>{KIND_LABEL[t.kind]}</td>
+                  <td className={d.hideSm}>{KIND_LABEL[t.kind]}</td>
                   <td className="num">{t.clause_ids.length}</td>
-                  <td>{t.term_months ? `${t.term_months} months` : 'Open-ended'}<div className="muted small">{t.notice_days} days notice</div></td>
-                  <td>{t.auto_renew ? `Renews for ${t.renewal_months} months` : 'Does not renew'}</td>
-                  <td>{canEdit && <button className="small" onClick={() => setEditing({ kind: 'template', row: t })}>Edit</button>}</td>
+                  <td className={d.hideSm}>{t.term_months ? `${t.term_months} months` : 'Open-ended'}<div className="muted small">{t.notice_days} days notice</div></td>
+                  <td className={d.hideSm}>{t.auto_renew ? `Renews for ${t.renewal_months} months` : 'Does not renew'}</td>
+                  <td>{canEdit && <button className="small" aria-label={`Edit template ${t.name}`} onClick={() => setEditing({ kind: 'template', row: t })}>Edit</button>}</td>
                 </tr>
               ))}
             </tbody>
@@ -80,18 +119,21 @@ function TemplatesApp() {
       )) : (data.clauses.length === 0 ? (
         <div className="card"><EmptyState icon="docs" title="No clauses yet" line="Start with the ones every contract has: term, payment, confidentiality and governing law."
           action={canEdit ? { label: 'New clause', onClick: () => setEditing({ kind: 'clause' }) } : undefined} /></div>
+      ) : clauses.length === 0 ? (
+        <div className="card"><EmptyState compact icon="search" title="No clauses match" line="Try another word." action={{ label: 'Clear search', onClick: () => setSearch('') }} /></div>
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Clause</th><th>Category</th><th>Text</th><th className="num">Used in</th><th /></tr></thead>
+            <caption className="sr-only">Clause library</caption>
+            <thead><tr><th scope="col">Clause</th><th scope="col" className={d.hideSm}>Category</th><th scope="col" className={d.hideSm}>Text</th><th scope="col" className="num">Used in</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
-              {data.clauses.map((c) => (
+              {clauses.map((c) => (
                 <tr key={c.id}>
-                  <td><strong>{c.title}</strong>{!c.is_active && <> <span className="badge inactive">Off</span></>}</td>
-                  <td>{c.category}</td>
-                  <td className="wrap small">{c.body.length > 180 ? `${c.body.slice(0, 180)}…` : c.body}</td>
-                  <td className="num">{c.used_in}</td>
-                  <td>{canEdit && <button className="small" onClick={() => setEditing({ kind: 'clause', row: c })}>Edit</button>}</td>
+                  <td><strong>{c.title}</strong>{!c.is_active && <> <span className="badge inactive">Off</span></>}<div className={`muted small ${d.showSm}`}>{c.category}</div></td>
+                  <td className={d.hideSm}>{c.category}</td>
+                  <td className={`wrap small ${d.hideSm}`}>{c.body.length > 180 ? `${c.body.slice(0, 180)}…` : c.body}</td>
+                  <td className="num">{c.used_in}{c.used_in === 0 && c.is_active && <div className="muted small">Not used</div>}</td>
+                  <td>{canEdit && <button className="small" aria-label={`Edit clause ${c.title}`} onClick={() => setEditing({ kind: 'clause', row: c })}>Edit</button>}</td>
                 </tr>
               ))}
             </tbody>
@@ -129,7 +171,7 @@ function ClauseForm({ row, onClose, onSaved }: { row?: any; onClose: () => void;
         <label className={r.check}><input type="checkbox" checked={form.is_active} onChange={(e) => setForm({ ...form, is_active: e.target.checked })} /> In use</label>
         <p className="muted small">Changing a clause changes new contracts only. Contracts already drafted keep their own text.</p>
         <ErrorNotice message={error} />
-        <div className="form-actions"><button className="primary" disabled={busy}>Save</button><button type="button" onClick={onClose}>Cancel</button></div>
+        <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );
@@ -179,9 +221,10 @@ function TemplateForm({ data, row, onClose, onSaved }: { data: Clm; row?: Clm['t
         <ol className={r.clauseList}>
           {clauses.map((id, i) => (
             <li key={id}><span>{i + 1}. {data.clauses.find((c) => c.id === id)?.title || 'Missing clause'}</span>
-              <button type="button" className="small" disabled={i === 0} onClick={() => move(i, -1)} aria-label="Move up">Up</button>
-              <button type="button" className="small" disabled={i === clauses.length - 1} onClick={() => move(i, 1)} aria-label="Move down">Down</button>
-              <button type="button" className="small danger" onClick={() => setClauses(clauses.filter((x) => x !== id))}>Remove</button></li>
+              <button type="button" className="small" disabled={i === 0} onClick={() => move(i, -1)} aria-label={`Move clause ${i + 1} up`}>Up</button>
+              <button type="button" className="small" disabled={i === clauses.length - 1} onClick={() => move(i, 1)} aria-label={`Move clause ${i + 1} down`}>Down</button>
+              <button type="button" className="small danger" aria-label={`Remove clause ${i + 1} from this template`} onClick
+={() => setClauses(clauses.filter((x) => x !== id))}>Remove</button></li>
           ))}
         </ol>
         <select aria-label="Add a clause" value="" onChange={(e) => e.target.value && setClauses([...clauses, e.target.value])} style={{ marginTop: 8 }}>
@@ -202,7 +245,7 @@ function TemplateForm({ data, row, onClose, onSaved }: { data: Clm; row?: Clm['t
         )}
         <label className={r.check}><input type="checkbox" checked={form.is_active} onChange={(e) => set('is_active', e.target.checked)} /> Offer this template for new contracts</label>
         <ErrorNotice message={error} />
-        <div className="form-actions"><button className="primary" disabled={busy}>Save template</button><button type="button" onClick={onClose}>Cancel</button></div>
+        <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save template'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );

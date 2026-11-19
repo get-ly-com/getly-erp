@@ -8,6 +8,8 @@ import ChatNav, { ChatMessage, STATUS_LABELS, STATUS_STYLES, WA_STATUS, stars, t
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 import { toast } from '@/components/Toast';
 import { api, isUuid, today } from '@/lib/api';
 import { store } from '@/lib/ui';
@@ -44,7 +46,8 @@ const TABS = [
   { key: 'waiting', label: 'Waiting' },
   { key: 'open', label: 'Open' },
   { key: 'closed', label: 'Closed' }
-];
+] as const;
+type Tab = typeof TABS[number]['key'];
 
 const visitorName = (chat: Conversation) => chat.visitor_name || chat.visitor_email || (chat.visitor_phone ? `+${chat.visitor_phone}` : 'Visitor');
 
@@ -79,7 +82,7 @@ function Inbox() {
   const [overview, setOverview] = useState<any>(null);
   const [team, setTeam] = useState<any[]>([]);
   const [canned, setCanned] = useState<any[]>([]);
-  const [tab, setTab] = useState('waiting');
+  const [tab, setTab] = useState<Tab>('waiting');
   const [mine, setMine] = useState(false);
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
@@ -147,6 +150,14 @@ function Inbox() {
     }
   }, [inboxZero, tenant]);
 
+  const filtered = Boolean(query || mine);
+  const clearFilters = () => { setSearch(''); setQuery(''); setMine(false); };
+  const waiting = Number(overview?.waiting || 0);
+  const late = Number(overview?.tickets_overdue || 0);
+  const missed = Number(overview?.unanswered || 0);
+  // The oldest chat still waiting (the list is newest first), when the plain waiting list is showing
+  const oldestWaiting = tab === 'waiting' && !filtered && waiting > 0 && list.length ? list[list.length - 1] : null;
+
   return (
     <div className="stack">
       <ChatNav />
@@ -165,35 +176,52 @@ function Inbox() {
         <p className="notice">Outside your opening hours, so visitors see that you&apos;re away and are asked for their name and email.</p>
       )}
       {!overview && !error && (
-        <div className={c.statRow} aria-hidden="true">
-          {[0, 1, 2, 3, 4, 5].map((n) => <div className="card" key={n}><Skeleton width="60%" height={11} /><Skeleton width="40%" height={20} style={{ marginTop: 8 }} /></div>)}
+        <div aria-hidden="true" className="stack">
+          <Skeleton height={64} radius={12} />
+          <div className={c.statRow}>
+            {[0, 1, 2, 3].map((n) => <div className="card" key={n}><Skeleton width="60%" height={11} /><Skeleton width="40%" height={20} style={{ marginTop: 8 }} /></div>)}
+          </div>
         </div>
       )}
       {overview && (
+        <section className={`${c.attention} ${waiting > 0 ? c.warn : late > 0 ? c.danger : c.good}`} aria-label="What needs you now">
+          <div>
+            <h2 className={c.attentionTitle}>
+              {waiting > 0
+                ? `${waiting} ${waiting === 1 ? 'chat is' : 'chats are'} waiting for a reply`
+                : late > 0 ? `No chats waiting, but ${late} ${late === 1 ? 'ticket is' : 'tickets are'} late` : 'Nobody is waiting for a reply'}
+            </h2>
+            <p>
+              {oldestWaiting ? `Oldest waiting since ${timeText(oldestWaiting.last_message_at)}. ` : ''}
+              {missed > 0 ? `The bot missed ${missed} ${missed === 1 ? 'question' : 'questions'}. ` : ''}
+              {waiting === 0 && late === 0 && missed === 0 ? 'Every chat has a reply and no ticket is late.' : ''}
+            </p>
+          </div>
+          <div className={c.attentionActions}>
+            {oldestWaiting && <button type="button" className="small" onClick={() => open(oldestWaiting.id)}>Open the oldest</button>}
+            {late > 0 && <Link className="button small" href="/saas/chat/tickets?overdue=1">See {late} late {late === 1 ? 'ticket' : 'tickets'}</Link>}
+            {missed > 0 && <Link className="button small" href="/saas/chat/answers">Add answers</Link>}
+          </div>
+        </section>
+      )}
+      {overview && (
         <div className={c.statRow}>
-          <div className="card"><div className="stat-label">Waiting for a reply</div><div className="stat-value">{overview.waiting}</div></div>
-          <div className="card"><div className="stat-label">Open</div><div className="stat-value">{overview.open}</div></div>
-          <div className="card"><div className="stat-label">Unread messages</div><div className="stat-value">{overview.unread}</div></div>
-          <div className="card"><div className="stat-label">Questions the bot missed</div><div className="stat-value">{overview.unanswered}</div>
-            {overview.unanswered > 0 && <Link href="/saas/chat/answers">Add answers</Link>}</div>
-          <div className="card"><div className="stat-label">Open tickets</div><div className="stat-value">{overview.tickets_open}</div>
-            {overview.tickets_overdue > 0 && <Link href="/saas/chat/tickets?overdue=1" className="error">{overview.tickets_overdue} late</Link>}</div>
-          <div className="card"><div className="stat-label">Rating, last 30 days</div>
-            <div className="stat-value">{overview.rating_count ? `${Number(overview.rating_average).toFixed(1)} / 5` : 'None yet'}</div>
-            {overview.rating_count > 0 && <Link href="/saas/chat/ratings">{overview.rating_count} rating{overview.rating_count === 1 ? '' : 's'}</Link>}</div>
+          <Stat label="Waiting for a reply" value={overview.waiting} tone={waiting > 0 ? 'warn' : undefined} />
+          <Stat label="Open" value={overview.open} />
+          <Stat label="Unread messages" value={overview.unread} />
+          <Stat label="Open tickets" value={overview.tickets_open} tone={late > 0 ? 'bad' : undefined}
+            note={late > 0 ? `${late} late` : 'None late'} href="/saas/chat/tickets" />
+          <Stat label="Questions the bot missed" value={overview.unanswered} tone={missed > 0 ? 'warn' : undefined} href="/saas/chat/answers" />
+          <Stat label="Rating, last 30 days" value={overview.rating_count ? `${Number(overview.rating_average).toFixed(1)} / 5` : 'None yet'}
+            note={overview.rating_count > 0 ? `${overview.rating_count} rating${overview.rating_count === 1 ? '' : 's'}` : undefined} href="/saas/chat/ratings" />
         </div>
       )}
 
       <div className={`${c.inbox} ${selected ? c.picked : c.noSide}`}>
         <div className={c.list}>
           <div className={c.listHead}>
-            <div className="tabs" role="tablist">
-              {TABS.map(({ key, label }) => (
-                <button key={key} role="tab" aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>
-                  {label}{overview && key !== 'closed' && Number(overview[key]) > 0 ? <span className="count-pill" style={{ marginLeft: 6 }}>{overview[key]}</span> : null}
-                </button>
-              ))}
-            </div>
+            <Segmented<Tab> label="Which chats" value={tab} onChange={setTab}
+              options={TABS.map(({ key, label }) => ({ value: key, label: overview && key !== 'closed' ? `${label} ${Number(overview[key]) || 0}` : label }))} />
             <div className={c.search}>
               <Icon name="search" size={16} />
               <input type="search" aria-label="Search chats" placeholder="Search name, email or message" value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -214,8 +242,9 @@ function Inbox() {
                 action={{ label: 'See tickets', href: '/saas/chat/tickets' }} />
             )}
             {!loading && !inboxZero && list.length === 0 && (
-              <EmptyState compact icon="chat" title={query ? 'No chats match' : 'No chats here'}
-                line={query ? 'Try a different name, email or word.' : tab === 'closed' ? 'Closed chats show up here.' : 'New chats from your website and WhatsApp land here.'} />
+              <EmptyState compact icon="chat" title={filtered ? 'No chats match' : 'No chats here'}
+                line={filtered ? 'Try a different name, email or word, or clear the filters.' : tab === 'closed' ? 'Closed chats show up here.' : 'New chats from your website and WhatsApp land here.'}
+                action={filtered ? { label: 'Clear filters', onClick: clearFilters } : undefined} />
             )}
             {list.map((chat) => {
               const name = visitorName(chat);
@@ -232,7 +261,7 @@ function Inbox() {
                     <span className={c.itemText}>{chat.last_message || 'No messages yet'}</span>
                     <span className={c.itemFoot}>
                       <small>{chat.channel === 'whatsapp' && <><WhatsAppBadge />{' '}</>}{assignee}</small>
-                      {chat.rating ? <small className={c.rating} title={`Rated ${chat.rating} of 5`}>{stars(chat.rating)}</small> : null}
+                      {chat.rating ? <small className={c.rating} title={`Rated ${chat.rating} of 5`}><span aria-hidden="true">{stars(chat.rating)}</span><span className="sr-only">Rated {chat.rating} of 5</span></small> : null}
                       {chat.staff_unread > 0 && <span className={c.unreadPill} aria-label={`${chat.staff_unread} unread`}>{chat.staff_unread}</span>}
                     </span>
                   </span>
@@ -408,13 +437,16 @@ function Thread({ id, team, canned, overview, visible, onChanged, onBack }: {
   };
 
   const onKey = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    if ((event.key === 'Tab' || event.key === 'Enter') && suggestions.length) {
+    // Enter that confirms Japanese, Korean or Chinese typing never sends or picks
+    const composing = event.nativeEvent.isComposing || event.keyCode === 229;
+    if ((event.key === 'Tab' || event.key === 'Enter') && suggestions.length && !composing) {
       event.preventDefault();
       pickCanned(suggestions[0]);
       return;
     }
-    if (event.key === 'Enter' && !event.shiftKey) {
+    if (event.key === 'Enter' && !event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey) {
       event.preventDefault();
+      if (composing || event.repeat) return;
       send();
     }
   };
@@ -483,7 +515,7 @@ function Thread({ id, team, canned, overview, visible, onChanged, onBack }: {
           )}
         </header>
 
-        <div className={c.messages}>
+        <div className={c.messages} role="log" aria-live="polite" aria-relevant="additions" aria-label={`Messages with ${name}`}>
           {messages.map((message) => {
             if (message.sender === 'system') return <p key={message.id} className={c.system}>{message.body}</p>;
             const mineSide = message.sender !== 'visitor';
@@ -538,7 +570,7 @@ function Thread({ id, team, canned, overview, visible, onChanged, onBack }: {
               <span>{onWhatsApp
                 ? 'Replies go to the customer on WhatsApp.'
                 : 'The visitor sees replies within a few seconds.'} <span className="kbd">Enter</span> sends, <span className="kbd">Shift</span> + <span className="kbd">Enter</span> adds a line.</span>
-              <button className="primary always" disabled={busy || !reply.trim() || whatsAppClosed}>Send<Icon name="arrow-right" size={14} /></button>
+              <button className="primary always" disabled={busy || !reply.trim() || whatsAppClosed} aria-busy={busy || undefined}>{busy ? 'Sending…' : 'Send'}<Icon name="arrow-right" size={14} /></button>
             </div>
           </form>
         ) : <p className="muted small" style={{ padding: '10px 16px', margin: 0, borderTop: '1px solid var(--border)' }}>Your role can read chats but not reply.</p>}
@@ -572,7 +604,7 @@ function Thread({ id, team, canned, overview, visible, onChanged, onBack }: {
             {chat.started_on && <div><dt>Started on</dt><dd>{chat.started_on}</dd></div>}
             {chat.campaign && <div><dt>Campaign</dt><dd>{chat.campaign}</dd></div>}
             <div><dt>Channel</dt><dd>{onWhatsApp ? 'WhatsApp' : 'Website'}</dd></div>
-            {chat.rating && <div><dt>Rating</dt><dd className={c.rating} title={`${chat.rating} of 5`}>{stars(chat.rating)}</dd></div>}
+            {chat.rating && <div><dt>Rating</dt><dd className={c.rating} title={`${chat.rating} of 5`}><span aria-hidden="true">{stars(chat.rating)}</span><span className="sr-only">{chat.rating} of 5</span></dd></div>}
           </dl>
           {chat.rating_comment && <p className="small muted" style={{ margin: 0 }}>&ldquo;{chat.rating_comment}&rdquo;</p>}
         </div>

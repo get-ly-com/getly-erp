@@ -5,15 +5,17 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import DocsNav from '@/components/DocsNav';
 import { SignForm } from '@/components/DocsSign';
-import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { queryId, today } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
-import { CONTRACT_STATUS, KIND_LABEL, RC_STATUS, cur, day, errorText, inDays, pill } from '@/lib/revenue';
+import { CONTRACT_STATUS, KIND_LABEL, RC_STATUS, cur, day, daysUntil, errorText, inDays, pill } from '@/lib/revenue';
 import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/revenue.module.css';
+import d from '@/styles/docs.module.css';
+import Icon from '@/components/Icon';
+import { SIGNER_STATUS } from '@/components/DocsUi';
 import { contractLabel, type Clm, type KeyDate } from './index';
 
 export default function ContractPage() {
@@ -76,8 +78,8 @@ function ContractApp() {
   });
   const status = (action: string, extra: Record<string, unknown> = {}, done = 'Saved') => act('set_contract_status', { p_action: action, p_data: extra }, done);
 
-  if (error && !data) return <div className="stack"><DocsNav /><div className="card"><EmptyState icon="error" title="This contract didn’t load" line={error} action={{ label: 'Back to contracts', href: '/saas/docs/contracts' }} /></div></div>;
-  if (!data) return <div className="stack"><DocsNav /><div className="card"><SkeletonText lines={10} /></div></div>;
+  if (error && !data) return <div className={`stack ${d.page}`}><DocsNav /><ErrorNotice title="This contract didn’t load" message={error} onRetry={load} /><p><Link href="/saas/docs/contracts">Back to contracts</Link></p></div>;
+  if (!data) return <div className={`stack ${d.page}`} aria-busy="true"><DocsNav /><div className="card"><SkeletonText lines={10} /></div></div>;
 
   const c = data.contract;
   const [cls, label] = pill(CONTRACT_STATUS, c.status);
@@ -85,6 +87,20 @@ function ContractApp() {
   const steps = data.approvals.filter((a) => a.round === round);
   const myStep = steps.find((a) => a.my_turn);
   const party = c.customer_id ? data.customer : c.vendor_id ? data.vendor : null;
+  const upcoming = (data.key_dates || []).find((k) => k.on_date >= today()) || null;
+  const lateObligations = data.obligations.filter((o) => o.status === 'open' && o.due_date < today());
+  const signers = data.sign_request?.signers || [];
+  const signedCount = signers.filter((s) => s.status === 'signed').length;
+  // One sentence that says what should happen next with this contract
+  const nextStep: { tone: 'warn' | 'good' | 'plain'; text: string } | null =
+    c.status === 'draft' ? { tone: data.missing.length ? 'warn' : 'plain', text: data.missing.length ? `Fill in ${data.missing.length} missing ${data.missing.length === 1 ? 'value' : 'values'}, then send it for approval.` : 'Ready to send for approval.' }
+      : c.status === 'in_review' ? (myStep ? { tone: 'warn', text: 'Your approval is needed. Approve it or ask for changes below.' } : { tone: 'plain', text: `Waiting for ${steps.find((s) => s.status === 'pending')?.approver || 'an approver'} to approve.` })
+        : c.status === 'approved' ? { tone: 'warn', text: 'Approved and not signed yet. Send it for e-signature or mark it signed on paper.' }
+          : c.status === 'out_for_signature' ? { tone: 'warn', text: signers.length ? `Not signed yet: ${signedCount} of ${signers.length} signatures in.` : 'Out for signature and not signed yet.' }
+            : c.status === 'active' && lateObligations.length ? { tone: 'warn', text: `${lateObligations.length} ${lateObligations.length === 1 ? 'obligation is' : 'obligations are'} overdue.` }
+              : c.status === 'active' && upcoming && (daysUntil(upcoming.on_date) ?? 999) <= c.alert_days ? { tone: 'warn', text: `${upcoming.label} ${inDays(upcoming.on_date)} (${day(upcoming.on_date)}). Decide now whether to renew or give notice.` }
+                : c.status === 'active' ? { tone: 'good', text: upcoming ? `Active. Next key date: ${upcoming.label.toLowerCase()} ${day(upcoming.on_date)}.` : 'Active. Nothing needs doing.' }
+                  : null;
 
   const saveText = () => run(async () => {
     try {
@@ -97,7 +113,7 @@ function ContractApp() {
   });
 
   return (
-    <div className="stack">
+    <div className={`stack ${d.page}`}>
       <div className="no-print"><DocsNav /></div>
       <div className="page-head no-print">
         <div>
@@ -108,7 +124,7 @@ function ContractApp() {
         </div>
         <div className="row-actions">
           {canEdit && c.status === 'draft' && <>
-            <button className="primary" onClick={() => setDialog('submit')}>Send for approval</button>
+            <button className={editing ? '' : 'primary'} onClick={() => setDialog('submit')}>Send for approval</button>
             <button onClick={() => { setBody(c.body); setEditing(true); }}>Edit the text</button>
             <button onClick={() => setDialog('details')}>Edit details</button>
             <button className="danger" disabled={busy} onClick={async () => {
@@ -122,7 +138,7 @@ function ContractApp() {
             <button onClick={() => setDialog('paper')}>Signed on paper</button>
           </>}
           {canEdit && c.status === 'out_for_signature' && <button onClick={() => setDialog('paper')}>Signed on paper</button>}
-          {canEdit && ['in_review', 'approved', 'out_for_signature'].includes(c.status) && <button disabled={busy} onClick={() => status('draft', {}, 'Back to draft')}>Back to draft</button>}
+          {canEdit && ['in_review', 'approved', 'out_for_signature'].includes(c.status) && <button disabled={busy} onClick={() => { if (window.confirm('Move this contract back to draft? Approvals and any signing in progress start again.')) status('draft', {}, 'Back to draft'); }}>Back to draft</button>}
           {canEdit && c.status === 'active' && <>
             <button onClick={() => setDialog('details')}>Edit details</button>
             {c.end_date && <button disabled={busy} onClick={() => { if (window.confirm(`Renew for ${c.renewal_months} months now?`)) status('renew', {}, 'Renewed'); }}>Renew now</button>}
@@ -132,6 +148,13 @@ function ContractApp() {
           <button className="always" onClick={() => window.print()}>Print or save as PDF</button>
         </div>
       </div>
+
+      {nextStep && (
+        <div className={`card no-print ${d.attention} ${nextStep.tone === 'good' ? d.allClear : ''}`} style={nextStep.tone === 'plain' ? { borderLeftColor: 'var(--accent)' } : undefined} role="status">
+          <h2><Icon name={nextStep.tone === 'good' ? 'check' : nextStep.tone === 'warn' ? 'warn' : 'info'} size={16} /> Next step</h2>
+          <p style={{ margin: 0 }}>{nextStep.text}</p>
+        </div>
+      )}
 
       {data.missing.length > 0 && <p className="notice no-print">Still to fill in before approval: {data.missing.map((m) => <code key={m} className={r.placeholder} style={{ marginRight: 6 }}>{`{{${m}}}`}</code>)}. Edit the text to replace them.</p>}
 
@@ -170,7 +193,7 @@ function ContractApp() {
           )}
           {myStep && canEdit && (
             <div className={r.row} style={{ marginTop: 'var(--s-3)' }}>
-              <input style={{ flex: 1, minWidth: 200 }} maxLength={1000} placeholder="A note (needed to ask for changes)" value={note} onChange={(e) => setNote(e.target.value)} />
+              <input aria-label="Note for the approval decision" style={{ flex: 1, minWidth: 0 }} maxLength={1000} placeholder="A note (needed to ask for changes)" value={note} onChange={(e) => setNote(e.target.value)} />
               <button className="primary" disabled={busy} onClick={() => act('decide_contract', { p_approve: true, p_note: note }, 'Approved')}>Approve</button>
               <button className="danger" disabled={busy} onClick={() => act('decide_contract', { p_approve: false, p_note: note }, 'Sent back to draft')}>Ask for changes</button>
             </div>
@@ -178,7 +201,8 @@ function ContractApp() {
           {data.sign_request && (
             <div style={{ marginTop: 'var(--s-3)' }}>
               <p style={{ margin: 0 }}>Signing request <Link href="/saas/docs/sign">{data.sign_request.title}</Link> <span className={`badge ${data.sign_request.status === 'completed' ? 'paid' : data.sign_request.status === 'sent' ? 'sent' : ''}`}>{data.sign_request.status === 'completed' ? 'Signed' : data.sign_request.status === 'sent' ? 'Waiting for signatures' : 'Draft, not sent yet'}</span></p>
-              {(data.sign_request.signers || []).map((s, i) => <div key={i} className="muted small">{s.name}: {s.status}</div>)}
+              {signers.length > 0 && <p className="small" style={{ margin: '4px 0' }}>{signedCount} of {signers.length} signed</p>}
+              {signers.map((s, i) => <div key={i} className="muted small">{s.name}: {SIGNER_STATUS[s.status]?.[1] || s.status}</div>)}
               {data.sign_request.status === 'draft' && <p className="muted small">Open it in E-sign to place the fields and send it. The contract becomes active by itself once everyone signs.</p>}
             </div>
           )}
@@ -196,8 +220,8 @@ function ContractApp() {
           <div className={r.stack}>
             <textarea className={r.editor} value={body} onChange={(e) => setBody(e.target.value)} aria-label="Contract text" />
             <div className={r.row}>
-              <input style={{ flex: 1, minWidth: 220 }} maxLength={500} placeholder="What changed? (kept with the version)" value={versionNote} onChange={(e) => setVersionNote(e.target.value)} />
-              <button className="primary" disabled={busy} onClick={saveText}>Save new version</button>
+              <input aria-label="What changed in this version" style={{ flex: 1, minWidth: 0 }} maxLength={500} placeholder="What changed? (kept with the version)" value={versionNote} onChange={(e) => setVersionNote(e.target.value)} />
+              <button className="primary" disabled={busy} aria-busy={busy} onClick={saveText}>{busy ? 'Saving…' : 'Save new version'}</button>
               <button onClick={() => setEditing(false)}>Cancel</button>
             </div>
           </div>
@@ -213,16 +237,16 @@ function ContractApp() {
           {data.obligations.length === 0 ? <p className="muted">None tracked yet.</p> : (
             <div className="table-wrap">
               <table>
-                <thead><tr><th>What</th><th>Who</th><th>Due</th><th /></tr></thead>
+                <thead><tr><th scope="col">What</th><th scope="col" className={d.hideSm}>Who</th><th scope="col">Due</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>
                   {data.obligations.map((o) => (
                     <tr key={o.id}>
                       <td className="wrap">{o.status === 'done' ? <s>{o.title}</s> : o.title}<div className="muted small">{REPEAT[o.repeat]}{o.owner ? `, ${o.owner}` : ''}</div></td>
-                      <td>{o.party === 'us' ? 'Us' : c.counterparty}</td>
-                      <td>{o.status === 'done' ? <span className="badge paid">Done {day(o.done_at)}</span> : <span className={o.due_date < today() ? r.bad : ''}>{day(o.due_date)}<div className="small">{inDays(o.due_date)}</div></span>}</td>
+                      <td className={d.hideSm}>{o.party === 'us' ? 'Us' : c.counterparty}</td>
+                      <td>{o.status === 'done' ? <span className="badge paid">Done {day(o.done_at)}</span> : <span className={o.due_date < today() ? `${d.flag} ${d.flagBad}` : ''}>{o.due_date < today() && <Icon name="warn" size={14} />}<span>{o.due_date < today() && 'Overdue: '}{day(o.due_date)}<span className="small" style={{ display: 'block' }}>{inDays(o.due_date)}</span></span></span>}</td>
                       <td>{canEdit && o.status === 'open' && <div className="row-actions">
                         <button className="small" disabled={busy} onClick={() => act('complete_contract_obligation', { p_id: o.id }, 'Marked done', o.repeat !== 'none' ? 'The next one is scheduled' : undefined)}>Done</button>
-                        <button className="small danger" disabled={busy} onClick={() => act('delete_contract_obligation', { p_id: o.id }, 'Removed')}>Remove</button>
+                        <button className="small danger" disabled={busy} onClick={() => { if (window.confirm(`Remove “${o.title}”? This can’t be undone.`)) act('delete_contract_obligation', { p_id: o.id }, 'Removed'); }}>Remove</button>
                       </div>}</td>
                     </tr>
                   ))}
@@ -236,15 +260,15 @@ function ContractApp() {
           <h3 className={r.title}>Versions</h3>
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Version</th><th>Saved</th><th>Note</th><th /></tr></thead>
+              <thead><tr><th scope="col">Version</th><th scope="col">Saved</th><th scope="col" className={d.hideSm}>Note</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {data.versions.map((v) => (
                   <tr key={v.version}>
                     <td>v{v.version}{v.version === c.version && <> <span className="badge new">Current</span></>}</td>
                     <td>{day(v.created_at)}<div className="muted small">{v.by}</div></td>
-                    <td className="wrap">{v.note || '-'}</td>
+                    <td className={`wrap ${d.hideSm}`}>{v.note || '-'}</td>
                     <td><div className="row-actions">
-                      <button className="small" onClick={() => setShowVersion(v.version)}>Read</button>
+                      <button className="small" aria-label={`Read version ${v.version}`} onClick={() => setShowVersion(v.version)}>Read</button>
                       {canEdit && c.status === 'draft' && v.version !== c.version && <button className="small" disabled={busy} onClick={() => act('restore_contract_version', { p_version: v.version }, 'Version restored', `Saved as version ${c.version + 1}`)}>Restore</button>}
                     </div></td>
                   </tr>
@@ -330,7 +354,7 @@ function DetailsDialog({ contract, members, onClose, onSaved }: { contract: any;
         </div>
         <label className={r.check}><input type="checkbox" checked={form.auto_renew} onChange={(e) => set('auto_renew', e.target.checked)} /> Renews on its own unless notice is given</label>
         <ErrorNotice message={error} />
-        <div className="form-actions"><button className="primary" disabled={busy}>Save</button><button type="button" onClick={onClose}>Cancel</button></div>
+        <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );
@@ -369,7 +393,8 @@ function DateDialog({ title, button, line, withNote, onClose, onSave }: { title:
         <label>Date<input required type="date" value={date} onChange={(e) => setDate(e.target.value)} /></label>
         {withNote && <label>Why (optional)<input maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} /></label>}
         <p className="muted small">{line}</p>
-        <div className="form-actions"><button className="primary">{button}</button><button type="button" onClick={onClose}>Cancel</button></div>
+        <div className="form-actions"><button className="primary">{button}</button>
+<button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );

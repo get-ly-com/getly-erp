@@ -30,7 +30,7 @@
 
 .suggestions { display: flex; flex-wrap: wrap; gap: 6px; padding: var(--s-4) var(--s-5) 0; }
 .suggestion {
-  min-height: 30px; padding: 4px 12px; border-radius: var(--r-full); font-size: var(--text-sm); font-weight: 500;
+  min-height: 36px; padding: 4px 12px; border-radius: var(--r-full); font-size: var(--text-sm); font-weight: 500;
   background: var(--surface); color: var(--text-2); box-shadow: none;
 }
 .suggestion:hover { border-color: var(--accent); color: var(--link); background: var(--accent-soft); }
@@ -53,16 +53,27 @@
 .active, .active:hover { background: var(--accent-soft); }
 .historyOpen {
   flex: 1; min-width: 0; display: grid; gap: 1px; text-align: left; background: transparent; border: 0; box-shadow: none;
-  padding: 6px 10px; min-height: 0; color: var(--text); font-weight: 400;
+  padding: 6px 10px; min-height: 44px; color: var(--text); font-weight: 400;
 }
 .historyOpen:hover { background: transparent; }
 .historyOpen strong { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .historyOpen span { font-size: var(--text-xs); color: var(--muted); }
-.historyTools { display: flex; gap: 2px; opacity: 0.55; transition: opacity var(--dur-1); }
-.historyRow:hover .historyTools, .historyRow:focus-within .historyTools { opacity: 1; }
+.historyTools { display: flex; gap: 2px; }
 .confirm { justify-content: space-between; flex-wrap: wrap; padding: 8px 10px; background: var(--surface-2); font-size: var(--text-sm); }
 .renameForm { flex: 1; display: flex; gap: 6px; align-items: center; padding: 4px 6px; }
 .renameForm input { flex: 1; min-width: 0; }
+
+/* The headline under the title, and the to-do filter */
+.needs { margin: 6px 0 0; font-size: var(--text-lg); font-weight: 550; color: var(--text); }
+.filterRow { margin: 0 0 var(--s-3); max-width: 100%; overflow-x: auto; }
+
+/* Touch screens: every control is at least 44px */
+@media (pointer: coarse), (max-width: 640px) {
+  .touch.touch, .suggestion { min-height: 44px; min-width: 44px; }
+  .historyRow { flex-wrap: wrap; }
+  .question { max-width: 92%; }
+  .answerRow { max-width: 100%; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .question, .answerRow { animation: none; }

@@ -6,6 +6,7 @@ import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
 import { api, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -86,7 +87,13 @@ function AssistantPage() {
     }, 520);
   };
 
-  const open = (feed?.actions || []).filter((action) => !done.includes(action.id));
+  const allOpen = (feed?.actions || []).filter((action) => !done.includes(action.id));
+  const [kind, setKind] = useState('all');
+  const kinds = Array.from(new Set(allOpen.map((action) => action.kind)));
+  const filter = kinds.includes(kind) ? kind : 'all';
+  const open = filter === 'all' ? allOpen : allOpen.filter((action) => action.kind === filter);
+  const countOf = (k: string) => allOpen.filter((action) => action.kind === k).length;
+  const urgent = allOpen.filter((action) => action.kind === 'overdue_invoice' || action.kind === 'pay_run').length;
 
   return (
     <div className={`stack ${s.layout}`}>
@@ -94,8 +101,13 @@ function AssistantPage() {
         <div>
           <h1>Assistant</h1>
           <p className="muted">Ask about your numbers, and see what needs you across your apps.</p>
+          <p className={s.needs} aria-live="polite">
+            {!feed ? (loading ? 'Checking what needs you…' : '') : allOpen.length
+              ? <><a href="#todo-title">{allOpen.length} {allOpen.length === 1 ? 'thing needs' : 'things need'} you</a>{urgent ? `, ${urgent} about money or pay` : ''}.</>
+              : 'Nothing needs you right now.'}
+          </p>
         </div>
-        <button onClick={load} disabled={loading}>{loading ? 'Checking…' : 'Check again'}</button>
+        <button type="button" className={`always ${s.touch}`} onClick={load} disabled={loading} aria-busy={loading}>{loading ? 'Checking…' : 'Check again'}</button>
       </div>
 
       <BrainAsk />
@@ -112,8 +124,14 @@ function AssistantPage() {
             <h2 id="todo-title">To do</h2>
             <p className="muted">Things across your apps that need you, most urgent first.</p>
           </div>
-          {feed && open.length > 0 && <span className="count-pill">{open.length}</span>}
+          {feed && allOpen.length > 0 && <span className="count-pill" aria-label={`${allOpen.length} open`}>{allOpen.length}</span>}
         </div>
+        {feed && kinds.length > 1 && (
+          <div className={s.filterRow}>
+            <Segmented size="sm" label="Show to-dos for" value={filter} onChange={setKind}
+              options={[{ value: 'all', label: `All (${allOpen.length})` }, ...kinds.slice(0, 4).map((k) => ({ value: k, label: `${KIND_LABELS[k] || 'Other'} (${countOf(k)})` }))]} />
+          </div>
+        )}
         <ErrorNotice message={feedError} onRetry={load} />
         {!feed && loading && (
           <div className="todo-list" aria-busy="true">
@@ -126,9 +144,9 @@ function AssistantPage() {
           </div>
         )}
         {feed?.note && <p className="muted">{feed.note}</p>}
-        {feed && !feed.note && open.length === 0 && (
+        {feed && !feed.note && allOpen.length === 0 && (
           <EmptyState tone="done" icon="inbox" compact title="You're all caught up"
-            line="Nothing needs you right now. Time is yours again." action={{ label: 'Go to Today', href: '/saas/today' }} />
+            line="Nothing needs you right now. Time is yours again." secondary={{ label: 'Go to Today', href: '/saas/today' }} />
         )}
         {feed && open.length > 0 && (
           <ul className="todo-list">
@@ -136,7 +154,7 @@ function AssistantPage() {
               const ticking = checking.includes(action.id);
               return (
                 <li key={action.id} className={`todo-row ${ticking ? 'is-checking' : ''}`}>
-                  <button type="button" className="todo-check always" aria-label={`Mark "${action.title}" as done for today`} onClick={() => check(action)} disabled={ticking || !tenant}>
+                  <button type="button" className={`todo-check always ${s.touch}`} aria-label={`Mark "${action.title}" as done for today`} onClick={() => check(action)} disabled={ticking || !tenant}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M7.5 12.5l3 3 6-6.5" /></svg>
                   </button>
                   <span className="todo-icon" aria-hidden="true"><Icon name={KIND_ICONS[action.kind] || 'sparkle'} size={16} /></span>
@@ -177,6 +195,7 @@ function Ask() {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [pending, setPending] = useState('');
   const [error, setError] = useState('');
+  const [failed, setFailed] = useState<{ text: string; shown: string } | null>(null);
   const { busy, run } = useSubmit();
   const end = useRef<HTMLDivElement>(null);
   const [threadId, setThreadId] = useState<string | null>(null);
@@ -251,6 +270,7 @@ function Ask() {
 
   const ask = (text: string, shown = text) => run(async () => {
     setError('');
+    setFailed(null);
     setPending(shown);
     try {
       // The last few turns of this conversation, so follow-ups like "and last month?" make sense
@@ -267,6 +287,7 @@ function Ask() {
       }
     } catch (err: any) {
       setError(err.message);
+      setFailed({ text, shown });
     } finally {
       setPending('');
     }
@@ -359,11 +380,11 @@ function Ask() {
             {turns.length > 0 && (
               <button type="button" className="ghost small always" disabled={busy} onClick={() => ask(EXPLAIN_MONTH, 'Explain my month')}>Explain my month</button>
             )}
-            <button className="primary small always" disabled={busy}>{busy ? 'Thinking…' : 'Ask'}<Icon name="arrow-right" size={14} /></button>
+            <button className={`small always ${s.touch}`} disabled={busy} aria-busy={busy}>{busy ? 'Thinking…' : 'Ask'}<Icon name="arrow-right" size={14} /></button>
           </span>
         </div>
       </form>
-      {error && <div style={{ margin: '0 var(--s-5) var(--s-5)' }}><ErrorNotice message={error} /></div>}
+      {error && <div style={{ margin: '0 var(--s-5) var(--s-5)' }}><ErrorNotice message={error} onRetry={failed ? () => ask(failed.text, failed.shown) : undefined} /></div>}
 
       <div className={s.history}>
         <div className={s.historyHead}>
@@ -375,7 +396,7 @@ function Ask() {
             <Icon name="plus" size={14} />New conversation
           </button>
         </div>
-        {historyError && <p className="muted small" style={{ margin: 0 }}>We couldn&apos;t load your saved conversations just now.</p>}
+        {historyError && <ErrorNotice message="We couldn’t load your saved conversations just now." onRetry={loadThreads} />}
         {threads === null && (
           <div className={s.historyList} aria-busy="true">
             {[0, 1, 2].map((n) => <Skeleton key={n} width={`${70 - n * 12}%`} height={13} />)}
@@ -393,8 +414,8 @@ function Ask() {
                   <li key={thread.id} className={`${s.historyRow} ${s.confirm}`}>
                     <span>Delete &ldquo;{thread.title}&rdquo;? This can&apos;t be undone.</span>
                     <span className="row-actions">
-                      <button type="button" className="danger small always" onClick={() => remove(thread.id)}>Delete</button>
-                      <button type="button" className="ghost small always" onClick={() => setConfirming('')}>Keep it</button>
+                      <button type="button" className={`danger small always ${s.touch}`} autoFocus onClick={() => remove(thread.id)}>Delete</button>
+                      <button type="button" className={`ghost small always ${s.touch}`} onClick={() => setConfirming('')}>Keep it</button>
                     </span>
                   </li>
                 );
@@ -421,8 +442,8 @@ function Ask() {
                     <span>{opening === thread.id ? 'Opening…' : `${thread.turns} ${thread.turns === 1 ? 'question' : 'questions'} · ${when(thread.updated_at)}`}</span>
                   </button>
                   <span className={s.historyTools}>
-                    <button type="button" className="ghost small always" aria-label={`Rename "${thread.title}"`} onClick={() => setRenaming({ id: thread.id, title: thread.title })}>Rename</button>
-                    <button type="button" className="ghost small always" aria-label={`Delete "${thread.title}"`} onClick={() => setConfirming(thread.id)}>Delete</button>
+                    <button type="button" className={`ghost small always ${s.touch}`} aria-label={`Rename "${thread.title}"`} onClick={() => setRenaming({ id: thread.id, title: thread.title })}>Rename</button>
+                    <button type="button" className={`ghost small always ${s.touch}`} aria-label={`Delete "${thread.title}"`} onClick={() => setConfirming(thread.id)}>Delete</button>
                   </span>
                 </li>
               );

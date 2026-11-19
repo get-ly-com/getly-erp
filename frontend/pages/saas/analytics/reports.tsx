@@ -1,5 +1,7 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
-import AnalyticsNav, { HBarChart, PERIODS, monthName, periodDates } from '@/components/AnalyticsNav';
+import AnalyticsNav, { Attention, HBarChart, PERIODS, monthName, periodDates } from '@/components/AnalyticsNav';
+import Segmented from '@/components/ui/Segmented';
+import a from '@/styles/analytics.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import Link from 'next/link';
@@ -38,6 +40,7 @@ function ReportBuilder() {
   const [notice, setNotice] = useState('');
   const [running, setRunning] = useState(false);
   const [saving, setSaving] = useState<'new' | 'update' | null>(null);
+  const [find, setFind] = useState('');
 
   const load = async () => {
     const data = await api.get('/api/analytics/reports');
@@ -95,7 +98,7 @@ function ReportBuilder() {
     setSpec(next);
   };
 
-  const save = async (name: string) => {
+  const save = async (name: string): Promise<void> => {
     try {
       const body = { name, spec: spec.period === 'custom' ? spec : { ...spec, from: undefined, to: undefined } };
       if (saving === 'update' && openReport) {
@@ -163,18 +166,32 @@ function ReportBuilder() {
   };
 
   if (!dataset) {
-    return <div className="stack"><AnalyticsNav />{error ? <ErrorNotice message={error} onRetry={() => { setError(''); load().catch((err) => setError(err.message)); }} /> : <div className="stack" aria-busy="true"><Skeleton width={180} height={28} /><div className="card"><Skeleton height={90} radius={8} /></div><SkeletonTable rows={5} columns={4} /></div>}</div>;
+    return <div className={`stack ${a.touch}`}><AnalyticsNav />{error ? <ErrorNotice message={error} onRetry={() => { setError(''); load().catch((err) => setError(err.message)); }} /> : <div className="stack" aria-busy="true"><Skeleton width={180} height={28} /><div className="card"><Skeleton height={90} radius={8} /></div><SkeletonTable rows={5} columns={4} /></div>}</div>;
   }
 
   const set = (change: Partial<Spec>) => setSpec({ ...spec, ...change });
 
+  // What stands out: the biggest group's share of the total, when one group dominates
+  const groupsNow: any[] = result && table ? table.groups.filter((g: any) => g.value !== null) : [];
+  const total = Number(result?.result.total.value || 0);
+  const top = groupsNow.length > 1 && !result?.average ? groupsNow.reduce((b, g) => (Number(g.value) > Number(b.value) ? g : b), groupsNow[0]) : null;
+  const topShare = top && total > 0 ? Math.round((Number(top.value) / total) * 100) : 0;
+  const needle = find.trim().toLowerCase();
+  const savedShown = saved.filter((r) => !needle || r.name.toLowerCase().includes(needle));
+
   return (
-    <div className="stack">
+    <div className={`stack ${a.touch}`}>
       <AnalyticsNav />
       <div className="page-head">
         <div>
           <h1>{openReport ? openReport.name : 'Reports'}</h1>
-          <p className="muted">Pick what to look at, how to group it and what to add up. Save a report to come back to it; everyone in the company can open saved reports.</p>
+          {result ? (
+            <p className={a.headline}>
+              <span>{result.measure}{result.filter ? ` · ${result.filter}` : ''}</span>
+              <strong>{format(result.result.total.value)}</strong>
+              <span>{Number(result.result.total.records).toLocaleString()} {Number(result.result.total.records) === 1 ? 'record' : 'records'}{result.from ? ` · ${result.from} to ${result.to}` : ''}</span>
+            </p>
+          ) : <p className="muted">Pick what to look at, how to group it and what to add up. Save a report to come back to it; everyone in the company can open saved reports.</p>}
         </div>
         <div className="row-actions">
           <Link href="/saas/analytics/dashboards" className="button">Dashboards</Link>
@@ -240,29 +257,23 @@ function ReportBuilder() {
           {hasDates && (
             <label className="check"><input type="checkbox" checked={spec.by_month} onChange={(e) => set({ by_month: e.target.checked })} /> Split by month</label>
           )}
-          <div className="tabs" role="tablist">
-            <button className={spec.chart === 'bar' ? 'active' : ''} onClick={() => set({ chart: 'bar' })}>Chart</button>
-            <button className={spec.chart === 'table' ? 'active' : ''} onClick={() => set({ chart: 'table' })}>Table</button>
-          </div>
-          {running && <span className="muted small" role="status">Running the report…</span>}
+          <Segmented label="Show as" value={spec.chart} onChange={(chart) => set({ chart })}
+            options={[{ value: 'bar', label: 'Chart' }, { value: 'table', label: 'Table' }]} />
+          <span className="muted small" role="status" aria-live="polite">{running ? 'Running the report…' : ''}</span>
         </div>
       </div>
 
-      <ErrorNotice message={error} onRetry={() => load()} />
+      <ErrorNotice message={error} onRetry={() => { setError(''); run(); }} />
       {notice && <p className="notice" role="status" aria-live="polite">{notice}</p>}
 
       {result && table && (
-        <>
-          <div className="stats">
-            <div className="card">
-              <div className="stat-label">{result.measure}{result.filter ? ` · ${result.filter}` : ''}</div>
-              <div className="stat-value">{format(result.result.total.value)}</div>
-              <div className="muted">
-                {Number(result.result.total.records).toLocaleString()} {Number(result.result.total.records) === 1 ? 'record' : 'records'}
-                {result.from ? ` · ${result.date_field} ${result.from} to ${result.to}` : ''}
-              </div>
-            </div>
-          </div>
+        <div className="stack" aria-busy={running || undefined}>
+          {top && topShare >= 50 && (
+            <Attention title="Worth a look" clear="" items={[{
+              key: 'top', flag: `${topShare}% in one group`,
+              text: <>{top.label} makes up <b className="tabular">{format(top.value)}</b> of {format(total)}. Most of the total sits in one place.</>
+            }]} />
+          )}
 
           {spec.chart === 'bar' && (
             <div className="card">
@@ -288,7 +299,8 @@ function ReportBuilder() {
                 </tr>
               </thead>
               <tbody>
-                {table.groups.length === 0 && <tr><td colSpan={table.months.length + 3} style={{ padding: 0 }}><EmptyState compact icon="search" title="No records for these choices" line="Try a longer period or a different filter." /></td></tr>}
+                {table.groups.length === 0 && <tr><td colSpan={table.months.length + 3} style={{ padding: 0 }}><EmptyState compact icon="search" title="No records for these choices" line="Try a longer period or a different filter."
+                  action={spec.filter || spec.period !== 'year' ? { label: 'Clear filters', onClick: () => set({ filter: '', period: 'year' }) } : undefined} /></td></tr>}
                 {table.groups.map((group) => (
                   <tr key={group.label}>
                     <td className="wrap">{group.label}</td>
@@ -317,20 +329,24 @@ function ReportBuilder() {
               {result.average && ' Averages for a whole row or month are worked out from every record in it.'}
             </p>
           </div>
-        </>
+        </div>
       )}
 
       <div className="card table-wrap">
-        <h2>Saved reports</h2>
+        <div className="page-head">
+          <h2>Saved reports</h2>
+          {saved.length > 5 && <input type="search" aria-label="Find a saved report" placeholder="Find a saved report" value={find} onChange={(e) => setFind(e.target.value)} />}
+        </div>
         <table>
-          <thead><tr><th>Name</th><th>Made by</th><th /></tr></thead>
+          <thead><tr><th>Name</th><th className={a.hideSm}>Made by</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {saved.length === 0 && <tr><td colSpan={3} style={{ padding: 0 }}><EmptyState compact icon="analytics" title="No saved reports yet" line={canSave ? 'Build a report above and save it to run it again in one click.' : 'Saved reports from your team will show here.'} /></td></tr>}
-            {saved.map((report) => (
+            {saved.length > 0 && savedShown.length === 0 && <tr><td colSpan={3} style={{ padding: 0 }}><EmptyState compact icon="search" title="No saved reports match" action={{ label: 'Clear search', onClick: () => setFind('') }} /></td></tr>}
+            {savedShown.map((report) => (
               <tr key={report.id} className={openReport?.id === report.id ? 'active' : ''}>
-                <td><button className="link" onClick={() => open(report)}>{report.name}</button></td>
-                <td className="muted">{report.created_by || '—'}</td>
-                <td><div className="row-actions">{report.can_change && <button className="small ghost danger" onClick={() => remove(report)}>Delete</button>}</div></td>
+                <td><button className="link" onClick={() => open(report)} aria-current={openReport?.id === report.id || undefined}>{report.name}</button></td>
+                <td className={`muted ${a.hideSm}`}>{report.created_by || '—'}</td>
+                <td><div className="row-actions">{report.can_change && <button className="small ghost danger" onClick={() => remove(report)} aria-label={`Delete ${report.name}`}>Delete</button>}</div></td>
               </tr>
             ))}
           </tbody>
@@ -347,12 +363,14 @@ function ReportBuilder() {
 }
 
 function SaveReport({ initial, title, onSave, onClose }: {
-  initial: string; title: string; onSave: (name: string) => void; onClose: () => void;
+  initial: string; title: string; onSave: (name: string) => Promise<void>; onClose: () => void;
 }) {
   const [name, setName] = useState(initial);
+  const [busy, setBusy] = useState(false);
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    onSave(name);
+    setBusy(true);
+    onSave(name).finally(() => setBusy(false));
   };
   return (
     <Modal title={title} onClose={onClose}>
@@ -361,7 +379,7 @@ function SaveReport({ initial, title, onSave, onClose }: {
         <p className="muted">The period is saved as chosen, so "This month" always shows the current month.</p>
         <div className="form-actions">
           <button type="button" onClick={onClose}>Cancel</button>
-          <button className="primary">Save</button>
+          <button className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
         </div>
       </form>
     </Modal>

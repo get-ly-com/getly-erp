@@ -171,7 +171,7 @@ ${result.notes}` : result.notes).slice(0, 2000));
                 </div>
                 {playing[r.id] && (String(r.mime_type).startsWith('audio/')
                   ? <audio controls src={playing[r.id]} style={{ width: '100%' }} />
-                  : <video controls src={playing[r.id]} style={{ width: '100%', maxHeight: 360, background: '#000', borderRadius: 8 }} />)}
+                  : <video controls src={playing[r.id]} style={{ width: '100%', maxHeight: 360, background: 'var(--text)', borderRadius: 'var(--r-md)' }} />)}
               </div>
             ))}
           </div>

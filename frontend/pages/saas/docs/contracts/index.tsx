@@ -13,6 +13,10 @@ import { rpc } from '@/lib/db';
 import { CONTRACT_STATUS, KIND_LABEL, cur, day, daysUntil, errorText, inDays, pill } from '@/lib/revenue';
 import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/revenue.module.css';
+import d from '@/styles/docs.module.css';
+import Icon from '@/components/Icon';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 
 export default function Contracts() {
   return <AppShell><ContractsApp /></AppShell>;
@@ -33,24 +37,40 @@ export type Clm = {
 
 export const contractLabel = (n: number) => `C-${String(n).padStart(4, '0')}`;
 
-const FILTERS = [
-  { key: 'open', label: 'In progress' },
-  { key: 'active', label: 'Active' },
-  { key: 'soon', label: 'Key date soon' },
-  { key: 'ended', label: 'Ended' },
-  { key: 'all', label: 'All' }
-];
+type FilterKey = 'attention' | 'open' | 'active' | 'ended' | 'all';
+const FILTER_LABEL: Record<FilterKey, string> = { attention: 'Needs attention', open: 'In progress', active: 'Active', ended: 'Ended', all: 'All' };
+const IN_PROGRESS = ['draft', 'in_review', 'approved', 'out_for_signature'];
 
 const nextDate = (dates: KeyDate[] | null) => (dates || []).find((d) => (daysUntil(d.on_date) ?? -1) >= 0) || null;
+type Row = Clm['contracts'][number];
+// A contract needs attention when it is your turn, it is waiting for signatures, or a key date is inside its alert window
+const dateSoon = (c: Row) => { const n = nextDate(c.key_dates); return c.status === 'active' && !!n && (daysUntil(n.on_date) ?? 999) <= c.alert_days; };
+const needsAttention = (c: Row) => c.my_turn || c.status === 'out_for_signature' || dateSoon(c);
+const matches = (c: Row, f: FilterKey) =>
+  f === 'all' ? true
+    : f === 'attention' ? needsAttention(c)
+      : f === 'open' ? IN_PROGRESS.includes(c.status)
+        : f === 'active' ? c.status === 'active'
+          : ['expired', 'terminated'].includes(c.status);
 
 function ContractsApp() {
   const router = useRouter();
   const canEdit = useAccount()?.canEdit !== false;
   const [data, setData] = useState<Clm | null>(null);
   const [error, setError] = useState('');
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilterState] = useState<FilterKey>('all');
   const [search, setSearch] = useState('');
   const [adding, setAdding] = useState(false);
+
+  // The filter lives in the address (?show=attention) so a view can be shared or bookmarked
+  useEffect(() => {
+    const q = router.query.show;
+    if (typeof q === 'string' && q in FILTER_LABEL) setFilterState(q as FilterKey);
+  }, [router.query.show]);
+  const setFilter = (f: FilterKey) => {
+    setFilterState(f);
+    router.replace({ pathname: router.pathname, query: f === 'all' ? {} : { show: f } }, undefined, { shallow: true });
+  };
 
   const load = useCallback(async () => {
     try {
@@ -60,16 +80,12 @@ function ContractsApp() {
   }, []);
   useEffect(() => { load(); }, [load]);
 
-  const shown = useMemo(() => (data?.contracts || []).filter((c) => {
-    const next = nextDate(c.key_dates);
-    const soon = c.status === 'active' && next && (daysUntil(next.on_date) ?? 999) <= c.alert_days;
-    if (filter === 'open' && !['draft', 'in_review', 'approved', 'out_for_signature'].includes(c.status)) return false;
-    if (filter === 'active' && c.status !== 'active') return false;
-    if (filter === 'soon' && !soon) return false;
-    if (filter === 'ended' && !['expired', 'terminated'].includes(c.status)) return false;
+  const searched = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return !q || `${c.title} ${c.counterparty} ${contractLabel(c.number)}`.toLowerCase().includes(q);
-  }), [data, filter, search]);
+    return (data?.contracts || []).filter((c) => !q || `${c.title} ${c.counterparty} ${contractLabel(c.number)}`.toLowerCase().includes(q));
+  }, [data, search]);
+  const shown = useMemo(() => searched.filter((c) => matches(c, filter)), [searched, filter]);
+  const clearFilters = () => { setSearch(''); setFilter('all'); };
 
   const head = (
     <div className="page-head">
@@ -81,55 +97,77 @@ function ContractsApp() {
     </div>
   );
 
-  if (error && !data) return <div className="stack"><DocsNav />{head}<div className="card"><EmptyState icon="error" title="Contracts didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
-  if (!data) return <div className="stack"><DocsNav />{head}<SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></div>;
+  if (error && !data) return <div className={`stack ${d.page}`}><DocsNav />{head}<ErrorNotice title="Contracts didn’t load" message={error} onRetry={load} /></div>;
+  if (!data) return <div className={`stack ${d.page}`} aria-busy="true"><DocsNav />{head}<SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></div>;
 
   const active = data.contracts.filter((c) => c.status === 'active');
-  const soon = active.filter((c) => { const n = nextDate(c.key_dates); return n && (daysUntil(n.on_date) ?? 999) <= c.alert_days; });
+  const soon = active.filter(dateSoon).sort((a, b) => (nextDate(a.key_dates)?.on_date || '').localeCompare(nextDate(b.key_dates)?.on_date || ''));
   const toApprove = data.contracts.filter((c) => c.my_turn);
+  const unsigned = data.contracts.filter((c) => c.status === 'out_for_signature');
+  const attention = data.contracts.filter(needsAttention);
   const value = active.filter((c) => c.currency === data.base_currency).reduce((s, c) => s + Number(c.value || 0), 0);
+  const counts = Object.fromEntries((Object.keys(FILTER_LABEL) as FilterKey[]).map((k) => [k, searched.filter((c) => matches(c, k)).length])) as Record<FilterKey, number>;
 
   return (
-    <div className="stack">
+    <div className={`stack ${d.page}`}>
       <DocsNav />
       {head}
       <div className="stats">
-        <button className="card stat-link" onClick={() => setFilter('active')}><div className="stat-label">Active</div><div className="stat-value">{active.length}</div><span className="muted">{cur(value, data.base_currency)} in value</span></button>
-        <button className="card stat-link" onClick={() => setFilter('soon')}><div className="stat-label">Key date soon</div><div className="stat-value">{soon.length}</div><span className="muted">Notice, renewal or end within the alert window</span></button>
-        <button className="card stat-link" onClick={() => setFilter('open')}><div className="stat-label">For you to approve</div><div className="stat-value">{toApprove.length}</div><span className="muted">{toApprove.length ? toApprove.map((c) => contractLabel(c.number)).join(', ') : 'Nothing waiting'}</span></button>
-        <Link href="/saas/docs/contracts/renewals" className="card stat-link"><div className="stat-label">Renewals calendar</div><div className="stat-value">{active.filter((c) => c.auto_renew).length}</div><span className="muted">renew on their own</span></Link>
+        <Stat label="Needs attention" value={attention.length} tone={attention.length ? 'warn' : 'good'}
+          note={attention.length ? 'Your approvals, unsigned contracts and dates inside the alert window' : 'Nothing waiting on anyone'} />
+        <Stat label="Active" value={active.length} note={`${cur(value, data.base_currency)} in value`} />
+        <Stat label="For you to approve" value={toApprove.length} tone={toApprove.length ? 'warn' : undefined}
+          note={toApprove.length ? toApprove.map((c) => contractLabel(c.number)).join(', ') : 'Nothing waiting'} />
+        <Stat label="Renewals calendar" value={active.filter((c) => c.auto_renew).length} note="renew on their own" href="/saas/docs/contracts/renewals" />
       </div>
 
-      <div className="report-filters">
-        <div className="tabs" role="tablist">
-          {FILTERS.map((f) => <button key={f.key} role="tab" aria-selected={filter === f.key} className={filter === f.key ? 'active' : ''} onClick={() => setFilter(f.key)}>{f.label}</button>)}
-        </div>
-        <input aria-label="Search contracts" placeholder="Search by title or party" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <span className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'contract' : 'contracts'} shown</span>
+      {attention.length > 0 ? (
+        <section className={`card ${d.attention}`} aria-labelledby="contracts-attention">
+          <h2 id="contracts-attention"><Icon name="warn" size={16} /> What needs you next</h2>
+          <ul className={d.attentionList}>
+            {toApprove.slice(0, 3).map((c) => <li key={`a${c.id}`}><span className={`${d.flag} ${d.flagWarn}`}>Your approval</span><Link href={`/saas/docs/contracts/${c.id}`}>{contractLabel(c.number)}</Link><span className="muted">{c.title}</span></li>)}
+            {soon.slice(0, 3).map((c) => { const n = nextDate(c.key_dates)!; return <li key={`s${c.id}`}><span className={`${d.flag} ${d.flagWarn}`}>{n.label} {inDays(n.on_date)}</span><Link href={`/saas/docs/contracts/${c.id}`}>{contractLabel(c.number)}</Link><span className="muted">{c.counterparty}, {day(n.on_date)}</span></li>; })}
+            {unsigned.slice(0, 3).map((c) => <li key={`u${c.id}`}><span className={d.flag}>Not signed yet</span><Link href={`/saas/docs/contracts/${c.id}`}>{contractLabel(c.number)}</Link><span className="muted">{c.counterparty}</span></li>)}
+          </ul>
+          {filter !== 'attention' && <div><button type="button" className="small" onClick={() => setFilter('attention')}>Show all {attention.length}</button></div>}
+        </section>
+      ) : data.contracts.length > 0 && (
+        <p className={`${d.flag} ${d.flagGood}`}><Icon name="check" size={16} /> All clear: no approvals, signatures or key dates waiting.</p>
+      )}
+
+      <div className={d.filterBar}>
+        <Segmented<FilterKey> label="Show contracts" value={filter} onChange={setFilter}
+          options={(Object.keys(FILTER_LABEL) as FilterKey[]).map((k) => ({ value: k, label: `${FILTER_LABEL[k]} ${counts[k]}` }))} />
+        <input type="search" aria-label="Search contracts" placeholder="Search by title, party or number" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <span className={d.filterCount} role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'contract' : 'contracts'} shown</span>
       </div>
 
       {data.contracts.length === 0 ? (
         <div className="card"><EmptyState icon="docs" title="No contracts yet" line={data.templates.length ? 'Start one from a template in a minute.' : 'Add a few clauses and a template first, or start from a blank page.'}
           action={canEdit ? { label: 'New contract', onClick: () => setAdding(true) } : undefined} secondary={{ label: 'Clauses and templates', href: '/saas/docs/contracts/templates' }} /></div>
       ) : shown.length === 0 ? (
-        <div className="card"><EmptyState compact icon="search" title="Nothing matches" line="Try another filter or search." /></div>
+        filter === 'attention' && !search
+          ? <div className="card"><EmptyState compact tone="done" icon="check" title="Nothing needs attention" line="No approvals, signatures or key dates are waiting." action={{ label: 'Show all contracts', onClick: clearFilters }} /></div>
+          : <div className="card"><EmptyState compact icon="search" title="Nothing matches" line="Try another filter or search." action={{ label: 'Clear filters', onClick: clearFilters }} /></div>
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Contract</th><th>With</th><th>Kind</th><th className="num">Value</th><th>Runs</th><th>Next key date</th><th>Status</th></tr></thead>
+            <caption className="sr-only">Contracts: {FILTER_LABEL[filter]}</caption>
+            <thead><tr><th scope="col">Contract</th><th scope="col" className={d.hideSm}>With</th><th scope="col" className={d.hideSm}>Kind</th><th scope="col" className="num">Value</th><th scope="col" className={d.hideSm}>Runs</th><th scope="col" className={d.hideSm}>Next key date</th><th scope="col">Status</th></tr></thead>
             <tbody>
               {shown.map((c) => {
                 const [cls, label] = pill(CONTRACT_STATUS, c.status);
                 const next = nextDate(c.key_dates);
-                const near = next && (daysUntil(next.on_date) ?? 999) <= c.alert_days;
+                const near = dateSoon(c);
                 return (
-                  <tr key={c.id} onClick={() => router.push(`/saas/docs/contracts/${c.id}`)} style={{ cursor: 'pointer' }}>
-                    <td><Link href={`/saas/docs/contracts/${c.id}`}><strong>{contractLabel(c.number)}</strong></Link><div className="muted small">{c.title}</div></td>
-                    <td className="wrap">{c.counterparty}</td>
-                    <td>{KIND_LABEL[c.kind]}</td>
+                  <tr key={c.id} onClick={(ev) => { if (!(ev.target as HTMLElement).closest('a,button')) router.push(`/saas/docs/contracts/${c.id}`); }} className={d.clickRow}>
+                    <td><Link href={`/saas/docs/contracts/${c.id}`}><strong>{contractLabel(c.number)}</strong></Link><div className="muted small">{c.title}</div>
+                      <div className={`muted small ${d.showSm}`}>{c.counterparty}{near && next ? ` · ${next.label} ${inDays(next.on_date)}` : ''}</div></td>
+                    <td className={`wrap ${d.hideSm}`}>{c.counterparty}</td>
+                    <td className={d.hideSm}>{KIND_LABEL[c.kind]}</td>
                     <td className="num">{c.value === null ? '-' : cur(c.value, c.currency || data.base_currency)}</td>
-                    <td>{c.start_date ? day(c.start_date) : '-'} to {c.end_date ? day(c.end_date) : 'open-ended'}{c.auto_renew && <div className="muted small">Renews on its own</div>}</td>
-                    <td>{next && c.status === 'active' ? <span className={near ? r.warn : ''}>{next.label}<div className="small">{day(next.on_date)}, {inDays(next.on_date)}</div></span> : <span className="muted">-</span>}</td>
+                    <td className={d.hideSm}>{c.start_date ? day(c.start_date) : '-'} to {c.end_date ? day(c.end_date) : 'open-ended'}{c.auto_renew && <div className="muted small">Renews on its own</div>}</td>
+                    <td className={d.hideSm}>{next && c.status === 'active' ? <span className={near ? `${d.flag} ${d.flagWarn}` : ''}>{near && <Icon name="warn" size={14} />}<span>{next.label}<span className="small" style={{ display: 'block' }}>{day(next.on_date)}, {inDays(next.on_date)}</span></span></span> : <span className="muted">-</span>}</td>
                     <td><span className={`badge ${cls}`}>{label}</span>{c.my_turn && <div className="small"><span className="badge pending">Your turn</span></div>}</td>
                   </tr>
                 );
@@ -219,7 +257,8 @@ function NewContract({ data, onClose, onSaved }: { data: Clm; onClose: () => voi
             <label>Deal
               <select value={form.deal_id} onChange={(e) => set('deal_id', e.target.value)}>
                 <option value="">None</option>
-                {data.deals.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}
+                {data.deals.map((x) => <option key={x.id} value={x.id}>{x.title}</option>)}
+
               </select>
             </label>
           )}
@@ -250,7 +289,7 @@ function NewContract({ data, onClose, onSaved }: { data: Clm; onClose: () => voi
           </details>
         )}
         <ErrorNotice message={error} />
-        <div className="form-actions"><button className="primary" disabled={busy}>Create draft</button><button type="button" onClick={onClose}>Cancel</button></div>
+        <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Creating…' : 'Create draft'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );

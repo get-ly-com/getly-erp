@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { HBarChart } from '@/components/AnalyticsNav';
+import { ChartTable, HBarChart, stepKey } from '@/components/AnalyticsNav';
 import { compact, formatCell, formatValue, niceTicks, Shaped, TileKind } from '@/lib/dashboardTiles';
 import a from '@/styles/analytics.module.css';
 import s from '@/styles/dashboards.module.css';
@@ -63,9 +63,11 @@ export function LineChart({ points, money, currency, label }: { points: { label:
   return (
     <figure className={a.chart}>
       <figcaption className={a.chartHead}>
-        <span className={a.readout}>{shown ? <><b>{shown.label}</b>: {fmt(shown.value)}</> : 'Point at the line to see each number'}</span>
+        <span className={a.readout} aria-live="polite">{shown ? <><b>{shown.label}</b>: {fmt(shown.value)}</> : 'Point at the line, or focus it and use the arrow keys'}</span>
       </figcaption>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${label}: ${points.map((p) => `${p.label} ${fmt(p.value)}`).join(', ')}`} onMouseLeave={() => setActive(null)}>
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" tabIndex={0} aria-label={`${label}, ${points.length} points. Use the arrow keys to read each one.`}
+        onMouseLeave={() => setActive(null)} onBlur={() => setActive(null)}
+        onKeyDown={(e) => { const n = stepKey(e, active, points.length); if (n !== null) setActive(n); }}>
         {ticks.map((t) => (
           <g key={t}>
             <line x1={left} x2={width - right} y1={y(t)} y2={y(t)} className={t === 0 ? a.zero : a.grid} />
@@ -87,6 +89,7 @@ export function LineChart({ points, money, currency, label }: { points: { label:
           </g>
         ))}
       </svg>
+      <ChartTable caption={label} head={['', label]} rows={points.map((p) => [p.label, fmt(p.value)])} />
     </figure>
   );
 }

@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import AnalyticsNav from '@/components/AnalyticsNav';
+import AnalyticsNav, { Attention } from '@/components/AnalyticsNav';
+import Segmented from '@/components/ui/Segmented';
+import a from '@/styles/analytics.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import TileBody from '@/components/DashboardTile';
@@ -33,19 +35,32 @@ function DashboardsApp() {
   const [list, setList] = useState<{ can_create: boolean; dashboards: Summary[]; reports: Report[] } | null>(null);
   const [error, setError] = useState('');
   const [creating, setCreating] = useState(false);
+  const [query, setQuery] = useState('');
+  const [who, setWho] = useState<'all' | 'mine' | 'shared'>('all');
 
   const load = useCallback(() => rpc('analytics', 'list_dashboards').then(setList).catch((err) => setError(err.message)), []);
   useEffect(() => { if (router.isReady) load(); }, [router.isReady, id, load]);
 
   if (id && list) return <DashboardView id={id} reports={list.reports} onChanged={load} />;
 
+  const all = list?.dashboards || [];
+  const needle = query.trim().toLowerCase();
+  const shown = all.filter((d) => (who === 'all' || (who === 'mine' ? d.mine : d.shared)) && (!needle || d.name.toLowerCase().includes(needle)));
+  const empty = all.filter((d) => d.tiles === 0 && d.can_edit);
+
   return (
-    <div className="stack">
+    <div className={`stack ${a.touch}`}>
       <AnalyticsNav />
       <div className="page-head">
         <div>
           <h1>Dashboards</h1>
-          <p className="muted">Put the numbers you check most on one page: totals, charts and tables from your saved reports and the questions you can ask Get-ly.</p>
+          {list && all.length ? (
+            <p className={a.headline}>
+              <span>Your dashboards</span>
+              <strong>{all.length} {all.length === 1 ? 'dashboard' : 'dashboards'}, {all.reduce((s, d) => s + d.tiles, 0)} tiles</strong>
+              <span>{all.filter((d) => d.shared).length} shared with the team</span>
+            </p>
+          ) : <p className="muted">Put the numbers you check most on one page: totals, charts and tables from your saved reports and the questions you can ask Get-ly.</p>}
         </div>
         <div className="row-actions">
           <Link href="/saas/analytics/schedules" className="button">Scheduled emails</Link>
@@ -53,7 +68,25 @@ function DashboardsApp() {
         </div>
       </div>
       {error && <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />}
-      {!list ? (error ? null : <div className={s.list}>{[0, 1, 2].map((n) => <Skeleton key={n} height={96} radius={12} />)}</div>) : list.dashboards.length === 0 ? (
+      {list && all.length > 0 && empty.length > 0 && (
+        <Attention clear="" items={empty.map((d) => ({
+          key: d.id, flag: 'No tiles', text: <>{d.name} is empty</>,
+          action: <Link href={`/saas/analytics/dashboards?id=${d.id}`}>Add a tile</Link>
+        }))} />
+      )}
+      {list && all.length > 0 && (
+        <div className={a.filters}>
+          <input type="search" aria-label="Find a dashboard" placeholder="Find a dashboard" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <Segmented label="Whose dashboards" value={who} onChange={setWho} options={[
+            { value: 'all', label: `All ${all.length}` },
+            { value: 'mine', label: `Mine ${all.filter((d) => d.mine).length}` },
+            { value: 'shared', label: `Shared ${all.filter((d) => d.shared).length}` }
+          ]} />
+        </div>
+      )}
+      {!list ? (error ? null : <div className={s.list} aria-busy="true" aria-label="Loading dashboards">{[0, 1, 2].map((n) => <Skeleton key={n} height={96} radius={12} />)}</div>) : all.length > 0 && shown.length === 0 ? (
+        <div className="card"><EmptyState compact icon="search" title="No dashboards match" line="Try another name, or show every dashboard." action={{ label: 'Clear filters', onClick: () => { setQuery(''); setWho('all'); } }} /></div>
+      ) : list.dashboards.length === 0 ? (
         <div className="card">
           <EmptyState icon="analytics" title="No dashboards yet"
             line={list.can_create ? 'Make one, then add tiles for the numbers you want to see each day.' : 'Dashboards your team shares will show here.'}
@@ -61,7 +94,7 @@ function DashboardsApp() {
         </div>
       ) : (
         <div className={s.list}>
-          {list.dashboards.map((d) => (
+          {shown.map((d) => (
             <button key={d.id} className={s.card} onClick={() => router.push(`/saas/analytics/dashboards?id=${d.id}`)}>
               <strong>{d.name}</strong>
               <span className="muted small">{d.tiles} {d.tiles === 1 ? 'tile' : 'tiles'} · {d.mine ? 'Made by you' : `Made by ${d.created_by}`}</span>
@@ -123,6 +156,13 @@ function DashboardView({ id, reports, onChanged }: { id: string; reports: Report
   const [dragId, setDragId] = useState<string | null>(null);
   const [overId, setOverId] = useState<string | null>(null);
   const [version, setVersion] = useState(0);
+  const [failed, setFailed] = useState<Record<string, string>>({});
+  const report = useCallback((tileId: string, message: string) => setFailed((now) => {
+    if ((now[tileId] || '') === message) return now;
+    const next = { ...now };
+    if (message) next[tileId] = message; else delete next[tileId];
+    return next;
+  }), []);
 
   const load = useCallback(() => rpc<Dashboard>('analytics', 'get_dashboard', { p_dashboard: id }).then((d) => { setDash(d); setError(''); }).catch((err) => setError(err.message)), [id]);
   useEffect(() => { load(); }, [load]);
@@ -183,15 +223,17 @@ function DashboardView({ id, reports, onChanged }: { id: string; reports: Report
 
   if (!dash) {
     return (
-      <div className="stack">
+      <div className={`stack ${a.touch}`}>
         <AnalyticsNav />
         {error ? <><ErrorNotice message={error} onRetry={load} /><p><Link href="/saas/analytics/dashboards">Back to dashboards</Link></p></> : <><Skeleton width={220} height={28} /><div className={s.grid}>{[0, 1, 2].map((n) => <div key={n} className={s.medium}><Skeleton height={160} radius={12} /></div>)}</div></>}
       </div>
     );
   }
 
+  const broken = dash.tiles.filter((t) => failed[t.id]);
+
   return (
-    <div className="stack">
+    <div className={`stack ${a.touch}`}>
       <AnalyticsNav />
       <div className="page-head">
         <div>
@@ -212,6 +254,12 @@ function DashboardView({ id, reports, onChanged }: { id: string; reports: Report
         </div>
       </div>
       <ErrorNotice message={error} onRetry={load} />
+      {broken.length > 0 && (
+        <Attention title="Tiles that didn't load" clear="" items={broken.map((t) => ({
+          key: t.id, tone: 'danger', flag: 'Not loaded', text: <>{t.title}: {failed[t.id]}</>,
+          action: dash.can_edit ? <button type="button" className="link" onClick={() => setEditing(t)}>Fix the tile</button> : undefined
+        }))} />
+      )}
 
       {dash.tiles.length === 0 ? (
         <div className="card">
@@ -242,7 +290,7 @@ function DashboardView({ id, reports, onChanged }: { id: string; reports: Report
                   </div>
                 )}
               </div>
-              <TileRunner tile={tile} version={version} />
+              <TileRunner tile={tile} version={version} onState={report} />
             </section>
           ))}
         </div>
@@ -265,23 +313,27 @@ function DashboardView({ id, reports, onChanged }: { id: string; reports: Report
   );
 }
 
-function TileRunner({ tile, version }: { tile: Tile; version: number }) {
+function TileRunner({ tile, version, onState }: { tile: Tile; version: number; onState: (id: string, error: string) => void }) {
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState('');
+  const [busy, setBusy] = useState(true);
+  const [again, setAgain] = useState(0);
   useEffect(() => {
     let live = true;
     setError('');
+    setBusy(true);
     rpc('analytics', 'run_tile', { p_tile: tile.id })
-      .then((r) => { if (live) setResult(r); })
-      .catch((err) => { if (live) setError(err.message); });
+      .then((r) => { if (live) { setResult(r); onState(tile.id, ''); } })
+      .catch((err) => { if (live) { setError(err.message); onState(tile.id, err.message); } })
+      .finally(() => live && setBusy(false));
     return () => { live = false; };
-  }, [tile.id, tile.kind, tile.params, tile.question, tile.report_id, version]);
+  }, [tile.id, tile.kind, tile.params, tile.question, tile.report_id, version, again, onState]);
   const data = shape(result);
   return (
-    <>
-      {error ? <p className="muted">{error}</p> : !data ? <Skeleton height={tile.kind === 'kpi' ? 56 : 140} radius={8} /> : <TileBody kind={tile.kind} data={data} />}
+    <div aria-busy={busy || undefined}>
+      {error ? <ErrorNotice title="This tile didn’t load" message={error} onRetry={() => setAgain((n) => n + 1)} /> : !data ? <Skeleton height={tile.kind === 'kpi' ? 56 : 140} radius={8} /> : <TileBody kind={tile.kind} data={data} />}
       <div className={s.tileFoot}>{tile.source === 'report' ? `From the saved report ${tile.report_name || ''}` : QUESTIONS.find((q) => q.key === tile.question)?.title}{data?.source ? ` · ${data.source}` : ''}</div>
-    </>
+    </div>
   );
 }
 

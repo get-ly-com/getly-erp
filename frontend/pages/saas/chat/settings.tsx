@@ -48,14 +48,16 @@ function ChatSettings() {
   const [error, setError] = useState('');
   const set = (field: string, value: any) => setForm({ ...form, [field]: value });
 
+  const [tick, setTick] = useState(0);
   useEffect(() => {
     Promise.all([api.get('/api/chatbot/settings'), api.get('/api/chatbot/overview')])
       .then(([settings, overview]) => {
         setForm(settings);
         setManager(overview.is_manager);
+        setError('');
       })
       .catch((err) => setError(err.message));
-  }, []);
+  }, [tick]);
 
   const { busy, run } = useSubmit();
   const save = async (event: FormEvent) => {
@@ -112,7 +114,7 @@ function ChatSettings() {
     return (
       <div className="stack">
         <ChatNav />
-        {error ? <ErrorNotice message={error} /> : (
+        {error ? <ErrorNotice message={error} onRetry={() => { setError(''); setTick((n) => n + 1); }} /> : (
           <div className="stack" role="status" aria-label="Loading settings">
             <Skeleton width={200} height={28} />
             <div className="card stack"><Skeleton width="40%" height={16} /><Skeleton height={64} /><Skeleton height={64} /><Skeleton width="60%" /></div>
@@ -133,7 +135,18 @@ function ChatSettings() {
           <p className="muted">How the chat looks and behaves for your visitors.</p>
         </div>
       </div>
-      {!manager && <p className="muted">Only owners and admins can change these settings.</p>}
+      <section className={`${c.attention} ${!form.enabled ? c.danger : form.whatsapp?.app_ready && form.whatsapp_phone_number_id ? c.good : c.warn}`}
+        aria-label="Chat status">
+        <div>
+          <h2 className={c.attentionTitle}>{form.enabled ? 'Chat is on: visitors can start chats' : 'Chat is off: visitors cannot start chats'}</h2>
+          <p>
+            {form.bot_enabled ? 'The bot answers first. ' : 'Every message goes straight to your team. '}
+            {form.hours_enabled ? `Opening hours are used (${form.hours_timezone || 'UTC'}). ` : 'No opening hours set. '}
+            {form.whatsapp?.app_ready && form.whatsapp_phone_number_id ? 'WhatsApp is connected.' : 'WhatsApp is not connected.'}
+          </p>
+        </div>
+        {!manager && <p>Only owners and admins can change these settings.</p>}
+      </section>
 
       <form className="card stack" onSubmit={save}>
         <fieldset disabled={!manager} className="chat-fieldset stack">
@@ -201,14 +214,14 @@ function ChatSettings() {
           </div>
         </fieldset>
         <ErrorNotice message={error} />
-        {manager && <div className="form-actions"><button className="primary" disabled={busy || saving}>{saving ? 'Saving…' : 'Save settings'}</button></div>}
+        {manager && <div className="form-actions"><button className="primary" disabled={busy || saving} aria-busy={saving || undefined}>{saving ? 'Saving…' : 'Save settings'}</button></div>}
       </form>
 
       <div className="card stack">
         <h2>Put the chat on your website</h2>
         {!form.enabled && <p className="muted">Turn chat on above first, or visitors will see that it isn't available.</p>}
         <label>Link to the chat page
-          <div className="chat-try"><input readOnly value={url} onFocus={(e) => e.target.select()} /><button type="button" className="always" onClick={() => copy(url)}><Icon name="copy" size={14} />Copy</button>
+          <div className="chat-try"><input readOnly aria-label="Link to the chat page" value={url} onFocus={(e) => e.target.select()} /><button type="button" className="always" onClick={() => copy(url)} aria-label="Copy the chat link"><Icon name="copy" size={14} />Copy</button>
             <a className="button always" href={url} target="_blank" rel="noopener noreferrer"><Icon name="external" size={14} />Open</a></div>
         </label>
         <label>Chat box inside a page (paste where it should appear)
@@ -276,14 +289,14 @@ function WhatsAppSettings({ form, manager, onSaved }: { form: any; manager: bool
         <p className="muted">Not your phone number: the long ID Meta shows next to it. Leave empty to disconnect.</p>
       </fieldset>
       <ErrorNotice message={error} />
-      {manager && <div className="form-actions"><button className="primary" disabled={busy}>Save WhatsApp number</button></div>}
+      {manager && <div className="form-actions"><button disabled={busy} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Save WhatsApp number'}</button></div>}
 
       <h3>How to set it up</h3>
       <ol className="stack">
         <li>Go to developers.facebook.com, create an app of the Business type, and add the WhatsApp product to it.</li>
         <li>In WhatsApp, API Setup, add your business phone number. Copy the Phone number ID shown with it, paste it above and save.</li>
         <li>In WhatsApp, Configuration, edit the webhook. Callback URL:
-          <div className="chat-try"><input readOnly value={WHATSAPP_WEBHOOK} onFocus={(e) => e.target.select()} /></div>
+          <div className="chat-try"><input readOnly aria-label="Webhook callback URL" value={WHATSAPP_WEBHOOK} onFocus={(e) => e.target.select()} /></div>
           For the Verify token, use the one set on the server. Then subscribe to the "messages" field.</li>
         <li>Whoever runs the app adds, on the server: a permanent access token (from a System User with the
           whatsapp_business_messaging permission), the app secret (App settings, Basic), and the verify token.</li>

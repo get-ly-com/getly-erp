@@ -49,7 +49,8 @@ const DocsEditor = forwardRef<EditorHandle, { initial: string; label: string }>(
       <div className={d.editorBar} role="toolbar" aria-label="Formatting">
         {TOOLS.map((tool) => (
           <button key={tool.label} type="button" title={tool.title} aria-label={tool.title} style={tool.style}
-            onMouseDown={(e) => { e.preventDefault(); tool.run(); }}>{tool.label}</button>
+            onMouseDown={(e) => { e.preventDefault(); tool.run(); }}
+            onClick={(e) => { if (e.detail === 0) { tool.run(); box.current?.focus(); } }}>{tool.label}</button>
         ))}
       </div>
       <div ref={box} className={`${d.prose} ${d.editor}`} contentEditable suppressContentEditableWarning role="textbox"

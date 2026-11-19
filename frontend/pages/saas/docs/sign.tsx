@@ -11,6 +11,8 @@ import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable, SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -20,10 +22,12 @@ export default function ESign() {
   return <AppShell><SignApp /></AppShell>;
 }
 
-const FILTERS = [
+type Show = 'open' | 'draft' | 'sent' | 'declined' | 'completed' | 'all';
+const FILTERS: { key: Show; label: string }[] = [
   { key: 'open', label: 'In progress' },
   { key: 'draft', label: 'Drafts' },
   { key: 'sent', label: 'Waiting' },
+  { key: 'declined', label: 'Declined' },
   { key: 'completed', label: 'Signed' },
   { key: 'all', label: 'All' }
 ];
@@ -39,7 +43,7 @@ function SignApp() {
   const [templates, setTemplates] = useState<any[] | null>(null);
   const [error, setError] = useState('');
   const [tab, setTab] = useState<'requests' | 'templates'>('requests');
-  const [show, setShow] = useState('open');
+  const [show, setShow] = useState<Show>('open');
   const [search, setSearch] = useState('');
   const [creating, setCreating] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -69,16 +73,23 @@ function SignApp() {
     return c;
   }, [list]);
 
-  const shown = (list || []).filter((row) => {
-    if (show === 'open') return row.status === 'draft' || row.status === 'sent';
-    if (show === 'all') return true;
-    return row.status === show;
-  }).filter((row) => {
+  const fits = (row: any, f: Show) => (f === 'open' ? row.status === 'draft' || row.status === 'sent' : f === 'all' ? true : row.status === f);
+  const searched = (list || []).filter((row) => {
     const words = search.trim().toLowerCase();
     return !words || `${row.title} ${row.signers.map((s: any) => s.name).join(' ')}`.toLowerCase().includes(words);
   });
+  const shown = searched.filter((row) => fits(row, show));
+  const countOf = (f: Show) => searched.filter((row) => fits(row, f)).length;
+
+  // What needs a nudge: sent more than 3 days ago and still unsigned, links about to run out, and declines
+  const DAY = 86400000;
+  const waitingLong = (list || []).filter((row) => row.status === 'sent' && row.sent_at && Date.now() - new Date(row.sent_at).getTime() > 3 * DAY)
+    .sort((a, b) => a.sent_at.localeCompare(b.sent_at));
+  const expiring = (list || []).filter((row) => row.status === 'sent' && row.expires_at && new Date(row.expires_at).getTime() - Date.now() < 7 * DAY);
+  const declined = (list || []).filter((row) => row.status === 'declined');
 
   const removeTemplate = async (template: any) => {
+    if (!window.confirm(`Delete the template “${template.name}”? Requests already sent are not affected.`)) return;
     try {
       await rpc('docs', 'sign_template_delete', { p_template: template.id });
       toast.success('Template deleted', { detail: template.name });
@@ -90,7 +101,7 @@ function SignApp() {
 
   if (list && !canEdit && error) {
     return (
-      <div className="stack">
+      <div className={`stack ${d.page}`}>
         <DocsNav />
         <div className="card"><EmptyState icon="info" title="E-sign is for editors" line="Owners, admins and accountants send documents for signature. Ask one of them if you need something signed." /></div>
       </div>
@@ -98,7 +109,7 @@ function SignApp() {
   }
 
   return (
-    <div className="stack">
+    <div className={`stack ${d.page}`}>
       <DocsNav />
       <div className="page-head">
         <div>
@@ -110,57 +121,50 @@ function SignApp() {
 
       <ErrorNotice message={error} onRetry={() => { load(); }} />
 
-      {!list ? <SkeletonStats count={4} /> : (
-        <div className={d.tiles}>
-          <button type="button" className={d.tile} onClick={() => { setTab('requests'); setShow('draft'); }}>
-            <span className={d.tileLabel}><DocsIcon name="pen" size={15} /> Drafts</span>
-            <span className={d.tileValue}>{counts.draft || 0}</span>
-            <span className={d.tileNote}>Ready to check and send</span>
-          </button>
-          <button type="button" className={`${d.tile} ${counts.sent ? d.tileWarn : ''}`} onClick={() => { setTab('requests'); setShow('sent'); }}>
-            <span className={d.tileLabel}><Icon name="clock" size={15} /> Waiting for signatures</span>
-            <span className={d.tileValue}>{counts.sent || 0}</span>
-            <span className={d.tileNote}>Sent and not finished</span>
-          </button>
-          <button type="button" className={`${d.tile} ${d.tileGood}`} onClick={() => { setTab('requests'); setShow('completed'); }}>
-            <span className={d.tileLabel}><Icon name="check" size={15} /> Signed</span>
-            <span className={d.tileValue}>{counts.completed || 0}</span>
-            <span className={d.tileNote}>Signed copies saved to Documents</span>
-          </button>
-          <button type="button" className={d.tile} onClick={() => setTab('templates')}>
-            <span className={d.tileLabel}><DocsIcon name="layers" size={15} /> Templates</span>
-            <span className={d.tileValue}>{templates ? templates.length : '·'}</span>
-            <span className={d.tileNote}>Reuse your usual contracts</span>
-          </button>
+      {!list ? <div aria-busy="true"><SkeletonStats count={4} /></div> : (
+        <div className="stats">
+          <Stat label="Not signed yet" value={counts.sent || 0} tone={counts.sent ? 'warn' : 'good'} note={counts.sent ? 'Sent and waiting for signatures' : 'Nothing waiting'} />
+          <Stat label="Drafts" value={counts.draft || 0} note="Ready to check and send" />
+          <Stat label="Signed" value={counts.completed || 0} tone="good" note="Signed copies saved to Documents" />
+          <Stat label="Declined" value={counts.declined || 0} tone={counts.declined ? 'bad' : undefined} note={counts.declined ? 'Read why, then send a new version' : 'None declined'} />
         </div>
       )}
 
-      <div className="tabs" role="tablist">
-        <button type="button" role="tab" aria-selected={tab === 'requests'} className={tab === 'requests' ? 'active' : ''} onClick={() => setTab('requests')}>Requests</button>
-        <button type="button" role="tab" aria-selected={tab === 'templates'} className={tab === 'templates' ? 'active' : ''} onClick={() => setTab('templates')}>Templates</button>
-      </div>
+      {list && (waitingLong.length > 0 || expiring.length > 0 || declined.length > 0) && (
+        <section className={`card ${d.attention}`} aria-labelledby="sign-attention">
+          <h2 id="sign-attention"><Icon name="warn" size={16} /> Needs attention</h2>
+          <ul className={d.attentionList}>
+            {expiring.slice(0, 3).map((row) => <li key={`e${row.id}`}><span className={`${d.flag} ${d.flagBad}`}>Link ends {formatDate(row.expires_at)}</span><button type="button" className={d.linkButton} onClick={() => setOpenId(row.id)}>{row.title}</button></li>)}
+            {waitingLong.filter((row) => !expiring.includes(row)).slice(0, 3).map((row) => <li key={`w${row.id}`}><span className={`${d.flag} ${d.flagWarn}`}>Unsigned since {formatDate(row.sent_at)}</span><button type="button" className={d.linkButton} onClick={() => setOpenId(row.id)}>{row.title}</button><span className="muted">send a reminder</span></li>)}
+            {declined.slice(0, 3).map((row) => <li key={`d${row.id}`}><span className={`${d.flag} ${d.flagBad}`}>Declined</span><button type="button" className={d.linkButton} onClick={() => setOpenId(row.id)}>{row.title}</button></li>)}
+          </ul>
+        </section>
+      )}
+
+      <Segmented<'requests' | 'templates'> label="Section" value={tab} onChange={setTab}
+        options={[{ value: 'requests', label: `Requests ${list ? list.length : ''}`.trim() }, { value: 'templates', label: `Templates ${templates ? templates.length : ''}`.trim() }]} />
 
       {tab === 'requests' ? (
         <>
-          <div className={d.toolbar}>
+          <div className={d.filterBar}>
+            <Segmented<Show> label="Show requests" value={show} onChange={setShow}
+              options={FILTERS.map((f) => ({ value: f.key, label: list ? `${f.label} ${countOf(f.key)}` : f.label }))} />
             <input type="search" aria-label="Search signing requests" placeholder="Search by title or signer" value={search} onChange={(e) => setSearch(e.target.value)} />
-            <span className="sr-only" role="status" aria-live="polite">{list ? `${shown.length} ${shown.length === 1 ? 'request' : 'requests'} shown` : ''}</span>
-            <div className={d.segmented} role="group" aria-label="Show">
-              {FILTERS.map((f) => <button key={f.key} type="button" aria-pressed={show === f.key} onClick={() => setShow(f.key)}>{f.label}</button>)}
-            </div>
+            <span className={d.filterCount} role="status" aria-live="polite">{list ? `${shown.length} ${shown.length === 1 ? 'request' : 'requests'} shown` : ''}</span>
           </div>
-          {!list ? <SkeletonTable rows={4} columns={5} /> : list.length === 0 ? (
+          {!list ? <div aria-busy="true"><SkeletonTable rows={4} columns={5} /></div> : list.length === 0 ? (
             <div className="card">
               <EmptyState icon="quote" title="Nothing sent for signing yet" line="Pick a PDF from Documents, say who signs and where, and send it. You’ll see each signature come in."
                 action={canEdit ? { label: 'New signing request', onClick: () => setCreating(true) } : undefined}
                 secondary={{ label: 'Go to Documents', href: '/saas/docs' }} />
             </div>
           ) : shown.length === 0 ? (
-            <div className="card"><EmptyState compact icon="search" title="Nothing here" line="Try another filter." action={{ label: 'Show all', onClick: () => { setShow('all'); setSearch(''); } }} /></div>
+            <div className="card"><EmptyState compact icon="search" title="Nothing matches" line="Try another filter or search." action={{ label: 'Clear filters', onClick: () => { setShow('all'); setSearch(''); } }} /></div>
           ) : (
             <div className="card table-wrap">
               <table>
-                <thead><tr><th>Request</th><th>Signers</th><th>Status</th><th className={d.hideSm}>Sent</th><th className={d.hideSm}>Created</th></tr></thead>
+                <caption className="sr-only">Signing requests</caption>
+                <thead><tr><th scope="col">Request</th><th scope="col">Signers</th><th scope="col" className={d.hideSm}>Status</th><th scope="col" className={d.hideSm}>Sent</th><th scope="col" className={d.hideSm}>Created</th></tr></thead>
                 <tbody>
                   {shown.map((row) => {
                     const signed = row.signers.filter((s: any) => s.status === 'signed').length;
@@ -168,17 +172,20 @@ function SignApp() {
                       <tr key={row.id} className={d.clickRow} onClick={() => setOpenId(row.id)}>
                         <td className="wrap">
                           <div className={d.nameCell}>
-                            <span className={d.fileBadge} style={{ ['--tone' as any]: 'var(--danger)' }}><DocsIcon name="sign" size={16} /></span>
-                            <button type="button" className={d.nameButton} onClick={(e) => { e.stopPropagation(); setOpenId(row.id); }}>{row.title}</button>
+                            <span className={d.fileBadge} style={{ ['--tone' as any]: 'var(--danger)' }} aria-hidden="true"><DocsIcon name="sign" size={16} /></span>
+                            <div className={d.nameStack}>
+                              <button type="button" className={d.nameButton} onClick={(e) => { e.stopPropagation(); setOpenId(row.id); }}>{row.title}</button>
+                              <span className={d.showSm}><Pill map={SIGN_STATUS} status={row.status} /></span>
+                            </div>
                           </div>
                         </td>
                         <td>
-                          <div className={d.signerDots} aria-label={`${signed} of ${row.signers.length} signed`}>
-                            {row.signers.map((s: any) => <span key={s.id} className={`${d.dot} ${d[`dot_${s.status}`] || ''}`} title={`${s.name}: ${SIGNER_STATUS[s.status]?.[1] || s.status}`} />)}
+                          <div className={d.signerDots}>
+                            {row.signers.map((s: any) => <span key={s.id} aria-hidden="true" className={`${d.dot} ${d[`dot_${s.status}`] || ''}`} title={`${s.name}: ${SIGNER_STATUS[s.status]?.[1] || s.status}`} />)}
                             <span className="muted">{row.signers.length ? `${signed}/${row.signers.length} signed` : 'No signers'}</span>
                           </div>
                         </td>
-                        <td><Pill map={SIGN_STATUS} status={row.status} /></td>
+                        <td className={d.hideSm}><Pill map={SIGN_STATUS} status={row.status} /></td>
                         <td className={d.hideSm}>{row.sent_at ? formatDate(row.sent_at) : <span className="muted">—</span>}</td>
                         <td className={d.hideSm}>{ago(row.created_at)}</td>
                       </tr>
@@ -189,7 +196,7 @@ function SignApp() {
             </div>
           )}
         </>
-      ) : !templates ? <SkeletonTable rows={3} columns={3} /> : templates.length === 0 ? (
+      ) : !templates ? <div aria-busy="true"><SkeletonTable rows={3} columns={3} /></div> : templates.length === 0 ? (
         <div className="card">
           <EmptyState icon="copy" title="No templates yet" line="Open a request you send often and choose “Save as a template”. Next time it is two clicks." />
         </div>
@@ -202,8 +209,8 @@ function SignApp() {
               <span className="muted">{(t.roles || []).join(', ') || 'One signer'} · {(t.fields || []).length} fields{t.sequential ? ' · in order' : ''}</span>
               {canEdit && (
                 <div className={d.inlineActions}>
-                  <button type="button" className="primary" onClick={() => setUsing(t)}>Use</button>
-                  <button type="button" className="danger" onClick={() => removeTemplate(t)}>Delete</button>
+                  <button type="button" aria-label={`Use template ${t.name}`} onClick={() => setUsing(t)}>Use</button>
+                  <button type="button" className="danger" aria-label={`Delete template ${t.name}`} onClick={() => removeTemplate(t)}>Delete</button>
                 </div>
               )}
             </div>
@@ -223,6 +230,7 @@ function SignApp() {
 
 function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: () => void; onChanged: () => void }) {
   const [detail, setDetail] = useState<any>(null);
+  const [loadError, setLoadError] = useState('');
   const [editing, setEditing] = useState(false);
   const [confirmSend, setConfirmSend] = useState(false);
   const [cancelling, setCancelling] = useState(false);
@@ -233,8 +241,9 @@ function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: ()
     if (!requestId) return;
     try {
       setDetail(await rpc('docs', 'sign_get', { p_request: requestId }));
+      setLoadError('');
     } catch (err: any) {
-      toast.error('That request didn’t load', { detail: err.message });
+      setLoadError(err.message || 'That request didn’t load.');
     }
   };
 
@@ -277,7 +286,7 @@ function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: ()
     <>
       <Drawer open={open} title={detail?.title || 'Signing request'} subtitle={detail ? <Pill map={SIGN_STATUS} status={status} /> : undefined} onClose={onClose} width={560}
         footer={detail && (
-          <div className={d.drawerFoot}>
+          <div className={`${d.drawerFoot} ${d.page}`}>
             {status === 'draft' && <button className="primary" disabled={busy} onClick={() => setConfirmSend(true)}><DocsIcon name="send" size={15} /> Send for signing</button>}
             {status === 'draft' && <button onClick={() => setEditing(true)}><DocsIcon name="pen" size={15} /> Edit</button>}
             {status === 'completed' && detail.final_document_id && <Link className="button primary" href={`/saas/docs?doc=${detail.final_document_id}`}>Open signed copy</Link>}
@@ -286,8 +295,8 @@ function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: ()
             {(status === 'draft' || status === 'sent') && <button className="danger" onClick={() => setCancelling(true)}>Cancel request</button>}
           </div>
         )}>
-        {!detail ? <SkeletonText lines={6} /> : (
-          <div className="stack">
+        {!detail ? (loadError ? <ErrorNotice title="That request didn’t load" message={loadError} onRetry={() => { load(); }} /> : <div aria-busy="true"><SkeletonText lines={6} /></div>) : (
+          <div className={`stack ${d.page}`}>
             {detail.final_error && <p className="error">The signed copy could not be made: {detail.final_error}</p>}
             {detail.closed_reason && <p className={d.notice}>{status === 'declined' ? 'Declined' : 'Cancelled'}: {detail.closed_reason}</p>}
             <div className={d.progressRow}>
@@ -323,7 +332,7 @@ function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: ()
                         </div>
                         <div className={d.signerSide}>
                           {status !== 'draft' && <Pill map={SIGNER_STATUS} status={s.status} />}
-                          {status === 'sent' && s.status === 'ready' && <button type="button" disabled={busy} onClick={() => remind(s)}>Remind</button>}
+                          {status === 'sent' && s.status === 'ready' && <button type="button" disabled={busy} aria-label={`Remind ${s.name}`} onClick={() => remind(s)}>Remind</button>}
                         </div>
                       </li>
                     );
@@ -337,7 +346,7 @@ function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: ()
               <ol className={d.timeline}>
                 {detail.events.map((e: any, n: number) => (
                   <li key={n}>
-                    <span className={`${d.timelineDot} ${d[`ev_${e.event}`] || ''}`} />
+                    <span className={`${d.timelineDot} ${d[`ev_${e.event}`] || ''}`} aria-hidden="true" />
                     <div className={d.nameStack}>
                       <span><strong>{EVENT_WORDS[e.event] || e.event}</strong>{e.signer ? ` · ${e.signer}` : ''}</span>
                       {e.detail && <span className="muted">{e.detail}</span>}
@@ -357,7 +366,7 @@ function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: ()
         <Modal title="Send for signing?" onClose={() => setConfirmSend(false)}>
           <p>{detail.sequential ? `${detail.signers[0]?.name || 'The first signer'} signs first, then the others in order.` : 'Everyone can sign at once.'} After sending, the document and fields can’t change.</p>
           <div className="form-actions">
-            <button className="primary" disabled={busy} onClick={send}>Send now</button>
+            <button className="primary" disabled={busy} aria-busy={busy} onClick={send}>{busy ? 'Sending…' : 'Send now'}</button>
             <button type="button" onClick={() => setConfirmSend(false)}>Not yet</button>
           </div>
         </Modal>
@@ -391,7 +400,8 @@ function CancelForm({ request, onClose, onDone }: { request: any; onClose: () =>
         <label>Reason (optional)<textarea rows={2} maxLength={1000} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Terms changed, sending a new version" /></label>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="danger">Cancel request</button>
+          <button disabled={busy} aria-busy={busy} className="danger">{busy ? 'Cancelling…' : 'Cancel request'}</button>
+
           <button type="button" onClick={onClose}>Keep it</button>
         </div>
       </form>

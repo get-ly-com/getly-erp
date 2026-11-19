@@ -6,6 +6,8 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { Card } from '@/components/PlanningKit';
 import Skeleton from '@/components/Skeleton';
+import UiStat from '@/components/ui/Stat';
+import b from '@/styles/brain.module.css';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
@@ -138,6 +140,18 @@ function Autopilot() {
         </div>
       </div>
 
+      <div className={b.headline} aria-live="polite">
+        {!data ? <Skeleton width="55%" height={22} /> : (
+          <p className={b.headlineMain}>
+            {rows.some((r) => r.demote)
+              ? <><strong className="num">{rows.filter((r) => r.demote).length}</strong> on autopilot lost trust: take autonomy back below</>
+              : rows.some((r) => r.level === 1)
+                ? <><strong className="num">{rows.filter((r) => r.level === 1).length}</strong> {rows.filter((r) => r.level === 1).length === 1 ? 'agent has' : 'agents have'} earned a promotion{manager ? ' waiting for you' : ''}</>
+                : <><strong className="num">{onAuto}</strong> {onAuto === 1 ? 'agent is' : 'agents are'} on autopilot. Nothing needs you.</>}
+          </p>
+        )}
+      </div>
+
       {error && <ErrorNotice message={error} onRetry={() => { load(); }} />}
       {data && !manager && <p className="notice" style={{ margin: 0 }}>Only owners and admins can promote or demote an agent.</p>}
       <p className="sr-only" role="status" aria-live="polite">{busy.busy ? 'Saving' : data ? `${onAuto} agents on autopilot` : ''}</p>
@@ -154,17 +168,17 @@ function Autopilot() {
         ) : (
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Agent</th><th>Level</th><th className="num">Trust</th><th className="num">Streak</th><th className="num">Clean / edited / turned down</th><th className="num">Shadow replay</th><th className="num">Safe limit</th><th /></tr></thead>
+              <thead><tr><th>Agent</th><th>Level</th><th className="num">Trust</th><th className={`num ${b.hideSm}`}>Streak</th><th className={`num ${b.hideSm}`}>Clean / edited / turned down</th><th className={`num ${b.hideSm}`}>Shadow replay</th><th className={`num ${b.hideSm}`}>Safe limit</th><th><span className="sr-only">Action</span></th></tr></thead>
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.key}>
                     <td><strong><Icon name={NAMES[r.key].icon} size={14} /> {NAMES[r.key].name}</strong></td>
                     <td><span className={`badge ${r.level === 2 ? 'active' : r.level === 1 ? 'approved' : 'inactive'}`}>{NAMES[r.key].canAuto ? LEVELS[r.level] : 'Always asks you'}</span></td>
                     <td className="num">{r.trust === null ? '—' : r.trust}</td>
-                    <td className="num">{r.streak}</td>
-                    <td className="num">{r.clean} / {r.edited} / {r.rejected}</td>
-                    <td className="num" title="Share of past proposals within the safe limit that people approved untouched">{r.shadowMatch === null ? '—' : `${r.shadowMatch}% of ${r.shadowN}`}</td>
-                    <td className="num">{r.suggestedLimit === null ? '—' : money(r.suggestedLimit, base)}</td>
+                    <td className={`num ${b.hideSm}`}>{r.streak}</td>
+                    <td className={`num ${b.hideSm}`}>{r.clean} / {r.edited} / {r.rejected}</td>
+                    <td className={`num ${b.hideSm}`} title="Share of past proposals within the safe limit that people approved untouched">{r.shadowMatch === null ? '—' : `${r.shadowMatch}% of ${r.shadowN}`}</td>
+                    <td className={`num ${b.hideSm}`}>{r.suggestedLimit === null ? '—' : money(r.suggestedLimit, base)}</td>
                     <td>
                       {manager && r.level === 1 && <button className="small" disabled={busy.busy} onClick={() => setAuto(r, true)}>Approve promotion</button>}
                       {manager && r.level === 2 && <button className={`small ${r.demote ? '' : 'ghost'}`} disabled={busy.busy} onClick={() => setAuto(r, false)}>{r.demote ? 'Take back autonomy' : 'Demote'}</button>}
@@ -178,7 +192,7 @@ function Autopilot() {
       </Card>
 
       {rows.some((r) => r.demote) && (
-        <p className="error" style={{ margin: 0 }}>
+        <p className="error" role="alert" style={{ margin: 0 }}>
           <strong>Trust dropped.</strong> {rows.filter((r) => r.demote).map((r) => NAMES[r.key].name).join(', ')} is on autopilot but its latest decisions were edited or turned down. Taking autonomy back is recommended.
         </p>
       )}
@@ -201,12 +215,7 @@ function Autopilot() {
 }
 
 function Stat({ label, value }: { label: string; value: string | null }) {
-  return (
-    <section className="card">
-      <p className="muted small" style={{ margin: 0 }}>{label}</p>
-      {value === null ? <Skeleton width="50%" height={22} /> : <p style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>{value}</p>}
-    </section>
-  );
+  return <UiStat label={label} value={value === null ? <Skeleton width="50%" height={22} /> : value} />;
 }
 
 const RISK_BADGE: Record<Risk, string> = { low: 'active', medium: 'approved', high: 'pending', critical: 'rejected' };

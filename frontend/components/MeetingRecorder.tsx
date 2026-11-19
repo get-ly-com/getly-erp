@@ -152,7 +152,7 @@ export default function MeetingRecorder({ disabled, onDone }: { disabled?: boole
       ) : (
         <div className="row-actions" style={{ justifyContent: 'flex-start', alignItems: 'center' }}>
           <span role="timer" aria-live="off" style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>
-            <span aria-hidden="true" style={{ color: phase === 'recording' ? '#d33' : 'inherit' }}>●</span> {clock(seconds)}{phase === 'paused' ? ' (paused)' : ''}
+            <span aria-hidden="true" style={{ color: phase === 'recording' ? 'var(--danger)' : 'inherit' }}>●</span> {clock(seconds)}{phase === 'paused' ? ' (paused)' : ''}
           </span>
           <button type="button" className="small" onClick={pause}>{phase === 'paused' ? 'Resume' : 'Pause'}</button>
           <button type="button" className="small primary" onClick={stop}>Stop and transcribe</button>

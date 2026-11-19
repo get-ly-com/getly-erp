@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
-import AnalyticsNav, { Ring, day, monthName } from '@/components/AnalyticsNav';
+import AnalyticsNav, { Attention, Ring, day, monthName } from '@/components/AnalyticsNav';
+import Segmented from '@/components/ui/Segmented';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
@@ -29,13 +30,18 @@ function GoalsApp() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [editing, setEditing] = useState<{ metric: string; target: string } | null>(null);
+  const [show_, setShow] = useState<'all' | 'behind' | 'track' | 'none'>('all');
+  const [loading, setLoading] = useState(false);
 
   const load = async (chosen = month) => {
+    setLoading(true);
     try {
       setData(await api.get(`/api/analytics/goals?month=${chosen}`));
       setError('');
     } catch (err: any) {
       setError(err.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -72,6 +78,8 @@ function GoalsApp() {
 
   const save = async (metric: string, target: string, months: number) => {
     setNotice('');
+    if ((target === '' || Number(target) === 0) && data.goals.some((g: any) => g.metric === metric)
+      && !window.confirm(`Clear the ${metricOf(metric)?.label.toLowerCase()} goal for ${months === 1 ? 'this month' : `${months} months`}?`)) return;
     try {
       const result = await api.post('/api/analytics/goals', { metric, month, target: target === '' ? null : Number(target), months });
       setEditing(null);
@@ -86,33 +94,78 @@ function GoalsApp() {
   const history: Record<string, any[]> = {};
   for (const row of data.history) (history[row.month] ||= []).push(row);
 
+  // Each goal's state, worked out once so the headline, the filter and the cards agree
+  const share = Number(data.share_of_month);
+  const stateOf = (key: string): 'behind' | 'track' | 'none' => {
+    const goal = data.goals.find((row: any) => row.metric === key);
+    if (!goal) return 'none';
+    if (Number(goal.percent) >= 100) return 'track';
+    if (share >= 1) return 'behind';
+    return Number(goal.actual) >= Number(goal.expected) || share <= 0 ? 'track' : 'behind';
+  };
+  const counts = { all: metrics.length, behind: 0, track: 0, none: 0 };
+  metrics.forEach((m) => { counts[stateOf(m.key)] += 1; });
+  const shown = metrics.filter((m) => show_ === 'all' || stateOf(m.key) === show_);
+  const monthText = new Date(`${month}T00:00:00`).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  const behindGoals = data.goals.filter((g: any) => stateOf(g.metric) === 'behind');
+
   return (
-    <div className="stack">
+    <div className={`stack ${a.touch}`}>
       <AnalyticsNav />
       <div className="page-head">
         <div>
           <h1>Goals</h1>
-          <p className="muted">Monthly targets for the numbers that matter, and how close you are.</p>
+          {data.goals.length ? (
+            <p className={a.headline}>
+              <span>{monthText}</span>
+              <strong>{counts.track} of {data.goals.length} on pace</strong>
+              <span>{Math.round(share * 100)}% of the month gone{counts.behind ? ` · ${counts.behind} behind` : ''}</span>
+            </p>
+          ) : <p className="muted">Monthly targets for the numbers that matter, and how close you are.</p>}
         </div>
         <div className="row-actions">
           <button className="icon-button" onClick={() => shift(-1)} aria-label="Month before"><Icon name="chevron-left" size={18} /></button>
-          <strong className="month-label">{new Date(`${month}T00:00:00`).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</strong>
+          <strong className="month-label" aria-live="polite">{monthText}</strong>
           <button className="icon-button" onClick={() => shift(1)} aria-label="Month after"><Icon name="chevron-right" size={18} /></button>
           {!isThisMonth && <button className="small" onClick={() => setMonth(firstOfMonth())}>This month</button>}
         </div>
       </div>
       <ErrorNotice message={error} onRetry={() => load()} />
       {notice && <p className="notice" role="status" aria-live="polite">{notice}</p>}
+      {loading && <p className={a.busy} role="status">Loading {monthText}…</p>}
+
+      {data.goals.length > 0 && (
+        <Attention clear={share >= 1 ? 'Every goal was met this month.' : 'Every goal is on pace. Nothing to chase today.'}
+          items={behindGoals.map((g: any) => ({
+            key: g.metric, tone: share >= 1 ? 'danger' : 'warn', flag: share >= 1 ? 'Missed' : 'Behind',
+            text: share >= 1
+              ? <>{metricOf(g.metric)?.label}: missed by <b className="tabular">{show(g.metric, Number(g.target) - Number(g.actual))}</b></>
+              : <>{metricOf(g.metric)?.label}: <b className="tabular">{show(g.metric, g.actual)}</b> so far, {show(g.metric, g.expected)} expected by today ({show(g.metric, Number(g.expected) - Number(g.actual))} short)</>
+          }))} />
+      )}
+
+      {data.goals.length > 0 && (
+        <Segmented label="Show goals" value={show_} onChange={setShow} options={[
+          { value: 'all', label: `All ${counts.all}` },
+          { value: 'behind', label: `Behind ${counts.behind}` },
+          { value: 'track', label: `On pace ${counts.track}` },
+          { value: 'none', label: `No goal ${counts.none}` }
+        ]} />
+      )}
+      {shown.length === 0 && (
+        <div className="card"><EmptyState compact icon="search" title="No goals in this view" line="Nothing matches this filter for the month." action={{ label: 'Clear filter', onClick: () => setShow('all') }} /></div>
+      )}
 
       {data.goals.length === 0 && data.can_edit && (
         <div className="card">
           <EmptyState icon="lead" title="No goals for this month yet"
-            line="Pick one number that matters, like invoiced or new leads, and set a target. We'll show how close you are each day." />
+            line="Pick one number that matters, like invoiced or new leads, and set a target. We'll show how close you are each day."
+            action={metrics[0] ? { label: `Set a ${metrics[0].label.toLowerCase()} goal`, onClick: () => setEditing({ metric: metrics[0].key, target: '' }) } : undefined} />
         </div>
       )}
 
       <div className={a.goals}>
-        {metrics.map((metric) => {
+        {shown.map((metric) => {
           const goal = data.goals.find((row: any) => row.metric === metric.key);
           const percent = goal ? Number(goal.percent) : 0;
           const ahead = goal && Number(goal.actual) >= Number(goal.expected);
@@ -186,13 +239,15 @@ function GoalsApp() {
 
 function GoalForm({ metric, month, target, currency, onSave, onClose }: {
   metric: Metric; month: string; target: string; currency: string;
-  onSave: (target: string, months: number) => void; onClose: () => void;
+  onSave: (target: string, months: number) => void | Promise<void>; onClose: () => void;
 }) {
   const [value, setValue] = useState(target);
   const [months, setMonths] = useState(1);
+  const [busy, setBusy] = useState(false);
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    onSave(value, months);
+    setBusy(true);
+    Promise.resolve(onSave(value, months)).finally(() => setBusy(false));
   };
   return (
     <Modal title={`Goal: ${metric.label}`} onClose={onClose}>
@@ -213,7 +268,7 @@ function GoalForm({ metric, month, target, currency, onSave, onClose }: {
         <p className="muted">An empty or zero target clears the goal for those months.</p>
         <div className="form-actions">
           <button type="button" onClick={onClose}>Cancel</button>
-          <button className="primary">Save</button>
+          <button className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
         </div>
       </form>
     </Modal>

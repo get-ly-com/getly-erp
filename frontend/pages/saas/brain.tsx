@@ -9,6 +9,7 @@ import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
 import { api, queryId } from '@/lib/api';
 import { forget } from '@/lib/cache';
@@ -50,7 +51,12 @@ function Brain() {
 
   const [ideas, setIdeas] = useState<Proposal[] | null>(null);
   const [loadError, setLoadError] = useState('');
-  const [tab, setTab] = useState<Tab>('review');
+  // The chosen filter lives in the address (?tab=done), so a filtered view can be shared
+  const tab: Tab = TABS.some((t) => t.key === router.query.tab) ? (router.query.tab as Tab) : 'review';
+  const setTab = (next: Tab) => {
+    const { tab: _old, ...rest } = router.query;
+    router.replace({ pathname: router.pathname, query: next === 'review' ? rest : { ...rest, tab: next } }, undefined, { shallow: true, scroll: false });
+  };
   const [history, setHistory] = useState<History | null>(null);
   const [restUntil, setRestUntil] = useState(0);
   const [restNote, setRestNote] = useState('');
@@ -154,6 +160,8 @@ function Brain() {
   const current = TABS.find((t) => t.key === tab)!;
   const shown = (ideas || []).filter((idea) => !current.statuses || current.statuses.includes(idea.status));
   const resting = restUntil > Date.now();
+  const askedChanges = (ideas || []).filter((idea) => idea.status === 'changes_requested').length;
+  const failed = (ideas || []).filter((idea) => idea.status === 'failed').length;
 
   return (
     <div className={s.page}>
@@ -176,13 +184,29 @@ function Brain() {
 
       <div className={s.layout}>
         <div className={s.main}>
-          <div className="tabs" role="tablist" aria-label="Ideas">
-            {TABS.map((t) => (
-              <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} className={`always ${tab === t.key ? 'active' : ''}`} onClick={() => setTab(t.key)}>
-                {t.label}{ideas && counts[t.key] > 0 && <span className={s.tabCount}>{counts[t.key]}</span>}
-              </button>
-            ))}
+          {/* The answer first: how many decisions are waiting, and anything that went wrong */}
+          <div className={s.headline} aria-live="polite">
+            {ideas === null ? <Skeleton width="60%" height={22} /> : (
+              <>
+                <p className={s.headlineMain}>
+                  {counts.review
+                    ? <><strong className="num">{counts.review}</strong> {counts.review === 1 ? 'idea is' : 'ideas are'} waiting for {canDecide ? 'your' : 'a'} decision</>
+                    : 'No ideas are waiting for a decision'}
+                </p>
+                {(askedChanges > 0 || failed > 0) && (
+                  <p className={s.headlineNote}>
+                    <Icon name="warn" size={14} />
+                    {[askedChanges ? `${plural(askedChanges, 'idea')} came back after you asked for changes` : '',
+                      failed ? `${plural(failed, 'approved idea')} didn’t finish` : ''].filter(Boolean).join(' · ')}
+                    {failed > 0 && tab !== 'done' && <button type="button" className="link small always" onClick={() => setTab('done')}>See them</button>}
+                  </p>
+                )}
+              </>
+            )}
           </div>
+
+          <Segmented label="Show ideas" value={tab} onChange={setTab}
+            options={TABS.map((t) => ({ value: t.key, label: ideas ? `${t.label} (${counts[t.key]})` : t.label }))} />
 
           {!canDecide && account && (
             <p className={s.readOnlyBanner}><Icon name="info" size={15} />Only owners and admins can approve ideas. You can read every idea and the reasons behind it.</p>
@@ -221,14 +245,16 @@ function Brain() {
               {tab === 'review' || tab === 'all' ? (
                 <EmptyState
                   icon="brain"
-                  title="No ideas waiting"
-                  line="The Brain checks your business every morning."
-                  action={canThink && !resting ? { label: 'Think now', onClick: think } : undefined}
+                  title={tab === 'all' ? 'No ideas yet' : 'No ideas waiting'}
+                  line={canThink ? 'The Brain checks your business every morning, or press Think now at the top.' : 'The Brain checks your business every morning.'}
+                  secondary={tab === 'review' && counts.all > 0 ? { label: 'Show all ideas', onClick: () => setTab('all') } : undefined}
                 />
               ) : tab === 'done' ? (
-                <EmptyState icon="check" title="Nothing approved yet" line="Ideas you approve show here, with what they did and whether they worked." />
+                <EmptyState icon="check" title="Nothing approved yet" line="Ideas you approve show here, with what they did and whether they worked."
+                  secondary={{ label: 'Show ideas to review', onClick: () => setTab('review') }} />
               ) : (
-                <EmptyState icon="x" title="Nothing turned down" line="When you turn an idea down, your reason helps the Brain suggest better ones." />
+                <EmptyState icon="x" title="Nothing turned down" line="When you turn an idea down, your reason helps the Brain suggest better ones."
+                  secondary={{ label: 'Show ideas to review', onClick: () => setTab('review') }} />
               )}
             </div>
           )}

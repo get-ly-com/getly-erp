@@ -162,7 +162,7 @@ export function UploadModal({ workspaces, workspaceId, folderId, onClose, onDone
         </div>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy || !files.length} className="primary">{busy ? 'Uploading…' : files.length > 1 ? `Upload ${files.length} files` : 'Upload'}</button>
+          <button disabled={busy || !files.length} aria-busy={busy} className="primary">{busy ? 'Uploading…' : files.length > 1 ? `Upload ${files.length} files` : 'Upload'}</button>
           <button type="button" disabled={busy} onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -203,7 +203,7 @@ export function FolderForm({ workspaceId, parentId, folder, onClose, onSaved }: 
         <label>Folder name<input required autoFocus maxLength={120} value={name} onChange={(e) => setName(e.target.value)} placeholder="Supplier contracts" /></label>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">{folder ? 'Save' : 'Create folder'}</button>
+          <button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : folder ? 'Save' : 'Create folder'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -238,7 +238,7 @@ export function WorkspaceForm({ workspace, onClose, onSaved }: { workspace?: Wor
         <RoleChecks value={roles} onChange={setRoles} legend="Who can open it" />
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">{workspace ? 'Save' : 'Create workspace'}</button>
+          <button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : workspace ? 'Save' : 'Create workspace'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

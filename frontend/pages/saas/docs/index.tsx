@@ -11,6 +11,8 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -144,6 +146,7 @@ function DocumentsApp() {
   const openDoc = (found || []).concat(all).find((doc) => doc.id === openId) || null;
 
   const deleteFolder = async (folder: Folder) => {
+    if (!window.confirm(`Delete the folder “${folder.name}”? This can’t be undone.`)) return;
     try {
       await rpc('docs', 'folder_delete', { p_folder: folder.id });
       toast.success('Folder deleted', { detail: folder.name });
@@ -166,7 +169,7 @@ function DocumentsApp() {
   const shown = found ?? here;
 
   return (
-    <div className="stack">
+    <div className={`stack ${d.page}`}>
       <DocsNav />
       <div className="page-head">
         <div>
@@ -183,30 +186,24 @@ function DocumentsApp() {
 
       <ErrorNotice message={error} onRetry={() => { loadWorkspaces(); }} />
 
-      {!workspaces ? <SkeletonStats count={4} /> : (
-        <div className={d.tiles}>
-          <div className={d.tile}>
-            <span className={d.tileLabel}><DocsIcon name="file" size={15} /> Files</span>
-            <span className={d.tileValue}>{totalFiles}</span>
-            <span className={d.tileNote}>Across {workspaces.length} workspace{workspaces.length === 1 ? '' : 's'}</span>
-          </div>
-          <div className={d.tile}>
-            <span className={d.tileLabel}><Icon name="clock" size={15} /> Changed this week</span>
-            <span className={d.tileValue}>{docs ? recent : '·'}</span>
-            <span className={d.tileNote}>In {workspace?.name || 'this workspace'}</span>
-          </div>
-          <Link href="/saas/docs/requests" className={`${d.tile} ${counts.requests ? d.tileWarn : ''}`}>
-            <span className={d.tileLabel}><Icon name="inbox" size={15} /> Files asked for</span>
-            <span className={d.tileValue}>{counts.requests ?? '·'}</span>
-            <span className={d.tileNote}>Requests still waiting</span>
-          </Link>
-          <Link href="/saas/docs/sign" className={d.tile}>
-            <span className={d.tileLabel}><DocsIcon name="sign" size={15} /> Out for signing</span>
-            <span className={d.tileValue}>{counts.signing ?? '·'}</span>
-            <span className={d.tileNote}>Waiting for signatures</span>
-          </Link>
+      {!workspaces ? <div aria-busy="true"><SkeletonStats count={4} /></div> : (
+        <div className="stats">
+          <Stat label="Files" value={totalFiles} note={`Across ${workspaces.length} workspace${workspaces.length === 1 ? '' : 's'}`} />
+          <Stat label="Changed this week" value={docs ? recent : '·'} note={`In ${workspace?.name || 'this workspace'}`} />
+          <Stat label="Files asked for" value={counts.requests ?? '·'} tone={counts.requests ? 'warn' : undefined} note={counts.requests ? 'Requests still waiting: chase them' : 'Nothing waiting'} href="/saas/docs/requests" />
+          <Stat label="Out for signing" value={counts.signing ?? '·'} tone={counts.signing ? 'warn' : undefined} note={counts.signing ? 'Not signed yet' : 'Nothing waiting'} href="/saas/docs/sign" />
         </div>
       )}
+
+      {(counts.requests || counts.signing) ? (
+        <section className={`card ${d.attention}`} aria-labelledby="docs-attention">
+          <h2 id="docs-attention"><Icon name="warn" size={16} /> Waiting on someone</h2>
+          <ul className={d.attentionList}>
+            {counts.requests ? <li><span className={`${d.flag} ${d.flagWarn}`}>{counts.requests} file {counts.requests === 1 ? 'request' : 'requests'} open</span><Link href="/saas/docs/requests">See who still has to send them</Link></li> : null}
+            {counts.signing ? <li><span className={`${d.flag} ${d.flagWarn}`}>{counts.signing} not signed yet</span><Link href="/saas/docs/sign">See who still has to sign</Link></li> : null}
+          </ul>
+        </section>
+      ) : null}
 
       <div className={d.split}>
         <aside className={d.rail} aria-label="Workspaces">
@@ -246,13 +243,14 @@ function DocumentsApp() {
 
           <div className={d.toolbar}>
             <input type="search" aria-label="Search all files" placeholder="Search every file by name, tag or text" value={search} onChange={(e) => setSearch(e.target.value)} />
-            <div className={d.segmented} role="group" aria-label="Show">
-              <button type="button" aria-pressed={view === 'files'} onClick={() => setView('files')}>Files</button>
-              <button type="button" aria-pressed={view === 'trash'} onClick={() => { setView('trash'); setSearch(''); }}><DocsIcon name="trash" size={14} /> Trash</button>
-            </div>
+            <Segmented<'files' | 'trash'> label="Show" value={view} onChange={(v) => { setView(v); if (v === 'trash') setSearch(''); }}
+              options={[
+                { value: 'files', label: `Files ${workspace ? workspace.documents : ''}`.trim() },
+                { value: 'trash', label: view === 'trash' && docs ? `Trash ${docs.length}` : 'Trash' }
+              ]} />
           </div>
 
-          {!docs && !found ? <SkeletonTable rows={5} columns={4} /> : (
+          {!docs && !found ? <div aria-busy="true"><SkeletonTable rows={5} columns={4} /></div> : (
             <>
               <p className={found ? 'muted' : 'sr-only'} style={{ margin: 0 }} role="status" aria-live="polite">{found && <>{found.length} result{found.length === 1 ? '' : 's'} for “{search.trim()}” in all workspaces</>}</p>
               {!found && view === 'files' && childFolders.length === 0 && here.length === 0 ? (
@@ -287,8 +285,8 @@ function DocumentsApp() {
                           <td>
                             {canEdit && (
                               <div className="row-actions">
-                                <button type="button" onClick={() => setFolderForm({ folder: f })}>Rename</button>
-                                <button type="button" className="danger" onClick={() => deleteFolder(f)}>Delete</button>
+                                <button type="button" aria-label={`Rename folder ${f.name}`} onClick={() => setFolderForm({ folder: f })}>Rename</button>
+                                <button type="button" className="danger" aria-label={`Delete folder ${f.name}`} onClick={() => deleteFolder(f)}>Delete</button>
                               </div>
                             )}
                           </td>
@@ -317,7 +315,7 @@ function DocumentsApp() {
                           <td>
                             <div className="row-actions">
                               {view === 'trash' ? (
-                                canEdit && <button type="button" onClick={() => restore(doc)}>Restore</button>
+                                canEdit && <button type="button" aria-label={`Restore ${doc.name}`} onClick={() => restore(doc)}>Restore</button>
                               ) : (
                                 <button type="button" className="always" aria-label={`Open ${doc.name}`} onClick={() => openFile(doc.storage_path).catch((err) => toast.error(err.message))}>Open</button>
                               )}
@@ -455,6 +453,7 @@ function DocDrawer({ doc, workspaces, people, canEdit, isManager, onClose, onCha
   };
 
   const unlink = async (link: any) => {
+    if (!window.confirm(`Remove the link to this ${link.record_type}? The file itself stays.`)) return;
     try {
       await rpc('docs', 'link_remove', { p_link: link.id });
       setLinks(links.filter((l) => l.id !== link.id));
@@ -469,14 +468,14 @@ function DocDrawer({ doc, workspaces, people, canEdit, isManager, onClose, onCha
   return (
     <Drawer open={!!doc} title={doc.name} subtitle={`${ws?.name || ''} · version ${doc.version}`} onClose={onClose}
       footer={!editing && (
-        <div className={d.drawerFoot}>
+        <div className={`${d.drawerFoot} ${d.page}`}>
           {!trashed && <button className="primary" onClick={() => openFile(doc.storage_path).catch((err) => toast.error(err.message))}><Icon name="external" size={15} /> Open</button>}
           {!trashed && <button onClick={() => openFile(doc.storage_path, doc.name, true).catch((err) => toast.error(err.message))}><DocsIcon name="download" size={15} /> Download</button>}
           {canEdit && trashed && <button className="primary" disabled={busy} onClick={restore}><DocsIcon name="restore" size={15} /> Restore</button>}
           {canEdit && !trashed && <button className="danger" disabled={busy} onClick={trash}><DocsIcon name="trash" size={15} /> Trash</button>}
         </div>
       )}>
-      <div className="stack">
+      <div className={`stack ${d.page}`}>
         <div className={d.preview}>
           <FileBadge name={doc.name} mime={doc.mime_type} />
           <div>
@@ -505,7 +504,7 @@ function DocDrawer({ doc, workspaces, people, canEdit, isManager, onClose, onCha
             {isManager && <RoleChecks value={form.roles} onChange={(roles) => setForm({ ...form, roles })} legend="Who can see this file" />}
             <ErrorNotice message={error} />
             <div className="form-actions">
-              <button disabled={busy} className="primary">Save</button>
+              <button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : 'Save'}</button>
               <button type="button" onClick={() => setEditing(false)}>Cancel</button>
             </div>
           </form>
@@ -555,7 +554,8 @@ function DocDrawer({ doc, workspaces, people, canEdit, isManager, onClose, onCha
                 <li key={link.id}>
                   <span className={d.chip} style={{ textTransform: 'capitalize' }}>{link.record_type}</span>
                   <span className="muted">Added {formatDate(link.created_at)}</span>
-                  {canEdit && <button type="button" onClick={() => unlink(link)}>Remove</button>}
+                  {canEdit && <button type="button" aria-label={`Remove link to ${link.record_type}`} onClick={() => unlink(link)}>Remove</button>}
+
                 </li>
               ))}
             </ul>

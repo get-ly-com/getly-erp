@@ -11,6 +11,8 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -24,6 +26,10 @@ type Page = {
   id: string; parent_id: string | null; title: string; icon: string; roles: string[]; position: number; version: number;
   created_by: string; updated_by: string | null; created_at: string; updated_at: string; deleted_at: string | null;
 };
+// A page nobody has touched in six months is worth a second look
+const STALE_DAYS = 180;
+const isStale = (p: Page) => Date.now() - new Date(p.updated_at).getTime() > STALE_DAYS * 86400000;
+type HomeView = 'top' | 'favourites' | 'stale';
 const COLUMNS = 'id,parent_id,title,icon,roles,position,version,created_by,updated_by,created_at,updated_at,deleted_at';
 
 // Search marks matches with << >>; turn them into highlights without trusting any HTML
@@ -56,6 +62,7 @@ function KnowledgeApp() {
   const [history, setHistory] = useState(false);
   const [trash, setTrash] = useState<Page[] | null>(null);
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+  const [homeView, setHomeView] = useState<HomeView>('top');
 
   const pageId = typeof router.query.page === 'string' ? router.query.page : '';
   const current = pages?.find((p) => p.id === pageId) || null;
@@ -196,7 +203,7 @@ function KnowledgeApp() {
               </button>
             ) : <span className={d.treeToggle} aria-hidden="true" />}
             <button type="button" className={d.treeItem} aria-current={page.id === pageId ? 'page' : undefined} onClick={() => go(page.id)}>
-              <span className={d.treeIcon} aria-hidden="true">{page.icon || '📄'}</span>
+              <span className={d.treeIcon} aria-hidden="true">{page.icon || <DocsIcon name="file" size={16} />}</span>
               <span className={d.railName}>{page.title}</span>
               {page.roles.length > 0 && <DocsIcon name="lock" size={12} />}
             </button>
@@ -208,9 +215,12 @@ function KnowledgeApp() {
 
   const favouritePages = (pages || []).filter((p) => favourites.has(p.id));
   const recent = (pages || []).slice().sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 6);
+  const stale = (pages || []).filter(isStale).sort((a, b) => a.updated_at.localeCompare(b.updated_at));
+  const thisMonth = (pages || []).filter((p) => Date.now() - new Date(p.updated_at).getTime() < 30 * 86400000).length;
+  const homePages = homeView === 'favourites' ? favouritePages : homeView === 'stale' ? stale : children.get(null) || [];
 
   return (
-    <div className="stack">
+    <div className={`stack ${d.page}`}>
       <DocsNav />
       <div className="page-head">
         <div>
@@ -227,12 +237,12 @@ function KnowledgeApp() {
           <input type="search" aria-label="Search the knowledge base" placeholder="Search pages" value={search} onChange={(e) => setSearch(e.target.value)} />
           <span className="sr-only" role="status" aria-live="polite">{results ? `${results.length} ${results.length === 1 ? 'page' : 'pages'} found` : ''}</span>
           {results ? (
-            results.length === 0 ? <p className="muted" style={{ padding: '4px 8px' }}>No page mentions “{search.trim()}”.</p> : (
+            results.length === 0 ? <div style={{ padding: '4px 8px' }}><p className="muted" style={{ margin: '0 0 6px' }}>No page mentions “{search.trim()}”.</p><button type="button" className="small" onClick={() => setSearch('')}>Clear search</button></div> : (
               <ul className={d.tree}>
                 {results.map((r) => (
                   <li key={r.id}>
                     <button type="button" className={`${d.treeItem} ${d.resultItem}`} aria-current={r.id === pageId ? 'page' : undefined} onClick={() => go(r.id)}>
-                      <span className={d.resultTitle}><span aria-hidden="true">{r.icon || '📄'}</span> {r.title}</span>
+                      <span className={d.resultTitle}><span aria-hidden="true">{r.icon || <DocsIcon name="file" size={16} />}</span> {r.title}</span>
                       <Snippet text={r.snippet} />
                     </button>
                   </li>
@@ -240,7 +250,7 @@ function KnowledgeApp() {
               </ul>
             )
           ) : !pages ? (
-            <div style={{ display: 'grid', gap: 8, padding: 8 }}>{[1, 2, 3, 4].map((n) => <Skeleton key={n} height={16} />)}</div>
+            <div style={{ display: 'grid', gap: 8, padding: 8 }} aria-busy="true">{[1, 2, 3, 4].map((n) => <Skeleton key={n} height={16} />)}</div>
           ) : (
             <>
               {favouritePages.length > 0 && (
@@ -250,7 +260,7 @@ function KnowledgeApp() {
                     {favouritePages.map((page) => (
                       <li key={page.id}>
                         <button type="button" className={d.treeItem} aria-current={page.id === pageId ? 'page' : undefined} onClick={() => go(page.id)}>
-                          <span className={d.treeIcon} aria-hidden="true">{page.icon || '📄'}</span><span className={d.railName}>{page.title}</span>
+                          <span className={d.treeIcon} aria-hidden="true">{page.icon || <DocsIcon name="file" size={16} />}</span><span className={d.railName}>{page.title}</span>
                         </button>
                       </li>
                     ))}
@@ -276,7 +286,7 @@ function KnowledgeApp() {
             <PageEditor key={`new-${newParent}`} pages={pages || []} parentId={newParent} onCancel={() => setMode('view')}
               onSaved={async (id) => { await load(); setMode('view'); go(id); }} />
           ) : !pages ? (
-            <div className="card"><SkeletonText lines={6} /></div>
+            <div className="card" aria-busy="true"><SkeletonText lines={6} /></div>
           ) : !current ? (
             pageId ? (
               <div className="card"><EmptyState icon="search" title="That page isn’t here" line="It may have been moved to Trash, or you may not have access." action={{ label: 'All pages', onClick: () => go(null) }} /></div>
@@ -287,21 +297,47 @@ function KnowledgeApp() {
               </div>
             ) : (
               <div className="stack">
-                <div className={d.cardGrid}>
-                  {(children.get(null) || []).map((page) => (
-                    <button key={page.id} type="button" className={d.pageCard} onClick={() => go(page.id)}>
-                      <span className={d.pageCardIcon} aria-hidden="true">{page.icon || '📄'}</span>
-                      <strong>{page.title}</strong>
-                      <span className="muted">{(children.get(page.id) || []).length ? `${(children.get(page.id) || []).length} pages inside · ` : ''}Updated {ago(page.updated_at)}</span>
-                    </button>
-                  ))}
+                <div className="stats">
+                  <Stat label="Pages" value={pages.length} note={`${(children.get(null) || []).length} at the top level`} />
+                  <Stat label="Updated this month" value={thisMonth} tone={thisMonth ? 'good' : undefined} note="Kept fresh in the last 30 days" />
+                  <Stat label="Needs a review" value={stale.length} tone={stale.length ? 'warn' : 'good'} note={stale.length ? 'Not changed in 6 months or more' : 'Every page is recent'} />
                 </div>
+                {stale.length > 0 && homeView !== 'stale' && (
+                  <section className={`card ${d.attention}`} aria-labelledby="kb-attention">
+                    <h2 id="kb-attention"><Icon name="warn" size={16} /> Might be out of date</h2>
+                    <ul className={d.attentionList}>
+                      {stale.slice(0, 3).map((page) => <li key={page.id}><span className={`${d.flag} ${d.flagWarn}`}>Last changed {formatDate(page.updated_at)}</span><button type="button" className={d.linkButton} onClick={() => go(page.id)}>{page.title}</button></li>)}
+                    </ul>
+                    {stale.length > 3 && <div><button type="button" className="small" onClick={() => setHomeView('stale')}>Show all {stale.length}</button></div>}
+                  </section>
+                )}
+                <Segmented<HomeView> label="Show pages" value={homeView} onChange={setHomeView} options={[
+                  { value: 'top', label: `Top level ${(children.get(null) || []).length}` },
+                  { value: 'favourites', label: `Favourites ${favouritePages.length}` },
+                  { value: 'stale', label: `Needs a review ${stale.length}` }
+                ]} />
+                {homePages.length === 0 ? (
+                  <div className="card"><EmptyState compact tone={homeView === 'stale' ? 'done' : 'plain'} icon={homeView === 'stale' ? 'check' : 'star'}
+                    title={homeView === 'stale' ? 'Nothing out of date' : 'No favourites yet'}
+                    line={homeView === 'stale' ? 'Every page changed in the last six months.' : 'Open a page and press Add to favourites to pin it here.'}
+                    action={{ label: 'Show top-level pages', onClick: () => setHomeView('top') }} /></div>
+                ) : (
+                  <div className={d.cardGrid}>
+                    {homePages.map((page) => (
+                      <button key={page.id} type="button" className={d.pageCard} onClick={() => go(page.id)}>
+                        <span className={d.pageCardIcon} aria-hidden="true">{page.icon || <DocsIcon name="file" size={20} />}</span>
+                        <strong>{page.title}</strong>
+                        <span className="muted">{(children.get(page.id) || []).length ? `${(children.get(page.id) || []).length} pages inside · ` : ''}Updated {ago(page.updated_at)}{isStale(page) ? ' · needs a review' : ''}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <div className="card">
                   <h3 style={{ marginTop: 0 }}>Recently updated</h3>
                   <ul className={d.versionList}>
                     {recent.map((page) => (
                       <li key={page.id}>
-                        <span aria-hidden="true">{page.icon || '📄'}</span>
+                        <span aria-hidden="true">{page.icon || <DocsIcon name="file" size={16} />}</span>
                         <button type="button" className={d.nameButton} onClick={() => go(page.id)}>{page.title}</button>
                         <span className="muted">{ago(page.updated_at)}</span>
                       </li>
@@ -325,7 +361,8 @@ function KnowledgeApp() {
               </div>
               <header className={d.articleHead}>
                 <div style={{ minWidth: 0 }}>
-                  <h2 className={d.articleTitle}><span aria-hidden="true">{current.icon || '📄'}</span> {current.title}</h2>
+                  <h2 className={d.articleTitle}><span aria-hidden="true">{current.icon || <DocsIcon name="file" size={16} />}</span> {current.title}</h2>
+                  {isStale(current) && <p className={`${d.flag} ${d.flagWarn}`} style={{ margin: '6px 0 0' }}><Icon name="warn" size={14} /> Not changed since {formatDate(current.updated_at)}: check it is still right.</p>}
                   <p className={d.articleMeta}>
                     Updated {ago(current.updated_at)}{people.get(current.updated_by || current.created_by) ? ` by ${people.get(current.updated_by || current.created_by)}` : ''} · Version {current.version}
                     {current.roles.length > 0 && <> · <DocsIcon name="lock" size={12} /> {audience(current.roles)}</>}
@@ -350,7 +387,7 @@ function KnowledgeApp() {
                     <div className={d.cardGrid}>
                       {(children.get(current.id) || []).map((page) => (
                         <button key={page.id} type="button" className={d.pageCard} onClick={() => go(page.id)}>
-                          <span className={d.pageCardIcon} aria-hidden="true">{page.icon || '📄'}</span>
+                          <span className={d.pageCardIcon} aria-hidden="true">{page.icon || <DocsIcon name="file" size={16} />}</span>
                           <strong>{page.title}</strong>
                           <span className="muted">Updated {ago(page.updated_at)}</span>
                         </button>
@@ -382,9 +419,9 @@ function KnowledgeApp() {
           <ul className={d.versionList}>
             {(trash || []).map((page) => (
               <li key={page.id}>
-                <span aria-hidden="true">{page.icon || '📄'}</span>
+                <span aria-hidden="true">{page.icon || <DocsIcon name="file" size={16} />}</span>
                 <div className={d.nameStack}><span>{page.title}</span><span className="muted">Moved {ago(page.deleted_at)}</span></div>
-                <button type="button" onClick={() => restorePage(page)}>Restore</button>
+                <button type="button" aria-label={`Restore ${page.title}`} onClick={() => restorePage(page)}>Restore</button>
               </li>
             ))}
           </ul>
@@ -437,7 +474,7 @@ function PageEditor({ page, body, pages, parentId, onCancel, onSaved }: {
   return (
     <form className={`card stack ${d.article}`} onSubmit={submit}>
       <div className={d.titleRow}>
-        <label className={d.iconField}>Icon<input value={icon} onChange={(e) => setIcon(e.target.value)} maxLength={16} placeholder="📄" /></label>
+        <label className={d.iconField}>Icon<input value={icon} onChange={(e) => setIcon(e.target.value)} maxLength={16} placeholder="Optional" /></label>
         <label style={{ flex: 1 }}>Title<input required autoFocus={!page} maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Returns and refunds policy" /></label>
       </div>
       <DocsEditor ref={editor} initial={body || ''} label="Page text" />
@@ -455,7 +492,7 @@ function PageEditor({ page, body, pages, parentId, onCancel, onSaved }: {
       </details>
       <ErrorNotice message={error} />
       <div className="form-actions">
-        <button disabled={busy} className="primary">{page ? 'Save page' : 'Publish page'}</button>
+        <button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : page ? 'Save page' : 'Publish page'}</button>
         <button type="button" onClick={onCancel}>Cancel</button>
       </div>
     </form>
@@ -496,7 +533,8 @@ function HistoryDrawer({ open, page, people, canEdit, onClose, onReverted }: {
 
   return (
     <Drawer open={open} title="Page history" subtitle={`${page.title} · now on version ${page.version}`} onClose={onClose}>
-      {!revisions ? <SkeletonText lines={4} /> : revisions.length === 0 ? (
+      {!revisions ? <div aria-busy="true"><SkeletonText lines={4} /></div> :
+ revisions.length === 0 ? (
         <EmptyState compact icon="clock" title="No earlier versions" line="Each time someone saves a change, the version before it is kept here." />
       ) : (
         <ul className={d.revList}>
@@ -511,7 +549,7 @@ function HistoryDrawer({ open, page, people, canEdit, onClose, onReverted }: {
               </div>
               <div className={d.inlineActions}>
                 <button type="button" aria-expanded={preview?.id === rev.id} onClick={() => show(rev.id).catch((err) => toast.error(err.message))}>{preview?.id === rev.id ? 'Hide' : 'Preview'}</button>
-                {canEdit && <button type="button" disabled={busy} onClick={() => revert(rev)}><DocsIcon name="restore" size={15} /> Bring back</button>}
+                {canEdit && <button type="button" disabled={busy} aria-label={`Bring back version ${rev.version}`} onClick={() => revert(rev)}><DocsIcon name="restore" size={15} /> Bring back</button>}
               </div>
               {preview?.id === rev.id && <div className={`${d.prose} ${d.revPreview}`} dangerouslySetInnerHTML={{ __html: cleanHtml(preview.html) }} />}
             </li>

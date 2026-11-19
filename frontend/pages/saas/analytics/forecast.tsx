@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import AnalyticsNav from '@/components/AnalyticsNav';
+import AnalyticsNav, { Attention, AttentionItem, ChartTable } from '@/components/AnalyticsNav';
+import a from '@/styles/analytics.module.css';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -50,15 +51,25 @@ function ForecastApp() {
     return { closed, f: forecast(closed, data.pipeline.map((x) => ({ month: x.month.slice(0, 10), weighted: Number(x.weighted) }))) };
   }, [data]);
 
-  if (error) return <div className="stack"><AnalyticsNav /><div className="card"><ErrorNotice title="The forecast didn’t load" message={error} onRetry={load} /></div></div>;
-  if (!data || !result) return <div className="stack"><AnalyticsNav /><SkeletonStats count={4} /><SkeletonTable rows={6} columns={5} /></div>;
+  if (error) return <div className={`stack ${a.touch}`}><AnalyticsNav /><div className="card"><ErrorNotice title="The forecast didn’t load" message={error} onRetry={load} /></div></div>;
+  if (!data || !result) return <div className={`stack ${a.touch}`} aria-busy="true" aria-label="Loading the forecast"><AnalyticsNav /><SkeletonStats count={4} /><SkeletonTable rows={6} columns={5} /></div>;
 
   const base = data.base;
+  const answer = result.f ? (() => {
+    const total = result.f.rows.reduce((s, r) => s + r.blended, 0);
+    return (
+      <p className={a.headline}>
+        <span>Likely sales, next 12 months</span>
+        <strong>{money(total, base)}</strong>
+        <span>{monthLabel(result.f.rows[0].month, true)}: likely {money(result.f.rows[0].low, base)} to {money(result.f.rows[0].high, base)}</span>
+      </p>
+    );
+  })() : null;
   const head = (
     <div className="page-head">
       <div>
         <h1>Forecast</h1>
-        <p className="muted">Sales for the next 12 months from your history and your pipeline, with how sure it can be.</p>
+        {answer || <p className="muted">Sales for the next 12 months from your history and your pipeline, with how sure it can be.</p>}
       </div>
       {manager && <button onClick={() => setImporting(true)}>Import past months</button>}
     </div>
@@ -66,7 +77,7 @@ function ForecastApp() {
 
   if (!result.f) {
     return (
-      <div className="stack">
+      <div className={`stack ${a.touch}`}>
         <AnalyticsNav />{head}
         <div className="card"><EmptyState icon="analytics" title="Not enough history yet" line="A forecast needs at least two closed months of sales. Bring in monthly totals from your old system to start sooner."
           action={manager ? { label: 'Import past months', onClick: () => setImporting(true) } : undefined} /></div>
@@ -87,10 +98,18 @@ function ForecastApp() {
   const historyCount = closed.filter((s) => s.source === 'history').length;
   const better = f.test.mape !== null && f.test.naiveMape !== null ? f.test.mape < f.test.naiveMape : null;
 
+  // What to act on: a weak model, deals with no close date, one-off months that skew the trend
+  const attention: AttentionItem[] = [];
+  if (better === false) attention.push({ key: 'naive', tone: 'danger', flag: 'Weak model', text: <>A naive guess beat the model on recent months ({pctText(f.test.naiveMape)} against {pctText(f.test.mape)}). Lean on your plan&apos;s drivers.</>, action: <Link href="/saas/analytics/plans">Open plans</Link> });
+  else if (f.test.mape !== null && f.test.mape > 25) attention.push({ key: 'mape', flag: 'Wide miss', text: <>The model missed recent months by {pctText(f.test.mape)} on average, so treat the range as rough.</> });
+  if (Number(data.undated.deals) > 0) attention.push({ key: 'undated', flag: 'No close date', text: <>{data.undated.deals} open {Number(data.undated.deals) === 1 ? 'deal has' : 'deals have'} no expected close date ({money(data.undated.weighted, base)} weighted), so {Number(data.undated.deals) === 1 ? 'it is' : 'they are'} left out.</>, action: <Link href="/saas/crm/pipeline">Add dates</Link> });
+  if (oneOffs.length > 0) attention.push({ key: 'oneoff', flag: 'One-off', text: <>{oneOffs.map((o) => monthLabel(o.month, true)).join(', ')} {oneOffs.length === 1 ? 'was' : 'were'} far from the usual pattern and left out of the trend.</> });
+
   return (
-    <div className="stack">
+    <div className={`stack ${a.touch}`}>
       <AnalyticsNav />
       {head}
+      <Attention items={attention} clear="The forecast is in good shape: the model beats a naive guess and every open deal has a close date." />
 
       <div className="stats">
         <Stat label={`${monthLabel(next.month, true)}, blended`} value={money(next.blended, base)}
@@ -122,6 +141,11 @@ function ForecastApp() {
           <span className={p.legendBand}><i />80% likely range</span>
           {oneOffs.length > 0 && <span><i style={{ width: 10, height: 10, borderRadius: '50%', background: 'var(--warn)', border: 0 }} />One-off month</span>}
         </div>
+        <ChartTable caption="Monthly sales, actual and forecast" head={['Month', 'Actual', 'Seasonal model', 'Blended', 'Likely range']}
+          rows={[
+            ...shown.map((s, i) => [monthLabel(s.month, true), money(s.revenue, base), fittedShown[i] == null ? '-' : money(fittedShown[i] as number, base), '-', '-']),
+            ...f.rows.map((r) => [monthLabel(r.month, true), '-', money(r.statistical, base), money(r.blended, base), `${money(r.low, base)} to ${money(r.high, base)}`])
+          ]} />
         {historyCount > 0 && <p className={p.source}>{historyCount} of the {closed.length} months come from monthly totals imported from your old system; the rest are from your Get-ly ledger.</p>}
       </Card>
 
@@ -186,14 +210,15 @@ function ForecastApp() {
       <Card title="Next 12 months" aside={<Link href="/saas/crm/pipeline">Open the pipeline</Link>}>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Month</th><th className="num">Seasonal model</th><th className="num">Weighted pipeline</th><th className="num">Pipeline weight</th><th className="num">Blended</th><th className="num">Likely range</th></tr></thead>
+            <caption className="sr-only">Forecast for each of the next 12 months; the same numbers as the chart above</caption>
+            <thead><tr><th>Month</th><th className={`num ${a.hideSm}`}>Seasonal model</th><th className={`num ${a.hideSm}`}>Weighted pipeline</th><th className={`num ${a.hideSm}`}>Pipeline weight</th><th className="num">Blended</th><th className="num">Likely range</th></tr></thead>
             <tbody>
               {f.rows.map((r) => (
                 <tr key={r.month}>
                   <td>{monthLabel(r.month, true)}</td>
-                  <td className="num">{money(r.statistical, base)}</td>
-                  <td className="num">{r.pipeline ? money(r.pipeline, base) : '-'}</td>
-                  <td className="num">{r.weight ? `${r.weight * 100}%` : '-'}</td>
+                  <td className={`num ${a.hideSm}`}>{money(r.statistical, base)}</td>
+                  <td className={`num ${a.hideSm}`}>{r.pipeline ? money(r.pipeline, base) : '-'}</td>
+                  <td className={`num ${a.hideSm}`}>{r.weight ? `${r.weight * 100}%` : '-'}</td>
                   <td className="num"><b>{money(r.blended, base)}</b></td>
                   <td className="num muted">{money(r.low, base)} to {money(r.high, base)}</td>
                 </tr>
@@ -252,12 +277,12 @@ function HistoryImport({ onClose, onDone }: { onClose: () => void; onDone: () =>
     <Modal title="Import past months" onClose={onClose}>
       <div className="stack">
         <p className="muted" style={{ margin: 0 }}>Monthly sales from before you used Get-ly let the forecast learn your seasons. Use a CSV with a month column (like 2025-01) and a revenue column; costs are optional. Months your Get-ly ledger already covers keep the ledger’s numbers.</p>
-        <input type="file" accept=".csv,text/csv" onChange={read} />
+        <label>CSV file<input type="file" accept=".csv,text/csv" onChange={read} /></label>
         <ErrorNotice message={problem} />
         {rows.length > 0 && !problem && <p className="notice" role="status" aria-live="polite">{rows.length} months, {rows[0].month} to {rows[rows.length - 1].month}, total revenue {money(rows.reduce((s, x) => s + Number(x.revenue), 0))}.</p>}
         <div className="form-actions">
           <button onClick={onClose}>Cancel</button>
-          <button className="primary" disabled={!rows.length || !!problem || saving.busy} onClick={save}>Import {rows.length || ''} months</button>
+          <button className="primary" disabled={!rows.length || !!problem || saving.busy} onClick={save}>{saving.busy ? 'Importing…' : `Import ${rows.length || ''} months`}</button>
         </div>
       </div>
     </Modal>

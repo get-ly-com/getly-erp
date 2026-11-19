@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import AnalyticsNav, { Delta, PERIODS, Ring, periodDates, yearBefore } from '@/components/AnalyticsNav';
+import AnalyticsNav, { Attention, AttentionItem, Delta, PERIODS, Ring, periodDates, stepKey, yearBefore } from '@/components/AnalyticsNav';
+import Segmented from '@/components/ui/Segmented';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -98,13 +99,48 @@ function Dashboard() {
     return `${Math.floor(value / 60)} h ${Math.round(value % 60)} min`;
   };
 
+  const periodName = period === 'custom' ? `${from} to ${to}` : PERIODS.find(({ id }) => id === period)?.name || '';
+  const profit = Number(data?.current?.profit || 0);
+  const profitBefore = Number(data?.previous?.profit || 0);
+
+  // What to look at next, worked out from the numbers already on the page
+  const attention: AttentionItem[] = [];
+  if (data) {
+    if (Number(data.receivables.overdue_count) > 0) attention.push({
+      key: 'overdue', tone: 'danger', flag: 'Overdue',
+      text: <>{plural(data.receivables.overdue_count, 'invoice is', 'invoices are')} late, <b className="tabular">{cash(data.receivables.overdue)}</b> owed</>,
+      action: <Link href="/saas/accounting">Chase them</Link>
+    });
+    if (Number(data.stock.low) > 0) attention.push({
+      key: 'stock', flag: 'Low stock', text: <>{plural(data.stock.low, 'item is', 'items are')} low or out of stock</>,
+      action: <Link href="/saas/inventory">Reorder</Link>
+    });
+    if (profit < 0) attention.push({ key: 'loss', tone: 'danger', flag: 'Loss', text: <>Spending is ahead of income by <b className="tabular">{cash(Math.abs(profit))}</b> {periodName.toLowerCase()}</>, action: <Link href="/saas/accounting/reports">See the books</Link> });
+    if (Number(data.current.cash_out) > Number(data.current.cash_in) && Number(data.current.cash_in) > 0) attention.push({
+      key: 'cash', flag: 'Cash', text: <>More cash went out ({cash(data.current.cash_out)}) than came in ({cash(data.current.cash_in)})</>,
+      action: <Link href="/saas/accounting/banking">See banking</Link>
+    });
+  }
+  (goals?.goals || []).filter((g: any) => Number(g.percent) < 100 && Number(g.actual) < Number(g.expected)).forEach((g: any) => {
+    const label = goals.metrics.find((m: any) => m.key === g.metric)?.label || g.metric;
+    attention.push({ key: `goal-${g.metric}`, flag: 'Behind', text: <>{label} goal is at {Math.round(Number(g.percent))}%, behind this month&apos;s pace</>, action: <Link href="/saas/analytics/goals">See goals</Link> });
+  });
+
   return (
-    <div className="stack">
+    <div className={`stack ${a.touch}`}>
       <AnalyticsNav />
       <div className="page-head">
         <div>
           <h1>Business dashboard</h1>
-          <p className="muted">How the whole business is doing, from sales to stock and staff.</p>
+          {data ? (
+            <p className={a.headline}>
+              <span>Profit, {periodName.toLowerCase()}</span>
+              <strong>{cash(profit)}</strong>
+              <span>
+                <Delta now={profit} before={profitBefore} /> vs {compare}: {cash(profitBefore)}
+              </span>
+            </p>
+          ) : <p className="muted">How the whole business is doing, from sales to stock and staff.</p>}
         </div>
         <div className="report-filters">
           <label>Period
@@ -118,14 +154,16 @@ function Dashboard() {
               <label>To<input type="date" value={range[1]} min={range[0]} onChange={(e) => setRange([range[0], e.target.value])} /></label>
             </>
           )}
-          <label>Compare with
-            <select value={compareTo} onChange={(e) => setCompareTo(e.target.value as 'before' | 'last_year')}>
-              <option value="before">The period before</option>
-              <option value="last_year">The same dates last year</option>
-            </select>
-          </label>
+          <div className="field">
+            <span className="small muted" id="compare-label">Compare with</span>
+            <Segmented label="Compare with" value={compareTo} onChange={setCompareTo}
+              options={[{ value: 'before', label: 'Period before' }, { value: 'last_year', label: 'Last year' }]} />
+          </div>
         </div>
       </div>
+      <p className="sr-only" role="status" aria-live="polite">{loading ? 'Loading the dashboard…' : data ? `Dashboard updated for ${periodName}, compared with ${compare}.` : ''}</p>
+      {loading && data && <p className={a.busy} aria-hidden="true">Updating…</p>}
+      {data && <Attention items={attention} clear="Nothing needs you right now: no late invoices, stock is fine and goals are on pace." />}
 
       {goals?.goals?.length > 0 && (
         <Link href="/saas/analytics/goals" className={a.goalStrip}>
@@ -232,9 +270,9 @@ function Dashboard() {
               <thead>
                 <tr>
                   <th>Month</th><th className="num">Invoiced</th><th className="num">Cash in</th><th className="num">Cash out</th>
-                  <th className="num">Profit</th><th className="num">New leads</th><th className="num">Deals won</th>
-                  <th className="num">Bookings</th><th className="num">Chats</th>
-                  {data.sees_payroll && <th className="num">Payroll cost</th>}
+                  <th className="num">Profit</th><th className={`num ${a.hideSm}`}>New leads</th><th className={`num ${a.hideSm}`}>Deals won</th>
+                  <th className={`num ${a.hideSm}`}>Bookings</th><th className={`num ${a.hideSm}`}>Chats</th>
+                  {data.sees_payroll && <th className={`num ${a.hideSm}`}>Payroll cost</th>}
                 </tr>
               </thead>
               <tbody>
@@ -245,11 +283,11 @@ function Dashboard() {
                     <td className="num">{cash(row.cash_in)}</td>
                     <td className="num">{cash(row.cash_out)}</td>
                     <td className="num">{cash(row.profit)}</td>
-                    <td className="num">{row.new_leads}</td>
-                    <td className="num">{cash(row.won_value)}</td>
-                    <td className="num">{row.bookings ?? 0}</td>
-                    <td className="num">{row.chats ?? 0}</td>
-                    {data.sees_payroll && <td className="num">{cash(row.payroll)}</td>}
+                    <td className={`num ${a.hideSm}`}>{row.new_leads}</td>
+                    <td className={`num ${a.hideSm}`}>{cash(row.won_value)}</td>
+                    <td className={`num ${a.hideSm}`}>{row.bookings ?? 0}</td>
+                    <td className={`num ${a.hideSm}`}>{row.chats ?? 0}</td>
+                    {data.sees_payroll && <td className={`num ${a.hideSm}`}>{cash(row.payroll)}</td>}
                   </tr>
                 ))}
               </tbody>
@@ -367,7 +405,7 @@ function BarChart({ title, rows, series, format, short }: {
     <figure className={a.chart}>
       <figcaption className={a.chartHead}>
         <strong>{title}</strong>
-        <span className={a.readout}>
+        <span className={a.readout} aria-live="polite">
           {shown
             ? <><b>{monthName(shown.month)}</b> {series.map(({ key, label: name }) => `${series.length > 1 ? `${name} ` : ''}${format(Number(shown[key]))}`).join(', ')}</>
             : series.length === 1 ? <>12 months: <b>{format(total)}</b></> : 'Point at a month to see its numbers'}
@@ -379,7 +417,9 @@ function BarChart({ title, rows, series, format, short }: {
           {series.map(({ key, label: name, tone }) => <span key={key}><i className={tone === 2 ? a.tone2 : a.tone1} />{name}</span>)}
         </div>
       )}
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${title} for the last 12 months. ${summary}`} onMouseLeave={() => setActive(null)}>
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" tabIndex={0} aria-label={`${title} for the last 12 months. ${summary} Use the arrow keys to read each month.`}
+        onMouseLeave={() => setActive(null)} onBlur={() => setActive(null)}
+        onKeyDown={(e) => { const n = stepKey(e, active, rows.length); if (n !== null) setActive(n); }}>
         {lines.map((value) => (
           <g key={value}>
             <line x1={left} x2={width} y1={y(value)} y2={y(value)} className={value === 0 ? a.zero : a.grid} />
