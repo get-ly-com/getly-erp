@@ -165,3 +165,9 @@ nav.shopNav { scrollbar-width: thin; }
 @media (pointer: coarse) {
   .filterBar input, .filterBar select { min-height: 44px; }
 }
+
+/* Phone tables: put hideN classes on the .table-wrap to drop low-value column N at 375px */
+@media (max-width: 640px) {
+  .hide2 :is(th, td):nth-child(2), .hide3 :is(th, td):nth-child(3), .hide4 :is(th, td):nth-child(4),
+  .hide5 :is(th, td):nth-child(5), .hide6 :is(th, td):nth-child(6), .hide7 :is(th, td):nth-child(7) { display: none; }
+}

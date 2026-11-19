@@ -4,6 +4,8 @@ import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -60,6 +62,7 @@ function SmsApp() {
   const [error, setError] = useState('');
   const [editing, setEditing] = useState<Partial<Campaign> | null>(null);
   const [viewing, setViewing] = useState<string | null>(null);
+  const [view, setView] = useState<'all' | 'draft' | 'sent'>('all');
   const { busy, run } = useSubmit();
   const sending = useRef(false);
 
@@ -107,9 +110,15 @@ function SmsApp() {
     </PageHead>
   );
   if (error) return <div className="stack"><MarketingNav />{head}<ErrorNotice title="SMS didn’t load" message={error} onRetry={load} /></div>;
-  if (!data) return <div className="stack"><MarketingNav />{head}<SkeletonTable rows={5} columns={5} /></div>;
+  if (!data) return <div className="stack" aria-busy="true"><MarketingNav />{head}<SkeletonTable rows={5} columns={5} /></div>;
 
   const c = data.connection;
+  const kindOf = (k: Campaign) => (k.status === 'draft' ? 'draft' : 'sent');
+  const shown = data.campaigns.filter((k) => view === 'all' || kindOf(k) === view);
+  const drafts = data.campaigns.filter((k) => k.status === 'draft').length;
+  const sentTotal = data.campaigns.reduce((n, k) => n + (k.sent || 0), 0);
+  const delivered = data.campaigns.reduce((n, k) => n + (k.delivered || 0), 0);
+  const failing = data.campaigns.filter((k) => k.sent > 0 && k.failed / k.sent >= 0.05);
   const tagName = (id: string | null) => (id ? data.tags.find((t) => t.id === id)?.name || 'removed tag' : 'Everyone opted in');
 
   return (
@@ -119,40 +128,64 @@ function SmsApp() {
       {c.mode !== 'live' && <p className="notice">Test mode: campaigns are simulated and nobody gets a text. {admin ? 'Connect Twilio below and switch to live when you are ready.' : 'An owner or admin can switch to live.'}</p>}
 
       <div className="stats">
-        <div className="card"><span className="muted small">Opted in</span><strong>{data.consent.opted_in}</strong></div>
-        <div className="card"><span className="muted small">Opted out</span><strong>{data.consent.opted_out}</strong></div>
-        <div className="card"><span className="muted small">Campaigns</span><strong>{data.campaigns.length}</strong></div>
-        <div className="card"><span className="muted small">Price per text</span><strong>{c.rate != null ? money(c.rate, c.currency) : '-'}</strong></div>
+        <Stat label="Opted in" value={data.consent.opted_in.toLocaleString()} note={`${data.consent.opted_out.toLocaleString()} opted out`} />
+        <Stat label="Delivered" value={sentTotal ? `${Math.round((delivered / sentTotal) * 100)}%` : '-'} note={`${delivered.toLocaleString()} of ${sentTotal.toLocaleString()} sent`}
+          tone={sentTotal ? (delivered / sentTotal < 0.9 ? 'warn' : 'good') : undefined} />
+        <Stat label="Campaigns" value={data.campaigns.length.toLocaleString()} note={`${drafts} drafts`} />
+        <Stat label="Price per text" value={c.rate != null ? money(c.rate, c.currency) : '-'} note={c.rate != null ? 'Set under Connection' : 'Add it under Connection to see costs'} />
       </div>
 
+      {(failing.length > 0 || drafts > 0) && (
+        <section className="card" aria-labelledby="sms-next">
+          <h2 id="sms-next" className={m.title}>Needs your attention</h2>
+          <ul className={m.attention}>
+            {failing.map((k) => (
+              <li key={k.id}><span><span className="badge warn">Failures</span> <strong>{k.name}</strong>: {k.failed.toLocaleString()} of {k.sent.toLocaleString()} texts failed.</span>
+                <button type="button" className="ghost" onClick={() => setViewing(k.id)}>See why<span className="sr-only">: {k.name}</span></button></li>
+            ))}
+            {drafts > 0 && <li><span>{drafts} {drafts === 1 ? 'draft hasn’t' : 'drafts haven’t'} been sent yet.</span>
+              <button type="button" className="ghost" onClick={() => setView('draft')}>Show drafts</button></li>}
+          </ul>
+        </section>
+      )}
+
       <section className="card">
-        <h3 className={m.title}>Campaigns</h3>
+        <div className={m.row} style={{ justifyContent: 'space-between', marginBottom: 'var(--s-3)' }}>
+          <h2 className={m.title} style={{ margin: 0 }}>Campaigns</h2>
+          {data.campaigns.length > 0 && <Segmented label="Filter text campaigns" size="sm" value={view} onChange={setView} options={[
+            { value: 'all', label: `All ${data.campaigns.length}` }, { value: 'draft', label: `Drafts ${drafts}` }, { value: 'sent', label: `Sent ${data.campaigns.length - drafts}` }
+          ]} />}
+        </div>
+        <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'campaign' : 'campaigns'} shown</p>
         {data.campaigns.length === 0 ? (
           <EmptyState icon="chat" title="No text campaigns yet" line="Write a short message, pick who gets it, and send. Only opted-in numbers get it."
             action={canEdit ? { label: 'New text campaign', onClick: () => setEditing({}) } : undefined} compact />
+        ) : shown.length === 0 ? (
+          <EmptyState compact icon="chat" title="Nothing with this status" action={{ label: 'Clear filter', onClick: () => setView('all') }} />
         ) : (
           <div className="table-wrap">
             <table>
-              <thead><tr><th scope="col">Campaign</th><th scope="col">Who</th><th scope="col">Status</th><th scope="col" className="num">Sent</th><th scope="col" className="num">Delivered</th><th scope="col" className="num">Failed</th><th scope="col" className="num">Parts</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
+              <caption className="sr-only">Text campaigns</caption>
+              <thead><tr><th scope="col">Campaign</th><th scope="col" className={m.hideSm}>Who</th><th scope="col">Status</th><th scope="col" className={`num ${m.hideSm}`}>Sent</th><th scope="col" className="num">Delivered</th><th scope="col" className={`num ${m.hideSm}`}>Failed</th><th scope="col" className={`num ${m.hideSm}`}>Parts</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
-                {data.campaigns.map((k) => (
+                {shown.map((k) => (
                   <tr key={k.id}>
                     <td className="wrap"><strong>{k.name}</strong><div className="muted small">{k.body.length > 80 ? `${k.body.slice(0, 80)}…` : k.body}</div></td>
-                    <td className="small">{tagName(k.tag_id)}</td>
+                    <td className={`small ${m.hideSm}`}>{tagName(k.tag_id)}</td>
                     <td>
                       <span className={`badge ${k.status === 'sent' ? 'paid' : k.status === 'sending' ? 'pending' : ''}`}>{k.status === 'draft' ? 'Draft' : k.status === 'sending' ? `Sending, ${k.queued} left` : 'Sent'}</span>
                       {k.mode === 'test' && <span className="muted small"> simulated</span>}
                     </td>
-                    <td className="num">{k.sent}</td>
+                    <td className={`num ${m.hideSm}`}>{k.sent}</td>
                     <td className="num">{k.delivered}</td>
-                    <td className="num">{k.failed}{k.skipped ? <span className="muted small"> +{k.skipped} skipped</span> : ''}</td>
-                    <td className="num">{k.segments}</td>
+                    <td className={`num ${m.hideSm}`}>{k.failed}{k.skipped ? <span className="muted small"> +{k.skipped} skipped</span> : ''}</td>
+                    <td className={`num ${m.hideSm}`}>{k.segments}</td>
                     <td className="row-actions">
                       {k.status === 'draft' && canEdit ? <>
-                        <button className="small primary" disabled={busy} onClick={() => launch(k)}>Send</button>{' '}
-                        <button className="small" onClick={() => setEditing(k)}>Edit</button>{' '}
-                        <button className="small ghost" disabled={busy} onClick={() => remove(k)}>Delete</button>
-                      </> : <button className="small" onClick={() => setViewing(k.id)}>Details</button>}
+                        <button className="small" disabled={busy} onClick={() => launch(k)} aria-label={`Send ${k.name}`}>Send</button>{' '}
+                        <button className="small" onClick={() => setEditing(k)} aria-label={`Edit ${k.name}`}>Edit</button>{' '}
+                        <button className="small ghost" disabled={busy} onClick={() => remove(k)} aria-label={`Delete ${k.name}`}>Delete</button>
+                      </> : <button className="small" onClick={() => setViewing(k.id)} aria-label={`Details for ${k.name}`}>Details</button>}
                     </td>
                   </tr>
                 ))}

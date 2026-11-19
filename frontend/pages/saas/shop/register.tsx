@@ -20,6 +20,7 @@ import { QueuedSale, cacheRegister, cachedRegister, dropSale, flushSales, isNetw
 import useSubmit from '@/lib/useSubmit';
 import core from '@/styles/core.module.css';
 import s from '@/styles/shop.module.css';
+import Segmented from '@/components/ui/Segmented';
 
 export default function ShopRegister() {
   return <AppShell><RegisterApp /></AppShell>;
@@ -368,12 +369,13 @@ function RegisterApp() {
           </div>
           {items.length === 0 ? (
             <EmptyState compact icon="inventory" title="No items to sell" line="Add items with a price in Inventory and they show up here." action={{ label: 'Go to Inventory', href: '/saas/inventory' }} />
-          ) : matches.length === 0 ? <p className="empty">Nothing matches “{search}”.</p> : (
+          ) : matches.length === 0 ? <EmptyState compact icon="search" title={`Nothing matches “${search}”`} line="Check the spelling or scan the barcode again." action={{ label: 'Clear search', onClick: () => { setSearch(''); searchBox.current?.focus(); } }} /> : (
             <div className={s.tiles}>
               {matches.map((item) => {
                 const left = Number(item.quantity) - inCart(item.id);
                 return (
-                  <button key={item.id} type="button" className={`${s.tile} always`} disabled={!canEdit || left <= 0} onClick={() => add(item)}>
+                  <button key={item.id} type="button" className={`${s.tile} always`} disabled={!canEdit || left <= 0} onClick={() => add(item)}
+                    aria-label={`Add ${item.name}, ${amount(item.price, cur)}, ${left <= 0 ? 'out of stock' : `${left} in stock`}`}>
                     <strong>{item.name}</strong>
                     <span className={s.price}>{amount(item.price, cur)}</span>
                     <small>{left <= 0 ? 'Out of stock' : `${left} in stock`}{item.sku ? ` · ${item.sku}` : ''}</small>
@@ -387,7 +389,8 @@ function RegisterApp() {
         <aside className={`card ${s.cart}`} aria-label="Sale">
           <CustomerPicker customer={customer} onPick={(c) => { setCustomer(c); setRedeem(''); }} loyaltyOn={Number(loyalty.points_per_unit) > 0} canEdit={canEdit} />
 
-          {cart.length === 0 ? <p className="muted" style={{ margin: 0 }}>Scan or tap a product to start a sale.</p> : (
+          <p className="sr-only" role="status" aria-live="polite">{cart.length ? `${cart.length} ${cart.length === 1 ? 'line' : 'lines'} in the sale` : 'Sale is empty'}</p>
+          {cart.length === 0 ? <EmptyState compact icon="money" title="New sale" line="Scan or tap a product to start." /> : (
             <ul className={s.cartLines}>
               {cart.map((line, index) => {
                 const m = maths[index];
@@ -451,13 +454,8 @@ function RegisterApp() {
 
               {due > 0 && (
                 <>
-                  <div className="tabs" role="tablist" aria-label="How they pay">
-                    {(['cash', 'card', 'split'] as Mode[]).map((key) => (
-                      <button key={key} type="button" className={`always ${mode === key ? 'active' : ''}`} onClick={() => setMode(key)}>
-                        {key === 'cash' ? 'Cash' : key === 'card' ? 'Card' : 'Card and cash'}
-                      </button>
-                    ))}
-                  </div>
+                  <Segmented label="How they pay" value={mode} onChange={(v) => setMode(v)}
+                    options={(['cash', 'card', 'split'] as Mode[]).map((key) => ({ value: key, label: key === 'cash' ? 'Cash' : key === 'card' ? 'Card' : 'Card and cash' }))} />
                   <div className={s.tenders}>
                     {mode !== 'cash' && (
                       <p className="muted small" style={{ margin: 0 }}>Card reader: not connected. Take the card on your own terminal, then record it here.</p>
@@ -485,7 +483,7 @@ function RegisterApp() {
                   <button type="button" className={`primary ${s.payButton}`} disabled={!ready || busy} onClick={sell}>
                     {due === 0 ? 'Complete sale' : mode === 'card' ? `Record card payment of ${amount(due, cur)}` : `Take ${amount(due, cur)}`}
                   </button>
-                  <button type="button" onClick={reset}>Clear</button>
+                  <button type="button" disabled={busy} onClick={() => { if (cart.length === 0 || window.confirm('Clear this sale? The items come off the screen.')) reset(); }}>Clear</button>
                   {account?.isManager && !rxLines.length && !cdLines.length && !gift && !redeemPoints && (
                     <button type="button" onClick={() => setInstalments(true)} title="Owners and admins can sell on credit">Sell on instalments</button>
                   )}
