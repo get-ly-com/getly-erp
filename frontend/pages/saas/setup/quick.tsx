@@ -1,3 +1,4 @@
+import { openRow } from '@/components/GovKit';
 // Quick start: the first run for a new company. Three questions (country, industry, size), then
 // GET-LY installs the matching country and industry packs (taxes, currency, accounts), switches on
 // only the modules and AI agents that fit, and offers to import data or load sample data.
@@ -157,7 +158,7 @@ export default function QuickStart() {
           <div className="table-wrap" style={{ maxHeight: 360, overflow: 'auto' }}>
             <table><tbody>
               {countries.map((c) => (
-                <tr key={c.country} onClick={() => setCountry(c.country)} style={{ cursor: 'pointer' }} className={c.country === country ? 'selected' : ''}>
+                <tr key={c.country} {...openRow(() => setCountry(c.country), c.country === country ? 'selected' : '')} aria-current={c.country === country ? 'true' : undefined}>
                   <td><input type="radio" name="country" checked={c.country === country} onChange={() => setCountry(c.country)} aria-label={c.name} /></td>
                   <td>{c.name}</td><td className="muted">{c.currency || ''}</td>
                 </tr>

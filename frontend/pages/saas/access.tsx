@@ -75,7 +75,7 @@ function AccessApp() {
       </div>
       <div className="tabs" role="tablist">
         {TABS.filter(([key]) => data.can_manage || ['brain', 'controls'].includes(key)).map(([key, label]) => (
-          <button key={key} role="tab" aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>
+          <button key={key} type="button" role="tab" aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>
         ))}
       </div>
       {tab === 'brain' && <BrainTab {...ctx} />}
@@ -373,7 +373,9 @@ function PeopleTab({ data, run, busy }: Ctx) {
   const [until, setUntil] = useState('');
   const [ov, setOv] = useState({ key: data.catalogue[0]?.key || '', effect: 'deny', reason: '', expires: '' });
   const [view, setView] = useState<any[] | null>(null);
+  const [q, setQ] = useState('');
   const member = data.members.find((m: any) => m.user_id === who);
+  const people = data.members.filter((m: any) => !q.trim() || `${m.email} ${m.base_role}`.toLowerCase().includes(q.trim().toLowerCase()));
 
   useEffect(() => {
     setView(null);
@@ -383,9 +385,12 @@ function PeopleTab({ data, run, busy }: Ctx) {
   return (
     <div className={a.grid}>
       <div className="card">
+        {data.members.length > 6 && <input type="search" aria-label="Search people" placeholder="Search by email or role" value={q} onChange={(e) => setQ(e.target.value)} />}
+        <p className="sr-only" role="status" aria-live="polite">{people.length} of {data.members.length} people shown</p>
+        {people.length === 0 && <p className="muted">No one matches. <button type="button" className="ghost small" onClick={() => setQ('')}>Clear search</button></p>}
         <div className={a.roleList}>
-          {data.members.map((m: any) => (
-            <button key={m.user_id} className={`${a.roleItem} ${who === m.user_id ? a.on : ''}`} onClick={() => setWho(m.user_id)}>
+          {people.map((m: any) => (
+            <button key={m.user_id} type="button" aria-pressed={who === m.user_id} className={`${a.roleItem} ${who === m.user_id ? a.on : ''}`} onClick={() => setWho(m.user_id)}>
               <span>{m.email}<div className={a.roleMeta}>{m.base_role}{m.roles.length ? ` + ${m.roles.length} roles` : ''}{m.last_used ? ` · active ${formatDate(m.last_used)}` : ''}</div></span>
             </button>
           ))}
@@ -655,7 +660,7 @@ function LogTab({ data }: Ctx) {
         <table>
           <thead><tr><th>When</th><th>Who</th><th>What</th><th>Permission</th><th>About</th></tr></thead>
           <tbody>
-            {data.events.length === 0 && <tr><td colSpan={5} className="muted">Nothing yet.</td></tr>}
+            {data.events.length === 0 && <tr><td colSpan={5} className="muted">No access events yet. Grants, denials and break-glass use appear here as they happen.</td></tr>}
             {data.events.map((e: any, i: number) => (
               <tr key={i}>
                 <td>{new Date(e.at).toLocaleString()}</td><td>{e.email || '—'}</td><td>{e.kind.replace(/_/g, ' ')}</td>
@@ -711,7 +716,7 @@ function TeamsTab({ data, run, busy }: Ctx) {
             {u.members.map((id: string) => (
               <span key={id} className="chip">{email(id)}
                 <button className="ghost small" aria-label={`Remove ${email(id)}`} disabled={busy}
-                  onClick={() => act(() => accessApi.setMembers(u.id, u.members.filter((x: string) => x !== id)), 'Updated')}>×</button>
+                  onClick={() => window.confirm(`Remove ${email(id)} from ${u.name}?`) && act(() => accessApi.setMembers(u.id, u.members.filter((x: string) => x !== id)), 'Updated')}>×</button>
               </span>
             ))}
           </div>

@@ -4,7 +4,7 @@ import { FormEvent, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
-import { GovPage, Loading, Pill, Stat, confirmDelete, day, daysFrom, dueText, num, useRpc } from '@/components/GovKit';
+import { GovPage, Loading, Pill, Stat, confirmDelete, day, daysFrom, dueText, num, useRpc, openRow } from '@/components/GovKit';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -51,7 +51,7 @@ function EntitiesApp() {
             <thead><tr><th>Name</th><th>Country</th><th>Registration</th><th>Directors</th><th>Owned by</th><th>Status</th></tr></thead>
             <tbody>
               {data.entities.map((e) => (
-                <tr key={e.id} onClick={() => setOpenId(e.id)} style={{ cursor: 'pointer' }}>
+                <tr key={e.id} {...openRow(() => setOpenId(e.id))}>
                   <td className="wrap"><strong>{e.name}</strong><div className="muted small">{e.legal_form}{e.parent ? ` · part of ${e.parent}` : ''}</div></td>
                   <td>{countryName(e.country)}</td>
                   <td>{e.registration_no || '-'}{e.incorporated_on && <div className="muted small">Since {day(e.incorporated_on)}</div>}</td>

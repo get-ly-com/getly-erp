@@ -1,3 +1,4 @@
+import EmptyState from '@/components/EmptyState';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import Skeleton from '@/components/Skeleton';
@@ -86,14 +87,14 @@ function OverviewTab() {
           <div className={a.section}>
             <h2>Traction, week by week</h2>
             <p className="muted small" style={{ margin: 0 }}>The only numbers that matter during the freeze. Platform admins and demo companies are left out.</p>
-            <table className="table">
+            <div className="table-wrap"><table className="table">
               <thead><tr><th>Week of</th><th className="num">Waitlist</th><th className="num">Sign-ups</th><th className="num">Companies using it</th><th className="num">Invoices</th></tr></thead>
               <tbody>
                 {[...t].reverse().map((w) => (
                   <tr key={w.week}><td>{formatDate(w.week)}</td><td className="num">{w.waitlist}</td><td className="num">{w.signups}</td><td className="num">{w.active_companies}</td><td className="num">{w.invoices}</td></tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </div>
         </div>
       )}
@@ -131,7 +132,7 @@ function UsersTab() {
   return (
     <div className="card">
       <div className={a.row}>
-        <label>Search by email<input value={query} onChange={(e) => { setQuery(e.target.value); setPage(0); }} placeholder="name@company.com" /></label>
+        <label>Search by email<input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(0); }} placeholder="name@company.com" /></label>
         <span className="muted">{data ? `${data.total} users` : ''}</span>
       </div>
 
@@ -219,8 +220,8 @@ function CompaniesTab() {
 
   return (
     <div className="card">
-      <div className={a.row}><label>Search by company name<input value={query} onChange={(e) => setQuery(e.target.value)} /></label></div>
-      {!rows ? <Skeleton width="100%" height={140} /> : rows.length === 0 ? <p className="muted">No companies match.</p> : rows.map((c) => (
+      <div className={a.row}><label>Search by company name<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} /></label></div>
+      {!rows ? <Skeleton width="100%" height={140} /> : rows.length === 0 ? <EmptyState compact icon="search" title={query ? `No companies match “${query}”` : 'No companies yet'} line={query ? 'Check the spelling or search part of the name.' : 'Companies appear here as people sign up.'} action={query ? { label: 'Clear search', onClick: () => setQuery('') } : undefined} /> : rows.map((c) => (
         <div key={c.id} className={a.section}>
           <h2>{c.name} <span className={`badge ${c.active ? 'approved' : 'rejected'}`}>{c.active ? 'active' : 'suspended'}</span>
             <span className="muted"> · {c.members} {c.members === 1 ? 'person' : 'people'} · since {formatDate(c.created_at)}</span></h2>

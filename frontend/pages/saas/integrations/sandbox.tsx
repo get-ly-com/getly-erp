@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import IntegrationsNav, { IntegrationsLoading, ShowOnce, dateTime } from '@/components/IntegrationsNav';
 import { openCompany } from '@/lib/api';
@@ -41,16 +42,16 @@ function SandboxApp() {
         <h1>Sandbox</h1>
         <p className="muted">Each sandbox key comes with its own empty company, so developers can build and test without touching your live books.</p>
       </div></div>
-      {error && <ErrorNotice message={error} />}
+      {error && <ErrorNotice message={error} onRetry={load} />}
       {created && <ShowOnce title={`Sandbox key: ${created.name}`} value={created.key} onClose={() => setCreated(null)}
         note="Copy it now; it is shown only once. It reads and writes the sandbox company only." />}
       <form className="card row" onSubmit={make}>
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Who or what is this for? e.g. Website team" maxLength={80} />
-        <button className="button primary" disabled={busy}>Make a sandbox key</button>
+        <input aria-label="Key name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Who or what is this for? e.g. Website team" maxLength={80} />
+        <button className="button primary" disabled={busy || (rows?.length ?? 0) >= 5}>{busy ? 'Making…' : 'Make a sandbox key'}</button>
       </form>
       {!rows ? <IntegrationsLoading /> : (
         <div className="card table-wrap">
-          {rows.length === 0 ? <p className="muted">No sandboxes yet.</p> : (
+          {rows.length === 0 ? <EmptyState compact icon="inbox" title="No sandboxes yet" line="Name a key above and make one. You get a fresh test company with its own key." /> : (
             <table>
               <thead><tr><th>Sandbox company</th><th>Key</th><th>Made</th><th /></tr></thead>
               <tbody>{rows.map((r) => (

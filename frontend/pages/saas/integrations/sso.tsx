@@ -87,13 +87,13 @@ function SsoApp() {
         {saved?.last_error && <p className="muted">Last problem: {saved.last_error}</p>}
         {saved?.updated_at && <p className="muted small">Last changed {dateTime(saved.updated_at)}</p>}
         <h3>Details for your identity provider</h3>
-        <table><tbody>
+        <div className="table-wrap"><table><caption className="sr-only">Details for your identity provider</caption><tbody>
           <tr><td>Entity ID / Audience</td><td><code>{supabaseUrl}/auth/v1/sso/saml/metadata</code></td></tr>
           <tr><td>ACS (reply) URL</td><td><code>{supabaseUrl}/auth/v1/sso/saml/acs</code></td></tr>
           <tr><td>Name ID</td><td>Email address</td></tr>
           <tr><td>Attributes</td><td><code>email</code> (needed), <code>name</code></td></tr>
           <tr><td>Sign-in page</td><td><code>{origin}/login</code> → “Sign in with SSO”</td></tr>
-        </tbody></table>
+        </tbody></table></div>
       </div>
 
       <form className="card stack" onSubmit={save}>

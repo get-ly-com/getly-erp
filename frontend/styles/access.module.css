@@ -54,3 +54,6 @@
 
 /* QR codes must stay dark-on-white to scan, in either theme */
 .qr { background: #fff; padding: var(--s-2); border-radius: var(--r-md); border: 1px solid var(--border); }
+
+.roleItem { min-height: 44px; }
+.roleItem:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

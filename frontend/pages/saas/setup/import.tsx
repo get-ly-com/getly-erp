@@ -386,7 +386,7 @@ function Migration() {
                   <tr key={f.key}>
                     <td>{f.label}{f.required ? ' *' : ''}</td>
                     <td>
-                      <select value={mapping[f.key] ?? -1} disabled={busy} onChange={(e) => { setMapping({ ...mapping, [f.key]: Number(e.target.value) }); setConfidence({ ...confidence, [f.key]: 1 }); clearCheck(); }}>
+                      <select aria-label={`Column for ${f.label}`} value={mapping[f.key] ?? -1} disabled={busy} onChange={(e) => { setMapping({ ...mapping, [f.key]: Number(e.target.value) }); setConfidence({ ...confidence, [f.key]: 1 }); clearCheck(); }}>
                         <option value={-1}>Not in this file</option>
                         {headers.map((h, i) => <option key={i} value={i}>{h || `Column ${i + 1}`}</option>)}
                       </select>
@@ -419,7 +419,7 @@ function Migration() {
                       <tr key={a.key}>
                         <td className="wrap">{[a.code, a.name].filter(Boolean).join(' ')}{a.type && <span className="muted small"> · {a.type}</span>}</td>
                         <td>
-                          <select value={accountMap[a.key] || ''} disabled={busy} onChange={(e) => { setAccountMap({ ...accountMap, [a.key]: e.target.value }); setAccountScore({ ...accountScore, [a.key]: 1 }); clearCheck(); }}>
+                          <select aria-label={`Get-ly account for ${[a.code, a.name].filter(Boolean).join(' ')}`} value={accountMap[a.key] || ''} disabled={busy} onChange={(e) => { setAccountMap({ ...accountMap, [a.key]: e.target.value }); setAccountScore({ ...accountScore, [a.key]: 1 }); clearCheck(); }}>
                             <option value="">{dataset === 'accounts' ? 'Add as new' : 'Choose an account'}</option>
                             {accounts.map((acc) => <option key={acc.id} value={acc.code}>{acc.code} {acc.name}</option>)}
                           </select>

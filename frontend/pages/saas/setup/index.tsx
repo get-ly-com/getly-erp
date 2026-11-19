@@ -1,6 +1,7 @@
 import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { openRow } from '@/components/GovKit';
 import AppShell from '@/components/AppShell';
 import { CountryDetails, IndustryDetails, StatusBadge } from '@/components/PackDetails';
 import EmptyState from '@/components/EmptyState';
@@ -32,7 +33,7 @@ function Wizard() {
   const { busy, run } = useSubmit();
   const [hasSample, setHasSample] = useState(false);
   useEffect(() => { rpc<boolean>('accounting', 'has_sample_data').then((v) => setHasSample(v === true)).catch(() => undefined); }, []);
-  const removeSample = () => run(async () => {
+  const removeSample = () => window.confirm('Remove all sample data? Your own records stay. This can’t be undone.') && run(async () => {
     try {
       const r = await rpc<{ left: number }>('accounting', 'remove_sample_data');
       setHasSample(r.left > 0);
@@ -138,7 +139,7 @@ function Wizard() {
                 <table>
                   <tbody>
                     {countries.map((c) => (
-                      <tr key={c.country} onClick={() => setCountry(c.country)} style={{ cursor: 'pointer' }} className={c.country === country ? 'selected' : ''}>
+                      <tr key={c.country} {...openRow(() => setCountry(c.country), c.country === country ? 'selected' : '')} aria-current={c.country === country ? 'true' : undefined}>
                         <td><input type="radio" name="country" checked={c.country === country} onChange={() => setCountry(c.country)} aria-label={c.name} /></td>
                         <td>{c.name}</td><td className="muted">{c.currency || ''}</td><td><StatusBadge status={c.status} by={c.verified_by} /></td>
                       </tr>

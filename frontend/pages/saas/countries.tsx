@@ -166,7 +166,7 @@ function CountriesApp() {
                     <div className={styles.actions}>
                       {!pack.active && <button className="small primary" disabled={busy} onClick={() => change(pack, true, mine.length === 0)}>{mine.length === 0 ? 'Add as home country' : 'Add country'}</button>}
                       {pack.active && !pack.is_home && <button className="small" disabled={busy} onClick={() => change(pack, true, true)}>Make home</button>}
-                      {pack.active && <button className="small ghost" disabled={busy} onClick={() => change(pack, false)}>Remove</button>}
+                      {pack.active && <button className="small ghost" disabled={busy} onClick={() => window.confirm(`Remove ${pack.name}? Its tax and payroll rules stop applying to new records.`) && change(pack, false)}>Remove</button>}
                     </div>
                   )}
                 </article>
