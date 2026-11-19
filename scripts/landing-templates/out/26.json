@@ -15,7 +15,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Cloud inference lag on a shaky connection",
      "text": "Cloud inference adds lag, bandwidth bills and a dependency on a connection your site does not always have.\n\nAnd most vendors hand you a demo model that falls over on your lighting, your cameras and your line speed."
     },
     {
@@ -124,7 +124,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Jobs stuck in the queue, cluster full by Tuesday",
      "text": "Your jobs wait in a shared queue, or your own cluster is full by Tuesday.\n\nCloud GPUs look simple until the bill arrives, and moving terabytes of input data in and out eats days."
     },
     {
@@ -233,7 +233,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Big power promises, young tooling",
      "text": "Neuromorphic chips promise big power savings, but the tooling is young and examples rarely match a real product.\n\nYour team could spend months porting a model only to find accuracy drops or the chip is not available in volume."
     },
     {
@@ -341,7 +341,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Out of power and cooling for more GPUs",
      "text": "Your data centre is limited by power and cooling, and adding more GPUs makes it worse.\n\nPhotonic chips are often described in lab terms, so it is hard to tell what speed-up you would get on your models."
     },
     {
@@ -449,7 +449,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Quantum hype with no problem, date or cost attached",
      "text": "Everyone says quantum will change your industry, but nobody can say which problem, when, or what it will cost.\n\nPilots on toy problems burn budget and leave you with slides, not a plan your board can act on."
     },
     {
@@ -557,7 +557,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Chips that burn too much power per unit",
      "text": "General-purpose chips burn too much power or cost too much per unit for your product.\n\nAnd when you try a new accelerator, the compiler chokes on your model and the vendor stops answering emails after the sale."
     },
     {
@@ -666,7 +666,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Late composite quotes and tooling commitments",
      "text": "Composite suppliers often quote weeks late, or only after you commit to expensive tooling.\n\nAnd parts arrive with voids, poor finish or thickness that does not match the drawing."
     },
     {
@@ -775,7 +775,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Months of emails for one consistent batch",
      "text": "Finding a biomaterial with the right purity, documentation and batch consistency takes months of emails.\n\nAnd a material that worked in the lab can stall your regulatory file if the supplier cannot back it with records."
     },
     {
@@ -884,7 +884,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Graphene samples that are mostly graphite",
      "text": "Not all graphene is the same. Many samples are mostly graphite, and the data sheet does not tell you.\n\nEven good material clumps in your resin, and you end up with no improvement and a lot of wasted trials."
     },
     {
@@ -993,7 +993,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Lighter materials that will not weld or ship",
      "text": "Switching materials sounds simple until you find the new one cannot be welded, costs far more, or is not in stock.\n\nYou need someone who looks at the whole part, not just the price per kilo."
     },
     {
@@ -1102,7 +1102,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Batch drift that breaks repeatable results",
      "text": "Particle size and purity drift between batches, so results you got last month cannot be repeated.\n\nAnd handling and labelling rules for nanomaterials are unclear, so your safety team slows everything down."
     },
     {
@@ -1211,7 +1211,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "One off-spec delivery can stop a tool",
      "text": "A single late or off-spec delivery can stop a tool, and switching suppliers means a long requalification.\n\nSmall fabs and labs often get ignored by large suppliers or stuck with huge minimum orders."
     },
     {
@@ -1320,7 +1320,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Great in papers, hard to actually buy",
      "text": "Smart materials look great in research papers, but it is hard to know which ones you can actually buy and use.\n\nYour team risks months of testing a material that will not survive your temperature, cycles or cost target."
     },
     {
@@ -1428,7 +1428,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Beany taste, crumbly patties, long labels",
      "text": "Your prototype tastes beany, crumbles on the grill or has an ingredient list shoppers do not trust.\n\nAnd when you find an ingredient that works, supply and price swing from one quarter to the next."
     },
     {
@@ -1537,7 +1537,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Emissions targets now, new fleets years away",
      "text": "Your customers and lenders want emissions down, but replacing vehicles or boilers is years away.\n\nRenewable fuel offers come with confusing blend levels, patchy delivery and paperwork that does not satisfy your auditors."
     },
     {
@@ -1646,7 +1646,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Small runs bumped from booked capacity",
      "text": "Capacity at contract manufacturers is booked months ahead, and small runs get pushed back.\n\nTech transfer is messy, and yield often drops when your process moves from your lab to their tanks."
     },
     {
@@ -1754,7 +1754,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Samples that jam your lines or crack on the shelf",
      "text": "Bioplastic samples often run poorly on your existing lines, or crack on the shelf.\n\nAnd green claims on packaging are under scrutiny, so you need clear facts on compostability and recycling."
     },
     {
@@ -1863,7 +1863,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Hard to tell what is real today",
      "text": "Cell-based food is moving fast, but it is hard to know what is real today and what is still in the lab.\n\nRules, costs and timelines differ by country, and a wrong partner can tie you up for years."
     },
     {
@@ -1971,7 +1971,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Plant proteins that will not foam or melt",
      "text": "Plant proteins do not foam, melt or stretch like dairy and egg, so your products fall short.\n\nAnd new fermentation ingredients are scarce, with unclear labelling and approval status."
     },
     {
@@ -2080,7 +2080,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Strain work with no titre target or stop point",
      "text": "Engineering a strain can drag on for years without a clear titre target or stop point.\n\nAnd a strain that works in the lab may not survive scale-up, so the work has to start over."
     },
     {
@@ -2188,7 +2188,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Rate-limited RPCs and nodes out of sync",
      "text": "Public RPC endpoints rate-limit you at the worst time, and self-hosted nodes fall out of sync overnight.\n\nYour engineers end up babysitting servers instead of building product."
     },
     {
@@ -2297,7 +2297,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "One bug can drain your protocol",
      "text": "One bug or a bad oracle setup can drain your protocol in minutes.\n\nAudit firms are booked months ahead, and reports often miss the economic attacks that matter most."
     },
     {
@@ -2405,7 +2405,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Wallets and key management built from scratch",
      "text": "Building wallets, key management and compliance checks yourself takes a large team and a lot of risk.\n\nAnd switching providers later is painful once your customers are on board."
     },
     {
@@ -2514,7 +2514,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Keys on one laptop your auditors will not accept",
      "text": "Keeping keys on a laptop or with one person is a risk your auditors and board will not accept.\n\nBut many custody offers are hard to compare: who holds what, who signs, and what happens if something goes wrong."
     },
     {
@@ -2623,7 +2623,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "ID checks that stop customers, not fraudsters",
      "text": "Long ID checks make good customers give up, while fraudsters still get through.\n\nAnd every partner asks users to prove the same details again."
     },
     {
@@ -2732,7 +2732,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Where tokenization projects actually stall",
      "text": "Tokenization sounds simple, but the legal structure, investor checks and secondary trading are where projects stall.\n\nYou need a partner who explains what is possible in your jurisdiction, not just the technology."
     },
     {
@@ -2841,7 +2841,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Crews hard to find for long survey runs",
      "text": "Crews are hard to find, and long survey or supply runs are costly and risky.\n\nBut rules for autonomous vessels differ by waters, and it is hard to know what is allowed on your route."
     },
     {
@@ -2950,7 +2950,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Driver shortages on short, repetitive trips",
      "text": "Driver shortages and shift costs make short, repetitive trips expensive.\n\nAnd you need to know how a driverless vehicle handles your people, weather and layout before you commit."
     },
     {
@@ -3059,7 +3059,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Rising fuel bills and noise complaints",
      "text": "Fuel and maintenance costs keep rising, and neighbours complain about noise.\n\nElectric aircraft are coming, but range, certification and charging at your airfield are hard to judge."
     },
     {
@@ -3168,7 +3168,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Guests stuck in airport traffic",
      "text": "Your guests lose hours in traffic between the airport and your venue.\n\nAir taxis are being announced everywhere, but nobody tells you when they will fly near you or how to take part."
     },
     {
@@ -3277,7 +3277,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Battery trucks short on range and payload",
      "text": "Battery trucks struggle with your range and payload, and charging takes too long between shifts.\n\nHydrogen looks like an answer, but fuel supply and prices are hard to pin down."
     },
     {
@@ -3386,7 +3386,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Air mobility plans that ignore your roofs and zoning",
      "text": "Air mobility plans are announced, but nobody knows how they fit your roofs, airspace or zoning.\n\nYou risk investing too early or missing the chance to host a hub."
     },
     {
@@ -3495,7 +3495,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Costly devices that end up in a cupboard",
      "text": "It is hard to know which device will actually help, and costly mistakes end up in a cupboard.\n\nAnd funding forms, waiting lists and setup can feel like a second job."
     },
     {
@@ -3603,7 +3603,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Offsets your board fears are greenwashing",
      "text": "Cheap offsets have been criticised, and your board worries about greenwashing claims.\n\nRemoval projects are real but vary in durability, price and measurement, which makes comparing them hard."
     },
     {
@@ -3712,7 +3712,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Not knowing where the next weather hit lands",
      "text": "Extreme weather already disrupts your sites and suppliers, but you do not know where the next hit will land.\n\nGeneric climate reports do not tell you which roof, pump or road to fix first."
     },
     {
@@ -3821,7 +3821,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Ship days lost to weather and kit failure",
      "text": "Deep water surveys are expensive, and weather or kit failure can waste days of ship time.\n\nAnd data comes back in formats your team cannot use without more work."
     },
     {
@@ -3930,7 +3930,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "After-hours help that feels cold",
      "text": "Your customers want help outside office hours, and chatbots feel cold.\n\nVideo training goes stale, and refreshing it means reshooting."
     },
     {
@@ -4039,7 +4039,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Short check-ups and little guidance",
      "text": "Annual check-ups are short, and you leave with little guidance on habits.\n\nOnline longevity advice is loud and often unproven, which makes it hard to know what to trust."
     },
     {
@@ -4147,7 +4147,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Problems found days after they start",
      "text": "Taking samples by boat is slow, and you find problems days after they start.\n\nSensors at sea foul, drift and fail, and data gaps appear just when you need it."
     },
     {
@@ -4256,7 +4256,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Rising water bills and losses you cannot see",
      "text": "Water bills and discharge fees keep rising, and you do not know where the losses are.\n\nTreatment systems are sold on brochure figures that do not match your water."
     },
     {
@@ -4365,7 +4365,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Evenings lost to bookings and renewals",
      "text": "Your evenings disappear into booking appointments, chasing refunds and remembering renewals.\n\nApps help a little, but you still do the work, and a full-time assistant is out of reach."
     },
     {
@@ -4473,7 +4473,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Lessons that leave your child lost or bored",
      "text": "One-size lessons leave your child either lost or bored, and homework becomes a fight.\n\nTutoring helps, but without a plan it is hard to see what is actually improving."
     },
     {
@@ -4581,7 +4581,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Factories that only want big runs",
      "text": "Personalisation sells, but traditional factories want big runs and long lead times.\n\nAnd connecting your store to production is often manual and error-prone."
     },
     {
@@ -4690,7 +4690,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Medicines that do not work as expected",
      "text": "Your medicines may not work as expected, and nobody explains why.\n\nOnline DNA tests give results without context, which can cause worry or false comfort."
     },
     {
@@ -4798,7 +4798,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Diet advice that contradicts itself",
      "text": "Diet advice online contradicts itself, and generic plans ignore your schedule and tastes.\n\nYou stick to it for a week, then life gets in the way."
     },
     {
@@ -4906,7 +4906,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Work that cannot wait for scarce labour",
      "text": "Seasonal workers are harder to find, and the work cannot wait.\n\nRobots shown at trade shows rarely match your rows, crops or ground conditions."
     },
     {
@@ -5015,7 +5015,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Risky inspections skipped on busy days",
      "text": "Manual inspections are repetitive, risky in some areas and often skipped on busy days.\n\nData from rounds sits on clipboards and is hard to trend."
     },
     {
@@ -5120,11 +5120,11 @@
      "type": "hero",
      "heading": "See if a humanoid can work in your space",
      "text": "For operations leaders exploring humanoids for tasks built around people. Register for a pilot programme.",
-     "button": "Register for a pilot"
+     "button": "Register me for a pilot"
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Robots that need your building rebuilt",
      "text": "Your spaces are designed for people, so standard robots need costly changes.\n\nHumanoids are in the news, but it is hard to know what they can actually do today."
     },
     {
@@ -5199,7 +5199,7 @@
      "type": "cta",
      "heading": "Ask now, decide later",
      "text": "There is no obligation. We review your request and reply [within 1 working day] with next steps on your pilot application.",
-     "button": "Register for a pilot"
+     "button": "Register me for a pilot"
     },
     {
      "type": "form",
@@ -5211,7 +5211,7 @@
       "phone",
       "message"
      ],
-     "button": "Register for a pilot",
+     "button": "Register me for a pilot",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -5233,7 +5233,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Labour shortages and repetitive strain",
      "text": "Labour shortages slow your line, and repetitive tasks cause injuries.\n\nIntegrators quote high, and cells often take months to tune after install."
     },
     {
@@ -5342,7 +5342,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Stretched staff and tight capital budgets",
      "text": "Staff shortages strain your teams, and capital budgets are tight.\n\nEvaluating medical robots takes time, and claims are hard to compare."
     },
     {
@@ -5451,7 +5451,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Staff running errands a robot could do",
      "text": "Your staff run between tables or floors doing tasks that do not need a person.\n\nAnd cleaning quality drops when shifts are short."
     },
     {
@@ -5560,7 +5560,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Pickers walking miles every shift",
      "text": "Pickers walk miles every shift, and peaks mean temporary staff and errors.\n\nBig automation projects lock you in for years before showing results."
     },
     {
@@ -5669,7 +5669,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Asset data in places that never meet",
      "text": "Your asset data sits in spreadsheets, GIS and inspection reports that never meet.\n\nBudgets are tight, and you have to defend why one bridge or pipe gets fixed before another."
     },
     {
@@ -5778,7 +5778,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Fixed signals and buses stuck with cars",
      "text": "Fixed signal timings cannot keep up with real traffic, and buses get stuck with cars.\n\nData from cameras, counters and transit feeds sits in separate systems."
     },
     {
@@ -5887,7 +5887,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Heating and cooling fighting each other",
      "text": "Heating and cooling fight each other, rooms are too hot or too cold, and bills keep rising.\n\nYour building management system has data, but nobody has time to read it."
     },
     {
@@ -5996,7 +5996,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Systems departments bought that never connect",
      "text": "Departments buy separate systems that do not talk to each other.\n\nPilots start with fanfare and stall without a clear return."
     },
     {
@@ -6105,7 +6105,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Finding losses only when customers call",
      "text": "You find losses and outages after customers call.\n\nMeter data floods in, but turning it into decisions is slow."
     },
     {
@@ -6214,7 +6214,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Planning districts with little real data",
      "text": "You plan districts with little data on how people actually use them.\n\nTenant and resident apps are clunky and nobody uses them."
     },
     {
@@ -6323,7 +6323,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Imagery pricing nobody explains",
      "text": "Buying imagery is confusing: resolution, revisit, licensing and cloud cover all change the price.\n\nAnd raw images need processing before your team can use them."
     },
     {
@@ -6432,7 +6432,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Remote sites that drop off when it matters",
      "text": "Your remote site loses connection when you need it most.\n\nSatellite plans come with confusing data caps and hardware costs."
     },
     {
@@ -6541,7 +6541,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Years to build a satellite from scratch",
      "text": "Building a satellite from scratch takes years and risks your schedule.\n\nOff-the-shelf buses may not fit your payload's power, pointing or data needs."
     },
     {
@@ -6650,7 +6650,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Satellite data too big for your team",
      "text": "Satellite data is huge, and your team does not have time to process it.\n\nYou want answers like yield, damage or activity levels."
     },
     {
@@ -6759,7 +6759,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Slow, uncertain paths to a mission",
      "text": "Getting a payload on an exploration mission is slow and full of unknowns.\n\nYou need clear interfaces, schedules and costs."
     },
     {
@@ -6867,7 +6867,7 @@
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Slipping launch slots and the wrong orbit",
      "text": "Launch slots slip, and rideshare may not reach your orbit.\n\nIntegration requirements vary and surprise you late."
     },
     {
@@ -6972,11 +6972,11 @@
      "type": "hero",
      "heading": "See Earth from the edge of space",
      "text": "For travellers who want to go to space or near space. Join the waitlist for flights and training experiences.",
-     "button": "Join the waitlist"
+     "button": "Add me to the waitlist"
     },
     {
      "type": "text",
-     "heading": "Why this is harder than it should be",
+     "heading": "Flight dates nobody will pin down",
      "text": "Space flights are announced, but dates and details are hard to pin down.\n\nYou want honest information on training, health requirements and what is included."
     },
     {
@@ -7051,7 +7051,7 @@
      "type": "cta",
      "heading": "Ask now, decide later",
      "text": "There is no obligation. We review your request and reply [within 1 working day] with waitlist confirmation.",
-     "button": "Join the waitlist"
+     "button": "Add me to the waitlist"
     },
     {
      "type": "form",
@@ -7062,7 +7062,7 @@
       "phone",
       "message"
      ],
-     "button": "Join the waitlist",
+     "button": "Add me to the waitlist",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
