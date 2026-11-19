@@ -2154,7 +2154,7 @@
     {
      "type": "cta",
      "heading": "Request a slot, no queue",
-     "text": "We reply [within your reply time]. No waiting on hold.",
+     "text": "Requesting a slot is free and you can cancel any time before it. We reply [within your reply time].",
      "button": "Book my GP appointment"
     },
     {
@@ -3653,7 +3653,7 @@
     {
      "type": "cta",
      "heading": "A proposal comes before any contract",
-     "text": "We reply [within your reply time].",
+     "text": "The proposal is free and you sign nothing until you have checked it. We reply [within your reply time].",
      "button": "Request my proposal"
     },
     {
