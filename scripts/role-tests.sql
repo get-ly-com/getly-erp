@@ -176,6 +176,8 @@ BEGIN
     ELSE failed := failed || E'\n- screen-A role sees more than one record screen'; END IF;
     BEGIN PERFORM commerce.ir_list(rt_tenant, rt_b, NULL); failed := failed || E'\n- screen-A role could list screen B';
     EXCEPTION WHEN others THEN passed := passed + 1; END;
+    IF jsonb_array_length(commerce.ir_start(rt_tenant) -> 'types') = 1 THEN passed := passed + 1;
+    ELSE failed := failed || E'\n- records page shows screen-A role more than its screen'; END IF;
   END IF;
 
   -- new menu modules exist, and viewers get view on them like every other module
