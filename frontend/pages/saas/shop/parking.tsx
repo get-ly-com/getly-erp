@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import shopCss from '@/styles/shop.module.css';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { ScanWithCamera } from '@/components/BarcodeScanner';
 import { toast } from '@/components/Toast';
@@ -124,7 +125,7 @@ function Gate({ data, onDone }: { data: any; onDone: () => void }) {
 function Inside({ data }: { data: any }) {
   if (data.inside.length === 0) return <section className="card"><EmptyState compact icon="inbox" title="No vehicles inside" /></section>;
   return (
-    <section className="card"><div className="table-wrap"><table>
+    <section className="card"><div className={`table-wrap ${shopCss.hide3}`}><table>
       <thead><tr><th>Ticket</th><th>Vehicle</th><th>Car park</th><th>In since</th></tr></thead>
       <tbody>{data.inside.map((t: any) => <tr key={t.id}><td>{t.code}</td><td>{t.plate || ''}</td><td>{t.lot}</td><td>{when(t.entered_at)}</td></tr>)}</tbody>
     </table></div></section>
@@ -165,7 +166,7 @@ function Passes({ data, onDone }: { data: any; onDone: () => void }) {
       </section>
       <section className="card">
         {data.passes.length === 0 ? <EmptyState compact icon="inbox" title="No passes yet" /> : (
-          <div className="table-wrap"><table>
+          <div className={`table-wrap ${shopCss.hide2} ${shopCss.hide3}`}><table>
             <thead><tr><th>Vehicle</th><th>Holder</th><th>Car park</th><th>Valid</th><th className="num">Price</th><th /></tr></thead>
             <tbody>{data.passes.map((p: any) => <tr key={p.id}><td>{p.plate}</td><td>{p.holder}<div className="muted small">{p.phone || ''}</div></td><td>{p.lot}</td><td>{p.valid_from} to {p.valid_to}</td><td className="num">{amount(p.price, data.currency)}</td><td>{p.active ? <span className="badge paid">Active</span> : <span className="badge">Ended</span>}</td></tr>)}</tbody>
           </table></div>
@@ -181,7 +182,7 @@ function Lots({ data, onDone }: { data: any; onDone: () => void }) {
     <section className="card">
       <div className="page-head"><h2>Car parks</h2>{data.can_manage && <button type="button" className="primary" onClick={() => setEdit({ name: '', capacity: '', hourly_rate: '', daily_max: '', grace_minutes: '10' })}>Add a car park</button>}</div>
       {data.lots.length === 0 ? <EmptyState compact icon="inbox" title="No car parks yet" /> : (
-        <div className="table-wrap"><table>
+        <div className={`table-wrap ${shopCss.hide4} ${shopCss.hide5}`}><table>
           <thead><tr><th>Name</th><th className="num">Spaces</th><th className="num">Per hour</th><th className="num">Day cap</th><th className="num">Free minutes</th><th /></tr></thead>
           <tbody>{data.lots.map((l: any) => <tr key={l.id}><td>{l.name}</td><td className="num">{l.capacity}</td><td className="num">{amount(l.hourly_rate, data.currency)}</td><td className="num">{l.daily_max == null ? 'None' : amount(l.daily_max, data.currency)}</td><td className="num">{l.grace_minutes}</td>
             <td>{data.can_manage && <button type="button" className="small" onClick={() => setEdit({ ...l, daily_max: l.daily_max ?? '' })}>Edit</button>}</td></tr>)}</tbody>

@@ -3,6 +3,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import shopCss from '@/styles/shop.module.css';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -64,7 +65,7 @@ function FoodCostApp() {
         {data.items.length === 0
           ? <EmptyState compact title="No dishes set up yet" line="Set up a dish to pick its kitchen station and whether it is cooked to order. Add its recipe in Manufacturing as a bill of materials." action={canEdit ? { label: 'Set up a dish', onClick: () => setEditing({}) } : undefined} />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${shopCss.hide2} ${shopCss.hide3} ${shopCss.hide5}`}>
               <table>
                 <thead><tr><th>Dish</th><th>Station</th><th>Cooked to order</th><th className="num">Price</th><th className="num">Food cost</th><th className="num">Food cost %</th><th className="num">Sold, 30 days</th></tr></thead>
                 <tbody>
@@ -90,7 +91,7 @@ function FoodCostApp() {
         {data.usage.length === 0
           ? <EmptyState compact title="No ingredients used yet" line="Each sale of a dish cooked to order shows here with what came out of stock." />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${shopCss.hide2} ${shopCss.hide4} ${shopCss.hide6}`}>
               <table>
                 <thead><tr><th>When</th><th>Sale</th><th>Dish</th><th>Ingredient</th><th className="num">Used</th><th className="num">Taken from stock</th><th className="num">Cost</th></tr></thead>
                 <tbody>
@@ -115,7 +116,7 @@ function FoodCostApp() {
       <section className="card">
         <h3 style={{ marginTop: 0 }}>Tips, last 30 days</h3>
         {!tips?.tips?.length ? <EmptyState compact title="No tips yet" line="Tips added when a bill is paid show here, apart from sales." /> : (
-          <div className="table-wrap">
+          <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide4}`}>
             <table>
               <thead><tr><th>When</th><th>Bill</th><th>Sale</th><th>Paid by</th><th className="num">Tip</th></tr></thead>
               <tbody>

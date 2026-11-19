@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import shopCss from '@/styles/shop.module.css';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -126,7 +127,7 @@ function ShippingApp() {
         {data.to_ship.length === 0
           ? <EmptyState compact title="Nothing waiting to ship" line="Online and channel orders show here until they have a label." />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${shopCss.hide3}`}>
               <table>
                 <thead><tr><th>Order</th><th>Customer</th><th>Payment</th><th className="num">Cash to collect</th><th /></tr></thead>
                 <tbody>
@@ -191,7 +192,7 @@ function ShippingApp() {
         {data.remittances.length === 0
           ? <EmptyState compact title="No remittances yet" line="When a courier pays you for cash-on-delivery parcels, import their file to match it." />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide4}`}>
               <table>
                 <thead><tr><th>Date</th><th>Courier</th><th>Reference</th><th className="num">Lines</th><th className="num">Paid</th><th>Status</th><th /></tr></thead>
                 <tbody>
@@ -352,7 +353,7 @@ function Review({ id, currency, onClose, onDone }: { id: string; currency: strin
   return (
     <Modal title={`${data.courier} remittance ${r.reference}`} onClose={onClose}>
       <div className="stack">
-        <div className="table-wrap" style={{ maxHeight: 340, overflowY: 'auto' }}>
+        <div className={`table-wrap ${shopCss.hide5}`} style={{ maxHeight: 340, overflowY: 'auto' }}>
           <table>
             <thead><tr><th>AWB</th><th>Order</th><th className="num">Expected</th><th className="num">Paid</th><th className="num">Fee</th><th>Check</th></tr></thead>
             <tbody>

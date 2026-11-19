@@ -138,7 +138,7 @@ function LabelsApp() {
             {sl.unit && <div style={{ fontSize: 11 }}>{sl.unit}</div>}
           </div>
         )}
-        <div className="table-wrap"><table>
+        <div className={`table-wrap ${s.hide2} ${s.hide4}`}><table>
           <thead><tr><th>Item</th><th>Barcode</th><th className="num">Price</th><th>Unit price</th><th className="num">Labels</th></tr></thead>
           <tbody>{rows.map((i) => {
             const l = labelFor(i);

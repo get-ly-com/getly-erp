@@ -111,7 +111,7 @@ function GiftCardsApp() {
           ? <EmptyState compact title={search ? 'No gift cards match' : 'No gift cards yet'} line={search ? 'Try another code or name.' : 'Sell your first gift card and it shows up here.'}
               action={canEdit && !search ? { label: 'Sell a gift card', onClick: () => setIssuing(true) } : undefined} />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${s.hide2} ${s.hide3} ${s.hide6}`}>
               <table>
                 <thead><tr><th>Code</th><th>Customer</th><th>Sold</th><th className="num">Value</th><th className="num">Left</th><th>Expires</th><th>Status</th></tr></thead>
                 <tbody>

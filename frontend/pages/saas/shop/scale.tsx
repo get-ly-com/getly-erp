@@ -73,7 +73,7 @@ function ScaleApp() {
           <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Find an item" aria-label="Find an item" style={{ maxWidth: 300 }} />
           <span className="muted small">Pack size is used for unit prices on shelf labels.</span>
         </div>
-        <div className="table-wrap"><table>
+        <div className={`table-wrap ${s.hide3} ${s.hide5} ${s.hide6}`}><table>
           <thead><tr><th>Item</th><th>Sold by weight</th><th>Scale code</th><th className="num">Price per kg</th><th>Stock counted in</th><th>Pack size</th><th /></tr></thead>
           <tbody>{rows.map((i) => {
             const x = info.get(i.id);

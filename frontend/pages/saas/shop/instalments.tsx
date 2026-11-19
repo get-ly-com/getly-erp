@@ -2,6 +2,8 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import shopCss from '@/styles/shop.module.css';
+import Segmented from '@/components/ui/Segmented';
 import ShopNav, { amount, cents } from '@/components/ShopNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -68,17 +70,14 @@ function InstalmentsApp() {
         <div className="card"><span className="muted small">Overdue</span><strong className={late > 0 ? 'error' : ''}>{amount(late, cur)}</strong><span className="muted small">{overdue.length} customer{overdue.length === 1 ? '' : 's'} behind</span></div>
         <div className="card"><span className="muted small">Paid off</span><strong>{plans.filter((p: any) => p.status === 'completed').length}</strong><span className="muted small">plans</span></div>
       </div>
-      <div className="tabs" role="tablist" aria-label="Plans">
-        {([['overdue', `Overdue (${overdue.length})`], ['active', `Active (${active.length})`], ['completed', 'Paid off']] as [View, string][]).map(([k, label]) => (
-          <button key={k} type="button" role="tab" aria-selected={view === k} className={`always ${view === k ? 'active' : ''}`} onClick={() => setView(k)}>{label}</button>
-        ))}
-      </div>
+      <Segmented label="Plans" value={view} onChange={(v) => setView(v)}
+        options={([['overdue', `Overdue (${overdue.length})`], ['active', `Active (${active.length})`], ['completed', 'Paid off']] as [View, string][]).map(([value, label]) => ({ value, label }))} />
       <section className="card">
         {shown.length === 0 ? (
           <EmptyState compact icon={view === 'overdue' ? 'paid' : 'inbox'} title={view === 'overdue' ? 'Nobody is behind' : 'No plans here'}
             line={plans.length === 0 ? 'At the register, add the items and the customer, then choose “Sell on instalments”.' : 'Plans move here as their state changes.'} />
         ) : (
-          <div className="table-wrap"><table>
+          <div className={`table-wrap ${shopCss.hide2} ${shopCss.hide3} ${shopCss.hide4}`}><table>
             <thead><tr><th>Customer</th><th>Sale</th><th className="num">Total</th><th className="num">Paid</th><th className="num">Owed</th><th>Next payment</th><th>{view === 'overdue' ? 'Overdue' : 'Plan'}</th><th /></tr></thead>
             <tbody>{shown.map((p: any) => (
               <tr key={p.id}>

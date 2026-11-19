@@ -131,7 +131,7 @@ function ShiftsApp() {
         {shifts.filter((row) => row.closed_at).length === 0
           ? <EmptyState compact icon="clock" title="No closed shifts yet" line="Each time you close the register, the count shows up here." />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${s.hide2} ${s.hide4} ${s.hide5}`}>
               <table>
                 <thead><tr><th>Shift</th><th>Closed</th><th className="num">Sales</th><th className="num">Cash</th><th className="num">Card</th><th className="num">Expected</th><th className="num">Counted</th><th>Difference</th></tr></thead>
                 <tbody>

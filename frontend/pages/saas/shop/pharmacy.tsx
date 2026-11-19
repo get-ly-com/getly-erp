@@ -84,7 +84,7 @@ function Prescriptions({ level, drugs }: { level: string; drugs: any[] }) {
       {error ? <p className="error">{error}</p> : !list ? <SkeletonTable rows={4} columns={5} /> : list.length === 0 ? (
         <EmptyState compact icon="inbox" title="No prescriptions yet" line="Add the prescription when the customer hands it in. At the register, pick it when you sell the medicine and the sale is linked to it." />
       ) : (
-        <div className="table-wrap"><table>
+        <div className={`table-wrap ${s.hide3} ${s.hide4} ${s.hide5}`}><table>
           <thead><tr><th>#</th><th>Customer</th><th>Prescriber</th><th>Medicines</th><th>Issued</th><th>Status</th></tr></thead>
           <tbody>{list.map((r) => (
             <tr key={r.id} onClick={() => setOpen(r)} style={{ cursor: 'pointer' }}>
@@ -148,7 +148,7 @@ function Register({ level }: { level: string }) {
       <section className="card">
         <h3 className={s.title}>Controlled drugs <span className="muted small">Mark a medicine as controlled under Medicines to start its register.</span></h3>
         {data.drugs.length === 0 ? <EmptyState compact icon="inventory" title="No controlled drugs yet" line="Open Medicines, pick the item and tick “Controlled drug”. Its register starts at the stock you have now." /> : (
-          <div className="table-wrap"><table>
+          <div className={`table-wrap ${s.hide2} ${s.hide5}`}><table>
             <thead><tr><th>Drug</th><th>Schedule</th><th className="num">Register balance</th><th className="num">Stock in Inventory</th><th>Last check</th><th /></tr></thead>
             <tbody>{data.drugs.map((d: any) => (
               <tr key={d.item_id}>
@@ -170,7 +170,7 @@ function Register({ level }: { level: string }) {
         <section className="card" role="alert">
           <h3 className={s.title}>Sales missing from the register</h3>
           <p className="muted small">These register sales had a controlled drug but no register line. Link the prescription to record them.</p>
-          <div className="table-wrap"><table>
+          <div className={`table-wrap ${s.hide2} ${s.hide5}`}><table>
             <thead><tr><th>Sale</th><th>Customer</th><th>Drug</th><th className="num">Qty</th><th>When</th><th /></tr></thead>
             <tbody>{data.unrecorded.map((u: any) => (
               <tr key={`${u.order_id}${u.item}`}><td>#{u.number}</td><td>{u.customer}</td><td>{u.item}</td><td className="num">{u.quantity}</td><td>{when(u.at)}</td>
@@ -189,7 +189,7 @@ function Register({ level }: { level: string }) {
           </select>
         </div>
         {entries.length === 0 ? <p className="muted">Nothing recorded yet.</p> : (
-          <div className="table-wrap"><table>
+          <div className={`table-wrap ${s.hide4} ${s.hide6} ${s.hide7}`}><table>
             <thead><tr><th>When</th><th>Drug</th><th>What</th><th className="num">In / out</th><th className="num">Balance</th><th>Customer / prescription</th><th>Reference</th><th>By</th></tr></thead>
             <tbody>{entries.map((e: any) => (
               <tr key={e.id}>
@@ -208,7 +208,7 @@ function Register({ level }: { level: string }) {
       {level === 'manage' && data.checks?.length > 0 && (
         <section className="card">
           <h3 className={s.title}>Stock checks</h3>
-          <div className="table-wrap"><table>
+          <div className={`table-wrap ${s.hide6} ${s.hide7}`}><table>
             <thead><tr><th>When</th><th>Drug</th><th className="num">Register</th><th className="num">Counted</th><th className="num">Difference</th><th>Note</th><th>By</th></tr></thead>
             <tbody>{data.checks.map((c: any) => <tr key={c.id}><td>{when(c.at)}</td><td>{c.name}</td><td className="num">{c.register_balance}</td><td className="num">{c.counted}</td>
               <td className="num">{c.difference === 0 ? 'None' : <span className="error">{c.difference > 0 ? `+${c.difference}` : c.difference}</span>}</td><td>{c.note}</td><td>{c.by}</td></tr>)}</tbody>
@@ -328,7 +328,7 @@ function Medicines({ catalog, canManage, onSaved }: { catalog: any; canManage: b
         <span className="muted small">Items with the same ingredient, strength and form are offered as substitutes at the register.</span>
       </div>
       {!items ? <SkeletonTable rows={5} columns={5} /> : (
-        <div className="table-wrap"><table>
+        <div className={`table-wrap ${s.hide2} ${s.hide3} ${s.hide5}`}><table>
           <thead><tr><th>Item</th><th>Active ingredient</th><th>Strength / form</th><th className="num">Price</th><th>Flags</th><th /></tr></thead>
           <tbody>{rows.map((i) => {
             const d = byItem.get(i.id);
@@ -410,7 +410,7 @@ function Access() {
       <section className="card">
         <h3 className={s.title}>Access log <span className="muted small">Every time someone opens prescriptions or the register</span></h3>
         {data.log.length === 0 ? <p className="muted">Nothing yet.</p> : (
-          <div className="table-wrap"><table>
+          <div className={`table-wrap ${s.hide4}`}><table>
             <thead><tr><th>When</th><th>Who</th><th>What</th><th>Detail</th></tr></thead>
             <tbody>{data.log.map((l: any, i: number) => <tr key={i}><td>{when(l.at)}</td><td>{l.who}</td><td>{l.action}</td><td>{l.prescription ? `Rx #${l.prescription} ` : ''}{l.detail || ''}</td></tr>)}</tbody>
           </table></div>

@@ -95,7 +95,7 @@ function DiscountsApp() {
             <div className="card"><span className="muted small">Shoppers saved</span><strong>{amount(saved, currency)}</strong></div>
           </div>
           <div className="card">
-            <div className="table-wrap">
+            <div className={`table-wrap ${s.hide3} ${s.hide4} ${s.hide5}`}>
               <table>
                 <thead><tr><th>Code</th><th>Gives</th><th>Rules</th><th>Dates</th><th className="num">Used</th><th>Status</th>{canEdit && <th />}</tr></thead>
                 <tbody>

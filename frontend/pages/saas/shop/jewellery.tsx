@@ -3,6 +3,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import shopCss from '@/styles/shop.module.css';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { toast } from '@/components/Toast';
 import { LoadState, MethodSelect, Tabs, grams, when } from '@/components/SectorKit';
@@ -108,7 +109,7 @@ function Sell({ data, onDone }: { data: any; onDone: () => void }) {
         <div className="form-actions"><button type="submit">Add piece</button></div>
       </form>
       {pieces.length === 0 ? <EmptyState compact icon="inbox" title="No pieces added" line="Scan a tag, or pick from the Stock tab." /> : (
-        <div className="table-wrap"><table>
+        <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide4} ${shopCss.hide5}`}><table>
           <thead><tr><th>Piece</th><th className="num">Net weight</th><th className="num">Metal</th><th className="num">Making</th><th className="num">Stones</th><th className="num">Price</th><th /></tr></thead>
           <tbody>{pieces.map((i: any) => (
             <tr key={i.id}><td>{i.name}<div className="muted small">{i.tag} · {i.karat} {i.metal}</div></td><td className="num">{grams(i.net_weight)}</td>
@@ -159,7 +160,7 @@ function Stock({ data, onDone }: { data: any; onDone: () => void }) {
         <div className="page-head"><h2>Pieces</h2><button type="button" className="primary" onClick={() => setAdding(true)}>Add a piece</button></div>
         <Tabs label="Pieces" value={show} onChange={setShow} tabs={[['in_stock', 'In stock'], ['sold', 'Sold']]} />
         {list.length === 0 ? <EmptyState compact icon="inbox" title="Nothing here" line="Pieces you add or receive from karigars show up here." /> : (
-          <div className="table-wrap"><table>
+          <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide5} ${shopCss.hide6}`}><table>
             <thead><tr><th>Tag</th><th>Piece</th><th className="num">Gross</th><th className="num">Net</th><th>Making</th><th className="num">Stones</th><th className="num">{show === 'sold' ? 'Sold for' : 'Price today'}</th></tr></thead>
             <tbody>{list.map((i: any) => (
               <tr key={i.id}><td>{i.tag}</td><td>{i.name}<div className="muted small">{i.karat} {i.metal}</div></td><td className="num">{grams(i.gross_weight)}</td><td className="num">{grams(i.net_weight)}</td>
@@ -326,7 +327,7 @@ function OldGold({ data, onDone }: { data: any; onDone: () => void }) {
       <section className="card">
         <h2>Recent buy-backs</h2>
         {data.buybacks.length === 0 ? <EmptyState compact icon="inbox" title="No buy-backs yet" /> : (
-          <div className="table-wrap"><table>
+          <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide6} ${shopCss.hide8}`}><table>
             <thead><tr><th>#</th><th>When</th><th>From</th><th>Metal</th><th className="num">Weight</th><th className="num">Purity</th><th className="num">Paid</th><th>Type</th></tr></thead>
             <tbody>{data.buybacks.map((b: any) => <tr key={b.id}><td>{b.number}</td><td>{when(b.created_at)}</td><td>{b.customer}</td><td>{b.karat} {b.metal}</td><td className="num">{grams(b.gross_weight)}</td><td className="num">{b.purity_pct}%</td><td className="num">{amount(b.value, cur)}</td><td>{b.mode === 'exchange' ? 'Exchange' : 'Cash'}</td></tr>)}</tbody>
           </table></div>
@@ -344,7 +345,7 @@ function Karigar({ data, onDone }: { data: any; onDone: () => void }) {
       <div className="page-head"><h2>Karigar job work</h2><button type="button" className="primary" onClick={() => setIssuing(true)} disabled={data.karigars.length === 0}>Issue metal</button></div>
       {data.karigars.length === 0 && <p className="muted">Add your karigars as suppliers in Accounting first, so their labour bills land in payables.</p>}
       {data.jobs.length === 0 ? <EmptyState compact icon="inbox" title="No jobs yet" line="Issue loose metal to a karigar, then receive the finished pieces back." /> : (
-        <div className="table-wrap"><table>
+        <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide4} ${shopCss.hide7}`}><table>
           <thead><tr><th>Job</th><th>Karigar</th><th>Work</th><th className="num">Issued</th><th className="num">Pieces</th><th className="num">Returned</th><th className="num">Wastage</th><th /></tr></thead>
           <tbody>{data.jobs.map((j: any) => (
             <tr key={j.id}><td>K-{j.number}<div className="muted small">{j.karat} {j.metal}</div></td><td>{j.karigar}</td><td>{j.work || ''}{j.due_date ? <div className="muted small">Due {j.due_date}</div> : null}</td>

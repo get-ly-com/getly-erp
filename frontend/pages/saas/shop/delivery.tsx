@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import shopCss from '@/styles/shop.module.css';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -53,7 +54,7 @@ function DeliveryApp() {
         {data.orders.length === 0
           ? <EmptyState compact title="No delivery orders yet" line="Add one by hand or import a file from the platform." action={canEdit ? { label: 'Add an order', onClick: () => setAdding('form') } : undefined} />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${shopCss.hide2} ${shopCss.hide4}`}>
               <table>
                 <thead><tr><th>Received</th><th>Platform</th><th>Order</th><th>Items</th><th className="num">Total</th><th>Status</th><th /></tr></thead>
                 <tbody>

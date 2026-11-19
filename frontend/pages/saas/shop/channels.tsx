@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import shopCss from '@/styles/shop.module.css';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -74,7 +75,7 @@ function ChannelsApp() {
           ? <EmptyState compact title="No channels yet" line={data.is_admin ? 'Add the marketplaces and delivery apps you sell on.' : 'Ask an owner or admin to add the platforms you sell on.'}
               action={data.is_admin ? { label: 'Add a channel', onClick: () => setOpen({ kind: 'add' }) } : undefined} />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${shopCss.hide2} ${shopCss.hide3} ${shopCss.hide6}`}>
               <table>
                 <thead><tr><th>Channel</th><th>Connection</th><th className="num">Commission</th><th className="num">Orders</th><th className="num">They owe you</th><th>Stock push</th><th /></tr></thead>
                 <tbody>
@@ -107,7 +108,7 @@ function ChannelsApp() {
         {data.orders.length === 0
           ? <EmptyState compact title="No channel orders yet" line="Import a file or send orders to the channel’s webhook." />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide4} ${shopCss.hide6}`}>
               <table>
                 <thead><tr><th>Received</th><th>Channel</th><th>Platform order</th><th>Came in by</th><th className="num">Total</th><th className="num">Commission</th><th>Result</th><th /></tr></thead>
                 <tbody>

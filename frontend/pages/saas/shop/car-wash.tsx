@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import shopCss from '@/styles/shop.module.css';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { toast } from '@/components/Toast';
 import { LoadState, MethodSelect, Tabs } from '@/components/SectorKit';
@@ -168,7 +169,7 @@ function Cards({ data, onDone }: { data: any; onDone: () => void }) {
       </section>
       <section className="card">
         {data.cards.length === 0 ? <EmptyState compact icon="inbox" title="No cards yet" /> : (
-          <div className="table-wrap"><table>
+          <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide4} ${shopCss.hide6}`}><table>
             <thead><tr><th>Code</th><th>Customer</th><th>Plan</th><th>Vehicle</th><th className="num">Washes left</th><th>Valid to</th><th /></tr></thead>
             <tbody>{data.cards.map((c: any) => <tr key={c.id}><td>{c.code}</td><td>{c.customer}<div className="muted small">{c.phone || ''}</div></td><td>{c.plan}</td><td>{c.plate || 'Any'}</td><td className="num">{c.kind === 'unlimited' ? 'Unlimited' : c.washes_left}</td><td>{c.valid_to}</td><td>{c.usable ? <span className="badge paid">Usable</span> : <span className="badge">Used up</span>}</td></tr>)}</tbody>
           </table></div>
