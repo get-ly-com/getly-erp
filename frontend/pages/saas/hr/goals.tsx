@@ -6,6 +6,7 @@ import EmptyState from '@/components/EmptyState';
 import HrNav from '@/components/HrNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
+import Segmented from '@/components/ui/Segmented';
 import s from '@/styles/people.module.css';
 
 export default function Goals() {
@@ -15,13 +16,18 @@ export default function Goals() {
 function GoalsApp() {
   const [team, setTeam] = useState<any[] | null>(null);
   const [error, setError] = useState('');
-  const [all, setAll] = useState(false);
+  const [view, setView] = useState<'goals' | 'risk' | 'all'>('goals');
+  const [search, setSearch] = useState('');
 
   const load = () => { setError(''); rpc('hr', 'goals_team').then(setTeam).catch((err) => setError(err.message)); };
   useEffect(() => { load(); }, []);
 
   const withGoals = (team || []).filter((row) => row.goals > 0);
-  const shown = all ? team || [] : withGoals;
+  const risky = withGoals.filter((row) => row.at_risk > 0);
+  const q = search.trim().toLowerCase();
+  const shown = (view === 'all' ? team || [] : view === 'risk' ? risky : withGoals)
+    .filter((row) => `${row.name || ''} ${row.job_title || ''}`.toLowerCase().includes(q))
+    .slice().sort((a, b) => (b.at_risk || 0) - (a.at_risk || 0));
   const totalGoals = withGoals.reduce((sum, row) => sum + row.goals, 0);
   const atRisk = withGoals.reduce((sum, row) => sum + row.at_risk, 0);
   const done = withGoals.reduce((sum, row) => sum + row.done, 0);
@@ -46,14 +52,21 @@ function GoalsApp() {
             <div className="card"><div className="stat-label">Done</div><div className="stat-value">{done}</div></div>
           </div>
 
-          <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} /> Show people without goals too
-          </label>
+          {risky.length > 0 && <p className="notice" role="status">{risky.length === 1 ? `${risky[0].name} has` : `${risky.length} people have`} goals at risk or off track. They are listed first; open one to check in.</p>}
+          <div className="report-filters">
+            <label>Search<input type="search" aria-label="Search people" placeholder="Name or job" value={search} onChange={(e) => setSearch(e.target.value)} /></label>
+            <Segmented label="Show people" value={view} onChange={setView} options={[
+              { value: 'goals', label: `With goals ${withGoals.length}` },
+              { value: 'risk', label: `At risk ${risky.length}`, disabled: !risky.length },
+              { value: 'all', label: `Everyone ${(team || []).length}` }
+            ]} />
+          </div>
           <p className="sr-only" role="status" aria-live="polite">{`${shown.length} ${shown.length === 1 ? 'person' : 'people'} shown`}</p>
 
           {shown.length === 0 ? (
             <div className="card">
-              <EmptyState icon="check" title="No goals yet" line="Open someone on the People page and add a goal in their Goals tab." />
+              {withGoals.length === 0 && view !== 'all' ? <EmptyState icon="check" title="No goals yet" line="Open someone on the People page and add a goal in their Goals tab." action={{ label: 'Open People', href: '/saas/hr' }} />
+                : <EmptyState compact icon="search" title="No one matches" line="Try another name, or clear the filters." action={{ label: 'Clear filters', onClick: () => { setSearch(''); setView('goals'); } }} />}
             </div>
           ) : (
             <div className="card table-wrap">
@@ -75,7 +88,7 @@ function GoalsApp() {
                           </>
                         ) : <span className="muted">No goals</span>}
                       </td>
-                      <td>{row.at_risk ? <span className="badge overdue">{row.at_risk}</span> : <span className="muted">0</span>}</td>
+                      <td>{row.at_risk ? <span className="badge overdue">{row.at_risk} at risk</span> : <span className="muted">0</span>}</td>
                       <td>{row.done}</td>
                     </tr>
                   ))}

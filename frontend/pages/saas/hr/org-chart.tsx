@@ -50,6 +50,7 @@ function OrgChartApp() {
         <Link href={`/saas/hr/employee/${person.id}`} className={`org-card${dim ? ' dim' : ''}`}>
           <PersonCell person={person} name={fullName(person)} sub={person.job_title || 'No job title'} />
           {person.department && <span className="muted">{person.department.name}</span>}
+          {dim && <span className="sr-only">(outside the chosen department)</span>}
           {reports.length > 0 && <span className="muted">{reports.length} {reports.length === 1 ? 'report' : 'reports'}</span>}
         </Link>
         {reports.length > 0 && <ul>{reports.map((row) => branch(row, seen))}</ul>}
@@ -59,6 +60,7 @@ function OrgChartApp() {
 
   const tops = (reportsOf.get('') || []).filter((row) => inBranch(row, new Set()));
   const seen = new Set<string>();
+  const unmanaged = reportsOf.get('') || [];
 
   return (
     <div className="stack">
@@ -78,8 +80,11 @@ function OrgChartApp() {
           <div className="card"><EmptyState icon="team" title="No one yet" line="Add people and set each one's manager, and the chart draws itself." action={{ label: 'Go to people', href: '/saas/hr' }} /></div>
         ) : (
         <div className="card org-chart-wrap">
-          <ul className="org-chart">{tops.map((row) => branch(row, seen))}</ul>
+          <ul className="org-chart" aria-label="Reporting lines">{tops.map((row) => branch(row, seen))}</ul>
         </div>
+      )}
+      {people && current.length > 1 && unmanaged.length > 1 && (
+        <p className="notice" role="status">{unmanaged.length} people have no manager set, so they sit at the top: {unmanaged.slice(0, 4).map((row) => fullName(row)).join(', ')}{unmanaged.length > 4 ? ' and more' : ''}. Open their record to set one.</p>
       )}
       <p className="muted">Set each person&apos;s manager on their record to build the chart. {current.length} people.</p>
     </div>
