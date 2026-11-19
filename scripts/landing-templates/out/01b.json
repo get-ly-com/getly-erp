@@ -2806,7 +2806,7 @@
      "type": "hero",
      "heading": "Clean beet delivered to your campaign schedule",
      "text": "For sugar factories and livestock farmers who need beet with low dirt and steady delivery. Tell us your need for an offer.",
-     "button": "Talk to us about beet"
+     "button": "Get my beet contract terms"
     },
     {
      "type": "text",
@@ -2885,7 +2885,7 @@
      "type": "cta",
      "heading": "Plan next season now",
      "text": "No obligation. We reply [within 1 working day].",
-     "button": "Talk to us about beet"
+     "button": "Get my beet contract terms"
     },
     {
      "type": "form",
@@ -2897,7 +2897,7 @@
       "company",
       "message"
      ],
-     "button": "Talk to us about beet",
+     "button": "Get my beet contract terms",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
