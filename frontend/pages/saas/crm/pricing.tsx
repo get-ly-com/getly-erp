@@ -116,14 +116,14 @@ function PricingApp() {
             <h3 className={r.title}>Books</h3>
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Name</th><th>Currency</th><th>For</th><th className="num">Prices</th></tr></thead>
+                <thead><tr><th>Name</th><th>Currency</th><th className={styles.hideSm}>For</th><th className="num">Prices</th></tr></thead>
                 <tbody>
                   {data.books.map((b) => (
                     <tr key={b.id} className={b.id === bookId ? r.current : ''} onClick={() => setBookId(b.id)} style={{ cursor: 'pointer' }} tabIndex={0} aria-label={`Show prices in ${b.name}`} aria-current={b.id === bookId ? 'true' : undefined}
                       onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setBookId(b.id); } }}>
                       <td><strong>{b.name}</strong>{!b.is_active && <> <span className="badge inactive">Off</span></>}</td>
                       <td>{b.currency}</td>
-                      <td>{b.is_default ? <span className="badge new">Default</span> : b.group_name || 'Chosen on the quote'}</td>
+                      <td className={styles.hideSm}>{b.is_default ? <span className="badge new">Default</span> : b.group_name || 'Chosen on the quote'}</td>
                       <td className="num">{b.entries.length}</td>
                     </tr>
                   ))}
@@ -137,7 +137,7 @@ function PricingApp() {
                 <h3 className={r.title}>{book.name} <span className="muted small">{book.currency}{book.valid_from ? `, from ${day(book.valid_from)}` : ''}{book.valid_to ? ` to ${day(book.valid_to)}` : ''}</span></h3>
                 {canEdit && (
                   <div className="row-actions">
-                    <button className="small" onClick={() => setEditing({ kind: 'entry', row: { price_book_id: book.id } })}>Add price</button>
+                    <button className="small" aria-label={`Add a price to ${book.name}`} onClick={() => setEditing({ kind: 'entry', row: { price_book_id: book.id } })}>Add price</button>
                     <button className="small" aria-label={`Edit ${book.name}`} onClick={() => setEditing({ kind: 'book', row: book })}>Edit</button>
                     <button className="small danger" disabled={busy} aria-label={`Delete ${book.name}`} onClick={() => remove('delete_price_book', book.id, book.name)}>Delete</button>
                   </div>
@@ -147,13 +147,13 @@ function PricingApp() {
               {book.entries.length === 0 ? <p className="muted">No prices in this book yet.</p> : (
                 <div className="table-wrap">
                   <table>
-                    <thead><tr><th>Product or service</th><th className="num">List price</th><th className="num">Floor</th><th /></tr></thead>
+                    <thead><tr><th>Product or service</th><th className="num">List price</th><th className={`num ${styles.hideSm}`}>Floor</th><th><span className="sr-only">Actions</span></th></tr></thead>
                     <tbody>
                       {book.entries.map((e) => (
                         <tr key={e.id}>
                           <td className="wrap">{e.name}{e.sku && <div className="muted small">{e.sku}</div>}</td>
                           <td className="num">{cur(e.unit_price, book.currency)}</td>
-                          <td className="num">{e.floor_price === null ? <span className="muted">None</span> : cur(e.floor_price, book.currency)}</td>
+                          <td className={`num ${styles.hideSm}`}>{e.floor_price === null ? <span className="muted">None</span> : cur(e.floor_price, book.currency)}</td>
                           <td>{canEdit && <div className="row-actions">
                             <button className="small" aria-label={`Edit price for ${e.name}`} onClick={() => setEditing({ kind: 'entry', row: { ...e, price_book_id: book.id } })}>Edit</button>
                             <button className="small danger" disabled={busy} aria-label={`Delete price for ${e.name}`} onClick={() => remove('delete_price_entry', e.id, e.name)}>Delete</button>
@@ -175,15 +175,15 @@ function PricingApp() {
           <p className={r.sub} style={{ padding: 'var(--s-3) var(--s-3) 0' }}>Each quote line gets its single best rule. Rules don’t add together, and none goes below the floor price.</p>
           {data.rules.length === 0 ? <EmptyState compact icon="money" title="No rules yet" line="Add a volume tier, a bundle or a discount for a customer group." /> : (
             <table>
-              <thead><tr><th>Rule</th><th>Kind</th><th>Applies to</th><th>When</th><th className="num">Discount</th><th /></tr></thead>
+              <thead><tr><th>Rule</th><th className={styles.hideSm}>Kind</th><th>Applies to</th><th className={styles.hideSm}>When</th><th className="num">Discount</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {data.rules.map((rule) => (
                   <tr key={rule.id}>
                     <td><strong>{rule.name}</strong>{!rule.is_active && <> <span className="badge inactive">Off</span></>}</td>
-                    <td>{RULE_KIND[rule.kind]}</td>
+                    <td className={styles.hideSm}>{RULE_KIND[rule.kind]}</td>
                     <td className="wrap">{rule.kind === 'bundle' ? (rule.bundle_names || []).join(' + ') : rule.entry_name || 'Every product'}
                       <div className="muted small">{rule.price_book_id ? data.books.find((b) => b.id === rule.price_book_id)?.name : 'Every price book'}</div></td>
-                    <td className="wrap">{rule.kind === 'volume' ? `${Number(rule.min_quantity)} or more` : rule.kind === 'bundle' ? 'All of them on one quote' : rule.group_name ? `Customer in ${rule.group_name}` : 'Every customer'}</td>
+                    <td className={`wrap ${styles.hideSm}`}>{rule.kind === 'volume' ? `${Number(rule.min_quantity)} or more` : rule.kind === 'bundle' ? 'All of them on one quote' : rule.group_name ? `Customer in ${rule.group_name}` : 'Every customer'}</td>
                     <td className="num">{pct(rule.discount_percent)}</td>
                     <td>{canEdit && <div className="row-actions">
                       <button className="small" aria-label={`Edit ${rule.name}`} onClick={() => setEditing({ kind: 'rule', row: rule })}>Edit</button>
@@ -201,12 +201,12 @@ function PricingApp() {
         <div className="card table-wrap">
           {data.groups.length === 0 ? <EmptyState compact icon="company" title="No customer groups yet" line="Group customers to give them their own price book or a discount." /> : (
             <table>
-              <thead><tr><th>Group</th><th>Customers</th><th>Price book</th><th /></tr></thead>
+              <thead><tr><th>Group</th><th className={styles.hideSm}>Customers</th><th>Price book</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {data.groups.map((g) => (
                   <tr key={g.id}>
                     <td><strong>{g.name}</strong></td>
-                    <td className="wrap">{g.customers.map((c) => c.name).join(', ') || <span className="muted">Nobody yet</span>}</td>
+                    <td className={`wrap ${styles.hideSm}`}>{g.customers.map((c) => c.name).join(', ') || <span className="muted">Nobody yet</span>}</td>
                     <td>{data.books.filter((b) => b.group_id === g.id).map((b) => b.name).join(', ') || <span className="muted">Default book</span>}</td>
                     <td>{canEdit && <div className="row-actions">
                       <button className="small" aria-label={`Edit ${g.name}`} onClick={() => setEditing({ kind: 'group', row: g })}>Edit</button>
@@ -224,16 +224,16 @@ function PricingApp() {
         <div className="card table-wrap">
           {data.approvals.length === 0 ? <EmptyState compact tone="done" icon="check" title="Nothing waiting" line="No quote is waiting for a discount decision." /> : (
             <table>
-              <thead><tr><th>Quote</th><th>For</th><th className="num">Total</th><th className="num">Beyond the rules</th><th>Needs</th><th>Asked by</th></tr></thead>
+              <thead><tr><th>Quote</th><th className={styles.hideSm}>For</th><th className="num">Total</th><th className="num">Beyond the rules</th><th className={styles.hideSm}>Needs</th><th className={styles.hideSm}>Asked by</th></tr></thead>
               <tbody>
                 {data.approvals.map((a) => (
                   <tr key={a.quote_id}>
                     <td><Link href={`/saas/crm/quote/${a.quote_id}`}><strong>{a.quote_number}</strong></Link></td>
-                    <td className="wrap">{a.party}{a.request_note && <div className="muted small">{a.request_note}</div>}</td>
+                    <td className={`wrap ${styles.hideSm}`}>{a.party}{a.request_note && <div className="muted small">{a.request_note}</div>}</td>
                     <td className="num">{cur(a.total, data.base_currency)}</td>
                     <td className="num">{pct(a.max_extra_discount)}</td>
-                    <td><span className="badge pending">{a.needs === 'owner' ? 'An owner' : 'A manager'}</span></td>
-                    <td>{a.requested_by}<div className="muted small">{day(a.requested_at)}</div></td>
+                    <td className={styles.hideSm}><span className="badge pending">{a.needs === 'owner' ? 'An owner' : 'A manager'}</span></td>
+                    <td className={styles.hideSm}>{a.requested_by}<div className="muted small">{day(a.requested_at)}</div></td>
                   </tr>
                 ))}
               </tbody>
