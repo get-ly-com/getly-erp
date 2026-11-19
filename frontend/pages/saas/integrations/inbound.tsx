@@ -159,7 +159,7 @@ function InboundApp() {
   -H "Content-Type: application/json" \\
   -d '{"name": "Ada Lovelace", "email": "ada@example.com", "phone": "+44 20 7946 0000",
        "company": "Analytical Engines", "message": "Please call me", "utm_campaign": "autumn"}'`} />
-        <table>
+        <div className="table-wrap"><table>
           <thead><tr><th>Lead field</th><th>Names we look for</th></tr></thead>
           <tbody>
             <tr><td>Name</td><td className="muted">name, full_name, or first_name and last_name</td></tr>
@@ -170,7 +170,7 @@ function InboundApp() {
             <tr><td>Message</td><td className="muted">message, notes, comments, description</td></tr>
             <tr><td>Campaign</td><td className="muted">campaign, utm_campaign</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <p className="muted">
           Fields inside <code>data</code> or <code>fields</code> are read too. The answer is 201 for a new lead, 200 when it was added to an
           open lead, 422 when something is missing, 429 when there were too many and 404 when the address is wrong or turned off.

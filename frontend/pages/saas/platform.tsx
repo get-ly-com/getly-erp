@@ -86,14 +86,14 @@ function OverviewTab() {
           <div className={a.section}>
             <h2>Traction, week by week</h2>
             <p className="muted small" style={{ margin: 0 }}>The only numbers that matter during the freeze. Platform admins and demo companies are left out.</p>
-            <table className="table">
+            <div className="table-wrap"><table className="table">
               <thead><tr><th>Week of</th><th className="num">Waitlist</th><th className="num">Sign-ups</th><th className="num">Companies using it</th><th className="num">Invoices</th></tr></thead>
               <tbody>
                 {[...t].reverse().map((w) => (
                   <tr key={w.week}><td>{formatDate(w.week)}</td><td className="num">{w.waitlist}</td><td className="num">{w.signups}</td><td className="num">{w.active_companies}</td><td className="num">{w.invoices}</td></tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </div>
         </div>
       )}

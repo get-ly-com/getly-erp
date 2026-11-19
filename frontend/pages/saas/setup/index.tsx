@@ -32,7 +32,7 @@ function Wizard() {
   const { busy, run } = useSubmit();
   const [hasSample, setHasSample] = useState(false);
   useEffect(() => { rpc<boolean>('accounting', 'has_sample_data').then((v) => setHasSample(v === true)).catch(() => undefined); }, []);
-  const removeSample = () => run(async () => {
+  const removeSample = () => window.confirm('Remove all sample data? Your own records stay. This can’t be undone.') && run(async () => {
     try {
       const r = await rpc<{ left: number }>('accounting', 'remove_sample_data');
       setHasSample(r.left > 0);

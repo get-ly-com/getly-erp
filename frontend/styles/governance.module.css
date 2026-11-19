@@ -65,7 +65,7 @@
 
 /* Bars */
 .bars { display: flex; align-items: flex-end; gap: var(--s-2); height: 200px; padding-top: 22px; }
-.barCol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; min-width: 0; }
+.barCol { appearance: none; background: none; border: 0; padding: 0; cursor: default; color: inherit; font: inherit; border-radius: var(--r-xs); flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; min-width: 0; }
 .barStack { width: 100%; max-width: 40px; display: flex; flex-direction: column-reverse; border-radius: var(--r-xs) var(--r-xs) 0 0; overflow: hidden; min-height: 2px; background: var(--sunken); transition: height var(--dur-3) var(--ease-out); }
 .barStack > div { min-height: 1px; }
 .s1 { background: var(--series-1); }
@@ -105,3 +105,13 @@
 @media print {
   .noPrint { display: none !important; }
 }
+
+.barCol:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.barOn .barStack { filter: brightness(1.12); }
+.barOn .barLabel { color: var(--text); font-weight: 600; }
+.barStack > span { display: block; min-height: 1px; }
+.readout { margin: 0 0 var(--s-2); color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.5em; }
+.asTable { margin-top: var(--s-3); }
+.asTable summary { cursor: pointer; color: var(--accent); min-height: 44px; display: inline-flex; align-items: center; }
+.asTable .num, .asTable th.num { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { .barValue { display: none; } .bars { gap: 4px; } }

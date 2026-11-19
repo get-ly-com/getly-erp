@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ReactNode, useCallback, useEffect, useState } from 'react';
+import { KeyboardEvent, ReactNode, useCallback, useEffect, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import GovernanceNav from '@/components/GovernanceNav';
@@ -164,33 +164,64 @@ export function PersonSelect({ people, value, onChange, label = 'Owner', allowNo
 export const confirmDelete = (what: string) => typeof window !== 'undefined' && window.confirm(`Delete ${what}? This can’t be undone.`);
 
 // Monthly bars, stacked by series. values: [{label, parts: number[]}]
+// Hover or arrow keys read one period out; "Show as table" gives the same numbers as a list.
 export function Bars({ rows, series, format }: { rows: { label: string; parts: number[] }[]; series: string[]; format: (v: number) => string }) {
-  const max = Math.max(1, ...rows.map((r) => r.parts.reduce((a, b) => a + b, 0)));
-  const totals = rows.map((r) => ({ label: r.label, total: r.parts.reduce((a, b) => a + b, 0) }));
-  const sum = totals.reduce((a, b) => a + b.total, 0);
-  const peak = totals.reduce((a, b) => (b.total > a.total ? b : a), totals[0] || { label: '', total: 0 });
-  const summary = sum ? `${format(sum)} across ${rows.length} periods. Highest: ${peak.label} at ${format(peak.total)}.` : 'Nothing recorded in this period yet.';
+  const [at, setAt] = useState<number | null>(null);
+  const totals = rows.map((r) => r.parts.reduce((a, b) => a + b, 0));
+  const max = Math.max(1, ...totals);
+  const sum = totals.reduce((a, b) => a + b, 0);
+  const peakIndex = totals.reduce((best, t, i) => (t > totals[best] ? i : best), 0);
+  const summary = sum ? `${format(sum)} across ${rows.length} periods. Highest: ${rows[peakIndex]?.label} at ${format(totals[peakIndex])}.` : 'Nothing recorded in this period yet.';
+  const active = at !== null ? rows[at] : null;
+  const detail = active
+    ? `${active.label}: ${format(totals[at as number])}${series.length > 1 ? ` (${series.map((s, i) => `${s} ${format(active.parts[i] || 0)}`).join(', ')})` : ''}`
+    : summary;
+  const move = (i: number, e: KeyboardEvent<HTMLButtonElement>) => {
+    const k = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? rows.length - 1 : null;
+    if (k === null) return;
+    e.preventDefault();
+    (e.currentTarget.parentElement?.children[Math.max(0, Math.min(rows.length - 1, k))] as HTMLElement | undefined)?.focus();
+  };
   return (
-    <div role="group" aria-label={summary}>
-      <p className="muted" aria-live="polite">{summary}</p>
-      <div className={g.bars} aria-hidden="true">
-        {rows.map((r) => {
-          const total = r.parts.reduce((a, b) => a + b, 0);
-          return (
-            <div key={r.label} className={g.barCol} title={`${r.label}: ${format(total)}`}>
-              <span className={g.barValue}>{total ? format(total) : ''}</span>
-              <div className={g.barStack} style={{ height: `${(total / max) * 100}%` }}>
-                {r.parts.map((p, i) => p > 0 && <div key={i} className={g[`s${i + 1}`]} style={{ flexGrow: p }} />)}
-              </div>
-              <span className={g.barLabel}>{r.label}</span>
-            </div>
-          );
-        })}
-      </div>
+    <div>
+      <p className={g.readout} aria-live="polite">{detail}</p>
+      {rows.length > 0 && (
+        <div className={g.bars} role="list" aria-label="Use arrow keys to move between periods" onMouseLeave={() => setAt(null)}>
+          {rows.map((r, i) => {
+            const total = totals[i];
+            return (
+              <button key={r.label + i} type="button" role="listitem" className={`${g.barCol} ${at === i ? g.barOn : ''}`}
+                aria-label={`${r.label}: ${format(total)}`} tabIndex={i === (at ?? 0) ? 0 : -1}
+                onMouseEnter={() => setAt(i)} onFocus={() => setAt(i)} onBlur={() => setAt(null)} onKeyDown={(e) => move(i, e)}>
+                <span className={g.barValue} aria-hidden="true">{total ? format(total) : ''}</span>
+                <span className={g.barStack} style={{ height: `${(total / max) * 100}%` }} aria-hidden="true">
+                  {r.parts.map((p, j) => p > 0 && <span key={j} className={g[`s${j + 1}`]} style={{ flexGrow: p }} />)}
+                </span>
+                <span className={g.barLabel} aria-hidden="true">{r.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
       {series.length > 1 && (
         <div className={g.legend}>
-          {series.map((s, i) => <span key={s}><i className={g[`s${i + 1}`]} />{s}</span>)}
+          {series.map((s, i) => <span key={s}><i className={g[`s${i + 1}`]} aria-hidden="true" />{s}</span>)}
         </div>
+      )}
+      {rows.length > 0 && (
+        <details className={g.asTable}>
+          <summary>Show as table</summary>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Period</th>{series.length > 1 && series.map((s) => <th key={s} scope="col" className="num">{s}</th>)}<th scope="col" className="num">Total</th></tr></thead>
+              <tbody>
+                {rows.map((r, i) => (
+                  <tr key={r.label + i}><th scope="row">{r.label}</th>{series.length > 1 && series.map((s, j) => <td key={s} className="num">{format(r.parts[j] || 0)}</td>)}<td className="num">{format(totals[i])}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
       )}
     </div>
   );
