@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "country": "CN",
+  "name": "China",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "CNY",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "date_format": "YYYY-MM-DD",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Asia/Shanghai"
+  },
+  "gaap": {
+    "framework": "China Accounting Standards for Business Enterprises (CAS)",
+    "ifrs_status": "not_permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1001",
+      "name": "Cash on hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1002",
+      "name": "Bank deposits",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1012",
+      "name": "Other cash and bank balances",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1122",
+      "name": "Accounts receivable",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1123",
+      "name": "Advances to suppliers",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1221",
+      "name": "Other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1222",
+      "name": "Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "2221",
+      "name": "Input VAT recoverable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1405",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1601",
+      "name": "Fixed assets",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1602",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1701",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2202",
+      "name": "Accounts payable",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2203",
+      "name": "Advances from customers",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2211",
+      "name": "Employee compensation payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2214",
+      "name": "Social insurance payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2232",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2241",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2301",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2501",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "3001",
+      "name": "Paid-in capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3101",
+      "name": "Surplus reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "3103",
+      "name": "Retained earnings (undistributed profit)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "5001",
+      "name": "Main operating revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5301",
+      "name": "Interest income and other income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "6001",
+      "name": "Main operating costs",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6601",
+      "name": "Selling expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6602",
+      "name": "Administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6603",
+      "name": "Financial expenses (interest)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "6711",
+      "name": "Staff compensation expense",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6712",
+      "name": "Rent and utilities expense",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6801",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    },
+    {
+      "code": "6631",
+      "name": "Exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax (增值税)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 13,
+          "from": "2018-05-01"
+        },
+        {
+          "category": "standard",
+          "rate": 16,
+          "from": "2017-07-01"
+        },
+        {
+          "category": "standard",
+          "rate": 17,
+          "from": "2009-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 9,
+          "from": "2019-04-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 10,
+          "from": "2018-05-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 6,
+          "from": "2018-05-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2018-05-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2018-05-01"
+        }
+      ],
+      "registration_threshold": 5000000,
+      "filing_frequency": "monthly_or_quarterly",
+      "reverse_charge_b2b": false
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": 10,
+      "note": "Enterprise income tax WHT on China-source income of non-residents; reduced by treaty. Verify."
+    },
+    {
+      "service": "non_resident_royalties",
+      "rate": 10,
+      "note": "Verify treaty rates and current rules."
+    },
+    {
+      "service": "non_resident_dividends",
+      "rate": 10,
+      "note": "Verify treaty rates."
+    }
+  ],
+  "corporate_tax": {
+    "rate": 25,
+    "threshold": null,
+    "note": "Standard CIT rate 25%. Small low-profit enterprises get preferential reduced effective rates (e.g., 5% / 10% on taxable income tiers); thresholds and eligibility change yearly; verify."
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "Golden Tax System (金税四期) fapiao e-invoicing",
+    "from": null,
+    "format": "national e-fapiao (XML/OFD/PDF)",
+    "aggregator_supported": true
+  },
+  "invoice_requirements": [
+    "seller taxpayer ID (统一社会信用代码)",
+    "buyer name and taxpayer ID for VAT special invoice",
+    "tariff/item description",
+    "VAT rate and VAT amount shown separately",
+    "fapiao code and number",
+    "issuer chop/authorized signature (paper)"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Pension insurance",
+        "employer_pct": 16,
+        "employee_pct": 8
+      },
+      {
+        "name": "Medical insurance",
+        "employer_pct": 6,
+        "employee_pct": 2
+      },
+      {
+        "name": "Unemployment insurance",
+        "employer_pct": 0.5,
+        "employee_pct": 0.5
+      },
+      {
+        "name": "Work injury insurance",
+        "employer_pct": 0.16,
+        "employee_pct": 0
+      },
+      {
+        "name": "Maternity insurance",
+        "employer_pct": 0.8,
+        "employee_pct": 0
+      },
+      {
+        "name": "Housing provident fund",
+        "employer_pct": 5,
+        "employee_pct": 5
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "Individual income tax, progressive 3%-45% on comprehensive income (withheld by employer)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-10-01",
+      "name": "National Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "Bank-specific corporate bulk payment files (CSV/Excel)",
+      "SWIFT MT103",
+      "CIPS"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.chinatax.gov.cn",
+    "https://www.gov.cn",
+    "https://www.mof.gov.cn"
+  ],
+  "verify_notes": [
+    "Standard VAT: 13% current (since 2018-05-01 after 17%->16% 2017-07-01 and 16%->13% 2018-05-01 history); verify whether any 2026 changes apply. Note: the 2009 17% entry is the historical rate and the 2017-07-01 16% entry is a correction to be verified.",
+    "Reduced VAT 9% (basic necessities, agriculture, 2019-04-01) and 6% (services/modern services); 10% (2018-05-01 legacy rate) listed as historical only—verify.",
+    "Registration threshold 5,000,000 CNY is a general small-scale taxpayer annual sales threshold for classification (not a registration threshold); verify.",
+    "Lunar holidays (Spring Festival, Dragon Boat, Mid-Autumn, Qingming) omitted as lunar-calendar dependent; Spring Festival and others must be added from the State Council 2027 holiday notice (typically published late in year). Only fixed-date holidays included.",
+    "Corporate tax small-profit preferential rates not modeled in detail; threshold null because it is tiered and changes yearly.",
+    "Individual income tax brackets and social insurance rates vary by province and year; percentages shown are national typical bases and must be verified locally. Housing provident fund rates are employer-set within 5%-12%.",
+    "End-of-service: not applicable in China as a statutory severance concept; set to null (statutory economic compensation N+1 applies on termination but is not a fixed accrual).",
+    "Golden Tax IV e-invoicing mandate rollout is phased and region-specific; start date unknown, set to null; verify with STA.",
+    "Withholding rates for non-residents are statutory 10% but treaty-reduced rates apply; verify.",
+    "Accounting: CAS (not IFRS) required; COA codes are the standard Enterprise Accounting Standards chart numbering for key accounts; confirm with local practice."
+  ]
+}

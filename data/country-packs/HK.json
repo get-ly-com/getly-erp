@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "country": "HK",
+  "name": "Hong Kong",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "HKD",
+    "languages": [
+      "en",
+      "zh"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "04-01",
+    "week_start": "sunday",
+    "timezone": "Asia/Hong_Kong"
+  },
+  "gaap": {
+    "framework": "HKFRS (IFRS-equivalent)",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1001",
+      "name": "Cash at bank - HKD",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1002",
+      "name": "Cash at bank - foreign currency",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1003",
+      "name": "Petty cash",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Trade debtors",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Allowance for doubtful debts",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Prepayments and other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Input tax recoverable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventories",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1800",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1810",
+      "name": "Intangible assets (accumulated amortisation)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade creditors",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accruals",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries and wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "MPF contributions payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2400",
+      "name": "Profits tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Bank overdraft and short-term loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other payables and deposits received",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provision for long service payment",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Interest income and other income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and staff costs",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent, rates and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs (bank interest)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Profits tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [],
+  "withholding": [],
+  "corporate_tax": {
+    "rate": 8.25,
+    "threshold": 2000000,
+    "note": "Two-tier profits tax: 8.25% on first HKD 2,000,000 of assessable profits for corporations; 16.5% above. Unincorporated businesses: 7.5% / 15%. Verify threshold and rate for YA 2026/27."
+  },
+  "einvoicing": {
+    "mandate": "none",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "MPF (Mandatory Provident Fund)",
+        "employer_pct": 5,
+        "employee_pct": 5
+      }
+    ],
+    "end_of_service": "Long service payment (LSP) under Employment Ordinance; severance payment (SP); no fixed statutory end-of-service accrual",
+    "income_tax": "Salaries tax (progressive, employee-paid; employer withholding/filing obligations)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "The first day of January"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-07-01",
+      "name": "HKSAR Establishment Day"
+    },
+    {
+      "date": "2027-10-01",
+      "name": "National Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "First weekday after Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.ird.gov.hk",
+    "https://www.customs.gov.hk",
+    "https://www.mpfa.org.hk",
+    "https://www.labour.gov.hk",
+    "https://www.gov.hk/en/about/abouthk/holiday/"
+  ],
+  "verify_notes": [
+    "No VAT/GST in Hong Kong: taxes list left empty; no national sales tax either. Only indirect tax is excise duty on specified goods (liquor, tobacco, hydrocarbon oil, methyl alcohol) plus Hotel Accommodation Tax (not modelled).",
+    "Profits tax rates and two-tier threshold: verify current year of assessment (2026/27) and whether any changes apply.",
+    "Withholding tax: HK has no general WHT on services; royalties/interest/technical fees rates not entered - verify.",
+    "Payment file formats and IBAN usage not confirmed; HK does not use IBAN, FPS/ EPS formats unverified.",
+    "Holidays: 2027 Lunar New Year, Ching Ming, Buddha's Birthday, Tuen Ng, Mid-Autumn, Chung Yeung, Easter are lunar/solar-term based and omitted; Good Friday/Easter and Christmas-related dates should be verified (Dec 26 is the first weekday after Christmas; 2027-12-25 is a Saturday so 12-27 may be substitute day - verify).",
+    "Holiday 2027-01-01 is a Friday; 2027-05-01 is a Saturday, 2027-07-01 Thursday, 2027-10-01 Friday - statutory substitute holidays may apply; verify gazette.",
+    "Fiscal year: most companies use calendar year; 04-01 is only for government/ some entities - verify. Locale week_start set to sunday, verify.",
+    "einvoicing: no mandate; e-invoicing not in place per current knowledge - verify.",
+    "Payroll: MPF employer/employee 5% each subject to relevant income cap (HKD 30,000 monthly relevant income) - not modelled; LSP/SP eligibility details unverified."
+  ]
+}
