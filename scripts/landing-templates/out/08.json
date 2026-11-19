@@ -1368,7 +1368,7 @@
      "type": "hero",
      "heading": "Your food delivered hot, by riders who know your street",
      "text": "For restaurants, takeaways and cafes in [your area]. We deliver your orders, from our app or your own, at a fee you can actually work with.",
-     "button": "Join as a partner"
+     "button": "Start my partner sign-up"
     },
     {
      "type": "text",
@@ -1451,7 +1451,7 @@
      "type": "cta",
      "heading": "Talk to us first, sign later",
      "text": "Applying is free. Our partner team replies [within your response time] and you only start once you agree to the terms.",
-     "button": "Join as a partner"
+     "button": "Start my partner sign-up"
     },
     {
      "type": "form",
@@ -1463,7 +1463,7 @@
       "company",
       "message"
      ],
-     "button": "Join as a partner",
+     "button": "Start my partner sign-up",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
