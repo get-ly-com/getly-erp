@@ -1,0 +1,1137 @@
+{
+"sector": "manufacturing_4",
+"name": "Manufacturing & Industrial Production",
+"items": [
+{
+"code": "manufacturing_4.food_beverage_manufacturing",
+"name": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 2
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.meat_processing",
+"name": "Meat processing",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.poultry_processing",
+"name": "Poultry processing",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.seafood_processing",
+"name": "Seafood processing",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.dairy_manufacturing",
+"name": "Dairy manufacturing",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.cheese_production",
+"name": "Cheese production",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.milk_processing",
+"name": "Milk processing",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.bakery_products",
+"name": "Bakery products",
+"industry": "Food & Beverage Manufacturing",
+"pack": "bakery_catering",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.bread_production",
+"name": "Bread production",
+"industry": "Food & Beverage Manufacturing",
+"pack": "bakery_catering",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.confectionery",
+"name": "Confectionery",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.chocolate_manufacturing",
+"name": "Chocolate manufacturing",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.sugar_manufacturing",
+"name": "Sugar manufacturing",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.edible_oils",
+"name": "Edible oils",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.frozen_food",
+"name": "Frozen food",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.canned_food",
+"name": "Canned food",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.ready_made_meals",
+"name": "Ready-made meals",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.snacks",
+"name": "Snacks",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.baby_food",
+"name": "Baby food",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.bottled_water",
+"name": "Bottled water",
+"industry": "Food & Beverage Manufacturing",
+"pack": "beverage_bottling",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.soft_drinks",
+"name": "Soft drinks",
+"industry": "Food & Beverage Manufacturing",
+"pack": "beverage_bottling",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.juice_manufacturing",
+"name": "Juice manufacturing",
+"industry": "Food & Beverage Manufacturing",
+"pack": "beverage_bottling",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.coffee_processing",
+"name": "Coffee processing",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.tea_processing",
+"name": "Tea processing",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.food_ingredients",
+"name": "Food ingredients",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.food_beverage_manufacturing.food_additives",
+"name": "Food additives",
+"industry": "Food & Beverage Manufacturing",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "manufacturing_4.textiles_apparel",
+"name": "Textiles & Apparel",
+"pack": "garments",
+"level": 2
+},
+{
+"code": "manufacturing_4.textiles_apparel.textile_manufacturing",
+"name": "Textile manufacturing",
+"industry": "Textiles & Apparel",
+"pack": "garments",
+"level": 3
+},
+{
+"code": "manufacturing_4.textiles_apparel.yarn_production",
+"name": "Yarn production",
+"industry": "Textiles & Apparel",
+"pack": "garments",
+"level": 3
+},
+{
+"code": "manufacturing_4.textiles_apparel.fabric_production",
+"name": "Fabric production",
+"industry": "Textiles & Apparel",
+"pack": "garments",
+"level": 3
+},
+{
+"code": "manufacturing_4.textiles_apparel.knitting",
+"name": "Knitting",
+"industry": "Textiles & Apparel",
+"pack": "garments",
+"level": 3
+},
+{
+"code": "manufacturing_4.textiles_apparel.weaving",
+"name": "Weaving",
+"industry": "Textiles & Apparel",
+"pack": "garments",
+"level": 3
+},
+{
+"code": "manufacturing_4.textiles_apparel.dyeing_and_finishing",
+"name": "Dyeing and finishing",
+"industry": "Textiles & Apparel",
+"pack": "garments",
+"level": 3
+},
+{
+"code": "manufacturing_4.textiles_apparel.garment_manufacturing",
+"name": "Garment manufacturing",
+"industry": "Textiles & Apparel",
+"pack": "garments",
+"level": 3
+},
+{
+"code": "manufacturing_4.textiles_apparel.sportswear",
+"name": "Sportswear",
+"industry": "Textiles & Apparel",
+"pack": "garments",
+"level": 3
+},
+{
+"code": "manufacturing_4.textiles_apparel.workwear",
+"name": "Workwear",
+"industry": "Textiles & Apparel",
+"pack": "garments",
+"level": 3
+},
+{
+"code": "manufacturing_4.textiles_apparel.uniform_manufacturing",
+"name": "Uniform manufacturing",
+"industry": "Textiles & Apparel",
+"pack": "garments",
+"level": 3
+},
+{
+"code": "manufacturing_4.textiles_apparel.footwear_manufacturing",
+"name": "Footwear manufacturing",
+"industry": "Textiles & Apparel",
+"pack": "garments",
+"level": 3
+},
+{
+"code": "manufacturing_4.textiles_apparel.leather_goods",
+"name": "Leather goods",
+"industry": "Textiles & Apparel",
+"pack": "garments",
+"level": 3
+},
+{
+"code": "manufacturing_4.textiles_apparel.bags_and_luggage",
+"name": "Bags and luggage",
+"industry": "Textiles & Apparel",
+"pack": "garments",
+"level": 3
+},
+{
+"code": "manufacturing_4.textiles_apparel.home_textiles",
+"name": "Home textiles",
+"industry": "Textiles & Apparel",
+"pack": "garments",
+"level": 3
+},
+{
+"code": "manufacturing_4.textiles_apparel.technical_textiles",
+"name": "Technical textiles",
+"industry": "Textiles & Apparel",
+"pack": "garments",
+"level": 3
+},
+{
+"code": "manufacturing_4.chemical_manufacturing",
+"name": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 2
+},
+{
+"code": "manufacturing_4.chemical_manufacturing.industrial_chemicals",
+"name": "Industrial chemicals",
+"industry": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.chemical_manufacturing.basic_chemicals",
+"name": "Basic chemicals",
+"industry": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.chemical_manufacturing.petrochemicals",
+"name": "Petrochemicals",
+"industry": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.chemical_manufacturing.specialty_chemicals",
+"name": "Specialty chemicals",
+"industry": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.chemical_manufacturing.fertilizers",
+"name": "Fertilizers",
+"industry": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.chemical_manufacturing.agrochemicals",
+"name": "Agrochemicals",
+"industry": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.chemical_manufacturing.industrial_gases",
+"name": "Industrial gases",
+"industry": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.chemical_manufacturing.paints_and_coatings",
+"name": "Paints and coatings",
+"industry": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.chemical_manufacturing.adhesives",
+"name": "Adhesives",
+"industry": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.chemical_manufacturing.sealants",
+"name": "Sealants",
+"industry": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.chemical_manufacturing.detergents",
+"name": "Detergents",
+"industry": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.chemical_manufacturing.cleaning_chemicals",
+"name": "Cleaning chemicals",
+"industry": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.chemical_manufacturing.cosmetics_ingredients",
+"name": "Cosmetics ingredients",
+"industry": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.chemical_manufacturing.lubricants",
+"name": "Lubricants",
+"industry": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.chemical_manufacturing.synthetic_materials",
+"name": "Synthetic materials",
+"industry": "Chemical Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.pharmaceutical_medical_manufacturing",
+"name": "Pharmaceutical & Medical Manufacturing",
+"pack": "pharma_mfg",
+"level": 2
+},
+{
+"code": "manufacturing_4.pharmaceutical_medical_manufacturing.pharmaceutical_drugs",
+"name": "Pharmaceutical drugs",
+"industry": "Pharmaceutical & Medical Manufacturing",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.pharmaceutical_medical_manufacturing.generic_medicines",
+"name": "Generic medicines",
+"industry": "Pharmaceutical & Medical Manufacturing",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.pharmaceutical_medical_manufacturing.biotechnology_products",
+"name": "Biotechnology products",
+"industry": "Pharmaceutical & Medical Manufacturing",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.pharmaceutical_medical_manufacturing.vaccines",
+"name": "Vaccines",
+"industry": "Pharmaceutical & Medical Manufacturing",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.pharmaceutical_medical_manufacturing.active_pharmaceutical_ingredients",
+"name": "Active pharmaceutical ingredients",
+"industry": "Pharmaceutical & Medical Manufacturing",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.pharmaceutical_medical_manufacturing.medical_devices",
+"name": "Medical devices",
+"industry": "Pharmaceutical & Medical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.pharmaceutical_medical_manufacturing.diagnostic_equipment",
+"name": "Diagnostic equipment",
+"industry": "Pharmaceutical & Medical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.pharmaceutical_medical_manufacturing.surgical_instruments",
+"name": "Surgical instruments",
+"industry": "Pharmaceutical & Medical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.pharmaceutical_medical_manufacturing.hospital_equipment",
+"name": "Hospital equipment",
+"industry": "Pharmaceutical & Medical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.pharmaceutical_medical_manufacturing.dental_equipment",
+"name": "Dental equipment",
+"industry": "Pharmaceutical & Medical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.pharmaceutical_medical_manufacturing.orthopedic_implants",
+"name": "Orthopedic implants",
+"industry": "Pharmaceutical & Medical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.pharmaceutical_medical_manufacturing.prosthetics",
+"name": "Prosthetics",
+"industry": "Pharmaceutical & Medical Manufacturing",
+"pack": "make_to_order",
+"level": 3
+},
+{
+"code": "manufacturing_4.pharmaceutical_medical_manufacturing.medical_consumables",
+"name": "Medical consumables",
+"industry": "Pharmaceutical & Medical Manufacturing",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.automotive_manufacturing",
+"name": "Automotive Manufacturing",
+"pack": "manufacturing",
+"level": 2
+},
+{
+"code": "manufacturing_4.automotive_manufacturing.passenger_vehicles",
+"name": "Passenger vehicles",
+"industry": "Automotive Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.automotive_manufacturing.commercial_vehicles",
+"name": "Commercial vehicles",
+"industry": "Automotive Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.automotive_manufacturing.electric_vehicles",
+"name": "Electric vehicles",
+"industry": "Automotive Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.automotive_manufacturing.hybrid_vehicles",
+"name": "Hybrid vehicles",
+"industry": "Automotive Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.automotive_manufacturing.trucks",
+"name": "Trucks",
+"industry": "Automotive Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.automotive_manufacturing.buses",
+"name": "Buses",
+"industry": "Automotive Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.automotive_manufacturing.motorcycles",
+"name": "Motorcycles",
+"industry": "Automotive Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.automotive_manufacturing.automotive_engines",
+"name": "Automotive engines",
+"industry": "Automotive Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.automotive_manufacturing.automotive_batteries",
+"name": "Automotive batteries",
+"industry": "Automotive Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.automotive_manufacturing.auto_parts",
+"name": "Auto parts",
+"industry": "Automotive Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.automotive_manufacturing.tires",
+"name": "Tires",
+"industry": "Automotive Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.automotive_manufacturing.vehicle_electronics",
+"name": "Vehicle electronics",
+"industry": "Automotive Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.automotive_manufacturing.automotive_interiors",
+"name": "Automotive interiors",
+"industry": "Automotive Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.automotive_manufacturing.vehicle_assembly",
+"name": "Vehicle assembly",
+"industry": "Automotive Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.aerospace_defense_manufacturing",
+"name": "Aerospace & Defense Manufacturing",
+"pack": "manufacturing",
+"level": 2
+},
+{
+"code": "manufacturing_4.aerospace_defense_manufacturing.aircraft_manufacturing",
+"name": "Aircraft manufacturing",
+"industry": "Aerospace & Defense Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.aerospace_defense_manufacturing.aircraft_components",
+"name": "Aircraft components",
+"industry": "Aerospace & Defense Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.aerospace_defense_manufacturing.helicopters",
+"name": "Helicopters",
+"industry": "Aerospace & Defense Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.aerospace_defense_manufacturing.drones",
+"name": "Drones",
+"industry": "Aerospace & Defense Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.aerospace_defense_manufacturing.aerospace_engines",
+"name": "Aerospace engines",
+"industry": "Aerospace & Defense Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.aerospace_defense_manufacturing.spacecraft",
+"name": "Spacecraft",
+"industry": "Aerospace & Defense Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.aerospace_defense_manufacturing.satellites",
+"name": "Satellites",
+"industry": "Aerospace & Defense Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.aerospace_defense_manufacturing.avionics",
+"name": "Avionics",
+"industry": "Aerospace & Defense Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.aerospace_defense_manufacturing.defense_electronics",
+"name": "Defense electronics",
+"industry": "Aerospace & Defense Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.aerospace_defense_manufacturing.military_vehicles",
+"name": "Military vehicles",
+"industry": "Aerospace & Defense Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.aerospace_defense_manufacturing.naval_systems",
+"name": "Naval systems",
+"industry": "Aerospace & Defense Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.aerospace_defense_manufacturing.radar_systems",
+"name": "Radar systems",
+"industry": "Aerospace & Defense Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing",
+"name": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 2
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.semiconductor_manufacturing",
+"name": "Semiconductor manufacturing",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.microchips",
+"name": "Microchips",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.printed_circuit_boards",
+"name": "Printed circuit boards",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.consumer_electronics",
+"name": "Consumer electronics",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.computers",
+"name": "Computers",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.servers",
+"name": "Servers",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.smartphones",
+"name": "Smartphones",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.telecommunications_equipment",
+"name": "Telecommunications equipment",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.sensors",
+"name": "Sensors",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.industrial_electronics",
+"name": "Industrial electronics",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.batteries",
+"name": "Batteries",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.power_electronics",
+"name": "Power electronics",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.electrical_motors",
+"name": "Electrical motors",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.transformers",
+"name": "Transformers",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.cables_and_wiring",
+"name": "Cables and wiring",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.electronics_electrical_manufacturing.lighting_systems",
+"name": "Lighting systems",
+"industry": "Electronics & Electrical Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.industrial_machinery",
+"name": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 2
+},
+{
+"code": "manufacturing_4.industrial_machinery.agricultural_machinery",
+"name": "Agricultural machinery",
+"industry": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.industrial_machinery.construction_machinery",
+"name": "Construction machinery",
+"industry": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.industrial_machinery.mining_machinery",
+"name": "Mining machinery",
+"industry": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.industrial_machinery.manufacturing_machinery",
+"name": "Manufacturing machinery",
+"industry": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.industrial_machinery.packaging_machinery",
+"name": "Packaging machinery",
+"industry": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.industrial_machinery.textile_machinery",
+"name": "Textile machinery",
+"industry": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.industrial_machinery.food_processing_machinery",
+"name": "Food processing machinery",
+"industry": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.industrial_machinery.pumps",
+"name": "Pumps",
+"industry": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.industrial_machinery.compressors",
+"name": "Compressors",
+"industry": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.industrial_machinery.valves",
+"name": "Valves",
+"industry": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.industrial_machinery.hydraulic_systems",
+"name": "Hydraulic systems",
+"industry": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.industrial_machinery.pneumatic_systems",
+"name": "Pneumatic systems",
+"industry": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.industrial_machinery.robotics",
+"name": "Robotics",
+"industry": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.industrial_machinery.cnc_machinery",
+"name": "CNC machinery",
+"industry": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.industrial_machinery.industrial_automation",
+"name": "Industrial automation",
+"industry": "Industrial Machinery",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.construction_materials",
+"name": "Construction Materials",
+"pack": "process_mfg",
+"level": 2
+},
+{
+"code": "manufacturing_4.construction_materials.cement",
+"name": "Cement",
+"industry": "Construction Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.construction_materials.concrete",
+"name": "Concrete",
+"industry": "Construction Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.construction_materials.steel",
+"name": "Steel",
+"industry": "Construction Materials",
+"pack": "steel_fabrication",
+"level": 3
+},
+{
+"code": "manufacturing_4.construction_materials.aluminum",
+"name": "Aluminum",
+"industry": "Construction Materials",
+"pack": "steel_fabrication",
+"level": 3
+},
+{
+"code": "manufacturing_4.construction_materials.glass",
+"name": "Glass",
+"industry": "Construction Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.construction_materials.bricks",
+"name": "Bricks",
+"industry": "Construction Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.construction_materials.ceramics",
+"name": "Ceramics",
+"industry": "Construction Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.construction_materials.tiles",
+"name": "Tiles",
+"industry": "Construction Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.construction_materials.marble",
+"name": "Marble",
+"industry": "Construction Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.construction_materials.granite",
+"name": "Granite",
+"industry": "Construction Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.construction_materials.insulation",
+"name": "Insulation",
+"industry": "Construction Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.construction_materials.roofing_materials",
+"name": "Roofing materials",
+"industry": "Construction Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.construction_materials.pipes",
+"name": "Pipes",
+"industry": "Construction Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "manufacturing_4.construction_materials.building_chemicals",
+"name": "Building chemicals",
+"industry": "Construction Materials",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.other_manufacturing",
+"name": "Other Manufacturing",
+"pack": "manufacturing",
+"level": 2
+},
+{
+"code": "manufacturing_4.other_manufacturing.furniture",
+"name": "Furniture",
+"industry": "Other Manufacturing",
+"pack": "furniture",
+"level": 3
+},
+{
+"code": "manufacturing_4.other_manufacturing.home_appliances",
+"name": "Home appliances",
+"industry": "Other Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.other_manufacturing.office_equipment",
+"name": "Office equipment",
+"industry": "Other Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.other_manufacturing.paper_products",
+"name": "Paper products",
+"industry": "Other Manufacturing",
+"pack": "print_packaging",
+"level": 3
+},
+{
+"code": "manufacturing_4.other_manufacturing.packaging",
+"name": "Packaging",
+"industry": "Other Manufacturing",
+"pack": "print_packaging",
+"level": 3
+},
+{
+"code": "manufacturing_4.other_manufacturing.printing_products",
+"name": "Printing products",
+"industry": "Other Manufacturing",
+"pack": "print_packaging",
+"level": 3
+},
+{
+"code": "manufacturing_4.other_manufacturing.plastic_products",
+"name": "Plastic products",
+"industry": "Other Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.other_manufacturing.rubber_products",
+"name": "Rubber products",
+"industry": "Other Manufacturing",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "manufacturing_4.other_manufacturing.toys",
+"name": "Toys",
+"industry": "Other Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.other_manufacturing.musical_instruments",
+"name": "Musical instruments",
+"industry": "Other Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.other_manufacturing.jewelry",
+"name": "Jewelry",
+"industry": "Other Manufacturing",
+"pack": "jewellery_gold",
+"level": 3
+},
+{
+"code": "manufacturing_4.other_manufacturing.watches",
+"name": "Watches",
+"industry": "Other Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.other_manufacturing.sporting_goods",
+"name": "Sporting goods",
+"industry": "Other Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.other_manufacturing.household_products",
+"name": "Household products",
+"industry": "Other Manufacturing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "manufacturing_4.other_manufacturing.industrial_safety_equipment",
+"name": "Industrial safety equipment",
+"industry": "Other Manufacturing",
+"pack": "manufacturing",
+"level": 3
+}
+]
+}

@@ -1,0 +1,421 @@
+[
+  {
+    "country_code": "KR",
+    "country_name": "South Korea",
+    "tax_data": {
+      "vat": {
+        "standard_rate": 0.10,
+        "rates": [
+          {"rate": 0.10, "type": "standard"},
+          {"rate": 0.00, "type": "zero-rated", "applies_to": "exports"}
+        ],
+        "threshold": null,
+        "reverse_charge": false,
+        "filing_frequency": "quarterly",
+        "e_invoicing": {
+          "mandatory": true,
+          "system_name": "Electronic VAT Invoice System",
+          "threshold": 80000000,
+          "threshold_currency": "KRW"
+        }
+      },
+      "income_tax": {
+        "corporate_rate": 0.25,
+        "standard_withholding_rate": null,
+        "withholding_rates": {
+          "dividends": 0.10,
+          "interest": 0.14,
+          "royalties": 0.12,
+          "service_fees": null
+        }
+      },
+      "payroll": {
+        "employee_income_tax_rate": 0.06,
+        "employee_ssc_rate": 0.09,
+        "employer_ssc_rate": 0.09,
+        "total_ssc": 0.18,
+        "filing_frequency": "quarterly"
+      },
+      "confidence": "high",
+      "sources": [
+        "https://taxsummaries.pwc.com/republic-of-korea/corporate/taxes-on-corporate-income",
+        "https://www.hometax.go.kr"
+      ]
+    }
+  },
+  {
+    "country_code": "KY",
+    "country_name": "Cayman Islands",
+    "tax_data": {
+      "vat": {
+        "standard_rate": 0.00,
+        "rates": [],
+        "threshold": null,
+        "reverse_charge": false,
+        "filing_frequency": null,
+        "e_invoicing": {
+          "mandatory": false,
+          "system_name": null
+        }
+      },
+      "income_tax": {
+        "corporate_rate": 0.00,
+        "standard_withholding_rate": 0.00,
+        "withholding_rates": {
+          "dividends": 0.00,
+          "interest": 0.00,
+          "royalties": 0.00,
+          "service_fees": 0.00
+        }
+      },
+      "payroll": {
+        "employee_income_tax_rate": 0.00,
+        "employee_ssc_rate": null,
+        "employer_ssc_rate": null,
+        "total_ssc": null,
+        "filing_frequency": null
+      },
+      "confidence": "high",
+      "sources": [
+        "https://taxsummaries.pwc.com/cayman-islands/corporate/withholding-taxes"
+      ]
+    }
+  },
+  {
+    "country_code": "KZ",
+    "country_name": "Kazakhstan",
+    "tax_data": {
+      "vat": {
+        "standard_rate": 0.16,
+        "rates": [
+          {"rate": 0.16, "type": "standard", "effective_date": "2026-01-01"},
+          {"rate": 0.06, "type": "reduced", "applies_to": "qualified agricultural income"}
+        ],
+        "threshold": 10000,
+        "threshold_currency": "MCI",
+        "reverse_charge": true,
+        "filing_frequency": "monthly",
+        "e_invoicing": {
+          "mandatory": true,
+          "system_name": "EIIS (Electronic Invoicing Information System) / e-Tamga",
+          "note": "VAT prepayment linked to invoice issuance"
+        }
+      },
+      "income_tax": {
+        "corporate_rate": 0.20,
+        "standard_withholding_rate": 0.15,
+        "withholding_rates": {
+          "non_residents": 0.15
+        }
+      },
+      "payroll": {
+        "employee_income_tax_rate": 0.10,
+        "employee_ssc_rate": 0.105,
+        "employer_ssc_rate": 0.115,
+        "total_ssc": 0.215,
+        "filing_frequency": "monthly"
+      },
+      "confidence": "medium",
+      "sources": [
+        "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-kz/services/tax/documents/banners/ey-doing-business-in-kazakhstan-2024.pdf",
+        "https://www.vatupdate.com/2026/05/23/kazakhstan-advances-e-invoicing/",
+        "https://www.grantthornton.global/en/insights/indirect-tax-guide/indirect-tax---kazakhstan/"
+      ]
+    }
+  },
+  {
+    "country_code": "LA",
+    "country_name": "Laos",
+    "tax_data": {
+      "vat": {
+        "standard_rate": 0.10,
+        "rates": [
+          {"rate": 0.10, "type": "standard"},
+          {"rate": 0.00, "type": "zero-rated", "applies_to": "basic agricultural products, education, healthcare"}
+        ],
+        "threshold": 400000000,
+        "threshold_currency": "LAK",
+        "reverse_charge": false,
+        "filing_frequency": "quarterly",
+        "e_invoicing": {
+          "mandatory": false
+        }
+      },
+      "income_tax": {
+        "corporate_rate": 0.20,
+        "standard_withholding_rate": null,
+        "withholding_rates": {
+          "dividends": 0.10,
+          "interest": 0.10,
+          "royalties": 0.05
+        }
+      },
+      "payroll": {
+        "employee_income_tax_rate": 0.25,
+        "employee_ssc_rate": 0.055,
+        "employer_ssc_rate": 0.055,
+        "total_ssc": 0.11,
+        "filing_frequency": "annual"
+      },
+      "confidence": "medium",
+      "sources": [
+        "https://taxsummaries.pwc.com/lao-pdr",
+        "https://www.aseanbriefing.com/news/a-guide-to-taxation-in-laos/",
+        "https://taxatlas.io/country/laos"
+      ]
+    }
+  },
+  {
+    "country_code": "LB",
+    "country_name": "Lebanon",
+    "tax_data": {
+      "vat": {
+        "standard_rate": 0.11,
+        "rates": [
+          {"rate": 0.11, "type": "standard"},
+          {"rate": 0.12, "type": "proposed", "note": "Cabinet approved, not yet enacted"}
+        ],
+        "threshold": 5000000000,
+        "threshold_currency": "LBP",
+        "reverse_charge": false,
+        "filing_frequency": "quarterly",
+        "e_invoicing": {
+          "mandatory": false
+        }
+      },
+      "income_tax": {
+        "corporate_rate": 0.17,
+        "standard_withholding_rate": null,
+        "withholding_rates": {
+          "dividends": 0.10,
+          "interest": 0.07,
+          "non_residents_goods": 0.034,
+          "non_residents_services": 0.085
+        }
+      },
+      "payroll": {
+        "employee_income_tax_rate": 0.40,
+        "employee_ssc_rate": null,
+        "employer_ssc_rate": null,
+        "total_ssc": 0.21,
+        "filing_frequency": "quarterly"
+      },
+      "confidence": "medium",
+      "sources": [
+        "https://taxsummaries.pwc.com/lebanon/corporate/taxes-on-corporate-income",
+        "https://investinlebanon.gov.lb/en/doing_business/tax_system"
+      ]
+    }
+  },
+  {
+    "country_code": "LC",
+    "country_name": "Saint Lucia",
+    "tax_data": {
+      "vat": {
+        "standard_rate": 0.125,
+        "rates": [
+          {"rate": 0.125, "type": "standard"},
+          {"rate": 0.08, "type": "reduced", "applies_to": "hotel accommodations"},
+          {"rate": 0.00, "type": "zero-rated", "applies_to": "basic food, medicines, exports"}
+        ],
+        "threshold": 400000,
+        "threshold_currency": "XCD",
+        "reverse_charge": false,
+        "filing_frequency": "annual",
+        "e_invoicing": {
+          "mandatory": false
+        }
+      },
+      "income_tax": {
+        "corporate_rate": 0.30,
+        "standard_withholding_rate": null,
+        "withholding_rates": {
+          "non_residents": 0.25,
+          "interest": 0.15
+        }
+      },
+      "payroll": {
+        "employee_income_tax_rate": null,
+        "employee_ssc_rate": 0.08,
+        "employer_ssc_rate": 0.09,
+        "total_ssc": 0.17,
+        "filing_frequency": "annual"
+      },
+      "confidence": "medium",
+      "sources": [
+        "https://taxatlas.io/country/saint-lucia",
+        "https://gsl.org/en/taxes/saint-lucia/"
+      ]
+    }
+  },
+  {
+    "country_code": "LI",
+    "country_name": "Liechtenstein",
+    "tax_data": {
+      "vat": {
+        "standard_rate": 0.081,
+        "rates": [
+          {"rate": 0.081, "type": "standard"},
+          {"rate": 0.026, "type": "reduced"},
+          {"rate": 0.038, "type": "reduced"}
+        ],
+        "threshold": null,
+        "reverse_charge": false,
+        "filing_frequency": "annual",
+        "e_invoicing": {
+          "mandatory": false,
+          "note": "Follows Swiss e-invoicing rules"
+        }
+      },
+      "income_tax": {
+        "corporate_rate": 0.125,
+        "standard_withholding_rate": null,
+        "withholding_rates": {
+          "note": "Integrated with Swiss system"
+        }
+      },
+      "payroll": {
+        "employee_income_tax_rate": 0.224,
+        "employee_ssc_rate": 0.05,
+        "employer_ssc_rate": 0.08,
+        "total_ssc": 0.13,
+        "filing_frequency": "annual"
+      },
+      "confidence": "medium",
+      "sources": [
+        "https://taxatlas.io/country/liechtenstein",
+        "https://taxravens.com/en/liechtenstein",
+        "https://lawsupport.li/en/taxation-in-liechtenstein"
+      ]
+    }
+  },
+  {
+    "country_code": "LK",
+    "country_name": "Sri Lanka",
+    "tax_data": {
+      "vat": {
+        "standard_rate": 0.18,
+        "rates": [
+          {"rate": 0.18, "type": "standard", "effective_date": "2024-01-01"},
+          {"rate": 0.00, "type": "zero-rated", "applies_to": "exports"}
+        ],
+        "threshold": 60000000,
+        "threshold_currency": "LKR",
+        "reverse_charge": false,
+        "filing_frequency": "annual",
+        "e_invoicing": {
+          "mandatory": false,
+          "status": "pilot",
+          "system_name": "National e-Invoicing System",
+          "phase_1_launch": "2026-05-01",
+          "phase_1_scope": "export-oriented VAT-registered businesses",
+          "phase_2_target": "end-2026"
+        }
+      },
+      "income_tax": {
+        "corporate_rate": 0.30,
+        "standard_withholding_rate": null,
+        "withholding_rates": {
+          "interest_non_residents": 0.14,
+          "interest_residents": 0.05,
+          "note": "Conflicting: some sources cite 0.10 from April 2025"
+        }
+      },
+      "payroll": {
+        "employee_income_tax_rate": null,
+        "employee_ssc_rate": null,
+        "employer_ssc_rate": 0.11,
+        "total_ssc": null,
+        "filing_frequency": "annual"
+      },
+      "confidence": "medium-low",
+      "sources": [
+        "https://www.vatupdate.com/2026/05/22/briefing-document-podcast-e-invoicing-e-reporting-in-sri-lanka/",
+        "https://taxdo.com/resources/countries/ap/sri-lanka",
+        "https://lankataxclub.lk/tax-invoice-in-sri-lanka-a-comprehensive-guide/"
+      ]
+    }
+  },
+  {
+    "country_code": "LR",
+    "country_name": "Liberia",
+    "tax_data": {
+      "vat": {
+        "standard_rate": 0.15,
+        "rates": [
+          {"rate": 0.15, "type": "standard", "note": "Conflicting sources: 10%, 7%, or pending rollout"}
+        ],
+        "threshold": null,
+        "reverse_charge": false,
+        "filing_frequency": "annual",
+        "e_invoicing": {
+          "mandatory": false
+        }
+      },
+      "income_tax": {
+        "corporate_rate": 0.25,
+        "standard_withholding_rate": null,
+        "withholding_rates": {
+          "dividends": 0.15,
+          "interest": 0.15,
+          "royalties": 0.15,
+          "note": "Conflicting: some sources cite 0.10"
+        }
+      },
+      "payroll": {
+        "employee_income_tax_rate": 0.20,
+        "employee_ssc_rate": null,
+        "employer_ssc_rate": null,
+        "total_ssc": null,
+        "filing_frequency": "annual"
+      },
+      "confidence": "medium-low",
+      "sources": [
+        "https://taxsummaries.pwc.com/republic-of-liberia",
+        "https://gsl.org/en/taxes/liberia/"
+      ]
+    }
+  },
+  {
+    "country_code": "LS",
+    "country_name": "Lesotho",
+    "tax_data": {
+      "vat": {
+        "standard_rate": 0.145,
+        "rates": [
+          {"rate": 0.14, "type": "standard", "note": "Sources conflict: 14-15%"},
+          {"rate": 0.00, "type": "zero-rated", "applies_to": "exports, basic foods"}
+        ],
+        "threshold": 850000,
+        "threshold_currency": "LSL",
+        "threshold_note": "Conflicting: sources cite M850k or M2M",
+        "reverse_charge": false,
+        "filing_frequency": "monthly",
+        "e_invoicing": {
+          "mandatory": false
+        }
+      },
+      "income_tax": {
+        "corporate_rate": 0.25,
+        "standard_withholding_rate": null,
+        "withholding_rates": {
+          "non_residents_services": 0.25,
+          "non_residents_other": 0.10,
+          "residents": 0.05
+        }
+      },
+      "payroll": {
+        "employee_income_tax_rate": null,
+        "employee_ssc_rate": 0.055,
+        "employer_ssc_rate": 0.055,
+        "total_ssc": 0.11,
+        "filing_frequency": "quarterly"
+      },
+      "confidence": "medium-low",
+      "sources": [
+        "https://www.rsl.org.ls",
+        "https://www.hlbrl.com/hlb-lesotho-tax-guide/"
+      ]
+    }
+  }
+]

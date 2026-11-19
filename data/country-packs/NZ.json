@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "country": "NZ",
+  "name": "New Zealand",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "NZD",
+    "languages": [
+      "en",
+      "mi"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "04-01",
+    "week_start": "monday",
+    "timezone": "Pacific/Auckland"
+  },
+  "gaap": {
+    "framework": "NZ IFRS (XRB Standards, PBE IPSAS for public benefit entities)",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1000",
+      "name": "Bank - operating account",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1010",
+      "name": "Petty cash",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Accounts receivable",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Allowance for doubtful debts",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1200",
+      "name": "Prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1210",
+      "name": "GST receivable (input tax)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1300",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1590",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Accounts payable",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2110",
+      "name": "PAYE payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2120",
+      "name": "Holiday pay payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2130",
+      "name": "KiwiSaver employer contributions payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "GST payable (output tax)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Bank overdraft and short-term loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Term loans (non-current)",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Employee entitlements provision (long service)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4200",
+      "name": "Other income and gains",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs (interest expense)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "GST",
+      "name": "Goods and Services Tax",
+      "kind": "gst",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 15,
+          "from": "2010-10-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2010-10-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2010-10-01"
+        }
+      ],
+      "registration_threshold": 60000,
+      "filing_frequency": null,
+      "reverse_charge_b2b": false
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Resident withholding tax (contractors, RWT on interest/dividends/rent etc.)",
+      "rate": null,
+      "note": "Rates vary by recipient and income type; not set"
+    },
+    {
+      "service": "Non-resident contractors withholding tax",
+      "rate": 15,
+      "note": "Standard NRCWT rate; verify treaty and entity conditions"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 28,
+    "threshold": null,
+    "note": "Company tax rate; no separate SME threshold"
+  },
+  "einvoicing": {
+    "mandate": "none",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "Supplier name and GST registration number",
+    "Invoice date and unique number",
+    "Description of goods or services",
+    "Taxable value and GST amount (or GST-inclusive total for invoices under NZD 1,000)",
+    "Tax invoice label for registered supplier",
+    "Recipient identity for invoices over NZD 1,000"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "ACC earner levy (employee)",
+        "employee_pct": null,
+        "employer_pct": null
+      },
+      {
+        "name": "KiwiSaver employer contribution",
+        "employer_pct": 3,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "PAYE (tax codes, IRD scales)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-01-02",
+      "name": "Day after New Year's Day"
+    },
+    {
+      "date": "2027-02-06",
+      "name": "Waitangi Day"
+    },
+    {
+      "date": "2027-04-25",
+      "name": "ANZAC Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Boxing Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "ISO 20022 pain.001",
+      "BACS-style bulk file (bank-specific)"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.ird.govt.nz",
+    "https://www.xrb.govt.nz",
+    "https://www.acc.co.nz"
+  ],
+  "verify_notes": [
+    "GST standard rate 15% since 2010-10-01; confirm no change as of 2026-11-10.",
+    "Registration threshold NZD 60,000 annual turnover; confirm current figure.",
+    "Payroll: ACC earner levy rate and KiwiSaver employer contribution (3% minimum) need current-year verification.",
+    "Corporate tax 28% assumed; confirm no SME/small company rate change.",
+    "RWT and NRCWT rates set from memory; verify before use.",
+    "Mandate set to none: no NZ e-invoicing mandate known; Peppol is voluntary (verify).",
+    "Holidays are fixed-date only: Matariki (lunar-based public holiday, date set by Government annually, not in list), Easter, King's Birthday (first Monday of June), Labour Day (fourth Monday in October), and regional anniversaries (e.g. Auckland Anniversary) omitted; the 2027 Waitangi Day and ANZAC Day dates are fixed but Waitangi Day substitute rules apply if weekend.",
+    "Chart of accounts is a starter template, not an IRD-prescribed chart; NZ has no mandated statutory codes."
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "country": "KH",
+  "name": "Cambodia",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "KHR",
+    "languages": [
+      "km",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Asia/Phnom_Penh"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1111",
+      "name": "Cash on hand (KHR)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1112",
+      "name": "Bank accounts (USD/KHR)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1211",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1251",
+      "name": "Other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1252",
+      "name": "Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1253",
+      "name": "VAT recoverable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventories",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1800",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2011",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "National Social Security Fund payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "VAT payable (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2210",
+      "name": "Withholding tax payable",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2400",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Employee benefits provision (severance)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Revenue from sales and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs (interest)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 10,
+          "from": "2022-02-01"
+        },
+        {
+          "category": "standard",
+          "rate": 10,
+          "from": "1999-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "1999-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "1999-01-01"
+        }
+      ],
+      "registration_threshold": 2000000000,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Withholding on payments to residents (services/rent, general)",
+      "rate": 15,
+      "note": "Verify; rates vary by payment type and payee"
+    },
+    {
+      "service": "Withholding on payments to non-residents (services)",
+      "rate": 14,
+      "note": "Verify; treaty relief may apply"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 20,
+    "threshold": null,
+    "note": "Standard CIT rate; mining/petroleum and other sectors differ. Minimum tax applies."
+  },
+  "einvoicing": {
+    "mandate": "planned",
+    "system": "General Department of Taxation e-invoicing",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller TIN",
+    "invoice number and sequential series",
+    "invoice date",
+    "buyer name and address",
+    "buyer TIN for B2B",
+    "description of goods/services",
+    "quantity and unit price",
+    "VAT amount shown separately"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "NSSF - employment injury",
+        "employer_pct": 0.8,
+        "employee_pct": null
+      },
+      {
+        "name": "NSSF - healthcare",
+        "employer_pct": 2.6,
+        "employee_pct": 1.3
+      },
+      {
+        "name": "NSSF - pension",
+        "employer_pct": 2,
+        "employee_pct": 2
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "progressive monthly rates 0-20% (verify)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "International New Year"
+    },
+    {
+      "date": "2027-01-07",
+      "name": "Victory Day over Genocide"
+    },
+    {
+      "date": "2027-03-08",
+      "name": "International Women's Day"
+    },
+    {
+      "date": "2027-04-14",
+      "name": "Khmer New Year (Day 1 - verify dates)"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "International Labour Day"
+    },
+    {
+      "date": "2027-06-01",
+      "name": "International Children's Day"
+    },
+    {
+      "date": "2027-06-18",
+      "name": "Birthday of King Norodom Sihamoni"
+    },
+    {
+      "date": "2027-09-24",
+      "name": "Constitution Day"
+    },
+    {
+      "date": "2027-10-15",
+      "name": "Death Anniversary of King Father Norodom Sihanouk"
+    },
+    {
+      "date": "2027-10-23",
+      "name": "Paris Peace Accords Day"
+    },
+    {
+      "date": "2027-10-29",
+      "name": "Father King Norodom Sihanouk Birthday / Coronation Day"
+    },
+    {
+      "date": "2027-11-09",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-12-10",
+      "name": "Human Rights Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "SWIFT MT103",
+      "local bank CSV (verify)"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.tax.gov.kh",
+    "https://www.nbc.gov.kh",
+    "https://www.nssf.gov.kh"
+  ],
+  "verify_notes": [
+    "VAT registration threshold (KHR 2bn annual turnover) and standard 10% rate from 2022-02-01 need confirmation; the 1999 entry is a placeholder for the earlier period.",
+    "Dual-currency (KHR/USD) accounting and reporting currency rules need verification.",
+    "Khmer New Year and Pchum Ben, Chinese New Year, Visak Bochea, Meak Bochea, Royal Ploughing Day and Bon Om Touk are lunar/lunisolar and omitted; 2027 dates not confirmed; Khmer New Year shown as tentative.",
+    "Withholding rates (15% resident, 14% non-resident) and CIT 20% need confirmation against current Prakas.",
+    "NSSF contribution rates and cap/salary ceiling unverified; end-of-service/severance rules not confirmed.",
+    "E-invoicing mandate status, go-live date and system unknown.",
+    "Personal income tax brackets and filing frequency unverified.",
+    "Holiday list is tentative; government may shift dates by decree."
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "country": "DE",
+  "name": "Germany",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "EUR",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "date_format": "DD.MM.YYYY",
+    "number_format": "1.234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Europe/Berlin"
+  },
+  "gaap": {
+    "framework": "HGB",
+    "ifrs_status": "not_permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1000",
+      "name": "Bank accounts (Bank)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1010",
+      "name": "Cash on hand (Kasse)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade receivables (Forderungen aus Lieferungen und Leistungen)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1190",
+      "name": "Input VAT (Vorsteuer)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1210",
+      "name": "Other receivables (Sonstige Vermoegensgegenstaende)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Raw materials and supplies (Roh-, Hilfs- und Betriebsstoffe)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Technical equipment and machinery (Technische Anlagen und Maschinen)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1510",
+      "name": "Office and business equipment (Betriebs- und Geschaeftsausstattung)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1800",
+      "name": "Accumulated depreciation (Kumulierte Abschreibungen)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1900",
+      "name": "Intangible assets (Immaterielle Vermoegensgegenstaende)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Prepaid expenses (Aktive Rechnungsabgrenzung)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1700",
+      "name": "Other current assets (Sonstige Vermoegensgegenstaende kurzfristig)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables (Verbindlichkeiten aus Lieferungen und Leistungen)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "1776",
+      "name": "Output VAT (Umsatzsteuer)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "1780",
+      "name": "Wage and church tax payable (Lohn- und Kirchensteuer)",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "1755",
+      "name": "Social security payable (Sozialversicherung)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "1740",
+      "name": "Wages payable (Verbindlichkeiten aus Lohn und Gehalt)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "0980",
+      "name": "Accrued liabilities (Sonstige Rueckstellungen / Passive Rechnungsabgrenzung)",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "0300",
+      "name": "Provisions for pensions and similar obligations (Rueckstellungen fuer Pensionen)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "0320",
+      "name": "Income tax payable (Steuerrueckstellungen)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "0630",
+      "name": "Short-term bank loans (Kurzfristige Bankverbindlichkeiten)",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "0250",
+      "name": "Long-term bank loans (Verbindlichkeiten gegenueber Kreditinstituten)",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "0800",
+      "name": "Share capital (Gezeichnetes Kapital)",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "0840",
+      "name": "Capital reserves (Kapitalruecklage)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "0860",
+      "name": "Retained earnings (Gewinnruecklagen / Gewinnvortrag)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "8400",
+      "name": "Revenue (Umsatzerloese)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "3400",
+      "name": "Cost of materials / goods purchased (Materialaufwand)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "4000",
+      "name": "Salaries and wages (Loehne und Gehaelter)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "4130",
+      "name": "Social security employer contributions (Soziale Abgaben)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "4210",
+      "name": "Rent (Miete)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "4240",
+      "name": "Utilities (Energie / Nebenkosten)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "4800",
+      "name": "Other operating expenses (Sonstige betriebliche Aufwendungen)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "2650",
+      "name": "Other operating income (Sonstige betriebliche Ertraege)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "2100",
+      "name": "Interest and similar expenses (Zinsen und aehnliche Aufwendungen)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "2000x",
+      "name": "Income taxes (Steuern vom Einkommen und Ertrag)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "UST",
+      "name": "Umsatzsteuer (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 19,
+          "from": "2007-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 7,
+          "from": "2007-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2007-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2007-01-01"
+        }
+      ],
+      "registration_threshold": 22000,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": true
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Withholding tax on capital gains (Kapitalertragsteuer) — dividends/interest (general)",
+      "rate": 26.375,
+      "note": "25% plus 5.5% solidarity surcharge; church tax extra where applicable"
+    },
+    {
+      "service": "Construction services (Bauleistungen, Steuerabzug nach 48 EStG)",
+      "rate": 15,
+      "note": "Subcontractor withholding; verify exemptions and certificate rules"
+    },
+    {
+      "service": "Non-resident artist/sports fees",
+      "rate": 15,
+      "note": "Verify; general rate for foreign entertainers"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 15,
+    "threshold": null,
+    "note": "Körperschaftsteuer 15% plus solidarity surcharge 5.5% of CIT (effective ~15.825%); trade tax (Gewerbesteuer) extra, municipal, typically 7–17% effective depending on municipality; combined ~30%"
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "Germany e-invoicing (XRechnung / ZUGFeRD)",
+    "from": "2027-01-01",
+    "format": "XRechnung / ZUGFeRD 2.x",
+    "aggregator_supported": true
+  },
+  "invoice_requirements": [
+    "seller name and address",
+    "tax number or VAT ID (USt-IdNr.)",
+    "invoice date",
+    "sequential invoice number",
+    "delivery or service date",
+    "quantity and description",
+    "net amount, tax rate and tax amount per rate",
+    "gross total"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Pension insurance (Rentenversicherung)",
+        "employer_pct": 9.3,
+        "employee_pct": 9.3
+      },
+      {
+        "name": "Health insurance (Krankenversicherung, avg. Zusatzbeitrag incl.)",
+        "employer_pct": 7.3,
+        "employee_pct": 7.3
+      },
+      {
+        "name": "Long-term care (Pflegeversicherung)",
+        "employer_pct": 1.8,
+        "employee_pct": 1.8
+      },
+      {
+        "name": "Unemployment insurance (Arbeitslosenversicherung)",
+        "employer_pct": 1.3,
+        "employee_pct": 1.3
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "Lohnsteuer progressive, income tax class based (verify 2026 rates)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day (Neujahr)"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day (Tag der Arbeit)"
+    },
+    {
+      "date": "2027-10-03",
+      "name": "German Unity Day (Tag der Deutschen Einheit)"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day (1. Weihnachtstag)"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "St. Stephen's Day (2. Weihnachtstag)"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "SEPA pain.001 (XML)",
+      "SEPA pain.008 (direct debit)",
+      "DATEV (export)"
+    ],
+    "iban": true
+  },
+  "sources": [
+    "https://www.bundesfinanzministerium.de",
+    "https://www.bzst.de",
+    "https://www.gesetze-im-internet.de/ustg_1980/"
+  ],
+  "verify_notes": []
+}
