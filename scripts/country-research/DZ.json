@@ -1,0 +1,60 @@
+{
+ "country": "DZ",
+ "taxes": [
+  {
+   "code": "TVA",
+   "kind": "vat",
+   "name": "Taxe sur la valeur ajoutee",
+   "rates": [
+    {
+     "from": null,
+     "rate": 19,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 9,
+     "category": "reduced"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 26,
+  "note": "IBS 19% manufacturing; 23% construction, public works, hydraulics and certain tourism/thermal activities; 26% other activities.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "IRG withheld monthly by employer, remitted by 20th of following month. Annual bands DZD: 0-240,000 0%; 240,001-480,000 23%; 480,001-960,000 27%; 960,001-1,920,000 30%; 1,920,001-3,840,000 33%; >3,840,000 35%. 40% abatement on computed tax for salaried, capped DZD 1,500/month. LF 2026 left bands unchanged (secondary source).",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "CNAS",
+    "employee_pct": 9,
+    "employer_pct": 26
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/Algeria/Corporate/Taxes-on-corporate-income (IBS 19/23/26 via search snippet; direct fetch 404 on 2026-11-18)",
+  "https://taxsummaries.pwc.com/algeria/corporate/other-taxes (VAT 19/9, CNAS 26%/9% via search snippet; direct fetch 404)",
+  "https://zoomalgerie.com/fiscalite-entreprise-algerie-ibs-tva-dividendes-obligations/ (IBS rates; social total 34.5% conflicts)",
+  "https://www.vatupdate.com/2025/01/05/algeria-temporarily-slashes-vat-on-tourism-services-to-9-until-2027 (tourism 9% to 2027)",
+  "https://blog.avocats.deloitte.fr/algerie-les-principales-mesures-de-la-loi-de-finances-pour-2026/ (LF 2026 extends 9% VAT; seen via search only, checked 2026-11-18)",
+  "https://lesafriques.com/en/2026/11/irg-algeria-2026-brackets-rates-calculation/ (opened: IRG 2026 bands, 40% abatement cap 1,500/month; secondary, says verify with DGI; checked 2026-11-18)"
+ ],
+ "verify_notes": "Figures from search snippets of PwC; pages returned 404, so not read. CNAS total conflict 35% vs 34.5%. No official mfdgi.gov.dz page opened. 2nd pass 2026-11-18: PwC Algeria individual page also 404; no official or Big4 page opened confirming IBS/TVA/CNAS. Still missing: VAT filing frequency, IRG bands, WHT, CNAS split confirmation. 3rd pass 2026-11-18: IRG bands from opened 2026 secondary article (not official). Still unconfirmed by opened source: VAT filing frequency, WHT rates, CNAS split (search snippets give 26%/9%, one guide 9.5%). Kept medium.",
+ "confidence": "medium"
+}

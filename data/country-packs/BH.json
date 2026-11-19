@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "country": "BH",
+  "name": "Bahrain",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "BHD",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.567",
+    "fiscal_year_start": "01-01",
+    "week_start": "sunday",
+    "timezone": "Asia/Bahrain"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1100",
+      "name": "Cash and bank balances",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1110",
+      "name": "Current accounts with banks",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1210",
+      "name": "Allowance for doubtful debts",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Prepayments and other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Input VAT recoverable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventories",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1800",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1810",
+      "name": "Intangible assets, net of amortisation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries and wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Social insurance organisation payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "VAT payable (output tax)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank borrowings",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "End of service benefits provision",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Revenue from contracts with customers",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and staff costs",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 10,
+          "from": "2022-01-01"
+        },
+        {
+          "category": "standard",
+          "rate": 5,
+          "from": "2018-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2018-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2018-01-01"
+        }
+      ],
+      "registration_threshold": 37500,
+      "filing_frequency": "quarterly",
+      "reverse_charge_b2b": true
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Not confirmed; verify with NBR"
+    }
+  ],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "Bahrain has no general corporate income tax for most entities; Domestic Minimum Top-up Tax (15%) for MNE groups from 2025 - verify. Oil and gas companies taxed separately (rate unverified)."
+  },
+  "einvoicing": {
+    "mandate": "planned",
+    "system": "NBR e-invoicing",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller VAT number",
+    "buyer VAT number for B2B",
+    "tax invoice date and sequential number",
+    "tax rate and tax amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Social Insurance Organisation (GOSI) - Bahraini nationals only",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": "Labour Law 2012: 15 days basic pay per year for first 3 years, 1 month per year thereafter (verify)",
+    "income_tax": "none"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-12-16",
+      "name": "National Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "WPS SIF",
+      "SWIFT MT103"
+    ],
+    "iban": true
+  },
+  "sources": [
+    "https://www.nbr.gov.bh",
+    "https://www.sio.gov.bh",
+    "https://www.bahrain.bh"
+  ],
+  "verify_notes": [
+    "VAT: standard 10% from 2022-01-01 (previously 5% from 2018-01-01); confirm current rate as of 2026-11-10 and reduced/zero list.",
+    "VAT registration threshold BHD 37,500 taxable turnover - verify.",
+    "Corporate tax: no general CIT; DMTT 15% for large MNE groups from 2025 - verify scope and rate.",
+    "Withholding tax on non-resident services: not confirmed; left null.",
+    "E-invoicing: no confirmed mandate date; set to planned with null date - verify NBR.",
+    "Payroll: GOSI employer/employee contribution rates left null; verify current percentages.",
+    "EOSB rule description from memory of Labour Law 2012 - verify.",
+    "Holidays: only fixed-date ones included (New Year 1 Jan, National Day 16 Dec). Islamic holidays (Eid al-Fitr, Eid al-Adha, Ashura, Islamic New Year, Prophet's birthday) are lunar and omitted; Eid dates unconfirmed."
+  ]
+}

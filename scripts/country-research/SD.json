@@ -1,0 +1,56 @@
+{
+ "country": "SD",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 17,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 40,
+     "category": "telecom"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 35,
+  "note": "Conflicting: 35% cited by aggregators; Healy cites 0% agriculture, 10% industrial, 15% commercial/financial. Unresolved.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": null,
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://tradingeconomics.com/sudan/sales-tax-rate (VAT 17%, Dec 2025)",
+  "https://www.healyconsultants.com/sudan-company-registration/accounting-legal (sectoral BPT)",
+  "https://tradeportal.accio.gencat.cat/ca/mercats-potencials/sudan/invertir (telecom 40%)"
+ ],
+ "verify_notes": "VAT 17% consistent across secondary sources; Taxation Chamber not read. CIT conflicting (35% vs 10/15% sectoral). Payroll not researched.",
+ "confidence": "low"
+}

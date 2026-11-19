@@ -1,0 +1,37 @@
+{
+ "country": "GI",
+ "taxes": [],
+ "corporate_tax": {
+  "rate": 15,
+  "note": "15% from 1 Jul 2024 (was 12.5%); 20% utilities/energy providers and companies abusing a dominant position. No VAT. PwC describes a Transaction Tax (min 17%, transitional 15%/16%) tied to the EU-UK Gibraltar arrangement; entry into force not confirmed, so not modelled.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "PAYE. Two systems, taxpayer pays the lower: Allowances Based (14% first GBP 4,000, 17% next 12,000, 39% balance; taxable income up to GBP 11,450 exempt) or Gross Income Based (assessable up to 25k: 6%/20%/28% on 10k/7k/rest; above 25k: 16%/19%/25%/28%/25% on 17k/8k/15k/65k/rest). Tax year 2025/26.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Social insurance (employee 10% of gross, min GBP 14.34/wk max GBP 40.79/wk; employer 18%, min GBP 31.98/wk max GBP 56.22/wk)",
+    "employee_pct": 10,
+    "employer_pct": 18
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": null,
+ "sources": [
+  "https://taxsummaries.pwc.com/gibraltar/corporate/other-taxes (no VAT, Transaction Tax description, employer SI 18%; checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/gibraltar/corporate/taxes-on-corporate-income (CIT 15% from 1 Jul 2024, 20% utilities; checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/gibraltar/individual/other-taxes (explicit no VAT; SI employee 10% / employer 18% with weekly min/max; reviewed 22 Aug 2026; checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/gibraltar/individual/taxes-on-personal-income (PIT two systems and bands, tax year 2025/26; reviewed 22 Aug 2026; checked 2026-11-18)"
+ ],
+ "verify_notes": "Confirmed (PwC, reviewed Aug 2026): explicit statement there is no VAT in Gibraltar, CIT 15% (20% utilities), SI employee 10% / employer 18% with weekly caps, PIT bands for both systems. Still open: Transaction Tax entry into force (not modelled), fiscal_year_start (null), no e-invoicing mandate found, WHT not captured.",
+ "confidence": "high"
+}

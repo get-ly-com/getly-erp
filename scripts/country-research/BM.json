@@ -1,0 +1,36 @@
+{
+ "country": "BM",
+ "taxes": [],
+ "corporate_tax": {
+  "rate": 15,
+  "note": "15% Bermuda CIT applies only to in-scope MNE groups (revenue >= EUR 750m); otherwise 0%. No VAT or sales tax.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "No personal income tax. Payroll tax: employer pays 1%-9.5% by annual payroll band (9.75% exempt undertakings); employee marginal 0.25% to 12.5% (2026/27), capped BMD 1m remuneration; employer remits quarterly.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Contributory Pensions Fund (fixed BMD 39.25/week each side, not a %)",
+    "employee_pct": 0,
+    "employer_pct": 0
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates (no VAT, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/quick-charts/corporate-income-tax-cit-rates (CIT 15%/0%, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/bermuda/corporate/other-taxes (payroll tax bands, social insurance, no VAT, checked 2026-11-18)"
+ ],
+ "verify_notes": "All core figures from PwC (reviewed Oct 2026). No official gov.bm page opened. WHT none believed, not confirmed.",
+ "confidence": "high"
+}
