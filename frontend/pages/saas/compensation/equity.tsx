@@ -10,6 +10,8 @@ import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { Grant, useComp } from '@/lib/comp';
 import useSubmit from '@/lib/useSubmit';
+import Segmented from '@/components/ui/Segmented';
+import k from '@/styles/compensation.module.css';
 
 export default function CompEquity() {
   return <AppShell><Equity /></AppShell>;
@@ -24,6 +26,8 @@ function Equity() {
   const [price, setPrice] = useState('');
   const { busy, run } = useSubmit();
   const [openId, setOpenId] = useState<string | null>(null);
+  const [q, setQ] = useState('');
+  const [show, setShow] = useState<'active' | 'all'>('active');
 
   const save = (event: FormEvent) => {
     event.preventDefault();
@@ -93,6 +97,17 @@ function Equity() {
       </div>
 
       <ErrorNotice message={error} />
+      {(() => {
+        const soon = new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10);
+        const cliffOf = (g: Grant) => { const d = new Date(`${g.vesting_start}T00:00:00`); d.setMonth(d.getMonth() + Number(g.cliff_months)); return d.toISOString().slice(0, 10); };
+        const cliffs = active.filter((g) => { const c = cliffOf(g); return c >= today() && c <= soon; });
+        return cliffs.length > 0 && (
+          <div className={`card ${k.attention}`} role="note" aria-label="Coming up">
+            <strong>Coming up</strong>
+            <ul><li>{cliffs.map((g) => `${g.person} (${formatDate(cliffOf(g))})`).join(', ')} {cliffs.length === 1 ? 'reaches a vesting cliff' : 'reach vesting cliffs'} in the next 60 days. Their first block of units vests then.</li></ul>
+          </div>
+        );
+      })()}
 
       <div className="card">
         <p>Share price: <strong>{data.share_price === null ? 'not set' : money(data.share_price, cur)}</strong>
@@ -141,16 +156,22 @@ function Equity() {
         {data.grants.length === 0 ? (
           <EmptyState compact icon="money" title="No equity grants yet" line="Grants and their vesting appear here." />
         ) : (
-          <table>
-            <thead><tr><th>Employee</th><th>Type</th><th className="num">Units</th><th className="num">Vested</th><th>Schedule</th><th className="num">Value</th><th>Status</th><th /></tr></thead>
+          <>
+          <div className={k.listBar}>
+            <label className={k.search}><span className="sr-only">Search grants</span>
+              <input type="search" placeholder="Search employee" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+            <Segmented label="Show grants" size="sm" value={show} onChange={setShow} options={[{ value: 'active', label: `Active ${active.length}` }, { value: 'all', label: `All ${data.grants.length}` }]} />
+          </div>
+          <table className={k.collapse}>
+            <thead><tr><th>Employee</th><th className={k.lo}>Type</th><th className="num">Units</th><th className="num">Vested</th><th className={k.lo}>Schedule</th><th className="num">Value</th><th>Status</th><th /></tr></thead>
             <tbody>
-              {data.grants.map((g) => (
+              {data.grants.filter((g) => (show === 'all' || g.status === 'active') && g.person.toLowerCase().includes(q.trim().toLowerCase())).map((g) => (
                 <tr key={g.id} className={g.status === 'active' ? '' : 'muted'} tabIndex={0} style={{ cursor: 'pointer' }} aria-label={`Open ${g.person}'s grant`} onClick={(e) => { if (!(e.target as HTMLElement).closest('button, a, input, select')) { setOpenId(g.id); } }} onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); setOpenId(g.id); } }}>
                   <td>{g.person}</td>
-                  <td>{KIND[g.kind] || g.kind}{g.strike_price !== null && <span className="muted"> @ {money(g.strike_price, cur)}</span>}</td>
+                  <td className={k.lo}>{KIND[g.kind] || g.kind}{g.strike_price !== null && <span className="muted"> @ {money(g.strike_price, cur)}</span>}</td>
                   <td className="num">{units(g.units)}</td>
                   <td className="num">{units(g.vested)} <span className="muted">({Math.round((Number(g.vested) / Number(g.units)) * 100)}%)</span></td>
-                  <td>{formatDate(g.vesting_start)} · {g.cliff_months}-month cliff · {g.vesting_months} months</td>
+                  <td className={k.lo}>{formatDate(g.vesting_start)} · {g.cliff_months}-month cliff · {g.vesting_months} months</td>
                   <td className="num">{g.value === null ? '—' : money(g.value, cur)}</td>
                   <td><span className={`badge ${g.status === 'active' ? 'active' : 'cancelled'}`}>{g.status === 'active' ? 'Active' : 'Cancelled'}</span></td>
                   <td className="num">{data.can_edit && g.status === 'active' && <button type="button" className="ghost small" disabled={busy} onClick={() => cancel(g)}>Cancel</button>}</td>
@@ -158,6 +179,7 @@ function Equity() {
               ))}
             </tbody>
           </table>
+          </>
         )}
       </div>
 

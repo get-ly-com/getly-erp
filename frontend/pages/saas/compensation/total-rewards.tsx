@@ -7,6 +7,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { ShareBar } from '@/components/ui/DataViz';
 
 export default function TotalRewards() {
   return <AppShell><Statement /></AppShell>;
@@ -91,7 +92,7 @@ function Statement() {
             line={data.people.length ? 'Choose an employee above to see their statement.' : 'Your statement shows here once you have an employee record linked to your login.'} />
         </div>
       ) : (
-        <div className="card stack" style={{ maxWidth: 860, margin: '0 auto', width: '100%', padding: 32 }}>
+        <div className="card stack" style={{ maxWidth: 860, margin: '0 auto', width: '100%', padding: 'clamp(16px, 4vw, 32px)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', borderBottom: '1px solid var(--line)', paddingBottom: 16 }}>
             <div>
               <div className="muted small">{data.company}</div>
@@ -106,19 +107,8 @@ function Statement() {
             </div>
           </div>
 
-          <div aria-hidden="true">
-            {parts.map((p) => (
-              <div key={p.label} style={{ display: 'grid', gridTemplateColumns: '1fr 2fr auto', gap: 12, alignItems: 'center', margin: '6px 0' }}>
-                <span>{p.label}</span>
-                <div style={{ background: 'var(--line)', borderRadius: 4, height: 10 }}>
-                  <div style={{ width: `${total > 0 ? (p.value / total) * 100 : 0}%`, background: 'var(--accent)', height: 10, borderRadius: 4 }} />
-                </div>
-                <strong className="num">{money(p.value, cur)}</strong>
-              </div>
-            ))}
-          </div>
-
-          <p className="sr-only">Breakdown of {money(total, cur)}: {parts.map((p) => `${p.label} ${money(p.value, cur)} (${total > 0 ? Math.round((p.value / total) * 100) : 0}%)`).join(', ')}.</p>
+          <ShareBar title="How your rewards add up" total={total} fmt={(n) => money(n, cur)}
+            parts={parts.map((p, i) => ({ label: `${p.label} ${money(p.value, cur)}`, amount: p.value, tone: (['accent', 'good', 'warn', 'neutral'] as const)[i % 4] }))} />
 
           <section>
             <h3>Cash pay</h3>

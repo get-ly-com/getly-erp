@@ -11,6 +11,8 @@ import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { compaLabel, useComp } from '@/lib/comp';
 import useSubmit from '@/lib/useSubmit';
+import Segmented from '@/components/ui/Segmented';
+import k from '@/styles/compensation.module.css';
 
 export default function Compensation() {
   return <AppShell><PayBands /></AppShell>;
@@ -21,6 +23,8 @@ const BLANK = { id: '', code: '', name: '', rank: '', min: '', mid: '', max: '' 
 function PayBands() {
   const { data, error, setError, load } = useComp();
   const [form, setForm] = useState<typeof BLANK | null>(null);
+  const [q, setQ] = useState('');
+  const [show, setShow] = useState<'all' | 'outside' | 'ungraded'>('all');
   const { busy, run } = useSubmit();
   const [viewId, setViewId] = useState<string | null>(null);
 
@@ -72,7 +76,13 @@ function PayBands() {
   const viewed = data.people.find((p) => p.employee_id === viewId) || null;
   const graded = data.people.filter((p) => p.compa !== null);
   const avgCompa = graded.length ? graded.reduce((s, p) => s + Number(p.compa), 0) / graded.length : null;
-  const outside = data.people.filter((p) => p.annual && p.band_min !== null && (p.annual < Number(p.band_min) || p.annual > Number(p.band_max))).length;
+  const isOutside = (p: (typeof data.people)[number]) => !!p.annual && p.band_min !== null && (p.annual < Number(p.band_min) || p.annual > Number(p.band_max));
+  const outside = data.people.filter(isOutside).length;
+  const ungraded = data.people.filter((p) => !p.grade_id).length;
+  const below = data.people.filter((p) => isOutside(p) && p.annual! < Number(p.band_min)).length;
+  const needle = q.trim().toLowerCase();
+  const people = data.people.filter((p) => (show === 'all' || (show === 'outside' ? isOutside(p) : !p.grade_id))
+    && (!needle || `${p.name} ${p.job_title || ''} ${p.grade_code || ''}`.toLowerCase().includes(needle)));
 
   return (
     <div className="stack">
@@ -93,6 +103,16 @@ function PayBands() {
         <div className="card"><span className="stat-label">Outside their band</span><span className="stat-value">{outside}</span></div>
         <div className="card"><span className="stat-label">Grades</span><span className="stat-value">{data.grades.length}</span></div>
       </div>
+
+      {(outside > 0 || (ungraded > 0 && data.grades.length > 0)) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {outside > 0 && <li><b>{outside}</b> {outside === 1 ? 'person is' : 'people are'} paid outside their band{below ? `, ${below} below the minimum (a retention and fairness risk)` : ''}. <button type="button" className="link" onClick={() => setShow('outside')}>Show them</button></li>}
+            {ungraded > 0 && data.grades.length > 0 && <li><b>{ungraded}</b> {ungraded === 1 ? 'person has' : 'people have'} no grade, so their pay can’t be checked. <button type="button" className="link" onClick={() => setShow('ungraded')}>Place them</button></li>}
+          </ul>
+        </div>
+      )}
 
       {form && (
         <form className="card" onSubmit={save}>
@@ -147,10 +167,18 @@ function PayBands() {
         {data.people.length === 0 ? (
           <EmptyState compact icon="team" title="No employees yet" line="Add employees in HR, then place them in a grade here." action={{ label: 'Go to HR', href: '/saas/hr' }} />
         ) : (
-          <table>
-            <thead><tr><th>Employee</th><th>Grade</th><th className="num">Annual pay</th><th className="num">Band</th><th className="num">Compa-ratio</th><th className="num">In band</th></tr></thead>
+          <>
+          <div className={k.listBar}>
+            <label className={k.search}><span className="sr-only">Search people</span>
+              <input type="search" placeholder="Search name, title or grade" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+            <Segmented label="Show people" size="sm" value={show} onChange={setShow} options={[
+              { value: 'all', label: `All ${data.people.length}` }, { value: 'outside', label: `Outside band ${outside}` }, { value: 'ungraded', label: `No grade ${ungraded}` }]} />
+          </div>
+          {people.length === 0 ? <EmptyState compact icon="search" title="Nobody matches" line="Try another search or show everyone." action={{ label: 'Clear filters', onClick: () => { setQ(''); setShow('all'); } }} /> : (
+          <table className={k.collapse}>
+            <thead><tr><th>Employee</th><th>Grade</th><th className="num">Annual pay</th><th className={`num ${k.lo}`}>Band</th><th className="num">Compa-ratio</th><th className="num">In band</th></tr></thead>
             <tbody>
-              {data.people.map((p) => (
+              {people.map((p) => (
                 <tr key={p.employee_id}>
                   <td><button type="button" className="link" onClick={() => setViewId(p.employee_id)} aria-label={`Open pay details for ${p.name}`}>{p.name}</button> <span className="muted">{p.job_title || ''}</span></td>
                   <td>
@@ -162,13 +190,15 @@ function PayBands() {
                     ) : (p.grade_code || '—')}
                   </td>
                   <td className="num">{p.annual ? money(p.annual, cur) : <span className="muted">No pay set</span>}</td>
-                  <td className="num">{p.band_min === null ? '—' : `${money(p.band_min, cur)} – ${money(p.band_max, cur)}`}</td>
+                  <td className={`num ${k.lo}`}>{p.band_min === null ? '—' : `${money(p.band_min, cur)} – ${money(p.band_max, cur)}`}</td>
                   <td className="num">{compaLabel(p.compa === null ? null : Number(p.compa))}</td>
-                  <td className="num">{p.penetration === null ? '—' : <span className={`badge ${Number(p.penetration) < 0 || Number(p.penetration) > 1 ? 'overdue' : 'active'}`}>{Math.round(Number(p.penetration) * 100)}%</span>}</td>
+                  <td className="num">{p.penetration === null ? '—' : <span className={`badge ${Number(p.penetration) < 0 || Number(p.penetration) > 1 ? 'overdue' : 'active'}`}>{Number(p.penetration) < 0 ? 'Below ' : Number(p.penetration) > 1 ? 'Above ' : ''}{Math.round(Number(p.penetration) * 100)}%</span>}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          )}
+          </>
         )}
         <p className="muted">Pay comes from each employee's HR record. "In band" shows where pay sits between the minimum (0%) and maximum (100%).</p>
       </div>

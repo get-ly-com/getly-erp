@@ -8,6 +8,8 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { CompareBars } from '@/components/ui/DataViz';
+import k from '@/styles/compensation.module.css';
 
 export default function CompReviews() {
   return <AppShell><Reviews /></AppShell>;
@@ -151,6 +153,25 @@ function Reviews() {
                 </div>
               )}
               {data.proposals.length > 0 && (
+                <CompareBars rows={[
+                  { label: 'Pay rise budget used', pct: budget ? (increase / budget) * 100 : 0, tone: increase > budget + 0.005 ? 'danger' : 'good' },
+                  { label: 'Bonus budget used', pct: bonusBudget ? (bonuses / bonusBudget) * 100 : 0, tone: bonuses > bonusBudget + 0.005 ? 'danger' : 'good' },
+                ]} />
+              )}
+              {planning && (() => {
+                const unrated = data.proposals.filter((p) => !p.rating).length;
+                const over = increase > budget + 0.005 || bonuses > bonusBudget + 0.005;
+                return (unrated > 0 || over) && (
+                  <div className={k.attention} role="note" aria-label="Before you approve" style={{ paddingLeft: 'var(--s-3)' }}>
+                    <strong>Before you approve</strong>
+                    <ul>
+                      {unrated > 0 && <li><b>{unrated}</b> {unrated === 1 ? 'person has' : 'people have'} no rating yet.</li>}
+                      {over && <li>Proposals are over budget. Lower merit or bonus amounts, or reapply suggestions.</li>}
+                    </ul>
+                  </div>
+                );
+              })()}
+              {data.proposals.length > 0 && (
                 <p aria-live="polite" className="small">
                   Pay rises <strong>{money(increase, cur)}</strong> of {money(budget, cur)} budget ({payroll ? ((increase / payroll) * 100).toFixed(2) : '0'}% of payroll)
                   {' · '}bonuses <strong>{money(bonuses, cur)}</strong> of {money(bonusBudget, cur)}
@@ -185,8 +206,8 @@ function Reviews() {
 
       {cycle && data.proposals.length > 0 && (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Employee</th><th className="num">Current</th><th className="num">Compa</th><th>Rating</th><th className="num">Merit %</th><th className="num">New pay</th><th className="num">Bonus</th><th>Comment</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Employee</th><th className="num">Current</th><th className={`num ${k.lo}`}>Compa</th><th>Rating</th><th className="num">Merit %</th><th className="num">New pay</th><th className="num">Bonus</th><th className={k.lo}>Comment</th><th /></tr></thead>
             <tbody>
               {data.proposals.map((p) => {
                 const e = editOf(p);
@@ -195,7 +216,7 @@ function Reviews() {
                   <tr key={p.id}>
                     <td>{p.name}{p.last_error && <ErrorNotice message={p.last_error} />}</td>
                     <td className="num">{money(p.current_amount, cur)}{p.pay_type === 'hourly' && '/h'}</td>
-                    <td className="num">{p.compa_before === null ? '—' : Number(p.compa_before).toFixed(2)}</td>
+                    <td className={`num ${k.lo}`}>{p.compa_before === null ? '—' : Number(p.compa_before).toFixed(2)}</td>
                     <td>
                       {planning ? (
                         <select aria-label={`Rating for ${p.name}`} value={e.rating} onChange={(ev) => setEdits({ ...edits, [p.id]: { ...e, rating: ev.target.value } })}>
@@ -215,12 +236,12 @@ function Reviews() {
                         <input aria-label={`Bonus for ${p.name}`} type="number" min="0" step="any" style={{ width: 96 }} value={e.bonus} onChange={(ev) => setEdits({ ...edits, [p.id]: { ...e, bonus: ev.target.value } })} />
                       ) : money(p.bonus_amount, cur)}
                     </td>
-                    <td>
+                    <td className={k.lo}>
                       {planning ? (
                         <input aria-label={`Comment for ${p.name}`} maxLength={500} value={e.comment} onChange={(ev) => setEdits({ ...edits, [p.id]: { ...e, comment: ev.target.value } })} />
                       ) : <span className="muted">{p.comment || ''}</span>}
                     </td>
-                    <td className="num">{planning && dirty && <button type="button" className="primary small" disabled={busy} onClick={() => saveRow(p)}>Save</button>}</td>
+                    <td className="num">{planning && dirty && <button type="button" className="small" disabled={busy} onClick={() => saveRow(p)}>Save</button>}</td>
                   </tr>
                 );
               })}
