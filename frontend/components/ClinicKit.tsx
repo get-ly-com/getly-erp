@@ -1,5 +1,6 @@
 import { ReactNode, useEffect, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
 
@@ -23,7 +24,7 @@ export const clinic = <T = any>(name: string, params: Record<string, unknown> = 
 export function useClinicOverview() {
   const [overview, setOverview] = useState<ClinicOverview | null>(null);
   const [error, setError] = useState('');
-  const load = () => clinic<ClinicOverview>('overview').then(setOverview).catch((err) => setError(err.message));
+  const load = () => clinic<ClinicOverview>('overview').then((o) => { setOverview(o); setError(''); }).catch((err) => setError(err.message));
   useEffect(() => {
     load();
   }, []);
@@ -31,9 +32,9 @@ export function useClinicOverview() {
 }
 
 // Shows a friendly "ask for access" panel when the person has no clinical grant
-export function ClinicGate({ overview, error, children }: { overview: ClinicOverview | null; error: string; children: ReactNode }) {
-  if (error) return <p className="error">{error}</p>;
-  if (!overview) return <div className="card"><SkeletonTable rows={5} columns={4} /></div>;
+export function ClinicGate({ overview, error, children, reload }: { overview: ClinicOverview | null; error: string; children: ReactNode; reload?: () => void }) {
+  if (error) return <ErrorNotice title="Patient records didn’t load" message={error} onRetry={reload || (() => window.location.reload())} />;
+  if (!overview) return <div className="card" role="status" aria-label="Loading patient records"><SkeletonTable rows={5} columns={4} /></div>;
   if (!overview.level) {
     return (
       <div className="card">

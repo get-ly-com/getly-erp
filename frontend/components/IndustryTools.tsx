@@ -1,5 +1,6 @@
 import { ReactNode, useCallback, useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
+import { tabKeys } from '@/components/SectorKit';
 import { rpc } from '@/lib/db';
 
 // Small shared pieces for the industry tool pages (hotel chain, media, telecom).
@@ -33,9 +34,9 @@ export async function act<T = any>(schema: string, name: string, params: Record<
 
 export function Tabs({ tabs, value, onChange, label }: { tabs: [string, string][]; value: string; onChange: (k: any) => void; label: string }) {
   return (
-    <div className="tabs" role="tablist" aria-label={label}>
+    <div className="tabs" role="tablist" aria-label={label} onKeyDown={tabKeys(tabs.map(([k]) => k), value, onChange)}>
       {tabs.map(([key, text]) => (
-        <button key={key} type="button" role="tab" aria-selected={value === key} className={value === key ? 'active' : ''} onClick={() => onChange(key)}>{text}</button>
+        <button key={key} type="button" role="tab" aria-selected={value === key} tabIndex={value === key ? 0 : -1} className={value === key ? 'active' : ''} onClick={() => onChange(key)}>{text}</button>
       ))}
     </div>
   );

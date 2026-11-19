@@ -2,6 +2,7 @@ import { FormEvent, ReactNode, useEffect, useState } from 'react';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import { tabKeys } from '@/components/SectorKit';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -39,8 +40,8 @@ export function useAct(reload?: () => Promise<any>) {
 
 export function Tabs<T extends string>({ tabs, tab, setTab, label }: { tabs: [T, string][]; tab: T; setTab: (t: any) => void; label: string }) {
   return (
-    <div className="tabs" role="tablist" aria-label={label}>
-      {tabs.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
+    <div className="tabs" role="tablist" aria-label={label} onKeyDown={tabKeys(tabs.map(([k]) => k), tab, setTab)}>
+      {tabs.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} tabIndex={tab === k ? 0 : -1} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
     </div>
   );
 }

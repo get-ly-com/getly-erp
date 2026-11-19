@@ -1,5 +1,5 @@
-import { ReactNode } from 'react';
-import EmptyState from '@/components/EmptyState';
+import { KeyboardEvent, ReactNode } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { qrSvgPath } from '@/lib/qr';
 
@@ -26,19 +26,31 @@ export function MethodSelect({ value, onChange, label = 'Paid by' }: { value: st
   );
 }
 
+// Arrow keys, Home and End move between tabs (WAI-ARIA tabs pattern); only the chosen tab is in the Tab order.
+export const tabKeys = (keys: string[], value: string, onChange: (v: any) => void) => (event: KeyboardEvent<HTMLDivElement>) => {
+  const at = Math.max(0, keys.indexOf(value));
+  const next = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? (at + 1) % keys.length
+    : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? (at - 1 + keys.length) % keys.length
+    : event.key === 'Home' ? 0 : event.key === 'End' ? keys.length - 1 : -1;
+  if (next < 0) return;
+  event.preventDefault();
+  onChange(keys[next]);
+  event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+};
+
 export function Tabs<T extends string>({ value, onChange, tabs, label }: { value: T; onChange: (v: any) => void; tabs: [string, string][]; label: string }) {
   return (
-    <div className="tabs" role="tablist" aria-label={label}>
+    <div className="tabs" role="tablist" aria-label={label} onKeyDown={tabKeys(tabs.map(([k]) => k), value, onChange)}>
       {tabs.map(([k, l]) => (
-        <button key={k} type="button" role="tab" aria-selected={value === k} className={`always ${value === k ? 'active' : ''}`} onClick={() => onChange(k as T)}>{l}</button>
+        <button key={k} type="button" role="tab" aria-selected={value === k} tabIndex={value === k ? 0 : -1} className={`always ${value === k ? 'active' : ''}`} onClick={() => onChange(k as T)}>{l}</button>
       ))}
     </div>
   );
 }
 
 export function LoadState({ error, data, reload, what, children }: { error: string; data: any; reload: () => void; what: string; children: ReactNode }) {
-  if (error) return <div className="card"><EmptyState icon="error" title={`${what} didn’t load`} line={error} action={{ label: 'Try again', onClick: reload }} /></div>;
-  if (!data) return <SkeletonTable rows={5} columns={5} />;
+  if (error) return <ErrorNotice title={`${what} didn’t load`} message={error} onRetry={reload} />;
+  if (!data) return <div role="status" aria-label={`Loading ${what.toLowerCase()}`}><SkeletonTable rows={5} columns={5} /></div>;
   return <>{children}</>;
 }
 

@@ -1,6 +1,9 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { FilterPills, PageHead } from '@/components/AccountingKit';
+import { FilterPills, PageHead, rowOpener } from '@/components/AccountingKit';
+import ErrorNotice from '@/components/ErrorNotice';
+import Stat from '@/components/ui/Stat';
+import x from '@/styles/industryScreens.module.css';
 import AppShell from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -24,7 +27,7 @@ export default function Records() {
 type Field = { key: string; label: string; type: 'text' | 'longtext' | 'number' | 'date' | 'datetime' | 'check' | 'select'; options?: string[]; required?: boolean };
 type RecType = { code: string; name: string; link: 'customer' | 'item' | 'none'; sign: boolean; photos: boolean; fields: Field[];
   balance?: { in?: string; out: string; label: string }; delta?: { field: string; label: string }; pack_name: string };
-type Status = 'all' | 'open' | 'done' | 'failed' | 'cancelled';
+type Status = 'all' | 'late' | 'open' | 'done' | 'failed' | 'cancelled';
 const STATUS: Record<string, string> = { open: 'Open', done: 'Done', failed: 'Failed', cancelled: 'Cancelled' };
 const BUCKET = 'industry-records';
 
@@ -49,7 +52,7 @@ function RecordsApp() {
   const [importing, setImporting] = useState(false);
   const { busy, run } = useSubmit();
 
-  useEffect(() => {
+  const boot = () => {
     rpc('commerce', 'ir_start').then((data) => {
       setStart(data);
       const fromUrl = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('type') : null;
@@ -57,7 +60,16 @@ function RecordsApp() {
       if (first) setType(first.code);
       setError('');
     }).catch((err) => setError(err.message));
-  }, []);
+  };
+  useEffect(boot, []);
+  // Keep the chosen record type in the address so the screen can be bookmarked and shared.
+  useEffect(() => {
+    if (!type || typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('type') === type) return;
+    url.searchParams.set('type', type);
+    window.history.replaceState(window.history.state, '', url.toString());
+  }, [type]);
 
   const rt: RecType | undefined = useMemo(() => (start?.types || []).find((t: RecType) => t.code === type), [start, type]);
 
@@ -72,7 +84,15 @@ function RecordsApp() {
   useEffect(() => { setRows(null); load(); }, [type]);
   useEffect(() => { const t = setTimeout(load, 300); return () => clearTimeout(t); }, [search]);
 
-  const shown = (rows || []).filter((r) => status === 'all' || r.status === status);
+  const today = new Date().toISOString().slice(0, 10);
+  const isLate = (r: any) => r.status === 'open' && !!r.due_on && String(r.due_on).slice(0, 10) < today;
+  const lateCount = (rows || []).filter(isLate).length;
+  const openCount = (rows || []).filter((r) => r.status === 'open').length;
+  const failedCount = (rows || []).filter((r) => r.status === 'failed').length;
+  const unsigned = rt?.sign ? (rows || []).filter((r) => r.status === 'done' && !r.locked).length : 0;
+  const shown = (rows || []).filter((r) => status === 'all' || (status === 'late' ? isLate(r) : r.status === status));
+  const filtered = !!search || status !== 'all';
+  const clearFilters = () => { setSearch(''); setStatus('all'); };
   const open = (rows || []).find((r) => r.id === openId) || null;
   const canEdit = !!start?.can_edit;
 
@@ -111,7 +131,16 @@ function RecordsApp() {
         {canEdit && rt && <button onClick={() => setImporting(true)}>Import CSV</button>}
         {canEdit && rt && <button className="primary" onClick={() => setEditing({ status: 'open', data: {} })}>New {rt.name.toLowerCase()}</button>}
       </PageHead>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice title="Records didn’t load" message={error} onRetry={() => { setError(''); if (start) load(); else boot(); }} />}
+
+      {rt && rows && rows.length > 0 && (
+        <section className={x.attention} aria-label="What needs attention">
+          <Stat label="Past due" value={lateCount} tone={lateCount ? 'bad' : 'good'} note={lateCount ? 'Open past their due date' : 'Nothing overdue'} />
+          <Stat label="Open" value={openCount} note="Still to finish" />
+          {failedCount > 0 && <Stat label="Failed" value={failedCount} tone="bad" note="Need follow-up" />}
+          {rt.sign && <Stat label="Done, not signed" value={unsigned} tone={unsigned ? 'warn' : undefined} note={unsigned ? 'Sign to lock them' : 'All signed'} />}
+        </section>
+      )}
 
       {(start?.types || []).length > 1 && (
         <label className="field" style={{ maxWidth: 360 }}>Record type
@@ -128,35 +157,36 @@ function RecordsApp() {
         <div className="card table-wrap">
           <h2>{rt.balance.label}</h2>
           <table><thead><tr><th>{rt.link === 'item' ? 'Item' : 'Customer'}</th><th className="num">Total</th></tr></thead>
-            <tbody>{balances.map((b) => <tr key={b.customer_id}><td>{b.customer}</td><td className="num"><strong>{b.balance}</strong></td></tr>)}</tbody></table>
+            <tbody>{balances.map((b) => <tr key={b.customer_id}><td>{b.customer}</td><td className={`num ${x.num}`}><strong>{Number(b.balance).toLocaleString()}</strong></td></tr>)}</tbody></table>
         </div>
       )}
 
       {rt?.delta && <TariffPanel rt={rt} canEdit={canEdit} onBilled={load} />}
 
-      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-        <input type="search" placeholder="Search records" aria-label="Search records" value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 280 }} />
+      <div className={x.toolbar}>
+        <input type="search" placeholder={`Search ${rt ? rt.name.toLowerCase() : 'records'}`} aria-label="Search records" value={search} onChange={(e) => setSearch(e.target.value)} />
         <FilterPills<Status> value={status} onChange={setStatus} label="Show"
-          options={(['all', 'open', 'done', 'failed', 'cancelled'] as Status[]).map((id) => ({ id, label: id === 'all' ? 'All' : STATUS[id], count: id === 'all' ? undefined : (rows || []).filter((r) => r.status === id).length }))} />
+          options={(['all', 'late', 'open', 'done', 'failed', 'cancelled'] as Status[]).filter((id) => id !== 'late' || lateCount > 0).map((id) => ({ id, label: id === 'all' ? 'All' : id === 'late' ? 'Past due' : STATUS[id], count: id === 'all' ? rows?.length : id === 'late' ? lateCount : (rows || []).filter((r) => r.status === id).length }))} />
+        <span className="sr-only" role="status" aria-live="polite">{rows ? `${shown.length} ${shown.length === 1 ? 'record' : 'records'} shown` : ''}</span>
       </div>
 
       {!rows || !rt ? (error ? null : <SkeletonTable rows={5} columns={5} />) : shown.length === 0 ? (
-        <div className="card"><EmptyState compact icon="docs" title={rows.length ? 'Nothing here' : `No ${rt.name.toLowerCase()} records yet`}
-          line={rows.length ? 'Try another filter or search.' : 'Add the first one, or import a CSV.'}
-          action={!rows.length && canEdit ? { label: `New ${rt.name.toLowerCase()}`, onClick: () => setEditing({ status: 'open', data: {} }) } : undefined} /></div>
+        <div className="card"><EmptyState compact icon="docs" title={filtered ? 'No records match' : `No ${rt.name.toLowerCase()} records yet`}
+          line={filtered ? 'Nothing matches this search or filter.' : 'Add the first one, or import a CSV.'}
+          action={filtered ? { label: 'Clear filters', onClick: clearFilters } : canEdit ? { label: `New ${rt.name.toLowerCase()}`, onClick: () => setEditing({ status: 'open', data: {} }) } : undefined} /></div>
       ) : (
         <div className="card table-wrap">
           <table>
             <thead><tr><th>No.</th>{rt.link !== 'none' && <th>{rt.link === 'item' ? 'Item' : 'Customer'}</th>}
-              {rt.fields.slice(0, 3).map((f) => <th key={f.key}>{f.label}</th>)}{rt.delta && <th className="num">{rt.delta.label}</th>}<th>Status</th><th>Added</th></tr></thead>
+              {rt.fields.slice(0, 3).map((f, i) => <th key={f.key} className={i ? x.lowValue : undefined}>{f.label}</th>)}{rt.delta && <th className="num">{rt.delta.label}</th>}<th>Status</th><th className={x.lowValue}>Due</th></tr></thead>
             <tbody>{shown.map((r) => (
-              <tr key={r.id} onClick={() => setOpenId(r.id)} style={{ cursor: 'pointer' }}>
+              <tr key={r.id} {...rowOpener(() => setOpenId(r.id))} aria-label={`Open ${rt.name.toLowerCase()} ${r.number}`}>
                 <td><strong>{r.number}</strong>{r.locked && <span className="badge success" style={{ marginLeft: 6 }}>Signed</span>}</td>
                 {rt.link !== 'none' && <td>{rt.link === 'item' ? (r.item || '—') : (r.customer || '—')}</td>}
-                {rt.fields.slice(0, 3).map((f) => <td key={f.key} className="wrap">{show(f, r.data?.[f.key])}</td>)}
+                {rt.fields.slice(0, 3).map((f, i) => <td key={f.key} className={`wrap ${i ? x.lowValue : ''}`}>{show(f, r.data?.[f.key])}</td>)}
                 {rt.delta && <td className="num">{r.data?._usage ?? '—'}</td>}
-                <td><span className={`badge ${r.status === 'done' ? 'success' : r.status === 'failed' ? 'danger' : ''}`}>{STATUS[r.status]}</span></td>
-                <td className="small">{formatDate(r.created_at)}</td>
+                <td><span className={`badge ${r.status === 'done' ? 'success' : r.status === 'failed' || isLate(r) ? 'danger' : ''}`}>{isLate(r) ? 'Past due' : STATUS[r.status]}</span></td>
+                <td className={`small ${x.lowValue}`}>{r.due_on ? <span className={isLate(r) ? x.due : undefined}>{formatDate(r.due_on)}</span> : <span className="muted">Added {formatDate(r.created_at)}</span>}</td>
               </tr>
             ))}</tbody>
           </table>
@@ -189,7 +219,7 @@ function RecordsApp() {
               const set = (val: any) => setEditing({ ...editing, data: { ...editing.data, [f.key]: val } });
               if (f.type === 'check') return <label key={f.key} className="check"><input type="checkbox" checked={!!v} onChange={(e) => set(e.target.checked)} /> {f.label}</label>;
               return (
-                <label key={f.key} className="field">{f.label}{f.required ? '' : ' (optional)'}
+                <label key={f.key} className="field">{f.label}{f.required ? <span aria-hidden="true"> *</span> : ' (optional)'}
                   {f.type === 'longtext' ? <textarea rows={4} required={f.required} value={v ?? ''} onChange={(e) => set(e.target.value)} />
                     : f.type === 'select' ? (
                       <select required={f.required} value={v ?? ''} onChange={(e) => set(e.target.value)}>

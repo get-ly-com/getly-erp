@@ -9,6 +9,8 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/core.module.css';
+import Stat from '@/components/ui/Stat';
+import x from '@/styles/industryScreens.module.css';
 
 export default function Industries() {
   return <AppShell><IndustriesApp /></AppShell>;
@@ -131,11 +133,18 @@ function IndustriesApp() {
 
       {data && (
         <>
-          <div className="stats">
-            <div className="card"><span className="stat-label">Your main industry</span><span className="stat-value" style={{ fontSize: 18 }}>{mainNode ? mainNode.n : 'Not set'}</span><span className="muted">{mainNode ? path(mainNode.c).slice(0, 2).map((n) => n.n).join(' › ') : 'Pick one below'}</span></div>
-            <div className="card"><span className="stat-label">Also active in</span><span className="stat-value">{secondary.length}</span><span className="muted">Secondary industries, up to 20</span></div>
-            <div className="card"><span className="stat-label">Sub-industries covered</span><span className="stat-value">{subs.length.toLocaleString()}</span><span className="muted">Each runs on one of {packCount} ready industry packs</span></div>
-          </div>
+          {!mainNode && (
+            <div className={`card ${x.next}`} role="note">
+              <h2 className="small">Next: choose your main industry</h2>
+              <p className="muted small">Search for what your company does below, or open a sector. {canChange ? 'Then press “Make main” and save, and GET-LY adds the products, accounts, screens and go-live checklist for it.' : 'Ask an owner or admin to set it.'}</p>
+            </div>
+          )}
+          <section className="stats" aria-label="Your industry profile">
+            <Stat label="Your main industry" value={<span style={{ fontSize: 'var(--text-lg, 18px)' }}>{mainNode ? mainNode.n : 'Not set'}</span>} tone={mainNode ? undefined : 'warn'}
+              note={mainNode ? <Link href={`/saas/industries/${encodeURIComponent(mainNode.c)}`}>See its template</Link> : 'Pick one below'} />
+            <Stat label="Also active in" value={secondary.length} note="Secondary industries, up to 20" />
+            <Stat label="Sub-industries covered" value={subs.length.toLocaleString()} note={`Each runs on one of ${packCount} ready industry packs`} />
+          </section>
 
           {canChange && (
             <div className="card">
@@ -174,7 +183,7 @@ function IndustriesApp() {
                 </div>
                 {secondary.length > 0 && (
                   <div className={styles.chips} aria-label="Secondary industries">
-                    {secondary.map((c) => <button key={c} type="button" className="small" onClick={() => toggleSecondary(c)} title="Remove">{byCode.get(c)?.n} ×</button>)}
+                    {secondary.map((c) => <button key={c} type="button" className="small" onClick={() => toggleSecondary(c)} aria-label={`Remove ${byCode.get(c)?.n || c}`}>{byCode.get(c)?.n} <span aria-hidden="true">×</span></button>)}
                   </div>
                 )}
               </div>
@@ -184,17 +193,19 @@ function IndustriesApp() {
           <div className={styles.filters}>
             <label className="sr-only" htmlFor="ind-search">Find an industry</label>
             <input id="ind-search" type="search" placeholder="Find your business or code: dates farm, HVAC, sukuk, 6201, 541511, 62.01…" value={search} onChange={(e) => setSearch(e.target.value)} />
-            <div className={styles.chips} role="group" aria-label="Sector">
-              <button type="button" className={`small ${!sector ? 'primary' : 'ghost'}`} aria-pressed={!sector} onClick={() => setSector('')}>All sectors</button>
-              {sectors.map((s) => <button key={s.c} type="button" className={`small ${sector === s.c ? 'primary' : 'ghost'}`} aria-pressed={sector === s.c} onClick={() => setSector(sector === s.c ? '' : s.c)}>{s.n.split(',')[0]}</button>)}
-            </div>
+            <label className="field" style={{ minWidth: 0 }}>Sector
+              <select value={sector} onChange={(e) => setSector(e.target.value)} disabled={q.length >= 2} style={{ minHeight: 44 }}>
+                <option value="">All {sectors.length} sectors</option>
+                {sectors.map((s) => <option key={s.c} value={s.c}>{s.i ? `${s.i} · ` : ''}{s.n} ({(kids.get(s.c) || []).reduce((n, g) => n + (kids.get(g.c) || []).length, 0)})</option>)}
+              </select>
+            </label>
           </div>
 
           {q.length >= 2 ? (
             <div className="card">
-              <p className="sr-only" role="status" aria-live="polite">{`${hits.length} matches`}</p>
+              <p className="muted small" role="status" aria-live="polite">{hits.length === 60 ? 'Showing the first 60 matches. Add a word to narrow it down.' : `${hits.length} ${hits.length === 1 ? 'match' : 'matches'}`}</p>
               {hits.length === 0
-                ? <EmptyState icon="governance" title="No industry matches" line="Try a broader word, like clinic, farm, software or shop. Then add your niche as a specialisation." />
+                ? <EmptyState icon="governance" title="No industry matches" line="Try a broader word, like clinic, farm, software or shop. Then add your niche as a specialisation." action={{ label: 'Clear search', onClick: () => setSearch('') }} />
                 : <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>{hits.map((s) => <SubRow key={s.c} s={s} />)}</ul>}
             </div>
           ) : (
@@ -209,7 +220,7 @@ function IndustriesApp() {
                   {(kids.get(s.c) || []).map((g) => (
                     <div key={g.c}>
                       <button type="button" className="ghost small" aria-expanded={open === g.c} onClick={() => setOpen(open === g.c ? '' : g.c)} style={{ width: '100%', justifyContent: 'space-between', display: 'flex' }}>
-                        <span>{g.n} {g.na && <span className={styles.code}>ISIC {g.is} · NAICS {g.na} · NACE {g.ne}</span>}</span><span className="muted">{(kids.get(g.c) || []).length} {open === g.c ? '−' : '+'}</span>
+                        <span>{g.n} {g.na && <span className={styles.code}>ISIC {g.is} · NAICS {g.na} · NACE {g.ne}</span>}</span><span className="muted">{(kids.get(g.c) || []).length} <span aria-hidden="true">{open === g.c ? '−' : '+'}</span></span>
                       </button>
                       {open === g.c && <ul style={{ listStyle: 'none', margin: '4px 0 8px', padding: 0 }}>{(kids.get(g.c) || []).map((x) => <SubRow key={x.c} s={x} />)}</ul>}
                     </div>
