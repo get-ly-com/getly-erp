@@ -4,6 +4,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import BrainTodayCard from '@/components/BrainTodayCard';
 import BusinessPulse from '@/components/BusinessPulse';
 import IndustryStart from '@/components/IndustryStart';
+import MyWork from '@/components/MyWork';
 import { celebrate } from '@/components/Celebrate';
 import EdgeCard from '@/components/EdgeCard';
 import EmptyState from '@/components/EmptyState';
@@ -109,7 +110,10 @@ function TodayPage() {
 
       <div className="today-grid">
         <div className="today-main">
+          {/* Staff see their own work first; owners and admins see it under their approvals */}
+          {!account?.isManager && tenant && <MyWork tenant={tenant} />}
           <Approvals inbox={inbox} marks={marks} />
+          {account?.isManager && tenant && <MyWork tenant={tenant} />}
           {tenant && <EdgeCard tenant={tenant} />}
           <ToDo feed={feed} tenant={tenant} setup={setup} marks={marks} />
           <GettingStarted tenant={tenant} setup={setup} />
