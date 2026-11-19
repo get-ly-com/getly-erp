@@ -11,6 +11,10 @@ export type PlatformUser = {
 
 export const platformApi = {
   isAdmin: () => call<boolean>('platform_admin_me'),
+  // Read-only support view of one company (migration 483)
+  supportStart: (tenant: string, reason: string, minutes: number) => call('platform_support_start', { p_tenant: tenant, p_reason: reason, p_minutes: minutes }),
+  supportEnd: () => call('platform_support_end'),
+  supportCurrent: () => call<{ id: string; tenant: string; company: string; reason: string; ends_at: string } | null>('platform_support_current'),
   // One-time sign-in link for the demo customer or supplier portal (QA test company only)
   demoPortalLink: (kind: 'customer' | 'supplier') => call<string>('platform_demo_portal_link', { p_kind: kind }),
   overview: () => call('platform_overview'),

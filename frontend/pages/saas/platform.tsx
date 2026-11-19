@@ -3,7 +3,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import { formatDate } from '@/lib/api';
+import { formatDate, rememberCompany } from '@/lib/api';
 import { getSupabase } from '@/lib/supabase';
 import { PlatformUser, platformApi, randomPassword } from '@/lib/platform';
 import useSubmit from '@/lib/useSubmit';
@@ -259,6 +259,18 @@ function CompaniesTab() {
   const load = useCallback(() => platformApi.companies(query).then(setRows).catch((err) => toast.error(err.message)), [query]);
   useEffect(() => { load(); }, [load]);
   const { busy, act } = useAct(load);
+  // Read-only support view: you become a Viewer in this company for a while, with every change blocked
+  const lookInside = async (c: any) => {
+    const reason = window.prompt(`Look inside ${c.name}, read-only. Why? (they see this in their access log)`);
+    if (!reason) return;
+    const minutes = Number(window.prompt('For how many minutes? (5 to 60)', '30'));
+    if (!minutes) return;
+    try {
+      await platformApi.supportStart(c.id, reason, minutes);
+      rememberCompany(c.id);
+      window.location.href = '/saas/today';
+    } catch (err: any) { toast.error(err.message); }
+  };
 
   return (
     <div className="card">
@@ -278,7 +290,8 @@ function CompaniesTab() {
                 onClick={() => window.confirm(`Remove ${p.email} from ${c.name}?`) && act(() => platformApi.removeMember(c.id, p.user_id), 'Removed')}>Remove</button>
             </div>
           ))}
-          <div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button className="ghost" disabled={busy} onClick={() => lookInside(c)}>Look inside (read-only)</button>
             {c.active ? (
               <button className="ghost danger" disabled={busy}
                 onClick={() => { const reason = window.prompt(`Suspend ${c.name}? Its API keys and automations stop. Reason (optional):`); if (reason !== null) act(() => platformApi.setCompanyActive(c.id, false, reason), 'Company suspended'); }}>Suspend company</button>

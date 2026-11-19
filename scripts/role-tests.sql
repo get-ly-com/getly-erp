@@ -58,6 +58,18 @@ BEGIN
     EXCEPTION WHEN others THEN passed := passed + 1; END;
   ELSE passed := passed + 1; END IF;
 
+  -- read-only support view (migration 483): view only, recorded, and fully removed when it ends
+  IF NOT EXISTS (SELECT 1 FROM public.tenant_members WHERE tenant_id = t_b AND user_id = admin_id) THEN
+    PERFORM set_config('request.jwt.claims', json_build_object('sub', admin_id, 'role', 'authenticated', 'aal', 'aal2')::text, true);
+    PERFORM public.platform_support_start(t_b, 'Role test: support view', 5);
+    IF public.access_can(t_b, 'accounting.view') AND NOT public.access_can(t_b, 'accounting.create') AND NOT public.access_can(t_b, 'accounting.approve')
+    THEN passed := passed + 1; ELSE failed := failed || E'\n- support view is not view-only'; END IF;
+    PERFORM public.platform_support_end();
+    IF EXISTS (SELECT 1 FROM public.tenant_members WHERE tenant_id = t_b AND user_id = admin_id)
+       OR EXISTS (SELECT 1 FROM access.overrides WHERE tenant_id = t_b AND user_id = admin_id)
+    THEN failed := failed || E'\n- ending the support view left access behind'; ELSE passed := passed + 1; END IF;
+  END IF;
+
   -- ========== Company owner ==========
   PERFORM set_config('request.jwt.claims', json_build_object('sub', owner_a, 'role', 'authenticated', 'aal', 'aal1')::text, true);
   IF public.access_can(t_a, 'accounting.create') AND public.access_can(t_a, 'access.manage') THEN passed := passed + 1;

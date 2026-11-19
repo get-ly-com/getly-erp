@@ -225,7 +225,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         <div className="shell-body">
           <TopBar me={me} onToggle={toggleSidebar} drawer={drawer} onHelp={showHelp} onSignOut={signOut} />
           <div className="shell-scroll">
-            <main id="main" tabIndex={-1} className={`page ${role === 'viewer' ? 'read-only' : ''}`}>{children}</main>
+            <main id="main" tabIndex={-1} className={`page ${role === 'viewer' ? 'read-only' : ''}`}><SupportBanner />{children}</main>
           </div>
         </div>
       </div>
@@ -373,6 +373,28 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
         </ul>
       </div>
     </aside>
+  );
+}
+
+// Red bar while a platform admin is in a company on a read-only support view (migration 483)
+function SupportBanner() {
+  const [s, setS] = useState<{ company: string; ends_at: string } | null>(null);
+  useEffect(() => {
+    if (platformAdmin === false) return;
+    getSupabase().schema('public').rpc('platform_support_current').then(({ data }) => setS(data || null), () => setS(null));
+  }, []);
+  if (!s) return null;
+  const end = async () => {
+    await getSupabase().schema('public').rpc('platform_support_end');
+    window.location.href = '/saas/platform';
+  };
+  const until = new Date(s.ends_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return (
+    <div role="alert" style={{ background: 'var(--danger, #b42318)', color: '#fff', padding: '8px 12px', borderRadius: 8, marginBottom: 12, display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      <strong>Support view of {s.company}</strong>
+      <span>Read-only. Ends at {until}. The company can see this visit in their access log.</span>
+      <button className="small" onClick={end} style={{ marginLeft: 'auto' }}>End support view</button>
+    </div>
   );
 }
 
