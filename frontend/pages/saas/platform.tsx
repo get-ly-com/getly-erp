@@ -4,6 +4,7 @@ import AppShell from '@/components/AppShell';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
+import { getSupabase } from '@/lib/supabase';
 import { PlatformUser, platformApi, randomPassword } from '@/lib/platform';
 import useSubmit from '@/lib/useSubmit';
 import a from '@/styles/access.module.css';
@@ -20,7 +21,17 @@ type Tab = typeof TABS[number][0];
 function PlatformApp() {
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [tab, setTab] = useState<Tab>('overview');
-  useEffect(() => { platformApi.isAdmin().then((v) => setAllowed(Boolean(v))).catch(() => setAllowed(false)); }, []);
+  useEffect(() => {
+    (async () => {
+      const ok = Boolean(await platformApi.isAdmin());
+      if (ok) {
+        // Admin actions need a two-factor sign-in (the database refuses them otherwise): set it up or enter the code first
+        const { data: level } = await getSupabase().auth.mfa.getAuthenticatorAssuranceLevel();
+        if (level?.currentLevel !== 'aal2') { window.location.replace('/mfa?next=%2Fsaas%2Fplatform&reason=required'); return; }
+      }
+      setAllowed(ok);
+    })().catch(() => setAllowed(false));
+  }, []);
 
   if (allowed === null) return <div className="stack" role="status" aria-label="Loading"><Skeleton width={220} height={28} /><Skeleton width="100%" height={160} /></div>;
   if (!allowed) return <div className="stack"><h1>Not available</h1><p className="muted">This page is for the platform&apos;s own admins.</p></div>;
