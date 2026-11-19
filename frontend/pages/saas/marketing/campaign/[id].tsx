@@ -9,6 +9,8 @@ import Stat from '@/components/ui/Stat';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import MarketingNav from '@/components/MarketingNav';
+import { BarChart, CompareBars } from '@/components/ui/DataViz';
+import Segmented from '@/components/ui/Segmented';
 import Modal from '@/components/Modal';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -138,8 +140,8 @@ function CampaignApp() {
     } catch (err: any) { toast.error('Couldn’t delete it', { detail: err.message }); }
   });
 
-  if (error) return <div className="stack"><MarketingNav /><div className="card"><EmptyState icon="error" title="This campaign didn’t load" line={error} action={{ label: 'Back to campaigns', href: '/saas/marketing' }} /></div></div>;
-  if (!detail || !form) return <div className="stack"><MarketingNav /><Skeleton height={36} width="40%" /><div className={m.editor}><SkeletonTable rows={6} columns={2} /><Skeleton height={480} radius={12} /></div></div>;
+  if (error) return <div className="stack"><MarketingNav /><ErrorNotice title="This campaign didn’t load" message={error} onRetry={load} /><p className="small"><Link href="/saas/marketing">Back to campaigns</Link></p></div>;
+  if (!detail || !form) return <div className="stack" aria-busy="true"><MarketingNav /><Skeleton height={36} width="40%" /><div className={m.editor}><SkeletonTable rows={6} columns={2} /><Skeleton height={480} radius={12} /></div></div>;
 
   const c = detail.campaign;
   const st = CAMPAIGN_STATUS[status] || CAMPAIGN_STATUS.draft;
@@ -352,52 +354,80 @@ function Preview({ form }: { form: Form }) {
 
 function Results({ detail }: { detail: Detail }) {
   const s = detail.stats;
+  const [who, setWho] = useState<'all' | 'opened' | 'clicked' | 'problem'>('all');
+  const [q, setQ] = useState('');
+  const problem = (r: Detail['recent'][number]) => !!r.unsubscribed_at || ['failed', 'bounced', 'complained', 'skipped'].includes(r.status);
+  const inView = (r: Detail['recent'][number], v: typeof who) => v === 'all' || (v === 'opened' ? !!r.opened_at : v === 'clicked' ? !!r.clicked_at : problem(r));
+  const term = q.trim().toLowerCase();
+  const matches = detail.recent.filter((r) => !term || `${r.name || ''} ${r.address}`.toLowerCase().includes(term));
+  const people = matches.filter((r) => inView(r, who));
+  const countOf = (v: typeof who) => matches.filter((r) => inView(r, v)).length;
+  const openRate = pct(s.opened, s.delivered);
+  const notes = [
+    s.bounced && s.sent && s.bounced / s.sent > 0.02 ? `${s.bounced} emails bounced (${pctText(s.bounced, s.sent)}). Bounced addresses are never emailed again.` : '',
+    s.failed ? `${s.failed} couldn’t be sent.` : '',
+    s.delivered >= 50 && openRate < 15 ? `Only ${pctText(s.opened, s.delivered)} opened. A shorter, more specific subject usually helps next time.` : '',
+    s.unsubscribed && s.delivered && s.unsubscribed / s.delivered > 0.01 ? `${pctText(s.unsubscribed, s.delivered)} unsubscribed, which is high. Check who this went to.` : ''
+  ].filter(Boolean);
   const rows: [string, number, number][] = [
     ['Sent', s.sent, s.recipients], ['Delivered', s.delivered, s.sent], ['Opened', s.opened, s.delivered], ['Clicked', s.clicked, s.delivered]
   ];
   return (
     <>
       <div className="stats">
-        <Stat label="People" value={s.recipients} note={<>{s.queued ? `${s.queued} still waiting` : s.skipped ? `${s.skipped} skipped, unsubscribed` : 'All sent'}</>} />
+        <Stat label="People" value={(s.recipients || 0).toLocaleString()} note={<>{s.queued ? `${s.queued} still waiting` : s.skipped ? `${s.skipped} skipped, unsubscribed` : 'All sent'}</>} />
         <Stat label="Opened" value={pctText(s.opened, s.delivered)} note={<>{s.opened} of {s.delivered} delivered</>} />
         <Stat label="Clicked" value={pctText(s.clicked, s.delivered)} note={<>{s.clicked} people</>} />
-        <Stat label="Unsubscribed" value={s.unsubscribed} note={<>{s.bounced} bounced{s.failed ? `, ${s.failed} not sent` : ''}</>} />
+        <Stat label="Unsubscribed" value={(s.unsubscribed || 0).toLocaleString()} note={<>{s.bounced} bounced{s.failed ? `, ${s.failed} not sent` : ''}</>} />
       </div>
+      {notes.length > 0 && (
+        <section className="card" aria-labelledby="cd-next">
+          <h2 id="cd-next" className={m.title}>Needs your attention</h2>
+          <ul className={m.attention}>{notes.map((n) => <li key={n}><span><span className="badge warn">Check</span> {n}</span></li>)}</ul>
+        </section>
+      )}
       <div className={m.grid}>
         <section className="card">
-          <h3 className={m.title}>How it did</h3>
-          <div className={m.funnel}>
-            {rows.map(([label, part, whole]) => (
-              <div key={label}><span>{label}</span><div className={m.bar}><i style={{ width: `${Math.min(100, pct(part, whole || 1))}%` }} /></div><span>{part}</span></div>
-            ))}
-          </div>
+          <h2 className={m.title}>How it did</h2>
+          <CompareBars rows={rows.map(([label, part, whole]) => ({ label: `${label} (${part.toLocaleString()})`, pct: pct(part, whole || 1), tone: label === 'Clicked' ? 'good' : 'accent' }))}
+            note="Each bar is a share of the step before it." />
         </section>
         <section className="card">
-          <h3 className={m.title}>Links clicked</h3>
+          <h2 className={m.title}>Links clicked</h2>
           {detail.links.length === 0 ? <p className="muted" style={{ margin: 0 }}>This email has no links.</p> : (
             <div className="table-wrap"><table>
               <thead><tr><th scope="col">Link</th><th scope="col" className="num">People</th><th scope="col" className="num">Clicks</th></tr></thead>
-              <tbody>{detail.links.map((l, i) => <tr key={i}><td className="wrap"><strong>{l.label}</strong><div className="muted small">{l.url}</div></td><td className="num">{l.people}</td><td className="num">{l.clicks}</td></tr>)}</tbody>
+              <tbody>{detail.links.map((l, i) => <tr key={i}><td className="wrap"><strong>{l.label}</strong><div className="muted small" style={{ overflowWrap: 'anywhere' }}>{l.url}</div></td><td className="num">{l.people}</td><td className="num">{l.clicks}</td></tr>)}</tbody>
             </table></div>
           )}
         </section>
       </div>
       <section className="card">
-        <h3 className={m.title}>People <span className="muted small">Most recent activity first</span></h3>
+        <h2 className={m.title}>People <span className="muted small">Most recent activity first</span></h2>
+        <div className={m.toolbar} style={{ marginBottom: 'var(--s-3)' }}>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or email" aria-label="Search people in this campaign" />
+          <Segmented label="Filter people" size="sm" value={who} onChange={setWho} options={[
+            { value: 'all', label: `All ${countOf('all')}` }, { value: 'opened', label: `Opened ${countOf('opened')}` },
+            { value: 'clicked', label: `Clicked ${countOf('clicked')}` }, { value: 'problem', label: `Problems ${countOf('problem')}` }]} />
+        </div>
+        <p className="sr-only" role="status" aria-live="polite">{people.length} shown</p>
+        {people.length === 0 ? <EmptyState compact icon="inbox" title="Nobody matches" action={{ label: 'Clear filters', onClick: () => { setQ(''); setWho('all'); } }} /> : (
         <div className="table-wrap"><table>
-          <thead><tr><th scope="col">Person</th><th scope="col">Status</th><th scope="col">Opened</th><th scope="col">Clicked</th></tr></thead>
-          <tbody>{detail.recent.map((r) => {
+          <caption className="sr-only">People who got this campaign</caption>
+          <thead><tr><th scope="col">Person</th><th scope="col">Status</th><th scope="col" className={m.hideSm}>Opened</th><th scope="col" className={m.hideSm}>Clicked</th></tr></thead>
+          <tbody>{people.map((r) => {
             const sst = r.unsubscribed_at ? { label: 'Unsubscribed', badge: 'cancelled' } : SEND_STATUS[r.status] || SEND_STATUS.queued;
             return (
               <tr key={r.address}>
                 <td><strong>{r.name || r.address}</strong><div className="muted small">{r.address}</div></td>
                 <td><span className={`badge ${sst.badge}`}>{sst.label}</span>{r.last_error && r.status !== 'sent' && <div className="muted small">{r.last_error}</div>}</td>
-                <td>{r.opened_at ? dateTimeText(r.opened_at) : <span className="muted">-</span>}</td>
-                <td>{r.clicked_at ? dateTimeText(r.clicked_at) : <span className="muted">-</span>}</td>
+                <td className={m.hideSm}>{r.opened_at ? dateTimeText(r.opened_at) : <span className="muted">-</span>}</td>
+                <td className={m.hideSm}>{r.clicked_at ? dateTimeText(r.clicked_at) : <span className="muted">-</span>}</td>
               </tr>
             );
           })}</tbody>
         </table></div>
+        )}
       </section>
     </>
   );
