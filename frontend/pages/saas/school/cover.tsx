@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import st from '@/styles/school.module.css';
+import Segmented from '@/components/ui/Segmented';
 import AppShell from '@/components/AppShell';
 import SchoolNav from '@/components/SchoolNav';
 import { LoadState } from '@/components/SectorKit';
@@ -8,6 +10,8 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 
 // Substitute cover: mark who is away on a day, see the lessons they would have taught, and give each one to a free teacher.
+const tomorrow = () => { const d = new Date(`${today()}T12:00:00`); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); };
+
 export default function Cover() {
   return <AppShell><CoverApp /></AppShell>;
 }
@@ -33,7 +37,11 @@ function CoverApp() {
       <SchoolNav />
       <div className="page-head">
         <div><h1>Substitute cover</h1><p className="muted">Mark who is away, then give each of their lessons to a teacher who is free that period.</p></div>
-        <label>Day<input type="date" value={day} onChange={(e) => setDay(e.target.value)} /></label>
+        <div className={st.dayPick}>
+          <Segmented label="Quick day" size="sm" value={day === today() ? 'today' : day === tomorrow() ? 'tomorrow' : 'other'} onChange={(v) => { if (v === 'today') setDay(today()); else if (v === 'tomorrow') setDay(tomorrow()); }}
+            options={[{ value: 'today', label: 'Today' }, { value: 'tomorrow', label: 'Tomorrow' }, { value: 'other', label: 'Other day', disabled: true }]} />
+          <label>Day<input type="date" value={day} onChange={(e) => setDay(e.target.value)} /></label>
+        </div>
       </div>
       <LoadState error={error} data={data} reload={load} what="Cover">
         {data && (
@@ -56,17 +64,17 @@ function CoverApp() {
             </section>
             <section className="card stack">
               <div className="page-head">
-                <h2>Lessons to cover {uncovered > 0 && <span className="badge overdue">{uncovered} not covered</span>}</h2>
+                <h2>Lessons to cover {uncovered > 0 ? <span className="badge overdue">{uncovered} not covered</span> : data.lessons.length > 0 && <span className="badge done">All covered</span>}</h2>
                 {data.can_admin && uncovered > 0 && <button className="primary" disabled={busy} onClick={() => act(() => rpc('learning', 'school_cover_auto', { p_day: day }), (r) => `${r.covered} lessons covered${r.no_one_free ? `, ${r.no_one_free} with nobody free` : ''}`, 'Could not fill the cover')}>Fill cover automatically</button>}
               </div>
-              {data.lessons.length === 0 ? <p className="muted">No lessons need cover.</p> : (
+              {data.lessons.length === 0 ? <p className="muted">No lessons need cover. Mark a teacher away above and their lessons show here.</p> : (
                 <div className="table-wrap"><table>
-                  <thead><tr><th>Period</th><th>Class</th><th>Subject</th><th>Usual teacher</th><th>Covered by</th></tr></thead>
+                  <thead><tr><th>Period</th><th>Class</th><th className={st.wide}>Subject</th><th className={st.wide}>Usual teacher</th><th>Covered by</th></tr></thead>
                   <tbody>{data.lessons.map((l) => (
                     <tr key={l.timetable_id}>
-                      <td>{l.period}<div className="muted small">{l.starts_at}</div></td><td>{l.class}</td><td>{l.subject || '—'}{l.room && <div className="muted small">{l.room}</div>}</td><td>{l.teacher}</td>
+                      <td>{l.period}<div className="muted small">{l.starts_at}</div></td><td>{l.class}</td><td className={st.wide}>{l.subject || '—'}{l.room && <div className="muted small">{l.room}</div>}</td><td className={st.wide}>{l.teacher}</td>
                       <td>{data.can_admin ? (
-                        <select aria-label="Covered by" value={l.substitute_id || ''} disabled={busy} onChange={(e) => act(() => rpc('learning', 'school_cover_set', { p_day: day, p_timetable: l.timetable_id, p_substitute: e.target.value || null }), () => 'Cover saved', 'Could not save the cover')}>
+                        <select aria-label={`Cover for period ${l.period}, ${l.class}${l.subject ? `, ${l.subject}` : ''}`} value={l.substitute_id || ''} disabled={busy} onChange={(e) => act(() => rpc('learning', 'school_cover_set', { p_day: day, p_timetable: l.timetable_id, p_substitute: e.target.value || null }), () => 'Cover saved', 'Could not save the cover')}>
                           <option value="">Not covered</option>
                           {l.substitute_id && <option value={l.substitute_id}>{l.substitute}</option>}
                           {l.free.map((f) => <option key={f.id} value={f.id}>{f.name}{f.covers_today ? ` (${f.covers_today} covers today)` : ''}</option>)}

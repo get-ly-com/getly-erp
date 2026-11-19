@@ -1,4 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
+import st from '@/styles/school.module.css';
+import Segmented from '@/components/ui/Segmented';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -29,6 +31,8 @@ function ParentsApp() {
   const [form, setForm] = useState({ name: '', email: '', phone: '' });
   const [find, setFind] = useState('');
   const { busy, run } = useSubmit();
+  const [who, setWho] = useState('');
+  const [view, setView] = useState<'all' | 'never' | 'off'>('all');
 
   const load = async () => {
     try {
@@ -90,6 +94,12 @@ function ParentsApp() {
     }
   });
 
+  const all = list || [];
+  const never = all.filter((g) => g.token && !g.last_viewed_at);
+  const off = all.filter((g) => !g.token);
+  const q = who.trim().toLowerCase();
+  const rows = (view === 'never' ? never : view === 'off' ? off : all)
+    .filter((g) => `${g.name} ${g.email || ''} ${g.phone || ''} ${g.children.map((c) => c.name).join(' ')}`.toLowerCase().includes(q));
   const shown = students.filter((s) => !find || s.name.toLowerCase().includes(find.toLowerCase()));
 
   return (
@@ -106,27 +116,46 @@ function ParentsApp() {
       {!list ? (error ? null : <SkeletonTable rows={4} columns={4} />) : list.length === 0 ? (
         <div className="card"><EmptyState icon="contact" title="No parents yet" line="Add a parent, pick their children, then send them their link." action={{ label: 'Add parent', onClick: () => open() }} /></div>
       ) : (
+        <>
+        <div className="report-filters">
+          <label>Search<input type="search" aria-label="Search parents" placeholder="Parent or child name" value={who} onChange={(e) => setWho(e.target.value)} /></label>
+          <div className={st.filterField}>
+            <span className="stat-label">Show</span>
+            <Segmented label="Show parents" value={view} onChange={setView} options={[
+              { value: 'all', label: `All ${all.length}` },
+              { value: 'never', label: `Never opened ${never.length}`, disabled: !never.length },
+              { value: 'off', label: `Link off ${off.length}`, disabled: !off.length }
+            ]} />
+          </div>
+        </div>
+        {never.length > 0 && view === 'all' && <p className="muted" role="status">{never.length} {never.length === 1 ? 'parent has' : 'parents have'} not opened their link yet. Copy it and send it again.</p>}
+        {rows.length === 0 ? (
+          <div className="card"><EmptyState compact icon="search" title="No parents match" line="Try another name, or clear the filters." action={{ label: 'Clear filters', onClick: () => { setWho(''); setView('all'); } }} /></div>
+        ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Parent</th><th>Children</th><th>Last opened</th><th>Link</th></tr></thead>
+            <thead><tr><th>Parent</th><th>Children</th><th className={st.wide}>Last opened</th><th>Link</th></tr></thead>
             <tbody>
-              {list.map((g) => (
+              {rows.map((g) => (
                 <tr key={g.id}>
                   <td><strong>{g.name}</strong><div className="muted small">{[g.email, g.phone].filter(Boolean).join(' · ')}</div></td>
-                  <td>{g.children.map((c) => c.name).join(', ') || <span className="muted">None</span>} <button className="ghost" onClick={() => open(g)}>Change</button></td>
-                  <td>{g.last_viewed_at ? `${formatDate(g.last_viewed_at)} · ${g.views} views` : <span className="muted">Not yet</span>}</td>
+                  <td>{g.children.map((c) => c.name).join(', ') || <span className="muted">None</span>} <button className="ghost" aria-label={`Change children for ${g.name}`} onClick={() => open(g)}>Change</button></td>
+                  <td className={st.wide}>{g.last_viewed_at ? `${formatDate(g.last_viewed_at)} · ${g.views} views` : <span className="muted">Not yet</span>}</td>
                   <td>
                     <div className="actions">
-                      {g.token ? <button onClick={() => copy(g)}>Copy link</button> : <span className="badge">Switched off</span>}
-                      <button className="ghost" disabled={busy} onClick={() => relink(g, false)}>New link</button>
-                      {g.token && <button className="ghost" disabled={busy} onClick={() => relink(g, true)}>Switch off</button>}
+                      {g.token ? <button aria-label={`Copy link for ${g.name}`} onClick={() => copy(g)}>Copy link</button> : <span className="badge">Switched off</span>}
+                      <button className="ghost" aria-label={`New link for ${g.name}`} disabled={busy} onClick={() => relink(g, false)}>New link</button>
+                      {g.token && <button className="ghost" aria-label={`Switch off link for ${g.name}`} disabled={busy} onClick={() => relink(g, true)}>Switch off</button>}
                     </div>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
+          <p className="muted small" aria-live="polite">{rows.length} of {all.length} parents shown</p>
         </div>
+        )}
+        </>
       )}
 
       {editing && (

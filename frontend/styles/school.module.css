@@ -23,3 +23,5 @@
 .clickRow { cursor: pointer; }
 .clickRow:focus-visible { outline: none; box-shadow: inset 3px 0 0 var(--accent); }
 .clickRow:focus-visible td, .clickRow:hover td { background: var(--hover); }
+
+.dayPick { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-3); }
