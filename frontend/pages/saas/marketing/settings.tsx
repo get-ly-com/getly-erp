@@ -6,6 +6,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import MarketingNav from '@/components/MarketingNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import { CompareBars } from '@/components/ui/DataViz';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
@@ -52,15 +53,29 @@ function SettingsApp() {
 
   const head = <PageHead title="Marketing settings" line="Who campaigns come from, the footer every email carries, and how many can go out a day." />;
   if (error) return <div className="stack"><MarketingNav />{head}<ErrorNotice title="Settings didn’t load" message={error} onRetry={load} /></div>;
-  if (!data) return <div className="stack"><MarketingNav />{head}<SkeletonTable rows={4} columns={2} /></div>;
+  if (!data) return <div className="stack" aria-busy="true"><MarketingNav />{head}<SkeletonTable rows={4} columns={2} /></div>;
+  const todo = [!data.email_connected && !data.is_demo ? 'Connect email sending' : '', !data.physical_address ? 'Add your postal address' : ''].filter(Boolean);
+  const limit = Number(data.daily_limit) || 0;
 
   return (
     <div className="stack">
       <MarketingNav />
       {head}
+      <section className="card" aria-labelledby="st-next">
+        <h2 id="st-next" className={m.title}>{todo.length ? 'Needs your attention' : 'Ready to send campaigns'}</h2>
+        {todo.length ? (
+          <ul className={m.attention}>{todo.map((t) => <li key={t}><span><span className="badge warn">To do</span> {t} before your next campaign.</span></li>)}</ul>
+        ) : <p className="small muted" style={{ margin: 0 }}>Everything a campaign needs is in place.</p>}
+        {limit > 0 && (
+          <div style={{ marginTop: 'var(--s-3)' }}>
+            <CompareBars rows={[{ label: `Sent today (${data.sent_today} of ${limit})`, pct: (Number(data.sent_today) / limit) * 100, tone: Number(data.sent_today) >= limit ? 'warn' : 'accent' }]}
+              note={Number(data.sent_today) >= limit ? 'Today’s limit is reached; the rest go out tomorrow.' : undefined} />
+          </div>
+        )}
+      </section>
       <div className={m.grid}>
         <section className="card">
-          <h3 className={m.title}>Sender and footer</h3>
+          <h2 className={m.title}>Sender and footer</h2>
           <form onSubmit={submit}>
             <fieldset disabled={!admin || busy} className={m.fields}>
               <label>From name<input value={form.from_name} maxLength={100} placeholder={data.company} onChange={(e) => setForm({ ...form, from_name: e.target.value })} /></label>
@@ -70,21 +85,21 @@ function SettingsApp() {
                 <span className={m.hint}>Required by anti-spam laws (CAN-SPAM, GDPR and others). It goes in the footer of every campaign, next to the unsubscribe link.</span>
               </label>
               <label>Most emails a day
-                <input type="number" min={1} max={5000} value={form.daily_limit} onChange={(e) => setForm({ ...form, daily_limit: e.target.value })} />
+                <input type="number" inputMode="numeric" min={1} max={5000} value={form.daily_limit} onChange={(e) => setForm({ ...form, daily_limit: e.target.value })} />
                 <span className={m.hint}>Campaigns and tests together. Anything over waits for the next day. {data.sent_today} sent today.</span>
               </label>
               <label>Button colour<input type="color" value={form.button_color} onChange={(e) => setForm({ ...form, button_color: e.target.value })} style={{ width: 64, padding: 2 }} /></label>
             </fieldset>
-            {saveError && <ErrorNotice message={saveError} />}
-            {admin ? <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div> : <p className="muted small">Only an owner or admin can change these.</p>}
+            {saveError && <div role="alert"><ErrorNotice message={saveError} /></div>}
+            {admin ? <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Save'}</button></div> : <p className="muted small">Only an owner or admin can change these.</p>}
           </form>
         </section>
 
         <section className="card">
-          <h3 className={m.title}>Ready to send</h3>
+          <h2 className={m.title}>Ready to send</h2>
           <ul className={m.checklist}>
             <li className={data.email_connected ? m.done : m.todo}>
-              <strong>Email sending</strong>
+              <strong>Email sending <span className="sr-only">{data.email_connected ? '(done)' : '(to do)'}</span></strong>
               <span className="muted small">{data.is_demo ? 'The demo account never sends email.' : data.email_connected ? 'Connected. Campaigns go out through Resend from your company name.' : 'Not connected for this workspace yet.'}</span>
               {!data.email_connected && (
                 <details><summary className="small">For your administrator</summary>
@@ -92,7 +107,7 @@ function SettingsApp() {
                 </details>
               )}
             </li>
-            <li className={data.physical_address ? m.done : m.todo}><strong>Postal address</strong><span className="muted small">{data.physical_address || 'Add it on the left before sending a campaign.'}</span></li>
+            <li className={data.physical_address ? m.done : m.todo}><strong>Postal address <span className="sr-only">{data.physical_address ? '(done)' : '(to do)'}</span></strong><span className="muted small">{data.physical_address || 'Add it on the left before sending a campaign.'}</span></li>
             <li className={m.done}><strong>Unsubscribe link</strong><span className="muted small">In every campaign, plus a one-click unsubscribe header for mail apps.</span></li>
             <li className={m.done}>
               <strong>Bounces and spam complaints</strong>

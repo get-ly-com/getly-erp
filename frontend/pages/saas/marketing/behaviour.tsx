@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { PageHead, FilterPills } from '@/components/AccountingKit';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -5,6 +6,8 @@ import AppShell from '@/components/AppShell';
 import Stat from '@/components/ui/Stat';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
+import { BarChart } from '@/components/ui/DataViz';
+import Segmented from '@/components/ui/Segmented';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -56,23 +59,49 @@ function BehaviourApp() {
     <div className="stack">
       <MarketingNav />
       <PageHead title="Behaviour" line="What people do on your website and app as it happens, where they drop off, and which customers are about to leave." >
-        <FilterPills label="Period" value={days} onChange={(v) => setDays(v)} options={[{ id: '7', label: '7 days' }, { id: '30', label: '30 days' }, { id: '90', label: '90 days' }]} />
+        <Segmented label="Period" value={days} onChange={setDays} options={[{ value: '7', label: '7 days' }, { value: '30', label: '30 days' }, { value: '90', label: '90 days' }]} />
       </PageHead>
-      {error && <ErrorNotice message={error} />}
-      {!data ? <SkeletonTable rows={4} columns={4} /> : <>
+      {error && <ErrorNotice title="Behaviour didn’t load" message={error} onRetry={load} />}
+      {!data ? (!error && <div aria-busy="true"><SkeletonTable rows={4} columns={4} /></div>) : <>
         <div className="stats">
-          <Stat label="On your site now" value={data.live} note={<>Last 5 minutes</>} />
-          <Stat label="Visitors" value={data.visitors} note={<>{data.identified} known by email</>} />
-          <Stat label="Sessions" value={data.sessions} />
-          <Stat label="Events" value={data.events} />
+          <Stat label="On your site now" value={data.live.toLocaleString()} note="Last 5 minutes" />
+          <Stat label="Visitors" value={data.visitors.toLocaleString()} note={`${pctText(data.identified, data.visitors)} known by email (${data.identified.toLocaleString()})`} />
+          <Stat label="Sessions" value={data.sessions.toLocaleString()} />
+          <Stat label="Events" value={data.events.toLocaleString()} />
         </div>
+
+        {(() => {
+          // What to act on: the page people leave from most, and customers about to go.
+          const leaky = [...data.pages].filter((p) => p.n >= 20).sort((a, b) => b.exits / b.n - a.exits / a.n)[0];
+          const risk = (rfm || []).find((g) => g.segment === 'at_risk' && g.people > 0);
+          if (!leaky && !risk) return null;
+          return (
+            <section className="card" aria-labelledby="bh-next">
+              <h2 id="bh-next" className={m.title}>Needs your attention</h2>
+              <ul className={m.attention}>
+                {risk && <li><span><span className="badge warn">At risk</span> {risk.people.toLocaleString()} customers used to buy often and haven’t lately. Win them back before they go.</span>
+                  <Link className="button ghost" href="/saas/marketing/journeys">Start a win-back journey</Link></li>}
+                {leaky && <li><span><span className="badge warn">Drop-off</span> {pctText(leaky.exits, leaky.n)} of visits end on <strong>{leaky.url.replace(/^https?:\/\//, '')}</strong>.</span></li>}
+              </ul>
+            </section>
+          );
+        })()}
+
+        {data.daily.length > 1 && (
+          <section className="card" aria-labelledby="bh-daily">
+            <h2 id="bh-daily" className={m.title}>Visitors by day</h2>
+            <BarChart label="Visitors by day" fmt={(n) => `${Math.round(n).toLocaleString()} people`} axisFmt={(n) => Math.round(n).toLocaleString()}
+              rows={data.daily.map((d) => ({ key: d.d, label: new Date(d.d).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }), value: d.people }))}
+              summary={<><b>{data.visitors.toLocaleString()}</b> visitors in the last {days} days. Hover or use arrow keys for each day.</>} />
+          </section>
+        )}
 
         {data.events === 0 && (
           <div className="card"><div className={m.fields}>
             <h3 className={m.title}>Start tracking your website or app</h3>
             <span className={m.hint}>Paste this before {'</head>'} on every page. Page views and clicks are tracked by themselves.</span>
             <pre className="small" style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>{snippet}</pre>
-            <div className={m.row}><button className="small" onClick={() => copy(snippet)}>Copy</button></div>
+            <div className={m.row}><button className="small" onClick={() => copy(snippet)} aria-label="Copy the tracking snippet">Copy</button></div>
             <span className={m.hint}>Custom events: <code>getly(&apos;track&apos;, &apos;cart_abandoned&apos;, {'{'} value: 49 {'}'})</code>. When someone signs in or signs up: <code>getly(&apos;identify&apos;, &apos;anna@example.com&apos;)</code>. Apps and servers can POST JSON to <code>{origin}/api/t</code> with <code>{'{'} k, v, n, p, e {'}'}</code>.</span>
           </div></div>
         )}
@@ -81,15 +110,15 @@ function BehaviourApp() {
           <div className="card table-wrap">
             <h3 className={m.title}>Top events</h3>
             {data.top.length === 0 ? <p className="muted small">Nothing yet.</p> : <table>
-              <thead><tr><th scope="col">Event</th><th scope="col">Times</th><th scope="col">People</th></tr></thead>
-              <tbody>{data.top.map((t) => <tr key={t.name}><td><code>{t.name}</code></td><td>{t.n}</td><td>{t.people}</td></tr>)}</tbody>
+              <thead><tr><th scope="col">Event</th><th scope="col" className={`num ${m.hideSm}`}>Times</th><th scope="col" className="num">People</th></tr></thead>
+              <tbody>{data.top.map((t) => <tr key={t.name}><td><code>{t.name}</code></td><td className={`num ${m.hideSm}`}>{t.n.toLocaleString()}</td><td className="num">{t.people.toLocaleString()}</td></tr>)}</tbody>
             </table>}
           </div>
           <div className="card table-wrap">
             <h3 className={m.title}>Pages and drop-off <span className="muted">exit = last page of a visit</span></h3>
             {data.pages.length === 0 ? <p className="muted small">Nothing yet.</p> : <table>
-              <thead><tr><th scope="col">Page</th><th scope="col">Views</th><th scope="col">Exit rate</th></tr></thead>
-              <tbody>{data.pages.map((p) => <tr key={p.url}><td className="small">{p.url.replace(/^https?:\/\//, '')}</td><td>{p.n}</td><td>{pctText(p.exits, p.n)}</td></tr>)}</tbody>
+              <thead><tr><th scope="col">Page</th><th scope="col" className={`num ${m.hideSm}`}>Views</th><th scope="col" className="num">Exit rate</th></tr></thead>
+              <tbody>{data.pages.map((p) => <tr key={p.url}><td className="small wrap">{p.url.replace(/^https?:\/\//, '')}</td><td className={`num ${m.hideSm}`}>{p.n.toLocaleString()}</td><td className="num">{pctText(p.exits, p.n)}</td></tr>)}</tbody>
             </table>}
           </div>
         </div>
@@ -99,7 +128,9 @@ function BehaviourApp() {
         <div className="card table-wrap">
           <h3 className={m.title}>Live activity <span className="muted">updates every 15 seconds</span></h3>
           {data.feed.length === 0 ? <p className="muted small">Nothing yet.</p> : <table>
-            <tbody>{data.feed.map((f, i) => <tr key={i}><td><code>{f.name}</code></td><td className="small">{f.who}</td><td className="small muted">{(f.url || '').replace(/^https?:\/\//, '').slice(0, 60)}</td><td className="small">{new Date(f.at).toLocaleTimeString()}</td></tr>)}</tbody>
+            <caption className="sr-only">Latest events</caption>
+            <thead><tr><th scope="col">Event</th><th scope="col">Who</th><th scope="col" className={m.hideSm}>Page</th><th scope="col">When</th></tr></thead>
+            <tbody>{data.feed.map((f, i) => <tr key={i}><td><code>{f.name}</code></td><td className="small">{f.who}</td><td className={`small muted ${m.hideSm}`}>{(f.url || '').replace(/^https?:\/\//, '').slice(0, 60)}</td><td className="small">{new Date(f.at).toLocaleTimeString()}</td></tr>)}</tbody>
           </table>}
         </div>
       </>}
@@ -109,9 +140,9 @@ function BehaviourApp() {
         {!rfm ? <SkeletonTable rows={3} columns={3} /> : rfm.length === 0 ? <EmptyState icon="inbox" title="No customers with emails on invoices yet" line="RFM groups appear once invoices have the customer’s email." /> : (
           <div className={m.grid}>{rfm.map((g) => (
             <div key={g.segment} className={m.block}>
-              <div className={m.blockHead}><strong>{RFM_LABEL[g.segment] || g.segment}</strong><span className={`badge ${g.segment === 'at_risk' || g.segment === 'hibernating' ? 'failed' : g.segment === 'champions' || g.segment === 'loyal' ? 'paid' : 'draft'}`}>{g.people}</span></div>
+              <div className={m.blockHead}><strong>{RFM_LABEL[g.segment] || g.segment}</strong><span className={`badge ${g.segment === 'at_risk' || g.segment === 'hibernating' ? 'failed' : g.segment === 'champions' || g.segment === 'loyal' ? 'paid' : 'draft'}`}>{g.people.toLocaleString()} people</span></div>
               <span className="small muted">{RFM_LINE[g.segment]}</span>
-              <span className="small">Revenue {Math.round(Number(g.revenue)).toLocaleString()}</span>
+              <span className="small">Revenue <span className="num">{Math.round(Number(g.revenue)).toLocaleString()}</span></span>
               <div className="small muted">{g.top.slice(0, 4).map((t) => t.name || t.key).join(', ')}{g.people > 4 ? ` and ${g.people - 4} more` : ''}</div>
             </div>
           ))}</div>
@@ -142,13 +173,14 @@ function Funnel({ known, days }: { known: string[]; days: number }) {
         ))}
         {steps.length < 8 && <button className="small ghost" onClick={() => setSteps([...steps, ''])}>+ Step</button>}
         {steps.length > 2 && <button className="small ghost" onClick={() => setSteps(steps.slice(0, -1))}>− Step</button>}
-        <button className="small primary" onClick={go} disabled={busy}>Show funnel</button>
+        <button className="small" onClick={go} disabled={busy} aria-busy={busy || undefined}>{busy ? 'Working…' : 'Show funnel'}</button>
       </div>
-      {error && <ErrorNotice message={error} />}
+      {error && <ErrorNotice message={error} onRetry={go} />}
+      {out && <p className="sr-only" role="status">Funnel ready: {out.length} steps.</p>}
       {out && out.map((s, i) => (
         <div key={i} className={m.rate}>
           <span><strong>{i + 1}. {s.step}</strong> · {s.people} people{i > 0 && ` · ${pctText(s.people, out[i - 1].people)} carried on, ${out[i - 1].people - s.people} dropped off`}</span>
-          <div className={`${m.bar} ${m.good}`}><i style={{ width: `${out[0].people ? (s.people / out[0].people) * 100 : 0}%` }} /></div>
+          <div className={`${m.bar} ${m.good}`} aria-hidden="true"><i style={{ width: `${out[0].people ? (s.people / out[0].people) * 100 : 0}%` }} /></div>
         </div>
       ))}
     </div></div>

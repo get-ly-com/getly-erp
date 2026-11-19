@@ -6,6 +6,7 @@ import Stat from '@/components/ui/Stat';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
+import Segmented from '@/components/ui/Segmented';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -60,6 +61,8 @@ function PersonalizeApp() {
   const [error, setError] = useState('');
   const [editing, setEditing] = useState<Experience | 'new' | null>(null);
   const { busy, run } = useSubmit();
+  const [q, setQ] = useState('');
+  const [st, setSt] = useState<'all' | 'live' | 'paused' | 'draft'>('all');
 
   const load = useCallback(async () => {
     try { setList(await rpc<Experience[]>('marketing', 'experience_list')); setError(''); }
@@ -86,41 +89,67 @@ function PersonalizeApp() {
     </PageHead>
   );
 
+  const kind = (e: Experience) => (e.status === 'live' ? 'live' : e.status === 'paused' ? 'paused' : 'draft');
+  const term = q.trim().toLowerCase();
+  const matches = (list || []).filter((e) => !term || e.name.toLowerCase().includes(term));
+  const shown = matches.filter((e) => st === 'all' || kind(e) === st);
+  const countOf = (v: typeof st) => matches.filter((e) => v === 'all' || kind(e) === v).length;
+  // Live experiences seen plenty of times that nobody clicks are the ones to rewrite.
+  const flat = (list || []).filter((e) => e.status === 'live' && e.impressions >= 100 && e.conversions === 0);
+
   return (
     <div className="stack">
       <MarketingNav />
       {head}
-      <nav className="subnav" aria-label="Personalize">
-        <a href="#" className={tab === 'experiences' ? 'active' : ''} onClick={(e) => { e.preventDefault(); setTab('experiences'); }}>Experiences</a>
-        <a href="#" className={tab === 'people' ? 'active' : ''} onClick={(e) => { e.preventDefault(); setTab('people'); }}>People</a>
-        <a href="#" className={tab === 'ads' ? 'active' : ''} onClick={(e) => { e.preventDefault(); setTab('ads'); }}>Ad audiences</a>
-      </nav>
+      <Segmented label="Personalize view" value={tab as 'experiences' | 'people' | 'ads'} onChange={(v) => setTab(v)}
+        options={[{ value: 'experiences', label: 'Experiences' }, { value: 'people', label: 'People' }, { value: 'ads', label: 'Ad audiences' }]} />
 
       {tab === 'experiences' && (error ? (
         <ErrorNotice title="Experiences didn’t load" message={error} onRetry={load} />
-      ) : !list ? <SkeletonTable rows={3} columns={5} /> : list.length === 0 ? (
+      ) : !list ? <div aria-busy="true"><SkeletonTable rows={3} columns={5} /></div> : list.length === 0 ? (
         <div className="card"><EmptyState icon="inbox" title="No experiences yet" line="Make one to greet people who came from LinkedIn differently, win back people who went quiet, or push leads toward a demo."
           action={canEdit ? { label: 'New experience', onClick: () => setEditing('new') } : undefined} /></div>
-      ) : (
+      ) : (<>
+        {flat.length > 0 && (
+          <section className="card" aria-labelledby="ps-next">
+            <h2 id="ps-next" className={m.title}>Needs your attention</h2>
+            <ul className={m.attention}>
+              {flat.map((e) => (
+                <li key={e.id}><span><span className="badge warn">No clicks</span> <strong>{e.name}</strong> was shown {e.impressions.toLocaleString()} times and nobody clicked. Try a clearer offer.</span>
+                  {canEdit && <button type="button" className="ghost" onClick={() => setEditing(e)}>Edit<span className="sr-only"> {e.name}</span></button>}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <div className={m.toolbar}>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search experiences" aria-label="Search experiences" />
+          <Segmented label="Filter experiences by status" value={st} onChange={setSt} options={[
+            { value: 'all', label: `All ${countOf('all')}` }, { value: 'live', label: `Live ${countOf('live')}` },
+            { value: 'paused', label: `Paused ${countOf('paused')}` }, { value: 'draft', label: `Drafts ${countOf('draft')}` }]} />
+        </div>
+        <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'experience' : 'experiences'} shown</p>
+        {shown.length === 0 ? <div className="card"><EmptyState compact icon="inbox" title="No experiences match" action={{ label: 'Clear filters', onClick: () => { setQ(''); setSt('all'); } }} /></div> : (
         <div className="card table-wrap"><table>
-          <thead><tr><th scope="col">Experience</th><th scope="col">Who</th><th scope="col">Channels</th><th scope="col">Shown</th><th scope="col">Clicked</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
-          <tbody>{list.map((e) => (
-            <tr key={e.id} {...rowOpener(() => canEdit && setEditing(e))} tabIndex={0}>
+          <caption className="sr-only">Experiences</caption>
+          <thead><tr><th scope="col">Experience</th><th scope="col" className={m.hideSm}>Who</th><th scope="col" className={m.hideSm}>Channels</th><th scope="col" className={`num ${m.hideSm}`}>Shown</th><th scope="col">Clicked</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
+          <tbody>{shown.map((e) => (
+            <tr key={e.id} {...rowOpener(() => canEdit && setEditing(e))} tabIndex={0} aria-label={`${canEdit ? 'Edit' : 'View'} ${e.name}`}>
               <td><strong>{e.name}</strong><div className="muted small"><span className={`badge ${e.status === 'live' ? 'paid' : e.status === 'paused' ? 'cancelled' : 'draft'}`}>{e.status === 'live' ? 'Live' : e.status === 'paused' ? 'Paused' : 'Draft'}</span> · order {e.priority}</div></td>
-              <td className="small">{audienceText(e.audience)}</td>
-              <td className="small">{Object.keys(e.content).map(channelLabel).join(', ')}</td>
-              <td>{e.impressions}</td>
+              <td className={`small ${m.hideSm}`}>{audienceText(e.audience)}</td>
+              <td className={`small ${m.hideSm}`}>{Object.keys(e.content).map(channelLabel).join(', ')}</td>
+              <td className={`num ${m.hideSm}`}>{e.impressions.toLocaleString()}</td>
               <td>{e.conversions} <span className="muted small">{pctText(e.conversions, e.impressions)}</span></td>
               <td className="row-actions" onClick={(ev) => ev.stopPropagation()}>
                 {canEdit && (e.status === 'live'
                   ? <button className="small ghost" disabled={busy} onClick={() => setStatus(e, 'paused')}>Pause</button>
                   : <button className="small" disabled={busy} onClick={() => setStatus(e, 'live')}>Go live</button>)}
-                {canEdit && <button className="small ghost" disabled={busy} onClick={() => remove(e)}>Delete</button>}
+                {canEdit && <button className="small ghost" disabled={busy} onClick={() => remove(e)} aria-label={`Delete ${e.name}`}>Delete</button>}
               </td>
             </tr>
           ))}</tbody>
         </table></div>
-      ))}
+        )}
+      </>))}
       {tab === 'experiences' && (
         <p className={m.hint}>When someone fits more than one live experience, the lowest order number wins. In email, put {'{{offer_headline}}'}, {'{{offer_text}}'}, {'{{offer_button}}'} and {'{{offer_url}}'} in a campaign and each person gets their own. Landing pages swap the top banner by themselves.</p>
       )}
@@ -253,6 +282,7 @@ function ExperienceModal({ experience, onClose, onDone }: { experience: Experien
 
 function People() {
   const [search, setSearch] = useState('');
+  const [tick, setTick] = useState(0);
   const [rows, setRows] = useState<Traits[] | null>(null);
   const [error, setError] = useState('');
   const [peek, setPeek] = useState<{ profile: Traits; channels: Record<string, { name: string; content: Record<string, string> } | null> } | null>(null);
@@ -263,7 +293,7 @@ function People() {
       catch (err: any) { setError(err.message); }
     }, 250);
     return () => clearTimeout(timer);
-  }, [search]);
+  }, [search, tick]);
 
   const [recs, setRecs] = useState<{ product: string; reason: string }[]>([]);
   const open = async (key: string) => {
@@ -272,22 +302,25 @@ function People() {
     catch (err: any) { toast.error('Couldn’t open the profile', { detail: err.message }); }
   };
 
-  if (error) return <ErrorNotice title="People didn’t load" message={error} />;
+  if (error) return <ErrorNotice title="People didn’t load" message={error} onRetry={() => setTick((t) => t + 1)} />;
   return (
     <>
-      <div className="report-filters"><input aria-label="Search" placeholder="Search by email, phone or visitor" value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 320 }} /></div>
-      {!rows ? <SkeletonTable rows={5} columns={5} /> : rows.length === 0 ? (
-        <div className="card"><EmptyState icon="inbox" title={search ? 'No matches' : 'Nobody yet'} line="People show up here once they get an email, visit a landing page or opt in to SMS or WhatsApp." /></div>
+      <div className={m.toolbar}><input type="search" aria-label="Search people by email, phone or visitor" placeholder="Search by email, phone or visitor" value={search} onChange={(e) => setSearch(e.target.value)} /></div>
+      {rows && <p className="sr-only" role="status" aria-live="polite">{rows.length} {rows.length === 1 ? 'person' : 'people'} shown</p>}
+      {!rows ? <div aria-busy="true"><SkeletonTable rows={5} columns={5} /></div> : rows.length === 0 ? (
+        <div className="card"><EmptyState icon="inbox" title={search ? 'No matches' : 'Nobody yet'} line={search ? 'Nobody fits this search.' : 'People show up here once they get an email, visit a landing page or opt in to SMS or WhatsApp.'}
+          action={search ? { label: 'Clear search', onClick: () => setSearch('') } : undefined} /></div>
       ) : (
         <div className="card table-wrap"><table>
-          <thead><tr><th scope="col">Person</th><th scope="col">Stage</th><th scope="col">Score</th><th scope="col">Best channel</th><th scope="col">Last seen</th></tr></thead>
+          <caption className="sr-only">People, highest score first</caption>
+          <thead><tr><th scope="col">Person</th><th scope="col" className={m.hideSm}>Stage</th><th scope="col">Score</th><th scope="col" className={m.hideSm}>Best channel</th><th scope="col" className={m.hideSm}>Last seen</th></tr></thead>
           <tbody>{rows.map((r) => (
-            <tr key={r.key} {...rowOpener(() => open(r.key))} tabIndex={0}>
+            <tr key={r.key} {...rowOpener(() => open(r.key))} tabIndex={0} aria-label={`Open ${r.name || r.email || r.phone || 'visitor'}`}>
               <td><strong>{r.name || r.email || r.phone || 'Anonymous visitor'}</strong>{(r.name || !r.email) && <div className="muted small">{r.email || r.phone || r.key.slice(0, 12)}</div>}</td>
-              <td>{stageLabel(r.stage)}</td>
-              <td><div className={m.rate}><span>{r.score}</span><div className={`${m.bar} ${r.score >= 50 ? m.good : ''}`}><i style={{ width: `${r.score}%` }} /></div></div></td>
-              <td>{channelLabel(r.channel)}{r.source && <div className="muted small">from {r.source}</div>}</td>
-              <td>{r.last_seen ? dayText(r.last_seen) : '-'}</td>
+              <td className={m.hideSm}>{stageLabel(r.stage)}</td>
+              <td><div className={m.rate}><span>{r.score}</span><div className={`${m.bar} ${r.score >= 50 ? m.good : ''}`} aria-hidden="true"><i style={{ width: `${r.score}%` }} /></div></div></td>
+              <td className={m.hideSm}>{channelLabel(r.channel)}{r.source && <div className="muted small">from {r.source}</div>}</td>
+              <td className={m.hideSm}>{r.last_seen ? dayText(r.last_seen) : '-'}</td>
             </tr>
           ))}</tbody>
         </table></div>
