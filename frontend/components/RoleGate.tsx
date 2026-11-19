@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { rpc, currentTenantId } from '@/lib/db';
+import { rpc, currentCompanyId } from '@/lib/db';
 import { useEffect, useState } from 'react';
 
 interface RoleGateProps {
@@ -16,16 +16,16 @@ export default function RoleGate({ resource, action, children, fallback }: RoleG
     const check = async () => {
       try {
         const userId = (await (window as any).supabase?.auth?.getUser?.())?.data?.user?.id;
-        const companyId = await currentTenantId();
-        if (!userId || !companyId) {
-          console.warn('RoleGate: Missing userId or companyId', { userId, companyId });
+        const companyId = await currentCompanyId();
+        if (!userId) {
+          console.warn('RoleGate: Missing userId');
           setAllowed(false);
           return;
         }
         const result = await rpc<{ can_perform: boolean; approval_gate_level?: number; geo_required?: boolean }>(
           'setup',
           'can_user_perform',
-          { p_user_id: userId, p_company_id: Number(companyId), p_resource: resource, p_action: action },
+          { p_user_id: userId, p_company_id: companyId, p_resource: resource, p_action: action },
           false
         );
         setAllowed(result?.can_perform ?? false);

@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useState } from 'react';
-import { rpc, currentTenantId } from '@/lib/db';
+import { rpc, currentCompanyId } from '@/lib/db';
 
 interface ApprovalGateProps {
   amount: number;
@@ -22,9 +22,9 @@ export default function ApprovalGate({
     const check = async () => {
       try {
         const userId = (await (window as any).supabase?.auth?.getUser?.())?.data?.user?.id;
-        const companyId = await currentTenantId();
-        if (!userId || !companyId) {
-          console.warn('ApprovalGate: Missing userId or companyId', { userId, companyId });
+        const companyId = await currentCompanyId();
+        if (!userId) {
+          console.warn('ApprovalGate: Missing userId');
           setApproval({ gate: 0, required: amount > 0 });
           return;
         }
@@ -35,7 +35,7 @@ export default function ApprovalGate({
         }>(
           'setup',
           'can_user_perform',
-          { p_user_id: userId, p_company_id: Number(companyId), p_resource: resource, p_action: action },
+          { p_user_id: userId, p_company_id: companyId, p_resource: resource, p_action: action },
           false
         );
 

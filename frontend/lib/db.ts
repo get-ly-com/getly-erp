@@ -9,6 +9,7 @@ import { getSupabase } from './supabase';
 // p_tenant (the open company) is added for you; pass { p_tenant: undefined } is not needed.
 
 let tenant: Promise<string> | null = null;
+let companyId: Promise<number> | null = null;
 
 export const currentTenantId = async (): Promise<string> => {
   const saved = savedCompanyId();
@@ -20,6 +21,34 @@ export const currentTenantId = async (): Promise<string> => {
     });
   }
   return tenant;
+};
+
+// Get the user's company_id (BIGINT) from user_roles or localStorage
+export const currentCompanyId = async (): Promise<number> => {
+  // Check localStorage first
+  if (typeof window !== 'undefined') {
+    const saved = localStorage.getItem('selected_company_id');
+    if (saved) return parseInt(saved, 10);
+  }
+
+  if (!companyId) {
+    companyId = getSupabase()
+      .from('user_roles')
+      .select('company_id')
+      .eq('is_active', true)
+      .limit(1)
+      .then((res) => {
+        if (res.data?.[0]?.company_id) {
+          return res.data[0].company_id;
+        }
+        throw new Error('No active company found for user');
+      })
+      .catch((err) => {
+        companyId = null;
+        throw err;
+      });
+  }
+  return companyId;
 };
 
 // A refusal from the Access layer ("Your access does not include crm.delete") is reported once so it shows in
