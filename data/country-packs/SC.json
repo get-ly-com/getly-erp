@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "country": "SC",
+  "name": "Seychelles",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "SCR",
+    "languages": [
+      "en",
+      "fr",
+      "cr"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Indian/Mahe"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": null,
+    "local_book_needed": null
+  },
+  "coa": [
+    {
+      "code": "1000",
+      "name": "Cash and bank",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Petty cash",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Input VAT recoverable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1510",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Social security payable (SPPS)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Output VAT payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provision for end-of-service / gratuity",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 15,
+          "from": "2001-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "Seychelles business tax/income tax regime not verified; check Seychelles Revenue Commission (SRC)."
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [],
+  "payroll": {
+    "social_security": [],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-06-05",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-10-05",
+      "name": "Constitution Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": null
+  },
+  "sources": [
+    "https://src.gov.sc",
+    "https://www.src.gov.sc/vat"
+  ],
+  "verify_notes": [
+    "VAT standard rate 15% from 2001-01-01 is unverified; Seychelles VAT was introduced 2001 at 15% but confirm current rate and any changes (not verified as of 2026-11-10).",
+    "Zero and exempt VAT categories and their 'from' dates unknown; left null.",
+    "VAT registration threshold, filing frequency and reverse charge rules not verified.",
+    "Corporate/business tax rate, threshold and withholding rules not verified; left null.",
+    "Payroll: social security (SPPS) rates, end-of-service and income tax (PAYE) not verified.",
+    "Holidays: 2027 dates for Independence Day (06-29 is Liberation Day, 06-05 Independence Day) and Constitution Day are fixed-date but confirm; lunar holidays (e.g. Eid, Easter, Good Friday, Labour Day-related) omitted; Labour Day 05-01 not confirmed as holiday.",
+    "Local currency SCR and languages (en, fr, cr) assumed; Creole ISO code 'cr' is not standard (Seychellois Creole is 'crs'); verify. Week start and fiscal year (calendar) assumed.",
+    "E-invoicing mandate, banking formats and IBAN usage unknown; left null/unknown. COA codes are illustrative starter codes, not verified against an official chart."
+  ]
+}

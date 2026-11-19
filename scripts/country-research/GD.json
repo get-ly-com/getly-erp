@@ -1,0 +1,88 @@
+{
+ "country": "GD",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 15,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 20,
+     "category": "increased (sweetened drinks)"
+    },
+    {
+     "from": null,
+     "rate": 10,
+     "category": "reduced (tourism)"
+    },
+    {
+     "from": null,
+     "rate": 7.5,
+     "category": "reduced (electricity)"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly, by 20th; online filing mandatory from 2026-01-01",
+   "reverse_charge_b2b": null,
+   "registration_threshold": 300000
+  }
+ ],
+ "corporate_tax": {
+  "rate": 28,
+  "note": "28% CIT, branch 28%, no branch remittance tax (Deloitte Highlights 2026, updated Jan 2026).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "PAYE; personal allowance XCD 36,000; 10% up to XCD 24,000, 28% above.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "NIS (ceiling XCD 5,000/month)",
+    "employee_pct": 6.25,
+    "employer_pct": 7.25
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "type": "dividends_nonresident",
+   "rate": 15
+  },
+  {
+   "type": "interest",
+   "rate": 15
+  },
+  {
+   "type": "royalties",
+   "rate": 15
+  },
+  {
+   "type": "technical_fees",
+   "rate": 15
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://rivermate.com/guides/grenada/taxes (VAT 15%)",
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-grenadahighlights-2026.pdf (opened/extracted: VAT 15/20/10/7.5/0, threshold XCD 300k, monthly by 20th, online from 2026; CIT 28%; PIT; NIS 7.25/6.25; WHT 15%, checked 2026-11-18)"
+ ],
+ "verify_notes": "Deloitte 2026 PDF (updated Jan 2026) downloaded and extracted; VAT, CIT, PIT, NIS and WHT confirmed. Online VAT filing mandatory from 1 Jan 2026 (not an e-invoicing mandate).",
+ "confidence": "high"
+}

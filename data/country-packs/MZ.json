@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "country": "MZ",
+  "name": "Mozambique",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "MZN",
+    "languages": [
+      "pt"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Africa/Maputo"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": null,
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "11",
+      "name": "Caixa",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "12",
+      "name": "Depósitos bancários à ordem",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "21",
+      "name": "Clientes",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "24",
+      "name": "Outros devedores e adiantamentos",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "25",
+      "name": "IVA a recuperar",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "32",
+      "name": "Mercadorias",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "43",
+      "name": "Equipamento básico",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "48",
+      "name": "Depreciações acumuladas do imobilizado",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "45",
+      "name": "Ativos intangíveis",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "221",
+      "name": "Fornecedores",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "268",
+      "name": "Credores e acréscimos de custos",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "262",
+      "name": "Remunerações a pagar",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "263",
+      "name": "Segurança social a pagar",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "243",
+      "name": "IVA a pagar",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "244",
+      "name": "Imposto sobre o rendimento a pagar",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "251",
+      "name": "Empréstimos bancários de curto prazo",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "269",
+      "name": "Outros passivos correntes",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "291",
+      "name": "Empréstimos bancários de longo prazo",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "292",
+      "name": "Provisão para benefícios de cessação",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "51",
+      "name": "Capital social",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "59",
+      "name": "Resultados transitados e reservas",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "61",
+      "name": "Vendas de mercadorias e prestações de serviços",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "68",
+      "name": "Outros proveitos e ganhos financeiros",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "71",
+      "name": "Custo das mercadorias vendidas",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "63",
+      "name": "Fornecimentos e serviços externos",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "64",
+      "name": "Rendas e alugueres",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "65",
+      "name": "Energia e água",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "66",
+      "name": "Gastos com o pessoal",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "72",
+      "name": "Gastos financeiros",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "73",
+      "name": "Diferenças de câmbio",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "81",
+      "name": "Imposto sobre o rendimento do exercício",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "IVA",
+      "name": "Imposto sobre o Valor Acrescentado (IVA)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 16,
+          "from": "2007-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 5,
+          "from": "2007-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2007-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2007-01-01"
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "professional_services_resident",
+      "rate": 20,
+      "note": "Retenção na fonte; verify rate and scope"
+    },
+    {
+      "service": "non_resident_services",
+      "rate": 20,
+      "note": "Verify; treaty relief may apply"
+    },
+    {
+      "service": "rent",
+      "rate": 20,
+      "note": "Verify applicability"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 32,
+    "threshold": null,
+    "note": "Standard IRPC rate; verify sector-specific and reduced rates (e.g. mining/hydrocarbons, small enterprises)"
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller NUIT",
+    "buyer NUIT for B2B",
+    "invoice serial number and sequential numbering",
+    "issue date",
+    "VAT rate and VAT amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "INSS (Segurança Social obrigatória)",
+        "employer_pct": 4,
+        "employee_pct": 3
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "IRPS progressive; rates not verified"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Ano Novo"
+    },
+    {
+      "date": "2027-02-03",
+      "name": "Dia dos Heróis Moçambicanos"
+    },
+    {
+      "date": "2027-04-07",
+      "name": "Dia da Mulher Moçambicana"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Dia do Trabalhador"
+    },
+    {
+      "date": "2027-06-25",
+      "name": "Dia da Independência Nacional"
+    },
+    {
+      "date": "2027-09-07",
+      "name": "Dia das Forças Armadas de Libertação de Moçambique"
+    },
+    {
+      "date": "2027-09-25",
+      "name": "Dia da Vitória"
+    },
+    {
+      "date": "2027-10-04",
+      "name": "Dia da Paz e Reconciliação"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Dia da Família"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.at.gov.mz",
+    "https://www.bancomoc.mz"
+  ],
+  "verify_notes": [
+    "VAT: 16% standard and 5% reduced rates believed current since 2007; confirm no changes and reduced-rate goods list.",
+    "No VAT registration threshold or filing frequency confirmed; left null.",
+    "Corporate tax 32% is the general IRPC rate; sector-specific and small-business rates unverified.",
+    "Withholding rates (20%) and scope are unverified; treat as placeholders.",
+    "Payroll INSS rates (4% employer / 3% employee) unverified; no end-of-service rule found, left null.",
+    "E-invoicing mandate status unknown as of 2026-11-10; left unknown.",
+    "Holidays: 2027-04-07 and 2027-09-07 etc. are fixed-date, but Mozambique holidays such as Easter and Good Friday are lunar and omitted; verify 2027-12-25 naming and any government-declared bridge days.",
+    "Banking: IBAN not used in Mozambique and payment file formats unknown; left empty/false. IFRS_SME status and local book requirement (IFRS-aligned via SNC) need confirmation."
+  ]
+}
