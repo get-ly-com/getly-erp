@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import Modal from '@/components/Modal';
 import Skeleton from '@/components/Skeleton';
+import { toast } from '@/components/Toast';
 import { LOCATIONS, dayLabel, googleCalendarLink, placesText } from '@/components/SchedulerNav';
 import { api, money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
@@ -30,25 +31,33 @@ function TimePicker({ service, staff, date, booking, time, onPick }: {
   onPick: (time: string, staffId?: string) => void;
 }) {
   const [slots, setSlots] = useState<any[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!service || !date) return setSlots(null);
+    setSlots(null);
+    setFailed(false);
     const params = new URLSearchParams({ service, date });
     if (staff) params.set('staff', staff);
     if (booking) params.set('booking', booking);
-    api.get(`/api/scheduler/free-times?${params}`).then(setSlots).catch(() => setSlots([]));
-  }, [service, staff, date, booking]);
+    api.get(`/api/scheduler/free-times?${params}`).then(setSlots).catch(() => { setFailed(true); setSlots([]); });
+  }, [service, staff, date, booking, attempt]);
 
   if (!service || !date) return null;
   return (
     <div style={{ marginTop: 12 }}>
-      <div className="stat-label">Free times{staff ? '' : ' (anyone)'}</div>
-      {slots === null && <div className="slot-list" aria-busy="true">{[0, 1, 2, 3].map((n) => <Skeleton key={n} width={72} height={34} radius={8} />)}</div>}
-      {slots?.length === 0 && <p className="muted">No free times in opening hours on this day.</p>}
-      <div className="slot-list">
+      <div className="stat-label" id="free-times-label">Free times{staff ? '' : ' (anyone)'}</div>
+      {slots === null && <div className="slot-list" role="status" aria-label="Loading free times">{[0, 1, 2, 3].map((n) => <Skeleton key={n} width={72} height={34} radius={8} />)}</div>}
+      <div aria-live="polite">
+        {failed && <p className="error">Could not load free times. <button type="button" className="link" onClick={() => setAttempt((n) => n + 1)}>Try again</button></p>}
+        {!failed && slots?.length === 0 && <p className="muted">No free times in opening hours on this day. Pick another date or type a time below.</p>}
+        {slots && slots.length > 0 && <span className="sr-only">{slots.length} free times</span>}
+      </div>
+      <div className="slot-list" role="group" aria-labelledby="free-times-label">
         {slots?.map((slot) => (
           <button type="button" key={`${slot.start}-${slot.staff_id}`} className={time === slot.time ? 'primary' : ''}
-            onClick={() => onPick(slot.time, slot.staff_id)}>
+            aria-pressed={time === slot.time} onClick={() => onPick(slot.time, slot.staff_id)}>
             {slot.time}{staff ? '' : ` · ${slot.staff_name}`}{slot.seats_left ? ` · ${placesText(slot.seats_left)}` : ''}
           </button>
         ))}
@@ -76,8 +85,9 @@ function ContactSearch({ onPick }: { onPick: (contact: any) => void }) {
   return (
     <div className="crm-search" style={{ width: '100%' }}>
       <input aria-label="Find a CRM contact" placeholder="Find a CRM contact (optional)" value={search} onChange={(e) => setSearch(e.target.value)} />
+      <span className="sr-only" aria-live="polite">{found.length ? `${found.length} contacts found` : ''}</span>
       {found.length > 0 && (
-        <div className="crm-results">
+        <div className="crm-results" role="group" aria-label="Matching contacts">
           {found.map((contact) => (
             <button type="button" key={contact.id} className="bell-item" onClick={() => { onPick(contact); setSearch(''); }}>
               {contact.name}<small>{contact.email || contact.phone || ''}</small>
@@ -169,6 +179,7 @@ export function NewBooking({ data, date, onClose, onSaved }: {
         return;
       }
       onSaved(saved);
+      toast.success(`Booked ${saved.customer_name || form.name} for ${dayLabel(saved.local_date || form.date)} ${saved.start_time || form.time}`);
       onClose();
     } catch (err: any) {
       if (!overrideAway && !repeat.every_weeks && AWAY.test(err.message)) {
@@ -195,7 +206,7 @@ export function NewBooking({ data, date, onClose, onSaved }: {
             <ul>{result.skipped.map((row: any) => <li key={row.date}>{dayLabel(row.date, true)}: {row.reason}</li>)}</ul>
           </>
         )}
-        <div className="form-actions"><button className="primary" onClick={onClose}>Done</button></div>
+        <div className="form-actions"><button className="primary" autoFocus onClick={onClose}>Done</button></div>
       </Modal>
     );
   }
@@ -263,9 +274,10 @@ export function NewBooking({ data, date, onClose, onSaved }: {
         {repeat.every_weeks && <p className="muted">Same time and person each time. Dates that are taken, closed or on leave are skipped and listed.</p>}
         <p className="muted">With an email, the booking is added to that CRM contact's timeline (a new contact is made if needed).{service?.location_type === 'video' ? ' A Jitsi Meet video link is made for it.' : ''}{Number(service?.price) > 0 && data.settings?.draft_invoices !== false ? ' A draft invoice is made in Accounting for the service price.' : ''}</p>
         {away && <AwayWarning message={away} action="Book" onConfirm={() => send(true)} onBack={() => { setAway(''); set('time', ''); }} />}
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
+        {!form.time && <p className="muted">Pick a free time to book.</p>}
         <div className="form-actions">
-          <button className="primary" disabled={sending || !form.time || !form.staff_id}>{repeat.every_weeks ? `Book ${repeat.times} times` : 'Book'}</button>
+          <button className="primary" disabled={sending || !form.time || !form.staff_id} aria-busy={sending}>{sending ? 'Booking…' : repeat.every_weeks ? `Book ${repeat.times} times` : 'Book'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -286,9 +298,10 @@ export function BookingDetails({ booking, data, onClose, onSaved }: {
 
   const { busy, run: guard } = useSubmit();
   // One action at a time, so a double click cannot repeat it
-  const act = (work: () => Promise<any>, warnAway = false) => guard(async () => {
+  const act = (work: () => Promise<any>, warnAway = false, done = 'Saved') => guard(async () => {
     try {
       await work();
+      toast.success(done);
       onSaved();
       onClose();
     } catch (err: any) {
@@ -304,18 +317,18 @@ export function BookingDetails({ booking, data, onClose, onSaved }: {
   useEffect(() => setAway(''), [form.date, form.time, form.staff_id]);
 
   const move = (overrideAway: boolean) =>
-    act(() => api.post(`/api/scheduler/bookings/${booking.id}/reschedule`, { ...form, override_away: overrideAway }), !overrideAway);
+    act(() => api.post(`/api/scheduler/bookings/${booking.id}/reschedule`, { ...form, override_away: overrideAway }), !overrideAway, `Moved to ${dayLabel(form.date)} ${form.time}`);
 
   const cancel = () => {
     const reason = window.prompt('Cancel this booking? You can add a reason (optional).');
     if (reason === null) return;
-    act(() => api.post(`/api/scheduler/bookings/${booking.id}/cancel`, { reason }));
+    act(() => api.post(`/api/scheduler/bookings/${booking.id}/cancel`, { reason }), false, 'Booking cancelled');
   };
 
   const cancelRepeats = () => {
     const reason = window.prompt('Cancel this booking and every later one in the repeat? You can add a reason (optional).');
     if (reason === null) return;
-    act(() => api.post(`/api/scheduler/bookings/${booking.id}/cancel-repeats`, { reason }));
+    act(() => api.post(`/api/scheduler/bookings/${booking.id}/cancel-repeats`, { reason }), false, 'Booking and later repeats cancelled');
   };
 
   // A WhatsApp reminder with the time and the customer's own reschedule/cancel link. The window opens
@@ -338,8 +351,9 @@ export function BookingDetails({ booking, data, onClose, onSaved }: {
     else window.location.href = url;
   };
 
-  const mark = (value: string) => act(() => api.post(`/api/scheduler/bookings/${booking.id}/attendance`, { value }));
-  const remind = (done: boolean) => act(() => api.post(`/api/scheduler/bookings/${booking.id}/reminded`, { done }));
+  const mark = (value: string) => act(() => api.post(`/api/scheduler/bookings/${booking.id}/attendance`, { value }), false,
+    value === 'attended' ? 'Marked as attended' : value === 'no_show' ? 'Marked as no-show' : 'Attendance cleared');
+  const remind = (done: boolean) => act(() => api.post(`/api/scheduler/bookings/${booking.id}/reminded`, { done }), false, done ? 'Marked as reminded' : 'Reminder unmarked');
 
   return (
     <Modal title={`${booking.service_name} with ${booking.customer_name}`} onClose={onClose}>
@@ -379,20 +393,20 @@ export function BookingDetails({ booking, data, onClose, onSaved }: {
       <AnswerList answers={booking.answers} />
       {booking.repeat_group && <p className="muted">This booking repeats.</p>}
       {live && data.can_edit && booking.has_started && (
-        <div className="row-actions" style={{ marginTop: 8 }}>
-          <span className="stat-label">Did they come?</span>
-          <button className={booking.attendance === 'attended' ? 'primary' : ''} onClick={() => mark(booking.attendance === 'attended' ? '' : 'attended')}>Attended</button>
-          <button className={booking.attendance === 'no_show' ? 'danger' : ''} onClick={() => mark(booking.attendance === 'no_show' ? '' : 'no_show')}>No-show</button>
+        <div className="row-actions" style={{ marginTop: 8 }} role="group" aria-labelledby="did-they-come">
+          <span className="stat-label" id="did-they-come">Did they come?{!booking.attendance ? ' Not marked yet.' : ''}</span>
+          <button type="button" disabled={busy} aria-pressed={booking.attendance === 'attended'} className={booking.attendance === 'attended' ? 'primary' : ''} onClick={() => mark(booking.attendance === 'attended' ? '' : 'attended')}>{booking.attendance === 'attended' ? 'Attended (marked)' : 'Attended'}</button>
+          <button type="button" disabled={busy} aria-pressed={booking.attendance === 'no_show'} className={booking.attendance === 'no_show' ? 'danger' : ''} onClick={() => mark(booking.attendance === 'no_show' ? '' : 'no_show')}>{booking.attendance === 'no_show' ? 'No-show (marked)' : 'No-show'}</button>
         </div>
       )}
       {live && data.can_edit && !booking.has_started && (
         <label className="check">
-          <input type="checkbox" checked={!!booking.reminded_at} onChange={(e) => remind(e.target.checked)} /> Reminded them
+          <input type="checkbox" disabled={busy} checked={!!booking.reminded_at} onChange={(e) => remind(e.target.checked)} /> Reminded them
         </label>
       )}
       {booking.cancel_reason && <p className="muted">Reason: {booking.cancel_reason}</p>}
       {live && booking.room_url && (
-        <p><a className="button primary always" href={booking.room_url} target="_blank" rel="noopener noreferrer">Join video call</a>
+        <p><a className={`button always ${data.can_edit ? '' : 'primary'}`} href={booking.room_url} target="_blank" rel="noopener noreferrer">Join video call</a>
           <span className="muted"> Calls run on Jitsi Meet, a free video service.</span></p>
       )}
 
@@ -409,16 +423,16 @@ export function BookingDetails({ booking, data, onClose, onSaved }: {
           <TimePicker service={booking.service_id} staff={form.staff_id} date={form.date} booking={booking.id} time={form.time}
             onPick={(time) => setForm({ ...form, time })} />
           <div className="form-actions">
-            <button className="primary" disabled={busy || !form.time} onClick={() => move(false)}>Move booking</button>
+            <button type="button" className="primary" disabled={busy || !form.time} aria-busy={busy} onClick={() => move(false)}>{busy ? 'Moving…' : 'Move booking'}</button>
             <button type="button" onClick={() => setMoving(false)}>Back</button>
           </div>
           {away && <AwayWarning message={away} action="Move" onConfirm={() => move(true)} onBack={() => { setAway(''); setForm({ ...form, time: '' }); }} />}
         </div>
       )}
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       <div className="form-actions">
-        {live && data.can_edit && !moving && <button className="primary" onClick={() => setMoving(true)}>Reschedule</button>}
+        {live && data.can_edit && !moving && <button type="button" className="primary" onClick={() => setMoving(true)}>Reschedule</button>}
         {live && !booking.has_started && (
           <button type="button" onClick={sendWhatsApp}
             title={booking.customer_phone ? 'Opens WhatsApp with a reminder ready to send' : 'No phone number on this booking: WhatsApp will ask who to send it to'}>

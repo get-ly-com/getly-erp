@@ -11,6 +11,12 @@ import HospitalExtra from '@/components/HospitalExtra';
 import { money, queryId } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
+import EmptyState from '@/components/EmptyState';
+import Icon from '@/components/Icon';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import s from '@/styles/scheduler.module.css';
 
 // One inpatient stay: nursing chart (vitals, medicines given, notes), charges, bed transfers and discharge.
 // Opening this page is logged against the patient, like every clinical record.
@@ -74,15 +80,18 @@ function StayApp() {
     } catch (err: any) { toast.error('Could not discharge', { detail: err.message }); }
   });
 
-  if (error) return <div className="stack"><SchedulerNav /><p className="error">{error}</p><Link href="/saas/scheduler/wards">Back to wards</Link></div>;
-  if (router.isReady && !id) return <div className="stack"><SchedulerNav /><p className="error">Open a stay from the Hotel page.</p></div>;
-  if (!data) return <div className="stack"><SchedulerNav /><div className="card"><SkeletonTable rows={6} columns={4} /></div></div>;
+  if (error) return <div className="stack"><SchedulerNav /><ErrorNotice title="Could not load this stay" message={error} onRetry={() => { setError(''); load(); }} /><Link href="/saas/scheduler/wards">Back to wards</Link></div>;
+  if (router.isReady && !id) return <div className="stack"><SchedulerNav /><EmptyState icon="scheduler" title="No stay chosen" line="Open a stay from the bed board." action={{ label: 'Go to wards', href: '/saas/scheduler/wards' }} /></div>;
+  if (!data) return <div className="stack"><SchedulerNav /><div className="card" role="status" aria-label="Loading stay"><SkeletonTable rows={6} columns={4} /></div></div>;
 
   const { stay, patient } = data;
   const open = stay.status === 'admitted';
   const writable = open && data.can_write;
   const vitals = data.chart.filter((c) => c.kind === 'vitals');
   const estimate = Number(data.charged_total) + Number(data.pending_bed_amount);
+  const lastVitalsHours = vitals[0] ? (Date.now() - new Date(vitals[0].at).getTime()) / 3600000 : null;
+  const vitalsLate = open && (lastVitalsHours === null || lastVitalsHours > 12);
+  const noContact = open && !patient.contact_id;
 
   return (
     <div className="stack">
@@ -100,10 +109,22 @@ function StayApp() {
         </div>
         <div className="row-actions">
           <Link className="button ghost" href={`/saas/scheduler/patient?id=${patient.id}`}>Full patient record</Link>
-          {writable && <button onClick={() => { setMoving(true); setMoveTo(''); }}>Move to another bed</button>}
-          {writable && <button className="primary" onClick={() => setDischarging(true)}>Discharge and bill</button>}
+          {writable && <button onClick={() => { setMoving(true); setMoveTo(''); }} aria-haspopup="dialog">Move to another bed</button>}
+          {writable && <button className="primary" aria-haspopup="dialog" onClick={() => setDischarging(true)}>Discharge and bill</button>}
         </div>
       </div>
+
+      {(vitalsLate || noContact || Number(data.pending_bed_days) > 0) && open && (
+        <section className={`${s.attention} ${noContact ? s.danger : ''}`} aria-labelledby="stay-attention">
+          <h2 id="stay-attention"><Icon name="warn" size={16} />Needs attention</h2>
+          <ul>
+            {vitalsLate && <li>{lastVitalsHours === null ? 'No vital signs charted yet.' : `Last vitals were ${Math.round(lastVitalsHours)} hours ago.`} Chart them below.</li>}
+            {noContact && <li>No linked contact, so this stay cannot be discharged and billed. <Link href={`/saas/scheduler/patient?id=${patient.id}`}>Link one on the patient record</Link>.</li>}
+            {Number(data.pending_bed_days) > 0 && <li><span className={s.num}>{data.pending_bed_days}</span> bed {Number(data.pending_bed_days) === 1 ? 'day is' : 'days are'} not posted yet ({money(data.pending_bed_amount, data.currency)}). They post at discharge, or from the bed board.</li>}
+          </ul>
+        </section>
+      )}
+      {open && <p className={s.headline}>Bill if discharged today: <span className={s.num}>{money(estimate, data.currency)}</span></p>}
 
       {!open && (
         <div className="card">
@@ -113,23 +134,18 @@ function StayApp() {
       )}
 
       <div className="stats">
-        <div className="card"><div className="stat-label">Charged so far</div><div className="stat-value">{money(data.charged_total, data.currency)}</div></div>
-        {open && <div className="card"><div className="stat-label">Bed days not posted yet</div><div className="stat-value">{data.pending_bed_days}</div><div className="muted small">{money(data.pending_bed_amount, data.currency)}</div></div>}
-        {open && <div className="card"><div className="stat-label">Bill if discharged today</div><div className="stat-value">{money(estimate, data.currency)}</div></div>}
-        <div className="card"><div className="stat-label">Last vitals</div><div className="stat-value small">{vitals[0] ? vitalsText(vitals[0]) : '—'}</div></div>
+        <Stat label="Charged so far" value={<span className={s.num}>{money(data.charged_total, data.currency)}</span>} />
+        {open && <Stat label="Bed days not posted yet" value={<span className={s.num}>{data.pending_bed_days}</span>} note={money(data.pending_bed_amount, data.currency)} />}
+        {open && <Stat label="Bill if discharged today" value={<span className={s.num}>{money(estimate, data.currency)}</span>} />}
+        <Stat label="Last vitals" value={<span className="small">{vitals[0] ? vitalsText(vitals[0]) : '—'}</span>} tone={vitalsLate ? 'warn' : undefined} note={vitals[0] ? dateTimeText(vitals[0].at) : undefined} />
       </div>
 
       <section className="card stack">
         <h2>Nursing chart</h2>
         {writable && (
           <form className="stack" onSubmit={(e) => { e.preventDefault(); addEntry(); }}>
-            <div className="row-actions" role="radiogroup" aria-label="Kind of entry">
-              {(['vitals', 'medication', 'note'] as const).map((k) => (
-                <button type="button" key={k} className={entry.kind === k ? 'primary' : 'ghost'} onClick={() => setEntry({ kind: k })}>
-                  {k === 'vitals' ? 'Vitals' : k === 'medication' ? 'Medicine given' : 'Note'}
-                </button>
-              ))}
-            </div>
+            <Segmented label="Kind of entry" value={entry.kind} onChange={(k) => setEntry({ kind: k })}
+              options={[{ value: 'vitals', label: 'Vitals' }, { value: 'medication', label: 'Medicine given' }, { value: 'note', label: 'Note' }]} />
             <div className="form-grid">
               {entry.kind === 'vitals' && <>
                 <Field label="Temperature °C" k="temp_c" step="0.1" entry={entry} setEntry={setEntry} />
@@ -154,13 +170,13 @@ function StayApp() {
               </>}
               <label>{entry.kind === 'note' ? 'Note' : 'Comment'}<textarea rows={2} required={entry.kind === 'note'} value={entry.note || ''} onChange={(e) => setEntry({ ...entry, note: e.target.value })} /></label>
             </div>
-            <div className="actions"><button className="primary" disabled={busy}>Add to chart</button></div>
+            <div className="actions"><button disabled={busy} aria-busy={busy}>{busy ? 'Adding…' : 'Add to chart'}</button></div>
           </form>
         )}
-        {data.chart.length === 0 ? <p className="muted">Nothing charted yet.</p> : (
+        {data.chart.length === 0 ? <EmptyState compact icon="scheduler" title="Nothing charted yet" line={writable ? 'Add the first vitals, medicine or note above.' : undefined} /> : (
           <div className="table-wrap">
             <table>
-              <thead><tr><th>When</th><th>Entry</th><th>By</th></tr></thead>
+              <thead><tr><th>When</th><th>Entry</th><th className={s.hidePhone}>By</th></tr></thead>
               <tbody>
                 {data.chart.map((c) => (
                   <tr key={c.id}>
@@ -171,7 +187,7 @@ function StayApp() {
                       {c.kind === 'note' && <strong>Note</strong>}
                       {c.note && <div>{c.note}</div>}
                     </td>
-                    <td className="muted">{c.by || '—'}</td>
+                    <td className={`muted ${s.hidePhone}`}>{c.by || '—'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -187,13 +203,13 @@ function StayApp() {
         <p className="muted small">Each day (in the hospital's time zone, set in Scheduler settings) from admission up to the day before discharge is charged at the rate of the bed the patient was in at the end of that day. Wards billed by the hour charge each started hour instead. Services are added here as they happen.</p>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Charge</th><th>Qty</th><th>Price</th><th>Total</th><th /></tr></thead>
+            <thead><tr><th>Charge</th><th className={`num ${s.hidePhone}`}>Qty</th><th className={`num ${s.hidePhone}`}>Price</th><th className="num">Total</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {data.charges.length === 0 && <tr><td colSpan={5} className="muted">No charges posted yet.</td></tr>}
               {data.charges.map((c) => (
                 <tr key={c.id}>
-                  <td>{c.description}</td><td>{Number(c.quantity)}</td><td>{money(c.unit_price, data.currency)}</td><td>{money(c.total, data.currency)}</td>
-                  <td>{writable && ['service', 'pharmacy', 'theatre'].includes(c.kind) && <button className="ghost small" disabled={busy} onClick={() => removeCharge(c.id)}>Remove</button>}</td>
+                  <td className="wrap">{c.description}</td><td className={`num ${s.hidePhone}`}>{Number(c.quantity)}</td><td className={`num ${s.hidePhone}`}>{money(c.unit_price, data.currency)}</td><td className="num">{money(c.total, data.currency)}</td>
+                  <td>{writable && ['service', 'pharmacy', 'theatre'].includes(c.kind) && <button className="ghost small" disabled={busy} aria-label={`Remove ${c.description}`} onClick={() => window.confirm(`Remove the charge "${c.description}"?`) && removeCharge(c.id)}>Remove</button>}</td>
                 </tr>
               ))}
             </tbody>
@@ -204,7 +220,7 @@ function StayApp() {
             <label>Service<input required value={charge.description} onChange={(e) => setCharge({ ...charge, description: e.target.value })} placeholder="X-ray, lab test, theatre…" /></label>
             <label>Quantity<input type="number" min="0.01" step="any" required value={charge.quantity} onChange={(e) => setCharge({ ...charge, quantity: e.target.value })} /></label>
             <label>Price each<input type="number" min="0" step="0.01" required value={charge.unit_price} onChange={(e) => setCharge({ ...charge, unit_price: e.target.value })} /></label>
-            <div className="actions"><button disabled={busy}>Add charge</button></div>
+            <div className="actions"><button disabled={busy} aria-busy={busy}>Add charge</button></div>
           </form>
         )}
       </section>
@@ -213,10 +229,10 @@ function StayApp() {
         <h2>Beds during this stay</h2>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Ward and bed</th><th>Rate a day</th><th>From</th><th>To</th><th>Note</th></tr></thead>
+            <thead><tr><th>Ward and bed</th><th className={`num ${s.hidePhone}`}>Rate a day</th><th>From</th><th>To</th><th className={s.hidePhone}>Note</th></tr></thead>
             <tbody>
               {data.moves.map((m) => (
-                <tr key={m.id}><td>{m.ward}, bed {m.bed}</td><td>{money(m.daily_rate, data.currency)}</td><td>{dateTimeText(m.from_at)}</td><td>{m.to_at ? dateTimeText(m.to_at) : 'Now'}</td><td className="muted">{m.note || ''}</td></tr>
+                <tr key={m.id}><td>{m.ward}, bed {m.bed}</td><td className={`num ${s.hidePhone}`}>{money(m.daily_rate, data.currency)}</td><td>{dateTimeText(m.from_at)}</td><td>{m.to_at ? dateTimeText(m.to_at) : 'Now'}</td><td className={`muted ${s.hidePhone}`}>{m.note || ''}</td></tr>
               ))}
             </tbody>
           </table>
@@ -235,7 +251,7 @@ function StayApp() {
               </label>
             )}
             <label>Why<input value={moveNote} onChange={(e) => setMoveNote(e.target.value)} placeholder="Optional" /></label>
-            <div className="actions"><button className="primary" disabled={busy || !moveTo}>Move patient</button><button type="button" className="ghost" onClick={() => setMoving(false)}>Cancel</button></div>
+            <div className="actions"><button className="primary" disabled={busy || !moveTo} aria-busy={busy}>{busy ? 'Moving…' : 'Move patient'}</button><button type="button" className="ghost" onClick={() => setMoving(false)}>Cancel</button></div>
           </form>
         </Modal>
       )}
@@ -244,10 +260,10 @@ function StayApp() {
         <Modal title={`Discharge ${patient.name}`} onClose={() => setDischarging(false)}>
           <div className="stack">
             <p>This posts the remaining bed days, frees the bed for cleaning, closes the chart, applies any deposit, bills the insurer's approved share separately, and issues <strong>one invoice of about {money(estimate, data.currency)}</strong> to {patient.contact_name || 'the linked contact'}. The invoice goes straight into the books and can&rsquo;t be undone here, only voided in Invoicing.</p>
-            {!patient.contact_id && <p className="error">This patient has no linked contact. Link one on the patient record first.</p>}
+            {!patient.contact_id && <p className="error" role="alert">This patient has no linked contact. Link one on the patient record first.</p>}
             <label>Discharge note<textarea rows={3} value={dischargeNote} onChange={(e) => setDischargeNote(e.target.value)} placeholder="Instructions, follow-up, medicines to take home" /></label>
             <div className="actions">
-              <button className="primary" disabled={busy || !patient.contact_id} onClick={discharge}>{busy ? 'Discharging…' : 'Yes, discharge and issue the invoice'}</button>
+              <button className="primary" disabled={busy || !patient.contact_id} aria-busy={busy} onClick={discharge}>{busy ? 'Discharging…' : 'Yes, discharge and issue the invoice'}</button>
               <button className="ghost" onClick={() => setDischarging(false)}>Cancel</button>
             </div>
           </div>

@@ -9,6 +9,11 @@ import { toast } from '@/components/Toast';
 import { ClinicGate, SAMPLE_BADGE, SAMPLE_STATUS, clinic, dateTimeText, useClinicOverview } from '@/components/ClinicKit';
 import { money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
+import { SkeletonTable } from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import s from '@/styles/scheduler.module.css';
 
 export default function Lab() {
   return <AppShell><LabApp /></AppShell>;
@@ -33,11 +38,7 @@ function LabApp() {
         <div><h1>Lab</h1><p className="muted">Track samples from collection to released report, and keep your list of tests with their reference ranges.</p></div>
       </div>
       <ClinicGate overview={overview} error={error}>
-        <div className="tabs" role="tablist">
-          {[['samples', 'Samples'], ['tests', 'Tests and ranges']].map(([key, label]) => (
-            <button key={key} role="tab" aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>
-          ))}
-        </div>
+        <Segmented label="Lab view" value={tab} onChange={setTab} options={[{ value: 'samples', label: 'Samples' }, { value: 'tests', label: 'Tests and ranges' }]} />
         {tab === 'samples' && <Samples canWrite={!!overview?.can_write} />}
         {tab === 'tests' && <Tests canWrite={!!overview?.can_write} />}
       </ClinicGate>
@@ -49,52 +50,91 @@ function Samples({ canWrite }: { canWrite: boolean }) {
   const [rows, setRows] = useState<any[] | null>(null);
   const [status, setStatus] = useState('open');
   const [search, setSearch] = useState('');
-  const load = () => clinic<any[]>('lab_orders_list', { p_status: status || null, p_search: search || null }).then(setRows).catch((err) => toast.error(err.message));
+  const [searched, setSearched] = useState('');
+  const [loadError, setLoadError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const load = (term = search) => {
+    setLoading(true);
+    return clinic<any[]>('lab_orders_list', { p_status: status || null, p_search: term || null })
+      .then((list) => { setRows(list); setLoadError(''); setSearched(term); })
+      .catch((err) => setLoadError(err.message))
+      .finally(() => setLoading(false));
+  };
   useEffect(() => { load(); }, [status]);
-  const { run } = useSubmit();
+  const clearFilters = () => { setSearch(''); if (status === 'open') load(''); else setStatus('open'); };
+  const { busy, run } = useSubmit();
   const move = (id: string, next: string) => run(async () => {
     try {
       await clinic('lab_status', { p_order: id, p_status: next });
+      toast.success(next === 'cancelled' ? 'Order cancelled' : `Moved to ${SAMPLE_STATUS[next] || next}`);
       await load();
     } catch (err: any) {
       toast.error(err.message);
     }
   });
 
+  const list = rows || [];
+  const urgent = list.filter((o) => o.priority === 'urgent' && !['reported', 'cancelled'].includes(o.status));
+  const ready = list.filter((o) => o.status === 'resulted');
+  const filtered = !!searched || status !== 'open';
+
   return (
     <div className="stack">
-      <form className="row-actions" onSubmit={(e) => { e.preventDefault(); load(); }}>
-        <input type="search" placeholder="Order, sample code or patient" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status">
+      {(urgent.length > 0 || ready.length > 0) && (
+        <section className={`${s.attention} ${urgent.length ? s.danger : ''}`} aria-labelledby="lab-attention">
+          <h2 id="lab-attention"><Icon name="warn" size={16} />Needs attention</h2>
+          <ul>
+            {urgent.length > 0 && <li><span className={s.num}>{urgent.length}</span> urgent {urgent.length === 1 ? 'order is' : 'orders are'} not released yet: {urgent.slice(0, 3).map((o) => o.order_number).join(', ')}.</li>}
+            {ready.length > 0 && <li><span className={s.num}>{ready.length}</span> {ready.length === 1 ? 'order has' : 'orders have'} results in, waiting to be checked and released.</li>}
+          </ul>
+        </section>
+      )}
+      <div className="stats">
+        <Stat label="Shown" value={<span className={s.num}>{list.length}</span>} />
+        <Stat label="Urgent open" value={<span className={s.num}>{urgent.length}</span>} tone={urgent.length ? 'bad' : undefined} />
+        <Stat label="Results to release" value={<span className={s.num}>{ready.length}</span>} tone={ready.length ? 'warn' : undefined} />
+      </div>
+      <form className={`${s.searchRow} ${s.phoneTargets}`} role="search" onSubmit={(e) => { e.preventDefault(); load(); }}>
+        <input type="search" aria-label="Search by order, sample code or patient" placeholder="Order, sample code or patient" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <Segmented label="Status" value={['open', 'resulted', 'reported', ''].includes(status) ? status : 'open'} onChange={setStatus} options={[
+          { value: 'open', label: 'In progress' }, { value: 'resulted', label: 'Results in' }, { value: 'reported', label: 'Released' }, { value: '', label: 'Everything' }
+        ]} />
+        <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Exact status">
           <option value="open">In progress</option>
           {Object.entries(SAMPLE_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           <option value="">Everything</option>
         </select>
-        <button>Search</button>
+        <button disabled={loading} aria-busy={loading}>{loading ? 'Searching…' : 'Search'}</button>
+        {filtered && <button type="button" className="link" onClick={clearFilters}>Clear filters</button>}
       </form>
-      <div className="card table-wrap">
+      <ErrorNotice message={loadError} onRetry={() => load()} />
+      <p className="sr-only" role="status" aria-live="polite">{rows ? `${list.length} ${list.length === 1 ? 'order' : 'orders'} shown` : ''}</p>
+      {!rows && !loadError && <div role="status" aria-label="Loading samples"><SkeletonTable rows={5} columns={5} /></div>}
+      {rows && <div className="card table-wrap">
         <table>
-          <thead><tr><th>Order</th><th>Sample</th><th>Patient</th><th>Tests</th><th>Ordered</th><th>Status</th><th /></tr></thead>
+          <thead><tr><th>Order</th><th className={s.hidePhone}>Sample</th><th>Patient</th><th className={s.hidePhone}>Tests</th><th className={s.hidePhone}>Ordered</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
-            {rows && rows.length === 0 && <tr><td colSpan={7}><EmptyState compact icon="scheduler" title="No samples here" line="Order tests from a patient's record, on the Lab tests tab." /></td></tr>}
-            {rows?.map((o) => (
+            {rows.length === 0 && <tr><td colSpan={7}>{filtered
+              ? <EmptyState compact icon="search" title="No samples match" action={{ label: 'Clear filters', onClick: clearFilters }} />
+              : <EmptyState compact tone="done" icon="scheduler" title="No samples in progress" line="Order tests from a patient's record, on the Lab tests tab." action={{ label: 'Open patients', href: '/saas/scheduler/patients' }} />}</td></tr>}
+            {rows.map((o) => (
               <tr key={o.id}>
                 <td>{o.order_number}{o.priority === 'urgent' && <> <span className="badge urgent">Urgent</span></>}</td>
-                <td>{o.sample_code}{o.sample_type && <div className="muted">{o.sample_type}</div>}</td>
+                <td className={s.hidePhone}>{o.sample_code}{o.sample_type && <div className="muted">{o.sample_type}</div>}</td>
                 <td><Link href={`/saas/scheduler/patient?id=${o.patient_id}&tab=lab`}>{o.patient_name}</Link></td>
-                <td className="wrap">{o.test_names}<div className="muted">{o.done} of {o.tests} entered</div></td>
-                <td>{dateTimeText(o.ordered_at)}</td>
+                <td className={`wrap ${s.hidePhone}`}>{o.test_names}<div className="muted">{o.done} of {o.tests} entered</div></td>
+                <td className={s.hidePhone}>{dateTimeText(o.ordered_at)}</td>
                 <td><span className={`badge ${SAMPLE_BADGE[o.status]}`}>{SAMPLE_STATUS[o.status]}</span></td>
-                <td className="row-actions">
-                  {canWrite && (NEXT[o.status] || []).map(([next, label]) => <button key={next} onClick={() => move(o.id, next)}>{label}</button>)}
+                <td className={`row-actions ${s.phoneTargets}`}>
+                  {canWrite && (NEXT[o.status] || []).map(([next, label]) => <button key={next} disabled={busy} aria-label={`${label}: ${o.order_number}`} onClick={() => move(o.id, next)}>{label}</button>)}
                   <Link href={`/saas/scheduler/lab-report?id=${o.id}`}>{o.status === 'reported' ? 'Report' : canWrite ? 'Enter results' : 'Results'}</Link>
-                  {canWrite && !['reported', 'cancelled'].includes(o.status) && <button className="danger" onClick={() => window.confirm(`Cancel ${o.order_number}?`) && move(o.id, 'cancelled')}>Cancel</button>}
+                  {canWrite && !['reported', 'cancelled'].includes(o.status) && <button className="danger" disabled={busy} aria-label={`Cancel ${o.order_number}`} onClick={() => window.confirm(`Cancel ${o.order_number}? This cannot be undone.`) && move(o.id, 'cancelled')}>Cancel</button>}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
+      </div>}
     </div>
   );
 }
@@ -102,9 +142,12 @@ function Samples({ canWrite }: { canWrite: boolean }) {
 const blankTest = { name: '', code: '', sample_type: '', unit: '', ref_low: '', ref_high: '', ref_text: '', price: '', is_active: true };
 
 function Tests({ canWrite }: { canWrite: boolean }) {
-  const [rows, setRows] = useState<any[]>([]);
+  const [rows, setRows] = useState<any[] | null>(null);
   const [editing, setEditing] = useState<any>(null);
-  const load = () => clinic<any[]>('tests_list').then(setRows).catch((err) => toast.error(err.message));
+  const [loadError, setLoadError] = useState('');
+  const [query, setQuery] = useState('');
+  const [show, setShow] = useState<'all' | 'on' | 'off'>('all');
+  const load = () => clinic<any[]>('tests_list').then((list) => { setRows(list); setLoadError(''); }).catch((err) => setLoadError(err.message));
   useEffect(() => { load(); }, []);
   const { busy, run } = useSubmit();
   const save = (test: any) => run(async () => {
@@ -119,28 +162,52 @@ function Tests({ canWrite }: { canWrite: boolean }) {
   });
   const range = (t: any) => (t.ref_low != null || t.ref_high != null ? `${t.ref_low ?? ''} – ${t.ref_high ?? ''} ${t.unit || ''}` : t.ref_text || '—');
 
+  const all = rows || [];
+  const on = all.filter((t) => t.is_active).length;
+  const needle = query.trim().toLowerCase();
+  const shown = all.filter((t) => (show === 'all' || (show === 'on') === !!t.is_active) && (!needle || `${t.name} ${t.code || ''} ${t.sample_type || ''}`.toLowerCase().includes(needle)));
+  const noRange = all.filter((t) => t.is_active && t.ref_low == null && t.ref_high == null && !t.ref_text).length;
+  const clearFilters = () => { setQuery(''); setShow('all'); };
+
   return (
     <div className="stack">
       {canWrite && <div><button className="primary" onClick={() => setEditing({ ...blankTest })}><Icon name="plus" size={16} />Add a test</button></div>}
-      <div className="card table-wrap">
+      {noRange > 0 && (
+        <section className={s.attention} aria-labelledby="tests-attention">
+          <h2 id="tests-attention"><Icon name="warn" size={16} />Needs attention</h2>
+          <p><span className={s.num}>{noRange}</span> {noRange === 1 ? 'test has' : 'tests have'} no reference range, so results cannot be flagged low or high.</p>
+        </section>
+      )}
+      <ErrorNotice message={loadError} onRetry={load} />
+      {!rows && !loadError && <div role="status" aria-label="Loading tests"><SkeletonTable rows={5} columns={4} /></div>}
+      {rows && <div className="card table-wrap">
+        {all.length > 0 && (
+          <div className={`${s.searchRow} ${s.phoneTargets}`} role="search">
+            <input type="search" aria-label="Search tests" placeholder="Search tests" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <Segmented label="Show" value={show} onChange={setShow} options={[{ value: 'all', label: `All (${all.length})` }, { value: 'on', label: `On (${on})` }, { value: 'off', label: `Off (${all.length - on})` }]} />
+            {(needle || show !== 'all') && <button type="button" className="link" onClick={clearFilters}>Clear filters</button>}
+          </div>
+        )}
+        <p className="sr-only" role="status" aria-live="polite">{shown.length} tests shown</p>
         <table>
-          <thead><tr><th>Test</th><th>Sample</th><th>Reference range</th><th className="num">Price</th><th>Status</th><th /></tr></thead>
+          <thead><tr><th>Test</th><th className={s.hidePhone}>Sample</th><th>Reference range</th><th className={`num ${s.hidePhone}`}>Price</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
-            {rows.length === 0 && <tr><td colSpan={6}><EmptyState compact icon="scheduler" title="No tests yet" line={'Add the tests you run, like "Haemoglobin, 12 to 16 g/dL".'} /></td></tr>}
-            {rows.map((t) => (
+            {all.length === 0 && <tr><td colSpan={6}><EmptyState compact icon="scheduler" title="No tests yet" line={'Add the tests you run, like "Haemoglobin, 12 to 16 g/dL".'} action={canWrite ? { label: 'Add a test', onClick: () => setEditing({ ...blankTest }) } : undefined} /></td></tr>}
+            {all.length > 0 && shown.length === 0 && <tr><td colSpan={6}><EmptyState compact icon="search" title="No tests match" action={{ label: 'Clear filters', onClick: clearFilters }} /></td></tr>}
+            {shown.map((t) => (
               <tr key={t.id}>
                 <td>{t.name}{t.code && <span className="muted"> · {t.code}</span>}</td>
-                <td>{t.sample_type || '—'}</td>
-                <td>{range(t)}</td>
-                <td className="num">{t.price == null ? '—' : money(t.price)}</td>
+                <td className={s.hidePhone}>{t.sample_type || '—'}</td>
+                <td className={s.num}>{range(t)}</td>
+                <td className={`num ${s.hidePhone}`}>{t.price == null ? '—' : money(t.price)}</td>
                 <td><span className={`badge ${t.is_active ? 'paid' : 'void'}`}>{t.is_active ? 'on' : 'off'}</span></td>
-                <td>{canWrite && <button onClick={() => setEditing({ ...blankTest, ...Object.fromEntries(Object.entries(t).map(([k, v]) => [k, v == null ? '' : v])) })}>Edit</button>}</td>
+                <td>{canWrite && <button aria-label={`Edit ${t.name}`} onClick={() => setEditing({ ...blankTest, ...Object.fromEntries(Object.entries(t).map(([k, v]) => [k, v == null ? '' : v])) })}>Edit</button>}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <p className="muted">Results outside the range are flagged low or high on the report. Use the text range for results that aren't numbers, like "Negative".</p>
-      </div>
+      </div>}
       {editing && (
         <Modal title={editing.id ? `Edit ${editing.name}` : 'Add a test'} onClose={() => setEditing(null)}>
           <form onSubmit={(e) => { e.preventDefault(); save(editing); }}>
@@ -155,7 +222,7 @@ function Tests({ canWrite }: { canWrite: boolean }) {
               <label>Price (optional)<input inputMode="decimal" value={editing.price} onChange={(e) => setEditing({ ...editing, price: e.target.value })} /></label>
             </div>
             <label className="check"><input type="checkbox" checked={editing.is_active !== false} onChange={(e) => setEditing({ ...editing, is_active: e.target.checked })} /> Can be ordered</label>
-            <div className="form-actions"><button disabled={busy} className="primary">Save</button><button type="button" onClick={() => setEditing(null)}>Cancel</button></div>
+            <div className="form-actions"><button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : 'Save'}</button><button type="button" onClick={() => setEditing(null)}>Cancel</button></div>
           </form>
         </Modal>
       )}

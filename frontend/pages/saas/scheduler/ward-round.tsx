@@ -10,6 +10,10 @@ import { money } from '@/lib/api';
 import { csvRecords } from '@/lib/csv';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import Icon from '@/components/Icon';
+import EmptyState from '@/components/EmptyState';
+import Segmented from '@/components/ui/Segmented';
+import s from '@/styles/scheduler.module.css';
 
 // The ward round: today's drug round, early-warning scores, the theatre list, lab results coming in, and how each ward bills.
 export default function WardRound() {
@@ -38,6 +42,8 @@ function Round({ tab }: { tab: 'drugs' | 'warning' }) {
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
+  const [show, setShow] = useState<'todo' | 'overdue' | 'all'>('todo');
+  const [query, setQuery] = useState('');
   const load = useCallback(() => call('drug_round').then((d) => { setData(d); setError(''); }).catch((e) => setError(e.message)), []);
   useEffect(() => { load(); }, [load]);
   const give = (d: Dose, given: boolean) => run(async () => {
@@ -46,23 +52,55 @@ function Round({ tab }: { tab: 'drugs' | 'warning' }) {
     try { await call('med_give', { p_order: d.order_id, p_due_at: d.due_at, p_given: given, p_note: note }); toast.success(given ? 'Dose recorded' : 'Recorded as not given'); await load(); }
     catch (err: any) { toast.error('Could not record the dose', { detail: err.message }); }
   });
+  const doses: Dose[] = data?.doses || [];
+  const overdue = doses.filter((d) => d.state === 'overdue');
+  const todo = doses.filter((d) => d.state === 'due' || d.state === 'overdue');
+  const needle = query.trim().toLowerCase();
+  const shownDoses = (show === 'overdue' ? overdue : show === 'todo' ? todo : doses)
+    .filter((d) => !needle || `${d.patient} ${d.drug} ${d.bed || ''}`.toLowerCase().includes(needle));
+  const warnings = (data?.early_warning || []) as { stay_id: string; patient: string; news2: News2 }[];
+  const urgent = warnings.filter((w) => Number(w.news2.score) >= 5);
+  const clearFilters = () => { setShow('todo'); setQuery(''); };
   return (
     <LoadState error={error} data={data} reload={load} what="The ward round">
+      {data && (overdue.length > 0 || urgent.length > 0) && (
+        <section className={`${s.attention} ${s.danger}`} aria-labelledby="round-attention">
+          <h2 id="round-attention"><Icon name="warn" size={16} />Needs attention</h2>
+          <ul>
+            {overdue.length > 0 && <li><span className={s.num}>{overdue.length}</span> {overdue.length === 1 ? 'dose is' : 'doses are'} overdue{tab !== 'drugs' ? ' on the drug round' : ''}.</li>}
+            {urgent.length > 0 && <li><span className={s.num}>{urgent.length}</span> {urgent.length === 1 ? 'patient has' : 'patients have'} an early-warning score of 5 or more: {urgent.map((w) => w.patient).join(', ')}.</li>}
+          </ul>
+        </section>
+      )}
       {data && tab === 'drugs' && (
         <section className="card stack">
           <p className="muted small">Doses due from 12 hours ago to 12 hours ahead. A dose more than 30 minutes late shows as overdue.</p>
-          {data.doses.length === 0 ? <p className="muted">No medicines are prescribed for admitted patients. Prescribe them on each patient&rsquo;s stay page.</p> : (
+          {doses.length > 0 && (
+            <div className={`${s.searchRow} ${s.phoneTargets}`} role="search">
+              <input type="search" aria-label="Search by patient, medicine or bed" placeholder="Search patient, medicine or bed" value={query} onChange={(e) => setQuery(e.target.value)} />
+              <Segmented label="Show doses" value={show} onChange={setShow} options={[
+                { value: 'todo', label: `To give (${todo.length})` }, { value: 'overdue', label: `Overdue (${overdue.length})` }, { value: 'all', label: `All (${doses.length})` }
+              ]} />
+              {(needle || show !== 'todo') && <button type="button" className="link" onClick={clearFilters}>Clear filters</button>}
+            </div>
+          )}
+          <p className="sr-only" role="status" aria-live="polite">{shownDoses.length} doses shown, {overdue.length} overdue</p>
+          {doses.length === 0 ? <EmptyState compact icon="scheduler" title="No medicines prescribed" line="Prescribe them on each patient's stay page." action={{ label: 'Open the bed board', href: '/saas/scheduler/wards' }} /> : shownDoses.length === 0 ? (
+            needle || show === 'overdue'
+              ? <EmptyState compact icon="search" title="No doses match" action={{ label: 'Clear filters', onClick: clearFilters }} />
+              : <EmptyState compact tone="done" icon="scheduler" title="Every dose is given" line="Nothing is due right now." action={{ label: 'Show all doses', onClick: () => setShow('all') }} />
+          ) : (
             <div className="table-wrap"><table>
-              <thead><tr><th>Due</th><th>Patient</th><th>Medicine</th><th>Status</th><th /></tr></thead>
-              <tbody>{data.doses.map((d: Dose) => (
+              <thead><tr><th>Due</th><th>Patient</th><th>Medicine</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
+              <tbody>{shownDoses.map((d: Dose) => (
                 <tr key={d.order_id + d.due_at}>
                   <td>{dateTimeText(d.due_at)}</td>
                   <td><Link href={`/saas/scheduler/stay?id=${d.stay_id}`}>{d.patient}</Link><div className="muted small">{d.bed || d.stay_number}</div></td>
-                  <td>{d.drug}, {d.dose}{d.route ? `, ${d.route}` : ''}{d.instructions && <div className="muted small">{d.instructions}</div>}</td>
+                  <td className="wrap">{d.drug}, {d.dose}{d.route ? `, ${d.route}` : ''}{d.instructions && <div className="muted small">{d.instructions}</div>}</td>
                   <td><span className={`badge ${DOSE_STATE[d.state].badge}`}>{DOSE_STATE[d.state].label}</span>{d.given_at && <div className="muted small">{dateTimeText(d.given_at)} {d.given_note || ''}</div>}</td>
-                  <td>{data.can_write && (d.state === 'due' || d.state === 'overdue') && <div className="row-actions">
-                    <button className="small" disabled={busy} onClick={() => give(d, true)}>Given</button>
-                    <button className="ghost small" disabled={busy} onClick={() => give(d, false)}>Not given</button></div>}</td>
+                  <td>{data.can_write && (d.state === 'due' || d.state === 'overdue') && <div className={`row-actions ${s.phoneTargets}`}>
+                    <button className="small" disabled={busy} aria-label={`Given: ${d.drug} for ${d.patient}`} onClick={() => give(d, true)}>Given</button>
+                    <button className="ghost small" disabled={busy} aria-label={`Not given: ${d.drug} for ${d.patient}`} onClick={() => give(d, false)}>Not given</button></div>}</td>
                 </tr>
               ))}</tbody>
             </table></div>
@@ -72,15 +110,15 @@ function Round({ tab }: { tab: 'drugs' | 'warning' }) {
       {data && tab === 'warning' && (
         <section className="card stack">
           <p className="muted small">NEWS2 early-warning score from each patient&rsquo;s latest vital signs: 5 or more needs an urgent doctor review, 7 or more an emergency response.</p>
-          {data.early_warning.length === 0 && <p className="muted">No vital signs charted for admitted patients yet.</p>}
+          {data.early_warning.length === 0 && <EmptyState compact icon="scheduler" title="No vital signs yet" line="Chart vitals on each patient's stay page to see their early-warning score." />}
           {data.early_warning.length > 0 && (
             <div className="table-wrap"><table>
-              <thead><tr><th>Patient</th><th>Score</th><th>What to do</th><th>Last checked</th></tr></thead>
+              <thead><tr><th>Patient</th><th className="num">Score</th><th className={s.hidePhone}>What to do</th><th>Last checked</th></tr></thead>
               <tbody>{data.early_warning.map((w: { stay_id: string; patient: string; stay_number: string; at: string; hours_since: number; news2: News2 }) => (
                 <tr key={w.stay_id}>
                   <td><Link href={`/saas/scheduler/stay?id=${w.stay_id}`}>{w.patient}</Link><div className="muted small">{w.stay_number}</div></td>
-                  <td><strong>{w.news2.score}</strong> <span className={`badge ${BAND[w.news2.band].badge}`}>{BAND[w.news2.band].label}</span></td>
-                  <td className="wrap">{w.news2.advice}</td><td>{dateTimeText(w.at)}<div className="muted small">{w.hours_since} hours ago</div></td>
+                  <td className="num"><strong>{w.news2.score}</strong> <span className={`badge ${BAND[w.news2.band].badge}`}>{BAND[w.news2.band].label}</span></td>
+                  <td className={`wrap ${s.hidePhone}`}>{w.news2.advice}</td><td>{dateTimeText(w.at)}<div className="muted small">{w.hours_since} hours ago</div></td>
                 </tr>
               ))}</tbody>
             </table></div>
@@ -110,18 +148,18 @@ function Theatre() {
         <>
           <section className="card stack">
             <div className="form-grid"><label>Week from<input type="date" value={from || data.from} onChange={(e) => setFrom(e.target.value)} /></label></div>
-            {data.bookings.length === 0 ? <p className="muted">No operations booked this week.</p> : (
+            {data.bookings.length === 0 ? <EmptyState compact icon="scheduler" title="No operations booked this week" line={data.can_write && data.theatres.length ? 'Book one below.' : undefined} /> : (
               <div className="table-wrap"><table>
-                <thead><tr><th>When</th><th>Theatre</th><th>Patient</th><th>Operation</th><th>Status</th><th /></tr></thead>
+                <thead><tr><th>When</th><th className={s.hidePhone}>Theatre</th><th>Patient</th><th className={s.hidePhone}>Operation</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>{data.bookings.map((b: any) => (
                   <tr key={b.id}>
-                    <td>{dateTimeText(b.starts_at)}<div className="muted small">to {dateTimeText(b.ends_at)}</div></td><td>{b.theatre}</td>
+                    <td>{dateTimeText(b.starts_at)}<div className="muted small">to {dateTimeText(b.ends_at)}</div></td><td className={s.hidePhone}>{b.theatre}</td>
                     <td>{b.patient}{b.stay_number && <div className="muted small">{b.stay_number}</div>}</td>
-                    <td>{b.procedure}<div className="muted small">{[b.surgeon, b.anaesthetist].filter(Boolean).join(', ')}</div></td>
-                    <td><span className="badge">{b.status === 'booked' ? 'Booked' : b.status === 'done' ? 'Done' : 'Cancelled'}</span></td>
+                    <td className={`wrap ${s.hidePhone}`}>{b.procedure}<div className="muted small">{[b.surgeon, b.anaesthetist].filter(Boolean).join(', ')}</div></td>
+                    <td><span className={`badge ${b.status === 'booked' ? 'scheduled' : b.status === 'done' ? 'done' : 'cancelled'}`}>{b.status === 'booked' ? 'Booked' : b.status === 'done' ? 'Done' : 'Cancelled'}</span></td>
                     <td>{data.can_write && b.status === 'booked' && <div className="row-actions">
                       <button className="small" disabled={busy} onClick={() => act(() => call('theatre_status', { p_booking: b.id, p_status: 'done' }), 'Marked done. Theatre time added to the stay.', 'Could not update')}>Done</button>
-                      <button className="ghost small" disabled={busy} onClick={() => window.confirm('Cancel this operation?') && act(() => call('theatre_status', { p_booking: b.id, p_status: 'cancelled' }), 'Cancelled', 'Could not cancel')}>Cancel</button></div>}</td>
+                      <button className="ghost small" disabled={busy} onClick={() => window.confirm(`Cancel the operation "${b.procedure}" for ${b.patient}? This cannot be undone.`) && act(() => call('theatre_status', { p_booking: b.id, p_status: 'cancelled' }), 'Cancelled', 'Could not cancel')}>Cancel</button></div>}</td>
                   </tr>
                 ))}</tbody>
               </table></div>
@@ -139,7 +177,7 @@ function Theatre() {
                 <label>Anaesthetist<input value={form.anaesthetist || ''} onChange={(e) => setForm({ ...form, anaesthetist: e.target.value })} /></label>
                 <label>Starts<input type="datetime-local" required value={form.starts_at || ''} onChange={(e) => setForm({ ...form, starts_at: e.target.value })} /></label>
                 <label>Ends<input type="datetime-local" required value={form.ends_at || ''} onChange={(e) => setForm({ ...form, ends_at: e.target.value })} /></label>
-                <div className="actions"><button className="primary" disabled={busy}>Book</button></div>
+                <div className="actions"><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Booking…' : 'Book'}</button></div>
               </form>
             </section>
           )}
@@ -187,8 +225,8 @@ function Results() {
       <section className="card stack">
         <h2>Add results</h2>
         <p className="muted small">Paste a CSV with the columns <code>stay_number, name, value, unit, ref_range, flag, observed_at</code> (or <code>patient_name</code> instead of the stay number), or paste FHIR Observation JSON from the lab system.</p>
-        <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder={'stay_number,name,value,unit,ref_range,flag\nADM-0001,Haemoglobin,11.2,g/dL,13-17,L'} />
-        <div className="actions"><button className="primary" disabled={busy || !text.trim()} onClick={importNow}>Import results</button></div>
+        <textarea rows={6} aria-label="Results to import, as CSV or FHIR JSON" value={text} onChange={(e) => setText(e.target.value)} placeholder={'stay_number,name,value,unit,ref_range,flag\nADM-0001,Haemoglobin,11.2,g/dL,13-17,L'} />
+        <div className="actions"><button className="primary" disabled={busy || !text.trim()} aria-busy={busy} onClick={importNow}>{busy ? 'Importing…' : 'Import results'}</button></div>
       </section>
       {key && (
         <section className="card stack">
@@ -204,12 +242,13 @@ function Results() {
       )}
       <section className="card stack">
         <h2>Latest results</h2>
-        {(list || []).length === 0 ? <p className="muted">No results yet.</p> : (
+        {(list || []).filter((r: any) => r.flag).length > 0 && <p role="status"><span className="badge overdue">{(list || []).filter((r: any) => r.flag).length} flagged</span> results outside the normal range are marked below.</p>}
+        {(list || []).length === 0 ? <EmptyState compact icon="scheduler" title="No results yet" line="Paste results above, or connect the lab feed." /> : (
           <div className="table-wrap"><table>
-            <thead><tr><th>When</th><th>Patient</th><th>Test</th><th>Result</th><th>Normal range</th><th>Flag</th><th>From</th></tr></thead>
+            <thead><tr><th className={s.hidePhone}>When</th><th>Patient</th><th>Test</th><th>Result</th><th className={s.hidePhone}>Normal range</th><th>Flag</th><th className={s.hidePhone}>From</th></tr></thead>
             <tbody>{(list || []).map((r: any) => (
-              <tr key={r.id}><td>{dateTimeText(r.observed_at)}</td><td>{r.patient}<div className="muted small">{r.stay_number || ''}</div></td><td>{r.name}</td>
-                <td>{r.value} {r.unit || ''}</td><td>{r.ref_range || ''}</td><td>{r.flag && <span className="badge overdue">{r.flag}</span>}</td><td className="muted">{r.source}</td></tr>
+              <tr key={r.id}><td className={s.hidePhone}>{dateTimeText(r.observed_at)}</td><td>{r.patient}<div className="muted small">{r.stay_number || ''}</div></td><td>{r.name}</td>
+                <td className={s.num}>{r.value} {r.unit || ''}</td><td className={s.hidePhone}>{r.ref_range || ''}</td><td>{r.flag && <span className="badge overdue">{r.flag}</span>}</td><td className={`muted ${s.hidePhone}`}>{r.source}</td></tr>
             ))}</tbody>
           </table></div>
         )}
@@ -249,9 +288,9 @@ function BillingRow({ w, busy, onSave }: { w: any; busy: boolean; onSave: (w: an
   return (
     <tr>
       <td>{w.name}</td>
-      <td><select value={billing} onChange={(e) => setBilling(e.target.value)}><option value="daily">Day</option><option value="hourly">Hour</option></select></td>
-      <td><input type="number" min="0" step="0.01" disabled={billing !== 'hourly'} value={rate} onChange={(e) => setRate(e.target.value)} /></td>
-      <td><button className="small" disabled={busy} onClick={() => onSave(w, billing, rate)}>Save</button></td>
+      <td><select aria-label={`Charge ${w.name} by`} value={billing} onChange={(e) => setBilling(e.target.value)}><option value="daily">Day</option><option value="hourly">Hour</option></select></td>
+      <td><input type="number" aria-label={`Hourly rate for ${w.name}`} min="0" step="0.01" disabled={billing !== 'hourly'} value={rate} onChange={(e) => setRate(e.target.value)} /></td>
+      <td><button className="small" disabled={busy} aria-label={`Save billing for ${w.name}`} onClick={() => onSave(w, billing, rate)}>Save</button></td>
     </tr>
   );
 }

@@ -9,6 +9,8 @@ import SchedulerNav, { LOCATIONS, addDays, dayLabel, weekStart } from '@/compone
 import Skeleton, { SkeletonStats } from '@/components/Skeleton';
 import { api } from '@/lib/api';
 import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 import s from '@/styles/scheduler.module.css';
 
 export default function Scheduler() {
@@ -28,6 +30,7 @@ function Bookings() {
   const [adding, setAdding] = useState(false);
   const [open, setOpen] = useState<any>(null);
   const [error, setError] = useState('');
+  const [query, setQuery] = useState('');
   const latest = useRef(0);
 
   const loadSetup = async () => {
@@ -89,15 +92,32 @@ function Bookings() {
   }
 
   const dates = Array.from({ length: days }, (_, i) => addDays(from, i));
+  const needle = query.trim().toLowerCase();
+  const matches = (row: any) => !needle || [row.customer_name, row.service_name, row.staff_name, row.title, row.host_name]
+    .some((v) => String(v || '').toLowerCase().includes(needle));
+  const clearFilters = () => { setQuery(''); setStaff(''); setCancelled(false); };
   const itemsOn = (date: string) => [
-    ...calendar.bookings.filter((row: any) => row.local_date === date).map((row: any) => ({ ...row, kind: 'booking' })),
-    ...calendar.meetings.filter((row: any) => row.local_date === date).map((row: any) => ({ ...row, kind: 'meeting' }))
+    ...calendar.bookings.filter((row: any) => row.local_date === date && matches(row)).map((row: any) => ({ ...row, kind: 'booking' })),
+    ...calendar.meetings.filter((row: any) => row.local_date === date && matches(row)).map((row: any) => ({ ...row, kind: 'meeting' }))
   ].sort((a, b) => String(a.starts_at).localeCompare(String(b.starts_at)));
   const step = view === 'week' ? 7 : 1;
   const nothingSetUp = !data.services.length || !data.staff.some((row: any) => row.set_up);
   const colours = serviceColours(data.services);
   const shownServices = data.services.filter((row: any) => calendar.bookings.some((b: any) => b.service_id === row.id));
-  const booked = calendar.bookings.filter((row: any) => row.status === 'booked').length;
+  const booked = calendar.bookings.filter((row: any) => row.status === 'booked' && matches(row)).length;
+  const shownMeetings = calendar.meetings.filter(matches).length;
+  // Bookings that already ended but nobody marked as attended or no-show
+  const nowMinutes = (() => {
+    try {
+      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: calendar.time_zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date()).map((part) => [part.type, part.value]));
+      return Number(parts.hour) * 60 + Number(parts.minute);
+    } catch { return 0; }
+  })();
+  const unmarked = calendar.bookings.filter((row: any) => row.status === 'booked' && !row.attendance
+    && (row.local_date < calendar.today || (row.local_date === calendar.today && minutesOf(row.end_time) <= nowMinutes)));
+  const nextUp = calendar.bookings.filter((row: any) => row.status === 'booked' && row.local_date === calendar.today && minutesOf(row.start_time) > nowMinutes)
+    .sort((a: any, b: any) => String(a.start_time).localeCompare(String(b.start_time)))[0];
 
   return (
     <div className="stack">
@@ -118,10 +138,27 @@ function Bookings() {
         </p>
       )}
 
+      {unmarked.length > 0 && data.can_edit && (
+        <section className={s.attention} aria-labelledby="sched-attention">
+          <h2 id="sched-attention"><Icon name="warn" size={16} />Needs attention</h2>
+          <p>{unmarked.length === 1 ? '1 finished booking has' : `${unmarked.length} finished bookings have`} no attendance marked. Open {unmarked.length === 1 ? 'it' : 'each one'} to record attended or no-show.</p>
+          <ul>
+            {unmarked.slice(0, 3).map((row: any) => (
+              <li key={row.id}><button type="button" className="link" onClick={() => setOpen({ ...row, kind: 'booking' })}>{row.customer_name}, {dayLabel(row.local_date)} {row.start_time}</button></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <p className={s.headline}>
+        {nextUp ? <>Next up today: <span className={s.num}>{nextUp.start_time}</span>, {nextUp.customer_name} ({nextUp.service_name})</> : 'Nothing else booked for today in this view.'}
+      </p>
+
       <div className="stats">
-        <div className="card"><div className="stat-label">Booked in the next 7 days</div><div className="stat-value">{data.next_7_days}</div></div>
-        <div className="card"><div className="stat-label">{view === 'week' ? 'Booked this week' : 'Booked this day'}</div><div className="stat-value">{booked}</div></div>
-        <div className="card"><div className="stat-label">Video meetings</div><div className="stat-value">{calendar.meetings.length}</div></div>
+        <Stat label="Booked in the next 7 days" value={<span className={s.num}>{data.next_7_days}</span>} />
+        <Stat label={view === 'week' ? 'Booked this week' : 'Booked this day'} value={<span className={s.num}>{booked}</span>} />
+        <Stat label="Video meetings" value={<span className={s.num}>{shownMeetings}</span>} />
+        <Stat label="Attendance to mark" value={<span className={s.num}>{unmarked.length}</span>} tone={unmarked.length ? 'warn' : 'good'} note={unmarked.length ? 'Finished, not marked' : 'All up to date'} />
       </div>
 
       <div className="card">
@@ -132,11 +169,9 @@ function Bookings() {
             <button className="icon-button" onClick={() => setDay(addDays(day, step))} aria-label={view === 'week' ? 'Next week' : 'Next day'}><Icon name="chevron-right" size={18} /></button>
             <span className={s.range}>{view === 'week' ? `${dayLabel(from)} to ${dayLabel(addDays(from, 6))}` : dayLabel(day, true)}</span>
           </div>
-          <div className={s.filters}>
-            <div className="tabs" role="tablist" aria-label="View">
-              <button type="button" role="tab" className={view === 'week' ? 'active' : ''} aria-selected={view === 'week'} onClick={() => setView('week')}>Week</button>
-              <button type="button" role="tab" className={view === 'day' ? 'active' : ''} aria-selected={view === 'day'} onClick={() => setView('day')}>Day</button>
-            </div>
+          <div className={`${s.filters} ${s.phoneTargets}`}>
+            <Segmented label="View" value={view} onChange={setView} options={[{ value: 'week', label: 'Week' }, { value: 'day', label: 'Day' }]} />
+            <input type="search" aria-label="Search bookings by customer, service or staff" placeholder="Search bookings" value={query} onChange={(e) => setQuery(e.target.value)} />
             <select aria-label="Whose bookings" value={staff} onChange={(e) => setStaff(e.target.value)}>
               <option value="">Everyone</option>
               {data.staff.filter((row: any) => row.set_up).map((row: any) => (
@@ -150,7 +185,8 @@ function Bookings() {
         </div>
 
         <p className="muted" role="status" aria-live="polite" style={{ margin: 'var(--s-2) 0' }}>
-          {booked === 1 ? '1 booking' : `${booked} bookings`} and {calendar.meetings.length === 1 ? '1 video meeting' : `${calendar.meetings.length} video meetings`} {view === 'week' ? 'this week' : 'on this day'}{staff ? ' for the selected person' : ''}.
+          {booked === 1 ? '1 booking' : `${booked} bookings`} and {shownMeetings === 1 ? '1 video meeting' : `${shownMeetings} video meetings`} {view === 'week' ? 'this week' : 'on this day'}{staff ? ' for the selected person' : ''}{needle ? ` matching "${query.trim()}"` : ''}.
+          {(needle || staff || cancelled) && <> <button type="button" className="link" onClick={clearFilters}>Clear filters</button></>}
         </p>
 
         {(shownServices.length > 0 || calendar.meetings.length > 0) && (
@@ -170,8 +206,47 @@ function Bookings() {
           onPickDay={view === 'week' ? (date) => { setDay(date); setView('day'); } : undefined}
         />
 
+        {view === 'week' && (
+          <ul className={s.weekList} aria-label="Bookings this week">
+            {dates.map((date) => {
+              const items = itemsOn(date);
+              return (
+                <li key={date}>
+                  <h3>{dayLabel(date, true)}{date === calendar.today ? ' (today)' : ''}</h3>
+                  {items.length === 0 ? <p className="muted" style={{ margin: 0 }}>Free</p> : (
+                    <ul className={s.agenda} style={{ marginTop: 0 }}>
+                      {items.map((item) => (
+                        <li key={`${item.kind}-${item.id}`} className={`${s.agendaRow} ${item.status === 'cancelled' ? s.cancelled : ''}`}
+                          style={{ '--svc': item.kind === 'meeting' ? 'var(--good)' : colours[item.service_id] } as CSSProperties}>
+                          <span className={s.agendaTime}>{item.start_time}<small>{item.end_time ? `to ${item.end_time}` : ''}</small></span>
+                          <span className={s.agendaText}>
+                            <strong>{item.kind === 'meeting' ? item.title : item.customer_name}
+                              {item.status === 'cancelled' && <span className="badge cancelled">cancelled</span>}
+                              {item.attendance && <span className={`badge ${item.attendance === 'attended' ? 'attended' : 'no_show'}`}>{item.attendance === 'attended' ? 'attended' : 'no-show'}</span>}
+                            </strong>
+                            <span>{item.kind === 'meeting' ? `Video meeting with ${item.host_name}` : `${item.service_name} with ${item.staff_name}`}</span>
+                          </span>
+                          <span className={s.agendaActions}>
+                            {item.kind === 'meeting'
+                              ? <a className="button small primary always" href={item.room_url} target="_blank" rel="noopener noreferrer">Join</a>
+                              : <button type="button" className="small always" onClick={() => setOpen(item)}>Open</button>}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
         {view === 'day' && (
           itemsOn(day).length === 0 ? (
+            needle ? (
+              <EmptyState compact icon="search" title="No bookings match" line={`Nothing on this day matches "${query.trim()}".`}
+                action={{ label: 'Clear filters', onClick: clearFilters }} />
+            ) :
             <EmptyState compact icon="scheduler" title="Nothing booked on this day"
               line={data.can_edit ? 'A free day. Add a booking, or share your booking link so customers can pick a time.' : 'A free day for the team.'}
               action={data.can_edit ? { label: 'New booking', onClick: () => setAdding(true) } : undefined} />
@@ -302,7 +377,7 @@ function TimeGrid({ dates, today, timeZone, itemsOn, colours, onOpen, onPickDay 
   }, [dates.join(), all.length]);
 
   return (
-    <div className={s.scroller} ref={scroller} style={{ maxHeight: 640, overflowY: 'auto' }}>
+    <div className={`${s.scroller} ${dates.length > 1 ? s.weekGrid : ''}`} ref={scroller} role="region" aria-label="Calendar grid. On small screens the same bookings are listed instead." tabIndex={0} style={{ maxHeight: 640, overflowY: 'auto' }}>
       <div className={`${s.grid} ${dates.length === 1 ? s.single : ''}`}>
         <div className={s.heads} style={{ gridTemplateColumns: columns }}>
           <span className={s.corner} />
@@ -355,7 +430,8 @@ function TimeGrid({ dates, today, timeZone, itemsOn, colours, onOpen, onPickDay 
                 return (
                   <a key={`b-${item.id}`} href="#"
                     className={`${s.block} ${short ? s.short : ''} ${item.status === 'cancelled' ? s.cancelled : ''} ${item.attendance === 'no_show' ? s.noShow : ''}`}
-                    style={style} onClick={(e) => { e.preventDefault(); onOpen(item); }}
+                    style={style} onClick={(e) => { e.preventDefault(); onOpen(item); }} role="button"
+                    aria-label={`${item.start_time} to ${item.end_time}, ${item.customer_name}, ${item.service_name} with ${item.staff_name}${item.status === 'cancelled' ? ', cancelled' : ''}${item.attendance === 'no_show' ? ', no-show' : item.attendance === 'attended' ? ', attended' : ''}. Open details`}
                     title={`${item.start_time} to ${item.end_time}, ${item.customer_name}, ${item.service_name} with ${item.staff_name}`}>
                     <time>{item.start_time} to {item.end_time}</time>
                     <strong>{item.customer_name}</strong>

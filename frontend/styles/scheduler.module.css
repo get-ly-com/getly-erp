@@ -104,3 +104,35 @@
   .meetingCard { grid-template-columns: 52px minmax(0, 1fr); }
   .meetingActions { grid-column: 1 / -1; justify-content: flex-start; }
 }
+
+/* Shared 5/5 building blocks for the scheduler module */
+.attention {
+  display: grid; gap: var(--s-2); padding: var(--s-3) var(--s-4); border-radius: var(--r-lg);
+  background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 30%, var(--border));
+}
+.attention.danger { background: var(--danger-soft); border-color: color-mix(in srgb, var(--danger) 30%, var(--border)); }
+.attention.calm { background: var(--surface); border-color: var(--border); }
+.attention h2 { margin: 0; font-size: var(--text-md); display: flex; align-items: center; gap: 8px; }
+.attention ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.attention p { margin: 0; }
+.headline { font-size: var(--text-lg); font-weight: 600; margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.searchRow { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; margin-bottom: var(--s-3); }
+.searchRow input[type='search'] { flex: 1 1 220px; min-width: 0; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.weekList { list-style: none; margin: 0; padding: 0; display: none; gap: var(--s-3); }
+.weekList h3 { margin: 0 0 6px; font-size: var(--text-sm); color: var(--muted); }
+
+@media (max-width: 640px) {
+  .subnav { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; }
+  .subnav a { white-space: nowrap; display: inline-flex; align-items: center; }
+  .hidePhone { display: none; }
+  .scroller.weekGrid { display: none; }
+  .weekList { display: grid; }
+  .subnav a, .nav button, .agendaActions :global(button), .agendaActions :global(a.button),
+  .meetingActions :global(button), .meetingActions :global(a.button), .phoneTargets :global(button),
+  .phoneTargets :global(a.button), .phoneTargets :global(select), .phoneTargets :global(input) { min-height: 44px; }
+  .nav :global(.icon-button) { min-width: 44px; }
+  .range { margin-left: 0; width: 100%; order: 3; }
+  .nav { flex-wrap: wrap; }
+}

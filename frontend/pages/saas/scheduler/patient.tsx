@@ -12,6 +12,8 @@ import PatientForm from '@/components/ClinicPatientForm';
 import { CLAIM_BADGE, CLAIM_STATUS, LOWER, SAMPLE_BADGE, SAMPLE_STATUS, UPPER, ageText, clinic, dateText, dateTimeText } from '@/components/ClinicKit';
 import { money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
+import s from '@/styles/scheduler.module.css';
 
 export default function PatientPage() {
   return <AppShell><PatientRecord /></AppShell>;
@@ -53,14 +55,19 @@ function PatientRecord() {
     }
   });
 
-  if (error) return <div className="stack"><SchedulerNav /><p className="error">{error}</p><Link href="/saas/scheduler/patients">Back to patients</Link></div>;
-  if (router.isReady && !id) return <div className="stack"><SchedulerNav /><p className="error">Open a patient from the Patients page.</p></div>;
-  if (!data) return <div className="stack"><SchedulerNav /><div className="card"><SkeletonTable rows={6} columns={3} /></div></div>;
+  if (error) return <div className="stack"><SchedulerNav /><ErrorNotice title="Could not open this record" message={error} onRetry={() => { setError(''); load(); }} /><Link href="/saas/scheduler/patients">Back to patients</Link></div>;
+  if (router.isReady && !id) return <div className="stack"><SchedulerNav /><EmptyState icon="scheduler" title="No patient chosen" line="Open a patient from the Patients page." action={{ label: 'Go to patients', href: '/saas/scheduler/patients' }} /></div>;
+  if (!data) return <div className="stack"><SchedulerNav /><div className="card" role="status" aria-label="Loading patient record"><SkeletonTable rows={6} columns={3} /></div></div>;
 
   const p = data.patient;
   const canWrite = data.level === 'manage' || data.level === 'write';
   const ctx = { data, canWrite, act, reload: load, patientId: p.id };
   const animal = p.kind === 'animal';
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const vaccinations: any[] = data.vaccinations || [];
+  const overdueVaccines = vaccinations.filter((v) => v.due_on && v.due_on < todayIso
+    && !vaccinations.some((n) => n.vaccine.toLowerCase() === v.vaccine.toLowerCase() && n.given_on && n.given_on >= v.due_on));
+  const openLab = (data.lab_orders || []).filter((o: any) => !['reported', 'cancelled'].includes(o.status));
   const shown = TABS.filter(([key]) => (key === 'access' ? data.level === 'manage' : true));
 
   return (
@@ -78,12 +85,22 @@ function PatientRecord() {
         </div>
         {canWrite && <button onClick={() => setEditing(true)}>Edit record</button>}
       </div>
-      {p.allergies && <div className="card" role="alert"><strong>Allergies:</strong> {p.allergies}</div>}
-      <div className="tabs" role="tablist">
+      {(p.allergies || overdueVaccines.length > 0 || openLab.length > 0) && (
+        <section className={`${s.attention} ${p.allergies ? s.danger : ''}`} aria-labelledby="pt-attention">
+          <h2 id="pt-attention"><Icon name="warn" size={16} />Needs attention</h2>
+          <ul>
+            {p.allergies && <li><strong>Allergies:</strong> {p.allergies}</li>}
+            {overdueVaccines.length > 0 && <li><span className={s.num}>{overdueVaccines.length}</span> {overdueVaccines.length === 1 ? 'vaccination is' : 'vaccinations are'} overdue: {overdueVaccines.map((v) => v.vaccine).join(', ')}. <button type="button" className="link" onClick={() => setTab('vaccines')}>See vaccinations</button></li>}
+            {openLab.length > 0 && <li><span className={s.num}>{openLab.length}</span> lab {openLab.length === 1 ? 'order is' : 'orders are'} not released yet. <button type="button" className="link" onClick={() => setTab('lab')}>See lab tests</button></li>}
+          </ul>
+        </section>
+      )}
+      <div className={`tabs ${s.subnav}`} role="tablist" aria-label="Patient record sections">
         {shown.map(([key, label]) => (
-          <button key={key} role="tab" aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>
+          <button key={key} type="button" role="tab" id={`pt-tab-${key}`} aria-controls="pt-panel" tabIndex={tab === key ? 0 : -1} aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>
         ))}
       </div>
+      <div id="pt-panel" role="tabpanel" aria-labelledby={`pt-tab-${tab}`} className="stack">
       {tab === 'record' && <RecordTab {...ctx} />}
       {tab === 'visits' && <VisitsTab {...ctx} />}
       {tab === 'files' && <FilesTab {...ctx} />}
@@ -94,6 +111,7 @@ function PatientRecord() {
       {tab === 'lab' && <LabTab {...ctx} />}
       {tab === 'claims' && <ClaimsTab {...ctx} />}
       {tab === 'access' && <AccessTab {...ctx} />}
+      </div>
       {editing && <PatientForm initial={p} onClose={() => setEditing(false)} onSaved={() => load()} />}
     </div>
   );
@@ -453,7 +471,7 @@ function VaccinesTab({ data, canWrite, act, patientId }: Ctx) {
       {canWrite && <div><button className="primary" onClick={() => setEntry({ vaccine: '', given_on: today, due_on: '', batch: '', notes: '' })}><Icon name="plus" size={16} />Record a vaccination</button></div>}
       <div className="card table-wrap">
         <table>
-          <thead><tr><th>Vaccine</th><th>Given</th><th>Next due</th><th>Batch</th><th /></tr></thead>
+          <thead><tr><th>Vaccine</th><th className={s.hidePhone}>Given</th><th>Next due</th><th className={s.hidePhone}>Batch</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {data.vaccinations.length === 0 && <tr><td colSpan={5}><EmptyState compact icon="scheduler" title="No vaccinations recorded" line="Record what was given and when the next dose is due. Due dates show on the Clinical page." /></td></tr>}
             {data.vaccinations.map((v: any) => {
@@ -461,12 +479,12 @@ function VaccinesTab({ data, canWrite, act, patientId }: Ctx) {
               return (
                 <tr key={v.id}>
                   <td>{v.vaccine}{v.notes && <div className="muted">{v.notes}</div>}</td>
-                  <td>{dateText(v.given_on)}</td>
+                  <td className={s.hidePhone}>{dateText(v.given_on)}</td>
                   <td>{dateText(v.due_on)} {overdue && <span className="badge overdue">Overdue</span>}</td>
-                  <td>{v.batch || '—'}</td>
+                  <td className={s.hidePhone}>{v.batch || '—'}</td>
                   <td className="row-actions">{canWrite && <>
                     <button onClick={() => setEntry({ ...v, given_on: v.given_on || '', due_on: v.due_on || '', batch: v.batch || '', notes: v.notes || '' })}>Edit</button>
-                    <button className="danger" onClick={() => window.confirm('Remove this vaccination?') && act(() => clinic('vaccination_remove', { p_entry: v.id }), 'Removed')}>Remove</button>
+                    <button className="danger" aria-label={`Remove ${v.vaccine}`} onClick={() => window.confirm(`Remove the ${v.vaccine} vaccination from this record?`) && act(() => clinic('vaccination_remove', { p_entry: v.id }), 'Removed')}>Remove</button>
                   </>}</td>
                 </tr>
               );

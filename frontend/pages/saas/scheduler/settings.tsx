@@ -6,6 +6,8 @@ import SchedulerNav, { timeZones } from '@/components/SchedulerNav';
 import { api } from '@/lib/api';
 import ErrorNotice from '@/components/ErrorNotice';
 import useSubmit from '@/lib/useSubmit';
+import Icon from '@/components/Icon';
+import s from '@/styles/scheduler.module.css';
 
 export default function Settings() {
   return <AppShell><SettingsApp /></AppShell>;
@@ -82,7 +84,7 @@ function SettingsApp() {
     }
   };
 
-  if (!form) return <div className="stack"><SchedulerNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={5} columns={2} />}</div>;
+  if (!form) return <div className="stack"><SchedulerNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <div role="status" aria-label="Loading settings"><SkeletonTable rows={5} columns={2} /></div>}</div>;
   const manager = data.is_manager;
   const zones = timeZones();
 
@@ -90,15 +92,24 @@ function SettingsApp() {
     <div className="stack">
       <SchedulerNav />
       <div className="page-head"><div><h1>Scheduler settings</h1><p className="muted">Your booking page, notice times and calendar links.</p></div></div>
-      <ErrorNotice message={error} />
+      <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />
 
-      <div className="card">
+      {!data.settings.booking_enabled ? (
+        <section className={`${s.attention} ${s.danger}`} aria-labelledby="set-attention">
+          <h2 id="set-attention"><Icon name="warn" size={16} />Your booking page is closed</h2>
+          <p>Visitors can't book online. {manager ? 'Tick "Booking page is open" under Booking rules and save.' : 'Ask an owner or admin to open it.'}</p>
+        </section>
+      ) : (
+        <p className={s.headline}>Your booking page is open. Visitors can book up to <span className={s.num}>{data.settings.max_days_ahead}</span> days ahead.</p>
+      )}
+
+      <div className={`card ${s.phoneTargets}`}>
         <h2>Your booking page</h2>
         <p className="muted">Share this link, or put it on your website. Visitors see your services and free times and book without signing in. Each booking adds the visitor to your CRM contacts.</p>
         <div className="booking-link">
           <input readOnly value={link} onFocus={(e) => e.target.select()} aria-label="Booking link" />
-          <button type="button" className="always" onClick={copy}>Copy</button>
-          <a className="button" href={link} target="_blank" rel="noopener noreferrer">Open</a>
+          <button type="button" className="always" onClick={copy} aria-label="Copy booking link">Copy</button>
+          <a className="button" aria-label="Open booking page in a new tab" href={link} target="_blank" rel="noopener noreferrer">Open</a>
         </div>
         {manager && <p><button disabled={busy} type="button" className="link" onClick={newLink}>Make a new link</button> <span className="muted">if the old one was shared by mistake.</span></p>}
       </div>
@@ -107,7 +118,7 @@ function SettingsApp() {
 
       <BusyCalendar canEdit={data.can_edit} onNotice={setNotice} onError={setError} />
 
-      <form className="card" onSubmit={submit}>
+      <form className={`card ${s.phoneTargets}`} onSubmit={submit}>
         <h2>Booking rules</h2>
         <fieldset disabled={!manager} style={{ border: 0, padding: 0, margin: 0 }}>
           <div className="form-grid">
@@ -135,7 +146,7 @@ function SettingsApp() {
           <p className="muted">The draft goes to Accounting for the customer's CRM contact, at the service price. Nothing is sent until you send it. If the booking is cancelled, the draft is deleted.</p>
           <label style={{ marginTop: 12 }}>Welcome message on the booking page<textarea rows={3} maxLength={1000} value={form.welcome} onChange={(e) => set('welcome', e.target.value)} /></label>
           <p className="muted">Opening hours and booking times all use this time zone. Visitors see times in it too.</p>
-          {manager && <div className="form-actions"><button disabled={busy} className="primary">Save</button></div>}
+          {manager && <div className="form-actions"><button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : 'Save booking rules'}</button></div>}
         </fieldset>
         {!manager && <p className="muted">Only owners and admins can change these.</p>}
       </form>
@@ -189,18 +200,18 @@ function CalendarFeed({ canEdit, onNotice, onError }: {
   };
 
   return (
-    <div className="card">
+    <div className={`card ${s.phoneTargets}`}>
       <h2>See your bookings in your own calendar</h2>
       <p className="muted">Subscribe to this link in Google Calendar ("Other calendars", then "From URL"), Outlook ("Add calendar", then "Subscribe from web") or Apple Calendar. It shows your bookings from the last 60 days and the next year, and your video meetings. Calendar apps check it every few hours. It is read-only: changes are made here.</p>
-      {token === undefined && <Skeleton width="70%" height={34} />}
+      {token === undefined && <div role="status" aria-label="Loading calendar link"><Skeleton width="70%" height={34} /></div>}
       {token === null && (canEdit
-        ? <button disabled={busy} type="button" className="primary" onClick={make}>Make my calendar link</button>
+        ? <button disabled={busy} aria-busy={busy} type="button" onClick={make}>{busy ? 'Making…' : 'Make my calendar link'}</button>
         : <p className="muted">Viewers don't take bookings, so there's no calendar link.</p>)}
       {token && (
         <>
           <div className="booking-link">
             <input readOnly value={url} onFocus={(e) => e.target.select()} aria-label="Calendar link" />
-            <button type="button" className="always" onClick={copy}>Copy</button>
+            <button type="button" className="always" onClick={copy} aria-label="Copy calendar link">Copy</button>
           </div>
           <p className="muted">Anyone with this link can see your bookings, including customer names and phone numbers. Keep it private.</p>
           <p className="row-actions">
@@ -300,14 +311,14 @@ function BusyCalendar({ canEdit, onNotice, onError }: {
           placeholder="https://calendar.google.com/calendar/ical/…/basic.ics" />
       </label>
       <div className="form-actions">
-        <button disabled={busy} className="primary">Save</button>
+        <button disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save calendar address'}</button>
         {changing && <button disabled={busy} type="button" onClick={() => { setChanging(false); setAddress(''); }}>Back</button>}
       </div>
     </form>
   );
 
   return (
-    <div className="card">
+    <div className={`card ${s.phoneTargets}`}>
       <h2>Block my busy times</h2>
       <p className="muted">Paste the private address of your own Google, Outlook or Apple calendar. We check it every 15 minutes, and times you are busy there are not offered to visitors. We only keep when you are busy. Nobody here sees what your events are.</p>
       <details>
@@ -320,7 +331,7 @@ function BusyCalendar({ canEdit, onNotice, onError }: {
         <p className="muted">Events marked "free" and cancelled events don't block anything. If you also subscribe to your get-ly calendar link, those bookings are not counted twice.</p>
       </details>
 
-      {!status && <Skeleton width="70%" height={34} style={{ marginTop: 12 }} />}
+      {!status && <div role="status" aria-label="Loading busy calendar"><Skeleton width="70%" height={34} style={{ marginTop: 12 }} /></div>}
       {status && !feed && (canEdit ? form : <p className="muted">Viewers don't take bookings, so there's nothing to block.</p>)}
       {status && feed && (
         <>
@@ -328,7 +339,7 @@ function BusyCalendar({ canEdit, onNotice, onError }: {
           {!status.checks_on && <p className="muted">Automatic checks are not switched on yet, so busy times from your calendar are not blocked. Your address is saved and will be used once they are.</p>}
           {status.checks_on && !feed.last_synced_at && !feed.last_error && <p className="muted">Waiting for the first check.</p>}
           {feed.last_error && feed.last_checked_at && (
-            <p className="error">Checked {ago(feed.last_checked_at, skew)}: {feed.last_error}
+            <p className="error" role="alert"><strong>Problem: </strong>Checked {ago(feed.last_checked_at, skew)}: {feed.last_error}
               {feed.last_synced_at && ` Busy times from the last good check (${ago(feed.last_synced_at, skew)}) are still blocked.`}</p>
           )}
           {!feed.last_error && feed.last_synced_at && (
@@ -336,9 +347,9 @@ function BusyCalendar({ canEdit, onNotice, onError }: {
           )}
           {changing ? form : (
             <p className="row-actions">
-              {canEdit && status.checks_on && <button disabled={busy} type="button" onClick={checkNow}>Check now</button>}
+              {canEdit && status.checks_on && <button disabled={busy} aria-busy={busy} type="button" onClick={checkNow}>{busy ? 'Checking…' : 'Check now'}</button>}
               {canEdit && <button disabled={busy} type="button" onClick={() => setChanging(true)}>Change address</button>}
-              <button disabled={busy} type="button" className="danger" onClick={remove}>Remove</button>
+              <button disabled={busy} type="button" className="danger" onClick={remove} aria-label="Remove my busy calendar">Remove</button>
             </p>
           )}
         </>

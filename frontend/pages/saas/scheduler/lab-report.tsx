@@ -7,6 +7,10 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { FLAG_TEXT, SAMPLE_BADGE, SAMPLE_STATUS, ageText, clinic, dateText, dateTimeText } from '@/components/ClinicKit';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
+import EmptyState from '@/components/EmptyState';
+import Icon from '@/components/Icon';
+import s from '@/styles/scheduler.module.css';
 
 // Result entry and the printable lab report. "Print or save as PDF" uses the browser's own PDF printer.
 export default function LabReport() {
@@ -42,13 +46,15 @@ function Report() {
     });
   };
 
-  if (error) return <div className="stack"><SchedulerNav /><p className="error">{error}</p></div>;
-  if (router.isReady && !id) return <div className="stack"><SchedulerNav /><p className="error">Open a lab order from the Lab page.</p></div>;
-  if (!data) return <div className="stack"><SchedulerNav /><div className="card"><SkeletonTable rows={5} columns={4} /></div></div>;
+  if (error) return <div className="stack"><SchedulerNav /><ErrorNotice title="Could not load the lab report" message={error} onRetry={() => { setError(''); load(); }} /></div>;
+  if (router.isReady && !id) return <div className="stack"><SchedulerNav /><EmptyState icon="scheduler" title="No lab order chosen" line="Open a lab order from the Lab page." action={{ label: 'Go to the Lab', href: '/saas/scheduler/lab' }} /></div>;
+  if (!data) return <div className="stack"><SchedulerNav /><div className="card" role="status" aria-label="Loading lab report"><SkeletonTable rows={5} columns={4} /></div></div>;
 
   const o = data.order;
   const p = data.patient;
   const locked = ['reported', 'cancelled'].includes(o.status) || !data.can_write;
+  const outside = data.results.filter((r: any) => r.flag && r.flag !== 'normal');
+  const missing = data.results.filter((r: any) => !(values[r.id]?.value || r.value)).length;
   const range = (r: any) => (r.ref_low != null || r.ref_high != null ? `${r.ref_low ?? ''} – ${r.ref_high ?? ''}` : r.ref_text || '');
 
   return (
@@ -60,12 +66,21 @@ function Report() {
           <h1>{o.order_number}</h1>
         </div>
         <div className="row-actions">
-          {!locked && <button disabled={busy} onClick={() => save(false)}>Save results</button>}
-          {!locked && <button disabled={busy} className="primary" onClick={() => save(true)}>Release report</button>}
+          {!locked && <button disabled={busy} aria-busy={busy} onClick={() => save(false)}>{busy ? 'Saving…' : 'Save results'}</button>}
+          {!locked && <button disabled={busy || missing > 0} className="primary" title={missing ? 'Enter every result before releasing' : undefined} onClick={() => save(true)}>Release report</button>}
           <button onClick={() => window.print()}>Print or save as PDF</button>
         </div>
       </div>
 
+      {(outside.length > 0 || (!locked && missing > 0)) && (
+        <section className={`${s.attention} ${outside.length ? s.danger : ''} no-print`} aria-labelledby="rep-attention">
+          <h2 id="rep-attention"><Icon name="warn" size={16} />Needs attention</h2>
+          <ul>
+            {outside.length > 0 && <li>{outside.length === 1 ? '1 result is' : `${outside.length} results are`} outside the reference range: {outside.map((r: any) => `${r.test_name} (${FLAG_TEXT[r.flag]})`).join(', ')}.</li>}
+            {!locked && missing > 0 && <li>{missing === 1 ? '1 result is' : `${missing} results are`} still empty. Enter every result before releasing the report.</li>}
+          </ul>
+        </section>
+      )}
       <div className="card stack">
         <div className="row-actions" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
@@ -84,18 +99,18 @@ function Report() {
         </div>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Test</th><th>Result</th><th>Unit</th><th>Reference range</th><th>Flag</th><th>Comment</th></tr></thead>
+            <thead><tr><th>Test</th><th>Result</th><th className={s.hidePhone}>Unit</th><th className={s.hidePhone}>Reference range</th><th>Flag</th><th className={s.hidePhone}>Comment</th></tr></thead>
             <tbody>
               {data.results.map((r: any) => (
                 <tr key={r.id}>
                   <td>{r.test_name}</td>
-                  <td>{locked ? <strong>{r.value || '—'}</strong> : (
+                  <td className={s.num}>{locked ? <strong>{r.value || '—'}</strong> : (
                     <input aria-label={`${r.test_name} result`} value={values[r.id]?.value || ''} onChange={(e) => setValues({ ...values, [r.id]: { ...values[r.id], value: e.target.value } })} style={{ maxWidth: 140 }} />
                   )}</td>
-                  <td>{r.unit || ''}</td>
-                  <td>{range(r)}</td>
+                  <td className={s.hidePhone}>{r.unit || ''}</td>
+                  <td className={`${s.num} ${s.hidePhone}`}>{range(r)}</td>
                   <td>{r.flag && r.flag !== 'normal' ? <span className="badge overdue">{FLAG_TEXT[r.flag]}</span> : r.flag ? FLAG_TEXT[r.flag] : ''}</td>
-                  <td className="wrap">{locked ? r.comment || '' : (
+                  <td className={`wrap ${s.hidePhone}`}>{locked ? r.comment || '' : (
                     <input aria-label={`${r.test_name} comment`} value={values[r.id]?.comment || ''} onChange={(e) => setValues({ ...values, [r.id]: { ...values[r.id], comment: e.target.value } })} />
                   )}</td>
                 </tr>

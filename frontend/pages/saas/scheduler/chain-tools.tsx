@@ -8,6 +8,12 @@ import SchedulerNav, { addDays } from '@/components/SchedulerNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
+import EmptyState from '@/components/EmptyState';
+import { toast } from '@/components/Toast';
+import Icon from '@/components/Icon';
+import Stat from '@/components/ui/Stat';
+import sc from '@/styles/scheduler.module.css';
 
 // Hotel chain tools: central bookings across all properties, groups and blocks, seasonal and yield pricing,
 // loyalty, moving stays between properties, channels per property, and profit and loss per property.
@@ -24,6 +30,8 @@ function Tools() {
   const [tab, setTab] = useState<Tab>('book');
   const router = useRouter();
   useEffect(() => { const q = router.query.tab as Tab; if (TABS.some(([k]) => k === q)) setTab(q); }, [router.query.tab]);
+  // Deep-linkable: the chosen tab goes in the address
+  const pick = (k: Tab) => { setTab(k); router.replace({ pathname: router.pathname, query: { ...router.query, tab: k } }, undefined, { shallow: true, scroll: false }); };
   const pricing = useRpc('scheduler', 'hotel_pricing');
   return (
     <div className="stack">
@@ -34,8 +42,9 @@ function Tools() {
           <p className="muted">Book any property from one screen, hold rooms for groups, price by season and demand, reward repeat guests and see what each hotel earns. Properties and rooms are set up on <Link href="/saas/scheduler/chain">Hotel chain</Link>.</p>
         </div>
       </div>
-      <Tabs tabs={TABS} value={tab} onChange={setTab} label="Hotel chain tools" />
-      {!pricing.data ? <SkeletonTable rows={4} columns={5} /> : (
+      <div className={sc.phoneTargets} style={{ overflowX: 'auto' }}><Tabs tabs={TABS} value={tab} onChange={pick} label="Hotel chain tools" /></div>
+      <ErrorNotice title="Could not load the chain tools" message={pricing.error} onRetry={pricing.reload} />
+      {!pricing.data ? (pricing.error ? null : <div role="status" aria-label="Loading"><SkeletonTable rows={4} columns={5} /></div>) : (
         <>
           {tab === 'book' && <Book setup={pricing.data} />}
           {tab === 'groups' && <Groups setup={pricing.data} />}
@@ -63,20 +72,28 @@ function Book({ setup }: { setup: any }) {
   });
   return (
     <div className="stack">
-      <form className="card form-grid" onSubmit={search}>
+      <form className={`card form-grid ${sc.phoneTargets}`} role="search" aria-label="Find rooms across properties" onSubmit={search}>
         <Field label="Arrival"><input type="date" value={q.check_in} onChange={(e) => setQ({ ...q, check_in: e.target.value })} required /></Field>
         <Field label="Departure"><input type="date" value={q.check_out} onChange={(e) => setQ({ ...q, check_out: e.target.value })} required /></Field>
         <Field label="Room type"><select value={q.room_type} onChange={(e) => setQ({ ...q, room_type: e.target.value })}><option value="">Any</option>{(setup.room_types || []).map((t: string) => <option key={t}>{t}</option>)}</select></Field>
         <Field label="City (optional)"><input value={q.city} onChange={(e) => setQ({ ...q, city: e.target.value })} /></Field>
-        <div><button className="primary" disabled={busy}>Search all properties</button></div>
+        <div><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Searching…' : 'Search all properties'}</button></div>
       </form>
+      <p className="sr-only" role="status" aria-live="polite">{res ? `${res.results.filter((r: any) => r.free > 0).length} of ${res.results.length} options have rooms free` : ''}</p>
+      {res && res.results.length > 0 && (
+        <p className={sc.headline}>{(() => {
+          const open = res.results.filter((r: any) => r.free > 0 && r.best);
+          const best = open.sort((a: any, b: any) => Number(a.best.total) - Number(b.best.total))[0];
+          return best ? <>Best price: <span className={sc.num}>{money(best.best.total)}</span> at {best.property} ({best.room_type}).</> : 'Every property is full for these nights.';
+        })()}</p>
+      )}
       {res && (
         <Table empty="No rooms of that type at any property." rows={res.results} columns={[
           { label: 'Property', render: (r) => <><strong>{r.property}</strong>{r.city && <span className="muted"> · {r.city}</span>}</> },
           { label: 'Room type', render: (r) => r.room_type },
-          { label: 'Rooms free', render: (r) => (r.free > 0 ? r.free : <span className="badge danger">Full</span>), right: true },
+          { label: 'Rooms free', render: (r) => (r.free > 0 ? <span className={sc.num}>{r.free}</span> : <span className="badge overdue">Full</span>), right: true },
           { label: `Best price for ${res.nights} night${res.nights === 1 ? '' : 's'}`, render: (r) => (r.best ? <>{money(r.best.total)} <span className="muted small">({r.best.plan}, about {money(r.best.average)} a night)</span></> : <span className="muted">No rate</span>), right: true },
-          { label: '', render: (r) => r.free > 0 && <button onClick={() => setBooking({ ...r, check_in: res.check_in, check_out: res.check_out })}>Book</button> }
+          { label: '', render: (r) => r.free > 0 && <button aria-label={`Book ${r.room_type} at ${r.property}`} onClick={() => setBooking({ ...r, check_in: res.check_in, check_out: res.check_out })}>Book</button> }
         ]} />
       )}
       {booking && <BookForm option={booking} onClose={() => setBooking(null)} onDone={() => { setBooking(null); search(); }} />}
@@ -101,7 +118,7 @@ function BookForm({ option, onClose, onDone }: { option: any; onClose: () => voi
         <Field label="Phone"><input value={f.guest_phone} onChange={(e) => setF({ ...f, guest_phone: e.target.value })} /></Field>
         <Field label="Adults"><input type="number" min={1} max={50} value={f.adults} onChange={(e) => setF({ ...f, adults: e.target.value })} /></Field>
         <Field label="Rate"><select value={f.rate_plan_id} onChange={(e) => setF({ ...f, rate_plan_id: e.target.value })}>{(option.plans || []).map((p: any) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></Field>
-        <div className="actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Book the stay</button></div>
+        <div className="actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Booking…' : 'Book the stay'}</button></div>
       </form>
     </Modal>
   );
@@ -117,22 +134,31 @@ function Groups({ setup }: { setup: any }) {
     if (!window.confirm(s === 'released' ? `Release the rooms held for ${g.name}? Rooms not yet named go back on sale.` : `Cancel ${g.name}? Rooms not yet named go back on sale.`)) return;
     if (await act('scheduler', 'hotel_group_set_status', { p_group: g.id, p_status: s }, 'Done') !== undefined) groups.reload();
   });
+  const soon = (groups.data || []).filter((g: any) => !g.released && g.release_on && g.release_on <= addDays(today(), 7)
+    && (g.blocks || []).some((b: any) => b.picked_up < b.rooms));
   return (
     <div className="stack">
+      <ErrorNotice message={groups.error} onRetry={groups.reload} />
+      {soon.length > 0 && (
+        <section className={sc.attention} aria-labelledby="grp-attention">
+          <h2 id="grp-attention"><Icon name="warn" size={16} />Needs attention</h2>
+          <ul>{soon.map((g: any) => <li key={g.id}>{g.name}: unnamed rooms go back on sale {formatDate(g.release_on)}. Chase {g.contact_name || 'the organiser'} for names.</li>)}</ul>
+        </section>
+      )}
       <div><button className="primary" onClick={() => setEditing({ blocks: [{ property_id: setup.properties[0]?.id || '', room_type: setup.room_types[0] || '', check_in: today(), check_out: addDays(today(), 2), rooms: 5, nightly_rate: '' }] })}>New group</button></div>
-      {!groups.data ? <SkeletonTable rows={3} columns={4} /> : groups.data.length === 0 ? <div className="card"><p className="muted">No groups yet. A group holds a number of rooms at one or more properties for a wedding, a conference or a tour, until a release date.</p></div> : groups.data.map((g: any) => (
+      {!groups.data ? (groups.error ? null : <div role="status" aria-label="Loading groups"><SkeletonTable rows={3} columns={4} /></div>) : groups.data.length === 0 ? <EmptyState icon="team" title="No groups yet" line="A group holds a number of rooms at one or more properties for a wedding, a conference or a tour, until a release date." /> : groups.data.map((g: any) => (
         <div className="card stack" key={g.id}>
           <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
             <div><h3 style={{ margin: 0 }}>{g.name}</h3><span className="muted small">{g.contact_name || ''} {g.release_on ? `· held until ${formatDate(g.release_on)}` : ''} {g.released ? '· released' : ''}</span></div>
-            {!g.released && <div style={{ display: 'flex', gap: 8 }}><button disabled={busy} onClick={() => status(g, 'released')}>Release rooms</button><button disabled={busy} onClick={() => status(g, 'cancelled')}>Cancel group</button></div>}
+            {!g.released && <div className={sc.phoneTargets} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}><button disabled={busy} onClick={() => status(g, 'released')}>Release rooms</button><button className="danger" disabled={busy} onClick={() => status(g, 'cancelled')}>Cancel group</button></div>}
           </div>
           <Table empty="No blocks" rows={g.blocks} columns={[
             { label: 'Property', render: (b) => b.property },
             { label: 'Room type', render: (b) => b.room_type },
             { label: 'Dates', render: (b) => `${formatDate(b.check_in)} to ${formatDate(b.check_out)}` },
-            { label: 'Named', render: (b) => `${b.picked_up} of ${b.rooms}`, right: true },
+            { label: 'Named', render: (b) => <span className={sc.num}>{b.picked_up} of {b.rooms}{b.picked_up < b.rooms ? ` (${b.rooms - b.picked_up} to name)` : ''}</span>, right: true },
             { label: 'Group price', render: (b) => money(b.nightly_rate), right: true },
-            { label: '', render: (b) => !g.released && b.picked_up < b.rooms && <button onClick={() => setPickup(b)}>Add a guest</button> }
+            { label: '', render: (b) => !g.released && b.picked_up < b.rooms && <button aria-label={`Add a guest to ${g.name} at ${b.property}`} onClick={() => setPickup(b)}>Add a guest</button> }
           ]} />
         </div>
       ))}
@@ -169,7 +195,7 @@ function GroupForm({ setup, group, onClose, onDone }: { setup: any; group: any; 
           </div>
         ))}
         <div><button type="button" onClick={() => setF({ ...f, blocks: [...f.blocks, { ...f.blocks[f.blocks.length - 1] }] })}>Add rooms at another property</button></div>
-        <div className="actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Hold the rooms</button></div>
+        <div className="actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Holding…' : 'Hold the rooms'}</button></div>
       </form>
     </Modal>
   );
@@ -188,7 +214,7 @@ function PickupForm({ block, onClose, onDone }: { block: any; onClose: () => voi
         <Field label="Guest name"><input value={f.guest_name} onChange={(e) => setF({ ...f, guest_name: e.target.value })} required /></Field>
         <Field label="Email"><input type="email" value={f.guest_email} onChange={(e) => setF({ ...f, guest_email: e.target.value })} /></Field>
         <Field label="Phone"><input value={f.guest_phone} onChange={(e) => setF({ ...f, guest_phone: e.target.value })} /></Field>
-        <div className="actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Book</button></div>
+        <div className="actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Booking…' : 'Book'}</button></div>
       </form>
     </Modal>
   );
@@ -221,15 +247,15 @@ function Pricing({ setup, reload }: { setup: any; reload: () => void }) {
         { label: 'Applies to', render: (r) => `${r.plan || 'All rates'} · ${r.property || 'All properties'}` },
         { label: 'When', render: (r) => `${r.starts_on ? `${formatDate(r.starts_on)} to ${formatDate(r.ends_on)}` : 'All year'}${r.weekdays ? ` · ${r.weekdays.map((d: number) => DAYS[d - 1]).join(', ')}` : ''}` },
         { label: 'Change', render: adj },
-        { label: '', render: (r) => isManager && <><button onClick={() => setRule({ ...r, weekdays: r.weekdays || [] })}>Edit</button> <button onClick={() => remove('rule', r.id)}>Remove</button></> }
+        { label: '', render: (r) => isManager && <><button aria-label={`Edit rule ${r.name}`} onClick={() => setRule({ ...r, weekdays: r.weekdays || [] })}>Edit</button> <button className="danger" disabled={busy} aria-label={`Remove rule ${r.name}`} onClick={() => remove('rule', r.id)}>Remove</button></> }
       ]} />
       <h3>Yield: raise prices as a hotel fills</h3>
-      {isManager && <div><button className="primary" onClick={() => setY({ occupancy_from: 80, adjust_pct: 15 })}>New yield rule</button></div>}
+      {isManager && <div><button onClick={() => setY({ occupancy_from: 80, adjust_pct: 15 })}>New yield rule</button></div>}
       <Table empty="No yield rules." rows={setup.yield} columns={[
         { label: 'When rooms of the type are at least', render: (r) => `${r.occupancy_from}% full` },
         { label: 'Change', render: (r) => `${r.adjust_pct >= 0 ? '+' : ''}${r.adjust_pct}%` },
         { label: 'Where', render: (r) => `${r.property || 'All properties'} · ${r.room_type || 'All room types'}` },
-        { label: '', render: (r) => isManager && <><button onClick={() => setY(r)}>Edit</button> <button onClick={() => remove('yield', r.id)}>Remove</button></> }
+        { label: '', render: (r) => isManager && <><button aria-label={`Edit yield rule at ${r.occupancy_from}%`} onClick={() => setY(r)}>Edit</button> <button className="danger" disabled={busy} aria-label={`Remove yield rule at ${r.occupancy_from}%`} onClick={() => remove('yield', r.id)}>Remove</button></> }
       ]} />
       <h3>Check a price</h3>
       <div className="card form-grid">
@@ -237,9 +263,9 @@ function Pricing({ setup, reload }: { setup: any; reload: () => void }) {
         <Field label="Property"><select value={quote.property} onChange={(e) => setQuote({ ...quote, property: e.target.value })}>{setup.properties.map((p: any) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></Field>
         <Field label="Arrival"><input type="date" value={quote.check_in} onChange={(e) => setQuote({ ...quote, check_in: e.target.value })} /></Field>
         <Field label="Departure"><input type="date" value={quote.check_out} onChange={(e) => setQuote({ ...quote, check_out: e.target.value })} /></Field>
-        <div><button disabled={busy || !quote.plan} onClick={check}>Show nightly prices</button></div>
+        <div><button disabled={busy || !quote.plan} aria-busy={busy} onClick={check}>{busy ? 'Working…' : 'Show nightly prices'}</button></div>
       </div>
-      {result && <div className="card"><p><strong>{money(result.total)}</strong> in total, about {money(result.average)} a night.</p><p className="muted small">{result.nights.map((n: any) => `${formatDate(n.night)}: ${money(n.price)}`).join(' · ')}</p></div>}
+      {result && <div className="card" aria-live="polite"><p><strong className={sc.num}>{money(result.total)}</strong> in total, about {money(result.average)} a night.</p><p className="muted small">{result.nights.map((n: any) => `${formatDate(n.night)}: ${money(n.price)}`).join(' · ')}</p></div>}
       {rule && <RuleForm setup={setup} rule={rule} onClose={() => setRule(null)} onDone={() => { setRule(null); reload(); }} />}
       {y && <YieldForm setup={setup} rule={y} onClose={() => setY(null)} onDone={() => { setY(null); reload(); }} />}
     </div>
@@ -266,7 +292,7 @@ function RuleForm({ setup, rule, onClose, onDone }: { setup: any; rule: any; onC
         <Field label="How the price changes"><select value={f.adjust} onChange={(e) => setF({ ...f, adjust: e.target.value })}><option value="pct">By a percentage</option><option value="amount">By an amount a night</option><option value="set">Set to a price</option></select></Field>
         <Field label={f.adjust === 'pct' ? 'Percentage (use minus for a discount)' : 'Amount'}><input type="number" step="0.01" value={f.value} onChange={(e) => setF({ ...f, value: e.target.value })} required /></Field>
         <Field label="Priority"><input type="number" value={f.priority} onChange={(e) => setF({ ...f, priority: e.target.value })} /></Field>
-        <div className="actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+        <div className="actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save'}</button></div>
       </form>
     </Modal>
   );
@@ -286,7 +312,7 @@ function YieldForm({ setup, rule, onClose, onDone }: { setup: any; rule: any; on
         <Field label="Change the price by (%)"><input type="number" step="0.1" value={f.adjust_pct} onChange={(e) => setF({ ...f, adjust_pct: e.target.value })} required /></Field>
         <Field label="Property"><select value={f.property_id || ''} onChange={(e) => setF({ ...f, property_id: e.target.value })}><option value="">All properties</option>{setup.properties.map((p: any) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></Field>
         <Field label="Room type"><select value={f.room_type || ''} onChange={(e) => setF({ ...f, room_type: e.target.value })}><option value="">All room types</option>{setup.room_types.map((t: string) => <option key={t}>{t}</option>)}</select></Field>
-        <div className="actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+        <div className="actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save'}</button></div>
       </form>
     </Modal>
   );
@@ -318,14 +344,19 @@ function Loyalty() {
         </div>
       )}
       <p className="muted small">To use points, open a booking under Move a stay or on the Hotel page and choose Use points on the Members table below.</p>
-      <input type="search" placeholder="Search guests" value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 320 }} />
-      {!data.data ? <SkeletonTable rows={4} columns={5} /> : (
-        <Table empty="No points earned yet." rows={data.data.members} columns={[
+      <div className={`${sc.searchRow} ${sc.phoneTargets}`} role="search">
+        <input type="search" aria-label="Search loyalty members" placeholder="Search guests" value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 320 }} />
+        {search && <button type="button" className="link" onClick={() => setSearch('')}>Clear search</button>}
+      </div>
+      <ErrorNotice message={data.error} onRetry={data.reload} />
+      <p className="sr-only" role="status" aria-live="polite">{data.data ? `${data.data.members.length} members shown` : ''}</p>
+      {!data.data ? (data.error ? null : <div role="status" aria-label="Loading members"><SkeletonTable rows={4} columns={5} /></div>) : (
+        <Table empty={search ? 'No members match that search.' : 'No points earned yet.'} rows={data.data.members} columns={[
           { label: 'Guest', render: (m) => <><strong>{m.name}</strong>{m.email && <span className="muted"> · {m.email}</span>}</> },
           { label: 'Tier', render: (m) => <span className="badge">{m.tier}</span> },
-          { label: 'Points to spend', render: (m) => m.balance, right: true },
-          { label: 'Earned in total', render: (m) => m.lifetime, right: true },
-          { label: '', render: (m) => isManager && <button onClick={() => setAdjust({ guest_id: m.guest_id, name: m.name, points: '', note: '' })}>Add or take off</button> }
+          { label: 'Points to spend', render: (m) => <span className={sc.num}>{m.balance}</span>, right: true },
+          { label: 'Earned in total', render: (m) => <span className={sc.num}>{m.lifetime}</span>, right: true },
+          { label: '', render: (m) => isManager && <button aria-label={`Add or take off points for ${m.name}`} onClick={() => setAdjust({ guest_id: m.guest_id, name: m.name, points: '', note: '' })}>Add or take off</button> }
         ]} />
       )}
       {settings && (
@@ -340,7 +371,7 @@ function Loyalty() {
                 <Field label="From points earned"><input type="number" min={0} value={t.min} onChange={(e) => setSettings({ ...settings, tiers: settings.tiers.map((x: any, j: number) => (j === i ? { ...x, min: Number(e.target.value) } : x)) })} /></Field>
               </div>
             ))}
-            <div className="actions"><button type="button" onClick={() => setSettings(null)}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+            <div className="actions"><button type="button" onClick={() => setSettings(null)}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save'}</button></div>
           </form>
         </Modal>
       )}
@@ -349,7 +380,7 @@ function Loyalty() {
           <form className="stack" onSubmit={saveAdjust}>
             <Field label="Points (minus to take off)"><input type="number" value={adjust.points} onChange={(e) => setAdjust({ ...adjust, points: e.target.value })} required /></Field>
             <Field label="Why"><input value={adjust.note} onChange={(e) => setAdjust({ ...adjust, note: e.target.value })} required /></Field>
-            <div className="actions"><button type="button" onClick={() => setAdjust(null)}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+            <div className="actions"><button type="button" onClick={() => setAdjust(null)}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save'}</button></div>
           </form>
         </Modal>
       )}
@@ -371,11 +402,12 @@ function Moves({ setup }: { setup: any }) {
   const usePoints = (e: FormEvent) => run(async () => {
     e.preventDefault();
     const r: any = await act('scheduler', 'hotel_loyalty_redeem', { p_reservation: redeem.id, p_points: Number(redeem.points) });
-    if (r) { setRedeem(null); tools.reload(); window.alert(`${r.points_used} points used: ${money(r.value)} off. New nightly price ${money(r.nightly_rate)}.`); }
+    if (r) { setRedeem(null); tools.reload(); toast.success(`${r.points_used} points used: ${money(r.value)} off`, { detail: `New nightly price ${money(r.nightly_rate)}` }); }
   });
   return (
     <div className="stack">
-      {!tools.data ? <SkeletonTable rows={4} columns={6} /> : (
+      <ErrorNotice message={tools.error} onRetry={tools.reload} />
+      {!tools.data ? (tools.error ? null : <div role="status" aria-label="Loading stays"><SkeletonTable rows={4} columns={6} /></div>) : (
         <>
           <Table empty="No upcoming or in-house stays." rows={tools.data.upcoming} columns={[
             { label: 'Stay', render: (v) => <><strong>#{v.number}</strong> {v.guest_name}</> },
@@ -383,7 +415,7 @@ function Moves({ setup }: { setup: any }) {
             { label: 'Dates', render: (v) => `${formatDate(v.check_in)} to ${formatDate(v.check_out)}` },
             { label: 'Room type', render: (v) => v.room_type },
             { label: 'A night', render: (v) => money(v.nightly_rate), right: true },
-            { label: '', render: (v) => <><button onClick={() => setMoving({ ...v, to: setup.properties.find((p: any) => p.id !== v.property_id)?.id || '', reprice: false })}>Move</button>{v.status === 'booked' && <> <button onClick={() => setRedeem({ ...v, points: '' })}>Use points</button></>}</> }
+            { label: '', render: (v) => <><button aria-label={`Move stay ${v.number}`} onClick={() => setMoving({ ...v, to: setup.properties.find((p: any) => p.id !== v.property_id)?.id || '', reprice: false })}>Move</button>{v.status === 'booked' && <> <button aria-label={`Use points on stay ${v.number}`} onClick={() => setRedeem({ ...v, points: '' })}>Use points</button></>}</> }
           ]} />
           <h3>Recent moves</h3>
           <Table empty="No stays moved yet." rows={tools.data.moves} columns={[
@@ -403,7 +435,7 @@ function Moves({ setup }: { setup: any }) {
             <Field label="Room type"><select value={moving.room_type} onChange={(e) => setMoving({ ...moving, room_type: e.target.value })}>{setup.room_types.map((t: string) => <option key={t}>{t}</option>)}</select></Field>
             {moving.status === 'booked' && <label><input type="checkbox" checked={moving.reprice} onChange={(e) => setMoving({ ...moving, reprice: e.target.checked })} /> Use the new property's price (otherwise the guest keeps their price)</label>}
             <Field label="Why"><input value={moving.reason || ''} onChange={(e) => setMoving({ ...moving, reason: e.target.value })} placeholder="Overbooked, guest asked, maintenance" /></Field>
-            <div className="actions"><button type="button" onClick={() => setMoving(null)}>Cancel</button><button className="primary" disabled={busy || !moving.to}>Move the stay</button></div>
+            <div className="actions"><button type="button" onClick={() => setMoving(null)}>Cancel</button><button className="primary" disabled={busy || !moving.to} aria-busy={busy}>{busy ? 'Moving…' : 'Move the stay'}</button></div>
           </form>
         </Modal>
       )}
@@ -412,7 +444,7 @@ function Moves({ setup }: { setup: any }) {
           <form className="stack" onSubmit={usePoints}>
             <p className="muted">The points' value comes off the nightly price before check-in.</p>
             <Field label="Points to use"><input type="number" min={1} value={redeem.points} onChange={(e) => setRedeem({ ...redeem, points: e.target.value })} required /></Field>
-            <div className="actions"><button type="button" onClick={() => setRedeem(null)}>Cancel</button><button className="primary" disabled={busy}>Use points</button></div>
+            <div className="actions"><button type="button" onClick={() => setRedeem(null)}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Use points'}</button></div>
           </form>
         </Modal>
       )}
@@ -431,12 +463,13 @@ function Channels({ setup }: { setup: any }) {
   return (
     <div className="stack">
       <p className="muted">Tie a booking channel to one property: the rooms it is offered are counted at that property only, and bookings that arrive on it are put in a room there. Add channels on the <Link href="/saas/scheduler/hotel">Hotel</Link> page.</p>
-      {!tools.data ? <SkeletonTable rows={3} columns={4} /> : (
+      <ErrorNotice message={tools.error} onRetry={tools.reload} />
+      {!tools.data ? (tools.error ? null : <div role="status" aria-label="Loading channels"><SkeletonTable rows={3} columns={4} /></div>) : (
         <Table empty="No channels yet." rows={tools.data.channels} columns={[
           { label: 'Channel', render: (c) => <strong>{c.name}</strong> },
-          { label: 'Property', render: (c) => (isManager ? <select disabled={busy} value={c.hotel_property || ''} onChange={(e) => set(c, e.target.value)}><option value="">Whole chain</option>{setup.properties.map((p: any) => <option key={p.id} value={p.id}>{p.name}</option>)}</select> : c.property || 'Whole chain') },
-          { label: 'Nights waiting to send', render: (c) => c.queued, right: true },
-          { label: 'Status', render: (c) => (c.is_active ? 'On' : 'Off') }
+          { label: 'Property', render: (c) => (isManager ? <select aria-label={`Property for ${c.name}`} disabled={busy} value={c.hotel_property || ''} onChange={(e) => set(c, e.target.value)}><option value="">Whole chain</option>{setup.properties.map((p: any) => <option key={p.id} value={p.id}>{p.name}</option>)}</select> : c.property || 'Whole chain') },
+          { label: 'Nights waiting to send', render: (c) => <span className={sc.num}>{c.queued}</span>, right: true },
+          { label: 'Status', render: (c) => <span className={`badge ${c.is_active ? 'active' : 'inactive'}`}>{c.is_active ? 'On' : 'Off'}</span> }
         ]} />
       )}
     </div>
@@ -461,21 +494,39 @@ function Pnl({ reloadSetup }: { reloadSetup: () => void }) {
         <Field label="From"><input type="date" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} /></Field>
         <Field label="To"><input type="date" value={range.to} onChange={(e) => setRange({ ...range, to: e.target.value })} /></Field>
       </div>
-      {data.error && <p className="error">{data.error}</p>}
-      {!d ? <SkeletonTable rows={4} columns={6} /> : (
+      <ErrorNotice message={data.error} onRetry={data.reload} />
+      {!d ? (data.error ? null : <div role="status" aria-label="Loading profit"><SkeletonTable rows={4} columns={6} /></div>) : (
         <>
+          {(() => {
+            const losing = d.properties.filter((p: any) => Number(p.profit) < 0);
+            const unlinked = d.properties.filter((p: any) => !p.cost_center_id);
+            return (losing.length > 0 || unlinked.length > 0) && (
+              <section className={`${sc.attention} ${losing.length ? sc.danger : ''}`} aria-labelledby="pnl-attention">
+                <h2 id="pnl-attention"><Icon name="warn" size={16} />Needs attention</h2>
+                <ul>
+                  {losing.length > 0 && <li>Losing money: {losing.map((p: any) => `${p.name} (${money(p.profit)})`).join(', ')}.</li>}
+                  {unlinked.length > 0 && <li>{unlinked.length === 1 ? '1 property has' : `${unlinked.length} properties have`} no cost centre, so {unlinked.length === 1 ? 'its' : 'their'} costs are missing: {unlinked.map((p: any) => p.name).join(', ')}.</li>}
+                </ul>
+              </section>
+            );
+          })()}
+          <div className="stats">
+            <Stat label="Income" value={<span className={sc.num}>{money(Number(d.total.stay_income) + Number(d.total.other_income))}</span>} />
+            <Stat label="Costs" value={<span className={sc.num}>{money(d.total.costs)}</span>} />
+            <Stat label="Profit" value={<span className={sc.num}>{money(d.total.profit)}</span>} tone={Number(d.total.profit) < 0 ? 'bad' : 'good'} />
+          </div>
           <Table empty="No properties." rows={d.properties} columns={[
             { label: 'Property', render: (p) => <strong>{p.name}</strong> },
             { label: 'Cost centre', render: (p) => (!isManager ? (p.cost_center_id ? 'Linked' : 'Not linked')
-              : p.cost_center_id ? <select disabled={busy} value={p.cost_center_id} onChange={(e) => link(p, e.target.value)}>{d.cost_centers.map((c: any) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+              : p.cost_center_id ? <select aria-label={`Cost centre for ${p.name}`} disabled={busy} value={p.cost_center_id} onChange={(e) => link(p, e.target.value)}>{d.cost_centers.map((c: any) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
               : <button disabled={busy} onClick={() => link(p, '')}>Create a cost centre</button>) },
-            { label: 'Stays billed', render: (p) => p.stays, right: true },
-            { label: 'Stay income', render: (p) => money(p.stay_income), right: true },
-            { label: 'Other income', render: (p) => money(p.other_income), right: true },
-            { label: 'Costs', render: (p) => money(p.costs), right: true },
-            { label: 'Profit', render: (p) => <strong>{money(p.profit)}</strong>, right: true }
+            { label: 'Stays billed', render: (p) => <span className={sc.num}>{p.stays}</span>, right: true },
+            { label: 'Stay income', render: (p) => <span className={sc.num}>{money(p.stay_income)}</span>, right: true },
+            { label: 'Other income', render: (p) => <span className={sc.num}>{money(p.other_income)}</span>, right: true },
+            { label: 'Costs', render: (p) => <span className={sc.num}>{money(p.costs)}</span>, right: true },
+            { label: 'Profit', render: (p) => <strong className={sc.num}>{money(p.profit)}{Number(p.profit) < 0 ? ' (loss)' : ''}</strong>, right: true }
           ]} />
-          <div className="card"><p>Whole chain: income {money(Number(d.total.stay_income) + Number(d.total.other_income))}, costs {money(d.total.costs)}, profit <strong>{money(d.total.profit)}</strong>.</p></div>
+          <div className="card"><p className={sc.num}>Whole chain: income {money(Number(d.total.stay_income) + Number(d.total.other_income))}, costs {money(d.total.costs)}, profit <strong>{money(d.total.profit)}</strong>.</p></div>
         </>
       )}
     </div>

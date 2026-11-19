@@ -10,6 +10,10 @@ import { toast } from '@/components/Toast';
 import { money, queryId, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Stat from '@/components/ui/Stat';
+import sc from '@/styles/scheduler.module.css';
 
 export default function Folio() {
   return <AppShell><FolioApp /></AppShell>;
@@ -52,12 +56,16 @@ function FolioApp() {
     } catch (err: any) { setError(err.message); toast.error(err.message); }
   });
 
-  if (!id) return <div className="stack"><SchedulerNav /><p className="error">Open a stay from the Hotel page.</p></div>;
-  if (!folio) return <div className="stack"><SchedulerNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={6} columns={4} />}</div>;
+  if (!id) return <div className="stack"><SchedulerNav /><EmptyState icon="scheduler" title="No stay picked" line="Open a stay from the Hotel page to see its folio." action={{ label: 'Go to Hotel', href: '/saas/scheduler/hotel' }} /></div>;
+  if (!folio) return <div className="stack"><SchedulerNav />{error ? <ErrorNotice title="Could not load this folio" message={error} onRetry={() => { setError(''); load(); }} /> : <div role="status" aria-label="Loading folio"><SkeletonTable rows={6} columns={4} /></div>}</div>;
 
   const r = folio.reservation;
   const open = r.status === 'checked_in';
   const cur = folio.currency;
+  const owing = r.status === 'booked' ? Number(folio.expected) - Number(folio.paid) : Number(folio.balance);
+  const depositShort = r.status === 'booked' && Number(r.deposit_due) > 0 && Number(folio.paid) < Number(r.deposit_due);
+  const noRoom = r.status === 'booked' && !folio.rooms_free.length;
+  const leavingToday = open && r.check_out <= today();
 
   const addExtra = (e: FormEvent) => {
     e.preventDefault();
@@ -81,35 +89,50 @@ function FolioApp() {
           {canEdit && r.status === 'booked' && (
             <>
               <button onClick={() => setPaying('deposit')}>Take a deposit</button>
-              <button className="primary" disabled={busy || !room} onClick={() => act(() => rpc('scheduler', 'hotel_check_in', { p_id: r.id, p_room: room || null }), `${r.guest_name} is checked in`)}>Check in</button>
+              <button className="primary" disabled={busy || !room} aria-busy={busy} onClick={() => act(() => rpc('scheduler', 'hotel_check_in', { p_id: r.id, p_room: room || null }), `${r.guest_name} is checked in`)}>Check in</button>
             </>
           )}
           {canEdit && open && <button className="primary" onClick={() => setLeaving(true)}>Check out</button>}
           {r.invoice_id && <Link className="button" href={`/saas/accounting/invoice/${r.invoice_id}`}>Invoice {r.invoice_number}</Link>}
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
+
+      {(noRoom || depositShort || leavingToday) && canEdit && (
+        <section className={`${sc.attention} ${noRoom ? sc.danger : ''}`} aria-labelledby="folio-attention">
+          <h2 id="folio-attention"><Icon name="warn" size={16} />Needs attention</h2>
+          <ul>
+            {noRoom && <li>No {r.room_type} room is free for every night of this stay.</li>}
+            {depositShort && <li>Deposit of <span className={sc.num}>{money(r.deposit_due, cur)}</span> not fully taken yet.</li>}
+            {leavingToday && <li>Due to check out{owing > 0 ? <>, with <span className={sc.num}>{money(owing, cur)}</span> still to pay</> : ''}.</li>}
+          </ul>
+        </section>
+      )}
+
+      <p className={sc.headline}>
+        {owing > 0 ? <><span className={sc.num}>{money(owing, cur)}</span> {r.status === 'checked_out' ? 'left to pay on the invoice' : 'still to pay'}.</> : owing < 0 ? <>Overpaid by <span className={sc.num}>{money(-owing, cur)}</span>.</> : 'Fully paid.'}
+      </p>
 
       <div className="stats">
-        <div className="card"><span className="stat-label">{r.status === 'booked' ? 'Expected bill' : 'Charges'}</span><span className="stat-value">{money(r.status === 'booked' ? folio.expected : folio.charges, cur)}</span><span className="muted">{money(r.nightly_rate, cur)} a night{r.rate_plan ? `, ${r.rate_plan}` : ''}</span></div>
-        <div className="card"><span className="stat-label">Paid</span><span className="stat-value">{money(folio.paid, cur)}</span><span className="muted">{Number(r.deposit_due) > 0 ? `Deposit asked: ${money(r.deposit_due, cur)}` : 'Deposits and payments'}</span></div>
-        <div className="card"><span className="stat-label">{r.status === 'checked_out' ? 'Left to pay on the invoice' : 'Balance'}</span><span className="stat-value">{money(r.status === 'booked' ? Number(folio.expected) - Number(folio.paid) : folio.balance, cur)}</span><span className="muted">{r.guest_email || r.guest_phone || ''}</span></div>
+        <Stat label={r.status === 'booked' ? 'Expected bill' : 'Charges'} value={<span className={sc.num}>{money(r.status === 'booked' ? folio.expected : folio.charges, cur)}</span>} note={`${money(r.nightly_rate, cur)} a night${r.rate_plan ? `, ${r.rate_plan}` : ''}`} />
+        <Stat label="Paid" value={<span className={sc.num}>{money(folio.paid, cur)}</span>} note={Number(r.deposit_due) > 0 ? `Deposit asked: ${money(r.deposit_due, cur)}` : 'Deposits and payments'} />
+        <Stat label={r.status === 'checked_out' ? 'Left to pay on the invoice' : 'Balance'} value={<span className={sc.num}>{money(owing, cur)}</span>} note={r.guest_email || r.guest_phone || ''} tone={owing > 0 ? 'warn' : owing < 0 ? 'bad' : 'good'} />
       </div>
 
       {r.status === 'booked' && canEdit && (
         <div className="card stack">
           <h2>Room</h2>
           {folio.rooms_free.length ? (
-            <label style={{ maxWidth: 260 }}>Room for this stay
+            <label style={{ maxWidth: 260 }} className={sc.phoneTargets}>Room for this stay
               <select value={room} onChange={(e) => setRoom(e.target.value)}>
                 {folio.rooms_free.map((x: any) => <option key={x.id} value={x.id}>{x.number}</option>)}
               </select>
             </label>
-          ) : <p className="error">No {r.room_type} room is free for all these nights. Move another stay, or change this one's dates or type on the Hotel page.</p>}
+          ) : <p className="error" role="alert">No {r.room_type} room is free for all these nights. Move another stay, or change this one's dates or type on the Hotel page.</p>}
           {isManager || canEdit ? (
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button className="small" disabled={busy} onClick={() => confirm(`Cancel ${r.guest_name}'s booking?`) && act(() => rpc('scheduler', 'hotel_set_status', { p_id: r.id, p_status: 'cancelled' }), 'Booking cancelled')}>Cancel booking</button>
-              <button className="small" disabled={busy} onClick={() => confirm(`Mark ${r.guest_name} as a no-show?`) && act(() => rpc('scheduler', 'hotel_set_status', { p_id: r.id, p_status: 'no_show' }), 'Marked as no-show')}>No-show</button>
+            <div className={sc.phoneTargets} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <button className="small danger" disabled={busy} onClick={() => confirm(`Cancel ${r.guest_name}'s booking?`) && act(() => rpc('scheduler', 'hotel_set_status', { p_id: r.id, p_status: 'cancelled' }), 'Booking cancelled')}>Cancel booking</button>
+              <button className="small danger" disabled={busy} onClick={() => confirm(`Mark ${r.guest_name} as a no-show?`) && act(() => rpc('scheduler', 'hotel_set_status', { p_id: r.id, p_status: 'no_show' }), 'Marked as no-show')}>No-show</button>
             </div>
           ) : null}
         </div>
@@ -118,14 +141,14 @@ function FolioApp() {
       <div className="card stack">
         <h2>Folio</h2>
         <div className="table-wrap"><table>
-          <thead><tr><th>Charge</th><th style={{ textAlign: 'right' }}>Qty</th><th style={{ textAlign: 'right' }}>Price</th><th style={{ textAlign: 'right' }}>Total</th><th /></tr></thead>
+          <thead><tr><th>Charge</th><th className={sc.hidePhone} style={{ textAlign: 'right' }}>Qty</th><th className={sc.hidePhone} style={{ textAlign: 'right' }}>Price</th><th style={{ textAlign: 'right' }}>Total</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {folio.lines.map((l: any) => (
               <tr key={l.id}>
                 <td>{l.description}</td>
-                <td style={{ textAlign: 'right' }}>{Number(l.quantity)}</td>
-                <td style={{ textAlign: 'right' }}>{money(l.unit_price, cur)}</td>
-                <td style={{ textAlign: 'right' }}>{money(l.total, cur)}</td>
+                <td className={`${sc.hidePhone} ${sc.num}`} style={{ textAlign: 'right' }}>{Number(l.quantity)}</td>
+                <td className={`${sc.hidePhone} ${sc.num}`} style={{ textAlign: 'right' }}>{money(l.unit_price, cur)}</td>
+                <td className={sc.num} style={{ textAlign: 'right' }}>{money(l.total, cur)}</td>
                 <td style={{ textAlign: 'right' }}>
                   {open && canEdit && (l.kind === 'extra' || isManager) && (
                     <button className="small" disabled={busy} aria-label={`Remove ${l.description}`}
@@ -134,16 +157,16 @@ function FolioApp() {
                 </td>
               </tr>
             ))}
-            {folio.lines.length === 0 && <tr><td colSpan={5} className="muted">{r.status === 'booked' ? 'Room nights go on the folio at check-in.' : 'No charges.'}</td></tr>}
+            {folio.lines.length === 0 && <tr><td colSpan={5} className="muted" style={{ whiteSpace: 'normal' }}>{r.status === 'booked' ? 'Room nights go on the folio at check-in.' : 'No charges.'}</td></tr>}
           </tbody>
-          {folio.lines.length > 0 && <tfoot><tr><th colSpan={3}>Total</th><th style={{ textAlign: 'right' }}>{money(folio.charges, cur)}</th><th /></tr></tfoot>}
+          {folio.lines.length > 0 && <tfoot><tr><th>Total</th><th className={sc.hidePhone} /><th className={sc.hidePhone} /><th className={sc.num} style={{ textAlign: 'right' }}>{money(folio.charges, cur)}</th><th /></tr></tfoot>}
         </table></div>
         {open && canEdit && (
-          <form onSubmit={addExtra} className="form-grid" style={{ alignItems: 'end' }}>
+          <form onSubmit={addExtra} className={`form-grid ${sc.phoneTargets}`} style={{ alignItems: 'end' }}>
             <label>Extra<input required maxLength={300} value={extra.description} onChange={(e) => setExtra({ ...extra, description: e.target.value })} placeholder="Minibar, laundry, dinner" /></label>
             <label>Qty<input type="number" required min="0.01" step="0.01" value={extra.quantity} onChange={(e) => setExtra({ ...extra, quantity: e.target.value })} /></label>
             <label>Price<input type="number" required min="0" step="0.01" value={extra.unit_price} onChange={(e) => setExtra({ ...extra, unit_price: e.target.value })} /></label>
-            <button disabled={busy}>Add to folio</button>
+            <button disabled={busy} aria-busy={busy}>{busy ? 'Adding…' : 'Add to folio'}</button>
           </form>
         )}
       </div>
@@ -154,20 +177,20 @@ function FolioApp() {
           {canEdit && open && <button className="small" onClick={() => setPaying('payment')}>Take a payment</button>}
         </div>
         <div className="table-wrap"><table>
-          <thead><tr><th>Date</th><th>Kind</th><th>Into</th><th>Reference</th><th style={{ textAlign: 'right' }}>Amount</th><th /></tr></thead>
+          <thead><tr><th>Date</th><th>Kind</th><th className={sc.hidePhone}>Into</th><th className={sc.hidePhone}>Reference</th><th style={{ textAlign: 'right' }}>Amount</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {folio.payments.map((p: any) => (
               <tr key={p.id}>
-                <td>{p.paid_on}</td><td>{p.kind === 'deposit' ? 'Deposit' : 'Payment'}</td><td>{p.account}</td><td>{p.reference || ''}</td>
-                <td style={{ textAlign: 'right' }}>{money(p.amount, cur)}</td>
+                <td>{p.paid_on}</td><td>{p.kind === 'deposit' ? 'Deposit' : 'Payment'}</td><td className={sc.hidePhone}>{p.account}</td><td className={sc.hidePhone}>{p.reference || ''}</td>
+                <td className={sc.num} style={{ textAlign: 'right' }}>{money(p.amount, cur)}</td>
                 <td style={{ textAlign: 'right' }}>
                   {p.ledger_payment_id ? <span className="badge posted">In the books</span> : isManager && ['booked', 'checked_in'].includes(r.status) && (
-                    <button className="small" disabled={busy} onClick={() => confirm('Remove this payment? Only do this if the money was given back or never arrived.') && act(() => rpc('scheduler', 'hotel_remove_payment', { p_payment: p.id }), 'Payment removed')}>Remove</button>
+                    <button className="small danger" disabled={busy} aria-label={`Remove payment of ${money(p.amount, cur)}`} onClick={() => confirm('Remove this payment? Only do this if the money was given back or never arrived.') && act(() => rpc('scheduler', 'hotel_remove_payment', { p_payment: p.id }), 'Payment removed')}>Remove</button>
                   )}
                 </td>
               </tr>
             ))}
-            {folio.payments.length === 0 && <tr><td colSpan={6} className="muted">Nothing paid yet.</td></tr>}
+            {folio.payments.length === 0 && <tr><td colSpan={6}><EmptyState compact icon="money" title="Nothing paid yet" action={canEdit && (open || r.status === 'booked') ? { label: open ? 'Take a payment' : 'Take a deposit', onClick: () => setPaying(open ? 'payment' : 'deposit') } : undefined} /></td></tr>}
           </tbody>
         </table></div>
         <p className="muted" style={{ fontSize: 13 }}>Deposits and payments are held on the folio. At check-out they are recorded against the guest's invoice, so the books show one invoice, fully settled.</p>
@@ -206,8 +229,8 @@ function PaymentForm({ kind, folio, onClose, onSaved }: { kind: 'deposit' | 'pay
             <label>Reference<input maxLength={120} value={form.reference} onChange={(e) => setForm({ ...form, reference: e.target.value })} placeholder="Card ending 4242" /></label>
           </div>
         )}
-        {error && <p className="error">{error}</p>}
-        <div className="form-actions"><button disabled={busy || !folio.cash_accounts.length} className="primary">Record {kind}</button><button type="button" onClick={onClose}>Cancel</button></div>
+        {error && <p className="error" role="alert">{error}</p>}
+        <div className="form-actions"><button disabled={busy || !folio.cash_accounts.length} aria-busy={busy} className="primary">{busy ? 'Saving…' : `Record ${kind}`}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );
@@ -237,9 +260,9 @@ function CheckOutForm({ folio, onClose, onDone }: { folio: any; onClose: () => v
           </>
         )}
         {balance < 0 && <p className="error">The guest has paid {money(-balance, folio.currency)} more than the bill. Remove the extra payment first.</p>}
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
-          <button className="primary" disabled={busy || balance < 0 || (balance > 0 && !onAccount)} onClick={submit}>Check out and send invoice</button>
+          <button className="primary" disabled={busy || balance < 0 || (balance > 0 && !onAccount)} aria-busy={busy} onClick={submit}>{busy ? 'Checking out…' : 'Check out and send invoice'}</button>
           <button type="button" onClick={onClose}>Not yet</button>
         </div>
       </div>

@@ -6,6 +6,11 @@ import SchedulerNav, { WEEKDAYS, dayLabel } from '@/components/SchedulerNav';
 import { api } from '@/lib/api';
 import ErrorNotice from '@/components/ErrorNotice';
 import useSubmit from '@/lib/useSubmit';
+import Icon from '@/components/Icon';
+import EmptyState from '@/components/EmptyState';
+import Stat from '@/components/ui/Stat';
+import { toast } from '@/components/Toast';
+import s from '@/styles/scheduler.module.css';
 
 export default function Hours() {
   return <AppShell><HoursApp /></AppShell>;
@@ -45,10 +50,11 @@ function HoursApp() {
     load();
   }, []);
 
-  const act = async (work: () => Promise<any>) => {
+  const act = async (work: () => Promise<any>, done?: string) => {
     try {
       await work();
       await load();
+      if (done) toast.success(done);
     } catch (err: any) {
       setError(err.message);
     }
@@ -58,38 +64,58 @@ function HoursApp() {
   const addOff = (event: FormEvent) => {
     event.preventDefault();
     return run(async () => {
-      act(async () => {
+      await act(async () => {
         await api.post('/api/scheduler/days-off', off);
         setOff({ ...off, off_date: '', note: '' });
-      });
+      }, `Day off added for ${dayLabel(off.off_date, true)}`);
     });
   };
 
-  if (!data) return <div className="stack"><SchedulerNav />{error ? <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} /> : <SkeletonTable rows={7} columns={3} />}</div>;
+  if (!data) return <div className="stack"><SchedulerNav />{error ? <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} /> : <div role="status" aria-label="Loading opening hours"><SkeletonTable rows={7} columns={3} /></div>}</div>;
 
   const team = data.staff.filter((row: any) => row.role !== 'viewer');
   const canEdit = (row: any) => data.can_edit && (data.is_manager || row.user_id === data.me);
   const nameOf = (userId: string | null) => (userId ? data.staff.find((row: any) => row.user_id === userId)?.display_name || 'Former team member' : 'Whole company');
+  const notSetUp = team.filter((row: any) => !row.set_up);
+  const bookable = team.filter((row: any) => row.set_up && row.is_bookable).length;
+  const me = team.find((row: any) => row.user_id === data.me);
   const offChoices = data.is_manager ? team.filter((row: any) => row.set_up) : team.filter((row: any) => row.set_up && row.user_id === data.me);
 
   return (
     <div className="stack">
       <SchedulerNav />
       <div className="page-head"><div><h1>Opening hours</h1><p className="muted">When customers can book you, and the days you are closed.</p></div></div>
-      <ErrorNotice message={error} />
+      <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />
+      {bookable === 0 ? (
+        <section className={`${s.attention} ${s.danger}`} aria-labelledby="hrs-attention">
+          <h2 id="hrs-attention"><Icon name="warn" size={16} />Nobody can be booked yet</h2>
+          <p>Set up weekly hours for at least one person so customers can pick a time.</p>
+          {me && canEdit(me) && <p><button type="button" onClick={() => setEditing(me)}>Set up my hours</button></p>}
+        </section>
+      ) : notSetUp.length > 0 && data.is_manager && (
+        <section className={s.attention} aria-labelledby="hrs-attention">
+          <h2 id="hrs-attention"><Icon name="warn" size={16} />Needs attention</h2>
+          <p>{notSetUp.length === 1 ? '1 person has' : `${notSetUp.length} people have`} no opening hours, so they cannot be booked: {notSetUp.map((row: any) => row.display_name).join(', ')}.</p>
+        </section>
+      )}
+      <div className="stats">
+        <Stat label="Taking bookings" value={<span className={s.num}>{bookable}</span>} note={`of ${team.length} people`} tone={bookable ? 'good' : 'bad'} />
+        <Stat label="Not set up" value={<span className={s.num}>{notSetUp.length}</span>} tone={notSetUp.length ? 'warn' : undefined} />
+        <Stat label="Days off coming up" value={<span className={s.num}>{daysOff.length}</span>} />
+      </div>
       <p className="sr-only" role="status" aria-live="polite">{team.length} people, {daysOff.length} days off coming up{busy ? ', saving' : ''}</p>
 
       <div className="card table-wrap">
         <h2>Team</h2>
         <table>
-          <thead><tr><th>Person</th><th>Weekly hours ({data.settings.time_zone})</th><th>Takes bookings</th><th /></tr></thead>
+          <thead><tr><th>Person</th><th>Weekly hours ({data.settings.time_zone})</th><th className={s.hidePhone}>Takes bookings</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {team.map((row: any) => (
               <tr key={row.user_id}>
                 <td>{row.display_name}{row.user_id === data.me ? ' (me)' : ''}<div className="muted">{row.email}</div></td>
-                <td className="wrap">{row.set_up ? summary(row.hours) : <span className="muted">Not set up yet</span>}</td>
-                <td>{row.set_up ? (row.is_bookable ? 'Yes' : 'No') : '—'}</td>
-                <td>{canEdit(row) && <div className="row-actions"><button onClick={() => setEditing(row)}>{row.set_up ? 'Edit' : 'Set up'}</button></div>}</td>
+                <td className="wrap">{row.set_up ? summary(row.hours) : <span className="badge due">Not set up yet</span>}</td>
+                <td className={s.hidePhone}>{row.set_up ? (row.is_bookable ? 'Yes' : 'No') : '—'}</td>
+                <td>{canEdit(row) && <div className={`row-actions ${s.phoneTargets}`}><button aria-label={`${row.set_up ? 'Edit' : 'Set up'} hours for ${row.display_name}`} onClick={() => setEditing(row)}>{row.set_up ? 'Edit' : 'Set up'}</button></div>}</td>
               </tr>
             ))}
           </tbody>
@@ -100,7 +126,7 @@ function HoursApp() {
       <div className="card table-wrap">
         <h2>Days off</h2>
         {data.can_edit && (
-          <form onSubmit={addOff} className="form-grid" style={{ marginBottom: 12, alignItems: 'end' }}>
+          <form onSubmit={addOff} className={`form-grid ${s.phoneTargets}`} style={{ marginBottom: 12, alignItems: 'end' }}>
             <label>Who
               <select value={off.user_id} onChange={(e) => setOff({ ...off, user_id: e.target.value })}>
                 {data.is_manager && <option value="">Whole company (closed)</option>}
@@ -109,20 +135,20 @@ function HoursApp() {
             </label>
             <label>Date<input type="date" required min={data.today} value={off.off_date} onChange={(e) => setOff({ ...off, off_date: e.target.value })} /></label>
             <label>Note<input maxLength={200} placeholder="Optional" value={off.note} onChange={(e) => setOff({ ...off, note: e.target.value })} /></label>
-            <div><button className="primary" disabled={busy || !data.is_manager && !offChoices.length}>Add day off</button></div>
+            <div><button className="primary" disabled={busy || !data.is_manager && !offChoices.length} aria-busy={busy}>{busy ? 'Adding…' : 'Add day off'}</button></div>
           </form>
         )}
         <table>
-          <thead><tr><th>Date</th><th>Who</th><th>Note</th><th /></tr></thead>
+          <thead><tr><th>Date</th><th>Who</th><th className={s.hidePhone}>Note</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
-            {daysOff.length === 0 && <tr><td colSpan={4} className="empty">No days off coming up</td></tr>}
+            {daysOff.length === 0 && <tr><td colSpan={4}><EmptyState compact icon="scheduler" title="No days off coming up" line={data.can_edit ? 'Add a day off above when someone is away or the business is closed.' : undefined} /></td></tr>}
             {daysOff.map((row) => (
               <tr key={row.id}>
                 <td>{dayLabel(row.off_date, true)}</td>
                 <td>{nameOf(row.user_id)}</td>
-                <td>{row.note || '—'}</td>
+                <td className={`wrap ${s.hidePhone}`}>{row.note || '—'}</td>
                 <td>{data.can_edit && (data.is_manager || row.user_id === data.me) && (
-                  <div className="row-actions"><button className="danger" onClick={() => act(() => api.delete(`/api/scheduler/days-off/${row.id}`))}>Remove</button></div>
+                  <div className={`row-actions ${s.phoneTargets}`}><button className="danger" aria-label={`Remove day off on ${dayLabel(row.off_date, true)}`} onClick={() => window.confirm(`Remove the day off on ${dayLabel(row.off_date, true)} for ${nameOf(row.user_id)}? Customers will be able to book that day again.`) && act(() => api.delete(`/api/scheduler/days-off/${row.id}`), 'Day off removed')}>Remove</button></div>
                 )}</td>
               </tr>
             ))}
@@ -155,6 +181,7 @@ function HoursForm({ person, onClose, onSaved }: { person: any; onClose: () => v
       try {
         await api.put(`/api/scheduler/staff/${person.user_id}`, { display_name: name, is_bookable: bookable, hours: blocks });
         await onSaved();
+        toast.success(`Hours saved for ${name}`);
         onClose();
       } catch (err: any) {
         setError(err.message);
@@ -179,10 +206,10 @@ function HoursForm({ person, onClose, onSaved }: { person: any; onClose: () => v
                   {rows.length === 0 && <span className="muted">Closed</span>}
                   {rows.map(({ block, index }) => (
                     <div key={index} className="hours-block">
-                      <input type="time" aria-label="From" value={block.start} onChange={(e) => change(index, 'start', e.target.value)} />
+                      <input type="time" aria-label={`${WEEKDAYS[day]} from`} value={block.start} onChange={(e) => change(index, 'start', e.target.value)} />
                       <span>to</span>
-                      <input type="time" aria-label="To" value={block.end === '24:00' ? '23:59' : block.end} onChange={(e) => change(index, 'end', e.target.value)} />
-                      <button type="button" className="link" onClick={() => setBlocks(blocks.filter((_, i) => i !== index))}>Remove</button>
+                      <input type="time" aria-label={`${WEEKDAYS[day]} to`} value={block.end === '24:00' ? '23:59' : block.end} onChange={(e) => change(index, 'end', e.target.value)} />
+                      <button type="button" className="link" aria-label={`Remove ${WEEKDAYS[day]} ${block.start} to ${block.end}`} onClick={() => setBlocks(blocks.filter((_, i) => i !== index))}>Remove</button>
                     </div>
                   ))}
                 </div>
@@ -197,7 +224,7 @@ function HoursForm({ person, onClose, onSaved }: { person: any; onClose: () => v
         </div>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">Save hours</button>
+          <button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : 'Save hours'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

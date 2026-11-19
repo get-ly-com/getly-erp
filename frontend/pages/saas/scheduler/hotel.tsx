@@ -11,6 +11,10 @@ import { money, today } from '@/lib/api';
 import { parseCsv } from '@/lib/csv';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import sc from '@/styles/scheduler.module.css';
 
 export default function Hotel() {
   return <AppShell><HotelApp /></AppShell>;
@@ -36,6 +40,8 @@ function HotelApp() {
   const [importing, setImporting] = useState<any>(null);
   const [chain, setChain] = useState<any>(null);
   const [prop, setProp] = useState('');
+  const [query, setQuery] = useState('');
+  const [show, setShow] = useState<'all' | 'booked' | 'checked_in' | 'done'>('all');
 
   const load = async () => {
     try {
@@ -76,6 +82,13 @@ function HotelApp() {
   const unassigned = stays.filter((s) => s.status === 'booked' && !s.room_id);
   const activeRooms = rooms.filter((r) => r.is_active).length;
 
+  const needle = query.trim().toLowerCase();
+  const isDone = (x: any) => ['checked_out', 'cancelled', 'no_show'].includes(x.status);
+  const countOf = (k: string) => stays.filter((x) => k === 'all' || (k === 'done' ? isDone(x) : x.status === k)).length;
+  const listed = stays.filter((x) => (show === 'all' || (show === 'done' ? isDone(x) : x.status === show))
+    && (!needle || `${x.guest_name} ${x.number} ${x.room_number || ''} ${x.channel || ''}`.toLowerCase().includes(needle)));
+  const clearFilters = () => { setQuery(''); setShow('all'); };
+
   const stayOn = (roomId: string, day: string) => stays.find((s) => s.room_id === roomId && ['booked', 'checked_in', 'checked_out'].includes(s.status) && s.check_in <= day && s.check_out > day);
 
   return (
@@ -88,7 +101,7 @@ function HotelApp() {
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           {properties.length > 0 && (
-            <select aria-label="Property" value={prop} onChange={(e) => setProp(e.target.value)}>
+            <select className={sc.phoneTargets} aria-label="Property" value={prop} onChange={(e) => setProp(e.target.value)}>
               <option value="">All properties</option>
               {properties.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
@@ -96,38 +109,50 @@ function HotelApp() {
           {canEdit && rooms.length > 0 && <button className="primary" onClick={() => setEditing({})}><Icon name="plus" size={16} /> New stay</button>}
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title={data ? undefined : 'Could not load the hotel'} message={error} onRetry={() => { setError(''); load(); }} />
 
-      <nav className="subnav" aria-label="Hotel">
-        {([['desk', 'Front desk'], ['rooms', 'Rooms and rates'], ['channels', 'Channels']] as const).map(([key, label]) => (
-          <a key={key} href={`#${key}`} className={tab === key ? 'active' : ''} onClick={(e) => { e.preventDefault(); setTab(key); }}>{label}</a>
-        ))}
-      </nav>
+      <div className={sc.phoneTargets}>
+        <Segmented label="Hotel section" value={tab} onChange={setTab} options={[
+          { value: 'desk', label: 'Front desk' }, { value: 'rooms', label: 'Rooms and rates' }, { value: 'channels', label: 'Channels' }
+        ]} />
+      </div>
 
-      {!data ? (error ? null : <><SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></>) : tab === 'desk' ? (
+      {!data ? (error ? null : <div role="status" aria-label="Loading the hotel"><SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></div>) : tab === 'desk' ? (
         rooms.length === 0 ? (
           <EmptyState icon="scheduler" title="Add your rooms first" line="Add each room with its type (Double, Suite) and a rate per night. Then you can take bookings and connect channels."
             action={isManager ? { label: 'Add a room', onClick: () => { setTab('rooms'); setRoom({}); } } : undefined} />
         ) : (
           <>
+            {(unassigned.length > 0 || departures.length > 0) && (
+              <section className={`${sc.attention} ${unassigned.length ? sc.danger : ''}`} aria-labelledby="hotel-attention">
+                <h2 id="hotel-attention"><Icon name="warn" size={16} />Needs attention</h2>
+                <ul>
+                  {unassigned.length > 0 && <li><span className={sc.num}>{unassigned.length}</span> {unassigned.length === 1 ? 'booking has' : 'bookings have'} no room: possible overbooking. Open {unassigned.length === 1 ? 'it' : 'each one'} below and assign a room.</li>}
+                  {departures.length > 0 && <li><span className={sc.num}>{departures.length}</span> {departures.length === 1 ? 'guest is' : 'guests are'} due to check out.</li>}
+                </ul>
+              </section>
+            )}
+            <p className={sc.headline}>
+              <span className={sc.num}>{activeRooms ? Math.round((inHouse.length / activeRooms) * 100) : 0}%</span> occupied tonight, with <span className={sc.num}>{arrivals.length}</span> {arrivals.length === 1 ? 'arrival' : 'arrivals'} still to check in.
+            </p>
             <div className="stats">
-              <div className="card"><span className="stat-label">Arriving today</span><span className="stat-value">{arrivals.length}</span><span className="muted">{arrivals.slice(0, 2).map((s) => s.guest_name).join(', ') || 'No arrivals'}</span></div>
-              <div className="card"><span className="stat-label">In house</span><span className="stat-value">{inHouse.length} / {activeRooms}</span><span className="muted">{activeRooms ? Math.round((inHouse.length / activeRooms) * 100) : 0}% of rooms occupied</span></div>
-              <div className="card"><span className="stat-label">Due to check out</span><span className="stat-value">{departures.length}</span><span className="muted">{departures.slice(0, 2).map((s) => s.guest_name).join(', ') || 'Nobody yet'}</span></div>
-              <div className="card"><span className="stat-label">Need a room</span><span className="stat-value">{unassigned.length}</span><span className="muted">{unassigned.length ? 'Channel bookings with no free room. Possible overbooking.' : 'Every booking has a room'}</span></div>
+              <Stat label="Arriving today" value={<span className={sc.num}>{arrivals.length}</span>} note={arrivals.slice(0, 2).map((x) => x.guest_name).join(', ') || 'No arrivals'} />
+              <Stat label="In house" value={<span className={sc.num}>{inHouse.length} / {activeRooms}</span>} note={`${activeRooms ? Math.round((inHouse.length / activeRooms) * 100) : 0}% of rooms occupied`} />
+              <Stat label="Due to check out" value={<span className={sc.num}>{departures.length}</span>} note={departures.slice(0, 2).map((x) => x.guest_name).join(', ') || 'Nobody yet'} tone={departures.length ? 'warn' : undefined} />
+              <Stat label="Need a room" value={<span className={sc.num}>{unassigned.length}</span>} note={unassigned.length ? 'Channel bookings with no free room. Possible overbooking.' : 'Every booking has a room'} tone={unassigned.length ? 'bad' : 'good'} />
             </div>
 
             {[...arrivals, ...departures, ...unassigned].length > 0 && (
               <div className="card stack">
                 <h2>To do today</h2>
                 <div className="table-wrap"><table>
-                  <thead><tr><th>Guest</th><th>Room</th><th>Stay</th><th>What next</th></tr></thead>
+                  <thead><tr><th>Guest</th><th>Room</th><th className={sc.hidePhone}>Stay</th><th>What next</th></tr></thead>
                   <tbody>
                     {[...arrivals, ...departures, ...unassigned.filter((s) => !arrivals.includes(s))].map((s) => (
                       <tr key={s.id}>
                         <td>{s.guest_name}{s.channel && <div className="muted">{s.channel} · {s.external_ref}</div>}</td>
                         <td>{s.room_number || <span className="badge overdue">No room</span>}</td>
-                        <td>{dayLabel(s.check_in)} to {dayLabel(s.check_out)}</td>
+                        <td className={sc.hidePhone}>{dayLabel(s.check_in)} to {dayLabel(s.check_out)}</td>
                         <td><Link href={`/saas/scheduler/folio?id=${s.id}`}>{s.status === 'checked_in' ? 'Check out' : s.room_id ? 'Check in' : 'Assign a room'}</Link></td>
                       </tr>
                     ))}
@@ -139,12 +164,13 @@ function HotelApp() {
             <div className="card stack">
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <h2 style={{ marginRight: 'auto' }}>Rooms by night</h2>
-                <button type="button" className="small" aria-label="Previous two weeks" onClick={() => setFrom(addDays(from, -DAYS))}><Icon name="chevron-left" size={14} /></button>
+                <div className={sc.nav}><button type="button" className="small" aria-label="Previous two weeks" onClick={() => setFrom(addDays(from, -DAYS))}><Icon name="chevron-left" size={14} /></button>
                 <button type="button" className="small" onClick={() => setFrom(today())} disabled={from === today()}>Today</button>
-                <button type="button" className="small" aria-label="Next two weeks" onClick={() => setFrom(addDays(from, DAYS))}><Icon name="chevron-right" size={14} /></button>
+                <button type="button" className="small" aria-label="Next two weeks" onClick={() => setFrom(addDays(from, DAYS))}><Icon name="chevron-right" size={14} /></button></div>
               </div>
-              <div className="table-wrap">
+              <div className="table-wrap" role="region" tabIndex={0} aria-label="Rooms by night. Scroll sideways for more nights.">
                 <table style={{ fontSize: 13 }}>
+                  <caption className="sr-only">Free rooms per type and stays per room for {DAYS} nights</caption>
                   <thead>
                     <tr><th>Room</th>{days.map((d) => <th key={d} style={{ textAlign: 'center', whiteSpace: 'nowrap', background: d === now ? 'var(--hover)' : undefined }}>{dayLabel(d)}</th>)}</tr>
                   </thead>
@@ -152,7 +178,7 @@ function HotelApp() {
                     {(view.availability || []).map((a: any) => (
                       <tr key={`free-${a.room_type}`}>
                         <td className="muted">{a.room_type} free</td>
-                        {a.nights.map((n: number, i: number) => <td key={i} style={{ textAlign: 'center', color: n < 0 ? 'var(--danger)' : n === 0 ? 'var(--muted)' : undefined, fontWeight: 600 }}>{n}</td>)}
+                        {a.nights.map((n: number, i: number) => <td key={i} className={sc.num} style={{ textAlign: 'center', color: n < 0 ? 'var(--danger)' : n === 0 ? 'var(--muted)' : undefined, fontWeight: 600 }}>{n < 0 ? `${n} over` : n}</td>)}
                       </tr>
                     ))}
                     {rooms.filter((r) => r.is_active).map((r) => (
@@ -162,14 +188,14 @@ function HotelApp() {
                           const s = stayOn(r.id, d);
                           const first = s && (s.check_in === d || d === days[0]);
                           return (
-                            <td key={d} style={{ padding: 2, background: s ? (s.status === 'checked_in' ? 'var(--accent-soft, #e6f0ff)' : s.status === 'checked_out' ? 'var(--hover)' : 'var(--good-soft, #e7f6ec)') : undefined }}>
+                            <td key={d} style={{ padding: 2, background: s ? (s.status === 'checked_in' ? 'var(--accent-soft)' : s.status === 'checked_out' ? 'var(--hover)' : 'var(--good-soft)') : undefined }}>
                               {s ? (
-                                <Link href={`/saas/scheduler/folio?id=${s.id}`} title={`${s.guest_name}, ${STATUS[s.status]}`} style={{ display: 'block', fontSize: 12, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', maxWidth: 90, color: 'inherit' }}>
+                                <Link href={`/saas/scheduler/folio?id=${s.id}`} title={`${s.guest_name}, ${STATUS[s.status]}`} aria-label={`Room ${r.number}, ${dayLabel(d)}: ${s.guest_name}, ${STATUS[s.status]}`} style={{ display: 'block', fontSize: 12, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', maxWidth: 90, color: 'inherit' }}>
                                   {first ? s.guest_name : ' '}
                                 </Link>
                               ) : canEdit ? (
                                 <button type="button" aria-label={`Book room ${r.number} on ${d}`} onClick={() => setEditing({ room_id: r.id, check_in: d, check_out: addDays(d, 1) })}
-                                  style={{ width: '100%', minHeight: 22, border: 0, background: 'transparent', cursor: 'pointer' }} />
+                                  style={{ width: '100%', minHeight: 24, border: 0, background: 'transparent', cursor: 'pointer' }} />
                               ) : null}
                             </td>
                           );
@@ -184,22 +210,32 @@ function HotelApp() {
 
             <div className="card stack">
               <h2>Stays in these two weeks</h2>
+              <div className={`${sc.searchRow} ${sc.phoneTargets}`} role="search">
+                <input type="search" aria-label="Search stays by guest, number, room or channel" placeholder="Search stays" value={query} onChange={(e) => setQuery(e.target.value)} />
+                <Segmented label="Status" size="sm" value={show} onChange={setShow} options={[
+                  { value: 'all', label: `All (${countOf('all')})` }, { value: 'booked', label: `Booked (${countOf('booked')})` },
+                  { value: 'checked_in', label: `In house (${countOf('checked_in')})` }, { value: 'done', label: `Closed (${countOf('done')})` }
+                ]} />
+                {(needle || show !== 'all') && <button type="button" className="link" onClick={clearFilters}>Clear filters</button>}
+              </div>
+              <p className="sr-only" role="status" aria-live="polite">{listed.length} {listed.length === 1 ? 'stay' : 'stays'} shown</p>
               <div className="table-wrap"><table>
-                <thead><tr><th>#</th><th>Guest</th><th>Room</th><th>Arrive</th><th>Leave</th><th>From</th><th>Status</th><th style={{ textAlign: 'right' }}>Rate</th></tr></thead>
+                <thead><tr><th>#</th><th>Guest</th><th>Room</th><th className={sc.hidePhone}>Arrive</th><th className={sc.hidePhone}>Leave</th><th className={sc.hidePhone}>From</th><th>Status</th><th className={sc.hidePhone} style={{ textAlign: 'right' }}>Rate</th></tr></thead>
                 <tbody>
-                  {stays.map((s) => (
+                  {listed.map((s) => (
                     <tr key={s.id}>
                       <td><Link href={`/saas/scheduler/folio?id=${s.id}`}>{s.number}</Link></td>
                       <td>{s.guest_name}</td>
                       <td>{s.room_number || s.room_type}</td>
-                      <td>{dayLabel(s.check_in)}</td>
-                      <td>{dayLabel(s.check_out)}</td>
-                      <td>{s.channel || (s.source === 'desk' ? 'Front desk' : s.source)}</td>
+                      <td className={sc.hidePhone}>{dayLabel(s.check_in)}</td>
+                      <td className={sc.hidePhone}>{dayLabel(s.check_out)}</td>
+                      <td className={sc.hidePhone}>{s.channel || (s.source === 'desk' ? 'Front desk' : s.source)}</td>
                       <td><span className={`badge ${BADGE[s.status]}`}>{STATUS[s.status]}</span></td>
-                      <td style={{ textAlign: 'right' }}>{money(s.nightly_rate)}</td>
+                      <td className={`${sc.hidePhone} ${sc.num}`} style={{ textAlign: 'right' }}>{money(s.nightly_rate)}</td>
                     </tr>
                   ))}
-                  {stays.length === 0 && <tr><td colSpan={8} className="muted">No stays in these dates yet.</td></tr>}
+                  {stays.length === 0 && <tr><td colSpan={8}><EmptyState compact icon="scheduler" title="No stays in these dates yet" line="Click an empty night above to book it." action={canEdit ? { label: 'New stay', onClick: () => setEditing({}) } : undefined} /></td></tr>}
+                  {stays.length > 0 && listed.length === 0 && <tr><td colSpan={8}><EmptyState compact icon="search" title="No stays match" action={{ label: 'Clear filters', onClick: clearFilters }} /></td></tr>}
                 </tbody>
               </table></div>
             </div>
@@ -230,16 +266,16 @@ function RoomsTab({ data, properties, isManager, onRoom, onPlan }: { data: any; 
           {isManager && <button className="small" onClick={() => onRoom({})}><Icon name="plus" size={14} /> Add a room</button>}
         </div>
         <div className="table-wrap"><table>
-          <thead><tr><th>Room</th><th>Type</th>{properties.length > 0 && <th>Property</th>}<th>Floor</th><th>Sleeps</th><th>Status</th><th /></tr></thead>
+          <thead><tr><th>Room</th><th>Type</th>{properties.length > 0 && <th className={sc.hidePhone}>Property</th>}<th className={sc.hidePhone}>Floor</th><th className={sc.hidePhone}>Sleeps</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {data.rooms.map((r: any) => (
               <tr key={r.id}>
-                <td><strong>{r.number}</strong></td><td>{r.room_type}</td>{properties.length > 0 && <td>{propName(r.property_id) || <span className="muted">Not placed</span>}</td>}<td>{r.floor || ''}</td><td>{r.max_guests}</td>
+                <td><strong>{r.number}</strong></td><td>{r.room_type}</td>{properties.length > 0 && <td className={sc.hidePhone}>{propName(r.property_id) || <span className="muted">Not placed</span>}</td>}<td className={sc.hidePhone}>{r.floor || ''}</td><td className={`${sc.hidePhone} ${sc.num}`}>{r.max_guests}</td>
                 <td><span className={`badge ${r.is_active ? 'active' : 'inactive'}`}>{r.is_active ? 'In use' : 'Out of service'}</span></td>
-                <td style={{ textAlign: 'right' }}>{isManager && <button className="small" onClick={() => onRoom(r)}>Edit</button>}</td>
+                <td style={{ textAlign: 'right' }}>{isManager && <button className="small" aria-label={`Edit room ${r.number}`} onClick={() => onRoom(r)}>Edit</button>}</td>
               </tr>
             ))}
-            {data.rooms.length === 0 && <tr><td colSpan={6} className="muted">No rooms yet.</td></tr>}
+            {data.rooms.length === 0 && <tr><td colSpan={7}><EmptyState compact icon="scheduler" title="No rooms yet" action={isManager ? { label: 'Add a room', onClick: () => onRoom({}) } : undefined} /></td></tr>}
           </tbody>
         </table></div>
       </div>
@@ -250,15 +286,15 @@ function RoomsTab({ data, properties, isManager, onRoom, onPlan }: { data: any; 
         </div>
         <p className="muted">The price per night for each room type, like Room only or Bed and breakfast. New stays use the cheapest active rate unless you pick one.</p>
         <div className="table-wrap"><table>
-          <thead><tr><th>Rate</th><th>Room type</th><th>Includes</th><th style={{ textAlign: 'right' }}>Per night</th><th /></tr></thead>
+          <thead><tr><th>Rate</th><th>Room type</th><th className={sc.hidePhone}>Includes</th><th style={{ textAlign: 'right' }}>Per night</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {data.rate_plans.map((p: any) => (
               <tr key={p.id} style={{ opacity: p.is_active ? 1 : 0.6 }}>
-                <td>{p.name}{properties.length > 0 && <div className="muted">{p.property_id ? propName(p.property_id) : 'Central, all properties'}</div>}</td><td>{p.room_type}</td><td>{p.includes || ''}</td><td style={{ textAlign: 'right' }}>{money(p.nightly_rate)}</td>
-                <td style={{ textAlign: 'right' }}>{isManager && <button className="small" onClick={() => onPlan(p)}>Edit</button>}</td>
+                <td>{p.name}{properties.length > 0 && <div className="muted">{p.property_id ? propName(p.property_id) : 'Central, all properties'}</div>}</td><td>{p.room_type}</td><td className={sc.hidePhone}>{p.includes || ''}</td><td className={sc.num} style={{ textAlign: 'right' }}>{money(p.nightly_rate)}{!p.is_active && <div className="muted">Not offered</div>}</td>
+                <td style={{ textAlign: 'right' }}>{isManager && <button className="small" aria-label={`Edit rate ${p.name}`} onClick={() => onPlan(p)}>Edit</button>}</td>
               </tr>
             ))}
-            {data.rate_plans.length === 0 && <tr><td colSpan={5} className="muted">No rates yet.</td></tr>}
+            {data.rate_plans.length === 0 && <tr><td colSpan={5}><EmptyState compact icon="money" title="No rates yet" line="Add a rate so new stays get a price." action={isManager && data.rooms.length ? { label: 'Add a rate', onClick: () => onPlan({}) } : undefined} /></td></tr>}
           </tbody>
         </table></div>
       </div>
@@ -279,13 +315,13 @@ function ChannelsTab({ data, isManager, canEdit, onChannel, onImport }: { data: 
           What works today: bookings come in through your webhook address or a CSV export from the channel's extranet, each one only once, and get a free room straight away.
           Your free rooms per night are queued for each channel. Sending them out to Booking.com or Expedia needs partner access from them (see below), which Get-ly does not have yet.
         </p>
-        {data.channels.length === 0 ? <p className="muted">No channels yet.</p> : data.channels.map((c: any) => (
+        {data.channels.length === 0 ? <EmptyState compact icon="integrations" title="No channels yet" line="Add Booking.com or Expedia to take their bookings in here." action={isManager ? { label: 'Add a channel', onClick: () => onChannel({ kind: 'booking_com', name: 'Booking.com' }) } : undefined} /> : data.channels.map((c: any) => (
           <div key={c.id} className="card stack" style={{ boxShadow: 'none' }}>
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
               <strong style={{ marginRight: 'auto' }}>{c.name} <span className="muted">{KINDS[c.kind]}</span></strong>
               <span className={`badge ${c.is_active ? 'pending' : 'inactive'}`}>{c.is_active ? 'Taking bookings in, keys needed to send rooms out' : 'Paused'}</span>
-              {canEdit && <button className="small" onClick={() => onImport(c)}>Import CSV</button>}
-              {isManager && <button className="small" onClick={() => onChannel(c)}>Edit</button>}
+              {canEdit && <button className="small" aria-label={`Import CSV for ${c.name}`} onClick={() => onImport(c)}>Import CSV</button>}
+              {isManager && <button className="small" aria-label={`Edit ${c.name}`} onClick={() => onChannel(c)}>Edit</button>}
             </div>
             <div className="muted" style={{ fontSize: 13 }}>
               {c.inbound_count} bookings received{c.last_inbound_at ? `, last ${new Date(c.last_inbound_at).toLocaleString()}` : ''} · {c.queued} nights of availability waiting to send
@@ -309,13 +345,13 @@ function ChannelsTab({ data, isManager, canEdit, onChannel, onImport }: { data: 
         <div className="card stack">
           <h2>Recent bookings received</h2>
           <div className="table-wrap"><table>
-            <thead><tr><th>When</th><th>How</th><th>Reference</th><th>Result</th><th>Note</th></tr></thead>
+            <thead><tr><th>When</th><th className={sc.hidePhone}>How</th><th>Reference</th><th>Result</th><th className={sc.hidePhone}>Note</th></tr></thead>
             <tbody>
               {data.recent_inbound.map((l: any) => (
                 <tr key={l.id}>
-                  <td>{new Date(l.created_at).toLocaleString()}</td><td>{l.via === 'csv' ? 'CSV' : 'Webhook'}</td><td>{l.external_ref}</td>
+                  <td>{new Date(l.created_at).toLocaleString()}</td><td className={sc.hidePhone}>{l.via === 'csv' ? 'CSV' : 'Webhook'}</td><td>{l.external_ref}</td>
                   <td><span className={`badge ${l.outcome === 'failed' ? 'failed' : l.outcome === 'created' || l.outcome === 'updated' ? 'active' : 'cancelled'}`}>{l.outcome}</span></td>
-                  <td className="muted">{l.message}</td>
+                  <td className={`muted ${sc.hidePhone}`}>{l.message}</td>
                 </tr>
               ))}
             </tbody>
@@ -408,9 +444,9 @@ function StayForm({ stay, data: all, properties, property, onClose, onSaved }: {
         </div>
         <label style={{ marginTop: 14 }}>Notes<textarea rows={2} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} placeholder="Late arrival, cot needed" /></label>
         <p className="muted">{nights} night{nights === 1 ? '' : 's'} · about {money(rate * nights)}</p>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
-          <button disabled={busy} className="primary">{stay.id ? 'Save' : 'Book'}</button>
+          <button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : stay.id ? 'Save' : 'Book'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -453,8 +489,8 @@ function RoomForm({ room, properties, property, onClose, onSaved }: { room: any;
           <label>Sleeps<input type="number" min={1} max={50} value={form.max_guests} onChange={(e) => set('max_guests', e.target.value)} /></label>
         </div>
         {room.id && <label className="check" style={{ marginTop: 12 }}><input type="checkbox" checked={form.is_active} onChange={(e) => set('is_active', e.target.checked)} /> In use (untick while it's out of service)</label>}
-        {error && <p className="error">{error}</p>}
-        <div className="form-actions"><button disabled={busy} className="primary">Save</button><button type="button" onClick={onClose}>Cancel</button></div>
+        {error && <p className="error" role="alert">{error}</p>}
+        <div className="form-actions"><button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : 'Save'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );
@@ -495,8 +531,8 @@ function PlanForm({ plan, properties, types, onClose, onSaved }: { plan: any; pr
           <label>Includes<input maxLength={200} value={form.includes} onChange={(e) => set('includes', e.target.value)} placeholder="Breakfast for two" /></label>
         </div>
         {plan.id && <label className="check" style={{ marginTop: 12 }}><input type="checkbox" checked={form.is_active} onChange={(e) => set('is_active', e.target.checked)} /> Offer this rate</label>}
-        {error && <p className="error">{error}</p>}
-        <div className="form-actions"><button disabled={busy} className="primary">Save</button><button type="button" onClick={onClose}>Cancel</button></div>
+        {error && <p className="error" role="alert">{error}</p>}
+        <div className="form-actions"><button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : 'Save'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );
@@ -532,11 +568,11 @@ function ChannelForm({ channel, onClose, onSaved }: { channel: any; onClose: () 
         {channel.id && (
           <>
             <label className="check" style={{ marginTop: 12 }}><input type="checkbox" checked={form.is_active} onChange={(e) => set('is_active', e.target.checked)} /> Take bookings from this channel</label>
-            <label className="check"><input type="checkbox" checked={form.new_token} onChange={(e) => set('new_token', e.target.checked)} /> Make a new webhook address (the old one stops working)</label>
+            <label className="check"><input type="checkbox" checked={form.new_token} onChange={(e) => set('new_token', e.target.checked && window.confirm('Make a new webhook address? The old one stops working straight away, so update it in the channel too.'))} /> Make a new webhook address (the old one stops working)</label>
           </>
         )}
-        {error && <p className="error">{error}</p>}
-        <div className="form-actions"><button disabled={busy} className="primary">Save</button><button type="button" onClick={onClose}>Cancel</button></div>
+        {error && <p className="error" role="alert">{error}</p>}
+        <div className="form-actions"><button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : 'Save'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );
@@ -597,11 +633,11 @@ function ImportForm({ channel, onClose, onDone }: { channel: any; onClose: () =>
       {!results ? (
         <div className="stack">
           <p className="muted">Export reservations from the channel as CSV and pick the file. Bookings you already have are skipped, changed dates are updated and cancellations free the room.</p>
-          <input type="file" accept=".csv,text/csv" onChange={(e) => e.target.files?.[0] && read(e.target.files[0])} />
-          {rows && <p>{rows.length} bookings found. The first is {rows[0]?.guest_name || 'unnamed'}, {rows[0]?.check_in} to {rows[0]?.check_out}.</p>}
-          {error && <p className="error">{error}</p>}
+          <input type="file" aria-label="CSV file of reservations" accept=".csv,text/csv" onChange={(e) => e.target.files?.[0] && read(e.target.files[0])} />
+          {rows && <p aria-live="polite">{rows.length} bookings found. The first is {rows[0]?.guest_name || 'unnamed'}, {rows[0]?.check_in} to {rows[0]?.check_out}.</p>}
+          {error && <p className="error" role="alert">{error}</p>}
           <div className="form-actions">
-            <button className="primary" disabled={busy || !rows?.length} onClick={submit}>Import {rows?.length || ''} bookings</button>
+            <button className="primary" disabled={busy || !rows?.length} aria-busy={busy} onClick={submit}>{busy ? 'Importing…' : `Import ${rows?.length || ''} bookings`}</button>
             <button type="button" onClick={onClose}>Cancel</button>
           </div>
         </div>

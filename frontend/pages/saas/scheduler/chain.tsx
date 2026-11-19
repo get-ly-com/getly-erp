@@ -10,6 +10,11 @@ import { toast } from '@/components/Toast';
 import { money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import { CompareBars } from '@/components/ui/DataViz';
+import sc from '@/styles/scheduler.module.css';
 
 export default function HotelChain() {
   return <AppShell><ChainApp /></AppShell>;
@@ -55,15 +60,23 @@ function ChainApp() {
         </div>
         {isManager && <button className="primary" onClick={() => setEditing({})}><Icon name="plus" size={16} /> Add a property</button>}
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title={chain ? undefined : 'Could not load the chain'} message={error} onRetry={() => { setError(''); load(); }} />
 
-      <nav className="subnav" aria-label="Hotel chain">
-        {([['dashboard', 'Dashboard'], ['properties', 'Properties'], ['rates', 'Central rates'], ['guests', 'Guests']] as const).map(([key, label]) => (
-          <a key={key} href={`#${key}`} className={tab === key ? 'active' : ''} onClick={(e) => { e.preventDefault(); setTab(key); }}>{label}</a>
-        ))}
-      </nav>
+      {chain && chain.unplaced_rooms > 0 && isManager && (
+        <section className={sc.attention} aria-labelledby="chain-attention">
+          <h2 id="chain-attention"><Icon name="warn" size={16} />Needs attention</h2>
+          <p><span className={sc.num}>{chain.unplaced_rooms}</span> {chain.unplaced_rooms === 1 ? "room isn't" : "rooms aren't"} in a property, so {chain.unplaced_rooms === 1 ? "it isn't" : "they aren't"} counted per hotel. <Link href="/saas/scheduler/hotel">Place them on the Hotel page</Link>.</p>
+        </section>
+      )}
 
-      {!chain ? (error ? null : <><SkeletonStats count={4} /><SkeletonTable rows={4} columns={6} /></>)
+      <div className={sc.phoneTargets}>
+        <Segmented label="Chain section" value={tab} onChange={setTab} options={[
+          { value: 'dashboard', label: 'Dashboard' }, { value: 'properties', label: `Properties (${properties.length})` },
+          { value: 'rates', label: 'Central rates' }, { value: 'guests', label: 'Guests' }
+        ]} />
+      </div>
+
+      {!chain ? (error ? null : <div role="status" aria-label="Loading the chain"><SkeletonStats count={4} /><SkeletonTable rows={4} columns={6} /></div>)
         : properties.length === 0 && tab !== 'guests' ? (
           <EmptyState icon="scheduler" title="Add your first property"
             line="A property is one hotel in your group. Add each one, then place its rooms in it on the Hotel page. A single hotel doesn't need this; everything keeps working without properties."
@@ -84,53 +97,73 @@ function Dashboard() {
   const [to, setTo] = useState(addDays(today(), 1));
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
+  const [tries, setTries] = useState(0);
+  const [period, setPeriod] = useState<'past' | 'next' | 'custom'>('past');
   useEffect(() => {
     rpc('scheduler', 'hotel_chain_dashboard', { p_from: from, p_to: to })
       .then((d) => { setData(d); setError(''); })
       .catch((err) => setError(err.message));
-  }, [from, to]);
+  }, [from, to, tries]);
   const total = data?.total || {};
+  const pick = (v: 'past' | 'next' | 'custom') => {
+    setPeriod(v);
+    if (v === 'past') { setFrom(addDays(today(), -29)); setTo(addDays(today(), 1)); }
+    if (v === 'next') { setFrom(today()); setTo(addDays(today(), 30)); }
+  };
+  const behind = (data?.properties || []).filter((p: any) => p.occupancy !== null && p.occupancy !== undefined && Number(p.occupancy) < 50 && Number(p.rooms) > 0);
   return (
     <>
-      <div className="card" style={{ display: 'flex', gap: 12, alignItems: 'end', flexWrap: 'wrap' }}>
-        <label>From<input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
-        <label>Up to (not including)<input type="date" value={to} min={addDays(from, 1)} onChange={(e) => setTo(e.target.value)} /></label>
-        <button type="button" className="small" onClick={() => { setFrom(addDays(today(), -29)); setTo(addDays(today(), 1)); }}>Last 30 nights</button>
-        <button type="button" className="small" onClick={() => { setFrom(today()); setTo(addDays(today(), 30)); }}>Next 30 nights</button>
+      <div className={`card ${sc.phoneTargets}`} style={{ display: 'flex', gap: 12, alignItems: 'end', flexWrap: 'wrap' }}>
+        <Segmented label="Nights" value={period} onChange={pick} options={[{ value: 'past', label: 'Last 30 nights' }, { value: 'next', label: 'Next 30 nights' }, { value: 'custom', label: 'Custom' }]} />
+        {period === 'custom' && <>
+          <label>From<input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
+          <label>Up to (not including)<input type="date" value={to} min={addDays(from, 1)} onChange={(e) => setTo(e.target.value)} /></label>
+        </>}
       </div>
-      {error && <p className="error">{error}</p>}
-      {!data ? <SkeletonStats count={4} /> : (
+      <ErrorNotice message={error} onRetry={() => { setError(''); setTries((n) => n + 1); }} />
+      {!data ? (error ? null : <div role="status" aria-label="Loading dashboard"><SkeletonStats count={4} /></div>) : (
         <>
+          {behind.length > 0 && (
+            <section className={sc.attention} aria-labelledby="chain-behind">
+              <h2 id="chain-behind"><Icon name="warn" size={16} />Behind</h2>
+              <p>{behind.map((p: any) => `${p.name} (${pct(p.occupancy)})`).join(', ')} {behind.length === 1 ? 'is' : 'are'} under 50% full for these nights. Consider a seasonal price or a channel push.</p>
+            </section>
+          )}
+          <p className={sc.headline} aria-live="polite">The chain is <span className={sc.num}>{pct(total.occupancy)}</span> full, earning <span className={sc.num}>{cash(total.revpar)}</span> per room.</p>
           <div className="stats">
-            <div className="card"><span className="stat-label">Occupancy</span><span className="stat-value">{pct(total.occupancy)}</span><span className="muted">{total.sold_nights || 0} of {total.available_nights || 0} room nights sold</span></div>
-            <div className="card"><span className="stat-label">ADR</span><span className="stat-value">{cash(total.adr)}</span><span className="muted">Average price per room sold</span></div>
-            <div className="card"><span className="stat-label">RevPAR</span><span className="stat-value">{cash(total.revpar)}</span><span className="muted">Room income per room you have</span></div>
-            <div className="card"><span className="stat-label">Room income</span><span className="stat-value">{money(total.room_revenue || 0)}</span><span className="muted">{total.in_house || 0} guests in house now</span></div>
+            <Stat label="Occupancy" value={<span className={sc.num}>{pct(total.occupancy)}</span>} note={`${total.sold_nights || 0} of ${total.available_nights || 0} room nights sold`} />
+            <Stat label="ADR" value={<span className={sc.num}>{cash(total.adr)}</span>} note="Average price per room sold" />
+            <Stat label="RevPAR" value={<span className={sc.num}>{cash(total.revpar)}</span>} note="Room income per room you have" />
+            <Stat label="Room income" value={<span className={sc.num}>{money(total.room_revenue || 0)}</span>} note={`${total.in_house || 0} guests in house now`} />
           </div>
           <div className="card stack">
             <h2>By property</h2>
+            {data.properties.length > 0 && (
+              <CompareBars rows={data.properties.map((p: any) => ({ label: p.name, pct: Number(p.occupancy || 0), tone: Number(p.occupancy || 0) < 50 ? 'warn' : 'good' }))}
+                note="Occupancy per property. Every number is also in the table below." />
+            )}
             <div className="table-wrap"><table>
-              <thead><tr><th>Property</th><th style={{ textAlign: 'right' }}>Rooms</th><th style={{ textAlign: 'right' }}>Nights sold</th><th style={{ textAlign: 'right' }}>Occupancy</th><th style={{ textAlign: 'right' }}>ADR</th><th style={{ textAlign: 'right' }}>RevPAR</th><th style={{ textAlign: 'right' }}>Room income</th></tr></thead>
+              <thead><tr><th>Property</th><th className={sc.hidePhone} style={{ textAlign: 'right' }}>Rooms</th><th className={sc.hidePhone} style={{ textAlign: 'right' }}>Nights sold</th><th style={{ textAlign: 'right' }}>Occupancy</th><th className={sc.hidePhone} style={{ textAlign: 'right' }}>ADR</th><th style={{ textAlign: 'right' }}>RevPAR</th><th className={sc.hidePhone} style={{ textAlign: 'right' }}>Room income</th></tr></thead>
               <tbody>
                 {data.properties.map((p: any) => (
                   <tr key={p.property_id || 'none'}>
                     <td><strong>{p.name}</strong>{p.city && <span className="muted"> · {p.city}</span>}</td>
-                    <td style={{ textAlign: 'right' }}>{p.rooms}</td>
-                    <td style={{ textAlign: 'right' }}>{p.sold_nights} / {p.available_nights}</td>
-                    <td style={{ textAlign: 'right' }}>{pct(p.occupancy)}</td>
-                    <td style={{ textAlign: 'right' }}>{cash(p.adr)}</td>
-                    <td style={{ textAlign: 'right' }}>{cash(p.revpar)}</td>
-                    <td style={{ textAlign: 'right' }}>{money(p.room_revenue)}</td>
+                    <td className={`${sc.hidePhone} ${sc.num}`} style={{ textAlign: 'right' }}>{p.rooms}</td>
+                    <td className={`${sc.hidePhone} ${sc.num}`} style={{ textAlign: 'right' }}>{p.sold_nights} / {p.available_nights}</td>
+                    <td className={sc.num} style={{ textAlign: 'right' }}>{pct(p.occupancy)}</td>
+                    <td className={`${sc.hidePhone} ${sc.num}`} style={{ textAlign: 'right' }}>{cash(p.adr)}</td>
+                    <td className={sc.num} style={{ textAlign: 'right' }}>{cash(p.revpar)}</td>
+                    <td className={`${sc.hidePhone} ${sc.num}`} style={{ textAlign: 'right' }}>{money(p.room_revenue)}</td>
                   </tr>
                 ))}
                 <tr style={{ fontWeight: 600 }}>
                   <td>Whole chain</td>
-                  <td style={{ textAlign: 'right' }}>{total.rooms || 0}</td>
-                  <td style={{ textAlign: 'right' }}>{total.sold_nights || 0} / {total.available_nights || 0}</td>
-                  <td style={{ textAlign: 'right' }}>{pct(total.occupancy)}</td>
-                  <td style={{ textAlign: 'right' }}>{cash(total.adr)}</td>
-                  <td style={{ textAlign: 'right' }}>{cash(total.revpar)}</td>
-                  <td style={{ textAlign: 'right' }}>{money(total.room_revenue || 0)}</td>
+                  <td className={`${sc.hidePhone} ${sc.num}`} style={{ textAlign: 'right' }}>{total.rooms || 0}</td>
+                  <td className={`${sc.hidePhone} ${sc.num}`} style={{ textAlign: 'right' }}>{total.sold_nights || 0} / {total.available_nights || 0}</td>
+                  <td className={sc.num} style={{ textAlign: 'right' }}>{pct(total.occupancy)}</td>
+                  <td className={`${sc.hidePhone} ${sc.num}`} style={{ textAlign: 'right' }}>{cash(total.adr)}</td>
+                  <td className={sc.num} style={{ textAlign: 'right' }}>{cash(total.revpar)}</td>
+                  <td className={`${sc.hidePhone} ${sc.num}`} style={{ textAlign: 'right' }}>{money(total.room_revenue || 0)}</td>
                 </tr>
               </tbody>
             </table></div>
@@ -149,14 +182,14 @@ function Properties({ chain, isManager, onEdit }: { chain: any; isManager: boole
         <p className="muted">{chain.unplaced_rooms} room{chain.unplaced_rooms === 1 ? ' isn\'t' : 's aren\'t'} in a property yet. Open <Link href="/saas/scheduler/hotel">Hotel, Rooms and rates</Link> and edit each room to place it.</p>
       )}
       <div className="table-wrap"><table>
-        <thead><tr><th>Code</th><th>Property</th><th>City</th><th>Phone</th><th style={{ textAlign: 'right' }}>Rooms</th><th>Status</th><th /></tr></thead>
+        <thead><tr><th className={sc.hidePhone}>Code</th><th>Property</th><th className={sc.hidePhone}>City</th><th className={sc.hidePhone}>Phone</th><th style={{ textAlign: 'right' }}>Rooms</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {chain.properties.map((p: any) => (
             <tr key={p.id}>
-              <td>{p.code}</td><td><strong>{p.name}</strong></td><td>{p.city || ''}</td><td>{p.phone || ''}</td>
-              <td style={{ textAlign: 'right' }}>{p.rooms}</td>
+              <td className={sc.hidePhone}>{p.code}</td><td><strong>{p.name}</strong></td><td className={sc.hidePhone}>{p.city || ''}</td><td className={sc.hidePhone}>{p.phone || ''}</td>
+              <td className={sc.num} style={{ textAlign: 'right' }}>{p.rooms}</td>
               <td><span className={`badge ${p.is_active ? 'active' : 'inactive'}`}>{p.is_active ? 'Open' : 'Closed'}</span></td>
-              <td style={{ textAlign: 'right' }}>{isManager && <button className="small" onClick={() => onEdit(p)}>Edit</button>}</td>
+              <td style={{ textAlign: 'right' }}>{isManager && <button className="small" aria-label={`Edit ${p.name}`} onClick={() => onEdit(p)}>Edit</button>}</td>
             </tr>
           ))}
         </tbody>
@@ -172,8 +205,8 @@ function Rates({ plans, chain, isManager, onPush }: { plans: any[]; chain: any; 
   return (
     <div className="card stack">
       <p className="muted">Central rates are set once and sold at every property. Push one to set a property's own price for it, or to stop a property selling it. Add or change central rates on the Hotel page (choose "All properties").</p>
-      {central.length === 0 ? <p className="muted">No central rates yet.</p> : (
-        <div className="table-wrap"><table>
+      {central.length === 0 ? <EmptyState compact icon="money" title="No central rates yet" line='Add one on the Hotel page, choosing "All properties".' action={{ label: 'Go to Hotel', href: '/saas/scheduler/hotel' }} /> : (
+        <div className="table-wrap" role="region" tabIndex={0} aria-label="Central rates by property"><table>
           <thead><tr><th>Rate</th><th>Room type</th><th style={{ textAlign: 'right' }}>Central price</th>{props.map((p) => <th key={p.id} style={{ textAlign: 'right' }}>{p.code}</th>)}<th /></tr></thead>
           <tbody>
             {central.map((plan) => (
@@ -183,7 +216,7 @@ function Rates({ plans, chain, isManager, onPush }: { plans: any[]; chain: any; 
                   const r = pushed(plan.id, p.id);
                   return <td key={p.id} style={{ textAlign: 'right' }}>{!r ? <span className="muted">{money(plan.nightly_rate)}</span> : r.is_active ? money(r.nightly_rate) : <span className="muted">Not sold</span>}</td>;
                 })}
-                <td style={{ textAlign: 'right' }}>{isManager && <button className="small" onClick={() => onPush(plan)}>Push to properties</button>}</td>
+                <td style={{ textAlign: 'right' }}>{isManager && <button className="small" aria-label={`Push ${plan.name} to properties`} onClick={() => onPush(plan)}>Push to properties</button>}</td>
               </tr>
             ))}
           </tbody>
@@ -198,27 +231,36 @@ function Guests({ canEdit }: { canEdit: boolean }) {
   const [list, setList] = useState<any[] | null>(null);
   const [error, setError] = useState('');
   const [open, setOpen] = useState<string | null>(null);
+  const [vip, setVip] = useState<'all' | 'vip'>('all');
+  const shown = (list || []).filter((g) => vip === 'all' || g.is_vip);
   const load = (q: string) => rpc<any[]>('scheduler', 'hotel_guests_list', { p_search: q || null })
     .then((l) => { setList(l); setError(''); }).catch((err) => setError(err.message));
   useEffect(() => { const t = setTimeout(() => load(search), 250); return () => clearTimeout(t); }, [search]);
   return (
     <div className="card stack">
-      <input type="search" placeholder="Search by name, email or phone" value={search} onChange={(e) => setSearch(e.target.value)} />
-      {error && <p className="error">{error}</p>}
-      {!list ? <SkeletonTable rows={5} columns={5} /> : (
+      <div className={`${sc.searchRow} ${sc.phoneTargets}`} role="search">
+        <input type="search" aria-label="Search guests by name, email or phone" placeholder="Search by name, email or phone" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <Segmented label="Guests" value={vip} onChange={setVip} options={[{ value: 'all', label: `All (${list?.length ?? 0})` }, { value: 'vip', label: `VIP (${(list || []).filter((g) => g.is_vip).length})` }]} />
+        {(search || vip !== 'all') && <button type="button" className="link" onClick={() => { setSearch(''); setVip('all'); }}>Clear filters</button>}
+      </div>
+      <ErrorNotice message={error} onRetry={() => load(search)} />
+      <p className="sr-only" role="status" aria-live="polite">{list ? `${shown.length} ${shown.length === 1 ? 'guest' : 'guests'} shown` : ''}</p>
+      {!list ? (error ? null : <div role="status" aria-label="Loading guests"><SkeletonTable rows={5} columns={5} /></div>) : (
         <div className="table-wrap"><table>
-          <thead><tr><th>Guest</th><th>Contact</th><th style={{ textAlign: 'right' }}>Stays</th><th style={{ textAlign: 'right' }}>Nights</th><th style={{ textAlign: 'right' }}>Spent</th><th style={{ textAlign: 'right' }}>Properties</th><th>Last stay</th></tr></thead>
+          <thead><tr><th>Guest</th><th className={sc.hidePhone}>Contact</th><th style={{ textAlign: 'right' }}>Stays</th><th className={sc.hidePhone} style={{ textAlign: 'right' }}>Nights</th><th style={{ textAlign: 'right' }}>Spent</th><th className={sc.hidePhone} style={{ textAlign: 'right' }}>Properties</th><th className={sc.hidePhone}>Last stay</th></tr></thead>
           <tbody>
-            {list.map((g) => (
+            {shown.map((g) => (
               <tr key={g.id}>
                 <td><button type="button" className="link" onClick={() => setOpen(g.id)}>{g.name}</button>{g.is_vip && <span className="badge active" style={{ marginLeft: 6 }}>VIP</span>}</td>
-                <td className="muted">{[g.email, g.phone].filter(Boolean).join(' · ')}</td>
-                <td style={{ textAlign: 'right' }}>{g.stays}</td><td style={{ textAlign: 'right' }}>{g.nights}</td>
-                <td style={{ textAlign: 'right' }}>{money(g.spend)}</td><td style={{ textAlign: 'right' }}>{g.properties}</td>
-                <td>{g.last_stay ? dayLabel(g.last_stay) : ''}</td>
+                <td className={`muted ${sc.hidePhone}`}>{[g.email, g.phone].filter(Boolean).join(' · ')}</td>
+                <td className={sc.num} style={{ textAlign: 'right' }}>{g.stays}</td><td className={`${sc.hidePhone} ${sc.num}`} style={{ textAlign: 'right' }}>{g.nights}</td>
+                <td className={sc.num} style={{ textAlign: 'right' }}>{money(g.spend)}</td><td className={`${sc.hidePhone} ${sc.num}`} style={{ textAlign: 'right' }}>{g.properties}</td>
+                <td className={sc.hidePhone}>{g.last_stay ? dayLabel(g.last_stay) : ''}</td>
               </tr>
             ))}
-            {list.length === 0 && <tr><td colSpan={7} className="muted">No guests yet. Every stay you book adds or finds its guest here.</td></tr>}
+            {shown.length === 0 && <tr><td colSpan={7}>{search || vip !== 'all'
+              ? <EmptyState compact icon="search" title="No guests match" action={{ label: 'Clear filters', onClick: () => { setSearch(''); setVip('all'); } }} />
+              : <EmptyState compact icon="contact" title="No guests yet" line="Every stay you book adds or finds its guest here." />}</td></tr>}
           </tbody>
         </table></div>
       )}
@@ -253,7 +295,7 @@ function GuestProfile({ id, canEdit, onClose, onSaved }: { id: string; canEdit: 
   };
   return (
     <Modal title={data?.guest?.name || 'Guest'} onClose={onClose}>
-      {!data || !form ? (error ? <p className="error">{error}</p> : <SkeletonTable rows={3} columns={3} />) : (
+      {!data || !form ? (error ? <p className="error" role="alert">{error}</p> : <div role="status" aria-label="Loading guest"><SkeletonTable rows={3} columns={3} /></div>) : (
         <form onSubmit={submit} className="stack">
           <div className="form-grid">
             <label>Name<input required maxLength={200} disabled={!canEdit} value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
@@ -265,21 +307,21 @@ function GuestProfile({ id, canEdit, onClose, onSaved }: { id: string; canEdit: 
           <label>Notes for staff<textarea rows={2} maxLength={2000} disabled={!canEdit} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
           <h3>Stays at every property</h3>
           <div className="table-wrap"><table>
-            <thead><tr><th>#</th><th>Property</th><th>Room</th><th>Arrive</th><th>Leave</th><th style={{ textAlign: 'right' }}>Rate</th></tr></thead>
+            <thead><tr><th>#</th><th>Property</th><th className={sc.hidePhone}>Room</th><th>Arrive</th><th className={sc.hidePhone}>Leave</th><th className={sc.hidePhone} style={{ textAlign: 'right' }}>Rate</th></tr></thead>
             <tbody>
               {data.stays.map((s: any) => (
                 <tr key={s.id}>
                   <td><Link href={`/saas/scheduler/folio?id=${s.id}`}>{s.number}</Link></td>
                   <td>{s.property || <span className="muted">Not in a property</span>}</td>
-                  <td>{s.room_number || s.room_type}</td><td>{dayLabel(s.check_in)}</td><td>{dayLabel(s.check_out)}</td>
-                  <td style={{ textAlign: 'right' }}>{money(s.nightly_rate)}</td>
+                  <td className={sc.hidePhone}>{s.room_number || s.room_type}</td><td>{dayLabel(s.check_in)}</td><td className={sc.hidePhone}>{dayLabel(s.check_out)}</td>
+                  <td className={`${sc.hidePhone} ${sc.num}`} style={{ textAlign: 'right' }}>{money(s.nightly_rate)}</td>
                 </tr>
               ))}
             </tbody>
           </table></div>
-          {error && <p className="error">{error}</p>}
+          {error && <p className="error" role="alert">{error}</p>}
           <div className="form-actions">
-            {canEdit && <button disabled={busy} className="primary">Save</button>}
+            {canEdit && <button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : 'Save'}</button>}
             <button type="button" onClick={onClose}>Close</button>
           </div>
         </form>
@@ -314,8 +356,8 @@ function PropertyForm({ property, onClose, onSaved }: { property: any; onClose: 
           <label style={{ gridColumn: '1 / -1' }}>Address<input maxLength={300} value={form.address} onChange={(e) => set('address', e.target.value)} /></label>
         </div>
         {property.id && <label className="check" style={{ marginTop: 12 }}><input type="checkbox" checked={form.is_active} onChange={(e) => set('is_active', e.target.checked)} /> Open and taking bookings</label>}
-        {error && <p className="error">{error}</p>}
-        <div className="form-actions"><button disabled={busy} className="primary">Save</button><button type="button" onClick={onClose}>Cancel</button></div>
+        {error && <p className="error" role="alert">{error}</p>}
+        <div className="form-actions"><button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : 'Save'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );
@@ -330,6 +372,7 @@ function PushForm({ plan, chain, onClose, onSaved }: { plan: any; chain: any; on
   const toggle = (id: string) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    if (!active && !window.confirm(`Stop selling ${plan.name} at ${chosen.length} ${chosen.length === 1 ? 'property' : 'properties'}?`)) return;
     run(async () => {
       try {
         const out = await rpc('scheduler', 'hotel_push_rate', { p_plan: plan.id, p_properties: chosen, p_rate: rate === '' ? null : Number(rate), p_active: active });
@@ -350,8 +393,8 @@ function PushForm({ plan, chain, onClose, onSaved }: { plan: any; chain: any; on
         <label>Price per night at these properties<input type="number" min="0" step="0.01" value={rate} onChange={(e) => setRate(e.target.value)} placeholder={`Central price, ${money(plan.nightly_rate)}`} /></label>
         <label className="check"><input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} /> Sell this rate at these properties (untick to stop it)</label>
         <p className="muted">New bookings use the pushed price. Stays already booked keep the price they were booked at.</p>
-        {error && <p className="error">{error}</p>}
-        <div className="form-actions"><button disabled={busy || chosen.length === 0} className="primary">Push</button><button type="button" onClick={onClose}>Cancel</button></div>
+        {error && <p className="error" role="alert">{error}</p>}
+        <div className="form-actions"><button disabled={busy || chosen.length === 0} aria-busy={busy} className="primary">{busy ? 'Pushing…' : `Push to ${chosen.length} ${chosen.length === 1 ? 'property' : 'properties'}`}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );

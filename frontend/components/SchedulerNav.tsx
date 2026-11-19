@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import s from '@/styles/scheduler.module.css';
 
 export const SECTIONS = [
   { name: 'Bookings', path: '/saas/scheduler' },
@@ -23,9 +24,9 @@ export default function SchedulerNav() {
   // A guest folio belongs to the Hotel page
   const pathname = raw === '/saas/scheduler/folio' ? '/saas/scheduler/hotel' : raw === '/saas/scheduler/stay' ? '/saas/scheduler/wards' : raw;
   return (
-    <nav className="subnav">
+    <nav className={`subnav ${s.subnav}`} aria-label="Scheduler sections">
       {SECTIONS.map(({ name, path }) => (
-        <Link key={path} href={path} className={pathname === path ? 'active' : ''}>{name}</Link>
+        <Link key={path} href={path} className={pathname === path ? 'active' : ''} aria-current={pathname === path ? 'page' : undefined}>{name}</Link>
       ))}
     </nav>
   );

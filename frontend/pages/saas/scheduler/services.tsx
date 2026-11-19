@@ -11,6 +11,9 @@ import { api } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import ErrorNotice from '@/components/ErrorNotice';
 import useSubmit from '@/lib/useSubmit';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import s from '@/styles/scheduler.module.css';
 
 export default function Services() {
   return <AppShell><ServiceList /></AppShell>;
@@ -26,6 +29,8 @@ function ServiceList() {
   const [recall, setRecall] = useState<Record<string, number>>({});
   const [editing, setEditing] = useState<any>(null);
   const [error, setError] = useState('');
+  const [query, setQuery] = useState('');
+  const [show, setShow] = useState<'all' | 'on' | 'off'>('all');
 
   const load = async () => {
     try {
@@ -61,6 +66,10 @@ function ServiceList() {
   const live = list.filter((row) => row.is_active).length;
   const groups = list.filter((row) => row.capacity > 1).length;
   const paid = list.filter((row) => Number(row.price) > 0).length;
+  const needle = query.trim().toLowerCase();
+  const shown = list.filter((row) => (show === 'all' || (show === 'on' ? row.is_active : !row.is_active))
+    && (!needle || `${row.name} ${row.description || ''}`.toLowerCase().includes(needle)));
+  const clearFilters = () => { setQuery(''); setShow('all'); };
 
   const nameOf = (userId: string) => data?.staff.find((row: any) => row.user_id === userId)?.display_name || 'Former team member';
 
@@ -77,36 +86,52 @@ function ServiceList() {
 
       {!services ? (error ? null : <><SkeletonStats count={4} /><div className="card"><SkeletonTable rows={5} columns={6} /></div></>) : (<>
       <p className="sr-only" role="status" aria-live="polite">{list.length} services, {live} bookable now</p>
+      {list.length > 0 && live === 0 && (
+        <section className={`${s.attention} ${s.danger}`} aria-labelledby="svc-attention">
+          <h2 id="svc-attention"><Icon name="warn" size={16} />Nothing can be booked</h2>
+          <p>Every service is turned off, so customers cannot book online. Turn one on below.</p>
+        </section>
+      )}
       {list.length > 0 && (
         <div className="stats">
-          <div className="card"><div className="stat-label">Services</div><div className="stat-value">{list.length}</div></div>
-          <div className="card"><div className="stat-label">Bookable now</div><div className="stat-value">{live}</div></div>
-          <div className="card"><div className="stat-label">Group sessions</div><div className="stat-value">{groups}</div></div>
-          <div className="card"><div className="stat-label">Paid</div><div className="stat-value">{paid}</div></div>
+          <Stat label="Services" value={<span className={s.num}>{list.length}</span>} />
+          <Stat label="Bookable now" value={<span className={s.num}>{live}</span>} tone={live ? 'good' : 'bad'} note={list.length - live ? `${list.length - live} turned off` : 'All on'} />
+          <Stat label="Group sessions" value={<span className={s.num}>{groups}</span>} />
+          <Stat label="Paid" value={<span className={s.num}>{paid}</span>} />
         </div>
       )}
       <div className="card table-wrap">
+        {list.length > 0 && (
+          <div className={`${s.searchRow} ${s.phoneTargets}`} role="search">
+            <input type="search" aria-label="Search services" placeholder="Search services" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <Segmented label="Show" value={show} onChange={setShow} options={[
+              { value: 'all', label: `All (${list.length})` }, { value: 'on', label: `Bookable (${live})` }, { value: 'off', label: `Off (${list.length - live})` }
+            ]} />
+            {(needle || show !== 'all') && <button type="button" className="link" onClick={clearFilters}>Clear filters</button>}
+          </div>
+        )}
         <table>
           <caption className="sr-only">Services customers can book</caption>
-          <thead><tr><th>Service</th><th className="num">Length</th><th className="num">Buffer</th><th className="num">Price</th><th>Where</th><th className="num">Places</th><th>Who offers it</th><th>Status</th><th /></tr></thead>
+          <thead><tr><th>Service</th><th className="num">Length</th><th className={`num ${s.hidePhone}`}>Buffer</th><th className="num">Price</th><th className={s.hidePhone}>Where</th><th className={`num ${s.hidePhone}`}>Places</th><th className={s.hidePhone}>Who offers it</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {list.length === 0 && <tr><td colSpan={9}><EmptyState compact icon="scheduler" title="No services yet" line={'Add what people can book, like "30 minute consultation".'} action={data?.is_manager ? { label: 'Add a service', onClick: () => setEditing(blank) } : undefined} /></td></tr>}
-            {list.map((row) => (
+            {list.length > 0 && shown.length === 0 && <tr><td colSpan={9}><EmptyState compact icon="search" title="No services match" action={{ label: 'Clear filters', onClick: clearFilters }} /></td></tr>}
+            {shown.map((row) => (
               <tr key={row.id}>
                 <td className="wrap"><strong>{row.name}</strong>{row.description && <div className="muted">{row.description}</div>}</td>
                 <td className="num">{row.duration_minutes} min{recall[row.id] ? <div className="muted">Recall {recall[row.id]} mo</div> : null}</td>
-                <td className="num">{row.buffer_minutes ? `${row.buffer_minutes} min` : '—'}</td>
+                <td className={`num ${s.hidePhone}`}>{row.buffer_minutes ? `${row.buffer_minutes} min` : '—'}</td>
                 <td className="num">{priceText(row.price)}</td>
-                <td>{LOCATIONS[row.location_type]}{row.location_detail ? `: ${row.location_detail}` : ''}</td>
-                <td className="num">{row.capacity > 1 ? `Group, ${row.capacity}` : '1'}{row.questions?.length ? <div className="muted">{row.questions.length} question{row.questions.length === 1 ? '' : 's'}</div> : null}</td>
-                <td className="wrap">{row.staff_ids.length ? row.staff_ids.map(nameOf).join(', ') : 'Anyone who takes bookings'}</td>
+                <td className={s.hidePhone}>{LOCATIONS[row.location_type]}{row.location_detail ? `: ${row.location_detail}` : ''}</td>
+                <td className={`num ${s.hidePhone}`}>{row.capacity > 1 ? `Group, ${row.capacity}` : '1'}{row.questions?.length ? <div className="muted">{row.questions.length} question{row.questions.length === 1 ? '' : 's'}</div> : null}</td>
+                <td className={`wrap ${s.hidePhone}`}>{row.staff_ids.length ? row.staff_ids.map(nameOf).join(', ') : 'Anyone who takes bookings'}</td>
                 <td><span className={`badge ${row.is_active ? 'active' : 'inactive'}`}>{row.is_active ? 'Bookable' : 'Off'}</span></td>
                 <td>
                   {data?.is_manager && (
-                    <div className="row-actions">
+                    <div className={`row-actions ${s.phoneTargets}`}>
                       <button className="small" aria-label={`Edit ${row.name}`} onClick={() => setEditing({ ...row, price: row.price ?? '', duration_minutes: String(row.duration_minutes), buffer_minutes: String(row.buffer_minutes), capacity: String(row.capacity ?? 1), questions: (row.questions || []).map((q: any) => ({ ...q, options: q.options || [] })), recall_months: recall[row.id] ? String(recall[row.id]) : '' })}>Edit</button>
-                      <button className="small" onClick={() => act(() => api.put(`/api/scheduler/services/${row.id}`, { ...row, is_active: !row.is_active }), row.is_active ? `${row.name} turned off` : `${row.name} is bookable`)}>{row.is_active ? 'Turn off' : 'Turn on'}</button>
-                      <button className="small danger" aria-label={`Delete ${row.name}`} onClick={() => window.confirm(`Delete ${row.name}? People will no longer be able to book it.`) && act(() => api.delete(`/api/scheduler/services/${row.id}`), 'Service deleted')}>Delete</button>
+                      <button className="small" disabled={busy} aria-label={`${row.is_active ? 'Turn off' : 'Turn on'} ${row.name}`} onClick={() => act(() => api.put(`/api/scheduler/services/${row.id}`, { ...row, is_active: !row.is_active }), row.is_active ? `${row.name} turned off` : `${row.name} is bookable`)}>{row.is_active ? 'Turn off' : 'Turn on'}</button>
+                      <button className="small danger" disabled={busy} aria-label={`Delete ${row.name}`} onClick={() => window.confirm(`Delete ${row.name}? People will no longer be able to book it.`) && act(() => api.delete(`/api/scheduler/services/${row.id}`), 'Service deleted')}>Delete</button>
                     </div>
                   )}
                 </td>
@@ -189,7 +214,7 @@ function ServiceForm({ initial, staff, onClose, onSaved }: { initial: any; staff
         </div>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">{form.id ? 'Save service' : 'Add service'}</button>
+          <button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : form.id ? 'Save service' : 'Add service'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -232,9 +257,9 @@ function QuestionEditor({ questions, onChange }: { questions: any[]; onChange: (
             <label className="check" style={{ marginTop: 0 }}>
               <input type="checkbox" checked={row.required === true} onChange={(e) => change(index, 'required', e.target.checked)} /> Must be answered online
             </label>
-            <button type="button" disabled={index === 0} onClick={() => move(index, -1)} aria-label="Move up">↑</button>
-            <button type="button" disabled={index === questions.length - 1} onClick={() => move(index, 1)} aria-label="Move down">↓</button>
-            <button type="button" className="danger" onClick={() => onChange(questions.filter((_, i) => i !== index))}>Remove</button>
+            <button type="button" disabled={index === 0} onClick={() => move(index, -1)} aria-label={`Move question ${index + 1} up`}>↑</button>
+            <button type="button" disabled={index === questions.length - 1} onClick={() => move(index, 1)} aria-label={`Move question ${index + 1} down`}>↓</button>
+            <button type="button" className="danger" aria-label={`Remove question ${index + 1}`} onClick={() => (!row.label || window.confirm(`Remove the question "${row.label}"?`)) && onChange(questions.filter((_, i) => i !== index))}>Remove</button>
           </div>
         </div>
       ))}
