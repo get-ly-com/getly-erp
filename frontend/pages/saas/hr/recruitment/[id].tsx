@@ -154,6 +154,13 @@ function JobApp() {
         </p>
       )}
 
+      {(() => {
+        const stuck = board.applicants.filter((person: any) => !['hired', 'rejected'].includes(person.stage) && daysSince(person.stage_changed_at) >= 7);
+        return stuck.length > 0 && (
+          <p className="notice" role="status"><strong>Needs attention:</strong> {stuck.length === 1 ? `${stuck[0].full_name} has` : `${stuck.length} applicants have`} waited a week or more without moving. <button type="button" className="link" onClick={() => setOpenId(stuck[0].id)}>Open {stuck.length === 1 ? 'them' : 'the first'}</button></p>
+        );
+      })()}
+
       <div className={s.board} aria-label="Applicants by stage">
         {STAGES.map((stage) => (
           <section key={stage.key} className={`${s.column} ${over === stage.key ? s.over : ''}`}
@@ -161,7 +168,8 @@ function JobApp() {
             <div className={s.columnHead}><span>{stage.label}</span><span className="count-pill">{byStage(stage.key).length}</span></div>
             {byStage(stage.key).map((person: any) => (
               <button key={person.id} type="button" className={s.cardItem} draggable={person.stage !== 'hired'}
-                onDragStart={(e) => e.dataTransfer.setData('text/plain', person.id)} onClick={() => setOpenId(person.id)}>
+                onDragStart={(e) => e.dataTransfer.setData('text/plain', person.id)} onClick={() => setOpenId(person.id)}
+                aria-label={`${person.full_name}, ${stage.label}, ${daysSince(person.stage_changed_at)} days in this stage. Open to move, interview or hire.`}>
                 <strong>{person.full_name}</strong>
                 <span className={s.cardMeta}>
                   <span>{daysSince(person.stage_changed_at) === 0 ? 'Today' : `${daysSince(person.stage_changed_at)}d here`}</span>

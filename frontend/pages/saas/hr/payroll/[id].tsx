@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ShareBar } from '@/components/ui/DataViz';
 import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
@@ -141,7 +142,7 @@ function PayRunApp() {
         </div>
       </div>
 
-      {error && <ErrorNotice message={error} />}
+      {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
 
       <div className="stats">
         <div className="card"><div className="stat-label">Gross pay</div><div className="stat-value">{money(run.gross)}</div></div>
@@ -149,6 +150,17 @@ function PayRunApp() {
         <div className="card"><div className="stat-label">Employer costs</div><div className="stat-value">{money(run.employer_costs)}</div></div>
         <div className="card"><div className="stat-label">Take-home to pay staff</div><div className="stat-value">{money(run.net)}</div></div>
       </div>
+
+      {Number(run.gross) + Number(run.employer_costs) > 0 && (
+        <div className="card">
+          <ShareBar title="Where this run's cost goes" total={Number(run.gross) + Number(run.employer_costs)} fmt={(n) => money(n)}
+            parts={[
+              { label: 'Take-home', amount: Number(run.net), tone: 'accent' },
+              { label: 'Deductions paid over', amount: Number(run.deductions), tone: 'warn' },
+              { label: 'Employer costs', amount: Number(run.employer_costs), tone: 'neutral' }
+            ]} />
+        </div>
+      )}
 
       {run.lines.length === 0 ? (
         <div className="card">
@@ -160,7 +172,7 @@ function PayRunApp() {
         <table>
           <thead>
             <tr><th>Person</th><th className="num">Hours</th><th className="num">Base pay</th><th className="num">Unpaid leave</th><th className="num">Additions</th>
-              <th className="num">Gross</th><th className="num">Deductions</th><th className="num">Take-home</th><th className="num">Employer</th><th /></tr>
+              <th className="num">Gross</th><th className="num">Deductions</th><th className="num">Take-home</th><th className="num">Employer</th><th><span className="sr-only">Actions</span></th></tr>
           </thead>
           <tbody>
             {run.lines.map((line: any) => (

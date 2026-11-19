@@ -113,7 +113,7 @@ function CourseApp() {
           ) : (
             <div className="card table-wrap">
               <table>
-                <thead><tr><th>#</th><th>Lesson</th><th>Has</th><th className="num">Minutes</th><th /></tr></thead>
+                <thead><tr><th>#</th><th>Lesson</th><th>Has</th><th className="num">Minutes</th><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>
                   {data.lessons.map((lesson: any, i: number) => (
                     <tr key={lesson.id}>
@@ -177,7 +177,7 @@ function CourseApp() {
         ) : (
           <div className="card table-wrap">
             <table>
-              <thead><tr><th>Person</th><th>Due</th><th>Progress</th><th className="num">Best score</th><th>Certificate</th><th /></tr></thead>
+              <thead><tr><th>Person</th><th>Due</th><th>Progress</th><th className="num">Best score</th><th>Certificate</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {data.assignments.map((row: any) => (
                   <tr key={row.id}>

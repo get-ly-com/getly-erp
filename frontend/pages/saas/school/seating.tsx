@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import EmptyState from '@/components/EmptyState';
+import Segmented from '@/components/ui/Segmented';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import SchoolNav from '@/components/SchoolNav';
@@ -47,7 +49,7 @@ function SeatingApp() {
       <SchoolNav />
       <div className="page-head no-print">
         <div><h1>Exam seating and admit cards</h1><p className="muted">Choose the exam, the classes sitting it and the rooms. Seats are filled room by room, alternating classes so that neighbours are from different classes.</p></div>
-        {plan && plan.seats.length > 0 && <button className="primary" onClick={() => window.print()}>Print</button>}
+        {plan && plan.seats.length > 0 && <button onClick={() => window.print()}>Print</button>}
       </div>
       {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
       <section className="card stack no-print">
@@ -62,9 +64,11 @@ function SeatingApp() {
       </section>
       {plan && plan.seats.length > 0 && (
         <>
-          <div className="tabs no-print" role="tablist">
-            <button type="button" role="tab" aria-selected={view === 'rooms'} className={`always ${view === 'rooms' ? 'active' : ''}`} onClick={() => setView('rooms')}>Room lists</button>
-            <button type="button" role="tab" aria-selected={view === 'cards'} className={`always ${view === 'cards' ? 'active' : ''}`} onClick={() => setView('cards')}>Admit cards</button>
+          <div className="no-print">
+            <Segmented label="Show seating as" value={view} onChange={setView} options={[
+              { value: 'rooms', label: `Room lists ${Object.keys(byRoom).length}` },
+              { value: 'cards', label: `Admit cards ${plan.seats.length}` }
+            ]} />
           </div>
           {view === 'rooms' && Object.entries(byRoom).map(([room, seats]) => (
             <section key={room} className="card stack" style={{ breakAfter: 'page' }}>
@@ -91,7 +95,10 @@ function SeatingApp() {
           )}
         </>
       )}
-      {plan && plan.seats.length === 0 && <p className="muted">No seating plan for this exam yet.</p>}
+      {plan && plan.seats.length === 0 && (
+        <div className="card"><EmptyState compact icon="docs" title="No seating plan yet" line={setup?.can_admin ? 'Tick the classes sitting this exam and the rooms to use, then make the plan.' : 'An owner or admin makes the plan for this exam.'} /></div>
+      )}
+      {!exam && <p className="muted no-print">Choose an exam to see or make its seating plan.</p>}
     </div>
   );
 }

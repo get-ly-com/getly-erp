@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import styles from '@/styles/hr.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -62,6 +63,15 @@ function SettingsApp() {
       <div className="stack">
         <HrNav />
         <h1>HR settings</h1>
+      <nav aria-label="On this page" className={styles.jump}>
+        <a href="#hr-rates">Payroll rates</a>
+        <a href="#hr-leave-types">Leave types</a>
+        <a href="#hr-holidays">Company holidays</a>
+        <a href="#hr-departments">Departments</a>
+        <a href="#hr-expenses">Expense categories</a>
+        <a href="#hr-checklists">Onboarding</a>
+        <a href="#hr-kiosk">Clock-in kiosk</a>
+      </nav>
         <p className="muted">Only owners and admins can change HR settings.</p>
       </div>
     );
@@ -80,10 +90,10 @@ function SettingsApp() {
     <div className="stack">
       <HrNav />
       <h1>HR settings</h1>
-      {error && <ErrorNotice message={error} />}
+      {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
 
       <form className="card" onSubmit={saveRates}>
-        <h2>Payroll rates</h2>
+        <h2 id="hr-rates" tabIndex={-1}>Payroll rates</h2>
         <p className="muted">
           Simple percentages of gross pay, used as a starting point on each pay run. Tax rules differ by country,
           so check each run and change any line where the real amount is different.
@@ -102,9 +112,9 @@ function SettingsApp() {
       </form>
 
       <div className="card table-wrap">
-        <h2>Leave types</h2>
+        <h2 id="hr-leave-types" tabIndex={-1}>Leave types</h2>
         <table>
-          <thead><tr><th>Name</th><th className="num">Days a year</th><th className="num">Carry over</th><th>Paid</th><th>In use</th><th /></tr></thead>
+          <thead><tr><th>Name</th><th className="num">Days a year</th><th className="num">Carry over</th><th>Paid</th><th>In use</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {types.map((row) => (
               <tr key={row.id}>
@@ -136,16 +146,16 @@ function SettingsApp() {
       </div>
 
       <div className="card table-wrap">
-        <h2>Company holidays</h2>
+        <h2 id="hr-holidays" tabIndex={-1}>Company holidays</h2>
         <table>
-          <thead><tr><th>Date</th><th>Name</th><th /></tr></thead>
+          <thead><tr><th>Date</th><th>Name</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {holidays.length === 0 && <tr><td colSpan={3} className="empty">No holidays yet</td></tr>}
             {holidays.map((row) => (
               <tr key={row.id}>
                 <td>{formatDate(row.holiday_date)}</td>
                 <td>{row.name}</td>
-                <td><div className="row-actions"><button className="danger" onClick={() => run(() => api.delete(`/api/hr/holidays/${row.id}`))}>Remove</button></div></td>
+                <td><div className="row-actions"><button className="danger" aria-label={`Remove holiday ${row.name || ''}`} onClick={() => window.confirm(`Remove the holiday ${row.name || ''}? It stops counting as a day off.`) && run(() => api.delete(`/api/hr/holidays/${row.id}`))}>Remove</button></div></td>
               </tr>
             ))}
           </tbody>
@@ -163,9 +173,9 @@ function SettingsApp() {
       <KioskSignIn current={rates.kiosk_user_id || ''} onSave={(userId) => run(() => api.put('/api/hr/settings/kiosk', { user_id: userId || null }), 'Kiosk sign-in saved.')} />
 
       <div className="card table-wrap">
-        <h2>Departments</h2>
+        <h2 id="hr-departments" tabIndex={-1}>Departments</h2>
         <table>
-          <thead><tr><th>Name</th><th /></tr></thead>
+          <thead><tr><th>Name</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {departments.length === 0 && <tr><td colSpan={2} className="empty">No departments yet</td></tr>}
             {departments.map((row) => (
@@ -354,10 +364,10 @@ function ExpenseCategories() {
 
   return (
     <div className="card table-wrap">
-      <h2>Expense categories</h2>
+      <h2 id="hr-expenses" tabIndex={-1}>Expense categories</h2>
       {error && <ErrorNotice message={error} onRetry={() => load()} />}
       <table>
-        <thead><tr><th>Name</th><th>Books to</th><th>In use</th><th /></tr></thead>
+        <thead><tr><th>Name</th><th>Books to</th><th>In use</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {rows.map((row) => (
             <tr key={row.id}>
@@ -419,10 +429,10 @@ function Checklists() {
 
   return (
     <div className="card table-wrap">
-      <h2>Onboarding and offboarding checklists</h2>
+      <h2 id="hr-checklists" tabIndex={-1}>Onboarding and offboarding checklists</h2>
       {error && <ErrorNotice message={error} onRetry={() => load()} />}
       <table>
-        <thead><tr><th>Name</th><th>For</th><th className="num">Steps</th><th /></tr></thead>
+        <thead><tr><th>Name</th><th>For</th><th className="num">Steps</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {rows.length === 0 && <tr><td colSpan={4} className="empty">No checklists yet</td></tr>}
           {rows.map((row) => (
@@ -514,7 +524,7 @@ function KioskSignIn({ current, onSave }: { current: string; onSave: (userId: st
 
   return (
     <form className="card" onSubmit={(event) => { event.preventDefault(); onSave(chosen); }}>
-      <h2>Clock-in kiosk</h2>
+      <h2 id="hr-kiosk" tabIndex={-1}>Clock-in kiosk</h2>
       <p className="muted">
         Open <Link href="/saas/hr/kiosk">the kiosk</Link> on a tablet by the door. Staff clock in with their employee number and PIN.
         For a shared tablet, invite a separate team member as a viewer, sign the tablet in with it and choose it here,

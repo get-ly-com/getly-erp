@@ -210,14 +210,14 @@ function WorkforceAiApp() {
                   </ul>
                 )}
                 <div className={w.actions}>
-                  {o.link && <Link href={o.link} className="button small ghost always">Open</Link>}
-                  {o.kind === 'draft' && o.body && <button type="button" className="small ghost" onClick={() => copy(o.body || '')}>Copy reply</button>}
+                  {o.link && <Link href={o.link} className="button small ghost always" aria-label={`Open ${o.title}`}>Open</Link>}
+                  {o.kind === 'draft' && o.body && <button type="button" className="small ghost" aria-label={`Copy reply for ${o.title}`} onClick={() => copy(o.body || '')}>Copy reply</button>}
                   {o.brain_proposal_id ? (
                     <Link href="/saas/brain" className="button small always">Decide in Brain</Link>
                   ) : manager && (
                     <>
-                      <button type="button" className="small primary" onClick={() => decide(o, true)} disabled={busy}>{o.step ? 'Approve' : o.kind === 'draft' ? 'Mark as used' : 'Done'}</button>
-                      <button type="button" className="small ghost" onClick={() => decide(o, false)} disabled={busy}>Dismiss</button>
+                      <button type="button" className="small" aria-label={`${o.step ? 'Approve' : o.kind === 'draft' ? 'Mark as used' : 'Done'}: ${o.title}`} onClick={() => decide(o, true)} disabled={busy}>{o.step ? 'Approve' : o.kind === 'draft' ? 'Mark as used' : 'Done'}</button>
+                      <button type="button" className="small ghost" aria-label={`Dismiss ${o.title}`} onClick={() => decide(o, false)} disabled={busy}>Dismiss</button>
                     </>
                   )}
                 </div>

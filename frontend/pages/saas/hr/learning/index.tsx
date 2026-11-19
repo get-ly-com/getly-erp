@@ -79,6 +79,10 @@ function LearningApp() {
             </div>
           )}
 
+          {manager && (data.totals.overdue > 0 || data.totals.expiring > 0) && (
+            <p className="notice" role="status"><strong>Needs attention:</strong> {[data.totals.overdue > 0 && `${data.totals.overdue} overdue`, data.totals.expiring > 0 && `${data.totals.expiring} certificates expiring in 30 days`].filter(Boolean).join(', ')}. <button type="button" className="link" onClick={() => setTab('compliance')}>See required training</button></p>
+          )}
+
           <div className="tabs" role="tablist">
             <button role="tab" aria-selected={tab === 'mine'} className={tab === 'mine' ? 'active' : ''} onClick={() => setTab('mine')}>My training</button>
             {manager && <button role="tab" aria-selected={tab === 'courses'} className={tab === 'courses' ? 'active' : ''} onClick={() => setTab('courses')}>Courses</button>}
@@ -114,7 +118,7 @@ function Mine({ mine }: { mine: any }) {
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Course</th><th>Due</th><th>Progress</th><th /></tr></thead>
+            <thead><tr><th>Course</th><th>Due</th><th>Progress</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {mine.assignments.map((row: any) => (
                 <tr key={row.id}>
@@ -138,7 +142,7 @@ function Mine({ mine }: { mine: any }) {
           <h2 style={{ margin: 0 }}>My certificates</h2>
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Course</th><th>Number</th><th>Issued</th><th>Expires</th><th /></tr></thead>
+              <thead><tr><th>Course</th><th>Number</th><th>Issued</th><th>Expires</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {mine.certificates.map((row: any) => (
                   <tr key={row.id}>

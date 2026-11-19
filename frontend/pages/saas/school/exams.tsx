@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import st from '@/styles/school.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -137,27 +138,32 @@ function ExamsApp() {
           )}
           {!sheet ? <SkeletonTable rows={5} columns={5} /> : sheet.rows.length === 0 ? <p className="muted">This class has no students yet.</p> : (
             <>
+              <p className="muted small" role="status" aria-live="polite">
+                {(() => { const left = sheet.rows.filter((r) => !value(r).absent && (value(r).marks === '' || value(r).marks === null || value(r).marks === undefined)).length; const unsaved = Object.keys(edits).length; return `${sheet.rows.length - left} of ${sheet.rows.length} marked${left ? ` · ${left} still to enter` : ''}${unsaved ? ` · ${unsaved} unsaved` : ''}`; })()}
+              </p>
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>Roll</th><th>Student</th><th>Marks</th><th>Absent</th><th>Grade</th><th>Comment</th><th /></tr></thead>
+                  <thead><tr><th className={st.wide}>Roll</th><th>Student</th><th>Marks</th><th>Absent</th><th>Grade</th><th className={st.wide}>Comment</th><th><span className="sr-only">Actions</span></th></tr></thead>
                   <tbody>
                     {sheet.rows.map((r) => (
                       <tr key={r.contact_id}>
-                        <td>{r.roll_no || '—'}</td>
+                        <td className={st.wide}>{r.roll_no || '—'}</td>
                         <td><strong>{r.name}</strong></td>
                         <td><input aria-label={`Marks for ${r.name}`} type="number" min="0" max={Number(sheet.max_marks)} step="any" style={{ width: '6rem' }} disabled={value(r).absent}
-                          value={value(r).marks} onChange={(e) => edit(r, { marks: e.target.value })} /></td>
+                          aria-invalid={Number(value(r).marks) > Number(sheet.max_marks) || undefined}
+                          value={value(r).marks} onChange={(e) => edit(r, { marks: e.target.value })} />
+                          {Number(value(r).marks) > Number(sheet.max_marks) && <div className="late small">Above {Number(sheet.max_marks)}</div>}</td>
                         <td><input aria-label={`${r.name} was absent`} type="checkbox" checked={value(r).absent} onChange={(e) => edit(r, { absent: e.target.checked, marks: e.target.checked ? '' : value(r).marks })} /></td>
                         <td><strong>{r.grade || '—'}</strong></td>
-                        <td><input aria-label={`Comment for ${r.name}`} value={value(r).comment} onChange={(e) => edit(r, { comment: e.target.value })} /></td>
-                        <td>{exam && <Link href={`/saas/school/exam-card/${r.contact_id}?term=${exam.term_id}`}>Exam report</Link>}</td>
+                        <td className={st.wide}><input aria-label={`Comment for ${r.name}`} value={value(r).comment} onChange={(e) => edit(r, { comment: e.target.value })} /></td>
+                        <td>{exam && <Link href={`/saas/school/exam-card/${r.contact_id}?term=${exam.term_id}`} aria-label={`Exam report for ${r.name}`}>Exam report</Link>}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
               <div className="actions">
-                <button className="primary" disabled={busy || !Object.keys(edits).length} onClick={saveMarks}>{busy ? 'Saving…' : 'Save marks'}</button>
+                <button className="primary" disabled={busy || !Object.keys(edits).length} onClick={saveMarks}>{busy ? 'Saving…' : Object.keys(edits).length ? `Save ${Object.keys(edits).length} ${Object.keys(edits).length === 1 ? 'change' : 'changes'}` : 'Save marks'}</button>
                 <button disabled={busy} onClick={publish}>Send this class’s results to the term report</button>
               </div>
               <p className="muted small">An absent student scores zero for that exam. An exam with no mark yet is left out of the term result until it is entered.</p>
@@ -188,7 +194,7 @@ function ExamsApp() {
             <p className="muted small">Each grade starts at its lowest percent. The lowest grade must start at 0%.</p>
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Grade</th><th>From %</th><th>Remark</th><th /></tr></thead>
+                <thead><tr><th>Grade</th><th>From %</th><th>Remark</th><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>
                   {scale.map((b, i) => (
                     <tr key={i}>

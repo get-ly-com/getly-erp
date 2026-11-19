@@ -79,6 +79,7 @@ function EngagementApp() {
   }, [id]);
 
   const removeMilestone = (row: any) => run(async () => {
+    if (!window.confirm(`Remove the milestone ${row.title}? This cannot be undone.`)) return;
     try {
       await rpc('workforce', 'delete_milestone', { p_milestone: row.id });
       toast.success('Milestone removed', { detail: row.title });
@@ -146,7 +147,7 @@ function EngagementApp() {
         )}
       </div>
 
-      <ErrorNotice message={error} />
+      <ErrorNotice message={error} onRetry={() => window.location.reload()} />
 
       <div className={s.tiles}>
         <div className={s.tile}>
@@ -239,7 +240,7 @@ function EngagementApp() {
           ) : (
             <div className="card table-wrap">
               <table>
-                <thead><tr><th>Week of</th><th>Days</th><th>Total</th><th>Value</th><th>Status</th><th /></tr></thead>
+                <thead><tr><th>Week of</th><th>Days</th><th>Total</th><th>Value</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>
                   {timesheets.map((row) => {
                     const { units, value } = weekValue(row);

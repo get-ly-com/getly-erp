@@ -126,7 +126,7 @@ function RatesApp() {
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Role</th><th>Contractor</th><th>Rate</th><th>Going rate</th><th>Since</th><th /></tr></thead>
+            <thead><tr><th>Role</th><th>Contractor</th><th>Rate</th><th>Going rate</th><th>Since</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {shown.map((row) => {
                 const range = ranges[`${row.role.toLowerCase()}|${row.unit}|${row.currency}`];

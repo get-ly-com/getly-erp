@@ -66,7 +66,7 @@ function ReportsApp() {
         <Segmented label="Report period" size="sm" value={range} onChange={setRange} options={RANGES.map((r) => ({ value: r.key, label: r.label }))} />
       </div>
 
-      {error && <ErrorNotice message={error} />}
+      {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
       {!data ? (!error && <><SkeletonStats count={4} /><SkeletonTable rows={4} columns={6} /></>) : data.applicants === 0 ? (
         <div className="card"><EmptyState icon="chart" title="Nothing to report yet" line="Once people apply for your jobs, their progress shows up here." /></div>
       ) : (
