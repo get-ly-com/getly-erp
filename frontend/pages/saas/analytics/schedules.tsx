@@ -2,7 +2,9 @@ import { plainError } from '../../../lib/plainError';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import AnalyticsNav from '@/components/AnalyticsNav';
+import AnalyticsNav, { Attention } from '@/components/AnalyticsNav';
+import Segmented from '@/components/ui/Segmented';
+import a from '@/styles/analytics.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -61,6 +63,8 @@ function SchedulesApp() {
   const [editing, setEditing] = useState<Schedule | 'new' | null>(null);
   const [preset, setPreset] = useState<Partial<Schedule> | null>(null);
   const [history, setHistory] = useState<Schedule | null>(null);
+  const [sending, setSending] = useState('');
+  const [view, setView] = useState<'all' | 'problem' | 'paused'>('all');
 
   const load = useCallback(() => rpc<Data>('analytics', 'list_schedules').then((d) => { setData(d); setError(''); return d; }).catch((err) => { setError(err.message); return null; }), []);
 
@@ -76,6 +80,7 @@ function SchedulesApp() {
   }, [router.isReady]);
 
   const sendNow = async (x: Schedule) => {
+    setSending(x.id);
     try {
       const r = await rpc<{ skipped?: boolean }>('analytics', 'send_schedule_now', { p_schedule: x.id });
       if (r.skipped) toast.info('Not sent', { detail: 'Emails aren’t sent from the demo company.' });
@@ -83,6 +88,8 @@ function SchedulesApp() {
       setTimeout(load, 1500);
     } catch (err: any) {
       toast.error('Not sent', { detail: err.message });
+    } finally {
+      setSending('');
     }
   };
 
@@ -96,14 +103,27 @@ function SchedulesApp() {
     }
   };
 
+  const all = data?.schedules || [];
+  const isProblem = (x: Schedule) => !!x.last_run && ['failed', 'partial'].includes(x.last_run.status);
+  const problems = all.filter(isProblem);
+  const paused = all.filter((x) => !x.active);
+  const rows = view === 'problem' ? problems : view === 'paused' ? paused : all;
+  const nextUp = all.filter((x) => x.active && x.next_run_at).sort((p, q) => String(p.next_run_at).localeCompare(String(q.next_run_at)))[0];
+
   return (
-    <div className="stack">
+    <div className={`stack ${a.touch}`}>
       <AnalyticsNav />
       <div className="page-head">
         <div>
           <p className="muted small"><Link href="/saas/analytics/dashboards">Dashboards</Link> · <Link href="/saas/analytics/reports">Reports</Link></p>
           <h1>Scheduled emails</h1>
-          <p className="muted">Send a saved report or a dashboard to people on your team every day, week or month. The numbers are worked out fresh each time.</p>
+          {all.length ? (
+            <p className={a.headline}>
+              <span>{all.length - paused.length} of {all.length} sending</span>
+              <strong>{nextUp ? `Next: ${when(nextUp.next_run_at)}` : 'Nothing due'}</strong>
+              <span>{nextUp ? `${nextUp.name} to ${nextUp.recipient_names.length} ${nextUp.recipient_names.length === 1 ? 'person' : 'people'}` : 'Every schedule is paused.'}</span>
+            </p>
+          ) : <p className="muted">Send a saved report or a dashboard to people on your team every day, week or month. The numbers are worked out fresh each time.</p>}
         </div>
         <div className="row-actions">
           {data?.can_create && <button className="primary" onClick={() => { setPreset(null); setEditing('new'); }}>New schedule</button>}
@@ -112,7 +132,25 @@ function SchedulesApp() {
       {error && <ErrorNotice message={error} onRetry={() => { load(); }} />}
       {data && !data.email_ready && <p className="notice" role="status" aria-live="polite">Email sending isn’t switched on for Get-ly yet, so schedules will be logged as not sent until it is.</p>}
 
-      {!data ? (error ? null : <SkeletonTable rows={3} columns={5} />) : data.schedules.length === 0 ? (
+      {all.length > 0 && (
+        <Attention clear="Every schedule sent fine last time." items={problems.map((x) => ({
+          key: x.id, tone: x.last_run!.status === 'failed' ? 'danger' : 'warn', flag: STATUS[x.last_run!.status].label,
+          text: <>{x.name}, {when(x.last_run!.started_at)}{x.last_run!.error ? `: ${plainError(x.last_run!.error)}` : ''}</>,
+          action: <button type="button" className="link" onClick={() => setHistory(x)}>See what happened</button>
+        }))} />
+      )}
+      {all.length > 0 && (
+        <Segmented label="Show schedules" value={view} onChange={setView} options={[
+          { value: 'all', label: `All ${all.length}` },
+          { value: 'problem', label: `Didn’t send ${problems.length}` },
+          { value: 'paused', label: `Paused ${paused.length}` }
+        ]} />
+      )}
+      <p className="sr-only" role="status" aria-live="polite">{sending ? 'Sending…' : ''}</p>
+
+      {!data ? (error ? null : <div aria-busy="true" aria-label="Loading schedules"><SkeletonTable rows={3} columns={5} /></div>) : all.length > 0 && rows.length === 0 ? (
+        <div className="card"><EmptyState compact tone={view === 'problem' ? 'done' : 'plain'} icon="inbox" title={view === 'problem' ? 'Nothing failed' : 'Nothing paused'} line="No schedules match this filter." action={{ label: 'Clear filter', onClick: () => setView('all') }} /></div>
+      ) : data.schedules.length === 0 ? (
         <div className="card">
           <EmptyState icon="analytics" title="No scheduled emails yet"
             line={data.can_create ? 'Pick a saved report or a dashboard, who gets it, and when.' : 'Schedules your team sets up will show here.'}
@@ -121,26 +159,26 @@ function SchedulesApp() {
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Name</th><th>Sends</th><th>When</th><th>To</th><th>Last sent</th><th>Next</th><th /></tr></thead>
+            <thead><tr><th>Name</th><th className={a.hideSm}>Sends</th><th className={a.hideSm}>When</th><th className={a.hideSm}>To</th><th>Last sent</th><th className={a.hideSm}>Next</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
-              {data.schedules.map((x) => {
+              {rows.map((x) => {
                 const last = x.last_run ? STATUS[x.last_run.status] : null;
                 return (
                   <tr key={x.id}>
                     <td className="wrap"><strong>{x.name}</strong>{!x.active && <> <span className="badge">Paused</span></>}</td>
-                    <td className="wrap">{x.target === 'dashboard' ? 'Dashboard' : 'Report'}: {x.target_name || '—'}{x.format === 'html_csv' && <span className="muted small"> · with CSV</span>}</td>
-                    <td className="wrap">{cadence(x)} <span className="muted small">({x.timezone})</span></td>
-                    <td className="wrap">{x.recipient_names.join(', ')}</td>
+                    <td className={`wrap ${a.hideSm}`}>{x.target === 'dashboard' ? 'Dashboard' : 'Report'}: {x.target_name || '—'}{x.format === 'html_csv' && <span className="muted small"> · with CSV</span>}</td>
+                    <td className={`wrap ${a.hideSm}`}>{cadence(x)} <span className="muted small">({x.timezone})</span></td>
+                    <td className={`wrap ${a.hideSm}`}>{x.recipient_names.join(', ')}</td>
                     <td>
                       {last ? <button className="link" onClick={() => setHistory(x)}><span className={`badge ${last.badge}`}>{last.label}</span> {when(x.last_run!.started_at)}</button> : <span className="muted">Not yet</span>}
                     </td>
-                    <td>{x.active ? when(x.next_run_at) : '—'}</td>
+                    <td className={a.hideSm}>{x.active ? when(x.next_run_at) : '—'}</td>
                     <td>
                       <div className="row-actions">
-                        <button className="small ghost" onClick={() => setHistory(x)}>History</button>
-                        {x.can_edit && <button className="small ghost" onClick={() => sendNow(x)}>Send now</button>}
-                        {x.can_edit && <button className="small ghost" onClick={() => setEditing(x)}>Edit</button>}
-                        {x.can_edit && <button className="small ghost danger" onClick={() => remove(x)}>Delete</button>}
+                        <button className="small ghost" onClick={() => setHistory(x)} aria-label={`History of ${x.name}`}>History</button>
+                        {x.can_edit && <button className="small ghost" disabled={sending === x.id} onClick={() => sendNow(x)} aria-label={`Send ${x.name} now`}>{sending === x.id ? 'Sending…' : 'Send now'}</button>}
+                        {x.can_edit && <button className="small ghost" onClick={() => setEditing(x)} aria-label={`Edit ${x.name}`}>Edit</button>}
+                        {x.can_edit && <button className="small ghost danger" onClick={() => remove(x)} aria-label={`Delete ${x.name}`}>Delete</button>}
                       </div>
                     </td>
                   </tr>

@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import AnalyticsNav from '@/components/AnalyticsNav';
+import AnalyticsNav, { Attention, AttentionItem } from '@/components/AnalyticsNav';
+import a from '@/styles/analytics.module.css';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -80,8 +81,8 @@ function Plan() {
     return { revenue, costs, profit: revenue.map((r, i) => r - costs[i]) };
   }, [detail]);
 
-  if (error) return <div className="stack"><AnalyticsNav /><div className="card"><EmptyState icon="error" title="This plan didn’t open" line={error} action={{ label: 'All plans', href: '/saas/analytics/plans' }} /></div></div>;
-  if (!detail || !v || !meta) return <div className="stack"><AnalyticsNav /><SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></div>;
+  if (error) return <div className={`stack ${a.touch}`}><AnalyticsNav /><div className="card"><EmptyState icon="error" title="This plan didn’t open" line={error} action={{ label: 'Try again', onClick: () => { setError(''); load(); } }} secondary={{ label: 'All plans', href: '/saas/analytics/plans' }} /></div></div>;
+  if (!detail || !v || !meta) return <div className={`stack ${a.touch}`} aria-busy="true" aria-label="Loading the plan"><AnalyticsNav /><SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></div>;
 
   const sumAll = (a: number[]) => a.reduce((s, x) => s + x, 0);
   const people = detail.people || {};
@@ -130,8 +131,16 @@ function Plan() {
     { label: 'Costs', type: 'expense', total: totals.costs }
   ];
 
+  // What needs doing on this plan next
+  const lossMonths = detail.months.filter((_, i) => totals.profit[i] < 0);
+  const attention: AttentionItem[] = [];
+  if (v.status === 'submitted' && manager) attention.push({ key: 'approve', flag: 'Awaiting approval', text: <>This plan was sent for approval. Check the drivers, then approve it or send it back.</> });
+  if (draft && detail.drivers.length === 0) attention.push({ key: 'empty', flag: 'Empty', text: <>No drivers yet, so every month is zero.</> });
+  if (lossMonths.length) attention.push({ key: 'loss', tone: 'danger', flag: 'Loss', text: <>{lossMonths.length === 1 ? '1 month plans' : `${lossMonths.length} months plan`} a loss: {lossMonths.slice(0, 4).map((m) => monthLabel(m)).join(', ')}{lossMonths.length > 4 ? '…' : ''}. Lowest {money(Math.min(...totals.profit), base)}.</> });
+  if (v.status === 'draft' && detail.drivers.length > 0 && canEdit) attention.push({ key: 'draft', flag: 'Draft', text: <>Still a draft. Send it for approval when the numbers are right.</> });
+
   return (
-    <div className="stack">
+    <div className={`stack ${a.touch}`}>
       <AnalyticsNav />
       <div className="page-head">
         <div>
@@ -148,6 +157,12 @@ function Plan() {
         {actions}
       </div>
 
+      <p className={a.headline}>
+        <span>Planned profit over {detail.months.length} months</span>
+        <strong>{money(sumAll(totals.profit), base)}{sumAll(totals.profit) < 0 && <span className={a.word}>loss</span>}</strong>
+      </p>
+      <Attention items={attention} clear="Nothing to chase: no loss-making months and the plan is settled." />
+      <p className="sr-only" role="status" aria-live="polite">{busy.busy ? 'Saving…' : ''}</p>
       {v.notes && <p className="notice" style={{ margin: 0 }}>{v.notes}</p>}
       {!draft && <p className="muted small" style={{ margin: 0 }}>This plan is {v.status === 'submitted' ? 'waiting for approval' : v.status}, so its numbers can’t change. {v.status !== 'locked' ? 'Send it back to draft to edit it.' : ''}</p>}
 
@@ -185,7 +200,7 @@ function Plan() {
                   {editable && (
                     <div className="row-actions" style={{ marginTop: 4 }}>
                       <button className="small ghost" onClick={() => setDriver({ ...d })}>Edit</button>
-                      <button className="small ghost" onClick={() => act('The driver wasn’t removed', () => rpc('planning', 'delete_driver', { p_version: v.id, p_driver: d.id }), 'Driver removed')}>Remove</button>
+                      <button className="small ghost" disabled={busy.busy} onClick={() => { if (window.confirm(`Remove the driver “${d.name}”? Its amounts leave the plan.`)) act('The driver wasn’t removed', () => rpc('planning', 'delete_driver', { p_version: v.id, p_driver: d.id }), 'Driver removed'); }}>Remove</button>
                     </div>
                   )}
                 </div>
@@ -195,7 +210,7 @@ function Plan() {
         )}
       </Card>
 
-      <Card title="Month by month" aside={editable ? 'Click an amount to type your own; leave it empty to go back to the driver' : undefined}>
+      <Card title="Month by month" aside={editable ? 'Click or press Enter on an amount to type your own; leave it empty to go back to the driver. Esc cancels.' : undefined}>
         {detail.rows.length === 0 ? <p className="muted" style={{ margin: 0 }}>Add a driver and the months fill in here.</p> : (
           <div className={p.gridWrap}>
             <table className={p.gridTable}>
@@ -249,7 +264,7 @@ function Plan() {
                     {editable && (
                       <td className="row-actions">
                         {!h.employee_id && <button className="small ghost" onClick={() => setHire({ ...h })}>Edit</button>}
-                        <button className="small ghost" onClick={() => act('Not removed', () => rpc('planning', 'delete_headcount', { p_version: v.id, p_row: h.id }), 'Removed')}>Remove</button>
+                        <button className="small ghost" disabled={busy.busy} onClick={() => { if (window.confirm(`Remove “${h.title}” from the headcount plan?`)) act('Not removed', () => rpc('planning', 'delete_headcount', { p_version: v.id, p_row: h.id }), 'Removed'); }}>Remove</button>
                       </td>
                     )}
                   </tr>
@@ -412,9 +427,14 @@ function GroupRows({ label, rows, total, months, base, editable, editing, setEdi
             }
             const cls = `${p.cell} ${editable && !actual ? p.cellEdit : ''} ${c?.source === 'manual' ? p.cellManual : ''} ${actual ? p.cellActual : ''}`;
             return (
-              <td key={m} className={cls} title={actual ? 'Actual from the ledger' : c?.source === 'manual' ? 'Typed in' : 'From a driver'}
-                onClick={() => editable && !actual && setEditing({ row: r, month: m, value: '' })}>
-                {c ? money(c.amount, base) : '-'}
+              <td key={m} className={cls} title={actual ? 'Actual from the ledger' : c?.source === 'manual' ? 'Typed in' : 'From a driver'}>
+                {editable && !actual ? (
+                  <button type="button" className={a.cellButton} onClick={() => setEditing({ row: r, month: m, value: '' })}
+                    aria-label={`${r.name}, ${monthLabel(m)}: ${c ? money(c.amount, base) : 'empty'}${c?.source === 'manual' ? ', typed in' : ', from a driver'}. Change`}>
+                    {c ? money(c.amount, base) : '-'}
+                  </button>
+                ) : (c ? money(c.amount, base) : '-')}
+                {actual && <span className="sr-only"> (actual)</span>}
               </td>
             );
           })}

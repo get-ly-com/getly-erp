@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import AnalyticsNav from '@/components/AnalyticsNav';
+import AnalyticsNav, { Attention, ChartTable } from '@/components/AnalyticsNav';
+import Segmented from '@/components/ui/Segmented';
+import a from '@/styles/analytics.module.css';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -35,6 +37,8 @@ function Plans() {
   const [picked, setPicked] = useState<string[]>([]);
   const [compared, setCompared] = useState<Compared | null>(null);
   const saving = useSubmit();
+  const [query, setQuery] = useState('');
+  const [kind, setKind] = useState<'all' | VersionKind>('all');
 
   const load = useCallback(async () => {
     try {
@@ -87,19 +91,57 @@ function Plans() {
   const base = data?.base || 'USD';
   const classes = [p.series1, p.series2, p.series3, p.series4];
 
+  const versions = data?.versions || [];
+  const kindCount = (k: VersionKind) => versions.filter((v) => v.kind === k).length;
+  const needle = query.trim().toLowerCase();
+  const listed = versions.filter((v) => (kind === 'all' || v.kind === kind) && (!needle || v.name.toLowerCase().includes(needle)));
+  const budget = versions.find((v) => v.kind === 'budget' && (v.status === 'approved' || v.status === 'locked'));
+  const waiting = versions.filter((v) => v.status === 'submitted');
+  const losing = versions.filter((v) => v.revenue - v.costs < 0);
+
   return (
-    <div className="stack">
+    <div className={`stack ${a.touch}`}>
       <AnalyticsNav />
       <div className="page-head">
         <div>
           <h1>Plans</h1>
-          <p className="muted">Budgets, rolling forecasts and what-if scenarios, built from drivers you can explain.</p>
+          {budget ? (
+            <p className={a.headline}>
+              <span>Approved budget: {budget.name}</span>
+              <strong>{money(budget.revenue - budget.costs, base)} profit</strong>
+              <span>{money(budget.revenue, base)} sales, {money(budget.costs, base)} costs · <Link href={`/saas/analytics/variance?v=${budget.id}`}>Actual against it</Link></span>
+            </p>
+          ) : <p className="muted">Budgets, rolling forecasts and what-if scenarios, built from drivers you can explain.</p>}
         </div>
         {canEdit && <button className="primary" onClick={newPlan}>New plan</button>}
       </div>
 
       <ErrorNotice title="Plans didn’t load" message={error} onRetry={load} />
-      {!data && !error && <SkeletonTable rows={3} columns={4} />}
+      {!data && !error && <div aria-busy="true" aria-label="Loading plans"><SkeletonTable rows={3} columns={4} /></div>}
+
+      {data && versions.length > 0 && (
+        <Attention clear={budget ? 'No plans waiting for approval, and none planned at a loss.' : 'No plans waiting for approval.'}
+          items={[
+            ...(!budget ? [{ key: 'nobudget', flag: 'No budget', text: <>No budget is approved yet, so Variance has nothing firm to compare against.</> }] : []),
+            ...waiting.map((v) => ({ key: `w${v.id}`, flag: 'Awaiting approval', text: <>{v.name}</>, action: <Link href={`/saas/analytics/plans/${v.id}`}>Review</Link> })),
+            ...losing.map((v) => ({ key: `l${v.id}`, tone: 'danger' as const, flag: 'Loss', text: <>{v.name} plans a loss of <b className="tabular">{money(Math.abs(v.revenue - v.costs), base)}</b></>, action: <Link href={`/saas/analytics/plans/${v.id}`}>Open</Link> }))
+          ]} />
+      )}
+
+      {data && versions.length > 0 && (
+        <div className={a.filters}>
+          <input type="search" aria-label="Find a plan" placeholder="Find a plan" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <Segmented label="Kind of plan" value={kind} onChange={setKind} options={[
+            { value: 'all', label: `All ${versions.length}` },
+            { value: 'budget', label: `Budgets ${kindCount('budget')}` },
+            { value: 'forecast', label: `Forecasts ${kindCount('forecast')}` },
+            { value: 'scenario', label: `Scenarios ${kindCount('scenario')}` }
+          ]} />
+        </div>
+      )}
+      {data && versions.length > 0 && listed.length === 0 && (
+        <div className="card"><EmptyState compact icon="search" title="No plans match" line="Try another name or kind." action={{ label: 'Clear filters', onClick: () => { setQuery(''); setKind('all'); } }} /></div>
+      )}
 
       {data && data.versions.length === 0 && (
         <div className="card">
@@ -108,9 +150,9 @@ function Plans() {
         </div>
       )}
 
-      {data && data.versions.length > 0 && (
+      {listed.length > 0 && (
         <div className={p.versions}>
-          {data.versions.map((v) => (
+          {listed.map((v) => (
             <div key={v.id} className={`card ${p.version}`}>
               <div className={p.versionHead}>
                 <div>
@@ -122,10 +164,10 @@ function Plans() {
               <div className={p.versionNums}>
                 <div><span>Sales</span><b>{compact(v.revenue, base)}</b></div>
                 <div><span>Costs</span><b>{compact(v.costs, base)}</b></div>
-                <div><span>Profit</span><b className={v.revenue - v.costs < 0 ? p.bad : ''}>{compact(v.revenue - v.costs, base)}</b></div>
+                <div><span>Profit</span><b className={v.revenue - v.costs < 0 ? p.bad : ''}>{compact(v.revenue - v.costs, base)}{v.revenue - v.costs < 0 && <span className={a.word}>loss</span>}</b></div>
               </div>
               <label className="small" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                <input type="checkbox" checked={picked.includes(v.id)} disabled={!picked.includes(v.id) && picked.length >= 4}
+                <input type="checkbox" aria-label={`Compare ${v.name}`} checked={picked.includes(v.id)} disabled={!picked.includes(v.id) && picked.length >= 4}
                   onChange={(e) => setPicked((now) => (e.target.checked ? [...now, v.id] : now.filter((id) => id !== v.id)))} />
                 Compare
                 {v.cash_overlay && <span className="chip">In the cash forecast</span>}
@@ -147,6 +189,11 @@ function Plans() {
           <div className={p.chartLegend}>
             {compared.versions.map((v, i) => <span key={v.id} style={{ color: ['var(--series-1)', 'var(--series-2)', 'var(--good)', 'var(--warn)'][i % 4] }}><i />{v.name}</span>)}
           </div>
+          <ChartTable caption="Profit each month for the plans being compared" head={['Month', ...compared.versions.map((v) => v.name)]}
+            rows={months.map((m) => [monthLabel(m), ...compared.versions.map((v) => {
+              const found = v.months?.find((x) => x.month.slice(0, 10) === m);
+              return found ? money(found.profit, base) : '-';
+            })])} />
           <div className="table-wrap" style={{ marginTop: 12 }}>
             <table>
               <thead><tr><th>Plan</th><th className="num">Sales</th><th className="num">Costs</th><th className="num">Profit</th><th className="num">Lowest month</th></tr></thead>
