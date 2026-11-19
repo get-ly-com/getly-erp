@@ -15,6 +15,7 @@ import { boot } from '@/lib/boot';
 import { useFocusModules } from '@/lib/companyProfile';
 import { industryCatalog, type CatalogIndustry } from '@/lib/industry';
 import { industryPack } from '@/lib/packs';
+import { canSee, useAllowedModules } from '@/lib/navAccess';
 import { ALL_PRODUCTS, NAV_ADMIN, NAV_FOOT, NAV_GROUPS, NavProduct, PAGE_INDEX, groupFor, productFor, sectionFor } from '@/lib/nav';
 import { finishSetup, useSetup } from '@/lib/setup';
 import { getSupabase } from '@/lib/supabase';
@@ -253,7 +254,12 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
   const [showMore, setShowMore] = useState(false);
   useEffect(() => { try { setShowMore(window.localStorage.getItem(MORE_KEY) === '1'); } catch { /* preference only */ } }, []);
   const toggleMore = () => { const next = !showMore; setShowMore(next); try { window.localStorage.setItem(MORE_KEY, next ? '1' : '0'); } catch { /* preference only */ } };
-  const [topGroup, ...restGroups] = NAV_GROUPS;
+  // Only modules this person's role can open
+  const allowed = useAllowedModules(me.tenant.id);
+  const [topGroupAll, ...restAll] = NAV_GROUPS;
+  const topGroup = { ...topGroupAll, items: topGroupAll.items.filter((p) => canSee(p.key, allowed)) };
+  const restGroups = restAll.map((g) => ({ ...g, items: g.items.filter((p) => canSee(p.key, allowed)) }));
+  const adminLinks = NAV_ADMIN.filter((p) => canSee(p.key, allowed));
   const focusList = chosen.length
     ? chosen.map((key) => restGroups.flatMap((g) => g.items).find((p) => p.key === key)).filter((p): p is NavProduct => !!p)
     : [];
@@ -341,7 +347,7 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
         <div className="side-group" key="admin">
           <div className="side-group-label">Admin</div>
           <ul>
-            {NAV_ADMIN.map(link)}
+            {adminLinks.map(link)}
             {isPlatform && (
               <li>
                 <Link href="/saas/platform" className={`side-link ${pathname === '/saas/platform' ? 'is-active' : ''}`}
