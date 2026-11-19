@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CompareBars } from '@/components/ui/DataViz';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -88,15 +89,16 @@ function TransportApp() {
             <section key={r.id} className="card stack">
               <div className="page-head">
                 <div>
-                  <h2>{r.name} {!r.is_active && <span className="badge inactive">Not running</span>}</h2>
+                  <h2>{r.name} {!r.is_active && <span className="badge inactive">Not running</span>}{r.capacity && r.students.length >= r.capacity ? <span className="badge overdue">Full</span> : r.capacity && r.students.length >= r.capacity * 0.9 ? <span className="badge pending">Nearly full</span> : null}</h2>
                   <p className="muted small">{[r.vehicle, r.driver && `Driver ${r.driver}${r.driver_phone ? ` (${r.driver_phone})` : ''}`, `${r.students.length}${r.capacity ? ` of ${r.capacity}` : ''} seats taken`, `${money(r.monthly_fee, data.currency)} a month`].filter(Boolean).join(' · ')}</p>
                 </div>
                 <div className="row-actions">
-                  {r.is_active && <button onClick={() => setAssign({ route: r, contact: '', stop: r.stops[0]?.id || '' })}>Add a student</button>}
-                  {data.can_admin && <button className="ghost" onClick={() => setStopForm({ route_id: r.id, name: '', pickup_time: '', drop_time: '', monthly_fee: '' })}>Add a stop</button>}
-                  {data.can_admin && <button className="ghost" onClick={() => setRouteForm({ ...r, monthly_fee: String(r.monthly_fee), capacity: r.capacity ? String(r.capacity) : '' })}>Edit route</button>}
+                  {r.is_active && <button aria-label={`Add a student to ${r.name}`} disabled={!!r.capacity && r.students.length >= r.capacity} title={r.capacity && r.students.length >= r.capacity ? 'Every seat is taken' : undefined} onClick={() => setAssign({ route: r, contact: '', stop: r.stops[0]?.id || '' })}>Add a student</button>}
+                  {data.can_admin && <button className="ghost" aria-label={`Add a stop to ${r.name}`} onClick={() => setStopForm({ route_id: r.id, name: '', pickup_time: '', drop_time: '', monthly_fee: '' })}>Add a stop</button>}
+                  {data.can_admin && <button className="ghost" aria-label={`Edit route ${r.name}`} onClick={() => setRouteForm({ ...r, monthly_fee: String(r.monthly_fee), capacity: r.capacity ? String(r.capacity) : '' })}>Edit route</button>}
                 </div>
               </div>
+              {r.capacity ? <CompareBars rows={[{ label: 'Seats taken', pct: (r.students.length / r.capacity) * 100, tone: r.students.length >= r.capacity ? 'danger' : r.students.length >= r.capacity * 0.9 ? 'warn' : 'accent' }]} note={`${r.students.length} of ${r.capacity} seats`} /> : null}
               <div className="form-grid">
                 <div>
                   <h3>Stops</h3>
@@ -105,7 +107,7 @@ function TransportApp() {
                       {r.stops.map((s) => (
                         <li key={s.id}>
                           <strong>{s.name}</strong> <span className="muted small">{[s.pickup_time && `pickup ${s.pickup_time}`, s.drop_time && `drop ${s.drop_time}`, s.monthly_fee !== null && `${money(s.monthly_fee, data.currency)} a month`, `${s.students} riding`].filter(Boolean).join(' · ')}</span>
-                          {data.can_admin && <button className="ghost small" onClick={() => setStopForm({ ...s, route_id: r.id, monthly_fee: s.monthly_fee === null ? '' : String(s.monthly_fee) })}>Edit</button>}
+                          {data.can_admin && <button className="ghost small" aria-label={`Edit stop ${s.name}`} onClick={() => setStopForm({ ...s, route_id: r.id, monthly_fee: s.monthly_fee === null ? '' : String(s.monthly_fee) })}>Edit</button>}
                         </li>
                       ))}
                     </ol>
