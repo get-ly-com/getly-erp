@@ -45,7 +45,7 @@ export default function RolesPage() {
     setLoading(true);
     try {
       const companyId = await currentTenantId();
-      const list = await rpc<UserWithRole[]>('setup', 'list_user_roles', { p_company_id: companyId });
+      const list = await rpc<UserWithRole[]>('setup', 'list_user_roles', { p_company_id: companyId }, false);
       setUsers(list);
       setError('');
     } catch (err: any) {
@@ -58,7 +58,7 @@ export default function RolesPage() {
   const loadAuditLog = async () => {
     try {
       const companyId = await currentTenantId();
-      const log = await rpc<any[]>('setup', 'get_role_audit_log', { p_company_id: companyId, p_limit: 100 });
+      const log = await rpc<any[]>('setup', 'get_role_audit_log', { p_company_id: companyId, p_limit: 100 }, false);
       setAuditLog(log);
     } catch (err: any) {
       toast.error('Failed to load audit log');
@@ -79,7 +79,7 @@ export default function RolesPage() {
         p_team_id: teamId,
         p_region_code: regionCode,
         p_expires_at: expiresAt,
-      });
+      }, false);
       toast.success(`Role assigned: ${ROLE_DISPLAY_NAMES[roleSlug]}`);
       await load();
       setEditing(null);
@@ -95,7 +95,7 @@ export default function RolesPage() {
       await rpc('setup', 'revoke_user_role', {
         p_user_role_id: userRoleId,
         p_company_id: companyId,
-      });
+      }, false);
       toast.success('Role removed');
       await load();
     } catch (err: any) {
