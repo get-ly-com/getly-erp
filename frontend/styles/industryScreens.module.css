@@ -48,3 +48,14 @@
   .signRow { margin-left: 0; width: 100%; }
   .signRow .field, .signRow input, .signRow button { flex: 1 1 100%; width: 100%; }
 }
+
+/* Tariff panel */
+.panelHead { display: flex; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; align-items: flex-start; }
+.band { display: grid; grid-template-columns: minmax(90px, auto) 1fr 1fr auto; gap: var(--s-2); align-items: end; }
+.band .field { margin: 0; }
+.band input, .band button { min-height: 44px; }
+.bandName { align-self: center; font-weight: 600; }
+@media (max-width: 640px) {
+  .band { grid-template-columns: 1fr 1fr; }
+  .bandName { grid-column: 1 / -1; }
+}

@@ -508,98 +508,166 @@ function ImportCsv({ rt, onClose, onDone }: { rt: RecType; onClose: () => void; 
 }
 
 // Price bands for usage readings and the "bill unbilled usage" run (preview first, then invoices)
+
+// What one customer would pay for `use` units: fixed charge plus each band's share.
+const priceFor = (use: number, fixed: number, tiers: { upto: number | null; rate: number }[]) => {
+  let left = use, from = 0, sum = fixed;
+  for (const b of tiers) {
+    const span = b.upto == null ? left : Math.max(0, Math.min(left, b.upto - from));
+    sum += span * b.rate; left -= span; from = b.upto ?? from;
+    if (left <= 0) break;
+  }
+  return sum;
+};
+
 function TariffPanel({ rt, canEdit, onBilled }: { rt: RecType; canEdit: boolean; onBilled: () => void }) {
   const [tariff, setTariff] = useState<any | null | undefined>(undefined);
+  const [loadError, setLoadError] = useState('');
   const [form, setForm] = useState<any | null>(null);
   const [preview, setPreview] = useState<any | null>(null);
+  const [example, setExample] = useState('25');
   const { busy, run } = useSubmit();
 
-  const load = () => rpc('commerce', 'ir_tariff_get', { p_type: rt.code }).then(setTariff).catch(() => setTariff(null));
-  useEffect(() => { load(); }, [rt.code]);
+  const load = () => { setLoadError(''); rpc('commerce', 'ir_tariff_get', { p_type: rt.code }).then(setTariff).catch((err) => { setTariff(null); setLoadError(err.message); }); };
+  useEffect(() => { setPreview(null); load(); }, [rt.code]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Each band must end above the one before it; the last band has no end.
+  const bandError = (n: number) => {
+    if (!form || n === form.tiers.length - 1) return '';
+    const v = form.tiers[n].upto;
+    if (v === '' || v === null) return '';
+    const prev = n === 0 ? 0 : Number(form.tiers[n - 1].upto);
+    return Number(v) <= prev ? `Must be more than ${prev}` : '';
+  };
+  const formTiers = () => (form?.tiers || []).map((b: any, n: number) => ({ upto: n === form.tiers.length - 1 ? null : Number(b.upto), rate: Number(b.rate) }));
+  const hasBandError = !!form && form.tiers.some((_: any, n: number) => !!bandError(n));
 
   const save = (event: FormEvent) => {
     event.preventDefault();
+    if (hasBandError) { toast.error('Fix the price bands first', { detail: 'Each band must end above the one before it.' }); return; }
     run(async () => {
       try {
-        const tiers = form.tiers.map((b: any, n: number) => ({ upto: n === form.tiers.length - 1 ? null : Number(b.upto), rate: Number(b.rate) }));
-        setTariff(await rpc('commerce', 'ir_tariff_save', { p_type: rt.code, p_unit: form.unit, p_fixed: Number(form.fixed_charge || 0), p_tiers: tiers, p_due_days: Number(form.due_days || 14) }));
-        setForm(null); toast.success('Tariff saved');
+        setTariff(await rpc('commerce', 'ir_tariff_save', { p_type: rt.code, p_unit: form.unit, p_fixed: Number(form.fixed_charge || 0), p_tiers: formTiers(), p_due_days: Number(form.due_days || 14) }));
+        setForm(null); setPreview(null); toast.success('Tariff saved', { detail: 'New bills use these prices. Invoices already raised do not change.' });
       } catch (err: any) { toast.error('Could not save the tariff', { detail: err.message }); }
     });
   };
   const bill = (confirm: boolean) => run(async () => {
     try {
       const result = await rpc('commerce', 'ir_bill', { p_type: rt.code, p_confirm: confirm });
-      if (confirm) { toast.success(`${result.invoices} invoice${result.invoices === 1 ? '' : 's'} raised`); setPreview(null); onBilled(); }
+      if (confirm) { toast.success(`${result.invoices} invoice${result.invoices === 1 ? '' : 's'} raised`, { detail: 'They are in Invoices, ready to send.' }); setPreview(null); onBilled(); }
       else setPreview(result);
     } catch (err: any) { toast.error(confirm ? 'Could not raise the invoices' : 'Could not work out the bills', { detail: err.message }); }
   });
 
-  if (tariff === undefined) return null;
+  if (loadError) return <ErrorNotice title="Tariff didn’t load" message={loadError} onRetry={load} />;
+  if (tariff === undefined) return <div className="card" role="status" aria-label="Loading tariff"><SkeletonTable rows={2} columns={3} /></div>;
+
   const startForm = () => setForm(tariff ? { ...tariff, tiers: tariff.tiers.map((b: any) => ({ upto: b.upto ?? '', rate: b.rate })) }
     : { unit: 'units', fixed_charge: 0, due_days: 14, tiers: [{ upto: 10, rate: 1 }, { upto: '', rate: 1.5 }] });
-  const total = (preview?.customers || []).reduce((s: number, c: any) => s + Number(c.total), 0);
+  const billable = (preview?.customers || []).filter((c: any) => Number(c.total) > 0);
+  const total = billable.reduce((s: number, c: any) => s + Number(c.total), 0);
+  const fmt = (v: any) => Number(v || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const from = (tiers: any[], n: number) => (n === 0 ? 0 : tiers[n - 1].upto);
+  const exampleUse = Number(example);
 
   return (
-    <div className="card stack">
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'baseline' }}>
+    <section className="card stack" aria-labelledby="tariff-title">
+      <div className={x.panelHead}>
         <div>
-          <h2 style={{ margin: 0 }}>Tariff and billing</h2>
-          {tariff ? (
-            <p className="muted small" style={{ margin: 0 }}>
-              {Number(tariff.fixed_charge) > 0 && `Fixed ${tariff.fixed_charge} · `}
-              {tariff.tiers.map((b: any, n: number) => `${n === 0 ? 0 : tariff.tiers[n - 1].upto}${b.upto == null ? '+' : `–${b.upto}`} ${tariff.unit} at ${b.rate}`).join(' · ')}
-              {` · due in ${tariff.due_days} days`}
-            </p>
-          ) : <p className="muted small" style={{ margin: 0 }}>Set price bands to bill customers for what they use.</p>}
+          <h2 id="tariff-title" style={{ margin: 0 }}>Tariff and billing</h2>
+          <p className="muted small" style={{ margin: 0 }}>{tariff
+            ? `Customers pay for what they use, read from each ${rt.name.toLowerCase()}. Invoices are due ${tariff.due_days} days after billing.`
+            : 'Set price bands to bill customers for what they use.'}</p>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
-          {canEdit && <button onClick={startForm}>{tariff ? 'Edit tariff' : 'Set tariff'}</button>}
-          {canEdit && tariff && <button className="primary" disabled={busy} onClick={() => bill(false)}>Bill unbilled usage</button>}
-        </div>
+        {canEdit && (
+          <div className={x.toolbar}>
+            <button type="button" onClick={startForm}>{tariff ? 'Edit tariff' : 'Set tariff'}</button>
+            {tariff && !preview && <button type="button" className="primary" disabled={busy} aria-busy={busy} onClick={() => bill(false)}>{busy ? 'Working out bills…' : 'Bill unbilled usage'}</button>}
+          </div>
+        )}
       </div>
 
-      {preview && (
-        preview.customers.length === 0 ? <p className="muted">Nothing to bill: every reading with usage is already on an invoice.</p> : (
-          <div className="stack">
-            <div className="table-wrap"><table>
-              <thead><tr><th>Customer</th><th className="num">Readings</th><th className="num">Usage</th><th className="num">Bill</th></tr></thead>
-              <tbody>{preview.customers.map((c: any) => <tr key={c.customer_id}><td>{c.customer}</td><td className="num">{c.readings}</td><td className="num">{c.usage} {tariff.unit}</td><td className="num"><strong>{Number(c.total).toFixed(2)}</strong></td></tr>)}</tbody>
-            </table></div>
-            <div className="actions">
-              <button onClick={() => setPreview(null)}>Cancel</button>
-              <button className="primary" disabled={busy} onClick={() => bill(true)}>Raise {preview.customers.filter((c: any) => c.total > 0).length} invoices ({total.toFixed(2)})</button>
-            </div>
+      {tariff && (
+        <div className="table-wrap">
+          <table>
+            <caption className="sr-only">Price bands</caption>
+            <thead><tr><th scope="col">Usage ({tariff.unit})</th><th scope="col" className="num">Price per {tariff.unit}</th></tr></thead>
+            <tbody>
+              {tariff.tiers.map((b: any, n: number) => (
+                <tr key={n}><td>{b.upto == null ? `Above ${from(tariff.tiers, n)}` : `${from(tariff.tiers, n)} to ${b.upto}`}</td><td className="num">{fmt(b.rate)}</td></tr>))}
+              {Number(tariff.fixed_charge) > 0 && <tr><td>Fixed charge on every bill</td><td className="num">{fmt(tariff.fixed_charge)}</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <div role="status" aria-live="polite">
+        {preview && (preview.customers.length === 0
+          ? <p className={`${x.callout} ${x.good}`}>Nothing to bill: every reading with usage is already on an invoice.</p>
+          : <p className={`${x.callout} ${x.warn}`}><strong>{billable.length}</strong> {billable.length === 1 ? 'invoice' : 'invoices'} totalling <strong className={x.num}>{fmt(total)}</strong> will be raised. Check the amounts, then confirm. Nothing is invoiced yet.</p>)}
+      </div>
+
+      {preview && preview.customers.length > 0 && (
+        <div className="stack">
+          <div className="table-wrap"><table>
+            <caption className="sr-only">Bills to raise</caption>
+            <thead><tr><th scope="col">Customer</th><th scope="col" className={`num ${x.lowValue}`}>Readings</th><th scope="col" className="num">Usage</th><th scope="col" className="num">Bill</th></tr></thead>
+            <tbody>{preview.customers.map((c: any) => (
+              <tr key={c.customer_id}><td>{c.customer}{Number(c.total) <= 0 && <span className="badge" style={{ marginLeft: 6 }}>No charge</span>}</td>
+                <td className={`num ${x.lowValue}`}>{c.readings}</td><td className="num">{Number(c.usage).toLocaleString()} {tariff.unit}</td><td className="num"><strong>{fmt(c.total)}</strong></td></tr>))}</tbody>
+            <tfoot><tr><th scope="row">Total</th><td className={x.lowValue} /><td /><td className="num"><strong>{fmt(total)}</strong></td></tr></tfoot>
+          </table></div>
+          <div className="actions">
+            <button type="button" onClick={() => setPreview(null)}>Cancel</button>
+            <button type="button" className="primary" disabled={busy || billable.length === 0} aria-busy={busy} onClick={() => bill(true)}>
+              {busy ? 'Raising invoices…' : `Raise ${billable.length} ${billable.length === 1 ? 'invoice' : 'invoices'}`}
+            </button>
           </div>
-        )
+        </div>
       )}
 
       {form && (
-        <Modal title="Tariff" onClose={() => setForm(null)}>
-          <form className="stack" onSubmit={save}>
-            <label className="field">Unit<input value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })} placeholder="m3, kWh, litres" /></label>
-            <label className="field">Fixed charge per bill<input type="number" step="any" min="0" value={form.fixed_charge} onChange={(e) => setForm({ ...form, fixed_charge: e.target.value })} /></label>
-            <div className="stack">
-              <strong>Price bands</strong>
+        <Modal title={tariff ? 'Edit tariff' : 'Set tariff'} onClose={() => setForm(null)}>
+          <form className="stack" onSubmit={save} noValidate={false}>
+            <div className={x.two}>
+              <label className="field">Unit of usage<input value={form.unit} required onChange={(e) => setForm({ ...form, unit: e.target.value })} placeholder="m3, kWh, litres" /></label>
+              <label className="field">Fixed charge per bill<input type="number" inputMode="decimal" step="any" min="0" value={form.fixed_charge} onChange={(e) => setForm({ ...form, fixed_charge: e.target.value })} /></label>
+            </div>
+            <fieldset className="stack" style={{ border: 0, padding: 0, margin: 0 }}>
+              <legend><strong>Price bands</strong> <span className="muted small">Each band prices only the usage inside it.</span></legend>
               {form.tiers.map((b: any, n: number) => {
                 const last = n === form.tiers.length - 1;
-                const setBand = (k: string, v: string) => setForm({ ...form, tiers: form.tiers.map((x: any, i: number) => (i === n ? { ...x, [k]: v } : x)) });
+                const err = bandError(n);
+                const setBand = (k: string, v: string) => setForm({ ...form, tiers: form.tiers.map((t: any, i: number) => (i === n ? { ...t, [k]: v } : t)) });
                 return (
-                  <div key={n} style={{ display: 'flex', gap: 8, alignItems: 'end' }}>
-                    <label className="field">{last ? 'Everything above' : 'Up to'}{last ? <input disabled value={n === 0 ? 0 : form.tiers[n - 1].upto} /> : <input type="number" step="any" required value={b.upto} onChange={(e) => setBand('upto', e.target.value)} />}</label>
-                    <label className="field">Price per unit<input type="number" step="any" min="0" required value={b.rate} onChange={(e) => setBand('rate', e.target.value)} /></label>
-                    {form.tiers.length > 1 && <button type="button" className="ghost" aria-label="Remove band" onClick={() => setForm({ ...form, tiers: form.tiers.filter((_: any, i: number) => i !== n) })}>Remove</button>}
+                  <div key={n} className={x.band}>
+                    <span className={x.bandName}>Band {n + 1}<span className="muted small"> · from {n === 0 ? 0 : form.tiers[n - 1].upto || '…'}</span></span>
+                    <label className="field">{last ? 'Up to' : `Up to (${form.unit || 'units'})`}
+                      {last ? <input disabled value="No limit" />
+                        : <input type="number" inputMode="decimal" step="any" required value={b.upto} aria-invalid={!!err} aria-describedby={err ? `band-err-${n}` : undefined} onChange={(e) => setBand('upto', e.target.value)} />}
+                      {err && <span id={`band-err-${n}`} className="error small">{err}</span>}
+                    </label>
+                    <label className="field">Price per {form.unit || 'unit'}<input type="number" inputMode="decimal" step="any" min="0" required value={b.rate} onChange={(e) => setBand('rate', e.target.value)} /></label>
+                    {form.tiers.length > 1 && <button type="button" className="ghost" aria-label={`Remove band ${n + 1}`} onClick={() => setForm({ ...form, tiers: form.tiers.filter((_: any, i: number) => i !== n) })}>Remove</button>}
                   </div>
                 );
               })}
-              {form.tiers.length < 12 && <button type="button" className="ghost" onClick={() => setForm({ ...form, tiers: [...form.tiers.slice(0, -1), { upto: '', rate: form.tiers[form.tiers.length - 1].rate }, form.tiers[form.tiers.length - 1]] })}>Add band</button>}
+              {form.tiers.length < 12 && <button type="button" className="ghost" style={{ justifySelf: 'start' }} onClick={() => setForm({ ...form, tiers: [...form.tiers.slice(0, -1), { upto: '', rate: form.tiers[form.tiers.length - 1].rate }, form.tiers[form.tiers.length - 1]] })}>Add band</button>}
+            </fieldset>
+            <div className={`${x.callout}`}>
+              <label className="field" style={{ margin: 0 }}>Try it: a customer who uses
+                <input type="number" inputMode="decimal" min="0" step="any" value={example} onChange={(e) => setExample(e.target.value)} style={{ maxWidth: 140 }} />
+              </label>
+              <p className="small" style={{ margin: '4px 0 0' }} aria-live="polite">
+                {hasBandError || !(exampleUse >= 0) ? 'Fix the bands to see the bill.' : <>pays <strong className={x.num}>{fmt(priceFor(exampleUse, Number(form.fixed_charge || 0), formTiers()))}</strong> for {exampleUse.toLocaleString()} {form.unit || 'units'}.</>}
+              </p>
             </div>
             <label className="field">Invoice due after (days)<input type="number" min="0" max="120" value={form.due_days} onChange={(e) => setForm({ ...form, due_days: e.target.value })} /></label>
-            <div className="actions"><button type="button" onClick={() => setForm(null)}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+            <div className="actions"><button type="button" onClick={() => setForm(null)}>Cancel</button><button className="primary" disabled={busy || hasBandError} aria-busy={busy}>{busy ? 'Saving…' : 'Save tariff'}</button></div>
           </form>
         </Modal>
       )}
-    </div>
+    </section>
   );
 }
-
