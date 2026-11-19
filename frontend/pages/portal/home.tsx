@@ -36,7 +36,7 @@ async function post(body: Record<string, unknown>) {
   return result;
 }
 
-const CUSTOMER_TABS = ['Overview', 'Quotes', 'Invoices', 'Statement', 'Payments', 'Help'] as const;
+const CUSTOMER_TABS = ['Overview', 'Quotes', 'Orders', 'Bookings', 'Invoices', 'Statement', 'Payments', 'Help'] as const;
 const SUPPLIER_TABS = ['Overview', 'Orders', 'Requests for quotes', 'Bills', 'Payments', 'Your details'] as const;
 
 const invoiceBadge = (i: Invoice) => (i.status === 'paid' ? ['paid', 'Paid'] : i.overdue ? ['overdue', 'Overdue'] : i.status === 'partial' ? ['partial', 'Part paid'] : ['sent', 'Open']);
@@ -172,9 +172,72 @@ function Customer({ me, tab, setTab, onError }: { me: Me; tab: string; setTab: (
     return <section className="card">{!invoices ? <SkeletonTable rows={5} columns={6} /> : invoices.length === 0 ? <EmptyState compact icon="invoice" title="No invoices yet" /> : <InvoiceTable rows={invoices} />}</section>;
   }
   if (tab === 'Quotes') return <Quotes me={me} onError={onError} />;
+  if (tab === 'Orders') return <CustomerOrders onError={onError} />;
+  if (tab === 'Bookings') return <Bookings onError={onError} />;
   if (tab === 'Statement') return <Statement onError={onError} />;
   if (tab === 'Payments') return <Payments onError={onError} />;
   return <Help me={me} onError={onError} />;
+}
+
+const nice = (s: string | null) => (s ? s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ') : '-');
+const whenText = (iso: string | null) => (iso ? new Date(iso).toLocaleString([], { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Not scheduled yet');
+
+// Orders this customer placed: shop and online orders (with delivery progress) and sales orders
+function CustomerOrders({ onError }: { onError: (e: any) => void }) {
+  const [rows, setRows] = useState<any[] | null>(null);
+  useEffect(() => { get<any[]>('orders').then(setRows, onError); }, []);
+  const progress = (o: any) => {
+    if (o.delivered_at) return ['paid', `Delivered ${dayText(o.delivered_at)}`];
+    if (o.shipped_at) return ['scheduled', `Shipped ${dayText(o.shipped_at)}`];
+    if (o.status === 'cancelled') return ['overdue', 'Cancelled'];
+    return ['pending', nice(o.status)];
+  };
+  return (
+    <section className="card">
+      {!rows ? <SkeletonTable rows={4} columns={5} /> : rows.length === 0 ? <EmptyState compact icon="item" title="No orders yet" /> : (
+        <div className="table-wrap"><table>
+          <thead><tr><th>Order</th><th>Date</th><th>Status</th><th>Tracking</th><th className="num">Total</th></tr></thead>
+          <tbody>{rows.map((o) => {
+            const [badge, text] = progress(o);
+            return (
+              <tr key={o.kind + o.number}>
+                <td className="wrap"><strong>{o.kind === 'sales' ? `SO-${o.number}` : `#${o.number}`}</strong>
+                  {(o.lines || []).length > 0 && <div className="muted small">{o.lines.map((l: any) => [l.quantity && `${l.quantity} ×`, l.name].filter(Boolean).join(' ')).slice(0, 3).join(', ')}</div>}</td>
+                <td>{dayText(o.date)}</td>
+                <td><span className={`badge ${badge}`}>{text}</span></td>
+                <td className="small">{o.tracking || o.awb || '-'}</td>
+                <td className="num">{moneyText(o.total, o.currency)}</td>
+              </tr>
+            );
+          })}</tbody>
+        </table></div>
+      )}
+    </section>
+  );
+}
+
+// Appointments and service visits: upcoming first
+function Bookings({ onError }: { onError: (e: any) => void }) {
+  const [rows, setRows] = useState<any[] | null>(null);
+  useEffect(() => { get<any[]>('bookings').then(setRows, onError); }, []);
+  const badgeFor = (s: string) => (s === 'cancelled' ? 'overdue' : ['completed', 'done', 'attended'].includes(s) ? 'paid' : 'scheduled');
+  return (
+    <section className="card">
+      {!rows ? <SkeletonTable rows={4} columns={4} /> : rows.length === 0 ? <EmptyState compact icon="clock" title="No bookings yet" /> : (
+        <div className="table-wrap"><table>
+          <thead><tr><th>What</th><th>When</th><th>Where</th><th>Status</th></tr></thead>
+          <tbody>{rows.map((b, i) => (
+            <tr key={i}>
+              <td className="wrap"><strong>{b.title}</strong><div className="muted small">{b.kind === 'visit' ? 'Service visit' : 'Appointment'}</div></td>
+              <td>{whenText(b.starts_at)}</td>
+              <td className="wrap small">{b.place ? nice(b.place) : '-'}</td>
+              <td><span className={`badge ${badgeFor(b.status)}`}>{nice(b.status)}</span></td>
+            </tr>
+          ))}</tbody>
+        </table></div>
+      )}
+    </section>
+  );
 }
 
 // Quotes sent to this customer: accept or decline the open ones

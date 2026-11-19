@@ -170,6 +170,11 @@ BEGIN
     END IF;
     BEGIN PERFORM marketing.portal_rfqs(tok_c); failed := failed || E'\n- a customer could list requests for quotes';
     EXCEPTION WHEN others THEN passed := passed + 1; END;
+    -- customer orders and bookings (migration 485) are for customers only
+    BEGIN PERFORM marketing.portal_orders(tok_s); failed := failed || E'\n- a supplier could read customer orders';
+    EXCEPTION WHEN others THEN passed := passed + 1; END;
+    BEGIN PERFORM marketing.portal_bookings(tok_s); failed := failed || E'\n- a supplier could read customer bookings';
+    EXCEPTION WHEN others THEN passed := passed + 1; END;
   END IF;
 
   -- ========== Industry record screens (per-screen permissions, migration 478) ==========
