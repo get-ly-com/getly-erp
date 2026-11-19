@@ -88,10 +88,44 @@
 .snippet p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-2); font-size: var(--text-sm); max-height: 120px; overflow: hidden; }
 .snippet footer { display: flex; gap: 6px; flex-wrap: wrap; }
 
+
+/* Needs-attention panel above the planner */
+.attention { border: 1px solid var(--border); border-left: 3px solid var(--warn); border-radius: var(--r-lg); background: var(--surface); padding: var(--s-4) var(--s-5); }
+.attention h2 { margin: 0 0 var(--s-2); font-size: var(--text-lg); }
+.attention ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); }
+.attention li { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; font-size: var(--text-md); }
+.allClear { margin: 0; display: flex; gap: var(--s-2); align-items: center; color: var(--good); font-weight: 600; font-size: var(--text-md); }
+
+.statusBar { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; margin: 0 0 var(--s-3); }
+.toolbar :global(.report-filters) label.search { width: 200px; }
+.cardStatus { font-size: 11px; color: var(--muted); }
+.cardStatus.late { color: var(--danger); font-weight: 600; }
+.dayName { display: none; }
+.when { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.when :global(.badge) { margin-left: var(--s-2); }
+
 @media (max-width: 700px) {
+  .hideSm { display: none; }
+  .toolbar, .toolbar :global(.report-filters) { width: 100%; }
+  .toolbar :global(.report-filters) label, .toolbar :global(.report-filters) label.search { width: 100%; }
+  .statusBar [role="radio"], .toolbar [role="radio"] { min-height: 44px; }
+  .card { min-height: 44px; }
+  .dayName { display: inline; flex: 1; margin-left: var(--s-2); font-size: var(--text-sm); color: var(--muted); }
+  .add { width: 44px; height: 44px; min-height: 44px; }
   .calendar { grid-template-columns: 1fr; }
   .weekday, .day.other { display: none; }
   .day { min-height: 0; }
   .day:not(:has(.card)):not(.today) { display: none; }
   .add { opacity: 1; }
+}
+
+/* Inbox and shared page bits */
+.headline { margin: 0; font-size: var(--text-lg); color: var(--text); }
+.headline strong { font-variant-numeric: tabular-nums; }
+.filterRow { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; flex: 1 1 100%; }
+.inboxItem { display: grid; gap: var(--s-2); }
+.itemActions { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; }
+@media (max-width: 700px) {
+  .filterRow [role="radio"] { min-height: 44px; }
+  .itemActions :global(button), .itemActions :global(.button), .itemActions select { min-height: 44px; }
 }

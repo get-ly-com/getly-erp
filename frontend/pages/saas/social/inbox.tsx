@@ -1,3 +1,4 @@
+import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
@@ -11,6 +12,9 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { socialApi } from '@/lib/socialApi';
 import useSubmit from '@/lib/useSubmit';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import ss from '@/styles/social.module.css';
 
 export default function SocialInbox() {
   return <AppShell><Inbox /></AppShell>;
@@ -38,6 +42,17 @@ function Inbox() {
   const [replying, setReplying] = useState<any>(null);
   const [sync, setSync] = useState<any>(null);
   const { busy, run } = useSubmit();
+  const router = useRouter();
+
+  // Deep links: /saas/social/inbox?status=done&assigned=me
+  useEffect(() => {
+    if (!router.isReady) return;
+    const { status, assigned } = router.query;
+    const next: Record<string, string> = {};
+    if (status === 'open' || status === 'done' || status === 'all') next.status = status === 'all' ? '' : status;
+    if (assigned === 'me' || assigned === 'nobody') next.assigned = assigned;
+    if (Object.keys(next).length) setFilters((f) => ({ ...f, ...next }));
+  }, [router.isReady]);
 
   const load = async () => {
     try {
@@ -76,7 +91,24 @@ function Inbox() {
     }
   });
 
-  const set = (key: string, value: string) => setFilters((f) => ({ ...f, [key]: value }));
+  const set = (key: string, value: string) => {
+    setFilters((f) => ({ ...f, [key]: value }));
+    if (key === 'status' || key === 'assigned') {
+      const query: Record<string, any> = { ...router.query, [key]: key === 'status' && !value ? 'all' : value };
+      if (!query[key] || (key === 'status' && value === 'open')) delete query[key];
+      router.replace({ pathname: router.pathname, query }, undefined, { shallow: true });
+    }
+  };
+  const showUnassigned = () => {
+    setFilters((f) => ({ ...f, status: 'open', assigned: 'nobody' }));
+    router.replace({ pathname: router.pathname, query: { assigned: 'nobody' } }, undefined, { shallow: true });
+  };
+  const clearFilters = () => {
+    setFilters({ status: 'open', assigned: '', platform: '', account_id: '', search: '' });
+    router.replace({ pathname: router.pathname }, undefined, { shallow: true });
+  };
+  const narrowed = Boolean(filters.search || filters.assigned || filters.platform || filters.account_id || filters.status !== 'open');
+  const hoursOld = (value: string) => (Date.now() - new Date(value).getTime()) / 3600000;
   const items: any[] = data?.items || [];
   const members: any[] = data?.members || [];
   const nameOf = (id?: string | null) => (id === data?.me ? 'You' : members.find((m) => m.id === id)?.name || 'Someone');
@@ -94,31 +126,32 @@ function Inbox() {
       </div>
 
       {data && (
-        <div className="stats">
-          <button type="button" className="card" onClick={() => setFilters((f) => ({ ...f, status: 'open', assigned: '' }))} style={{ textAlign: 'left' }}>
-            <span className="muted">Open</span><strong>{data.counts.open}</strong>
-          </button>
-          <button type="button" className="card" onClick={() => setFilters((f) => ({ ...f, status: 'open', assigned: 'me' }))} style={{ textAlign: 'left' }}>
-            <span className="muted">Assigned to you</span><strong>{data.counts.mine}</strong>
-          </button>
-          <button type="button" className="card" onClick={() => setFilters((f) => ({ ...f, status: 'open', assigned: 'nobody' }))} style={{ textAlign: 'left' }}>
-            <span className="muted">Nobody on it</span><strong>{data.counts.unassigned}</strong>
-          </button>
-        </div>
+        <>
+          {data.counts.unassigned > 0 ? (
+            <p className={ss.headline}>
+              <strong>{data.counts.unassigned}</strong> open {data.counts.unassigned === 1 ? 'message has' : 'messages have'} nobody on {data.counts.unassigned === 1 ? 'it' : 'them'}.{' '}
+              <button type="button" className="link" onClick={showUnassigned}>Share them out</button>
+            </p>
+          ) : data.counts.open > 0 ? (
+            <p className={ss.headline}><strong>{data.counts.open}</strong> open, and every one has someone on it.</p>
+          ) : null}
+          <div className="stats">
+            <Stat label="Open" value={data.counts.open} note={data.counts.open ? 'Waiting for an answer' : 'Inbox zero'} tone={data.counts.open ? undefined : 'good'} />
+            <Stat label="Assigned to you" value={data.counts.mine} note={data.counts.mine ? 'Yours to answer' : 'Nothing on your plate'} tone={data.counts.mine ? 'warn' : undefined} />
+            <Stat label="Nobody on it" value={data.counts.unassigned} note={data.counts.unassigned ? 'Assign these first' : 'All shared out'} tone={data.counts.unassigned ? 'bad' : 'good'} />
+          </div>
+        </>
       )}
 
       <div className="card" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'end' }}>
-        <label style={{ flex: '2 1 200px' }}>Search<input value={filters.search} onChange={(e) => set('search', e.target.value)} placeholder="Words or a name" /></label>
-        <label style={{ flex: '1 1 120px' }}>Status
-          <select value={filters.status} onChange={(e) => set('status', e.target.value)}>
-            <option value="open">Open</option><option value="done">Done</option><option value="">All</option>
-          </select>
-        </label>
-        <label style={{ flex: '1 1 140px' }}>Assigned
-          <select value={filters.assigned} onChange={(e) => set('assigned', e.target.value)}>
-            <option value="">Anyone</option><option value="me">To me</option><option value="nobody">Nobody</option>
-          </select>
-        </label>
+        <div className={ss.filterRow}>
+          <Segmented label="Status" value={filters.status} onChange={(value) => set('status', value)}
+            options={[{ value: 'open', label: `Open · ${data?.counts.open ?? '–'}` }, { value: 'done', label: 'Done' }, { value: '', label: 'All' }]} />
+          <Segmented label="Assigned" value={filters.assigned} onChange={(value) => set('assigned', value)}
+            options={[{ value: '', label: 'Anyone' }, { value: 'me', label: `To me · ${data?.counts.mine ?? '–'}` }, { value: 'nobody', label: `Nobody · ${data?.counts.unassigned ?? '–'}` }]} />
+          {narrowed && <button type="button" className="small ghost" onClick={clearFilters}>Clear filters</button>}
+        </div>
+        <label style={{ flex: '2 1 200px' }}>Search<input type="search" value={filters.search} onChange={(e) => set('search', e.target.value)} placeholder="Words or a name" /></label>
         <label style={{ flex: '1 1 140px' }}>Network
           <select value={filters.platform} onChange={(e) => set('platform', e.target.value)}>
             <option value="">All networks</option>
@@ -142,13 +175,14 @@ function Inbox() {
             <EmptyState tone="done" icon="inbox" title="Inbox zero" line="Nothing waiting for an answer. Log a comment when someone writes to you."
               action={data.can_edit ? { label: 'Log a comment', onClick: () => setAdding(true) } : undefined} />
           ) : (
-            <EmptyState icon="search" title="Nothing matches" line="Try fewer filters." />
+            <EmptyState icon="search" title="Nothing matches" line="Try fewer filters." action={{ label: 'Clear filters', onClick: clearFilters }} />
           )}
         </div>
       )}
 
       {items.map((item) => (
-        <article key={item.id} className="card" style={{ display: 'grid', gap: 8, opacity: item.status === 'done' ? 0.75 : 1 }}>
+        <article key={item.id} className={`card ${ss.inboxItem}`} style={{ opacity: item.status === 'done' ? 0.75 : 1 }}
+          aria-label={`${KINDS[item.kind] || item.kind} from ${item.author_name}`}>
           <header style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
             {item.platform && <PlatformMark platform={item.platform} />}
             <strong>{item.author_name}</strong>
@@ -157,6 +191,8 @@ function Inbox() {
             {sync?.items?.[item.id]?.reply_error && <span className="badge failed" title={sync.items[item.id].reply_error}>Reply didn’t send</span>}
             <span className="muted">{item.handle ? `on ${item.handle}` : ''}{item.post_title ? ` · ${item.post_title}` : ''} · {ago(item.received_at)}</span>
             {item.status === 'done' && <span className="badge done">Done</span>}
+            {item.status === 'open' && !item.assigned_to && <span className="badge due">Nobody on it</span>}
+            {item.status === 'open' && hoursOld(item.received_at) > 24 && <span className="badge overdue">Waiting over a day</span>}
           </header>
           <p style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{item.body}</p>
           {item.reply_text && (
@@ -164,7 +200,7 @@ function Inbox() {
               <strong>{nameOf(item.replied_by)} replied:</strong> {item.reply_text}
             </p>
           )}
-          <footer style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+          <footer className={ss.itemActions}>
             {data.can_edit && (
               <select aria-label="Assign to" value={item.assigned_to || ''} disabled={busy} style={{ width: 'auto' }}
                 onChange={(e) => update(item, { assigned_to: e.target.value || null }, e.target.value ? `Assigned to ${nameOf(e.target.value)}` : 'Unassigned')}>
@@ -180,9 +216,9 @@ function Inbox() {
               </a>
             )}
             {data.can_edit && (item.status === 'open'
-              ? <button className="small primary" onClick={() => update(item, { done: true }, 'Marked as done')} disabled={busy}><Icon name="check" size={14} /> Done</button>
+              ? <button className="small" onClick={() => update(item, { done: true }, 'Marked as done')} disabled={busy} aria-busy={busy || undefined}><Icon name="check" size={14} /> Done</button>
               : <button className="small ghost" onClick={() => update(item, { done: false }, 'Back in the inbox')} disabled={busy}>Reopen</button>)}
-            {data.can_edit && <button className="small ghost danger" onClick={() => remove(item)} disabled={busy} style={{ marginLeft: 'auto' }}>Remove</button>}
+            {data.can_edit && <button className="small ghost danger" onClick={() => remove(item)} disabled={busy} style={{ marginLeft: 'auto' }} aria-label={`Remove the message from ${item.author_name}`}>Remove</button>}
           </footer>
         </article>
       ))}
@@ -238,7 +274,7 @@ function AddModal({ accounts, posts, onClose, onSaved }: { accounts: any[]; post
         </div>
         {error && <ErrorNotice message={error} />}
         <div className="form-actions">
-          <button className="primary" disabled={busy}>Add to inbox</button>
+          <button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Adding…' : 'Add to inbox'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -291,7 +327,7 @@ function ReplyModal({ item, sync, onClose, onSaved }: { item: any; sync?: any; o
         </p>
         {error && <ErrorNotice message={error} />}
         <div className="form-actions">
-          <button className="primary" disabled={busy || !text.trim()}>{direct ? 'Post reply' : target ? 'Copy and open the post' : 'Save reply'}</button>
+          <button className="primary" disabled={busy || !text.trim()} aria-busy={busy || undefined}>{busy ? 'Working…' : direct ? 'Post reply' : target ? 'Copy and open the post' : 'Save reply'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

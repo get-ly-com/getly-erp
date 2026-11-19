@@ -14,6 +14,7 @@ import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import ss from '@/styles/social.module.css';
+import Segmented from '@/components/ui/Segmented';
 
 export default function SocialAccounts() {
   return <AppShell><Accounts /></AppShell>;
@@ -27,6 +28,7 @@ function Accounts() {
   const [editing, setEditing] = useState<any>(null);
   const [peek, setPeek] = useState<any>(null);
   const [error, setError] = useState('');
+  const [show, setShow] = useState<'all' | 'on' | 'off'>('all');
 
   const load = async () => {
     try {
@@ -56,6 +58,10 @@ function Accounts() {
     }
   });
 
+  const onCount = (accounts || []).filter((a) => a.is_active).length;
+  const offCount = (accounts || []).length - onCount;
+  const shown = (accounts || []).filter((a) => show === 'all' || (show === 'on') === Boolean(a.is_active));
+
   return (
     <div className="stack">
       <SocialNav />
@@ -79,11 +85,21 @@ function Accounts() {
         </div>
       )}
       {accounts && accounts.length > 0 && (
-        <div className="card table-wrap">
+        <div className="card stack">
+          <div className={ss.statusBar} style={{ margin: 0 }}>
+            <h2 style={{ margin: 0, flex: 1 }}>{onCount} {onCount === 1 ? 'account' : 'accounts'} in the planner{offCount ? `, ${offCount} turned off` : ''}</h2>
+            <Segmented label="Show" value={show} onChange={setShow}
+              options={[{ value: 'all', label: `All · ${accounts.length}` }, { value: 'on', label: `On · ${onCount}` }, { value: 'off', label: `Off · ${offCount}` }]} />
+          </div>
+          <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'account' : 'accounts'} shown</p>
+          {shown.length === 0 ? (
+            <EmptyState compact icon="search" title={`No accounts are ${show}`} action={{ label: 'Show all', onClick: () => setShow('all') }} />
+          ) : (
+          <div className="table-wrap">
           <table>
-            <thead><tr><th>Account</th><th>Profile</th><th className="num">Text limit</th><th>Status</th><th /></tr></thead>
+            <thead><tr><th>Account</th><th className={ss.hideSm}>Profile</th><th className={`num ${ss.hideSm}`}>Text limit</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
-              {accounts.map((account) => (
+              {shown.map((account) => (
                 <tr key={account.id} {...rowOpener(() => setPeek(account))} tabIndex={0} aria-label={`Open ${account.handle}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(account); } }}>
                   <td>
                     <span className={ss.accountRow}>
@@ -91,18 +107,18 @@ function Accounts() {
                       <span><strong>{account.handle}</strong><small>{PLATFORMS[account.platform].name}</small></span>
                     </span>
                   </td>
-                  <td>{account.profile_url ? <a href={account.profile_url} target="_blank" rel="noopener noreferrer">Open profile <Icon name="external" size={13} /></a> : <span className="muted">No link</span>}</td>
-                  <td className="num">{PLATFORMS[account.platform].limit.toLocaleString()}</td>
+                  <td className={ss.hideSm}>{account.profile_url ? <a href={account.profile_url} target="_blank" rel="noopener noreferrer">Open profile <Icon name="external" size={13} /></a> : <span className="muted">No link</span>}</td>
+                  <td className={`num ${ss.hideSm}`}>{PLATFORMS[account.platform].limit.toLocaleString()}</td>
                   <td><span className={`badge ${account.is_active ? 'active' : 'inactive'}`}>{account.is_active ? 'On' : 'Off'}</span></td>
                   <td>
                     {canEdit && (
-                      <div className="row-actions">
-                        <button className="small" onClick={() => setEditing({ ...account, profile_url: account.profile_url || '' })}>Edit</button>
+                      <div className={`row-actions ${ss.itemActions}`}>
+                        <button className="small" aria-label={`Edit ${account.handle}`} onClick={() => setEditing({ ...account, profile_url: account.profile_url || '' })}>Edit</button>
                         <button className="small" disabled={busy} onClick={() => act(() => api.put(`/api/social-media/accounts/${account.id}`, { ...account, is_active: !account.is_active }),
                           account.is_active ? 'Account turned off' : 'Account turned on')}>
                           {account.is_active ? 'Turn off' : 'Turn on'}
                         </button>
-                        <button className="small danger" disabled={busy} onClick={() => window.confirm(`Remove ${account.handle} from the list?`) && act(() => api.delete(`/api/social-media/accounts/${account.id}`), 'Account removed')}>Delete</button>
+                        <button className="small ghost danger" disabled={busy} aria-label={`Delete ${account.handle}`} onClick={() => window.confirm(`Remove ${account.handle} from the list? This can’t be undone.`) && act(() => api.delete(`/api/social-media/accounts/${account.id}`), 'Account removed')}>Delete</button>
                       </div>
                     )}
                   </td>
@@ -110,6 +126,8 @@ function Accounts() {
               ))}
             </tbody>
           </table>
+          </div>
+          )}
           <Drawer open={!!peek} title={peek?.handle} subtitle={peek ? PLATFORMS[peek.platform as keyof typeof PLATFORMS]?.name : ''} onClose={() => setPeek(null)}
             footer={peek && canEdit ? <button className="primary" onClick={() => { setEditing({ ...peek, profile_url: peek.profile_url || '' }); setPeek(null); }}>Edit account</button> : undefined}>
             {peek && <Facts items={[
@@ -163,7 +181,7 @@ function AccountForm({ initial, onClose, onSaved }: { initial: any; onClose: () 
         </div>
         {error && <ErrorNotice message={error} />}
         <div className="form-actions">
-          <button disabled={busy} className="primary" type="submit">Save</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary" type="submit">{busy ? 'Saving…' : 'Save'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
