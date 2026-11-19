@@ -24,15 +24,17 @@ export const currentTenantId = async (): Promise<string> => {
 };
 
 // Get the user's company_id (BIGINT) from user_roles or localStorage
+// NOTE: Must be called from client-side only (useEffect, event handlers, etc)
 export const currentCompanyId = async (): Promise<number> => {
-  // Check localStorage first (client-side only)
-  if (typeof window !== 'undefined') {
-    const saved = localStorage.getItem('selected_company_id');
-    if (saved) return parseInt(saved, 10);
-  } else {
-    // Server-side: cannot determine company_id without request context
-    throw new Error('currentCompanyId() must be called from client-side');
+  // Client-side check
+  if (typeof window === 'undefined') {
+    // Should never be called on server-side, but return fallback
+    return 0;
   }
+
+  // Check localStorage first
+  const saved = localStorage.getItem('selected_company_id');
+  if (saved) return parseInt(saved, 10);
 
   // Query user_roles if not in localStorage
   if (!companyId) {
