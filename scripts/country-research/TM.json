@@ -1,0 +1,58 @@
+{
+ "country": "TM",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 15,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 8,
+  "note": "8% resident non-state entities; 20% other residents, non-residents and petroleum-law entities (secondary, 2023-2024 sources)",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Flat 10% PIT (secondary)",
+  "social_security": [
+   {
+    "name": "Social insurance (employer)",
+    "employee_pct": null,
+    "employer_pct": 20
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none_confirmed",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/turkmenistan/corporate/other-taxes (listed in search; fetch returned 404)",
+  "https://www.healyconsultants.com/turkmenistan-company-registration/accounting-legal (search result only)",
+  "https://taxsummaries.pwc.com/turkmenistan/corporate/other-taxes (404, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/turkmenistan/individual/other-taxes (404, checked 2026-11-18)",
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/consulting/2024/dttl-tax-turkmenistanhighlights-2021.pdf (encrypted PDF, unreadable; 2021 anyway; checked 2026-11-18)"
+ ],
+ "verify_notes": "2026-11-18: no source opened successfully. Search snippets consistent: VAT 15% (Tax Code art.103), PIT 10% flat, CIT 8% resident non-state / 20% others (Deloitte 2021 snippet), social insurance 20% employer (locals). All unconfirmed for 2025-2026.",
+ "confidence": "low"
+}

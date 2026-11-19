@@ -1,0 +1,7 @@
+-- 439: Ad audiences. Applied live as 439_marketing_ad_audience + 439b_marketing_profile_keys.
+-- marketing.profile_keys(tenant, search, limit): everyone known (email, visitor, phone), newest first.
+-- marketing.profiles now reads profile_keys(…, 60).
+-- marketing.ad_audience(tenant, audience): people fitting the segment (up to 20,000), with email and
+-- phone SHA-256 hashed in the database for Meta Custom Audiences, Google Customer Match and TikTok.
+-- Unsubscribed emails are left out. Editors only.
+-- (Full SQL as applied: see the Supabase migration history for 439_marketing_ad_audience and 439b_marketing_profile_keys.)

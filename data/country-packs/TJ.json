@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "country": "TJ",
+  "name": "Tajikistan",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "TJS",
+    "languages": [
+      "tg",
+      "ru"
+    ],
+    "date_format": "DD.MM.YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Asia/Dushanbe"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": "permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1010",
+      "name": "Cash in hand (TJS)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1020",
+      "name": "Bank accounts (TJS)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1030",
+      "name": "Foreign currency accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1210",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Other receivables and advances",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Input VAT recoverable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1410",
+      "name": "Raw materials and supplies",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1420",
+      "name": "Goods for resale",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1510",
+      "name": "Property, plant and equipment at cost",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1590",
+      "name": "Accumulated depreciation of PPE",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1610",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2010",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2070",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2310",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2320",
+      "name": "Social security payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2410",
+      "name": "VAT payable (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2440",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2510",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2520",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2710",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2750",
+      "name": "Provision for employee end-of-service benefits",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3110",
+      "name": "Charter (share) capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3300",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4010",
+      "name": "Revenue from sales of goods and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4900",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5010",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6010",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6110",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6210",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7110",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7210",
+      "name": "Interest and bank charges",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8010",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax (QQS)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 15,
+          "from": "2020-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2020-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2020-01-01"
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_income",
+      "rate": null,
+      "note": "Rate not confirmed; verify Tax Code"
+    },
+    {
+      "service": "Dividends paid to non-residents",
+      "rate": null,
+      "note": "Verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "Standard CIT believed 15%; not verified. Preferential rates exist for some sectors; verify."
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "Seller TIN",
+    "Buyer TIN for B2B",
+    "Invoice serial number and date",
+    "Tax amount shown separately"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Social insurance (pension fund)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-03-08",
+      "name": "International Women's Day"
+    },
+    {
+      "date": "2027-03-21",
+      "name": "Navruz (Nowruz)"
+    },
+    {
+      "date": "2027-03-22",
+      "name": "Navruz (Nowruz) holiday"
+    },
+    {
+      "date": "2027-03-23",
+      "name": "Navruz (Nowruz) holiday"
+    },
+    {
+      "date": "2027-06-27",
+      "name": "National Unity Day"
+    },
+    {
+      "date": "2027-09-09",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-11-06",
+      "name": "Constitution Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.soliq.tj",
+    "https://www.mof.tj",
+    "https://www.nbt.tj"
+  ],
+  "verify_notes": [
+    "VAT standard rate 15% and effective date 2020-01-01 are from memory, not verified; confirm with Tax Code.",
+    "VAT registration threshold, filing frequency and reverse charge not verified.",
+    "CIT rate, threshold and sector preferences unverified.",
+    "Withholding rates for non-residents and dividends unverified.",
+    "Payroll social insurance rates and end-of-service rules unknown; not filled.",
+    "E-invoicing status unknown; no mandate assumed.",
+    "Holidays: Navruz dates fixed by Gregorian calendar, but 2027 extra days off set by government decree may differ; Eid holidays are lunar and omitted. Verify Independence/Constitution dates and any additional decree holidays.",
+    "Chart of accounts is a generic Tajik-style plan from memory; confirm codes against the official statutory chart and banking formats/IBAN usage (not confirmed)."
+  ]
+}

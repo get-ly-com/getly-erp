@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "country": "KW",
+  "name": "Kuwait",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "KWD",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.567",
+    "fiscal_year_start": "01-01",
+    "week_start": "sunday",
+    "timezone": "Asia/Kuwait"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1101",
+      "name": "Cash on hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1102",
+      "name": "Bank accounts - KWD",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1103",
+      "name": "Bank accounts - foreign currency",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1201",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1202",
+      "name": "Allowance for doubtful debts",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1251",
+      "name": "Prepayments and other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1252",
+      "name": "Input tax recoverable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1401",
+      "name": "Inventory - goods for resale",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1501",
+      "name": "Property, plant and equipment at cost",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1801",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1802",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2001",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2101",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries and wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "PIFSS social security payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2201",
+      "name": "Output tax payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Income tax payable (KFAS/NLST/Zakat)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "End of service indemnity provision",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and employee benefits",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "NO_VAT",
+      "name": "No national VAT/GST in force in Kuwait",
+      "kind": "sales_tax",
+      "rates": [],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Kuwait withholds tax on payments to non-residents for certain services/royalties; rate not verified - confirm with Kuwait Tax Authority"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 15,
+    "threshold": null,
+    "note": "Kuwait Foreign Tax Law: 15% on foreign-owned/listed-entity profits; Kuwaiti/GCC shareholders taxed via NLST/Zakat (1% Zakat / 2.5% KFAS / NLST 2.5% for listed companies). Verify applicability."
+  },
+  "einvoicing": {
+    "mandate": "none",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller name and address",
+    "invoice date and sequential number",
+    "buyer name",
+    "description and quantity of goods/services",
+    "total amount in KWD"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "PIFSS (Kuwaiti nationals only)",
+        "employer_pct": 11.5,
+        "employee_pct": 10.5
+      }
+    ],
+    "end_of_service": "Indemnity: 15 days' pay per year for first 5 years, 30 days' pay per year thereafter (expatriates; verify)",
+    "income_tax": "none"
+  },
+  "holidays": [
+    {
+      "date": "2027-02-25",
+      "name": "National Day"
+    },
+    {
+      "date": "2027-02-26",
+      "name": "Liberation Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "SWIFT MT103",
+      "SWIFT MT940 (statements)"
+    ],
+    "iban": true
+  },
+  "sources": [
+    "https://www.mof.gov.kw",
+    "https://www.tax.gov.kw",
+    "https://www.pifss.gov.kw"
+  ],
+  "verify_notes": [
+    "x"
+  ]
+}
