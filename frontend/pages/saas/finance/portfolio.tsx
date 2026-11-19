@@ -125,6 +125,20 @@ function PortfolioApp() {
         <Stat label="Volatility" value={pct(r.vol)} note={`Sharpe ${r.sharpe.toFixed(2)} · beta ${r.beta.toFixed(2)}`} />
       </div>
 
+      {(() => {
+        const drifting = a.allocation.filter((x) => x.target && Math.abs(x.drift) > 5);
+        const worst = a.rows.filter((h) => h.unrealisedPct < -15);
+        return (drifting.length > 0 || worst.length > 0) && (
+          <div className={`card ${s.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul>
+              {drifting.length > 0 && <li>{drifting.map((x) => `${CLASS_LABEL[x.asset_class]} ${pct(x.drift, 1, true)}`).join(', ')} off target. See “To get back on target” for the trades.</li>}
+              {worst.length > 0 && <li>{worst.map((h) => h.symbol).join(', ')} {worst.length === 1 ? 'is' : 'are'} down more than 15% on cost. Review the reason for holding.</li>}
+            </ul>
+          </div>
+        );
+      })()}
+
       <Tabs<View> value={view} onChange={setView} options={[
         { id: 'overview', label: 'Overview' }, { id: 'holdings', label: 'Holdings' },
         { id: 'performance', label: 'Performance' }, { id: 'trades', label: 'Trades' }
