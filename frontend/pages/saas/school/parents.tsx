@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -101,7 +102,7 @@ function ParentsApp() {
         </div>
         {list && <button className="primary" onClick={() => open()}>Add parent</button>}
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
       {!list ? (error ? null : <SkeletonTable rows={4} columns={4} />) : list.length === 0 ? (
         <div className="card"><EmptyState icon="contact" title="No parents yet" line="Add a parent, pick their children, then send them their link." action={{ label: 'Add parent', onClick: () => open() }} /></div>
       ) : (

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import SchoolNav from '@/components/SchoolNav';
 import { toast } from '@/components/Toast';
@@ -48,7 +49,7 @@ function SeatingApp() {
         <div><h1>Exam seating and admit cards</h1><p className="muted">Choose the exam, the classes sitting it and the rooms. Seats are filled room by room, alternating classes so that neighbours are from different classes.</p></div>
         {plan && plan.seats.length > 0 && <button className="primary" onClick={() => window.print()}>Print</button>}
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
       <section className="card stack no-print">
         <label>Exam<select value={exam} onChange={(e) => setExam(e.target.value)}><option value="">Choose an exam</option>{exams.map((x: any) => <option key={x.id} value={x.id}>{x.term ? `${x.term}: ` : ''}{x.name}</option>)}</select></label>
         {exam && setup?.can_admin && (

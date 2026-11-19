@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Segmented from '@/components/ui/Segmented';
 import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -120,9 +121,11 @@ function RecruitmentApp() {
           ) : (
             <>
               <div className="report-filters">
-                <div className="tabs" role="tablist">
-                  <button role="tab" aria-selected={show === 'open'} className={show === 'open' ? 'active' : ''} onClick={() => setShow('open')}>Open and draft</button>
-                  <button role="tab" aria-selected={show === 'all'} className={show === 'all' ? 'active' : ''} onClick={() => setShow('all')}>All jobs</button>
+                <div>
+                  <Segmented label="Show jobs" size="sm" value={show} onChange={setShow} options={[
+                    { value: 'open', label: `Open and draft ${jobs.filter((job) => job.status !== 'closed').length}` },
+                    { value: 'all', label: `All jobs ${jobs.length}` }
+                  ]} />
                 </div>
               </div>
               <p className="sr-only" role="status" aria-live="polite">{`${shown.length} ${shown.length === 1 ? 'job' : 'jobs'} shown`}</p>

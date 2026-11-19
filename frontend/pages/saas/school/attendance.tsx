@@ -1,4 +1,5 @@
 import { useRouter } from 'next/router';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -83,7 +84,7 @@ function AttendanceApp() {
           <p className="muted">Mark the register for a class. Mark everyone present in one click, then change the few who are away.</p>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
 
       {overview && overview.classes.length === 0 ? (
         <div className="card"><EmptyState icon="docs" title="No classes yet" line="Add a class and its students first." action={{ label: 'Go to classes', href: '/saas/school' }} /></div>

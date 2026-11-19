@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -46,7 +47,7 @@ function ExamCardApp() {
         <Link href="/saas/school/exams">Back to exams</Link>
         <button className="primary" onClick={() => window.print()}>Print</button>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
       {!card ? (error ? null : <SkeletonTable rows={6} columns={5} />) : (
         <article className="card stack">
           <header>

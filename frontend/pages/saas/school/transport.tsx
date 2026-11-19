@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -72,7 +73,7 @@ function TransportApp() {
           </div>
         )}
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
       {!data ? (error ? null : <SkeletonTable rows={5} columns={4} />) : (
         <>
           <div className="stats">

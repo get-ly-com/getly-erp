@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -114,7 +115,7 @@ function ExamsApp() {
           </div>
         )}
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
       {setup && (
         <p className="muted small">Grade scale: {setup.bands.length ? setup.bands.map((b) => `${b.grade} from ${Number(b.min_percent)}%`).join(', ') : 'the built-in A to F scale (A from 90%, B 80%, C 70%, D 60%, E 50%). Set your own with Grade scale.'}</p>
       )}

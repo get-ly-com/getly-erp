@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -67,7 +68,7 @@ function ReportCardsApp() {
           <p className="muted">Enter marks subject by subject. Each student’s card adds up every subject for the term, with their attendance.</p>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
       {!overview ? (error ? null : <SkeletonTable rows={5} columns={4} />) : missing ? (
         <div className="card"><EmptyState icon="docs" title="Set up classes, terms and subjects first" line="Report cards need at least one class, one term and one subject." action={{ label: 'Go to classes', href: '/saas/school' }} /></div>
       ) : (

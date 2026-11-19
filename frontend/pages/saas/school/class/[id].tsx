@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -99,7 +100,7 @@ function ClassApp() {
   return (
     <div className="stack">
       <SchoolNav />
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
       {!klass ? (error ? null : <SkeletonTable rows={6} columns={4} />) : (
         <>
           <div className="page-head">
