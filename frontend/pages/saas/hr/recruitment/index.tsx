@@ -162,7 +162,7 @@ function RecruitmentApp() {
               <h2 style={{ margin: 0 }}>Coming up</h2>
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>When</th><th>Who</th><th>Job</th><th /></tr></thead>
+                  <thead><tr><th>When</th><th>Who</th><th>Job</th><th><span className="sr-only">Actions</span></th></tr></thead>
                   <tbody>
                     {data.upcoming.map((row: any) => (
                       <tr key={row.id}>

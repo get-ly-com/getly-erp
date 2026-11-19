@@ -82,7 +82,7 @@ function ReportCardsApp() {
             <>
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>Roll</th><th>Student</th><th>Marks</th><th>Grade</th><th>Comment</th><th /></tr></thead>
+                  <thead><tr><th>Roll</th><th>Student</th><th>Marks</th><th>Grade</th><th>Comment</th><th><span className="sr-only">Actions</span></th></tr></thead>
                   <tbody>
                     {rows.map((r) => (
                       <tr key={r.contact_id}>

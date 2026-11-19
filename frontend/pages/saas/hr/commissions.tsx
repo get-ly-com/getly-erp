@@ -74,7 +74,7 @@ function CommissionsApp() {
             {data.staff.length === 0 ? <EmptyState compact icon="hr" title="No commissionable sales in this period" line="Sales rung up in the shop or till, van sales and bookings show here." /> : (
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>Person</th><th className="num">Sales</th><th className="num">Commission</th><th>Statement</th><th /></tr></thead>
+                  <thead><tr><th>Person</th><th className="num">Sales</th><th className="num">Commission</th><th>Statement</th><th><span className="sr-only">Actions</span></th></tr></thead>
                   <tbody>
                     {data.staff.map((s: any) => (
                       <Fragment key={s.user_id}>
@@ -110,7 +110,7 @@ function CommissionsApp() {
               {data.rules.length === 0 ? <p className="muted">No rules yet, so nobody earns commission.</p> : (
                 <div className="table-wrap">
                   <table>
-                    <thead><tr><th>Who</th><th>Covers</th><th className="num">Rate</th><th>Status</th><th /></tr></thead>
+                    <thead><tr><th>Who</th><th>Covers</th><th className="num">Rate</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
                     <tbody>
                       {data.rules.map((r: any) => (
                         <tr key={r.id}>
@@ -132,7 +132,7 @@ function CommissionsApp() {
               <p className="muted small">Locked-in statements. Pay them through payroll or a bank transfer, then mark them paid here.</p>
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>Person</th><th>Period</th><th className="num">Amount</th><th>Status</th><th /></tr></thead>
+                  <thead><tr><th>Person</th><th>Period</th><th className="num">Amount</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
                   <tbody>
                     {data.statements.map((s: any) => (
                       <tr key={s.id}>

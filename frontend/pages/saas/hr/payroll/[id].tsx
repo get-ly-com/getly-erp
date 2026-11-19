@@ -141,7 +141,7 @@ function PayRunApp() {
         </div>
       </div>
 
-      {error && <ErrorNotice message={error} />}
+      {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
 
       <div className="stats">
         <div className="card"><div className="stat-label">Gross pay</div><div className="stat-value">{money(run.gross)}</div></div>
@@ -160,7 +160,7 @@ function PayRunApp() {
         <table>
           <thead>
             <tr><th>Person</th><th className="num">Hours</th><th className="num">Base pay</th><th className="num">Unpaid leave</th><th className="num">Additions</th>
-              <th className="num">Gross</th><th className="num">Deductions</th><th className="num">Take-home</th><th className="num">Employer</th><th /></tr>
+              <th className="num">Gross</th><th className="num">Deductions</th><th className="num">Take-home</th><th className="num">Employer</th><th><span className="sr-only">Actions</span></th></tr>
           </thead>
           <tbody>
             {run.lines.map((line: any) => (

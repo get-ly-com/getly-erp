@@ -139,7 +139,7 @@ function ExamsApp() {
             <>
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>Roll</th><th>Student</th><th>Marks</th><th>Absent</th><th>Grade</th><th>Comment</th><th /></tr></thead>
+                  <thead><tr><th>Roll</th><th>Student</th><th>Marks</th><th>Absent</th><th>Grade</th><th>Comment</th><th><span className="sr-only">Actions</span></th></tr></thead>
                   <tbody>
                     {sheet.rows.map((r) => (
                       <tr key={r.contact_id}>
@@ -188,7 +188,7 @@ function ExamsApp() {
             <p className="muted small">Each grade starts at its lowest percent. The lowest grade must start at 0%.</p>
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Grade</th><th>From %</th><th>Remark</th><th /></tr></thead>
+                <thead><tr><th>Grade</th><th>From %</th><th>Remark</th><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>
                   {scale.map((b, i) => (
                     <tr key={i}>

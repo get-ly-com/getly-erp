@@ -220,8 +220,8 @@ function ClaimTable({ rows, onReceipt, actions, select }: {
     <table>
       <thead>
         <tr>
-          {select && <th />}
-          <th>Receipt</th><th>Person</th><th>For</th><th>Date</th><th className="num">Amount</th><th>Status</th>{actions && <th />}
+          {select && <th><span className="sr-only">Actions</span></th>}
+          <th>Receipt</th><th>Person</th><th>For</th><th>Date</th><th className="num">Amount</th><th>Status</th>{actions && <th><span className="sr-only">Actions</span></th>}
         </tr>
       </thead>
       <tbody>

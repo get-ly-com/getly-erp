@@ -136,7 +136,7 @@ function ReferralsApp() {
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Candidate</th><th>Job</th>{data.is_manager && <th>Referred by</th>}<th>Status</th><th className="num">Bonus</th><th /></tr></thead>
+            <thead><tr><th>Candidate</th><th>Job</th>{data.is_manager && <th>Referred by</th>}<th>Status</th><th className="num">Bonus</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.id}>

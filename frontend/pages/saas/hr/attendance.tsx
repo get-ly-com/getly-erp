@@ -266,7 +266,7 @@ function AttendanceApp() {
               action={{ label: 'Add time', onClick: () => setEditing({}) }} />
           ) : (
             <table>
-              <thead><tr><th>Day</th><th>In</th><th>Out</th><th className="num">Break</th><th className="num">Hours</th><th>How</th><th>Status</th><th>Note</th><th /></tr></thead>
+              <thead><tr><th>Day</th><th>In</th><th>Out</th><th className="num">Break</th><th className="num">Hours</th><th>How</th><th>Status</th><th>Note</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {entries.map((entry) => (
                   <tr key={entry.id}>

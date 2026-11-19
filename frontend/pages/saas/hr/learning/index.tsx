@@ -114,7 +114,7 @@ function Mine({ mine }: { mine: any }) {
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Course</th><th>Due</th><th>Progress</th><th /></tr></thead>
+            <thead><tr><th>Course</th><th>Due</th><th>Progress</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {mine.assignments.map((row: any) => (
                 <tr key={row.id}>
@@ -138,7 +138,7 @@ function Mine({ mine }: { mine: any }) {
           <h2 style={{ margin: 0 }}>My certificates</h2>
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Course</th><th>Number</th><th>Issued</th><th>Expires</th><th /></tr></thead>
+              <thead><tr><th>Course</th><th>Number</th><th>Issued</th><th>Expires</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {mine.certificates.map((row: any) => (
                   <tr key={row.id}>

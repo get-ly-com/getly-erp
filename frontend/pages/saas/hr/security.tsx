@@ -97,7 +97,7 @@ function Roster({ data, onDone }: { data: any; onDone: () => void }) {
         <p className="muted small">Showing {data.from} to {data.to}.</p>
         {data.shifts.length === 0 ? <EmptyState compact icon="inbox" title="No shifts in this period" /> : (
           <div className="table-wrap"><table>
-            <thead><tr><th>Guard</th><th>Site</th><th>Planned</th><th>Actual</th><th /></tr></thead>
+            <thead><tr><th>Guard</th><th>Site</th><th>Planned</th><th>Actual</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>{data.shifts.map((s: any) => {
               const mine = data.can_manage || s.employee_id === data.me;
               return (
@@ -136,7 +136,7 @@ function Sites({ data, onDone }: { data: any; onDone: () => void }) {
       <section className="card">
         {data.sites.length === 0 ? <EmptyState compact icon="inbox" title="No sites yet" /> : (
           <div className="table-wrap"><table>
-            <thead><tr><th>Site</th><th>Client</th><th className="num">Rate per guard-hour</th><th className="num">Worked, not billed</th><th /></tr></thead>
+            <thead><tr><th>Site</th><th>Client</th><th className="num">Rate per guard-hour</th><th className="num">Worked, not billed</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>{data.sites.map((s: any) => (
               <tr key={s.id}><td>{s.name}<div className="muted small">{s.address || ''}</div></td><td>{s.client}</td><td className="num">{amount(s.hourly_rate, data.currency)}</td><td className="num">{Number(s.unbilled_hours).toFixed(2)} h</td>
                 <td>{data.can_manage && Number(s.unbilled_hours) > 0 && <button type="button" className="small" disabled={busy} onClick={() => bill(s)}>Invoice client</button>}</td></tr>
@@ -245,7 +245,7 @@ function Incidents({ data, onDone }: { data: any; onDone: () => void }) {
       <section className="card">
         {data.incidents.length === 0 ? <EmptyState compact icon="paid" title="No incidents" /> : (
           <div className="table-wrap"><table>
-            <thead><tr><th>When</th><th>Site</th><th>What</th><th>Severity</th><th>Status</th><th /></tr></thead>
+            <thead><tr><th>When</th><th>Site</th><th>What</th><th>Severity</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>{data.incidents.map((i: any) => (
               <tr key={i.id}><td>{when(i.occurred_at)}</td><td>{i.site}</td><td>{i.title}<div className="muted small">{i.details || ''}</div>{i.closed_note && <div className="muted small">Closed: {i.closed_note}</div>}</td>
                 <td><span className={`badge ${i.severity === 'high' ? 'overdue' : i.severity === 'medium' ? 'pending' : ''}`}>{i.severity}</span></td><td>{i.status === 'open' ? 'Open' : 'Closed'}</td>

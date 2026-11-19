@@ -165,7 +165,7 @@ function EmployeeApp() {
         </div>
       </header>
 
-      {error && <ErrorNotice message={error} />}
+      {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
 
       <div className="tabs" role="tablist" aria-label="Sections">
         {tabs.map((row) => (
@@ -449,7 +449,7 @@ function EmployeeDocuments({ employee, manager }: { employee: any; manager: bool
           line={manager ? 'Keep contracts, IDs and certificates here, private to this person and admins.' : 'Contracts and certificates an admin adds show up here.'} />
       )}
       {documents && documents.length > 0 && <table>
-        <thead><tr><th>Name</th><th>Type</th><th className="num">Size</th><th>Added</th><th /></tr></thead>
+        <thead><tr><th>Name</th><th>Type</th><th className="num">Size</th><th>Added</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {documents.map((doc) => (
             <tr key={doc.id}>

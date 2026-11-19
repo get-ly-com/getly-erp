@@ -238,7 +238,7 @@ function LeaveApp() {
             action={askable.length ? { label: 'Request leave', onClick: () => setAsking(true) } : undefined} />
         ) : (
           <table>
-            <thead><tr><th>Person</th><th>Dates</th><th>Type</th><th className="num">Days</th><th>Reason</th><th>Status</th><th /></tr></thead>
+            <thead><tr><th>Person</th><th>Dates</th><th>Type</th><th className="num">Days</th><th>Reason</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {history.map((row) => (
                 <tr key={row.id}>

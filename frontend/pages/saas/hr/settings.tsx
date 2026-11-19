@@ -80,7 +80,7 @@ function SettingsApp() {
     <div className="stack">
       <HrNav />
       <h1>HR settings</h1>
-      {error && <ErrorNotice message={error} />}
+      {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
 
       <form className="card" onSubmit={saveRates}>
         <h2>Payroll rates</h2>
@@ -104,7 +104,7 @@ function SettingsApp() {
       <div className="card table-wrap">
         <h2>Leave types</h2>
         <table>
-          <thead><tr><th>Name</th><th className="num">Days a year</th><th className="num">Carry over</th><th>Paid</th><th>In use</th><th /></tr></thead>
+          <thead><tr><th>Name</th><th className="num">Days a year</th><th className="num">Carry over</th><th>Paid</th><th>In use</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {types.map((row) => (
               <tr key={row.id}>
@@ -138,14 +138,14 @@ function SettingsApp() {
       <div className="card table-wrap">
         <h2>Company holidays</h2>
         <table>
-          <thead><tr><th>Date</th><th>Name</th><th /></tr></thead>
+          <thead><tr><th>Date</th><th>Name</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {holidays.length === 0 && <tr><td colSpan={3} className="empty">No holidays yet</td></tr>}
             {holidays.map((row) => (
               <tr key={row.id}>
                 <td>{formatDate(row.holiday_date)}</td>
                 <td>{row.name}</td>
-                <td><div className="row-actions"><button className="danger" onClick={() => run(() => api.delete(`/api/hr/holidays/${row.id}`))}>Remove</button></div></td>
+                <td><div className="row-actions"><button className="danger" aria-label={`Remove holiday ${row.name || ''}`} onClick={() => window.confirm(`Remove the holiday ${row.name || ''}? It stops counting as a day off.`) && run(() => api.delete(`/api/hr/holidays/${row.id}`))}>Remove</button></div></td>
               </tr>
             ))}
           </tbody>
@@ -165,7 +165,7 @@ function SettingsApp() {
       <div className="card table-wrap">
         <h2>Departments</h2>
         <table>
-          <thead><tr><th>Name</th><th /></tr></thead>
+          <thead><tr><th>Name</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {departments.length === 0 && <tr><td colSpan={2} className="empty">No departments yet</td></tr>}
             {departments.map((row) => (
@@ -357,7 +357,7 @@ function ExpenseCategories() {
       <h2>Expense categories</h2>
       {error && <ErrorNotice message={error} onRetry={() => load()} />}
       <table>
-        <thead><tr><th>Name</th><th>Books to</th><th>In use</th><th /></tr></thead>
+        <thead><tr><th>Name</th><th>Books to</th><th>In use</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {rows.map((row) => (
             <tr key={row.id}>
@@ -422,7 +422,7 @@ function Checklists() {
       <h2>Onboarding and offboarding checklists</h2>
       {error && <ErrorNotice message={error} onRetry={() => load()} />}
       <table>
-        <thead><tr><th>Name</th><th>For</th><th className="num">Steps</th><th /></tr></thead>
+        <thead><tr><th>Name</th><th>For</th><th className="num">Steps</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {rows.length === 0 && <tr><td colSpan={4} className="empty">No checklists yet</td></tr>}
           {rows.map((row) => (

@@ -204,7 +204,7 @@ function RulesApp() {
       ) : tab === 'people' ? (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Person</th><th>Rule pack</th><th className="num">Basic a month</th><th className="num">Allowances</th><th>Bank</th><th /></tr></thead>
+            <thead><tr><th>Person</th><th>Rule pack</th><th className="num">Basic a month</th><th className="num">Allowances</th><th>Bank</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {people.map((row) => {
                 const profile = row.profile;
@@ -383,7 +383,7 @@ function PackForm({ pack, onClose, onSaved }: { pack: any; onClose: () => void; 
             <h3>Annuities for people who joined GOSI from 3 July 2024</h3>
             <p className="muted small" style={{ margin: 0 }}>Each side pays this rate from the date shown. The rate for a month is the latest step on or before its first day.</p>
             <table className={s.rowsTable}>
-              <thead><tr><th>From</th><th>Each side (%)</th><th /></tr></thead>
+              <thead><tr><th>From</th><th>Each side (%)</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {list('gosi.new_law').map((row, i) => (
                   <tr key={i}>
@@ -403,7 +403,7 @@ function PackForm({ pack, onClose, onSaved }: { pack: any; onClose: () => void; 
             <h3>Income tax bands, England, Wales and Northern Ireland ({params.tax_year})</h3>
             <p className="muted small" style={{ margin: 0 }}>Taxable pay after the personal allowance, for a year. Worked out a month at a time (month 1 basis).</p>
             <table className={s.rowsTable}>
-              <thead><tr><th>Up to (GBP, blank for no limit)</th><th>Rate (%)</th><th /></tr></thead>
+              <thead><tr><th>Up to (GBP, blank for no limit)</th><th>Rate (%)</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {list('income_tax.bands').map((row, i) => (
                   <tr key={i}>
@@ -603,7 +603,7 @@ function CompanyForm({ company, onSaved }: { company: any; onSaved: () => void }
         The first approved run books everything built up so far; after that each run books the month&apos;s change. It goes to End of Service
         Benefits (6220) and End of Service Provision (2450), which are added to your accounts if needed. See it in <Link href="/saas/accounting">Accounting</Link>.
       </p>
-      {error && <ErrorNotice message={error} />}
+      {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
       <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div>
     </form>
   );

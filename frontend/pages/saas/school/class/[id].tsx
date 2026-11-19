@@ -121,7 +121,7 @@ function ClassApp() {
           ) : (
             <div className="card table-wrap">
               <table>
-                <thead><tr><th>Roll</th><th>Student</th><th>Contact</th>{klass.can_admin && <><th>Fees paid by</th><th>Balance</th><th /></>}</tr></thead>
+                <thead><tr><th>Roll</th><th>Student</th><th>Contact</th>{klass.can_admin && <><th>Fees paid by</th><th>Balance</th><th><span className="sr-only">Actions</span></th></>}</tr></thead>
                 <tbody>
                   {klass.students.map((s) => (
                     <tr key={s.contact_id}>

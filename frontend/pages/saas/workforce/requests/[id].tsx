@@ -155,7 +155,7 @@ function RequestApp() {
         )}
       </div>
 
-      <ErrorNotice message={error} />
+      <ErrorNotice message={error} onRetry={() => window.location.reload()} />
 
       {(request.description || request.skills?.length > 0) && (
         <section className="card stack" aria-label="About the role">
@@ -235,7 +235,7 @@ function RequestApp() {
           ) : (
             <div className="card table-wrap">
               <table>
-                <thead><tr><th>Sent to</th><th>Made</th><th>Candidates</th><th>Link</th><th /></tr></thead>
+                <thead><tr><th>Sent to</th><th>Made</th><th>Candidates</th><th>Link</th><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>
                   {invites.map((row) => (
                     <tr key={row.id}>
