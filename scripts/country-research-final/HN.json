@@ -1,0 +1,61 @@
+{
+  "country": "Honduras",
+  "country_code": "HN",
+  "tax_data": {
+    "vat": {
+      "rate": "15%",
+      "rate_name": "Sales Tax",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    },
+    "cit": {
+      "rate": "25%",
+      "surcharge": "5% on net taxable income exceeding HNL 1,000,000",
+      "effective_top_rate": "30%",
+      "minimum_income_tax": "1% of gross income (for entities over HNL 1 billion)",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries, Deloitte Tax Highlights 2026"
+    },
+    "payroll_tax": {
+      "employer_ihss_health_maternity": "5%",
+      "employer_ihss_disability_old_age_death": "3.5% to 4%",
+      "employer_rap_housing": "1.5%",
+      "employer_infop_training": "1%",
+      "total_employer_contribution": "Approximately 10.5% to 11.5%",
+      "ihss_base_cap": "HNL 10,331.70 monthly",
+      "confidence": "medium",
+      "source": "Multiple secondary sources (Rivermate, Playroll, ActivPayroll); not confirmed in PwC summaries"
+    },
+    "withholding_tax": {
+      "dividends": "10%",
+      "interest": "10%",
+      "royalties": "25%",
+      "applies_to": "Both residents and non-residents",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    },
+    "e_invoicing": {
+      "required": "Not established",
+      "confidence": "low",
+      "notes": "No e-invoicing mandate confirmed in search results"
+    },
+    "threshold": {
+      "cit_minimum_income_trigger": "HNL 1,000,000 for surcharge; HNL 1,000,000,000 for alternative minimum tax",
+      "confidence": "high",
+      "source": "PwC, Deloitte"
+    },
+    "reverse_charge": {
+      "applicable": "Not established",
+      "confidence": "low",
+      "notes": "No reverse charge rules documented"
+    },
+    "filing_frequency": {
+      "cit_return_and_final_payment": "Annually, due 30 April",
+      "cit_advance_payments": "Quarterly",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    }
+  },
+  "last_updated": "2026-11-16",
+  "research_notes": "Honduras CIT is 25% with a 5% solidarity surcharge on income exceeding HNL 1M (effective 30% top rate). VAT is 15%. Payroll contributions are approximately 10.5-11.5% employer cost. Withholding taxes: 10% on dividends/interest, 25% on royalties. Filing deadline is 30 April annually, with quarterly advance payments."
+}

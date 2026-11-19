@@ -1,0 +1,62 @@
+{
+ "country": "GE",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 18,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "exempt"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": "GEL 100,000 in any 12 months"
+  }
+ ],
+ "corporate_tax": {
+  "rate": 15,
+  "note": "Estonian model: 15% on grossed-up distributed profit; retained profit untaxed. Commercial banks, credit unions, microfinance and loan providers 20% from 1 Jan 2023.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Flat PIT 20% withheld by employer on gross salary.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Funded pension (state adds 2%/1% by salary band)",
+    "employee_pct": 2,
+    "employer_pct": 2
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/georgia/corporate/other-taxes (VAT 18%, GEL 100,000 threshold, PIT 20% withholding; reviewed 2026-09-02, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/georgia/corporate/taxes-on-corporate-income (15% distributed profit, banks 20%; checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/georgia/individual/other-taxes (pension 2%+2%+state; no other social security; checked 2026-11-18)"
+ ],
+ "verify_notes": "Confirmed (PwC 2026): VAT 18%, threshold, CIT 15%/20% banks, PIT 20%, pension 2%/2%. VAT filing frequency and reverse charge not confirmed (null). Withholding taxes not researched (empty). No official rs.ge page opened.",
+ "confidence": "high"
+}

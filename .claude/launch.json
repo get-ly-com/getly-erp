@@ -1,0 +1,1 @@
+{ "version": "0.0.1", "configurations": [ { "name": "finance-ux", "runtimeExecutable": "npx", "runtimeArgs": ["next", "dev", "frontend", "-p", "3107"], "port": 3107 } ] }
