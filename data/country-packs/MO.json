@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "country": "MO",
+  "name": "Macao",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "MOP",
+    "languages": [
+      "zh",
+      "pt",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Asia/Macau"
+  },
+  "gaap": {
+    "framework": "Macao Financial Reporting Standards (based on IFRS)",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "11",
+      "name": "Cash and bank balances",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "12",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "13",
+      "name": "Other receivables and prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "14",
+      "name": "Input tax recoverable (IVA)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "15",
+      "name": "Inventories",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "16",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "17",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "18",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "21",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "22",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "23",
+      "name": "Salaries and wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "24",
+      "name": "Social security payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "25",
+      "name": "Output VAT payable (IVA)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "26",
+      "name": "Profits tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "27",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "28",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "29",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "30",
+      "name": "Provision for end-of-service / severance",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "31",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "32",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "41",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "42",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "51",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "61",
+      "name": "Administrative and general expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "62",
+      "name": "Staff costs and salaries",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "63",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "71",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "72",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "81",
+      "name": "Profits tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "IVA",
+      "name": "Consumption Tax (Imposto de Consumo)",
+      "kind": "other",
+      "rates": [],
+      "registration_threshold": null,
+      "reverse_charge_b2b": null,
+      "filing_frequency": null
+    },
+    {
+      "code": "IVA-NONE",
+      "name": "No national VAT/GST",
+      "kind": "sales_tax",
+      "rates": [],
+      "registration_threshold": null,
+      "reverse_charge_b2b": null,
+      "filing_frequency": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "professional_services_non_resident",
+      "rate": null,
+      "note": "Macao has a complementary tax (imposto complementar) on individual income and a 12% withholding on certain payments to non-residents; rate unverified"
+    },
+    {
+      "service": "royalties_non_resident",
+      "rate": null,
+      "note": "Unverified"
+    },
+    {
+      "service": "interest_non_resident",
+      "rate": null,
+      "note": "Unverified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "Profits tax (imposto profissional / lucros): progressive rates for sizeable profits, typically 12% on first MOP 600,000 and 15% above; verify current rates and exemption thresholds"
+  },
+  "einvoicing": {
+    "mandate": "none",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller name and address",
+    "seller tax registration number",
+    "invoice date and sequential number",
+    "buyer name and address for B2B",
+    "description, quantity, unit price",
+    "amount of consumption tax if applicable"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Social Security Fund (Fundo de Segurança Social)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "Complementary tax (imposto complementar) on employment income, progressive; verify"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-07-01",
+      "name": "Macao SAR Establishment Day"
+    },
+    {
+      "date": "2027-10-01",
+      "name": "National Day of the PRC"
+    },
+    {
+      "date": "2027-12-20",
+      "name": "Macao SAR Establishment Day (Handover Anniversary)"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.dsf.gov.mo",
+    "https://www.dsf.gov.mo/en/tax/consumption-tax",
+    "https://www.dsaj.gov.mo",
+    "https://www.gcs.gov.mo"
+  ],
+  "verify_notes": [
+    "Macao has no VAT/GST; it levies a Consumption Tax (imposto de consumo) on specific goods/services only (e.g. alcohol, tobacco, fuel, vehicles, hotel/entertainment). Model set as kind 'other' with empty rates; confirm whether the pack should use 'sales_tax' with rates [].",
+    "Consumption tax rates and goods list not captured; rates left empty pending verification.",
+    "Profits tax rates, thresholds and exemptions unverified; values left null.",
+    "Withholding rates for non-resident payments unverified; left null.",
+    "Payroll: social security contribution rates and end-of-service treatment unverified; left null.",
+    "Holidays: Chinese New Year, Ching Ming, Buddha's Birthday, Tuen Ng, Mid-Autumn, Chung Yeung are lunar/solar-term based and omitted. Lunar New Year, Ching Ming etc. not fixed dates. Verify 2027 government gazette list, including 2027-12-20 vs 12-19 handling.",
+    "Invoice requirements and e-invoicing status are unverified; mandate set to 'none' pending confirmation.",
+    "Banking formats and IBAN usage unverified (IBAN usage set false, payment formats empty)."
+  ]
+}

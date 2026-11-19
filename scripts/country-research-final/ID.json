@@ -1,0 +1,67 @@
+{
+  "country": "Indonesia",
+  "country_code": "ID",
+  "tax_data": {
+    "vat": {
+      "rate_standard": "12%",
+      "rate_luxury_goods": "12%",
+      "rate_effective_most_goods": "11% (under PMK-131)",
+      "prior_rate": "10%",
+      "effective_date": "1 January 2025",
+      "confidence": "high",
+      "source": "PwC Pocket Tax Book 2026, PwC TaxFlash 2025"
+    },
+    "cit": {
+      "rate": "22%",
+      "reduced_from": "25% (under Law No. 6 of 2023)",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries, PwC Pocket Tax Book 2026"
+    },
+    "payroll_tax": {
+      "employer_contributions": "Established but specific rates vary by program",
+      "programs": ["Health/maternity", "Work accident/disability", "Old-age pension", "Death benefits"],
+      "notes": "Rates depend on employee salary level and employer size. Exact percentages require reference to current BPJS/Jamsostek schedules",
+      "confidence": "medium",
+      "source": "PwC Pocket Tax Book 2026 (details not extracted)"
+    },
+    "withholding_tax": {
+      "resident_dividends": "10% or exempt (individuals)",
+      "resident_dividends_corporates": "Exempt or 10%",
+      "resident_interest": "15%",
+      "resident_royalties": "15%",
+      "non_resident": "20% (on all three: dividends, interest, royalties)",
+      "article_23_income": "Various rates per article",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries, PwC Pocket Tax Book 2026"
+    },
+    "e_invoicing": {
+      "required": true,
+      "mandate_origin": "Mandatory for VAT-registered businesses (PKP) since 1 July 2016",
+      "system_name": "e-Faktur",
+      "january_2025_change": "Coretax platform became mandatory (all PKP must transition by 31 December 2025, except large PKP using H2H or Desktop)",
+      "channels": ["Coretax (web/app)", "e-Faktur Desktop", "e-Faktur Host-to-Host (H2H)"],
+      "confidence": "high",
+      "source": "PwC TaxFlash 2025-01 and 2025-02, Fiscal Requirements, Basware"
+    },
+    "threshold": {
+      "vat_registration_trigger": "Estimated at IDR 4.7 billion in annual sales (not confirmed in official sources)",
+      "confidence": "low",
+      "source": "Invopop, Cloudbeds (vendor sites - not authoritative)"
+    },
+    "reverse_charge": {
+      "applicable": "Limited scope; reverse charge principles apply to imports and some specific transactions",
+      "confidence": "medium",
+      "notes": "Specific reverse charge rules require reference to DGT (Direktorat Jenderal Pajak) regulations"
+    },
+    "filing_frequency": {
+      "cit_return": "Due by end of fourth month after book year-end",
+      "cit_advance_payments": "Monthly, by 15th of following month",
+      "vat_return": "Monthly (standard); may vary for non-PKP",
+      "vat_payment": "Due last day of month following delivery of taxable item",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    }
+  },
+  "last_updated": "2026-11-16",
+  "research_notes": "Indonesia increased VAT from 10% to 12% effective 1 January 2025, though most goods face 11% under PMK-131. CIT is 22% (reduced from 25% in 2023). E-invoicing (e-Faktur) has been mandatory for VAT-registered businesses since 2016; Coretax platform became mandatory in January 2025 with full transition by 31 Dec 2025. Monthly VAT and withholding tax filings. CIT return due by end of 4th month after year-end."
+}

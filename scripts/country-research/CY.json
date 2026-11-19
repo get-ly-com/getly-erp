@@ -1,0 +1,77 @@
+{
+ "country": "CY",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax (FPA)",
+   "rates": [
+    {
+     "from": null,
+     "rate": 19,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 9,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 5,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 3,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": true,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 15,
+  "note": "15% from 1 Jan 2026 (12.5% through 31 Dec 2025).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Progressive PIT; brackets not researched. Social insurance ceiling EUR 68,904 (2026). GESY capped at EUR 180,000.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Social Insurance",
+    "employee_pct": 8.8,
+    "employer_pct": 8.8
+   },
+   {
+    "name": "General Health System (GESY)",
+    "employee_pct": 2.65,
+    "employer_pct": 2.9
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates (VAT 19%, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/quick-charts/corporate-income-tax-cit-rates (CIT 15% from 2026, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/cyprus/individual/other-taxes (SI 8.8%/8.8%, GESY, reduced VAT 9/5/3, checked 2026-11-18)"
+ ],
+ "verify_notes": "Core figures from PwC. Employer Redundancy, HRDA, Social Cohesion funds not confirmed, omitted. Reverse charge assumed as EU member. Threshold, filing frequency, WHT not confirmed.",
+ "confidence": "high"
+}
