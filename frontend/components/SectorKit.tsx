@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { tabKeyDown, tabProps } from '@/components/tabKeys';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { qrSvgPath } from '@/lib/qr';
@@ -26,11 +27,11 @@ export function MethodSelect({ value, onChange, label = 'Paid by' }: { value: st
   );
 }
 
-export function Tabs<T extends string>({ value, onChange, tabs, label }: { value: T; onChange: (v: any) => void; tabs: [string, string][]; label: string }) {
+export function Tabs<T extends string>({ value, onChange, tabs, label, panelId }: { value: T; onChange: (v: any) => void; tabs: [string, string][]; label: string; panelId?: string }) {
   return (
-    <div className="tabs" role="tablist" aria-label={label}>
+    <div className="tabs" role="tablist" aria-label={label} onKeyDown={tabKeyDown(tabs.map(([k]) => k), value, (k) => onChange(k as T))}>
       {tabs.map(([k, l]) => (
-        <button key={k} type="button" role="tab" aria-selected={value === k} className={`always ${value === k ? 'active' : ''}`} onClick={() => onChange(k as T)}>{l}</button>
+        <button key={k} {...tabProps(k, value === k, panelId)} className={`always ${value === k ? 'active' : ''}`} onClick={() => onChange(k as T)}>{l}</button>
       ))}
     </div>
   );

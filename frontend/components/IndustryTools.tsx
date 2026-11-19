@@ -1,4 +1,5 @@
 import { ReactNode, useCallback, useEffect, useState } from 'react';
+import { tabKeyDown, tabProps } from '@/components/tabKeys';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import EmptyState from '@/components/EmptyState';
@@ -33,11 +34,11 @@ export async function act<T = any>(schema: string, name: string, params: Record<
   }
 }
 
-export function Tabs({ tabs, value, onChange, label }: { tabs: [string, string][]; value: string; onChange: (k: any) => void; label: string }) {
+export function Tabs({ tabs, value, onChange, label, panelId }: { tabs: [string, string][]; value: string; onChange: (k: any) => void; label: string; panelId?: string }) {
   return (
-    <div className="tabs" role="tablist" aria-label={label}>
+    <div className="tabs" role="tablist" aria-label={label} onKeyDown={tabKeyDown(tabs.map(([k]) => k), value, onChange)}>
       {tabs.map(([key, text]) => (
-        <button key={key} type="button" role="tab" aria-selected={value === key} className={value === key ? 'active' : ''} onClick={() => onChange(key)}>{text}</button>
+        <button key={key} {...tabProps(key, value === key, panelId)} className={value === key ? 'active' : ''} onClick={() => onChange(key)}>{text}</button>
       ))}
     </div>
   );

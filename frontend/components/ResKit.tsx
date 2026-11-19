@@ -1,4 +1,5 @@
 import { FormEvent, ReactNode, useEffect, useState } from 'react';
+import { tabKeyDown, tabProps } from '@/components/tabKeys';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -40,10 +41,10 @@ export function useAct(reload?: () => Promise<any>) {
   return { busy, act };
 }
 
-export function Tabs<T extends string>({ tabs, tab, setTab, label }: { tabs: [T, string][]; tab: T; setTab: (t: any) => void; label: string }) {
+export function Tabs<T extends string>({ tabs, tab, setTab, label, panelId }: { tabs: [T, string][]; tab: T; setTab: (t: any) => void; label: string; panelId?: string }) {
   return (
-    <div className="tabs" role="tablist" aria-label={label}>
-      {tabs.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
+    <div className="tabs" role="tablist" aria-label={label} onKeyDown={tabKeyDown(tabs.map(([k]) => k), tab, setTab)}>
+      {tabs.map(([k, l]) => <button key={k} {...tabProps(k, tab === k, panelId)} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
     </div>
   );
 }

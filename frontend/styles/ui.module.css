@@ -40,3 +40,8 @@ a.stat:focus-visible { outline: none; box-shadow: var(--ring); }
 .sm button { min-height: 24px; padding: 1px 9px; font-size: var(--text-xs); }
 
 @media (prefers-reduced-motion: reduce) { .stat { transition: none; } a.stat:hover { transform: none; } }
+
+/* Phones: every Segmented option is a 44px touch target. */
+@media (max-width: 640px) {
+  .seg button { min-height: 44px; }
+}
