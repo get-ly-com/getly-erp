@@ -1,5 +1,7 @@
 import { FormEvent, ReactNode, useEffect, useState } from 'react';
+import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import x from '@/styles/industryScreens.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { tabKeys } from '@/components/SectorKit';
@@ -17,10 +19,13 @@ export const pct = (v: any) => (v === null || v === undefined ? '—' : `${qty(v
 
 export function useOverview(schema: string, fn: string, params: Record<string, unknown> = {}) {
   const [data, setData] = useState<any>(null);
+  const [error, setError] = useState('');
   const key = JSON.stringify(params);
-  const reload = () => rpc(schema, fn, params).then(setData).catch((err) => { toast.error(err.message); setData((d: any) => d || {}); });
+  // A failed load still leaves {} in data so older pages keep rendering; new pages should show `error` with a retry.
+  const reload = () => rpc(schema, fn, params).then((d) => { setData(d); setError(''); })
+    .catch((err) => { setError(err.message); toast.error(err.message); setData((d: any) => d || {}); });
   useEffect(() => { reload(); }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
-  return { data, reload };
+  return { data, error, reload };
 }
 
 // Runs one action, shows the result or the error in plain words, then reloads.
@@ -46,9 +51,11 @@ export function Tabs<T extends string>({ tabs, tab, setTab, label }: { tabs: [T,
   );
 }
 
-export type Col = [string, (row: any) => ReactNode, ('right' | 'left')?];
+// [label, cell, align, options]. hideSm drops a low-value column on phones (under 640px).
+export type Col = [string, (row: any) => ReactNode, ('right' | 'left')?, { hideSm?: boolean }?];
 
-export function Table({ title, rows, cols, empty, actions, children }: { title?: string; rows: any[] | undefined; cols: Col[]; empty?: string; actions?: ReactNode; children?: ReactNode }) {
+export function Table({ title, rows, cols, empty, actions, toolbar, children }: { title?: string; rows: any[] | undefined; cols: Col[]; empty?: string; actions?: ReactNode; toolbar?: ReactNode; children?: ReactNode }) {
+  const cls = (a?: string, o?: { hideSm?: boolean }) => [a === 'right' ? 'num' : '', o?.hideSm ? x.lowValue : ''].filter(Boolean).join(' ') || undefined;
   return (
     <div className="card table-wrap">
       {(title || actions) && (
@@ -57,14 +64,15 @@ export function Table({ title, rows, cols, empty, actions, children }: { title?:
           {actions && <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{actions}</div>}
         </div>
       )}
+      {toolbar && <div className={x.toolbar}>{toolbar}</div>}
       {children}
-      {!rows ? <SkeletonTable rows={3} columns={cols.length} />
-        : rows.length === 0 ? <p className="muted">{empty || 'Nothing here yet.'}</p>
+      {!rows ? <div role="status" aria-label={`Loading ${title || 'rows'}`}><SkeletonTable rows={3} columns={cols.length} /></div>
+        : rows.length === 0 ? <EmptyState compact title={empty || 'Nothing here yet.'} />
         : (
           <table>
-            <thead><tr>{cols.map(([l, , a], i) => <th key={i} style={a === 'right' ? { textAlign: 'right' } : undefined}>{l}</th>)}</tr></thead>
+            <thead><tr>{cols.map(([l, , a, o], i) => <th key={i} scope="col" className={cls(a, o)}>{l}</th>)}</tr></thead>
             <tbody>{rows.map((r, i) => (
-              <tr key={r.id || i}>{cols.map(([, f, a], j) => <td key={j} style={a === 'right' ? { textAlign: 'right' } : undefined}>{f(r)}</td>)}</tr>
+              <tr key={r.id || i}>{cols.map(([, f, a, o], j) => <td key={j} className={cls(a, o)}>{f(r)}</td>)}</tr>
             ))}</tbody>
           </table>
         )}
