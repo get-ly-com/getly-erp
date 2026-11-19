@@ -8,10 +8,10 @@ export function plainError(raw?: string | null): string {
   const [, service, code, body = ''] = m;
   let detail = '';
   try { const j = JSON.parse(body); detail = j?.message || j?.error?.message || j?.error || ''; } catch { detail = ''; }
-  if (/domain is not verified/i.test(detail)) return `Not sent: the ${service} sender isn’t set up yet. Nothing went out, and it will send once it is.`;
+  if (/domain is not verified/i.test(detail)) return `Not sent: the ${service} sender isn’t set up yet. Nothing went out.`;
   const n = Number(code);
   if (n === 401 || n === 403) return `Not sent: the ${service} service refused the request. Check the connection settings.`;
-  if (n === 429) return `Not sent yet: the ${service} service asked us to slow down. It will try again.`;
-  if (n >= 500) return `Not sent: the ${service} service was down. It will try again.`;
+  if (n === 429) return `Not sent yet: the ${service} service asked us to slow down. Try again later.`;
+  if (n >= 500) return `Not sent: the ${service} service was down. Try again later.`;
   return `Not sent: the ${service} service turned it down${detail ? ` (${String(detail).replace(/\.$/, '')})` : ''}.`;
 }
