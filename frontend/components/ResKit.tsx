@@ -1,6 +1,8 @@
 import { FormEvent, ReactNode, useEffect, useState } from 'react';
 import { tabKeyDown, tabProps } from '@/components/tabKeys';
+import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import x from '@/styles/industryScreens.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
@@ -49,12 +51,13 @@ export function Tabs<T extends string>({ tabs, tab, setTab, label, panelId }: { 
   );
 }
 
-// Fourth item `true` hides that column on phones (keep the name, the key number and the status visible).
-export type Col = [string, (row: any) => ReactNode, ('right' | 'left')?, boolean?];
+// [label, cell, align, hide]. `hide` is `true` or `{ hideSm: true }`: drops a low-value column on phones (under 640px).
+export type Col = [string, (row: any) => ReactNode, ('right' | 'left')?, (boolean | { hideSm?: boolean })?];
 
-export function Table({ title, rows, cols, empty, actions, children, search }: { title?: string; rows: any[] | undefined; cols: Col[]; empty?: string; actions?: ReactNode; children?: ReactNode; search?: string }) {
+export function Table({ title, rows, cols, empty, actions, toolbar, children, search }: { title?: string; rows: any[] | undefined; cols: Col[]; empty?: string; actions?: ReactNode; toolbar?: ReactNode; children?: ReactNode; search?: string }) {
   const { q, setQ, shown } = useRowSearch(rows, !!search);
-  const hide = (h?: boolean) => (h ? kitTable.hidePhone : undefined);
+  const hidden = (h?: Col[3]) => h === true || (typeof h === 'object' && !!h?.hideSm);
+  const cls = (a?: string, h?: Col[3]) => [a === 'right' ? 'num' : '', hidden(h) ? kitTable.hidePhone : ''].filter(Boolean).join(' ') || undefined;
   return (
     <div className="card table-wrap">
       {(title || actions) && (
@@ -63,16 +66,17 @@ export function Table({ title, rows, cols, empty, actions, children, search }: {
           {actions && <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{actions}</div>}
         </div>
       )}
+      {toolbar && <div className={x.toolbar}>{toolbar}</div>}
       {children}
       {search && rows && rows.length > 0 && <RowSearch label={search} q={q} setQ={setQ} shown={shown!.length} total={rows.length} />}
-      {!rows ? <SkeletonTable rows={3} columns={cols.length} />
-        : rows.length === 0 ? <p className="muted">{empty || 'Nothing here yet.'}</p>
+      {!rows ? <div role="status" aria-label={`Loading ${title || 'rows'}`}><SkeletonTable rows={3} columns={cols.length} /></div>
+        : rows.length === 0 ? <EmptyState compact title={empty || 'Nothing here yet.'} />
         : shown!.length === 0 ? <NoMatch onClear={() => setQ('')} />
         : (
           <table className={kitTable.table}>
-            <thead><tr>{cols.map(([l, , a, h], i) => <th key={i} scope="col" className={hide(h)} style={a === 'right' ? { textAlign: 'right' } : undefined}>{l}</th>)}</tr></thead>
+            <thead><tr>{cols.map(([l, , a, h], i) => <th key={i} scope="col" className={cls(a, h)} style={a === 'right' ? { textAlign: 'right' } : undefined}>{l}</th>)}</tr></thead>
             <tbody>{shown!.map((r, i) => (
-              <tr key={r.id || i}>{cols.map(([, f, a, h], j) => <td key={j} className={hide(h)} style={a === 'right' ? { textAlign: 'right' } : undefined}>{f(r)}</td>)}</tr>
+              <tr key={r.id || i}>{cols.map(([, f, a, h], j) => <td key={j} className={cls(a, h)} style={a === 'right' ? { textAlign: 'right' } : undefined}>{f(r)}</td>)}</tr>
             ))}</tbody>
           </table>
         )}

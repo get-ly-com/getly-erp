@@ -1,4 +1,5 @@
-import { ReactNode, useCallback, useEffect, useState } from 'react';
+import { KeyboardEvent, ReactNode, useCallback, useEffect, useState } from 'react';
+import UiStat from '@/components/ui/Stat';
 import { toast } from '@/components/Toast';
 import { parseCsv } from '@/lib/csv';
 import { rpc } from '@/lib/db';
@@ -38,23 +39,36 @@ export const readCsvFile = (file: File): Promise<Record<string, string>[]> => fi
 
 export function CsvButton({ label, onRows, disabled }: { label: string; onRows: (rows: Record<string, string>[]) => void; disabled?: boolean }) {
   return (
-    <label className={`button${disabled ? ' disabled' : ''}`} style={{ cursor: disabled ? 'default' : 'pointer' }}>
+    <label className={`button${disabled ? ' disabled' : ''}`} style={{ cursor: disabled ? 'default' : 'pointer', minHeight: 44 }}>
       {label}
-      <input type="file" accept=".csv,text/csv" hidden disabled={disabled}
+      {/* Visually hidden, not display:none, so keyboard users can Tab to it and press Space to choose a file. */}
+      <input type="file" accept=".csv,text/csv" className="sr-only" disabled={disabled} aria-label={label}
         onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onRows(await readCsvFile(f)); }} />
     </label>
   );
 }
 
 export function Stat({ label, value, line }: { label: string; value: ReactNode; line?: ReactNode }) {
-  return <div className="card"><span className="muted small">{label}</span><strong>{value}</strong>{line && <span className="muted small">{line}</span>}</div>;
+  return <UiStat label={label} value={value} note={line} />;
 }
+
+// Arrow keys, Home and End move between tabs; only the chosen tab is in the Tab order.
+const tabKeys = (keys: string[], value: string, onChange: (v: any) => void) => (event: KeyboardEvent<HTMLDivElement>) => {
+  const at = Math.max(0, keys.indexOf(value));
+  const next = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? (at + 1) % keys.length
+    : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? (at - 1 + keys.length) % keys.length
+    : event.key === 'Home' ? 0 : event.key === 'End' ? keys.length - 1 : -1;
+  if (next < 0) return;
+  event.preventDefault();
+  onChange(keys[next]);
+  event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+};
 
 export function Tabs<T extends string>({ value, options, onChange }: { value: T; options: [T, string][]; onChange: (v: any) => void }) {
   return (
-    <div className="row" role="tablist" style={{ flexWrap: 'wrap', gap: 8 }}>
+    <div className="row" role="tablist" aria-label="Sections" style={{ flexWrap: 'wrap', gap: 8 }} onKeyDown={tabKeys(options.map(([k]) => k), value, onChange)}>
       {options.map(([k, label]) => (
-        <button key={k} role="tab" aria-selected={value === k} className={value === k ? 'primary' : ''} onClick={() => onChange(k)}>{label}</button>
+        <button key={k} type="button" role="tab" aria-selected={value === k} tabIndex={value === k ? 0 : -1} className={value === k ? 'primary' : ''} onClick={() => onChange(k)}>{label}</button>
       ))}
     </div>
   );
