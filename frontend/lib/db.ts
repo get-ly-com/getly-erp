@@ -25,12 +25,16 @@ export const currentTenantId = async (): Promise<string> => {
 
 // Get the user's company_id (BIGINT) from user_roles or localStorage
 export const currentCompanyId = async (): Promise<number> => {
-  // Check localStorage first
+  // Check localStorage first (client-side only)
   if (typeof window !== 'undefined') {
     const saved = localStorage.getItem('selected_company_id');
     if (saved) return parseInt(saved, 10);
+  } else {
+    // Server-side: cannot determine company_id without request context
+    throw new Error('currentCompanyId() must be called from client-side');
   }
 
+  // Query user_roles if not in localStorage
   if (!companyId) {
     companyId = getSupabase()
       .from('user_roles')
