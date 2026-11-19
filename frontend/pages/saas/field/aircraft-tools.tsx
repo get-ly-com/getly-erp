@@ -78,8 +78,8 @@ function Limits({ data, reload }: { data: any; reload: () => void }) {
           )} />
       </div>
       <div className="card"><strong>Limits now in use</strong>
-        <Table rows={[l]} empty="No limits set." cols={[['max_duty_hours_day', 'Duty hours a day'], ['max_flight_hours_day', 'Flight hours a duty'], ['max_duty_hours_7d', 'Duty hours in 7 days'],
-          ['max_flight_hours_28d', 'Flight hours in 28 days'], ['max_flight_hours_year', 'Flight hours in 12 months'], ['min_rest_hours', 'Minimum rest']]} />
+        <Table rows={[l]} empty="No limits set." cols={[['max_duty_hours_day', 'Duty hours a day'], ['max_flight_hours_day', 'Flight hours a duty'], ['max_duty_hours_7d', 'Duty hours in 7 days', undefined, true],
+          ['max_flight_hours_28d', 'Flight hours in 28 days', undefined, true], ['max_flight_hours_year', 'Flight hours in 12 months', undefined, true], ['min_rest_hours', 'Minimum rest']]} />
       </div>
     </div>
   );
@@ -95,7 +95,7 @@ function Parts({ data, reload }: { data: any; reload: () => void }) {
               { key: 'unit_cost', label: 'Cost each', type: 'number' }, { key: 'min_qty', label: 'Warn when stock is down to', type: 'number' }, { key: 'location', label: 'Shelf or store' }]}
             run={(v) => call('field', 'air_save_part', { p_data: v })} />
         </div>
-        <Table rows={data.parts} empty="No parts yet." cols={[['part_no', 'Part number'], ['description', 'Part'], ['qty', 'In stock'], ['unit_cost', 'Cost each'], ['location', 'Where'], ['low', 'Running low']]} />
+        <Table search="Search parts" rows={data.parts} empty="No parts yet." cols={[['part_no', 'Part number', undefined, true], ['description', 'Part'], ['qty', 'In stock'], ['unit_cost', 'Cost each', undefined, true], ['location', 'Where', undefined, true], ['low', 'Running low']]} />
       </div>
       <div className="card stack">
         <div className="page-head"><strong>Life-limited components fitted</strong>
@@ -108,8 +108,8 @@ function Parts({ data, reload }: { data: any; reload: () => void }) {
               { key: 'cost', label: 'Cost (if not from stock)', type: 'number' }]}
             run={(v) => call('field', 'air_install_component', { p_aircraft: v.aircraft_id, p_data: v })} />
         </div>
-        <Table rows={data.components} empty="No components tracked yet." cols={[['registration', 'Aircraft'], ['position', 'Position'], ['part_no', 'Part'], ['serial_no', 'Serial'],
-          ['hours_since_new', 'Hours since new'], ['hours_left', 'Hours left'], ['cycles_left', 'Cycles left'], ['expires_on', 'Life ends'], ['remaining_pct', '% life left']]} />
+        <Table search="Search components" rows={data.components} empty="No components tracked yet." cols={[['registration', 'Aircraft'], ['position', 'Position', undefined, true], ['part_no', 'Part', undefined, true], ['serial_no', 'Serial', undefined, true],
+          ['hours_since_new', 'Hours since new', undefined, true], ['hours_left', 'Hours left'], ['cycles_left', 'Cycles left', undefined, true], ['expires_on', 'Life ends', undefined, true], ['remaining_pct', '% life left']]} />
       </div>
     </div>
   );
@@ -126,8 +126,8 @@ function Ads({ data, reload }: { data: any; reload: () => void }) {
             { key: 'status', label: 'Status', type: 'select', required: true, options: [{ value: 'open', label: 'Open' }, { value: 'not_applicable', label: 'Does not apply' }] }]}
           initial={{ status: 'open' }} run={(v) => call('field', 'air_save_ad', { p_aircraft: v.aircraft_id, p_data: v })} />
       </div>
-      <Table rows={data.ads} empty="No directives recorded." cols={[['registration', 'Aircraft'], ['ad_number', 'Number'], ['title', 'Requires'], ['status', 'Status'],
-        ['due_on', 'Due date'], ['hours_left', 'Hours left'], ['overdue', 'Overdue'], ['last_done_on', 'Last done']]}
+      <Table search="Search directives" rows={data.ads} empty="No directives recorded." cols={[['registration', 'Aircraft', undefined, true], ['ad_number', 'Number'], ['title', 'Requires', undefined, true], ['status', 'Status'],
+        ['due_on', 'Due date', undefined, true], ['hours_left', 'Hours left', undefined, true], ['overdue', 'Overdue'], ['last_done_on', 'Last done', undefined, true]]}
         actions={(d) => d.status !== 'complied' && (
           <FormButton label="Signed off" title={`Sign off ${d.ad_number}`} okText="Signed off" onDone={reload}
             fields={[{ key: 'date', label: 'Done on', type: 'date', required: true }, { key: 'cost', label: 'Cost', type: 'number' }, { key: 'notes', label: 'Notes', type: 'textarea' }]}
@@ -143,7 +143,7 @@ function Costs({ data, reload }: { data: any; reload: () => void }) {
     <div className="card stack">
       <strong>Maintenance costs</strong>
       <p className="muted small">Put each cost in the books: with a supplier it becomes a bill to pay; without one it is recorded as paid.</p>
-      <Table rows={data.maint_costs} empty="No maintenance costs yet." cols={[['done_on', 'Date'], ['registration', 'Aircraft'], ['title', 'Work'], ['cost', 'Cost'], ['in_books', 'In the books']]}
+      <Table search="Search maintenance costs" rows={data.maint_costs} empty="No maintenance costs yet." cols={[['done_on', 'Date', undefined, true], ['registration', 'Aircraft', undefined, true], ['title', 'Work'], ['cost', 'Cost'], ['in_books', 'In the books']]}
         actions={(m) => !m.in_books && (
           <FormButton label="Put in the books" title="Put this cost in the books" okText="Posted" onDone={reload}
             fields={[{ key: 'vendor', label: 'Supplier (leave empty if already paid)', type: 'select', options: data.vendors }, { key: 'account', label: 'Expense account', type: 'select', options: data.expense_accounts }]}
@@ -209,7 +209,7 @@ function WeightBalance({ data, reload }: { data: any; reload: () => void }) {
         </div>
       )}
       <div className="card"><strong>Saved flight plans</strong>
-        <Table rows={data.plans} empty="None yet." cols={[['created_at', 'Made'], ['registration', 'Aircraft'], ['from_place', 'From'], ['to_place', 'To'], ['takeoff_kg', 'Take-off kg'], ['cg_m', 'CG m'], ['within_limits', 'Within limits'], ['problems', 'Problems']]} />
+        <Table search="Search load plans" rows={data.plans} empty="None yet." cols={[['created_at', 'Made', undefined, true], ['registration', 'Aircraft'], ['from_place', 'From', undefined, true], ['to_place', 'To'], ['takeoff_kg', 'Take-off kg', undefined, true], ['cg_m', 'CG m', undefined, true], ['within_limits', 'Within limits'], ['problems', 'Problems', undefined, true]]} />
       </div>
     </div>
   );
@@ -227,7 +227,7 @@ function Passengers({ data, reload }: { data: any; reload: () => void }) {
             run={(v) => call('field', 'air_add_passenger', { p_charter: v.charter_id, p_data: v })} />
         </div>
         <p className="muted small">E-tickets made here carry Get-ly&apos;s own numbers. They are not IATA tickets.</p>
-        <Table rows={data.passengers} empty="No passengers yet." cols={[['charter', 'Charter'], ['name', 'Passenger'], ['seat', 'Seat'], ['fare', 'Fare'], ['pnr', 'Booking ref'], ['ticket_number', 'Ticket'], ['status', 'Status'], ['source', 'From']]}
+        <Table search="Search passengers" rows={data.passengers} empty="No passengers yet." cols={[['charter', 'Charter', undefined, true], ['name', 'Passenger'], ['seat', 'Seat', undefined, true], ['fare', 'Fare'], ['pnr', 'Booking ref', undefined, true], ['ticket_number', 'Ticket', undefined, true], ['status', 'Status'], ['source', 'From', undefined, true]]}
           actions={(p) => !p.ticket_number && <ConfirmButton label="Issue e-ticket" okText="Ticket issued" run={() => call('field', 'air_issue_ticket', { p_passenger: p.id })} onDone={reload} />} />
       </div>
       <CsvImport label="Import bookings from your reservation system" onDone={reload}
@@ -256,7 +256,7 @@ function Bsp({ data, reload }: { data: any; reload: () => void }) {
       )}
       {check && (
         <div className="card"><strong>Period {check.period}: net {check.total_net}</strong>
-          <Table rows={check.lines} empty="No lines." cols={[['ticket_number', 'Ticket'], ['passenger', 'Passenger'], ['fare', 'BSP fare'], ['our_fare', 'Our fare'], ['net', 'Net'], ['result', 'Check']]} />
+          <Table search="Search tickets" rows={check.lines} empty="No lines." cols={[['ticket_number', 'Ticket'], ['passenger', 'Passenger', undefined, true], ['fare', 'BSP fare', undefined, true], ['our_fare', 'Our fare', undefined, true], ['net', 'Net'], ['result', 'Check']]} />
         </div>
       )}
     </div>

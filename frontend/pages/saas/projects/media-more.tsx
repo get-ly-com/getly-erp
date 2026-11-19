@@ -76,13 +76,13 @@ function RoyaltyTerms() {
       </div>
       <ErrorNotice message={data.error} onRetry={data.reload} />
       {!d ? (data.error ? null : <SkeletonTable rows={4} columns={6} />) : (
-        <Table empty="No royalty contracts yet. Add them on the Media page." rows={d.contracts} columns={[
+        <Table search="Search contracts" emptyAction={{ label: 'Go to Media', href: '/saas/projects/media?tab=royalties' }} empty="No royalty contracts yet. Add them on the Media page." rows={d.contracts} columns={[
           { label: 'Author or artist', render: (c) => <><strong>{c.payee}</strong><div className="muted small">{c.title}</div></> },
-          { label: 'Sales come from', render: (c) => [c.item_name && `Product: ${c.item_name}`, c.match_text && `Lines mentioning "${c.match_text}"`].filter(Boolean).join(' · ') || <span className="muted">Entered by hand</span> },
-          { label: 'Rate steps', render: (c) => (c.tiers ? c.tiers.map((t: any) => `${t.rate_pct}% from ${t.from_units}`).join(', ') : 'One rate') },
-          { label: 'Held for returns', render: (c) => (Number(c.reserve_pct) > 0 ? `${c.reserve_pct}% for ${c.reserve_release_months} months` : 'None') },
+          { label: 'Sales come from', hidePhone: true, render: (c) => [c.item_name && `Product: ${c.item_name}`, c.match_text && `Lines mentioning "${c.match_text}"`].filter(Boolean).join(' · ') || <span className="muted">Entered by hand</span> },
+          { label: 'Rate steps', hidePhone: true, render: (c) => (c.tiers ? c.tiers.map((t: any) => `${t.rate_pct}% from ${t.from_units}`).join(', ') : 'One rate') },
+          { label: 'Held for returns', hidePhone: true, render: (c) => (Number(c.reserve_pct) > 0 ? `${c.reserve_pct}% for ${c.reserve_release_months} months` : 'None') },
           { label: 'Reserve held now', render: (c) => money(c.reserve_open), right: true },
-          { label: 'Paid in', render: (c) => c.currency || d.base_currency },
+          { label: 'Paid in', hidePhone: true, render: (c) => c.currency || d.base_currency },
           { label: '', render: (c) => <button onClick={() => setEditing({ ...c, tiers: c.tiers || [] })}>Terms</button> }
         ]} />
       )}
@@ -161,17 +161,17 @@ function Statements() {
       <p className="muted">Post statements on the <Link href="/saas/projects/media?tab=royalties">Media royalties</Link> tab. Here you can email each one and give authors their own page with every statement and recent sales.</p>
       {!d || !extra.data ? ((base.error || extra.error) ? null : <SkeletonTable rows={4} columns={7} />) : (
         <>
-          <Table empty="No statements yet." rows={d.statements} columns={[
+          <Table search="Search statements" emptyAction={{ label: 'Post statements on Media', href: '/saas/projects/media?tab=royalties' }} empty="No statements yet." rows={d.statements} columns={[
             { label: 'Author', render: (s) => <><strong>{s.payee}</strong><div className="muted small">{s.title}</div></> },
-            { label: 'Period', render: (s) => `${formatDate(s.period_start)} to ${formatDate(s.period_end)}` },
-            { label: 'Earned', render: (s) => money(s.earned), right: true },
-            { label: 'Held / released', render: (s) => `${money(extraOf(s.id).reserve_held)} / ${money(extraOf(s.id).reserve_released)}`, right: true },
+            { label: 'Period', hidePhone: true, render: (s) => `${formatDate(s.period_start)} to ${formatDate(s.period_end)}` },
+            { label: 'Earned', hidePhone: true, render: (s) => money(s.earned), right: true },
+            { label: 'Held / released', hidePhone: true, render: (s) => `${money(extraOf(s.id).reserve_held)} / ${money(extraOf(s.id).reserve_released)}`, right: true },
             { label: 'Due', render: (s) => <>{money(s.payable)}{extraOf(s.id).currency && extraOf(s.id).currency !== extra.data.base_currency && <div className="muted small">{extraOf(s.id).currency} {extraOf(s.id).payable_fx}</div>}</>, right: true },
-            { label: 'Emailed', render: (s) => (extraOf(s.id).emailed_at ? formatDate(extraOf(s.id).emailed_at) : '–') },
+            { label: 'Emailed', hidePhone: true, render: (s) => (extraOf(s.id).emailed_at ? formatDate(extraOf(s.id).emailed_at) : '–') },
             { label: '', render: (s) => <button type="button" disabled={busy} onClick={() => email(s)} aria-label={`Email statement to ${s.payee}`}>Email</button> }
           ]} />
           <h3>Author pages</h3>
-          <Table empty="No contracts." rows={extra.data.contracts} columns={[
+          <Table search="Search contracts" empty="No contracts." rows={extra.data.contracts} columns={[
             { label: 'Author', render: (c) => `${c.payee} · ${c.title}` },
             { label: 'Page', render: (c) => (c.has_portal ? 'Shared' : 'Not shared yet') },
             { label: '', render: (c) => <><button type="button" disabled={busy} onClick={() => portal(c.id)} aria-label={`Copy author page link for ${c.payee}`}>Copy link</button> {c.has_portal && <button type="button" disabled={busy} aria-label={`Make a new author page link for ${c.payee}`} onClick={() => window.confirm('Make a new link? The old one stops working.') && portal(c.id, true)}>New link</button>}</> }
@@ -201,10 +201,10 @@ function Costs() {
         <p className={ps.callout} role="status"><b>{d.costs.filter((c: any) => !c.entry_id).length} cost{d.costs.filter((c: any) => !c.entry_id).length === 1 ? ' is' : 's are'} not in the books yet</b> ({money(d.costs.filter((c: any) => !c.entry_id).reduce((s: number, c: any) => s + Number(c.amount || 0), 0))}).</p>
       )}
       {!d ? (data.error ? null : <SkeletonTable rows={4} columns={6} />) : (
-        <Table empty="No production costs yet." rows={d.costs} columns={[
+        <Table search="Search costs" empty="No production costs yet." rows={d.costs} columns={[
           { label: 'Production', render: (c) => <><strong>{c.project}</strong><div className="muted small">{c.department}</div></> },
-          { label: 'Date', render: (c) => formatDate(c.cost_date) },
-          { label: 'Supplier', render: (c) => c.supplier || '' },
+          { label: 'Date', hidePhone: true, render: (c) => formatDate(c.cost_date) },
+          { label: 'Supplier', hidePhone: true, render: (c) => c.supplier || '' },
           { label: 'Amount', render: (c) => money(c.amount), right: true },
           { label: 'In the books', render: (c) => (c.entry_id ? <span className="badge success">Journal {c.entry_number}</span> : 'Not yet') },
           { label: '', render: (c) => !c.entry_id && isManager && <button type="button" aria-label={`Put ${c.project} ${money(c.amount)} in the books`} onClick={() => setPosting({ ...c, expense: d.expense_accounts[0]?.id || '', credit: d.credit_accounts[0]?.id || '' })}>Put in the books</button> }
@@ -253,18 +253,18 @@ function Rights() {
       </form>
       {res && <p className="sr-only" aria-live="polite">{res.length} title{res.length === 1 ? '' : 's'} checked</p>}
       {res && (
-        <Table empty="No titles match." rows={res} columns={[
+        <Table search="Search titles" empty="No titles match." rows={res} columns={[
           { label: 'Title', render: (r) => <strong>{r.title}</strong> },
           { label: 'Can we license it?', render: (r) => <span className={`badge ${STATE[r.status][1]}`}>{STATE[r.status][0]}</span> },
-          { label: 'Our rights from', render: (r) => r.held_by.map((h: any) => `${h.party} (${h.territory}${h.media ? `, ${h.media}` : ''})`).join('; ') || '–' },
-          { label: 'Blocked by', render: (r) => [...r.exclusive_licences.map((x: any) => `${x.party} exclusive to ${formatDate(x.ends_on) || 'open-ended'}`), ...r.holdbacks.map((x: any) => `${x.party} holdback to ${formatDate(x.holdback_until)}`)].join('; ') || '–' }
+          { label: 'Our rights from', hidePhone: true, render: (r) => r.held_by.map((h: any) => `${h.party} (${h.territory}${h.media ? `, ${h.media}` : ''})`).join('; ') || '–' },
+          { label: 'Blocked by', hidePhone: true, render: (r) => [...r.exclusive_licences.map((x: any) => `${x.party} exclusive to ${formatDate(x.ends_on) || 'open-ended'}`), ...r.holdbacks.map((x: any) => `${x.party} holdback to ${formatDate(x.holdback_until)}`)].join('; ') || '–' }
         ]} />
       )}
       <h3>Holdbacks on licences you sold</h3>
       <p className="muted">A holdback stops you selling other media or territories until a date, for example no streaming until six months after the TV window.</p>
       <ErrorNotice message={rights.error} onRetry={rights.reload} />
       {!rights.data ? (rights.error ? null : <SkeletonTable rows={3} columns={4} />) : (
-        <Table empty="No licences sold yet." rows={rights.data.filter((r: any) => r.direction === 'out')} columns={[
+        <Table search="Search licences" empty="No licences sold yet." rows={rights.data.filter((r: any) => r.direction === 'out')} columns={[
           { label: 'Licence', render: (r) => `${r.title} to ${r.party} (${r.territory}${r.media ? `, ${r.media}` : ''})` },
           { label: 'Holdback', render: (r) => (r.holdback_until ? `${r.holdback_media || 'All media'} in ${r.holdback_territory || 'all territories'} until ${formatDate(r.holdback_until)}` : 'None') },
           { label: '', render: (r) => <button type="button" onClick={() => setHold({ ...r })} aria-label={`Set holdback on ${r.title} to ${r.party}`}>Set holdback</button> }
@@ -326,24 +326,24 @@ function Traffic() {
       )}
       {!d ? (data.error ? null : <SkeletonTable rows={4} columns={7} />) : (
         <>
-          <Table empty="No booked spots in these dates." rows={d.lines} columns={[
+          <Table search="Search spots" empty="No booked spots in these dates." rows={d.lines} columns={[
             { label: 'Order', render: (l) => <><strong>IO-{String(l.io_number).padStart(4, '0')}</strong> {l.customer}{l.makegood_of && <span className="badge"> Make-good</span>}</> },
-            { label: 'Slot', render: (l) => `${l.slot}${l.channel ? ` (${l.channel})` : ''}` },
-            { label: 'Date', render: (l) => formatDate(l.run_date) },
-            { label: 'Booked', render: (l) => l.booked, right: true },
-            { label: 'Aired', render: (l) => l.aired, right: true },
+            { label: 'Slot', hidePhone: true, render: (l) => `${l.slot}${l.channel ? ` (${l.channel})` : ''}` },
+            { label: 'Date', hidePhone: true, render: (l) => formatDate(l.run_date) },
+            { label: 'Booked', hidePhone: true, render: (l) => l.booked, right: true },
+            { label: 'Aired', hidePhone: true, render: (l) => l.aired, right: true },
             { label: 'Missed', render: (l) => l.missed, right: true },
-            { label: 'Made good', render: (l) => l.made_good, right: true },
+            { label: 'Made good', hidePhone: true, render: (l) => l.made_good, right: true },
             { label: '', render: (l) => <><button type="button" disabled={busy} onClick={() => mark(l, 'aired')} aria-label={`Mark ${l.slot} ${formatDate(l.run_date)} aired`}>Aired</button> <button type="button" disabled={busy} onClick={() => mark(l, 'missed')} aria-label={`Mark ${l.slot} ${formatDate(l.run_date)} missed`}>Missed</button>{l.missed > l.made_good && <> <button type="button" aria-label={`Make good ${l.slot} ${formatDate(l.run_date)}`} onClick={() => setMg({ ...l, date: today(), qty: l.missed - l.made_good })}>Make good</button></>}</> }
           ]} />
           <h3>Ad server and playout connections</h3>
           <p className="muted">Your ad server or playout system can post proof of play to <code>{origin()}/api/media/traffic</code> with its key in the <code>X-Getly-Token</code> header. Each airing is added once (send an external_ref).</p>
           {isManager && <div><button type="button" onClick={() => setConn({ name: '', kind: 'broadcast', is_active: true })}>New connection</button></div>}
-          <Table empty="No connections yet." rows={d.connections} columns={[
+          <Table emptyAction={isManager ? { label: 'New connection', onClick: () => setConn({ name: '', kind: 'broadcast', is_active: true }) } : undefined} empty="No connections yet." rows={d.connections} columns={[
             { label: 'Name', render: (c) => <strong>{c.name}</strong> },
-            { label: 'Kind', render: (c) => ({ ad_server: 'Ad server', broadcast: 'Playout or broadcast', other: 'Other' } as any)[c.kind] },
+            { label: 'Kind', hidePhone: true, render: (c) => ({ ad_server: 'Ad server', broadcast: 'Playout or broadcast', other: 'Other' } as any)[c.kind] },
             { label: 'Airings received', render: (c) => c.received, right: true },
-            { label: 'Last', render: (c) => (c.last_at ? formatDate(c.last_at) : 'Never') },
+            { label: 'Last', hidePhone: true, render: (c) => (c.last_at ? formatDate(c.last_at) : 'Never') },
             { label: '', render: (c) => c.token && <><button type="button" onClick={() => copyText(c.token, 'Key')} aria-label={`Copy key for ${c.name}`}>Copy key</button> <button type="button" onClick={() => setConn({ ...c, new_token: true })} aria-label={`Make a new key for ${c.name}`}>New key</button></> }
           ]} />
         </>
@@ -408,19 +408,19 @@ function Residuals() {
       {isManager && <div><button type="button" className="primary" onClick={() => setRule({ project_id: d?.projects[0]?.id || '', guild: '', payee: '', pct: '', basis: 'licence_fees' })}>New residual</button></div>}
       {!d ? (data.error ? null : <SkeletonTable rows={3} columns={6} />) : (
         <>
-          <Table empty="No residuals set up." rows={d.rules} columns={[
+          <Table search="Search residuals" emptyAction={isManager ? { label: 'New residual', onClick: () => setRule({ project_id: d?.projects[0]?.id || '', guild: '', payee: '', pct: '', basis: 'licence_fees' }) } : undefined} empty="No residuals set up." rows={d.rules} columns={[
             { label: 'Production', render: (r) => <strong>{r.project}</strong> },
-            { label: 'Guild or union', render: (r) => `${r.guild} · ${r.payee}` },
-            { label: 'Share', render: (r) => `${r.pct}% of ${r.basis === 'manual' ? 'receipts you enter' : 'licence fees'}` },
+            { label: 'Guild or union', hidePhone: true, render: (r) => `${r.guild} · ${r.payee}` },
+            { label: 'Share', hidePhone: true, render: (r) => `${r.pct}% of ${r.basis === 'manual' ? 'receipts you enter' : 'licence fees'}` },
             { label: 'Owed', render: (r) => money(r.owed), right: true },
-            { label: 'Paid', render: (r) => money(r.paid), right: true },
+            { label: 'Paid', hidePhone: true, render: (r) => money(r.paid), right: true },
             { label: '', render: (r) => isManager && <><button type="button" aria-label={`Work out ${r.guild} for ${r.project}`} onClick={() => { setPreview(null); setRunFor({ ...r, from: r.last_period_end || monthStart(), to: today(), base: '' }); }}>Work out</button> <button type="button" aria-label={`Edit ${r.guild} for ${r.project}`} onClick={() => setRule(r)}>Edit</button></> }
           ]} />
           <h3>Worked out</h3>
-          <Table empty="Nothing worked out yet." rows={d.runs} columns={[
+          <Table search="Search residual runs" empty="Nothing worked out yet." rows={d.runs} columns={[
             { label: 'Residual', render: (x) => `${x.project}: ${x.guild}` },
-            { label: 'Period', render: (x) => `${formatDate(x.period_start)} to ${formatDate(x.period_end)}` },
-            { label: 'Based on', render: (x) => money(x.base_amount), right: true },
+            { label: 'Period', hidePhone: true, render: (x) => `${formatDate(x.period_start)} to ${formatDate(x.period_end)}` },
+            { label: 'Based on', hidePhone: true, render: (x) => money(x.base_amount), right: true },
             { label: 'Amount', render: (x) => money(x.amount), right: true },
             { label: 'Paid', render: (x) => (x.paid_at ? formatDate(x.paid_at) : isManager ? <button type="button" aria-label={`Pay ${x.guild} ${money(x.amount)}`} onClick={() => setPay({ ...x, account: cash.data?.cash_accounts?.[0]?.id || '', date: today() })}>Pay</button> : 'Not yet') }
           ]} />

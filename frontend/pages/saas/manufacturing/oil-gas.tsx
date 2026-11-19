@@ -6,6 +6,7 @@ import { Attention, OverviewState } from '@/components/MfgKit';
 import Stat from '@/components/ui/Stat';
 import { SkeletonStats } from '@/components/Skeleton';
 import ms from '@/styles/manufacturing.module.css';
+import ErrorNotice from '@/components/ErrorNotice';
 import { cash, date, Figures, FormButton, opts, pct, qty, Table, Tabs, useAct, useOverview } from '@/components/ResKit';
 import { today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -24,7 +25,7 @@ const COST_CATS: [string, string][] = [['exploration', 'Exploration'], ['develop
 function OilGasApp() {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('jv');
-  const { data, reload } = useOverview('mfg', 'og_overview');
+  const { data, error, reload } = useOverview('mfg', 'og_overview');
   useEffect(() => { const q = router.query.tab; if (typeof q === 'string' && TABS.some(([k]) => k === q)) setTab(q as Tab); }, [router.query.tab]);
   const d = data || {};
   return (
@@ -34,8 +35,8 @@ function OilGasApp() {
         <h1>Oil and gas ventures</h1>
         <p className="muted">Partners and cash calls, spending approvals (AFEs), cost recovery under a production sharing contract, and well-by-well volumes.</p>
       </div></div>
-      <OverviewState data={data} reload={reload} />
-      {!data ? <SkeletonStats count={3} /> : Object.keys(d).length > 0 && (() => {
+      {error ? <ErrorNotice title="Could not load this page" message={error} onRetry={reload} /> : <OverviewState data={data} reload={reload} />}
+      {error ? null : !data ? <SkeletonStats count={3} /> : Object.keys(d).length > 0 && (() => {
         const afes = d.afes || [];
         const over = afes.filter((a: any) => a.over_budget);
         const drafts = afes.filter((a: any) => a.status === 'draft');
@@ -59,11 +60,13 @@ function OilGasApp() {
           </>
         );
       })()}
+      {!error && <>
       <Tabs tabs={TABS} tab={tab} setTab={setTab} label="Oil and gas" />
       {tab === 'jv' && <Ventures d={d} reload={reload} />}
       {tab === 'afe' && <Afes d={d} reload={reload} />}
       {tab === 'psc' && <Psc d={d} reload={reload} />}
       {tab === 'wells' && <Wells d={d} reload={reload} />}
+      </>}
     </div>
   );
 }
@@ -98,11 +101,11 @@ function Ventures({ d, reload }: P) {
                   onSubmit={(f) => act(() => rpc('mfg', 'og_cash_call_issue', { p_jv: j.id, p_total: Number(f.total), p_due: f.due, p_description: f.description }), (r) => `${r.invoices} partner invoices sent`)} />}
                 <button disabled={busy} aria-busy={busy || undefined} onClick={() => act(async () => setStatement(await rpc('mfg', 'og_jv_statement', { p_jv: j.id })))}>Partner statement</button>
               </>}
-              cols={[['Partner', (p) => <>{p.name}{p.is_us && <span className="badge"> Us</span>}</>], ['Customer', (p) => p.customer || '—'], ['Working interest', (p) => pct(p.interest_pct), 'right']]}>
+              cols={[['Partner', (p) => <>{p.name}{p.is_us && <span className="badge"> Us</span>}</>], ['Customer', (p) => p.customer || '—', undefined, true], ['Working interest', (p) => pct(p.interest_pct), 'right']]}>
               {Math.abs(total - 100) > 0.0001 && <p className="muted">Working interests add up to {qty(total, 4)}%. They must total 100% before a cash call.</p>}
             </Table>
-            <Table title="Cash calls" rows={j.calls} empty="No cash calls yet." cols={[['Date', (c) => date(c.call_date)], ['For', (c) => c.description], ['Due', (c) => date(c.due_date)], ['Total', (c) => cash(c.total), 'right']]} />
-            <Table title="Shared costs" rows={j.costs} empty="No costs yet." cols={[['Date', (c) => date(c.cost_date)], ['Type', (c) => c.category], ['For', (c) => c.description], ['Gross', (c) => cash(c.amount), 'right']]} />
+            <Table search="Search cash calls" title="Cash calls" rows={j.calls} empty="No cash calls yet." cols={[['Date', (c) => date(c.call_date)], ['For', (c) => c.description], ['Due', (c) => date(c.due_date), undefined, true], ['Total', (c) => cash(c.total), 'right']]} />
+            <Table search="Search costs" title="Shared costs" rows={j.costs} empty="No costs yet." cols={[['Date', (c) => date(c.cost_date)], ['Type', (c) => c.category, undefined, true], ['For', (c) => c.description], ['Gross', (c) => cash(c.amount), 'right']]} />
           </div>
         );
       })}
@@ -120,14 +123,14 @@ function Afes({ d, reload }: P) {
     { key: 'jv_id', label: 'Joint venture (costs are shared with partners)', type: 'select', options: opts(d.jvs) }, { key: 'budget', label: 'Budget', type: 'number', required: true },
     { key: 'notes', label: 'Notes', type: 'textarea' }] as any;
   return (
-    <Table title="Authorities for expenditure" rows={d.afes} empty="No AFEs yet."
+    <Table search="Search AFEs" title="Authorities for expenditure" rows={d.afes} empty="No AFEs yet."
       actions={<FormButton primary label="New AFE" fields={fields} initial={{ kind: 'drilling' }} onSubmit={(f) => act(() => rpc('mfg', 'og_afe_save', { p_data: f }), 'Saved as draft')} />}
       cols={[
         ['AFE', (a) => <><strong>{a.number}</strong> {a.title}<div className="muted">{a.kind}{a.site ? ` · ${a.site}` : ''}</div></>],
         ['Status', (a) => <span className={`badge ${a.status === 'approved' ? 'success' : ''}`}>{a.status}</span>],
-        ['Budget', (a) => <>{cash(a.total_budget)}{Number(a.supplements) > 0 && <div className="muted">incl. {cash(a.supplements)} added</div>}</>, 'right'],
+        ['Budget', (a) => <>{cash(a.total_budget)}{Number(a.supplements) > 0 && <div className="muted">incl. {cash(a.supplements)} added</div>}</>, 'right', true],
         ['Spent', (a) => cash(a.spent), 'right'],
-        ['Used', (a) => <span className={a.over_budget ? ms.bad : undefined}>{pct(a.used_pct)}{a.over_budget ? ' over' : ''}</span>, 'right'],
+        ['Used', (a) => <span className={a.over_budget ? ms.bad : undefined}>{pct(a.used_pct)}{a.over_budget ? ' over' : ''}</span>, 'right', true],
         ['', (a) => <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
           {a.status === 'draft' && <><FormButton small label="Edit" fields={fields} initial={a} onSubmit={(f) => act(() => rpc('mfg', 'og_afe_save', { p_id: a.id, p_data: f }), 'Saved')} />
             <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'og_afe_status', { p_afe: a.id, p_status: 'approved' }), 'Approved')}>Approve</button></>}
@@ -173,9 +176,9 @@ function Psc({ d, reload }: P) {
               <button className="primary" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'og_psc_run', { p_psc: c.id, p_from: range.from, p_to: range.to, p_save: true }), 'Period saved', 'Save this period? Later periods carry its unrecovered cost forward.').then(() => setPreview(null))}>Save period</button>
               {(c.periods || []).length > 0 && <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'og_psc_undo_last', { p_psc: c.id }), 'Last period removed', 'Remove the last saved period?')}>Undo last</button>}
             </>}
-            cols={[['Period', (p) => `${date(p.period_from)} to ${date(p.period_to)}`], ['Revenue', (p) => cash(p.gross_revenue), 'right'], ['Royalty', (p) => cash(p.royalty), 'right'],
-              ['Cost oil', (p) => cash(p.cost_oil), 'right'], ['Carried forward', (p) => cash(p.carry_forward), 'right'], ['Profit oil', (p) => cash(p.profit_oil), 'right'],
-              ['R-factor', (p) => qty(p.r_factor, 2), 'right'], ['Our share', (p) => pct(p.contractor_pct), 'right'], ['Our take', (p) => cash(p.contractor_take), 'right'], ['Government take', (p) => cash(p.government_take), 'right']]} />
+            cols={[['Period', (p) => `${date(p.period_from)} to ${date(p.period_to)}`], ['Revenue', (p) => cash(p.gross_revenue), 'right', true], ['Royalty', (p) => cash(p.royalty), 'right', true],
+              ['Cost oil', (p) => cash(p.cost_oil), 'right', true], ['Carried forward', (p) => cash(p.carry_forward), 'right', true], ['Profit oil', (p) => cash(p.profit_oil), 'right', true],
+              ['R-factor', (p) => qty(p.r_factor, 2), 'right', true], ['Our share', (p) => pct(p.contractor_pct), 'right', true], ['Our take', (p) => cash(p.contractor_take), 'right'], ['Government take', (p) => cash(p.government_take), 'right']]} />
         </div>
       ))}
       {preview && <div className="card stack"><h3 style={{ margin: 0 }}>{preview.name}: {date(preview.period_from)} to {date(preview.period_to)} (not saved)</h3><Figures data={preview} name="psc-period" /></div>}
@@ -191,13 +194,13 @@ function Wells({ d, reload }: P) {
     (r) => `Shared out. Oil factor ${qty(r.oil_factor, 4)}`);
   return (
     <div className="stack">
-      <Table title="Well tests" rows={d.tests} empty="No tests yet. Add your wells under Sites and production with type Well."
+      <Table search="Search well tests" title="Well tests" rows={d.tests} empty="No tests yet. Add your wells under Sites and production with type Well."
         actions={<FormButton primary label="Record well test" fields={[{ key: 'site_id', label: 'Well', type: 'select', options: opts(wells), required: true },
           { key: 'tested_on', label: 'Date', type: 'date', required: true }, { key: 'hours', label: 'Test length (hours)', type: 'number', required: true },
           { key: 'oil_bbl', label: 'Oil (bbl)', type: 'number' }, { key: 'gas_mcf', label: 'Gas (mcf)', type: 'number' }, { key: 'water_bbl', label: 'Water (bbl)', type: 'number' }, { key: 'choke', label: 'Choke' }] as any}
           initial={{ tested_on: today(), hours: 24 }} onSubmit={(f) => act(() => rpc('mfg', 'og_well_test_save', { p_data: f }), 'Saved')} />}
-        cols={[['Well', (t) => t.well], ['Date', (t) => date(t.tested_on)], ['Hours', (t) => qty(t.hours), 'right'], ['Oil / day', (t) => qty(t.oil_per_day), 'right'],
-          ['Gas / day', (t) => qty(t.gas_per_day), 'right'], ['Water / day', (t) => qty(t.water_per_day), 'right'], ['Water cut', (t) => pct(t.water_cut_pct), 'right']]} />
+        cols={[['Well', (t) => t.well], ['Date', (t) => date(t.tested_on)], ['Hours', (t) => qty(t.hours), 'right', true], ['Oil / day', (t) => qty(t.oil_per_day), 'right'],
+          ['Gas / day', (t) => qty(t.gas_per_day), 'right', true], ['Water / day', (t) => qty(t.water_per_day), 'right', true], ['Water cut', (t) => pct(t.water_cut_pct), 'right', true]]} />
       <div className="card stack">
         <h3 style={{ margin: 0 }}>Share fiscal meter volumes back to wells</h3>
         <p className="muted">Each well's expected volume is its latest test rate times its days on. The measured total is shared in proportion.</p>
@@ -219,8 +222,8 @@ function Wells({ d, reload }: P) {
           actions={a.posted ? <span className="badge success">In production</span> : <>
             <button className="primary" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'og_allocation_post', { p_allocation: a.id }), (n) => `${n} wells added to production`)}>Add to production</button>
             <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'og_allocation_remove', { p_allocation: a.id }), 'Removed', 'Remove this allocation?')}>Remove</button></>}
-          cols={[['Well', (l) => l.well], ['Days on', (l) => qty(l.days_on), 'right'], ['Expected oil', (l) => qty(l.theo_oil), 'right'], ['Oil (bbl)', (l) => qty(l.oil_bbl), 'right'],
-            ['Gas (mcf)', (l) => qty(l.gas_mcf), 'right'], ['Water (bbl)', (l) => qty(l.water_bbl), 'right']]}>
+          cols={[['Well', (l) => l.well], ['Days on', (l) => qty(l.days_on), 'right', true], ['Expected oil', (l) => qty(l.theo_oil), 'right', true], ['Oil (bbl)', (l) => qty(l.oil_bbl), 'right'],
+            ['Gas (mcf)', (l) => qty(l.gas_mcf), 'right'], ['Water (bbl)', (l) => qty(l.water_bbl), 'right', true]]}>
           <p className="muted">Factors: oil {qty(a.oil_factor, 4)}, gas {qty(a.gas_factor, 4)}, water {qty(a.water_factor, 4)}</p>
         </Table>
       ))}

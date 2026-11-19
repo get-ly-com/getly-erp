@@ -126,7 +126,7 @@ function Routes({ data, reload }: { data: any; reload: () => void }) {
       {route && (
         <div className="card stack">
           <strong className={s.num} role="status" aria-live="polite">Route: about {route.km} km · {(route.stops || []).filter((st: any) => st.done_at).length} of {(route.stops || []).length} stops delivered</strong>
-          <Table rows={route.stops} empty="No stops yet." cols={[['seq', 'Order'], ['label', 'Stop'], ['address', 'Address'], ['done_at', 'Delivered']]}
+          <Table search="Search stops" rows={route.stops} empty="No stops yet." cols={[['seq', 'Order'], ['label', 'Stop'], ['address', 'Address', undefined, true], ['done_at', 'Delivered']]}
             actions={(st) => <ConfirmButton label={st.done_at ? 'Undo' : 'Delivered'} okText="Updated" run={() => call('field', 'stop_done', { p_stop: st.id, p_done: !st.done_at })} onDone={() => load(trip)} />} />
         </div>
       )}
@@ -197,8 +197,8 @@ function Loads({ data, reload }: { data: any; reload: () => void }) {
               { key: 'max_pallets', label: 'Pallets', type: 'number' }, { key: 'location', label: 'Where it is now' }, { key: 'next_inspection', label: 'Next inspection', type: 'date' }]}
             initial={{ kind: 'box' }} run={(v) => call('field', 'save_trailer', { p_id: null, p_data: v })} />
         </div>
-        <Table rows={data.trailers} empty="No trailers yet." cols={[['code', 'Trailer'], ['kind', 'Type'], ['status', 'Status'], ['truck', 'Hooked to'], ['location', 'Where'],
-          ['max_payload_kg', 'Max kg'], ['next_inspection', 'Next inspection']]}
+        <Table search="Search trailers" rows={data.trailers} empty="No trailers yet." cols={[['code', 'Trailer'], ['kind', 'Type', undefined, true], ['status', 'Status'], ['truck', 'Hooked to'], ['location', 'Where', undefined, true],
+          ['max_payload_kg', 'Max kg', undefined, true], ['next_inspection', 'Next inspection', undefined, true]]}
           actions={(t) => (
             <FormButton label="Move" title={`Move trailer ${t.code}`} okText="Saved" onDone={reload}
               fields={[{ key: 'event', label: 'What happened', type: 'select', required: true, options: [{ value: 'hooked', label: 'Hooked to a truck' }, { value: 'dropped', label: 'Dropped off' }, { value: 'moved', label: 'Moved' }, { value: 'repair', label: 'Sent for repair' }, { value: 'back', label: 'Back in service' }] },
@@ -238,7 +238,7 @@ function Fuel({ data, reload }: { data: any; reload: () => void }) {
           amount: ['cost', 'total', 'gross', 'value'], odometer_km: ['odometer', 'mileage', 'km'], station: ['site', 'location', 'merchant'], card: ['card number', 'card no'] }}
         send={(rows) => call('field', 'import_fuel_card', { p_rows: rows, p_post: post, p_account: acct || null })} />
       <div className="card"><strong>Imported fill-ups</strong>
-        <Table rows={data.fuel_imports} empty="Nothing imported yet." cols={[['fill_date', 'Date'], ['registration', 'Vehicle'], ['litres', 'Litres'], ['cost', 'Cost'], ['card_ref', 'Card'], ['station', 'Station'], ['in_books', 'In the books']]} />
+        <Table search="Search fuel lines" rows={data.fuel_imports} empty="Nothing imported yet." cols={[['fill_date', 'Date', undefined, true], ['registration', 'Vehicle'], ['litres', 'Litres', undefined, true], ['cost', 'Cost'], ['card_ref', 'Card', undefined, true], ['station', 'Station', undefined, true], ['in_books', 'In the books']]} />
       </div>
     </div>
   );
@@ -265,7 +265,7 @@ function Trackers({ data, reload }: { data: any; reload: () => void }) {
           lat: ['latitude'], lng: ['longitude', 'lon'], speed_kmh: ['speed'], engine_hours: ['engine hours'], driving_minutes: ['driving minutes'] }}
         send={(rows) => call('field', 'import_telematics', { p_rows: rows })} />
       <div className="card"><strong>Latest readings</strong>
-        <Table rows={data.readings} empty="No readings yet." cols={[['read_at', 'Time'], ['registration', 'Vehicle'], ['odometer_km', 'Odometer'], ['speed_kmh', 'Speed'], ['lat', 'Lat'], ['lng', 'Lng'], ['source', 'From']]} />
+        <Table search="Search readings" rows={data.readings} empty="No readings yet." cols={[['read_at', 'Time'], ['registration', 'Vehicle'], ['odometer_km', 'Odometer'], ['speed_kmh', 'Speed', undefined, true], ['lat', 'Lat', undefined, true], ['lng', 'Lng', undefined, true], ['source', 'From', undefined, true]]} />
       </div>
     </div>
   );
@@ -279,7 +279,7 @@ function Tacho({ data, reload }: { data: any; reload: () => void }) {
         aliases={{ driver: ['driver name', 'name'], registration: ['reg', 'vehicle', 'plate'], activity: ['activity type', 'type'], start: ['start time', 'from', 'begin'], end: ['end time', 'to', 'finish'] }}
         send={(rows) => call('field', 'import_tacho', { p_rows: rows })} />
       <div className="card"><strong>Last 4 weeks, checked against your driving limits</strong>
-        <Table rows={data.tacho} empty="No tachograph data yet." cols={[['on_day', 'Day'], ['driver', 'Driver'], ['drive_hours', 'Driving'], ['work_hours', 'Other work'], ['rest_hours', 'Rest'], ['problem', 'Problem']]} />
+        <Table search="Search tachograph days" rows={data.tacho} empty="No tachograph data yet." cols={[['on_day', 'Day', undefined, true], ['driver', 'Driver'], ['drive_hours', 'Driving'], ['work_hours', 'Other work', undefined, true], ['rest_hours', 'Rest', undefined, true], ['problem', 'Problem']]} />
       </div>
     </div>
   );

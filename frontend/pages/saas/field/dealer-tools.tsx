@@ -98,7 +98,7 @@ function Stock({ data, reload }: { data: any; reload: () => void }) {
               return call('field', 'dealer_store_vin_decode', { p_vehicle: car.id, p_decoded: d });
             }} />
         </div>
-        <Table rows={data.vehicles} empty="No cars in stock." cols={[['label', 'Car'], ['vin', 'VIN'], ['status', 'Status'], ['decoded', 'VIN decoded'], ['vat_qualifying', 'VAT-qualifying'], ['billed_recon', 'Recon billed']]}
+        <Table search="Search cars" rows={data.vehicles} empty="No cars in stock." cols={[['label', 'Car'], ['vin', 'VIN', undefined, true], ['status', 'Status'], ['decoded', 'VIN decoded', undefined, true], ['vat_qualifying', 'VAT-qualifying', undefined, true], ['billed_recon', 'Recon billed', undefined, true]]}
           actions={(v) => (
             <span style={{ display: 'inline-flex', gap: 4 }}>
               {!v.decoded && <button className="small" disabled={busy} onClick={() => decodeFor(v)}>Decode VIN</button>}
@@ -122,7 +122,7 @@ function Deals({ data, reload }: { data: any; reload: () => void }) {
     <div className="card stack">
       <strong>Open deals</strong>
       <p className="muted small">Set VAT, the finance still owed on a trade-in (we pay it off and add it to the buyer&apos;s invoice), and who sold the car. Then invoice the deal from its deal sheet.</p>
-      <Table rows={openDeals(data)} empty="No open deals." cols={[['label', 'Deal'], ['vat_scheme', 'VAT'], ['trade_in_payoff', 'Trade-in payoff'], ['finance_amount', 'Finance']]}
+      <Table search="Search deals" rows={openDeals(data)} empty="No open deals." cols={[['label', 'Deal'], ['vat_scheme', 'VAT', undefined, true], ['trade_in_payoff', 'Trade-in payoff', undefined, true], ['finance_amount', 'Finance']]}
         actions={(d) => (
           <span style={{ display: 'inline-flex', gap: 4 }}>
             <FormButton label="Terms" title={`Terms for ${d.label}`} okText="Terms saved" onDone={reload}
@@ -149,7 +149,7 @@ function Finance({ data, reload }: { data: any; reload: () => void }) {
             { key: 'reference', label: 'Their reference' }]}
           run={(v) => call('field', 'dealer_finance_apply', { p_deal: v.deal, p_data: v })} />
       </div>
-      <Table rows={data.finance} empty="No applications yet." cols={[['deal_number', 'Deal'], ['customer', 'Buyer'], ['lender', 'Lender'], ['amount', 'Amount'], ['status', 'Status'], ['reference', 'Ref'], ['paid_on', 'Paid out']]}
+      <Table search="Search applications" rows={data.finance} empty="No applications yet." cols={[['deal_number', 'Deal'], ['customer', 'Buyer', undefined, true], ['lender', 'Lender', undefined, true], ['amount', 'Amount'], ['status', 'Status'], ['reference', 'Ref', undefined, true], ['paid_on', 'Paid out', undefined, true]]}
         actions={(f) => (
           <span style={{ display: 'inline-flex', gap: 4 }}>
             {f.status === 'submitted' && <>
@@ -181,7 +181,7 @@ function Commission({ data, reload }: { data: any; reload: () => void }) {
           )} />
       </div>
       <div className="card"><strong>Commission earned</strong>
-        <Table rows={data.commissions} empty="None yet." cols={[['deal_number', 'Deal'], ['person', 'Person'], ['profit', 'Profit'], ['amount', 'Commission'], ['status', 'Status'], ['paid_on', 'Paid']]}
+        <Table search="Search commissions" rows={data.commissions} empty="None yet." cols={[['deal_number', 'Deal', undefined, true], ['person', 'Person'], ['profit', 'Profit', undefined, true], ['amount', 'Commission'], ['status', 'Status'], ['paid_on', 'Paid', undefined, true]]}
           actions={(c) => c.status === 'owed' && data.is_manager && (
             <FormButton label="Pay" title="Pay commission" okText="Paid" onDone={reload}
               fields={[{ key: 'account', label: 'Paid from', type: 'select', required: true, options: data.cash_accounts }, { key: 'date', label: 'Date', type: 'date' }]}
@@ -204,7 +204,7 @@ function Paperwork({ data, reload }: { data: any; reload: () => void }) {
           run={(v) => call('field', 'dealer_save_paperwork', { p_id: null, p_data: v })} />
       </div>
       <p className="muted small">Selling a car adds its registration and title tasks automatically, and a trade-in adds getting its title.</p>
-      <Table rows={data.paperwork} empty="Nothing to do." cols={[['car', 'Car'], ['deal_number', 'Deal'], ['kind', 'What', (p) => KINDS.find(([k]) => k === p.kind)?.[1]], ['status', 'Status'], ['due_on', 'Due'], ['late', 'Late'], ['reference', 'Reference'], ['notes', 'Notes']]}
+      <Table search="Search paperwork" rows={data.paperwork} empty="Nothing to do." cols={[['car', 'Car'], ['deal_number', 'Deal', undefined, true], ['kind', 'What', (p) => KINDS.find(([k]) => k === p.kind)?.[1]], ['status', 'Status'], ['due_on', 'Due', undefined, true], ['late', 'Late', undefined, true], ['reference', 'Reference', undefined, true], ['notes', 'Notes', undefined, true]]}
         actions={(p) => p.status !== 'done' && (
           <FormButton label="Update" title="Update paperwork" okText="Updated" onDone={reload}
             fields={[{ key: 'status', label: 'Status', type: 'select', required: true, options: [{ value: 'to_do', label: 'To do' }, { value: 'sent', label: 'Sent off' }, { value: 'done', label: 'Done' }, { value: 'not_needed', label: 'Not needed' }] },
@@ -237,7 +237,7 @@ function Listings({ data, reload }: { data: any; reload: () => void }) {
         </span>
       </div>
       <p className="muted small">Upload the stock feed to sites that take a CSV feed. Sold cars drop out of the feed and their listings are marked removed.</p>
-      <Table rows={data.listings} empty="No listings recorded." cols={[['car', 'Car'], ['site', 'Website'], ['price', 'Price'], ['status', 'Status'], ['listed_on', 'Listed'], ['leads', 'Enquiries'], ['url', 'Link', (l) => l.url ? <a href={l.url} target="_blank" rel="noreferrer">Open</a> : '']]} />
+      <Table search="Search listings" rows={data.listings} empty="No listings recorded." cols={[['car', 'Car'], ['site', 'Website', undefined, true], ['price', 'Price'], ['status', 'Status'], ['listed_on', 'Listed', undefined, true], ['leads', 'Enquiries', undefined, true], ['url', 'Link', (l) => l.url ? <a href={l.url} target="_blank" rel="noreferrer">Open</a> : '', true]]} />
     </div>
   );
 }
