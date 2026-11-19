@@ -9,6 +9,8 @@ import ErrorNotice from '@/components/ErrorNotice';
 import MarketingNav from '@/components/MarketingNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 import { rpc } from '@/lib/db';
 import { CAMPAIGN_STATUS, Stats, dateTimeText, pct, pctText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
@@ -27,11 +29,16 @@ type Data = {
 function Rate({ part, whole, good }: { part: number; whole: number; good?: boolean }) {
   return (
     <div className={m.rate}>
-      <span>{pctText(part, whole)} <span className="muted small">{part}</span></span>
-      <div className={`${m.bar} ${good ? m.good : ''}`}><i style={{ width: `${Math.min(100, pct(part, whole))}%` }} /></div>
+      <span>{pctText(part, whole)} <span className="muted small">{part.toLocaleString()}</span></span>
+      <div className={`${m.bar} ${good ? m.good : ''}`} aria-hidden="true"><i style={{ width: `${Math.min(100, pct(part, whole))}%` }} /></div>
     </div>
   );
 }
+
+type Tab = 'all' | 'draft' | 'scheduled' | 'sent';
+const TAB_KEYS: Tab[] = ['all', 'draft', 'scheduled', 'sent'];
+const TAB_NAMES: Record<Tab, string> = { all: 'All', draft: 'Drafts', scheduled: 'Scheduled', sent: 'Sent' };
+const inTab = (c: Row, t: Tab) => t === 'all' || (t === 'sent' ? ['sent', 'sending'].includes(c.status) : c.status === t);
 
 function CampaignsApp() {
   const router = useRouter();
@@ -40,8 +47,11 @@ function CampaignsApp() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
-  const [tab, setTab] = useState('all');
   const [open, setOpen] = useState<Row | null>(null);
+  const [q, setQ] = useState('');
+  // The status filter lives in the URL (?status=draft) so a filtered list can be shared or bookmarked.
+  const tab: Tab = TAB_KEYS.includes(router.query.status as Tab) ? (router.query.status as Tab) : 'all';
+  const setTab = (t: Tab) => router.replace({ pathname: router.pathname, query: t === 'all' ? {} : { status: t } }, undefined, { shallow: true, scroll: false });
 
   const load = useCallback(async () => {
     try {
@@ -70,17 +80,26 @@ function CampaignsApp() {
 
   const head = (
     <PageHead title="Email campaigns" line="Send an email to the people in your CRM, see who opened and clicked, and which campaigns brought in sales.">
-      {canEdit && <button className="primary" onClick={create} disabled={busy}>New campaign</button>}
+      {canEdit && <button className="primary" onClick={create} disabled={busy} aria-busy={busy || undefined}>{busy ? 'Starting…' : 'New campaign'}</button>}
     </PageHead>
   );
 
   if (error) return <div className="stack"><MarketingNav />{head}<ErrorNotice title="Campaigns didn’t load" message={error} onRetry={load} /></div>;
-  if (!data) return <div className="stack"><MarketingNav />{head}<SkeletonStats count={4} /><SkeletonTable rows={4} columns={6} /></div>;
+  if (!data) return <div className="stack" aria-busy="true"><MarketingNav />{head}<SkeletonStats count={4} /><SkeletonTable rows={4} columns={6} /></div>;
 
   const l = data.last_30;
-  const TABS: [string, string][] = [['all', 'All'], ['draft', 'Drafts'], ['scheduled', 'Scheduled'], ['sent', 'Sent']];
-  const countOf = (k: string) => k === 'all' ? data.campaigns.length : data.campaigns.filter((c) => (k === 'sent' ? ['sent', 'sending'].includes(c.status) : c.status === k)).length;
-  const shown = tab === 'all' ? data.campaigns : data.campaigns.filter((c) => (tab === 'sent' ? ['sent', 'sending'].includes(c.status) : c.status === tab));
+  const term = q.trim().toLowerCase();
+  const matches = data.campaigns.filter((c) => !term || `${c.name} ${c.subject || ''}`.toLowerCase().includes(term));
+  const shown = matches.filter((c) => inTab(c, tab));
+  const filtered = tab !== 'all' || !!term;
+  const clear = () => { setQ(''); setTab('all'); };
+  // What needs a look next: campaigns with a problem first, then the next ones going out, then unsent drafts.
+  const problems = data.campaigns.filter((c) => c.problem);
+  const upcoming = data.campaigns.filter((c) => c.status === 'scheduled' && c.scheduled_at && !c.problem)
+    .sort((a, b) => String(a.scheduled_at).localeCompare(String(b.scheduled_at))).slice(0, 3);
+  const drafts = data.campaigns.filter((c) => c.status === 'draft').length;
+  const openRate = pct(l.opened, l.sent);
+
   return (
     <div className="stack">
       <MarketingNav />
@@ -96,11 +115,38 @@ function CampaignsApp() {
       )}
 
       <div className="stats">
-        <div className="card"><div className="stat-label">Sent, last 30 days</div><div className="stat-value">{l.sent}</div><span className="muted">Up to {data.daily_limit} a day</span></div>
-        <div className="card"><div className="stat-label">Opened</div><div className="stat-value">{pctText(l.opened, l.sent)}</div><span className="muted">{l.opened} people</span></div>
-        <div className="card"><div className="stat-label">Clicked</div><div className="stat-value">{pctText(l.clicked, l.sent)}</div><span className="muted">{l.clicked} people</span></div>
-        <Link href="/saas/marketing/audience" className="card stat-link"><div className="stat-label">Unsubscribed or bounced</div><div className="stat-value">{data.suppressed}</div><span className="muted">Never emailed again</span></Link>
+        <Stat label="Sent, last 30 days" value={l.sent.toLocaleString()} note={`Up to ${data.daily_limit.toLocaleString()} a day`} />
+        <Stat label="Opened" value={pctText(l.opened, l.sent)} note={`${l.opened.toLocaleString()} people`}
+          tone={l.sent ? (openRate >= 20 ? 'good' : openRate < 10 ? 'warn' : undefined) : undefined} />
+        <Stat label="Clicked" value={pctText(l.clicked, l.sent)} note={`${l.clicked.toLocaleString()} people`} />
+        <Stat label="Unsubscribed or bounced" value={data.suppressed.toLocaleString()} note="Never emailed again" href="/saas/marketing/audience" />
       </div>
+
+      {(problems.length > 0 || upcoming.length > 0 || drafts > 0) && (
+        <section className="card" aria-labelledby="mk-next">
+          <h2 id="mk-next" className={m.title}>Needs your attention</h2>
+          <ul className={m.attention}>
+            {problems.map((c) => (
+              <li key={c.id}>
+                <span><span className="badge warn">Problem</span> <strong>{c.name}</strong>: {c.problem}</span>
+                <Link className="button ghost" href={`/saas/marketing/campaign/${c.id}`}>Fix it<span className="sr-only">: {c.name}</span></Link>
+              </li>
+            ))}
+            {upcoming.map((c) => (
+              <li key={c.id}>
+                <span><span className="badge">Next out</span> <strong>{c.name}</strong> goes {dateTimeText(c.scheduled_at)}</span>
+                <Link className="button ghost" href={`/saas/marketing/campaign/${c.id}`}>Check it<span className="sr-only">: {c.name}</span></Link>
+              </li>
+            ))}
+            {drafts > 0 && (
+              <li>
+                <span>{drafts} {drafts === 1 ? 'draft hasn’t' : 'drafts haven’t'} been sent yet</span>
+                <button type="button" className="ghost" onClick={() => setTab('draft')}>Show drafts</button>
+              </li>
+            )}
+          </ul>
+        </section>
+      )}
 
       {data.campaigns.length === 0 ? (
         <div className="card">
@@ -109,41 +155,50 @@ function CampaignsApp() {
         </div>
       ) : (
         <>
-        <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'campaign' : 'campaigns'} shown</p>
-        <div className="tabs" role="tablist" aria-label="Filter campaigns by status">
-          {TABS.map(([k, label]) => (
-            <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>
-              {label} <span className="count-pill">{countOf(k)}</span>
-            </button>
-          ))}
-        </div>
-        <p className="sr-only" aria-live="polite">{shown.length} campaigns shown</p>
-        {shown.length === 0 ? (
-          <div className="card"><EmptyState compact icon="social" title="Nothing here" line="No campaigns have this status. Pick another tab or start a new campaign." /></div>
-        ) : (
-        <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Campaign</th><th>Status</th><th>When</th><th className="num">People</th><th>Opened</th><th>Clicked</th></tr></thead>
-            <tbody>
-              {shown.map((c) => {
-                const st = CAMPAIGN_STATUS[c.status] || CAMPAIGN_STATUS.draft;
-                const sent = c.stats.sent;
-                return (
-                  <tr key={c.id} onClick={() => setOpen(c)} style={{ cursor: 'pointer' }}>
-                    <td className="wrap"><button type="button" className="link" onClick={(e) => { e.stopPropagation(); setOpen(c); }}><strong>{c.name}</strong></button><div className="muted small">{c.subject || 'No subject yet'}</div>
-                      {c.problem && <div className="small" style={{ color: 'var(--warn)' }}>{c.problem}</div>}</td>
-                    <td><span className={`badge ${st.badge}`}>{st.label}</span></td>
-                    <td>{c.status === 'scheduled' ? dateTimeText(c.scheduled_at) : c.sent_at || c.started_at ? dateTimeText(c.sent_at || c.started_at) : <span className="muted">Edited {dateTimeText(c.updated_at)}</span>}</td>
-                    <td className="num">{c.stats.recipients || '-'}</td>
-                    <td>{sent ? <Rate part={c.stats.opened} whole={sent} /> : <span className="muted">-</span>}</td>
-                    <td>{sent ? <Rate part={c.stats.clicked} whole={sent} good /> : <span className="muted">-</span>}</td>
+          <div className={m.toolbar}>
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or subject" aria-label="Search campaigns" />
+            <Segmented label="Filter campaigns by status" value={tab} onChange={setTab}
+              options={TAB_KEYS.map((t) => ({ value: t, label: `${TAB_NAMES[t]} ${matches.filter((c) => inTab(c, t)).length}` }))} />
+          </div>
+          <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'campaign' : 'campaigns'} shown</p>
+          {shown.length === 0 ? (
+            <div className="card">
+              <EmptyState compact icon="social" title="No campaigns match" line="Nothing fits this search and status."
+                action={filtered ? { label: 'Clear filters', onClick: clear } : undefined} />
+            </div>
+          ) : (
+            <div className="card table-wrap">
+              <table>
+                <caption className="sr-only">Email campaigns</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Campaign</th><th scope="col">Status</th><th scope="col" className={m.hideSm}>When</th>
+                    <th scope="col" className={`num ${m.hideSm}`}>People</th><th scope="col">Opened</th><th scope="col" className={m.hideSm}>Clicked</th>
                   </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-        )}
+                </thead>
+                <tbody>
+                  {shown.map((c) => {
+                    const st = CAMPAIGN_STATUS[c.status] || CAMPAIGN_STATUS.draft;
+                    const sent = c.stats.sent;
+                    return (
+                      <tr key={c.id} onClick={() => setOpen(c)} className={m.rowLink}>
+                        <td className="wrap">
+                          <button type="button" className="link" onClick={(e) => { e.stopPropagation(); setOpen(c); }}><strong>{c.name}</strong></button>
+                          <div className="muted small">{c.subject || 'No subject yet'}</div>
+                          {c.problem && <div className="small" style={{ color: 'var(--warn)' }}><strong>Problem:</strong> {c.problem}</div>}
+                        </td>
+                        <td><span className={`badge ${st.badge}`}>{st.label}</span></td>
+                        <td className={m.hideSm}>{c.status === 'scheduled' ? dateTimeText(c.scheduled_at) : c.sent_at || c.started_at ? dateTimeText(c.sent_at || c.started_at) : <span className="muted">Edited {dateTimeText(c.updated_at)}</span>}</td>
+                        <td className={`num ${m.hideSm}`}>{c.stats.recipients ? c.stats.recipients.toLocaleString() : '-'}</td>
+                        <td>{sent ? <Rate part={c.stats.opened} whole={sent} /> : <span className="muted">-</span>}</td>
+                        <td className={m.hideSm}>{sent ? <Rate part={c.stats.clicked} whole={sent} good /> : <span className="muted">-</span>}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
         </>
       )}
 
@@ -157,9 +212,9 @@ function CampaignsApp() {
               <div><span className={`badge ${st.badge}`}>{st.label}</span></div>
               {open.problem && <p className="notice">{open.problem}</p>}
               <div className="stats">
-                <div className="card"><div className="stat-label">People</div><div className="stat-value">{s.recipients || 0}</div></div>
-                <div className="card"><div className="stat-label">Opened</div><div className="stat-value">{s.sent ? pctText(s.opened, s.sent) : '-'}</div></div>
-                <div className="card"><div className="stat-label">Clicked</div><div className="stat-value">{s.sent ? pctText(s.clicked, s.sent) : '-'}</div></div>
+                <Stat label="People" value={(s.recipients || 0).toLocaleString()} />
+                <Stat label="Opened" value={s.sent ? pctText(s.opened, s.sent) : '-'} />
+                <Stat label="Clicked" value={s.sent ? pctText(s.clicked, s.sent) : '-'} />
               </div>
               <p className="muted small">
                 {open.status === 'scheduled' ? `Scheduled for ${dateTimeText(open.scheduled_at)}` : open.sent_at || open.started_at ? `Sent ${dateTimeText(open.sent_at || open.started_at)}` : `Edited ${dateTimeText(open.updated_at)}`}

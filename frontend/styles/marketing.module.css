@@ -93,3 +93,21 @@
   .sticky { position: static; }
   .frame { height: 520px; }
 }
+
+/* Section nav: comfortable touch targets on phones */
+.nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .nav a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* Campaign list toolbar, attention list and phone columns */
+.toolbar { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.toolbar input[type='search'] { flex: 1 1 220px; min-width: 0; min-height: 40px; }
+.attention { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.attention li { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: space-between; font-size: var(--text-sm); }
+.attention li > span { min-width: 0; overflow-wrap: anywhere; }
+.rowLink { cursor: pointer; }
+@media (max-width: 640px) {
+  .hideSm { display: none; }
+  .toolbar input[type='search'], .toolbar button { min-height: 44px; }
+}

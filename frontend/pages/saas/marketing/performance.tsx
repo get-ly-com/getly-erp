@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
-import { PageHead, FilterPills } from '@/components/AccountingKit';
+import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
-import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import MarketingNav from '@/components/MarketingNav';
-import { SkeletonTable } from '@/components/Skeleton';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
+import { CompareBars } from '@/components/ui/DataViz';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 import { rpc } from '@/lib/db';
-import { pctText } from '@/lib/marketing';
+import { pct, pctText } from '@/lib/marketing';
 import m from '@/styles/marketing.module.css';
 
 // Performance: every channel side by side, and the revenue that followed a marketing click.
@@ -50,30 +53,60 @@ function PerformanceApp() {
     <div className="stack">
       <MarketingNav />
       <PageHead title="Performance" line="Every channel side by side, and the money that followed a marketing click.">
-        <FilterPills label="Period" value={days} onChange={(v) => setDays(v as any)} options={[{ id: '7', label: '7 days' }, { id: '30', label: '30 days' }, { id: '90', label: '90 days' }, { id: '365', label: 'Year' }]} />
+        <Segmented label="Period" value={days} onChange={setDays} options={[{ value: '7', label: '7 days' }, { value: '30', label: '30 days' }, { value: '90', label: '90 days' }, { value: '365', label: 'Year' }]} />
       </PageHead>
-      {error ? <div className="card"><EmptyState icon="error" title="The numbers didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
-        : !p ? <SkeletonTable rows={5} columns={4} /> : <>
+      {error ? <ErrorNotice title="The numbers didn’t load" message={error} onRetry={load} />
+        : !p ? <div className="stack" aria-busy="true"><SkeletonStats count={4} /><SkeletonTable rows={5} columns={4} /></div> : <>
+          <p className="sr-only" role="status" aria-live="polite">Showing the last {days === '365' ? 'year' : `${days} days`}</p>
+          {(() => {
+            const used = rows.filter((r) => r.reach > 0);
+            const failing = [
+              p.sms.sent && p.sms.failed / p.sms.sent > 0.05 ? `${p.sms.failed} SMS failed (${pctText(p.sms.failed, p.sms.sent)})` : '',
+              p.whatsapp.sent && p.whatsapp.failed / p.whatsapp.sent > 0.05 ? `${p.whatsapp.failed} WhatsApp messages failed (${pctText(p.whatsapp.failed, p.whatsapp.sent)})` : '',
+              p.email.sent && p.email.bounced / p.email.sent > 0.02 ? `${p.email.bounced} emails bounced (${pctText(p.email.bounced, p.email.sent)}); clean the list before the next send` : ''
+            ].filter(Boolean);
+            const weakest = used.length > 1 ? [...used].sort((a, b) => pct(a.engaged, a.reach) - pct(b.engaged, b.reach))[0] : null;
+            if (!failing.length && !weakest) return null;
+            return (
+              <section className="card" aria-labelledby="pf-next">
+                <h2 id="pf-next" className={m.title}>Needs your attention</h2>
+                <ul className={m.attention}>
+                  {failing.map((f) => <li key={f}><span><span className="badge warn">Delivery</span> {f}</span></li>)}
+                  {weakest && <li><span><span className="badge">Weakest channel</span> <strong>{weakest.ch}</strong>: only {pctText(weakest.engaged, weakest.reach)} {weakest.a}.</span></li>}
+                </ul>
+              </section>
+            );
+          })()}
           <div className="stats">
-            <div className="card"><div className="stat-label">Revenue</div><div className="stat-value">{money(p.revenue.amount)}</div><span className="muted">{p.revenue.orders} invoices</span></div>
-            <div className="card"><div className="stat-label">After a marketing click</div><div className="stat-value">{money(p.revenue.from_marketing)}</div><span className="muted">Bought within 30 days of clicking an email</span></div>
-            <div className="card"><div className="stat-label">Marketing spend</div><div className="stat-value">{money(p.spend)}</div><span className="muted">{p.spend > 0 ? `Return ${(p.revenue.from_marketing / p.spend).toFixed(1)}×` : 'Add spend under Attribution'}</span></div>
-            <div className="card"><div className="stat-label">Journeys</div><div className="stat-value">{p.journeys.entered}</div><span className="muted">{p.journeys.finished} finished · {p.journeys.goal} bought</span></div>
+            <Stat label="After a marketing click" value={money(p.revenue.from_marketing)} note={`${pctText(p.revenue.from_marketing, p.revenue.amount)} of all revenue; bought within 30 days of clicking an email`} />
+            <Stat label="Revenue" value={money(p.revenue.amount)} note={`${p.revenue.orders.toLocaleString()} invoices`} />
+            <Stat label="Marketing spend" value={money(p.spend)} href={p.spend > 0 ? undefined : '/saas/marketing/attribution'}
+              note={p.spend > 0 ? `Return ${(p.revenue.from_marketing / p.spend).toFixed(1)}×` : 'Add spend under Attribution'}
+              tone={p.spend > 0 ? (p.revenue.from_marketing >= p.spend ? 'good' : 'bad') : undefined} />
+            <Stat label="Journeys" value={p.journeys.entered.toLocaleString()} note={`${p.journeys.finished} finished · ${p.journeys.goal} bought`} />
           </div>
+          {rows.some((r) => r.reach > 0) && (
+            <section className="card" aria-labelledby="pf-rates">
+              <h2 id="pf-rates" className={m.title}>Engagement rate by channel <span className="muted small">share of people reached who opened, read or clicked</span></h2>
+              <CompareBars rows={rows.filter((r) => r.reach > 0).map((r) => ({ label: `${r.ch} (${r.a})`, pct: pct(r.engaged, r.reach), tone: 'accent' as const }))}
+                note="The table below has the counts behind each bar." />
+            </section>
+          )}
           <div className="card table-wrap"><table>
-            <thead><tr><th>Channel</th><th>Reached</th><th>Engaged</th><th>Clicked</th><th /></tr></thead>
+            <caption className="sr-only">Reach and engagement by channel</caption>
+            <thead><tr><th scope="col">Channel</th><th scope="col" className="num">Reached</th><th scope="col">Engaged</th><th scope="col" className={m.hideSm}>Clicked</th><th scope="col" className={m.hideSm}>Notes</th></tr></thead>
             <tbody>{rows.map((r) => (
               <tr key={r.ch}>
                 <td><strong>{r.ch}</strong></td>
-                <td>{r.reach}</td>
-                <td>{r.engaged} <span className="muted small">{pctText(r.engaged, r.reach)} {r.a}</span></td>
-                <td>{r.action == null ? '-' : <>{r.action} <span className="muted small">{pctText(r.action, r.reach)}</span></>}</td>
-                <td className="small muted">{r.note}</td>
+                <td className="num">{r.reach.toLocaleString()}</td>
+                <td><span className="num">{r.engaged.toLocaleString()}</span> <span className="muted small">{pctText(r.engaged, r.reach)} {r.a}</span></td>
+                <td className={m.hideSm}>{r.action == null ? '-' : <><span className="num">{r.action.toLocaleString()}</span> <span className="muted small">{pctText(r.action, r.reach)}</span></>}</td>
+                <td className={`small muted ${m.hideSm}`}>{r.note}</td>
               </tr>
             ))}</tbody>
           </table></div>
           <div className="card"><div className={m.fields}>
-            <strong>Ad platforms</strong>
+            <h2 className={m.title} style={{ margin: 0 }}>Ad platforms</h2>
             <span className="small">{p.ads.syncs} audiences sent, {p.ads.uploaded} people uploaded. Spend and ad results stay in each platform’s own reports.</span>
           </div></div>
         </>}

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import m from '@/styles/marketing.module.css';
 
 // Marketing: email and WhatsApp campaigns, landing pages, attribution and the customer portal.
 // lib/nav.ts can list SECTIONS like any other product.
@@ -23,6 +24,12 @@ export const SECTIONS = [
   { name: 'Settings', path: '/saas/marketing/settings' }
 ];
 
+// On phones the nav scrolls sideways; keep the current section in view without moving the page.
+const centre = (el: HTMLAnchorElement | null) => {
+  const bar = el?.parentElement;
+  if (el && bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = el.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2;
+};
+
 export default function MarketingNav() {
   const { pathname } = useRouter();
   const active = (path: string) =>
@@ -31,10 +38,16 @@ export default function MarketingNav() {
     || (path === '/saas/marketing/pages' && pathname.startsWith('/saas/marketing/page/'))
     || (path === '/saas/marketing/whatsapp' && pathname.startsWith('/saas/marketing/whatsapp/'));
   return (
-    <nav className="subnav">
-      {SECTIONS.map(({ name, path }) => (
-        <Link key={path} href={path} className={active(path) ? 'active' : ''}>{name}</Link>
-      ))}
+    <nav className={`subnav ${m.nav}`} aria-label="Marketing sections">
+      {SECTIONS.map(({ name, path }) => {
+        const on = active(path);
+        return (
+          <Link key={path} href={path} className={on ? 'active' : ''} aria-current={on ? 'page' : undefined}
+            ref={on ? centre : undefined}>
+            {name}
+          </Link>
+        );
+      })}
     </nav>
   );
 }
