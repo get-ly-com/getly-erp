@@ -1351,7 +1351,7 @@
      "type": "hero",
      "heading": "Run your club with the support of an association behind you",
      "text": "For clubs, coaches and individual members in [your sport]. Tell us who you are and we send the membership options that fit, with no obligation.",
-     "button": "Get membership details"
+     "button": "Send me membership details"
     },
     {
      "type": "text",
@@ -1434,7 +1434,7 @@
      "type": "cta",
      "heading": "Ask now, decide later",
      "text": "Asking for details does not sign you up. We reply [within 1 working day].",
-     "button": "Get membership details"
+     "button": "Send me membership details"
     },
     {
      "type": "form",
@@ -1445,7 +1445,7 @@
       "company",
       "message"
      ],
-     "button": "Get membership details",
+     "button": "Send me membership details",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
