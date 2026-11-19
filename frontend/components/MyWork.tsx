@@ -14,6 +14,7 @@ type Work = {
   claims_pending?: number;
   claims_pending_amount?: number;
   claims_to_be_paid?: number;
+  last_payslip?: { id: string; period: string; pay_date: string | null; net: number } | null;
 };
 
 export default function MyWork({ tenant }: { tenant: string }) {
@@ -34,7 +35,12 @@ export default function MyWork({ tenant }: { tenant: string }) {
   const tiles = [
     { href: '/saas/hr/leave', icon: 'leave', title: 'My leave', note: leave, action: 'Request leave' },
     { href: '/saas/hr/expenses', icon: 'money', title: 'My expenses', note: claims, action: 'Claim an expense' },
-    { href: '/saas/hr/attendance', icon: 'clock', title: 'My time', note: 'Clock in and out, see your hours', action: 'Open' }
+    { href: '/saas/hr/attendance', icon: 'clock', title: 'My time', note: 'Clock in and out, see your hours', action: 'Open' },
+    ...(work.last_payslip ? [{
+      href: `/saas/hr/payslip/${work.last_payslip.id}`, icon: 'paid', title: 'My payslip',
+      note: `${work.last_payslip.period} · ${money(work.last_payslip.net)} net${work.last_payslip.pay_date ? ` · paid ${formatDate(work.last_payslip.pay_date)}` : ''}`,
+      action: 'View'
+    }] : [])
   ];
 
   return (
