@@ -86,6 +86,11 @@ function WebhooksApp() {
       <ErrorNotice message={error} onRetry={() => { load(); }} />
       {notice && <p className="notice" role="status" aria-live="polite">{notice}</p>}
       <p className="sr-only" role="status" aria-live="polite">{hooks.length} webhooks</p>
+      {hooks.some((h) => (!h.enabled && h.disabled_reason) || h.failures_in_row > 0) && (
+        <p className="notice" role="status">
+          <strong>Needs attention:</strong> {hooks.filter((h) => (!h.enabled && h.disabled_reason) || h.failures_in_row > 0).map((h) => h.name).join(', ')} {hooks.filter((h) => (!h.enabled && h.disabled_reason) || h.failures_in_row > 0).length === 1 ? 'is' : 'are'} failing to deliver. Check the address, then send a test.
+        </p>
+      )}
 
       <div className="card">
         {hooks.length === 0 ? (

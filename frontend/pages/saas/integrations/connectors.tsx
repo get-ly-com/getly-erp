@@ -78,6 +78,11 @@ function Connectors() {
         </div>
         <Link href="/saas/integrations/import" className="button primary">Import a file</Link>
       </div>
+      {data.connections.some((c) => c.status === 'error') && (
+        <p className="notice" role="status">
+          <strong>Needs attention:</strong> {data.connections.filter((c) => c.status === 'error').map((c) => PROVIDERS[c.provider]?.name || c.provider).join(', ')} stopped syncing. Open {data.connections.filter((c) => c.status === 'error').length === 1 ? 'it' : 'each one'} below to see the problem and reconnect.
+        </p>
+      )}
 
       {data.is_demo && <p className="notice" style={{ margin: 0 }}>The demo doesn’t connect to outside apps, so these show how setup works. The import wizard works with your own files.</p>}
 
