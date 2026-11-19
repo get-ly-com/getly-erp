@@ -83,15 +83,16 @@ function PathsApp() {
             </div>
             {manager && (
               <div className="row-actions">
-                <button className="primary small" onClick={() => setAssigning(path)}>Give to people</button>
-                <button className="ghost small" onClick={() => setEditing({ ...path, course_ids: path.courses.map((c: any) => c.id) })}>Edit</button>
-                <button className="ghost small danger" disabled={busy} onClick={() => remove(path)}>Delete</button>
+                <button className="small" aria-label={`Give ${path.title} to people`} onClick={() => setAssigning(path)}>Give to people</button>
+                <button className="ghost small" aria-label={`Edit ${path.title}`} onClick={() => setEditing({ ...path, course_ids: path.courses.map((c: any) => c.id) })}>Edit</button>
+                <button className="ghost small danger" aria-label={`Delete ${path.title}`} disabled={busy} onClick={() => remove(path)}>Delete</button>
               </div>
             )}
           </div>
 
           {path.mine ? <Progress row={path.mine} mine /> : (
             <ol style={{ margin: 0, paddingLeft: 20 }}>
+              {path.courses.some((c: any) => c.status !== 'published') && manager && <li className="late" style={{ listStyle: 'none', marginLeft: -20 }}>Needs attention: some courses are not published, so people skip them.</li>}
               {path.courses.map((c: any) => (
                 <li key={c.id}>{c.title}{c.status !== 'published' && <span className="muted small"> ({c.status}, skipped until published)</span>}</li>
               ))}
@@ -100,7 +101,7 @@ function PathsApp() {
 
           {manager && path.people && (
             <div style={{ marginTop: 12 }}>
-              <button className="ghost small" onClick={() => setOpen(open === path.id ? '' : path.id)}>
+              <button className="ghost small" aria-expanded={open === path.id} onClick={() => setOpen(open === path.id ? '' : path.id)}>
                 {path.people.length} {path.people.length === 1 ? 'person' : 'people'} on this path · {path.people.filter((p: any) => p.completed_at).length} finished
               </button>
               {open === path.id && (
