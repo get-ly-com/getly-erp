@@ -5,6 +5,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
+import Segmented from '@/components/ui/Segmented';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -41,8 +42,11 @@ function ConsentApp() {
   const { busy, run } = useSubmit();
 
   const load = useCallback(async () => {
-    try { setRows(await rpc<Row[]>('marketing', 'wa_list_consents', { p_status: status || null, p_search: search || null })); setError(''); } catch (err: any) { setError(err.message); }
-  }, [status, search]);
+    // Every status comes back so each filter can show its count; the status filter is applied below.
+    try { setRows(await rpc<Row[]>('marketing', 'wa_list_consents', { p_status: null, p_search: search || null })); setError(''); } catch (err: any) { setError(err.message); }
+  }, [search]);
+  const shown = rows ? rows.filter((r) => !status || r.status === status) : null;
+  const countOf = (v: string) => (rows || []).filter((r) => !v || r.status === v).length;
   useEffect(() => { const t = setTimeout(load, 250); return () => clearTimeout(t); }, [load]);
 
   const importFile = (e: ChangeEvent<HTMLInputElement>) => {
@@ -68,6 +72,7 @@ function ConsentApp() {
   };
 
   const optOut = (r: Row) => run(async () => {
+    if (!window.confirm(`Opt out ${r.name || r.phone}? They won’t get WhatsApp campaigns. Only an owner or admin can undo this.`)) return;
     try { await rpc('marketing', 'wa_set_consent', { p_phone: r.phone, p_status: 'opted_out' }); toast.success('Opted out', { detail: 'They won’t get WhatsApp campaigns.' }); load(); }
     catch (err: any) { toast.error('Couldn’t change it', { detail: err.message }); }
   });
@@ -75,7 +80,7 @@ function ConsentApp() {
   const head = (
     <PageHead title="WhatsApp consent" line="Campaigns only go to numbers that agreed to WhatsApp messages. A STOP reply opts a number out straight away, and an import never undoes an opt-out.">
       {canEdit && <>
-        <label className="button" style={{ cursor: busy ? 'wait' : 'pointer' }}>Import CSV<input type="file" accept=".csv,text/csv" hidden onChange={importFile} disabled={busy} /></label>
+        <label className="button" style={{ cursor: busy ? 'wait' : 'pointer' }} aria-busy={busy || undefined}>{busy ? 'Importing…' : 'Import CSV'}<input type="file" accept=".csv,text/csv" hidden onChange={importFile} disabled={busy} /></label>
         <button className="primary" onClick={() => setAdding(true)}>Add number</button>
       </>}
     </PageHead>
@@ -87,7 +92,16 @@ function ConsentApp() {
       <WhatsAppTabs />
       {head}
       <p className="muted small">CSV columns: <code>phone</code>, and optionally <code>name</code> and <code>consent</code> (yes or no). Numbers without a country code use the calling code from Connection.</p>
-      {rows && <p className="sr-only" role="status" aria-live="polite">{rows.length} {rows.length === 1 ? 'number' : 'numbers'} shown</p>}
+      {shown && <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'number' : 'numbers'} shown</p>}
+      {rows && countOf('unknown') > 0 && (
+        <section className="card" aria-labelledby="wc-next">
+          <h2 id="wc-next" className={m.title}>Needs your attention</h2>
+          <ul className={m.attention}>
+            <li><span><span className="badge warn">No answer</span> {countOf('unknown')} {countOf('unknown') === 1 ? 'number hasn’t' : 'numbers haven’t'} said yes or no, so they get no campaigns. Ask them, then import their answers.</span>
+              <button type="button" className="ghost" onClick={() => setStatus('unknown')}>Show them</button></li>
+          </ul>
+        </section>
+      )}
       {result && (
         <p className="notice" role="status" aria-live="polite">
           {result.created} added, {result.updated} updated{result.invalid ? `, ${result.invalid} skipped as not valid numbers` : ''}.
@@ -95,29 +109,32 @@ function ConsentApp() {
           {result.invalid_rows.length > 0 && <span className="small"> Rows: {result.invalid_rows.map((r) => `${r.row + 1} (${r.value || 'blank'})`).join(', ')}</span>}
         </p>
       )}
-      <div className={m.row}>
-        <input className={m.grow} placeholder="Search by number or name" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status">
-          <option value="">Everyone</option><option value="opted_in">Opted in</option><option value="opted_out">Opted out</option><option value="unknown">No answer</option>
-        </select>
+      <div className={m.toolbar}>
+        <input type="search" aria-label="Search by number or name" placeholder="Search by number or name" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <Segmented label="Filter by consent" value={status} onChange={setStatus} options={[
+          { value: '', label: `Everyone ${countOf('')}` }, { value: 'opted_in', label: `Opted in ${countOf('opted_in')}` },
+          { value: 'opted_out', label: `Opted out ${countOf('opted_out')}` }, { value: 'unknown', label: `No answer ${countOf('unknown')}` }]} />
       </div>
       {error ? <ErrorNotice title="Consent didn’t load" message={error} onRetry={load} />
-        : !rows ? <SkeletonTable rows={5} columns={4} />
-        : rows.length === 0 ? <div className="card"><EmptyState icon="inbox" title="No numbers here" line="Import a CSV of people who agreed to WhatsApp messages, or add one by hand." /></div>
+        : !shown ? <div aria-busy="true"><SkeletonTable rows={5} columns={4} /></div>
+        : shown.length === 0 ? <div className="card">{search || status
+          ? <EmptyState compact icon="inbox" title="Nobody matches" action={{ label: 'Clear filters', onClick: () => { setSearch(''); setStatus(''); } }} />
+          : <EmptyState icon="inbox" title="No numbers here" line="Import a CSV of people who agreed to WhatsApp messages, or add one by hand." action={canEdit ? { label: 'Add number', onClick: () => setAdding(true) } : undefined} />}</div>
         : (
           <div className="card table-wrap">
             <table>
-              <thead><tr><th scope="col">Number</th><th scope="col">Status</th><th scope="col">How</th><th scope="col">When</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
+              <caption className="sr-only">WhatsApp consent by number</caption>
+              <thead><tr><th scope="col">Number</th><th scope="col">Status</th><th scope="col" className={m.hideSm}>How</th><th scope="col" className={m.hideSm}>When</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
-                {rows.map((r) => {
+                {shown.map((r) => {
                   const l = LABEL[r.status] || LABEL.unknown;
                   return (
                     <tr key={r.phone} {...rowOpener(() => setPeek(r))} tabIndex={0} aria-label={`Open ${r.name || r.phone}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(r); } }}>
                       <td>{r.phone}<div className="muted small">{r.name || ''}</div></td>
                       <td><span className={`badge ${l.badge}`}>{l.text}</span></td>
-                      <td>{SOURCE[r.source] || r.source}</td>
-                      <td>{whenText(r.changed_at)}</td>
-                      <td className="num">{canEdit && r.status !== 'opted_out' && <button className="small" onClick={() => optOut(r)} disabled={busy}>Opt out</button>}</td>
+                      <td className={m.hideSm}>{SOURCE[r.source] || r.source}</td>
+                      <td className={m.hideSm}>{whenText(r.changed_at)}</td>
+                      <td className="num">{canEdit && r.status !== 'opted_out' && <button className="small" onClick={(e) => { e.stopPropagation(); optOut(r); }} disabled={busy} aria-label={`Opt out ${r.name || r.phone}`}>Opt out</button>}</td>
                     </tr>
                   );
                 })}
@@ -157,7 +174,7 @@ function AddNumber({ admin, onClose, onSaved }: { admin: boolean; onClose: () =>
     <Modal title="Add a number" onClose={onClose}>
       <form onSubmit={submit}>
         <fieldset className={m.fields} disabled={busy}>
-          <label>Phone<input value={form.phone} required placeholder="+44 7700 900123" onChange={(e) => setForm({ ...form, phone: e.target.value })} /></label>
+          <label>Phone<input type="tel" inputMode="tel" autoComplete="tel" value={form.phone} required placeholder="+44 7700 900123" onChange={(e) => setForm({ ...form, phone: e.target.value })} /></label>
           <label>Name<input value={form.name} maxLength={200} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
           <label>Status
             <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
@@ -167,8 +184,8 @@ function AddNumber({ admin, onClose, onSaved }: { admin: boolean; onClose: () =>
             <span className={m.hint}>Only record a yes when the person actually agreed.{admin ? ' If they opted out before, saving a yes records that they agreed again.' : ' If they opted out before, only an owner or admin can change it back.'}</span>
           </label>
         </fieldset>
-        {problem && <ErrorNotice message={problem} />}
-        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+        {problem && <div role="alert"><ErrorNotice message={problem} /></div>}
+        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Save'}</button></div>
       </form>
     </Modal>
   );
