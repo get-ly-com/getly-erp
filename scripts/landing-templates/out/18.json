@@ -4137,7 +4137,7 @@
     {
      "type": "cta",
      "heading": "Ask for an itinerary, no strings",
-     "text": "We reply [within 2 working days].",
+     "text": "The draft itinerary is free and you pay nothing until you book. We reply [within 2 working days].",
      "button": "Plan my tour"
     },
     {
@@ -4725,7 +4725,7 @@
      "type": "hero",
      "heading": "Treatment abroad, with the logistics handled",
      "text": "For patients and families considering treatment in [your destination]. Tell us what you need and a coordinator helps with clinics, travel and stay.",
-     "button": "Talk to a coordinator"
+     "button": "Book my coordinator call"
     },
     {
      "type": "text",
@@ -4808,7 +4808,7 @@
      "type": "cta",
      "heading": "A first call is free",
      "text": "No obligation. We reply [within 2 working days].",
-     "button": "Talk to a coordinator"
+     "button": "Book my coordinator call"
     },
     {
      "type": "form",
@@ -4819,7 +4819,7 @@
       "phone",
       "message"
      ],
-     "button": "Talk to a coordinator",
+     "button": "Book my coordinator call",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -5416,7 +5416,7 @@
       },
       {
        "title": "Guides and activities",
-       "text": "Licensed guides and activities in [your languages]."
+       "text": "Guides holding [your guide licences] and activities run in [your languages]."
       },
       {
        "title": "Hotel and venue contracting",
@@ -5512,7 +5512,7 @@
      "type": "hero",
      "heading": "Book online, with someone to call if it goes wrong",
      "text": "For travellers who like to book online but want backup. Tell us your trip and get options, or help with an existing booking.",
-     "button": "Get trip help"
+     "button": "Help me plan my trip"
     },
     {
      "type": "text",
@@ -5595,7 +5595,7 @@
      "type": "cta",
      "heading": "Free help, no obligation",
      "text": "We reply [within a few hours during support hours].",
-     "button": "Get trip help"
+     "button": "Help me plan my trip"
     },
     {
      "type": "form",
@@ -5605,7 +5605,7 @@
       "email",
       "message"
      ],
-     "button": "Get trip help",
+     "button": "Help me plan my trip",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
