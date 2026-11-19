@@ -3,6 +3,7 @@ import { KeyboardEvent, ReactNode, useCallback, useEffect, useState } from 'reac
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import GovernanceNav from '@/components/GovernanceNav';
+import Segmented from '@/components/ui/Segmented';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
 import g from '@/styles/governance.module.css';
@@ -226,3 +227,29 @@ export function Bars({ rows, series, format }: { rows: { label: string; parts: n
     </div>
   );
 }
+
+// A table row that opens something: clickable, and reachable with Tab, Enter and Space.
+export const openRow = (open: () => void, extra = '') => ({
+  onClick: open,
+  onKeyDown: (e: KeyboardEvent<HTMLTableRowElement>) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } },
+  tabIndex: 0,
+  className: `${g.openRow} ${extra}`.trim()
+});
+
+// Search box plus a Segmented filter with counts and a spoken result count.
+export function ListFilter<T extends string>({ q, onQ, placeholder, value, onChange, options, shown, noun }: {
+  q: string; onQ: (v: string) => void; placeholder: string;
+  value?: T; onChange?: (v: T) => void; options?: { value: T; label: string }[];
+  shown: number; noun: string;
+}) {
+  return (
+    <div className="report-filters">
+      <input type="search" aria-label={placeholder} placeholder={placeholder} value={q} onChange={(e) => onQ(e.target.value)} />
+      {options && value !== undefined && onChange && <Segmented<T> label={`Show ${noun}`} value={value} onChange={onChange} options={options} />}
+      <span className="sr-only" role="status" aria-live="polite">{shown} {noun} shown</span>
+    </div>
+  );
+}
+
+export const hasText = (term: string, ...parts: (string | number | null | undefined)[]) =>
+  !term.trim() || parts.filter((p) => p !== null && p !== undefined).join(' ').toLowerCase().includes(term.trim().toLowerCase());

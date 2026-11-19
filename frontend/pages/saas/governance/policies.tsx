@@ -5,7 +5,7 @@ import { SkeletonText } from '@/components/Skeleton';
 import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
-import { GovPage, Loading, Meter, Person, PersonSelect, Pill, Stat, confirmDelete, day, todayIso, useRpc, when } from '@/components/GovKit';
+import { GovPage, Loading, Meter, Person, PersonSelect, Pill, Stat, confirmDelete, day, todayIso, useRpc, when, openRow, ListFilter, hasText } from '@/components/GovKit';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -31,6 +31,7 @@ type Detail = {
 const CATEGORY: Record<string, string> = {
   security: 'Security', privacy: 'Privacy', it: 'IT', hr: 'People', finance: 'Finance', conduct: 'Conduct', health_safety: 'Health and safety', other: 'Other'
 };
+type View = 'all' | 'mine' | 'review' | 'draft';
 const TITLE = 'Policies';
 const LINE = 'Your rules in one place, with every version kept. Staff read and sign each new version, in the app or recorded by a manager.';
 
@@ -40,6 +41,8 @@ function PoliciesApp() {
   const canEdit = account?.canEdit !== false;
   const { data, error, reload } = useRpc<Data>('policies');
   const [openId, setOpenId] = useState<string | null>(null);
+  const [q, setQ] = useState('');
+  const [view, setView] = useState<View>('all');
   const [editing, setEditing] = useState<Policy | 'new' | null>(null);
 
   useEffect(() => {
@@ -52,6 +55,10 @@ function PoliciesApp() {
   const signed = published.reduce((a, p) => a + Number(p.signed), 0);
   const mine = published.filter((p) => p.mine === false);
   const reviewDue = published.filter((p) => p.review_on && p.review_on <= todayIso());
+  const matching = data.policies.filter((p) => hasText(q, p.title, p.owner, CATEGORY[p.category]));
+  const inView = (p: Policy, v: View) => v === 'all' || (v === 'mine' ? p.status === 'published' && p.mine === false : v === 'review' ? p.status === 'published' && !!p.review_on && p.review_on <= todayIso() : p.status === v);
+  const shownPolicies = matching.filter((p) => inView(p, view));
+  const viewCount = (v: View) => matching.filter((p) => inView(p, v)).length;
   const open = data.policies.find((p) => p.id === openId) || null;
 
   return (
@@ -67,11 +74,15 @@ function PoliciesApp() {
         {data.policies.length === 0 ? (
           <EmptyState icon="docs" title="No policies yet" line="Start with an information security policy and a code of conduct. Publish them and ask staff to sign." action={canEdit ? { label: 'New policy', onClick: () => setEditing('new') } : undefined} />
         ) : (
+          <>
+          <ListFilter<View> q={q} onQ={setQ} placeholder="Search policies" value={view} onChange={setView} shown={shownPolicies.length} noun="policies"
+            options={[{ value: 'all', label: `All (${viewCount('all')})` }, { value: 'mine', label: `For you to sign (${viewCount('mine')})` }, { value: 'review', label: `Review due (${viewCount('review')})` }, { value: 'draft', label: `Draft (${viewCount('draft')})` }]} />
+          {shownPolicies.length === 0 ? <EmptyState compact icon="docs" title="No policies match" line="Try another search or filter." action={{ label: 'Clear filters', onClick: () => { setQ(''); setView('all'); } }} /> : (
           <table>
             <thead><tr><th>Policy</th><th>Owner</th><th>Version</th><th>Signed</th><th>Review</th><th>Status</th></tr></thead>
             <tbody>
-              {data.policies.map((p) => (
-                <tr key={p.id} onClick={() => setOpenId(p.id)} style={{ cursor: 'pointer' }}>
+              {shownPolicies.map((p) => (
+                <tr key={p.id} {...openRow(() => setOpenId(p.id))}>
                   <td className="wrap"><strong>{p.title}</strong><div className="muted small">{CATEGORY[p.category]}{p.has_draft && p.current_version > 0 ? ' · draft changes not published' : ''}</div></td>
                   <td>{p.owner || <span className="muted">No owner</span>}</td>
                   <td className="num">{p.current_version || '-'}{p.published_at && <div className="muted small">{day(p.published_at)}</div>}</td>
@@ -86,6 +97,8 @@ function PoliciesApp() {
               ))}
             </tbody>
           </table>
+          )}
+          </>
         )}
       </div>
 

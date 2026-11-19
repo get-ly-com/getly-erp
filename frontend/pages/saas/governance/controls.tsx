@@ -9,7 +9,7 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Segmented from '@/components/ui/Segmented';
 import EvidenceForm, { EvidencePayload } from '@/components/GovEvidence';
-import { CONTROL_STATE, FREQUENCY, GovPage, Loading, PersonSelect, Pill, SEVERITY, Stat, confirmDelete, day, dueText, todayIso, useRpc } from '@/components/GovKit';
+import { CONTROL_STATE, FREQUENCY, GovPage, Loading, PersonSelect, Pill, SEVERITY, Stat, confirmDelete, day, dueText, todayIso, useRpc, openRow } from '@/components/GovKit';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -116,7 +116,7 @@ function ControlsApp() {
             <thead><tr><th>Control</th><th>Owner</th><th>Tested</th><th>Evidence</th><th>Covers</th><th>Status</th></tr></thead>
             <tbody>
               {shown.map((c) => (
-                <tr key={c.id} onClick={() => setOpenId(c.id)} style={{ cursor: 'pointer' }}>
+                <tr key={c.id} {...openRow(() => setOpenId(c.id))}>
                   <td className="wrap"><strong>C-{String(c.ref).padStart(2, '0')}</strong> {c.title}{c.auto_check && <div className="muted small">Checked by Get-ly{c.auto?.summary ? `: ${c.auto.summary}` : ''}</div>}</td>
                   <td>{c.owner || <span className="muted">No owner</span>}</td>
                   <td>{c.auto_check ? <span className="muted">Every visit</span> : <>{FREQUENCY[c.frequency]}<div className="muted small">{c.last_tested_on ? `Last ${day(c.last_tested_on)}` : 'Never tested'}</div></>}</td>

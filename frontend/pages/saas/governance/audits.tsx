@@ -8,7 +8,7 @@ import { openFile } from '@/components/DocsUi';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import EvidenceForm, { EvidencePayload } from '@/components/GovEvidence';
-import { Card, GovPage, Loading, Person, PersonSelect, Pill, SEVERITY, Stat, Tabs, confirmDelete, day, dueText, todayIso, useRpc, when } from '@/components/GovKit';
+import { Card, GovPage, Loading, Person, PersonSelect, Pill, SEVERITY, Stat, Tabs, confirmDelete, day, dueText, todayIso, useRpc, when, openRow } from '@/components/GovKit';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -186,7 +186,7 @@ function AuditView({ id }: { id: string }) {
                 {data.requests.map((x) => {
                   const late = ['open', 'returned'].includes(x.status) && x.due_on && x.due_on < todayIso();
                   return (
-                    <tr key={x.id} onClick={() => setOpenReq(x.id)} style={{ cursor: 'pointer' }}>
+                    <tr key={x.id} {...openRow(() => setOpenReq(x.id))}>
                       <td className="num">{x.ref}</td>
                       <td className="wrap"><strong>{x.title}</strong>{x.control && <div className="muted small">Control: {x.control}</div>}</td>
                       <td>{x.owner || <span className="muted">No owner</span>}</td>
@@ -212,7 +212,7 @@ function AuditView({ id }: { id: string }) {
               <thead><tr><th>#</th><th>Finding</th><th>Severity</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead>
               <tbody>
                 {data.findings.map((f) => (
-                  <tr key={f.id} onClick={() => setFinding(f)} style={{ cursor: 'pointer' }}>
+                  <tr key={f.id} {...openRow(() => setFinding(f))}>
                     <td className="num">{f.ref}</td>
                     <td className="wrap"><strong>{f.title}</strong>{f.action_plan && <div className="muted small">Plan: {f.action_plan}</div>}</td>
                     <td><Pill tone={SEVERITY[f.severity].tone}>{SEVERITY[f.severity].label}</Pill></td>

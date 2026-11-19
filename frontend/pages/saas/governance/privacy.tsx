@@ -6,7 +6,7 @@ import { SkeletonText } from '@/components/Skeleton';
 import AppShell from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
-import { GovPage, Loading, Person, PersonSelect, Pill, Stat, day, daysFrom, dueText, todayIso, useRpc, when } from '@/components/GovKit';
+import { GovPage, Loading, Person, PersonSelect, Pill, Stat, day, daysFrom, dueText, todayIso, useRpc, when, openRow, ListFilter, hasText } from '@/components/GovKit';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -46,6 +46,7 @@ const STATUS: Record<string, { label: string; tone: 'good' | 'warn' | 'bad' | 'i
   refused: { label: 'Refused', tone: 'muted' }
 };
 const isOpen = (r: Req) => r.status !== 'completed' && r.status !== 'refused';
+type View = 'open' | 'late' | 'closed' | 'all';
 const TITLE = 'Privacy requests';
 const LINE = 'When someone asks to see, fix or delete their data, log it here. We work out the deadline from the law and find where their data lives.';
 
@@ -60,6 +61,8 @@ function PrivacyApp() {
   const { data, error, reload } = useRpc<Data>('dsar_list');
   const [openId, setOpenId] = useState<string | null>(null);
   const [editing, setEditing] = useState<Req | 'new' | null>(null);
+  const [q, setQ] = useState('');
+  const [view, setView] = useState<View>('open');
   const [search, setSearch] = useState(false);
 
   useEffect(() => {
@@ -72,6 +75,10 @@ function PrivacyApp() {
   const late = open.filter((r) => (daysFrom(r.due_on) ?? 0) < 0);
   const soon = open.filter((r) => { const d = daysFrom(r.due_on) ?? 0; return d >= 0 && d <= 7; });
   const done = data.requests.filter((r) => !isOpen(r));
+  const matching = data.requests.filter((r) => hasText(q, r.person_name, r.person_email, r.number, TYPE[r.request_type]));
+  const inView = (r: Req, v: View) => v === 'all' || (v === 'open' ? isOpen(r) : v === 'late' ? isOpen(r) && (daysFrom(r.due_on) ?? 0) < 0 : !isOpen(r));
+  const shownReqs = matching.filter((r) => inView(r, view));
+  const viewCount = (v: View) => matching.filter((r) => inView(r, v)).length;
   const onTime = done.filter((r) => r.completed_on && r.completed_on <= r.due_on).length;
   const current = data.requests.find((r) => r.id === openId) || null;
 
@@ -91,11 +98,15 @@ function PrivacyApp() {
         {data.requests.length === 0 ? (
           <EmptyState icon="docs" title="No privacy requests yet" line="When a customer, lead or employee asks about their data, log it here so you never miss the deadline." action={can ? { label: 'Log a request', onClick: () => setEditing('new') } : undefined} />
         ) : (
+          <>
+          <ListFilter<View> q={q} onQ={setQ} placeholder="Search by name, email or number" value={view} onChange={setView} shown={shownReqs.length} noun="requests"
+            options={[{ value: 'open', label: `Open (${viewCount('open')})` }, { value: 'late', label: `Late (${viewCount('late')})` }, { value: 'closed', label: `Closed (${viewCount('closed')})` }, { value: 'all', label: `All (${viewCount('all')})` }]} />
+          {shownReqs.length === 0 ? <EmptyState compact tone={view === 'late' && !q ? 'done' : 'plain'} icon="check" title={view === 'late' && !q ? 'Nothing is late' : 'No requests match'} line="Try another search or filter." action={{ label: 'Show all', onClick: () => { setQ(''); setView('all'); } }} /> : (
           <table>
             <thead><tr><th>#</th><th>Person</th><th>Asking to</th><th>Law</th><th>Due</th><th>Owner</th><th>Status</th></tr></thead>
             <tbody>
-              {data.requests.map((r) => (
-                <tr key={r.id} onClick={() => setOpenId(r.id)} style={{ cursor: 'pointer' }}>
+              {shownReqs.map((r) => (
+                <tr key={r.id} {...openRow(() => setOpenId(r.id))}>
                   <td className="num">{r.number}</td>
                   <td className="wrap"><strong>{r.person_name}</strong><div className="muted small">{r.person_email || 'No email'}</div></td>
                   <td>{TYPE[r.request_type]}</td>
@@ -107,6 +118,8 @@ function PrivacyApp() {
               ))}
             </tbody>
           </table>
+          )}
+          </>
         )}
       </div>
 
