@@ -120,7 +120,7 @@
      "type": "hero",
      "heading": "Put your ads on sites your buyers actually read",
      "text": "For brands that want placements on relevant sites and for publishers who want steady, suitable demand. Applying is free and there is no minimum to start talking.",
-     "button": "Apply to join"
+     "button": "Start my publisher application"
     },
     {
      "type": "text",
@@ -199,7 +199,7 @@
      "type": "cta",
      "heading": "Applying commits you to nothing",
      "text": "We review fit first. You only sign when you have seen a plan or payout terms you like.",
-     "button": "Apply to join"
+     "button": "Start my publisher application"
     },
     {
      "type": "form",
@@ -211,7 +211,7 @@
       "phone",
       "message"
      ],
-     "button": "Apply to join",
+     "button": "Start my publisher application",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -307,7 +307,7 @@
     {
      "type": "cta",
      "heading": "Start with what you already have",
-     "text": "No new tags needed to begin. An analyst replies [within 2 working days].",
+     "text": "No new tags and no contract to begin. An analyst replies [within 2 working days].",
      "button": "Get my audience audit"
     },
     {
@@ -1861,7 +1861,7 @@
      "type": "hero",
      "heading": "Reach the readers who care about your category",
      "text": "For brands and agencies that want content placements across related sites in one booking. Get the media kit first; there is no obligation.",
-     "button": "Get the media kit"
+     "button": "Send me the media kit"
     },
     {
      "type": "text",
@@ -1936,7 +1936,7 @@
      "type": "cta",
      "heading": "The media kit is free",
      "text": "See audiences and rates before you talk to anyone. We reply [within 2 working days].",
-     "button": "Get the media kit"
+     "button": "Send me the media kit"
     },
     {
      "type": "form",
@@ -1948,7 +1948,7 @@
       "phone",
       "message"
      ],
-     "button": "Get the media kit",
+     "button": "Send me the media kit",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1966,7 +1966,7 @@
      "type": "hero",
      "heading": "Be seen by readers who check the news every day",
      "text": "For local and national businesses that want to reach engaged news readers. Ask for rates and audience details, with no obligation.",
-     "button": "Get rates"
+     "button": "Send me the rates"
     },
     {
      "type": "text",
@@ -2045,7 +2045,7 @@
      "type": "cta",
      "heading": "Rates first, decide later",
      "text": "No commitment to ask. Our team replies [within 2 working days].",
-     "button": "Get rates"
+     "button": "Send me the rates"
     },
     {
      "type": "form",
@@ -2057,7 +2057,7 @@
       "phone",
       "message"
      ],
-     "button": "Get rates",
+     "button": "Send me the rates",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2184,7 +2184,7 @@
      "type": "hero",
      "heading": "Be part of the conversation where people decide what to buy",
      "text": "For brands that want to support a community, not just interrupt it. Ask about partnership options with no commitment.",
-     "button": "See partnership options"
+     "button": "Show me partnership options"
     },
     {
      "type": "text",
@@ -2263,7 +2263,7 @@
      "type": "cta",
      "heading": "Ask first, decide later",
      "text": "We share options and guidelines before any contract. We reply [within 2 working days].",
-     "button": "See partnership options"
+     "button": "Show me partnership options"
     },
     {
      "type": "form",
@@ -2275,7 +2275,7 @@
       "phone",
       "message"
      ],
-     "button": "See partnership options",
+     "button": "Show me partnership options",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2293,7 +2293,7 @@
      "type": "hero",
      "heading": "Get in front of readers who know your field",
      "text": "For companies selling to the readers of a specialist publication. Ask for the media kit and calendar, with no obligation.",
-     "button": "Get the media kit"
+     "button": "Send me the media kit"
     },
     {
      "type": "text",
@@ -2372,7 +2372,7 @@
      "type": "cta",
      "heading": "The media kit is free",
      "text": "Plan with real dates and audiences. We reply [within 2 working days].",
-     "button": "Get the media kit"
+     "button": "Send me the media kit"
     },
     {
      "type": "form",
@@ -2384,7 +2384,7 @@
       "phone",
       "message"
      ],
-     "button": "Get the media kit",
+     "button": "Send me the media kit",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2402,7 +2402,7 @@
      "type": "hero",
      "heading": "Reach listeners who trust the host's recommendations",
      "text": "For brands that want their product introduced in the host's own words. Ask for listener details and dates, with no commitment.",
-     "button": "Sponsor the show"
+     "button": "Ask about my sponsorship"
     },
     {
      "type": "text",
@@ -2481,7 +2481,7 @@
      "type": "cta",
      "heading": "No commitment to ask",
      "text": "See listener details and dates first. We reply [within 2 working days].",
-     "button": "Sponsor the show"
+     "button": "Ask about my sponsorship"
     },
     {
      "type": "form",
@@ -2493,7 +2493,7 @@
       "phone",
       "message"
      ],
-     "button": "Sponsor the show",
+     "button": "Ask about my sponsorship",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2511,7 +2511,7 @@
      "type": "hero",
      "heading": "Find new customers where they spend their free time",
      "text": "For businesses of any size that want to reach people on our platform. Get help with your first campaign at no extra cost.",
-     "button": "Start advertising"
+     "button": "Start my first campaign"
     },
     {
      "type": "text",
@@ -2590,7 +2590,7 @@
      "type": "cta",
      "heading": "Start small, stop anytime",
      "text": "Budgets are in your control. We reply [within 1 working day].",
-     "button": "Start advertising"
+     "button": "Start my first campaign"
     },
     {
      "type": "form",
@@ -2602,7 +2602,7 @@
       "phone",
       "message"
      ],
-     "button": "Start advertising",
+     "button": "Start my first campaign",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2620,7 +2620,7 @@
      "type": "hero",
      "heading": "Reach viewers and earn from your videos",
      "text": "For creators, studios and brands looking for a video partner. Tell us your goals and we will show you the options.",
-     "button": "Become a partner"
+     "button": "Start my partner application"
     },
     {
      "type": "text",
@@ -2699,7 +2699,7 @@
      "type": "cta",
      "heading": "Asking costs nothing",
      "text": "See the terms before you sign up. We reply [within 2 working days].",
-     "button": "Become a partner"
+     "button": "Start my partner application"
     },
     {
      "type": "form",
@@ -2711,7 +2711,7 @@
       "phone",
       "message"
      ],
-     "button": "Become a partner",
+     "button": "Start my partner application",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2838,7 +2838,7 @@
      "type": "hero",
      "heading": "Reach viewers on digital broadcast without guesswork",
      "text": "For advertisers and channel owners using digital terrestrial or IP broadcast. Ask about coverage and terms with no commitment.",
-     "button": "Ask about options"
+     "button": "Show me my options"
     },
     {
      "type": "text",
@@ -2917,7 +2917,7 @@
      "type": "cta",
      "heading": "Questions answered first",
      "text": "No commitment to ask. We reply [within 2 working days].",
-     "button": "Ask about options"
+     "button": "Show me my options"
     },
     {
      "type": "form",
@@ -2929,7 +2929,7 @@
       "phone",
       "message"
      ],
-     "button": "Ask about options",
+     "button": "Show me my options",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2947,7 +2947,7 @@
      "type": "hero",
      "heading": "Be seen by viewers who tune in for the news",
      "text": "For businesses that want to reach a loyal, regular news audience. Get slots and rates with no obligation.",
-     "button": "Get news slots"
+     "button": "Get my news slot prices"
     },
     {
      "type": "text",
@@ -3026,7 +3026,7 @@
      "type": "cta",
      "heading": "Ask for slots, no commitment",
      "text": "We reply [within 1 working day].",
-     "button": "Get news slots"
+     "button": "Get my news slot prices"
     },
     {
      "type": "form",
@@ -3038,7 +3038,7 @@
       "phone",
       "message"
      ],
-     "button": "Get news slots",
+     "button": "Get my news slot prices",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -3165,7 +3165,7 @@
      "type": "hero",
      "heading": "Reach viewers across regions with one booking",
      "text": "For advertisers and channel owners targeting wide regions or diaspora audiences. Ask about footprint and terms first.",
-     "button": "Ask about satellite"
+     "button": "Check my satellite options"
     },
     {
      "type": "text",
@@ -3243,8 +3243,8 @@
     {
      "type": "cta",
      "heading": "Ask first, sign later",
-     "text": "We reply [within 2 working days].",
-     "button": "Ask about satellite"
+     "text": "Asking about packages is free and commits you to nothing. We reply [within 2 working days].",
+     "button": "Check my satellite options"
     },
     {
      "type": "form",
@@ -3256,7 +3256,7 @@
       "phone",
       "message"
      ],
-     "button": "Ask about satellite",
+     "button": "Check my satellite options",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -3274,7 +3274,7 @@
      "type": "hero",
      "heading": "Get your brand seen during the moments fans never miss",
      "text": "For brands that want to reach sports fans live. Ask for the fixtures and formats, no commitment.",
-     "button": "See sports options"
+     "button": "Show me sports packages"
     },
     {
      "type": "text",
@@ -3352,8 +3352,8 @@
     {
      "type": "cta",
      "heading": "See fixtures before you decide",
-     "text": "We reply [within 1 working day].",
-     "button": "See sports options"
+     "text": "The package list is free and you sign nothing until you have seen it. We reply [within 1 working day].",
+     "button": "Show me sports packages"
     },
     {
      "type": "form",
@@ -3365,7 +3365,7 @@
       "phone",
       "message"
      ],
-     "button": "See sports options",
+     "button": "Show me sports packages",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -3383,7 +3383,7 @@
      "type": "hero",
      "heading": "Reach cord-cutters who watch on their own schedule",
      "text": "For advertisers reaching streaming viewers and producers looking to license content. Start with a conversation, no commitment.",
-     "button": "Talk to our team"
+     "button": "Book my content call"
     },
     {
      "type": "text",
@@ -3461,8 +3461,8 @@
     {
      "type": "cta",
      "heading": "Talk first, commit later",
-     "text": "We reply [within 2 working days].",
-     "button": "Talk to our team"
+     "text": "A first call costs nothing and comes with no licence commitment. We reply [within 2 working days].",
+     "button": "Book my content call"
     },
     {
      "type": "form",
@@ -3474,7 +3474,7 @@
       "phone",
       "message"
      ],
-     "button": "Talk to our team",
+     "button": "Book my content call",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -3710,7 +3710,7 @@
      "type": "hero",
      "heading": "Get early access to the research that will define 6G",
      "text": "For operators, equipment makers and research groups. Start with a conversation about shared topics, no commitment.",
-     "button": "Discuss a partnership"
+     "button": "Book my research call"
     },
     {
      "type": "text",
@@ -3788,8 +3788,8 @@
     {
      "type": "cta",
      "heading": "A call is the only commitment",
-     "text": "We reply [within 5 working days].",
-     "button": "Discuss a partnership"
+     "text": "No fee and no agreement needed to discuss scope. We reply [within 5 working days].",
+     "button": "Book my research call"
     },
     {
      "type": "form",
@@ -3801,7 +3801,7 @@
       "phone",
       "message"
      ],
-     "button": "Discuss a partnership",
+     "button": "Book my research call",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
