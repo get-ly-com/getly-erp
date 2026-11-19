@@ -20,6 +20,7 @@ Reference build: the Revenue redesign (ShareBar, BarChart with period picker, Co
 - Theme tokens in `styles/globals.css` (`--good --warn --danger --accent --muted --border --surface --s-* --r-*`). No raw hex.
 
 ## Rules for each redesign session
+0. Use the **ui-ux-pro-max** skill (`~/.claude/skills/ui-ux-pro-max`) and no other design skill. Invoke it at the start, and for every screen run its search (`python ~/.claude/skills/ui-ux-pro-max/scripts/search.py "<query>" --domain ux|chart|... ` and `--stack nextjs`) for that screen's concerns. Score and check against its priority table and `references/quick-reference.md`. Keep the app's existing theme tokens and fonts (don't adopt a new palette or dark-only style from its design-system output).
 1. Work only on your assigned module's pages, its `*Nav`/`*Kit`/`*Forms` components and its own `styles/<module>.module.css`. Do **not** edit `styles/globals.css`, `components/AppShell.tsx`, `components/ui/*` or other modules — if a shared change is needed, say so in your final report.
 2. Keep every existing feature, API call and DB/RPC contract. No schema migrations. UI only.
 3. For each screen: score before, fix, score after, all seven areas at 5.
