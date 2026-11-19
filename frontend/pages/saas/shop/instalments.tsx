@@ -5,7 +5,8 @@ import Modal from '@/components/Modal';
 import shopCss from '@/styles/shop.module.css';
 import Segmented from '@/components/ui/Segmented';
 import ErrorNotice from '@/components/ErrorNotice';
-import ShopNav, { amount, cents } from '@/components/ShopNav';
+import { CompareBars } from '@/components/ui/DataViz';
+import ShopNav, { Attention, amount, cents } from '@/components/ShopNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -66,6 +67,10 @@ function InstalmentsApp() {
     <div className="stack">
       <ShopNav />
       {head}
+      <Attention clear="Every active plan is up to date." items={[
+        overdue.length > 0 && { label: `${overdue.length} ${overdue.length === 1 ? 'customer is' : 'customers are'} behind, ${amount(late, cur)} overdue`, onClick: () => setView('overdue'), cta: 'Show', tone: 'danger' }
+      ]} />
+      {active.length > 0 && <CompareBars rows={[{ label: 'Collected on active plans', pct: (() => { const t = active.reduce((n: number, p: any) => n + Number(p.total || 0), 0); return t ? (100 * (t - owed)) / t : 0; })(), tone: 'good' }, { label: 'Overdue share of what is owed', pct: owed ? (100 * late) / owed : 0, tone: late > 0 ? 'danger' : 'neutral' }]} />}
       <div className="stats">
         <div className="card"><span className="muted small">Still to collect</span><strong>{amount(owed, cur)}</strong><span className="muted small">{active.length} active plan{active.length === 1 ? '' : 's'}</span></div>
         <div className="card"><span className="muted small">Overdue</span><strong className={late > 0 ? 'error' : ''}>{amount(late, cur)}</strong><span className="muted small">{overdue.length} customer{overdue.length === 1 ? '' : 's'} behind</span></div>

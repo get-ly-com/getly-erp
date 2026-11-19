@@ -3,6 +3,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ErrorNotice from '@/components/ErrorNotice';
+import { Attention } from '@/components/ShopNav';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -57,6 +58,9 @@ function ScaleApp() {
     <div className="stack">
       <ShopNav />
       {head}
+      <Attention clear="Every item sold by weight has a scale code and a price per kg." items={[
+        (() => { const n = (data.items || []).filter((g: any) => g.by_weight && (!g.plu || !(Number(g.price_per_kg) > 0))).length; return n > 0 && { label: `${n} weighed ${n === 1 ? 'item is' : 'items are'} missing a scale code or price per kg`, tone: 'danger' as const, cta: 'Fix below' }; })()
+      ]} />
       <ScaleForm settings={data.scale} canManage={canManage} onSaved={load} />
 
       <section className="card">

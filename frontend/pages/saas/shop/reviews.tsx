@@ -6,7 +6,7 @@ import Modal from '@/components/Modal';
 import shopCss from '@/styles/shop.module.css';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
-import ShopNav from '@/components/ShopNav';
+import ShopNav, { Attention } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -100,6 +100,9 @@ function ReviewsApp() {
     <div className="stack">
       <ShopNav />
       {head}
+      <Attention clear="No review is waiting for you." items={[
+        data.counts.pending > 0 && { label: `${data.counts.pending} ${data.counts.pending === 1 ? 'review waits' : 'reviews wait'} for approval`, onClick: () => setFilter('pending'), cta: 'Review', tone: 'warn' }
+      ]} />
       <div className="stats">
         <div className="card"><span className="muted small">Average rating</span><strong>{data.counts.average ?? '-'}</strong>{data.counts.average != null && <Stars value={data.counts.average} />}</div>
         <Stat label="Waiting for approval" value={data.counts.pending} tone={data.counts.pending > 0 ? 'warn' : 'good'} note={data.counts.pending > 0 ? 'Approve or hide them below' : 'Nothing to approve'} />
