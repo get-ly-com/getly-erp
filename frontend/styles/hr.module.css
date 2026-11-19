@@ -252,3 +252,9 @@
   .sheet th:nth-child(4), .sheet td:nth-child(4), .sheet th:nth-child(5), .sheet td:nth-child(5),
   .sheet th:nth-child(9), .sheet td:nth-child(9) { display: none; }
 }
+/* In-page jump links on long settings pages */
+.jump { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.jump a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--s-3); border-radius: var(--r-full); border: 1px solid var(--border); color: var(--text-2); font-size: var(--text-sm); }
+.jump a:hover { background: var(--hover); color: var(--text); }
+.jump a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .jump a { min-height: 44px; } }

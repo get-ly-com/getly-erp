@@ -79,6 +79,10 @@ function LearningApp() {
             </div>
           )}
 
+          {manager && (data.totals.overdue > 0 || data.totals.expiring > 0) && (
+            <p className="notice" role="status"><strong>Needs attention:</strong> {[data.totals.overdue > 0 && `${data.totals.overdue} overdue`, data.totals.expiring > 0 && `${data.totals.expiring} certificates expiring in 30 days`].filter(Boolean).join(', ')}. <button type="button" className="link" onClick={() => setTab('compliance')}>See required training</button></p>
+          )}
+
           <div className="tabs" role="tablist">
             <button role="tab" aria-selected={tab === 'mine'} className={tab === 'mine' ? 'active' : ''} onClick={() => setTab('mine')}>My training</button>
             {manager && <button role="tab" aria-selected={tab === 'courses'} className={tab === 'courses' ? 'active' : ''} onClick={() => setTab('courses')}>Courses</button>}
