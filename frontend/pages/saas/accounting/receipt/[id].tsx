@@ -1,3 +1,4 @@
+import { plainError } from '../../../../lib/plainError';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
@@ -144,7 +145,7 @@ function ReceiptDocument() {
           {data.emails.length > 0 && (
             <ul>
               {data.emails.map((m, n) => (
-                <li key={n} className="muted">{EMAIL_STATUS[m.status] || m.status} to {m.to}, {formatDate(m.at)}{m.error ? `: ${m.error}` : ''}</li>
+                <li key={n} className="muted">{EMAIL_STATUS[m.status] || m.status} to {m.to}, {formatDate(m.at)}{m.error ? `: ${plainError(m.error)}` : ''}</li>
               ))}
             </ul>
           )}

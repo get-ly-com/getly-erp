@@ -209,7 +209,7 @@ function FollowUpPanel({ row, company, currency, onClose, onSaved }: { row: any;
 
         <form onSubmit={save}>
           <h2>Log this follow-up</h2>
-          <label>What happened<textarea rows={2} maxLength={2000} placeholder="For example: emailed reminder, they promised to pay Friday" value={note} onChange={(e) => setNote(e.target.value)} /></label>
+          <label>What happened<textarea rows={2} maxLength={2000} placeholder="e.g. emailed reminder, they promised to pay Friday" value={note} onChange={(e) => setNote(e.target.value)} /></label>
           <div className="form-grid" style={{ marginTop: 12 }}>
             <label>Check again on<input type="date" min={today()} value={nextDate} onChange={(e) => setNextDate(e.target.value)} /></label>
           </div>

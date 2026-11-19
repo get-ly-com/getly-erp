@@ -1,3 +1,4 @@
+import { plainError } from '../../../lib/plainError';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -148,7 +149,7 @@ function AutomationApp() {
                   <tr key={item.id}>
                     <td className="wrap">{item.rule_name}</td>
                     <td className="wrap">{item.link ? <Link href={item.link}>{item.record_name}</Link> : item.record_name}</td>
-                    <td className="wrap"><span className={`badge ${statusBadge[item.status]}`}>{statusName[item.status]}</span>{item.error && <span className="muted"> {item.error}</span>}</td>
+                    <td className="wrap"><span className={`badge ${statusBadge[item.status]}`}>{statusName[item.status]}</span>{item.error && <span className="muted"> {plainError(item.error)}</span>}</td>
                     <td>{formatDate(item.created_at)}</td>
                   </tr>
                 ))}

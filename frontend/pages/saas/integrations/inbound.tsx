@@ -1,3 +1,4 @@
+import { plainError } from '../../../lib/plainError';
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -199,7 +200,7 @@ function InboundApp() {
                     <td>{dateTime(row.at)}</td>
                     <td>
                       <span className={`badge ${RESULTS[row.result]?.tone || ''}`}>{RESULTS[row.result]?.label || row.result}</span>
-                      {row.error && <div className="muted">{row.error}</div>}
+                      {row.error && <div className="muted">{plainError(row.error)}</div>}
                       {row.lead_id && <div><Link href={`/saas/crm/lead/${row.lead_id}`}>Open lead</Link></div>}
                     </td>
                     <td className="muted wrap-anywhere">{(row.fields || []).join(', ') || '—'}</td>

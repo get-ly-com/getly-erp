@@ -839,7 +839,7 @@ function PositionForm({ preset, base, quotes, curve, onClose, onSaved }: {
       <form onSubmit={submit}>
         <div className="form-grid">
           <label>Ticker
-            <input required autoFocus={!preset.symbol} maxLength={15} value={form.symbol} onChange={(e) => { set('symbol', e.target.value.toUpperCase()); setLookup(null); }} onBlur={find} placeholder="For example: VTI" />
+            <input required autoFocus={!preset.symbol} maxLength={15} value={form.symbol} onChange={(e) => { set('symbol', e.target.value.toUpperCase()); setLookup(null); }} onBlur={find} placeholder="e.g. VTI" />
           </label>
           <label>Call or put
             <select value={form.option_type} onChange={(e) => set('option_type', e.target.value)}>

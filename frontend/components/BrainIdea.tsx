@@ -365,7 +365,7 @@ export function IdeaDrawer({ idea, loading, error, canDecide, onClose, onChanged
           </p>
           <label className={s.noteLabel}>
             <span className="muted small">A note for the Brain (optional)</span>
-            <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={1000} placeholder="For example: good timing, the client asked last week" />
+            <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={1000} placeholder="e.g. good timing, the client asked last week" />
           </label>
           <div className={s.decide}>
             <button type="button" className="ghost" onClick={() => setStage('view')} disabled={busy}>Back</button>

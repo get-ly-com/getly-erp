@@ -441,7 +441,7 @@ function TradeForm({ data, preset, quotes, onClose, onSaved }: {
       <form onSubmit={submit}>
         <div className="form-grid">
           <label>Ticker
-            <input required autoFocus={!preset.symbol} maxLength={15} value={form.symbol} onChange={(e) => { set('symbol', e.target.value.toUpperCase()); setLookup(null); }} onBlur={find} placeholder="For example: SGOV" />
+            <input required autoFocus={!preset.symbol} maxLength={15} value={form.symbol} onChange={(e) => { set('symbol', e.target.value.toUpperCase()); setLookup(null); }} onBlur={find} placeholder="e.g. SGOV" />
           </label>
           <label>Buy or sell
             <select value={form.side} onChange={(e) => set('side', e.target.value)}>

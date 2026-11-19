@@ -456,7 +456,7 @@ function FacilityForm({ base, facility, onClose, onSaved }: { base: string; faci
     <Modal title={facility ? 'Edit loan or credit line' : 'Add loan or credit line'} onClose={onClose}>
       <form onSubmit={submit}>
         <div className="form-grid">
-          <label style={{ gridColumn: '1 / -1' }}>Lender<input required autoFocus maxLength={120} value={form.lender} onChange={(e) => set('lender', e.target.value)} placeholder="For example: First Harbor Bank" /></label>
+          <label style={{ gridColumn: '1 / -1' }}>Lender<input required autoFocus maxLength={120} value={form.lender} onChange={(e) => set('lender', e.target.value)} placeholder="e.g. First Harbor Bank" /></label>
           <label>Type
             <select value={form.kind} onChange={(e) => set('kind', e.target.value)}>
               {Object.entries(KIND_LABEL).map(([id, label]) => <option key={id} value={id}>{label}</option>)}

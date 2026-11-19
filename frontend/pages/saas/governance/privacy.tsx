@@ -200,7 +200,7 @@ function RequestDetail({ req, can, onChanged }: { req: Req; can: boolean; onChan
         {can && isOpen(req) && req.extended_days === 0 && (
           extending ? (
             <form onSubmit={extend} className={g.fields}>
-              <label>Why you need more time<input required minLength={5} maxLength={1000} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="For example: many records across several systems" /></label>
+              <label>Why you need more time<input required minLength={5} maxLength={1000} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. many records across several systems" /></label>
               <span className="muted small">This adds {LAW[req.law]?.extra} days, once only. Tell the person within the first deadline.</span>
               <div className="form-actions"><button type="button" onClick={() => setExtending(false)}>Cancel</button><button className="primary" disabled={busy}>Extend</button></div>
             </form>

@@ -1,3 +1,4 @@
+import { plainError } from '../../../lib/plainError';
 import Link from 'next/link';
 import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
@@ -146,7 +147,7 @@ function RemindersApp() {
                       <td>{l.number}</td>
                       <td>{l.step_label}</td>
                       <td>{l.to_address}</td>
-                      <td><span className={`badge ${STATUS[l.status].badge}`}>{STATUS[l.status].label}</span>{l.error && <div className="muted small">{l.error}</div>}</td>
+                      <td><span className={`badge ${STATUS[l.status].badge}`}>{STATUS[l.status].label}</span>{l.error && <div className="muted small">{plainError(l.error)}</div>}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -281,7 +282,7 @@ function WhatsAppCard() {
             <thead><tr><th>Invoice</th><th>Step</th><th>To</th><th>Status</th></tr></thead>
             <tbody>{wa.log.map((g) => (
               <tr key={g.id}><td>{g.number}</td><td>{g.step_label}</td><td>{g.phone}</td>
-                <td>{g.status || 'Queued'}{g.simulated ? ' (test)' : ''}{g.error ? ` · ${g.error}` : ''}</td></tr>
+                <td>{g.status || 'Queued'}{g.simulated ? ' (test)' : ''}{g.error ? ` · ${plainError(g.error)}` : ''}</td></tr>
             ))}</tbody>
           </table>
         </div>

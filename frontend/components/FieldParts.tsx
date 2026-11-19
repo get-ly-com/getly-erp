@@ -527,7 +527,7 @@ export function CompleteModal({ job, onClose, onSaved, offline }: { job: any; on
             <input type="checkbox" checked={form.needs_return} onChange={(e) => setForm({ ...form, needs_return: e.target.checked })} /> Someone needs to come back
           </label>
           {form.needs_return && (
-            <label style={{ gridColumn: '1 / -1' }}>What the return visit is for<input maxLength={4000} value={form.return_note} onChange={(e) => setForm({ ...form, return_note: e.target.value })} placeholder="For example: fit the part on order" /></label>
+            <label style={{ gridColumn: '1 / -1' }}>What the return visit is for<input maxLength={4000} value={form.return_note} onChange={(e) => setForm({ ...form, return_note: e.target.value })} placeholder="e.g. fit the part on order" /></label>
           )}
         </div>
         <p className="muted">Labour and parts go on a draft invoice if billing is switched on.</p>
@@ -562,7 +562,7 @@ export function CancelModal({ job, onClose, onSaved }: { job: any; onClose: () =
     <Modal title={`Cancel ${job.number}?`} onClose={onClose}>
       <form onSubmit={submit}>
         <p className="muted" style={{ marginTop: 0 }}>The job stays in the list as cancelled. This can’t be undone.</p>
-        <label>Reason (optional)<input maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="For example: customer fixed it themselves" /></label>
+        <label>Reason (optional)<input maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. customer fixed it themselves" /></label>
         {error && <p className="error">{error}</p>}
         <div className="form-actions">
           <button className="danger primary" disabled={busy}>Cancel job</button>

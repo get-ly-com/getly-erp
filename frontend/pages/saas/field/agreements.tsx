@@ -199,7 +199,7 @@ function AgreementForm({ agreement, jobTypes, onClose, onSaved }: { agreement: a
     <Modal title={agreement ? 'Edit agreement' : 'New agreement'} onClose={onClose}>
       <form onSubmit={submit}>
         <div className="form-grid">
-          <label style={{ gridColumn: '1 / -1' }}>Name<input required maxLength={200} value={form.title} onChange={(e) => set('title', e.target.value)} placeholder="For example: Annual boiler service" /></label>
+          <label style={{ gridColumn: '1 / -1' }}>Name<input required maxLength={200} value={form.title} onChange={(e) => set('title', e.target.value)} placeholder="e.g. Annual boiler service" /></label>
           <label>Customer
             <select value={form.customer_id} onChange={(e) => pickCustomer(e.target.value)}>
               <option value="">Someone new (type below)</option>

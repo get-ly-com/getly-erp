@@ -259,7 +259,7 @@ function ModuleMap({ rows }: { rows: Row[] }) {
                     <td>{x.name}</td>
                     <td><span className={`badge ${RISK_BADGE[x.risk]}`}>{x.risk}</span></td>
                     <td className="small">{LEVEL_INFO[x.ceiling].name}</td>
-                    <td className="small">{earned !== null ? <strong>{LEVEL_INFO[Math.min(earned, x.ceiling) as Level].name}</strong> : <span className="muted">Agent coming</span>}</td>
+                    <td className="small">{earned !== null ? <strong>{LEVEL_INFO[Math.min(earned, x.ceiling) as Level].name}</strong> : <span className="muted">Not automated yet</span>}</td>
                     <td className="muted small">{x.guard}</td>
                   </tr>
                 );

@@ -280,7 +280,7 @@ function TestForm({ control, onClose, onSaved }: { control: Control; onClose: ()
           <label>Result<select value={result} onChange={(e) => setResult(e.target.value)}><option value="pass">Passed</option><option value="fail">Failed</option></select></label>
           <label>Tested on<input type="date" max={todayIso()} value={on} onChange={(e) => setOn(e.target.value)} /></label>
         </div>
-        <label>{result === 'pass' ? 'What you checked' : 'What went wrong'}<textarea maxLength={4000} value={notes} onChange={(e) => setNotes(e.target.value)} required={result === 'fail'} placeholder="For example: sampled 5 of 23 bills, all approved by someone else" /></label>
+        <label>{result === 'pass' ? 'What you checked' : 'What went wrong'}<textarea maxLength={4000} value={notes} onChange={(e) => setNotes(e.target.value)} required={result === 'fail'} placeholder="e.g. sampled 5 of 23 bills, all approved by someone else" /></label>
         {error && <ErrorNotice message={error} />}
         <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save test</button></div>
       </form>
@@ -319,7 +319,7 @@ function ControlForm({ control, data, onClose, onSaved, onDeleted }: { control: 
   return (
     <Modal title={control ? 'Edit control' : 'New control'} onClose={onClose}>
       <form onSubmit={submit} className={g.fields}>
-        <label>Name<input required maxLength={200} value={form.title} onChange={(e) => set('title', e.target.value)} placeholder="For example: Quarterly access review" disabled={!!control?.auto_check} /></label>
+        <label>Name<input required maxLength={200} value={form.title} onChange={(e) => set('title', e.target.value)} placeholder="e.g. Quarterly access review" disabled={!!control?.auto_check} /></label>
         <label>What happens, and who does it<textarea maxLength={4000} value={form.description} onChange={(e) => set('description', e.target.value)} /></label>
         <div className="form-grid">
           <PersonSelect people={data.people} value={form.owner_id} onChange={(v) => set('owner_id', v)} />

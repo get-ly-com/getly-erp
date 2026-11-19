@@ -287,7 +287,7 @@ function RepairForm({ repair, lookups, customers, onClose, onSaved }: { repair?:
             </select>
           </label>
           <ItemSelect items={lookups.items} value={form.item_id} onChange={(id) => set('item_id', id)} label="Product from your stock list" blank="Not one we sell" />
-          <label>Or type the product<input maxLength={200} required={!form.item_id} placeholder="For example: Espresso machine" value={form.product_name} onChange={(e) => set('product_name', e.target.value)} /></label>
+          <label>Or type the product<input maxLength={200} required={!form.item_id} placeholder="e.g. Espresso machine" value={form.product_name} onChange={(e) => set('product_name', e.target.value)} /></label>
           <label>Serial number<input maxLength={120} value={form.serial} onChange={(e) => set('serial', e.target.value)} /></label>
           <label>Promised for<input type="date" value={form.promised_date} onChange={(e) => set('promised_date', e.target.value)} /></label>
           <label style={{ gridColumn: '1 / -1' }}>What is wrong<textarea required rows={2} maxLength={4000} value={form.problem} onChange={(e) => set('problem', e.target.value)} /></label>

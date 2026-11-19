@@ -31,12 +31,12 @@ export default function EngagementSettings() {
           <div className="form-section">
             <label>
               <span>Phone Number ID</span>
-              <input type="text" placeholder="Enter your WhatsApp Phone Number ID" disabled />
+              <input type="text" placeholder="WhatsApp phone number ID" disabled />
             </label>
 
             <label>
               <span>Access Token</span>
-              <input type="password" placeholder="Enter your WhatsApp Access Token" disabled />
+              <input type="password" placeholder="WhatsApp access token" disabled />
             </label>
 
             <label>

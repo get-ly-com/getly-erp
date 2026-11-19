@@ -211,7 +211,7 @@ function RegisterDeal({ token, days, company, onDone }: { token: string; days: n
         <form onSubmit={submit}>
           <div className="form-grid">
             <label>Customer company<input required maxLength={200} value={form.company_name} onChange={(e) => set('company_name', e.target.value)} /></label>
-            <label>What they want<input maxLength={200} value={form.title} onChange={(e) => set('title', e.target.value)} placeholder="For example: Coffee for 3 offices" /></label>
+            <label>What they want<input maxLength={200} value={form.title} onChange={(e) => set('title', e.target.value)} placeholder="e.g. Coffee for 3 offices" /></label>
             <label>Expected value<input type="number" min="0" step="0.01" value={form.value} onChange={(e) => set('value', e.target.value)} /></label>
             <label>Expected close<input type="date" value={form.expected_close} onChange={(e) => set('expected_close', e.target.value)} /></label>
             <label>Contact name<input maxLength={160} value={form.contact_name} onChange={(e) => set('contact_name', e.target.value)} /></label>
@@ -328,7 +328,7 @@ function LeadsForYou({ token, company }: { token: string; company: string }) {
               )}
               {updating === l.id && (
                 <form onSubmit={(e: FormEvent) => { e.preventDefault(); post(l.id, null); }}>
-                  <label style={{ display: 'grid', gap: 6, marginTop: 8 }}>What’s happened?<textarea rows={3} maxLength={2000} value={text} onChange={(e) => setText(e.target.value)} placeholder="For example: Called them, demo booked for Friday" /></label>
+                  <label style={{ display: 'grid', gap: 6, marginTop: 8 }}>What’s happened?<textarea rows={3} maxLength={2000} value={text} onChange={(e) => setText(e.target.value)} placeholder="e.g. Called them, demo booked for Friday" /></label>
                   <div className="form-actions">
                     <button className="primary" disabled={busy || !text.trim()}>Send update</button>
                     <button type="button" disabled={busy} onClick={() => post(l.id, 'won')}>Mark won</button>

@@ -352,7 +352,7 @@ function GuestLinks({ audit, links, onChanged }: { audit: string; links: Detail[
       <Card title="Give the auditor a link">
         <p className="muted small" style={{ marginTop: 0 }}>The auditor sees this audit’s requests, and the answers and files you have sent. Nothing else, and they can’t change anything. No sign-in needed.</p>
         <form onSubmit={create} className={g.fields}>
-          <label>Who it is for<input required maxLength={120} value={label} onChange={(e) => setLabel(e.target.value)} placeholder="For example: Hartley & Moss audit team" /></label>
+          <label>Who it is for<input required maxLength={120} value={label} onChange={(e) => setLabel(e.target.value)} placeholder="e.g. Hartley & Moss audit team" /></label>
           <label>Works for<select value={days} onChange={(e) => setDays(e.target.value)}>{[7, 14, 30, 60, 90].map((d) => <option key={d} value={d}>{d} days</option>)}</select></label>
           <div><button className="primary" disabled={busy}>Make link</button></div>
         </form>
@@ -404,7 +404,7 @@ function AuditForm({ audit, people, frameworks, onClose, onSaved }: { audit: Det
   return (
     <Modal title={audit ? 'Edit audit' : 'New audit'} onClose={onClose}>
       <form onSubmit={submit} className={g.fields}>
-        <label>Name<input required maxLength={200} value={form.title} onChange={(e) => set('title', e.target.value)} placeholder="For example: SOC 2 Type I readiness review" /></label>
+        <label>Name<input required maxLength={200} value={form.title} onChange={(e) => set('title', e.target.value)} placeholder="e.g. SOC 2 Type I readiness review" /></label>
         <div className="form-grid">
           <label>Type<select value={form.kind} onChange={(e) => set('kind', e.target.value)}><option value="internal">Internal</option><option value="external">External</option></select></label>
           <label>Framework<select value={form.framework_id} onChange={(e) => set('framework_id', e.target.value)}><option value="">None</option>{frameworks.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}</select></label>

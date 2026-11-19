@@ -806,7 +806,7 @@ export default function Home() {
             <p className="hero-subtitle">One unified platform. 46+ industry verticals. 214 countries. Built for global scale with enterprise-grade compliance, AI/ML models, and real-time analytics.</p>
             <div className="hero-ctas">
               <Link href="/login" className="btn btn-primary">Start Free Trial</Link>
-              <button className="btn btn-secondary" onClick={() => alert('Demo coming soon')}>View Demo</button>
+              <Link href="/login" className="btn btn-secondary">Sign in</Link>
             </div>
           </div>
           <div className="stats">
@@ -993,7 +993,7 @@ export default function Home() {
           <p>Join enterprises worldwide who've unified their operations on Get-ly. Get started in minutes.</p>
           <div className="hero-ctas" style={{ justifyContent: 'center' }}>
             <Link href="/login" className="btn btn-primary">Start Your Free Trial</Link>
-            <button className="btn btn-secondary" onClick={() => alert('Demo coming soon')}>Schedule Demo</button>
+            <Link href="/login" className="btn btn-secondary">Sign in</Link>
           </div>
         </div>
       </section>

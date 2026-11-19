@@ -277,7 +277,7 @@ function ActivityForm({ entry, factors, onClose, onSaved }: { entry: Data['activ
         <div className="form-grid">
           <label>Month<input required type="month" max={todayIso().slice(0, 7)} value={form.month} onChange={(e) => set('month', e.target.value)} /></label>
           <label>Amount{f ? ` in ${f.unit}` : ''}<input required type="number" min="0" step="any" value={form.quantity} onChange={(e) => set('quantity', e.target.value)} /></label>
-          <label>Site<input maxLength={120} value={form.site} onChange={(e) => set('site', e.target.value)} placeholder="For example: Main warehouse" /></label>
+          <label>Site<input maxLength={120} value={form.site} onChange={(e) => set('site', e.target.value)} placeholder="e.g. Main warehouse" /></label>
         </div>
         <label>Note<input maxLength={500} value={form.note} onChange={(e) => set('note', e.target.value)} placeholder="Where the figure comes from, for example the bill" /></label>
         {f && form.quantity && <p className="muted small" style={{ margin: 0 }}>{num(form.quantity, 2)} {f.unit} × {num(f.kg_per_unit, 5)} kg = <strong>{co2(Number(form.quantity) * Number(f.kg_per_unit))}</strong> CO2e</p>}
@@ -321,7 +321,7 @@ function FactorForm({ factor, onClose, onSaved }: { factor: Factor | null; onClo
           <label>kg CO2e per unit<input required type="number" min="0" step="any" value={form.kg_per_unit} onChange={(e) => set('kg_per_unit', e.target.value)} /></label>
           <label>Group<input maxLength={80} value={form.category} onChange={(e) => set('category', e.target.value)} placeholder="Fuel, Services" /></label>
           <label>Industry code<input maxLength={20} value={form.code} onChange={(e) => set('code', e.target.value)} /></label>
-          <label>Source<input maxLength={300} value={form.source} onChange={(e) => set('source', e.target.value)} placeholder="For example: UK DESNZ conversion factors" /></label>
+          <label>Source<input maxLength={300} value={form.source} onChange={(e) => set('source', e.target.value)} placeholder="e.g. UK DESNZ conversion factors" /></label>
           <label>Year<input type="number" min={1990} max={2100} value={form.source_year} onChange={(e) => set('source_year', e.target.value)} /></label>
         </div>
         <label>Source link<input type="url" value={form.source_url} onChange={(e) => set('source_url', e.target.value)} placeholder="https://" /></label>

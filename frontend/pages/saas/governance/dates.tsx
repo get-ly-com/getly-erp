@@ -108,7 +108,7 @@ function DateForm({ date, data, onClose, onSaved }: { date: KeyDate | null; data
   return (
     <Modal title={date ? 'Edit key date' : 'Add key date'} onClose={onClose}>
       <form onSubmit={submit} className={g.fields}>
-        <label>What is due<input required maxLength={200} value={form.title} onChange={(e) => set('title', e.target.value)} placeholder="For example: Confirmation statement" /></label>
+        <label>What is due<input required maxLength={200} value={form.title} onChange={(e) => set('title', e.target.value)} placeholder="e.g. Confirmation statement" /></label>
         <div className="form-grid">
           <label>Type<select value={form.kind} onChange={(e) => set('kind', e.target.value)}>{Object.entries(KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
           <label>Company<select value={form.entity_id} onChange={(e) => set('entity_id', e.target.value)}><option value="">All companies</option>{data.entities.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>

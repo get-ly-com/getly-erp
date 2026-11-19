@@ -197,7 +197,7 @@ function SellerForm({ seller, defaultFee, onClose, onSaved }: { seller: any | nu
               {Object.entries(METHODS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>
           </label>
-          <label>Payout note<input maxLength={200} value={form.payout_note} onChange={(e) => set('payout_note', e.target.value)} placeholder="For example: Barclays, account ending 4821" /></label>
+          <label>Payout note<input maxLength={200} value={form.payout_note} onChange={(e) => set('payout_note', e.target.value)} placeholder="e.g. Barclays, account ending 4821" /></label>
           <p className="muted small" style={{ gridColumn: '1 / -1', margin: 0 }}>Keep full bank and card numbers in your bank or Stripe, not here. A short note is enough to find the right account.</p>
           <label>Status
             <select value={form.status} onChange={(e) => set('status', e.target.value)}>

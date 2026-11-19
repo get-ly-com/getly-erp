@@ -1,3 +1,4 @@
+import { plainError } from '../../../lib/plainError';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
@@ -299,7 +300,7 @@ function RunHistory({ schedule, onClose }: { schedule: Schedule; onClose: () => 
               {runs.map((r) => (
                 <tr key={r.id}>
                   <td>{when(r.started_at)}{r.manual && <span className="muted small"> · sent by hand</span>}</td>
-                  <td className="wrap"><span className={`badge ${STATUS[r.status]?.badge || ''}`}>{STATUS[r.status]?.label || r.status}</span>{r.error && <div className="muted small">{r.error}</div>}</td>
+                  <td className="wrap"><span className={`badge ${STATUS[r.status]?.badge || ''}`}>{STATUS[r.status]?.label || r.status}</span>{r.error && <div className="muted small">{plainError(r.error)}</div>}</td>
                   <td className="num">{r.recipients ? `${r.delivered} of ${r.recipients}` : '—'}</td>
                 </tr>
               ))}

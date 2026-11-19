@@ -165,7 +165,7 @@ function WorkCentreForm({ centre, onClose, onSaved }: { centre?: any; onClose: (
     <Modal title={centre ? 'Edit work centre' : 'New work centre'} onClose={onClose}>
       <form onSubmit={submit}>
         <div className="form-grid">
-          <label style={{ gridColumn: '1 / -1' }}>Name<input required maxLength={80} placeholder="For example: Assembly bench" value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
+          <label style={{ gridColumn: '1 / -1' }}>Name<input required maxLength={80} placeholder="e.g. Assembly bench" value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
           <label>An hour costs<input type="number" min="0" step="0.01" inputMode="decimal" value={form.hourly_cost} onChange={(e) => set('hourly_cost', e.target.value)} /></label>
           <label>Hours a day<input type="number" min="0" max="24" step="0.25" inputMode="decimal" value={form.capacity_hours} onChange={(e) => set('capacity_hours', e.target.value)} /></label>
           <label>Efficiency %<input type="number" min="1" max="300" step="1" inputMode="numeric" value={form.efficiency} onChange={(e) => set('efficiency', e.target.value)} /></label>

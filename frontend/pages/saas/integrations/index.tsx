@@ -1,3 +1,4 @@
+import { plainError } from '../../../lib/plainError';
 import { FormEvent, Fragment, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
@@ -250,7 +251,7 @@ function DeliveryLog({ hook, onClose }: { hook: Hook; onClose: () => void }) {
                   <td>
                     {status(row)}
                     <div className="muted">Try {row.attempts} of {row.max_attempts}{row.next_attempt_at ? `, next at ${dateTime(row.next_attempt_at)}` : ''}</div>
-                    {row.error && <div className="muted">{row.error}</div>}
+                    {row.error && <div className="muted">{plainError(row.error)}</div>}
                   </td>
                   <td className="num">{row.status_code ?? '—'}{row.duration_ms !== null && row.duration_ms !== undefined ? <div className="muted">{row.duration_ms} ms</div> : null}</td>
                   <td>

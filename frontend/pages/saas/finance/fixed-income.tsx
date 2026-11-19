@@ -611,7 +611,7 @@ function HoldingForm({ holding, base, settle, spot, onClose, onSaved }: {
     <Modal title={holding ? 'Edit holding' : 'Add holding'} onClose={onClose}>
       <form onSubmit={submit}>
         <div className="form-grid">
-          <label style={{ gridColumn: '1 / -1' }}>Name<input required autoFocus maxLength={120} value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="For example: US Treasury note 4.25% Nov 2029" /></label>
+          <label style={{ gridColumn: '1 / -1' }}>Name<input required autoFocus maxLength={120} value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="e.g. US Treasury note 4.25% Nov 2029" /></label>
           <label>Type
             <select value={form.issuer_type} onChange={(e) => set('issuer_type', e.target.value)}>
               {Object.entries(ISSUER_LABEL).map(([id, label]) => <option key={id} value={id}>{label}</option>)}

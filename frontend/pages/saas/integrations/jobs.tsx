@@ -1,3 +1,4 @@
+import { plainError } from '../../../lib/plainError';
 import { useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
@@ -69,7 +70,7 @@ function JobsApp() {
                   {job.last_status === 'failed' && <span className="badge failed">Failed</span>}
                   {job.last_status && !['succeeded', 'failed'].includes(job.last_status) && <span className="badge">{job.last_status}</span>}
                   {Number(job.failed_today) > 0 && <div className="muted">{job.failed_today} failed in the last day</div>}
-                  {job.last_error && <div className="small" style={{ color: 'var(--danger)' }}>{job.last_error}</div>}
+                  {job.last_error && <div className="small" style={{ color: 'var(--danger)' }}>{plainError(job.last_error)}</div>}
                 </td>
               </tr>
             ))}
@@ -84,7 +85,7 @@ function JobsApp() {
             <div><dt className="muted small">Last run</dt><dd>{open.last_run ? dateTime(open.last_run) : 'Not yet'}</dd></div>
             <div><dt className="muted small">Result</dt><dd>{open.last_status || 'No result yet'}</dd></div>
             <div><dt className="muted small">Failed in the last day</dt><dd>{Number(open.failed_today) || 0}</dd></div>
-            {open.last_error && <div><dt className="muted small">Last error</dt><dd style={{ color: 'var(--danger)' }}>{open.last_error}</dd></div>}
+            {open.last_error && <div><dt className="muted small">Last error</dt><dd style={{ color: 'var(--danger)' }}>{plainError(open.last_error)}</dd></div>}
           </dl>
         )}
       </Drawer>

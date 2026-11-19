@@ -349,7 +349,7 @@ function PointForm({ lookups, point, onClose, onSaved }: { lookups: Lookups; poi
     <Modal title={point ? 'Edit control point' : 'New control point'} onClose={onClose}>
       <form onSubmit={submit}>
         <div className="form-grid">
-          <label style={{ gridColumn: '1 / -1' }}>What to check<input required maxLength={120} placeholder="For example: Bag weight" value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
+          <label style={{ gridColumn: '1 / -1' }}>What to check<input required maxLength={120} placeholder="e.g. Bag weight" value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
           <ItemSelect items={lookups.items} value={form.item_id} onChange={(id) => set('item_id', id)} label="Product" blank="Every product" />
           <label>When
             <select value={form.trigger_on} onChange={(e) => set('trigger_on', e.target.value)}>

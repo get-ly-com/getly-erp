@@ -164,7 +164,7 @@ function AskForm({ vendors, onClose, onSaved }: { vendors: Data['vendors']; onCl
             <label>Period from<input required type="date" value={form.period_from} onChange={(e) => set('period_from', e.target.value)} /></label>
             <label>Period to<input required type="date" value={form.period_to} onChange={(e) => set('period_to', e.target.value)} /></label>
             <label style={{ gridColumn: '1 / -1' }}>Message to the supplier
-              <textarea rows={3} maxLength={2000} value={form.message} onChange={(e) => set('message', e.target.value)} placeholder="For example: we are measuring our carbon footprint and would like your figures for last year." />
+              <textarea rows={3} maxLength={2000} value={form.message} onChange={(e) => set('message', e.target.value)} placeholder="e.g. we are measuring our carbon footprint and would like your figures for last year." />
             </label>
           </div>
           {error && <ErrorNotice message={error} />}

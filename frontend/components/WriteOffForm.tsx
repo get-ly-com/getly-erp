@@ -55,7 +55,7 @@ export default function WriteOffForm({ invoice, onClose, onSaved }: Props) {
             </select>
           </label>
         </div>
-        <label style={{ marginTop: 12 }}>Reason<input required maxLength={200} placeholder="For example: customer closed down, small difference" value={form.reason} onChange={(e) => set('reason', e.target.value)} /></label>
+        <label style={{ marginTop: 12 }}>Reason<input required maxLength={200} placeholder="e.g. customer closed down, small difference" value={form.reason} onChange={(e) => set('reason', e.target.value)} /></label>
         {error && <p className="error">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy || !form.account_id}>Write off {money(balance, invoice.currency)}</button>

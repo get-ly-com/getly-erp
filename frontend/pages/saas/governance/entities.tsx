@@ -172,7 +172,7 @@ function EntityForm({ entity, entities, onClose, onSaved, onDeleted }: { entity:
       <form onSubmit={submit} className={g.fields}>
         <label>Legal name<input required maxLength={200} value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
         <div className="form-grid">
-          <label>Type<input maxLength={80} value={form.legal_form} onChange={(e) => set('legal_form', e.target.value)} placeholder="For example: Private limited company" /></label>
+          <label>Type<input maxLength={80} value={form.legal_form} onChange={(e) => set('legal_form', e.target.value)} placeholder="e.g. Private limited company" /></label>
           <label>Country<select value={form.country} onChange={(e) => set('country', e.target.value)}>{COUNTRIES.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
           <label>Registration number<input maxLength={60} value={form.registration_no} onChange={(e) => set('registration_no', e.target.value)} /></label>
           <label>Tax number<input maxLength={60} value={form.tax_id} onChange={(e) => set('tax_id', e.target.value)} /></label>

@@ -1,3 +1,4 @@
+import { plainError } from '../../../lib/plainError';
 import { useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
@@ -167,7 +168,7 @@ function BankComplianceApp() {
         <div className="card table-wrap">
           <table><thead><tr><th>Date</th><th>Channel</th><th>Reference</th><th>Account</th><th className="num">Amount</th><th>Result</th></tr></thead>
             <tbody>{data.external.map((x: any) => <tr key={x.id}><td>{formatDate(x.txn_date)}</td><td>{x.channel}</td><td>{x.external_ref}</td><td>{x.account_number}</td>
-              <td className="num">{x.kind === 'withdrawal' ? '−' : ''}{money(x.amount)}</td><td>{x.status}{x.error && <div className="muted small">{x.error}</div>}</td></tr>)}</tbody></table>
+              <td className="num">{x.kind === 'withdrawal' ? '−' : ''}{money(x.amount)}</td><td>{x.status}{x.error && <div className="muted small">{plainError(x.error)}</div>}</td></tr>)}</tbody></table>
         </div>
       </>}
 

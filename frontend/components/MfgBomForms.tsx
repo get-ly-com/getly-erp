@@ -112,7 +112,7 @@ export function BomForm({ mode, lookups, source, onClose, onSaved }: {
         <div className="form-grid">
           {mode === 'eco' && (
             <>
-              <label style={{ gridColumn: '1 / -1' }}>What changes<input required maxLength={200} placeholder="For example: Use thicker boxes" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
+              <label style={{ gridColumn: '1 / -1' }}>What changes<input required maxLength={200} placeholder="e.g. Use thicker boxes" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
               <label style={{ gridColumn: '1 / -1' }}>Why<textarea rows={2} maxLength={4000} value={reason} onChange={(e) => setReason(e.target.value)} /></label>
             </>
           )}
@@ -162,7 +162,7 @@ export function BomForm({ mode, lookups, source, onClose, onSaved }: {
                 <div className={s.lines}>
                   {steps.map((st, n) => (
                     <div key={n} className={`${s.line} ${s.lineStep}`}>
-                      <label>Step {n + 1}<input required maxLength={120} placeholder="For example: Assemble" value={st.name} onChange={(e) => setStep(n, 'name', e.target.value)} /></label>
+                      <label>Step {n + 1}<input required maxLength={120} placeholder="e.g. Assemble" value={st.name} onChange={(e) => setStep(n, 'name', e.target.value)} /></label>
                       <label>Where
                         <select required value={st.work_centre_id} onChange={(e) => setStep(n, 'work_centre_id', e.target.value)}>
                           <option value="">Choose</option>

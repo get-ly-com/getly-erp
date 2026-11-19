@@ -1,3 +1,4 @@
+import { plainError } from '../../../lib/plainError';
 import { useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
@@ -90,7 +91,7 @@ function InspectionsApp() {
         </form>
         <div className="card table-wrap"><h2>Reminders sent</h2>
           <table><thead><tr><th>Date</th><th>Permit</th><th>To</th><th>Status</th></tr></thead>
-            <tbody>{data.emails.map((m: any, i: number) => <tr key={i}><td>{formatDate(m.created_at)}</td><td>{m.permit}</td><td>{m.to}</td><td>{m.status}{m.error && <div className="muted small">{m.error}</div>}</td></tr>)}</tbody></table>
+            <tbody>{data.emails.map((m: any, i: number) => <tr key={i}><td>{formatDate(m.created_at)}</td><td>{m.permit}</td><td>{m.to}</td><td>{m.status}{m.error && <div className="muted small">{plainError(m.error)}</div>}</td></tr>)}</tbody></table>
           {data.emails.length === 0 && <p className="muted">None yet.</p>}
         </div>
       </>}

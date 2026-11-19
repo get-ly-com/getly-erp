@@ -405,7 +405,7 @@ function EquipmentForm({ machine, lookups, vendors, onClose, onSaved }: { machin
     <Modal title={machine ? 'Edit equipment' : 'Add equipment'} onClose={onClose}>
       <form onSubmit={submit}>
         <div className="form-grid">
-          <label style={{ gridColumn: '1 / -1' }}>Name<input required maxLength={120} placeholder="For example: Heat sealer" value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
+          <label style={{ gridColumn: '1 / -1' }}>Name<input required maxLength={120} placeholder="e.g. Heat sealer" value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
           <label>Category<input maxLength={80} value={form.category} onChange={(e) => set('category', e.target.value)} /></label>
           <label>Model<input maxLength={120} value={form.model} onChange={(e) => set('model', e.target.value)} /></label>
           <label>Serial number<input maxLength={120} value={form.serial} onChange={(e) => set('serial', e.target.value)} /></label>
@@ -480,7 +480,7 @@ function ScheduleForm({ schedule, equipment, onClose, onSaved }: { schedule?: an
               {equipment.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
             </select>
           </label>
-          <label>Servicing<input required maxLength={120} placeholder="For example: Oil and clean" value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
+          <label>Servicing<input required maxLength={120} placeholder="e.g. Oil and clean" value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
           <label>Every so many days<input type="number" min="1" max="3650" step="1" inputMode="numeric" value={form.every_days} onChange={(e) => set('every_days', e.target.value)} /></label>
           <label>Or running hours<input type="number" min="0.5" step="0.5" inputMode="decimal" value={form.every_hours} onChange={(e) => set('every_hours', e.target.value)} /></label>
           <label>Last done<input type="date" value={form.last_done_on} onChange={(e) => set('last_done_on', e.target.value)} /></label>

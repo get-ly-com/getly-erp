@@ -95,7 +95,7 @@ export function OrderForm({ lookups, boms, order, preset, onClose, onSaved }: {
                 {lookups.locations.filter((row) => row.active !== false).map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}
               </select>
             </label>
-            {!order && <label style={{ gridColumn: '1 / -1' }}>What it is for<input maxLength={120} placeholder="For example: Bluebird Cafés weekly order" value={form.origin} onChange={(e) => set('origin', e.target.value)} /></label>}
+            {!order && <label style={{ gridColumn: '1 / -1' }}>What it is for<input maxLength={120} placeholder="e.g. Bluebird Cafés weekly order" value={form.origin} onChange={(e) => set('origin', e.target.value)} /></label>}
             <label style={{ gridColumn: '1 / -1' }}>Note<textarea rows={2} maxLength={1000} value={form.note} onChange={(e) => set('note', e.target.value)} /></label>
           </div>
           <p className="muted">The parts list and the work steps are worked out from the bill of materials. Nothing leaves stock until you record what was made.</p>

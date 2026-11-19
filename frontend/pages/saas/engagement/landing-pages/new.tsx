@@ -84,7 +84,7 @@ export default function NewLandingPage() {
                 type="text"
                 value={name}
                 onChange={handleNameChange}
-                placeholder="e.g., Summer Sale Campaign"
+                placeholder="e.g. Summer Sale Campaign"
                 required
               />
               <p className="help-text">Name your landing page</p>

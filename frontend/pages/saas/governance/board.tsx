@@ -258,7 +258,7 @@ function ResolutionForm({ meeting, members, resolution, onClose, onSaved }: {
   return (
     <Modal title={resolution ? `Resolution R${resolution.ref}` : 'Add resolution'} onClose={onClose}>
       <form onSubmit={submit} className={g.fields}>
-        <label>Title<input required maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="For example: Approve the 2027 budget" /></label>
+        <label>Title<input required maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Approve the 2027 budget" /></label>
         <label>Wording<textarea maxLength={10000} value={body} onChange={(e) => setBody(e.target.value)} placeholder="RESOLVED that…" /></label>
         {voters.length > 0 && (
           <div>
@@ -311,7 +311,7 @@ function BoardForm({ board, data, onClose, onSaved }: { board: GovBoard | null; 
     <Modal title={board ? `Edit ${board.name}` : 'Add board or committee'} onClose={onClose}>
       <form onSubmit={submit} className={g.fields}>
         <div className="form-grid">
-          <label>Name<input required maxLength={120} value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="For example: Audit committee" /></label>
+          <label>Name<input required maxLength={120} value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="e.g. Audit committee" /></label>
           <label>Type<select value={form.kind} onChange={(e) => set('kind', e.target.value)}><option value="board">Board</option><option value="committee">Committee</option></select></label>
           <label>Company<select value={form.entity_id} onChange={(e) => set('entity_id', e.target.value)}><option value="">All companies</option>{data.entities.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
           <label>Quorum<input type="number" min={1} max={50} value={form.quorum} onChange={(e) => set('quorum', e.target.value)} /></label>
@@ -388,7 +388,7 @@ function MeetingForm({ id, boardId, boards, onClose, onSaved, onDeleted }: { id?
         <form onSubmit={submit} className={g.fields}>
           <div className="form-grid">
             <label>Board or committee<select value={form.board_id} onChange={(e) => set('board_id', e.target.value)}>{boards.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</select></label>
-            <label>Name<input required maxLength={200} value={form.title} onChange={(e) => set('title', e.target.value)} placeholder="For example: Q4 board meeting" /></label>
+            <label>Name<input required maxLength={200} value={form.title} onChange={(e) => set('title', e.target.value)} placeholder="e.g. Q4 board meeting" /></label>
             <label>Starts<input required type="datetime-local" value={form.starts_at} onChange={(e) => set('starts_at', e.target.value)} /></label>
             <label>Where<input maxLength={200} value={form.location} onChange={(e) => set('location', e.target.value)} placeholder="Office, video call, or both" /></label>
             {id && <label>Status<select value={form.status} onChange={(e) => set('status', e.target.value)}><option value="scheduled">Scheduled</option><option value="held">Held</option><option value="cancelled">Cancelled</option></select></label>}

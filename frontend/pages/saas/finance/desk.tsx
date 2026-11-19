@@ -674,7 +674,7 @@ function OrderForm({ data, preset, live, onClose, onSaved }: {
         <div className="form-grid">
           <label>Ticker
             <input required autoFocus={!preset.symbol} maxLength={15} value={form.symbol}
-              onChange={(e) => { set('symbol', e.target.value.toUpperCase()); setQuote(null); }} onBlur={() => find()} placeholder="For example: NVDA" />
+              onChange={(e) => { set('symbol', e.target.value.toUpperCase()); setQuote(null); }} onBlur={() => find()} placeholder="e.g. NVDA" />
           </label>
           <label>Buy or sell
             <select value={form.side} onChange={(e) => set('side', e.target.value as Side)}>

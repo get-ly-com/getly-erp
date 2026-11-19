@@ -734,7 +734,7 @@ function GiftCardBox({ gift, onChange, maxUse, currency }: { gift: GiftApplied |
     <>
       <div className={s.inlineCheck}>
         <span>Gift card</span>
-        <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Enter or scan code" autoComplete="off" aria-label="Gift card code" style={{ width: 170 }}
+        <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Scan or type the code" autoComplete="off" aria-label="Gift card code" style={{ width: 170 }}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); lookUp(); } }} />
         <button type="button" className="small always" onClick={lookUp} disabled={looking || !code.trim()}>Apply</button>
       </div>

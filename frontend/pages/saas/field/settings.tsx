@@ -153,7 +153,7 @@ function JobTypeForm({ type, currency, onClose, onSaved }: { type: any | null; c
     <Modal title={type ? 'Edit job type' : 'New job type'} onClose={onClose}>
       <form onSubmit={submit}>
         <div className="form-grid">
-          <label style={{ gridColumn: '1 / -1' }}>Name<input required maxLength={80} value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="For example: Boiler service" /></label>
+          <label style={{ gridColumn: '1 / -1' }}>Name<input required maxLength={80} value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="e.g. Boiler service" /></label>
           <label>Usually takes (minutes)<input type="number" min="15" max="1440" step="15" required value={form.duration_minutes} onChange={(e) => set('duration_minutes', e.target.value)} /></label>
           <label>Labour rate an hour{currency ? ` (${currency})` : ''}<input type="number" min="0" step="0.01" value={form.labour_rate} onChange={(e) => set('labour_rate', e.target.value)} placeholder="Use the standard rate" /></label>
           <label style={{ gridColumn: '1 / -1' }}>Skills needed<input value={form.skills} onChange={(e) => set('skills', e.target.value)} placeholder="Separate with commas, for example: gas, electrical" /></label>

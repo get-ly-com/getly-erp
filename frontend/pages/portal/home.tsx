@@ -250,7 +250,7 @@ function Help({ me, onError }: { me: Me; onError: (e: any) => void }) {
       <section className="card">
         <h3 style={{ marginTop: 0 }}>Ask {me.company}</h3>
         <form onSubmit={submit} className={p.fields}>
-          <label>Subject<input required maxLength={200} value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="For example: a question about invoice INV-1042" /></label>
+          <label>Subject<input required maxLength={200} value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="e.g. a question about invoice INV-1042" /></label>
           <label>Details<textarea rows={5} maxLength={4000} value={description} onChange={(e) => setDescription(e.target.value)} /></label>
           {error && <p className="error">{error}</p>}
           <div className="form-actions"><button className="primary" disabled={busy}>Send request</button></div>

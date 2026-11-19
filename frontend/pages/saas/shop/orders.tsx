@@ -343,7 +343,7 @@ function CancelForm({ order, onClose, onDone }: { order: any; onClose: () => voi
       <form onSubmit={submit}>
         <p className="muted">The items go back into stock and the invoice is voided, so the sale comes off the books.</p>
         <div className="form-grid">
-          <label style={{ gridColumn: '1 / -1' }}>Reason<input required maxLength={300} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="For example: customer asked to cancel" autoFocus /></label>
+          <label style={{ gridColumn: '1 / -1' }}>Reason<input required maxLength={300} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. customer asked to cancel" autoFocus /></label>
         </div>
         <ErrorNotice message={error} />
         <div className="form-actions"><button className="danger" disabled={busy}>Cancel order</button><button type="button" onClick={onClose}>Keep it</button></div>
@@ -420,7 +420,7 @@ function RefundForm({ detail, onClose, onDone }: { detail: any; onClose: () => v
               <option value="bank">Bank transfer</option>
             </select>
           </label>
-          <label style={{ gridColumn: '1 / -1' }}>Reason<input required maxLength={300} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="For example: damaged in transit" /></label>
+          <label style={{ gridColumn: '1 / -1' }}>Reason<input required maxLength={300} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. damaged in transit" /></label>
         </div>
         <div className={s.totals} style={{ marginTop: 12 }}>
           <div className={s.grand}><span>Refund</span><span>{amount(refund, cur)}</span></div>

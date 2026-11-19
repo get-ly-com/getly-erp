@@ -188,7 +188,7 @@ function PartnerForm({ partner, tiers, onClose, onSaved }: { partner: any | null
     <Modal title={partner ? 'Edit partner' : 'Add partner'} onClose={onClose}>
       <form onSubmit={submit}>
         <div className="form-grid">
-          <label style={{ gridColumn: '1 / -1' }}>Name<input required maxLength={160} value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="For example: Brewline Distributors" /></label>
+          <label style={{ gridColumn: '1 / -1' }}>Name<input required maxLength={160} value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="e.g. Brewline Distributors" /></label>
           <label>Type
             <select value={form.kind} onChange={(e) => set('kind', e.target.value)}>
               <option value="reseller">Reseller</option>
