@@ -302,3 +302,56 @@ a.stop:hover { border-color: var(--border-strong); color: inherit; }
 .previewList { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-4); margin: 0; }
 .previewList dt { color: var(--muted); font-size: var(--text-sm); }
 .previewList dd { margin: 0; }
+
+/* ---------- 5/5 pass: attention, focus, touch ---------- */
+
+.attention {
+  display: flex; gap: var(--s-3); align-items: flex-start; flex-wrap: wrap; padding: var(--s-3) var(--s-4); border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--warn) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--warn) 35%, var(--border));
+  font-size: var(--text-sm);
+}
+.attentionBad { background: color-mix(in srgb, var(--danger) 9%, var(--surface)); border-color: color-mix(in srgb, var(--danger) 35%, var(--border)); }
+.attentionGood { background: color-mix(in srgb, var(--good) 9%, var(--surface)); border-color: color-mix(in srgb, var(--good) 30%, var(--border)); }
+.attention > span { flex: 1 1 220px; min-width: 0; }
+.attention strong { display: block; color: var(--text); }
+.attentionList { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 2px; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.jobRow:focus-visible, .agreement:focus-visible, .settingRow:focus-visible, .tile:focus-visible, .block:focus-visible, .stop:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: -2px;
+}
+.jobRow:focus-within { background: var(--surface-2); }
+.toolbar > * { min-width: 0; }
+.toolbarFilters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 100%; }
+.toolbarFilters > div { max-width: 100%; overflow-x: auto; }
+
+@media (max-width: 760px) {
+  .segmented button, .chips button, .stars button, .days label { min-height: 44px; }
+  .photo button { width: 44px; height: 44px; min-height: 44px; }
+  .checkItem { min-height: 44px; }
+  .toolbar select, .toolbar input, .toolbar button, .dayNav button, .dayNav input { min-height: 44px; }
+  .jobTitle, .queueCard a { display: inline-block; padding: 6px 0; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile { padding: var(--s-3) var(--s-4); }
+}
+.segWrap { max-width: 100%; min-width: 0; }
+@media (max-width: 760px) { .segWrap button { min-height: 44px; } }
+.agenda.agendaShow { display: grid; gap: var(--s-4); }
+.timelineHidden { display: none; }
+
+@media (max-width: 760px) { .hidePhone { display: none !important; } }
+.rowActions { text-align: right; white-space: nowrap; }
+.rowActions > * + * { margin-left: 4px; }
+@media (max-width: 760px) {
+  .rowActions { white-space: normal; }
+  .rowActions button, .rowActions .button { min-height: 44px; margin-top: 4px; }
+}
+.phoneOnly { display: none; }
+@media (max-width: 760px) { .phoneOnly { display: block; } }
+
+.linkButton {
+  all: unset; cursor: pointer; font-weight: 600; color: var(--text); overflow-wrap: anywhere; border-radius: var(--r-sm);
+}
+.linkButton:hover { color: var(--link); }
+.linkButton:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 760px) { .linkButton { padding: 6px 0; } }

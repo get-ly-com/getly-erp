@@ -83,6 +83,8 @@ function MyJobsApp() {
   const tech = data?.technician;
   const left = jobs.filter((job) => job.status !== 'completed').length;
   const minutes = jobs.reduce((sum, job) => sum + Number(job.estimated_minutes || 0), 0);
+  const next = jobs.find((job) => job.status !== 'completed' && job.status !== 'cancelled');
+  const urgent = jobs.filter((job) => job.priority === 'urgent' && job.status !== 'completed').length;
 
   return (
     <div className="stack">
@@ -99,10 +101,20 @@ function MyJobsApp() {
         <button type="button" onClick={() => setDate(today())} disabled={date === today()}>Today</button>
         <button type="button" onClick={() => setDate(addDays(date, 1))} aria-label="Next day"><Icon name="chevron-right" size={16} /></button>
         <strong>{dayName(date)}</strong>
-        {data && tech && <span className={s.toolbarEnd}>{jobs.length ? `${left} to go · ${duration(minutes)} booked` : ''}</span>}
+        <span className={`${s.toolbarEnd} ${s.num}`} role="status" aria-live="polite">{!data ? 'Loading your day' : tech && jobs.length ? `${left} to go · ${duration(minutes)} booked` : ''}</span>
       </div>
 
-      <ErrorNotice message={error} />
+      <ErrorNotice message={error} onRetry={() => load(date)} />
+
+      {data && tech && next && (
+        <div className={`${s.attention} ${urgent ? s.attentionBad : s.attentionGood}`} role="note" aria-label="Next up">
+          <Icon name={urgent ? 'warn' : 'clock'} size={16} />
+          <span>
+            <strong>Next up: {clock(next.start_time)} · {next.customer_name}</strong>
+            {next.title}{urgent ? ` · ${urgent} urgent ${urgent === 1 ? 'job' : 'jobs'} today` : ''}
+          </span>
+        </div>
+      )}
       <OfflineBar saved={savedAt} />
 
       {!data ? (error ? null : <div style={{ display: 'grid', gap: 12 }} aria-hidden="true">{[0, 1].map((n) => <Skeleton key={n} height={180} radius={12} />)}</div>) : !tech ? (
@@ -130,7 +142,7 @@ function MyJobsApp() {
                   </div>
                   <span className={s.pills}><Priority priority={job.priority} /><JobStatus status={job.status} /></span>
                 </div>
-                <div className={s.progressSteps} aria-hidden="true">
+                <div className={s.progressSteps} role="img" aria-label={`Step ${step} of 4: booked, on the way, on site, done`}>
                   {[1, 2, 3, 4].map((n) => <span key={n} className={step >= n ? s.on : ''} />)}
                 </div>
                 <div>
@@ -147,7 +159,7 @@ function MyJobsApp() {
                   <div className={s.bigActions}>
                     {job.status === 'scheduled' && <button type="button" className="primary" onClick={() => setTravel(job)}><Glyph d={GLYPHS.van} /> On my way</button>}
                     {(job.status === 'scheduled' || job.status === 'travelling') && (
-                      <button type="button" className={job.status === 'travelling' ? 'primary' : ''} disabled={busy} onClick={() => arrive(job)}><Glyph d={GLYPHS.pin} /> I’ve arrived</button>
+                      <button type="button" className={job.status === 'travelling' ? 'primary' : ''} disabled={busy} aria-busy={busy} onClick={() => arrive(job)}><Glyph d={GLYPHS.pin} /> {busy ? 'Saving…' : 'I’ve arrived'}</button>
                     )}
                     {job.status === 'on_site' && <button type="button" className="primary" onClick={() => setComplete(job)}><Icon name="check" size={16} /> Complete job</button>}
                     <Link href={`/saas/field/jobs/${job.id}`} className="button">{job.status === 'on_site' ? 'Checklist, parts and photos' : 'Open job'}</Link>

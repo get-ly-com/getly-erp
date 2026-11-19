@@ -10,6 +10,7 @@ import {
 import Icon from '@/components/Icon';
 import { Avatar } from '@/components/ProjectForms';
 import Skeleton from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
 import { today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import s from '@/styles/field.module.css';
@@ -27,6 +28,7 @@ function DispatchApp() {
   const [error, setError] = useState('');
   const [booking, setBooking] = useState<{ job: any; techId?: string; time?: string } | null>(null);
   const [adding, setAdding] = useState(false);
+  const [view, setView] = useState<'timeline' | 'list'>('timeline');
 
   const load = async (day = date) => {
     try {
@@ -52,6 +54,8 @@ function DispatchApp() {
   const techs: any[] = board?.technicians || [];
   const queue: any[] = board?.queue || [];
   const bookedCount = techs.reduce((sum, row) => sum + row.jobs.length, 0);
+  const urgentWaiting = queue.filter((job) => job.priority === 'urgent' || job.sla === 'breached' || job.sla === 'at_risk');
+  const idleTechs = techs.filter((tech) => tech.works_today && !tech.away && tech.jobs.length === 0);
 
   // Show working hours, widened to fit any job booked outside them
   const range = useMemo(() => {
@@ -94,10 +98,27 @@ function DispatchApp() {
         <button type="button" onClick={() => setDate(addDays(date, 1))} aria-label="Next day"><Icon name="chevron-right" size={16} /></button>
         <strong>{dayName(date)}</strong>
         <input type="date" aria-label="Go to day" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} />
-        {board && <span className={s.toolbarEnd}>{bookedCount} booked · {queue.length} waiting</span>}
+        <div className={s.segWrap}>
+          <Segmented label="Board view" value={view} onChange={setView}
+            options={[{ value: 'timeline', label: 'Timeline' }, { value: 'list', label: 'List' }]} />
+        </div>
+        <span className={`${s.toolbarEnd} ${s.num}`} role="status" aria-live="polite">{board ? `${bookedCount} booked · ${queue.length} waiting` : 'Loading the day'}</span>
       </div>
 
-      <ErrorNotice message={error} />
+      <ErrorNotice message={error} onRetry={() => load(date)} />
+
+      {board && (urgentWaiting.length > 0 || (queue.length > 0 && idleTechs.length > 0)) && (
+        <div className={`${s.attention} ${urgentWaiting.length ? s.attentionBad : ''}`} role="note" aria-label="Needs attention">
+          <Icon name="warn" size={16} />
+          <span>
+            <strong>Needs attention</strong>
+            {[
+              urgentWaiting.length ? `${urgentWaiting.length} urgent or at-risk ${urgentWaiting.length === 1 ? 'job is' : 'jobs are'} still not booked` : '',
+              queue.length && idleTechs.length ? `${idleTechs.map((tech) => tech.name).join(', ')} ${idleTechs.length === 1 ? 'has' : 'have'} nothing booked today` : ''
+            ].filter(Boolean).join(' · ')}
+          </span>
+        </div>
+      )}
 
       <div className={s.dispatch}>
         <div style={{ display: 'grid', gap: 'var(--s-4)', minWidth: 0 }}>
@@ -110,7 +131,7 @@ function DispatchApp() {
             </div>
           ) : (
             <>
-              <div className={`card ${s.timeline}`}>
+              <div className={`card ${s.timeline} ${view === 'list' ? s.timelineHidden : ''}`}>
                 <div className={s.timelineScroll}>
                   <div className={s.timelineInner}>
                     <div className={s.hours}>
@@ -141,7 +162,8 @@ function DispatchApp() {
                           {tech.jobs.map((job: any) => (
                             <Link key={job.id} href={`/saas/field/jobs/${job.id}`} className={`${s.block} ${STATUS_TONE[job.status] || ''}`}
                               style={{ left: pct(job.start_min), width: width(job.start_min, job.end_min) }}
-                              title={`${job.number} ${job.title} · ${job.customer_name} · ${clock(job.start_time)} to ${clock(job.end_time)}`}>
+                              title={`${job.number} ${job.title} · ${job.customer_name} · ${clock(job.start_time)} to ${clock(job.end_time)}`}
+                              aria-label={`${job.customer_name}, ${job.title}, ${clock(job.start_time)} to ${clock(job.end_time)}, ${job.status.replace('_', ' ')}`}>
                               <strong>{job.customer_name}</strong>
                               <span>{clock(job.start_time)} · {job.title}</span>
                             </Link>
@@ -157,7 +179,7 @@ function DispatchApp() {
               </div>
 
               {/* Phones get the same day as a list, one technician after another */}
-              <div className={s.agenda}>
+              <div className={`${s.agenda} ${view === 'list' ? s.agendaShow : ''}`}>
                 {techs.map((tech) => (
                   <section key={tech.id} className={s.agendaTech} aria-label={tech.name}>
                     <h3><Avatar name={tech.name} size={24} />{tech.name}<span className="muted" style={{ fontWeight: 400, fontSize: 'var(--text-sm)' }}>{tech.away || (!tech.works_today ? 'Day off' : `${tech.jobs.length} ${tech.jobs.length === 1 ? 'job' : 'jobs'}`)}</span></h3>
@@ -181,7 +203,7 @@ function DispatchApp() {
         <aside className={s.queue} aria-label="Waiting to be booked">
           <div className={s.queueHead}>
             <h2>Waiting to be booked</h2>
-            {board && <span className="muted">{queue.length}</span>}
+            {board && <span className={`muted ${s.num}`}>{queue.length}</span>}
           </div>
           {!board ? (
             error ? null : [0, 1].map((n) => <Skeleton key={n} height={92} />)
@@ -202,7 +224,7 @@ function DispatchApp() {
                 <div className={s.queueFoot}>
                   <span className={s.pills} style={{ justifyContent: 'flex-start' }}><Priority priority={job.priority} /><SlaPill sla={job.sla} /></span>
                   {canEdit && techs.length > 0 && (
-                    <button type="button" className="small primary" onClick={() => setBooking({ job })}>Book</button>
+                    <button type="button" className="small" onClick={() => setBooking({ job })} aria-label={`Book ${job.title}`}>Book</button>
                   )}
                 </div>
               </div>

@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Icon from '@/components/Icon';
+import Stat from '@/components/ui/Stat';
+import { BarChart } from '@/components/ui/DataViz';
+import s from '@/styles/field.module.css';
 import FieldNav from '@/components/FieldNav';
 import { asText, call, Field, isoLocal, QuickForm, Tabs } from '@/components/FleetForms';
 import { useRpc } from '@/components/RetailKit';
@@ -50,17 +55,42 @@ function FleetApp() {
     });
   };
 
+  const limitOver = (d: any) => (limits.max_drive_hours_day && Number(d.today) > Number(limits.max_drive_hours_day)) || (limits.max_drive_hours_week && Number(d.last_7_days) > Number(limits.max_drive_hours_week));
+  const overDrivers = (data?.driver_hours || []).filter(limitOver);
+  const losing = profit.filter((p) => Number(p.profit) < 0);
+  const toInvoice = (data?.trips || []).filter((t: any) => t.status === 'done' && t.customer_id && Number(t.revenue) > 0);
+  const tabs = TABS.map((t) => ({
+    ...t,
+    count: t.key === 'profit' ? profit.length : t.key === 'trips' ? data?.trips?.length : t.key === 'fuel' ? data?.fuel?.length : t.key === 'parts' ? data?.parts?.length : t.key === 'hours' ? data?.driver_hours?.length : undefined,
+    flag: (t.key === 'hours' && overDrivers.length > 0) || (t.key === 'trips' && toInvoice.length > 0)
+  }));
+
   const add = { trips: 'Add a trip', fuel: 'Log fuel', hours: 'Log a shift', parts: 'Fit a tyre or part' } as Record<string, string>;
   return (
     <div className="stack">
+      <FieldNav />
       <div className="page-head">
         <div><h1>Fleet</h1><p className="muted">Trips, fuel, driver hours and tyres for every vehicle, and what each one earns after costs.</p></div>
         {add[tab] && <button className="primary" disabled={!vehicles.length && tab !== 'hours'} onClick={() => setForm({ kind: tab })}>{add[tab]}</button>}
       </div>
-      <FieldNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={reload} />
+      {data && (overDrivers.length > 0 || losing.length > 0 || toInvoice.length > 0) && (
+        <div className={`${s.attention} ${overDrivers.length ? s.attentionBad : ''}`} role="note" aria-label="Needs attention">
+          <Icon name="warn" size={16} />
+          <span>
+            <strong>Needs attention</strong>
+            {[
+              overDrivers.length ? `${overDrivers.map((d: any) => d.name).join(', ')} ${overDrivers.length === 1 ? 'is' : 'are'} over the driving limit` : '',
+              toInvoice.length ? `${toInvoice.length} finished ${toInvoice.length === 1 ? 'trip is' : 'trips are'} not invoiced yet` : '',
+              losing.length ? `${losing.map((p) => p.registration).join(', ')} lost money in these dates` : ''
+            ].filter(Boolean).join(' · ')}
+          </span>
+          {overDrivers.length > 0 && tab !== 'hours' && <button type="button" className="small" onClick={() => setTab('hours')}>See driver hours</button>}
+          {toInvoice.length > 0 && tab !== 'trips' && <button type="button" className="small" onClick={() => setTab('trips')}>See trips</button>}
+        </div>
+      )}
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'end', justifyContent: 'space-between' }}>
-        <Tabs tabs={TABS} value={tab} onChange={setTab} />
+        <Tabs tabs={tabs} value={tab} onChange={setTab} label="Fleet sections" />
         {(tab === 'profit' || tab === 'trips') && (
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <label className="small">From<input type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} /></label>
@@ -68,28 +98,35 @@ function FleetApp() {
           </div>
         )}
       </div>
-      {!data ? <SkeletonTable rows={4} columns={6} /> : !vehicles.length ? (
-        <EmptyState icon="field" title="Add your vehicles first" line="Fuel, trips and tyres are logged against a vehicle." action={{ label: 'Go to vehicles', href: '/saas/field/vehicles' }} />
+      {!data ? (error ? null : <SkeletonTable rows={4} columns={6} />) : !vehicles.length ? (
+        <div className="card"><EmptyState icon="field" title="Add your vehicles first" line="Fuel, trips and tyres are logged against a vehicle." action={{ label: 'Go to vehicles', href: '/saas/field/vehicles' }} /></div>
       ) : (
         <>
           {tab === 'profit' && (
             <>
-              <div className="stats">
-                <div className="card"><span className="muted small">Trip revenue</span><b>{money(totals.revenue)}</b></div>
-                <div className="card"><span className="muted small">Profit after costs</span><b>{money(totals.profit)}</b></div>
-                <div className="card"><span className="muted small">Km on trips</span><b>{num(totals.km)}</b></div>
-                <div className="card"><span className="muted small">Profit per km</span><b>{totals.km ? money(totals.profit / totals.km) : 'No km yet'}</b></div>
+              <div className={s.tiles}>
+                <Stat label="Profit after costs" value={<span className={s.num}>{money(totals.profit)}</span>} tone={totals.profit < 0 ? 'bad' : totals.profit > 0 ? 'good' : undefined}
+                  note={losing.length ? `${losing.length} ${losing.length === 1 ? 'vehicle' : 'vehicles'} at a loss` : 'Every vehicle in profit'} />
+                <Stat label="Trip revenue" value={<span className={s.num}>{money(totals.revenue)}</span>} />
+                <Stat label="Km on trips" value={<span className={s.num}>{num(totals.km)}</span>} />
+                <Stat label="Profit per km" value={<span className={s.num}>{totals.km ? money(totals.profit / totals.km) : 'No km yet'}</span>} />
               </div>
+              {profit.length > 1 && (
+                <section className="card" aria-label="Profit per vehicle chart">
+                  <BarChart label="Profit per vehicle" rows={profit.map((p) => ({ key: p.id, label: p.registration, value: Number(p.profit) }))}
+                    fmt={(n) => money(n)} summary={<>Profit per vehicle, {formatDate(from)} to {formatDate(to)}. The table below lists every number.</>} />
+                </section>
+              )}
               <div className="card table-wrap">
                 <table>
-                  <thead><tr><th>Vehicle</th><th className="num">Trips</th><th className="num">Km</th><th className="num">Revenue</th><th className="num">Trip costs</th><th className="num">Fuel</th><th className="num">Workshop</th><th className="num">Tyres and parts</th><th className="num">Profit</th><th className="num">Cost per km</th></tr></thead>
+                  <thead><tr><th>Vehicle</th><th className={`num ${s.hidePhone}`}>Trips</th><th className={`num ${s.hidePhone}`}>Km</th><th className="num">Revenue</th><th className={`num ${s.hidePhone}`}>Trip costs</th><th className={`num ${s.hidePhone}`}>Fuel</th><th className={`num ${s.hidePhone}`}>Workshop</th><th className={`num ${s.hidePhone}`}>Tyres and parts</th><th className="num">Profit</th><th className={`num ${s.hidePhone}`}>Cost per km</th></tr></thead>
                   <tbody>{profit.map((p) => (
                     <tr key={p.id}>
                       <td><b>{p.registration}</b>{p.make_model && <span className="muted small" style={{ display: 'block' }}>{p.make_model}</span>}</td>
-                      <td className="num">{p.trips}</td><td className="num">{num(p.km)}</td><td className="num">{money(p.revenue)}</td>
-                      <td className="num">{money(p.trip_costs)}</td><td className="num">{money(p.fuel)}</td><td className="num">{money(p.maintenance)}</td><td className="num">{money(p.parts)}</td>
-                      <td className="num"><b className={Number(p.profit) < 0 ? 'error' : ''}>{money(p.profit)}</b></td>
-                      <td className="num">{p.cost_per_km != null ? money(p.cost_per_km) : ''}</td>
+                      <td className={`num ${s.hidePhone}`}>{p.trips}</td><td className={`num ${s.hidePhone}`}>{num(p.km)}</td><td className="num">{money(p.revenue)}</td>
+                      <td className={`num ${s.hidePhone}`}>{money(p.trip_costs)}</td><td className={`num ${s.hidePhone}`}>{money(p.fuel)}</td><td className={`num ${s.hidePhone}`}>{money(p.maintenance)}</td><td className={`num ${s.hidePhone}`}>{money(p.parts)}</td>
+                      <td className="num"><b className={Number(p.profit) < 0 ? s.late : ''}>{money(p.profit)}{Number(p.profit) < 0 ? <span className="sr-only"> (loss)</span> : null}</b></td>
+                      <td className={`num ${s.hidePhone}`}>{p.cost_per_km != null ? money(p.cost_per_km) : ''}</td>
                     </tr>
                   ))}</tbody>
                 </table>
@@ -98,24 +135,24 @@ function FleetApp() {
             </>
           )}
 
-          {tab === 'trips' && (data.trips.length === 0 ? <EmptyState icon="field" title="No trips in these dates" line="Log each trip with its price and costs to see profit per trip and per vehicle." action={{ label: 'Add a trip', onClick: () => setForm({ kind: 'trips' }) }} /> : (
+          {tab === 'trips' && (data.trips.length === 0 ? <div className="card"><EmptyState icon="field" title="No trips in these dates" line="Log each trip with its price and costs to see profit per trip and per vehicle." action={{ label: 'Add a trip', onClick: () => setForm({ kind: 'trips' }) }} /></div> : (
             <div className="card table-wrap">
               <table>
-                <thead><tr><th>Date</th><th>Vehicle</th><th>Route</th><th>Customer</th><th className="num">Km</th><th className="num">Price</th><th className="num">Costs</th><th className="num">Fuel (est.)</th><th className="num">Profit</th><th>Status</th><th /></tr></thead>
+                <thead><tr><th>Date</th><th>Vehicle</th><th className={s.hidePhone}>Route</th><th className={s.hidePhone}>Customer</th><th className={`num ${s.hidePhone}`}>Km</th><th className={`num ${s.hidePhone}`}>Price</th><th className={`num ${s.hidePhone}`}>Costs</th><th className={`num ${s.hidePhone}`}>Fuel (est.)</th><th className="num">Profit</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>{data.trips.map((t: any) => {
                   const costs = Number(t.toll_cost) + Number(t.driver_cost) + Number(t.other_cost);
                   return (
                     <tr key={t.id}>
                       <td>{formatDate(t.trip_date)}</td>
                       <td>{t.registration}{t.driver && <span className="muted small" style={{ display: 'block' }}>{t.driver}</span>}</td>
-                      <td className="wrap">{[t.origin, t.destination].filter(Boolean).join(' to ')}{t.cargo && <span className="muted small" style={{ display: 'block' }}>{t.cargo}</span>}</td>
-                      <td>{t.customer || <span className="muted">None</span>}</td>
-                      <td className="num">{num(t.km)}</td><td className="num">{money(t.revenue)}</td><td className="num">{money(costs)}</td><td className="num">{money(t.fuel_est)}</td>
+                      <td className={`wrap ${s.hidePhone}`}>{[t.origin, t.destination].filter(Boolean).join(' to ')}{t.cargo && <span className="muted small" style={{ display: 'block' }}>{t.cargo}</span>}</td>
+                      <td className={s.hidePhone}>{t.customer || <span className="muted">None</span>}</td>
+                      <td className={`num ${s.hidePhone}`}>{num(t.km)}</td><td className={`num ${s.hidePhone}`}>{money(t.revenue)}</td><td className={`num ${s.hidePhone}`}>{money(costs)}</td><td className={`num ${s.hidePhone}`}>{money(t.fuel_est)}</td>
                       <td className="num"><b>{money(Number(t.revenue) - costs - Number(t.fuel_est))}</b></td>
                       <td><span className={`badge ${t.status === 'invoiced' ? 'success' : t.status === 'cancelled' ? '' : t.status === 'done' ? 'warn' : ''}`}>{t.status === 'done' ? 'Done' : t.status === 'invoiced' ? 'Invoiced' : t.status === 'cancelled' ? 'Cancelled' : 'Planned'}</span></td>
-                      <td className="wrap"><div style={{ display: 'flex', gap: 6 }}>
-                        {t.status !== 'invoiced' && <button className="small" onClick={() => setForm({ kind: 'trips', row: t })}>Edit</button>}
-                        {t.status === 'done' && t.customer_id && Number(t.revenue) > 0 && <button className="small primary" disabled={busy} onClick={() => invoiceTrip(t)}>Invoice</button>}
+                      <td className={`wrap ${s.rowActions}`}><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                        {t.status !== 'invoiced' && <button className="small" onClick={() => setForm({ kind: 'trips', row: t })} aria-label={`Edit trip on ${formatDate(t.trip_date)}`}>Edit</button>}
+                        {t.status === 'done' && t.customer_id && Number(t.revenue) > 0 && <button className="small" disabled={busy} aria-busy={busy} onClick={() => invoiceTrip(t)} aria-label={`Invoice ${t.customer} for this trip`}>Invoice</button>}
                       </div></td>
                     </tr>
                   );
@@ -125,15 +162,15 @@ function FleetApp() {
             </div>
           ))}
 
-          {tab === 'fuel' && (data.fuel.length === 0 ? <EmptyState icon="field" title="No fuel logged" line="Log each fill-up with the odometer reading to get cost per km and litres per 100 km." action={{ label: 'Log fuel', onClick: () => setForm({ kind: 'fuel' }) }} /> : (
+          {tab === 'fuel' && (data.fuel.length === 0 ? <div className="card"><EmptyState icon="field" title="No fuel logged" line="Log each fill-up with the odometer reading to get cost per km and litres per 100 km." action={{ label: 'Log fuel', onClick: () => setForm({ kind: 'fuel' }) }} /></div> : (
             <div className="card table-wrap">
               <table>
-                <thead><tr><th>Date</th><th>Vehicle</th><th className="num">Odometer</th><th className="num">Km since last</th><th className="num">Litres</th><th className="num">Cost</th><th className="num">Cost per km</th><th className="num">L/100 km</th><th>Station</th><th>Books</th></tr></thead>
+                <thead><tr><th>Date</th><th>Vehicle</th><th className={`num ${s.hidePhone}`}>Odometer</th><th className={`num ${s.hidePhone}`}>Km since last</th><th className="num">Litres</th><th className="num">Cost</th><th className={`num ${s.hidePhone}`}>Cost per km</th><th className={`num ${s.hidePhone}`}>L/100 km</th><th className={s.hidePhone}>Station</th><th className={s.hidePhone}>Books</th></tr></thead>
                 <tbody>{data.fuel.map((f: any) => (
                   <tr key={f.id}>
-                    <td>{formatDate(f.fill_date)}</td><td>{f.registration}</td><td className="num">{num(f.odometer_km)}</td><td className="num">{num(f.km_since)}</td>
-                    <td className="num">{num(f.litres, 2)}</td><td className="num">{money(f.cost)}</td><td className="num">{f.cost_per_km != null ? money(f.cost_per_km) : ''}</td>
-                    <td className="num">{num(f.litres_per_100km, 1)}</td><td>{f.station}</td><td>{f.in_books ? <span className="badge success">Expense</span> : <span className="muted small">Not posted</span>}</td>
+                    <td>{formatDate(f.fill_date)}</td><td>{f.registration}</td><td className={`num ${s.hidePhone}`}>{num(f.odometer_km)}</td><td className={`num ${s.hidePhone}`}>{num(f.km_since)}</td>
+                    <td className="num">{num(f.litres, 2)}</td><td className="num">{money(f.cost)}</td><td className={`num ${s.hidePhone}`}>{f.cost_per_km != null ? money(f.cost_per_km) : ''}</td>
+                    <td className={`num ${s.hidePhone}`}>{num(f.litres_per_100km, 1)}</td><td className={s.hidePhone}>{f.station}</td><td className={s.hidePhone}>{f.in_books ? <span className="badge success">Expense</span> : <span className="muted small">Not posted</span>}</td>
                   </tr>
                 ))}</tbody>
               </table>
@@ -144,14 +181,15 @@ function FleetApp() {
             <>
               <div className="card table-wrap">
                 <table>
-                  <thead><tr><th>Driver</th><th className="num">Driving today</th><th className="num">Last 7 days</th><th>Last shift ended</th><th>Status</th></tr></thead>
-                  <tbody>{data.driver_hours.map((d: any) => {
+                  <thead><tr><th>Driver</th><th className="num">Driving today</th><th className={`num ${s.hidePhone}`}>Last 7 days</th><th className={s.hidePhone}>Last shift ended</th><th>Status</th></tr></thead>
+                  <tbody>{data.driver_hours.length === 0 && <tr><td colSpan={5} className="muted">No drivers yet. Add technicians as drivers under Settings.</td></tr>}
+                  {data.driver_hours.map((d: any) => {
                     const over = (limits.max_drive_hours_day && Number(d.today) > Number(limits.max_drive_hours_day)) || (limits.max_drive_hours_week && Number(d.last_7_days) > Number(limits.max_drive_hours_week));
                     const restH = d.last_shift_end ? (Date.now() - new Date(d.last_shift_end).getTime()) / 3600000 : null;
                     const resting = limits.min_rest_hours && restH != null && restH < Number(limits.min_rest_hours);
                     return (
-                      <tr key={d.id}><td>{d.name}</td><td className="num">{num(d.today, 2)} h</td><td className="num">{num(d.last_7_days, 2)} h</td>
-                        <td>{d.last_shift_end ? when(d.last_shift_end) : <span className="muted">None</span>}</td>
+                      <tr key={d.id}><td>{d.name}</td><td className="num">{num(d.today, 2)} h</td><td className={`num ${s.hidePhone}`}>{num(d.last_7_days, 2)} h</td>
+                        <td className={s.hidePhone}>{d.last_shift_end ? when(d.last_shift_end) : <span className="muted">None</span>}</td>
                         <td>{over ? <span className="badge danger">Over limit</span> : resting ? <span className="badge warn">Resting, {num(Number(limits.min_rest_hours) - (restH || 0), 1)} h to go</span> : <span className="badge success">Can drive</span>}</td></tr>
                     );
                   })}</tbody>
@@ -161,11 +199,11 @@ function FleetApp() {
               {data.shifts.length > 0 && (
                 <div className="card table-wrap">
                   <table>
-                    <thead><tr><th>Driver</th><th>Vehicle</th><th>Started</th><th>Ended</th><th className="num">Driving</th><th className="num">Rest before</th><th>Over limit</th></tr></thead>
-                    <tbody>{data.shifts.map((s: any) => (
-                      <tr key={s.id}><td>{s.driver}</td><td>{s.registration}</td><td>{when(s.started_at)}</td><td>{when(s.ended_at)}</td><td className="num">{num(s.drive_hours, 2)} h</td>
-                        <td className="num">{s.rest_before_hours != null ? `${num(s.rest_before_hours, 1)} h` : ''}</td>
-                        <td className="wrap">{s.over_limit ? <><span className="badge danger">{s.over_limit}</span><span className="muted small" style={{ display: 'block' }}>Reason: {s.override_reason}</span></> : ''}</td></tr>
+                    <thead><tr><th>Driver</th><th className={s.hidePhone}>Vehicle</th><th>Started</th><th className={s.hidePhone}>Ended</th><th className="num">Driving</th><th className={`num ${s.hidePhone}`}>Rest before</th><th>Over limit</th></tr></thead>
+                    <tbody>{data.shifts.map((sh: any) => (
+                      <tr key={sh.id}><td>{sh.driver}</td><td className={s.hidePhone}>{sh.registration}</td><td>{when(sh.started_at)}</td><td className={s.hidePhone}>{when(sh.ended_at)}</td><td className="num">{num(sh.drive_hours, 2)} h</td>
+                        <td className={`num ${s.hidePhone}`}>{sh.rest_before_hours != null ? `${num(sh.rest_before_hours, 1)} h` : ''}</td>
+                        <td className="wrap">{sh.over_limit ? <><span className="badge danger">{sh.over_limit}</span><span className="muted small" style={{ display: 'block' }}>Reason: {sh.override_reason}</span></> : ''}</td></tr>
                     ))}</tbody>
                   </table>
                 </div>
@@ -173,18 +211,18 @@ function FleetApp() {
             </>
           )}
 
-          {tab === 'parts' && (data.parts.length === 0 ? <EmptyState icon="field" title="No tyres or parts logged" line="Record each tyre or part you fit, with the km, to see how long they last." action={{ label: 'Fit a tyre or part', onClick: () => setForm({ kind: 'parts' }) }} /> : (
+          {tab === 'parts' && (data.parts.length === 0 ? <div className="card"><EmptyState icon="field" title="No tyres or parts logged" line="Record each tyre or part you fit, with the km, to see how long they last." action={{ label: 'Fit a tyre or part', onClick: () => setForm({ kind: 'parts' }) }} /></div> : (
             <div className="card table-wrap">
               <table>
-                <thead><tr><th>Vehicle</th><th>Part</th><th>Position</th><th>Brand and serial</th><th>Fitted</th><th>Removed</th><th className="num">Km run</th><th className="num">Cost</th><th className="num">Cost per 1,000 km</th><th /></tr></thead>
+                <thead><tr><th>Vehicle</th><th>Part</th><th className={s.hidePhone}>Position</th><th className={s.hidePhone}>Brand and serial</th><th className={s.hidePhone}>Fitted</th><th>Removed</th><th className={`num ${s.hidePhone}`}>Km run</th><th className={`num ${s.hidePhone}`}>Cost</th><th className={`num ${s.hidePhone}`}>Cost per 1,000 km</th><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>{data.parts.map((p: any) => (
                   <tr key={p.id}>
-                    <td>{p.registration}</td><td>{p.part_kind}</td><td>{p.position}</td><td>{[p.brand, p.serial].filter(Boolean).join(' · ')}</td>
-                    <td>{formatDate(p.fitted_on)}{p.fitted_km != null && <span className="muted small" style={{ display: 'block' }}>{num(p.fitted_km)} km</span>}</td>
+                    <td>{p.registration}</td><td>{p.part_kind}</td><td className={s.hidePhone}>{p.position}</td><td className={s.hidePhone}>{[p.brand, p.serial].filter(Boolean).join(' · ')}</td>
+                    <td className={s.hidePhone}>{formatDate(p.fitted_on)}{p.fitted_km != null && <span className="muted small" style={{ display: 'block' }}>{num(p.fitted_km)} km</span>}</td>
                     <td>{p.removed_on ? <>{formatDate(p.removed_on)}<span className="muted small" style={{ display: 'block' }}>{p.removed_reason}</span></> : <span className="badge success">On the vehicle</span>}</td>
-                    <td className="num">{num(p.km_run)}</td><td className="num">{money(p.cost)}</td>
-                    <td className="num">{Number(p.km_run) > 0 ? money(Number(p.cost) * 1000 / Number(p.km_run)) : ''}</td>
-                    <td><button className="small" onClick={() => setForm({ kind: 'parts', row: p })}>{p.removed_on ? 'Edit' : 'Remove or edit'}</button></td>
+                    <td className={`num ${s.hidePhone}`}>{num(p.km_run)}</td><td className={`num ${s.hidePhone}`}>{money(p.cost)}</td>
+                    <td className={`num ${s.hidePhone}`}>{Number(p.km_run) > 0 ? money(Number(p.cost) * 1000 / Number(p.km_run)) : ''}</td>
+                    <td className={s.rowActions}><button className="small" onClick={() => setForm({ kind: 'parts', row: p })} aria-label={`${p.removed_on ? 'Edit' : 'Remove or edit'} ${p.part_kind} on ${p.registration}`}>{p.removed_on ? 'Edit' : 'Remove or edit'}</button></td>
                   </tr>
                 ))}</tbody>
               </table>
@@ -260,7 +298,7 @@ function ShiftForm({ drivers, vehicles, onClose, onSaved }: { drivers: any[]; ve
   ];
   return (
     <QuickForm title="Log a shift" okText="Shift logged" onClose={onClose} onSaved={onSaved} fields={fields}
-      intro={needReason ? <p className="error">{needReason}</p> : null}
+      intro={needReason ? <p className="error" role="alert">{needReason}</p> : null}
       submit={async (v) => {
         try {
           return await call('field', 'log_driver_shift', { p_data: { ...asText(v), started_at: isoLocal(v.started_at), ended_at: isoLocal(v.ended_at) } });
@@ -286,12 +324,12 @@ function LimitsCard({ limits, onSaved }: { limits: any; onSaved: () => void }) {
     }); }}>
       <div><h2>Driving and rest limits</h2><p className="muted">Enter the limits that apply to your drivers under your local rules and your own policy. Shifts that go over need a reason, and are flagged. Leave a box empty for no limit.</p></div>
       <div className="form-grid">
-        <label>Most driving hours in a day<input type="number" min="0" step="0.25" value={f.max_drive_hours_day} onChange={set('max_drive_hours_day')} /></label>
-        <label>Most driving hours in 7 days<input type="number" min="0" step="0.25" value={f.max_drive_hours_week} onChange={set('max_drive_hours_week')} /></label>
-        <label>Most hours without a break<input type="number" min="0" step="0.25" value={f.max_continuous_hours} onChange={set('max_continuous_hours')} /></label>
-        <label>Least rest between shifts (hours)<input type="number" min="0" step="0.25" value={f.min_rest_hours} onChange={set('min_rest_hours')} /></label>
+        <label>Most driving hours in a day<input type="number" min="0" step="0.25" inputMode="decimal" value={f.max_drive_hours_day} onChange={set('max_drive_hours_day')} /></label>
+        <label>Most driving hours in 7 days<input type="number" min="0" step="0.25" inputMode="decimal" value={f.max_drive_hours_week} onChange={set('max_drive_hours_week')} /></label>
+        <label>Most hours without a break<input type="number" min="0" step="0.25" inputMode="decimal" value={f.max_continuous_hours} onChange={set('max_continuous_hours')} /></label>
+        <label>Least rest between shifts (hours)<input type="number" min="0" step="0.25" inputMode="decimal" value={f.min_rest_hours} onChange={set('min_rest_hours')} /></label>
       </div>
-      <div className="form-actions"><button className="primary" disabled={busy}>Save limits</button></div>
+      <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save limits'}</button></div>
     </form>
   );
 }

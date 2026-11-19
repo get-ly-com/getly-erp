@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import FieldNav from '@/components/FieldNav';
+import Icon from '@/components/Icon';
+import { SkeletonTable } from '@/components/Skeleton';
+import s from '@/styles/field.module.css';
 import { Tabs } from '@/components/FleetForms';
 import { useRpc } from '@/components/RetailKit';
 import { toast } from '@/components/Toast';
@@ -24,12 +28,32 @@ const TABS = [
 function AircraftToolsApp() {
   const [tab, setTab] = useState('limits');
   const { data, error, reload } = useRpc<any>('field', 'air_tools');
+  const overdueAds = (data?.ads || []).filter((r: any) => r.overdue && r.status !== 'complied' && r.status !== 'not_applicable');
+  const lowParts = (data?.parts || []).filter((r: any) => r.low);
+  const tabs = TABS.map((x) => ({
+    ...x,
+    count: !data ? undefined : ({ parts: (data.parts || []).length, ads: (data.ads || []).length, costs: (data.maint_costs || []).length, wb: (data.plans || []).length, pax: (data.passengers || []).length } as Record<string, number>)[x.key],
+    flag: (x.key === 'ads' && overdueAds.length > 0) || (x.key === 'parts' && lowParts.length > 0)
+  }));
   return (
     <div className="stack">
-      <div className="page-head"><div><h1>Aircraft tools</h1><p className="muted">Duty rules by regulator, parts and life-limited components, directives, weight and balance, maintenance costs in the books, passengers and BSP checks.</p></div></div>
       <FieldNav />
-      <Tabs tabs={TABS} value={tab} onChange={setTab} />
-      {error && <p className="error">{error}</p>}
+      <div className="page-head"><div><h1>Aircraft tools</h1><p className="muted">Duty rules by regulator, parts and life-limited components, directives, weight and balance, maintenance costs in the books, passengers and BSP checks.</p></div></div>
+      {data && (overdueAds.length > 0 || lowParts.length > 0) && (
+        <div className={`${s.attention} ${overdueAds.length ? s.attentionBad : ''}`} role="note" aria-label="Needs attention">
+          <Icon name="warn" size={16} />
+          <span>
+            <strong>Needs attention</strong>
+            {[overdueAds.length ? `${overdueAds.length} airworthiness ${overdueAds.length === 1 ? 'directive is' : 'directives are'} overdue` : '',
+              lowParts.length ? `${lowParts.length} ${lowParts.length === 1 ? 'part is' : 'parts are'} running low` : ''].filter(Boolean).join(' · ')}
+          </span>
+          {overdueAds.length > 0 && tab !== 'ads' && <button type="button" className="small" onClick={() => setTab('ads')}>See directives</button>}
+          {lowParts.length > 0 && tab !== 'parts' && <button type="button" className="small" onClick={() => setTab('parts')}>See parts</button>}
+        </div>
+      )}
+      <Tabs tabs={tabs} value={tab} onChange={setTab} label="Aircraft tools" />
+      <ErrorNotice message={error} onRetry={reload} />
+      {!data && !error && <SkeletonTable rows={4} columns={4} />}
       {data && tab === 'limits' && <Limits data={data} reload={reload} />}
       {data && tab === 'parts' && <Parts data={data} reload={reload} />}
       {data && tab === 'ads' && <Ads data={data} reload={reload} />}

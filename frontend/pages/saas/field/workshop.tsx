@@ -3,6 +3,9 @@ import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import s from '@/styles/field.module.css';
 import FieldNav from '@/components/FieldNav';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
@@ -49,34 +52,54 @@ function VehiclesApp() {
         </div>
         {canEdit && <button className="primary" onClick={() => setEditing({})}><Icon name="plus" size={16} /> Add vehicle</button>}
       </div>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => load()} />
 
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-        <input type="search" placeholder="Plate, VIN, owner or model" value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 320, fontSize: 16 }} aria-label="Find a vehicle" />
-        <label className="check"><input type="checkbox" checked={dueOnly} onChange={(e) => setDueOnly(e.target.checked)} /> Service due ({due.length})</label>
+      {list && due.length > 0 && (
+        <div className={s.attention} role="note" aria-label="Needs attention">
+          <Icon name="warn" size={16} />
+          <span>
+            <strong>{due.length} {due.length === 1 ? 'vehicle is' : 'vehicles are'} due a service</strong>
+            {due.filter((v) => !v.reminded_at).length ? `${due.filter((v) => !v.reminded_at).length} not reminded yet. Open one to send the owner a reminder.` : 'Every owner has been reminded.'}
+          </span>
+          {!dueOnly && <button type="button" className="small" onClick={() => setDueOnly(true)}>Show them</button>}
+        </div>
+      )}
+
+      <div className={s.toolbar} role="search" aria-label="Find vehicles">
+        <input type="search" placeholder="Plate, VIN, owner or model" value={search} onChange={(e) => setSearch(e.target.value)} style={{ fontSize: 16 }} aria-label="Find a vehicle" />
+        <div className={s.segWrap}>
+          <Segmented label="Show vehicles" value={dueOnly ? 'due' : 'all'} onChange={(v) => setDueOnly(v === 'due')}
+            options={[{ value: 'all', label: `All (${(list || []).length})` }, { value: 'due', label: `Service due (${due.length})` }]} />
+        </div>
+        {(dueOnly || search) && <button type="button" className="small ghost" onClick={() => { setDueOnly(false); setSearch(''); }}>Clear filters</button>}
+        <span className={`${s.toolbarEnd} ${s.num}`} role="status" aria-live="polite">{list ? `${shown.length} ${shown.length === 1 ? 'vehicle' : 'vehicles'}` : 'Loading vehicles'}</span>
       </div>
 
       {!list ? (error ? null : <SkeletonTable rows={6} columns={6} />) : list.length === 0 && !search ? (
-        <EmptyState icon="field" title="No vehicles yet" line="Add a car by its plate, link it to the customer, then put jobs on it. Its whole history builds up here." action={canEdit ? { label: 'Add vehicle', onClick: () => setEditing({}) } : undefined} />
+        <div className="card"><EmptyState icon="field" title="No vehicles yet" line="Add a car by its plate, link it to the customer, then put jobs on it. Its whole history builds up here." action={canEdit ? { label: 'Add vehicle', onClick: () => setEditing({}) } : undefined} /></div>
+      ) : shown.length === 0 ? (
+        <div className="card"><EmptyState compact icon="search" title="No vehicles match" line={search ? `Nothing for “${search}”.` : 'No vehicle is due a service.'}
+          action={canEdit && search ? { label: `Add ${search.toUpperCase()}`, onClick: () => setEditing({ plate: search }) } : { label: 'Clear filters', onClick: () => { setDueOnly(false); setSearch(''); } }}
+          secondary={canEdit && search ? { label: 'Clear filters', onClick: () => { setDueOnly(false); setSearch(''); } } : undefined} /></div>
       ) : (
         <div className="card table-wrap"><table>
-          <thead><tr><th>Plate</th><th>Vehicle</th><th>Owner</th><th style={{ textAlign: 'right' }}>Odometer</th><th>Last service</th><th>Next service</th><th style={{ textAlign: 'right' }}>Jobs</th></tr></thead>
+          <thead><tr><th>Plate</th><th className={s.hidePhone}>Vehicle</th><th className={s.hidePhone}>Owner</th><th className={`num ${s.hidePhone}`}>Odometer</th><th className={s.hidePhone}>Last service</th><th>Next service</th><th className={`num ${s.hidePhone}`}>Jobs</th></tr></thead>
           <tbody>
             {shown.map((v) => (
               <tr key={v.id} onClick={() => setOpenId(v.id)} style={{ cursor: 'pointer' }}>
-                <td><button type="button" className="link" onClick={() => setOpenId(v.id)} style={{ fontWeight: 700, letterSpacing: 1 }}>{v.plate}</button></td>
-                <td>{name(v) || <span className="muted">Not set</span>}{v.vin && <div className="muted" style={{ fontSize: 12 }}>{v.vin}</div>}</td>
-                <td>{v.customer_name || v.owner_name || <span className="muted">No owner</span>}</td>
-                <td style={{ textAlign: 'right' }}>{km(v.odometer_km)}</td>
-                <td>{v.last_service_on ? formatDate(v.last_service_on) : ''}{v.last_service_km ? <div className="muted">{km(v.last_service_km)}</div> : null}</td>
+                <td><button type="button" className={s.linkButton} onClick={() => setOpenId(v.id)} style={{ fontWeight: 700, letterSpacing: 1 }} aria-label={`Open ${v.plate}`}>{v.plate}</button>
+                  <div className={`muted ${s.phoneOnly}`} style={{ fontSize: 12 }}>{name(v)}</div></td>
+                <td className={s.hidePhone}>{name(v) || <span className="muted">Not set</span>}{v.vin && <div className="muted" style={{ fontSize: 12 }}>{v.vin}</div>}</td>
+                <td className={s.hidePhone}>{v.customer_name || v.owner_name || <span className="muted">No owner</span>}</td>
+                <td className={`num ${s.hidePhone}`}>{km(v.odometer_km)}</td>
+                <td className={s.hidePhone}>{v.last_service_on ? formatDate(v.last_service_on) : ''}{v.last_service_km ? <div className="muted">{km(v.last_service_km)}</div> : null}</td>
                 <td>
                   {v.next_service_on || v.next_service_km ? <>{v.next_service_on ? formatDate(v.next_service_on) : ''}{v.next_service_km ? <div className="muted">{km(v.next_service_km)}</div> : null}</> : <span className="muted">No interval</span>}
-                  {v.service_due && <div><span className="badge due">{v.reminded_at ? 'Due, reminded' : 'Due'}</span></div>}
+                  {v.service_due && <div><span className="badge due">{v.reminded_at ? 'Service due, reminded' : 'Service due'}</span></div>}
                 </td>
-                <td style={{ textAlign: 'right' }}>{v.jobs}</td>
+                <td className={`num ${s.hidePhone}`}>{v.jobs}</td>
               </tr>
             ))}
-            {shown.length === 0 && <tr><td colSpan={7} className="muted">Nothing matches. {canEdit && search && <button className="link" onClick={() => setEditing({ plate: search })}>Add {search.toUpperCase()}</button>}</td></tr>}
           </tbody>
         </table></div>
       )}
@@ -120,7 +143,7 @@ function VehicleDrawer({ id, canEdit, onClose, onEdit, onChanged }: { id: string
   return (
     <Drawer open title={v ? v.plate : 'Vehicle'} subtitle={v ? name(v) : ''} onClose={onClose} width={640}
       footer={v && canEdit ? <button onClick={() => onEdit(v)}>Edit vehicle</button> : undefined}>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
       {!h ? <SkeletonTable rows={5} columns={3} /> : (
         <div className="stack">
           <div className="stats">
@@ -240,8 +263,8 @@ function VehicleForm({ vehicle, onClose, onSaved }: { vehicle: any; onClose: () 
           <label>Last service km<input type="number" min={0} step={1} value={form.last_service_km} onChange={(e) => set('last_service_km', e.target.value)} /></label>
         </div>
         <label style={{ marginTop: 14 }}>Notes<textarea rows={2} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
-        <div className="form-actions"><button disabled={busy} className="primary">Save</button><button type="button" onClick={onClose}>Cancel</button></div>
+        <ErrorNotice message={error} />
+        <div className="form-actions"><button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : 'Save'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );

@@ -54,13 +54,33 @@ function SettingsApp() {
         {manager && tab !== 'billing' && <button className="primary" onClick={openNew}><Icon name="plus" size={16} /> {tab === 'technicians' ? 'New technician' : 'New job type'}</button>}
       </div>
 
-      <div className="tabs" role="tablist" aria-label="Settings" style={{ overflowX: 'auto' }}>
+      <div className="tabs" role="tablist" aria-label="Settings" style={{ overflowX: 'auto' }}
+        onKeyDown={(e) => {
+          const at = TABS.findIndex((row) => row.key === tab);
+          const next = e.key === 'ArrowRight' ? (at + 1) % TABS.length : e.key === 'ArrowLeft' ? (at - 1 + TABS.length) % TABS.length : -1;
+          if (next < 0) return;
+          e.preventDefault();
+          setTab(TABS[next].key);
+          (e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next])?.focus();
+        }}>
         {TABS.map((row) => (
-          <button key={row.key} type="button" role="tab" aria-selected={tab === row.key} className={tab === row.key ? 'active' : ''} onClick={() => setTab(row.key)}>{row.label}</button>
+          <button key={row.key} type="button" role="tab" aria-selected={tab === row.key} tabIndex={tab === row.key ? 0 : -1} className={tab === row.key ? 'active' : ''} onClick={() => setTab(row.key)} style={{ minHeight: 44 }}>
+            {row.label}{overview && row.key === 'types' ? ` (${types.length})` : overview && row.key === 'technicians' ? ` (${techs.length})` : ''}
+          </button>
         ))}
       </div>
 
-      <ErrorNotice message={error} />
+      <ErrorNotice message={error} onRetry={reload} />
+      {overview && manager && (types.length === 0 || techs.filter((row) => row.active).length === 0) && (
+        <div className={s.attention} role="note" aria-label="Needs attention">
+          <Icon name="warn" size={16} />
+          <span>
+            <strong>Finish setting up</strong>
+            {[techs.filter((row) => row.active).length === 0 ? 'Add a technician so jobs can be booked' : '', types.length === 0 ? 'Add a job type so new jobs fill in their length, rate and checklist' : ''].filter(Boolean).join(' · ')}
+          </span>
+          {techs.filter((row) => row.active).length === 0 && tab !== 'technicians' && <button type="button" className="small" onClick={() => setTab('technicians')}>Add a technician</button>}
+        </div>
+      )}
       {!manager && overview && <p className="muted" style={{ margin: 0 }}>Only owners and admins can change these.</p>}
 
       {!overview ? (error ? null : <SkeletonTable rows={3} columns={4} />) : tab === 'types' ? (
@@ -72,9 +92,10 @@ function SettingsApp() {
         ) : (
           <div className={`card ${s.list}`}>
             {types.map((row) => (
-              <div key={row.id} className={`${s.settingRow} ${manager ? s.clickable : ''}`} onClick={() => manager && setEditType(row)}>
+              <div key={row.id} className={`${s.settingRow} ${manager ? s.clickable : ''}`} onClick={(e) => { if (manager && !(e.target as HTMLElement).closest('button')) setEditType(row); }}>
                 <div className={s.jobMain}>
-                  <strong style={{ color: row.active ? undefined : 'var(--muted)' }}>{row.name}</strong>
+                  {manager ? <button type="button" className={s.linkButton} onClick={() => setEditType(row)} aria-label={`Edit job type ${row.name}`} style={{ color: row.active ? undefined : 'var(--muted)' }}>{row.name}</button>
+                    : <strong style={{ color: row.active ? undefined : 'var(--muted)' }}>{row.name}</strong>}
                   <span className={s.jobNumber}>{duration(row.duration_minutes)} · {(row.checklist || []).length} checklist steps</span>
                 </div>
                 <div className={s.cell}><span>{row.labour_rate !== null ? `${money(row.labour_rate, currency)} an hour` : 'Standard rate'}</span></div>
@@ -93,11 +114,11 @@ function SettingsApp() {
         ) : (
           <div className={`card ${s.list}`}>
             {techs.map((row) => (
-              <div key={row.id} className={`${s.settingRow} ${manager ? s.clickable : ''}`} onClick={() => manager && setEditTech(row)}>
+              <div key={row.id} className={`${s.settingRow} ${manager ? s.clickable : ''}`} onClick={(e) => { if (manager && !(e.target as HTMLElement).closest('button')) setEditTech(row); }}>
                 <div style={{ display: 'flex', gap: 10, alignItems: 'center', minWidth: 0 }}>
                   <Avatar name={row.display_name} size={30} />
                   <div className={s.jobMain}>
-                    <strong>{row.display_name}</strong>
+                    {manager ? <button type="button" className={s.linkButton} onClick={() => setEditTech(row)} aria-label={`Edit technician ${row.display_name}`}>{row.display_name}</button> : <strong>{row.display_name}</strong>}
                     <span className={s.jobNumber}>{row.phone || 'No phone'}{row.van_name ? ` · ${row.van_name}` : ''}</span>
                   </div>
                 </div>
@@ -318,7 +339,7 @@ function BillingForm({ overview, editable, onSaved }: { overview: any; editable:
       </div>
       <p className="muted" style={{ margin: 0 }}>Draft invoices wait in Accounting until someone sends them. Visits under an agreement that includes them are not billed.</p>
       <ErrorNotice message={error} />
-      {editable && <div className="form-actions" style={{ marginTop: 0 }}><button className="primary" disabled={busy}>Save settings</button></div>}
+      {editable && <div className="form-actions" style={{ marginTop: 0 }}><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save settings'}</button></div>}
     </form>
   );
 }

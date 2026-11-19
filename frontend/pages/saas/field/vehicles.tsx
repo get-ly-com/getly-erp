@@ -1,6 +1,11 @@
-import { FormEvent, Fragment, useState } from 'react';
+import { FormEvent, Fragment, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Icon from '@/components/Icon';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import s from '@/styles/field.module.css';
 import FieldNav from '@/components/FieldNav';
 import Modal from '@/components/Modal';
 import { useRpc } from '@/components/RetailKit';
@@ -42,44 +47,79 @@ function VehiclesApp() {
   const [editing, setEditing] = useState<any>(null);
   const [logging, setLogging] = useState<any>(null);
   const [open, setOpen] = useState('');
+  const [show, setShow] = useState<'all' | 'due' | 'active' | 'in_workshop' | 'retired'>('all');
+  const [search, setSearch] = useState('');
 
   const vehicles: any[] = data?.vehicles || [];
   const due = vehicles.filter((v) => v.status !== 'retired' && dueFlags(v).length);
+  const overdue = due.filter((v) => dueFlags(v).some((f) => f.tone === 'danger'));
+  const countOf = (key: string) => (key === 'all' ? vehicles.length : key === 'due' ? due.length : vehicles.filter((v) => v.status === key).length);
+  const shown = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return vehicles.filter((v) => (show === 'all' || (show === 'due' ? due.includes(v) : v.status === show))
+      && (!q || [v.registration, v.make_model, v.driver].some((x) => String(x || '').toLowerCase().includes(q))));
+  }, [vehicles, show, search]);
+  const clear = () => { setShow('all'); setSearch(''); };
   return (
     <div className="stack">
+      <FieldNav />
       <div className="page-head">
         <div><h1>Vehicles</h1><p className="muted">Every van and truck, who drives it, and when its service, inspection and insurance are due.</p></div>
         <button className="primary" onClick={() => setEditing({})}>Add a vehicle</button>
       </div>
-      <FieldNav />
-      {error && <p className="error">{error}</p>}
-      {!data ? <SkeletonTable rows={4} columns={6} /> : vehicles.length === 0 ? (
-        <EmptyState icon="field" title="No vehicles yet" line="Add your fleet to track services, inspections and insurance." action={{ label: 'Add a vehicle', onClick: () => setEditing({}) }} />
+      <ErrorNotice message={error} onRetry={reload} />
+      {!data ? (error ? null : <SkeletonTable rows={4} columns={6} />) : vehicles.length === 0 ? (
+        <div className="card"><EmptyState icon="field" title="No vehicles yet" line="Add your fleet to track services, inspections and insurance." action={{ label: 'Add a vehicle', onClick: () => setEditing({}) }} /></div>
       ) : (
         <>
-          <div className="stats">
-            <div className="card"><span className="muted small">Active</span><b>{vehicles.filter((v) => v.status === 'active').length}</b></div>
-            <div className="card"><span className="muted small">In the workshop</span><b>{vehicles.filter((v) => v.status === 'in_workshop').length}</b></div>
-            <div className="card"><span className="muted small">Need attention</span><b>{due.length}</b></div>
-            <div className="card"><span className="muted small">Upkeep, last 12 months</span><b>{money(vehicles.reduce((s, v) => s + Number(v.cost_12m), 0))}</b></div>
+          <div className={s.tiles}>
+            <Stat label="Need attention" value={<span className={s.num}>{due.length}</span>} note={overdue.length ? `${overdue.length} overdue` : due.length ? 'Due within 30 days' : 'Nothing due soon'} tone={overdue.length ? 'bad' : due.length ? 'warn' : 'good'} />
+            <Stat label="Active" value={<span className={s.num}>{countOf('active')}</span>} />
+            <Stat label="In the workshop" value={<span className={s.num}>{countOf('in_workshop')}</span>} />
+            <Stat label="Upkeep, last 12 months" value={<span className={s.num}>{money(vehicles.reduce((sum, v) => sum + Number(v.cost_12m), 0))}</span>} />
           </div>
+          {due.length > 0 && (
+            <div className={`${s.attention} ${overdue.length ? s.attentionBad : ''}`} role="note" aria-label="Needs attention">
+              <Icon name="warn" size={16} />
+              <span>
+                <strong>{overdue.length ? `${overdue.length} ${overdue.length === 1 ? 'vehicle is' : 'vehicles are'} overdue` : `${due.length} ${due.length === 1 ? 'vehicle needs' : 'vehicles need'} attention soon`}</strong>
+                {due.slice(0, 3).map((v) => `${v.registration}: ${dueFlags(v).map((f) => f.text).join(', ')}`).join(' · ')}{due.length > 3 ? ` · and ${due.length - 3} more` : ''}
+              </span>
+              <button type="button" className="small" onClick={() => setShow('due')}>Show them</button>
+            </div>
+          )}
+          <div className={s.toolbar} role="search" aria-label="Find vehicles">
+            <input type="search" aria-label="Search vehicles" placeholder="Search by registration, model or driver" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <div className={s.segWrap}>
+              <Segmented label="Show vehicles" value={show} onChange={setShow} options={[
+                { value: 'all', label: `All (${countOf('all')})` }, { value: 'due', label: `Need attention (${countOf('due')})` },
+                { value: 'active', label: `Active (${countOf('active')})` }, { value: 'in_workshop', label: `Workshop (${countOf('in_workshop')})` },
+                { value: 'retired', label: `Retired (${countOf('retired')})` }
+              ]} />
+            </div>
+            {(show !== 'all' || search) && <button type="button" className="small ghost" onClick={clear}>Clear filters</button>}
+            <span className={`${s.toolbarEnd} ${s.num}`} role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'vehicle' : 'vehicles'}</span>
+          </div>
+          {shown.length === 0 ? (
+            <div className="card"><EmptyState compact icon="search" title="No vehicles match" line="Try another word or show every vehicle." action={{ label: 'Clear filters', onClick: clear }} /></div>
+          ) : (
           <div className="card table-wrap">
             <table>
-              <thead><tr><th>Vehicle</th><th>Driver</th><th className="num">Odometer</th><th>Next service</th><th>Inspection</th><th>Insurance</th><th>Needs</th><th /></tr></thead>
-              <tbody>{vehicles.map((v) => (
+              <thead><tr><th>Vehicle</th><th className={s.hidePhone}>Driver</th><th className={`num ${s.hidePhone}`}>Odometer</th><th className={s.hidePhone}>Next service</th><th className={s.hidePhone}>Inspection</th><th className={s.hidePhone}>Insurance</th><th>Needs</th><th><span className="sr-only">Actions</span></th></tr></thead>
+              <tbody>{shown.map((v) => (
                 <Fragment key={v.id}>
                   <tr>
                     <td><b>{v.registration}</b><span className="muted small" style={{ display: 'block' }}>{[v.make_model, v.year, v.kind].filter(Boolean).join(' · ')}{v.status !== 'active' ? ` · ${v.status === 'in_workshop' ? 'In the workshop' : 'Retired'}` : ''}</span></td>
-                    <td>{v.driver || <span className="muted">Unassigned</span>}</td>
-                    <td className="num">{Number(v.odometer_km).toLocaleString()} km</td>
-                    <td>{v.next_service_date ? formatDate(v.next_service_date) : ''}{v.next_service_km ? <span className="muted small" style={{ display: 'block' }}>or {Number(v.next_service_km).toLocaleString()} km</span> : null}{!v.next_service_date && !v.next_service_km && <span className="muted">No interval</span>}</td>
-                    <td>{v.inspection_due ? formatDate(v.inspection_due) : <span className="muted">Not set</span>}</td>
-                    <td>{v.insurance_expiry ? formatDate(v.insurance_expiry) : <span className="muted">Not set</span>}</td>
-                    <td>{v.status === 'retired' ? null : dueFlags(v).map((f) => <span key={f.text} className={`badge ${f.tone}`} style={{ marginRight: 4 }}>{f.text}</span>)}</td>
-                    <td className="wrap"><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                      <button className="small" onClick={() => setLogging(v)}>Log work</button>
-                      <button className="small" onClick={() => setEditing(v)}>Edit</button>
-                      <button className="small" aria-expanded={open === v.id} onClick={() => setOpen(open === v.id ? '' : v.id)}>History</button>
+                    <td className={s.hidePhone}>{v.driver || <span className="muted">Unassigned</span>}</td>
+                    <td className={`num ${s.hidePhone}`}>{Number(v.odometer_km).toLocaleString()} km</td>
+                    <td className={`${s.hidePhone} ${s.num}`}>{v.next_service_date ? formatDate(v.next_service_date) : ''}{v.next_service_km ? <span className="muted small" style={{ display: 'block' }}>or {Number(v.next_service_km).toLocaleString()} km</span> : null}{!v.next_service_date && !v.next_service_km && <span className="muted">No interval</span>}</td>
+                    <td className={`${s.hidePhone} ${s.num}`}>{v.inspection_due ? formatDate(v.inspection_due) : <span className="muted">Not set</span>}</td>
+                    <td className={`${s.hidePhone} ${s.num}`}>{v.insurance_expiry ? formatDate(v.insurance_expiry) : <span className="muted">Not set</span>}</td>
+                    <td>{v.status === 'retired' ? null : (dueFlags(v).length ? dueFlags(v).map((f) => <span key={f.text} className={`badge ${f.tone}`} style={{ marginRight: 4 }}>{f.tone === 'danger' ? '! ' : ''}{f.text}</span>) : <span className="muted small">Nothing due</span>)}</td>
+                    <td className={`wrap ${s.rowActions}`}><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                      <button className="small" onClick={() => setLogging(v)} aria-label={`Log work on ${v.registration}`}>Log work</button>
+                      <button className="small" onClick={() => setEditing(v)} aria-label={`Edit ${v.registration}`}>Edit</button>
+                      <button className="small" aria-expanded={open === v.id} onClick={() => setOpen(open === v.id ? '' : v.id)} aria-label={`History of ${v.registration}`}>History</button>
                     </div></td>
                   </tr>
                   {open === v.id && (
@@ -96,6 +136,7 @@ function VehiclesApp() {
               ))}</tbody>
             </table>
           </div>
+          )}
         </>
       )}
       {editing && data && <VehicleForm v={editing} technicians={data.technicians} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); reload(); }} />}
@@ -130,18 +171,18 @@ function VehicleForm({ v, technicians, onClose, onSaved }: { v: any; technicians
         <div className="form-grid">
           <label>Registration<input required value={f.registration} onChange={set('registration')} /></label>
           <label>Make and model<input value={f.make_model} onChange={set('make_model')} /></label>
-          <label>Year<input type="number" min="1950" max="2100" value={f.year} onChange={set('year')} /></label>
+          <label>Year<input type="number" min="1950" max="2100" value={f.year} onChange={set('year')} inputMode="numeric" /></label>
           <label>Kind<select value={f.kind} onChange={set('kind')}>{KINDS.map((k) => <option key={k} value={k}>{k[0].toUpperCase() + k.slice(1)}</option>)}</select></label>
           <label>Driver<select value={f.technician_id} onChange={set('technician_id')}><option value="">Unassigned</option>{technicians.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
-          <label>Odometer km<input type="number" min="0" value={f.odometer_km} onChange={set('odometer_km')} /></label>
-          <label>Service every km<input type="number" min="1" value={f.service_every_km} onChange={set('service_every_km')} /></label>
-          <label>Service every months<input type="number" min="1" max="60" value={f.service_every_months} onChange={set('service_every_months')} /></label>
+          <label>Odometer km<input type="number" min="0" value={f.odometer_km} onChange={set('odometer_km')} inputMode="numeric" /></label>
+          <label>Service every km<input type="number" min="1" value={f.service_every_km} onChange={set('service_every_km')} inputMode="numeric" /></label>
+          <label>Service every months<input type="number" min="1" max="60" value={f.service_every_months} onChange={set('service_every_months')} inputMode="numeric" /></label>
           <label>Inspection due<input type="date" value={f.inspection_due} onChange={set('inspection_due')} /></label>
           <label>Insurance expires<input type="date" value={f.insurance_expiry} onChange={set('insurance_expiry')} /></label>
           <label>Status<select value={f.status} onChange={set('status')}><option value="active">Active</option><option value="in_workshop">In the workshop</option><option value="retired">Retired</option></select></label>
         </div>
         <label>Notes<textarea rows={2} value={f.notes} onChange={set('notes')} /></label>
-        <div className="form-actions"><button className="primary" disabled={busy}>Save</button><button type="button" onClick={onClose}>Cancel</button></div>
+        <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );
@@ -170,11 +211,11 @@ function LogForm({ v, onClose, onSaved }: { v: any; onClose: () => void; onSaved
         <div className="form-grid">
           <label>Date<input type="date" max={today()} value={f.date} onChange={set('date')} /></label>
           <label>Work<select value={f.kind} onChange={set('kind')}><option value="service">Service</option><option value="repair">Repair</option><option value="tyres">Tyres</option><option value="inspection">Inspection</option><option value="other">Other</option></select></label>
-          <label>Odometer km<input type="number" min="0" value={f.odometer} onChange={set('odometer')} /></label>
-          <label>Cost<input type="number" min="0" step="0.01" value={f.cost} onChange={set('cost')} /></label>
+          <label>Odometer km<input type="number" min="0" value={f.odometer} onChange={set('odometer')} inputMode="numeric" /></label>
+          <label>Cost<input type="number" min="0" step="0.01" inputMode="decimal" value={f.cost} onChange={set('cost')} /></label>
         </div>
         <label>What was done<textarea rows={2} value={f.description} onChange={set('description')} /></label>
-        <div className="form-actions"><button className="primary" disabled={busy}>Save</button><button type="button" onClick={onClose}>Cancel</button></div>
+        <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
@@ -9,6 +9,7 @@ import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import Segmented from '@/components/ui/Segmented';
 import { api, formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -30,6 +31,8 @@ function AgreementsApp() {
   const [rows, setRows] = useState<any[] | null>(null);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState<any | null>(null);
+  const [show, setShow] = useState<'all' | 'trouble' | 'active' | 'paused' | 'ended'>('all');
+  const [search, setSearch] = useState('');
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -49,6 +52,14 @@ function AgreementsApp() {
   const dueSoon = active.filter((row) => row.next_visit <= addDaysLocal(today(), lead)).length;
   const openJobs = (rows || []).reduce((sum, row) => sum + Number(row.open_jobs || 0), 0);
   const trouble = (rows || []).reduce((sum, row) => sum + Number(row.breached || 0) + Number(row.at_risk || 0), 0);
+  const troubled = (rows || []).filter((row) => Number(row.breached || 0) + Number(row.at_risk || 0) > 0);
+  const countOf = (key: string) => (key === 'all' ? (rows || []).length : key === 'trouble' ? troubled.length : (rows || []).filter((row) => row.status === key).length);
+  const shown = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return (rows || []).filter((row) => (show === 'all' || (show === 'trouble' ? troubled.includes(row) : row.status === show))
+      && (!q || [row.title, row.customer_name, row.job_type].some((v) => String(v || '').toLowerCase().includes(q))));
+  }, [rows, show, search]);
+  const clear = () => { setShow('all'); setSearch(''); };
 
   const plan = () => run(async () => {
     try {
@@ -71,7 +82,7 @@ function AgreementsApp() {
           <p className="muted">Regular service contracts. Visits are planned {lead} days ahead, with response and fix targets on every job.</p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {manager && rows && active.length > 0 && <button onClick={plan} disabled={busy}><Glyph d={GLYPHS.repeat} /> Plan upcoming visits</button>}
+          {manager && rows && active.length > 0 && <button onClick={plan} disabled={busy} aria-busy={busy}><Glyph d={GLYPHS.repeat} /> {busy ? 'Planning…' : 'Plan upcoming visits'}</button>}
           {manager && <button className="primary" onClick={() => setEditing({})}><Icon name="plus" size={16} /> New agreement</button>}
         </div>
       </div>
@@ -98,19 +109,46 @@ function AgreementsApp() {
         </div>
       )}
 
-      {!rows ? (error ? null : <SkeletonTable rows={3} columns={5} />) : rows.length === 0 ? (
+      {rows && troubled.length > 0 && (
+        <div className={`${s.attention} ${troubled.some((row) => Number(row.breached) > 0) ? s.attentionBad : ''}`} role="note" aria-label="Needs attention">
+          <Icon name="warn" size={16} />
+          <span>
+            <strong>{troubled.length} {troubled.length === 1 ? 'agreement has' : 'agreements have'} targets at risk or missed</strong>
+            {troubled.slice(0, 3).map((row) => `${row.customer_name}: ${[Number(row.breached) ? `${row.breached} missed` : '', Number(row.at_risk) ? `${row.at_risk} at risk` : ''].filter(Boolean).join(', ')}`).join(' · ')}
+          </span>
+          <button type="button" className="small" onClick={() => setShow('trouble')}>Show them</button>
+        </div>
+      )}
+
+      {rows && rows.length > 0 && (
+        <div className={s.toolbar} role="search" aria-label="Find agreements">
+          <input type="search" aria-label="Search agreements" placeholder="Search by agreement, customer or job type" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <div className={s.segWrap}>
+            <Segmented label="Show agreements" value={show} onChange={setShow} options={[
+              { value: 'all', label: `All (${countOf('all')})` }, { value: 'trouble', label: `At risk (${countOf('trouble')})` },
+              { value: 'active', label: `Active (${countOf('active')})` }, { value: 'paused', label: `Paused (${countOf('paused')})` }, { value: 'ended', label: `Ended (${countOf('ended')})` }
+            ]} />
+          </div>
+          {(show !== 'all' || search) && <button type="button" className="small ghost" onClick={clear}>Clear filters</button>}
+          <span className={`${s.toolbarEnd} ${s.num}`} role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'agreement' : 'agreements'}</span>
+        </div>
+      )}
+
+      {!rows ? (error ? null : <SkeletonTable rows={3} columns={5} />) : rows.length > 0 && shown.length === 0 ? (
+        <div className="card"><EmptyState compact icon="search" title="No agreements match" line="Try another word or show every agreement." action={{ label: 'Clear filters', onClick: clear }} /></div>
+      ) : rows.length === 0 ? (
         <div className="card">
           <EmptyState icon="scheduler" title="No service agreements yet" line="Set one up for each customer you service on a schedule. Visits get planned for you, with response times you promise."
             action={manager ? { label: 'New agreement', onClick: () => setEditing({}) } : undefined} />
         </div>
       ) : (
         <div className={`card ${s.list}`}>
-          {rows.map((row) => {
+          {shown.map((row) => {
             const [tone, label] = STATUS[row.status] || ['', row.status];
             return (
               <div key={row.id} className={`${s.agreement} ${manager ? s.clickable : ''}`} onClick={(e) => { if (manager && !(e.target as HTMLElement).closest('a')) setEditing(row); }}>
                 <div className={s.jobMain}>
-                  {manager ? <button type="button" className="ghost" style={{ all: 'unset', cursor: 'pointer', fontWeight: 600 }} onClick={() => setEditing(row)}>{row.title}</button> : <strong>{row.title}</strong>}
+                  {manager ? <button type="button" className={s.linkButton} onClick={() => setEditing(row)} aria-label={`Edit agreement ${row.title}`}>{row.title}</button> : <strong>{row.title}</strong>}
                   <span className={s.jobNumber}>{row.customer_name}{row.job_type ? ` · ${row.job_type}` : ''}</span>
                 </div>
                 <div className={s.cell}>
@@ -126,7 +164,7 @@ function AgreementsApp() {
                   <span className={s.cellSub}>{row.last_visit ? `Last visit ${formatDate(row.last_visit)}` : 'No visits yet'}</span>
                 </div>
                 <div className={s.pills}>
-                  {Number(row.breached) > 0 && <span className="badge overdue">{row.breached} missed</span>}
+                  {Number(row.breached) > 0 && <span className="badge overdue">! {row.breached} missed</span>}
                   {Number(row.at_risk) > 0 && <span className="badge waiting">{row.at_risk} at risk</span>}
                   <span className={`badge ${tone}`}>{label}</span>
                 </div>

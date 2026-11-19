@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import FieldNav from '@/components/FieldNav';
+import Icon from '@/components/Icon';
+import { SkeletonTable } from '@/components/Skeleton';
+import s from '@/styles/field.module.css';
 import { Tabs } from '@/components/FleetForms';
 import { useRpc } from '@/components/RetailKit';
 import { toast } from '@/components/Toast';
@@ -34,12 +38,35 @@ async function decodeVin(vin: string) {
 function DealerToolsApp() {
   const [tab, setTab] = useState('stock');
   const { data, error, reload } = useRpc<any>('field', 'dealer_tools');
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const lateTasks = (data?.paperwork || []).filter((r: any) => r.status !== 'done' && r.due_on && String(r.due_on) < todayIso);
+  const waitingFinance = (data?.finance || []).filter((r: any) => r.status === 'submitted');
+  const owed = (data?.commissions || []).filter((r: any) => r.status === 'owed');
+  const tabs = TABS.map((x) => ({
+    ...x,
+    count: !data ? undefined : ({ stock: (data.vehicles || []).length, finance: (data.finance || []).length, commission: (data.commissions || []).length, paperwork: (data.paperwork || []).length, listings: (data.listings || []).length } as Record<string, number>)[x.key],
+    flag: (x.key === 'paperwork' && lateTasks.length > 0) || (x.key === 'finance' && waitingFinance.length > 0)
+  }));
   return (
     <div className="stack">
-      <div className="page-head"><div><h1>Car sales tools</h1><p className="muted">VIN decoding, reconditioning bills, finance applications, trade-in payoffs, VAT, commission, paperwork and listings.</p></div></div>
       <FieldNav />
-      <Tabs tabs={TABS} value={tab} onChange={setTab} />
-      {error && <p className="error">{error}</p>}
+      <div className="page-head"><div><h1>Car sales tools</h1><p className="muted">VIN decoding, reconditioning bills, finance applications, trade-in payoffs, VAT, commission, paperwork and listings.</p></div></div>
+      {data && (lateTasks.length > 0 || waitingFinance.length > 0 || owed.length > 0) && (
+        <div className={`${s.attention} ${lateTasks.length ? s.attentionBad : ''}`} role="note" aria-label="Needs attention">
+          <Icon name="warn" size={16} />
+          <span>
+            <strong>Needs attention</strong>
+            {[lateTasks.length ? `${lateTasks.length} paperwork ${lateTasks.length === 1 ? 'task is' : 'tasks are'} overdue` : '',
+              waitingFinance.length ? `${waitingFinance.length} finance ${waitingFinance.length === 1 ? 'application is' : 'applications are'} waiting for the lender` : '',
+              owed.length ? `${owed.length} ${owed.length === 1 ? 'commission is' : 'commissions are'} owed` : ''].filter(Boolean).join(' · ')}
+          </span>
+          {lateTasks.length > 0 && tab !== 'paperwork' && <button type="button" className="small" onClick={() => setTab('paperwork')}>See paperwork</button>}
+          {waitingFinance.length > 0 && tab !== 'finance' && <button type="button" className="small" onClick={() => setTab('finance')}>See finance</button>}
+        </div>
+      )}
+      <Tabs tabs={tabs} value={tab} onChange={setTab} label="Car sales tools" />
+      <ErrorNotice message={error} onRetry={reload} />
+      {!data && !error && <SkeletonTable rows={4} columns={4} />}
       {data && tab === 'stock' && <Stock data={data} reload={reload} />}
       {data && tab === 'deals' && <Deals data={data} reload={reload} />}
       {data && tab === 'finance' && <Finance data={data} reload={reload} />}

@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Icon from '@/components/Icon';
+import Stat from '@/components/ui/Stat';
+import s from '@/styles/field.module.css';
 import FieldNav from '@/components/FieldNav';
 import { asText, call, isoLocal, QuickForm, Tabs } from '@/components/FleetForms';
 import { useRpc } from '@/components/RetailKit';
@@ -65,77 +69,99 @@ function AircraftApp() {
 
   const add: Record<string, string> = { aircraft: 'Add an aircraft', maint: 'Add a maintenance item', charters: 'New charter quote', flights: 'Log a flight', crew: 'Log crew duty' };
   const overdue = maint.filter((m) => dueTone(m).tone === 'danger').length;
+  const soon = maint.filter((m) => dueTone(m).tone === 'warn').length;
+  const charters: any[] = data?.charters || [];
+  const flownNotInvoiced = charters.filter((c) => c.status === 'flown');
+  const crewExpiring = (data?.crew || []).filter((c: any) => c.active && [c.licence_expiry, c.medical_expiry].some((d) => d && daysTo(d) <= 30));
+  const tabs = TABS.map((x) => ({
+    ...x,
+    count: !data ? undefined : x.key === 'aircraft' ? data.aircraft.length : x.key === 'maint' ? maint.length : x.key === 'charters' ? charters.length : x.key === 'flights' ? data.flights.length : x.key === 'crew' ? data.crew.length : undefined,
+    flag: (x.key === 'maint' && overdue > 0) || (x.key === 'charters' && flownNotInvoiced.length > 0) || (x.key === 'crew' && crewExpiring.length > 0)
+  }));
   return (
     <div className="stack">
+      <FieldNav />
       <div className="page-head">
         <div><h1>Aircraft and charters</h1><p className="muted">Your aircraft, hours and cycles, what maintenance is due, charter quotes through to invoices, and crew duty hours.</p></div>
         {add[tab] && <button className="primary" disabled={tab !== 'aircraft' && !aircraft.length && tab !== 'crew'} onClick={() => setForm({ kind: tab })}>{add[tab]}</button>}
       </div>
-      <FieldNav />
-      {error && <p className="error">{error}</p>}
-      <Tabs tabs={TABS} value={tab} onChange={setTab} />
-      {!data ? <SkeletonTable rows={4} columns={6} /> : (
+      <ErrorNotice message={error} onRetry={reload} />
+      {!data ? (error ? null : <SkeletonTable rows={4} columns={6} />) : (
         <>
-          <div className="stats">
-            <div className="card"><span className="muted small">Aircraft</span><b>{data.aircraft.length}</b></div>
-            <div className="card"><span className="muted small">Maintenance overdue</span><b className={overdue ? 'error' : ''}>{overdue}</b></div>
-            <div className="card"><span className="muted small">Booked charters</span><b>{data.charters.filter((c: any) => c.status === 'booked').length}</b></div>
-            <div className="card"><span className="muted small">Flown, not invoiced</span><b>{data.charters.filter((c: any) => c.status === 'flown').length}</b></div>
+          <div className={s.tiles}>
+            <Stat label="Maintenance overdue" value={<span className={s.num}>{overdue}</span>} note={overdue ? 'Ground or sign off before flying' : soon ? `${soon} due soon` : 'Everything in date'} tone={overdue ? 'bad' : soon ? 'warn' : 'good'} />
+            <Stat label="Flown, not invoiced" value={<span className={s.num}>{flownNotInvoiced.length}</span>} note={flownNotInvoiced.length ? money(flownNotInvoiced.reduce((sum, c) => sum + Number(c.quoted_total || 0), 0)) + ' quoted' : 'All billed'} tone={flownNotInvoiced.length ? 'warn' : undefined} />
+            <Stat label="Booked charters" value={<span className={s.num}>{charters.filter((c) => c.status === 'booked').length}</span>} />
+            <Stat label="Aircraft" value={<span className={s.num}>{data.aircraft.length}</span>} />
           </div>
+          {(overdue > 0 || flownNotInvoiced.length > 0 || crewExpiring.length > 0) && (
+            <div className={`${s.attention} ${overdue ? s.attentionBad : ''}`} role="note" aria-label="Needs attention">
+              <Icon name="warn" size={16} />
+              <span>
+                <strong>Needs attention</strong>
+                {[overdue ? `${overdue} maintenance ${overdue === 1 ? 'item is' : 'items are'} overdue` : '',
+                  flownNotInvoiced.length ? `${flownNotInvoiced.length} flown ${flownNotInvoiced.length === 1 ? 'charter is' : 'charters are'} not invoiced` : '',
+                  crewExpiring.length ? `${crewExpiring.map((c: any) => c.name).join(', ')}: licence or medical expiring` : ''].filter(Boolean).join(' · ')}
+              </span>
+              {overdue > 0 && tab !== 'maint' && <button type="button" className="small" onClick={() => setTab('maint')}>See maintenance</button>}
+              {flownNotInvoiced.length > 0 && tab !== 'charters' && <button type="button" className="small" onClick={() => setTab('charters')}>See charters</button>}
+            </div>
+          )}
+          <Tabs tabs={tabs} value={tab} onChange={setTab} label="Aircraft sections" />
 
-          {tab === 'aircraft' && (data.aircraft.length === 0 ? <EmptyState icon="field" title="No aircraft yet" line="Add each aircraft with its current hours and cycles." action={{ label: 'Add an aircraft', onClick: () => setForm({ kind: 'aircraft' }) }} /> : (
+          {tab === 'aircraft' && (data.aircraft.length === 0 ? <div className="card"><EmptyState icon="field" title="No aircraft yet" line="Add each aircraft with its current hours and cycles." action={{ label: 'Add an aircraft', onClick: () => setForm({ kind: 'aircraft' }) }} /></div> : (
             <div className="card table-wrap"><table>
-              <thead><tr><th>Aircraft</th><th>Base</th><th className="num">Seats</th><th className="num">Total hours</th><th className="num">Cycles</th><th className="num">Hours, last 30 days</th><th className="num">Hourly rate</th><th>Status</th><th /></tr></thead>
+              <thead><tr><th>Aircraft</th><th className={s.hidePhone}>Base</th><th className={`num ${s.hidePhone}`}>Seats</th><th className="num">Total hours</th><th className={`num ${s.hidePhone}`}>Cycles</th><th className={`num ${s.hidePhone}`}>Hours, last 30 days</th><th className={`num ${s.hidePhone}`}>Hourly rate</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>{data.aircraft.map((a: any) => (
                 <tr key={a.id}><td><b>{a.registration}</b><span className="muted small" style={{ display: 'block' }}>{[a.type, a.year, a.serial_no].filter(Boolean).join(' · ')}</span></td>
-                  <td>{a.base}</td><td className="num">{a.seats}</td><td className="num">{num(a.total_hours)}</td><td className="num">{num(a.total_cycles, 0)}</td><td className="num">{num(a.hours_30d)}</td>
-                  <td className="num">{a.hourly_rate != null ? money(a.hourly_rate) : ''}</td>
+                  <td className={s.hidePhone}>{a.base}</td><td className={`num ${s.hidePhone}`}>{a.seats}</td><td className="num">{num(a.total_hours)}</td><td className={`num ${s.hidePhone}`}>{num(a.total_cycles, 0)}</td><td className={`num ${s.hidePhone}`}>{num(a.hours_30d)}</td>
+                  <td className={`num ${s.hidePhone}`}>{a.hourly_rate != null ? money(a.hourly_rate) : ''}</td>
                   <td><span className={`badge ${a.status === 'active' ? 'success' : 'warn'}`}>{a.status === 'active' ? 'Active' : a.status === 'maintenance' ? 'In maintenance' : 'Retired'}</span></td>
-                  <td><button className="small" onClick={() => setForm({ kind: 'aircraft', row: a })}>Edit</button></td></tr>
+                  <td className={s.rowActions}><button className="small" onClick={() => setForm({ kind: 'aircraft', row: a })} aria-label={`Edit ${a.registration}`}>Edit</button></td></tr>
               ))}</tbody>
             </table></div>
           ))}
 
-          {tab === 'maint' && (maint.length === 0 ? <EmptyState icon="field" title="No maintenance items" line="Add each inspection, check or life-limited part with its interval in hours, cycles or months, as set by your approved maintenance programme." action={{ label: 'Add a maintenance item', onClick: () => setForm({ kind: 'maint' }) }} /> : (
+          {tab === 'maint' && (maint.length === 0 ? <div className="card"><EmptyState icon="field" title="No maintenance items" line="Add each inspection, check or life-limited part with its interval in hours, cycles or months, as set by your approved maintenance programme." action={{ label: 'Add a maintenance item', onClick: () => setForm({ kind: 'maint' }) }} /></div> : (
             <div className="card table-wrap"><table>
-              <thead><tr><th>Aircraft</th><th>Item</th><th>Interval</th><th>Last done</th><th>Next due</th><th>Left</th><th>Status</th><th /></tr></thead>
-              <tbody>{maint.map((m) => { const s = dueTone(m); return (
+              <thead><tr><th>Aircraft</th><th>Item</th><th className={s.hidePhone}>Interval</th><th className={s.hidePhone}>Last done</th><th className={s.hidePhone}>Next due</th><th>Left</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
+              <tbody>{[...maint].sort((a, b) => ['danger', 'warn', 'success'].indexOf(dueTone(a).tone) - ['danger', 'warn', 'success'].indexOf(dueTone(b).tone)).map((m) => { const due = dueTone(m); return (
                 <tr key={m.id}><td>{m.registration}</td><td><b>{m.title}</b></td>
-                  <td>{[m.every_hours && `${num(m.every_hours)} h`, m.every_cycles && `${m.every_cycles} cycles`, m.every_months && `${m.every_months} months`].filter(Boolean).join(' / ')}</td>
-                  <td>{m.last_done_on ? formatDate(m.last_done_on) : ''}{m.last_done_hours != null && <span className="muted small" style={{ display: 'block' }}>{num(m.last_done_hours)} h, {m.last_done_cycles ?? 0} cycles</span>}</td>
-                  <td>{[m.due_hours != null && `${num(m.due_hours)} h`, m.due_cycles != null && `${m.due_cycles} cycles`, m.due_on && formatDate(m.due_on)].filter(Boolean).join(' or ')}</td>
-                  <td>{[m.hours_left != null && `${num(m.hours_left)} h`, m.cycles_left != null && `${m.cycles_left} cycles`, m.due_on && `${daysTo(m.due_on)} days`].filter(Boolean).join(', ')}</td>
-                  <td><span className={`badge ${s.tone}`}>{s.text}</span></td>
-                  <td className="wrap"><div style={{ display: 'flex', gap: 6 }}><button className="small primary" disabled={busy} onClick={() => markDone(m)}>Sign off</button><button className="small" onClick={() => setForm({ kind: 'maint', row: m })}>Edit</button></div></td></tr>
+                  <td className={s.hidePhone}>{[m.every_hours && `${num(m.every_hours)} h`, m.every_cycles && `${m.every_cycles} cycles`, m.every_months && `${m.every_months} months`].filter(Boolean).join(' / ')}</td>
+                  <td className={s.hidePhone}>{m.last_done_on ? formatDate(m.last_done_on) : ''}{m.last_done_hours != null && <span className="muted small" style={{ display: 'block' }}>{num(m.last_done_hours)} h, {m.last_done_cycles ?? 0} cycles</span>}</td>
+                  <td className={s.hidePhone}>{[m.due_hours != null && `${num(m.due_hours)} h`, m.due_cycles != null && `${m.due_cycles} cycles`, m.due_on && formatDate(m.due_on)].filter(Boolean).join(' or ')}</td>
+                  <td className={s.num}>{[m.hours_left != null && `${num(m.hours_left)} h`, m.cycles_left != null && `${m.cycles_left} cycles`, m.due_on && `${daysTo(m.due_on)} days`].filter(Boolean).join(', ')}</td>
+                  <td><span className={`badge ${due.tone}`}>{due.text}</span></td>
+                  <td className={`wrap ${s.rowActions}`}><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}><button className="small" disabled={busy} aria-busy={busy} onClick={() => markDone(m)} aria-label={`Sign off ${m.title} on ${m.registration}`}>Sign off</button><button className="small" onClick={() => setForm({ kind: 'maint', row: m })} aria-label={`Edit ${m.title}`}>Edit</button></div></td></tr>
               ); })}</tbody>
             </table></div>
           ))}
 
-          {tab === 'charters' && (data.charters.length === 0 ? <EmptyState icon="field" title="No charters yet" line="Quote a charter, book it, log the flight, then invoice it." action={{ label: 'New charter quote', onClick: () => setForm({ kind: 'charters' }) }} /> : (
+          {tab === 'charters' && (data.charters.length === 0 ? <div className="card"><EmptyState icon="field" title="No charters yet" line="Quote a charter, book it, log the flight, then invoice it." action={{ label: 'New charter quote', onClick: () => setForm({ kind: 'charters' }) }} /></div> : (
             <div className="card table-wrap"><table>
-              <thead><tr><th>#</th><th>Date</th><th>Customer</th><th>Route</th><th>Aircraft</th><th className="num">Hours</th><th className="num">Quoted</th><th>Status</th><th /></tr></thead>
+              <thead><tr><th>#</th><th>Date</th><th className={s.hidePhone}>Customer</th><th>Route</th><th className={s.hidePhone}>Aircraft</th><th className={`num ${s.hidePhone}`}>Hours</th><th className="num">Quoted</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>{data.charters.map((c: any) => (
-                <tr key={c.id}><td>{c.number}</td><td>{formatDate(c.depart_on)}</td><td>{c.customer}</td><td className="wrap">{c.route}{c.passengers ? <span className="muted small" style={{ display: 'block' }}>{c.passengers} passengers</span> : null}</td>
-                  <td>{c.registration || <span className="muted">Not chosen</span>}</td>
-                  <td className="num">{num(c.est_hours)}{c.flown_hours != null && <span className="muted small" style={{ display: 'block' }}>flown {num(c.flown_hours)}</span>}</td>
+                <tr key={c.id}><td>{c.number}</td><td className={s.num}>{formatDate(c.depart_on)}</td><td className={s.hidePhone}>{c.customer}</td><td className="wrap">{c.route}{c.passengers ? <span className="muted small" style={{ display: 'block' }}>{c.passengers} passengers</span> : null}</td>
+                  <td className={s.hidePhone}>{c.registration || <span className="muted">Not chosen</span>}</td>
+                  <td className={`num ${s.hidePhone}`}>{num(c.est_hours)}{c.flown_hours != null && <span className="muted small" style={{ display: 'block' }}>flown {num(c.flown_hours)}</span>}</td>
                   <td className="num">{money(c.quoted_total)}</td>
                   <td><span className={`badge ${c.status === 'invoiced' ? 'success' : c.status === 'flown' ? 'warn' : ''}`}>{STATUS[c.status]}</span></td>
-                  <td className="wrap"><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                    {(c.status === 'quote' || c.status === 'booked') && <button className="small" onClick={() => setForm({ kind: 'charters', row: c })}>Edit</button>}
-                    {c.status === 'quote' && <button className="small primary" disabled={busy} onClick={() => act(() => call('field', 'set_charter_status', { p_id: c.id, p_status: 'booked' }), 'Charter booked')}>Book</button>}
+                  <td className={`wrap ${s.rowActions}`}><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                    {(c.status === 'quote' || c.status === 'booked') && <button className="small" onClick={() => setForm({ kind: 'charters', row: c })} aria-label={`Edit charter ${c.number}`}>Edit</button>}
+                    {c.status === 'quote' && <button className="small" disabled={busy} aria-label={`Book charter ${c.number}`} onClick={() => act(() => call('field', 'set_charter_status', { p_id: c.id, p_status: 'booked' }), 'Charter booked')}>Book</button>}
                     {c.status === 'booked' && <button className="small" onClick={() => setForm({ kind: 'flights', row: { charter_id: c.id, aircraft_id: c.aircraft_id, flight_date: c.depart_on <= today() ? c.depart_on : today(), passengers: c.passengers ?? '' } })}>Log flight</button>}
-                    {c.status === 'flown' && <button className="small primary" disabled={busy} onClick={() => invoice(c)}>Invoice</button>}
-                    {(c.status === 'quote' || c.status === 'booked') && <button className="small" disabled={busy} onClick={() => window.confirm(`Cancel charter #${c.number}?`) && act(() => call('field', 'set_charter_status', { p_id: c.id, p_status: 'cancelled' }), 'Charter cancelled')}>Cancel</button>}
+                    {c.status === 'flown' && <button className="small" disabled={busy} aria-busy={busy} onClick={() => invoice(c)} aria-label={`Invoice charter ${c.number}`}>Invoice</button>}
+                    {(c.status === 'quote' || c.status === 'booked') && <button className="small ghost danger" disabled={busy} aria-label={`Cancel charter ${c.number}`} onClick={() => window.confirm(`Cancel charter #${c.number}? It can’t be booked again.`) && act(() => call('field', 'set_charter_status', { p_id: c.id, p_status: 'cancelled' }), 'Charter cancelled')}>Cancel</button>}
                   </div></td></tr>
               ))}</tbody>
             </table></div>
           ))}
 
-          {tab === 'flights' && (data.flights.length === 0 ? <EmptyState icon="field" title="No flights logged" line="Each flight adds its hours and cycles to the aircraft, so maintenance due stays right." action={{ label: 'Log a flight', onClick: () => setForm({ kind: 'flights' }) }} /> : (
+          {tab === 'flights' && (data.flights.length === 0 ? <div className="card"><EmptyState icon="field" title="No flights logged" line="Each flight adds its hours and cycles to the aircraft, so maintenance due stays right." action={{ label: 'Log a flight', onClick: () => setForm({ kind: 'flights' }) }} /></div> : (
             <div className="card table-wrap"><table>
-              <thead><tr><th>Date</th><th>Aircraft</th><th>From</th><th>To</th><th className="num">Block h</th><th className="num">Air h</th><th className="num">Cycles</th><th>Charter</th><th>Notes</th></tr></thead>
+              <thead><tr><th>Date</th><th>Aircraft</th><th>From</th><th>To</th><th className="num">Block h</th><th className={`num ${s.hidePhone}`}>Air h</th><th className={`num ${s.hidePhone}`}>Cycles</th><th className={s.hidePhone}>Charter</th><th className={s.hidePhone}>Notes</th></tr></thead>
               <tbody>{data.flights.map((f: any) => (
-                <tr key={f.id}><td>{formatDate(f.flight_date)}</td><td>{f.registration}</td><td>{f.from_place}</td><td>{f.to_place}</td><td className="num">{num(f.block_hours)}</td><td className="num">{num(f.air_hours)}</td><td className="num">{f.cycles}</td><td>{f.charter_number ? `#${f.charter_number}` : ''}</td><td className="wrap">{f.notes}</td></tr>
+                <tr key={f.id}><td>{formatDate(f.flight_date)}</td><td>{f.registration}</td><td>{f.from_place}</td><td>{f.to_place}</td><td className="num">{num(f.block_hours)}</td><td className={`num ${s.hidePhone}`}>{num(f.air_hours)}</td><td className={`num ${s.hidePhone}`}>{f.cycles}</td><td className={s.hidePhone}>{f.charter_number ? `#${f.charter_number}` : ''}</td><td className={`wrap ${s.hidePhone}`}>{f.notes}</td></tr>
               ))}</tbody>
             </table></div>
           ))}
@@ -143,15 +169,15 @@ function AircraftApp() {
           {tab === 'crew' && (
             <>
               <div className="card table-wrap"><table>
-                <thead><tr><th>Crew</th><th>Role</th><th>Licence</th><th>Medical</th><th className="num">Flight h, 28 days</th><th className="num">Flight h, 12 months</th><th>Last duty ended</th><th /></tr></thead>
+                <thead><tr><th>Crew</th><th className={s.hidePhone}>Role</th><th>Licence</th><th>Medical</th><th className="num">Flight h, 28 days</th><th className={`num ${s.hidePhone}`}>Flight h, 12 months</th><th className={s.hidePhone}>Last duty ended</th><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>{data.crew.length === 0 ? <tr><td colSpan={8} className="muted">Add your pilots and cabin crew to log duty hours.</td></tr> : data.crew.map((c: any) => (
-                  <tr key={c.id}><td><b>{c.name}</b>{!c.active && <span className="muted small"> (inactive)</span>}</td><td>{c.role}</td>
-                    <td>{c.licence_no}{c.licence_expiry && <span className={`badge ${daysTo(c.licence_expiry) < 0 ? 'danger' : daysTo(c.licence_expiry) <= 30 ? 'warn' : ''}`} style={{ marginLeft: 4 }}>{formatDate(c.licence_expiry)}</span>}</td>
-                    <td>{c.medical_expiry && <span className={`badge ${daysTo(c.medical_expiry) < 0 ? 'danger' : daysTo(c.medical_expiry) <= 30 ? 'warn' : ''}`}>{formatDate(c.medical_expiry)}</span>}</td>
+                  <tr key={c.id}><td><b>{c.name}</b>{!c.active && <span className="muted small"> (inactive)</span>}</td><td className={s.hidePhone}>{c.role}</td>
+                    <td>{c.licence_no}{c.licence_expiry && <span className={`badge ${daysTo(c.licence_expiry) < 0 ? 'danger' : daysTo(c.licence_expiry) <= 30 ? 'warn' : ''}`} style={{ marginLeft: 4 }}>{daysTo(c.licence_expiry) < 0 ? 'Expired ' : 'Expires '}{formatDate(c.licence_expiry)}</span>}</td>
+                    <td>{c.medical_expiry && <span className={`badge ${daysTo(c.medical_expiry) < 0 ? 'danger' : daysTo(c.medical_expiry) <= 30 ? 'warn' : ''}`}>{daysTo(c.medical_expiry) < 0 ? 'Expired ' : 'Expires '}{formatDate(c.medical_expiry)}</span>}</td>
                     <td className="num">{num(c.flight_28d)}{limits.max_flight_hours_28d && <span className="muted small"> / {num(limits.max_flight_hours_28d)}</span>}</td>
-                    <td className="num">{num(c.flight_year)}{limits.max_flight_hours_year && <span className="muted small"> / {num(limits.max_flight_hours_year)}</span>}</td>
-                    <td>{c.last_duty_end ? when(c.last_duty_end) : ''}</td>
-                    <td><button className="small" onClick={() => setForm({ kind: 'crewmember', row: c })}>Edit</button></td></tr>
+                    <td className={`num ${s.hidePhone}`}>{num(c.flight_year)}{limits.max_flight_hours_year && <span className="muted small"> / {num(limits.max_flight_hours_year)}</span>}</td>
+                    <td className={s.hidePhone}>{c.last_duty_end ? when(c.last_duty_end) : ''}</td>
+                    <td className={s.rowActions}><button className="small" onClick={() => setForm({ kind: 'crewmember', row: c })} aria-label={`Edit ${c.name}`}>Edit</button></td></tr>
                 ))}</tbody>
               </table></div>
               <div><button className="small" onClick={() => setForm({ kind: 'crewmember' })}>Add a crew member</button></div>
@@ -244,7 +270,7 @@ function DutyForm({ crew, flights, onClose, onSaved }: { crew: any[]; flights: a
   const [warn, setWarn] = useState('');
   return (
     <QuickForm title="Log crew duty" okText="Duty logged" onClose={onClose} onSaved={onSaved}
-      intro={warn ? <p className="error">{warn}</p> : null}
+      intro={warn ? <p className="error" role="alert">{warn}</p> : null}
       fields={[
         { key: 'crew_id', label: 'Crew member', type: 'select', options: crew, required: true },
         { key: 'flight_id', label: 'Flight', type: 'select', options: flights },
@@ -279,12 +305,12 @@ function AirLimits({ limits, onSaved }: { limits: any; onSaved: () => void }) {
     }); }}>
       <div><h2>Crew duty limits</h2><p className="muted">Enter the flight and duty time limits from your operations manual and your aviation authority. Duty that goes over, or a crew member with an expired licence or medical, needs a reason and is flagged. Leave a box empty for no limit.</p></div>
       <div className="form-grid">
-        <label>Most duty hours in one duty<input type="number" min="0" step="0.25" value={f.max_duty_hours_day} onChange={set('max_duty_hours_day')} /></label>
-        <label>Most flight hours in 28 days<input type="number" min="0" step="0.5" value={f.max_flight_hours_28d} onChange={set('max_flight_hours_28d')} /></label>
-        <label>Most flight hours in 12 months<input type="number" min="0" step="1" value={f.max_flight_hours_year} onChange={set('max_flight_hours_year')} /></label>
-        <label>Least rest before a duty (hours)<input type="number" min="0" step="0.25" value={f.min_rest_hours} onChange={set('min_rest_hours')} /></label>
+        <label>Most duty hours in one duty<input type="number" inputMode="decimal" min="0" step="0.25" value={f.max_duty_hours_day} onChange={set('max_duty_hours_day')} /></label>
+        <label>Most flight hours in 28 days<input type="number" inputMode="decimal" min="0" step="0.5" value={f.max_flight_hours_28d} onChange={set('max_flight_hours_28d')} /></label>
+        <label>Most flight hours in 12 months<input type="number" inputMode="decimal" min="0" step="1" value={f.max_flight_hours_year} onChange={set('max_flight_hours_year')} /></label>
+        <label>Least rest before a duty (hours)<input type="number" inputMode="decimal" min="0" step="0.25" value={f.min_rest_hours} onChange={set('min_rest_hours')} /></label>
       </div>
-      <div className="form-actions"><button className="primary" disabled={busy}>Save limits</button></div>
+      <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save limits'}</button></div>
     </form>
   );
 }

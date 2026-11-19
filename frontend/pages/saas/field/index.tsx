@@ -10,6 +10,7 @@ import { JobForm, JobStatus, Priority, STATUS_TONE, SlaPill, useOverview, when }
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { isUuid } from '@/lib/api';
+import Segmented from '@/components/ui/Segmented';
 import { rpc } from '@/lib/db';
 import s from '@/styles/field.module.css';
 
@@ -65,6 +66,8 @@ function FieldJobsApp() {
   const technicians = overview?.technicians || [];
   const filtered = status !== 'open' || !!sla || !!tech || !!search || !!agreement;
   const setupNeeded = overview && technicians.length === 0;
+
+  const clearAll = () => { setStatus('open'); setSla(''); setTech(''); setSearch(''); if (agreement) router.replace('/saas/field'); };
 
   const pickSla = (value: string) => {
     setSla(sla === value ? '' : value);
@@ -126,12 +129,32 @@ function FieldJobsApp() {
         </div>
       )}
 
-      <div className={s.toolbar}>
+      {counts && !sla && (counts.breached > 0 || counts.at_risk > 0 || counts.unscheduled > 0) && (
+        <div className={`${s.attention} ${counts.breached ? s.attentionBad : ''}`} role="note" aria-label="Needs attention">
+          <Icon name="warn" size={16} />
+          <span>
+            <strong>Needs attention</strong>
+            {[
+              counts.breached ? `${counts.breached} ${counts.breached === 1 ? 'job has' : 'jobs have'} missed an agreement target` : '',
+              counts.at_risk ? `${counts.at_risk} at risk of missing one` : '',
+              counts.unscheduled ? `${counts.unscheduled} waiting to be booked` : ''
+            ].filter(Boolean).join(' · ')}
+          </span>
+          {(counts.breached > 0 || counts.at_risk > 0) && <button type="button" className="small" onClick={() => pickSla(counts.breached ? 'breached' : 'at_risk')}>Show {counts.breached ? 'missed' : 'at risk'}</button>}
+          {counts.unscheduled > 0 && <Link href="/saas/field/dispatch" className="button small">Book on Dispatch</Link>}
+        </div>
+      )}
+
+      <div className={s.toolbar} role="search" aria-label="Find jobs">
         <input type="search" aria-label="Search jobs" placeholder="Search by job, customer, address or number" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <div className={s.segmented} role="group" aria-label="Show">
-          {FILTERS.map((item) => (
-            <button key={item.key} type="button" aria-pressed={!sla && status === item.key} onClick={() => { setSla(''); setStatus(item.key); }}>{item.label}</button>
-          ))}
+        <div className={s.segWrap}>
+          <Segmented label="Show jobs" value={sla ? ('' as string) : status}
+            onChange={(value) => { setSla(''); setStatus(value); }}
+            options={FILTERS.map((item) => ({
+              value: item.key,
+              label: item.key === 'new' && counts ? `${item.label} (${counts.unscheduled})`
+                : item.key === 'on_site' && counts ? `${item.label} (${counts.in_progress})` : item.label
+            }))} />
         </div>
         {technicians.length > 1 && (
           <select aria-label="Technician" value={tech} onChange={(e) => setTech(e.target.value)}>
@@ -139,14 +162,17 @@ function FieldJobsApp() {
             {technicians.map((row: any) => <option key={row.id} value={row.id}>{row.display_name}</option>)}
           </select>
         )}
-        {jobs && <span className={s.toolbarEnd} role="status" aria-live="polite">{jobs.length} {jobs.length === 1 ? 'job' : 'jobs'}</span>}
+        {filtered && <button type="button" className="small ghost" onClick={clearAll}>Clear filters</button>}
+        <span className={`${s.toolbarEnd} ${s.num}`} role="status" aria-live="polite">
+          {jobs ? `${jobs.length} ${jobs.length === 1 ? 'job' : 'jobs'}${sla ? (sla === 'breached' ? ' that missed a target' : ' at risk') : ''}` : 'Loading jobs'}
+        </span>
       </div>
 
       {!jobs ? (error ? null : <SkeletonTable rows={5} columns={5} />) : jobs.length === 0 ? (
         <div className="card">
           {filtered ? (
             <EmptyState compact icon="search" title="Nothing matches" line="Try another word or show every open job."
-              action={{ label: 'Show open jobs', onClick: () => { setStatus('open'); setSla(''); setTech(''); setSearch(''); if (agreement) router.replace('/saas/field'); } }} />
+              action={{ label: 'Clear filters', onClick: clearAll }} />
           ) : (
             <EmptyState icon="scheduler" title="No open jobs" line="Add a job when a customer calls. Book it with a technician, and they finish it on their phone."
               action={canEdit ? { label: 'New job', onClick: () => setAdding(true) } : undefined}

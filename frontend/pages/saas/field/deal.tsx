@@ -2,7 +2,11 @@ import { FormEvent, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import AppShell, { useAccount } from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import FieldNav from '@/components/FieldNav';
+import Stat from '@/components/ui/Stat';
+import s from '@/styles/field.module.css';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -55,7 +59,7 @@ function DealApp() {
     })();
   }, [router.isReady, id]);
 
-  if (!form || !cars) return <div className="stack"><FieldNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={6} columns={3} />}</div>;
+  if (!form || !cars) return <div className="stack"><FieldNav />{error ? <ErrorNotice title="Couldn’t open this deal" message={error} onRetry={() => router.reload()} /> : <SkeletonTable rows={6} columns={3} />}</div>;
 
   const set = (key: string, value: any) => setForm((f: any) => ({ ...f, [key]: value }));
   const setTrade = (key: string, value: any) => setForm((f: any) => ({ ...f, trade_in: { ...f.trade_in, [key]: value } }));
@@ -102,7 +106,26 @@ function DealApp() {
         </div>
         <Link href="/saas/field/dealer"><Icon name="chevron-left" size={14} /> Car sales</Link>
       </div>
-      {cars.length === 0 && !deal && <p className="muted">There are no cars in stock to sell. Add one on the Car sales page first.</p>}
+      {cars.length === 0 && !deal && (
+        <div className="card"><EmptyState icon="inventory" title="No cars in stock to sell" line="Add one on the Car sales page first." action={{ label: 'Go to car sales', href: '/saas/field/dealer' }} /></div>
+      )}
+
+      {form.vehicle_id && (
+        <div className={s.tiles} aria-live="polite">
+          <Stat label="Invoice total" value={<span className={s.num}>{money(owed)}</span>} note={hasTrade ? `After ${money(trade)} trade-in` : 'No trade-in'} />
+          <Stat label="Buyer still to pay" value={<span className={s.num}>{money(toPay)}</span>} note={toPay < 0 ? 'Finance and deposit are more than the total' : 'After finance and deposit'} tone={toPay < 0 ? 'bad' : undefined} />
+          <Stat label="Your profit" value={<span className={s.num}>{money(profit)}</span>} note={profit < 0 ? 'This deal loses money' : 'After reconditioning and extras'} tone={profit < 0 ? 'bad' : profit > 0 ? 'good' : undefined} />
+        </div>
+      )}
+      {editable && (toPay < 0 || profit < 0) && (
+        <div className={`${s.attention} ${s.attentionBad}`} role="alert">
+          <Icon name="warn" size={16} />
+          <span>
+            <strong>Check the numbers before you save</strong>
+            {[toPay < 0 ? 'Finance and deposit add up to more than the invoice total' : '', profit < 0 ? `You would lose ${money(-profit)} on this car` : ''].filter(Boolean).join(' · ')}
+          </span>
+        </div>
+      )}
 
       <form onSubmit={save} className="stack">
         <div className="card stack">
@@ -119,7 +142,7 @@ function DealApp() {
             <label>Buyer's name<input required disabled={!editable} maxLength={200} value={form.customer_name} onChange={(e) => set('customer_name', e.target.value)} /></label>
             <label>Email<input type="email" disabled={!editable} maxLength={254} value={form.customer_email} onChange={(e) => set('customer_email', e.target.value)} /></label>
             <label>Phone<input disabled={!editable} maxLength={40} value={form.customer_phone} onChange={(e) => set('customer_phone', e.target.value)} /></label>
-            <label>Sale price<input required type="number" min="0.01" step="0.01" disabled={!editable} value={form.sale_price} onChange={(e) => set('sale_price', e.target.value)} /></label>
+            <label>Sale price<input required type="number" min="0.01" step="0.01" inputMode="decimal" disabled={!editable} value={form.sale_price} onChange={(e) => set('sale_price', e.target.value)} /></label>
           </div>
           {car && <p className="muted">{km(car.mileage)}{car.asking_price != null ? ` · asking ${money(car.asking_price)}` : ''}{cost ? ` · cost to you ${money(cost)}` : ''}</p>}
         </div>
@@ -134,7 +157,7 @@ function DealApp() {
               <label>Year<input type="number" disabled={!editable} min={1900} max={2100} value={form.trade_in.year || ''} onChange={(e) => setTrade('year', e.target.value)} /></label>
               <label>Mileage (km)<input type="number" disabled={!editable} min={0} value={form.trade_in.mileage ?? ''} onChange={(e) => setTrade('mileage', e.target.value)} /></label>
               <label>Number plate<input disabled={!editable} maxLength={20} value={form.trade_in.registration || ''} onChange={(e) => setTrade('registration', e.target.value)} /></label>
-              <label>Value you're giving<input required type="number" min="0.01" step="0.01" disabled={!editable} value={form.trade_in.value} onChange={(e) => setTrade('value', e.target.value)} /></label>
+              <label>Value you're giving<input required type="number" min="0.01" step="0.01" inputMode="decimal" disabled={!editable} value={form.trade_in.value} onChange={(e) => setTrade('value', e.target.value)} /></label>
             </div>
           )}
           {hasTrade && <p className="muted">The trade-in comes off the invoice and goes into your stock at this value once the deal is invoiced.</p>}
@@ -145,9 +168,9 @@ function DealApp() {
           {form.addons.map((a: any, i: number) => (
             <div key={i} className="form-grid">
               <label>Extra<input required disabled={!editable} maxLength={300} value={a.description} onChange={(e) => setAddon(i, 'description', e.target.value)} placeholder="Extended warranty" /></label>
-              <label>Price to buyer<input required type="number" min="0" step="0.01" disabled={!editable} value={a.price} onChange={(e) => setAddon(i, 'price', e.target.value)} /></label>
-              <label>Your cost<input type="number" min="0" step="0.01" disabled={!editable} value={a.cost} onChange={(e) => setAddon(i, 'cost', e.target.value)} /></label>
-              {editable && <div style={{ alignSelf: 'end' }}><button type="button" className="small" onClick={() => set('addons', form.addons.filter((_: any, n: number) => n !== i))}>Remove</button></div>}
+              <label>Price to buyer<input required type="number" min="0" step="0.01" inputMode="decimal" disabled={!editable} value={a.price} onChange={(e) => setAddon(i, 'price', e.target.value)} /></label>
+              <label>Your cost<input type="number" min="0" step="0.01" inputMode="decimal" disabled={!editable} value={a.cost} onChange={(e) => setAddon(i, 'cost', e.target.value)} /></label>
+              {editable && <div style={{ alignSelf: 'end' }}><button type="button" className="small" aria-label={`Remove extra ${a.description || i + 1}`} onClick={() => set('addons', form.addons.filter((_: any, n: number) => n !== i))}>Remove</button></div>}
             </div>
           ))}
           {editable && <div><button type="button" className="small" onClick={() => set('addons', [...form.addons, { description: '', price: '', cost: '' }])}><Icon name="plus" size={14} /> Add an extra</button></div>}
@@ -156,9 +179,9 @@ function DealApp() {
         <div className="card stack">
           <h2>Paying for it</h2>
           <div className="form-grid">
-            <label>Finance amount<input type="number" min="0" step="0.01" disabled={!editable} value={form.finance_amount} onChange={(e) => set('finance_amount', e.target.value)} placeholder="None" /></label>
+            <label>Finance amount<input type="number" min="0" step="0.01" inputMode="decimal" disabled={!editable} value={form.finance_amount} onChange={(e) => set('finance_amount', e.target.value)} placeholder="None" /></label>
             <label>Finance company<input disabled={!editable} maxLength={120} value={form.finance_company} onChange={(e) => set('finance_company', e.target.value)} /></label>
-            <label>Deposit taken<input type="number" min="0" step="0.01" disabled={!editable} value={form.deposit} onChange={(e) => set('deposit', e.target.value)} placeholder="None" /></label>
+            <label>Deposit taken<input type="number" min="0" step="0.01" inputMode="decimal" disabled={!editable} value={form.deposit} onChange={(e) => set('deposit', e.target.value)} placeholder="None" /></label>
           </div>
           <label>Notes<textarea rows={2} disabled={!editable} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         </div>
@@ -167,21 +190,21 @@ function DealApp() {
           <h2>Deal sheet</h2>
           <div className="table-wrap"><table>
             <tbody>
-              <tr><td>Car</td><td style={{ textAlign: 'right' }}>{money(num(form.sale_price))}</td></tr>
-              {form.addons.filter((a: any) => a.description).map((a: any, i: number) => <tr key={i}><td>{a.description}</td><td style={{ textAlign: 'right' }}>{money(num(a.price))}</td></tr>)}
-              {hasTrade && <tr><td>Less trade-in</td><td style={{ textAlign: 'right' }}>−{money(trade)}</td></tr>}
-              <tr style={{ fontWeight: 600 }}><td>Invoice total</td><td style={{ textAlign: 'right' }}>{money(owed)}</td></tr>
-              {num(form.finance_amount) > 0 && <tr><td>Paid by finance{form.finance_company ? ` (${form.finance_company})` : ''}</td><td style={{ textAlign: 'right' }}>−{money(num(form.finance_amount))}</td></tr>}
-              {num(form.deposit) > 0 && <tr><td>Deposit</td><td style={{ textAlign: 'right' }}>−{money(num(form.deposit))}</td></tr>}
+              <tr><td>Car</td><td className="num">{money(num(form.sale_price))}</td></tr>
+              {form.addons.filter((a: any) => a.description).map((a: any, i: number) => <tr key={i}><td>{a.description}</td><td className="num">{money(num(a.price))}</td></tr>)}
+              {hasTrade && <tr><td>Less trade-in</td><td className="num">−{money(trade)}</td></tr>}
+              <tr style={{ fontWeight: 600 }}><td>Invoice total</td><td className="num">{money(owed)}</td></tr>
+              {num(form.finance_amount) > 0 && <tr><td>Paid by finance{form.finance_company ? ` (${form.finance_company})` : ''}</td><td className="num">−{money(num(form.finance_amount))}</td></tr>}
+              {num(form.deposit) > 0 && <tr><td>Deposit</td><td className="num">−{money(num(form.deposit))}</td></tr>}
               <tr style={{ fontWeight: 600 }}><td>Buyer still to pay</td><td style={{ textAlign: 'right', color: toPay < 0 ? 'var(--danger)' : undefined }}>{money(toPay)}</td></tr>
               <tr className="muted"><td>Your profit on this car (after reconditioning and extras' cost)</td><td style={{ textAlign: 'right', color: profit < 0 ? 'var(--danger)' : undefined }}>{money(profit)}</td></tr>
             </tbody>
           </table></div>
-          {error && <p className="error">{error}</p>}
+          <ErrorNotice message={error} />
           <div className="form-actions">
-            {editable && <button disabled={busy || !form.vehicle_id} className={deal ? '' : 'primary'}>{deal ? 'Save changes' : 'Save deal and hold the car'}</button>}
+            {editable && <button disabled={busy || !form.vehicle_id} aria-busy={busy} className={deal ? '' : 'primary'}>{busy ? 'Saving…' : deal ? 'Save changes' : 'Save deal and hold the car'}</button>}
             {editable && deal && <button type="button" className="primary" disabled={busy} onClick={() => setClosing(true)}>Create the invoice</button>}
-            {editable && deal && <button type="button" disabled={busy} onClick={cancel}>Cancel deal</button>}
+            {editable && deal && <button type="button" className="ghost danger" disabled={busy} onClick={cancel}>Cancel deal</button>}
             {deal?.invoice_id && <Link className="button" href={`/saas/accounting/invoice/${deal.invoice_id}`}>Open invoice {deal.invoice_number}</Link>}
             <button type="button" onClick={() => window.print()}>Print</button>
           </div>
@@ -223,8 +246,8 @@ function CloseDeal({ deal, onClose, onDone }: { deal: any; onClose: () => void; 
           </select></label>
         )}
         <label className="check"><input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} /> The buyer has agreed and I want to invoice now</label>
-        {error && <p className="error">{error}</p>}
-        <div className="form-actions"><button disabled={busy || !ok} className="primary">Create invoice</button><button type="button" onClick={onClose}>Cancel</button></div>
+        <ErrorNotice message={error} />
+        <div className="form-actions"><button disabled={busy || !ok} aria-busy={busy} className="primary">{busy ? 'Creating…' : 'Create invoice'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );

@@ -11,6 +11,7 @@ const LABEL: Record<FieldAlertKind, string> = { on_my_way: 'On my way', arrived:
 const kindFor = (status: string): FieldAlertKind | null =>
   status === 'travelling' ? 'on_my_way' : status === 'on_site' ? 'arrived' : status === 'completed' ? 'done' : null;
 
+// Buttons stay secondary: the job page's own next step (Arrived, Complete job) is the one primary action.
 // Lets the technician tell the customer what is happening: by WhatsApp (test mode simulates it),
 // a WhatsApp click-to-chat link from their own phone, or an email.
 export default function FieldAlerts({ job, canEdit }: { job: any; canEdit: boolean }) {
@@ -61,14 +62,14 @@ export default function FieldAlerts({ job, canEdit }: { job: any; canEdit: boole
       <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} aria-label="Message to the customer" />
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         {info.whatsapp_mode === 'test' && hasPhone && (
-          <button className="primary" onClick={() => log('whatsapp')} disabled={busy || !text.trim()}>Send on WhatsApp (test mode)</button>
+          <button onClick={() => log('whatsapp')} disabled={busy || !text.trim()} aria-busy={busy}>{busy ? 'Sending…' : 'Send on WhatsApp (test mode)'}</button>
         )}
-        <button className={info.whatsapp_mode === 'test' && hasPhone ? '' : 'primary'} onClick={openWhatsApp} disabled={busy || !text.trim()}>
+        <button onClick={openWhatsApp} disabled={busy || !text.trim()}>
           Open in WhatsApp
         </button>
         {info.email && <button onClick={openEmail} disabled={busy || !text.trim()}>Email instead</button>}
       </div>
-      <p className="muted" style={{ margin: 0, fontSize: 'var(--text-sm)' }}>
+      <p className="muted" style={{ margin: 0, fontSize: 'var(--text-sm)' }} role="status" aria-live="polite">
         {!info.phone && !info.email ? 'There is no phone number or email on this job, so WhatsApp will ask who to send to.'
           : !hasPhone && info.phone ? 'The phone number has no country code (like +44), so WhatsApp will ask who to send to.'
           : info.whatsapp_mode === 'live' ? 'WhatsApp opens on this device with the message typed in, ready to send.' : null}

@@ -86,6 +86,16 @@ function JobApp() {
   const arrive = () => act(() => rpc('field', 'set_status', { p_job: job.id, p_status: 'on_site', p_data: {} }), 'Marked as arrived', job.customer_name);
   const unschedule = () => act(() => rpc('field', 'unschedule_job', { p_job: job.id }), 'Back on the waiting list', `${job.number} is no longer booked`);
   const invoice = () => act(() => rpc('field', 'create_invoice', { p_job: job.id }), 'Invoice drafted', 'Check it in Accounting before sending');
+  const checklist: any[] = job.checklist || [];
+  const unticked = checklist.filter((row: any) => !row.done).length;
+  // One plain sentence on what this job needs next
+  const nextStep = job.status === 'new' ? 'Book a technician and a time for this visit.'
+    : job.status === 'scheduled' ? `Booked${job.technician ? ` with ${job.technician}` : ''}. Tap On my way when leaving.`
+    : job.status === 'travelling' ? 'On the way. Tap Arrived on site.'
+    : job.status === 'on_site' ? (unticked ? `${unticked} checklist ${unticked === 1 ? 'step is' : 'steps are'} left, then get a signature and complete the job.` : 'Checklist done. Get a signature and complete the job.')
+    : job.status === 'completed' && !job.invoice ? 'Finished. Create the invoice so it gets paid.'
+    : '';
+  const slaWarn = job.sla === 'breached' ? 'This job has missed its agreement target.' : job.sla === 'at_risk' ? 'This job is close to missing its agreement target.' : '';
 
   return (
     <div className="stack">
@@ -112,7 +122,7 @@ function JobApp() {
           <div className={s.heroActions}>
             {job.status === 'new' && <button className="primary" onClick={() => setModal('book')} disabled={!overview}><Icon name="scheduler" size={15} /> Book a technician</button>}
             {job.status === 'scheduled' && <button className="primary" onClick={() => setModal('travel')}><Glyph d={GLYPHS.van} /> On my way</button>}
-            {(job.status === 'scheduled' || job.status === 'travelling') && <button className={job.status === 'travelling' ? 'primary' : ''} onClick={arrive} disabled={busy}><Glyph d={GLYPHS.pin} /> Arrived</button>}
+            {(job.status === 'scheduled' || job.status === 'travelling') && <button className={job.status === 'travelling' ? 'primary' : ''} onClick={arrive} disabled={busy} aria-busy={busy}><Glyph d={GLYPHS.pin} /> {busy ? 'Saving…' : 'Arrived'}</button>}
             {job.status === 'on_site' && <button className="primary" onClick={() => setModal('complete')}><Icon name="check" size={15} /> Complete job</button>}
             {job.status === 'completed' && !job.invoice && <button className="primary" onClick={invoice} disabled={busy}><Icon name="invoice" size={15} /> Create invoice</button>}
             {job.status === 'scheduled' && <button onClick={() => setModal('book')} disabled={!overview}><Icon name="scheduler" size={15} /> Reschedule</button>}
@@ -122,6 +132,16 @@ function JobApp() {
           </div>
         )}
       </header>
+
+      {(nextStep || slaWarn) && (
+        <div className={`${s.attention} ${job.sla === 'breached' ? s.attentionBad : !slaWarn ? s.attentionGood : ''}`} role="status" aria-live="polite">
+          <Icon name={slaWarn ? 'warn' : 'info'} size={16} />
+          <span>
+            <strong>{slaWarn || 'Next step'}</strong>
+            {nextStep}
+          </span>
+        </div>
+      )}
 
       {job.status === 'cancelled' && (
         <div className={s.callout}><Icon name="info" size={16} /><span>Cancelled {dateTime(job.cancelled_at)}{job.cancel_reason ? `: ${job.cancel_reason}` : ''}</span></div>
@@ -315,7 +335,7 @@ function WorkPanel({ job, editable, onSaved }: { job: any; editable: boolean; on
         </label>
         {editable && (
           <div className="form-actions" style={{ gridColumn: '1 / -1', marginTop: 0 }}>
-            <button className="primary" disabled={busy || !changed}>Save notes</button>
+            <button disabled={busy || !changed} aria-busy={busy}>{busy ? 'Saving…' : 'Save notes'}</button>
           </div>
         )}
       </form>
@@ -421,7 +441,7 @@ function PartsPanel({ job, editable, locations, onSaved }: { job: any; editable:
               </select>
             </label>
             <label>How many<input type="number" min="1" max={picked ? Number(picked.quantity) : 100000} required value={qty} onChange={(e) => setQty(e.target.value)} /></label>
-            <button className="primary" disabled={busy || !item}>Add</button>
+            <button disabled={busy || !item} aria-busy={busy}>{busy ? 'Adding…' : 'Add part'}</button>
           </div>
           <div><button type="button" className="ghost small" onClick={() => { setAdding(false); setItem(''); }}>Cancel</button></div>
         </form>
@@ -467,6 +487,7 @@ function PhotosPanel({ job, editable, onSaved }: { job: any; editable: boolean; 
   };
 
   const remove = (photo: any) => run(async () => {
+    if (!window.confirm('Remove this photo from the job? It can’t be brought back.')) return;
     try {
       const result = await rpc('field', 'remove_photo', { p_photo: photo.id });
       await removeJobFile(result.storage_path).catch(() => undefined);
@@ -647,7 +668,7 @@ function SignPanel({ job, editable, onSaved }: { job: any; editable: boolean; on
             {rating > 0 && <label style={{ gridColumn: '1 / -1' }}>Comment<input maxLength={1000} value={comment} onChange={(e) => setComment(e.target.value)} /></label>}
           </div>
           <div className="form-actions" style={{ marginTop: 0 }}>
-            <button className="primary" disabled={busy || !inked || !name.trim()}>Save sign-off</button>
+            <button disabled={busy || !inked || !name.trim()} aria-busy={busy}>{busy ? 'Saving…' : 'Save sign-off'}</button>
             <button type="button" onClick={() => { setSigning(false); clear(); }}>Cancel</button>
           </div>
         </form>

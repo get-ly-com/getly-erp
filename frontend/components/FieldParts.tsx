@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
 import { api, today } from '@/lib/api';
@@ -43,7 +44,7 @@ export function JobStatus({ status }: { status: string }) {
 export function SlaPill({ sla }: { sla?: string | null }) {
   if (!sla || !SLA[sla]) return null;
   const [tone, label] = SLA[sla];
-  return <span className={`${fs.pill} ${tone}`} title="Service agreement response and fix targets">{label}</span>;
+  return <span className={`${fs.pill} ${tone}`} title="Service agreement response and fix targets">{label}<span className="sr-only"> (agreement target)</span></span>;
 }
 
 const FLAG = 'M5 21V4M5 4h11l-2 4 2 4H5';
@@ -301,9 +302,9 @@ export function JobForm({ job, overview, onClose, onSaved }: { job?: any; overvi
           <label style={{ gridColumn: '1 / -1' }}>Notes for the technician<textarea rows={3} maxLength={4000} value={form.description} onChange={(e) => set('description', e.target.value)} /></label>
         </div>
         {form.agreement_id && <p className="muted">Response and fix targets come from the agreement.</p>}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">{job ? 'Save' : 'Create job'}</button>
+          <button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : job ? 'Save' : 'Create job'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -418,11 +419,11 @@ export function ScheduleModal({ job, technicians, date, techId, time, onClose, o
             </ul>
           </div>
         )}
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
           {warnings.length > 0
-            ? <button type="button" className="primary" disabled={busy} onClick={() => book(true)}>Book anyway</button>
-            : <button className="primary" disabled={busy || !active.length}>Book job</button>}
+            ? <button type="button" className="primary" disabled={busy} aria-busy={busy} onClick={() => book(true)}>{busy ? 'Booking…' : 'Book anyway'}</button>
+            : <button className="primary" disabled={busy || !active.length} aria-busy={busy}>{busy ? 'Booking…' : 'Book job'}</button>}
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -470,9 +471,9 @@ export function TravelModal({ job, onClose, onSaved, offline }: { job: any; onCl
             <button type="button" aria-pressed={eta === ''} onClick={() => setEta('')}>Not sure</button>
           </div>
         </fieldset>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
-          <button className="primary" disabled={busy}>I’m on my way</button>
+          <button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'I’m on my way'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -531,9 +532,9 @@ export function CompleteModal({ job, onClose, onSaved, offline }: { job: any; on
           )}
         </div>
         <p className="muted">Labour and parts go on a draft invoice if billing is switched on.</p>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
-          <button className="primary" disabled={busy}>Complete job</button>
+          <button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Complete job'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -563,9 +564,9 @@ export function CancelModal({ job, onClose, onSaved }: { job: any; onClose: () =
       <form onSubmit={submit}>
         <p className="muted" style={{ marginTop: 0 }}>The job stays in the list as cancelled. This can’t be undone.</p>
         <label>Reason (optional)<input maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. customer fixed it themselves" /></label>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
-          <button className="danger primary" disabled={busy}>Cancel job</button>
+          <button className="danger primary" disabled={busy} aria-busy={busy}>{busy ? 'Cancelling…' : 'Cancel job'}</button>
           <button type="button" onClick={onClose}>Keep job</button>
         </div>
       </form>

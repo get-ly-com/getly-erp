@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ErrorNotice from '@/components/ErrorNotice';
 import FieldNav from '@/components/FieldNav';
+import Icon from '@/components/Icon';
+import { SkeletonTable } from '@/components/Skeleton';
+import s from '@/styles/field.module.css';
 import { Tabs } from '@/components/FleetForms';
 import { useRpc } from '@/components/RetailKit';
 import { toast } from '@/components/Toast';
@@ -22,12 +26,33 @@ const TABS = [
 function FleetToolsApp() {
   const [tab, setTab] = useState('routes');
   const { data, error, reload } = useRpc<any>('field', 'fleet_tools');
+  const problems = (data?.tacho || []).filter((r: any) => r.problem);
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const inspections = (data?.trailers || []).filter((r: any) => r.next_inspection && String(r.next_inspection) < todayIso);
+  const tabs = TABS.map((x) => ({
+    ...x,
+    count: !data ? undefined : x.key === 'routes' ? data.trips?.length : x.key === 'loads' ? data.trailers?.length : x.key === 'fuel' ? data.fuel_imports?.length : x.key === 'trackers' ? data.readings?.length : data.tacho?.length,
+    flag: (x.key === 'tacho' && problems.length > 0) || (x.key === 'loads' && inspections.length > 0)
+  }));
   return (
     <div className="stack">
-      <div className="page-head"><div><h1>Fleet tools</h1><p className="muted">Plan multi-drop routes, load trailers, import fuel card statements, and bring in tracker and tachograph data.</p></div></div>
       <FieldNav />
-      <Tabs tabs={TABS} value={tab} onChange={setTab} />
-      {error && <p className="error">{error}</p>}
+      <div className="page-head"><div><h1>Fleet tools</h1><p className="muted">Plan multi-drop routes, load trailers, import fuel card statements, and bring in tracker and tachograph data.</p></div></div>
+      {data && (problems.length > 0 || inspections.length > 0) && (
+        <div className={`${s.attention} ${s.attentionBad}`} role="note" aria-label="Needs attention">
+          <Icon name="warn" size={16} />
+          <span>
+            <strong>Needs attention</strong>
+            {[problems.length ? `${problems.length} tachograph ${problems.length === 1 ? 'day breaks' : 'days break'} your driving limits` : '',
+              inspections.length ? `${inspections.map((r: any) => r.code).join(', ')} ${inspections.length === 1 ? 'is' : 'are'} past the trailer inspection date` : ''].filter(Boolean).join(' · ')}
+          </span>
+          {problems.length > 0 && tab !== 'tacho' && <button type="button" className="small" onClick={() => setTab('tacho')}>See tachograph</button>}
+          {inspections.length > 0 && tab !== 'loads' && <button type="button" className="small" onClick={() => setTab('loads')}>See trailers</button>}
+        </div>
+      )}
+      <Tabs tabs={tabs} value={tab} onChange={setTab} label="Fleet tools" />
+      <ErrorNotice message={error} onRetry={reload} />
+      {!data && !error && <SkeletonTable rows={4} columns={4} />}
       {data && tab === 'routes' && <Routes data={data} reload={reload} />}
       {data && tab === 'loads' && <Loads data={data} reload={reload} />}
       {data && tab === 'fuel' && <Fuel data={data} reload={reload} />}
@@ -55,12 +80,15 @@ function Routes({ data, reload }: { data: any; reload: () => void }) {
   const [route, setRoute] = useState<any>(null);
   const [text, setText] = useState('');
   const { busy, run } = useSubmit();
+  const [loadError, setLoadError] = useState('');
   const load = async (id: string) => {
-    setTrip(id); setRoute(null);
+    setTrip(id); setRoute(null); setLoadError('');
     if (!id) return;
-    const r = await call('field', 'trip_route', { p_trip: id });
-    setRoute(r);
-    setText((r.stops || []).map((s: any) => [s.label, s.address || '', s.lat ?? '', s.lng ?? ''].join('; ')).join('\n'));
+    try {
+      const r = await call('field', 'trip_route', { p_trip: id });
+      setRoute(r);
+      setText((r.stops || []).map((st: any) => [st.label, st.address || '', st.lat ?? '', st.lng ?? ''].join('; ')).join('\n'));
+    } catch (err: any) { setLoadError(err.message); }
   };
   const save = () => run(async () => {
     try {
@@ -87,17 +115,19 @@ function Routes({ data, reload }: { data: any; reload: () => void }) {
         <label>Stops, one per line: name; address; latitude; longitude. The first line is where the truck starts.
           <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder={'Depot; Unit 4 Park Road; 51.5072; -0.1276\nShop A; High Street; 51.52; -0.10'} />
         </label>
+        <ErrorNotice message={loadError} onRetry={() => load(trip)} />
+        {!data.trips?.length && <p className="muted small">No planned trips yet. Add one on the Fleet page first.</p>}
         <div className="form-actions">
-          <button className="primary" disabled={!trip || busy} onClick={save}>Save stops</button>
+          <button className="primary" disabled={!trip || busy} aria-busy={busy} onClick={save}>{busy ? 'Working…' : 'Save stops'}</button>
           <button disabled={!trip || busy} onClick={optimise}>Find the shortest order</button>
         </div>
         <p className="muted small">Distances are straight lines between the map positions, so real road distances are longer. Copy positions from any map app.</p>
       </div>
       {route && (
         <div className="card stack">
-          <strong>Route: about {route.km} km</strong>
+          <strong className={s.num} role="status" aria-live="polite">Route: about {route.km} km · {(route.stops || []).filter((st: any) => st.done_at).length} of {(route.stops || []).length} stops delivered</strong>
           <Table rows={route.stops} empty="No stops yet." cols={[['seq', 'Order'], ['label', 'Stop'], ['address', 'Address'], ['done_at', 'Delivered']]}
-            actions={(s) => <ConfirmButton label={s.done_at ? 'Undo' : 'Delivered'} okText="Updated" run={() => call('field', 'stop_done', { p_stop: s.id, p_done: !s.done_at })} onDone={() => load(trip)} />} />
+            actions={(st) => <ConfirmButton label={st.done_at ? 'Undo' : 'Delivered'} okText="Updated" run={() => call('field', 'stop_done', { p_stop: st.id, p_done: !st.done_at })} onDone={() => load(trip)} />} />
         </div>
       )}
     </div>
@@ -112,10 +142,12 @@ function Loads({ data, reload }: { data: any; reload: () => void }) {
   const { busy, run } = useSubmit();
   const trailers = (data.trailers || []).map((t: any) => ({ value: t.id, label: `${t.code}${t.max_payload_kg ? ` (${t.max_payload_kg} kg)` : ''}` }));
   const vehicles = data.vehicles || [];
+  const [loadError, setLoadError] = useState('');
   const load = async (id: string) => {
-    setTrip(id); setCheck(null);
+    setTrip(id); setCheck(null); setLoadError('');
     if (!id) return;
-    const r = await call('field', 'load_check', { p_trip: id });
+    let r: any;
+    try { r = await call('field', 'load_check', { p_trip: id }); } catch (err: any) { setLoadError(err.message); return; }
     setCheck(r);
     setTrailer(data.trips.find((t: any) => t.id === id)?.trailer ? data.trailers.find((x: any) => x.code === data.trips.find((t: any) => t.id === id).trailer)?.id || '' : '');
     setText((r.items || []).map((i: any) => [i.description, i.weight_kg, i.volume_m3, i.pallets].join('; ')).join('\n'));
@@ -146,9 +178,11 @@ function Loads({ data, reload }: { data: any; reload: () => void }) {
         <label>What goes on, one item per line: description; weight kg; volume m3; pallets
           <textarea rows={5} value={text} onChange={(e) => setText(e.target.value)} placeholder={'Cement bags; 800; 1.2; 2\nTiles; 400; 0.6; 1'} />
         </label>
-        <div className="form-actions"><button className="primary" disabled={!trip || busy} onClick={save}>Save and check the load</button></div>
+        <ErrorNotice message={loadError} onRetry={() => load(trip)} />
+        <div className="form-actions"><button className="primary" disabled={!trip || busy} aria-busy={busy} onClick={save}>{busy ? 'Checking…' : 'Save and check the load'}</button></div>
         {check && (
-          <p className={check.fits ? 'muted' : 'error'}>
+          <p className={check.fits ? 'muted' : 'error'} role="status" aria-live="polite">
+            <strong>{check.fits ? 'Fits: ' : 'Over a limit: '}</strong>
             {check.weight_kg} kg{check.weight_pct != null ? ` (${check.weight_pct}% of the limit)` : ''}, {check.volume_m3} m3, {check.pallets} pallets.
             {check.fits ? ' It fits.' : ` ${check.warnings.join('; ')}.`}
           </p>
@@ -156,7 +190,7 @@ function Loads({ data, reload }: { data: any; reload: () => void }) {
       </div>
       <div className="card stack">
         <div className="page-head"><strong>Trailers</strong>
-          <FormButton label="Add a trailer" title="Add a trailer" okText="Trailer saved" primary onDone={reload}
+          <FormButton label="Add a trailer" title="Add a trailer" okText="Trailer saved" onDone={reload}
             fields={[{ key: 'code', label: 'Trailer number', required: true },
               { key: 'kind', label: 'Type', type: 'select', required: true, options: ['box', 'curtain', 'flatbed', 'reefer', 'tanker', 'container', 'other'].map((v) => ({ value: v, label: v[0].toUpperCase() + v.slice(1) })) },
               { key: 'max_payload_kg', label: 'Most it can carry (kg)', type: 'number' }, { key: 'max_volume_m3', label: 'Space (m3)', type: 'number' },

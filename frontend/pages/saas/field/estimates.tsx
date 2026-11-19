@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import { Facts, rowOpener } from '@/components/AccountingKit';
@@ -10,6 +10,9 @@ import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import s from '@/styles/field.module.css';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -37,6 +40,8 @@ function EstimatesApp() {
   const [editing, setEditing] = useState<any>(null);
   const [sharing, setSharing] = useState<any>(null);
   const [peek, setPeek] = useState<any>(null);
+  const [show, setShow] = useState<'all' | 'draft' | 'sent' | 'approved' | 'declined'>('all');
+  const [search, setSearch] = useState('');
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -74,6 +79,16 @@ function EstimatesApp() {
   const currency = data?.currency || 'USD';
   const waiting = list.filter((e) => e.status === 'sent').length;
   const approved = list.filter((e) => e.status === 'approved');
+  const drafts = list.filter((e) => e.status === 'draft').length;
+  const unopened = list.filter((e) => e.status === 'sent' && !e.viewed_at).length;
+  const countOf = (key: string) => (key === 'all' ? list.length : list.filter((e) => e.status === key).length);
+  const shown = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return list.filter((e) => (show === 'all' || e.status === show)
+      && (!q || [e.label, e.title, e.customer_name].some((v) => String(v || '').toLowerCase().includes(q))));
+  }, [list, show, search]);
+  const filtered = show !== 'all' || !!search.trim();
+  const clear = () => { setShow('all'); setSearch(''); };
 
   return (
     <div className="stack">
@@ -88,12 +103,37 @@ function EstimatesApp() {
       <ErrorNotice message={error} onRetry={() => load()} />
 
       {data && list.length > 0 && (
-        <div className="stats">
-          <div className="card"><span className="muted">Waiting for customer</span><strong>{waiting}</strong></div>
-          <div className="card"><span className="muted">Approved</span><strong>{approved.length}</strong></div>
-          <div className="card"><span className="muted">Approved value</span>
-            <strong>{money(approved.reduce((sum, e) => sum + Number((e.options || []).find((o: any) => o.key === e.chosen_option)?.total || 0), 0), currency)}</strong>
+        <div className={s.tiles}>
+          <Stat label="Approved value" value={<span className={s.num}>{money(approved.reduce((sum, e) => sum + Number((e.options || []).find((o: any) => o.key === e.chosen_option)?.total || 0), 0), currency)}</span>}
+            note={`${approved.length} approved`} tone={approved.length ? 'good' : undefined} />
+          <Stat label="Waiting for customer" value={<span className={s.num}>{waiting}</span>} note={unopened ? `${unopened} not opened yet` : 'All opened'} tone={unopened ? 'warn' : undefined} />
+          <Stat label="Drafts" value={<span className={s.num}>{drafts}</span>} note={drafts ? 'Not sent yet' : 'Nothing unsent'} tone={drafts ? 'warn' : undefined} />
+        </div>
+      )}
+
+      {data && (drafts > 0 || unopened > 0) && (
+        <div className={s.attention} role="note" aria-label="Needs attention">
+          <Icon name="warn" size={16} />
+          <span>
+            <strong>Needs attention</strong>
+            {[drafts ? `${drafts} ${drafts === 1 ? 'draft has' : 'drafts have'} not been sent` : '', unopened ? `${unopened} sent but not opened by the customer yet` : ''].filter(Boolean).join(' · ')}
+          </span>
+          {drafts > 0 && <button type="button" className="small" onClick={() => setShow('draft')}>Show drafts</button>}
+          {unopened > 0 && <button type="button" className="small" onClick={() => setShow('sent')}>Show waiting</button>}
+        </div>
+      )}
+
+      {data && list.length > 0 && (
+        <div className={s.toolbar} role="search" aria-label="Find estimates">
+          <input type="search" aria-label="Search estimates" placeholder="Search by number, work or customer" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <div className={s.segWrap}>
+            <Segmented label="Show estimates" value={show} onChange={setShow}
+              options={(['all', 'draft', 'sent', 'approved', 'declined'] as const).map((key) => ({
+                value: key, label: `${key === 'all' ? 'All' : key === 'sent' ? 'Waiting' : STATUS[key][0]} (${countOf(key)})`
+              }))} />
           </div>
+          {filtered && <button type="button" className="small ghost" onClick={clear}>Clear filters</button>}
+          <span className={`${s.toolbarEnd} ${s.num}`} role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'estimate' : 'estimates'}</span>
         </div>
       )}
 
@@ -104,16 +144,21 @@ function EstimatesApp() {
             action={canEdit ? { label: 'New estimate', onClick: () => setEditing({}) } : undefined} />
         </div>
       )}
-      {list.length > 0 && (
+      {list.length > 0 && shown.length === 0 && (
+        <div className="card">
+          <EmptyState compact icon="search" title="No estimates match" line="Try another word or show every estimate." action={{ label: 'Clear filters', onClick: clear }} />
+        </div>
+      )}
+      {shown.length > 0 && (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Estimate</th><th>Customer</th><th className="num">Options</th><th>Status</th><th /></tr></thead>
+            <thead><tr><th>Estimate</th><th className={s.hidePhone}>Customer</th><th className={`num ${s.hidePhone}`}>Options</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
-              {list.map((e) => (
-                <tr key={e.id} {...rowOpener(() => setPeek(e))} tabIndex={0} aria-label={`Open ${e.label}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(e); } }}>
-                  <td><strong>{e.label}</strong><div className="muted">{e.title}</div></td>
-                  <td>{e.customer_name}</td>
-                  <td className="num">{e.low_total === e.high_total ? money(e.low_total, e.currency) : `${money(e.low_total, e.currency)} – ${money(e.high_total, e.currency)}`}</td>
+              {shown.map((e) => (
+                <tr key={e.id} {...rowOpener(() => setPeek(e))} aria-label={`Open ${e.label}`}>
+                  <td><strong>{e.label}</strong><div className="muted">{e.title}</div><div className={`muted ${s.phoneOnly}`} style={{ fontSize: 'var(--text-xs)' }}>{e.customer_name}</div></td>
+                  <td className={s.hidePhone}>{e.customer_name}</td>
+                  <td className={`num ${s.hidePhone}`}>{e.low_total === e.high_total ? money(e.low_total, e.currency) : `${money(e.low_total, e.currency)} – ${money(e.high_total, e.currency)}`}</td>
                   <td>
                     <span className={`badge ${STATUS[e.status]?.[1] || ''}`}>{STATUS[e.status]?.[0] || e.status}</span>
                     {e.status === 'sent' && e.viewed_at && <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>Opened {formatDate(e.viewed_at)}</div>}
@@ -125,11 +170,11 @@ function EstimatesApp() {
                     )}
                     {e.status === 'declined' && e.decline_reason && <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>“{e.decline_reason}”</div>}
                   </td>
-                  <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                    {canEdit && (e.status === 'draft' || e.status === 'sent') && <button className="small ghost" onClick={() => setEditing(e)}>Edit</button>}
-                    {canEdit && e.status === 'draft' && <button className="small primary" onClick={() => send(e)} disabled={busy}>Send</button>}
-                    {e.status !== 'draft' && <button className="small" onClick={() => setSharing(e)}>Link</button>}
-                    {canEdit && e.status !== 'approved' && <button className="small ghost danger" onClick={() => remove(e)} disabled={busy}>Delete</button>}
+                  <td className={s.rowActions}>
+                    {canEdit && (e.status === 'draft' || e.status === 'sent') && <button className="small ghost" onClick={() => setEditing(e)} aria-label={`Edit ${e.label}`}>Edit</button>}
+                    {canEdit && e.status === 'draft' && <button className="small" onClick={() => send(e)} disabled={busy} aria-busy={busy} aria-label={`Send ${e.label}`}>Send</button>}
+                    {e.status !== 'draft' && <button className="small" onClick={() => setSharing(e)} aria-label={`Share link for ${e.label}`}>Link</button>}
+                    {canEdit && e.status !== 'approved' && <button className="small ghost danger" onClick={() => remove(e)} disabled={busy} aria-label={`Delete ${e.label}`}>Delete</button>}
                   </td>
                 </tr>
               ))}
@@ -258,7 +303,7 @@ function EstimateForm({ estimate, jobTypes, currency, onClose, onSaved }: {
                 <button type="button" className="small ghost" onClick={() => setOption(i, { lines: [...o.lines, blankLine()] })}><Icon name="plus" size={14} /> Add line</button>
                 {options.length > 1 && <button type="button" className="small ghost danger" onClick={() => setOptions(options.filter((_, n) => n !== i))}>Remove option</button>}
               </span>
-              <strong>{money(total(o), currency)}</strong>
+              <strong className={s.num}>{money(total(o), currency)}</strong>
             </div>
           </fieldset>
         ))}
@@ -270,7 +315,7 @@ function EstimateForm({ estimate, jobTypes, currency, onClose, onSaved }: {
         <label>Note for the customer (optional)<textarea rows={2} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         <ErrorNotice message={error} />
         <div className="form-actions" style={{ marginTop: 0 }}>
-          <button className="primary" disabled={busy}>{estimate.id ? 'Save' : 'Create estimate'}</button>
+          <button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : estimate.id ? 'Save' : 'Create estimate'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
