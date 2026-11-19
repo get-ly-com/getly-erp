@@ -1,0 +1,50 @@
+{
+  "country": "Qatar",
+  "country_code": "QA",
+  "confidence": "high",
+  "last_updated": "2026-11-16",
+  "sources": [
+    "PwC Worldwide Tax Summaries",
+    "General Tax Authority of Qatar",
+    "International Tax Review 2026"
+  ],
+  "VAT": {
+    "standard_rate": "N/A - No VAT",
+    "status": "Not in force",
+    "future": "Potential future implementation planned"
+  },
+  "CIT": {
+    "standard_rate": "10%",
+    "petro_rate": "50-85% (oil and hydrocarbon production)",
+    "qatari_owned_rate": "0% (wholly Qatari/GCC-national owned entities)",
+    "filing_deadline": "Within 4 months from end of accounting period"
+  },
+  "Payroll": {
+    "employer_contribution": "Not publicly available",
+    "employee_contribution": "Not publicly available",
+    "note": "Limited publicly available information; check with local authorities"
+  },
+  "Withholding": {
+    "services_rate": "5% (unified rate on all services used in Qatar)",
+    "dividends_non_resident": "0%",
+    "interest_non_resident": "5%",
+    "royalties_non_resident": "5%",
+    "resident_rates": "N/A"
+  },
+  "E_invoicing": {
+    "status": "Not publicly specified",
+    "note": "Check with General Tax Authority of Qatar"
+  },
+  "Threshold": {
+    "VAT_registration_threshold": "N/A (no VAT)",
+    "general_business_registration": "Not specified in available sources"
+  },
+  "Reverse_charge": {
+    "status": "Not publicly specified",
+    "note": "Check with General Tax Authority of Qatar"
+  },
+  "Filing_frequency": {
+    "CIT_return": "Within 4 months from end of accounting period",
+    "pillar_two": "Registration portal open; in-scope groups must register by November 2, 2026"
+  }
+}
