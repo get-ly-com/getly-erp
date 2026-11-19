@@ -124,7 +124,7 @@
      "type": "hero",
      "heading": "Sell a brand your customers already ask for, in your own area",
      "text": "For shops, workshops and showrooms that want to add [brand] to their range. We check territory availability before anything else.",
-     "button": "Apply to be a dealer"
+     "button": "Start my dealer application"
     },
     {
      "type": "text",
@@ -211,7 +211,7 @@
      "type": "cta",
      "heading": "Find out if your area is open",
      "text": "Applying is free and does not commit you to anything. We reply [within 2 working days].",
-     "button": "Apply to be a dealer"
+     "button": "Start my dealer application"
     },
     {
      "type": "form",
@@ -223,7 +223,7 @@
       "company",
       "message"
      ],
-     "button": "Apply to be a dealer",
+     "button": "Start my dealer application",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -241,7 +241,7 @@
      "type": "hero",
      "heading": "One partner who builds your brand in [your region]",
      "text": "For manufacturers and brand owners looking for a single exclusive distributor in [your region]. We start with a no-obligation market review.",
-     "button": "Request a partner call"
+     "button": "Book my partner call"
     },
     {
      "type": "text",
@@ -324,7 +324,7 @@
      "type": "cta",
      "heading": "Talk it through before you commit",
      "text": "A first call costs nothing and creates no obligation. We reply [within 2 working days].",
-     "button": "Request a partner call"
+     "button": "Book my partner call"
     },
     {
      "type": "form",
@@ -336,7 +336,7 @@
       "company",
       "message"
      ],
-     "button": "Request a partner call",
+     "button": "Book my partner call",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -467,7 +467,7 @@
      "type": "hero",
      "heading": "Every approved item for your outlet, delivered on a fixed day",
      "text": "For franchisees of [franchise brand]. We stock the approved list, so you never fail an audit for the wrong supplies.",
-     "button": "Request supply terms"
+     "button": "Get my supply terms"
     },
     {
      "type": "text",
@@ -546,7 +546,7 @@
      "type": "cta",
      "heading": "Set up your outlet with no paperwork hassle",
      "text": "Opening a supply account is free and you can change your delivery day later. We reply [within 1 working day].",
-     "button": "Request supply terms"
+     "button": "Get my supply terms"
     },
     {
      "type": "form",
@@ -558,7 +558,7 @@
       "company",
       "message"
      ],
-     "button": "Request supply terms",
+     "button": "Get my supply terms",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -689,7 +689,7 @@
      "type": "hero",
      "heading": "Deep stock behind your business, so you never lose a sale",
      "text": "For resellers, sub-distributors and integrators who sell [brand names]. Get tiered pricing and live stock levels from day one.",
-     "button": "Apply for an account"
+     "button": "Open my account"
     },
     {
      "type": "text",
@@ -772,7 +772,7 @@
      "type": "cta",
      "heading": "Get your account with nothing to lose",
      "text": "An account is free and you only pay for what you order. We reply [within 1 working day].",
-     "button": "Apply for an account"
+     "button": "Open my account"
     },
     {
      "type": "form",
@@ -784,7 +784,7 @@
       "company",
       "message"
      ],
-     "button": "Apply for an account",
+     "button": "Open my account",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1020,7 +1020,7 @@
      "type": "hero",
      "heading": "A sales team in [your territory], paid only when it sells",
      "text": "For manufacturers and brands who want buyers in [your territory] without hiring a sales force. We work on commission.",
-     "button": "Talk about representation"
+     "button": "Discuss my territory"
     },
     {
      "type": "text",
@@ -1099,7 +1099,7 @@
      "type": "cta",
      "heading": "A call costs you nothing",
      "text": "Talking about representation is free and creates no obligation. We reply [within 2 working days].",
-     "button": "Talk about representation"
+     "button": "Discuss my territory"
     },
     {
      "type": "form",
@@ -1111,7 +1111,7 @@
       "company",
       "message"
      ],
-     "button": "Talk about representation",
+     "button": "Discuss my territory",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1348,7 +1348,7 @@
      "type": "hero",
      "heading": "Turn the [item type] you no longer use into money",
      "text": "For people clearing out [item type]. List in a few minutes from your phone, and get paid only when the buyer confirms.",
-     "button": "Start selling"
+     "button": "Start my shop"
     },
     {
      "type": "text",
@@ -1427,7 +1427,7 @@
      "type": "cta",
      "heading": "List your first item today",
      "text": "Joining is free and you only pay a fee when something sells.",
-     "button": "Start selling"
+     "button": "Start my shop"
     },
     {
      "type": "form",
@@ -1436,7 +1436,7 @@
       "name",
       "email"
      ],
-     "button": "Start selling",
+     "button": "Start my shop",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1985,7 +1985,7 @@
      "type": "hero",
      "heading": "Put your [your category] in front of buyers already shopping for it",
      "text": "For brands and small businesses selling [your category]. Apply in a few minutes, with fees shown before you list anything.",
-     "button": "Apply to sell"
+     "button": "Start my seller application"
     },
     {
      "type": "text",
@@ -2064,7 +2064,7 @@
      "type": "cta",
      "heading": "Applying is free",
      "text": "You pay nothing until you sell. We reply [within 2 working days].",
-     "button": "Apply to sell"
+     "button": "Start my seller application"
     },
     {
      "type": "form",
@@ -2076,7 +2076,7 @@
       "company",
       "message"
      ],
-     "button": "Apply to sell",
+     "button": "Start my seller application",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2418,7 +2418,7 @@
      "type": "hero",
      "heading": "The weekly offers at your corner shop, in your inbox",
      "text": "For people living and working near [your street]. Get our weekly offers by email, and show it at the till.",
-     "button": "Get the local offers"
+     "button": "Send me local offers"
     },
     {
      "type": "text",
@@ -2497,7 +2497,7 @@
      "type": "cta",
      "heading": "Takes ten seconds",
      "text": "It is free and you can unsubscribe at any time.",
-     "button": "Get the local offers"
+     "button": "Send me local offers"
     },
     {
      "type": "form",
@@ -2506,7 +2506,7 @@
       "name",
       "email"
      ],
-     "button": "Get the local offers",
+     "button": "Send me local offers",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -3814,7 +3814,7 @@
      "type": "hero",
      "heading": "The right [your specialty] gear, recommended by someone who uses it",
      "text": "For enthusiasts and beginners buying [your specialty]. Tell us what you need and get a personal recommendation.",
-     "button": "Ask our expert"
+     "button": "Ask my question"
     },
     {
      "type": "text",
@@ -3893,7 +3893,7 @@
      "type": "cta",
      "heading": "Ask anything",
      "text": "No obligation to buy. We reply [within 1 working day].",
-     "button": "Ask our expert"
+     "button": "Ask my question"
     },
     {
      "type": "form",
@@ -3903,7 +3903,7 @@
       "email",
       "message"
      ],
-     "button": "Ask our expert",
+     "button": "Ask my question",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -3921,7 +3921,7 @@
      "type": "hero",
      "heading": "Member prices on the groceries you already buy",
      "text": "For anyone who shops at [your supermarket]. Join free and get member prices from your next shop.",
-     "button": "Join and save"
+     "button": "Join and get my offers"
     },
     {
      "type": "text",
@@ -4000,7 +4000,7 @@
      "type": "cta",
      "heading": "Join in a minute",
      "text": "It is free and you can leave at any time.",
-     "button": "Join and save"
+     "button": "Join and get my offers"
     },
     {
      "type": "form",
@@ -4009,7 +4009,7 @@
       "name",
       "email"
      ],
-     "button": "Join and save",
+     "button": "Join and get my offers",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -5117,7 +5117,7 @@
      "type": "hero",
      "heading": "Medicines on your shelf for every prescription, with the paperwork right",
      "text": "For pharmacies and dispensing practices. Apply for an account; we verify your registration before any supply.",
-     "button": "Apply for an account"
+     "button": "Open my account"
     },
     {
      "type": "text",
@@ -5196,7 +5196,7 @@
      "type": "cta",
      "heading": "Start with a quick application",
      "text": "No obligation. We reply [within 2 working days].",
-     "button": "Apply for an account"
+     "button": "Open my account"
     },
     {
      "type": "form",
@@ -5208,7 +5208,7 @@
       "company",
       "message"
      ],
-     "button": "Apply for an account",
+     "button": "Open my account",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
