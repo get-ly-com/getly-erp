@@ -4,7 +4,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import CardConnector from '@/components/CardConnector';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
-import ShopNav from '@/components/ShopNav';
+import ShopNav, { Attention } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -88,6 +88,10 @@ function SettingsApp() {
     <div className="stack">
       <ShopNav />
       {head}
+      <Attention clear="Your online shop is open and takes card payments." items={[
+        !form.enabled && { label: 'The online shop is switched off, so shoppers can’t order', tone: 'warn' },
+        !data.online_payments && !data.demo && { label: 'Card payments online aren’t connected; shoppers can only pay by transfer or on delivery', href: '/saas/settings', cta: 'Connect', tone: 'warn' }
+      ]} />
       {data.demo && <p className="notice">This is the demo company, so the shop never takes card payments or sends email. Orders, stock and the books all work as they would for you.</p>}
 
       <form onSubmit={submit} className="stack">

@@ -4,7 +4,7 @@ import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import shopCss from '@/styles/shop.module.css';
-import ShopNav, { amount } from '@/components/ShopNav';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { toast } from '@/components/Toast';
 import { LoadState, MethodSelect, Tabs, grams, when } from '@/components/SectorKit';
 import { rpc } from '@/lib/db';
@@ -39,6 +39,11 @@ function JewelleryApp() {
       <LoadState error={error} data={data} reload={load} what="Jewellery">
         {data && <>
           {noRates && <div className="card"><EmptyState compact icon="money" title="No rates for today yet" line="Sales and buy-backs need today's rates. Open the Rates tab to enter them." action={{ label: 'Enter rates', onClick: () => setView('rates') }} /></div>}
+          <Attention clear="Today’s rates are in and every karigar job is on time." items={[
+            noRates && { label: 'No rates entered for today, so nothing can be priced', onClick: () => setView('rates'), cta: 'Enter rates', tone: 'danger' },
+            (() => { const n = data.jobs.filter((j: any) => j.status === 'issued' && j.due_date && new Date(j.due_date).getTime() < Date.now()).length; return n > 0 && { label: `${n} karigar ${n === 1 ? 'job is' : 'jobs are'} past the due date`, onClick: () => setView('karigar'), cta: 'Show', tone: 'warn' as const }; })(),
+            (() => { const n = data.jobs.filter((j: any) => j.status === 'received' && Number(j.wastage_grams) > Number(j.issued_grams) * Number(j.allowed_wastage_pct) / 100).length; return n > 0 && { label: `${n} returned ${n === 1 ? 'job' : 'jobs'} lost more metal than allowed`, onClick: () => setView('karigar'), cta: 'Check', tone: 'danger' as const }; })()
+          ]} />
           <div className="stats">
             {data.rates.slice(0, 4).map((r: any) => (
               <div className="card" key={r.id}><span className="muted small">{r.karat} {r.metal}, per gram</span><strong>{amount(r.sell_rate, data.currency)}</strong><span className="muted small">We buy at {amount(r.buy_rate, data.currency)}</span></div>

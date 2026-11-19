@@ -3,7 +3,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ErrorNotice from '@/components/ErrorNotice';
-import ShopNav, { amount } from '@/components/ShopNav';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -167,6 +167,9 @@ function Register({ level }: { level: string }) {
         )}
       </section>
 
+      <Attention clear="Every controlled-drug sale is in the register." items={[
+        data.unrecorded.length > 0 && { label: `${data.unrecorded.length} controlled-drug ${data.unrecorded.length === 1 ? 'sale is' : 'sales are'} missing from the register`, tone: 'danger', cta: 'Record below' }
+      ]} />
       {data.unrecorded.length > 0 && (
         <section className="card" role="alert">
           <h3 className={s.title}>Sales missing from the register</h3>

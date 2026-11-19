@@ -4,7 +4,7 @@ import { Tabs } from '@/components/FleetForms';
 import { useRpc } from '@/components/RetailKit';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
-import ShopNav, { amount } from '@/components/ShopNav';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { toast } from '@/components/Toast';
 import { call, ConfirmButton, FormButton, Table } from '@/components/ToolKit';
 
@@ -29,6 +29,10 @@ function ParkingToolsApp() {
     <div className="stack">
       <ShopNav />
       <div className="page-head"><div><h1>Parking tools</h1><p className="muted">Time-of-day prices, overstay and lost-ticket charges, partner validation, pre-booking, and the link for cameras, barriers and pay machines.</p></div></div>
+      {data && <Attention clear="Every device has checked in today and every booking is paid." items={[
+        (() => { const n = (data.devices || []).filter((d: any) => !d.last_seen_at || Date.now() - new Date(d.last_seen_at).getTime() > 864e5).length; return n > 0 && { label: `${n} ${n === 1 ? 'device hasn’t' : 'devices haven’t'} been heard from in a day`, onClick: () => setTab('devices'), cta: 'Show', tone: 'danger' as const }; })(),
+        (() => { const n = (data.bookings || []).filter((b: any) => !b.paid && b.starts_at && new Date(b.starts_at).getTime() > Date.now()).length; return n > 0 && { label: `${n} upcoming ${n === 1 ? 'booking isn’t' : 'bookings aren’t'} paid yet`, onClick: () => setTab('bookings'), cta: 'Show', tone: 'warn' as const }; })()
+      ]} />}
       <Tabs tabs={TABS} value={tab} onChange={setTab} />
       {error && <ErrorNotice title="This page didn’t load" message={error} onRetry={reload} />}
       {!data && !error && <SkeletonTable rows={4} columns={3} />}
