@@ -7,7 +7,7 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import AlertList from '@/components/IotAlerts';
 import { DeviceForm, KeyModal } from '@/components/IotForms';
-import { KIND_LABELS, PracticeTag, Sparkline, ago, metricLabel, usePoll, useNow, withUnit } from '@/components/IotKit';
+import { DeviceStatus, KIND_LABELS, PracticeTag, Sparkline, ago, metricLabel, usePoll, useNow, withUnit } from '@/components/IotKit';
 import IotNav from '@/components/IotNav';
 import Skeleton, { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -108,8 +108,13 @@ function IotOverviewApp() {
 
   const loading = !overview || !tiles;
 
+  const alerting = devices.filter((d) => d.open_alerts > 0);
+  const offline = devices.filter((d) => !(d.open_alerts > 0) && d.status === 'offline');
+  const attention = alerting.length + offline.length;
+  const firstAttention = alerting[0] || offline[0];
+
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <IotNav />
       <div className="page-head">
         <div>
@@ -141,13 +146,31 @@ function IotOverviewApp() {
         </div>
       ) : (
         <>
+          <div className={`${s.answer} ${alerting.length ? s.answerBad : offline.length ? s.answerWarn : ''}`} role="status" aria-live="polite" aria-atomic="true">
+            <Icon name={attention ? 'warn' : 'check'} size={20} />
+            <span className={s.answerText}>
+              {attention ? (
+                <>
+                  <strong>{attention === 1 ? '1 device needs attention' : `${attention} devices need attention`}</strong>
+                  <span>{[alerting.length && `${alerting.length} with an open alert`, offline.length && `${offline.length} offline`].filter(Boolean).join(' · ')}{firstAttention ? `. Start with ${firstAttention.name}.` : ''}</span>
+                </>
+              ) : (
+                <>
+                  <strong>All {devices.length} {devices.length === 1 ? 'device is' : 'devices are'} fine</strong>
+                  <span>{counts.waiting ? `${counts.waiting} still waiting for a first reading. ` : ''}No open alerts, nothing offline.</span>
+                </>
+              )}
+            </span>
+            {firstAttention && <Link href={`/saas/iot/${firstAttention.id}`} className="button small">Open {firstAttention.name}</Link>}
+          </div>
+
           <div className={s.tiles}>
             <Link href="/saas/iot/devices" className={s.tile}>
               <span className={s.tileLabel}><Icon name="monitor" size={15} /> Online now</span>
               <span className={s.tileValue}>{counts.online} <small>of {devices.length}</small></span>
               <div className={s.split} aria-hidden="true">
                 {counts.online > 0 && <span style={{ flexGrow: counts.online, background: 'var(--good)' }} />}
-                {counts.offline > 0 && <span style={{ flexGrow: counts.offline, background: 'var(--danger)' }} />}
+                {counts.offline > 0 && <span style={{ flexGrow: counts.offline, background: 'var(--warn)' }} />}
                 {counts.waiting > 0 && <span style={{ flexGrow: counts.waiting, background: 'var(--faint)' }} />}
               </div>
               <span className={s.tileNote}>{counts.offline} offline · {counts.waiting} waiting for data</span>
@@ -212,7 +235,7 @@ function LiveTile({ device, now, onOpen }: { device: any; now: number; onOpen: (
           <Link href={`/saas/iot/${device.id}`} className={s.liveName} onClick={(e) => e.stopPropagation()}>{device.name}</Link>
           <span className={s.liveWhere}>{[KIND_LABELS[device.kind], device.location].filter(Boolean).join(' · ')}</span>
         </div>
-        <span className={s.statusDot} title={device.status} aria-label={alerting ? 'Alert' : device.status} role="img" />
+        <span className={s.statusDot} aria-hidden="true" />
       </div>
       {metrics.length === 0 ? (
         <p className={s.liveEmpty}>Waiting for the first reading</p>
@@ -228,6 +251,7 @@ function LiveTile({ device, now, onOpen }: { device: any; now: number; onOpen: (
         </div>
       )}
       <div className={s.liveFoot}>
+        {alerting ? <span className="badge overdue">Alert</span> : <DeviceStatus status={device.status} />}
         <span>{device.last_seen_at ? `Seen ${ago(device.last_seen_at, now).toLowerCase()}` : 'Never seen'}</span>
         {device.simulated && <PracticeTag />}
         {alerting && <span className={s.alertCount}><Icon name="warn" size={12} /> {device.open_alerts} open</span>}

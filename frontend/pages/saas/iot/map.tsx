@@ -9,6 +9,7 @@ import IotNav from '@/components/IotNav';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import Segmented from '@/components/ui/Segmented';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/iot.module.css';
@@ -80,6 +81,9 @@ function IotMapApp() {
   const fences: any[] = data?.geofences || [];
   const placed = devices.filter((d) => d.lat != null && d.lng != null);
   const manager = !!data?.is_manager;
+  const unplaced = devices.filter((d) => d.lat == null || d.lng == null);
+  const alertingPlaced = placed.filter((d) => d.open_alerts > 0);
+  const stateText = (d: any) => (d.open_alerts > 0 ? 'alert' : d.status === 'online' ? 'online' : d.status);
 
   const view = useMemo(() => {
     const pts: [number, number][] = placed.map((d) => [d.lat, d.lng]);
@@ -123,7 +127,7 @@ function IotMapApp() {
   };
 
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <IotNav />
       <div className="page-head">
         <div>
@@ -137,12 +141,23 @@ function IotMapApp() {
 
       {!data ? (error ? null : <SkeletonTable rows={4} columns={3} />) : (
         <>
+          {devices.length > 0 && (
+            <div className={`${s.answer} ${alertingPlaced.length ? s.answerBad : unplaced.length ? s.answerWarn : ''}`} role="status" aria-live="polite" aria-atomic="true">
+              <Icon name={alertingPlaced.length || unplaced.length ? 'warn' : 'check'} size={20} />
+              <span className={s.answerText}>
+                <strong>{placed.length} of {devices.length} {devices.length === 1 ? 'device has' : 'devices have'} a position</strong>
+                <span>{alertingPlaced.length ? `${alertingPlaced.map((d) => d.name).slice(0, 3).join(', ')} ${alertingPlaced.length === 1 ? 'has' : 'have'} an open alert.` : unplaced.length ? `${unplaced.length} never sent lat and lng readings.` : 'Every tracker is reporting its position.'} {fences.length} {fences.length === 1 ? 'area' : 'areas'} watched.</span>
+              </span>
+              {alertingPlaced.length > 0 && <Link href="/saas/iot/alerts" className="button small">See alerts</Link>}
+            </div>
+          )}
           <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
             {placed.length === 0 && fences.length === 0 ? (
               <EmptyState icon="monitor" title="No positions yet"
                 line="Have a tracker send readings named lat and lng (and speed in km/h if it knows it). They show up here as soon as they arrive." />
             ) : (
-              <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of devices and areas" onClick={pick}
+              <>
+              <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Map of ${placed.length} devices and ${fences.length} areas. The table below lists the same positions.`} onClick={pick}
                 style={{ width: '100%', height: 'auto', display: 'block', background: 'var(--surface-2)', cursor: manager ? 'crosshair' : 'default' }}>
                 <defs>
                   <pattern id="iot-grid" width="50" height="50" patternUnits="userSpaceOnUse">
@@ -165,22 +180,30 @@ function IotMapApp() {
                 ))}
                 {placed.map((d) => (
                   <a key={d.id} href={osm(d.lat, d.lng)} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}
-                    onMouseEnter={() => setPicked(d.id)} onMouseLeave={() => setPicked(null)}>
+                    aria-label={`${d.name}, ${stateText(d)}${d.speed != null ? `, ${Math.round(d.speed)} km/h` : ''}. Open in OpenStreetMap`}
+                    onMouseEnter={() => setPicked(d.id)} onMouseLeave={() => setPicked(null)} onFocus={() => setPicked(d.id)} onBlur={() => setPicked(null)}>
                     <title>{`${d.name}${d.speed != null ? ` · ${Math.round(d.speed)} km/h` : ''} · open in OpenStreetMap`}</title>
                     <circle cx={px(d.lng)} cy={py(d.lat)} r={picked === d.id ? 10 : 7}
-                      fill={d.open_alerts > 0 ? 'var(--danger)' : d.status === 'online' ? 'var(--success)' : 'var(--muted)'}
+                      fill={d.open_alerts > 0 ? 'var(--danger)' : d.status === 'online' ? 'var(--good)' : 'var(--muted)'}
                       stroke="var(--surface)" strokeWidth="2" />
-                    <text x={px(d.lng) + 12} y={py(d.lat) + 4} fontSize="14" fontWeight="600" fill="currentColor">{d.name}</text>
+                    <text x={px(d.lng) + 12} y={py(d.lat) + 4} fontSize="14" fontWeight="600" fill="currentColor">{d.name}{d.open_alerts > 0 ? ' (alert)' : d.status !== 'online' ? ` (${d.status})` : ''}</text>
                   </a>
                 ))}
               </svg>
+              <div className={s.mapLegend} aria-hidden="true">
+                <span><i className={s.mapKey} style={{ background: 'var(--good)' }} />Online</span>
+                <span><i className={s.mapKey} style={{ background: 'var(--danger)' }} />Alert</span>
+                <span><i className={s.mapKey} style={{ background: 'var(--muted)' }} />Offline or waiting</span>
+                <span><i className={s.legendLimit} style={{ borderColor: 'var(--accent)' }} />Area</span>
+              </div>
+              </>
             )}
           </div>
           {manager && (placed.length > 0 || fences.length > 0) && <p className="muted" style={{ marginTop: -8 }}>Tip: click the map to start a new area there.</p>}
 
           <div className="card table-wrap">
             <table>
-              <thead><tr><th>Device</th><th>Status</th><th>Position</th><th>Speed</th><th>Last fix</th></tr></thead>
+              <thead><tr><th>Device</th><th>Status</th><th>Position</th><th className={s.optCol}>Speed</th><th className={s.optCol}>Last fix</th></tr></thead>
               <tbody>
                 {devices.length === 0 ? (
                   <tr><td colSpan={5} className="muted">No devices yet. <Link href="/saas/iot/devices">Add one</Link>.</td></tr>
@@ -191,8 +214,8 @@ function IotMapApp() {
                     <td>{d.lat != null
                       ? <a href={osm(d.lat, d.lng)} target="_blank" rel="noopener noreferrer">{d.lat.toFixed(5)}, {d.lng.toFixed(5)}</a>
                       : <span className="muted">No position</span>}</td>
-                    <td>{d.speed != null ? `${Math.round(d.speed)} km/h` : <span className="muted">·</span>}</td>
-                    <td>{d.position_at ? ago(d.position_at, now) : <span className="muted">Never</span>}</td>
+                    <td className={s.optCol}>{d.speed != null ? `${Math.round(d.speed)} km/h` : <span className="muted">·</span>}</td>
+                    <td className={s.optCol}>{d.position_at ? ago(d.position_at, now) : <span className="muted">Never</span>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -202,7 +225,7 @@ function IotMapApp() {
           <div className="card">
             <h2 style={{ marginTop: 0 }}>Areas</h2>
             {fences.length === 0 ? (
-              <p className="muted">No areas yet. Add your depot, a yard or a customer site, then make a rule like “Van 7 leaves Depot”.</p>
+              <EmptyState compact icon="monitor" title="No areas yet" action={manager ? { label: 'New area', onClick: () => setEditing({ shape: 'circle', radius_m: 300 }) } : undefined} line="Add your depot, a yard or a customer site, then make a rule like “Van 7 leaves Depot”." />
             ) : (
               <div className="table-wrap">
                 <table>
@@ -218,7 +241,7 @@ function IotMapApp() {
                         {manager && (
                           <td>
                             <div className="row-actions">
-                              <button type="button" className="ghost small" onClick={() => setEditing(g)}>Edit</button>
+                              <button type="button" className="ghost small" onClick={() => setEditing(g)} aria-label={`Edit ${g.name}`}>Edit</button>
                               <button type="button" className="ghost small danger" disabled={busy} onClick={() => remove(g)} aria-label={`Delete ${g.name}`}><Icon name="x" size={14} /></button>
                             </div>
                           </td>
@@ -289,9 +312,8 @@ function GeofenceForm({ fence, onClose, onSaved }: { fence: any; onClose: () => 
             <input required maxLength={80} placeholder="Depot" value={form.name} onChange={(e) => set('name', e.target.value)} />
           </label>
         </div>
-        <div className={s.segmented} role="group" aria-label="Shape" style={{ margin: '8px 0' }}>
-          <button type="button" aria-pressed={form.shape === 'circle'} onClick={() => set('shape', 'circle')}>Circle</button>
-          <button type="button" aria-pressed={form.shape === 'polygon'} onClick={() => set('shape', 'polygon')}>Outline</button>
+        <div style={{ margin: '8px 0' }}>
+          <Segmented label="Shape" options={[{ value: 'circle', label: 'Circle' }, { value: 'polygon', label: 'Outline' }]} value={form.shape as string} onChange={(v) => set('shape', v)} />
         </div>
         {form.shape === 'circle' ? (
           <div className="form-grid">
@@ -307,7 +329,7 @@ function GeofenceForm({ fence, onClose, onSaved }: { fence: any; onClose: () => 
         <p className="muted">Find a point by right-clicking a place on <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> and choosing “Show address”.</p>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">{fence.id ? 'Save area' : 'Add area'}</button>
+          <button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : fence.id ? 'Save area' : 'Add area'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

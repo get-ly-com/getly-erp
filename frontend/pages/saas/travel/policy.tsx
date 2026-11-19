@@ -10,6 +10,7 @@ import { CLASS_LABEL, cur, errorText } from '@/lib/revenue';
 import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/revenue.module.css';
 import type { TravelData } from './index';
+import tv from '@/styles/travel.module.css';
 
 export default function TravelPolicy() {
   return <AppShell><PolicyApp /></AppShell>;
@@ -36,14 +37,14 @@ function PolicyApp() {
     </div>
   );
 
-  if (error && !data) return <div className="stack"><TravelNav />{head}<ErrorNotice title="The policy didn’t load" message={error} onRetry={load} /></div>;
-  if (!data) return <div className="stack"><TravelNav />{head}<SkeletonTable rows={6} columns={4} /></div>;
+  if (error && !data) return <div className={`stack ${tv.page}`}><TravelNav />{head}<ErrorNotice title="The policy didn’t load" message={error} onRetry={load} /></div>;
+  if (!data) return <div className={`stack ${tv.page}`}><TravelNav />{head}<SkeletonTable rows={6} columns={4} /></div>;
 
   return (
-    <div className="stack">
+    <div className={`stack ${tv.page}`}>
       <TravelNav />
       {head}
-      {!data.can_manage && <p className="notice">Only owners and admins can change the travel policy.</p>}
+      <p className="notice" role="status">{data.policy_saved ? 'Your travel policy is in use.' : 'The default travel policy is in use until you save your own.'} {data.per_diems.length} per-diem {data.per_diems.length === 1 ? 'rate' : 'rates'}, {data.tiers.length} {data.tiers.length === 1 ? 'city' : 'cities'} with a tier.{!data.can_manage && ' Only owners and admins can change it.'}</p>
       <div className={r.grid}>
         <PolicyCard data={data} onSaved={load} />
         <PerDiems data={data} onSaved={load} />
@@ -97,7 +98,7 @@ function PolicyCard({ data, onSaved }: { data: TravelData; onSaved: () => void }
       </fieldset>
       <p className="muted small">Hotel caps are per night in {form.currency}. The first and last day of a trip get {form.travel_day_percent}% of the per-diem rate; full days in between get all of it.</p>
       <ErrorNotice message={error} />
-      {!off && <div className="form-actions"><button className="primary" disabled={busy}>Save policy</button></div>}
+      {!off && <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save policy'}</button></div>}
     </form>
   );
 }
@@ -123,7 +124,7 @@ function PerDiems({ data, onSaved }: { data: TravelData; onSaved: () => void }) 
       <h3 className={r.title}>Per-diem rates <span className="muted small">A day, in {c}. A city rate beats the country rate.</span></h3>
       <div className="table-wrap">
         <table>
-          <thead><tr><th>Country</th><th>City</th><th className="num">Daily rate</th><th /></tr></thead>
+          <thead><tr><th>Country</th><th>City</th><th className="num">Daily rate</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {data.per_diems.map((p) => (
               <tr key={p.id}>
@@ -134,7 +135,7 @@ function PerDiems({ data, onSaved }: { data: TravelData; onSaved: () => void }) 
                     value={edits[p.id] ?? String(Number(p.daily_rate))} onChange={(e) => setEdits({ ...edits, [p.id]: e.target.value })}
                     onBlur={() => { if (edits[p.id] !== undefined && Number(edits[p.id]) !== Number(p.daily_rate)) save(p.id, { ...p, daily_rate: edits[p.id] }, 'Rate saved'); }} />
                 ) : cur(p.daily_rate, c)}</td>
-                <td>{data.can_manage && <button className="small danger" disabled={busy} onClick={() => remove(p.id)}>Remove</button>}</td>
+                <td>{data.can_manage && <button className="small danger" disabled={busy} aria-label={`Remove rate for ${p.city || p.country_name}`} onClick={() => { if (window.confirm(`Remove the per-diem rate for ${p.city || p.country_name}?`)) remove(p.id); }}>Remove</button>}</td>
               </tr>
             ))}
             {data.can_manage && (
@@ -175,7 +176,7 @@ function CityTiers({ data, onSaved }: { data: TravelData; onSaved: () => void })
       <h3 className={r.title}>City tiers <span className="muted small">Sets the hotel cap. Unlisted cities are tier {p.default_tier}.</span></h3>
       <div className="table-wrap">
         <table>
-          <thead><tr><th>City</th><th>Tier</th><th className="num">Hotel cap</th><th /></tr></thead>
+          <thead><tr><th>City</th><th>Tier</th><th className="num">Hotel cap</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {data.tiers.map((t) => (
               <tr key={t.id}>
@@ -186,7 +187,7 @@ function CityTiers({ data, onSaved }: { data: TravelData; onSaved: () => void })
                   </select>
                 ) : `Tier ${t.tier}`}</td>
                 <td className="num">{cap(t.tier)}</td>
-                <td>{data.can_manage && <button className="small danger" disabled={busy} onClick={() => remove(t.id)}>Remove</button>}</td>
+                <td>{data.can_manage && <button className="small danger" disabled={busy} aria-label={`Remove ${t.city}`} onClick={() => { if (window.confirm(`Remove ${t.city}? It falls back to tier ${p.default_tier}.`)) remove(t.id); }}>Remove</button>}</td>
               </tr>
             ))}
             {data.can_manage && (

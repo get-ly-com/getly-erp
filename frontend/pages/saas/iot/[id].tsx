@@ -11,6 +11,7 @@ import { DeviceStatus, HistoryChart, KIND_LABELS, PracticeTag, ago, dateTime, me
 import IotNav from '@/components/IotNav';
 import Skeleton, { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import Segmented from '@/components/ui/Segmented';
 import { queryId } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { count } from '@/lib/format';
@@ -21,7 +22,8 @@ export default function IotDevicePage() {
   return <AppShell><IotDeviceApp /></AppShell>;
 }
 
-const RANGES = [
+type Range = '1h' | '6h' | '24h' | '7d' | '30d';
+const RANGES: { key: Range; label: string }[] = [
   { key: '1h', label: '1 h' },
   { key: '6h', label: '6 h' },
   { key: '24h', label: '24 h' },
@@ -37,7 +39,7 @@ function IotDeviceApp() {
   const [detail, setDetail] = useState<any>(null);
   const [history, setHistory] = useState<any>(null);
   const [metric, setMetric] = useState('');
-  const [range, setRange] = useState('24h');
+  const [range, setRange] = useState<Range>('24h');
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(false);
   const [ruleOpen, setRuleOpen] = useState<any>(null);
@@ -102,7 +104,7 @@ function IotDeviceApp() {
 
   if (!device) {
     return (
-      <div className="stack">
+      <div className={`stack ${s.page}`}>
         <IotNav />
         {error ? (
           <>
@@ -188,7 +190,7 @@ function IotDeviceApp() {
   const neverSent = Number(device.readings_total) === 0;
 
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <IotNav />
       <header className={s.hero}>
         <div className={s.heroTop}>
@@ -236,15 +238,23 @@ function IotDeviceApp() {
         </div>
       ) : (
         <>
-          <div className={s.metricPicker} role="tablist" aria-label="Metric">
+          <div className={s.metricPicker} role="tablist" aria-label="Metric" onKeyDown={(e) => {
+            const at = metrics.findIndex((m) => m.metric === metric);
+            const next = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? at + 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? at - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? metrics.length - 1 : null;
+            if (next == null) return;
+            e.preventDefault();
+            const i = (next + metrics.length) % metrics.length;
+            setMetric(metrics[i].metric);
+            (e.currentTarget.children[i] as HTMLElement | undefined)?.focus();
+          }}>
             {metrics.map((m) => {
               const alerting = openAlerts.some((a) => a.metric === m.metric);
               return (
-                <button key={m.metric} type="button" role="tab" aria-selected={metric === m.metric}
+                <button key={m.metric} type="button" role="tab" aria-selected={metric === m.metric} tabIndex={metric === m.metric ? 0 : -1}
                   className={`${s.metricTab} ${alerting ? s.metricAlert : ''}`} onClick={() => setMetric(m.metric)}>
                   <span className={s.liveMetricName}>{metricLabel(m.metric)}{m.simulated && ' · practice'}</span>
                   <span className={s.liveValue}>{withUnit(m.value, m.unit)}</span>
-                  <span className={s.tileNote}>{ago(m.ts, now)}</span>
+                  <span className={s.tileNote}>{alerting ? 'Alert · ' : ''}{ago(m.ts, now)}</span>
                 </button>
               );
             })}
@@ -261,11 +271,7 @@ function IotDeviceApp() {
                   </p>
                 )}
               </div>
-              <div className={s.segmented} role="group" aria-label="Time range">
-                {RANGES.map((item) => (
-                  <button key={item.key} type="button" aria-pressed={range === item.key} onClick={() => setRange(item.key)}>{item.label}</button>
-                ))}
-              </div>
+              <Segmented label="Time range" size="sm" options={RANGES.map((r) => ({ value: r.key, label: r.label }))} value={range} onChange={setRange} />
             </div>
             {!history ? <Skeleton height={220} /> : history.points.length === 0 ? (
               <EmptyState compact icon="analytics" title="No readings in this time" line="Pick a longer range to see older readings."

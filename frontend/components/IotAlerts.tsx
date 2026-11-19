@@ -16,6 +16,7 @@ export default function AlertList({ alerts, canAct, onChanged, showDevice = true
   now?: number;
 }) {
   const [busy, setBusy] = useState<string | null>(null);
+  const [doing, setDoing] = useState<string>('');
   // Position and field job details live beside the alert (iot.alerts_extra)
   const [extra, setExtra] = useState<Record<string, any>>({});
   const ids = alerts.map((a) => a.id).join(',');
@@ -29,6 +30,7 @@ export default function AlertList({ alerts, canAct, onChanged, showDevice = true
   const act = async (alert: any, action: 'acknowledge_alert' | 'resolve_alert') => {
     if (busy) return;
     setBusy(alert.id);
+    setDoing(action);
     try {
       await rpc('iot', action, { p_alert: alert.id });
       toast.success(action === 'acknowledge_alert' ? 'Alert acknowledged' : 'Alert resolved', {
@@ -82,10 +84,12 @@ export default function AlertList({ alerts, canAct, onChanged, showDevice = true
           {canAct && alert.status !== 'resolved' && (
             <div className={s.alertActions}>
               {alert.status === 'open' && (
-                <button type="button" className="small" disabled={busy === alert.id} onClick={() => act(alert, 'acknowledge_alert')}>Acknowledge</button>
+                <button type="button" className="small" disabled={busy === alert.id} aria-busy={busy === alert.id && doing === 'acknowledge_alert'}
+                  aria-label={`Acknowledge: ${alert.message}`} onClick={() => act(alert, 'acknowledge_alert')}>{busy === alert.id && doing === 'acknowledge_alert' ? 'Acknowledging…' : 'Acknowledge'}</button>
               )}
-              <button type="button" className="small" disabled={busy === alert.id} onClick={() => act(alert, 'resolve_alert')}>
-                <Icon name="check" size={14} /> Resolve
+              <button type="button" className="small" disabled={busy === alert.id} aria-busy={busy === alert.id && doing === 'resolve_alert'}
+                aria-label={`Resolve: ${alert.message}`} onClick={() => act(alert, 'resolve_alert')}>
+                <Icon name="check" size={14} /> {busy === alert.id && doing === 'resolve_alert' ? 'Resolving…' : 'Resolve'}
               </button>
             </div>
           )}

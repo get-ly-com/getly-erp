@@ -10,6 +10,7 @@ import { PracticeTag, ago, ruleSentence, useNow } from '@/components/IotKit';
 import IotNav from '@/components/IotNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import Segmented from '@/components/ui/Segmented';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/iot.module.css';
@@ -26,6 +27,7 @@ function IotRulesApp() {
   const [error, setError] = useState('');
   const [open, setOpen] = useState<any>(null);
   const [search, setSearch] = useState('');
+  const [state, setState] = useState<'all' | 'alerting' | 'watching' | 'paused'>('all');
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -54,9 +56,20 @@ function IotRulesApp() {
   }, [devices]);
   const manager = !!overview?.is_manager;
   const words = search.trim().toLowerCase();
-  const shown = (rules || []).filter((r) => !words || `${r.name} ${r.device_name} ${r.metric || ''}`.toLowerCase().includes(words));
-  const alerting = (rules || []).filter((r) => r.open_alert).length;
+  const stateOf = (r: any) => (!r.enabled ? 'paused' : r.open_alert ? 'alerting' : 'watching');
+  const shown = (rules || [])
+    .filter((r) => state === 'all' || stateOf(r) === state)
+    .filter((r) => !words || `${r.name} ${r.device_name} ${r.metric || ''}`.toLowerCase().includes(words));
+  const alerting = (rules || []).filter((r) => stateOf(r) === 'alerting').length;
   const paused = (rules || []).filter((r) => !r.enabled).length;
+  const watching = (rules || []).length - alerting - paused;
+  const options = [
+    { value: 'all' as const, label: `All (${(rules || []).length})` },
+    { value: 'alerting' as const, label: `Alerting (${alerting})` },
+    { value: 'watching' as const, label: `Watching (${watching})` },
+    { value: 'paused' as const, label: `Paused (${paused})` }
+  ];
+  const unwatched = devices.filter((d) => d.active && !(rules || []).some((r) => r.device_id === d.id));
 
   const toggle = (rule: any) => run(async () => {
     try {
@@ -87,7 +100,7 @@ function IotRulesApp() {
   }, [overview]);
 
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <IotNav />
       <div className="page-head">
         <div>
@@ -100,10 +113,22 @@ function IotRulesApp() {
       <ErrorNotice message={error} onRetry={() => load()} />
 
       {rules && rules.length > 0 && (
+        <div className={`${s.answer} ${alerting ? s.answerBad : unwatched.length ? s.answerWarn : ''}`}>
+          <Icon name={alerting || unwatched.length ? 'warn' : 'check'} size={20} />
+          <span className={s.answerText}>
+            <strong>{alerting ? `${alerting} ${alerting === 1 ? 'rule is' : 'rules are'} alerting now` : unwatched.length ? `${unwatched.length} active ${unwatched.length === 1 ? 'device has' : 'devices have'} no rule` : `${watching} ${watching === 1 ? 'rule is' : 'rules are'} watching, all quiet`}</strong>
+            <span>{alerting ? 'Open the alerts to acknowledge or resolve them.' : unwatched.length ? `Nothing will warn you about ${unwatched.slice(0, 2).map((d) => d.name).join(' or ')}${unwatched.length > 2 ? ' and others' : ''}.` : paused ? `${paused} paused.` : 'Every rule is on.'}</span>
+          </span>
+          {alerting ? <Link href="/saas/iot/alerts" className="button small">See alerts</Link>
+            : unwatched.length && manager ? <button type="button" className="small" onClick={() => setOpen({ device_id: unwatched[0].id })}>Add a rule for {unwatched[0].name}</button> : null}
+        </div>
+      )}
+
+      {rules && rules.length > 0 && (
         <div className={s.toolbar}>
           <input type="search" aria-label="Search rules" placeholder="Search by rule, device or metric" value={search} onChange={(e) => setSearch(e.target.value)} />
           <span className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'rule' : 'rules'} shown</span>
-          <span className={s.toolbarEnd}>{rules.length} rules · {alerting} alerting · {paused} paused</span>
+          <Segmented label="Rule state" options={options} value={state} onChange={setState} />
         </div>
       )}
 
@@ -114,12 +139,12 @@ function IotRulesApp() {
             action={manager ? (devices.length ? { label: 'New rule', onClick: () => setOpen({}) } : { label: 'Add device', href: '/saas/iot/devices' }) : undefined} />
         </div>
       ) : shown.length === 0 ? (
-        <div className="card"><EmptyState compact icon="search" title="Nothing matches" line="Try another word." action={{ label: 'Clear search', onClick: () => setSearch('') }} /></div>
+        <div className="card"><EmptyState compact icon="search" title="Nothing matches" line="No rule matches this search and state." action={{ label: 'Clear filters', onClick: () => { setSearch(''); setState('all'); } }} /></div>
       ) : (
         <div className="card table-wrap">
           <table>
             <thead>
-              <tr><th>Rule</th><th>Device</th><th>State</th><th>Then</th><th>Last check</th>{manager && <th><span className="sr-only">Actions</span></th>}</tr>
+              <tr><th>Rule</th><th className={s.optCol}>Device</th><th>State</th><th className={s.optCol}>Then</th><th className={s.optCol}>Last check</th>{manager && <th><span className="sr-only">Actions</span></th>}</tr>
             </thead>
             <tbody>
               {shown.map((rule) => (
@@ -130,13 +155,13 @@ function IotRulesApp() {
                       <span>{ruleSentence(rule, unitOf(rule))}</span>
                     </div>
                   </td>
-                  <td className="wrap"><Link href={`/saas/iot/${rule.device_id}`}>{rule.device_name}</Link></td>
+                  <td className={`wrap ${s.optCol}`}><Link href={`/saas/iot/${rule.device_id}`}>{rule.device_name}</Link></td>
                   <td>
                     {!rule.enabled ? <span className="badge archived">Paused</span>
                       : rule.open_alert ? <Link href="/saas/iot/alerts" className="badge overdue">Alerting</Link>
                         : <span className="badge active">Watching</span>}
                   </td>
-                  <td className="wrap">
+                  <td className={`wrap ${s.optCol}`}>
                     <span className={s.thenList}>
                       {rule.notify && <span><Icon name="bell" size={12} /> Notify</span>}
                       {rule.create_task && <span><Icon name="check" size={12} /> CRM task</span>}
@@ -145,7 +170,7 @@ function IotRulesApp() {
                       {!rule.notify && !rule.create_task && !rule.create_maintenance && !rule.create_field_job && <span className="muted">Alert only</span>}
                     </span>
                   </td>
-                  <td>{rule.last_checked_at ? ago(rule.last_checked_at, now) : <span className="muted">Not yet</span>}</td>
+                  <td className={s.optCol}>{rule.last_checked_at ? ago(rule.last_checked_at, now) : <span className="muted">Not yet</span>}</td>
                   {manager && (
                     <td>
                       <div className="row-actions">
@@ -153,7 +178,7 @@ function IotRulesApp() {
                           <input type="checkbox" role="switch" aria-label={`${rule.name} is on`} checked={rule.enabled} disabled={busy} onChange={() => toggle(rule)} />
                           <span aria-hidden="true" />
                         </label>
-                        <button type="button" className="ghost small" onClick={() => setOpen(rule)}>Edit</button>
+                        <button type="button" className="ghost small" onClick={() => setOpen(rule)} aria-label={`Edit ${rule.name}`}>Edit</button>
                         <button type="button" className="ghost small danger" disabled={busy} onClick={() => remove(rule)} aria-label={`Delete ${rule.name}`}><Icon name="x" size={14} /></button>
                       </div>
                     </td>

@@ -10,6 +10,8 @@ import { toast } from '@/components/Toast';
 import TravelNav from '@/components/TravelNav';
 import TripForm, { EstimateBox, type Estimate } from '@/components/TripForm';
 import TripBookingPanel from '@/components/TripBookingPanel';
+import Icon from '@/components/Icon';
+import tv from '@/styles/travel.module.css';
 import { queryId } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { CLASS_LABEL, TRIP_STATUS, cur, day, errorText, pill } from '@/lib/revenue';
@@ -78,8 +80,8 @@ function TripApp() {
     } catch (err) { toast.error('That didn’t work', { detail: errorText(err) }); }
   });
 
-  if (error && !data) return <div className="stack"><TravelNav /><ErrorNotice title="This trip didn’t load" message={error} onRetry={load} /><p><Link href={'/saas/travel'}>{'Back to trips'}</Link></p></div>;
-  if (!data) return <div className="stack"><TravelNav /><div className="card"><SkeletonText lines={8} /></div></div>;
+  if (error && !data) return <div className={`stack ${tv.page}`}><TravelNav /><ErrorNotice title="This trip didn’t load" message={error} onRetry={load} /><p><Link href={'/saas/travel'}>{'Back to trips'}</Link></p></div>;
+  if (!data) return <div className={`stack ${tv.page}`}><TravelNav /><div className="card"><SkeletonText lines={8} /></div></div>;
 
   const t = data.trip;
   const c = t.currency;
@@ -96,10 +98,19 @@ function TripApp() {
   };
   const totalSpent = live.reduce((s, e) => s + Number(e.amount), 0);
   const flightsUrl = `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights from ${t.origin_city} to ${t.destination_city} on ${t.depart_date} through ${t.return_date}`)}`;
+  const daysToGo = Math.round((new Date(t.depart_date).getTime() - new Date(new Date().toISOString().slice(0, 10)).getTime()) / 864e5);
+  const next: { tone: 'warn' | 'bad' | 'ok'; title: string; line: string } =
+    canDecide ? { tone: 'warn', title: 'Waiting for your decision', line: flags.length ? `${flags.length} ${flags.length === 1 ? 'thing is' : 'things are'} outside the travel policy. Read the reason given, then approve or say no.` : 'Within the travel policy. Approve so it can be booked.' }
+    : t.status === 'submitted' ? { tone: 'warn', title: 'Waiting for approval', line: `${data.employee.manager || 'An owner or admin'} decides next.` }
+    : ['draft', 'rejected'].includes(t.status) ? { tone: t.status === 'rejected' ? 'bad' : 'warn', title: t.status === 'rejected' ? 'Not approved, change it and send it again' : 'Not sent yet', line: flags.length ? `${flags.length} policy ${flags.length === 1 ? 'flag' : 'flags'} to explain.` : 'Send it for approval when it is ready.' }
+    : t.status === 'approved' && !t.booking_ref ? { tone: daysToGo <= 7 ? 'bad' : 'warn', title: 'Approved, not booked yet', line: daysToGo >= 0 ? `Leaves in ${daysToGo} ${daysToGo === 1 ? 'day' : 'days'}. Book it and add the reference.` : 'The departure date has passed.' }
+    : ['booked', 'completed'].includes(t.status) && t.return_date < new Date().toISOString().slice(0, 10) && data.expenses.length === 0 ? { tone: 'warn', title: 'No expense claims linked', line: 'Link the claims to compare what was spent with the estimate.' }
+    : live.length && totalSpent > Number(t.est_total) + 0.004 ? { tone: 'bad', title: `${cur(totalSpent - Number(t.est_total), c)} over the estimate`, line: 'See which costs went over below.' }
+    : { tone: 'ok', title: t.status === 'cancelled' ? 'Cancelled' : 'Nothing needs doing', line: live.length ? `${cur(totalSpent, c)} claimed against ${cur(t.est_total, c)} estimated.` : 'All on track.' };
   const hotelUrl = `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(t.destination_city)}&checkin=${t.depart_date}&checkout=${t.return_date}&group_adults=1&no_rooms=1`;
 
   return (
-    <div className="stack">
+    <div className={`stack ${tv.page}`}>
       <TravelNav />
       <div className="page-head">
         <div>
@@ -109,14 +120,19 @@ function TripApp() {
         {doer && (
           <div className="row-actions">
             {['draft', 'rejected'].includes(t.status) && <>
-              <button className="primary" disabled={busy} onClick={() => act('submit', {}, 'Sent for approval', 'The approver gets an alert')}>Send for approval</button>
+              <button className="primary" disabled={busy} aria-busy={busy} onClick={() => act('submit', {}, 'Sent for approval', 'The approver gets an alert')}>{busy ? 'Sending…' : 'Send for approval'}</button>
               <button onClick={() => setDialog('edit')}>Edit</button>
             </>}
             {['approved', 'booked'].includes(t.status) && <button className={t.status === 'approved' ? 'primary' : ''} onClick={() => setDialog('book')}>{t.status === 'booked' ? 'Change booking' : 'Add booking'}</button>}
             {['approved', 'booked'].includes(t.status) && <button disabled={busy} onClick={() => act('complete', {}, 'Trip marked done', 'Link the expense claims to compare with the estimate')}>Mark done</button>}
-            {!['completed', 'cancelled'].includes(t.status) && <button className="danger" disabled={busy} onClick={() => { if (window.confirm('Cancel this trip?')) act('cancel', {}, 'Trip cancelled'); }}>Cancel trip</button>}
+            {!['completed', 'cancelled'].includes(t.status) && <button className="danger" disabled={busy} onClick={() => { if (window.confirm(`Cancel ${tripLabel(t.number)} to ${t.destination_city}? This can't be undone; make a new request to travel later.`)) act('cancel', {}, 'Trip cancelled'); }}>Cancel trip</button>}
           </div>
         )}
+      </div>
+
+      <div className={`${tv.answer} ${next.tone === 'bad' ? tv.answerBad : next.tone === 'warn' ? tv.answerWarn : ''}`} role="status" aria-live="polite" aria-atomic="true">
+        <Icon name={next.tone === 'ok' ? 'check' : 'warn'} size={20} />
+        <span className={tv.answerText}><strong>{next.title}</strong><span>{next.line}</span></span>
       </div>
 
       <div className={r.grid}>
@@ -144,9 +160,9 @@ function TripApp() {
           {t.decided_at && <p className={r.sub}>{t.status === 'rejected' ? 'Not approved' : 'Approved'} by {data.decided_by} on {day(t.decided_at)}{t.decision_note ? `: “${t.decision_note}”` : ''}</p>}
           {canDecide && (
             <div className={r.row}>
-              <input style={{ flex: 1, minWidth: 200 }} maxLength={1000} placeholder="A note (needed to say no)" value={note} onChange={(e) => setNote(e.target.value)} />
-              <button className="primary" disabled={busy} onClick={() => act('approve', {}, 'Trip approved', 'The traveller can book it now')}>Approve</button>
-              <button className="danger" disabled={busy} onClick={() => act('reject', {}, 'Sent back to the traveller')}>Say no</button>
+              <input style={{ flex: 1, minWidth: 200 }} maxLength={1000} aria-label="Note for the traveller (needed to say no)" placeholder="A note (needed to say no)" value={note} onChange={(e) => setNote(e.target.value)} />
+              <button className="primary" disabled={busy} aria-busy={busy} onClick={() => act('approve', {}, 'Trip approved', 'The traveller can book it now')}>Approve</button>
+              <button className="danger" disabled={busy || !note.trim()} title={note.trim() ? undefined : 'Add a note to say no'} onClick={() => act('reject', {}, 'Sent back to the traveller')}>Say no</button>
             </div>
           )}
         </section>
@@ -170,7 +186,7 @@ function TripApp() {
                     <td>{name}{k === 'meals' && t.per_diem_rate && <div className="muted small">{cur(t.per_diem_rate, c)} a day, travel days at the policy rate</div>}</td>
                     <td className="num">{cur(plan[k], c)}</td>
                     <td className="num">{cur(spent(k), c)}</td>
-                    <td className={`num ${diff > 0.004 ? r.bad : diff < -0.004 ? r.good : ''}`}>{live.length ? `${diff > 0 ? '+' : ''}${cur(diff, c)}` : '-'}</td>
+                    <td className={`num ${diff > 0.004 ? r.bad : diff < -0.004 ? r.good : ''}`}>{live.length ? <>{`${diff > 0 ? '+' : ''}${cur(diff, c)}`}<span className={tv.diffNote}>{diff > 0.004 ? 'over' : diff < -0.004 ? 'under' : 'on estimate'}</span></> : '-'}</td>
                   </tr>
                 );
               })}
@@ -178,7 +194,7 @@ function TripApp() {
                 <td><strong>Total</strong></td>
                 <td className="num"><strong>{cur(t.est_total, c)}</strong></td>
                 <td className="num"><strong>{cur(totalSpent, c)}</strong></td>
-                <td className={`num ${totalSpent - Number(t.est_total) > 0.004 ? r.bad : r.good}`}>{live.length ? `${totalSpent - Number(t.est_total) > 0 ? '+' : ''}${cur(totalSpent - Number(t.est_total), c)}` : '-'}</td>
+                <td className={`num ${totalSpent - Number(t.est_total) > 0.004 ? r.bad : r.good}`}>{live.length ? <>{`${totalSpent - Number(t.est_total) > 0 ? '+' : ''}${cur(totalSpent - Number(t.est_total), c)}`}<span className={tv.diffNote}>{totalSpent - Number(t.est_total) > 0.004 ? 'over' : 'within'}</span></> : '-'}</td>
               </tr>
             </tbody>
           </table>
@@ -186,16 +202,16 @@ function TripApp() {
         {data.expenses.length > 0 && (
           <div className="table-wrap" style={{ marginTop: 'var(--s-3)' }}>
             <table>
-              <thead><tr><th>Claim</th><th>Date</th><th>For</th><th className="num">Amount</th><th>Status</th><th /></tr></thead>
+              <thead><tr><th>Claim</th><th className={tv.optCol}>Date</th><th className={tv.optCol}>For</th><th className="num">Amount</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {data.expenses.map((e) => (
                   <tr key={e.claim_id}>
                     <td className="wrap">#{e.claim_number} {e.description}</td>
-                    <td>{day(e.expense_date)}</td>
-                    <td>{CATEGORIES[e.category || 'other']}</td>
+                    <td className={tv.optCol}>{day(e.expense_date)}</td>
+                    <td className={tv.optCol}>{CATEGORIES[e.category || 'other']}</td>
                     <td className="num">{cur(e.amount, c)}</td>
                     <td><span className={`badge ${e.status === 'submitted' ? 'pending' : e.status}`}>{e.status}</span></td>
-                    <td>{doer && <button className="small" disabled={busy} onClick={() => call('unlink_trip_expense', { p_claim: e.claim_id }, 'Claim unlinked')}>Unlink</button>}</td>
+                    <td>{doer && <button className="small" disabled={busy} aria-label={`Unlink claim ${e.claim_number}`} onClick={() => { if (window.confirm(`Unlink claim #${e.claim_number} from this trip? The claim itself stays in HR.`)) call('unlink_trip_expense', { p_claim: e.claim_id }, 'Claim unlinked'); }}>Unlink</button>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -207,7 +223,7 @@ function TripApp() {
 
       {dialog === 'edit' && <TripForm employees={employees} row={t} onClose={() => setDialog(null)} onSaved={load} />}
       {dialog === 'book' && (
-        <BookDialog trip={t} flightsUrl={flightsUrl} hotelUrl={hotelUrl} onClose={() => setDialog(null)}
+        <BookDialog trip={t} busy={busy} flightsUrl={flightsUrl} hotelUrl={hotelUrl} onClose={() => setDialog(null)}
           onSave={async (ref, by) => { if (await act('book', { booking_ref: ref, booked_with: by }, 'Booking saved', ref)) setDialog(null); }} />
       )}
       {dialog === 'link' && (
@@ -222,7 +238,7 @@ function TripApp() {
   );
 }
 
-function BookDialog({ trip, flightsUrl, hotelUrl, onClose, onSave }: { trip: any; flightsUrl: string; hotelUrl: string; onClose: () => void; onSave: (ref: string, by: string) => void }) {
+function BookDialog({ trip, busy, flightsUrl, hotelUrl, onClose, onSave }: { trip: any; busy?: boolean; flightsUrl: string; hotelUrl: string; onClose: () => void; onSave: (ref: string, by: string) => void }) {
   const [ref, setRef] = useState(trip.booking_ref || '');
   const [by, setBy] = useState(trip.booked_with || '');
   return (
@@ -237,7 +253,7 @@ function BookDialog({ trip, flightsUrl, hotelUrl, onClose, onSave }: { trip: any
           <label>Booking reference<input required maxLength={200} value={ref} onChange={(e) => setRef(e.target.value)} placeholder="ABC123" /></label>
           <label>Booked with<input maxLength={100} value={by} onChange={(e) => setBy(e.target.value)} placeholder="Airline, hotel or agent" /></label>
         </div>
-        <div className="form-actions"><button className="primary">Save booking</button><button type="button" onClick={onClose}>Cancel</button></div>
+        <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save booking'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );

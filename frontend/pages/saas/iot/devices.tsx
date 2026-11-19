@@ -10,6 +10,7 @@ import { DeviceForm, KeyModal } from '@/components/IotForms';
 import { DeviceStatus, KIND_LABELS, PracticeTag, ago, dateTime, metricLabel, useNow, withUnit } from '@/components/IotKit';
 import IotNav from '@/components/IotNav';
 import { SkeletonTable } from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
 import { rpc } from '@/lib/db';
 import { count } from '@/lib/format';
 import s from '@/styles/iot.module.css';
@@ -18,19 +19,22 @@ export default function IotDevices() {
   return <AppShell><IotDevicesApp /></AppShell>;
 }
 
-const FILTERS = [
-  { key: 'active', label: 'Active' },
+type Show = 'active' | 'attention' | 'archived' | 'all';
+const FILTERS: { key: Show; label: string }[] = [
   { key: 'attention', label: 'Needs attention' },
+  { key: 'active', label: 'Active' },
   { key: 'archived', label: 'Archived' },
   { key: 'all', label: 'All' }
 ];
+const needsAttention = (d: any) => d.active && (d.open_alerts > 0 || d.status === 'offline');
+const matches = (d: any, show: Show) => show === 'active' ? d.active : show === 'archived' ? !d.active : show === 'attention' ? needsAttention(d) : true;
 
 function IotDevicesApp() {
   const router = useRouter();
   const now = useNow();
   const [overview, setOverview] = useState<any>(null);
   const [error, setError] = useState('');
-  const [show, setShow] = useState('active');
+  const [show, setShowState] = useState<Show>('active');
   const [search, setSearch] = useState('');
   const [adding, setAdding] = useState(false);
   const [preview, setPreview] = useState<any>(null);
@@ -48,23 +52,29 @@ function IotDevicesApp() {
   useEffect(() => {
     load();
   }, []);
+  // Deep link: /saas/iot/devices?show=attention
+  useEffect(() => {
+    const q = router.query.show;
+    if (typeof q === 'string' && FILTERS.some((f) => f.key === q)) setShowState(q as Show);
+  }, [router.query.show]);
+  const setShow = (next: Show) => {
+    setShowState(next);
+    router.replace({ pathname: router.pathname, query: next === 'active' ? {} : { show: next } }, undefined, { shallow: true });
+  };
 
   const devices: any[] = overview?.devices || [];
   const shown = useMemo(() => {
     const words = search.trim().toLowerCase();
     return devices
-      .filter((d) => {
-        if (show === 'active') return d.active;
-        if (show === 'archived') return !d.active;
-        if (show === 'attention') return d.active && (d.open_alerts > 0 || d.status === 'offline');
-        return true;
-      })
+      .filter((d) => matches(d, show))
       .filter((d) => !words || `${d.name} ${d.location_name || ''} ${d.location_text || ''} ${KIND_LABELS[d.kind] || ''}`.toLowerCase().includes(words));
   }, [devices, show, search]);
   const manager = !!overview?.is_manager;
+  const attention = devices.filter(needsAttention);
+  const options = FILTERS.map((f) => ({ value: f.key, label: `${f.label} (${devices.filter((d) => matches(d, f.key)).length})` }));
 
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <IotNav />
       <div className="page-head">
         <div>
@@ -77,15 +87,22 @@ function IotDevicesApp() {
       <ErrorNotice message={error} onRetry={() => load()} />
 
       {overview && devices.length > 0 && (
+        <div className={`${s.answer} ${attention.length ? s.answerBad : ''}`}>
+          <Icon name={attention.length ? 'warn' : 'check'} size={20} />
+          <span className={s.answerText}>
+            <strong>{attention.length ? `${attention.length} of ${devices.filter((d) => d.active).length} active devices need attention` : 'Every active device is reporting'}</strong>
+            <span>{attention.length ? 'They have an open alert or have stopped sending readings.' : 'No open alerts and nothing offline.'}</span>
+          </span>
+          {attention.length > 0 && show !== 'attention' && <button type="button" className="small" onClick={() => setShow('attention')}>Show them</button>}
+        </div>
+      )}
+
+      {overview && devices.length > 0 && (
         <div className={s.toolbar}>
           <input type="search" aria-label="Search devices" placeholder="Search by name, site or kind" value={search} onChange={(e) => setSearch(e.target.value)} />
           <span className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'device' : 'devices'} shown</span>
-          <div className={s.segmented} role="group" aria-label="Show">
-            {FILTERS.map((item) => (
-              <button key={item.key} type="button" aria-pressed={show === item.key} onClick={() => setShow(item.key)}>{item.label}</button>
-            ))}
-          </div>
-          <span className={s.toolbarEnd} aria-live="polite">{shown.length} of {devices.length}</span>
+          <Segmented label="Show devices" options={options} value={show} onChange={setShow} />
+          <span className={s.toolbarEnd} aria-hidden="true">{shown.length} of {devices.length}</span>
         </div>
       )}
 
@@ -97,12 +114,12 @@ function IotDevicesApp() {
             secondary={{ label: 'Try practice data', href: '/saas/iot' }} />
         </div>
       ) : shown.length === 0 ? (
-        <div className="card"><EmptyState compact icon="search" title="Nothing matches" line="Try another word or show all devices." action={{ label: 'Show all', onClick: () => { setShow('all'); setSearch(''); } }} /></div>
+        <div className="card"><EmptyState compact icon="search" title="Nothing matches" line={search ? `No device matches “${search}” here. Try another word or show all devices.` : 'No device is in this group right now.'} action={{ label: 'Clear filters', onClick: () => { setShow('all'); setSearch(''); } }} /></div>
       ) : (
         <div className="card table-wrap">
           <table className={s.deviceTable}>
             <thead>
-              <tr><th>Device</th><th>Status</th><th>Latest</th><th>Last seen</th><th>Alerts</th><th>Readings</th></tr>
+              <tr><th>Device</th><th>Status</th><th className={s.optCol}>Latest</th><th className={s.optCol}>Last seen</th><th>Alerts</th><th className={`num ${s.optCol}`}>Readings</th></tr>
             </thead>
             <tbody>
               {shown.map((d) => (
@@ -114,16 +131,16 @@ function IotDevicesApp() {
                     </div>
                   </td>
                   <td><DeviceStatus status={d.status} /> {d.simulated && <PracticeTag />}</td>
-                  <td className="wrap">
+                  <td className={`wrap ${s.optCol}`}>
                     {(d.metrics || []).length === 0 ? <span className="muted">—</span> : (
                       <span className={s.latestList}>
                         {d.metrics.slice(0, 3).map((m: any) => <span key={m.metric}><small>{metricLabel(m.metric)}</small> {withUnit(m.value, m.unit)}</span>)}
                       </span>
                     )}
                   </td>
-                  <td title={dateTime(d.last_seen_at)}>{d.last_seen_at ? ago(d.last_seen_at, now) : <span className="muted">Never</span>}</td>
+                  <td className={s.optCol} title={dateTime(d.last_seen_at)}>{d.last_seen_at ? ago(d.last_seen_at, now) : <span className="muted">Never</span>}</td>
                   <td>{d.open_alerts > 0 ? <span className={s.alertCount}><Icon name="warn" size={12} /> {d.open_alerts} open</span> : <span className="muted">None</span>}</td>
-                  <td className="num">{count(d.readings_total)}</td>
+                  <td className={`num ${s.optCol}`}>{count(d.readings_total)}</td>
                 </tr>
               ))}
             </tbody>

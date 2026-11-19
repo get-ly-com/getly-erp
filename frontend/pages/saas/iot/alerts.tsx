@@ -5,6 +5,8 @@ import EmptyState from '@/components/EmptyState';
 import AlertList from '@/components/IotAlerts';
 import { usePoll, useNow } from '@/components/IotKit';
 import IotNav from '@/components/IotNav';
+import Icon from '@/components/Icon';
+import Segmented from '@/components/ui/Segmented';
 import { SkeletonTable } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
 import s from '@/styles/iot.module.css';
@@ -13,7 +15,8 @@ export default function IotAlerts() {
   return <AppShell><IotAlertsApp /></AppShell>;
 }
 
-const FILTERS = [
+type Show = 'open' | 'acknowledged' | 'all';
+const FILTERS: { key: Show; label: string }[] = [
   { key: 'open', label: 'Needs action' },
   { key: 'acknowledged', label: 'Acknowledged' },
   { key: 'all', label: 'All, last 200' }
@@ -24,7 +27,7 @@ function IotAlertsApp() {
   const [role, setRole] = useState<any>(null);
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
-  const [show, setShow] = useState('open');
+  const [show, setShow] = useState<Show>('open');
   const [device, setDevice] = useState('');
 
   const load = async () => {
@@ -51,8 +54,17 @@ function IotAlertsApp() {
     .filter((a) => (show === 'open' ? a.status === 'open' : show === 'acknowledged' ? a.status === 'acknowledged' : true))
     .filter((a) => !device || a.device_id === device);
 
+  const unacked = all.filter((a) => a.status === 'open');
+  const acked = all.filter((a) => a.status === 'acknowledged');
+  const options = FILTERS.map((f) => ({
+    value: f.key,
+    label: f.key === 'open' ? `${f.label} (${unacked.length})` : f.key === 'acknowledged' ? `${f.label} (${acked.length})` : f.label
+  }));
+  const oldest = unacked.reduce<any>((o, a) => (!o || a.opened_at < o.opened_at ? a : o), null);
+  const clear = () => { setShow('open'); setDevice(''); };
+
   return (
-    <div className="stack">
+    <div className={`stack ${s.page}`}>
       <IotNav />
       {data && <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'alert' : 'alerts'} shown</p>}
       <div className="page-head">
@@ -64,12 +76,18 @@ function IotAlertsApp() {
 
       <ErrorNotice message={error} onRetry={() => load()} />
 
-      <div className={s.toolbar}>
-        <div className={s.segmented} role="group" aria-label="Show">
-          {FILTERS.map((item) => (
-            <button key={item.key} type="button" aria-pressed={show === item.key} onClick={() => setShow(item.key)}>{item.label}</button>
-          ))}
+      {data && (
+        <div className={`${s.answer} ${unacked.length ? s.answerBad : acked.length ? s.answerWarn : ''}`}>
+          <Icon name={unacked.length ? 'warn' : 'check'} size={20} />
+          <span className={s.answerText}>
+            <strong>{unacked.length ? `${unacked.length} ${unacked.length === 1 ? 'alert needs' : 'alerts need'} someone on it` : acked.length ? 'Someone is on every alert' : 'Nothing needs action'}</strong>
+            <span>{unacked.length && oldest ? `Oldest: ${oldest.device_name || 'a device'}, opened ${new Date(oldest.opened_at).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}.` : acked.length ? `${acked.length} acknowledged, waiting to be resolved.` : 'Every device is inside its limits right now.'}</span>
+          </span>
         </div>
+      )}
+
+      <div className={s.toolbar}>
+        <Segmented label="Show alerts" options={options} value={show} onChange={setShow} />
         {devices.length > 1 && (
           <select aria-label="Device" value={device} onChange={(e) => setDevice(e.target.value)} className={s.toolbarSelect}>
             <option value="">All devices</option>
@@ -81,7 +99,10 @@ function IotAlertsApp() {
 
       {!data ? (error ? null : <SkeletonTable rows={3} columns={3} />) : shown.length === 0 ? (
         <div className="card">
-          {show === 'all' ? (
+          {device ? (
+            <EmptyState compact icon="search" title="No alerts for this device here" line="Pick another device or clear the filters."
+              action={{ label: 'Clear filters', onClick: clear }} />
+          ) : show === 'all' ? (
             <EmptyState icon="bell" title="No alerts yet" line="When a rule trips, the alert lands here and owners and admins get a notification."
               action={{ label: 'See rules', href: '/saas/iot/rules' }} />
           ) : (

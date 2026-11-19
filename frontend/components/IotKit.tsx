@@ -221,8 +221,17 @@ export function HistoryChart({ data, limits = [] }: { data: any; limits?: { valu
           {limits.length > 0 && <span><i className={s.legendLimit} />Rule limit</span>}
         </span>
       </figcaption>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img"
-        aria-label={`${metricLabel(data?.metric)} over the last ${data?.range}${last ? `, latest ${withUnit(last.avg, unit)}` : ''}`}
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" tabIndex={points.length ? 0 : -1}
+        aria-label={`${metricLabel(data?.metric)} over the last ${data?.range}${last ? `, latest ${withUnit(last.avg, unit)}` : ''}. Use left and right arrow keys to read each point.`}
+        onKeyDown={(e) => {
+          if (!points.length) return;
+          const at = active ?? points.length;
+          const next = e.key === 'ArrowLeft' ? at - 1 : e.key === 'ArrowRight' ? (active == null ? 0 : at + 1) : e.key === 'Home' ? 0 : e.key === 'End' ? points.length - 1 : e.key === 'Escape' ? -1 : null;
+          if (next == null) return;
+          e.preventDefault();
+          setActive(next < 0 ? null : Math.max(0, Math.min(points.length - 1, next)));
+        }}
+        onBlur={() => setActive(null)}
         onMouseMove={(e) => pick(e.clientX, e.currentTarget.getBoundingClientRect())}
         onClick={(e) => pick(e.clientX, e.currentTarget.getBoundingClientRect())}
         onMouseLeave={() => setActive(null)}>
@@ -257,6 +266,26 @@ export function HistoryChart({ data, limits = [] }: { data: any; limits?: { valu
         )}
         <rect x={left} y={top} width={plotW} height={plotH} className={s.hit} />
       </svg>
+      {points.length > 0 && (
+        <details className={s.dataList}>
+          <summary>Show the readings as a table</summary>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Time</th><th className="num">Average</th><th className="num">Low</th><th className="num">High</th></tr></thead>
+              <tbody>
+                {points.slice().reverse().map((p) => (
+                  <tr key={p.t}>
+                    <td>{new Date(p.t).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td>
+                    <td className="num">{withUnit(p.avg, unit)}</td>
+                    <td className="num">{withUnit(p.min, unit)}</td>
+                    <td className="num">{withUnit(p.max, unit)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      )}
     </figure>
   );
 }

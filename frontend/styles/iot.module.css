@@ -261,3 +261,37 @@ a.tile:hover { color: inherit; border-color: var(--border-strong); box-shadow: v
   .pulse::after { animation: none; }
   .liveTile, .tile, .split > span { transition: none; }
 }
+
+/* ---------- 5/5 pass: headline answer, phone layout, chart fallback ---------- */
+
+.answer {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 14px 16px; border-radius: var(--r-lg);
+  background: var(--good-soft); border: 1px solid color-mix(in srgb, var(--good) 25%, transparent);
+}
+.answer > :global(.icon) { color: var(--good); flex: none; }
+.answerText { flex: 1 1 240px; min-width: 0; display: grid; gap: 2px; }
+.answerText strong { font-size: var(--text-md); }
+.answerText span { color: var(--text-2); font-size: var(--text-sm); }
+.answerBad { background: var(--danger-soft); border-color: color-mix(in srgb, var(--danger) 25%, transparent); }
+.answerBad > :global(.icon) { color: var(--danger); }
+.answerWarn { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 25%, transparent); }
+.answerWarn > :global(.icon) { color: var(--warn); }
+
+.statusText { font-weight: 600; color: var(--text-2); }
+
+.chart svg:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-sm); }
+.dataList { font-size: var(--text-sm); }
+.dataList summary { cursor: pointer; color: var(--link); font-weight: 550; min-height: 32px; display: inline-flex; align-items: center; }
+.dataList summary:focus-visible { box-shadow: var(--ring); border-radius: var(--r-xs); }
+.dataList :global(.table-wrap) { max-height: 280px; overflow: auto; margin-top: 8px; }
+.mapLegend { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: var(--text-xs); }
+.mapLegend span { display: inline-flex; align-items: center; gap: 6px; }
+.mapKey { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+@media (max-width: 640px) {
+  .optCol { display: none; }
+  .toolbar input[type="search"] { max-width: none; flex-basis: 100%; }
+  .page :global(button), .page :global(.button), .page select { min-height: 44px; }
+  .page :global(.row-actions) :global(button) { min-width: 44px; }
+  .switch { min-height: 44px; min-width: 44px; justify-content: center; }
+}
