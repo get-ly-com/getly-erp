@@ -461,7 +461,7 @@
      "type": "hero",
      "heading": "Get put up for work that fits you, not just any work",
      "text": "For actors, presenters, models and creators ready for representation. Send your details and showreel, and we will review them personally.",
-     "button": "Apply now"
+     "button": "Start my application"
     },
     {
      "type": "text",
@@ -544,7 +544,7 @@
      "type": "cta",
      "heading": "Applying is free and private",
      "text": "Your details are only seen by our agents. No fees to apply, and you will get a reply.",
-     "button": "Apply now"
+     "button": "Start my application"
     },
     {
      "type": "form",
@@ -555,7 +555,7 @@
       "phone",
       "message"
      ],
-     "button": "Apply now",
+     "button": "Start my application",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
