@@ -1,0 +1,158 @@
+-- Role access tests: does each kind of user get exactly what they should, and nothing more?
+-- Run as postgres / service role (Supabase SQL editor or psql):
+--   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/role-tests.sql
+-- Everything runs inside one transaction that is rolled back: test users, sessions and changes never stay.
+-- Prints "ROLE TESTS: n passed" when all pass; stops with an error listing every failure otherwise.
+--
+-- Covered:
+--   SuperAdmin  platform actions need a platform admin AND a two-factor sign-in; anon is refused
+--   Company     owner can do everything in their own company, nothing in another company
+--   Employee    viewer can view but not create, approve or manage access; sees only own company rows
+--   Staff self  My Work returns only the person's own HR items; strangers get nothing
+--   Customer    sees and answers only their own quotes, once; can't use supplier views
+--   Supplier    confirms only their own approved orders, no past dates; can't read customer quotes
+
+BEGIN;
+
+DO $tests$
+DECLARE
+  passed int := 0;
+  failed text := '';
+  t_a uuid; t_b uuid; owner_a uuid; outsider uuid; viewer uuid; admin_id uuid;
+  emp record; q record; po record; u uuid; n int; ok boolean; j jsonb;
+  tok_c text := repeat('a', 64); tok_c2 text := repeat('b', 64); tok_s text := repeat('c', 64);
+
+BEGIN
+  -- Helpers are inline: set_config switches who "auth.uid()" is, like a signed-in request would.
+
+  -- ---------- fixtures ----------
+  SELECT tenant_id, user_id INTO t_a, owner_a FROM public.tenant_members WHERE role = 'owner' ORDER BY created_at LIMIT 1;
+  SELECT id INTO t_b FROM public.tenants WHERE id <> t_a ORDER BY created_at LIMIT 1;
+  SELECT id INTO outsider FROM auth.users WHERE id NOT IN (SELECT user_id FROM public.tenant_members WHERE tenant_id = t_a)
+    AND id NOT IN (SELECT user_id FROM sysadmin.admins) LIMIT 1;
+  SELECT user_id INTO admin_id FROM sysadmin.admins LIMIT 1;
+  -- the outsider becomes a viewer in company A for these tests (rolled back)
+  viewer := outsider;
+  INSERT INTO public.tenant_members(tenant_id, user_id, role) VALUES (t_a, viewer, 'viewer');
+
+  -- ========== SuperAdmin ==========
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', admin_id, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  BEGIN PERFORM public.platform_overview(); failed := failed || E'\n- platform admin without two-factor was allowed';
+  EXCEPTION WHEN others THEN passed := passed + 1; END;
+
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', admin_id, 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  BEGIN PERFORM public.platform_overview(); passed := passed + 1;
+  EXCEPTION WHEN others THEN failed := failed || E'\n- platform admin with two-factor was refused: ' || sqlerrm; END;
+
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', owner_a, 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  IF owner_a <> admin_id THEN
+    BEGIN PERFORM public.platform_users(NULL, 10, 0); failed := failed || E'\n- a company owner could use platform admin';
+    EXCEPTION WHEN others THEN passed := passed + 1; END;
+  END IF;
+
+  IF has_function_privilege('anon', 'public.platform_overview()', 'execute') THEN
+    PERFORM set_config('request.jwt.claims', '{"role":"anon"}', true);
+    BEGIN PERFORM public.platform_overview(); failed := failed || E'\n- anon could call platform_overview';
+    EXCEPTION WHEN others THEN passed := passed + 1; END;
+  ELSE passed := passed + 1; END IF;
+
+  -- ========== Company owner ==========
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', owner_a, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  IF public.access_can(t_a, 'accounting.create') AND public.access_can(t_a, 'access.manage') THEN passed := passed + 1;
+  ELSE failed := failed || E'\n- owner could not create in accounting or manage access in own company'; END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM public.tenant_members WHERE tenant_id = t_b AND user_id = owner_a) THEN
+    IF coalesce(public.access_can(t_b, 'accounting.view'), false) THEN failed := failed || E'\n- owner of company A can view company B';
+    ELSE passed := passed + 1; END IF;
+    IF public.access_me(t_b) IS NULL THEN passed := passed + 1;
+    ELSE failed := failed || E'\n- access_me returned permissions for a company the owner is not in'; END IF;
+  END IF;
+
+  -- ========== Employee (viewer) ==========
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', viewer, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  IF public.access_can(t_a, 'accounting.view') THEN passed := passed + 1;
+  ELSE failed := failed || E'\n- viewer could not view accounting'; END IF;
+  IF public.access_can(t_a, 'accounting.create') THEN failed := failed || E'\n- viewer could create in accounting'; ELSE passed := passed + 1; END IF;
+  IF public.access_can(t_a, 'accounting.approve') THEN failed := failed || E'\n- viewer could approve in accounting'; ELSE passed := passed + 1; END IF;
+  IF public.access_can(t_a, 'access.manage') THEN failed := failed || E'\n- viewer could manage access'; ELSE passed := passed + 1; END IF;
+  BEGIN PERFORM public.access_assign(t_a, viewer, (SELECT id FROM access.roles WHERE tenant_id = t_a LIMIT 1), NULL, false);
+    failed := failed || E'\n- viewer could give themselves a role';
+  EXCEPTION WHEN others THEN passed := passed + 1; END;
+
+  -- row level security: as the API role, the viewer only sees their own company's members
+  SET LOCAL ROLE authenticated;
+  SELECT count(*) INTO n FROM public.tenant_members WHERE tenant_id <> t_a;
+  RESET ROLE;
+  IF n = 0 THEN passed := passed + 1; ELSE failed := failed || format(E'\n- viewer could read %s membership rows of other companies', n); END IF;
+
+  -- ========== Staff self-service (My Work) ==========
+  SELECT e.tenant_id, e.user_id INTO emp FROM hr.employees e
+    JOIN public.tenant_members m ON m.tenant_id = e.tenant_id AND m.user_id = e.user_id LIMIT 1;
+  IF emp.user_id IS NOT NULL THEN
+    PERFORM set_config('request.jwt.claims', json_build_object('sub', emp.user_id, 'role', 'authenticated')::text, true);
+    IF (hr.my_work(emp.tenant_id) ->> 'employee')::boolean THEN passed := passed + 1;
+    ELSE failed := failed || E'\n- an employee got no My Work'; END IF;
+    PERFORM set_config('request.jwt.claims', json_build_object('sub', gen_random_uuid(), 'role', 'authenticated')::text, true);
+    IF (hr.my_work(emp.tenant_id) ->> 'employee')::boolean THEN failed := failed || E'\n- a stranger got someone''s My Work';
+    ELSE passed := passed + 1; END IF;
+  END IF;
+
+  -- ========== Customer portal ==========
+  PERFORM set_config('request.jwt.claims', '{"role":"anon"}', true);
+  SELECT x.id, x.tenant_id, coalesce(co.customer_id, ct.customer_id) AS cust INTO q
+    FROM crm.quotes x LEFT JOIN crm.companies co ON co.id = x.company_id LEFT JOIN crm.contacts ct ON ct.id = x.contact_id
+    WHERE x.status = 'sent' AND x.valid_until >= current_date AND coalesce(co.customer_id, ct.customer_id) IS NOT NULL LIMIT 1;
+  IF q.id IS NOT NULL THEN
+    INSERT INTO marketing.portal_settings(tenant_id, enabled) VALUES (q.tenant_id, true) ON CONFLICT (tenant_id) DO UPDATE SET enabled = true;
+    INSERT INTO marketing.portal_users(tenant_id, kind, customer_id, email, name, status)
+      VALUES (q.tenant_id, 'customer', q.cust, 'role-test-customer@example.com', 'Role Test Customer', 'active') RETURNING id INTO u;
+    INSERT INTO marketing.portal_sessions(tenant_id, user_id, token_hash, expires_at) VALUES (q.tenant_id, u, marketing.sha(tok_c), now() + interval '1 hour');
+    INSERT INTO marketing.portal_users(tenant_id, kind, customer_id, email, name, status)
+      VALUES (q.tenant_id, 'customer', (SELECT id FROM accounting.customers WHERE tenant_id = q.tenant_id AND id <> q.cust LIMIT 1),
+              'role-test-other@example.com', 'Role Test Other', 'active') RETURNING id INTO u;
+    INSERT INTO marketing.portal_sessions(tenant_id, user_id, token_hash, expires_at) VALUES (q.tenant_id, u, marketing.sha(tok_c2), now() + interval '1 hour');
+
+    SELECT EXISTS (SELECT 1 FROM json_array_elements(marketing.portal_quotes(tok_c)) e WHERE e ->> 'id' = q.id::text) INTO ok;
+    IF ok THEN passed := passed + 1; ELSE failed := failed || E'\n- customer could not see their own quote'; END IF;
+    SELECT EXISTS (SELECT 1 FROM json_array_elements(marketing.portal_quotes(tok_c2)) e WHERE e ->> 'id' = q.id::text) INTO ok;
+    IF ok THEN failed := failed || E'\n- another customer could see the quote'; ELSE passed := passed + 1; END IF;
+    BEGIN PERFORM marketing.portal_quote_decide(tok_c2, q.id, true, NULL); failed := failed || E'\n- another customer could accept the quote';
+    EXCEPTION WHEN others THEN passed := passed + 1; END;
+    PERFORM marketing.portal_quote_decide(tok_c, q.id, true, NULL);
+    IF (SELECT status FROM crm.quotes WHERE id = q.id) = 'accepted' THEN passed := passed + 1; ELSE failed := failed || E'\n- accepting a quote did not mark it accepted'; END IF;
+    BEGIN PERFORM marketing.portal_quote_decide(tok_c, q.id, false, NULL); failed := failed || E'\n- a quote could be answered twice';
+    EXCEPTION WHEN others THEN passed := passed + 1; END;
+    BEGIN PERFORM marketing.portal_supplier(tok_c); failed := failed || E'\n- a customer could open the supplier view';
+    EXCEPTION WHEN others THEN passed := passed + 1; END;
+  END IF;
+  BEGIN PERFORM marketing.portal_quotes(repeat('f', 64)); failed := failed || E'\n- a made-up portal session was accepted';
+  EXCEPTION WHEN others THEN passed := passed + 1; END;
+
+  -- ========== Supplier portal ==========
+  SELECT id, tenant_id, vendor_id INTO po FROM accounting.purchase_orders WHERE status = 'approved' AND supplier_confirmed_at IS NULL LIMIT 1;
+  IF po.id IS NOT NULL THEN
+    INSERT INTO marketing.portal_settings(tenant_id, enabled) VALUES (po.tenant_id, true) ON CONFLICT (tenant_id) DO UPDATE SET enabled = true;
+    INSERT INTO marketing.portal_users(tenant_id, kind, vendor_id, email, name, status)
+      VALUES (po.tenant_id, 'supplier', po.vendor_id, 'role-test-supplier@example.com', 'Role Test Supplier', 'active') RETURNING id INTO u;
+    INSERT INTO marketing.portal_sessions(tenant_id, user_id, token_hash, expires_at) VALUES (po.tenant_id, u, marketing.sha(tok_s), now() + interval '1 hour');
+
+    BEGIN PERFORM marketing.portal_po_confirm(tok_s, po.id, current_date - 1, NULL); failed := failed || E'\n- supplier could confirm with a past date';
+    EXCEPTION WHEN others THEN passed := passed + 1; END;
+    PERFORM marketing.portal_po_confirm(tok_s, po.id, current_date + 7, NULL);
+    IF (SELECT supplier_confirmed_at IS NOT NULL FROM accounting.purchase_orders WHERE id = po.id) THEN passed := passed + 1;
+    ELSE failed := failed || E'\n- confirming an order did not save'; END IF;
+    BEGIN PERFORM marketing.portal_po_confirm(tok_s, (SELECT id FROM accounting.purchase_orders WHERE vendor_id <> po.vendor_id AND status = 'approved' LIMIT 1), current_date + 7, NULL);
+      failed := failed || E'\n- supplier could confirm another supplier''s order';
+    EXCEPTION WHEN others THEN passed := passed + 1; END;
+    BEGIN PERFORM marketing.portal_quotes(tok_s); failed := failed || E'\n- a supplier could read customer quotes';
+    EXCEPTION WHEN others THEN passed := passed + 1; END;
+  END IF;
+
+  IF failed <> '' THEN
+    RAISE EXCEPTION 'ROLE TESTS FAILED (% passed):%', passed, failed;
+  END IF;
+  RAISE NOTICE 'ROLE TESTS: % passed', passed;
+END
+$tests$;
+
+ROLLBACK;
