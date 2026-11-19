@@ -3,7 +3,9 @@ import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import shopCss from '@/styles/shop.module.css';
-import ShopNav, { amount } from '@/components/ShopNav';
+import Stat from '@/components/ui/Stat';
+import { CompareBars } from '@/components/ui/DataViz';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { ScanWithCamera } from '@/components/BarcodeScanner';
 import { toast } from '@/components/Toast';
 import { LoadState, MethodSelect, QrCode, Tabs, when } from '@/components/SectorKit';
@@ -30,9 +32,19 @@ function ParkingApp() {
       <div className="page-head"><div><h1>Parking</h1><p className="muted">Print a QR ticket at entry, scan it at exit and take the fee. Monthly pass holders park free. Takings post to your books.</p></div></div>
       <LoadState error={error} data={data} reload={load} what="Parking">
         {data && <>
+          {data.lots.length > 0 && <Attention clear="Every car park has space and no pass ends this week." items={[
+            ...data.lots.filter((l: any) => l.capacity > 0 && l.inside / l.capacity >= 0.9).map((l: any) => ({ label: `${l.name} is ${l.inside >= l.capacity ? 'full' : 'almost full'} (${l.inside} of ${l.capacity})`, tone: l.inside >= l.capacity ? 'danger' as const : 'warn' as const })),
+            (() => { const n = data.passes.filter((p: any) => p.active && p.valid_to && new Date(p.valid_to).getTime() - Date.now() < 7 * 864e5).length; return n > 0 && { label: `${n} monthly ${n === 1 ? 'pass ends' : 'passes end'} within 7 days`, onClick: () => setView('passes'), cta: 'Renew', tone: 'warn' as const }; })()
+          ]} />}
+          {data.lots.length > 0 && (
+            <section className="card" aria-label="How full each car park is">
+              <h2 className={shopCss.title}>How full <span className="muted small">Cars inside now</span></h2>
+              <CompareBars rows={data.lots.map((l: any) => ({ label: `${l.name} · ${l.inside}/${l.capacity}`, pct: l.capacity ? (100 * l.inside) / l.capacity : 0, tone: l.capacity && l.inside / l.capacity >= 0.9 ? 'danger' : 'accent' }))} />
+            </section>
+          )}
           <div className="stats">
             {data.lots.map((l: any) => (
-              <div className="card" key={l.id}><span className="muted small">{l.name}</span><strong>{l.inside} / {l.capacity}</strong><span className="muted small">{Math.round((100 * l.inside) / l.capacity)}% full · today {amount(l.today_takings, data.currency)} from {l.today_exits} exits</span></div>
+              <Stat key={l.id} label={`${l.name} today`} value={amount(l.today_takings, data.currency)} note={`${l.today_exits} exits`} />
             ))}
           </div>
           {data.lots.length === 0 && <div className="card"><EmptyState compact icon="inbox" title="Add your car park first" line="Set the spaces and the tariff." action={data.can_manage ? { label: 'Add a car park', onClick: () => setView('lots') } : undefined} /></div>}

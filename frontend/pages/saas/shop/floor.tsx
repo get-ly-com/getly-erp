@@ -4,7 +4,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ErrorNotice from '@/components/ErrorNotice';
-import ShopNav, { amount, cents, printReceipt } from '@/components/ShopNav';
+import ShopNav, { Attention, amount, cents, printReceipt } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -75,6 +75,11 @@ function FloorApp() {
     <div className="stack">
       <ShopNav />
       {head}
+      <Attention clear="No table is waiting on its bill or on food that is ready." items={[
+        (counts.bill || 0) > 0 && { label: `${counts.bill} ${counts.bill === 1 ? 'table wants' : 'tables want'} the bill`, tone: 'danger' },
+        (() => { const n = data.areas.flatMap((a: any) => a.tables).filter((t: any) => t.ready > 0).length; return n > 0 && { label: `Food is ready for ${n} ${n === 1 ? 'table' : 'tables'}`, tone: 'warn' as const, href: '/saas/shop/kitchen', cta: 'Kitchen' }; })(),
+        !data.shift_open && { label: 'The till is closed, open it before taking payment', href: '/saas/shop/register', cta: 'Open', tone: 'warn' }
+      ]} />
       {!data.shift_open && <p className="notice">The till is closed. You can take orders, but open the till in <Link href="/saas/shop/register">Register</Link> before taking payment.</p>}
 
       {data.areas.length === 0
@@ -83,7 +88,7 @@ function FloorApp() {
           <section className="card">
             <div className={s.areas}>
               {data.areas.map((a: any) => (
-                <button key={a.id} type="button" className={a.id === current?.id ? 'primary' : ''} onClick={() => setArea(a.id)}>{a.name} <span className="muted small">{a.tables.length}</span></button>
+                <button key={a.id} type="button" aria-pressed={a.id === current?.id} className={a.id === current?.id ? 'primary' : ''} onClick={() => setArea(a.id)}>{a.name} <span className="muted small">{a.tables.length}</span></button>
               ))}
               {canEdit && <button type="button" className="small" onClick={() => setSetup('area')}>+ Area</button>}
             </div>

@@ -4,7 +4,7 @@ import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import shopCss from '@/styles/shop.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
-import ShopNav, { amount } from '@/components/ShopNav';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { downloadCsv, parseCsv } from '@/lib/csv';
@@ -71,6 +71,11 @@ function ChannelsApp() {
     <div className="stack">
       <ShopNav />
       {head}
+      <Attention clear="Every channel order came in and stock is up to date everywhere." items={[
+        ...channels.filter((c) => c.failed > 0).map((c) => ({ label: `${c.failed} ${c.name} ${c.failed === 1 ? 'order' : 'orders'} failed to come in`, tone: 'danger' as const, cta: 'Retry below' })),
+        ...channels.filter((c) => c.pending_push > 0).map((c) => ({ label: `${c.pending_push} stock ${c.pending_push === 1 ? 'change' : 'changes'} not pushed to ${c.name} yet`, tone: 'warn' as const })),
+        ...channels.filter((c) => Number(c.owed) > 0).map((c) => ({ label: `${c.name} owes you ${amount(c.owed, cur)}`, tone: 'warn' as const }))
+      ]} />
       <section className="card">
         {channels.length === 0
           ? <EmptyState compact title="No channels yet" line={data.is_admin ? 'Add the marketplaces and delivery apps you sell on.' : 'Ask an owner or admin to add the platforms you sell on.'}

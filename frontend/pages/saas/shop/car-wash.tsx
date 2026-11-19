@@ -3,7 +3,8 @@ import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import shopCss from '@/styles/shop.module.css';
-import ShopNav, { amount } from '@/components/ShopNav';
+import Stat from '@/components/ui/Stat';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { toast } from '@/components/Toast';
 import { LoadState, MethodSelect, Tabs } from '@/components/SectorKit';
 import { rpc } from '@/lib/db';
@@ -30,10 +31,15 @@ function CarWashApp() {
       <div className="page-head"><div><h1>Car wash</h1><p className="muted">Add each car to the queue, move it through the bays, then take payment or use the customer&rsquo;s punch card or membership. Payments go to the same accounts as the register.</p></div></div>
       <LoadState error={error} data={data} reload={load} what="Car wash">
         {data && <>
+          <Attention clear="No car is waiting to be picked up." items={[
+            data.queue.filter((q: any) => q.status === 'ready').length > 0 && { label: `${data.queue.filter((q: any) => q.status === 'ready').length} ready for pickup, take payment`, onClick: () => setView('queue'), cta: 'Queue', tone: 'warn' },
+            data.queue.filter((q: any) => q.status === 'waiting').length > 3 && { label: `${data.queue.filter((q: any) => q.status === 'waiting').length} cars waiting for a bay`, onClick: () => setView('queue'), cta: 'Queue', tone: 'danger' },
+            data.packages.length === 0 && { label: 'No wash packages yet, so cars can’t be added', onClick: () => setView('setup'), cta: 'Add one', tone: 'danger' }
+          ]} />
           <div className="stats">
-            <div className="card"><span className="muted small">In the queue</span><strong>{data.queue.filter((q: any) => q.status !== 'paid').length}</strong></div>
-            <div className="card"><span className="muted small">Cars done today</span><strong>{data.today_cars}</strong></div>
-            <div className="card"><span className="muted small">Taken today (not on cards)</span><strong>{amount(data.today_takings, data.currency)}</strong></div>
+            <Stat label="In the queue" value={data.queue.filter((q: any) => q.status !== 'paid').length} />
+            <Stat label="Cars done today" value={data.today_cars} />
+            <Stat label="Taken today" value={amount(data.today_takings, data.currency)} note="Not counting cards and memberships" />
           </div>
           <Tabs label="Car wash" value={view} onChange={setView} tabs={[['queue', 'Queue board'], ['cards', 'Cards and memberships'], ['setup', 'Packages and plans']]} />
           {view === 'queue' && <Queue data={data} onDone={load} />}
