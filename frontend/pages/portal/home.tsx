@@ -37,7 +37,7 @@ async function post(body: Record<string, unknown>) {
 }
 
 const CUSTOMER_TABS = ['Overview', 'Quotes', 'Invoices', 'Statement', 'Payments', 'Help'] as const;
-const SUPPLIER_TABS = ['Overview', 'Orders', 'Bills', 'Payments', 'Your details'] as const;
+const SUPPLIER_TABS = ['Overview', 'Orders', 'Requests for quotes', 'Bills', 'Payments', 'Your details'] as const;
 
 const invoiceBadge = (i: Invoice) => (i.status === 'paid' ? ['paid', 'Paid'] : i.overdue ? ['overdue', 'Overdue'] : i.status === 'partial' ? ['partial', 'Part paid'] : ['sent', 'Open']);
 
@@ -323,6 +323,7 @@ function Supplier({ me, tab, onError }: { me: Me; tab: string; onError: (e: any)
   const load = () => get('supplier').then(setData, onError);
   useEffect(() => { load(); }, []);
   if (tab === 'Payments') return <Payments onError={onError} />;
+  if (tab === 'Requests for quotes') return <Rfqs onError={onError} />;
   if (!data) return <section className="card"><SkeletonTable rows={4} columns={5} /></section>;
   const bills: any[] = data.bills;
   const orders: any[] = data.orders;
@@ -332,7 +333,7 @@ function Supplier({ me, tab, onError }: { me: Me; tab: string; onError: (e: any)
       <thead><tr><th>Bill</th><th>Your ref</th><th>Due</th><th>Status</th><th className="num">Amount</th><th className="num">Still to be paid</th></tr></thead>
       <tbody>{rows.map((b) => (
         <tr key={b.id}><td><strong>{b.number}</strong>{b.po && <div className="muted small">Order {b.po}</div>}</td><td>{b.vendor_ref || '-'}</td><td>{dayText(b.due)}</td>
-          <td><span className={`badge ${b.status === 'paid' ? 'paid' : b.status === 'partial' ? 'partial' : 'pending'}`}>{b.status === 'paid' ? 'Paid' : b.status === 'partial' ? 'Part paid' : 'Waiting for payment'}</span></td>
+          <td><span className={`badge ${b.status === 'paid' ? 'paid' : b.status === 'partial' ? 'partial' : b.status === 'checking' ? 'scheduled' : 'pending'}`}>{b.status === 'paid' ? 'Paid' : b.status === 'partial' ? 'Part paid' : b.status === 'checking' ? 'Received, being checked' : 'Waiting for payment'}</span></td>
           <td className="num">{moneyText(b.amount, b.currency)}</td><td className="num">{b.balance > 0 ? moneyText(b.balance, b.currency) : '-'}</td></tr>
       ))}</tbody>
     </table></div>
@@ -363,7 +364,10 @@ function Supplier({ me, tab, onError }: { me: Me; tab: string; onError: (e: any)
                 <td><span className={`badge ${o.status === 'billed' ? 'paid' : o.status === 'pending' ? 'pending' : o.confirmed_at ? 'paid' : 'scheduled'}`}>
                   {o.status === 'billed' ? 'Billed' : o.status === 'pending' ? 'Waiting for approval' : o.status === 'approved' ? (o.confirmed_at ? 'Confirmed' : 'Please confirm') : o.status}</span></td>
                 <td className="num">{moneyText(o.amount, o.currency)}</td>
-                <td className="row-actions">{o.status === 'approved' && !o.confirmed_at && !me.preview && <ConfirmOrder order={o} onDone={load} onError={onError} />}</td></tr>
+                <td className="row-actions">
+                  {o.status === 'approved' && !o.confirmed_at && !me.preview && <ConfirmOrder order={o} onDone={load} onError={onError} />}
+                  {o.billable && !me.preview && <SendBill order={o} onDone={load} onError={onError} />}
+                </td></tr>
             ))}</tbody>
           </table></div>
         )}
@@ -371,6 +375,61 @@ function Supplier({ me, tab, onError }: { me: Me; tab: string; onError: (e: any)
     );
   }
   return <Details me={me} vendor={data.vendor} onSaved={load} />;
+}
+
+// Supplier sends their invoice for an approved order. It becomes a draft bill the company checks and posts.
+function SendBill({ order, onDone, onError }: { order: any; onDone: () => void; onError: (e: any) => void }) {
+  const todayText = new Date().toISOString().slice(0, 10);
+  const [open, setOpen] = useState(false);
+  const [ref, setRef] = useState('');
+  const [date, setDate] = useState(todayText);
+  const [busy, setBusy] = useState(false);
+  if (!open) return <button className="small ghost" onClick={() => setOpen(true)}>Send bill</button>;
+  const send = async (event: FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    try {
+      const r: any = await post({ action: 'bill', id: order.id, ref, date });
+      toast.success(`Bill sent for ${moneyText(r?.amount ?? order.amount, order.currency)}. We'll check it against the order.`);
+      onDone();
+    } catch (err) { onError(err); setBusy(false); }
+  };
+  return (
+    <form onSubmit={send} style={{ display: 'flex', gap: 6, alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+      <label className="small">Your invoice no. <input required maxLength={60} value={ref} onChange={(e) => setRef(e.target.value)} style={{ width: 110 }} /></label>
+      <label className="small">Date <input type="date" required max={todayText} value={date} onChange={(e) => setDate(e.target.value)} /></label>
+      <span className="muted small">{moneyText(order.amount, order.currency)}</span>
+      <button className="small primary always" disabled={busy}>Send</button>
+    </form>
+  );
+}
+
+// Requests for quotes sent to this supplier; each opens the quote form for that request
+function Rfqs({ onError }: { onError: (e: any) => void }) {
+  const [rows, setRows] = useState<any[] | null>(null);
+  useEffect(() => { get<any[]>('rfqs').then(setRows, onError); }, []);
+  const label: Record<string, [string, string]> = { open: ['pending', 'Open'], won: ['paid', 'You won this'], closed: ['scheduled', 'Closed'] };
+  return (
+    <section className="card">
+      {!rows ? <SkeletonTable rows={4} columns={5} /> : rows.length === 0 ? <EmptyState compact icon="quote" title="No requests for quotes yet" /> : (
+        <div className="table-wrap"><table>
+          <thead><tr><th>Request</th><th>Reply by</th><th>Status</th><th>Your quote</th><th /></tr></thead>
+          <tbody>{rows.map((r) => {
+            const [badge, text] = label[r.status] || ['pending', r.status];
+            return (
+              <tr key={r.link}>
+                <td className="wrap"><strong>{r.number}</strong> {r.title}</td>
+                <td>{dayText(r.due)}</td>
+                <td><span className={`badge ${badge}`}>{text}</span></td>
+                <td>{r.quoted ? (r.total != null ? `Sent · ${r.total}` : 'Sent') : <span className="muted">Not sent</span>}</td>
+                <td className="row-actions"><Link className={`button small ${r.open ? 'primary always' : 'ghost'}`} href={r.link}>{r.open ? (r.quoted ? 'Change quote' : 'Quote') : 'View'}</Link></td>
+              </tr>
+            );
+          })}</tbody>
+        </table></div>
+      )}
+    </section>
+  );
 }
 
 // Supplier confirms an approved order and the day they'll deliver it

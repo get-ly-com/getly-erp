@@ -148,6 +148,16 @@ BEGIN
     EXCEPTION WHEN others THEN passed := passed + 1; END;
     BEGIN PERFORM marketing.portal_quotes(tok_s); failed := failed || E'\n- a supplier could read customer quotes';
     EXCEPTION WHEN others THEN passed := passed + 1; END;
+    -- bills sent from the portal (migration 481): draft only, once per order
+    IF NOT EXISTS (SELECT 1 FROM accounting.bills WHERE po_id = po.id AND status <> 'void') THEN
+      PERFORM marketing.portal_submit_bill(tok_s, po.id, 'ROLE-TEST-INV', current_date, NULL);
+      IF (SELECT status FROM accounting.bills WHERE po_id = po.id AND vendor_ref = 'ROLE-TEST-INV') = 'draft' THEN passed := passed + 1;
+      ELSE failed := failed || E'\n- a portal bill was not saved as a draft'; END IF;
+      BEGIN PERFORM marketing.portal_submit_bill(tok_s, po.id, 'ROLE-TEST-INV-2', current_date, NULL); failed := failed || E'\n- a second portal bill was accepted for one order';
+      EXCEPTION WHEN others THEN passed := passed + 1; END;
+    END IF;
+    BEGIN PERFORM marketing.portal_rfqs(tok_c); failed := failed || E'\n- a customer could list requests for quotes';
+    EXCEPTION WHEN others THEN passed := passed + 1; END;
   END IF;
 
   -- ========== Industry record screens (per-screen permissions, migration 478) ==========

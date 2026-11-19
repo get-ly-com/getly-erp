@@ -26,6 +26,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   } else if (what === 'statement') result = await serverRpc('portal_statement', { p_session: session, p_from: day(req.query.from), p_to: day(req.query.to) });
   else if (what === 'payments') result = await serverRpc('portal_payments', { p_session: session });
   else if (what === 'tickets') result = await serverRpc('portal_tickets', { p_session: session });
+  else if (what === 'rfqs') result = await serverRpc('portal_rfqs', { p_session: session });
   else if (what === 'quotes') result = await serverRpc('portal_quotes', { p_session: session });
   else if (what === 'supplier') result = await serverRpc('portal_supplier', { p_session: session });
   else return res.status(404).json({ error: 'Not found' });

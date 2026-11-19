@@ -34,6 +34,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (!UUID.test(String(body.id || ''))) return res.status(400).json({ error: 'Order not found' });
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(body.promised || ''))) return res.status(400).json({ error: 'Choose the date you will deliver' });
     result = await serverRpc('portal_po_confirm', { p_session: session, p_po: body.id, p_promised: body.promised, p_note: text(body.note, 1000) });
+  } else if (body.action === 'bill') {
+    // Suppliers: send their invoice for an approved order; it arrives as a draft bill for staff to check
+    if (!UUID.test(String(body.id || ''))) return res.status(400).json({ error: 'Order not found' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(body.date || ''))) return res.status(400).json({ error: 'Enter the invoice date' });
+    result = await serverRpc('portal_submit_bill', { p_session: session, p_po: body.id, p_vendor_ref: text(body.ref, 60), p_bill_date: body.date, p_note: text(body.note, 1000) });
   } else {
     return res.status(400).json({ error: 'Unknown action' });
   }
