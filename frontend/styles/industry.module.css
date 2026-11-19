@@ -1,13 +1,13 @@
 .box { display: grid; gap: var(--s-3); padding: 16px 18px; margin: 0 0 var(--s-5); border: 1px solid var(--border); border-radius: var(--r-lg, 12px); background: var(--surface, transparent); }
 .box:has(> div:first-child > strong) { grid-template-columns: 1fr auto; align-items: center; }
-.head { display: flex; justify-content: space-between; align-items: start; gap: var(--s-3); }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-3); }
 .title { margin: 0; font-size: var(--text-lg, 18px); }
 .muted { margin: 0; color: var(--text-2); font-size: var(--text-sm, 13px); }
 .bar { height: 6px; border-radius: 99px; background: var(--sunken); overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--good); transition: width var(--dur-2, .15s) ease; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.steps label { display: flex; gap: 8px; align-items: start; cursor: pointer; }
-.step { display: flex; gap: 8px; align-items: start; }
+.steps label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.step { display: flex; gap: 8px; align-items: flex-start; }
 .step input { margin-top: 3px; }
 .step a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
 .step a:hover { text-decoration-color: currentColor; }

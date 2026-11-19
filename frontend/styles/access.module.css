@@ -49,7 +49,7 @@
 .section { display: grid; gap: var(--s-3); }
 .section + .section { margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--border); }
 .section h2 { margin: 0; font-size: var(--text-lg); }
-.row { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: end; }
+.row { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: flex-end; }
 .row label { flex: 1 1 160px; }
 
 /* QR codes must stay dark-on-white to scan, in either theme */
