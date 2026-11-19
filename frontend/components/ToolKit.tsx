@@ -4,26 +4,33 @@ import { toast } from '@/components/Toast';
 import { parseCsv } from '@/lib/csv';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { NoMatch, RowSearch, kitTable, useRowSearch } from '@/components/KitTableSearch';
 
 // Small shared pieces for the sector "more tools" pages: a plain table, a button that opens a form, and a CSV import.
 
-export type Col = [key: string, label: string, render?: (row: any) => ReactNode];
+// `hidePhone: true` hides a low-value column on phones.
+export type Col = [key: string, label: string, render?: (row: any) => ReactNode, hidePhone?: boolean];
 
-export function Table({ rows, cols, empty, actions }: { rows: any[]; cols: Col[]; empty: string; actions?: (row: any) => ReactNode }) {
+export function Table({ rows, cols, empty, actions, search }: { rows: any[]; cols: Col[]; empty: string; actions?: (row: any) => ReactNode; search?: string }) {
+  const { q, setQ, shown } = useRowSearch(rows, !!search);
   if (!rows?.length) return <p className="muted">{empty}</p>;
+  const hide = (h?: boolean) => (h ? kitTable.hidePhone : undefined);
   return (
     <div className="table-wrap">
-      <table>
-        <thead><tr>{cols.map(([k, l]) => <th key={k}>{l}</th>)}{actions && <th />}</tr></thead>
+      {search && <RowSearch label={search} q={q} setQ={setQ} shown={shown.length} total={rows.length} />}
+      {shown.length === 0 ? <NoMatch onClear={() => setQ('')} /> : (
+      <table className={kitTable.table}>
+        <thead><tr>{cols.map(([k, l, , h]) => <th key={k} scope="col" className={hide(h)}>{l}</th>)}{actions && <th scope="col"><span className="sr-only">Actions</span></th>}</tr></thead>
         <tbody>
-          {rows.map((r, i) => (
+          {shown.map((r, i) => (
             <tr key={r.id || r.value || i}>
-              {cols.map(([k, , render]) => <td key={k}>{render ? render(r) : fmt(r[k])}</td>)}
+              {cols.map(([k, , render, h]) => <td key={k} className={hide(h)}>{render ? render(r) : fmt(r[k])}</td>)}
               {actions && <td style={{ whiteSpace: 'nowrap' }}>{actions(r)}</td>}
             </tr>
           ))}
         </tbody>
       </table>
+      )}
     </div>
   );
 }

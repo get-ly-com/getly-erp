@@ -1,6 +1,8 @@
 import { ReactNode, useCallback, useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
+import EmptyState from '@/components/EmptyState';
+import { NoMatch, RowSearch, kitTable, useRowSearch } from '@/components/KitTableSearch';
 
 // Small shared pieces for the industry tool pages (hotel chain, media, telecom).
 
@@ -41,20 +43,32 @@ export function Tabs({ tabs, value, onChange, label }: { tabs: [string, string][
   );
 }
 
-export type Column = { label: string; render: (row: any) => ReactNode; right?: boolean };
+export type Column = { label: string; render: (row: any) => ReactNode; right?: boolean; hidePhone?: boolean };
 
-export function Table({ columns, rows, empty }: { columns: Column[]; rows: any[]; empty: string }) {
-  if (!rows || rows.length === 0) return <div className="card"><p className="muted">{empty}</p></div>;
+export function Table({ columns, rows, empty, emptyAction, search }: {
+  columns: Column[]; rows: any[]; empty: string; search?: string;
+  emptyAction?: { label: string; onClick?: () => void; href?: string };
+}) {
+  const { q, setQ, shown } = useRowSearch(rows, !!search);
+  if (!rows || rows.length === 0) {
+    return emptyAction
+      ? <div className="card"><EmptyState compact title={empty} action={emptyAction} /></div>
+      : <div className="card"><p className="muted">{empty}</p></div>;
+  }
+  const hide = (c: Column) => (c.hidePhone ? kitTable.hidePhone : undefined);
   return (
     <div className="card table-wrap">
-      <table>
-        <thead><tr>{columns.map((c) => <th key={c.label} style={c.right ? { textAlign: 'right' } : undefined}>{c.label}</th>)}</tr></thead>
+      {search && <RowSearch label={search} q={q} setQ={setQ} shown={shown.length} total={rows.length} />}
+      {shown.length === 0 ? <NoMatch onClear={() => setQ('')} /> : (
+      <table className={kitTable.table}>
+        <thead><tr>{columns.map((c) => <th key={c.label} scope="col" className={hide(c)} style={c.right ? { textAlign: 'right' } : undefined}>{c.label}</th>)}</tr></thead>
         <tbody>
-          {rows.map((row, i) => (
-            <tr key={row.id || i}>{columns.map((c) => <td key={c.label} style={c.right ? { textAlign: 'right' } : undefined}>{c.render(row)}</td>)}</tr>
+          {shown.map((row, i) => (
+            <tr key={row.id || i}>{columns.map((c) => <td key={c.label} className={hide(c)} style={c.right ? { textAlign: 'right' } : undefined}>{c.render(row)}</td>)}</tr>
           ))}
         </tbody>
       </table>
+      )}
     </div>
   );
 }

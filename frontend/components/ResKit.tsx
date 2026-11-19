@@ -5,6 +5,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { NoMatch, RowSearch, kitTable, useRowSearch } from '@/components/KitTableSearch';
 
 // Small building blocks shared by the energy, oil and gas, mining and resource report pages.
 
@@ -16,10 +17,12 @@ export const pct = (v: any) => (v === null || v === undefined ? '—' : `${qty(v
 
 export function useOverview(schema: string, fn: string, params: Record<string, unknown> = {}) {
   const [data, setData] = useState<any>(null);
+  const [error, setError] = useState('');
   const key = JSON.stringify(params);
-  const reload = () => rpc(schema, fn, params).then(setData).catch((err) => { toast.error(err.message); setData((d: any) => d || {}); });
+  // On failure `data` still falls back to {} so older pages keep rendering; newer pages show `error` with a retry.
+  const reload = () => rpc(schema, fn, params).then((d) => { setError(''); setData(d); }).catch((err) => { setError(err.message || 'Could not load'); toast.error(err.message); setData((d: any) => d || {}); });
   useEffect(() => { reload(); }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
-  return { data, reload };
+  return { data, error, reload };
 }
 
 // Runs one action, shows the result or the error in plain words, then reloads.
@@ -45,9 +48,12 @@ export function Tabs<T extends string>({ tabs, tab, setTab, label }: { tabs: [T,
   );
 }
 
-export type Col = [string, (row: any) => ReactNode, ('right' | 'left')?];
+// Fourth item `true` hides that column on phones (keep the name, the key number and the status visible).
+export type Col = [string, (row: any) => ReactNode, ('right' | 'left')?, boolean?];
 
-export function Table({ title, rows, cols, empty, actions, children }: { title?: string; rows: any[] | undefined; cols: Col[]; empty?: string; actions?: ReactNode; children?: ReactNode }) {
+export function Table({ title, rows, cols, empty, actions, children, search }: { title?: string; rows: any[] | undefined; cols: Col[]; empty?: string; actions?: ReactNode; children?: ReactNode; search?: string }) {
+  const { q, setQ, shown } = useRowSearch(rows, !!search);
+  const hide = (h?: boolean) => (h ? kitTable.hidePhone : undefined);
   return (
     <div className="card table-wrap">
       {(title || actions) && (
@@ -57,13 +63,15 @@ export function Table({ title, rows, cols, empty, actions, children }: { title?:
         </div>
       )}
       {children}
+      {search && rows && rows.length > 0 && <RowSearch label={search} q={q} setQ={setQ} shown={shown!.length} total={rows.length} />}
       {!rows ? <SkeletonTable rows={3} columns={cols.length} />
         : rows.length === 0 ? <p className="muted">{empty || 'Nothing here yet.'}</p>
+        : shown!.length === 0 ? <NoMatch onClear={() => setQ('')} />
         : (
-          <table>
-            <thead><tr>{cols.map(([l, , a], i) => <th key={i} style={a === 'right' ? { textAlign: 'right' } : undefined}>{l}</th>)}</tr></thead>
-            <tbody>{rows.map((r, i) => (
-              <tr key={r.id || i}>{cols.map(([, f, a], j) => <td key={j} style={a === 'right' ? { textAlign: 'right' } : undefined}>{f(r)}</td>)}</tr>
+          <table className={kitTable.table}>
+            <thead><tr>{cols.map(([l, , a, h], i) => <th key={i} scope="col" className={hide(h)} style={a === 'right' ? { textAlign: 'right' } : undefined}>{l}</th>)}</tr></thead>
+            <tbody>{shown!.map((r, i) => (
+              <tr key={r.id || i}>{cols.map(([, f, a, h], j) => <td key={j} className={hide(h)} style={a === 'right' ? { textAlign: 'right' } : undefined}>{f(r)}</td>)}</tr>
             ))}</tbody>
           </table>
         )}
