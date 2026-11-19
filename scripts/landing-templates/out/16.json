@@ -1,0 +1,5227 @@
+{
+ "administrative_16.business_administration.business_registration": [
+  {
+   "key": "register_company",
+   "goal": "Start a company registration",
+   "title": "Register your company without the paperwork maze",
+   "description": "We prepare and file your company registration, trade name and licence application so you can open for business sooner. Tell us your plan and get a clear checklist.",
+   "thanks": "Thanks. We will review your business activity and reply [within 1 working day] with the legal form we suggest, the documents you need and the fee for your case. Keep your ID copies ready.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Open your company with every form filed right the first time",
+     "text": "For founders and owners setting up a new company or branch. We handle name reservation, filing and licence steps, and you get a fixed fee before we start.",
+     "button": "Start my registration"
+    },
+    {
+     "type": "text",
+     "heading": "Why registering a company drags on",
+     "text": "You fill in a form, then learn the activity code is wrong, the name is taken or a document needs attesting. Each rejection costs another week.\n\nOffices give different answers, and nobody tells you what comes after the certificate: tax number, bank account, visas."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "The right legal form from day one",
+       "text": "We compare sole trader, partnership and limited company options against your activity, partners and liability."
+      },
+      {
+       "title": "A name that clears on the first try",
+       "text": "We search the register and reserve your trade name before anything is filed."
+      },
+      {
+       "title": "One checklist, no guessing",
+       "text": "You get the exact list of documents, attestations and signatures your file needs."
+      },
+      {
+       "title": "Licence and tax set up together",
+       "text": "We line up the trade licence, tax registration and chamber membership in the same run."
+      },
+      {
+       "title": "Updates at every stage",
+       "text": "You see where your file sits, from submission to certificate."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your activity, partners and where you want to operate."
+      },
+      {
+       "title": "Get your plan and fee",
+       "text": "We reply with the legal form, document list and a fixed fee."
+      },
+      {
+       "title": "Receive your certificate",
+       "text": "We file, follow up with the authority and hand over your registration documents."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show founders you get files through",
+     "text": "Add 2-3 short quotes from business owners you registered, with first name and trade, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "Government fees depend on the legal form and activity. Our fee is [your fee range]. You get the full total in writing before we file."
+      },
+      {
+       "title": "How long does registration take?",
+       "text": "Most files take [your typical timeframe]. Attestations or special approvals can add time, and we tell you upfront when they apply."
+      },
+      {
+       "title": "Can you register a company if I live abroad?",
+       "text": "Often yes, using a power of attorney. We confirm what your case needs on the first call."
+      },
+      {
+       "title": "What do I need to send you?",
+       "text": "Usually ID copies of owners and managers, proof of address and your business activity. We send the exact list."
+      },
+      {
+       "title": "Do you help after registration?",
+       "text": "Yes, we can set up your tax number, bank account introduction and annual renewals."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "We file in [your cities or free zones]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide later",
+     "text": "Getting your plan and fee costs nothing and commits you to nothing. We reply [within 1 working day].",
+     "button": "Start my registration"
+    },
+    {
+     "type": "form",
+     "heading": "Get your registration plan and fixed fee",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Start my registration",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_administration.co_working_spaces": [
+  {
+   "key": "book_tour",
+   "goal": "Book a tour of the space",
+   "title": "A desk that works for you, on terms that bend",
+   "description": "Hot desks, fixed desks and private offices with flexible terms. Book a tour, try the space and see the meeting rooms before you commit.",
+   "thanks": "Thanks. We will confirm your tour time [within a few hours]. Bring your laptop: you can work from a desk for the rest of the day at no charge.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Leave the kitchen table for a desk that helps you focus",
+     "text": "For freelancers, remote staff and small teams who need a real place to work. Book a tour and work a day here free, no card needed.",
+     "button": "Book my tour"
+    },
+    {
+     "type": "text",
+     "heading": "The trouble with working from home and cafes",
+     "text": "At home the day blurs into chores and calls get interrupted. Cafes are loud, the wifi drops and there is nowhere to take a client.\n\nA traditional office lease locks you in for years and asks for a big deposit before you have a team to fill it."
+    },
+    {
+     "type": "features",
+     "heading": "Why people move in",
+     "items": [
+      {
+       "title": "Quiet when you need it",
+       "text": "Phone booths and focus zones keep calls and deep work separate from the social space."
+      },
+      {
+       "title": "Rooms for client meetings",
+       "text": "Book a meeting room by the hour and host clients at a proper address."
+      },
+      {
+       "title": "Terms that follow your growth",
+       "text": "Move from a hot desk to a fixed desk or private office without a new lease."
+      },
+      {
+       "title": "Business address and mail",
+       "text": "Use our address for registration and let reception sign for your post."
+      },
+      {
+       "title": "People to work beside",
+       "text": "Meet other founders at [your community events] without leaving the building."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Pick a tour time",
+       "text": "Send the form with the day you want to visit."
+      },
+      {
+       "title": "See the space",
+       "text": "We show you desks, rooms, kitchen and access, then you work a day here."
+      },
+      {
+       "title": "Choose your plan",
+       "text": "Pick the desk or office that fits and get your access card."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let members show the place",
+     "text": "Add photos of the space at busy times, 2-3 quotes from members with first name and job, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a desk cost?",
+       "text": "Plans start at [your hot desk price] per month. Fixed desks and offices are priced by size."
+      },
+      {
+       "title": "What are the opening hours?",
+       "text": "Members get access [your access hours]. Reception is staffed [your reception hours]."
+      },
+      {
+       "title": "How long is the commitment?",
+       "text": "Desk plans run [month to month]. Private offices usually have [your minimum term]."
+      },
+      {
+       "title": "Is internet and coffee included?",
+       "text": "Plans include [your included items, such as wifi, printing and coffee]."
+      },
+      {
+       "title": "Can I bring my team?",
+       "text": "Yes. We can hold desks together or set up a private office for [your team sizes]."
+      },
+      {
+       "title": "Is there parking?",
+       "text": "[Your parking and transport details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Visiting costs you nothing",
+     "text": "The tour and your trial day are free, with no card and no sign-up pressure. We confirm your slot [within a few hours].",
+     "button": "Book my tour"
+    },
+    {
+     "type": "form",
+     "heading": "Book a tour and a free day at a desk",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my tour",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_administration.corporate_secretarial_services": [
+  {
+   "key": "get_quote",
+   "goal": "Request a company secretary quote",
+   "title": "Company secretarial support that keeps your filings on time",
+   "description": "Statutory registers, board minutes, annual returns and filing deadlines handled for your company. Request a fixed yearly quote.",
+   "thanks": "Thanks. We will review your company details and reply [within 1 working day] with a yearly quote and a list of any filings that look overdue.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Never miss an annual return or board resolution again",
+     "text": "For directors of private companies who want filings, registers and minutes kept in order. Get a fixed yearly fee with no charge per reminder.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Where company records go wrong",
+     "text": "Annual returns, director changes and share transfers each have their own deadline, and a late one can mean a penalty or a strike-off notice.\n\nMinutes get written months later, registers live in a drawer, and when a bank or investor asks for them, nobody can find the latest version."
+    },
+    {
+     "type": "features",
+     "heading": "What we take off your desk",
+     "items": [
+      {
+       "title": "A filing calendar for your company",
+       "text": "We track every statutory deadline and file before it falls due."
+      },
+      {
+       "title": "Registers kept current",
+       "text": "Members, directors and charges registers are updated each time something changes."
+      },
+      {
+       "title": "Board meetings documented",
+       "text": "We draft notices, resolutions and minutes in the format your registry expects."
+      },
+      {
+       "title": "Share changes done properly",
+       "text": "Allotments and transfers are recorded and filed with the right forms."
+      },
+      {
+       "title": "Records ready for due diligence",
+       "text": "Banks, auditors and investors get a clean pack on request."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your company name, number and what you need."
+      },
+      {
+       "title": "Get your yearly quote",
+       "text": "We check your public record and reply with a fixed fee."
+      },
+      {
+       "title": "We take over the calendar",
+       "text": "We collect your records and file each item as it falls due."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show directors you are reliable",
+     "text": "Add 2-3 quotes from directors you support, with first name and company type, and [your professional membership].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost per year?",
+       "text": "Fees depend on company size and activity. Typical clients pay [your fee range]. You get a fixed quote first."
+      },
+      {
+       "title": "We are behind on filings. Can you help?",
+       "text": "Yes. We list what is overdue and help you catch up, though late penalties from the registry may still apply."
+      },
+      {
+       "title": "Do you act as named company secretary?",
+       "text": "Where the law allows, [your qualifications] staff can be appointed. We confirm on the call."
+      },
+      {
+       "title": "Can you take over from our current provider?",
+       "text": "Yes. We request your records and handle the handover."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out where you stand, free",
+     "text": "The quote and filing check commit you to nothing. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a fixed yearly quote for your company records",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_administration.corporate_support": [
+  {
+   "key": "book_call",
+   "goal": "Book a support scoping call",
+   "title": "Admin, compliance and office support for growing companies",
+   "description": "One partner for the admin work that slows your team down: compliance, contracts, renewals, office running. Book a scoping call.",
+   "thanks": "Thanks. We will email you [within 1 working day] to set a short call. Have a list of the admin tasks that take your team the most time.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Give your team back the hours lost to admin",
+     "text": "For founders and operations managers at growing companies. We take on the recurring admin so your staff can do the work they were hired for.",
+     "button": "Book my call"
+    },
+    {
+     "type": "text",
+     "heading": "Why admin keeps landing on the wrong desk",
+     "text": "Licence renewals, insurance, supplier contracts and office issues end up with whoever is free, usually someone senior. Things get missed when they go on leave.\n\nHiring a full admin team is a big fixed cost, and freelancers only cover one piece of the puzzle."
+    },
+    {
+     "type": "features",
+     "heading": "What you can hand over",
+     "items": [
+      {
+       "title": "Renewals tracked for you",
+       "text": "Licences, leases, insurance and subscriptions are logged with reminders well before expiry."
+      },
+      {
+       "title": "Contracts kept in one place",
+       "text": "Supplier and client agreements are filed, indexed and flagged before notice dates."
+      },
+      {
+       "title": "Office issues handled",
+       "text": "Facilities, supplies and vendor calls go to us, not your managers."
+      },
+      {
+       "title": "Monthly admin report",
+       "text": "You see what was done, what is due and what needs your sign-off."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a call",
+       "text": "Send the form and tell us where admin hurts."
+      },
+      {
+       "title": "Agree the scope",
+       "text": "We list the tasks we take on and give you a monthly fee."
+      },
+      {
+       "title": "Hand over the work",
+       "text": "We start with a handover period and run the work from then on."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show proof of steady support",
+     "text": "Add 2-3 quotes from operations leads you support, with first name and company size, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "Usually a monthly fee based on scope, from [your starting fee]. You see it before you sign."
+      },
+      {
+       "title": "Do you work on site?",
+       "text": "We work [remote, on site or both] in [your area]."
+      },
+      {
+       "title": "Can we start small?",
+       "text": "Yes. Many clients begin with renewals and contracts, then add tasks."
+      },
+      {
+       "title": "What if we want to stop?",
+       "text": "Contracts run [your notice period]. We hand back all files when you leave."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call costs nothing",
+     "text": "No obligation and no sales pitch, just a look at what you could hand over. We reply [within 1 working day].",
+     "button": "Book my call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a call to scope your admin support",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_administration.document_management": [
+  {
+   "key": "get_quote",
+   "goal": "Request a document scanning and filing quote",
+   "title": "Paper records scanned, indexed and easy to find",
+   "description": "We collect, scan, index and store your company records, and securely shred what you no longer need. Get a quote based on your boxes.",
+   "thanks": "Thanks. We will reply [within 1 working day] with questions about volume and access, then send a quote. A rough box or cabinet count helps.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Find any document in seconds instead of digging through boxes",
+     "text": "For offices sitting on cabinets and archive boxes. We scan, index and store your records with secure pickup, and quote per box before we touch anything.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Living with paper archives",
+     "text": "Records fill rooms you pay rent for, and finding one contract means a morning in the storeroom. When staff leave, nobody knows the filing system.\n\nAuditors and regulators expect documents on request, and a leak or flood can wipe out years of records with no copy."
+    },
+    {
+     "type": "features",
+     "heading": "What changes",
+     "items": [
+      {
+       "title": "Search by name, date or number",
+       "text": "Each file is indexed with the fields your team searches by."
+      },
+      {
+       "title": "Pickup from your office",
+       "text": "We collect boxes in sealed containers with a signed transfer list."
+      },
+      {
+       "title": "Keep what you must, shred the rest",
+       "text": "We sort by retention period and destroy expired paper with a destruction record."
+      },
+      {
+       "title": "Off-site storage for originals",
+       "text": "Originals you must keep go to [your storage facility] and come back on request."
+      },
+      {
+       "title": "Access control on the scans",
+       "text": "Only the staff you name can see sensitive folders."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us roughly how many boxes and what kind of records."
+      },
+      {
+       "title": "Get your quote",
+       "text": "We may visit to sample the files, then quote per box or page."
+      },
+      {
+       "title": "We collect and scan",
+       "text": "Records are picked up, scanned, indexed and delivered to your system."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show records are safe with you",
+     "text": "Add 2-3 quotes from office managers you scanned for, with first name and sector, and [your security standard] if you hold one.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is pricing worked out?",
+       "text": "By box, page or file, from [your rate]. Stapled, bound or fragile paper may cost more."
+      },
+      {
+       "title": "How long does a project take?",
+       "text": "It depends on volume. We give you a timeline with the quote."
+      },
+      {
+       "title": "Can we get a file back during the project?",
+       "text": "Yes, on request we scan it first and send it [within your turnaround]."
+      },
+      {
+       "title": "Who sees our documents?",
+       "text": "Only vetted staff at [your facility], under a signed confidentiality agreement."
+      },
+      {
+       "title": "What format do we get?",
+       "text": "Searchable PDF or the format your system needs, with an index file."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote is free",
+     "text": "No obligation, and we only collect boxes after you agree the price. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote to scan and organise your records",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_administration.government_transaction_services": [
+  {
+   "key": "start_application",
+   "goal": "Start a government application",
+   "title": "Government applications, renewals and approvals handled for you",
+   "description": "Licence renewals, permits, attestations and ministry approvals submitted and followed up for you. Tell us the transaction and get a fee and document list.",
+   "thanks": "Thanks. We will reply [within 1 working day] with the documents this transaction needs, the expected time and our fee. Nothing is submitted until you approve.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Skip the queues and the rejected forms at government offices",
+     "text": "For residents and businesses with a renewal, permit or approval to get through. We prepare the file, submit it and follow it up, and you see the full fee first.",
+     "button": "Start my application"
+    },
+    {
+     "type": "text",
+     "heading": "Why government transactions eat your week",
+     "text": "One missing stamp or an outdated form and you are sent back to start again. Online portals change, and the help line rarely answers.\n\nBusiness owners lose whole days in waiting rooms, and fines start the moment a renewal date passes."
+    },
+    {
+     "type": "features",
+     "heading": "What we do",
+     "items": [
+      {
+       "title": "Complete files on first submission",
+       "text": "We check every document, translation and attestation against the current requirements."
+      },
+      {
+       "title": "Deadlines tracked",
+       "text": "We note the expiry dates of your licences and permits and remind you in time."
+      },
+      {
+       "title": "Follow-up with the office",
+       "text": "We chase the department until the approval is issued or a decision is given."
+      },
+      {
+       "title": "Clear status updates",
+       "text": "You get a message at each stage, not silence until it is done."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us which transaction you need."
+      },
+      {
+       "title": "Approve the fee and send documents",
+       "text": "We reply with a list and price, you send copies."
+      },
+      {
+       "title": "Collect the result",
+       "text": "We submit, follow up and hand over the approval or certificate."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show people you get approvals through",
+     "text": "Add 2-3 quotes from clients with first name and transaction type, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "Government fees are fixed by the authority. Our service fee is [your fee range] depending on the transaction."
+      },
+      {
+       "title": "How long will it take?",
+       "text": "Each department has its own timeline. We tell you the usual time for your transaction upfront."
+      },
+      {
+       "title": "Can you guarantee approval?",
+       "text": "No one can. The decision belongs to the authority. We make sure your file is complete and correct."
+      },
+      {
+       "title": "Do I need to be present?",
+       "text": "Some steps need you in person, such as biometrics. We tell you which ones in advance."
+      },
+      {
+       "title": "Which transactions do you handle?",
+       "text": "[Your list of departments and services]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask first, pay later",
+     "text": "You get the fee and document list before you commit to anything. We reply [within 1 working day].",
+     "button": "Start my application"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us your transaction and get the fee and checklist",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Start my application",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_administration.office_administration": [
+  {
+   "key": "get_quote",
+   "goal": "Request an office admin quote",
+   "title": "Part-time office administration for small businesses",
+   "description": "Invoicing, filing, scheduling, supplier calls and data upkeep done by a dedicated office administrator, part-time or a few days a week. Get a quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] to ask about your weekly tasks and hours, then send a monthly quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "An organised office without hiring a full-time administrator",
+     "text": "For small businesses where the owner still does the filing and chasing. Get a dedicated administrator for the hours you need, priced per month.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "When admin piles up",
+     "text": "Invoices go out late, suppliers call about unpaid bills, and the filing tray never empties. You end up doing admin in the evenings.\n\nA full-time hire is more than you need, and temps change every week so you keep explaining the same things."
+    },
+    {
+     "type": "features",
+     "heading": "What your administrator handles",
+     "items": [
+      {
+       "title": "Invoices out on time",
+       "text": "Sales invoices are raised and sent the day work is done, with follow-ups on late payers."
+      },
+      {
+       "title": "Diary and bookings kept",
+       "text": "Appointments, meetings and supplier visits are scheduled and confirmed."
+      },
+      {
+       "title": "Supplies never run out",
+       "text": "Stationery, cleaning and kitchen stock are reordered before you notice."
+      },
+      {
+       "title": "Same person every week",
+       "text": "You get one named administrator who learns how your office runs."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your tasks and how many hours a week you think they take."
+      },
+      {
+       "title": "Get a monthly quote",
+       "text": "We match an administrator and price the hours."
+      },
+      {
+       "title": "Start with a handover",
+       "text": "Your administrator learns your systems and takes over the routine."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show owners the difference",
+     "text": "Add 2-3 quotes from small business owners, with first name and trade, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How many hours can I book?",
+       "text": "From [your minimum hours] a week, adjustable monthly."
+      },
+      {
+       "title": "On site or remote?",
+       "text": "[On site, remote or mixed], in [your area]."
+      },
+      {
+       "title": "What if my administrator is off sick?",
+       "text": "A trained backup covers [your cover arrangement]."
+      },
+      {
+       "title": "Will they use our software?",
+       "text": "Yes, they work in your systems with the access you give them."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No obligation to ask",
+     "text": "A quote is free and you are not tied in. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for part-time office admin",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_administration.pro_services": [
+  {
+   "key": "get_quote",
+   "goal": "Request a PRO services quote",
+   "title": "PRO services for visas, labour cards and company licences",
+   "description": "Employee visas, labour cards, Emirates ID, licence renewals and attestations processed for your company by a dedicated PRO. Get a per-transaction or yearly quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] with a quote for your visa and licence workload and a list of upcoming expiries we spotted.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Staff visas and licence renewals done before they expire",
+     "text": "For companies with employees on work visas. Our PRO team handles the typing, submissions and ministry visits, and you get a fixed price per transaction.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "What makes visa admin painful",
+     "text": "A new hire waits weeks because one document was missing. A visa lapses during leave and fines start the next day.\n\nYour office manager spends mornings in typing centres, and every ministry has its own portal, rules and queue."
+    },
+    {
+     "type": "features",
+     "heading": "What our PRO handles",
+     "items": [
+      {
+       "title": "Every visa step in one file",
+       "text": "Entry permit, medical, ID, labour contract and stamping, tracked per employee."
+      },
+      {
+       "title": "Expiry alerts by employee",
+       "text": "We list each visa, passport and labour card with alerts before they lapse."
+      },
+      {
+       "title": "Licence and establishment card renewals",
+       "text": "Company documents are renewed on time with the right approvals."
+      },
+      {
+       "title": "Cancellations done cleanly",
+       "text": "Leavers are cancelled properly so no fines follow your company."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your headcount and what is due."
+      },
+      {
+       "title": "Get your quote",
+       "text": "Per transaction or a yearly package, with government fees shown separately."
+      },
+      {
+       "title": "Hand over the files",
+       "text": "Our PRO takes your documents and keeps you updated by message."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show HR managers you deliver",
+     "text": "Add 2-3 quotes from HR or office managers, with first name and company size, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a visa cost?",
+       "text": "Government fees are set by the authorities. Our fee is [your fee per transaction]."
+      },
+      {
+       "title": "How long does a new visa take?",
+       "text": "Usually [your typical timeframe], depending on medicals and approvals."
+      },
+      {
+       "title": "Do you hold the originals?",
+       "text": "Only when a step needs them, against a signed receipt."
+      },
+      {
+       "title": "Can you fix existing fines or overstays?",
+       "text": "We can review the case and tell you the options. The authority decides the outcome."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, nothing to sign",
+     "text": "The quote is free and you only pay for transactions you approve. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your visa and licence work",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_administration.virtual_assistants": [
+  {
+   "key": "book_call",
+   "goal": "Book a call to match an assistant",
+   "title": "A virtual assistant for your inbox, diary and follow-ups",
+   "description": "A dedicated remote assistant for email, scheduling, research, data entry and customer follow-ups, by the hour or month. Book a matching call.",
+   "thanks": "Thanks. We will email you [within 1 working day] to book a short call. Note the first few tasks you would hand over first.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Hand off your inbox and calendar and get your evenings back",
+     "text": "For founders, consultants and busy owners. We match you with one remote assistant who works your hours, with no long contract.",
+     "button": "Match my assistant"
+    },
+    {
+     "type": "text",
+     "heading": "Why you are still doing it yourself",
+     "text": "Your inbox runs your day, meetings get double-booked, and follow-ups slip until a lead goes cold.\n\nYou tried freelance sites, but every assistant needed training, disappeared after a month or worked a time zone away from you."
+    },
+    {
+     "type": "features",
+     "heading": "What your assistant does",
+     "items": [
+      {
+       "title": "Inbox triaged daily",
+       "text": "Replies drafted, newsletters filed, and only what needs you is flagged."
+      },
+      {
+       "title": "Diary run for you",
+       "text": "Meetings booked, moved and confirmed without back-and-forth."
+      },
+      {
+       "title": "Leads followed up",
+       "text": "Quotes and proposals are chased on the day you choose."
+      },
+      {
+       "title": "Research and data entry",
+       "text": "Supplier lists, spreadsheets and CRM updates done to your format."
+      },
+      {
+       "title": "Same hours as you",
+       "text": "Your assistant works [your coverage hours] so replies are fast."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a call",
+       "text": "Tell us your tasks and working hours."
+      },
+      {
+       "title": "Meet your match",
+       "text": "We introduce an assistant who fits your work and tools."
+      },
+      {
+       "title": "Start with a trial week",
+       "text": "Hand over tasks and keep going only if it works for you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the hours clients get back",
+     "text": "Add 2-3 quotes from clients with first name and role, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "By the hour or in monthly blocks, from [your rate]."
+      },
+      {
+       "title": "Is my data safe?",
+       "text": "Assistants sign a confidentiality agreement and only use the accounts you share."
+      },
+      {
+       "title": "Can I change assistant?",
+       "text": "Yes, at any time, at no extra cost."
+      },
+      {
+       "title": "What tools do they use?",
+       "text": "Your tools: [common tools such as Google Workspace, Microsoft 365, your CRM]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call commits you to nothing",
+     "text": "No contract until you are happy with the match. We reply [within 1 working day].",
+     "button": "Match my assistant"
+    },
+    {
+     "type": "form",
+     "heading": "Book a call to meet your assistant",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Match my assistant",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_process_outsourcing.back_office_outsourcing": [
+  {
+   "key": "request_proposal",
+   "goal": "Request a back office proposal",
+   "title": "Back office outsourcing for order, billing and admin processes",
+   "description": "Order processing, billing, reconciliations and records upkeep run by a trained team on your systems, with agreed turnaround times. Request a proposal.",
+   "thanks": "Thanks. We will reply [within 1 working day] to set up a process walk-through. Sample volumes and your current turnaround times help us price accurately.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Back office work done on time while your team focuses on customers",
+     "text": "For operations managers with growing volumes and a stretched team. We run defined processes on your systems against agreed turnaround times, starting with a pilot.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Where back offices break",
+     "text": "Volumes spike, backlogs build and your best people spend their days keying orders and matching invoices. Hiring takes months and seasonal peaks are hard to staff.\n\nPast outsourcing attempts gave you errors to fix and no clear view of what was done."
+    },
+    {
+     "type": "features",
+     "heading": "How we run it",
+     "items": [
+      {
+       "title": "Written process before day one",
+       "text": "We document each step with you and agree exception rules."
+      },
+      {
+       "title": "Turnaround times in the contract",
+       "text": "Each process has an agreed service level you can track."
+      },
+      {
+       "title": "Quality checks on every batch",
+       "text": "A second pair of eyes samples work before it is closed."
+      },
+      {
+       "title": "Daily volumes and backlog visible",
+       "text": "You see what came in, what was done and what is pending."
+      },
+      {
+       "title": "Scale up for peaks",
+       "text": "Extra trained staff are added for your busy periods."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the processes and volumes."
+      },
+      {
+       "title": "Walk-through and proposal",
+       "text": "We map the process with you and price it."
+      },
+      {
+       "title": "Pilot then go live",
+       "text": "We run a pilot, review quality with you, then take on full volume."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show buyers your reliability",
+     "text": "Add 2-3 quotes from operations managers, with first name and sector, and [your security or quality standards] if you hold them.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is pricing set?",
+       "text": "Per transaction, per hour or per team, depending on the process. You see it in the proposal."
+      },
+      {
+       "title": "How do you protect our data?",
+       "text": "Access only through accounts you control, with [your data protection measures]."
+      },
+      {
+       "title": "How long to get started?",
+       "text": "Typically [your onboarding period] including the pilot."
+      },
+      {
+       "title": "What if quality drops?",
+       "text": "Service levels and remedies are written into the contract."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a proposal, decide later",
+     "text": "The walk-through and proposal are free and carry no commitment. We reply [within 1 working day].",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a proposal for your back office processes",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_process_outsourcing.call_centers": [
+  {
+   "key": "request_proposal",
+   "goal": "Request a call centre proposal",
+   "title": "Outsourced call centre for inbound and outbound calls",
+   "description": "Trained agents to answer your customer lines, take orders and run outbound campaigns, with call recordings and daily reports. Request a proposal.",
+   "thanks": "Thanks. We will reply [within 1 working day] to discuss call volumes, hours and scripts, then send a proposal.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Every call answered, even at your busiest hour",
+     "text": "For businesses losing customers to busy tones and voicemail. Our agents take your inbound and outbound calls on your script, and you start with a pilot.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "What missed calls cost you",
+     "text": "When lines are busy, callers hang up and phone a competitor. Your staff answer calls between other jobs and rush them.\n\nAfter hours and weekends nobody picks up at all, and you have no record of what was said on the calls you did take."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Calls answered in your name",
+       "text": "Agents use your greeting, script and FAQs."
+      },
+      {
+       "title": "Coverage when you need it",
+       "text": "[Your service hours], including evenings and weekends if you need them."
+      },
+      {
+       "title": "Recordings and call notes",
+       "text": "Every call is logged with the outcome and passed to the right person."
+      },
+      {
+       "title": "Outbound campaigns",
+       "text": "Appointment reminders, renewals and win-back calls on your list."
+      },
+      {
+       "title": "Languages your callers speak",
+       "text": "Agents in [your languages]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your call volumes, hours and what calls are about."
+      },
+      {
+       "title": "Script and proposal",
+       "text": "We draft call flows with you and price the service."
+      },
+      {
+       "title": "Pilot and go live",
+       "text": "We take calls for a pilot period, review recordings with you and scale."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show call quality",
+     "text": "Add 2-3 quotes from clients with first name and sector, plus a short sample call recording if clients agree.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "Per minute, per call or per agent, from [your rate]."
+      },
+      {
+       "title": "Can we listen to calls?",
+       "text": "Yes, recordings and reports are shared with you."
+      },
+      {
+       "title": "How fast can you start?",
+       "text": "Usually [your setup time] after scripts are agreed."
+      },
+      {
+       "title": "Do agents only work for us?",
+       "text": "[Dedicated or shared agents], depending on your volume."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No risk in asking",
+     "text": "The proposal is free and you are not tied in until you sign. We reply [within 1 working day].",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a proposal for your call lines",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_process_outsourcing.claims_processing": [
+  {
+   "key": "request_proposal",
+   "goal": "Request a claims processing proposal",
+   "title": "Claims processing outsourcing for insurers, TPAs and clinics",
+   "description": "Claims intake, coding checks, adjudication support and rejection follow-up handled by a trained team under your rules. Request a proposal.",
+   "thanks": "Thanks. We will reply [within 1 working day] to set a call about your claim types, volumes and systems. Sample rejection reports help us price.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Claims cleared faster with fewer rejections sent back",
+     "text": "For insurers, TPAs and healthcare providers with claim backlogs. Our team processes claims to your rules on your systems, starting with a pilot batch.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Why claims pile up",
+     "text": "Claims arrive incomplete, get keyed twice and sit in queues while customers and providers chase you for answers.\n\nRejections come back for small coding or document errors, and each resubmission costs another payment cycle."
+    },
+    {
+     "type": "features",
+     "heading": "How we process claims",
+     "items": [
+      {
+       "title": "Intake checked for completeness",
+       "text": "Missing documents are requested before the claim enters the queue."
+      },
+      {
+       "title": "Your rules applied consistently",
+       "text": "Policy terms and coding checks follow a written rulebook you approve."
+      },
+      {
+       "title": "Rejections worked, not parked",
+       "text": "Denied claims are reviewed, corrected and resubmitted where allowed."
+      },
+      {
+       "title": "Ageing report every week",
+       "text": "You see open claims by age, status and reason."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your claim types and monthly volume."
+      },
+      {
+       "title": "Process review and proposal",
+       "text": "We review a sample and price per claim or per team."
+      },
+      {
+       "title": "Pilot batch then scale",
+       "text": "We process a pilot batch, check accuracy with you and take on full volume."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show accuracy, not adjectives",
+     "text": "Add 2-3 quotes from claims managers with first name and organisation type, and [your data protection standard] if you hold one.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is pricing set?",
+       "text": "Per claim or per full-time processor. You see both options in the proposal."
+      },
+      {
+       "title": "Do you make final claim decisions?",
+       "text": "No. Your authorised staff keep final approval. We prepare and check claims."
+      },
+      {
+       "title": "How is patient or policy data protected?",
+       "text": "Work happens inside your systems with [your data protection measures] and signed confidentiality."
+      },
+      {
+       "title": "Which claim types do you handle?",
+       "text": "[Your claim types, such as medical, motor, property]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking is free",
+     "text": "The sample review and proposal carry no obligation. We reply [within 1 working day].",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a proposal for your claims queue",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_process_outsourcing.contact_centers": [
+  {
+   "key": "request_proposal",
+   "goal": "Request a contact centre proposal",
+   "title": "Omnichannel contact centre for calls, chat, email and social",
+   "description": "One team answering your customers on phone, live chat, email, WhatsApp and social, with shared history and one report. Request a proposal.",
+   "thanks": "Thanks. We will reply [within 1 working day] to talk through your channels, volumes and hours, then send a proposal.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "One reply for your customer, whatever channel they use",
+     "text": "For brands answering customers across phone, chat, email and messaging. Our agents work every channel from one queue on your platform, starting with a pilot.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "When channels multiply",
+     "text": "Customers message on WhatsApp, then email, then call, and each time they explain the problem again. Some channels get answered in minutes, others in days.\n\nYou have reports from five tools and no single view of what customers are asking."
+    },
+    {
+     "type": "features",
+     "heading": "What changes",
+     "items": [
+      {
+       "title": "One history per customer",
+       "text": "Agents see past calls, chats and emails before they reply."
+      },
+      {
+       "title": "Response targets by channel",
+       "text": "Each channel has an agreed reply time we report against."
+      },
+      {
+       "title": "Agents trained on your product",
+       "text": "Knowledge base and tone of voice built with you before go-live."
+      },
+      {
+       "title": "Trends reported back",
+       "text": "Weekly summary of top contact reasons so you can fix root causes."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your channels, volumes and hours."
+      },
+      {
+       "title": "Channel plan and proposal",
+       "text": "We map routing and staffing, then price it."
+      },
+      {
+       "title": "Pilot then full launch",
+       "text": "We run a pilot on chosen channels and expand once you are happy."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show service quality",
+     "text": "Add 2-3 quotes from customer experience leads, with first name and sector, plus customer satisfaction scores clients let you share.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which platforms do you work on?",
+       "text": "Your own help desk or [the platforms you support]."
+      },
+      {
+       "title": "How is it priced?",
+       "text": "Per contact, per hour or per agent, from [your rate]."
+      },
+      {
+       "title": "Can you cover nights and weekends?",
+       "text": "Yes, [your coverage hours]."
+      },
+      {
+       "title": "Which languages?",
+       "text": "[Your languages]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Nothing to lose by asking",
+     "text": "A free proposal and no commitment until you sign. We reply [within 1 working day].",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a proposal for your customer channels",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_process_outsourcing.customer_support_outsourcing": [
+  {
+   "key": "request_proposal",
+   "goal": "Request a support team proposal",
+   "title": "Outsourced customer support team for product and service companies",
+   "description": "Tier 1 and tier 2 support agents trained on your product, working your help desk with clear escalation to your team. Request a proposal.",
+   "thanks": "Thanks. We will reply [within 1 working day] to ask about ticket volumes, product complexity and tools, then send a proposal.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Support tickets answered well, without growing your headcount",
+     "text": "For SaaS, e-commerce and service companies whose team is buried in tickets. We train agents on your product and run tier 1 and tier 2 support, starting with a pilot.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Why support gets stuck",
+     "text": "Your engineers and founders answer tickets instead of building. Response times drift, reviews mention slow help, and the backlog never clears.\n\nHiring and training in-house agents takes months, and they leave just as they learn the product."
+    },
+    {
+     "type": "features",
+     "heading": "How we support your customers",
+     "items": [
+      {
+       "title": "Agents who know your product",
+       "text": "We study your docs and shadow your team before taking tickets."
+      },
+      {
+       "title": "Clear escalation rules",
+       "text": "Bugs and billing go to your team with full details, never a bare forward."
+      },
+      {
+       "title": "Macros and help articles improved",
+       "text": "Repeated questions turn into saved replies and help centre updates."
+      },
+      {
+       "title": "Weekly ticket review",
+       "text": "You see volume, response time and top issues every week."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your tools and ticket volume."
+      },
+      {
+       "title": "Training plan and proposal",
+       "text": "We plan product training and price the team."
+      },
+      {
+       "title": "Pilot then hand over",
+       "text": "Agents take a share of tickets, you review, and we scale."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show results from clients",
+     "text": "Add 2-3 quotes from heads of support with first name and product type, and before-and-after response times clients let you share.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long does training take?",
+       "text": "Usually [your training period], depending on product complexity."
+      },
+      {
+       "title": "Which help desk tools do you use?",
+       "text": "Your own: [tools you support]."
+      },
+      {
+       "title": "How is it priced?",
+       "text": "Per agent per month or per ticket, from [your rate]."
+      },
+      {
+       "title": "Can we start part-time?",
+       "text": "Yes, with a shift or a channel and grow from there."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A proposal costs nothing",
+     "text": "No commitment until you sign. We reply [within 1 working day].",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a proposal for your support team",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_process_outsourcing.data_entry": [
+  {
+   "key": "get_quote",
+   "goal": "Request a data entry quote",
+   "title": "Accurate data entry from forms, invoices and spreadsheets",
+   "description": "Forms, invoices, surveys, catalogues and records keyed into your system with double-checks and fast turnaround. Send a sample for a quote.",
+   "thanks": "Thanks. We will reply [within 1 working day]. If you can, send a few sample records so we can quote per record and confirm turnaround.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clean data in your system without tying up your staff",
+     "text": "For businesses with stacks of forms, invoices or product lists to key in. We enter it with a second check on every batch and quote per record from your sample.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Why data entry goes wrong",
+     "text": "Typing data in is slow, staff get bored and errors creep in. One wrong digit in a price or account number causes problems for months.\n\nBacklogs build up and reports run on old data because nobody had time to key the latest batch."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Double-checked records",
+       "text": "A second operator checks each batch against the source."
+      },
+      {
+       "title": "Your format, your fields",
+       "text": "We follow your templates, codes and naming rules."
+      },
+      {
+       "title": "Turnaround you choose",
+       "text": "Standard or rush turnaround agreed per batch."
+      },
+      {
+       "title": "Secure file transfer",
+       "text": "Source files and output move through [your secure transfer method]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what data and roughly how much."
+      },
+      {
+       "title": "Send a sample, get a quote",
+       "text": "We price per record or per hour and confirm accuracy checks."
+      },
+      {
+       "title": "Get clean data back",
+       "text": "We key the batch, check it and deliver to your system or file."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show accuracy",
+     "text": "Add 2-3 quotes from clients with first name and data type, and the accuracy checks you run.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "Per record, per page or per hour, from [your rate]."
+      },
+      {
+       "title": "How fast is turnaround?",
+       "text": "[Your standard turnaround], with rush options."
+      },
+      {
+       "title": "Can you work in our software?",
+       "text": "Yes, with a login you provide, or we deliver spreadsheets."
+      },
+      {
+       "title": "Is our data kept private?",
+       "text": "Operators sign confidentiality agreements and data is deleted after delivery on request."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try a sample batch",
+     "text": "Quotes are free and you only pay once you approve the price. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your data entry",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_process_outsourcing.document_processing": [
+  {
+   "key": "request_proposal",
+   "goal": "Request a document processing proposal",
+   "title": "Document processing for invoices, applications and forms",
+   "description": "Incoming documents classified, extracted, validated and routed into your workflow, with people checking what software cannot read. Request a proposal.",
+   "thanks": "Thanks. We will reply [within 1 working day] to look at your document types and volumes. Anonymised samples help us price.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Incoming documents read, checked and routed the same day",
+     "text": "For finance, logistics and admin teams flooded with invoices, delivery notes and application forms. We extract and validate the data and route each document, starting with a pilot.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "The document bottleneck",
+     "text": "Mailboxes fill with PDFs and scans in every layout. Staff open each one, retype fields and forward it on, and documents get lost between inboxes.\n\nScanning tools miss handwriting and odd layouts, so someone still has to check every page."
+    },
+    {
+     "type": "features",
+     "heading": "How we process documents",
+     "items": [
+      {
+       "title": "Sorted on arrival",
+       "text": "Each document is classified by type and sender."
+      },
+      {
+       "title": "Fields extracted and checked",
+       "text": "Software reads the data, our staff verify the fields it is unsure of."
+      },
+      {
+       "title": "Matched against your records",
+       "text": "Invoices checked against orders and receipts where you need it."
+      },
+      {
+       "title": "Routed to the right queue",
+       "text": "Exceptions go to your named approver with the reason."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your document types and volumes."
+      },
+      {
+       "title": "Sample test and proposal",
+       "text": "We process samples and price per document."
+      },
+      {
+       "title": "Pilot then live",
+       "text": "We connect to your mailbox or system and process live documents."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show how documents flow",
+     "text": "Add 2-3 quotes from finance or operations managers with first name and sector, and [your security standard] if held.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "Per document or per page, from [your rate]."
+      },
+      {
+       "title": "What turnaround do you offer?",
+       "text": "[Your turnaround], agreed per document type."
+      },
+      {
+       "title": "Do you keep copies?",
+       "text": "Only as long as you specify, then deleted."
+      },
+      {
+       "title": "Which systems can you deliver to?",
+       "text": "Your ERP, accounting or workflow system: [systems you support]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free sample test",
+     "text": "See your own documents processed before you commit. We reply [within 1 working day].",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a proposal for your document flow",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_process_outsourcing.finance_and_accounting_outsourcing": [
+  {
+   "key": "book_call",
+   "goal": "Book a finance outsourcing call",
+   "title": "Outsourced bookkeeping, payables, receivables and month-end close",
+   "description": "Accounts payable, receivables, bank reconciliations and month-end close run by a finance team on your accounting system. Book a call.",
+   "thanks": "Thanks. We will reply [within 1 working day] to book a call. It helps to know your accounting system, transaction volume and month-end timeline.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Books closed on time every month, without a bigger finance team",
+     "text": "For owners and finance managers whose books are always behind. Our team runs payables, receivables and reconciliations in your system, and you keep control of approvals.",
+     "button": "Book my call"
+    },
+    {
+     "type": "text",
+     "heading": "Why the books fall behind",
+     "text": "Bills pile up, customers pay late because nobody chases them, and bank reconciliations are months old. Month-end takes weeks.\n\nYou only find out where cash stands when the accountant asks for everything at year-end."
+    },
+    {
+     "type": "features",
+     "heading": "What we run for you",
+     "items": [
+      {
+       "title": "Supplier bills entered and scheduled",
+       "text": "Bills are coded and queued for payment by due date for your approval."
+      },
+      {
+       "title": "Customers chased politely",
+       "text": "Overdue invoices get reminders and calls on a set schedule."
+      },
+      {
+       "title": "Bank reconciled weekly",
+       "text": "Every transaction is matched so balances are always current."
+      },
+      {
+       "title": "Month-end pack on a set date",
+       "text": "P&L, balance sheet and aged lists delivered by [your close day]."
+      },
+      {
+       "title": "You approve, we prepare",
+       "text": "Payments and journals wait for your sign-off."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a call",
+       "text": "Tell us your system and volumes."
+      },
+      {
+       "title": "Scope and fee",
+       "text": "We list the tasks and quote monthly."
+      },
+      {
+       "title": "Handover and first close",
+       "text": "We clean up the backlog and deliver your first month-end pack."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show reliable closes",
+     "text": "Add 2-3 quotes from owners or finance managers with first name and sector, and [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "A monthly fee by volume, from [your starting fee]."
+      },
+      {
+       "title": "Do you replace our auditor or tax adviser?",
+       "text": "No. We keep the books. Audit and tax advice stay with your licensed advisers unless [your qualifications] cover them."
+      },
+      {
+       "title": "Which software do you use?",
+       "text": "Your current system or [systems you support]."
+      },
+      {
+       "title": "What if our books are behind?",
+       "text": "We quote a one-off catch-up before the monthly service."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talk first, decide later",
+     "text": "The call and quote are free and do not commit you. We reply [within 1 working day].",
+     "button": "Book my call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a call about your bookkeeping and close",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_process_outsourcing.hr_outsourcing": [
+  {
+   "key": "book_call",
+   "goal": "Book an HR outsourcing call",
+   "title": "Outsourced HR for small and mid-size companies",
+   "description": "Contracts, policies, onboarding, leave records and employee queries handled by an HR team for a monthly fee. Book a call.",
+   "thanks": "Thanks. We will reply [within 1 working day] to set a call. Headcount, locations and your main HR headaches help us prepare.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "HR handled properly without a full-time HR manager",
+     "text": "For companies that have outgrown doing HR on the side. Our team handles contracts, policies, onboarding and employee questions, and you get one monthly fee.",
+     "button": "Book my call"
+    },
+    {
+     "type": "text",
+     "heading": "When HR falls to the owner",
+     "text": "Contracts are copied from the internet, policies are missing, and leave is tracked in a spreadsheet nobody trusts.\n\nA difficult employee issue lands on your desk with no process to follow, and you worry about getting it wrong."
+    },
+    {
+     "type": "features",
+     "heading": "What we cover",
+     "items": [
+      {
+       "title": "Contracts and letters ready to sign",
+       "text": "Offer letters, contracts and warnings drafted from approved templates."
+      },
+      {
+       "title": "A handbook your staff can read",
+       "text": "Policies for leave, conduct and remote work written for your company."
+      },
+      {
+       "title": "New starters onboarded",
+       "text": "Paperwork, checklists and first-week plans for each hire."
+      },
+      {
+       "title": "Help on difficult cases",
+       "text": "Step-by-step support on discipline and grievances, with [your qualifications]."
+      },
+      {
+       "title": "Employee records in one place",
+       "text": "Leave, documents and changes kept in one system."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a call",
+       "text": "Tell us your headcount and HR needs."
+      },
+      {
+       "title": "HR review and fee",
+       "text": "We review your current documents and quote monthly."
+      },
+      {
+       "title": "Start with the fixes",
+       "text": "We close the gaps first, then run day-to-day HR."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show owners the support they get",
+     "text": "Add 2-3 quotes from founders or managers with first name and company size, and [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "Monthly, by headcount, from [your starting fee]."
+      },
+      {
+       "title": "Do you give legal advice?",
+       "text": "We follow good HR practice. For legal disputes we refer you to an employment lawyer."
+      },
+      {
+       "title": "Do you run payroll too?",
+       "text": "[Yes, as an add-on or No, but we work with your payroll provider]."
+      },
+      {
+       "title": "Can you come on site?",
+       "text": "[Your on-site arrangement] in [your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call is free",
+     "text": "No obligation, just an honest look at your HR gaps. We reply [within 1 working day].",
+     "button": "Book my call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a call about outsourcing your HR",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.business_process_outsourcing.procurement_outsourcing": [
+  {
+   "key": "book_call",
+   "goal": "Book a procurement review call",
+   "title": "Procurement outsourcing to cut supplier costs and buying admin",
+   "description": "Supplier sourcing, quote comparison, purchase orders and contract renewals managed for your company. Book a spend review call.",
+   "thanks": "Thanks. We will reply [within 1 working day] to set a call. A rough list of your main spend categories and suppliers helps.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Pay less for what you buy, with less time spent buying it",
+     "text": "For companies buying without a procurement team. We source suppliers, run quotes and manage renewals, and start with a review of where your spend goes.",
+     "button": "Book my call"
+    },
+    {
+     "type": "text",
+     "heading": "How buying goes wrong",
+     "text": "Staff reorder from the same supplier for years without checking prices. Contracts auto-renew at higher rates and nobody notices.\n\nEach department buys on its own, so you never use your combined volume to negotiate."
+    },
+    {
+     "type": "features",
+     "heading": "What we handle",
+     "items": [
+      {
+       "title": "Spend mapped by category",
+       "text": "We show where money goes and which categories to tackle first."
+      },
+      {
+       "title": "Competitive quotes",
+       "text": "We ask several suppliers to quote against the same spec."
+      },
+      {
+       "title": "Contracts tracked",
+       "text": "Renewal dates and price terms logged with reminders."
+      },
+      {
+       "title": "Purchase orders handled",
+       "text": "Requests approved, ordered and followed up to delivery."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a call",
+       "text": "Tell us your main categories and suppliers."
+      },
+      {
+       "title": "Spend review",
+       "text": "We review recent spend and suggest where to start."
+      },
+      {
+       "title": "Sourcing begins",
+       "text": "We run quotes, present options and you choose."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show savings clients agreed to share",
+     "text": "Add 2-3 quotes from finance or operations managers with first name and sector. Only show savings figures clients approve.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How are you paid?",
+       "text": "A monthly fee or a share of verified savings, depending on scope: [your model]."
+      },
+      {
+       "title": "Do we keep our current suppliers?",
+       "text": "Only if they stay competitive. You make the final choice."
+      },
+      {
+       "title": "Which categories do you cover?",
+       "text": "[Your categories, such as office supplies, IT, logistics, facilities]."
+      },
+      {
+       "title": "How much of our data do you need?",
+       "text": "Recent invoices or a spend export is enough to start."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The review is free",
+     "text": "No commitment until you approve a scope. We reply [within 1 working day].",
+     "button": "Book my call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a free spend review call",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.cleaning_maintenance.building_maintenance": [
+  {
+   "key": "book_survey",
+   "goal": "Book a building survey",
+   "title": "Planned and reactive building maintenance for property managers",
+   "description": "Planned maintenance, repairs and call-outs for offices, retail units and residential blocks, with one contact and logged jobs. Book a free site survey.",
+   "thanks": "Thanks. We will call you [within 1 working day] to book a site survey and ask about your building type, size and current contracts.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A building that stays working, with one number to call",
+     "text": "For property and facilities managers juggling several trades. We plan your maintenance, fix faults and log every job, starting with a free site survey.",
+     "button": "Book my survey"
+    },
+    {
+     "type": "text",
+     "heading": "The problem with patchwork maintenance",
+     "text": "A leak means one contractor, a light another, the air conditioning a third. Each sends a different invoice and nobody owns the whole building.\n\nSmall faults wait until they become big repairs, and tenants call you before the contractor turns up."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A planned maintenance calendar",
+       "text": "Checks on plumbing, electrics, HVAC and fabric scheduled across the year."
+      },
+      {
+       "title": "Call-outs logged and tracked",
+       "text": "Each fault gets a job number, a response target and photos when closed."
+      },
+      {
+       "title": "Multi-trade team",
+       "text": "Plumbers, electricians and handymen under one contract: [your trades]."
+      },
+      {
+       "title": "Building records kept",
+       "text": "Asset list, service history and certificates in one place."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a survey",
+       "text": "Send the form with your building address."
+      },
+      {
+       "title": "Get a maintenance plan",
+       "text": "We inspect, list priorities and quote planned and reactive work."
+      },
+      {
+       "title": "We take over",
+       "text": "Your building joins our schedule with one contact number."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show buildings you look after",
+     "text": "Add before-and-after photos of repairs, 2-3 quotes from property managers with first name and building type, and [your trade registrations].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "A monthly fee for planned work plus agreed rates for call-outs: [your rates]."
+      },
+      {
+       "title": "How fast do you respond to emergencies?",
+       "text": "[Your emergency response target], [your hours]."
+      },
+      {
+       "title": "What areas do you cover?",
+       "text": "[Your service area]."
+      },
+      {
+       "title": "Can you work with our existing contractors?",
+       "text": "Yes, we can coordinate them or take their work over."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A survey is free",
+     "text": "No obligation, and you get a written priority list either way. We reply [within 1 working day].",
+     "button": "Book my survey"
+    },
+    {
+     "type": "form",
+     "heading": "Book a free survey of your building",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my survey",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.cleaning_maintenance.commercial_cleaning": [
+  {
+   "key": "get_quote",
+   "goal": "Request an office cleaning quote",
+   "title": "Office and commercial cleaning on a schedule that suits you",
+   "description": "Daily, weekly or out-of-hours cleaning for offices, shops, clinics and showrooms, with the same team and a checklist each visit. Get a quote after a free walk-round.",
+   "thanks": "Thanks. We will call you [within 1 working day] to book a walk-round and ask about your floor area, opening hours and how often you want cleaning.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Walk into a clean workplace every morning",
+     "text": "For office, shop and clinic managers tired of chasing their cleaners. You get the same trained team, a visit checklist and a fixed monthly price after a free walk-round.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "What goes wrong with cleaners",
+     "text": "Bins get emptied but desks, kitchens and toilets are skipped. Staff change every few weeks and nobody knows the routine.\n\nWhen something is missed, you have to complain, and then it happens again the following week."
+    },
+    {
+     "type": "features",
+     "heading": "What changes",
+     "items": [
+      {
+       "title": "A checklist for every visit",
+       "text": "Each area has written tasks, signed off by the team lead."
+      },
+      {
+       "title": "Same faces each week",
+       "text": "A regular team learns your building and your keys."
+      },
+      {
+       "title": "Cleaning around your hours",
+       "text": "Early morning, evening or weekend visits so work is not disturbed."
+      },
+      {
+       "title": "Supplies included if you want",
+       "text": "Toilet paper, soap and bin liners restocked: [your supply options]."
+      },
+      {
+       "title": "Spot checks by a supervisor",
+       "text": "A supervisor inspects regularly and fixes gaps before you notice."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a quote",
+       "text": "Send the form with your address and type of premises."
+      },
+      {
+       "title": "Free walk-round",
+       "text": "We see the space, agree the scope and send a fixed price."
+      },
+      {
+       "title": "First clean",
+       "text": "Your team starts on the agreed day with the checklist."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let clients vouch for you",
+     "text": "Add 2-3 quotes from office or shop managers with first name and business type, photos of your team in uniform, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "It depends on size and frequency. Typical contracts start from [your starting price] per month."
+      },
+      {
+       "title": "Are your cleaners vetted?",
+       "text": "[Your vetting and insurance details]."
+      },
+      {
+       "title": "What if something is missed?",
+       "text": "Tell us and we return to fix it [within your re-clean window] at no charge."
+      },
+      {
+       "title": "Is there a minimum contract?",
+       "text": "[Your minimum term and notice period]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The walk-round is free",
+     "text": "No obligation and a written quote either way. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for cleaning your premises",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.cleaning_maintenance.deep_cleaning": [
+  {
+   "key": "book_clean",
+   "goal": "Book a deep clean",
+   "title": "Deep cleaning for homes, move-outs and workplaces",
+   "description": "Top-to-bottom deep cleans: ovens, grout, behind appliances, inside cupboards, carpets and windows. Send photos for a fixed price and pick your date.",
+   "thanks": "Thanks. We will reply [within a few working hours] with a fixed price based on your photos and available dates. Clear surfaces before we arrive if you can.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Every corner clean, not just what shows",
+     "text": "For tenants moving out, landlords between lets, and homes or offices that need a reset. Send a few photos and get a fixed price before we book.",
+     "button": "Book my deep clean"
+    },
+    {
+     "type": "text",
+     "heading": "Why a regular clean is not enough",
+     "text": "Grease on the oven, mould in the grout and dust behind the fridge build up for months. A normal clean never reaches them.\n\nIf you are moving out, a landlord inspection can mean deductions from your deposit for things you did not even see."
+    },
+    {
+     "type": "features",
+     "heading": "What a deep clean covers",
+     "items": [
+      {
+       "title": "Kitchen degreased",
+       "text": "Oven, hob, extractor and inside cupboards cleaned."
+      },
+      {
+       "title": "Bathrooms descaled",
+       "text": "Limescale, grout and mould treated."
+      },
+      {
+       "title": "Behind and under",
+       "text": "Appliances moved where safe, skirting boards and vents wiped."
+      },
+      {
+       "title": "Move-out checklist",
+       "text": "We follow a checklist built around typical landlord inspections."
+      },
+      {
+       "title": "Add-ons when needed",
+       "text": "Carpets, upholstery and windows: [your add-on services]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the property size and add photos if you can."
+      },
+      {
+       "title": "Get your fixed price",
+       "text": "We confirm what is included and offer dates."
+      },
+      {
+       "title": "We clean",
+       "text": "A team arrives with equipment and products and works the checklist."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the difference",
+     "text": "Add before-and-after photos of real jobs, 2-3 quotes from customers with first name and area, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "It depends on size and condition. Prices start from [your starting price]."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "A typical [property size] takes [your typical hours] with a team of [team size]."
+      },
+      {
+       "title": "Do I need to be home?",
+       "text": "No, as long as we can get access. Many customers leave a key."
+      },
+      {
+       "title": "Do you bring products?",
+       "text": "Yes, all equipment and products are included."
+      },
+      {
+       "title": "What if I am not happy?",
+       "text": "Tell us [within your re-clean window] and we come back to fix it."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Book with no deposit worries",
+     "text": "You get the fixed price before you confirm, and [your cancellation terms]. We reply [within a few working hours].",
+     "button": "Book my deep clean"
+    },
+    {
+     "type": "form",
+     "heading": "Get a fixed price for your deep clean",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my deep clean",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.cleaning_maintenance.equipment_maintenance": [
+  {
+   "key": "book_service",
+   "goal": "Book an equipment service",
+   "title": "Preventive maintenance and repair for commercial equipment",
+   "description": "Scheduled servicing, breakdown repairs and service records for your kitchen, workshop, laundry or production equipment. Book a service visit.",
+   "thanks": "Thanks. We will call you [within 1 working day] to confirm the equipment, makes and models, and book a visit.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Machines that keep running instead of breaking at the worst time",
+     "text": "For kitchens, workshops, laundries and small plants that lose money when machines stop. We service on a schedule and fix breakdowns, with records you can show insurers.",
+     "button": "Book my service"
+    },
+    {
+     "type": "text",
+     "heading": "When maintenance is left until something breaks",
+     "text": "Equipment fails in the middle of service or a production run. The repair costs more than the service would have, and parts take days.\n\nYou have no record of when each machine was last checked, and the manufacturer warranty may ask for one."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A service plan per machine",
+       "text": "Each asset has its own interval based on the maker's schedule and your usage."
+      },
+      {
+       "title": "Breakdown call-outs",
+       "text": "Priority response for contract customers: [your response target]."
+      },
+      {
+       "title": "Service reports after every visit",
+       "text": "What was checked, replaced and what to watch."
+      },
+      {
+       "title": "Common parts on the van",
+       "text": "We carry parts for [your equipment types] to fix on the first visit where we can."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "List your equipment and any current fault."
+      },
+      {
+       "title": "Site visit",
+       "text": "We inspect, fix urgent issues and propose a plan."
+      },
+      {
+       "title": "Scheduled servicing",
+       "text": "Visits are booked automatically and logged."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show uptime, not promises",
+     "text": "Add 2-3 quotes from kitchen, workshop or plant managers with first name and business type, and [your manufacturer approvals].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which equipment do you service?",
+       "text": "[Your equipment types and brands]."
+      },
+      {
+       "title": "How is it priced?",
+       "text": "Service plans per machine per year, or call-outs at [your rates]."
+      },
+      {
+       "title": "Do you supply parts?",
+       "text": "Yes, genuine or approved parts, quoted before fitting."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[Your service area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, no obligation",
+     "text": "The first visit quote is free and you approve any work before we start. We reply [within 1 working day].",
+     "button": "Book my service"
+    },
+    {
+     "type": "form",
+     "heading": "Book a service visit for your equipment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my service",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.cleaning_maintenance.industrial_cleaning": [
+  {
+   "key": "book_survey",
+   "goal": "Book an industrial cleaning site survey",
+   "title": "Industrial cleaning for factories, warehouses and plants",
+   "description": "Tank, machinery, floor and high-level cleaning for production and storage sites, planned around your shutdowns with method statements. Book a site survey.",
+   "thanks": "Thanks. We will call you [within 1 working day] to book a site survey and ask about your process, hazards and shutdown windows.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A clean, safe site without stopping production for longer than needed",
+     "text": "For plant, warehouse and maintenance managers. We clean machinery, tanks, floors and high areas during your planned windows, with method statements and risk assessments.",
+     "button": "Book my survey"
+    },
+    {
+     "type": "text",
+     "heading": "Why industrial cleaning is hard to get right",
+     "text": "Residue builds up on lines and in tanks, slowing output and failing hygiene audits. Floors and racking collect dust that becomes a safety risk.\n\nGeneral cleaners do not have the equipment or training, and every hour of shutdown costs you."
+    },
+    {
+     "type": "features",
+     "heading": "What we bring",
+     "items": [
+      {
+       "title": "Planned around your shutdowns",
+       "text": "Work scheduled into nights, weekends or planned stops."
+      },
+      {
+       "title": "Method statements before we start",
+       "text": "Risk assessments and safe systems of work agreed with your safety team."
+      },
+      {
+       "title": "Specialist equipment",
+       "text": "[Your equipment, such as pressure washers, scrubber dryers, access platforms]."
+      },
+      {
+       "title": "Waste handled correctly",
+       "text": "Cleaning waste removed and disposed of with records."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a survey",
+       "text": "Send the form with your site and the areas to clean."
+      },
+      {
+       "title": "Survey and method statement",
+       "text": "We inspect and send a scope, plan and price."
+      },
+      {
+       "title": "Clean in your window",
+       "text": "Our trained crew works the plan and hands over with a report."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show sites you work on",
+     "text": "Add photos from real jobs with client approval, 2-3 quotes from site managers with first name and sector, and [your safety accreditations].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is the job priced?",
+       "text": "Per job or per shift after the survey. We quote in writing."
+      },
+      {
+       "title": "Are your crews trained for confined spaces and heights?",
+       "text": "[Your training and permits]."
+      },
+      {
+       "title": "Can you work during production?",
+       "text": "Some areas yes, others need a stop. The survey makes that clear."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[Your service area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A survey costs nothing",
+     "text": "No obligation, and you get a written scope either way. We reply [within 1 working day].",
+     "button": "Book my survey"
+    },
+    {
+     "type": "form",
+     "heading": "Book a site survey for industrial cleaning",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my survey",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.cleaning_maintenance.laundry_and_dry_cleaning": [
+  {
+   "key": "book_pickup",
+   "goal": "Book a laundry pickup",
+   "title": "Laundry and dry cleaning with pickup and delivery",
+   "description": "Wash and fold, ironing and dry cleaning collected from your door and returned on a set day. Book your first pickup.",
+   "thanks": "Thanks. We will confirm your pickup slot [within a few hours] by message. Bag your items and note any stains or special care.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clean, pressed clothes back at your door without the trip",
+     "text": "For busy households and professionals. We collect, wash, dry clean and iron, then deliver back on a set day, and you see prices before your first pickup.",
+     "button": "Book my pickup"
+    },
+    {
+     "type": "text",
+     "heading": "Laundry that eats your week",
+     "text": "Washing, drying and ironing takes hours you do not have. Dry cleaners close before you finish work, and the queue on Saturday is long.\n\nShirts come back with broken buttons, or a favourite item gets damaged and nobody takes responsibility."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Pickup and delivery slots",
+       "text": "Choose a time window that fits your day: [your slots]."
+      },
+      {
+       "title": "Care by fabric",
+       "text": "Items sorted by colour, fabric and care label before cleaning."
+      },
+      {
+       "title": "Stains flagged first",
+       "text": "We tell you about stains and the best treatment before we start."
+      },
+      {
+       "title": "Shirts pressed and hung",
+       "text": "Ready to wear, on hangers or folded as you prefer."
+      },
+      {
+       "title": "Price list upfront",
+       "text": "Per kilo and per item prices on [your price page]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a pickup",
+       "text": "Send the form with your address and slot."
+      },
+      {
+       "title": "We collect",
+       "text": "Our driver picks up your bags and confirms the item count."
+      },
+      {
+       "title": "Delivered back clean",
+       "text": "Your clothes return on the agreed day."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show care for clothes",
+     "text": "Add 2-3 quotes from customers with first name and area, photos of pressed and packed orders, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "[Your per kilo and per item prices]. Delivery is [your delivery fee or free above an amount]."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Usually [your standard turnaround], with express options."
+      },
+      {
+       "title": "What if an item is damaged?",
+       "text": "Tell us [within your claim window] and we follow [your damage policy]."
+      },
+      {
+       "title": "Which areas do you deliver to?",
+       "text": "[Your delivery areas]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try it with one bag",
+     "text": "No subscription needed and you can cancel a pickup [up to your cut-off time]. We confirm [within a few hours].",
+     "button": "Book my pickup"
+    },
+    {
+     "type": "form",
+     "heading": "Book your first laundry pickup",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my pickup",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.cleaning_maintenance.pest_control": [
+  {
+   "key": "book_inspection",
+   "goal": "Book a pest inspection",
+   "title": "Pest control for homes and businesses",
+   "description": "Inspection and treatment for cockroaches, rodents, bed bugs, termites and more, with follow-up visits and advice to keep pests out. Book an inspection.",
+   "thanks": "Thanks. We will call you [within a few working hours] to ask what you have seen and book an inspection. Do not spray store-bought products before we arrive if you can avoid it.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get rid of the pests and keep them from coming back",
+     "text": "For homes, restaurants, shops and offices with a pest problem. A trained technician finds where pests come from, treats it and returns to check, with a price agreed before treatment.",
+     "button": "Book my inspection"
+    },
+    {
+     "type": "text",
+     "heading": "Why pests keep coming back",
+     "text": "Store-bought sprays kill the ones you see and miss the nest. A week later they are back, often in more rooms.\n\nFor a food business, one sighting by a customer or inspector can hurt your reputation and your licence."
+    },
+    {
+     "type": "features",
+     "heading": "How we treat it",
+     "items": [
+      {
+       "title": "Find the source first",
+       "text": "We inspect entry points, nests and food sources before treating."
+      },
+      {
+       "title": "Treatment for the pest you have",
+       "text": "Gel, bait, traps or spray chosen for the species and the space."
+      },
+      {
+       "title": "Follow-up visits",
+       "text": "We return to check results: [your follow-up schedule]."
+      },
+      {
+       "title": "Records for food businesses",
+       "text": "Service reports and site maps ready for health inspections."
+      },
+      {
+       "title": "Safe around families and pets",
+       "text": "We explain precautions and re-entry times before we start."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book an inspection",
+       "text": "Tell us what you have seen and where."
+      },
+      {
+       "title": "Inspection and price",
+       "text": "Our technician inspects and gives you a treatment plan and price."
+      },
+      {
+       "title": "Treatment and follow-up",
+       "text": "We treat and return to confirm the problem is gone."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show results",
+     "text": "Add 2-3 quotes from home or business customers with first name and area, [your pest control licence details], and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does treatment cost?",
+       "text": "It depends on the pest and property size. Treatments start from [your starting price]."
+      },
+      {
+       "title": "Is it safe for children and pets?",
+       "text": "We use [your products] and tell you exactly how long to keep the area clear."
+      },
+      {
+       "title": "How soon can you come?",
+       "text": "Usually [your response time]."
+      },
+      {
+       "title": "Do you offer contracts for businesses?",
+       "text": "Yes, with regular visits and inspection reports."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Inspection first, no pressure",
+     "text": "You get a plan and price before any treatment. We call [within a few working hours].",
+     "button": "Book my inspection"
+    },
+    {
+     "type": "form",
+     "heading": "Book an inspection for your home or business",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my inspection",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.cleaning_maintenance.repair_shops": [
+  {
+   "key": "book_repair",
+   "goal": "Book a repair",
+   "title": "Repairs for appliances, electronics and household items",
+   "description": "Bring in or book a pickup for broken appliances, electronics, furniture or tools. Get a diagnosis and a price before any repair.",
+   "thanks": "Thanks. We will reply [within a few working hours] with a first estimate based on what you describe and a drop-off or pickup time.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Fix it instead of replacing it",
+     "text": "For anyone with a broken appliance, device or household item worth saving. We diagnose it, give you a price first and only repair if you agree.",
+     "button": "Book my repair"
+    },
+    {
+     "type": "text",
+     "heading": "Why broken things end up in the bin",
+     "text": "The manufacturer wants you to buy new. Small repair shops are hard to reach and you never know what it will cost.\n\nYou drop something off and wait weeks with no update, then get a bill bigger than expected."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Price before work",
+       "text": "Diagnosis first, then a written price. You decide."
+      },
+      {
+       "title": "Updates while we work",
+       "text": "A message when the part is ordered and when it is ready."
+      },
+      {
+       "title": "Parts sourced for you",
+       "text": "Original or quality alternative parts, your choice."
+      },
+      {
+       "title": "Repair warranty",
+       "text": "Our work is covered for [your warranty period]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Describe the fault",
+       "text": "Send the form with the item, model and what is wrong."
+      },
+      {
+       "title": "Diagnosis and price",
+       "text": "Drop it off or book a pickup. We test it and quote."
+      },
+      {
+       "title": "Repaired and returned",
+       "text": "Collect it or have it delivered."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the fixes",
+     "text": "Add before-and-after photos of repairs, 2-3 quotes from customers with first name and item, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What do you repair?",
+       "text": "[Your repair categories and brands]."
+      },
+      {
+       "title": "Is there a diagnosis fee?",
+       "text": "[Your diagnosis fee or free if you go ahead with the repair]."
+      },
+      {
+       "title": "How long does a repair take?",
+       "text": "Most repairs take [your typical time]. Parts on order can add days."
+      },
+      {
+       "title": "What if it cannot be fixed?",
+       "text": "We tell you why and return it, or recycle it on request."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask before you replace",
+     "text": "The first estimate is free and you only pay for repairs you approve. We reply [within a few working hours].",
+     "button": "Book my repair"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us what is broken and get an estimate",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my repair",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.cleaning_maintenance.residential_cleaning": [
+  {
+   "key": "book_clean",
+   "goal": "Book a home cleaning",
+   "title": "Regular home cleaning by the same trusted cleaner",
+   "description": "Weekly or fortnightly home cleaning by a vetted cleaner who learns your home and your preferences. Book your first clean.",
+   "thanks": "Thanks. We will confirm your first clean [within a few hours] and ask about access, pets and any rooms to skip.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Come home to a clean house and your weekends back",
+     "text": "For busy households who want help they can trust. The same vetted cleaner visits on your schedule, and you can skip or cancel any visit with notice.",
+     "button": "Book my clean"
+    },
+    {
+     "type": "text",
+     "heading": "The trouble with finding a cleaner",
+     "text": "You find someone, they cancel twice and then stop answering. Each new cleaner needs showing round again.\n\nLetting a stranger into your home is a worry, and you never know what they actually cleaned."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "The same cleaner each visit",
+       "text": "Your cleaner learns how you like things done."
+      },
+      {
+       "title": "Vetted and insured",
+       "text": "[Your vetting and insurance details]."
+      },
+      {
+       "title": "Your checklist, your priorities",
+       "text": "Tell us what matters and it is done every time."
+      },
+      {
+       "title": "Easy to skip or reschedule",
+       "text": "Change visits with [your notice period] notice."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book your first clean",
+       "text": "Send the form with your address and preferred day."
+      },
+      {
+       "title": "Meet your cleaner",
+       "text": "Your cleaner arrives, walks through with you and gets started."
+      },
+      {
+       "title": "Settle into a routine",
+       "text": "Visits repeat weekly or fortnightly at the same time."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let neighbours vouch for you",
+     "text": "Add 2-3 quotes from customers with first name and area, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "From [your hourly rate] per hour, with a minimum of [your minimum hours]."
+      },
+      {
+       "title": "Do I need to provide products?",
+       "text": "[Your products policy]."
+      },
+      {
+       "title": "What if my cleaner is away?",
+       "text": "We offer a replacement or skip the visit, your choice."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[Your service area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try it with no contract",
+     "text": "No long commitment, cancel any time with [your notice period] notice. We confirm [within a few hours].",
+     "button": "Book my clean"
+    },
+    {
+     "type": "form",
+     "heading": "Book your first home clean",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my clean",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.cleaning_maintenance.waste_management": [
+  {
+   "key": "get_quote",
+   "goal": "Request a waste collection quote",
+   "title": "Commercial waste and recycling collection",
+   "description": "General waste, recycling, food waste and skips collected on a schedule that fits your business, with transfer notes for every collection. Get a quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] with bin options and a quote. Tell us what waste you produce and how much if you can.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Bins emptied on time and your waste paperwork in order",
+     "text": "For shops, restaurants, offices, sites and factories. We supply bins, collect on your schedule and give you transfer notes, with prices quoted before you sign.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Why waste becomes a headache",
+     "text": "Bins overflow because collections are missed. Contracts roll over with price rises you were not told about.\n\nInspectors and landlords ask for waste records, and you are not sure your waste is being disposed of properly."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Bins sized to your waste",
+       "text": "General, recycling, food and glass bins sized to what you produce."
+      },
+      {
+       "title": "Collections on fixed days",
+       "text": "Scheduled pickups with extra lifts on request."
+      },
+      {
+       "title": "Paperwork for every collection",
+       "text": "Waste transfer notes and reports ready for inspections."
+      },
+      {
+       "title": "Recycling separated",
+       "text": "We help you separate waste so less goes to landfill."
+      },
+      {
+       "title": "Skips and one-off clearances",
+       "text": "[Your skip sizes and clearance services]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your business type and waste."
+      },
+      {
+       "title": "Get bin options and a quote",
+       "text": "We suggest bins and collection days and price them."
+      },
+      {
+       "title": "Bins delivered",
+       "text": "Bins arrive and collections start on the agreed day."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show reliable collections",
+     "text": "Add 2-3 quotes from business customers with first name and sector, and [your waste carrier licence details].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "Per lift or monthly, by bin size and frequency, from [your rate]."
+      },
+      {
+       "title": "Is there a minimum contract?",
+       "text": "[Your contract term]."
+      },
+      {
+       "title": "Can you take hazardous waste?",
+       "text": "[Your hazardous waste services, or who we refer you to]."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[Your collection area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote costs nothing",
+     "text": "No obligation, and no hidden charges in the price we send. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your waste collection",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.human_resources.employee_benefits_administration": [
+  {
+   "key": "book_call",
+   "goal": "Book a benefits review call",
+   "title": "Employee benefits administration for growing companies",
+   "description": "Health cover, pension, leave and perks enrolled, tracked and explained to your staff, with one point of contact. Book a benefits review.",
+   "thanks": "Thanks. We will reply [within 1 working day] to book a call. Have your current benefits list and headcount to hand.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Benefits your staff understand and actually use",
+     "text": "For HR and finance leads managing health cover, pensions and perks across several providers. We run enrolment, changes and staff questions, starting with a free review.",
+     "button": "Book my review"
+    },
+    {
+     "type": "text",
+     "heading": "Where benefits admin hurts",
+     "text": "New starters wait weeks to be added to cover. Leavers stay on the policy and you keep paying.\n\nStaff do not know what they have, so the money you spend on benefits does little for retention."
+    },
+    {
+     "type": "features",
+     "heading": "What we handle",
+     "items": [
+      {
+       "title": "Joiners and leavers updated",
+       "text": "Enrolments and removals sent to providers each payroll cycle."
+      },
+      {
+       "title": "One list of who has what",
+       "text": "Each employee's cover, dependants and options kept current."
+      },
+      {
+       "title": "Staff questions answered",
+       "text": "Employees ask us, not your finance team."
+      },
+      {
+       "title": "Renewal review",
+       "text": "Before renewal we compare usage and options for you to decide."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a review",
+       "text": "Tell us your headcount and current benefits."
+      },
+      {
+       "title": "Benefits review",
+       "text": "We map providers, costs and gaps."
+      },
+      {
+       "title": "Admin handed over",
+       "text": "We take on enrolment, changes and queries."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show HR teams the relief",
+     "text": "Add 2-3 quotes from HR leads with first name and company size, and [your qualifications or broker licence].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "Per employee per month, from [your rate]."
+      },
+      {
+       "title": "Do you sell insurance?",
+       "text": "[Your licensing position]. We do not give financial advice unless licensed to."
+      },
+      {
+       "title": "Can we keep our current providers?",
+       "text": "Yes. We administer what you have."
+      },
+      {
+       "title": "How do employees reach you?",
+       "text": "By [your support channels]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The review is free",
+     "text": "No commitment and you keep the findings. We reply [within 1 working day].",
+     "button": "Book my review"
+    },
+    {
+     "type": "form",
+     "heading": "Book a free review of your employee benefits",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.human_resources.employer_of_record": [
+  {
+   "key": "book_call",
+   "goal": "Book an employer of record call",
+   "title": "Employer of record to hire staff in a new country",
+   "description": "Hire employees where you have no entity. We employ them on compliant local contracts, run payroll and handle local HR while they work for you. Book a call.",
+   "thanks": "Thanks. We will reply [within 1 working day] to book a call. Tell us the country, role and salary range of your first hire.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Hire the person you want in another country without opening a company",
+     "text": "For companies expanding abroad or hiring remote talent. We become the legal employer on a local contract, handle payroll and benefits, and you manage the work.",
+     "button": "Book my call"
+    },
+    {
+     "type": "text",
+     "heading": "Why hiring abroad stalls",
+     "text": "Setting up a local entity takes months and costs more than one hire justifies. Contractor arrangements can create legal risk.\n\nEach country has its own contract rules, payroll taxes and leave laws, and getting them wrong is expensive."
+    },
+    {
+     "type": "features",
+     "heading": "What we take care of",
+     "items": [
+      {
+       "title": "Local employment contract",
+       "text": "Drafted under local law and signed with your hire."
+      },
+      {
+       "title": "Payroll and taxes each month",
+       "text": "Salaries paid in local currency with deductions filed."
+      },
+      {
+       "title": "Benefits and leave",
+       "text": "Statutory benefits set up and leave tracked."
+      },
+      {
+       "title": "Onboarding and offboarding",
+       "text": "Right-to-work checks, equipment and lawful exits handled."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a call",
+       "text": "Tell us the country and role."
+      },
+      {
+       "title": "Cost estimate",
+       "text": "We show salary, employer costs and our fee."
+      },
+      {
+       "title": "Your hire starts",
+       "text": "We issue the contract and onboard them."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show companies you hired for",
+     "text": "Add 2-3 quotes from founders or HR leads with first name and the countries you covered.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which countries do you cover?",
+       "text": "[Your countries]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "A monthly fee per employee from [your fee], plus salary and employer costs."
+      },
+      {
+       "title": "How long until someone can start?",
+       "text": "Usually [your typical timeframe], depending on the country."
+      },
+      {
+       "title": "Who owns the work they do?",
+       "text": "Contracts include IP assignment to you. We confirm per country."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get the numbers, free",
+     "text": "The cost estimate is free and does not commit you. We reply [within 1 working day].",
+     "button": "Book my call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a call about your first hire abroad",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.human_resources.executive_search": [
+  {
+   "key": "book_briefing",
+   "goal": "Book a confidential search briefing",
+   "title": "Executive search for senior and board-level hires",
+   "description": "Confidential search for directors, C-level and board members, with direct approach to people who are not job hunting. Book a briefing.",
+   "thanks": "Thanks. A partner will contact you [within 1 working day] to arrange a confidential briefing. Your enquiry is handled discreetly.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The right leader for the role, found quietly",
+     "text": "For boards and owners hiring a director or C-level executive. We approach candidates who are not on job boards and present a researched shortlist, in confidence.",
+     "button": "Book my briefing"
+    },
+    {
+     "type": "text",
+     "heading": "Why senior hires are hard",
+     "text": "The best candidates are busy succeeding elsewhere and do not apply to adverts. Ads also tell competitors and staff about a change you may not want known.\n\nA wrong senior hire costs a year of momentum before you can fix it."
+    },
+    {
+     "type": "features",
+     "heading": "How we search",
+     "items": [
+      {
+       "title": "A brief built with you",
+       "text": "We define the role, the outcomes and the culture before searching."
+      },
+      {
+       "title": "Direct approach to passive candidates",
+       "text": "We map the market and contact people individually."
+      },
+      {
+       "title": "Deep assessment",
+       "text": "Structured interviews and referencing before anyone reaches you."
+      },
+      {
+       "title": "Confidential throughout",
+       "text": "Role and company stay unnamed until a candidate is screened."
+      },
+      {
+       "title": "Support to offer and start",
+       "text": "We help with offer talks and stay in touch after the start date."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a briefing",
+       "text": "Send the form and we arrange a confidential call."
+      },
+      {
+       "title": "Search and shortlist",
+       "text": "We research, approach and assess candidates."
+      },
+      {
+       "title": "Interview and appoint",
+       "text": "You meet the shortlist and we support the offer."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show senior appointments",
+     "text": "Add 2-3 quotes from board members or owners with first name and sector, only with permission. Never name placed candidates without consent.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is the fee set?",
+       "text": "Usually a share of first-year package in stages: [your fee terms]."
+      },
+      {
+       "title": "How long does a search take?",
+       "text": "Typically [your timeframe] from briefing to offer."
+      },
+      {
+       "title": "Do you guarantee the hire?",
+       "text": "We offer [your replacement terms] if the appointment ends early."
+      },
+      {
+       "title": "Which sectors do you cover?",
+       "text": "[Your sectors]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A briefing is confidential and free",
+     "text": "No obligation and nothing shared beyond our partners. We reply [within 1 working day].",
+     "button": "Book my briefing"
+    },
+    {
+     "type": "form",
+     "heading": "Book a confidential search briefing",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my briefing",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.human_resources.hr_management": [
+  {
+   "key": "book_call",
+   "goal": "Book an HR setup call",
+   "title": "HR systems, policies and processes set up for your company",
+   "description": "Job descriptions, salary bands, performance reviews and HR software set up so your HR runs without the owner. Book a setup call.",
+   "thanks": "Thanks. We will reply [within 1 working day] to book a call. Note your headcount and the HR documents you already have.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "HR that runs on clear processes, not on memory",
+     "text": "For companies growing past the stage where the founder knows everyone. We build the job structure, review cycle and HR system you need, and hand it over to your team.",
+     "button": "Book my call"
+    },
+    {
+     "type": "text",
+     "heading": "Signs your HR needs structure",
+     "text": "Pay is set case by case and people compare notes. Reviews happen when someone asks.\n\nManagers handle the same issues differently, and you do not know who is at risk of leaving until they resign."
+    },
+    {
+     "type": "features",
+     "heading": "What we set up",
+     "items": [
+      {
+       "title": "Roles and pay bands",
+       "text": "Job descriptions and salary ranges for each level."
+      },
+      {
+       "title": "A review cycle that happens",
+       "text": "Goals, check-ins and review forms on a calendar."
+      },
+      {
+       "title": "HR software configured",
+       "text": "Records, leave and documents in [your HR system]."
+      },
+      {
+       "title": "Manager training",
+       "text": "Short sessions so managers follow the same process."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a call",
+       "text": "Tell us your size and what exists today."
+      },
+      {
+       "title": "Gap review and plan",
+       "text": "We list what is missing and price the project."
+      },
+      {
+       "title": "Build and hand over",
+       "text": "We set it up and train your team to run it."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show companies you organised",
+     "text": "Add 2-3 quotes from founders or HR managers with first name and company size, and [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this a project or ongoing?",
+       "text": "A fixed project, with optional monthly support after."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Projects start from [your starting price], quoted after the review."
+      },
+      {
+       "title": "Do we need new software?",
+       "text": "Not always. We can use what you have."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Typically [your timeframe]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with a free call",
+     "text": "No obligation and you keep the gap list. We reply [within 1 working day].",
+     "button": "Book my call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a call to set up your HR",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.human_resources.payroll_services": [
+  {
+   "key": "get_quote",
+   "goal": "Request a payroll quote",
+   "title": "Payroll services: accurate pay on time, every month",
+   "description": "Monthly payroll, payslips, deductions, statutory filings and year-end reports run for your company. Get a quote by headcount.",
+   "thanks": "Thanks. We will reply [within 1 working day] with a quote and a list of what we need to run your first payroll.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Staff paid correctly and on time, with the filings done",
+     "text": "For owners and finance managers who dread payroll week. We calculate pay, issue payslips and file deductions, priced per employee.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Why payroll causes stress",
+     "text": "One overtime error and an employee is upset. Deduction rules change and you only hear when a penalty arrives.\n\nPayroll knowledge sits with one person, and when they are away nobody can run it."
+    },
+    {
+     "type": "features",
+     "heading": "What we run",
+     "items": [
+      {
+       "title": "Pay calculated and checked",
+       "text": "Salaries, overtime, allowances and deductions checked before approval."
+      },
+      {
+       "title": "Payslips to every employee",
+       "text": "Sent by email or through a staff portal."
+      },
+      {
+       "title": "Statutory filings on time",
+       "text": "Tax, social security and wage protection files submitted by the deadline."
+      },
+      {
+       "title": "Bank file ready",
+       "text": "A payment file for your bank, or we pay on your approval."
+      },
+      {
+       "title": "Year-end reports",
+       "text": "Annual summaries and employee certificates."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your headcount and pay frequency."
+      },
+      {
+       "title": "Get your quote and checklist",
+       "text": "We price per employee and list the data we need."
+      },
+      {
+       "title": "First payroll",
+       "text": "We run a parallel month with you, then take over."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show payroll accuracy",
+     "text": "Add 2-3 quotes from owners or finance managers with first name and company size, and [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "Per employee per month from [your rate], with a minimum of [your minimum]."
+      },
+      {
+       "title": "Can you switch from our current provider mid-year?",
+       "text": "Yes. We import year-to-date figures."
+      },
+      {
+       "title": "What do you need each month?",
+       "text": "Changes, overtime and leave by [your cut-off day]."
+      },
+      {
+       "title": "Is employee data secure?",
+       "text": "[Your data security measures]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote is free",
+     "text": "No obligation and no setup surprises. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a payroll quote for your team",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.human_resources.permanent_recruitment": [
+  {
+   "key": "submit_vacancy",
+   "goal": "Submit a vacancy",
+   "title": "Permanent recruitment for professional and skilled roles",
+   "description": "Tell us the role and we send a shortlist of screened candidates for permanent positions. You pay only when someone is hired.",
+   "thanks": "Thanks. A consultant will call you [within 1 working day] to take a full brief: duties, salary range, location and start date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A shortlist of people who fit, not a pile of CVs",
+     "text": "For hiring managers filling permanent roles. We screen and interview before you see anyone, and our fee is due only when you hire.",
+     "button": "Submit my vacancy"
+    },
+    {
+     "type": "text",
+     "heading": "Why hiring takes so long",
+     "text": "Job ads bring hundreds of applications and few real matches. You spend evenings reading CVs and booking interviews that go nowhere.\n\nGood candidates accept other offers while you are still sorting through the pile."
+    },
+    {
+     "type": "features",
+     "heading": "How we fill the role",
+     "items": [
+      {
+       "title": "A proper brief",
+       "text": "We learn the role, team and must-haves before searching."
+      },
+      {
+       "title": "Screened before you see them",
+       "text": "Each candidate is interviewed and checked against your brief."
+      },
+      {
+       "title": "Salary and notice confirmed",
+       "text": "No surprises at offer stage."
+      },
+      {
+       "title": "Interviews arranged for you",
+       "text": "We book times and collect feedback."
+      },
+      {
+       "title": "Replacement cover",
+       "text": "If a hire leaves early, we follow [your rebate or replacement terms]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Submit your vacancy",
+       "text": "Send the form with the role."
+      },
+      {
+       "title": "Get your shortlist",
+       "text": "We search, screen and send profiles that fit."
+      },
+      {
+       "title": "Interview and hire",
+       "text": "You meet candidates and we manage the offer."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show roles you have filled",
+     "text": "Add 2-3 quotes from hiring managers with first name and sector, and your Google or LinkedIn rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is your fee?",
+       "text": "A percentage of first-year salary, payable on hire: [your fee]."
+      },
+      {
+       "title": "How quickly will I see candidates?",
+       "text": "Usually within [your typical timeframe] of the brief."
+      },
+      {
+       "title": "Do I pay if I do not hire?",
+       "text": "[Your terms]. Our standard model is no hire, no fee."
+      },
+      {
+       "title": "Which roles do you recruit for?",
+       "text": "[Your specialist areas]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No hire, no fee",
+     "text": "Submitting a vacancy is free and does not commit you. We call [within 1 working day].",
+     "button": "Submit my vacancy"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about the role you need to fill",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Submit my vacancy",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.human_resources.professional_employer_organizations": [
+  {
+   "key": "get_quote",
+   "goal": "Request a PEO quote",
+   "title": "PEO services: payroll, benefits and HR compliance in one",
+   "description": "Co-employment for small companies: we run payroll, benefits, HR compliance and employee admin while you keep full control of your team. Get a quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] to ask about headcount, locations and current benefits, then send a quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Big-company HR and benefits for a small team",
+     "text": "For small and mid-size employers who want payroll, benefits and HR compliance handled together. Through co-employment you get pooled benefits and one monthly invoice.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Why small employers struggle",
+     "text": "You compete for talent against companies with full HR teams and better benefits packages. Payroll, insurance and compliance each need a separate provider.\n\nEvery new rule or filing deadline lands on the owner."
+    },
+    {
+     "type": "features",
+     "heading": "What the PEO covers",
+     "items": [
+      {
+       "title": "Payroll and filings",
+       "text": "Pay, deductions and statutory filings run each cycle."
+      },
+      {
+       "title": "Access to pooled benefits",
+       "text": "Health and other benefits through our group plans: [your plans]."
+      },
+      {
+       "title": "HR compliance support",
+       "text": "Policies, handbooks and guidance kept current."
+      },
+      {
+       "title": "One invoice, one contact",
+       "text": "Payroll, benefits and HR on a single monthly bill."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your headcount and locations."
+      },
+      {
+       "title": "Get your quote",
+       "text": "We compare your current costs with the PEO option."
+      },
+      {
+       "title": "Move over",
+       "text": "We onboard your team and run the next payroll."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show employer results",
+     "text": "Add 2-3 quotes from owners with first name and company size, and [your PEO accreditation].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do we lose control of our staff?",
+       "text": "No. You hire, manage and direct your team. We handle the employer admin."
+      },
+      {
+       "title": "How is it priced?",
+       "text": "Per employee per month or a share of payroll: [your pricing model]."
+      },
+      {
+       "title": "Which states or countries do you cover?",
+       "text": "[Your coverage]."
+      },
+      {
+       "title": "Can we leave?",
+       "text": "Yes, with [your notice period] notice, and we help with the transition."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Compare, free",
+     "text": "The quote compares costs side by side with no obligation. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a PEO quote for your team",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.human_resources.recruitment": [
+  {
+   "key": "submit_vacancy",
+   "goal": "Submit a hiring request",
+   "title": "Recruitment for hourly, skilled and office roles",
+   "description": "Need people for one role or several? Tell us the jobs and we find, screen and send candidates ready to interview. Submit a hiring request.",
+   "thanks": "Thanks. We will call you [within 1 working day] to confirm the roles, pay rates, shifts and start dates.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The people you need, ready to interview this week",
+     "text": "For businesses filling one or several roles across shop floor, warehouse, office or trade jobs. We advertise, screen and line up interviews so you only meet suitable candidates.",
+     "button": "Start my hiring"
+    },
+    {
+     "type": "text",
+     "heading": "The everyday hiring problem",
+     "text": "You post the same ad again and again. Half the applicants do not answer the phone and the rest do not turn up.\n\nMeanwhile the team covers extra shifts and gets tired."
+    },
+    {
+     "type": "features",
+     "heading": "What we do",
+     "items": [
+      {
+       "title": "Ads where your candidates look",
+       "text": "Jobs posted on the boards and groups that reach [your target workers]."
+      },
+      {
+       "title": "Phone screening first",
+       "text": "We check availability, pay expectations and experience."
+      },
+      {
+       "title": "Interviews booked",
+       "text": "You get a slot list with confirmed candidates."
+      },
+      {
+       "title": "Several roles at once",
+       "text": "Hire for many positions in one request."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the request",
+       "text": "Tell us the roles, pay and start date."
+      },
+      {
+       "title": "We screen",
+       "text": "We advertise and phone-screen candidates."
+      },
+      {
+       "title": "You interview and hire",
+       "text": "Meet the candidates we line up and choose."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show hires that worked out",
+     "text": "Add 2-3 quotes from managers with first name and business type, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "[Your fee per hire or percentage]."
+      },
+      {
+       "title": "How quickly can you send candidates?",
+       "text": "Often within [your typical timeframe]."
+      },
+      {
+       "title": "Do you check references?",
+       "text": "Yes, [your checks]."
+      },
+      {
+       "title": "What areas do you recruit in?",
+       "text": "[Your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking is free",
+     "text": "No fee until you hire. We call [within 1 working day].",
+     "button": "Start my hiring"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us who you need to hire",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Start my hiring",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.human_resources.staffing_agencies": [
+  {
+   "key": "request_staff",
+   "goal": "Request staff",
+   "title": "Staffing agency for flexible and contract workers",
+   "description": "Trained workers supplied for shifts, projects and contracts, with payroll, insurance and replacements handled by us. Request staff.",
+   "thanks": "Thanks. We will call you [within a few working hours] to confirm roles, numbers, shifts and site details.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Workers on site when you need them, without adding to payroll",
+     "text": "For warehouses, factories, hotels, events and offices that need extra hands. We supply screened workers, pay them and send a replacement if someone cannot make it.",
+     "button": "Request my staff"
+    },
+    {
+     "type": "text",
+     "heading": "Why staffing gaps hurt",
+     "text": "Orders come in and you are short on the floor. Hiring permanently for a busy season leaves you overstaffed later.\n\nWhen a worker does not show up, the manager spends the morning on the phone instead of running the shift."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Screened workers matched to the job",
+       "text": "Checked for skills, documents and site requirements."
+      },
+      {
+       "title": "We handle pay and paperwork",
+       "text": "Workers are on our payroll and insurance."
+      },
+      {
+       "title": "Replacements fast",
+       "text": "If someone drops out, we send cover: [your replacement target]."
+      },
+      {
+       "title": "One invoice per period",
+       "text": "Hours approved by you, billed weekly or monthly."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request staff",
+       "text": "Send the form with roles, numbers and dates."
+      },
+      {
+       "title": "We confirm the team",
+       "text": "You get names and start details before the shift."
+      },
+      {
+       "title": "Workers arrive",
+       "text": "Approve hours and we handle the rest."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show reliability",
+     "text": "Add 2-3 quotes from site or operations managers with first name and sector, and [your agency licence].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "An hourly charge rate per role: [your rates]."
+      },
+      {
+       "title": "What is the minimum booking?",
+       "text": "[Your minimum shift or contract length]."
+      },
+      {
+       "title": "Can we hire a worker permanently?",
+       "text": "Yes, under [your transfer terms]."
+      },
+      {
+       "title": "Which sectors do you staff?",
+       "text": "[Your sectors]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Book with no long contract",
+     "text": "Requests are free, and you only pay for approved hours. We call [within a few working hours].",
+     "button": "Request my staff"
+    },
+    {
+     "type": "form",
+     "heading": "Request staff for your shifts",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my staff",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.human_resources.temporary_staffing": [
+  {
+   "key": "request_cover",
+   "goal": "Request temporary cover",
+   "title": "Temporary staff for sickness, leave and peak periods",
+   "description": "Short-notice temps for reception, admin, warehouse and hospitality roles, from a single day to a few months. Request cover.",
+   "thanks": "Thanks. We will call you [within a few working hours] to confirm the role, hours and start time, then send a temp profile.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Cover for tomorrow's gap, by tomorrow morning",
+     "text": "For managers facing sickness, holidays or a sudden rush. We send a ready-to-work temp for a day, a week or a season, and you only pay for hours worked.",
+     "button": "Request my cover"
+    },
+    {
+     "type": "text",
+     "heading": "When someone is suddenly off",
+     "text": "A receptionist calls in sick, a warehouse picker leaves, and the work does not wait. Your team stretches and mistakes creep in.\n\nCalling round friends and freelancers takes the whole morning and still might not fill the gap."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Short-notice availability",
+       "text": "A pool of temps ready for [your typical roles]."
+      },
+      {
+       "title": "Briefed before arrival",
+       "text": "Each temp gets your site, dress code and contact details."
+      },
+      {
+       "title": "Pay by the hour",
+       "text": "No hiring costs, no contract to end."
+      },
+      {
+       "title": "Same temp again",
+       "text": "Ask for someone you liked and we book them first."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request cover",
+       "text": "Send the form with the role and dates."
+      },
+      {
+       "title": "Meet your temp's profile",
+       "text": "We confirm who is coming and when."
+      },
+      {
+       "title": "Temp starts",
+       "text": "Approve the hours at the end of the booking."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show fast fills",
+     "text": "Add 2-3 quotes from managers with first name and business type, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How short notice can you do?",
+       "text": "Often same or next day, depending on the role."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "An hourly rate by role: [your rates]."
+      },
+      {
+       "title": "What if the temp is not right?",
+       "text": "Tell us and we replace them [your replacement terms]."
+      },
+      {
+       "title": "Can a temp become permanent?",
+       "text": "Yes, under [your transfer terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Only pay for hours worked",
+     "text": "No sign-up fee and no minimum term. We call [within a few working hours].",
+     "button": "Request my cover"
+    },
+    {
+     "type": "form",
+     "heading": "Request temporary cover",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my cover",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.security_services.access_control": [
+  {
+   "key": "book_survey",
+   "goal": "Book an access control survey",
+   "title": "Access control systems: cards, fobs, keypads and biometrics",
+   "description": "Door access systems designed, installed and supported for offices, buildings and sites, so you control who goes where and when. Book a free survey.",
+   "thanks": "Thanks. We will call you [within 1 working day] to book a site survey and ask how many doors and users you have.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Control who gets in, and stop worrying about lost keys",
+     "text": "For office, building and site managers. We design and install card, fob, PIN or biometric access, and you manage users from one screen.",
+     "button": "Book my survey"
+    },
+    {
+     "type": "text",
+     "heading": "The trouble with keys",
+     "text": "Keys get copied, lost and never returned when staff leave. Changing the locks costs time and money.\n\nWhen something goes missing, you have no record of who entered which room and when."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Access by person and time",
+       "text": "Each user opens only the doors you choose, at the hours you set."
+      },
+      {
+       "title": "Lost card, instant block",
+       "text": "Remove a card or fob from the system in seconds."
+      },
+      {
+       "title": "Entry log you can check",
+       "text": "See who entered where and when."
+      },
+      {
+       "title": "Works with your other systems",
+       "text": "Link to alarms, CCTV or visitor sign-in: [systems you integrate]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a survey",
+       "text": "Send the form with your site and number of doors."
+      },
+      {
+       "title": "Design and quote",
+       "text": "We recommend hardware and send a fixed quote."
+      },
+      {
+       "title": "Install and train",
+       "text": "We install, test and show your team how to manage users."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show installations",
+     "text": "Add photos of installed readers and panels, 2-3 quotes from facility managers with first name and building type, and [your installer accreditations].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a system cost?",
+       "text": "It depends on doors and readers. Systems start from [your starting price]."
+      },
+      {
+       "title": "Can you use our existing doors?",
+       "text": "Usually yes. The survey confirms what fittings each door needs."
+      },
+      {
+       "title": "What happens in a power cut?",
+       "text": "[Your battery backup and fail-safe arrangement]."
+      },
+      {
+       "title": "Do you offer maintenance?",
+       "text": "Yes, service plans from [your rate]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The survey is free",
+     "text": "No obligation and a written design either way. We reply [within 1 working day].",
+     "button": "Book my survey"
+    },
+    {
+     "type": "form",
+     "heading": "Book a free access control survey",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my survey",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.security_services.cash_in_transit": [
+  {
+   "key": "request_proposal",
+   "goal": "Request a cash collection proposal",
+   "title": "Cash-in-transit collection and delivery for businesses",
+   "description": "Scheduled cash collection, banking and change delivery by trained crews in secure vehicles. Request a proposal for your locations.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to discuss your locations, cash volumes and collection days. Please do not include cash amounts in the form.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get cash off your premises and into the bank, safely",
+     "text": "For retailers, fuel stations, restaurants and venues handling cash daily. Trained crews collect on a schedule, bank it for you and bring change, with insurance in transit.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Why handling your own cash is a risk",
+     "text": "A staff member carrying takings to the bank is exposed every trip. Cash left on site overnight attracts theft.\n\nCounting and banking takes hours, and discrepancies are hard to trace."
+    },
+    {
+     "type": "features",
+     "heading": "What we provide",
+     "items": [
+      {
+       "title": "Scheduled collections",
+       "text": "Fixed days and time windows that vary for security."
+      },
+      {
+       "title": "Secure vehicles and trained crews",
+       "text": "[Your vehicle and crew standards]."
+      },
+      {
+       "title": "Change delivery",
+       "text": "Coins and notes delivered in the denominations you order."
+      },
+      {
+       "title": "Collection records",
+       "text": "Sealed bag numbers and signed receipts for every pickup."
+      },
+      {
+       "title": "Insured in transit",
+       "text": "[Your insurance cover details]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your locations and how often you need collection."
+      },
+      {
+       "title": "Risk review and proposal",
+       "text": "We review each site and price the schedule."
+      },
+      {
+       "title": "Collections start",
+       "text": "Crews begin on the agreed days."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show trust carefully",
+     "text": "Add 2-3 quotes from finance or store managers with first name and sector, and [your licences]. Never publish client addresses or schedules.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "Per collection or monthly by frequency: [your rates]."
+      },
+      {
+       "title": "Is the cash insured?",
+       "text": "Yes, while in our custody, up to [your cover limits]."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[Your service area]."
+      },
+      {
+       "title": "Can you handle cash counting?",
+       "text": "[Your counting and processing services]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask in confidence",
+     "text": "The proposal is free and your details stay confidential. We reply [within 1 working day].",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a cash collection proposal",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.security_services.corporate_security": [
+  {
+   "key": "book_assessment",
+   "goal": "Book a corporate security assessment",
+   "title": "Corporate security for offices, executives and staff",
+   "description": "Security programmes for companies: office protection, executive travel, incident response and staff awareness. Book a confidential assessment.",
+   "thanks": "Thanks. A security manager will contact you [within 1 working day] to arrange a confidential conversation about your sites and concerns.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your people, premises and information protected as you grow",
+     "text": "For leadership teams with offices, travelling staff and sensitive information. We assess your risks and run the security programme, in confidence.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Where companies are exposed",
+     "text": "Security is split between a guard contract, the IT team and reception, so nobody sees the full picture.\n\nStaff travel to new places without briefings, and when an incident happens there is no plan for who does what."
+    },
+    {
+     "type": "features",
+     "heading": "What we provide",
+     "items": [
+      {
+       "title": "One security plan for the company",
+       "text": "Physical, people and information risks reviewed together."
+      },
+      {
+       "title": "Travel and executive protection",
+       "text": "Briefings and arrangements for higher-risk trips."
+      },
+      {
+       "title": "Incident response plan",
+       "text": "Clear steps and contacts for threats, intrusions and emergencies."
+      },
+      {
+       "title": "Staff awareness",
+       "text": "Short training on tailgating, phishing and reporting."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book an assessment",
+       "text": "Send the form and we arrange a confidential call."
+      },
+      {
+       "title": "Assessment and plan",
+       "text": "We review your sites and practices and present priorities."
+      },
+      {
+       "title": "Run the programme",
+       "text": "We put measures in place and review them regularly."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show discretion",
+     "text": "Add 2-3 quotes from clients with first name and sector, only with permission, and [your licences and qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this confidential?",
+       "text": "Yes. We can sign a non-disclosure agreement before the first visit."
+      },
+      {
+       "title": "How is it priced?",
+       "text": "A project fee for the assessment and a monthly fee for ongoing support: [your rates]."
+      },
+      {
+       "title": "Do you supply guards?",
+       "text": "[Yes, through our guarding division, or we work with your provider]."
+      },
+      {
+       "title": "Which locations do you cover?",
+       "text": "[Your coverage]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talk in confidence, no obligation",
+     "text": "The first conversation is free. We reply [within 1 working day].",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book a confidential security assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.security_services.event_security": [
+  {
+   "key": "get_quote",
+   "goal": "Request an event security quote",
+   "title": "Event security for concerts, festivals, weddings and corporate events",
+   "description": "Trained door staff, crowd management and stewarding planned around your venue and guest list. Get a quote for your event.",
+   "thanks": "Thanks. We will reply [within 1 working day] with questions about your venue, guest numbers and timings, then send a quote and staffing plan.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A safe event where guests enjoy themselves and you stay relaxed",
+     "text": "For organisers of concerts, festivals, weddings, launches and conferences. We plan staffing around your venue and crowd, and you get a staffing plan with the quote.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "What worries organisers",
+     "text": "Queues at the door turn tense, gatecrashers walk in, and a small argument grows because nobody stepped in early.\n\nVenues and licensing authorities ask for a security plan, and you are not sure what they need to see."
+    },
+    {
+     "type": "features",
+     "heading": "What we bring",
+     "items": [
+      {
+       "title": "A plan for your venue",
+       "text": "Entry points, numbers and positions planned in advance."
+      },
+      {
+       "title": "Licensed, briefed staff",
+       "text": "[Your licence requirements], briefed on your event and dress code."
+      },
+      {
+       "title": "Smooth entry",
+       "text": "Ticket, bag and guest list checks that keep queues moving."
+      },
+      {
+       "title": "Calm handling of incidents",
+       "text": "Staff trained in de-escalation and first response."
+      },
+      {
+       "title": "Paperwork for the venue",
+       "text": "Risk assessment and staffing plan for your licence or venue."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the date, venue and guest numbers."
+      },
+      {
+       "title": "Plan and quote",
+       "text": "We send a staffing plan and price."
+      },
+      {
+       "title": "Event day",
+       "text": "Our supervisor runs the team and reports to you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show events covered",
+     "text": "Add photos from events with organiser permission, 2-3 quotes from organisers with first name and event type, and [your licences].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How many guards do I need?",
+       "text": "It depends on venue, crowd and alcohol. The plan explains the numbers."
+      },
+      {
+       "title": "How is it priced?",
+       "text": "Per staff member per hour, with a minimum shift: [your rates]."
+      },
+      {
+       "title": "How far ahead should I book?",
+       "text": "As early as you can. Large events need [your lead time]."
+      },
+      {
+       "title": "Can you work with the venue's own team?",
+       "text": "Yes, we coordinate with venue staff."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a plan before you commit",
+     "text": "The quote and staffing plan are free. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a security quote for your event",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.security_services.guarding": [
+  {
+   "key": "get_quote",
+   "goal": "Request a security guarding quote",
+   "title": "Manned guarding for sites, buildings and retail",
+   "description": "Static guards, patrols and reception security for offices, construction sites, warehouses and shops, with supervisor checks. Get a quote.",
+   "thanks": "Thanks. We will call you [within 1 working day] to book a site visit and ask about hours, entry points and current issues.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Guards who are alert, on time and reporting what they see",
+     "text": "For property, site and store managers. We supply trained guards, check on them with supervisor visits and send you shift reports.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "What goes wrong with guarding",
+     "text": "Guards fall asleep on nights, leave posts or change every week without a handover. You only find out when something goes missing.\n\nYou have no reports, so you cannot tell whether the service is working."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Assignment instructions for your site",
+       "text": "Written duties for each post, agreed with you."
+      },
+      {
+       "title": "Supervisor spot checks",
+       "text": "Unannounced visits on day and night shifts."
+      },
+      {
+       "title": "Patrol tracking",
+       "text": "Checkpoints logged on [your patrol system]."
+      },
+      {
+       "title": "Shift reports",
+       "text": "Incidents, visitors and observations sent to you."
+      },
+      {
+       "title": "Stable team",
+       "text": "We keep the same guards on your site where possible."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your site and hours."
+      },
+      {
+       "title": "Site visit and quote",
+       "text": "We assess risks and price the cover."
+      },
+      {
+       "title": "Guards on site",
+       "text": "Your team starts with instructions and a handover."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show reliability",
+     "text": "Add 2-3 quotes from site managers with first name and site type, and [your licences and accreditations].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a guard cost?",
+       "text": "An hourly rate by shift and role: [your rates]."
+      },
+      {
+       "title": "Are your guards licensed?",
+       "text": "[Your licensing details]."
+      },
+      {
+       "title": "What if a guard does not turn up?",
+       "text": "We send a replacement: [your cover arrangement]."
+      },
+      {
+       "title": "Is there a minimum contract?",
+       "text": "[Your terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A site visit is free",
+     "text": "No obligation and a written quote either way. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a guarding quote for your site",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.security_services.security_consulting": [
+  {
+   "key": "book_assessment",
+   "goal": "Book a security risk assessment",
+   "title": "Security consulting and risk assessments",
+   "description": "Independent security risk assessments, policy reviews and security design for buildings, projects and organisations. Book a consultation.",
+   "thanks": "Thanks. A consultant will contact you [within 1 working day] to understand your site and objectives and agree the scope.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know your real security risks before you spend money on fixes",
+     "text": "For owners, developers and managers planning security spending. An independent consultant assesses your risks and gives you a prioritised plan, with no equipment to sell.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Why security budgets get wasted",
+     "text": "Suppliers recommend what they sell. You end up with cameras pointing at the wrong places and guards where risk is low.\n\nInsurers, tenants or auditors ask for a risk assessment, and you have nothing in writing."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Independent advice",
+       "text": "We do not sell equipment or guards: [your independence statement]."
+      },
+      {
+       "title": "Risk assessment in writing",
+       "text": "Threats, weaknesses and likely impact for each area."
+      },
+      {
+       "title": "Prioritised plan with budgets",
+       "text": "What to do first and rough cost ranges."
+      },
+      {
+       "title": "Specifications for tenders",
+       "text": "Clear requirements so suppliers quote like for like."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a consultation",
+       "text": "Send the form with your site or project."
+      },
+      {
+       "title": "Assessment",
+       "text": "We visit, interview staff and review procedures."
+      },
+      {
+       "title": "Report and briefing",
+       "text": "You receive the report and a walk-through of the findings."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show expertise carefully",
+     "text": "Add 2-3 quotes from clients with first name and sector, with permission, and [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "A fixed fee per assessment, quoted after the first call."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Typically [your timeframe] from visit to report."
+      },
+      {
+       "title": "Do you help after the report?",
+       "text": "Yes, with tenders and project oversight if you want."
+      },
+      {
+       "title": "Is the report confidential?",
+       "text": "Yes, shared only with the people you name."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The first call is free",
+     "text": "No obligation and no sales pitch. We reply [within 1 working day].",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book a security consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.security_services.security_systems": [
+  {
+   "key": "book_survey",
+   "goal": "Book an alarm and security system survey",
+   "title": "Intruder alarms and monitored security systems",
+   "description": "Intruder alarms, panic buttons and monitored systems installed and maintained for homes and businesses, with app control. Book a free survey.",
+   "thanks": "Thanks. We will call you [within 1 working day] to book a survey and ask about your property and current system.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know straight away if someone breaks in",
+     "text": "For homes, shops and offices. We design, install and monitor alarm systems you control from your phone, starting with a free survey.",
+     "button": "Book my survey"
+    },
+    {
+     "type": "text",
+     "heading": "Why many alarms fail",
+     "text": "Old alarms go off with nobody responding, and neighbours ignore them. False alarms train everyone to tune them out.\n\nSome systems have not been serviced in years, and you only learn a sensor is dead after a break-in."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Sensors where intruders enter",
+       "text": "Doors, windows and key rooms covered based on the survey."
+      },
+      {
+       "title": "Alerts to your phone",
+       "text": "Arm, disarm and get notifications from an app."
+      },
+      {
+       "title": "Monitoring option",
+       "text": "[Your monitoring centre] responds when the alarm triggers."
+      },
+      {
+       "title": "Regular servicing",
+       "text": "Checks and battery changes on a schedule."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a survey",
+       "text": "Send the form with your address."
+      },
+      {
+       "title": "Design and quote",
+       "text": "We recommend a system and give a fixed price."
+      },
+      {
+       "title": "Install and hand over",
+       "text": "We install, test and show you how to use it."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show protected properties",
+     "text": "Add photos of installations, 2-3 quotes from customers with first name and area, and [your installer accreditations].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does an alarm cost?",
+       "text": "Systems start from [your starting price], plus optional monitoring."
+      },
+      {
+       "title": "Can you take over our existing system?",
+       "text": "Often yes, after a check of the panel and sensors."
+      },
+      {
+       "title": "Do you offer monitoring?",
+       "text": "Yes, from [your monitoring fee] per month."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[Your service area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The survey is free",
+     "text": "No obligation and a written quote. We reply [within 1 working day].",
+     "button": "Book my survey"
+    },
+    {
+     "type": "form",
+     "heading": "Book a free alarm survey",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my survey",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "administrative_16.security_services.surveillance_installation": [
+  {
+   "key": "book_survey",
+   "goal": "Book a CCTV survey",
+   "title": "CCTV and video surveillance installation",
+   "description": "IP cameras, recorders and remote viewing installed for shops, offices, warehouses and homes, with clear footage day and night. Book a free survey.",
+   "thanks": "Thanks. We will call you [within 1 working day] to book a survey and ask what areas you want covered.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clear footage of what happens, viewable from your phone",
+     "text": "For shop, warehouse, office and home owners. We plan camera positions to cover entries, tills and blind spots, install them and set up remote viewing.",
+     "button": "Book my survey"
+    },
+    {
+     "type": "text",
+     "heading": "Why CCTV often disappoints",
+     "text": "When you finally need the footage, the image is too blurry to recognise anyone, or the camera faced the wrong way.\n\nRecorders fill up, stop saving, and nobody notices until after an incident."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Camera plan for your site",
+       "text": "Positions chosen to cover entry points, tills, stock and parking."
+      },
+      {
+       "title": "Clear images at night",
+       "text": "Cameras rated for low light and the distances on your site."
+      },
+      {
+       "title": "Remote viewing",
+       "text": "Live and recorded footage on your phone."
+      },
+      {
+       "title": "Recording you can rely on",
+       "text": "Storage sized for [your retention period] with health alerts."
+      },
+      {
+       "title": "Signage and privacy setup",
+       "text": "Signs and privacy masking where needed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a survey",
+       "text": "Send the form with your site."
+      },
+      {
+       "title": "Camera plan and quote",
+       "text": "We mark positions and send a fixed price."
+      },
+      {
+       "title": "Install and set up viewing",
+       "text": "We install, test and set up the app with you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show sample footage",
+     "text": "Add stills from installed cameras with client permission, 2-3 quotes from customers with first name and business type, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does CCTV cost?",
+       "text": "It depends on the number of cameras and storage. Systems start from [your starting price]."
+      },
+      {
+       "title": "How long is footage kept?",
+       "text": "As long as the storage allows, usually [your typical retention]."
+      },
+      {
+       "title": "Can you upgrade our old system?",
+       "text": "Yes, we can reuse cabling where it is suitable."
+      },
+      {
+       "title": "Do you offer maintenance?",
+       "text": "Yes, service plans from [your rate]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The survey is free",
+     "text": "No obligation and you keep the camera plan. We reply [within 1 working day].",
+     "button": "Book my survey"
+    },
+    {
+     "type": "form",
+     "heading": "Book a free CCTV survey",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my survey",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

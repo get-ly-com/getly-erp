@@ -1,0 +1,4538 @@
+{
+ "agriculture_1.aquaculture_fisheries.fish_hatcheries": [
+  {
+   "key": "order_fingerlings",
+   "goal": "Request a fingerling order",
+   "title": "Healthy fry and fingerlings for your ponds and cages",
+   "description": "Order fry and fingerlings by species, size and delivery week. Tell us your stocking plan and we confirm availability.",
+   "thanks": "Thanks. We check your species, size and stocking date against our current batches and reply [within 1 working day] with availability, a delivery window and transport details.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stock your ponds with fry that survive the first month",
+     "text": "For fish farmers who need fingerlings of a set size on a set week. Tell us your stocking plan and we hold a batch for you.",
+     "button": "Reserve my fingerlings"
+    },
+    {
+     "type": "text",
+     "heading": "Losing fish before they ever grow",
+     "text": "You stock a batch, and within weeks a large share is gone. Fry that arrived stressed, mixed sizes that eat each other, or a delivery that came a week after your pond was ready.\n\nAnd when you ask where the fish came from, nobody can tell you the broodstock line or the batch date."
+    },
+    {
+     "type": "features",
+     "heading": "What you get with every batch",
+     "items": [
+      {
+       "title": "Even sizes, less cannibalism",
+       "text": "Fry are graded before dispatch so each bag holds one size class."
+      },
+      {
+       "title": "A batch you can trace",
+       "text": "Each delivery carries the batch date, broodstock line and grading record."
+      },
+      {
+       "title": "Delivered on your stocking week",
+       "text": "We plan hatching around the date your pond or cage is ready."
+      },
+      {
+       "title": "Transport that keeps them alive",
+       "text": "Oxygenated bags or tank transport, packed for the length of your journey."
+      },
+      {
+       "title": "Help with acclimatisation",
+       "text": "Clear steps for matching temperature and water when the fish arrive."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your stocking plan",
+       "text": "Tell us species, size, quantity and the week you want to stock."
+      },
+      {
+       "title": "We confirm a batch",
+       "text": "We reply with availability, grading and a delivery window."
+      },
+      {
+       "title": "Your fish arrive ready to stock",
+       "text": "Packed for the trip, with batch records and acclimatisation steps."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What other farmers say",
+     "text": "Add 2-3 short quotes from farmers who stocked your fry, with first name and region, and a photo of a graded batch going into a pond.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What species and sizes do you supply?",
+       "text": "We supply [your species] from [your size range]. Ask if you need something not listed."
+      },
+      {
+       "title": "How far do you deliver?",
+       "text": "We deliver within [your delivery area]. Farther orders can be packed for collection or courier."
+      },
+      {
+       "title": "What if fish arrive dead or weak?",
+       "text": "Tell us within [your claim window] with photos and we review the case under [your replacement terms]."
+      },
+      {
+       "title": "How early should I order?",
+       "text": "Most batches need [your lead time]. Earlier orders get first choice of size."
+      },
+      {
+       "title": "Is there a minimum order?",
+       "text": "Our minimum is [your minimum quantity] per species."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Hold a batch before the season fills",
+     "text": "Sending the form is free and does not commit you to buy. We reply [within 1 working day].",
+     "button": "Reserve my fingerlings"
+    },
+    {
+     "type": "form",
+     "heading": "Reserve your fingerlings",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Reserve my fingerlings",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.aquaculture_fisheries.fishing_equipment_and_supplies": [
+  {
+   "key": "get_gear_quote",
+   "goal": "Get a quote for fishing gear",
+   "title": "Nets, lines and boat supplies for working fishers",
+   "description": "Quotes on nets, lines, hooks, floats and deck supplies for commercial and small-boat fishers. Send your list and get prices back fast.",
+   "thanks": "Thanks. We price your list, check stock and reply [within 1 working day] with a quote, lead times and delivery options to your harbour.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The right nets and lines on board before you sail",
+     "text": "For skippers and fishing crews who need gear in stock, not in six weeks. Send your list and get one quote for all of it.",
+     "button": "Get my gear quote"
+    },
+    {
+     "type": "text",
+     "heading": "Waiting on gear while the season runs",
+     "text": "A net tears, a winch part fails, and the supplier says it is on back order. Every day ashore costs you a trip.\n\nOr you order online and get the wrong mesh size, the wrong line strength, or floats that do not match your rig."
+    },
+    {
+     "type": "features",
+     "heading": "Why crews order from us",
+     "items": [
+      {
+       "title": "One quote for the whole list",
+       "text": "Nets, rope, hooks, floats and deck kit priced together, so you compare once."
+      },
+      {
+       "title": "Mesh and line matched to your fishery",
+       "text": "Tell us your target species and method, and we check sizes before we quote."
+      },
+      {
+       "title": "Stock checked before we reply",
+       "text": "Every quote says what is on the shelf and what needs ordering."
+      },
+      {
+       "title": "Delivery to your harbour",
+       "text": "We ship to [your delivery area] or hold it for collection at the quay."
+      },
+      {
+       "title": "Net repair and rigging",
+       "text": "Send damaged nets back for mending or have new gear rigged to your spec."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your gear list",
+       "text": "Item, size, quantity, and your boat or fishery type."
+      },
+      {
+       "title": "Get a priced quote",
+       "text": "With stock levels and a delivery date."
+      },
+      {
+       "title": "Gear arrives ready to rig",
+       "text": "Packed, labelled and sent to your harbour or ready to collect."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof from the quay",
+     "text": "Add 2-3 quotes from skippers with first name and home port, plus photos of rigged nets or a loaded delivery.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you sell to small boats as well as fleets?",
+       "text": "Yes. We quote single nets as well as full fleet orders."
+      },
+      {
+       "title": "Can you match a net I already use?",
+       "text": "Send the mesh size, twine and depth, or a photo of the label, and we match it."
+      },
+      {
+       "title": "How quickly can you deliver?",
+       "text": "In-stock items usually ship in [your dispatch time]. Ordered items take [your lead time]."
+      },
+      {
+       "title": "Do you offer trade accounts?",
+       "text": "Regular buyers can apply for [your account terms]."
+      },
+      {
+       "title": "Can I return gear that does not fit?",
+       "text": "Unused gear can be returned within [your return window]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Know your price before you lose another trip",
+     "text": "A quote is free and you are not bound to order. We reply [within 1 working day].",
+     "button": "Get my gear quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your gear quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my gear quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.aquaculture_fisheries.freshwater_fisheries": [
+  {
+   "key": "book_fishing_day",
+   "goal": "Book a fishing day",
+   "title": "Book a day on our freshwater lakes and rivers",
+   "description": "Day and season tickets on stocked freshwater lakes. Pick your date and swim, and we confirm your peg.",
+   "thanks": "Thanks. We check your date and preferred swim and reply [within 1 working day] with your booking, the rules for the water and where to park.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A quiet day on stocked water, with a peg waiting",
+     "text": "For anglers who want a well-kept lake and a swim booked before they drive out. Choose your date, we hold your peg.",
+     "button": "Book my fishing day"
+    },
+    {
+     "type": "text",
+     "heading": "Driving out to find the water full",
+     "text": "You load the car before dawn and arrive to find every good swim taken, or the lake closed for a match nobody mentioned.\n\nOr the stocking is a mystery, and you spend the day guessing what is even in the water."
+    },
+    {
+     "type": "features",
+     "heading": "What a day here gives you",
+     "items": [
+      {
+       "title": "A peg held in your name",
+       "text": "Book ahead and your swim is waiting when you arrive."
+      },
+      {
+       "title": "Water you can read",
+       "text": "We share what is stocked and recent catch reports from the bailiff."
+      },
+      {
+       "title": "Clear rules before you come",
+       "text": "Bait, hook and keep-net rules sent with your booking."
+      },
+      {
+       "title": "Day, night or season tickets",
+       "text": "Choose a single day, an overnight session or a full season."
+      },
+      {
+       "title": "Facilities that matter",
+       "text": "[your facilities], so you can stay out longer."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Pick your date",
+       "text": "Tell us the day, how many anglers and your preferred swim."
+      },
+      {
+       "title": "Get your booking",
+       "text": "We confirm the peg, the rules and directions."
+      },
+      {
+       "title": "Arrive and fish",
+       "text": "Show your booking to the bailiff and head to your swim."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "From anglers on our banks",
+     "text": "Add 2-3 short quotes from anglers with first name and town, and photos of catches with the lake behind them.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a day ticket?",
+       "text": "Day tickets are [your price]. Night and season tickets are priced separately."
+      },
+      {
+       "title": "What fish are in the lake?",
+       "text": "We stock [your species]. Ask for the latest catch reports."
+      },
+      {
+       "title": "Do I need a rod licence?",
+       "text": "Rules depend on your country. Check [your licence rules] before you come."
+      },
+      {
+       "title": "Can I cancel?",
+       "text": "Cancel by [your cancellation window] and we move or refund your booking."
+      },
+      {
+       "title": "Can beginners or children fish?",
+       "text": "Yes. [your junior and beginner options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Your swim, held for you",
+     "text": "Booking is free to request and we confirm [within 1 working day].",
+     "button": "Book my fishing day"
+    },
+    {
+     "type": "form",
+     "heading": "Book your fishing day",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my fishing day",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.aquaculture_fisheries.marine_fisheries": [
+  {
+   "key": "request_catch_supply",
+   "goal": "Request a catch supply quote",
+   "title": "Fresh sea catch, landed and supplied to your kitchen or market",
+   "description": "Direct supply of fresh marine catch to restaurants, fishmongers and wholesalers. Tell us what you need each week.",
+   "thanks": "Thanks. We look at the species and volumes you need, match them to our landings and reply [within 1 working day] with supply options and prices.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Fish landed this week, straight to your kitchen",
+     "text": "For restaurants, fishmongers and wholesalers who want fresh sea fish from the boat, not from three middlemen. Tell us your weekly need and get a supply offer.",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "text",
+     "heading": "Fish that is not as fresh as the label says",
+     "text": "You pay for fresh, but the fish has passed through auctions and trucks for days. You cannot tell which boat caught it or when.\n\nAnd when the weather turns, your supplier goes quiet and your menu has gaps."
+    },
+    {
+     "type": "features",
+     "heading": "Why buyers take our catch",
+     "items": [
+      {
+       "title": "Landed and moved fast",
+       "text": "Catch goes from our boats to chilled transport without extra handling."
+      },
+      {
+       "title": "Know the boat and the day",
+       "text": "Each delivery lists vessel, landing date and fishing area."
+      },
+      {
+       "title": "Early notice on weather and quota",
+       "text": "We tell you early when a species will be short so you can plan the menu."
+      },
+      {
+       "title": "Cut to your spec",
+       "text": "Whole, gutted or filleted, packed to how your kitchen works."
+      },
+      {
+       "title": "Regular weekly supply",
+       "text": "Set a standing order and adjust it by [your order cut-off]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us what you need",
+       "text": "Species, weekly volume, preparation and delivery days."
+      },
+      {
+       "title": "Get a supply offer",
+       "text": "Prices, seasons and what we can land reliably."
+      },
+      {
+       "title": "Receive your first delivery",
+       "text": "Chilled, labelled with the boat and landing date."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers notice",
+     "text": "Add 2-3 quotes from chefs or fishmongers with first name and business type, and photos of a delivery on ice.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which species do you land?",
+       "text": "Mostly [your species], depending on season and quota."
+      },
+      {
+       "title": "How are prices set?",
+       "text": "Prices follow landings and season. We confirm [your pricing basis] before each order."
+      },
+      {
+       "title": "Where do you deliver?",
+       "text": "We supply [your delivery area]."
+      },
+      {
+       "title": "What if a delivery is not up to standard?",
+       "text": "Tell us on arrival with photos and we follow [your quality terms]."
+      },
+      {
+       "title": "Is there a minimum order?",
+       "text": "Our minimum is [your minimum order] per delivery."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get an offer before your next menu change",
+     "text": "Asking costs nothing and does not commit you. We reply [within 1 working day].",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your catch supply quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my supply quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.aquaculture_fisheries.mussel_farming": [
+  {
+   "key": "order_mussels",
+   "goal": "Order rope-grown mussels",
+   "title": "Rope-grown mussels for restaurants and fish counters",
+   "description": "Live, cleaned and graded rope-grown mussels for trade buyers. Tell us your weekly volume and delivery day.",
+   "thanks": "Thanks. We check harvest status and grading for your volume and reply [within 1 working day] with prices, pack sizes and your first delivery date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clean, full mussels your customers come back for",
+     "text": "For chefs and fish counters who want rope-grown mussels with little grit and no broken shells. Tell us your weekly need and get an offer.",
+     "button": "Order my mussels"
+    },
+    {
+     "type": "text",
+     "heading": "Sorting through grit and empty shells",
+     "text": "You open a sack and find barnacles, broken shells and mussels that gape. Your staff spend an hour cleaning and you still bin a share.\n\nAnd when harvest areas close for testing, you hear nothing until the delivery does not arrive."
+    },
+    {
+     "type": "features",
+     "heading": "What comes in every bag",
+     "items": [
+      {
+       "title": "Declumped and debearded",
+       "text": "Mussels are cleaned and graded before packing so prep time drops."
+      },
+      {
+       "title": "Full meat, in season",
+       "text": "We harvest when meat yield is good and tell you when it dips."
+      },
+      {
+       "title": "Harvest status shared",
+       "text": "You know when water testing affects supply, before it hits your order."
+      },
+      {
+       "title": "Pack sizes for your kitchen",
+       "text": "[your pack sizes], labelled with harvest area and date."
+      },
+      {
+       "title": "Kept live in transit",
+       "text": "Chilled and packed so mussels arrive closed and alive."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your volume",
+       "text": "Weekly quantity, pack size and delivery day."
+      },
+      {
+       "title": "Get a price and start date",
+       "text": "With current harvest status."
+      },
+      {
+       "title": "Receive graded mussels",
+       "text": "Cleaned, labelled and ready for your kitchen."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "From kitchens that use them",
+     "text": "Add 2-3 quotes from chefs or fishmongers with first name and town, and a photo of a cooked pot of your mussels.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Where are the mussels grown?",
+       "text": "On ropes at [your farm location]."
+      },
+      {
+       "title": "How long do they keep?",
+       "text": "Stored correctly, they keep [your shelf life]. Storage notes come with each order."
+      },
+      {
+       "title": "What happens when harvesting is closed?",
+       "text": "We tell you as soon as we know and restart supply once the area reopens."
+      },
+      {
+       "title": "Do you deliver to my area?",
+       "text": "We deliver to [your delivery area]."
+      },
+      {
+       "title": "What is the minimum order?",
+       "text": "[your minimum order] per delivery."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See if our mussels fit your menu",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Order my mussels"
+    },
+    {
+     "type": "form",
+     "heading": "Order your rope-grown mussels",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Order my mussels",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.aquaculture_fisheries.oyster_farming": [
+  {
+   "key": "order_oysters",
+   "goal": "Order oysters for trade",
+   "title": "Farm oysters for raw bars, restaurants and events",
+   "description": "Live farmed oysters graded by size for restaurants, raw bars and caterers. Send your volume and get an offer.",
+   "thanks": "Thanks. We check grades and harvest status and reply [within 1 working day] with prices, sizes and a delivery date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Oysters that taste of the water they grew in",
+     "text": "For raw bars, restaurants and caterers who want live oysters graded to size and shipped tight. Tell us what you serve and get an offer.",
+     "button": "Order my oysters"
+    },
+    {
+     "type": "text",
+     "heading": "Oysters you cannot vouch for",
+     "text": "You serve oysters raw, so you need to trust where they came from. Too often the tag is vague, the grades are mixed and some arrive open.\n\nAnd for an event, a late or short delivery leaves you with nothing to serve."
+    },
+    {
+     "type": "features",
+     "heading": "What you get with every order",
+     "items": [
+      {
+       "title": "Graded to the size you serve",
+       "text": "Each bag holds one grade, so plates look even."
+      },
+      {
+       "title": "Tags you can show a guest",
+       "text": "Harvest area and date on every bag, kept for your records."
+      },
+      {
+       "title": "Shipped tight and cold",
+       "text": "Cup down and chilled, so oysters stay closed and alive."
+      },
+      {
+       "title": "Supply planned for events",
+       "text": "Book volume ahead for a date and we harvest for it."
+      },
+      {
+       "title": "Tasting notes for your menu",
+       "text": "A short description of flavour and growing area for your staff."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us what you need",
+       "text": "Grade, quantity and delivery date or weekly order."
+      },
+      {
+       "title": "Get your offer",
+       "text": "Prices, availability and harvest status."
+      },
+      {
+       "title": "Receive live oysters",
+       "text": "Tagged, chilled and ready to shuck."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "From people who shuck them",
+     "text": "Add 2-3 quotes from chefs or raw bar owners with first name and city, and a photo of a plated dozen.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What sizes do you sell?",
+       "text": "We grade into [your grades]."
+      },
+      {
+       "title": "How long do oysters keep?",
+       "text": "Stored cup down and chilled, [your shelf life]."
+      },
+      {
+       "title": "Can you supply a one-off event?",
+       "text": "Yes. Order by [your lead time] so we can harvest for your date."
+      },
+      {
+       "title": "What if water testing stops harvest?",
+       "text": "We tell you as soon as we know and offer the next available date."
+      },
+      {
+       "title": "Where do you deliver?",
+       "text": "[your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Plan your oyster supply now",
+     "text": "Asking is free, with no obligation. We reply [within 1 working day].",
+     "button": "Order my oysters"
+    },
+    {
+     "type": "form",
+     "heading": "Order your oysters",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Order my oysters",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.aquaculture_fisheries.seafood_processing": [
+  {
+   "key": "request_processing_quote",
+   "goal": "Request a processing or supply quote",
+   "title": "Seafood processing and private-label supply",
+   "description": "Filleting, freezing, packing and private-label seafood for retailers, food service and exporters. Send your spec for a quote.",
+   "thanks": "Thanks. We review your species, spec and volume and reply [within 1 working day] with a quote, lead times and the documents we can provide.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Seafood packed to your spec, every shipment the same",
+     "text": "For retail buyers, food service and exporters who need consistent cuts, weights and labels. Send your spec and get a quote.",
+     "button": "Get my processing quote"
+    },
+    {
+     "type": "text",
+     "heading": "Specs that drift from order to order",
+     "text": "One shipment is right, the next has uneven fillet weights, too much glaze or labels that fail your checks.\n\nAnd when you ask for traceability or test results, the paperwork takes weeks or never arrives."
+    },
+    {
+     "type": "features",
+     "heading": "What we handle for you",
+     "items": [
+      {
+       "title": "Cuts and weights to your spec",
+       "text": "Fillets, portions or whole fish, checked against your tolerance."
+      },
+      {
+       "title": "Freezing and glazing done right",
+       "text": "[your freezing method] with glaze levels you set."
+      },
+      {
+       "title": "Your label, your pack",
+       "text": "Private-label packing with your artwork and language."
+      },
+      {
+       "title": "Traceability on every lot",
+       "text": "Lot codes linked to raw material, processing date and storage."
+      },
+      {
+       "title": "Documents ready to ship",
+       "text": "[your available documents] supplied with each order."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your spec",
+       "text": "Species, cut, pack, volume and destination."
+      },
+      {
+       "title": "Get a quote and sample plan",
+       "text": "Price, lead time and a sample if needed."
+      },
+      {
+       "title": "Production and shipping",
+       "text": "We run your lot and ship with full documents."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof buyers look for",
+     "text": "Add your food safety audit status as [your certifications], 2-3 quotes from buyers with job title and country, and photos of your packing line.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What species do you process?",
+       "text": "We work with [your species]."
+      },
+      {
+       "title": "Can you pack under our brand?",
+       "text": "Yes. Send your artwork and spec and we confirm what is possible."
+      },
+      {
+       "title": "What is the minimum order?",
+       "text": "[your minimum order quantity] per product."
+      },
+      {
+       "title": "How long does production take?",
+       "text": "Usually [your lead time] after the spec is agreed."
+      },
+      {
+       "title": "Can we audit your plant?",
+       "text": "Buyer visits and audits can be arranged on request."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a quote against your own spec",
+     "text": "No obligation, and your spec stays private. We reply [within 1 working day].",
+     "button": "Get my processing quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your processing quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my processing quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.aquaculture_fisheries.seaweed_farming": [
+  {
+   "key": "request_seaweed_supply",
+   "goal": "Request a seaweed supply quote",
+   "title": "Farmed seaweed for food, cosmetics and farm inputs",
+   "description": "Fresh, dried or milled farmed seaweed for food makers, cosmetics brands and growers. Tell us the species and form you need.",
+   "thanks": "Thanks. We check the species, form and volume against our harvest plan and reply [within 1 working day] with an offer and sample options.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Seaweed with a known source and a steady supply",
+     "text": "For food makers, cosmetics brands and fertiliser blenders who need farmed seaweed in a set form and grade. Tell us your use and get an offer.",
+     "button": "Get my seaweed quote"
+    },
+    {
+     "type": "text",
+     "heading": "Wild-picked supply you cannot plan around",
+     "text": "Harvests vary, moisture levels change from bag to bag, and you are never quite sure what else came out of the water with it.\n\nThat makes it hard to put seaweed on a label or into a product you sell year round."
+    },
+    {
+     "type": "features",
+     "heading": "What farmed supply gives you",
+     "items": [
+      {
+       "title": "Known species and site",
+       "text": "Each lot names the species and the farm site it grew on."
+      },
+      {
+       "title": "The form you work with",
+       "text": "Fresh, dried, flaked or milled to [your particle sizes]."
+      },
+      {
+       "title": "Steady moisture and grade",
+       "text": "Dried lots are checked before packing so batches match."
+      },
+      {
+       "title": "Harvest planned ahead",
+       "text": "Book volume against our season so you are not left short."
+      },
+      {
+       "title": "Samples before you commit",
+       "text": "Test a sample in your product before you place an order."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your use",
+       "text": "Species, form, volume and what it goes into."
+      },
+      {
+       "title": "Get an offer and sample",
+       "text": "We send prices and a sample if it fits."
+      },
+      {
+       "title": "Receive your lots",
+       "text": "Packed, labelled and ready for your production."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for your buyers",
+     "text": "Add 2-3 quotes from customers with job title and product type, any [your certifications], and photos of harvest and drying.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which species do you grow?",
+       "text": "We grow [your species]."
+      },
+      {
+       "title": "Can I get a sample first?",
+       "text": "Yes. Samples are [your sample terms]."
+      },
+      {
+       "title": "What forms do you supply?",
+       "text": "[your forms], packed in [your pack sizes]."
+      },
+      {
+       "title": "When is harvest?",
+       "text": "Main harvest runs [your season]. Dried stock is available beyond that."
+      },
+      {
+       "title": "Do you ship abroad?",
+       "text": "We ship to [your shipping regions]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Test our seaweed in your product",
+     "text": "Asking for an offer or sample is free. We reply [within 1 working day].",
+     "button": "Get my seaweed quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your seaweed quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my seaweed quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.aquaculture_fisheries.shrimp_farming": [
+  {
+   "key": "request_shrimp_supply",
+   "goal": "Request a shrimp supply quote",
+   "title": "Farmed shrimp for wholesalers, retail and food service",
+   "description": "Fresh and frozen farmed shrimp by count size. Tell us your spec and volume for a supply quote.",
+   "thanks": "Thanks. We match your count size, form and volume to our harvest plan and reply [within 1 working day] with prices and delivery dates.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Shrimp at the count size you sell, harvest after harvest",
+     "text": "For wholesalers, retailers and restaurants who need farmed shrimp graded to count and packed to spec. Tell us your volume and get a quote.",
+     "button": "Get my shrimp quote"
+    },
+    {
+     "type": "text",
+     "heading": "Counts that do not match the box",
+     "text": "You order one count size and receive a mix. Glaze adds weight you pay for, and the origin story stops at the importer.\n\nWhen harvest slips, nobody tells you until your shelves are empty."
+    },
+    {
+     "type": "features",
+     "heading": "What our farm supply gives you",
+     "items": [
+      {
+       "title": "Graded to your count",
+       "text": "Shrimp are sized before packing so the count matches the box."
+      },
+      {
+       "title": "Head-on, headless or peeled",
+       "text": "Processed to the form you sell."
+      },
+      {
+       "title": "Pond to pack, traced",
+       "text": "Each lot links to pond, harvest date and processing record."
+      },
+      {
+       "title": "Harvest dates shared ahead",
+       "text": "You see the harvest plan and book volume in advance."
+      },
+      {
+       "title": "Fresh or frozen",
+       "text": "Chilled for nearby buyers, frozen for longer routes."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your spec",
+       "text": "Count size, form, volume and delivery point."
+      },
+      {
+       "title": "Get a quote and harvest date",
+       "text": "We match your order to a pond and date."
+      },
+      {
+       "title": "Receive graded shrimp",
+       "text": "Packed, labelled and traced to the pond."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof buyers ask for",
+     "text": "Add 2-3 quotes from buyers with job title and city, [your certifications] if you hold any, and photos of grading and packing.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What count sizes do you supply?",
+       "text": "We usually harvest [your count sizes]."
+      },
+      {
+       "title": "How are the shrimp raised?",
+       "text": "We farm using [your farming practices] and can share test results on request."
+      },
+      {
+       "title": "What is the minimum order?",
+       "text": "[your minimum order]."
+      },
+      {
+       "title": "How is price set?",
+       "text": "By count size, form and season. We confirm before each order."
+      },
+      {
+       "title": "Where do you deliver?",
+       "text": "[your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Plan your next harvest order",
+     "text": "A quote is free and does not commit you. We reply [within 1 working day].",
+     "button": "Get my shrimp quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your shrimp quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my shrimp quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.barley_and_oats_farming": [
+  {
+   "key": "request_grain_offer",
+   "goal": "Request a barley or oats offer",
+   "title": "Malting barley and milling oats direct from the farm",
+   "description": "Malting and feed barley and milling oats sold direct to maltsters, mills and feed buyers. Tell us your spec and tonnage.",
+   "thanks": "Thanks. We check your spec and tonnage against stored and coming harvest and reply [within 1 working day] with an offer, test results and collection dates.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Barley and oats that pass your intake test first time",
+     "text": "For maltsters, oat millers and feed compounders who need a set spec by the load. Send your spec and get an offer from the farm.",
+     "button": "Get my grain offer"
+    },
+    {
+     "type": "text",
+     "heading": "Loads rejected at the gate",
+     "text": "Barley comes in with low germination or high protein for malting. Oats arrive light, with too many husks or screenings.\n\nEach rejected load costs you a slot, and the trader in the middle cannot say which field it came from."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Grown for the end use",
+       "text": "Malting varieties and milling oats grown and stored for that buyer, not mixed with feed."
+      },
+      {
+       "title": "Test results before you buy",
+       "text": "Moisture, protein, germination or bushel weight shared per lot."
+      },
+      {
+       "title": "Stored to hold quality",
+       "text": "Dried and kept in [your storage type] so the grain does not heat or sprout."
+      },
+      {
+       "title": "Loads timed to your intake",
+       "text": "Collection or delivery booked to your slots."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your spec",
+       "text": "Crop, variety, quality limits, tonnage and timing."
+      },
+      {
+       "title": "Get an offer with lot data",
+       "text": "Price basis and the lab or farm test results."
+      },
+      {
+       "title": "Load out to your slot",
+       "text": "Grain dispatched with weighbridge and test tickets."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from maltsters, millers or feed buyers with job title and region, and your lot test sheets as photos.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which varieties do you grow?",
+       "text": "This season we grow [your varieties]."
+      },
+      {
+       "title": "How is price set?",
+       "text": "On [your pricing basis], agreed before each contract."
+      },
+      {
+       "title": "Can you do forward contracts?",
+       "text": "Yes, for [your contract options]."
+      },
+      {
+       "title": "Do you deliver or do we collect?",
+       "text": "Either. We deliver within [your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check our lots against your spec",
+     "text": "An offer is free and does not commit you. We reply [within 1 working day].",
+     "button": "Get my grain offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get your barley or oats offer",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my grain offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.citrus_farming": [
+  {
+   "key": "request_citrus_supply",
+   "goal": "Request a citrus supply quote",
+   "title": "Fresh oranges, lemons and mandarins direct from the grove",
+   "description": "Fresh citrus by variety, size and pack for retailers, juicers and wholesalers. Tell us your weekly need.",
+   "thanks": "Thanks. We match your varieties, sizes and volumes to our picking plan and reply [within 1 working day] with prices and first dispatch dates.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Juicy, well-coloured citrus picked to your order",
+     "text": "For greengrocers, wholesalers and juice makers who want citrus sized and packed the way they sell it. Send your weekly need and get a quote.",
+     "button": "Get my citrus quote"
+    },
+    {
+     "type": "text",
+     "heading": "Fruit that looks good and tastes flat",
+     "text": "Oranges picked early to catch a price, lemons with thick skin and little juice, boxes with mixed sizes.\n\nAnd you rarely know which grove or picking date the fruit came from."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Picked at the right sugar and acid",
+       "text": "We test fruit before picking so it tastes as it should."
+      },
+      {
+       "title": "Sized and packed to your spec",
+       "text": "Graded by size and packed in [your pack options]."
+      },
+      {
+       "title": "Juice-grade lots for processors",
+       "text": "Fruit for juicing sold by juice yield, not looks."
+      },
+      {
+       "title": "Season planned with you",
+       "text": "See which varieties come when, from early mandarins to late oranges."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your need",
+       "text": "Varieties, sizes, weekly volume and delivery point."
+      },
+      {
+       "title": "Get a quote and picking plan",
+       "text": "Prices and the weeks each variety is ready."
+      },
+      {
+       "title": "Receive fresh fruit",
+       "text": "Picked, graded and shipped with grove and pick date."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from shop owners or buyers with first name and city, and photos of packed boxes and the grove.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which varieties do you grow?",
+       "text": "[your varieties], with seasons from [your season]."
+      },
+      {
+       "title": "Do you supply juicers?",
+       "text": "Yes, juice-grade fruit is sold by [your juice pricing basis]."
+      },
+      {
+       "title": "How long does the fruit keep?",
+       "text": "Stored cool, about [your shelf life]."
+      },
+      {
+       "title": "Where do you deliver?",
+       "text": "[your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See our picking plan before you commit",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my citrus quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your citrus quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my citrus quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.cocoa_farming": [
+  {
+   "key": "request_cocoa_samples",
+   "goal": "Request cocoa bean samples",
+   "title": "Fermented, sun-dried cocoa beans from a known farm",
+   "description": "Traceable cocoa beans for chocolate makers and traders. Request samples and an offer by grade and lot.",
+   "thanks": "Thanks. We check which lots fit your use and reply [within 1 working day] with available grades, a sample plan and shipping options.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Cocoa beans with flavour you can trace to the farm",
+     "text": "For chocolate makers and buyers who want well-fermented beans from a named farm. Ask for a sample and a lot offer.",
+     "button": "Request my samples"
+    },
+    {
+     "type": "text",
+     "heading": "Beans that vary from bag to bag",
+     "text": "Poor fermentation, smoky drying, or beans mixed from many farms make flavour hard to control.\n\nAnd your customers ask where the cocoa comes from, and the paperwork does not say."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Fermentation you can check",
+       "text": "Each lot logs fermentation days and turning, so flavour is repeatable."
+      },
+      {
+       "title": "Dried clean",
+       "text": "Sun or [your drying method], without smoke taint."
+      },
+      {
+       "title": "Cut test per lot",
+       "text": "Bean count and cut test shared before you buy."
+      },
+      {
+       "title": "Farm-level traceability",
+       "text": "Each lot names the farm, harvest window and processing dates."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request samples",
+       "text": "Tell us your use, quantity and destination."
+      },
+      {
+       "title": "Taste and test",
+       "text": "We send samples with cut test and lot details."
+      },
+      {
+       "title": "Book your lot",
+       "text": "Agree price and ship with export papers."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from chocolate makers with first name and brand type, photos of fermentation boxes and drying beds, and any [your certifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What volume can you supply?",
+       "text": "Up to [your annual volume] per season."
+      },
+      {
+       "title": "Can you ship abroad?",
+       "text": "Yes, through [your export route]."
+      },
+      {
+       "title": "Do you hold certifications?",
+       "text": "We hold [your certifications], if any. Ask for documents."
+      },
+      {
+       "title": "When is harvest?",
+       "text": "Main and mid crop run [your harvest months]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Taste before you buy",
+     "text": "Samples are offered on [your sample terms], with no obligation to order. We reply [within 1 working day].",
+     "button": "Request my samples"
+    },
+    {
+     "type": "form",
+     "heading": "Request your cocoa samples",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my samples",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.coffee_plantations": [
+  {
+   "key": "request_green_coffee",
+   "goal": "Request green coffee samples",
+   "title": "Green coffee from our plantation, by lot and process",
+   "description": "Washed, natural and honey-process green coffee for roasters. Request samples with cupping notes.",
+   "thanks": "Thanks. We pick lots that suit your roast and reply [within 1 working day] with sample options, lot details and shipping dates.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Green coffee lots that cup the way they did last year",
+     "text": "For roasters who want consistent lots from one plantation and a farmer they can talk to. Ask for samples with cupping notes.",
+     "button": "Send me samples"
+    },
+    {
+     "type": "text",
+     "heading": "Lots that never come back",
+     "text": "You find a coffee you love, and next year it is gone or tastes different. Moisture is off, defects creep up, and the exporter cannot say why.\n\nYou want to tell your customers about the farm, but you only have a region name."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Lots separated by plot and process",
+       "text": "Each lot names altitude, variety and processing method."
+      },
+      {
+       "title": "Moisture and defects checked",
+       "text": "Measured before shipping and shared with each sample."
+      },
+      {
+       "title": "Repeat lots season after season",
+       "text": "Reserve the same plot for next harvest."
+      },
+      {
+       "title": "Story you can share",
+       "text": "Farm photos and details for your bags and shop."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request samples",
+       "text": "Tell us your roast style, volume and destination."
+      },
+      {
+       "title": "Cup the samples",
+       "text": "Each comes with lot sheet and cupping notes."
+      },
+      {
+       "title": "Reserve and ship",
+       "text": "Agree the lot and ship in [your bag type]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from roasters with first name and city, cupping scores only from a named cupper you can show, and photos of drying beds.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which varieties and processes do you have?",
+       "text": "[your varieties], processed [your processes]."
+      },
+      {
+       "title": "What is the minimum order?",
+       "text": "[your minimum bags]."
+      },
+      {
+       "title": "How is price set?",
+       "text": "Per lot on [your pricing basis]."
+      },
+      {
+       "title": "Can I visit the farm?",
+       "text": "Visits can be arranged during [your visit season]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Cup our coffee first",
+     "text": "Samples come with no obligation to buy. We reply [within 1 working day].",
+     "button": "Send me samples"
+    },
+    {
+     "type": "form",
+     "heading": "Request your green coffee samples",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Send me samples",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.corn_and_maize_farming": [
+  {
+   "key": "request_maize_offer",
+   "goal": "Request a maize offer",
+   "title": "Feed, food and seed-grade maize direct from the farm",
+   "description": "Shelled maize and silage maize for feed mills, food processors and livestock farms. Send tonnage and spec.",
+   "thanks": "Thanks. We check grain or silage availability for your tonnage and reply [within 1 working day] with an offer and delivery plan.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Dry, clean maize delivered when your mill needs it",
+     "text": "For feed mills, millers and livestock farmers who need maize at a set moisture and quality. Send your tonnage and get an offer.",
+     "button": "Get my maize offer"
+    },
+    {
+     "type": "text",
+     "heading": "Wet grain and mould worries",
+     "text": "Maize arrives above the moisture limit, with broken kernels or mould that puts your feed at risk.\n\nAnd for silage, the harvest window is short and contractors are booked."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Dried to your moisture",
+       "text": "Grain dried to [your moisture level] before it leaves the farm."
+      },
+      {
+       "title": "Mycotoxin and quality checks",
+       "text": "Lots tested for [your tests] on request."
+      },
+      {
+       "title": "Grain or whole-crop silage",
+       "text": "Buy shelled grain, or standing maize for your clamp."
+      },
+      {
+       "title": "Steady loads through the year",
+       "text": "Stored grain released on a schedule you set."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send tonnage and spec",
+       "text": "Grain or silage, quality limits and timing."
+      },
+      {
+       "title": "Get an offer",
+       "text": "Price, test data and delivery dates."
+      },
+      {
+       "title": "Take delivery",
+       "text": "Loads arrive with weight and test tickets."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from mill managers or livestock farmers with first name and region, and photos of storage and loading.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you sell standing maize for silage?",
+       "text": "Yes, by the hectare or tonne, [your silage terms]."
+      },
+      {
+       "title": "What moisture do you deliver at?",
+       "text": "[your moisture level], or agreed per contract."
+      },
+      {
+       "title": "Can you deliver?",
+       "text": "Within [your delivery area]."
+      },
+      {
+       "title": "Do you offer contracts?",
+       "text": "Spot and forward contracts on [your contract options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Lock in supply before harvest",
+     "text": "An offer is free. We reply [within 1 working day].",
+     "button": "Get my maize offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get your maize offer",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my maize offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.cotton_farming": [
+  {
+   "key": "request_cotton_offer",
+   "goal": "Request a cotton lint offer",
+   "title": "Ginned cotton lint and seed cotton from the farm",
+   "description": "Cotton lint by staple and grade for spinners and traders, plus cottonseed. Send your spec.",
+   "thanks": "Thanks. We check bales against your staple, micronaire and grade needs and reply [within 1 working day] with an offer and HVI data where available.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Cotton with the staple and strength your spinning line needs",
+     "text": "For spinning mills and traders who buy lint by fibre quality. Send your spec and see our bale data.",
+     "button": "Get my cotton offer"
+    },
+    {
+     "type": "text",
+     "heading": "Bales that do not spin as promised",
+     "text": "Staple is shorter than stated, trash and contamination clog your line, and mixed bales give uneven yarn.\n\nTraceability for brands is patchy, and every claim needs paperwork you cannot get."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Fibre data per bale",
+       "text": "Staple, strength and micronaire from [your testing source]."
+      },
+      {
+       "title": "Clean picking and ginning",
+       "text": "Picked and ginned to keep plastic and trash out."
+      },
+      {
+       "title": "Traceable to field",
+       "text": "Each bale linked to field, harvest date and gin."
+      },
+      {
+       "title": "Cottonseed too",
+       "text": "Seed sold for oil or feed alongside lint."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your spec",
+       "text": "Staple, micronaire, grade and tonnage."
+      },
+      {
+       "title": "Get bale data and price",
+       "text": "Offer based on actual lots."
+      },
+      {
+       "title": "Ship your bales",
+       "text": "Weighed, tagged and dispatched."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from mill buyers with job title and country, sample HVI sheets, and any [your certifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What staple lengths do you have?",
+       "text": "This crop ranges [your staple range]."
+      },
+      {
+       "title": "Is your cotton certified?",
+       "text": "We hold [your certifications], if any."
+      },
+      {
+       "title": "How is price set?",
+       "text": "On [your pricing basis]."
+      },
+      {
+       "title": "Minimum order?",
+       "text": "[your minimum bales]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See bale data before you buy",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my cotton offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get your cotton offer",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my cotton offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.date_farming": [
+  {
+   "key": "order_dates",
+   "goal": "Order dates for trade or gifting",
+   "title": "Fresh and dried dates by variety, straight from the palms",
+   "description": "Medjool, Deglet and other dates for shops, caterers and gift buyers. Tell us varieties and volume.",
+   "thanks": "Thanks. We check your varieties, grades and volume and reply [within 1 working day] with prices, pack options and dispatch dates.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Soft, full dates picked from our own palms",
+     "text": "For shops, caterers and corporate gift buyers who want named varieties packed with care. Tell us what you need and get an offer.",
+     "button": "Order my dates"
+    },
+    {
+     "type": "text",
+     "heading": "Dry, sugared or mixed boxes",
+     "text": "Dates sit in storage for a year, dry out, or come mixed from many farms under one label.\n\nFor gifts and Ramadan orders, a late delivery means the moment has passed."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Named varieties, graded",
+       "text": "[your varieties], sorted by size and moisture."
+      },
+      {
+       "title": "Fresh from this harvest",
+       "text": "Each box shows harvest season and pack date."
+      },
+      {
+       "title": "Packs for shops and gifts",
+       "text": "Bulk cartons or gift boxes in [your pack options]."
+      },
+      {
+       "title": "Orders booked for peak dates",
+       "text": "Reserve stock for Ramadan, Eid or year-end gifting."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your order",
+       "text": "Varieties, grade, packs and delivery date."
+      },
+      {
+       "title": "Get your offer",
+       "text": "Prices and pack samples if needed."
+      },
+      {
+       "title": "Receive your dates",
+       "text": "Packed fresh and labelled."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from shop owners or gift buyers with first name and city, and photos of the palms and packed boxes.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which varieties do you grow?",
+       "text": "[your varieties]."
+      },
+      {
+       "title": "How long do they keep?",
+       "text": "Chilled, [your shelf life]."
+      },
+      {
+       "title": "Can you print our logo on gift boxes?",
+       "text": "Custom packs are available for [your minimum quantity]."
+      },
+      {
+       "title": "Do you ship abroad?",
+       "text": "We ship to [your shipping regions]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Reserve stock before peak season",
+     "text": "Asking is free and you are not bound to order. We reply [within 1 working day].",
+     "button": "Order my dates"
+    },
+    {
+     "type": "form",
+     "heading": "Order your dates",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Order my dates",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.flower_farming": [
+  {
+   "key": "order_flowers",
+   "goal": "Order farm-grown cut flowers",
+   "title": "Seasonal cut flowers for florists, events and weddings",
+   "description": "Fresh cut flowers grown on our farm for florists, event planners and couples. Tell us your date and the look you want.",
+   "thanks": "Thanks. We check what will be in bloom for your date and reply [within 1 working day] with available stems, prices and collection or delivery options.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Fresh stems cut days, not weeks, before your event",
+     "text": "For florists, planners and couples who want seasonal flowers with scent and long vase life. Tell us your date and we tell you what will bloom.",
+     "button": "Check my flowers"
+    },
+    {
+     "type": "text",
+     "heading": "Imported stems that look tired",
+     "text": "Flowers flown in from far away have little scent, short vase life and the same look as every other shop.\n\nAnd for a wedding, you cannot risk the colours you planned not turning up."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Cut close to your date",
+       "text": "Stems are cut [your cutting lead time] before delivery."
+      },
+      {
+       "title": "Seasonal and unusual varieties",
+       "text": "Blooms you rarely see at the wholesaler, grown here."
+      },
+      {
+       "title": "Buckets or bunches",
+       "text": "Mixed buckets for designers, bunches for retail."
+      },
+      {
+       "title": "Plan by colour",
+       "text": "Tell us your palette and we match what is in bloom."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your date",
+       "text": "Event or order date, palette and quantity."
+      },
+      {
+       "title": "Get a bloom list",
+       "text": "What will be ready and the price."
+      },
+      {
+       "title": "Collect or receive",
+       "text": "Fresh stems conditioned and ready to arrange."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from florists or couples with first name and town, and photos of arrangements made with your stems.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is in season when?",
+       "text": "See [your seasonal calendar]."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "Within [your delivery area], or collect from the farm."
+      },
+      {
+       "title": "Can I order for a wedding?",
+       "text": "Yes. Book by [your lead time] for the best choice."
+      },
+      {
+       "title": "What if a variety fails?",
+       "text": "We offer the closest match in colour and form."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See what blooms for your date",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Check my flowers"
+    },
+    {
+     "type": "form",
+     "heading": "Check flowers for your date",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check my flowers",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.fruit_farming": [
+  {
+   "key": "request_fruit_supply",
+   "goal": "Request a fruit supply quote",
+   "title": "Orchard and soft fruit for shops, markets and processors",
+   "description": "Apples, pears, berries and stone fruit for retailers, juicers and jam makers. Tell us your need.",
+   "thanks": "Thanks. We look at your fruit, grade and volume and reply [within 1 working day] with prices and our picking calendar.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Ripe fruit, picked for flavour and sent fast",
+     "text": "For shops, market traders and processors who want orchard and soft fruit straight from the grower. Tell us what you need.",
+     "button": "Get my fruit quote"
+    },
+    {
+     "type": "text",
+     "heading": "Fruit picked hard to survive the trip",
+     "text": "Apples with no crunch, berries that mould in a day, stone fruit that never ripens.\n\nAnd as a buyer, you never know what will be ready next week."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Picked ripe, chilled fast",
+       "text": "Fruit goes into cold store [your cooling time] after picking."
+      },
+      {
+       "title": "Grades for each use",
+       "text": "Class 1 for shelves, seconds for juice and jam."
+      },
+      {
+       "title": "A picking calendar you can plan with",
+       "text": "Know which fruit comes in which week."
+      },
+      {
+       "title": "Pick-your-own or trade",
+       "text": "[your pick-your-own options] alongside trade supply."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your need",
+       "text": "Fruit, grade, volume and delivery days."
+      },
+      {
+       "title": "Get a quote and calendar",
+       "text": "Prices and ready dates."
+      },
+      {
+       "title": "Receive your fruit",
+       "text": "Graded and chilled."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from shop owners or processors with first name and town, and photos of picking and packed trays.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What fruit do you grow?",
+       "text": "[your fruit and varieties]."
+      },
+      {
+       "title": "Do you sell seconds for processing?",
+       "text": "Yes, at [your seconds pricing]."
+      },
+      {
+       "title": "Can you deliver daily in season?",
+       "text": "Within [your delivery area]."
+      },
+      {
+       "title": "Minimum order?",
+       "text": "[your minimum order]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Plan your season with us",
+     "text": "An offer is free. We reply [within 1 working day].",
+     "button": "Get my fruit quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your fruit quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my fruit quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.grain_farming": [
+  {
+   "key": "request_grain_contract",
+   "goal": "Request a grain contract offer",
+   "title": "Wheat, barley and other grains direct from the farm",
+   "description": "Food and feed grain sold direct from the farm to mills, maltsters and feed buyers, spot or forward.",
+   "thanks": "Thanks. We look at your crop, spec and timing and reply [within 1 working day] with a contract offer and storage position.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Grain on contract from a farm you can call",
+     "text": "For mills and feed buyers who want spot or forward grain from one farm, stored well and tested. Send your need for an offer.",
+     "button": "Get my contract offer"
+    },
+    {
+     "type": "text",
+     "heading": "Buying blind through several hands",
+     "text": "Grain changes hands until nobody can say where it grew or how it was stored.\n\nWhen markets move, spot supply dries up just when you need it."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Spot and forward contracts",
+       "text": "Buy now or fix price and tonnage ahead."
+      },
+      {
+       "title": "Several grains, one supplier",
+       "text": "[your crops] from the same farm."
+      },
+      {
+       "title": "Stored and tested",
+       "text": "Moisture, protein and admix checked per bin."
+      },
+      {
+       "title": "Loads on your schedule",
+       "text": "Released from store to your intake slots."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your need",
+       "text": "Crop, spec, tonnage and period."
+      },
+      {
+       "title": "Get a contract offer",
+       "text": "Price basis and lot data."
+      },
+      {
+       "title": "Grain moves on schedule",
+       "text": "Loads with weight and test tickets."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from mill or feed buyers with job title and region, and photos of your store and loading.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which grains do you sell?",
+       "text": "[your crops]."
+      },
+      {
+       "title": "How much storage do you have?",
+       "text": "[your storage capacity]."
+      },
+      {
+       "title": "How is price set?",
+       "text": "On [your pricing basis]."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "Within [your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talk contracts before harvest",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my contract offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get your grain contract offer",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my contract offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.medicinal_plant_farming": [
+  {
+   "key": "request_herb_supply",
+   "goal": "Request a botanical supply quote",
+   "title": "Cultivated medicinal herbs, dried or fresh, with lot records",
+   "description": "Cultivated medicinal and aromatic plants for herbalists, tea blenders and extract makers. Send species and form.",
+   "thanks": "Thanks. We check species, plant part and volume against our crop and reply [within 1 working day] with an offer and the lot documents we can supply.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Herbs with a known species, part and harvest date",
+     "text": "For herbalists, tea blenders and extract makers who need botanicals they can identify and trace. Send your need for an offer.",
+     "button": "Get my herb quote"
+    },
+    {
+     "type": "text",
+     "heading": "Botanicals you cannot fully identify",
+     "text": "Wild-collected herbs get mixed with look-alike species. Drying is uneven and colour and aroma fade.\n\nAnd your own buyers ask for documents you cannot get from the trader."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Correct species, grown on purpose",
+       "text": "Each crop grown from identified seed or stock."
+      },
+      {
+       "title": "Right plant part",
+       "text": "Leaf, root, flower or seed, harvested at the right stage."
+      },
+      {
+       "title": "Gentle drying",
+       "text": "Dried at [your drying method] to keep colour and aroma."
+      },
+      {
+       "title": "Lot documents",
+       "text": "Identity and test reports as [your available documents]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send species and form",
+       "text": "Plant, part, form, volume."
+      },
+      {
+       "title": "Get an offer and sample",
+       "text": "Price and a sample with lot sheet."
+      },
+      {
+       "title": "Receive your lot",
+       "text": "Packed and labelled with lot data."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from herbalists or blenders with job title and business type, sample lot sheets, and any [your certifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which plants do you grow?",
+       "text": "[your species]."
+      },
+      {
+       "title": "Is your crop organic?",
+       "text": "We hold [your certifications], if any."
+      },
+      {
+       "title": "Do you test for contaminants?",
+       "text": "Tests available: [your tests]."
+      },
+      {
+       "title": "Minimum order?",
+       "text": "[your minimum order]. Note we sell raw botanicals and give no health advice."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check a sample first",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my herb quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your botanical quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my herb quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.olive_farming": [
+  {
+   "key": "order_olive_oil",
+   "goal": "Order olive oil or table olives",
+   "title": "Estate olive oil and table olives from our groves",
+   "description": "Extra virgin olive oil and table olives for shops, restaurants and importers. Ask for samples and trade prices.",
+   "thanks": "Thanks. We check this harvest's oils and olives for your volume and reply [within 1 working day] with tasting samples, lab data and trade prices.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Olive oil you can taste the grove in",
+     "text": "For delis, restaurants and importers who want oil from one estate, pressed soon after picking. Ask for samples and trade prices.",
+     "button": "Request my samples"
+    },
+    {
+     "type": "text",
+     "heading": "Oil that is old before it reaches the shelf",
+     "text": "Blends from many countries, no harvest date, and oil that tastes flat or rancid within months.\n\nYour customers ask where it comes from and you only have a brand name."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Harvest and press dates on every lot",
+       "text": "Know exactly how fresh the oil is."
+      },
+      {
+       "title": "Lab data per batch",
+       "text": "Acidity and [your lab tests] shared before you buy."
+      },
+      {
+       "title": "Bulk, tins or bottles",
+       "text": "Packed in [your pack options], or under your label."
+      },
+      {
+       "title": "Table olives too",
+       "text": "Cured olives by variety, in brine or oil."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Ask for samples",
+       "text": "Tell us your use and volume."
+      },
+      {
+       "title": "Taste and compare",
+       "text": "Samples arrive with lab sheets."
+      },
+      {
+       "title": "Place your order",
+       "text": "Packed and shipped from the estate."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from chefs or shop owners with first name and city, any tasting awards only if real, and photos of harvest and the mill.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which varieties do you grow?",
+       "text": "[your varieties]."
+      },
+      {
+       "title": "When is harvest?",
+       "text": "[your harvest months]. New oil ships from [your release date]."
+      },
+      {
+       "title": "Can you bottle under our brand?",
+       "text": "Yes, from [your minimum quantity]."
+      },
+      {
+       "title": "Do you ship abroad?",
+       "text": "To [your shipping regions]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Taste this harvest first",
+     "text": "Samples come with no obligation. We reply [within 1 working day].",
+     "button": "Request my samples"
+    },
+    {
+     "type": "form",
+     "heading": "Request your olive oil samples",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my samples",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.rice_farming": [
+  {
+   "key": "request_rice_offer",
+   "goal": "Request a rice supply offer",
+   "title": "Paddy and milled rice direct from the farm",
+   "description": "Paddy and milled rice by variety and grade for millers, wholesalers and food service. Send your spec.",
+   "thanks": "Thanks. We check paddy or milled stock against your spec and reply [within 1 working day] with an offer, grade details and delivery dates.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Rice that cooks the same in every bag",
+     "text": "For millers, wholesalers and kitchens who need one variety at a set grade, not a blend. Send your spec and get an offer.",
+     "button": "Get my rice offer"
+    },
+    {
+     "type": "text",
+     "heading": "Broken grains and mixed varieties",
+     "text": "Bags full of brokens, chalky grains and a mix of varieties that cook unevenly.\n\nAnd prices change with every trader in the chain."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "One variety per lot",
+       "text": "Grown and stored by variety, never mixed."
+      },
+      {
+       "title": "Broken rate stated",
+       "text": "Milled grade and broken share measured per lot."
+      },
+      {
+       "title": "Paddy or milled",
+       "text": "Buy paddy for your mill or milled rice for your shelves."
+      },
+      {
+       "title": "Aged on request",
+       "text": "Stored to age for [your aging options]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your spec",
+       "text": "Variety, paddy or milled, grade, tonnage."
+      },
+      {
+       "title": "Get an offer",
+       "text": "Price and lot data."
+      },
+      {
+       "title": "Receive your rice",
+       "text": "Bagged and labelled to your spec."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from millers or wholesalers with job title and city, and photos of fields and milled grain.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which varieties do you grow?",
+       "text": "[your varieties]."
+      },
+      {
+       "title": "What pack sizes do you have?",
+       "text": "[your pack sizes]."
+      },
+      {
+       "title": "How is price set?",
+       "text": "On [your pricing basis]."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "Within [your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Compare a sample with your current supply",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my rice offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get your rice offer",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my rice offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.seed_production": [
+  {
+   "key": "order_seed",
+   "goal": "Order certified seed",
+   "title": "Seed for growers, tested for germination and purity",
+   "description": "Cereal, vegetable or forage seed for farmers and dealers, with test results per lot. Tell us crop and quantity.",
+   "thanks": "Thanks. We check varieties and lots for your order and reply [within 1 working day] with availability, test results and delivery dates.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Seed that comes up evenly, from a lot you can check",
+     "text": "For farmers and seed dealers who want tested seed of the right variety in time for sowing. Tell us your crop and get an offer.",
+     "button": "Get my seed offer"
+    },
+    {
+     "type": "text",
+     "heading": "Patchy stands and the wrong variety",
+     "text": "Germination is lower than the bag said, off-types show in the field, and weeds you never had arrive with the seed.\n\nAnd by the time you know, the sowing window has passed."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Test results per lot",
+       "text": "Germination and purity per lot from [your testing source]."
+      },
+      {
+       "title": "True to variety",
+       "text": "Grown with isolation and roguing to keep the variety clean."
+      },
+      {
+       "title": "Treated or untreated",
+       "text": "Choose [your treatment options]."
+      },
+      {
+       "title": "Ready before sowing",
+       "text": "Orders dispatched in time for your planting window."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us crop and quantity",
+       "text": "Variety, area or weight, and sowing date."
+      },
+      {
+       "title": "Get availability and tests",
+       "text": "Lot data and price."
+      },
+      {
+       "title": "Receive your seed",
+       "text": "Bagged, labelled and ready to sow."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from growers with first name and region, photos of even stands, and your seed certification status as [your certifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which varieties do you have?",
+       "text": "[your varieties]."
+      },
+      {
+       "title": "Is the seed certified?",
+       "text": "[your certification status]."
+      },
+      {
+       "title": "What is your seed rate advice?",
+       "text": "General rates are on each label. Check with your agronomist for your field."
+      },
+      {
+       "title": "When should I order?",
+       "text": "By [your order deadline] for spring or autumn sowing."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Book seed before the window closes",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my seed offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get your seed offer",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my seed offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.soybean_farming": [
+  {
+   "key": "request_soy_offer",
+   "goal": "Request a soybean offer",
+   "title": "Food-grade and feed soybeans direct from the farm",
+   "description": "Soybeans for crushers, feed mills and food makers, including non-GM lots where grown. Send your spec.",
+   "thanks": "Thanks. We match your spec and tonnage to our soy lots and reply [within 1 working day] with an offer and lot data.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Soybeans with the protein and status your product needs",
+     "text": "For crushers, feed mills and tofu or soy milk makers who need soy to a set spec. Send your need for an offer.",
+     "button": "Get my soybean offer"
+    },
+    {
+     "type": "text",
+     "heading": "Mixed status and moving protein",
+     "text": "Food buyers need beans kept apart from other lots. Feed buyers need protein and oil that match the contract.\n\nWhen a trader cannot show the paperwork, you carry the risk."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Kept apart from field to store",
+       "text": "Identity-preserved lots for food use."
+      },
+      {
+       "title": "Protein and oil per lot",
+       "text": "Measured and shared with the offer."
+      },
+      {
+       "title": "Food or feed grade",
+       "text": "Sorted and cleaned for the end use."
+      },
+      {
+       "title": "Non-GM lots where grown",
+       "text": "[your non-GM status], with documents on request."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your spec",
+       "text": "Use, grade, tonnage and timing."
+      },
+      {
+       "title": "Get an offer",
+       "text": "Price and lot data."
+      },
+      {
+       "title": "Receive your beans",
+       "text": "With weight and test tickets."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from buyers with job title and business type, and sample lot sheets.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are your beans non-GM?",
+       "text": "[your non-GM status]."
+      },
+      {
+       "title": "What protein level?",
+       "text": "Varies by lot, typically [your protein range]."
+      },
+      {
+       "title": "Do you offer forward contracts?",
+       "text": "Yes, [your contract options]."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "Within [your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check our lots against your spec",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my soybean offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get your soybean offer",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my soybean offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.spice_farming": [
+  {
+   "key": "request_spice_samples",
+   "goal": "Request spice samples",
+   "title": "Whole and ground spices from the farm, by lot",
+   "description": "Pepper, cardamom, turmeric and other spices for blenders, importers and food makers. Ask for samples.",
+   "thanks": "Thanks. We check which spices and grades fit your use and reply [within 1 working day] with samples, lot data and prices.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Spices with aroma that holds up in your blend",
+     "text": "For blenders, importers and food makers who want whole or ground spice from a known farm. Ask for samples and prices.",
+     "button": "Request my samples"
+    },
+    {
+     "type": "text",
+     "heading": "Spices that smell of dust",
+     "text": "Old stock, ground long ago, with little oil left and sometimes fillers you cannot see.\n\nAnd importers need test documents that traders rarely supply."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Grown and dried on the farm",
+       "text": "[your spices], dried by [your drying method]."
+      },
+      {
+       "title": "Whole or ground to order",
+       "text": "Grinding close to dispatch keeps the aroma."
+      },
+      {
+       "title": "Cleaned and sorted",
+       "text": "Stones, stems and dust removed before packing."
+      },
+      {
+       "title": "Lot tests",
+       "text": "[your tests], shared on request."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Ask for samples",
+       "text": "Spice, form, volume and destination."
+      },
+      {
+       "title": "Test in your product",
+       "text": "Samples come with lot sheets."
+      },
+      {
+       "title": "Order your lot",
+       "text": "Packed and shipped with documents."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from blenders or chefs with first name and business type, and photos of drying and sorting.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which spices do you grow?",
+       "text": "[your spices]."
+      },
+      {
+       "title": "Can you grind to our mesh?",
+       "text": "Yes, to [your grind options]."
+      },
+      {
+       "title": "Do you export?",
+       "text": "To [your shipping regions]."
+      },
+      {
+       "title": "Minimum order?",
+       "text": "[your minimum order]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Smell the difference first",
+     "text": "Samples come with no obligation. We reply [within 1 working day].",
+     "button": "Request my samples"
+    },
+    {
+     "type": "form",
+     "heading": "Request your spice samples",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my samples",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.sugar_beet_farming": [
+  {
+   "key": "request_beet_contract",
+   "goal": "Discuss a sugar beet or beet pulp contract",
+   "title": "Sugar beet for factories and beet for livestock feed",
+   "description": "Sugar beet grown under contract for processors, plus fodder beet for livestock farms. Tell us your need.",
+   "thanks": "Thanks. We look at your tonnage, delivery period and quality needs and reply [within 1 working day] with what we can grow and supply.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clean beet delivered to your campaign schedule",
+     "text": "For sugar factories and livestock farmers who need beet with low dirt and steady delivery. Tell us your need for an offer.",
+     "button": "Talk to us about beet"
+    },
+    {
+     "type": "text",
+     "heading": "Dirt tare and missed delivery slots",
+     "text": "Beet arrives with too much soil and tops, cutting your payable weight and clogging the plant.\n\nAnd late lifting in wet weather throws off the whole campaign."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Low dirt tare",
+       "text": "Lifted and cleaned to keep soil and tops down."
+      },
+      {
+       "title": "Clamped for your calls",
+       "text": "Stored on the farm in clamps and loaded to your schedule."
+      },
+      {
+       "title": "Sugar or fodder",
+       "text": "Contract sugar beet or fodder beet for feeding."
+      },
+      {
+       "title": "Sugar content tracked",
+       "text": "Field samples shared through the season."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your need",
+       "text": "Tonnage, period and quality."
+      },
+      {
+       "title": "Agree a plan",
+       "text": "What we grow and when we deliver."
+      },
+      {
+       "title": "Deliveries through the campaign",
+       "text": "Loads to your calls."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from factory agronomists or livestock farmers with job title and region, and photos of clean clamps.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much can you grow?",
+       "text": "Up to [your area] each season."
+      },
+      {
+       "title": "Do you sell fodder beet?",
+       "text": "Yes, by the tonne."
+      },
+      {
+       "title": "How do you handle wet lifts?",
+       "text": "We plan lifting and clamping around [your lifting plan]."
+      },
+      {
+       "title": "Where do you deliver?",
+       "text": "[your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Plan next season now",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Talk to us about beet"
+    },
+    {
+     "type": "form",
+     "heading": "Talk to us about beet",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Talk to us about beet",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.sugarcane_farming": [
+  {
+   "key": "request_cane_supply",
+   "goal": "Request a sugarcane supply plan",
+   "title": "Sugarcane for mills, jaggery makers and juice sellers",
+   "description": "Fresh-cut sugarcane for sugar mills, jaggery units and juice vendors. Tell us volume and timing.",
+   "thanks": "Thanks. We check our ratoon and plant crop against your volume and reply [within 1 working day] with a supply plan and prices.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Fresh-cut cane that reaches you before it dries",
+     "text": "For mills, jaggery makers and juice sellers who need cane crushed soon after cutting. Tell us your need for a supply plan.",
+     "button": "Get my cane supply plan"
+    },
+    {
+     "type": "text",
+     "heading": "Cane that loses sugar on the road",
+     "text": "Cane cut days before crushing loses sugar and juice. Trash and roots add weight you pay for.\n\nAnd harvest crews never seem to come when your mill needs them."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Cut to your crushing slot",
+       "text": "We time cutting to your intake."
+      },
+      {
+       "title": "Clean cane",
+       "text": "Trash and roots removed before loading."
+      },
+      {
+       "title": "Varieties for your use",
+       "text": "High-sugar cane for mills, soft cane for juice."
+      },
+      {
+       "title": "Season planned ahead",
+       "text": "A cutting plan by week across the season."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your need",
+       "text": "Volume, use and crushing schedule."
+      },
+      {
+       "title": "Get a supply plan",
+       "text": "Weekly volumes and price."
+      },
+      {
+       "title": "Receive fresh cane",
+       "text": "Cut and loaded to your slot."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from mill or jaggery buyers with first name and region, and photos of cutting and loading.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which varieties do you grow?",
+       "text": "[your varieties]."
+      },
+      {
+       "title": "How is price set?",
+       "text": "On [your pricing basis]."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "Within [your delivery area]."
+      },
+      {
+       "title": "Can you supply small juice vendors?",
+       "text": "Yes, in bundles of [your bundle size]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Book cane for the season",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my cane supply plan"
+    },
+    {
+     "type": "form",
+     "heading": "Get your cane supply plan",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my cane supply plan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.tea_plantations": [
+  {
+   "key": "request_tea_samples",
+   "goal": "Request tea samples",
+   "title": "Garden tea by flush and grade, direct from our estate",
+   "description": "Black, green and specialty teas from our garden for blenders, shops and importers. Request samples.",
+   "thanks": "Thanks. We pick teas that suit your use and reply [within 1 working day] with samples, flush and grade details and prices.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Tea from one garden, with the flush on the label",
+     "text": "For tea shops, blenders and importers who want single-estate tea they can describe. Ask for samples.",
+     "button": "Request my samples"
+    },
+    {
+     "type": "text",
+     "heading": "Teas that taste of nowhere",
+     "text": "Auction blends from many gardens, with no flush date and flavour that changes every order.\n\nYou want to tell customers about the estate, but the trader cannot say which one."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "By flush and grade",
+       "text": "Each lot named by harvest flush and leaf grade."
+      },
+      {
+       "title": "Made in our own factory",
+       "text": "Withering, rolling and drying done on the estate."
+      },
+      {
+       "title": "Samples before you buy",
+       "text": "Taste each lot with notes."
+      },
+      {
+       "title": "Packed to order",
+       "text": "Bulk chests or [your pack options]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request samples",
+       "text": "Tell us your style and volume."
+      },
+      {
+       "title": "Taste and choose",
+       "text": "Samples with tasting notes."
+      },
+      {
+       "title": "Ship your lot",
+       "text": "Packed and sent with documents."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from tea shops or blenders with first name and city, and photos of the garden and plucking.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which teas do you make?",
+       "text": "[your tea types]."
+      },
+      {
+       "title": "When are the flushes?",
+       "text": "[your flush calendar]."
+      },
+      {
+       "title": "Minimum order?",
+       "text": "[your minimum order]."
+      },
+      {
+       "title": "Do you ship abroad?",
+       "text": "To [your shipping regions]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Taste this season's flush",
+     "text": "Samples come with no obligation. We reply [within 1 working day].",
+     "button": "Request my samples"
+    },
+    {
+     "type": "form",
+     "heading": "Request your tea samples",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my samples",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.tobacco_farming": [
+  {
+   "key": "request_leaf_offer",
+   "goal": "Request a leaf tobacco offer",
+   "title": "Cured leaf tobacco by grade for licensed buyers",
+   "description": "Cured leaf tobacco for licensed manufacturers and leaf dealers. Send grade and volume needs.",
+   "thanks": "Thanks. We check our cured leaf by grade against your needs and reply [within 1 working day] with an offer, subject to your licence and local rules.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Cured leaf graded the way your blend needs it",
+     "text": "For licensed manufacturers and leaf dealers who buy by grade and curing type. Send your need for an offer.",
+     "button": "Get my leaf offer"
+    },
+    {
+     "type": "text",
+     "heading": "Grades that do not match the sample",
+     "text": "Bales mix stalk positions and colours, moisture is off, and foreign matter shows up in processing.\n\nAnd every sale needs paperwork that must be right."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Graded by stalk position",
+       "text": "Leaf sorted by position and colour before baling."
+      },
+      {
+       "title": "Cured with care",
+       "text": "[your curing type] with moisture checked before baling."
+      },
+      {
+       "title": "Clean bales",
+       "text": "Foreign matter removed by hand."
+      },
+      {
+       "title": "Paperwork in order",
+       "text": "Records kept for [your regulatory documents]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your need",
+       "text": "Grade, curing type and volume, and your licence details."
+      },
+      {
+       "title": "Get an offer",
+       "text": "Price and sample bales."
+      },
+      {
+       "title": "Delivery",
+       "text": "Baled and documented."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from leaf buyers with job title and region, and photos of grading and baling. Sales are to licensed buyers only.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who can buy?",
+       "text": "Only licensed buyers, as [your local rules] require."
+      },
+      {
+       "title": "What curing types?",
+       "text": "[your curing types]."
+      },
+      {
+       "title": "How is price set?",
+       "text": "By grade on [your pricing basis]."
+      },
+      {
+       "title": "Can we see samples?",
+       "text": "Yes, sample bales before contract."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check our grades",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my leaf offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get your leaf offer",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my leaf offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.vegetable_farming": [
+  {
+   "key": "request_veg_supply",
+   "goal": "Request a vegetable supply quote",
+   "title": "Fresh farm vegetables for shops, kitchens and box schemes",
+   "description": "Seasonal vegetables picked to order for restaurants, grocers and box schemes. Tell us your weekly list.",
+   "thanks": "Thanks. We check your list against what is in the ground and reply [within 1 working day] with prices, a picking calendar and delivery days.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Vegetables picked the day before they reach your kitchen",
+     "text": "For chefs, grocers and box schemes who want fresh, local vegetables on a steady weekly order. Send your list for a quote.",
+     "button": "Get my veg quote"
+    },
+    {
+     "type": "text",
+     "heading": "Vegetables that sat in a depot",
+     "text": "Lettuce that wilts by lunch, carrots that bend, and a wholesale list that never changes with the season.\n\nAnd when a crop fails, you hear about it on delivery day."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Picked to order",
+       "text": "Harvested [your pick-to-delivery time] before delivery."
+      },
+      {
+       "title": "A weekly availability list",
+       "text": "See what is ready and what is coming."
+      },
+      {
+       "title": "Seasonal and unusual crops",
+       "text": "Grow to order for your menu with enough notice."
+      },
+      {
+       "title": "Early warning on shortages",
+       "text": "We tell you ahead when a crop is short."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your weekly list",
+       "text": "Crops, quantities and delivery days."
+      },
+      {
+       "title": "Get a quote and calendar",
+       "text": "Prices and what is in season."
+      },
+      {
+       "title": "Receive fresh veg",
+       "text": "Packed and delivered on your days."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from chefs or grocers with first name and town, and photos of the fields and crates.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What do you grow?",
+       "text": "[your crops], changing with the season."
+      },
+      {
+       "title": "Can you grow a crop for us?",
+       "text": "Yes, with [your lead time] notice."
+      },
+      {
+       "title": "Where do you deliver?",
+       "text": "[your delivery area]."
+      },
+      {
+       "title": "Minimum order?",
+       "text": "[your minimum order] per delivery."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See this week's availability",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my veg quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your vegetable quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my veg quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.crop_production.wheat_farming": [
+  {
+   "key": "request_wheat_offer",
+   "goal": "Request a wheat offer",
+   "title": "Milling and feed wheat direct from the farm",
+   "description": "Bread-making, biscuit and feed wheat by protein and Hagberg for mills and feed buyers. Send your spec.",
+   "thanks": "Thanks. We check our wheat lots against your protein, falling number and tonnage and reply [within 1 working day] with an offer.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Milling wheat that hits your protein and falling number",
+     "text": "For flour millers and feed buyers who need wheat to a set spec by the load. Send your spec and see our lots.",
+     "button": "Get my wheat offer"
+    },
+    {
+     "type": "text",
+     "heading": "Loads that fail milling spec",
+     "text": "Protein comes in low, falling number drops after a wet harvest, and you end up downgrading to feed.\n\nWithout lot data up front, you only find out at the intake pit."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Bread, biscuit or feed",
+       "text": "Varieties grown and stored for each end use."
+      },
+      {
+       "title": "Lot data before you buy",
+       "text": "Protein, falling number, specific weight and moisture."
+      },
+      {
+       "title": "Kept apart by quality",
+       "text": "Each bin holds one quality grade."
+      },
+      {
+       "title": "Spot or forward",
+       "text": "Buy now or fix ahead."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your spec",
+       "text": "Grade, quality limits, tonnage and timing."
+      },
+      {
+       "title": "Get an offer with lot data",
+       "text": "Price and test results."
+      },
+      {
+       "title": "Load out",
+       "text": "Delivered to your slots with tickets."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What buyers say",
+     "text": "Add 2-3 quotes from mill buyers with job title and region, and sample lot test sheets.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which varieties?",
+       "text": "[your varieties]."
+      },
+      {
+       "title": "How is price set?",
+       "text": "On [your pricing basis]."
+      },
+      {
+       "title": "Storage?",
+       "text": "[your storage capacity], dried and cooled."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "Within [your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check our lots before you buy",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my wheat offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get your wheat offer",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my wheat offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.forestry_timber.bamboo_production": [
+  {
+   "key": "request_bamboo_quote",
+   "goal": "Request a bamboo poles or material quote",
+   "title": "Bamboo poles, culms and planting stock",
+   "description": "Treated and untreated bamboo poles, split bamboo and plants for builders, makers and growers. Send sizes and quantity.",
+   "thanks": "Thanks. We check species, sizes and treatment for your order and reply [within 1 working day] with a quote and dispatch dates.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Straight, seasoned bamboo that will not split on you",
+     "text": "For builders, furniture makers and landscapers who need bamboo by diameter, length and treatment. Send your list for a quote.",
+     "button": "Get my bamboo quote"
+    },
+    {
+     "type": "text",
+     "heading": "Poles that crack, bend or get eaten",
+     "text": "Green bamboo cut at the wrong age splits as it dries. Untreated culms attract borers within months.\n\nAnd diameters on the invoice rarely match what is in the bundle."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Harvested at the right age",
+       "text": "Culms cut at [your harvest age] for strength."
+      },
+      {
+       "title": "Treated against borers",
+       "text": "[your treatment method], or untreated if you prefer."
+      },
+      {
+       "title": "Sorted by diameter and length",
+       "text": "Bundles match the size you ordered."
+      },
+      {
+       "title": "Plants and rhizomes",
+       "text": "Clumping species for planting and screens."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your list",
+       "text": "Species, diameter, length, quantity and use."
+      },
+      {
+       "title": "Get a quote",
+       "text": "Price, treatment and dispatch date."
+      },
+      {
+       "title": "Receive your bamboo",
+       "text": "Bundled and labelled."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that matters here",
+     "text": "Add 2-3 quotes from builders or makers with first name and town, and photos of finished structures using your bamboo.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which species do you grow?",
+       "text": "[your species]."
+      },
+      {
+       "title": "Is the bamboo treated?",
+       "text": "Options: [your treatment options]."
+      },
+      {
+       "title": "Can you cut to length?",
+       "text": "Yes, to [your cutting options]."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "Within [your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Price your project now",
+     "text": "A quote is free. We reply [within 1 working day].",
+     "button": "Get my bamboo quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your bamboo quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my bamboo quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.forestry_timber.commercial_forestry": [
+  {
+   "key": "request_timber_contract",
+   "goal": "Request a timber supply contract",
+   "title": "Plantation timber on contract for sawmills and processors",
+   "description": "Sawlogs, pulp logs and poles from managed plantations, on spot or term contracts. Send your spec and volume.",
+   "thanks": "Thanks. We check stand availability against your spec and reply [within 1 working day] with volumes, log specs and a delivery schedule.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A steady log supply your mill can plan around",
+     "text": "For sawmills and wood processors who need logs by species, diameter and length on a schedule. Send your spec for a contract offer.",
+     "button": "Get my supply offer"
+    },
+    {
+     "type": "text",
+     "heading": "Feast or famine at the log yard",
+     "text": "One month the yard overflows, the next it is empty because harvesting stopped or the supplier sold elsewhere.\n\nAnd log specs drift, so your recovery drops."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Volumes planned from our stands",
+       "text": "Harvest planned from our inventory, so supply is steady."
+      },
+      {
+       "title": "Cut to your spec",
+       "text": "Species, length and diameter class to your sort list."
+      },
+      {
+       "title": "Term or spot",
+       "text": "Contracts from one load to [your contract length]."
+      },
+      {
+       "title": "Origin records",
+       "text": "Each load traced to compartment and harvest date."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your spec",
+       "text": "Species, sorts, monthly volume."
+      },
+      {
+       "title": "Get a contract offer",
+       "text": "Volumes, price basis, schedule."
+      },
+      {
+       "title": "Logs arrive on schedule",
+       "text": "Delivered with tally and origin papers."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that matters here",
+     "text": "Add 2-3 quotes from mill managers with job title and region, and your forest certification as [your certifications] if held.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which species do you grow?",
+       "text": "[your species]."
+      },
+      {
+       "title": "How is price set?",
+       "text": "Per [your measurement basis], agreed in the contract."
+      },
+      {
+       "title": "Can you supply year round?",
+       "text": "Within [your harvest seasons]."
+      },
+      {
+       "title": "Is the timber certified?",
+       "text": "[your certification status]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Plan your log supply",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my supply offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get your timber supply offer",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my supply offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.forestry_timber.forest_conservation": [
+  {
+   "key": "book_site_survey",
+   "goal": "Book a conservation survey",
+   "title": "Protect your woodland, habitats and future value",
+   "description": "Conservation surveys and management plans for landowners, estates and community groups with woodland.",
+   "thanks": "Thanks. We look at your site location and goals and reply [within 1 working day] to arrange a call and a survey date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Keep your woodland healthy and protected for the long term",
+     "text": "For landowners, estates and community groups who want to protect habitats and know what grants or rules apply. Book a survey to start.",
+     "button": "Book my survey"
+    },
+    {
+     "type": "text",
+     "heading": "Not sure where to start",
+     "text": "Invasive species are spreading, old trees are failing, and you do not know which work is allowed or funded.\n\nForms and rules are confusing, and the wrong move can harm the habitat you want to keep."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A clear picture of your site",
+       "text": "Habitats, species and threats mapped on a survey."
+      },
+      {
+       "title": "A plan you can act on",
+       "text": "Priority work in order, year by year."
+      },
+      {
+       "title": "Help with funding options",
+       "text": "We point you to [your grant schemes] that may apply."
+      },
+      {
+       "title": "Rules explained",
+       "text": "What needs a permit or notice before work starts."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us about the site",
+       "text": "Location, size and what you want to protect."
+      },
+      {
+       "title": "Survey visit",
+       "text": "We walk the site and record what is there."
+      },
+      {
+       "title": "Receive your plan",
+       "text": "A written plan with priorities and next steps."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that matters here",
+     "text": "Add 2-3 quotes from landowners or groups with first name and county, and before and after photos of restored areas.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a survey cost?",
+       "text": "Depends on size. We quote [your survey pricing] before visiting."
+      },
+      {
+       "title": "How big must my woodland be?",
+       "text": "We work with sites from [your minimum size]."
+      },
+      {
+       "title": "Can you get me a grant?",
+       "text": "We help you apply, but grant decisions are made by the funder."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[your service area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out what your woodland needs",
+     "text": "Booking a call is free. We reply [within 1 working day].",
+     "button": "Book my survey"
+    },
+    {
+     "type": "form",
+     "heading": "Book your conservation survey",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my survey",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.forestry_timber.forest_management": [
+  {
+   "key": "request_management_plan",
+   "goal": "Request a forest management plan",
+   "title": "Professional management for your woodland or plantation",
+   "description": "Forest management for owners: inventory, plans, harvest and replanting run on your behalf. Tell us about your forest.",
+   "thanks": "Thanks. We review your forest size, location and goals and reply [within 1 working day] to set up a site visit.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A forest that earns and grows, without you running it",
+     "text": "For forest owners who want income from timber and a healthy stand, without managing contractors themselves. Request a plan.",
+     "button": "Get my management plan"
+    },
+    {
+     "type": "text",
+     "heading": "Owning forest is more work than expected",
+     "text": "Thinning is overdue, storm damage sits on the ground, and contractors want paying before you know what timber you sold.\n\nYou are not sure what your forest is worth or what you are allowed to cut."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Know what you own",
+       "text": "Stand inventory with species, age and volume."
+      },
+      {
+       "title": "Harvest at the right time",
+       "text": "Thinning and felling planned for value and forest health."
+      },
+      {
+       "title": "Contractors managed for you",
+       "text": "We tender, supervise and check the work."
+      },
+      {
+       "title": "Timber sold with open accounts",
+       "text": "See every load, price and cost."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us about your forest",
+       "text": "Location, area and goals."
+      },
+      {
+       "title": "Site visit and inventory",
+       "text": "We assess stands and access."
+      },
+      {
+       "title": "Your plan and next steps",
+       "text": "A written plan and the first year of work."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that matters here",
+     "text": "Add 2-3 quotes from forest owners with first name and region, and photos of thinned stands and roads.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do you charge?",
+       "text": "[your fee structure], set out before we start."
+      },
+      {
+       "title": "What size forests?",
+       "text": "From [your minimum area]."
+      },
+      {
+       "title": "Do I need a felling licence?",
+       "text": "Often yes. We check [your local rules] and apply where needed."
+      },
+      {
+       "title": "Which areas?",
+       "text": "[your service area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See what your forest could do",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my management plan"
+    },
+    {
+     "type": "form",
+     "heading": "Get your forest management plan",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my management plan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.forestry_timber.forestry_consulting": [
+  {
+   "key": "book_consultation",
+   "goal": "Book a forestry consultation",
+   "title": "Independent forestry advice for owners, investors and planners",
+   "description": "Valuations, inventory, due diligence and planning advice for forest owners, buyers and developers.",
+   "thanks": "Thanks. We look at your question and site and reply [within 1 working day] with the next step and a proposal.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clear forestry answers before you buy, sell or build",
+     "text": "For landowners, investors and project teams who need independent forestry advice they can rely on in a decision. Book a consultation.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Big decisions on thin information",
+     "text": "A forest sale, a planning application or an insurance claim hangs on timber volumes and values nobody has checked.\n\nAdvice from someone selling timber or land is not independent."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Independent valuations",
+       "text": "Timber and land values from field data."
+      },
+      {
+       "title": "Due diligence for buyers",
+       "text": "Stand condition, access and risks before you sign."
+      },
+      {
+       "title": "Tree reports for planning",
+       "text": "Surveys and reports for [your planning rules]."
+      },
+      {
+       "title": "Plain reports",
+       "text": "Findings you can take to a bank, buyer or council."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us the question",
+       "text": "Site, decision and deadline."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "Scope, timing and fee."
+      },
+      {
+       "title": "Receive your report",
+       "text": "Field work and a written report."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that matters here",
+     "text": "Add 2-3 quotes from clients with job title and sector, and [your qualifications] in a short bio.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "Fees depend on scope. We quote [your fee basis] first."
+      },
+      {
+       "title": "How fast can you report?",
+       "text": "Usually [your turnaround]."
+      },
+      {
+       "title": "Are you independent?",
+       "text": "State [your independence policy] here."
+      },
+      {
+       "title": "Which areas?",
+       "text": "[your service area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get clear advice before you commit",
+     "text": "A first call is free. We reply [within 1 working day].",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book your forestry consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.forestry_timber.logging": [
+  {
+   "key": "request_harvest_quote",
+   "goal": "Request a harvesting quote",
+   "title": "Felling and extraction for woodland owners and buyers",
+   "description": "Timber felling, extraction and haulage for owners, estates and timber buyers. Tell us about the site.",
+   "thanks": "Thanks. We review the site, volume and access and reply [within 1 working day] to arrange a visit and quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your timber felled and out, with the site left tidy",
+     "text": "For woodland owners and timber buyers who need felling and extraction done safely and on time. Send site details for a quote.",
+     "button": "Get my harvest quote"
+    },
+    {
+     "type": "text",
+     "heading": "Crews that leave a mess",
+     "text": "Rutted rides, broken drains and brash everywhere after the crew leaves.\n\nOr the job starts late and the timber sits too long at roadside."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Right machines for the site",
+       "text": "[your machines] matched to slope and ground."
+      },
+      {
+       "title": "Ground protected",
+       "text": "Brash mats and planned routes to limit rutting."
+      },
+      {
+       "title": "Timber sorted at roadside",
+       "text": "Logs cut and stacked by product."
+      },
+      {
+       "title": "Haulage arranged",
+       "text": "Delivered to the mill or buyer."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send site details",
+       "text": "Location, area, species and access."
+      },
+      {
+       "title": "Site visit and quote",
+       "text": "We walk the site and price the work."
+      },
+      {
+       "title": "Harvest and clear up",
+       "text": "Felled, extracted and the site reinstated."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that matters here",
+     "text": "Add 2-3 quotes from owners with first name and region, before and after photos of sites, and [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need a felling permit?",
+       "text": "Often yes. We check [your local rules]."
+      },
+      {
+       "title": "How is the work priced?",
+       "text": "Per tonne, per hectare or standing sale, [your pricing basis]."
+      },
+      {
+       "title": "When can you start?",
+       "text": "Usually within [your lead time]."
+      },
+      {
+       "title": "Are you insured?",
+       "text": "Show [your insurance details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a price for your timber",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my harvest quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your harvest quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my harvest quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.forestry_timber.pulpwood_production": [
+  {
+   "key": "request_pulpwood_supply",
+   "goal": "Request a pulpwood supply offer",
+   "title": "Pulpwood and biomass on contract for mills and plants",
+   "description": "Pulp logs, chips and biomass wood for pulp mills, board plants and energy plants. Send your spec and tonnage.",
+   "thanks": "Thanks. We match your species, form and tonnage to our harvest plan and reply [within 1 working day] with a supply offer.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Pulpwood that keeps your digester fed",
+     "text": "For pulp mills, board plants and biomass buyers who need fibre by the tonne on a steady schedule. Send your spec.",
+     "button": "Get my pulpwood offer"
+    },
+    {
+     "type": "text",
+     "heading": "Fibre short when you need it most",
+     "text": "Wet seasons stop harvesting, and suppliers send wood with too much bark, rot or the wrong species.\n\nShortfalls force you to buy at spot prices."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Steady tonnage",
+       "text": "Harvest planned across the year with roadside stocks."
+      },
+      {
+       "title": "Species and form to spec",
+       "text": "Logs, chips or [your forms]."
+      },
+      {
+       "title": "Moisture and bark managed",
+       "text": "Seasoned at roadside to your moisture target."
+      },
+      {
+       "title": "Origin documented",
+       "text": "Each load traced to stand."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your spec",
+       "text": "Species, form, tonnage and period."
+      },
+      {
+       "title": "Get an offer",
+       "text": "Price basis and schedule."
+      },
+      {
+       "title": "Loads arrive",
+       "text": "With weight and origin tickets."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that matters here",
+     "text": "Add 2-3 quotes from fibre buyers with job title and region, and your forest certification as [your certifications] if held.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which species?",
+       "text": "[your species]."
+      },
+      {
+       "title": "How is price set?",
+       "text": "Per [your measurement basis]."
+      },
+      {
+       "title": "Can you supply chips?",
+       "text": "[your chipping options]."
+      },
+      {
+       "title": "Delivery area?",
+       "text": "[your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Secure next year's fibre",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my pulpwood offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get your pulpwood offer",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my pulpwood offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.forestry_timber.reforestation": [
+  {
+   "key": "plan_planting_project",
+   "goal": "Plan a tree planting project",
+   "title": "Tree planting for landowners, companies and councils",
+   "description": "Site survey, species choice, planting and aftercare for new woodland and replanting after felling.",
+   "thanks": "Thanks. We look at your site and goals and reply [within 1 working day] to arrange a call and a site visit.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "New trees that survive and grow into woodland",
+     "text": "For landowners, companies and councils who want planting done properly, from species choice to aftercare. Tell us about the site.",
+     "button": "Plan my planting"
+    },
+    {
+     "type": "text",
+     "heading": "Trees planted and then forgotten",
+     "text": "Saplings die in the first dry summer, deer browse the rest, and nobody comes back to check.\n\nAnd species chosen for speed, not the site, struggle for years."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Species chosen for your site",
+       "text": "Matched to soil, climate and your goals."
+      },
+      {
+       "title": "Protection from browsing",
+       "text": "Guards or fencing planned for [your browsing risks]."
+      },
+      {
+       "title": "Aftercare included",
+       "text": "Weeding, beating up and checks for [your aftercare period]."
+      },
+      {
+       "title": "Records of what was planted",
+       "text": "Maps and counts you can share with funders or partners."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us about the site",
+       "text": "Location, area and goals."
+      },
+      {
+       "title": "Survey and plan",
+       "text": "Species, density, protection and cost."
+      },
+      {
+       "title": "Planting and aftercare",
+       "text": "Trees in the ground and checked after."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that matters here",
+     "text": "Add 2-3 quotes from landowners or partners with first name and organisation type, and photos of sites a few years after planting.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "Depends on area and protection. We quote [your pricing basis]."
+      },
+      {
+       "title": "Are grants available?",
+       "text": "Sometimes. We help with [your grant schemes]; funders decide."
+      },
+      {
+       "title": "When do you plant?",
+       "text": "In [your planting season]."
+      },
+      {
+       "title": "Can my company claim carbon credits?",
+       "text": "Rules vary. We do not promise credits and suggest you check [your carbon scheme rules]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start your planting plan",
+     "text": "A first call is free. We reply [within 1 working day].",
+     "button": "Plan my planting"
+    },
+    {
+     "type": "form",
+     "heading": "Plan your planting project",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Plan my planting",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.forestry_timber.timber_production": [
+  {
+   "key": "request_sawn_timber_quote",
+   "goal": "Request a sawn timber quote",
+   "title": "Sawn and kiln-dried timber for builders and joiners",
+   "description": "Structural, joinery and fencing timber cut to size. Send your cutting list for a quote.",
+   "thanks": "Thanks. We price your cutting list, check stock and drying, and reply [within 1 working day] with a quote and delivery date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Timber that stays straight after it is fixed",
+     "text": "For builders, joiners and fencing contractors who need sawn timber cut to size and dried right. Send your cutting list for a quote.",
+     "button": "Get my timber quote"
+    },
+    {
+     "type": "text",
+     "heading": "Boards that twist and crack",
+     "text": "Timber sold as dry warps on site, sizes vary along the length, and the grade stamp does not match the wood.\n\nAnd merchants rarely cut to your list."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Cut to your list",
+       "text": "Sizes and lengths cut to order."
+      },
+      {
+       "title": "Dried properly",
+       "text": "Kiln or air dried to [your moisture levels]."
+      },
+      {
+       "title": "Graded for the job",
+       "text": "Structural, joinery and fencing grades as [your grading]."
+      },
+      {
+       "title": "Delivered to site",
+       "text": "Within [your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your cutting list",
+       "text": "Species, sizes, lengths, quantity."
+      },
+      {
+       "title": "Get a quote",
+       "text": "Price, grade and delivery date."
+      },
+      {
+       "title": "Timber on site",
+       "text": "Delivered and labelled."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that matters here",
+     "text": "Add 2-3 quotes from builders or joiners with first name and town, and photos of jobs using your timber.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which species?",
+       "text": "[your species]."
+      },
+      {
+       "title": "Is it treated?",
+       "text": "Options: [your treatment options]."
+      },
+      {
+       "title": "Minimum order?",
+       "text": "[your minimum order]."
+      },
+      {
+       "title": "Lead time?",
+       "text": "[your lead time] for cut-to-size."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Price your cutting list",
+     "text": "A quote is free. We reply [within 1 working day].",
+     "button": "Get my timber quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your sawn timber quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my timber quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.forestry_timber.wood_harvesting": [
+  {
+   "key": "request_firewood_or_woodlot",
+   "goal": "Buy firewood or sell a woodlot",
+   "title": "Firewood for homes and harvesting for small woodlots",
+   "description": "Seasoned firewood delivered to homes, and harvesting for small woodland owners. Tell us what you need.",
+   "thanks": "Thanks. We check your order or woodlot details and reply [within 1 working day] with a price and a delivery or visit date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Dry logs that light easily and burn hot",
+     "text": "For households who want seasoned firewood delivered, and small woodland owners who want trees cut and used. Tell us what you need.",
+     "button": "Get my price"
+    },
+    {
+     "type": "text",
+     "heading": "Wet logs that hiss and smoke",
+     "text": "Firewood sold as seasoned is still wet, so it smokes, tars the flue and gives little heat.\n\nAnd small woodland owners struggle to find anyone willing to take on a small job."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Seasoned to burn",
+       "text": "Logs dried to [your moisture level] and checked with a meter."
+      },
+      {
+       "title": "Cut to your stove",
+       "text": "Lengths to fit [your log lengths]."
+      },
+      {
+       "title": "Delivered and stacked",
+       "text": "Delivery within [your delivery area], stacking on request."
+      },
+      {
+       "title": "Small woodlots welcome",
+       "text": "We fell and buy timber from small sites."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us what you need",
+       "text": "Firewood volume or woodlot details."
+      },
+      {
+       "title": "Get a price",
+       "text": "Delivery date or a site visit."
+      },
+      {
+       "title": "Delivery or harvest",
+       "text": "Logs at your door or trees cut and cleared."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that matters here",
+     "text": "Add 2-3 quotes from customers with first name and village, and a photo of a moisture meter reading on your logs.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much wood do I need for winter?",
+       "text": "Depends on your stove and home. Ask and we will help estimate."
+      },
+      {
+       "title": "What does a load cost?",
+       "text": "[your price per load]."
+      },
+      {
+       "title": "Do you deliver to my area?",
+       "text": "[your delivery area]."
+      },
+      {
+       "title": "Can I cancel a delivery?",
+       "text": "Yes, up to [your cancellation window]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask for a price, no strings",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my price"
+    },
+    {
+     "type": "form",
+     "heading": "Get your firewood price",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my price",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

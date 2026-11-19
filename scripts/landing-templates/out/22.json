@@ -1,0 +1,3950 @@
+{
+ "environmental_22.climate_sustainability.carbon_accounting": [
+  {
+   "key": "book_footprint_call",
+   "goal": "Book a footprint scoping call",
+   "title": "Carbon footprint measurement for your company | [Your company]",
+   "description": "Get a Scope 1, 2 and 3 footprint your buyers and lenders will accept. Book a short scoping call and get a fixed quote for your first inventory.",
+   "thanks": "Thanks. We will read your note and reply [within 1 working day] with times for a short scoping call. Have last year's energy bills and a rough list of your main suppliers to hand, and we will tell you what data we need for each scope.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Answer your customers' carbon questions with numbers you can defend",
+     "text": "For companies whose customers, banks or tenders now ask for emissions data. We measure Scope 1, 2 and 3 and you get a fixed quote after one call.",
+     "button": "Book my scoping call"
+    },
+    {
+     "type": "text",
+     "heading": "Carbon questionnaires are piling up",
+     "text": "A large customer sends a supplier questionnaire, then another. You fill in guesses from a free calculator and hope nobody checks the method.\n\nSpreadsheets passed between finance and facilities break every year, and Scope 3 feels too big to start. Meanwhile the deadline in the tender does not move."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A footprint you can explain",
+       "text": "Every figure links back to a bill, invoice or emission factor, with the source and year written down."
+      },
+      {
+       "title": "Scope 3 without boiling the ocean",
+       "text": "We start with spend data and your top suppliers, then refine the categories that matter most for you."
+      },
+      {
+       "title": "Answers ready for questionnaires",
+       "text": "We map the results to the formats your customers and lenders ask for, so you reuse them."
+      },
+      {
+       "title": "Next year takes days, not weeks",
+       "text": "Your data collection sheet and factor list are kept, so the repeat inventory is quicker."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your sector, sites and who is asking for the data."
+      },
+      {
+       "title": "Scoping call and data list",
+       "text": "We agree boundaries and send a fixed quote and a short list of data to collect."
+      },
+      {
+       "title": "Receive your inventory",
+       "text": "You get the footprint, the method note and a summary you can send to customers."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from finance or operations leads you have helped, with role and sector, and the reporting standards you work to.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a footprint cost?",
+       "text": "It depends on sites, scopes and data quality. After the scoping call you get a fixed quote. Typical projects start from [your starting price]."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Usually [your typical timeframe] from receiving data. Missing supplier data is the most common delay."
+      },
+      {
+       "title": "Which standard do you follow?",
+       "text": "We work to [your standards, e.g. GHG Protocol]. Tell us if a customer requires a specific format."
+      },
+      {
+       "title": "Do we need special software?",
+       "text": "No. We send a collection sheet. If you already have a tool, we can work with its exports."
+      },
+      {
+       "title": "Can you help us set a reduction target?",
+       "text": "Yes, as a follow-on. The inventory comes first so the target rests on real numbers."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide after the call",
+     "text": "The scoping call is free and there is no obligation. You get a written quote [within 2 working days] and can take it to your board.",
+     "button": "Book my scoping call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a carbon footprint scoping call",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my scoping call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.climate_sustainability.carbon_capture": [
+  {
+   "key": "request_feasibility",
+   "goal": "Request a feasibility review",
+   "title": "Carbon capture feasibility for industrial sites | [Your company]",
+   "description": "Find out if capture makes sense for your stack, kiln or process line. Send your site details for a feasibility review and an honest view of options.",
+   "thanks": "Thanks. An engineer will review your details and reply [within 2 working days] with questions on flue gas flow, CO2 concentration and site space, then propose a date for a technical call.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know whether carbon capture works on your site before you spend",
+     "text": "For plant and operations managers with process emissions. Send your site details and we review technical fit, space and CO2 end-use options before any study fee.",
+     "button": "Request my review"
+    },
+    {
+     "type": "text",
+     "heading": "Capture decisions are hard to start",
+     "text": "Vendors pitch a solution before they have seen your flue gas data. Study costs climb before you even know if your concentration and volumes are viable.\n\nAnd even if capture works, you still need somewhere for the CO2 to go: storage, transport or a buyer. Most proposals skip that part."
+    },
+    {
+     "type": "features",
+     "heading": "What the review covers",
+     "items": [
+      {
+       "title": "Technical fit for your stream",
+       "text": "We look at flow, CO2 concentration, impurities and heat availability to shortlist capture routes."
+      },
+      {
+       "title": "Space and tie-in check",
+       "text": "We review plot plans for where equipment, compression and utilities could sit."
+      },
+      {
+       "title": "CO2 destination options",
+       "text": "We map storage, transport and utilisation options near [your region]."
+      },
+      {
+       "title": "A clear go or no-go",
+       "text": "You get a short written view of whether a full study is worth funding."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your process, site location and the emissions you want to address."
+      },
+      {
+       "title": "Data review and call",
+       "text": "An engineer reviews your stack data and talks through constraints."
+      },
+      {
+       "title": "Receive the feasibility note",
+       "text": "You get options, rough scale and the next study steps, if any."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 1-2 short project summaries with sector and capture route, and the engineering qualifications of your team as [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does the review cost?",
+       "text": "The first look is [free / your fee]. A full feasibility study is quoted separately once scope is clear."
+      },
+      {
+       "title": "What data do you need?",
+       "text": "Flue gas flow, CO2 concentration, running hours and a site layout. Estimates are fine to start."
+      },
+      {
+       "title": "Do you sell equipment?",
+       "text": "[Say whether you are technology-neutral or tied to a supplier.]"
+      },
+      {
+       "title": "How long until we have an answer?",
+       "text": "Usually [your timeframe] after we receive the data."
+      },
+      {
+       "title": "Is our data kept confidential?",
+       "text": "Yes. We are happy to sign your NDA before you send anything."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No commitment to a study",
+     "text": "Asking costs nothing. If capture does not fit your site, we will say so plainly. Expect a reply [within 2 working days].",
+     "button": "Request my review"
+    },
+    {
+     "type": "form",
+     "heading": "Request a carbon capture feasibility review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.climate_sustainability.carbon_credits": [
+  {
+   "key": "request_credit_options",
+   "goal": "Request credit options",
+   "title": "Verified carbon credits for your company | [Your company]",
+   "description": "Tell us your volume, budget and claims, and get a shortlist of credit projects with registry details and the risks of each.",
+   "thanks": "Thanks. We will reply [within 1 working day] with a few questions on your volume, vintage and intended claim, then send a shortlist with registry links you can check yourself.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Buy carbon credits you can stand behind when asked",
+     "text": "For companies offsetting residual emissions. Tell us your volume and budget and get a shortlist of projects with registry links and the known risks of each.",
+     "button": "Get my shortlist"
+    },
+    {
+     "type": "text",
+     "heading": "Credits are easy to buy and hard to defend",
+     "text": "You see headlines about credits that did not deliver and worry your purchase will be next. Brokers push whatever stock they hold.\n\nPrices range wildly and it is hard to tell why. And you are not sure what you can say publicly once you have retired them."
+    },
+    {
+     "type": "features",
+     "heading": "How we help",
+     "items": [
+      {
+       "title": "Projects you can look up",
+       "text": "Every option comes with its registry, serial range and project documents."
+      },
+      {
+       "title": "Risks written down",
+       "text": "We note permanence, additionality and reversal risks for each project in plain words."
+      },
+      {
+       "title": "A mix that fits your budget",
+       "text": "We blend project types and vintages to match the price you can pay."
+      },
+      {
+       "title": "Retirement handled",
+       "text": "Credits are retired in your name and you get the certificate and registry record."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your tonnes, budget and how you plan to use the credits."
+      },
+      {
+       "title": "Review the shortlist",
+       "text": "We send options with prices, documents and risks for each."
+      },
+      {
+       "title": "Retire and report",
+       "text": "Once you choose, we arrange purchase and retirement and send the records."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from buyers you have supplied, with role and sector, and the registries you work with.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What will it cost per tonne?",
+       "text": "Prices vary by project type and vintage. Your shortlist shows the price for each option."
+      },
+      {
+       "title": "What can we claim after buying?",
+       "text": "That depends on your market rules. We share general guidance; check claims with your legal adviser."
+      },
+      {
+       "title": "Is there a minimum order?",
+       "text": "[Your minimum volume, if any.]"
+      },
+      {
+       "title": "How fast can credits be retired?",
+       "text": "Usually [your timeframe] after payment, depending on the registry."
+      },
+      {
+       "title": "Do you hold the credits yourself?",
+       "text": "[Explain whether you trade from inventory or source on demand.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See options before you pay anything",
+     "text": "The shortlist is free and comes with no obligation. Expect it [within 3 working days].",
+     "button": "Get my shortlist"
+    },
+    {
+     "type": "form",
+     "heading": "Get a carbon credit shortlist",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my shortlist",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.climate_sustainability.circular_economy": [
+  {
+   "key": "book_circular_workshop",
+   "goal": "Book a circularity workshop",
+   "title": "Circular economy consulting for products and operations | [Your company]",
+   "description": "Cut material costs and waste by designing products and returns for reuse, repair and recycling. Book a workshop with your team.",
+   "thanks": "Thanks. We will reply [within 1 working day] to set up a short call about your products, waste streams and goals, then propose a workshop date and agenda.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Turn your waste and returns back into margin",
+     "text": "For product and operations teams paying for materials twice. We run a workshop on your own product lines to find reuse, take-back and material savings.",
+     "button": "Book my workshop"
+    },
+    {
+     "type": "text",
+     "heading": "Materials leave and money goes with them",
+     "text": "You pay for raw materials, then pay again to dispose of offcuts, packaging and returns. Customers ask about take-back schemes and you have no answer yet.\n\nIdeas sound good in a slide deck, but nobody has worked out the logistics, costs or who owns it inside your business."
+    },
+    {
+     "type": "features",
+     "heading": "What changes",
+     "items": [
+      {
+       "title": "Waste streams priced up",
+       "text": "We map what leaves your site and what each stream costs you today."
+      },
+      {
+       "title": "Design changes your engineers can use",
+       "text": "Material swaps, fewer parts and easier disassembly, tested on one real product."
+      },
+      {
+       "title": "Take-back that pays its way",
+       "text": "We model return logistics, refurbishment and resale before you launch."
+      },
+      {
+       "title": "A pilot, not a report",
+       "text": "You leave with one pilot, owner and budget agreed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your products and the waste or returns you want to tackle."
+      },
+      {
+       "title": "Workshop with your team",
+       "text": "A half or full day working through your own products and data."
+      },
+      {
+       "title": "Pilot plan",
+       "text": "You get a written pilot plan with costs, owners and measures."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add one short case story with product type and what changed, and a quote from an operations or product lead.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a workshop cost?",
+       "text": "[Your workshop fee.] We confirm it after the first call once we know the scope."
+      },
+      {
+       "title": "Who should attend from our side?",
+       "text": "Someone from product, operations and finance. Purchasing helps too."
+      },
+      {
+       "title": "Can you do it on site?",
+       "text": "Yes, in [your area served], or remotely."
+      },
+      {
+       "title": "What if we have no data yet?",
+       "text": "We work with estimates and show you what to measure next."
+      },
+      {
+       "title": "Do you help after the workshop?",
+       "text": "Yes, if you want support running the pilot."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call costs nothing",
+     "text": "No obligation. We reply [within 1 working day] and only quote once we understand your products.",
+     "button": "Book my workshop"
+    },
+    {
+     "type": "form",
+     "heading": "Book a circular economy workshop",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my workshop",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.climate_sustainability.climate_technology": [
+  {
+   "key": "book_demo",
+   "goal": "Book a product demo",
+   "title": "Climate technology demo for your operations | [Your company]",
+   "description": "See how [your product] measures and cuts emissions in your operations. Book a demo using data close to your own setup.",
+   "thanks": "Thanks. We will reply [within 1 working day] with demo times. Tell us your sites and systems so we can set up the demo with a similar setup to yours.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See your emissions drop where your energy is actually used",
+     "text": "For operations and sustainability teams. Book a short demo of [your product] built around a setup like yours, with integration questions answered live.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Pilots stall before they prove anything",
+     "text": "You have sat through demos built on perfect sample data. Then the pilot needs your IT team for months and nobody can say what it saved.\n\nYou need a tool that connects to the meters and systems you already have and shows results your finance team believes."
+    },
+    {
+     "type": "features",
+     "heading": "What you will see",
+     "items": [
+      {
+       "title": "Your kind of data",
+       "text": "We show [your product] on a setup like your sites, meters and systems."
+      },
+      {
+       "title": "Integration answered upfront",
+       "text": "We list which systems connect out of the box and what needs work."
+      },
+      {
+       "title": "Savings you can measure",
+       "text": "We show how reductions are baselined and tracked over time."
+      },
+      {
+       "title": "A pilot with a finish line",
+       "text": "We agree a pilot length and success measure before you commit."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your sites, systems and what you want to measure."
+      },
+      {
+       "title": "Live demo",
+       "text": "A short walk-through with your questions answered."
+      },
+      {
+       "title": "Pilot proposal",
+       "text": "You get a written pilot plan with scope, price and success measure."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from operations users, with role and sector, and any integrations you can name with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "[Your pricing model.] We quote after the demo once we know your sites."
+      },
+      {
+       "title": "Does it work with our systems?",
+       "text": "Tell us what you use and we will confirm before the demo."
+      },
+      {
+       "title": "How long does setup take?",
+       "text": "Usually [your typical setup time] for a first site."
+      },
+      {
+       "title": "Where is our data stored?",
+       "text": "[Your hosting region and security approach.]"
+      },
+      {
+       "title": "Can we cancel after a pilot?",
+       "text": "Yes. [Your pilot terms.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A demo, not a sales pitch",
+     "text": "No obligation and no long contract to see it. Expect a reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a climate technology demo",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.climate_sustainability.environmental_compliance": [
+  {
+   "key": "book_compliance_review",
+   "goal": "Book a compliance review",
+   "title": "Environmental compliance support for your site | [Your company]",
+   "description": "Find your permit and reporting gaps before the regulator does. Book a site compliance review and get a clear action list.",
+   "thanks": "Thanks. We will reply [within 1 working day] to arrange a call. Have your current permits, last inspection report and any notices to hand.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stay ahead of your permit before the inspector arrives",
+     "text": "For site and operations managers handling permits, discharges and returns. We review your obligations and give you a dated action list in plain words.",
+     "button": "Book my review"
+    },
+    {
+     "type": "text",
+     "heading": "Compliance work keeps slipping",
+     "text": "Permit conditions sit in a PDF nobody has read since it was issued. Monitoring dates and returns are tracked in someone's calendar, until they leave.\n\nThen a notice arrives, or a customer audit asks for evidence you cannot find quickly."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Every obligation in one register",
+       "text": "We list permit conditions, returns and monitoring with due dates and owners."
+      },
+      {
+       "title": "Gaps ranked by risk",
+       "text": "We flag what could lead to enforcement first and what can wait."
+      },
+      {
+       "title": "Evidence ready for audits",
+       "text": "We set up records so you can show logs, results and training when asked."
+      },
+      {
+       "title": "Changes caught early",
+       "text": "We tell you when rules affecting your site are changing."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your site type and the permits you hold."
+      },
+      {
+       "title": "Site review",
+       "text": "We visit or review documents and talk to the people who run the process."
+      },
+      {
+       "title": "Action list",
+       "text": "You get a register and a dated, ranked action plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from site managers you have helped, with role and sector, and your team's [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a review cost?",
+       "text": "It depends on the site and permits. We quote a fixed fee after a first call."
+      },
+      {
+       "title": "Do you deal with the regulator for us?",
+       "text": "[Say whether you represent clients.] We can prepare responses and attend meetings if needed."
+      },
+      {
+       "title": "We have a notice already. Can you help?",
+       "text": "Yes. Mention it in the form and we will prioritise your call."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[Your area served.]"
+      },
+      {
+       "title": "Is this legal advice?",
+       "text": "No. We give technical compliance support. For legal questions, speak to your solicitor."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Better to know now",
+     "text": "The first call is free and confidential. We reply [within 1 working day].",
+     "button": "Book my review"
+    },
+    {
+     "type": "form",
+     "heading": "Book an environmental compliance review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.climate_sustainability.esg_consulting": [
+  {
+   "key": "book_esg_call",
+   "goal": "Book an ESG call",
+   "title": "ESG consulting for growing companies | [Your company]",
+   "description": "Answer investor, lender and customer ESG requests without a full-time team. Book a call and get a scoped plan for your first priorities.",
+   "thanks": "Thanks. We will reply [within 1 working day] with times for a call. If you can, forward the questionnaire or request that prompted this.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Answer every ESG request without hiring a department",
+     "text": "For finance and leadership teams facing questionnaires from investors, lenders and big customers. We pick the topics that matter for you and build answers you can reuse.",
+     "button": "Book my ESG call"
+    },
+    {
+     "type": "text",
+     "heading": "ESG requests keep multiplying",
+     "text": "Every investor and customer sends a different questionnaire. Your team answers each one from scratch and the answers do not quite match.\n\nYou are not sure which topics actually matter for your business, and frameworks keep changing names."
+    },
+    {
+     "type": "features",
+     "heading": "How we help",
+     "items": [
+      {
+       "title": "Topics that fit your business",
+       "text": "A short materiality review so you focus on what your stakeholders care about."
+      },
+      {
+       "title": "One answer bank",
+       "text": "We build a library of policies and data points you reuse across questionnaires."
+      },
+      {
+       "title": "Policies you can sign",
+       "text": "We draft the missing policies in your language, ready for board approval."
+      },
+      {
+       "title": "A board-ready roadmap",
+       "text": "A simple plan with owners, dates and the first measures to track."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us who is asking and what they need."
+      },
+      {
+       "title": "Scoping call",
+       "text": "We look at your requests and agree priorities and a fixed fee."
+      },
+      {
+       "title": "Plan and answers",
+       "text": "You get the roadmap, policies and answer bank."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from CFOs or founders you have supported, with sector, and the frameworks you work with.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "[Your fee range or day rate.] You get a fixed quote after the call."
+      },
+      {
+       "title": "Which frameworks do you cover?",
+       "text": "[Your frameworks.] We map your answers to what your stakeholders ask for."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "A first roadmap usually takes [your timeframe]."
+      },
+      {
+       "title": "We are small. Is this for us?",
+       "text": "Yes. We scale the work to your size and the requests you actually get."
+      },
+      {
+       "title": "Do you write the sustainability report too?",
+       "text": "We can, as a separate piece of work."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "One call, no obligation",
+     "text": "Talk it through before you commit. We reply [within 1 working day].",
+     "button": "Book my ESG call"
+    },
+    {
+     "type": "form",
+     "heading": "Book an ESG consulting call",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my ESG call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.climate_sustainability.green_building_certification": [
+  {
+   "key": "request_certification_quote",
+   "goal": "Get a certification quote",
+   "title": "Green building certification support | [Your company]",
+   "description": "Get your building certified without surprises late in the project. Send your project details for a fee quote and a credit check.",
+   "thanks": "Thanks. We will reply [within 2 working days] with questions on stage, size and target rating, then send a fee quote and a first view of which credits look achievable.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Reach your target rating without late design changes",
+     "text": "For developers, architects and owners targeting [your rating schemes]. Send your project details and get a fee quote with an early check of achievable credits.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Certification goes wrong late",
+     "text": "The rating was promised to the funder, but nobody tracked the credits through design. Evidence is missing when the assessor asks.\n\nLate changes to glazing, plant or materials cost far more than getting it right at the start."
+    },
+    {
+     "type": "features",
+     "heading": "What we do",
+     "items": [
+      {
+       "title": "Credits tracked from day one",
+       "text": "A live credit tracker shared with the design team at each stage."
+      },
+      {
+       "title": "Evidence collected as you build",
+       "text": "We tell contractors what to keep, so submission is not a scramble."
+      },
+      {
+       "title": "Cost-aware choices",
+       "text": "We flag cheaper credits first and warn early when a target is at risk."
+      },
+      {
+       "title": "Assessor liaison",
+       "text": "We prepare the submission and handle assessor queries."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the building, stage and the rating you are aiming for."
+      },
+      {
+       "title": "Pre-assessment",
+       "text": "We review drawings and give a likely score and credit plan."
+      },
+      {
+       "title": "Through to certificate",
+       "text": "We track credits, collect evidence and manage the submission."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 completed projects with building type and rating achieved, and your assessors' [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What will it cost?",
+       "text": "Fees depend on scheme, size and stage. You get a fixed quote after we see the details."
+      },
+      {
+       "title": "Is it too late for our project?",
+       "text": "Earlier is better, but we can still help at later stages. Tell us where you are."
+      },
+      {
+       "title": "Which schemes do you cover?",
+       "text": "[Your rating schemes.]"
+      },
+      {
+       "title": "Do you guarantee a rating?",
+       "text": "No one can. We give an honest score forecast and flag risks early."
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote costs nothing",
+     "text": "No obligation. Send drawings if you have them and we reply [within 2 working days].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a green building certification quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.climate_sustainability.renewable_energy_consulting": [
+  {
+   "key": "request_energy_assessment",
+   "goal": "Request an energy assessment",
+   "title": "Renewable energy consulting for businesses | [Your company]",
+   "description": "Find out if solar, heat pumps, storage or a power purchase deal will cut your energy bill. Request an independent site assessment.",
+   "thanks": "Thanks. We will reply [within 1 working day] asking for 12 months of energy bills and a site address, then arrange an assessment call.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Cut your energy bill with renewables that suit your site",
+     "text": "For businesses facing rising energy costs. We look at your bills and site and tell you which options pay back, with no installer agenda.",
+     "button": "Request my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Every installer says their option is right",
+     "text": "Solar sellers say solar, heat pump sellers say heat pumps. Paybacks in quotes look great but rest on guesses about your usage.\n\nYou also hear about grid limits, tariffs and power purchase deals, and nobody joins it all up for your site."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Options compared on your usage",
+       "text": "We model your half-hourly or monthly data against each option."
+      },
+      {
+       "title": "Independent advice",
+       "text": "[State your independence, e.g. we do not sell or install equipment.]"
+      },
+      {
+       "title": "Grid and planning checks",
+       "text": "We flag connection and permission issues before you get quotes."
+      },
+      {
+       "title": "Tender support",
+       "text": "We write the spec and compare installer quotes like for like."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your site and what you pay for energy now."
+      },
+      {
+       "title": "Data and site review",
+       "text": "We look at bills, roof, land and connection."
+      },
+      {
+       "title": "Written options report",
+       "text": "You get options, rough costs and paybacks, and next steps."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from site or finance managers, with sector, and the technologies you advise on.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is an assessment?",
+       "text": "[Your fee.] We confirm after seeing your site size."
+      },
+      {
+       "title": "What do you need from us?",
+       "text": "Twelve months of bills and access to the site or plans."
+      },
+      {
+       "title": "Do you install systems?",
+       "text": "[Say whether you install or only advise.]"
+      },
+      {
+       "title": "Can you help with funding?",
+       "text": "We can outline general options. Speak to your finance provider for advice."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out before you buy",
+     "text": "No obligation and no sales visit unless you ask. Reply [within 1 working day].",
+     "button": "Request my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Request a renewable energy assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.climate_sustainability.sustainability_reporting": [
+  {
+   "key": "request_report_quote",
+   "goal": "Get a reporting quote",
+   "title": "Sustainability report writing and data | [Your company]",
+   "description": "Publish a sustainability report on time with data your auditors can follow. Send your requirements and get a fixed quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] to ask about your reporting framework, deadline and last report, then send a fixed quote and timeline.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Publish your sustainability report on time, with data that holds up",
+     "text": "For companies with a reporting deadline. We collect the data, write the report to your framework and leave an audit trail behind every number.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Reporting season is painful",
+     "text": "Data comes in late from every department, in different units. The report gets written in a rush, then the auditor asks where a figure came from.\n\nRequirements keep changing and you are not sure which disclosures apply to you this year."
+    },
+    {
+     "type": "features",
+     "heading": "What is included",
+     "items": [
+      {
+       "title": "Data collection that runs itself",
+       "text": "Templates and deadlines for each data owner, with reminders."
+      },
+      {
+       "title": "Every number traceable",
+       "text": "A data file linking each disclosure to its source."
+      },
+      {
+       "title": "Written in your voice",
+       "text": "Clear, honest copy reviewed by your team, not boilerplate."
+      },
+      {
+       "title": "Mapped to your framework",
+       "text": "We index disclosures to [your frameworks] so readers find them."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your deadline, framework and what you published last year."
+      },
+      {
+       "title": "Plan and data request",
+       "text": "We set the timeline and send data templates to your owners."
+      },
+      {
+       "title": "Drafts to final report",
+       "text": "You review drafts and get a final report ready to design or publish."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 1-2 reports you have worked on, with sector and framework, and a quote from the person who owned the report.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "Depends on scope and framework. You get a fixed quote after the first call."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Plan on [your typical timeframe]. Tell us your deadline in the form."
+      },
+      {
+       "title": "Do you handle assurance?",
+       "text": "We prepare you for it. Assurance itself is done by an independent provider."
+      },
+      {
+       "title": "Can you design the report?",
+       "text": "[Say whether design is included or partnered.]"
+      },
+      {
+       "title": "Is it our first report?",
+       "text": "That is fine. We start with what you have and show the gaps."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a quote before your deadline gets closer",
+     "text": "No obligation. We reply [within 1 working day] with a timeline.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a sustainability reporting quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.environmental_services.air_quality_management": [
+  {
+   "key": "request_air_survey",
+   "goal": "Request an air quality survey",
+   "title": "Air quality monitoring and emissions testing | [Your company]",
+   "description": "Stack testing, dust and odour surveys and indoor air checks for sites that need clear results. Request a survey quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] to ask about your site, permit limits and any complaints, then send a survey plan and quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know what your site puts in the air before someone complains",
+     "text": "For plant, facilities and site managers dealing with stack limits, dust, odour or indoor air. Tell us the problem and get a survey plan and quote.",
+     "button": "Get my survey quote"
+    },
+    {
+     "type": "text",
+     "heading": "Air problems are hard to pin down",
+     "text": "A neighbour complains about odour or dust, or the regulator asks for stack results, and you have no recent data to point to.\n\nTesting gets booked in a rush, results arrive as a raw table, and nobody explains what to change on the process."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Results tied to your limits",
+       "text": "Every reading compared against your permit or guideline values, in plain words."
+      },
+      {
+       "title": "The source found",
+       "text": "Dust, odour and emission surveys traced back to the process step causing them."
+      },
+      {
+       "title": "Fixes ranked by cost",
+       "text": "Practical changes to extraction, filtration or operating practice, cheapest first."
+      },
+      {
+       "title": "Ongoing monitoring if you need it",
+       "text": "Sensors or periodic testing set up around your reporting dates."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the site, the concern and any limits you work to."
+      },
+      {
+       "title": "Survey on site",
+       "text": "Our team samples at the agreed points and times."
+      },
+      {
+       "title": "Report and actions",
+       "text": "You get results, what they mean and what to do next."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from site managers, with sector, and your testing team's [your qualifications] and accreditations held.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a survey cost?",
+       "text": "Depends on the number of points and pollutants. You get a fixed quote first."
+      },
+      {
+       "title": "How quickly can you come?",
+       "text": "Usually [your lead time]. Urgent complaints can often be prioritised."
+      },
+      {
+       "title": "Are your results accepted by the regulator?",
+       "text": "[State the standards and accreditation you work to.]"
+      },
+      {
+       "title": "Do you test indoor air too?",
+       "text": "[Say whether you cover workplace and indoor air.]"
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a plan before the deadline",
+     "text": "No obligation. Send the details and we reply [within 1 working day].",
+     "button": "Get my survey quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get an air quality survey quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my survey quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.environmental_services.environmental_consulting": [
+  {
+   "key": "book_consultation",
+   "goal": "Book a consultation",
+   "title": "Environmental consulting for businesses and developers | [Your company]",
+   "description": "Permits, site investigations, planning conditions and audits handled by one team. Book a consultation about your project or site.",
+   "thanks": "Thanks. A consultant will reply [within 1 working day] to understand your project and deadline, then suggest the right next step and fee.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clear the environmental hurdle holding up your project",
+     "text": "For developers, landowners and operators stuck on a permit, planning condition or audit. Tell us the issue and a consultant will call you back.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Environmental issues stall projects",
+     "text": "A planning condition, a contamination question or a permit change holds everything up. Different specialists each quote for one small part.\n\nReports come back full of jargon and you still do not know what you need to do next or what it will cost."
+    },
+    {
+     "type": "features",
+     "heading": "How we work",
+     "items": [
+      {
+       "title": "One point of contact",
+       "text": "One consultant manages the whole issue and brings in specialists when needed."
+      },
+      {
+       "title": "Scope matched to the risk",
+       "text": "We do the minimum the regulator or planner needs, not a gold-plated study."
+      },
+      {
+       "title": "Plain-language advice",
+       "text": "Each report ends with what to do, by when and what it will cost."
+      },
+      {
+       "title": "Work with authorities",
+       "text": "We prepare submissions and handle questions from officers."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your site and the condition or issue."
+      },
+      {
+       "title": "Consultation",
+       "text": "We review documents and agree scope and fee."
+      },
+      {
+       "title": "Resolution",
+       "text": "We carry out the work and help you discharge the issue."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 project summaries by type, and quotes from developers or site managers, plus your team's [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do you charge?",
+       "text": "Fixed fees for defined work, or [your day rate]. Quoted before we start."
+      },
+      {
+       "title": "How quickly can you start?",
+       "text": "Usually [your lead time]."
+      },
+      {
+       "title": "Can you help with an existing report?",
+       "text": "Yes. We can review other consultants' work."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[Your area served.]"
+      },
+      {
+       "title": "Is the first chat free?",
+       "text": "[Your policy.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talk it through first",
+     "text": "No obligation. Tell us the deadline and we reply [within 1 working day].",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book an environmental consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.environmental_services.environmental_engineering": [
+  {
+   "key": "request_engineering_proposal",
+   "goal": "Request an engineering proposal",
+   "title": "Environmental engineering design and build | [Your company]",
+   "description": "Treatment systems, containment and remediation designs that work on your site and pass approval. Request a proposal.",
+   "thanks": "Thanks. An engineer will reply [within 2 working days] to discuss your site, flows and constraints, then send a proposal with scope and fee.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get a treatment or containment design that works first time",
+     "text": "For operators and contractors who need treatment plant, drainage, containment or remediation engineering. Send the brief and get an engineer's proposal.",
+     "button": "Request my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Engineering fixes often miss the mark",
+     "text": "Off-the-shelf units are sized for a typical site, not yours. Designs that look fine on paper fail at commissioning or get sent back by the approving body.\n\nAnd changes during construction blow the budget."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Designed around your data",
+       "text": "Sizing based on your measured flows, loads and soil, not rules of thumb."
+      },
+      {
+       "title": "Approval-ready drawings",
+       "text": "Calculations and drawings prepared for permit and building control review."
+      },
+      {
+       "title": "Buildable and maintainable",
+       "text": "We design with your operators and contractor in the room."
+      },
+      {
+       "title": "Support to commissioning",
+       "text": "We stay through installation and testing."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share the site, the problem and any data you have."
+      },
+      {
+       "title": "Proposal",
+       "text": "We scope the design and set the fee and programme."
+      },
+      {
+       "title": "Design to commissioning",
+       "text": "We design, support the build and sign off testing."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 completed projects with system type, and your engineers' [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How are fees set?",
+       "text": "Fixed fee per stage or [your rates]. Shown in the proposal."
+      },
+      {
+       "title": "Do you build as well?",
+       "text": "[Say whether you design only or design and build.]"
+      },
+      {
+       "title": "What data do you need?",
+       "text": "Flows, sample results and a site plan help. We can gather them if missing."
+      },
+      {
+       "title": "How long does design take?",
+       "text": "Usually [your typical timeframe], depending on approvals."
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A proposal, no strings",
+     "text": "No obligation. Expect a reply [within 2 working days].",
+     "button": "Request my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request an environmental engineering proposal",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.environmental_services.environmental_impact_assessments": [
+  {
+   "key": "request_eia_quote",
+   "goal": "Get an EIA quote",
+   "title": "Environmental impact assessment for planning | [Your company]",
+   "description": "Scoping, surveys and the environmental statement for your planning application, run to your programme. Request a quote.",
+   "thanks": "Thanks. We will reply [within 2 working days] to ask about the site, scheme and planning timetable, then send a scoping view and fee quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your environmental statement in on time and in scope",
+     "text": "For developers and planning consultants. We run scoping, specialist surveys and the environmental statement to keep your application on programme.",
+     "button": "Get my EIA quote"
+    },
+    {
+     "type": "text",
+     "heading": "EIAs are where programmes slip",
+     "text": "Seasonal surveys get missed and push the application back months. Scope creeps because nobody pushed back on the scoping opinion.\n\nAnd a dozen specialist chapters arrive in different styles, with conflicts the planning officer spots first."
+    },
+    {
+     "type": "features",
+     "heading": "What we handle",
+     "items": [
+      {
+       "title": "Survey windows planned upfront",
+       "text": "A season-by-season survey calendar so nothing is missed."
+      },
+      {
+       "title": "Tight scoping",
+       "text": "We argue to scope out topics that do not need full assessment."
+      },
+      {
+       "title": "One coordinated statement",
+       "text": "All chapters edited together so mitigation lines up."
+      },
+      {
+       "title": "Officer and consultee queries",
+       "text": "We respond to requests for more information."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the site, scheme and target submission date."
+      },
+      {
+       "title": "Scoping and programme",
+       "text": "We set the scope, surveys and timeline with a fee."
+      },
+      {
+       "title": "Statement delivered",
+       "text": "We coordinate surveys and deliver the statement for submission."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 schemes you have supported by type and size, and quotes from planning consultants or developers.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does an EIA cost?",
+       "text": "Depends heavily on scheme and topics. We quote after a scoping review."
+      },
+      {
+       "title": "Do we even need an EIA?",
+       "text": "We can give a screening view before you commit to the full process."
+      },
+      {
+       "title": "How long will it take?",
+       "text": "Survey seasons drive it. We will give you a realistic programme."
+      },
+      {
+       "title": "Do you have in-house specialists?",
+       "text": "[List in-house topics and partners.]"
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask early, save months",
+     "text": "No obligation. Send the site plan and we reply [within 2 working days].",
+     "button": "Get my EIA quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get an environmental impact assessment quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my EIA quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.environmental_services.environmental_monitoring": [
+  {
+   "key": "request_monitoring_quote",
+   "goal": "Get a monitoring quote",
+   "title": "Environmental monitoring: water, noise, dust and groundwater | [Your company]",
+   "description": "Scheduled sampling and live sensors for your permit and planning conditions. Get a monitoring plan and quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm which conditions you must meet, then send a monitoring schedule and quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Never miss a monitoring round your permit depends on",
+     "text": "For sites with permit, planning or contract monitoring duties. We set the schedule, take the samples and send results you can file straight away.",
+     "button": "Get my monitoring quote"
+    },
+    {
+     "type": "text",
+     "heading": "Monitoring falls through the cracks",
+     "text": "Sampling rounds are missed when someone is on leave. Lab results arrive late and in a format you have to retype.\n\nWhen a reading spikes, you hear about it weeks later, too late to explain it."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Schedule built from your conditions",
+       "text": "Every round linked to the permit or planning condition it satisfies."
+      },
+      {
+       "title": "Alerts when readings rise",
+       "text": "Live sensors or fast lab turnaround so you hear early."
+      },
+      {
+       "title": "Results ready to submit",
+       "text": "Reports formatted for your regulator or client."
+      },
+      {
+       "title": "A full history in one place",
+       "text": "Trend charts and records you can show in any audit."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the site and what you must monitor."
+      },
+      {
+       "title": "Plan and set up",
+       "text": "We agree points, frequency and install any sensors."
+      },
+      {
+       "title": "Ongoing results",
+       "text": "You receive results and reports on schedule."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from site or compliance managers, with sector, and the lab accreditation you use.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does monitoring cost?",
+       "text": "Depends on points and frequency. Quoted per round or per month."
+      },
+      {
+       "title": "Can you take over from another provider?",
+       "text": "Yes. We keep your existing points so trends stay comparable."
+      },
+      {
+       "title": "Which parameters do you cover?",
+       "text": "[List water, noise, dust, vibration, groundwater as applicable.]"
+      },
+      {
+       "title": "What if a result breaches a limit?",
+       "text": "We tell you straight away and help you decide next steps."
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No obligation to switch",
+     "text": "Get a schedule and price first. We reply [within 1 working day].",
+     "button": "Get my monitoring quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get an environmental monitoring quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my monitoring quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.environmental_services.pollution_control": [
+  {
+   "key": "book_site_assessment",
+   "goal": "Book a site assessment",
+   "title": "Pollution control systems and spill prevention | [Your company]",
+   "description": "Interceptors, bunding, dust and fume extraction and spill kits sized for your site. Book a site assessment.",
+   "thanks": "Thanks. We will reply [within 1 working day] to arrange a site visit. Photos of drains, storage areas and extraction points help us prepare.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stop pollution leaving your site before it costs you",
+     "text": "For yards, workshops and plants with drains, tanks or fumes to control. We assess your site and quote the controls you actually need.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Small leaks become big bills",
+     "text": "An overflowing interceptor or a split drum ends up in a drain, and the clean-up and fine cost far more than prevention.\n\nKit gets bought piecemeal, nobody checks it, and the paperwork is missing when an inspector visits."
+    },
+    {
+     "type": "features",
+     "heading": "What we cover",
+     "items": [
+      {
+       "title": "Drain and storage risk mapped",
+       "text": "We trace where a spill would go and mark the weak points."
+      },
+      {
+       "title": "Controls sized to your site",
+       "text": "Interceptors, bunds, valves and extraction matched to your volumes."
+      },
+      {
+       "title": "Maintenance on a schedule",
+       "text": "Emptying, servicing and inspection logged for your records."
+      },
+      {
+       "title": "Staff ready for a spill",
+       "text": "Spill plans and toolbox training your team can follow."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your site and what is stored or handled."
+      },
+      {
+       "title": "Site assessment",
+       "text": "We walk the site and map risks."
+      },
+      {
+       "title": "Quote and install",
+       "text": "You get a quote, then we install and set up maintenance."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from yard or plant managers, with sector, and before-and-after photos of installs.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does an assessment cost?",
+       "text": "[Your fee or free policy.]"
+      },
+      {
+       "title": "Do you service existing kit?",
+       "text": "Yes. We can take over servicing of interceptors and extraction you already have."
+      },
+      {
+       "title": "How quickly can you respond to a spill?",
+       "text": "[Your emergency response hours and area.]"
+      },
+      {
+       "title": "Do you supply spill kits?",
+       "text": "[Say whether you supply consumables.]"
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Cheaper than a clean-up",
+     "text": "No obligation. Reply [within 1 working day].",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book a pollution control site assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.environmental_services.soil_remediation": [
+  {
+   "key": "request_remediation_quote",
+   "goal": "Get a remediation quote",
+   "title": "Contaminated land and soil remediation | [Your company]",
+   "description": "Investigation, remediation strategy and clean-up of contaminated soil so your site can be sold, built on or signed off. Request a quote.",
+   "thanks": "Thanks. We will reply [within 2 working days] to review any existing reports and site history, then propose the next step and fee.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your contaminated land signed off and back in use",
+     "text": "For developers, landowners and buyers facing a contamination condition or survey finding. Send what you have and get a remediation plan and quote.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Contamination stops deals and builds",
+     "text": "A desk study flags past use and the lender or planner wants answers. Dig-and-dump quotes are high and keep rising with landfill costs.\n\nYou are not sure whether you need full removal or whether treating soil on site would do."
+    },
+    {
+     "type": "features",
+     "heading": "What we do",
+     "items": [
+      {
+       "title": "Investigation that answers the question",
+       "text": "Targeted sampling to confirm what is there and where."
+      },
+      {
+       "title": "Options compared on cost",
+       "text": "Treating on site, capping and removal priced side by side."
+      },
+      {
+       "title": "Verification for sign-off",
+       "text": "A verification report to discharge your planning condition."
+      },
+      {
+       "title": "Waste routes sorted",
+       "text": "Classification and disposal paperwork handled."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share the site, its past use and any reports."
+      },
+      {
+       "title": "Strategy and quote",
+       "text": "We set the remediation approach and price."
+      },
+      {
+       "title": "Clean-up and sign-off",
+       "text": "We carry out the work and deliver the verification report."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 project summaries with site type and approach, and your team's [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much will remediation cost?",
+       "text": "It depends on contaminants and volumes. Investigation first keeps cost down."
+      },
+      {
+       "title": "Can you work with our existing reports?",
+       "text": "Yes. We review them before suggesting more sampling."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Usually [your typical timeframe] once the strategy is agreed."
+      },
+      {
+       "title": "Can we keep building while you work?",
+       "text": "Often yes, by phasing. We plan around your programme."
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out the real scale",
+     "text": "No obligation. Send reports if you have them. Reply [within 2 working days].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a soil remediation quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.environmental_services.water_remediation": [
+  {
+   "key": "request_water_assessment",
+   "goal": "Request a water assessment",
+   "title": "Groundwater and surface water remediation | [Your company]",
+   "description": "Treatment and clean-up for contaminated groundwater, ponds and watercourses. Request an assessment of your site.",
+   "thanks": "Thanks. We will reply [within 2 working days] to discuss sample results, the source and any regulator contact, then propose an assessment and fee.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clean up contaminated water before it spreads further",
+     "text": "For site owners and operators with a groundwater, pond or watercourse problem. Share what you know and get an assessment plan and quote.",
+     "button": "Request my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Water contamination moves",
+     "text": "Groundwater carries the problem off site, and every month adds to your liability. Pump-and-treat quotes run for years with no end date.\n\nThe regulator wants a plan and you do not know which approach will actually work in your ground."
+    },
+    {
+     "type": "features",
+     "heading": "What we do",
+     "items": [
+      {
+       "title": "The plume mapped",
+       "text": "Boreholes and sampling to show where contamination is going."
+      },
+      {
+       "title": "Treatment matched to the chemistry",
+       "text": "We pick from in-place treatment, barriers and pump-and-treat on evidence."
+      },
+      {
+       "title": "An end point agreed",
+       "text": "Clean-up targets set with the regulator so the work has a finish."
+      },
+      {
+       "title": "Progress you can see",
+       "text": "Regular monitoring reports showing levels against targets."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what was found, where, and who knows about it."
+      },
+      {
+       "title": "Assessment",
+       "text": "We investigate and recommend a treatment approach."
+      },
+      {
+       "title": "Treatment and monitoring",
+       "text": "We install, run and monitor to the agreed end point."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 project summaries by contaminant and approach, and your team's [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What will it cost?",
+       "text": "Depends on contaminant and spread. Assessment first gives a reliable estimate."
+      },
+      {
+       "title": "How long does treatment take?",
+       "text": "It varies widely. We give an honest range after the assessment."
+      },
+      {
+       "title": "Will you deal with the regulator?",
+       "text": "We prepare reports and attend meetings with you."
+      },
+      {
+       "title": "Is our information confidential?",
+       "text": "Yes. We can sign an NDA."
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Act early, reduce the bill",
+     "text": "No obligation. Expect a reply [within 2 working days].",
+     "button": "Request my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Request a water remediation assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.waste_management.electronic_waste": [
+  {
+   "key": "book_ewaste_collection",
+   "goal": "Book an e-waste collection",
+   "title": "Business e-waste collection and data destruction | [Your company]",
+   "description": "Old laptops, phones, servers and cables collected, data wiped or destroyed, and paperwork for your records. Book a collection.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm the items, data destruction needs and a collection date. A rough count of devices helps us send the right vehicle.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clear old IT equipment without worrying about the data on it",
+     "text": "For offices, schools and IT teams with old devices piling up. We collect, wipe or destroy drives and send you certificates for every serial.",
+     "button": "Book my collection"
+    },
+    {
+     "type": "text",
+     "heading": "Old IT is a risk sitting in a cupboard",
+     "text": "Old laptops and drives still hold customer and staff data. Throwing them out or handing them to a scrap dealer is a data breach waiting to happen.\n\nAnd when an auditor asks where a device went, you have nothing to show."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Data destroyed, with proof",
+       "text": "Drives wiped or shredded with a certificate listing each serial."
+      },
+      {
+       "title": "Collection that fits your office",
+       "text": "Booked slots, with staff to carry from your floor."
+      },
+      {
+       "title": "Reuse before recycling",
+       "text": "Working kit refurbished where possible, with any value [shared or credited, per your policy]."
+      },
+      {
+       "title": "Paperwork for compliance",
+       "text": "Waste transfer and recycling records for your files."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us roughly what you have and where it is."
+      },
+      {
+       "title": "Collection",
+       "text": "We collect on the agreed date and log each item."
+      },
+      {
+       "title": "Certificates",
+       "text": "You receive data destruction and recycling records."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from IT or office managers, with sector, and the data destruction standards you work to.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is collection free?",
+       "text": "[Your pricing, e.g. free above a set volume.]"
+      },
+      {
+       "title": "Can you destroy drives on site?",
+       "text": "[Say whether you offer on-site shredding.]"
+      },
+      {
+       "title": "What items do you take?",
+       "text": "[List accepted items.]"
+      },
+      {
+       "title": "How soon can you come?",
+       "text": "Usually [your lead time]."
+      },
+      {
+       "title": "Where do you collect?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Clear the cupboard this month",
+     "text": "No obligation. Reply [within 1 working day] with a date.",
+     "button": "Book my collection"
+    },
+    {
+     "type": "form",
+     "heading": "Book an e-waste collection",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my collection",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.waste_management.hazardous_waste_management": [
+  {
+   "key": "request_hazwaste_quote",
+   "goal": "Get a hazardous waste quote",
+   "title": "Hazardous waste collection and disposal | [Your company]",
+   "description": "Oils, solvents, chemicals, aerosols and contaminated packaging collected and disposed of correctly, with consignment paperwork. Get a quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm the waste types, quantities and containers, then send a quote and collection date. Safety data sheets help us classify faster.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get hazardous waste off your site safely and on paper",
+     "text": "For workshops, labs, factories and garages storing hazardous waste. Tell us what you have and get a collection quote with all paperwork handled.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Hazardous waste piles up",
+     "text": "Drums and containers build up because nobody is sure how to classify them. General waste contractors will not touch them.\n\nAnd if the paperwork is wrong, the liability stays with you, not the carrier."
+    },
+    {
+     "type": "features",
+     "heading": "What we handle",
+     "items": [
+      {
+       "title": "Classification done for you",
+       "text": "We code your waste correctly from labels and safety data sheets."
+      },
+      {
+       "title": "Paperwork complete",
+       "text": "Consignment notes and returns prepared for every collection."
+      },
+      {
+       "title": "The right containers",
+       "text": "We supply approved drums, IBCs and packs for each stream."
+      },
+      {
+       "title": "Scheduled or one-off",
+       "text": "Regular collections or a single clear-out."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the waste types and roughly how much."
+      },
+      {
+       "title": "Classification and quote",
+       "text": "We confirm codes, containers and price."
+      },
+      {
+       "title": "Collection and records",
+       "text": "We collect and send completed paperwork."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from site managers, with sector, and the carrier and site permits you hold as [your licences].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "By waste type, volume and containers. Quoted before collection."
+      },
+      {
+       "title": "Do you take unknown chemicals?",
+       "text": "Yes, with sampling and analysis first. Tell us in the form."
+      },
+      {
+       "title": "How fast can you collect?",
+       "text": "Usually [your lead time]. Ask about urgent collections."
+      },
+      {
+       "title": "Who keeps the records?",
+       "text": "We send copies and you keep them for [your local retention period]."
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get it classified first",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a hazardous waste quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.waste_management.industrial_waste_management": [
+  {
+   "key": "request_waste_audit",
+   "goal": "Request a waste review",
+   "title": "Industrial waste management for manufacturers | [Your company]",
+   "description": "One contract for all your production waste streams, with segregation set up to cut landfill costs. Request a site waste review.",
+   "thanks": "Thanks. We will reply [within 1 working day] to arrange a site visit. Recent waste invoices let us compare costs stream by stream.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Cut your waste bill by sorting it at the source",
+     "text": "For factories and plants paying several contractors for mixed waste. We review your streams on site and quote one service with segregation built in.",
+     "button": "Request my review"
+    },
+    {
+     "type": "text",
+     "heading": "Waste costs are hidden in invoices",
+     "text": "Mixed skips go to landfill at the highest rate because nobody sorts at the line. Different contractors bill differently and lifts get missed.\n\nYou cannot see which waste stream is costing the most or what could be sold."
+    },
+    {
+     "type": "features",
+     "heading": "What changes",
+     "items": [
+      {
+       "title": "Streams separated at the line",
+       "text": "Bins and bays set up where waste is made, labelled for your staff."
+      },
+      {
+       "title": "Value from recyclables",
+       "text": "Metals, cardboard and plastics routed to outlets that pay or cost less."
+      },
+      {
+       "title": "One invoice, one report",
+       "text": "Monthly reports by stream and site."
+      },
+      {
+       "title": "Lifts that match production",
+       "text": "Collection schedules that follow your shifts and volumes."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your site and current contractors."
+      },
+      {
+       "title": "Site review",
+       "text": "We walk the line and look at your invoices."
+      },
+      {
+       "title": "New service",
+       "text": "You get a quote and switchover plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from operations managers, with sector, and the permits you hold as [your licences].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will this cost more?",
+       "text": "Not necessarily. We show current versus proposed costs in the quote."
+      },
+      {
+       "title": "What about our current contracts?",
+       "text": "We plan the switch around your notice periods."
+      },
+      {
+       "title": "Can you handle hazardous streams too?",
+       "text": "[Say whether included or partnered.]"
+      },
+      {
+       "title": "How are reports delivered?",
+       "text": "[Your reporting method and frequency.]"
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See the numbers before you switch",
+     "text": "No obligation. Reply [within 1 working day].",
+     "button": "Request my review"
+    },
+    {
+     "type": "form",
+     "heading": "Request an industrial waste review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.waste_management.medical_waste_management": [
+  {
+   "key": "request_clinical_waste_quote",
+   "goal": "Get a clinical waste quote",
+   "title": "Clinical and sharps waste collection for practices | [Your company]",
+   "description": "Sharps, clinical and pharmaceutical waste collected on schedule for clinics, dentists, vets and care homes. Get a quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm your waste types, bin sizes and collection frequency, then send a quote and start date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clinical waste collected on time, with paperwork that passes inspection",
+     "text": "For clinics, dental and vet practices, pharmacies and care homes. Tell us what you produce and get a schedule and quote with containers supplied.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Missed collections cause real problems",
+     "text": "Sharps bins fill up and the collection does not come. Staff end up storing bags in rooms they should not be in.\n\nAnd during an inspection, you need waste records you cannot always find."
+    },
+    {
+     "type": "features",
+     "heading": "What is included",
+     "items": [
+      {
+       "title": "Containers for each stream",
+       "text": "Sharps, clinical, pharmaceutical and offensive waste bins supplied."
+      },
+      {
+       "title": "Collections on a fixed day",
+       "text": "A schedule set to how fast your practice fills bins."
+      },
+      {
+       "title": "Records for inspections",
+       "text": "Consignment notes and waste records kept and shared."
+      },
+      {
+       "title": "Help for your staff",
+       "text": "Simple segregation guides for each room."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your practice type and current volumes."
+      },
+      {
+       "title": "Quote and start date",
+       "text": "We confirm bins, schedule and price."
+      },
+      {
+       "title": "Collections begin",
+       "text": "Bins delivered and collections start on the agreed day."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from practice managers, with practice type and town, and the licences you hold as [your licences].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "By bin type, size and frequency. Quoted before you sign."
+      },
+      {
+       "title": "Is there a contract length?",
+       "text": "[Your contract terms.]"
+      },
+      {
+       "title": "Can you collect pharmaceutical waste?",
+       "text": "[Say which streams you take.]"
+      },
+      {
+       "title": "What if we need an extra collection?",
+       "text": "Ask and we will arrange it, usually [your lead time]."
+      },
+      {
+       "title": "Where do you collect?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Switching is simple",
+     "text": "No obligation. We reply [within 1 working day] and handle the changeover dates.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a clinical waste quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.waste_management.metal_recycling": [
+  {
+   "key": "request_scrap_price",
+   "goal": "Get a scrap metal price",
+   "title": "Scrap metal buying and collection | [Your company]",
+   "description": "Ferrous and non-ferrous scrap bought from businesses and trades, with containers and collection. Get today's price.",
+   "thanks": "Thanks. We will reply [within 1 working day] with a price based on your metal type, grade and quantity, and arrange collection or a drop-off time. Photos help us grade it.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get a fair, clear price for your scrap metal",
+     "text": "For workshops, builders, fabricators and factories with scrap to clear. Tell us what you have and get a price per tonne before anything is collected.",
+     "button": "Get my price"
+    },
+    {
+     "type": "text",
+     "heading": "Selling scrap should not be a guessing game",
+     "text": "You never know if the price you are offered is fair. Weights are called out at the yard with no ticket you can check.\n\nAnd mixed loads get paid at the lowest grade."
+    },
+    {
+     "type": "features",
+     "heading": "Why sell to us",
+     "items": [
+      {
+       "title": "Prices before collection",
+       "text": "A quoted price per tonne by grade, agreed before we lift."
+      },
+      {
+       "title": "Weighed and ticketed",
+       "text": "Every load weighed on [your certified scales] with a printed ticket."
+      },
+      {
+       "title": "Paid for each grade",
+       "text": "We sort copper, brass, aluminium and steel so you are not paid at mixed rates."
+      },
+      {
+       "title": "Containers on site",
+       "text": "Skips or cages left on site for regular producers."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the metal, grade and rough quantity."
+      },
+      {
+       "title": "Price and pickup",
+       "text": "We quote and agree a collection or drop-off."
+      },
+      {
+       "title": "Weigh and pay",
+       "text": "We weigh, issue a ticket and pay [your payment method]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from trade customers, with trade and town, and a photo of your weighbridge.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is the price set?",
+       "text": "It follows market rates for each grade. We confirm before collection."
+      },
+      {
+       "title": "Is there a minimum amount?",
+       "text": "[Your minimum for collection.]"
+      },
+      {
+       "title": "How do you pay?",
+       "text": "[Your payment method and timing, within local rules.]"
+      },
+      {
+       "title": "What ID do you need?",
+       "text": "[Your ID requirements under local law.]"
+      },
+      {
+       "title": "Where do you collect from?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No obligation to sell",
+     "text": "Get the price first, then decide. Reply [within 1 working day].",
+     "button": "Get my price"
+    },
+    {
+     "type": "form",
+     "heading": "Get a scrap metal price",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my price",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.waste_management.municipal_waste_collection": [
+  {
+   "key": "request_collection_quote",
+   "goal": "Get a collection quote",
+   "title": "Commercial and residential bin collection | [Your company]",
+   "description": "General waste, recycling and food waste bins collected on a fixed day for businesses, landlords and estates. Get a quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm bin sizes, collection days and your address, then send a quote and start date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Bins emptied on the right day, every week",
+     "text": "For shops, offices, landlords and housing estates. Tell us how much waste you make and get a bin plan with a fixed collection day.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Bin collections cause daily headaches",
+     "text": "Overflowing bins attract pests and complaints. Collections get missed and you spend time on the phone chasing.\n\nYou pay for bins too big or too small because nobody checked what you actually produce."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Bins sized to your waste",
+       "text": "We match bin size and frequency to your volume."
+      },
+      {
+       "title": "A fixed collection day",
+       "text": "Same day each week, with a heads up if a holiday moves it."
+      },
+      {
+       "title": "Recycling and food waste separated",
+       "text": "Separate bins that cost less than sending everything as general."
+      },
+      {
+       "title": "Missed lift fixed fast",
+       "text": "Report it and we return within [your response time]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your address and roughly how much waste."
+      },
+      {
+       "title": "Bin plan and quote",
+       "text": "We suggest bins and a schedule with the price."
+      },
+      {
+       "title": "Bins delivered",
+       "text": "Bins arrive and collections start."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from shop owners or property managers, with street or area, and your local rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "Depends on bin size and frequency. Quoted per lift or per month."
+      },
+      {
+       "title": "Is there a long contract?",
+       "text": "[Your contract terms.]"
+      },
+      {
+       "title": "Can we change bin sizes later?",
+       "text": "Yes. Tell us and we adjust."
+      },
+      {
+       "title": "What day will you collect?",
+       "text": "Depends on your area route. We confirm in the quote."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Easy to start",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a bin collection quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.waste_management.organic_waste_processing": [
+  {
+   "key": "request_organics_quote",
+   "goal": "Get a food and green waste quote",
+   "title": "Food and green waste collection for composting and digestion | [Your company]",
+   "description": "Food waste and green waste collected and turned into compost or energy. Get a quote for restaurants, farms, food makers and landscapers.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm volumes, contamination limits and collection days, then send a quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stop paying general waste rates for food and green waste",
+     "text": "For kitchens, food producers, growers and landscapers. Separate organics and pay less than general waste, with collection matched to how fast it builds up.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Organics are heavy and smelly",
+     "text": "Food waste sits in general bins, smells and costs the most per lift. Green waste fills skips at landfill prices.\n\nYou want to recycle it, but you are not sure how to keep it clean enough to be accepted."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Lower cost than general waste",
+       "text": "Organics priced separately so you pay less per lift."
+      },
+      {
+       "title": "Caddies and bins that suit kitchens",
+       "text": "Sealed containers that fit prep areas and back doors."
+      },
+      {
+       "title": "Clear contamination rules",
+       "text": "Simple guides so loads are accepted first time."
+      },
+      {
+       "title": "Compost or energy reporting",
+       "text": "We tell you where your waste went and in what quantities."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your site and what organic waste you make."
+      },
+      {
+       "title": "Quote and containers",
+       "text": "We confirm bins, frequency and price."
+      },
+      {
+       "title": "Collections start",
+       "text": "Your organics leave on a regular schedule."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from chefs, growers or site managers, with town, and photos of your compost or digestion site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What can go in?",
+       "text": "[List accepted materials.]"
+      },
+      {
+       "title": "How often do you collect?",
+       "text": "Matched to your volume, from [your frequency options]."
+      },
+      {
+       "title": "Can we buy compost back?",
+       "text": "[Your policy.]"
+      },
+      {
+       "title": "What if a load is contaminated?",
+       "text": "We will tell you and help fix the cause. [Your surcharge policy.]"
+      },
+      {
+       "title": "Where do you collect?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try it without a long tie-in",
+     "text": "No obligation. Reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a food and green waste quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.waste_management.paper_recycling": [
+  {
+   "key": "request_paper_collection",
+   "goal": "Book paper and cardboard collection",
+   "title": "Paper, cardboard and confidential shredding | [Your company]",
+   "description": "Cardboard baling and collection, office paper recycling and confidential shredding with certificates. Book a collection.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm volumes, bins or bales and whether you need shredding, then send a quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clear cardboard and paper without paying general waste rates",
+     "text": "For shops, warehouses and offices. We collect cardboard and paper, shred confidential papers and send certificates.",
+     "button": "Book my collection"
+    },
+    {
+     "type": "text",
+     "heading": "Cardboard takes over",
+     "text": "Boxes pile up in the back and fill general bins you pay to empty. Confidential paper sits in bags under desks.\n\nAnd you suspect your clean cardboard has value that you are not getting."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Cardboard out of your bins",
+       "text": "Cages, bins or baler collection that cost less than general waste."
+      },
+      {
+       "title": "Confidential paper shredded",
+       "text": "Locked consoles and shredding with a certificate each time."
+      },
+      {
+       "title": "Rebates on clean bales",
+       "text": "[Your rebate policy] for clean, baled cardboard."
+      },
+      {
+       "title": "Collections to fit deliveries",
+       "text": "Lifts timed around your stock deliveries."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us roughly how much paper and cardboard you have."
+      },
+      {
+       "title": "Containers and schedule",
+       "text": "We drop off bins or consoles and set a day."
+      },
+      {
+       "title": "Collection and certificates",
+       "text": "We collect and send shredding certificates."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from store or office managers, with town, and the shredding standard you work to.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "Depends on volume and service. Quoted before we start."
+      },
+      {
+       "title": "Do you shred on site?",
+       "text": "[Say whether on-site or off-site.]"
+      },
+      {
+       "title": "Can you rent us a baler?",
+       "text": "[Your baler options.]"
+      },
+      {
+       "title": "How often do you collect?",
+       "text": "As often as you need, from [your options]."
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with one collection",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my collection"
+    },
+    {
+     "type": "form",
+     "heading": "Book a paper and cardboard collection",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company"
+     ],
+     "button": "Book my collection",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.waste_management.plastic_recycling": [
+  {
+   "key": "request_plastic_offer",
+   "goal": "Get a plastic recycling offer",
+   "title": "Plastic scrap recycling for manufacturers | [Your company]",
+   "description": "Production scrap, film and rigid plastics bought or collected by polymer grade. Get an offer for your material.",
+   "thanks": "Thanks. We will reply [within 1 working day] with questions on polymer, colour, form and contamination, then an offer or collection quote. Photos and a sample help.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Turn your plastic scrap into a material someone pays for",
+     "text": "For moulders, packers and warehouses with film, regrind or rigid plastics. Tell us the polymer and form and get an offer per tonne or a collection price.",
+     "button": "Get my offer"
+    },
+    {
+     "type": "text",
+     "heading": "Plastic scrap goes to waste",
+     "text": "Clean production scrap ends up in general waste because nobody knows who will take it. Mixed polymers get rejected.\n\nYou want to show customers recycled content, but cannot trace where your scrap goes."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Priced by polymer and grade",
+       "text": "Separate offers for PE film, PP, PET and other grades."
+      },
+      {
+       "title": "Segregation help",
+       "text": "Bins and labels so grades stay clean at the machine."
+      },
+      {
+       "title": "Traceable outlets",
+       "text": "We tell you where the material goes."
+      },
+      {
+       "title": "Closed-loop options",
+       "text": "Ask about buying back regrind or recycled pellet [if offered]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us polymer, form and quantity."
+      },
+      {
+       "title": "Offer",
+       "text": "We confirm grade, price and collection."
+      },
+      {
+       "title": "Collection and records",
+       "text": "We collect and send weight and destination records."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from production managers, with sector, and the material grades you handle.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you pay for plastic?",
+       "text": "Clean, single-grade material often has value. Mixed or dirty loads may carry a charge."
+      },
+      {
+       "title": "What forms do you take?",
+       "text": "[Bales, regrind, lumps, film, rigid, as applicable.]"
+      },
+      {
+       "title": "Is there a minimum load?",
+       "text": "[Your minimum.]"
+      },
+      {
+       "title": "Can you provide recycling records?",
+       "text": "Yes, with weights and destinations."
+      },
+      {
+       "title": "Where do you collect?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No obligation to sell",
+     "text": "Get the offer first. Reply [within 1 working day].",
+     "button": "Get my offer"
+    },
+    {
+     "type": "form",
+     "heading": "Get a plastic recycling offer",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my offer",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.waste_management.waste_to_energy": [
+  {
+   "key": "request_feedstock_quote",
+   "goal": "Get a gate fee quote",
+   "title": "Waste-to-energy disposal for residual waste | [Your company]",
+   "description": "Send residual and non-recyclable waste for energy recovery instead of landfill. Get a gate fee quote for your loads.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm waste codes, tonnages and delivery schedule, then send a gate fee quote and acceptance criteria.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Divert your residual waste from landfill at a known gate fee",
+     "text": "For waste carriers, councils and large producers with residual waste. Tell us tonnages and codes and get a gate fee quote with acceptance criteria.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Residual waste has few good outlets",
+     "text": "Landfill costs keep rising and capacity is tight. Loads get rejected at the gate with no clear reason.\n\nYou need a reliable outlet with slot bookings you can plan haulage around."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A clear gate fee",
+       "text": "Price per tonne by waste code, agreed in writing."
+      },
+      {
+       "title": "Acceptance criteria upfront",
+       "text": "Know what we accept before loads leave your site."
+      },
+      {
+       "title": "Booked delivery slots",
+       "text": "Regular slots so your trucks are not queuing."
+      },
+      {
+       "title": "Diversion records",
+       "text": "Reports showing tonnes recovered for your own reporting."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us waste codes, tonnages and frequency."
+      },
+      {
+       "title": "Quote and criteria",
+       "text": "We confirm price, acceptance and slots."
+      },
+      {
+       "title": "Deliveries start",
+       "text": "Loads arrive on schedule with weighbridge tickets."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from hauliers or council officers, with role, and your site permits as [your licences].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the gate fee?",
+       "text": "Depends on waste type and volume. Quoted per tonne."
+      },
+      {
+       "title": "What waste do you accept?",
+       "text": "[List accepted waste codes.]"
+      },
+      {
+       "title": "Do you offer contracts?",
+       "text": "Spot and term arrangements. [Your terms.]"
+      },
+      {
+       "title": "Can you arrange haulage?",
+       "text": "[Say whether you offer transport.]"
+      },
+      {
+       "title": "Where is the site?",
+       "text": "[Your site location and catchment.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a price before your next contract",
+     "text": "No obligation. Reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a waste-to-energy gate fee quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.water_sanitation.desalination": [
+  {
+   "key": "request_desal_proposal",
+   "goal": "Request a desalination proposal",
+   "title": "Desalination and reverse osmosis systems | [Your company]",
+   "description": "Seawater and brackish water reverse osmosis plants for resorts, farms, industry and communities. Request a sized proposal.",
+   "thanks": "Thanks. An engineer will reply [within 2 working days] to ask about your water source, quality and daily demand, then send a sized proposal.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Reliable fresh water from seawater or brackish wells",
+     "text": "For resorts, farms, industrial sites and communities short of fresh water. Send your source water details and get a plant sized to your demand.",
+     "button": "Request my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Water shortages do not wait",
+     "text": "Tanker deliveries are expensive and unreliable. Boreholes turn salty and the water starts damaging equipment and crops.\n\nPlants sold off the shelf foul quickly because nobody tested your source water first."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Sized from your water analysis",
+       "text": "Membranes and pre-treatment chosen for your actual source."
+      },
+      {
+       "title": "Running costs shown upfront",
+       "text": "Energy, chemicals and membrane replacement estimated before you buy."
+      },
+      {
+       "title": "Brine handled properly",
+       "text": "Discharge options designed to meet [your local permit rules]."
+      },
+      {
+       "title": "Service after start-up",
+       "text": "Remote monitoring and maintenance plans to keep output up."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your source water, site and daily demand."
+      },
+      {
+       "title": "Analysis and proposal",
+       "text": "We test or review water data and send a sized proposal."
+      },
+      {
+       "title": "Install and commission",
+       "text": "We build, commission and train your operators."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 installed plants with sector and capacity, and quotes from site owners.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a plant cost?",
+       "text": "Depends on capacity and water quality. You get a costed proposal."
+      },
+      {
+       "title": "What does water cost to produce?",
+       "text": "We estimate cost per cubic metre in the proposal."
+      },
+      {
+       "title": "Can we rent instead of buy?",
+       "text": "[Your rental or water-as-a-service options.]"
+      },
+      {
+       "title": "How long to install?",
+       "text": "Usually [your lead time] from order."
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Know the numbers first",
+     "text": "No obligation. Reply [within 2 working days].",
+     "button": "Request my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a desalination proposal",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.water_sanitation.industrial_water_services": [
+  {
+   "key": "book_water_audit",
+   "goal": "Book a process water review",
+   "title": "Industrial water treatment and boiler, cooling and process water | [Your company]",
+   "description": "Chemical treatment, filtration and service contracts for boilers, cooling towers and process water. Book a site water review.",
+   "thanks": "Thanks. We will reply [within 1 working day] to arrange a site visit. Recent water test results and your current treatment programme help us prepare.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Protect your boilers and cooling systems from scale and corrosion",
+     "text": "For plant and maintenance managers running boilers, cooling towers or process water. We review your system on site and quote a treatment and service plan.",
+     "button": "Book my review"
+    },
+    {
+     "type": "text",
+     "heading": "Water problems show up as downtime",
+     "text": "Scale cuts boiler efficiency and corrosion eats pipework, but you only notice when something fails.\n\nCooling tower hygiene and legionella checks need records, and your current supplier just drops off chemicals."
+    },
+    {
+     "type": "features",
+     "heading": "What changes",
+     "items": [
+      {
+       "title": "Treatment matched to your water",
+       "text": "Programmes set from your water analysis and system type."
+      },
+      {
+       "title": "Regular site visits",
+       "text": "Testing, dosing checks and logbook entries on a fixed schedule."
+      },
+      {
+       "title": "Records for inspections",
+       "text": "Risk assessments and test records kept up to date."
+      },
+      {
+       "title": "Less water and chemical used",
+       "text": "We tune blowdown and dosing to cut waste."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your systems and current supplier."
+      },
+      {
+       "title": "Site review",
+       "text": "We test water and inspect systems."
+      },
+      {
+       "title": "Service plan",
+       "text": "You get a programme, visit schedule and price."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from maintenance managers, with sector, and your technicians' [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "Monthly service fee plus chemicals, or [your model]."
+      },
+      {
+       "title": "Can you take over from our current supplier?",
+       "text": "Yes. We plan the changeover so systems stay protected."
+      },
+      {
+       "title": "Do you handle legionella risk assessments?",
+       "text": "[Say whether included.]"
+      },
+      {
+       "title": "How often do you visit?",
+       "text": "Usually [your visit frequency]."
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out what your water is doing",
+     "text": "No obligation. Reply [within 1 working day].",
+     "button": "Book my review"
+    },
+    {
+     "type": "form",
+     "heading": "Book a process water review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.water_sanitation.sewage_management": [
+  {
+   "key": "book_sewage_service",
+   "goal": "Book a septic or sewage service",
+   "title": "Septic tank emptying, sewage pumping and drain clearance | [Your company]",
+   "description": "Septic tank and cesspit emptying, pump station servicing and blocked drain call-outs for homes, farms and businesses. Book a service.",
+   "thanks": "Thanks. We will call or reply [within your response time] to confirm access, tank size and a time slot. If it is an overflow, call us on [your phone number].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your tank emptied or drain cleared before it overflows",
+     "text": "For homes, farms, holiday parks and businesses off mains sewer or with pump stations. Book emptying or servicing, with emergency call-outs available.",
+     "button": "Book my service"
+    },
+    {
+     "type": "text",
+     "heading": "Sewage problems get urgent fast",
+     "text": "A full tank or blocked drain means smells, backups and an angry household or guests. Tankers are hard to book at short notice.\n\nAnd you are never sure how often the tank should be emptied or if it meets the rules."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Emptying on a schedule",
+       "text": "Reminders based on tank size and use so it never overfills."
+      },
+      {
+       "title": "Emergency call-outs",
+       "text": "[Your call-out hours] for overflows and blockages."
+      },
+      {
+       "title": "Waste disposed of legally",
+       "text": "Tanker loads taken to licensed treatment with records."
+      },
+      {
+       "title": "Tank and pump checks",
+       "text": "We check baffles, soakaways and pumps while we are there."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your address, tank type and the problem."
+      },
+      {
+       "title": "Booked slot",
+       "text": "We confirm a time and access needs."
+      },
+      {
+       "title": "Emptied and checked",
+       "text": "We empty, check and send you the service record."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from customers with first name and town, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does emptying cost?",
+       "text": "Depends on tank size and access. [Your price guide.]"
+      },
+      {
+       "title": "How often should a tank be emptied?",
+       "text": "It depends on size and household. We advise after the first visit."
+      },
+      {
+       "title": "Can you come today?",
+       "text": "For emergencies, often yes. Call [your phone number]."
+      },
+      {
+       "title": "What access do you need?",
+       "text": "A clear path for the tanker hose, usually within [your hose reach]."
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Book now, avoid the emergency",
+     "text": "No obligation. We reply [within your response time].",
+     "button": "Book my service"
+    },
+    {
+     "type": "form",
+     "heading": "Book a septic or sewage service",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my service",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.water_sanitation.wastewater_treatment": [
+  {
+   "key": "request_effluent_review",
+   "goal": "Request an effluent review",
+   "title": "Wastewater and trade effluent treatment | [Your company]",
+   "description": "Treatment plants, effluent compliance and operation for factories, food sites and developments. Request a review of your discharge.",
+   "thanks": "Thanks. We will reply [within 1 working day] to ask for your consent limits, recent results and flows, then propose a site review.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Meet your discharge consent without paying surcharges",
+     "text": "For food, drink and manufacturing sites and developments with trade effluent. We review your flows and limits and propose treatment that keeps you in consent.",
+     "button": "Request my review"
+    },
+    {
+     "type": "text",
+     "heading": "Effluent bills and breaches add up",
+     "text": "Trade effluent charges rise with strength and volume. A breach brings a letter from the utility or regulator.\n\nYour existing plant is undersized for growth, and nobody on site really knows how to run it."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Your effluent understood",
+       "text": "Sampling and flow data to show where loads come from."
+      },
+      {
+       "title": "Treatment sized to your growth",
+       "text": "Plant upgrades or new systems sized for future production."
+      },
+      {
+       "title": "Lower discharge charges",
+       "text": "Reduced strength and volume cut what you pay."
+      },
+      {
+       "title": "Operation and support",
+       "text": "Service contracts or remote monitoring so the plant keeps working."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your site, consent and current treatment."
+      },
+      {
+       "title": "Site review",
+       "text": "We sample, measure flows and look at your plant."
+      },
+      {
+       "title": "Proposal",
+       "text": "You get options, costs and expected discharge quality."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from site or technical managers, with sector, and your engineers' [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a review cost?",
+       "text": "[Your fee or free policy.]"
+      },
+      {
+       "title": "Can you upgrade our existing plant?",
+       "text": "Often yes. We check that before suggesting new equipment."
+      },
+      {
+       "title": "Can you run the plant for us?",
+       "text": "[Say whether you offer operation contracts.]"
+      },
+      {
+       "title": "We already breached. Can you help fast?",
+       "text": "Yes. Mention it in the form."
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with the data",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Request my review"
+    },
+    {
+     "type": "form",
+     "heading": "Request a wastewater effluent review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.water_sanitation.water_distribution": [
+  {
+   "key": "request_supply_quote",
+   "goal": "Get a water supply quote",
+   "title": "Bulk water delivery and supply | [Your company]",
+   "description": "Bulk potable and non-potable water delivered by tanker for sites, events, farms and outages. Get a delivery quote.",
+   "thanks": "Thanks. We will reply [within your response time] to confirm volume, water grade, access and timing, then send a quote. For urgent outages, call [your phone number].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Water on site when you need it, in the volume you need",
+     "text": "For building sites, events, farms and businesses facing an outage. Tell us how much and where, and get a tanker delivery quote.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Running out of water stops everything",
+     "text": "A mains outage closes your site. An event or build needs water where there is no supply.\n\nSuppliers cannot confirm timing, and you are not sure the water is fit for drinking."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "The right grade of water",
+       "text": "Drinking-quality or non-potable, delivered in clean, dedicated tankers."
+      },
+      {
+       "title": "Delivery times confirmed",
+       "text": "A booked slot and updates on the day."
+      },
+      {
+       "title": "Storage on site",
+       "text": "Tanks and bowsers available [if offered] for longer jobs."
+      },
+      {
+       "title": "Regular or one-off",
+       "text": "Scheduled top-ups or a single emergency fill."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us volume, location and when you need it."
+      },
+      {
+       "title": "Quote and booking",
+       "text": "We confirm grade, tanker size and slot."
+      },
+      {
+       "title": "Delivery",
+       "text": "Water arrives and we fill your tanks or connect supply."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from site managers or event organisers, with town, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a delivery cost?",
+       "text": "Depends on volume, distance and grade. Quoted per load."
+      },
+      {
+       "title": "Is the water safe to drink?",
+       "text": "Drinking-water deliveries use [your testing and tanker hygiene process]."
+      },
+      {
+       "title": "How quickly can you deliver?",
+       "text": "Often [your lead time]. Call for urgent needs."
+      },
+      {
+       "title": "Can you leave a tank on site?",
+       "text": "[Your storage options.]"
+      },
+      {
+       "title": "Where do you deliver?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Booking is quick",
+     "text": "No obligation. We reply [within your response time].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a water delivery quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.water_sanitation.water_infrastructure": [
+  {
+   "key": "request_tender_quote",
+   "goal": "Request a project quote",
+   "title": "Water mains, pipeline and pumping station contractor | [Your company]",
+   "description": "Mains laying, rehabilitation, pumping stations and connections for utilities, councils and developers. Request a project quote.",
+   "thanks": "Thanks. We will reply [within 2 working days] to review the scope, drawings and programme, then send a priced proposal or tender response.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Water infrastructure delivered to programme, without surprise claims",
+     "text": "For utilities, councils and developers. Send the scope and drawings and get a priced proposal for mains, rehab or pumping station works.",
+     "button": "Request my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Pipe projects overrun",
+     "text": "Unknown services and ground conditions turn into variation claims. Traffic management and supply interruptions upset residents.\n\nAnd handover documents arrive months late, holding up adoption."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Surveys before we dig",
+       "text": "Service tracing and trial holes to reduce surprises."
+      },
+      {
+       "title": "Low-disruption methods",
+       "text": "Trenchless and live-mains techniques [where suitable]."
+      },
+      {
+       "title": "Customer supply planned",
+       "text": "Interruption notices and temporary supply arranged."
+      },
+      {
+       "title": "Handover ready for adoption",
+       "text": "As-builts, test certificates and records on completion."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share the scope, drawings and target dates."
+      },
+      {
+       "title": "Priced proposal",
+       "text": "We review and send price, method and programme."
+      },
+      {
+       "title": "Build and handover",
+       "text": "We deliver the works and hand over records."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 completed schemes with client type and scope, and your accreditations as [your accreditations].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you work on live networks?",
+       "text": "[Your approvals for live working.]"
+      },
+      {
+       "title": "Can you design as well?",
+       "text": "[Say whether design and build is offered.]"
+      },
+      {
+       "title": "How are variations handled?",
+       "text": "Agreed in writing before extra work starts."
+      },
+      {
+       "title": "What size of project do you take?",
+       "text": "[Your typical project range.]"
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a price you can plan with",
+     "text": "No obligation. Reply [within 2 working days].",
+     "button": "Request my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Request a water infrastructure project quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "environmental_22.water_sanitation.water_treatment": [
+  {
+   "key": "book_water_test",
+   "goal": "Book a water test",
+   "title": "Water treatment, filtration and softening | [Your company]",
+   "description": "Testing and treatment for drinking water, private wells, hard water and business supplies. Book a water test and get a system recommendation.",
+   "thanks": "Thanks. We will reply [within 1 working day] to arrange a water test. Tell us if you are on mains or a private supply, and any taste, smell or staining.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clean, safe-tasting water from every tap",
+     "text": "For homes, farms, cafes and offices with hard, smelly or private-well water. Book a test and get a treatment recommendation based on the results.",
+     "button": "Book my water test"
+    },
+    {
+     "type": "text",
+     "heading": "Water problems are hard to judge",
+     "text": "Scale wrecks kettles and boilers. Well water smells or stains and you are not sure it is safe to drink.\n\nSalespeople recommend a system before anyone has tested your water."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Testing first",
+       "text": "We test your water and explain each result."
+      },
+      {
+       "title": "A system for your water",
+       "text": "Softeners, filters or UV chosen for what the test found."
+      },
+      {
+       "title": "Fitted and set up",
+       "text": "Installation and settings matched to your use."
+      },
+      {
+       "title": "Servicing reminders",
+       "text": "Filter and salt reminders so treatment keeps working."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us where the water comes from and the problem."
+      },
+      {
+       "title": "Test and advice",
+       "text": "We test and recommend the right treatment."
+      },
+      {
+       "title": "Install and service",
+       "text": "We fit the system and book servicing."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others found",
+     "text": "Add 2-3 short quotes from customers with first name and town, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a water test?",
+       "text": "[Your test price or free policy.]"
+      },
+      {
+       "title": "Is my well water safe to drink?",
+       "text": "A lab test is the only way to know. We can arrange one and explain results."
+      },
+      {
+       "title": "How long does installation take?",
+       "text": "Usually [your typical install time]."
+      },
+      {
+       "title": "Can I rent a system?",
+       "text": "[Your rental options.]"
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area served.]"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Test first, decide later",
+     "text": "No obligation to buy after the test. We reply [within 1 working day].",
+     "button": "Book my water test"
+    },
+    {
+     "type": "form",
+     "heading": "Book a water test",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my water test",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2253 @@
+{
+ "insurance_12.insurance.aviation_insurance": [
+  {
+   "key": "aviation_quote",
+   "goal": "Get an aviation insurance quote",
+   "title": "Aviation insurance quotes for aircraft owners and operators | [Your business]",
+   "description": "Hull, liability and hangar cover for private owners, flight schools and small operators. Send your aircraft and pilot details and get a quote you can compare.",
+   "thanks": "Thanks. We are reviewing your aircraft type, use and pilot hours. You will hear from [your aviation team] [within 1 working day] with questions or a first quote. Nothing is bound until you accept in writing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Cover that fits how your aircraft actually flies",
+     "text": "For private owners, flying clubs and small charter or training operators. Send your aircraft and pilot details once and we come back with options. No obligation to buy.",
+     "button": "Get my aviation quote"
+    },
+    {
+     "type": "text",
+     "heading": "Aviation cover is hard to compare",
+     "text": "Most quotes arrive as dense schedules full of exclusions you only discover after an incident. Hull values, pilot warranties and territorial limits differ from one insurer to the next.\n\nAnd when you add a new pilot, a ferry flight or a trip abroad, you wait days for a simple answer while the aircraft sits on the ground."
+    },
+    {
+     "type": "features",
+     "heading": "What you get when you ask us",
+     "items": [
+      {
+       "title": "Terms you can read",
+       "text": "We set out hull value, liability limit, pilot warranties and territory side by side in plain words."
+      },
+      {
+       "title": "Cover matched to use",
+       "text": "Private, club, training or hire and reward use are quoted differently, so we ask how you fly first."
+      },
+      {
+       "title": "Fast mid-term changes",
+       "text": "Adding a pilot, a ferry leg or a new airfield goes through one contact, not a call centre."
+      },
+      {
+       "title": "Ground risks included in the review",
+       "text": "Hangar, ground handling and taxiing exposure are checked, not assumed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your aircraft details",
+       "text": "Tell us the type, registration, base, use and the pilots who fly it."
+      },
+      {
+       "title": "We compare and ask",
+       "text": "[Your aviation team] checks the market and asks about anything that changes the terms."
+      },
+      {
+       "title": "Choose your cover",
+       "text": "You get the options in writing and decide. Cover starts only when you confirm."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What aircraft owners say",
+     "text": "Add 2-3 short quotes from owners or operators you insure, with first name and aircraft type, and your rating on Google if you have one.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much will it cost?",
+       "text": "Premiums depend on aircraft value, use, pilot experience and claims history. We give you a written quote once we have your details."
+      },
+      {
+       "title": "Do you cover flight schools and clubs?",
+       "text": "Tell us how the aircraft is used. [Your business] arranges cover for [your aviation client types]."
+      },
+      {
+       "title": "Can I add a pilot later?",
+       "text": "Usually yes, subject to the insurer's pilot requirements. Send us the pilot's hours and ratings and we check before they fly."
+      },
+      {
+       "title": "Are you authorised to arrange insurance?",
+       "text": "[Your licence or regulatory details]. Ask us and we will send them in writing."
+      },
+      {
+       "title": "Which countries are covered?",
+       "text": "Territorial limits vary by policy. Tell us where you plan to fly and we quote for that area."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide later",
+     "text": "Sending your details does not commit you to anything. [Your aviation team] replies [within 1 working day] and no cover starts without your written go-ahead.",
+     "button": "Get my aviation quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get an aviation insurance quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my aviation quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance.casualty_insurance": [
+  {
+   "key": "liability_review",
+   "goal": "Get a liability cover review",
+   "title": "Casualty and liability insurance for businesses | [Your business]",
+   "description": "Public, employers and product liability cover reviewed against how your business really works. Send your activities and get a written quote.",
+   "thanks": "Thanks. We are reading the activities and turnover you sent. [Your team] will contact you [within 1 working day] to check a few details before going to insurers. You are under no obligation.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know you are covered when someone gets hurt",
+     "text": "For businesses that deal with the public, staff or products that leave your door. We review your liability cover and quote options in plain words. No cost to ask.",
+     "button": "Review my cover"
+    },
+    {
+     "type": "text",
+     "heading": "Liability gaps show up at the worst moment",
+     "text": "Many businesses find out their activity was never declared, or the limit was too low, only after a claim lands. By then it is too late to fix.\n\nRenewals often roll over year after year with the same wording, even though you have hired staff, added products or started working on client sites."
+    },
+    {
+     "type": "features",
+     "heading": "How we review your liability cover",
+     "items": [
+      {
+       "title": "Every activity declared",
+       "text": "We list what you actually do, including side work and subcontracting, so nothing falls outside the wording."
+      },
+      {
+       "title": "Limits sized to your contracts",
+       "text": "We check the limits your clients and landlords ask for before you sign."
+      },
+      {
+       "title": "Employers, public and product in one view",
+       "text": "See which section covers which incident, and where the gaps are."
+      },
+      {
+       "title": "A contact when a claim arrives",
+       "text": "[Your team] helps you report an incident and gather what the insurer needs."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us about your business",
+       "text": "Fill in the form with your activities, staff numbers and current renewal date."
+      },
+      {
+       "title": "We review and go to market",
+       "text": "[Your team] checks gaps in your current cover and asks insurers for terms."
+      },
+      {
+       "title": "Compare and decide",
+       "text": "You get the options in writing and choose. Nothing changes until you confirm."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What business owners say",
+     "text": "Add 2-3 short quotes from business clients, with first name and trade, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will it cost more than my current policy?",
+       "text": "It depends on your activities and history. We show you what changes and why, so you can decide."
+      },
+      {
+       "title": "Do you need my current policy?",
+       "text": "It helps. Send your schedule and wording and we compare like for like."
+      },
+      {
+       "title": "What if I use subcontractors?",
+       "text": "Tell us. How subcontractors are covered is one of the most common gaps we check."
+      },
+      {
+       "title": "Are you regulated?",
+       "text": "[Your licence or regulatory details]."
+      },
+      {
+       "title": "Which areas do you serve?",
+       "text": "We work with businesses in [your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A review costs you nothing",
+     "text": "Send your details now and [your team] replies [within 1 working day]. You decide afterwards, with no pressure to switch.",
+     "button": "Review my cover"
+    },
+    {
+     "type": "form",
+     "heading": "Get your liability cover reviewed",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Review my cover",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance.commercial_insurance": [
+  {
+   "key": "business_quote",
+   "goal": "Get a business insurance quote",
+   "title": "Business insurance quotes for small and mid-size companies | [Your business]",
+   "description": "One review of your premises, stock, liability, vehicles and business interruption. Send your company details and get a written quote to compare.",
+   "thanks": "Thanks. We have your company details. [Your team] will call or email [within 1 working day] to confirm your premises, assets and renewal dates, then go to insurers. Nothing is bound until you agree.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "All your business cover, reviewed in one go",
+     "text": "For owners and finance managers of small and mid-size companies with policies spread across several insurers. One form, one contact, a clear comparison. No obligation.",
+     "button": "Get my business quote"
+    },
+    {
+     "type": "text",
+     "heading": "Your policies grew in pieces",
+     "text": "Buildings with one insurer, vans with another, liability renewed by someone who left the company. Nobody has looked at the whole picture in years.\n\nAnd each renewal is a stack of paperwork, so it is easier to accept the price than to check whether the cover still fits."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "One renewal calendar",
+       "text": "We line up your policies so you see every renewal date and premium in one place."
+      },
+      {
+       "title": "Values that match today",
+       "text": "Rebuild costs, stock and equipment values are checked so a claim is not reduced for underinsurance."
+      },
+      {
+       "title": "Business interruption that makes sense",
+       "text": "We work out how long recovery would take for your business and size the indemnity period to it."
+      },
+      {
+       "title": "One named contact",
+       "text": "[Your team] handles changes, certificates for clients and claim support."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your company details",
+       "text": "Tell us your trade, premises, staff and renewal dates."
+      },
+      {
+       "title": "We review and quote",
+       "text": "[Your team] spots gaps and overlaps and asks insurers for terms."
+      },
+      {
+       "title": "Pick your package",
+       "text": "You compare options in writing and choose. Cover starts when you confirm."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What companies say about us",
+     "text": "Add 2-3 short quotes from business clients, with name, role and company type, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you take over policies mid-term?",
+       "text": "Often yes. We look at each policy's cancellation terms before suggesting a change."
+      },
+      {
+       "title": "How long does a quote take?",
+       "text": "Usually [your typical turnaround] once we have the details insurers need."
+      },
+      {
+       "title": "Do I have to move everything at once?",
+       "text": "No. Many clients start with one policy at renewal and move others later."
+      },
+      {
+       "title": "How are you paid?",
+       "text": "[Your commission or fee arrangement]. We tell you before you buy."
+      },
+      {
+       "title": "Are you authorised?",
+       "text": "[Your licence or regulatory details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No commitment until you see the numbers",
+     "text": "Ask for a review now. [Your team] replies [within 1 working day] and you only switch if the terms work for you.",
+     "button": "Get my business quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your business insurance quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my business quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance.cyber_insurance": [
+  {
+   "key": "cyber_quote",
+   "goal": "Get a cyber insurance quote",
+   "title": "Cyber insurance for small businesses | [Your business]",
+   "description": "Cover for data breaches, ransomware, fraud and downtime, explained in plain words. Answer a few questions about your systems and get a quote.",
+   "thanks": "Thanks. We are looking at the systems and data you described. [Your team] will reply [within 1 working day], usually with a short security questionnaire insurers need. No cover starts until you accept.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Be ready when a hacker locks your systems",
+     "text": "For small and mid-size businesses that hold customer data or take payments online. Tell us how you work and we quote cyber cover with the security questions explained. No obligation.",
+     "button": "Get my cyber quote"
+    },
+    {
+     "type": "text",
+     "heading": "Cyber cover is full of jargon",
+     "text": "Insurer questionnaires ask about multi-factor login, backups and patching, and a wrong answer can affect a claim later. Most owners fill them in alone and hope.\n\nAnd you may not know whether your other policies already cover a fake invoice payment or a week offline after ransomware."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from us",
+     "items": [
+      {
+       "title": "Questionnaire help",
+       "text": "We go through the security questions with you so your answers are accurate."
+      },
+      {
+       "title": "Clear view of each cover section",
+       "text": "Breach response, extortion, business interruption and social engineering fraud explained one by one."
+      },
+      {
+       "title": "Incident line details up front",
+       "text": "You know who to call first if something happens, before it happens."
+      },
+      {
+       "title": "Gaps with your other policies checked",
+       "text": "We compare against your existing business cover so you do not pay twice."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Answer a few questions",
+       "text": "Tell us your sector, turnover, the data you hold and how you take payments."
+      },
+      {
+       "title": "We prepare the submission",
+       "text": "[Your team] helps complete insurer questions and gathers quotes."
+      },
+      {
+       "title": "Compare and decide",
+       "text": "You see limits, excesses and conditions in writing and choose."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What business owners say",
+     "text": "Add 2-3 short quotes from clients about how you explained cyber cover, with first name and sector.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "We are a small business. Do we need this?",
+       "text": "That depends on the data you hold and how much you rely on email and online systems. We help you weigh it up without pressure."
+      },
+      {
+       "title": "What security do insurers expect?",
+       "text": "Often things like multi-factor login and regular backups. Requirements differ by insurer, and we tell you what each one asks."
+      },
+      {
+       "title": "Does it pay ransoms?",
+       "text": "Policy terms differ and local law applies. We explain what each policy says, without advice on paying."
+      },
+      {
+       "title": "How fast can cover start?",
+       "text": "Once insurer questions are answered and you accept terms. Timing is [your typical turnaround]."
+      },
+      {
+       "title": "Are you authorised?",
+       "text": "[Your licence or regulatory details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out where you stand",
+     "text": "Asking costs nothing. [Your team] replies [within 1 working day] and you decide with all terms in front of you.",
+     "button": "Get my cyber quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a cyber insurance quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my cyber quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance.health_insurance": [
+  {
+   "key": "health_plan_quote",
+   "goal": "Compare health insurance plans",
+   "title": "Health insurance plans for you, your family or your staff | [Your business]",
+   "description": "Compare private and group health plans with the exclusions and waiting periods explained. Send who needs cover and get options to compare.",
+   "thanks": "Thanks. We have your request. [Your team] will contact you [within 1 working day] to check who needs cover and any questions insurers ask. You are not committed to anything.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Health cover you understand before you need it",
+     "text": "For individuals, families and employers comparing health plans. Tell us who needs cover and we set out the options side by side. No obligation to buy.",
+     "button": "Compare my plans"
+    },
+    {
+     "type": "text",
+     "heading": "Health plans hide the detail",
+     "text": "Two plans with the same price can differ on hospital lists, outpatient limits and waiting periods. You find out which one you bought when you try to use it.\n\nPre-existing conditions and underwriting choices are confusing, and nobody explains them before you sign."
+    },
+    {
+     "type": "features",
+     "heading": "How we help you choose",
+     "items": [
+      {
+       "title": "Side-by-side comparison",
+       "text": "Hospital lists, outpatient limits, excess and waiting periods set out in one table."
+      },
+      {
+       "title": "Underwriting options explained",
+       "text": "We explain how each insurer treats existing conditions, so you choose with open eyes."
+      },
+      {
+       "title": "Family and group plans",
+       "text": "We quote for one person, a household or your staff scheme."
+      },
+      {
+       "title": "Help at renewal",
+       "text": "We review price changes each year and show you the alternatives."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us who needs cover",
+       "text": "Ages, location and any plan you have today. Health details only when an insurer needs them."
+      },
+      {
+       "title": "We compare plans",
+       "text": "[Your team] gathers options and explains the differences."
+      },
+      {
+       "title": "You choose",
+       "text": "Pick a plan in writing. Cover starts on the date the insurer confirms."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 short quotes from clients about how clearly you explained their options, with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "Premiums depend on age, location, cover level and excess. We quote once we have the basics."
+      },
+      {
+       "title": "Will my existing condition be covered?",
+       "text": "It depends on the insurer and the underwriting option. We explain each choice, and the insurer decides."
+      },
+      {
+       "title": "Can I cover my staff?",
+       "text": "Yes, we quote group plans for [your typical group sizes]."
+      },
+      {
+       "title": "Can you give medical advice?",
+       "text": "No. We help with insurance only. Please speak to a doctor about health questions."
+      },
+      {
+       "title": "Are you authorised?",
+       "text": "[Your licence or regulatory details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Compare first, decide later",
+     "text": "Your request is free and without obligation. [Your team] replies [within 1 working day].",
+     "button": "Compare my plans"
+    },
+    {
+     "type": "form",
+     "heading": "Compare health insurance plans",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Compare my plans",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance.industrial_insurance": [
+  {
+   "key": "site_risk_survey",
+   "goal": "Book a site risk survey",
+   "title": "Industrial insurance for factories, plants and warehouses | [Your business]",
+   "description": "Property damage, machinery breakdown and business interruption for industrial sites. Book a site survey and get cover built around your process.",
+   "thanks": "Thanks. [Your risk team] will contact you [within 2 working days] to arrange a site visit and request floor plans, asset lists and loss history. You are not committed to any cover.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Cover that understands your production line",
+     "text": "For operations and finance managers at factories, processing plants and warehouses. We visit your site, review your risks and bring back insurer terms. No obligation.",
+     "button": "Book my site survey"
+    },
+    {
+     "type": "text",
+     "heading": "Industrial risks rarely fit a standard form",
+     "text": "Sprinkler conditions, hot-work rules and machinery breakdown terms are written by people who have never seen your plant. A single condition breach can put a claim at risk.\n\nAnd if a key machine stops, the real loss is weeks of lost output, which most policies undervalue."
+    },
+    {
+     "type": "features",
+     "heading": "What a site survey gives you",
+     "items": [
+      {
+       "title": "Risks seen in person",
+       "text": "We walk the site and note fire protection, storage and critical machinery."
+      },
+      {
+       "title": "Conditions you can meet",
+       "text": "We check insurer warranties against how your site actually runs before you accept them."
+      },
+      {
+       "title": "Downtime sized realistically",
+       "text": "Lead times for replacement equipment shape the business interruption cover we propose."
+      },
+      {
+       "title": "Improvements ranked by impact",
+       "text": "You get a short list of fixes that insurers look at most."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book your survey",
+       "text": "Send the form with site address and what you make or store."
+      },
+      {
+       "title": "We visit and review",
+       "text": "[Your risk team] surveys the site and prepares a submission for insurers."
+      },
+      {
+       "title": "Get written terms",
+       "text": "You receive the options with conditions explained and decide."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What site managers say",
+     "text": "Add 2-3 short quotes from plant or operations managers, with role and industry, and any case notes the client allows you to share.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a charge for the survey?",
+       "text": "[Your survey terms]. We tell you before booking."
+      },
+      {
+       "title": "Do you cover several sites?",
+       "text": "Yes. Tell us how many sites and where they are."
+      },
+      {
+       "title": "What documents do you need?",
+       "text": "Usually an asset list, site plan and loss history. We send a short checklist."
+      },
+      {
+       "title": "Can you include machinery breakdown?",
+       "text": "We can ask insurers for it and explain how it works alongside property cover."
+      },
+      {
+       "title": "Are you authorised?",
+       "text": "[Your licence or regulatory details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A visit, not a sales pitch",
+     "text": "Booking a survey commits you to nothing. [Your risk team] replies [within 2 working days] to agree a date.",
+     "button": "Book my site survey"
+    },
+    {
+     "type": "form",
+     "heading": "Book your site risk survey",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my site survey",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance.life_insurance": [
+  {
+   "key": "life_cover_call",
+   "goal": "Book a life cover call",
+   "title": "Life insurance options explained in plain words | [Your business]",
+   "description": "Term, whole of life and mortgage protection compared clearly. Book a short call to talk through what your family would need.",
+   "thanks": "Thanks. [Your adviser] will call or email [within 1 working day] to book a time that suits you. The first conversation is free and you are under no obligation.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Protect the people who rely on your income",
+     "text": "For parents, couples and homeowners who want to know what cover would look like. Book a short call to talk it through. No pressure and no obligation.",
+     "button": "Book my call"
+    },
+    {
+     "type": "text",
+     "heading": "Life insurance feels hard to start",
+     "text": "You know you should sort it, but the forms ask about health and money, and the options all sound alike. So it stays on the list for another year.\n\nOnline quotes give a monthly price, but not whether the amount or term actually fits your mortgage and family."
+    },
+    {
+     "type": "features",
+     "heading": "What the call covers",
+     "items": [
+      {
+       "title": "How much cover, and for how long",
+       "text": "We work through your mortgage, debts and family needs with you."
+      },
+      {
+       "title": "The policy types compared",
+       "text": "Term, decreasing and whole of life explained in plain words."
+      },
+      {
+       "title": "Trusts and beneficiaries",
+       "text": "We explain how payouts can be directed, so you can decide with your family."
+      },
+      {
+       "title": "Health questions prepared",
+       "text": "We tell you what insurers will ask so there are no surprises."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book your call",
+       "text": "Send the form with a good time to talk."
+      },
+      {
+       "title": "Talk it through",
+       "text": "[Your adviser] asks about your situation and explains the options."
+      },
+      {
+       "title": "Choose in your own time",
+       "text": "You get quotes in writing and decide when you are ready."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What families say",
+     "text": "Add 2-3 short quotes from clients about how you explained their cover, with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does life cover cost?",
+       "text": "It depends on age, health, amount and term. We get real quotes once we know the basics."
+      },
+      {
+       "title": "Do I need a medical?",
+       "text": "Sometimes. It depends on the insurer, your age and the amount of cover."
+      },
+      {
+       "title": "Can I cancel later?",
+       "text": "Most policies can be stopped. Terms differ and we explain them before you buy."
+      },
+      {
+       "title": "Is this financial advice?",
+       "text": "[Your advice status and qualifications]. We explain what our service includes on the first call."
+      },
+      {
+       "title": "Are you regulated?",
+       "text": "[Your licence or regulatory details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "One call, no strings",
+     "text": "Book now and [your adviser] replies [within 1 working day]. You decide afterwards, in your own time.",
+     "button": "Book my call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a life cover call",
+     "fields": [
+      "name",
+      "email",
+      "phone"
+     ],
+     "button": "Book my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance.marine_insurance": [
+  {
+   "key": "marine_quote",
+   "goal": "Get a marine insurance quote",
+   "title": "Marine cargo and hull insurance for traders and vessel owners | [Your business]",
+   "description": "Cargo, hull and freight liability cover for importers, exporters and small fleets. Send your shipment or vessel details and get a quote.",
+   "thanks": "Thanks. We are reviewing your routes, cargo or vessel details. [Your marine team] will reply [within 1 working day] with questions or indicative terms. Nothing is bound without your confirmation.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Goods and vessels covered from port to port",
+     "text": "For importers, exporters, freight forwarders and owners of workboats or small fleets. Send your shipment or vessel details and get terms to compare. No obligation.",
+     "button": "Get my marine quote"
+    },
+    {
+     "type": "text",
+     "heading": "Marine claims expose weak wording",
+     "text": "Cargo arrives damaged and you learn the policy only covered named perils, or the packing condition was not met. Then you argue with the carrier as well.\n\nShippers often rely on carrier liability, which can be far below the value of the goods."
+    },
+    {
+     "type": "features",
+     "heading": "What we set up for you",
+     "items": [
+      {
+       "title": "The right cargo clauses",
+       "text": "We explain the difference between all-risks and named-perils cover for your goods."
+      },
+      {
+       "title": "Annual or per-shipment",
+       "text": "Choose an open cover for regular trade or single-voyage cover for one-off loads."
+      },
+      {
+       "title": "Hull and machinery for vessels",
+       "text": "Workboats, barges and small fleets quoted on how and where they operate."
+      },
+      {
+       "title": "Survey and claim support",
+       "text": "We tell you what to document at discharge so a claim is not delayed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your details",
+       "text": "Cargo type, routes, annual values, or vessel particulars."
+      },
+      {
+       "title": "We go to marine insurers",
+       "text": "[Your marine team] presents your risk and collects terms."
+      },
+      {
+       "title": "Choose your cover",
+       "text": "Compare clauses, excesses and premiums in writing, then confirm."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What shippers and owners say",
+     "text": "Add 2-3 short quotes from traders or vessel owners, with name, role and trade lane.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the carrier not responsible for damage?",
+       "text": "Carrier liability is usually limited by law and contract. We show you the gap between that and your cargo value."
+      },
+      {
+       "title": "Can I insure one shipment?",
+       "text": "Yes, single-voyage cover is available for many cargo types."
+      },
+      {
+       "title": "Do you cover my trade routes?",
+       "text": "Tell us your routes. Some areas need special terms."
+      },
+      {
+       "title": "How quickly can cover start?",
+       "text": "Often before loading, if details arrive in time. Tell us your sailing date."
+      },
+      {
+       "title": "Are you authorised?",
+       "text": "[Your licence or regulatory details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask before your next sailing",
+     "text": "There is no obligation. [Your marine team] replies [within 1 working day].",
+     "button": "Get my marine quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a marine insurance quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my marine quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance.motor_insurance": [
+  {
+   "key": "motor_quote",
+   "goal": "Get a motor insurance quote",
+   "title": "Car, van and fleet insurance quotes | [Your business]",
+   "description": "Motor cover for private cars, vans and small fleets, with the excess and add-ons explained. Send your vehicle and driver details for a quote.",
+   "thanks": "Thanks. We have your vehicle and driver details. [Your team] will send your quote [within 1 working day] or call if anything needs checking. Nothing starts until you say yes.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A fair price for the way you drive",
+     "text": "For drivers, families and businesses running vans or small fleets. Send your vehicle and driver details and get a quote with every add-on explained. No obligation.",
+     "button": "Get my motor quote"
+    },
+    {
+     "type": "text",
+     "heading": "Renewals creep up and nobody explains why",
+     "text": "Your premium jumps at renewal without a claim, and the reason is buried somewhere. Shopping around means typing the same details into one website after another.\n\nThen at claim time you discover the excess was higher than you thought, or courtesy cars were not included."
+    },
+    {
+     "type": "features",
+     "heading": "Why drivers ask us",
+     "items": [
+      {
+       "title": "One form, several insurers",
+       "text": "We compare for you instead of you filling in site after site."
+      },
+      {
+       "title": "Excess and add-ons in plain words",
+       "text": "Courtesy car, legal cover and windscreen extras shown with what they really add."
+      },
+      {
+       "title": "Business and fleet use handled properly",
+       "text": "Vans, commuting and business use declared correctly so a claim is not refused."
+      },
+      {
+       "title": "Help after an accident",
+       "text": "[Your team] tells you what to do next and who to call."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your details",
+       "text": "Vehicle, drivers, postcode and current renewal date."
+      },
+      {
+       "title": "We compare",
+       "text": "[Your team] gathers quotes and checks the terms."
+      },
+      {
+       "title": "Choose and drive",
+       "text": "Pick the option you want and cover starts on your chosen date."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What drivers say",
+     "text": "Add 2-3 short quotes from drivers or fleet clients, with first name and town, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you beat my renewal price?",
+       "text": "We cannot promise that. We compare what is available and show you honestly."
+      },
+      {
+       "title": "Do you insure young or new drivers?",
+       "text": "Send the details. Options depend on insurer appetite."
+      },
+      {
+       "title": "Can I insure several vans together?",
+       "text": "Yes, tell us how many vehicles and how they are used."
+      },
+      {
+       "title": "What happens if I need to claim?",
+       "text": "[Your claims support process]."
+      },
+      {
+       "title": "Are you authorised?",
+       "text": "[Your licence or regulatory details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check before you renew",
+     "text": "Asking is free. [Your team] replies [within 1 working day] and you stay with your current insurer if it suits you better.",
+     "button": "Get my motor quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your motor insurance quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my motor quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance.professional_indemnity": [
+  {
+   "key": "pi_quote",
+   "goal": "Get a professional indemnity quote",
+   "title": "Professional indemnity insurance for consultants and firms | [Your business]",
+   "description": "PI cover for consultants, designers, accountants, IT firms and other advisers. Send your services and fee income and get a quote.",
+   "thanks": "Thanks. [Your team] will review your services and contracts and reply [within 1 working day], usually with a proposal form. Nothing is bound until you accept.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Keep working if a client says your advice cost them",
+     "text": "For consultants, designers, IT firms and other professionals who sell advice or expertise. Tell us your services and get PI terms you can understand. No obligation.",
+     "button": "Get my PI quote"
+    },
+    {
+     "type": "text",
+     "heading": "Client contracts ask for cover you are unsure of",
+     "text": "A client asks for a PI limit on an aggregate or each-and-every-claim basis, and you are not sure what you have. The contract is due to sign this week.\n\nPI is written on a claims-made basis, so a gap when you switch or retire can leave old work uncovered."
+    },
+    {
+     "type": "features",
+     "heading": "What we sort out",
+     "items": [
+      {
+       "title": "Limits that match your contracts",
+       "text": "We read the clauses your clients send and check your cover fits them."
+      },
+      {
+       "title": "Every service declared",
+       "text": "Side services and new work types listed so they are not excluded later."
+      },
+      {
+       "title": "Continuity when you switch",
+       "text": "We check retroactive dates so past work stays covered."
+      },
+      {
+       "title": "Run-off when you close or retire",
+       "text": "We explain options for covering past projects after you stop trading."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us what you do",
+       "text": "Services, fee income, clients and any contract requirements."
+      },
+      {
+       "title": "We prepare the proposal",
+       "text": "[Your team] helps complete the form and goes to insurers."
+      },
+      {
+       "title": "Compare and sign",
+       "text": "See limits, excess and exclusions side by side, then decide."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What professionals say",
+     "text": "Add 2-3 short quotes from consultants or firms you insure, with first name and profession.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much cover do I need?",
+       "text": "Often set by your contracts or professional body. We help you read those requirements."
+      },
+      {
+       "title": "What is a retroactive date?",
+       "text": "The date from which past work is covered. Keeping it unbroken matters when you switch."
+      },
+      {
+       "title": "Do you cover my profession?",
+       "text": "We arrange cover for [your professions]. Ask if yours is not listed."
+      },
+      {
+       "title": "Can I get a certificate quickly?",
+       "text": "Once cover is bound, [your certificate turnaround]."
+      },
+      {
+       "title": "Are you authorised?",
+       "text": "[Your licence or regulatory details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Send your contract and ask",
+     "text": "There is no obligation. [Your team] replies [within 1 working day].",
+     "button": "Get my PI quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a professional indemnity quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my PI quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance.property_insurance": [
+  {
+   "key": "property_quote",
+   "goal": "Get a property insurance quote",
+   "title": "Home, landlord and commercial property insurance | [Your business]",
+   "description": "Buildings and contents cover for homeowners, landlords and small commercial premises, with rebuild values checked. Send your property details for a quote.",
+   "thanks": "Thanks. We have your property details. [Your team] will reply [within 1 working day] with a quote or a few questions about construction, occupancy and rebuild value. Nothing starts until you accept.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your building insured for what it would cost to rebuild",
+     "text": "For homeowners, landlords and owners of shops or small offices. Send your property details and get cover with the rebuild value and exclusions explained. No obligation.",
+     "button": "Get my property quote"
+    },
+    {
+     "type": "text",
+     "heading": "Property claims often pay less than people expect",
+     "text": "If the sum insured is below the real rebuild cost, a claim can be reduced. Many owners still use a figure from years ago.\n\nLandlords also find that empty periods, tenant types or flat roofs were never declared, and the insurer points to it after a leak or fire."
+    },
+    {
+     "type": "features",
+     "heading": "What we check for you",
+     "items": [
+      {
+       "title": "Rebuild value, not market value",
+       "text": "We explain the difference and help you set a sum insured that fits."
+      },
+      {
+       "title": "Occupancy declared properly",
+       "text": "Owner-occupied, let, empty or mixed use, each described the way insurers need."
+      },
+      {
+       "title": "Landlord extras explained",
+       "text": "Loss of rent, malicious damage by tenants and liability set out clearly."
+      },
+      {
+       "title": "Several properties, one schedule",
+       "text": "Portfolio landlords can see every address and renewal in one place."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send property details",
+       "text": "Address, type, construction, use and current renewal date."
+      },
+      {
+       "title": "We compare",
+       "text": "[Your team] checks the details insurers need and gathers terms."
+      },
+      {
+       "title": "Choose your cover",
+       "text": "Compare in writing and confirm. Cover starts on your chosen date."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What property owners say",
+     "text": "Add 2-3 short quotes from homeowners or landlords, with first name and town, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do I know my rebuild value?",
+       "text": "A survey or rebuild cost calculator helps. We can point you to [your recommended method]."
+      },
+      {
+       "title": "Do you insure empty properties?",
+       "text": "Unoccupied property needs special terms. Tell us how long it will be empty."
+      },
+      {
+       "title": "Can I insure several rentals together?",
+       "text": "Yes, ask about a portfolio policy."
+      },
+      {
+       "title": "What about flood risk areas?",
+       "text": "Options depend on location and insurer. Send the address and we check."
+      },
+      {
+       "title": "Are you authorised?",
+       "text": "[Your licence or regulatory details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check your cover before a claim does",
+     "text": "There is no obligation to switch. [Your team] replies [within 1 working day].",
+     "button": "Get my property quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a property insurance quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my property quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance.reinsurance": [
+  {
+   "key": "treaty_discussion",
+   "goal": "Request a reinsurance discussion",
+   "title": "Reinsurance capacity for insurers and MGAs | [Your business]",
+   "description": "Treaty and facultative reinsurance for regional insurers, MGAs and captives. Share your programme outline and arrange a discussion with [your reinsurance team].",
+   "thanks": "Thanks. [Your reinsurance team] will review the outline you sent and reply [within 2 working days] to propose a call and list the data needed for a submission. Nothing is binding at this stage.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Capacity and structure that fit your book",
+     "text": "For underwriting, finance and capital managers at insurers, MGAs and captives. Share your programme outline and we arrange a discussion on structure and capacity. No obligation.",
+     "button": "Request a discussion"
+    },
+    {
+     "type": "text",
+     "heading": "Renewal season leaves little room to think",
+     "text": "Treaty renewals come with tight deadlines, changing appetite and data requests that pull your team away from underwriting. Placement terms can shift late.\n\nSmaller carriers and MGAs often find it hard to get attention for a facultative risk that sits just outside their treaty."
+    },
+    {
+     "type": "features",
+     "heading": "How we work with cedants",
+     "items": [
+      {
+       "title": "Structure before price",
+       "text": "We look at your retention, volatility and capital needs before proposing quota share or excess of loss."
+      },
+      {
+       "title": "Submission data prepared with you",
+       "text": "Bordereaux, loss triangles and exposure data organised in the format markets ask for."
+      },
+      {
+       "title": "Facultative support",
+       "text": "Single large risks placed outside the treaty when your appetite stops."
+      },
+      {
+       "title": "Clear wording review",
+       "text": "Clauses compared year on year so changes do not slip through."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Share your outline",
+       "text": "Lines of business, territories, current structure and renewal date."
+      },
+      {
+       "title": "Discuss structure",
+       "text": "[Your reinsurance team] meets your team to agree objectives and data needs."
+      },
+      {
+       "title": "Receive terms",
+       "text": "You get proposed structures and terms in writing to decide on."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What cedants say",
+     "text": "Add 2-3 short quotes from client underwriters or CFOs, with role and company type, only where they agree to be named.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who do you work with?",
+       "text": "[Your client types and regions]."
+      },
+      {
+       "title": "What data do you need?",
+       "text": "Typically premium and loss history, exposure data and current wordings. We send a checklist."
+      },
+      {
+       "title": "Can you help with one facultative risk?",
+       "text": "Yes, send the risk details and timing."
+      },
+      {
+       "title": "How are you paid?",
+       "text": "[Your brokerage or fee terms]."
+      },
+      {
+       "title": "Are you licensed?",
+       "text": "[Your licence or regulatory details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start early, keep options open",
+     "text": "A first discussion is free and non-binding. [Your reinsurance team] replies [within 2 working days].",
+     "button": "Request a discussion"
+    },
+    {
+     "type": "form",
+     "heading": "Request a reinsurance discussion",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request a discussion",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance.takaful_insurance": [
+  {
+   "key": "takaful_plan",
+   "goal": "Get a takaful plan quote",
+   "title": "Takaful cover for families and businesses | [Your business]",
+   "description": "Shariah-compliant family and general takaful, with contributions, surplus sharing and the Shariah board explained. Send your needs and get a plan to compare.",
+   "thanks": "Thanks. [Your team] will contact you [within 1 working day] to understand your needs and send plan details, including how contributions and any surplus are handled. You are not committed to anything.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Protection that fits your faith and your family",
+     "text": "For families and businesses looking for takaful instead of conventional insurance. Tell us what you want to protect and we explain the plans available. No obligation.",
+     "button": "Get my takaful quote"
+    },
+    {
+     "type": "text",
+     "heading": "It is hard to know what you are joining",
+     "text": "Many people want takaful but get little explanation of wakalah fees, the risk fund or how a surplus is shared. The brochure says compliant, and that is all.\n\nAnd when you compare with conventional cover, it is not clear whether the protection is the same."
+    },
+    {
+     "type": "features",
+     "heading": "What we explain clearly",
+     "items": [
+      {
+       "title": "How your contribution is used",
+       "text": "Wakalah or mudarabah fees and the participants' risk fund set out in plain words."
+      },
+      {
+       "title": "Surplus sharing",
+       "text": "How any surplus is handled under the operator's rules, as written in the plan."
+      },
+      {
+       "title": "Shariah governance",
+       "text": "Who reviews the plan: [your Shariah board details]."
+      },
+      {
+       "title": "Family and general plans",
+       "text": "Family takaful, motor, home and business cover compared in one conversation."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your needs",
+       "text": "Who or what you want to protect and any plan you hold today."
+      },
+      {
+       "title": "We explain the options",
+       "text": "[Your team] shares plan details and answers your questions."
+      },
+      {
+       "title": "Join when ready",
+       "text": "You decide in writing. Cover starts on the date confirmed by the operator."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What participants say",
+     "text": "Add 2-3 short quotes from participants about how you explained takaful, with first name and town, and your Shariah board approval details.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is takaful different?",
+       "text": "Participants contribute to a shared fund to help each other. We explain the model used by each plan."
+      },
+      {
+       "title": "Is the surplus guaranteed?",
+       "text": "No. Any surplus depends on claims and the fund rules. We show you the plan wording."
+      },
+      {
+       "title": "Who approves the plans?",
+       "text": "[Your Shariah board details]."
+      },
+      {
+       "title": "Can my business use takaful?",
+       "text": "Yes, general takaful plans are available for [your business cover types]."
+      },
+      {
+       "title": "Are you licensed?",
+       "text": "[Your licence or regulatory details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask your questions first",
+     "text": "There is no obligation to join. [Your team] replies [within 1 working day].",
+     "button": "Get my takaful quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a takaful plan quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my takaful quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance.travel_insurance": [
+  {
+   "key": "travel_quote",
+   "goal": "Get a travel insurance quote",
+   "title": "Travel insurance for trips, families and business travel | [Your business]",
+   "description": "Single-trip, annual and business travel cover with medical, cancellation and baggage limits explained. Send your trip details for a quote.",
+   "thanks": "Thanks. We have your trip details. [Your team] will send your quote [within 1 working day], or call if we need to check activities or medical questions. Cover starts only when you buy.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Travel without worrying about what could go wrong",
+     "text": "For holidaymakers, families and business travellers. Send your trip dates and destination and get cover with the limits explained before you pay. No obligation.",
+     "button": "Get my travel quote"
+    },
+    {
+     "type": "text",
+     "heading": "Cheap travel cover can leave you short",
+     "text": "Medical limits, cancellation reasons and activity exclusions vary widely, and the small print is easy to skip at checkout.\n\nExisting medical conditions, a ski day or a business laptop can fall outside a basic policy without you knowing."
+    },
+    {
+     "type": "features",
+     "heading": "What you get when you ask us",
+     "items": [
+      {
+       "title": "Limits you can compare",
+       "text": "Medical, cancellation, baggage and excess shown side by side."
+      },
+      {
+       "title": "Activities declared",
+       "text": "Skiing, diving or trekking checked against the policy before you go."
+      },
+      {
+       "title": "Medical questions handled honestly",
+       "text": "We tell you what insurers ask about existing conditions and how it affects cover."
+      },
+      {
+       "title": "Business trips covered properly",
+       "text": "Work equipment, colleagues and frequent trips quoted on an annual basis."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your trip details",
+       "text": "Destination, dates, travellers and any activities planned."
+      },
+      {
+       "title": "We compare cover",
+       "text": "[Your team] gathers quotes and checks the limits."
+      },
+      {
+       "title": "Buy and travel",
+       "text": "Choose a policy and get your documents by email."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What travellers say",
+     "text": "Add 2-3 short quotes from travellers about how you helped before or during a trip, with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "When should I buy?",
+       "text": "As soon as you book, so cancellation cover applies from the start."
+      },
+      {
+       "title": "Are existing medical conditions covered?",
+       "text": "It depends on the insurer and what you declare. We explain your options."
+      },
+      {
+       "title": "Single trip or annual?",
+       "text": "If you travel often, annual cover may suit you. We show both."
+      },
+      {
+       "title": "What if something happens abroad?",
+       "text": "Each policy has an emergency line. [Your support process]."
+      },
+      {
+       "title": "Are you authorised?",
+       "text": "[Your licence or regulatory details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Sort cover before you fly",
+     "text": "Asking is free. [Your team] replies [within 1 working day].",
+     "button": "Get my travel quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a travel insurance quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my travel quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance_services.actuarial_consulting": [
+  {
+   "key": "actuarial_scope",
+   "goal": "Scope an actuarial project",
+   "title": "Actuarial consulting for insurers, pension schemes and employers | [Your business]",
+   "description": "Reserving, pricing, capital and employee benefit valuations. Share your project outline and get a scope, timeline and fee proposal.",
+   "thanks": "Thanks. [Your actuarial team] will review your outline and reply [within 2 working days] to arrange a scoping call and list the data we would need. No engagement starts without a signed letter.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Numbers your board and regulator can rely on",
+     "text": "For CFOs, chief risk officers and HR leaders at insurers, MGAs, pension schemes and employers. Share your project outline and get a clear scope and fee proposal. No obligation.",
+     "button": "Scope my project"
+    },
+    {
+     "type": "text",
+     "heading": "Actuarial work often arrives late and unclear",
+     "text": "Reports land days before the board meeting, full of method notes nobody can explain to the directors. Questions go back and forth and the deadline slips.\n\nSmaller firms struggle to get attention from large consultancies for reserving reviews or valuations that are urgent for them."
+    },
+    {
+     "type": "features",
+     "heading": "How we run actuarial projects",
+     "items": [
+      {
+       "title": "Scope agreed up front",
+       "text": "Deliverables, data and deadlines fixed before work starts."
+      },
+      {
+       "title": "Methods explained for the board",
+       "text": "Short summaries alongside the technical report, written for directors."
+      },
+      {
+       "title": "Data checks early",
+       "text": "We flag gaps in claims or member data at the start, not the end."
+      },
+      {
+       "title": "Work covered",
+       "text": "Reserving, pricing, capital modelling, IFRS 17 and employee benefit valuations, as [your service list]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Share your outline",
+       "text": "The work needed, deadline and the data you hold."
+      },
+      {
+       "title": "Scoping call",
+       "text": "[Your actuarial team] agrees deliverables, timing and fee."
+      },
+      {
+       "title": "Delivery and walkthrough",
+       "text": "You receive the report and a walkthrough for your team or board."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 short quotes from CFOs or risk heads, with role and company type, and [your qualifications] as held by named staff.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a project cost?",
+       "text": "Fees depend on scope and data quality. We send a fixed or capped proposal after the scoping call."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "It depends on the work. We agree a timeline in the scope."
+      },
+      {
+       "title": "Who signs the report?",
+       "text": "[Your qualifications] of the responsible actuary."
+      },
+      {
+       "title": "Do you work with smaller firms?",
+       "text": "Yes, [your client types]."
+      },
+      {
+       "title": "How do you protect our data?",
+       "text": "[Your data security arrangements]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A scope costs you nothing",
+     "text": "Send your outline now. [Your actuarial team] replies [within 2 working days] and you decide after seeing the proposal.",
+     "button": "Scope my project"
+    },
+    {
+     "type": "form",
+     "heading": "Scope your actuarial project",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Scope my project",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance_services.claims_management": [
+  {
+   "key": "claims_help",
+   "goal": "Get help with a claim",
+   "title": "Help managing your insurance claim | [Your business]",
+   "description": "Support with preparing, submitting and following up insurance claims for homes and businesses. Tell us what happened and get a call back.",
+   "thanks": "Thanks. [Your claims team] will contact you [within 1 working day] to understand what happened, which policy applies and what evidence to gather. You are not committed until you agree terms in writing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your claim moving, without doing it alone",
+     "text": "For homeowners and businesses dealing with fire, flood, theft or business interruption claims. Tell us what happened and we explain how we can help. No obligation.",
+     "button": "Get claim help"
+    },
+    {
+     "type": "text",
+     "heading": "Claims are slow and confusing",
+     "text": "After a loss you are asked for documents, estimates and statements while trying to keep your home or business running. Every reply from the insurer raises new questions.\n\nYou may not know what the policy actually covers, or whether the first offer reflects the full loss."
+    },
+    {
+     "type": "features",
+     "heading": "How we help with your claim",
+     "items": [
+      {
+       "title": "Policy read for you",
+       "text": "We explain which sections apply and what the insurer needs to see."
+      },
+      {
+       "title": "Evidence organised",
+       "text": "Photos, invoices, estimates and loss records gathered in one file."
+      },
+      {
+       "title": "One point of contact",
+       "text": "[Your claims team] follows up with the insurer and adjuster so you do not chase."
+      },
+      {
+       "title": "Clear updates",
+       "text": "You know where the claim stands at every step."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us what happened",
+       "text": "Use the form to describe the loss, date and your insurer."
+      },
+      {
+       "title": "We review your case",
+       "text": "[Your claims team] reads the policy and explains your options and our fees."
+      },
+      {
+       "title": "We manage the claim",
+       "text": "Once you agree, we prepare and follow up the claim with you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 short quotes from people you helped, with first name and type of claim, only with their permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee arrangement]. We explain it in writing before you agree."
+      },
+      {
+       "title": "Can you guarantee a payout?",
+       "text": "No. The insurer decides. We help you present your claim clearly and fully."
+      },
+      {
+       "title": "Is it too late to get help?",
+       "text": "Tell us the dates. It is often possible to help with claims already in progress."
+      },
+      {
+       "title": "What areas do you cover?",
+       "text": "We work with clients in [your area]."
+      },
+      {
+       "title": "Are you regulated?",
+       "text": "[Your licence or regulatory details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talk to us before you reply to the insurer",
+     "text": "There is no obligation. [Your claims team] replies [within 1 working day].",
+     "button": "Get claim help"
+    },
+    {
+     "type": "form",
+     "heading": "Get help with your claim",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get claim help",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance_services.insurance_brokerage": [
+  {
+   "key": "broker_review",
+   "goal": "Book an insurance review",
+   "title": "Independent insurance broker for businesses and families | [Your business]",
+   "description": "One broker for your business, property, vehicles and personal cover. Book a review and see your options from [your insurer panel].",
+   "thanks": "Thanks. [Your broker] will contact you [within 1 working day] to book your review and ask for your current schedules. You are under no obligation to move anything.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "One broker who knows all your cover",
+     "text": "For business owners and families tired of handling several insurers alone. Book a review and we compare your cover across [your insurer panel]. No obligation.",
+     "button": "Book my review"
+    },
+    {
+     "type": "text",
+     "heading": "Doing it yourself takes too long",
+     "text": "Each renewal means hours of forms and calls, and the cheapest quote online rarely explains what it leaves out.\n\nWhen something goes wrong, you are on hold with a call centre instead of talking to someone who knows your situation."
+    },
+    {
+     "type": "features",
+     "heading": "Why work with a broker",
+     "items": [
+      {
+       "title": "Market access",
+       "text": "We ask insurers you may not reach directly, including [your insurer panel]."
+      },
+      {
+       "title": "Your cover in one review",
+       "text": "Business, property, vehicle and personal policies checked together."
+      },
+      {
+       "title": "Someone on your side at claim time",
+       "text": "[Your broker] helps you report and follow up claims."
+      },
+      {
+       "title": "Renewal reminders and checks",
+       "text": "We review each renewal before it rolls over."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book your review",
+       "text": "Send the form and tell us which policies you hold."
+      },
+      {
+       "title": "We review and compare",
+       "text": "[Your broker] checks your schedules and goes to market."
+      },
+      {
+       "title": "Decide with us",
+       "text": "You get options in writing and choose what to change."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 short quotes from clients, with first name and business or town, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How are brokers paid?",
+       "text": "[Your commission or fee arrangement]. We tell you before you buy."
+      },
+      {
+       "title": "Will you always find a cheaper price?",
+       "text": "Not always. Sometimes your current cover is the best fit and we will say so."
+      },
+      {
+       "title": "Which insurers do you work with?",
+       "text": "[Your insurer panel]."
+      },
+      {
+       "title": "Do you handle claims?",
+       "text": "Yes, we support clients through claims. [Your claims process]."
+      },
+      {
+       "title": "Are you authorised?",
+       "text": "[Your licence or regulatory details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A review, not a hard sell",
+     "text": "Booking is free and without obligation. [Your broker] replies [within 1 working day].",
+     "button": "Book my review"
+    },
+    {
+     "type": "form",
+     "heading": "Book your insurance review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance_services.insurance_technology_insurtech": [
+  {
+   "key": "insurtech_demo",
+   "goal": "Book a platform demo",
+   "title": "Insurance software for brokers, MGAs and insurers | [Your business]",
+   "description": "Quote, bind, policy admin and claims tools for insurance teams. Book a demo on your own product and workflow.",
+   "thanks": "Thanks. [Your solutions team] will reply [within 1 working day] to book a demo and ask which product lines and systems you use today. No commitment, no contract at this stage.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Quote and bind in minutes, not days of email",
+     "text": "For heads of operations, underwriting and IT at brokers, MGAs and insurers. Book a demo built around one of your products. No obligation.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Your team runs on spreadsheets and inboxes",
+     "text": "Rating sits in spreadsheets, submissions arrive by email and bordereaux are rebuilt by hand each month. One person leaving can stop a product.\n\nNew products take months because every change needs IT, and reporting to capacity providers is always late."
+    },
+    {
+     "type": "features",
+     "heading": "What the platform does",
+     "items": [
+      {
+       "title": "Rating and rules you control",
+       "text": "Underwriters change rates and referral rules without waiting for a release."
+      },
+      {
+       "title": "Quote, bind and documents in one flow",
+       "text": "Brokers get quotes and policy documents from one screen."
+      },
+      {
+       "title": "Bordereaux built automatically",
+       "text": "Monthly reports for capacity providers generated from live data."
+      },
+      {
+       "title": "Connects to your systems",
+       "text": "APIs for your CRM, accounts and payment tools, as [your integration list]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a demo",
+       "text": "Tell us your product lines and current systems."
+      },
+      {
+       "title": "See your product",
+       "text": "[Your solutions team] shows the platform set up on a sample of your product."
+      },
+      {
+       "title": "Plan a pilot",
+       "text": "Agree scope, timeline and cost in writing if it fits."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What insurance teams say",
+     "text": "Add 2-3 short quotes from client operations or underwriting leads, with role and company type, and any case notes they allow you to publish.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long does setup take?",
+       "text": "It depends on product complexity. We give an estimate after the demo."
+      },
+      {
+       "title": "How is it priced?",
+       "text": "[Your pricing model]. We quote after understanding your volumes."
+      },
+      {
+       "title": "Where is data hosted?",
+       "text": "[Your hosting and security details]."
+      },
+      {
+       "title": "Can we keep our current systems?",
+       "text": "Yes, the platform connects through APIs. We check your systems in the demo."
+      },
+      {
+       "title": "Do you support our regulator's rules?",
+       "text": "[Your compliance support details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it on your own product",
+     "text": "A demo is free and non-binding. [Your solutions team] replies [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a platform demo",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance_services.insurance_underwriting": [
+  {
+   "key": "submit_risk",
+   "goal": "Submit a risk for underwriting",
+   "title": "Underwriting capacity for brokers | [Your business]",
+   "description": "Specialist underwriting for brokers placing [your classes of business]. Submit a risk and get a decision or questions from an underwriter.",
+   "thanks": "Thanks. [Your underwriting team] has your submission and will reply [within 2 working days] with a quote, a decline with reasons, or questions. Nothing is bound until confirmed in writing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A clear underwriting answer on your client's risk",
+     "text": "For brokers placing [your classes of business]. Submit the risk and an underwriter reviews it, not a call centre. No obligation.",
+     "button": "Submit my risk"
+    },
+    {
+     "type": "text",
+     "heading": "Submissions disappear into a queue",
+     "text": "You send a risk and hear nothing for a week, then a decline with no reason. Your client is waiting and the renewal date is close.\n\nAppetite guides are vague, so you do not know whether to submit at all."
+    },
+    {
+     "type": "features",
+     "heading": "How we work with brokers",
+     "items": [
+      {
+       "title": "Clear appetite",
+       "text": "We publish the risks we want and the ones we decline, as [your appetite guide]."
+      },
+      {
+       "title": "Underwriter contact",
+       "text": "You speak to the person deciding, not a general inbox."
+      },
+      {
+       "title": "Reasons, not just declines",
+       "text": "If we cannot quote, we say why so you can place it elsewhere."
+      },
+      {
+       "title": "Referrals answered quickly",
+       "text": "Mid-term changes and endorsements handled by the same team."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Submit the risk",
+       "text": "Send the form with the class, client details and renewal date."
+      },
+      {
+       "title": "Underwriter review",
+       "text": "[Your underwriting team] reviews and asks any questions."
+      },
+      {
+       "title": "Quote or decision",
+       "text": "You get terms or a reasoned decline in writing."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What brokers say",
+     "text": "Add 2-3 short quotes from brokers you work with, with name, firm and region, only with their permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which classes do you write?",
+       "text": "[Your classes of business]."
+      },
+      {
+       "title": "Do you need an agency agreement?",
+       "text": "[Your broker onboarding terms]."
+      },
+      {
+       "title": "How fast do you quote?",
+       "text": "[Your typical turnaround] for complete submissions."
+      },
+      {
+       "title": "Who provides the capacity?",
+       "text": "[Your capacity providers]."
+      },
+      {
+       "title": "Are you authorised?",
+       "text": "[Your licence or regulatory details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Send the risk and get an answer",
+     "text": "Submitting is free. [Your underwriting team] replies [within 2 working days].",
+     "button": "Submit my risk"
+    },
+    {
+     "type": "form",
+     "heading": "Submit a risk for underwriting",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Submit my risk",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "insurance_12.insurance_services.risk_assessment": [
+  {
+   "key": "risk_assessment",
+   "goal": "Book a risk assessment",
+   "title": "Business risk assessment and loss prevention | [Your business]",
+   "description": "On-site and remote risk assessments for fire, security, health and safety and business continuity. Book an assessment and get a clear action plan.",
+   "thanks": "Thanks. [Your risk consultant] will contact you [within 2 working days] to agree the scope, site visit date and documents needed. You are not committed until you accept the proposal.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know your biggest risks before your insurer does",
+     "text": "For owners, operations and facilities managers who want fewer losses and smoother renewals. Book an assessment and get a ranked action plan. No obligation.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Insurer surveys arrive with long lists",
+     "text": "After a survey you get recommendations with deadlines but no sense of which matter most or what they will cost to fix.\n\nAnd risks like a single supplier, an old electrical system or no continuity plan stay hidden until something stops the business."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Site review",
+       "text": "Fire, security, storage and housekeeping checked in person."
+      },
+      {
+       "title": "Ranked action plan",
+       "text": "Each risk scored by likelihood and impact, with practical fixes."
+      },
+      {
+       "title": "Insurer requirements decoded",
+       "text": "We explain survey recommendations and help you plan responses."
+      },
+      {
+       "title": "Continuity planning",
+       "text": "A simple plan for what happens if a key site, system or supplier fails."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book an assessment",
+       "text": "Tell us about your site and what prompted the request."
+      },
+      {
+       "title": "Assessment",
+       "text": "[Your risk consultant] visits or reviews remotely and gathers information."
+      },
+      {
+       "title": "Action plan",
+       "text": "You receive a written report and a walkthrough of priorities."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 short quotes from facilities or operations managers, with role and industry, and [your qualifications] held by your consultants.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "[Your fee terms]. We send a proposal before any work starts."
+      },
+      {
+       "title": "How long does a visit take?",
+       "text": "It depends on site size. We agree it in the scope."
+      },
+      {
+       "title": "Will this lower my premium?",
+       "text": "We cannot promise that. Insurers decide pricing, but a clear plan helps your renewal conversation."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[Your area]."
+      },
+      {
+       "title": "Who carries out the work?",
+       "text": "Consultants with [your qualifications]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with a conversation",
+     "text": "Booking is free and non-binding. [Your risk consultant] replies [within 2 working days].",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book your risk assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

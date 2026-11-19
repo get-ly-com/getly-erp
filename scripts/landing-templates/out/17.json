@@ -1,0 +1,4486 @@
+{
+ "marketing_17.advertising.advertising_agencies": [
+  {
+   "key": "campaign_proposal",
+   "goal": "Request a campaign proposal",
+   "title": "Advertising that brings in customers, not just impressions",
+   "description": "An advertising agency for small and mid-size businesses. Tell us your goal and budget and get a campaign proposal with channels, creative direction and a clear way to measure results.",
+   "thanks": "Thanks. We will read your brief and reply [within 1 working day] to set up a short call. After that call you get a written campaign proposal with suggested channels, a creative idea and how we would measure results. No cost and no obligation.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Ads that bring in paying customers you can count",
+     "text": "For owners and marketing leads who want a campaign planned around sales, not awards. Send your goal and rough budget and get a proposal before you commit to anything.",
+     "button": "Get my campaign proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Why advertising often feels like money down a drain",
+     "text": "You have paid for ads before and could not tell which ones sold anything. The report showed reach and clicks, but your till looked the same.\n\nBig agencies treat a small budget like a favour, and freelancers can design an ad but not plan where it should run. You end up stitching it together yourself."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from a campaign built around your sales",
+     "items": [
+      {
+       "title": "A plan tied to your numbers",
+       "text": "We start from your average sale and margin, then work back to what each channel has to deliver to pay for itself."
+      },
+      {
+       "title": "One idea across every channel",
+       "text": "The same message and look runs on social, search, print or radio, so people recognise you the second time they see you."
+      },
+      {
+       "title": "Results you can trace",
+       "text": "Tracking links, call numbers and offer codes show which ad brought which enquiry."
+      },
+      {
+       "title": "Spend that moves to what works",
+       "text": "We review results [every month] and shift budget away from ads that are not pulling their weight."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your brief",
+       "text": "Tell us what you sell, who buys it and the budget range you have in mind."
+      },
+      {
+       "title": "Get your proposal",
+       "text": "We call to fill the gaps, then send channels, a creative idea and the measures we will report on."
+      },
+      {
+       "title": "Launch and review",
+       "text": "Once you approve, we produce and run the ads and report back on enquiries and sales."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add 2-3 short case notes from local clients with the goal, the channels used and what changed, plus a few examples of the ads themselves.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What budget do I need?",
+       "text": "It depends on your market and goal. Many of our clients start from [your typical starting budget]. We will tell you honestly if a budget is too small to test properly."
+      },
+      {
+       "title": "Do you charge for the proposal?",
+       "text": "No. The first call and written proposal are free and you are under no obligation."
+      },
+      {
+       "title": "How do you charge after that?",
+       "text": "We work on [your fee model, for example a monthly retainer or a project fee], and media spend is shown separately so you see where every amount goes."
+      },
+      {
+       "title": "How soon would ads go live?",
+       "text": "Usually [your typical timeline] after you approve the proposal, depending on how much creative we need to make."
+      },
+      {
+       "title": "Can I keep my in-house designer?",
+       "text": "Yes. We can plan and buy media around work your team produces."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs nothing",
+     "text": "Send your brief and we reply [within 1 working day]. The proposal is free, and you decide afterwards whether to go ahead.",
+     "button": "Get my campaign proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Get a campaign proposal for your business",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my campaign proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.advertising.creative_agencies": [
+  {
+   "key": "creative_brief",
+   "goal": "Book a creative brief call",
+   "title": "Brand and campaign creative that people remember",
+   "description": "A creative agency for growing businesses. Book a brief call and get ideas for a brand, campaign or launch that look like you and give people a reason to choose you.",
+   "thanks": "Thanks for your brief. We reply [within 1 working day] to book a call with the creative lead. After the call we send a short summary of the problem as we understand it and how we would approach it, with time and cost ranges.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Creative that makes people stop, look and pick you",
+     "text": "For businesses whose brand or ads look like everyone else's. Book a brief call with a creative lead and leave with a clear direction, not a sales pitch.",
+     "button": "Book my brief call"
+    },
+    {
+     "type": "text",
+     "heading": "When your brand blends into the crowd",
+     "text": "Your logo, your ads and your website were made at different times by different people, and it shows. Customers cannot tell you apart from the shop down the road.\n\nYou have tried templates and quick fixes, but they look like templates. And a full rebrand from a big agency feels out of reach."
+    },
+    {
+     "type": "features",
+     "heading": "What a creative partner adds",
+     "items": [
+      {
+       "title": "A clear idea behind every piece",
+       "text": "We find the one thing you want people to feel about you and build the words and visuals from it."
+      },
+      {
+       "title": "A look you can reuse",
+       "text": "You get templates and a simple style guide so your team can make new posts and flyers that still look like you."
+      },
+      {
+       "title": "Work tested before launch",
+       "text": "We show concepts to a few real customers or staff before we finish them, so you do not bet on a hunch."
+      },
+      {
+       "title": "Files ready for every channel",
+       "text": "Print, web, social and signage versions delivered in the right sizes and formats."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your brief",
+       "text": "Tell us what you want to change and what is not working today."
+      },
+      {
+       "title": "Talk it through",
+       "text": "On a call we dig into your customers and competitors, then send a short direction note with ranges."
+      },
+      {
+       "title": "See concepts",
+       "text": "Once you approve, we present concepts, refine the one you choose and hand over finished files."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add before-and-after examples of brand or campaign work, with a line from each client about what the new look changed for them.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need a full rebrand?",
+       "text": "Not always. Sometimes a sharper message and consistent templates are enough. We will say so if that is the case."
+      },
+      {
+       "title": "How many concepts do I see?",
+       "text": "Usually [your number of concepts] at first, then rounds of changes on the one you choose, as set out in the proposal."
+      },
+      {
+       "title": "Who owns the work?",
+       "text": "Ownership terms are in [your contract]. Clients usually own final artwork once it is paid for."
+      },
+      {
+       "title": "How long does a project take?",
+       "text": "Typical projects run [your typical timeline], depending on scope and how quickly feedback comes back."
+      },
+      {
+       "title": "Can you work with our printer or web developer?",
+       "text": "Yes. We supply files to their specs and can talk to them directly."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call, not a commitment",
+     "text": "The brief call is free and you are under no obligation. We reply [within 1 working day] to find a time.",
+     "button": "Book my brief call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a creative brief call",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my brief call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.advertising.digital_advertising": [
+  {
+   "key": "ad_account_audit",
+   "goal": "Request a free ad account audit",
+   "title": "Paid social and display ads that pay for themselves",
+   "description": "Digital advertising for small and mid-size businesses on social, display and video. Request an audit of your current ad accounts and see where the spend is leaking.",
+   "thanks": "Thanks. We will ask for view-only access to your ad accounts by email [within 1 working day]. You then get a written audit showing wasted spend, tracking gaps and the first changes we would make. It is yours to keep, whether or not you hire us.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stop paying for ad clicks that never buy",
+     "text": "For businesses spending on Meta, Google display, TikTok or YouTube ads without clear returns. Get a written audit of your accounts, view-only access, nothing changed without your say.",
+     "button": "Get my ad audit"
+    },
+    {
+     "type": "text",
+     "heading": "Where digital ad money usually goes missing",
+     "text": "You boost posts and run campaigns, but the dashboard shows reach and clicks while sales stay flat. You cannot tell which ad is working.\n\nThe platforms make it easy to spend and hard to see what you got. Tracking breaks quietly, audiences overlap, and the same people see your ad again and again."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when someone watches your ads properly",
+     "items": [
+      {
+       "title": "Tracking you can trust",
+       "text": "We check your pixel, conversion events and offline sales import so the numbers reflect real orders and leads."
+      },
+      {
+       "title": "Audiences that match buyers",
+       "text": "We build audiences from your customer list, site visitors and lookalikes instead of broad interest guesses."
+      },
+      {
+       "title": "Creative that is tested, not guessed",
+       "text": "Several hooks and formats run side by side and losing ads are switched off quickly."
+      },
+      {
+       "title": "Spend tied to cost per sale",
+       "text": "Budgets follow the cost per lead or sale you can afford, not the reach the platform suggests."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the audit",
+       "text": "Send the form and tell us which platforms you use."
+      },
+      {
+       "title": "Share view-only access",
+       "text": "We review the account and send a written audit with the problems and first fixes."
+      },
+      {
+       "title": "Decide next steps",
+       "text": "Fix it yourself with the audit, or have us run the accounts on a monthly plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add screenshots of real account results with client permission (cost per lead before and after), and 2-3 short quotes from clients with first name and business type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the audit really free?",
+       "text": "Yes. It is a written review you keep. There is no obligation to hire us."
+      },
+      {
+       "title": "Will you change anything in my account?",
+       "text": "No. We only ask for view-only access for the audit."
+      },
+      {
+       "title": "Which platforms do you cover?",
+       "text": "[Your platforms, for example Meta, Google display, YouTube, TikTok and LinkedIn]."
+      },
+      {
+       "title": "What is the minimum ad spend you work with?",
+       "text": "We work with budgets from [your minimum monthly spend]. Below that we will tell you honestly if testing is not practical."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model]. Ad spend is paid by you directly to the platform."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See the problems before you pay anyone",
+     "text": "The audit is free and view-only. We send it [within your audit turnaround] of getting access.",
+     "button": "Get my ad audit"
+    },
+    {
+     "type": "form",
+     "heading": "Get a free audit of your ad accounts",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my ad audit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.advertising.experiential_advertising": [
+  {
+   "key": "activation_concept",
+   "goal": "Request an event activation concept",
+   "title": "Brand activations and pop-ups people talk about",
+   "description": "Experiential advertising for brands that want to meet customers face to face: pop-ups, sampling, launches and stands. Request a concept for your next activation.",
+   "thanks": "Thanks. We reply [within 1 working day] to ask about dates, venue and audience. You then get a concept with a rough layout, staffing plan, how we would capture leads and a cost range.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "An activation people walk into, try and remember",
+     "text": "For brands planning a launch, sampling run, pop-up or trade show stand. Send your dates and audience and get a concept with costs before you book a thing.",
+     "button": "Get my activation concept"
+    },
+    {
+     "type": "text",
+     "heading": "Why most stands and pop-ups are forgotten by the car park",
+     "text": "You paid for space, a banner and a team handing out leaflets. People walked past, took a free pen and you never heard from them again.\n\nOrganising venues, permits, build, staff and stock eats weeks of your team's time, and afterwards nobody can say what it achieved."
+    },
+    {
+     "type": "features",
+     "heading": "What a well-run activation gives you",
+     "items": [
+      {
+       "title": "Something to do, not just look at",
+       "text": "We design a short hands-on moment around your product so visitors try it rather than walk by."
+      },
+      {
+       "title": "Leads you can follow up",
+       "text": "Every visitor interaction is captured on a tablet or QR form with consent, ready for your sales team the next day."
+      },
+      {
+       "title": "One team handling the logistics",
+       "text": "Venue, permits, build, branded staff, stock and breakdown run through one producer."
+      },
+      {
+       "title": "Content from the day",
+       "text": "Photos and short video are captured so the activation keeps working online afterwards."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your brief",
+       "text": "Tell us the dates, place or event, audience and what you want people to do."
+      },
+      {
+       "title": "Get the concept",
+       "text": "We send a layout, staffing and lead capture plan with a cost range."
+      },
+      {
+       "title": "Run the day",
+       "text": "Once approved, we produce, staff and run the activation, then send a lead list and recap."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Activations we have run",
+     "text": "Add photos and short clips from past activations, the brand and event they were for, and a quote from the client about the leads or sales that followed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How far ahead do we need to book?",
+       "text": "Ideally [your typical lead time]. Shorter timelines are sometimes possible depending on venue and build."
+      },
+      {
+       "title": "Do you handle permits and insurance?",
+       "text": "We arrange what the venue and local rules require, as set out in [your terms]. You will see each item in the quote."
+      },
+      {
+       "title": "Can you staff it?",
+       "text": "Yes, with briefed brand staff from [your staffing pool]. You can also add your own team."
+      },
+      {
+       "title": "What does an activation cost?",
+       "text": "It depends on size, build and staffing. The concept includes a cost range so you can decide before committing."
+      },
+      {
+       "title": "Do you travel?",
+       "text": "We work in [your area served]. Travel outside it is quoted separately."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A concept costs nothing",
+     "text": "You get a concept and cost range before any booking or deposit. We reply [within 1 working day].",
+     "button": "Get my activation concept"
+    },
+    {
+     "type": "form",
+     "heading": "Request a concept for your activation",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my activation concept",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.advertising.media_buying": [
+  {
+   "key": "media_plan",
+   "goal": "Request a media plan",
+   "title": "Media buying that gets more from every advertising pound",
+   "description": "Independent media planning and buying across TV, radio, outdoor, print and digital for businesses that want better rates and placements. Request a media plan.",
+   "thanks": "Thanks. We reply [within 1 working day] to confirm your audience, regions and dates. You then get a media plan with recommended placements, timings and rates, and how each one will be measured.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Better placements and fairer rates for the same budget",
+     "text": "For businesses booking ads across several channels. Share your audience and budget and get an independent media plan with rates before you sign anything.",
+     "button": "Get my media plan"
+    },
+    {
+     "type": "text",
+     "heading": "Buying media on your own is a weak position",
+     "text": "Media owners quote you rate card prices, then offer a discount that still leaves you paying more than bigger buyers. You have no easy way to check.\n\nEach channel sells itself as the answer, so the plan ends up shaped by whoever called last rather than by where your buyers actually are."
+    },
+    {
+     "type": "features",
+     "heading": "What an independent buyer does for you",
+     "items": [
+      {
+       "title": "Placements matched to your audience",
+       "text": "We pick stations, titles, sites and websites by who they actually reach, not by what is on offer this week."
+      },
+      {
+       "title": "Negotiated rates and added value",
+       "text": "We negotiate rates, positions and extra spots on your behalf and show you the rate card next to what you pay."
+      },
+      {
+       "title": "Flighting around your sales season",
+       "text": "Spend is weighted to the weeks your customers decide, not spread evenly across the year."
+      },
+      {
+       "title": "Post-campaign checks",
+       "text": "We confirm ads ran as booked and report on reach, response and any make-goods owed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your brief",
+       "text": "Tell us the audience, regions, dates and budget range."
+      },
+      {
+       "title": "Review the plan",
+       "text": "We send a plan with placements, rates and how each will be measured."
+      },
+      {
+       "title": "We book and verify",
+       "text": "Once approved, we book, chase proofs of airing and report after the campaign."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add 2-3 examples of plans you have run (anonymised if needed) showing channels used and the response, plus a quote from the client.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are you tied to any media owner?",
+       "text": "[Your position on independence]. We will always show the options we considered."
+      },
+      {
+       "title": "How do you get paid?",
+       "text": "[Your fee model, for example a fixed fee or a commission on spend], stated clearly in the plan."
+      },
+      {
+       "title": "What budget is worth planning?",
+       "text": "We usually work with budgets from [your minimum]. We will be honest if a smaller budget is better spent another way."
+      },
+      {
+       "title": "Can you buy just one channel?",
+       "text": "Yes. Some clients use us only for radio or outdoor."
+      },
+      {
+       "title": "How quickly can you book?",
+       "text": "Inventory depends on season. Booking [your typical lead time] ahead gives the best choice."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Compare before you commit",
+     "text": "The plan is free and you can use it to compare quotes. We reply [within 1 working day].",
+     "button": "Get my media plan"
+    },
+    {
+     "type": "form",
+     "heading": "Request a media plan for your campaign",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my media plan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.advertising.outdoor_advertising": [
+  {
+   "key": "site_availability",
+   "goal": "Check billboard and site availability",
+   "title": "Billboards and outdoor sites where your customers pass",
+   "description": "Outdoor advertising for local and regional businesses: billboards, street panels, transit and digital screens. Check which sites are free near your customers.",
+   "thanks": "Thanks. We reply [within 1 working day] with available sites near your area, photos and maps of each, the dates they are free and the cost for each option.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your ad on the road your customers drive every day",
+     "text": "For businesses that sell to people in a known area. Tell us where your customers are and see which billboards and screens are free, with photos and dates.",
+     "button": "Check sites near me"
+    },
+    {
+     "type": "text",
+     "heading": "Outdoor advertising is hard to buy well",
+     "text": "You see a billboard near your shop and wonder what it costs, who owns it and whether anyone looks at it. Getting a straight answer takes days of calls.\n\nThe sites you are offered are often the ones nobody else wanted, and nobody tells you how to design for a sign seen for a few seconds from a car."
+    },
+    {
+     "type": "features",
+     "heading": "What you get when we plan your outdoor",
+     "items": [
+      {
+       "title": "Sites picked by where buyers travel",
+       "text": "We map your customers' postcodes against routes, stations and shopping areas to shortlist sites."
+      },
+      {
+       "title": "Photos and maps before you book",
+       "text": "You see each site, which direction traffic faces and what is around it."
+      },
+      {
+       "title": "Designs made for a glance",
+       "text": "Large type, one message and a short web address or call number that fits a few seconds of attention."
+      },
+      {
+       "title": "Print, posting and proof",
+       "text": "We handle production and posting, then send photos of your ad on site."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your area",
+       "text": "Send your location, the customers you want and your dates."
+      },
+      {
+       "title": "Pick your sites",
+       "text": "We send available sites with photos, maps and costs."
+      },
+      {
+       "title": "Go live",
+       "text": "We print, post and send you proof photos once your ad is up."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Ads we have put up",
+     "text": "Add photos of client ads on your sites, with the business name and a line about the calls or visits that followed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long does a booking last?",
+       "text": "Most sites are booked by [your booking periods]. We will show the options for each site."
+      },
+      {
+       "title": "Do you design the ad?",
+       "text": "Yes, if you want. Design is quoted separately so you can use your own artwork if you have it."
+      },
+      {
+       "title": "Can I choose digital screens instead of paper?",
+       "text": "Yes, where available. Digital lets you change messages by time of day."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[Your area served]. We can source sites further out on request."
+      },
+      {
+       "title": "How will I know it worked?",
+       "text": "We suggest a unique offer code, web address or call number so you can count responses."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See what is free before you decide",
+     "text": "Checking availability is free with no obligation. We reply [within 1 working day] with sites and costs.",
+     "button": "Check sites near me"
+    },
+    {
+     "type": "form",
+     "heading": "Check outdoor sites near your customers",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Check sites near me",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.advertising.print_advertising": [
+  {
+   "key": "print_quote",
+   "goal": "Get a print ad quote",
+   "title": "Print ads, leaflets and inserts that get kept",
+   "description": "Print advertising for local businesses: newspaper and magazine ads, door drops, leaflets and inserts. Get a quote covering design, print and placement.",
+   "thanks": "Thanks. We reply [within 1 working day] with suggested titles or drop areas, sizes, quantities and a quote covering design, print and placement.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Print ads that bring calls, not trips to the recycling bin",
+     "text": "For local businesses using newspapers, magazines or door drops to reach nearby homes and firms. Get a quote covering design, print and placement in one go.",
+     "button": "Get my print quote"
+    },
+    {
+     "type": "text",
+     "heading": "Print still works, when it is done right",
+     "text": "You booked an ad in a local paper and heard nothing back. Or your leaflets went out and you never knew if they reached anyone.\n\nDesign, printing and booking space are often three separate suppliers, and the ad is squeezed to fit whatever space was cheapest."
+    },
+    {
+     "type": "features",
+     "heading": "What we do differently in print",
+     "items": [
+      {
+       "title": "Titles and areas chosen for your buyers",
+       "text": "We match papers, magazines and door-drop postcodes to where your customers actually live and work."
+      },
+      {
+       "title": "A layout built to be read",
+       "text": "One headline, a clear offer and a call to action that stands out on a busy page."
+      },
+      {
+       "title": "Design, print and booking in one quote",
+       "text": "You deal with one person from first draft to the day it lands."
+      },
+      {
+       "title": "A way to count replies",
+       "text": "Each run gets its own offer code or call number so you see which title paid off."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your details",
+       "text": "Tell us what you sell, your area and your budget range."
+      },
+      {
+       "title": "Approve the quote and proof",
+       "text": "We send options and a quote, then a proof to sign off."
+      },
+      {
+       "title": "It goes out",
+       "text": "We book the space or drop, print and send you copies or delivery reports."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add photos of real print ads and leaflets you made, with a short quote from each client about the response.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do people still read print?",
+       "text": "Many local audiences do, especially for trades, events and older buyers. We will tell you if your audience is better reached another way."
+      },
+      {
+       "title": "What sizes can you do?",
+       "text": "Anything from a small classified to full-page ads and leaflets, priced in the quote."
+      },
+      {
+       "title": "How long until it goes out?",
+       "text": "Usually [your typical timeline], depending on the title's deadlines."
+      },
+      {
+       "title": "Can you use my own artwork?",
+       "text": "Yes. We check it against the title's specs before booking."
+      },
+      {
+       "title": "Do you handle door drops?",
+       "text": "[Yes, in your area served] with delivery reports."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote is free",
+     "text": "You get a full quote and a proof before paying anything. We reply [within 1 working day].",
+     "button": "Get my print quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your print ad",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my print quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.advertising.radio_advertising": [
+  {
+   "key": "radio_plan",
+   "goal": "Request a radio ad plan",
+   "title": "Radio ads that people hear, remember and act on",
+   "description": "Radio advertising for local and regional businesses: scripts, voice, production and airtime booking. Request a plan with stations, times and a sample script idea.",
+   "thanks": "Thanks. We reply [within 1 working day] to talk about your audience and area. You then get a radio plan with stations, time slots, a script idea and airtime costs.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A radio ad your listeners still recall at the till",
+     "text": "For local businesses that want to reach drivers, workers and families in their area. Get a plan with stations, slots and a script idea before booking airtime.",
+     "button": "Get my radio plan"
+    },
+    {
+     "type": "text",
+     "heading": "Why so many radio ads go straight past",
+     "text": "You have heard ads that cram a web address, a phone number and five offers into half a minute. Nobody remembers any of it.\n\nBuying airtime alone is confusing: packages, slots and rates differ by station, and it is hard to know which listeners you are paying for."
+    },
+    {
+     "type": "features",
+     "heading": "What a good radio campaign needs",
+     "items": [
+      {
+       "title": "One message people can repeat",
+       "text": "A single offer and an easy name or web address, written to be heard, not read."
+      },
+      {
+       "title": "Slots when your buyers listen",
+       "text": "Breakfast, drive time or weekends chosen by when your customers are in the car or at work."
+      },
+      {
+       "title": "Voice and production handled",
+       "text": "We cast the voice, record, mix and deliver to each station's specs."
+      },
+      {
+       "title": "Enough frequency to stick",
+       "text": "We plan how often a listener hears it so the message lands without wasting spots."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your audience",
+       "text": "Send your area, offer and budget range."
+      },
+      {
+       "title": "Hear the idea",
+       "text": "We send stations, slots, costs and a script idea for you to react to."
+      },
+      {
+       "title": "On air",
+       "text": "Once approved, we record, book the airtime and send airing reports."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Ads you can listen to",
+     "text": "Add audio clips of ads you have produced, with the client's name and a line about what the campaign did for them.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long is an ad?",
+       "text": "Most are [your typical ad length]. We will suggest what fits your message."
+      },
+      {
+       "title": "Do I need to be the voice?",
+       "text": "No. Some owners like to be, and we can coach you, or we cast a professional voice."
+      },
+      {
+       "title": "How much does airtime cost?",
+       "text": "It varies by station, slot and season. Your plan shows the cost of each option."
+      },
+      {
+       "title": "How soon can I be on air?",
+       "text": "Typically [your typical timeline] from approving the script."
+      },
+      {
+       "title": "Which stations do you book?",
+       "text": "[Your stations or area served]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Hear the idea first",
+     "text": "The plan and script idea are free with no obligation. We reply [within 1 working day].",
+     "button": "Get my radio plan"
+    },
+    {
+     "type": "form",
+     "heading": "Request a radio ad plan",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my radio plan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.advertising.television_advertising": [
+  {
+   "key": "tv_consult",
+   "goal": "Book a TV advertising consultation",
+   "title": "TV and streaming ads within reach of a growing business",
+   "description": "Television advertising for businesses ready to go beyond online: regional TV, connected TV and streaming. Book a consultation on audience, production and airtime.",
+   "thanks": "Thanks. We reply [within 1 working day] to book a consultation. Afterwards you get a summary of the audience you can reach, production options and airtime ranges for regional and streaming TV.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get on TV screens in your region without a national budget",
+     "text": "For businesses that have outgrown online ads and want regional or streaming TV. Book a consultation and see realistic production and airtime ranges first.",
+     "button": "Book my TV consultation"
+    },
+    {
+     "type": "text",
+     "heading": "TV feels out of reach, or too risky",
+     "text": "You assume TV is only for national brands, or you have been quoted a production cost that would swallow your whole year's budget.\n\nEven if you could afford it, you are not sure who would see the ad or how you would know it worked."
+    },
+    {
+     "type": "features",
+     "heading": "How we make TV workable",
+     "items": [
+      {
+       "title": "Regional and streaming targeting",
+       "text": "Connected TV and regional slots let you show the ad only in your area or to a chosen audience."
+      },
+      {
+       "title": "Production sized to the budget",
+       "text": "From simple shoots to motion graphics, we scope a film that looks right without overspending."
+      },
+      {
+       "title": "Clearance handled",
+       "text": "We prepare scripts and edits to meet [your broadcast clearance body] rules before airing."
+      },
+      {
+       "title": "Response you can see",
+       "text": "Web visits, searches and calls are tracked against airing times."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the consultation",
+       "text": "Send the form with your area and goal."
+      },
+      {
+       "title": "See your options",
+       "text": "We show audience reach, production and airtime ranges."
+      },
+      {
+       "title": "Make and air",
+       "text": "Once you approve, we script, shoot, clear, book and report on response."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Ads we have made",
+     "text": "Add clips of TV or streaming ads you produced, the client name and region, and a quote about what the campaign changed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a TV campaign cost?",
+       "text": "It depends on region, slots and production. The consultation gives you ranges before any commitment."
+      },
+      {
+       "title": "What is connected TV?",
+       "text": "Ads shown on streaming services through smart TVs, often bought by area or audience rather than by channel."
+      },
+      {
+       "title": "How long does production take?",
+       "text": "Usually [your typical timeline] from approved script to finished ad."
+      },
+      {
+       "title": "Do you handle clearance?",
+       "text": "Yes, we prepare and submit ads for clearance where required."
+      },
+      {
+       "title": "Can we reuse the film online?",
+       "text": "Yes. We deliver cut-downs for social and video platforms."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out what is realistic",
+     "text": "The consultation is free and you are under no obligation. We reply [within 1 working day].",
+     "button": "Book my TV consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book a TV advertising consultation",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my TV consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.digital_marketing.affiliate_marketing": [
+  {
+   "key": "affiliate_program_plan",
+   "goal": "Request an affiliate programme plan",
+   "title": "An affiliate programme that pays partners only for real sales",
+   "description": "Affiliate marketing for online shops and service brands. Request a plan to recruit partners, set commissions and track sales without paying for fraud or coupon leakage.",
+   "thanks": "Thanks. We reply [within 1 working day] to ask about your products, margins and current tracking. You then get a programme plan with suggested partner types, commission structure and the network or platform we would use.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Partners who sell for you, paid only when they do",
+     "text": "For online shops and subscription brands that want sales from bloggers, comparison sites and creators. Get a programme plan before you join any network.",
+     "button": "Get my affiliate plan"
+    },
+    {
+     "type": "text",
+     "heading": "Why affiliate programmes often disappoint",
+     "text": "You joined a network, waited, and the only partners who signed up were coupon sites taking credit for sales you would have made anyway.\n\nCommission rules are unclear, fake sales slip through, and nobody is actually recruiting the partners whose readers would buy from you."
+    },
+    {
+     "type": "features",
+     "heading": "What a managed programme gives you",
+     "items": [
+      {
+       "title": "Partners who bring new buyers",
+       "text": "We recruit content sites, reviewers and creators whose audience matches yours, not only voucher sites."
+      },
+      {
+       "title": "Commissions that protect margin",
+       "text": "Rates are set by product margin and by new versus returning customers."
+      },
+      {
+       "title": "Fraud and returns checked",
+       "text": "Each batch of sales is validated against cancellations and returns before commission is approved."
+      },
+      {
+       "title": "Clear monthly reporting",
+       "text": "You see sales by partner, cost of sale and which partners to grow or drop."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what you sell and whether you already run a programme."
+      },
+      {
+       "title": "Get your plan",
+       "text": "We send partner types, commission structure and platform choice."
+      },
+      {
+       "title": "Launch and recruit",
+       "text": "Once approved, we set up tracking, recruit partners and manage approvals each month."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add 2-3 short client stories showing the partner mix before and after, and a quote from the client about cost of sale.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need to join a network?",
+       "text": "Not always. We will compare a network with in-house tracking software for your size."
+      },
+      {
+       "title": "What commission should I pay?",
+       "text": "It depends on your margin and order value. The plan suggests rates you can afford."
+      },
+      {
+       "title": "How do you stop coupon sites taking credit?",
+       "text": "With rules on voucher codes, last-click windows and different rates for different partner types."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model]. Partner commissions are paid separately through the platform."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A plan costs nothing",
+     "text": "The plan is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my affiliate plan"
+    },
+    {
+     "type": "form",
+     "heading": "Request an affiliate programme plan",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my affiliate plan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.digital_marketing.content_marketing": [
+  {
+   "key": "content_plan",
+   "goal": "Request a content plan",
+   "title": "Articles, guides and videos your buyers search for",
+   "description": "Content marketing for small and mid-size businesses. Get a content plan built on the questions your buyers ask before they buy, with topics, formats and a publishing schedule.",
+   "thanks": "Thanks. We reply [within 1 working day] to book a short call about your buyers and sales process. You then get a content plan with topic ideas, formats and a publishing schedule you can use with or without us.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Content that answers buyers' questions before your competitors do",
+     "text": "For businesses whose blog is quiet or full of posts nobody reads. Get a content plan built from real buyer questions, free to keep.",
+     "button": "Get my content plan"
+    },
+    {
+     "type": "text",
+     "heading": "Content that nobody reads is expensive",
+     "text": "You were told to blog, so someone writes a post when there is time. The posts get a few views, and none of them lead to an enquiry.\n\nYour sales team answers the same questions every week, but none of those answers are on your website where buyers look first."
+    },
+    {
+     "type": "features",
+     "heading": "What a content plan changes",
+     "items": [
+      {
+       "title": "Topics from real questions",
+       "text": "We collect questions from your sales calls, reviews and search data and turn them into topics."
+      },
+      {
+       "title": "Formats people use",
+       "text": "Guides, comparison pages, short videos and checklists, picked for each stage of the buying decision."
+      },
+      {
+       "title": "Written in your voice",
+       "text": "We interview your experts so the content sounds like you, not a generic writer."
+      },
+      {
+       "title": "Content that leads somewhere",
+       "text": "Every piece ends with a next step: a download, a quote request or a call."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what you sell and who buys it."
+      },
+      {
+       "title": "Talk and plan",
+       "text": "On a short call we learn your sales process, then send a topic and format plan."
+      },
+      {
+       "title": "Publish and measure",
+       "text": "Run it yourself, or we write, publish and report on visits and enquiries."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add examples of content pieces you produced, with what each one achieved for the client in their words, and a short client quote.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long before content brings enquiries?",
+       "text": "It usually takes [your typical timeframe] to build. We will be honest that content is a slower channel than ads."
+      },
+      {
+       "title": "Who writes it?",
+       "text": "[Your writers]. We interview your team so facts are right."
+      },
+      {
+       "title": "How often should we publish?",
+       "text": "Steady and useful beats frequent. The plan suggests a pace you can keep."
+      },
+      {
+       "title": "Can you work with our existing blog?",
+       "text": "Yes. We often update and combine old posts before writing new ones."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Keep the plan either way",
+     "text": "The plan is free and yours to use. We reply [within 1 working day].",
+     "button": "Get my content plan"
+    },
+    {
+     "type": "form",
+     "heading": "Request a content plan",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my content plan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.digital_marketing.conversion_optimization": [
+  {
+   "key": "cro_review",
+   "goal": "Request a conversion review",
+   "title": "Turn more of your existing visitors into buyers",
+   "description": "Conversion rate optimisation for websites and online shops. Request a review of your key pages and checkout to find where visitors drop off and what to test first.",
+   "thanks": "Thanks. We reply [within 1 working day] to confirm which pages matter most and ask for analytics access. You then get a written review of drop-off points with a ranked list of tests to run.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "More sales from the visitors you already pay for",
+     "text": "For online shops and lead-gen sites with steady traffic but too few orders or enquiries. Get a review of where visitors drop off and what to fix first.",
+     "button": "Get my conversion review"
+    },
+    {
+     "type": "text",
+     "heading": "Traffic is not the problem",
+     "text": "You keep spending to bring more people to your site, but most leave without buying. You are not sure if it is the price, the page, the checkout or the trust signals.\n\nRedesigns based on opinions have made things look nicer without moving sales, and nobody measured what changed."
+    },
+    {
+     "type": "features",
+     "heading": "How we find the leaks",
+     "items": [
+      {
+       "title": "Drop-off mapped step by step",
+       "text": "We follow visitors from landing page to checkout in your analytics to see where they leave."
+      },
+      {
+       "title": "Recordings and heatmaps reviewed",
+       "text": "We watch real sessions to spot confusion, broken forms and missed buttons."
+      },
+      {
+       "title": "Tests ranked by likely gain",
+       "text": "Ideas are scored by effort and potential impact so you start where it matters."
+      },
+      {
+       "title": "Proper A/B testing",
+       "text": "Changes are tested against the current page so you know what actually improved results."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the review",
+       "text": "Tell us your site and your main goal: orders, bookings or leads."
+      },
+      {
+       "title": "Share access",
+       "text": "We review analytics and pages and send a written list of problems and tests."
+      },
+      {
+       "title": "Test and keep winners",
+       "text": "Run the tests yourself or have us run them on a monthly plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add before-and-after screenshots of pages you improved, with the client's permission, and a quote describing the change in their sales or leads.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need a lot of traffic?",
+       "text": "A/B testing needs enough visitors to give a clear answer. With lower traffic we focus on fixing obvious problems first."
+      },
+      {
+       "title": "Will you redesign my site?",
+       "text": "Not by default. We change what the data points to and test it."
+      },
+      {
+       "title": "Which tools do you use?",
+       "text": "[Your tools]. We can work with what you already have."
+      },
+      {
+       "title": "Is the review free?",
+       "text": "[Yes, the first review is free / your review fee]. You keep the findings either way."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find the leaks first",
+     "text": "You get a clear list of problems before spending on fixes. We reply [within 1 working day].",
+     "button": "Get my conversion review"
+    },
+    {
+     "type": "form",
+     "heading": "Request a conversion review",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my conversion review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.digital_marketing.email_marketing": [
+  {
+   "key": "email_audit",
+   "goal": "Request an email marketing audit",
+   "title": "Emails your customers open, read and buy from",
+   "description": "Email marketing for shops and service businesses: welcome flows, abandoned cart emails, newsletters and list growth. Request an audit of your current emails.",
+   "thanks": "Thanks. We reply [within 1 working day] to ask which email platform you use. You then get an audit of your flows, deliverability and campaigns, with the automated emails we would add first.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Sales from the email list you already have",
+     "text": "For businesses with a customer list that rarely hears from them, or only gets discount blasts. Get an audit of your emails and the first flows to add.",
+     "button": "Get my email audit"
+    },
+    {
+     "type": "text",
+     "heading": "Your list is worth more than it earns",
+     "text": "You send a newsletter when you remember, open rates are falling and you are not sure your emails even reach the inbox.\n\nThere is no welcome email, no reminder when someone leaves a cart, and no follow-up after a first order. Sales are slipping through every day."
+    },
+    {
+     "type": "features",
+     "heading": "What we set up",
+     "items": [
+      {
+       "title": "Automated flows that sell while you work",
+       "text": "Welcome, abandoned cart, post-purchase and win-back emails that run on their own."
+      },
+      {
+       "title": "Inbox placement checked",
+       "text": "We check sender settings and list health so your emails reach the inbox."
+      },
+      {
+       "title": "Segments, not blasts",
+       "text": "New buyers, regulars and lapsed customers get different messages."
+      },
+      {
+       "title": "Revenue per email reported",
+       "text": "You see which emails and flows bring orders, not just opens."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the audit",
+       "text": "Tell us your platform and what you send today."
+      },
+      {
+       "title": "Get findings",
+       "text": "We review your account and send the gaps and the flows we would add first."
+      },
+      {
+       "title": "Build and run",
+       "text": "We write, design and set up flows and campaigns, then report monthly."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add examples of flows or campaigns you built, with permission, and a quote from a client about what their email channel now does.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which platforms do you work with?",
+       "text": "[Your platforms, for example Klaviyo, Mailchimp or HubSpot]."
+      },
+      {
+       "title": "Will this annoy my customers?",
+       "text": "Good emails are relevant and spaced sensibly. Everyone can unsubscribe, and we follow consent rules."
+      },
+      {
+       "title": "Can you grow my list?",
+       "text": "Yes, through sign-up forms and offers on your site, always with clear consent."
+      },
+      {
+       "title": "How long to set up flows?",
+       "text": "Usually [your typical timeline] for the core flows."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See what you are missing",
+     "text": "The audit is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my email audit"
+    },
+    {
+     "type": "form",
+     "heading": "Request an email marketing audit",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my email audit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.digital_marketing.influencer_marketing": [
+  {
+   "key": "creator_shortlist",
+   "goal": "Request a creator shortlist",
+   "title": "Creators whose followers actually buy what you sell",
+   "description": "Influencer marketing for consumer brands. Request a shortlist of creators who fit your product and audience, with suggested content and fees, before you spend.",
+   "thanks": "Thanks. We reply [within 1 working day] to ask about your product, audience and budget. You then get a shortlist of suitable creators with audience notes, content ideas and fee ranges.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The right creators for your product, checked before you pay",
+     "text": "For consumer brands that want creator content that sells, not just likes. Get a shortlist of vetted creators with fee ranges, free and with no obligation.",
+     "button": "Get my creator shortlist"
+    },
+    {
+     "type": "text",
+     "heading": "Influencer marketing can go wrong fast",
+     "text": "You sent free products to creators and got a single story in return, or paid for a post that reached followers who were never going to buy.\n\nChecking audiences, agreeing terms, briefing content and tracking sales takes more time than you have, and fake followers are hard to spot."
+    },
+    {
+     "type": "features",
+     "heading": "How we run creator campaigns",
+     "items": [
+      {
+       "title": "Audiences checked",
+       "text": "We review each creator's audience location, age and engagement to spot fake or mismatched followers."
+      },
+      {
+       "title": "Clear briefs and contracts",
+       "text": "Deliverables, usage rights, disclosure and dates agreed in writing before content is made."
+      },
+      {
+       "title": "Content you can reuse",
+       "text": "We secure rights so the best videos can run as ads on your own accounts."
+      },
+      {
+       "title": "Sales tracked by creator",
+       "text": "Each creator gets a code or link so you see who brought sales."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your brief",
+       "text": "Tell us your product, audience and budget range."
+      },
+      {
+       "title": "Review the shortlist",
+       "text": "We send matched creators with fees and content ideas."
+      },
+      {
+       "title": "Launch",
+       "text": "We contract, brief, approve content and report results by creator."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Campaigns we have run",
+     "text": "Add examples of creator content from past campaigns, with brand permission, and a quote from the brand about the results.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do creators have to say it is an ad?",
+       "text": "Yes. We make sure posts follow [your local advertising disclosure rules]."
+      },
+      {
+       "title": "Micro or big creators?",
+       "text": "Smaller creators often bring better engagement for a lower fee. The shortlist mixes sizes to fit your goal."
+      },
+      {
+       "title": "Who owns the content?",
+       "text": "Usage rights are agreed per creator in the contract."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model]. Creator fees are shown separately."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check fit before you spend",
+     "text": "The shortlist is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my creator shortlist"
+    },
+    {
+     "type": "form",
+     "heading": "Request a creator shortlist",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my creator shortlist",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.digital_marketing.mobile_marketing": [
+  {
+   "key": "mobile_campaign_plan",
+   "goal": "Request a mobile marketing plan",
+   "title": "SMS, push and app campaigns that reach customers on their phone",
+   "description": "Mobile marketing for retailers, restaurants and app businesses: SMS, push notifications, in-app messages and app store visibility. Request a plan.",
+   "thanks": "Thanks. We reply [within 1 working day] to ask about your customers, app or SMS list and consent setup. You then get a plan with message types, timing and the tools we would use.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Messages on your customers' phones that bring them back",
+     "text": "For shops, restaurants and app owners who want repeat visits through SMS, push and in-app messages. Get a plan that respects consent and avoids spam.",
+     "button": "Get my mobile plan"
+    },
+    {
+     "type": "text",
+     "heading": "Phones are personal, so mistakes cost more",
+     "text": "You have a list of phone numbers or app users but you are worried about annoying them, or you have already seen people opt out after a clumsy blast.\n\nApp installs come in, but users open the app once and never return."
+    },
+    {
+     "type": "features",
+     "heading": "What we set up",
+     "items": [
+      {
+       "title": "Consent done properly",
+       "text": "Opt-in, opt-out and quiet hours set up to [your local messaging rules]."
+      },
+      {
+       "title": "Messages triggered by behaviour",
+       "text": "Reminders, back-in-stock alerts and order updates sent when they are useful."
+      },
+      {
+       "title": "App users brought back",
+       "text": "Onboarding and win-back push and in-app messages for users who drift away."
+      },
+      {
+       "title": "App store listing improved",
+       "text": "Screenshots, keywords and descriptions tuned so more people find and install your app."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your list, app or store."
+      },
+      {
+       "title": "Get the plan",
+       "text": "We send message types, timing and tools."
+      },
+      {
+       "title": "Launch and refine",
+       "text": "We set up, send and report on visits, orders and opt-outs."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add examples of SMS or push campaigns you ran, with permission, and a short quote from the client.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is SMS marketing allowed?",
+       "text": "Yes, with clear consent and an easy opt-out. We follow [your local messaging rules]."
+      },
+      {
+       "title": "How often should we text?",
+       "text": "Rarely and when it matters. The plan sets a sensible frequency."
+      },
+      {
+       "title": "Do I need an app?",
+       "text": "No. SMS and mobile web work without one."
+      },
+      {
+       "title": "What does sending cost?",
+       "text": "Message costs depend on volume and provider and are shown in the plan."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A plan before any message",
+     "text": "The plan is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my mobile plan"
+    },
+    {
+     "type": "form",
+     "heading": "Request a mobile marketing plan",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my mobile plan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.digital_marketing.performance_marketing": [
+  {
+   "key": "growth_audit",
+   "goal": "Request a performance marketing audit",
+   "title": "Paid growth measured on cost per customer",
+   "description": "Performance marketing for e-commerce and lead-gen businesses, run across search, social and shopping ads to a target cost per customer. Request an audit.",
+   "thanks": "Thanks. We reply [within 1 working day] to ask for view-only access to your ad and analytics accounts. You then get an audit showing your real cost per customer by channel and the changes we would make first.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Grow sales at a cost per customer you can afford",
+     "text": "For online businesses ready to scale paid ads across channels. Get an audit of your true cost per customer by channel, view-only and free to keep.",
+     "button": "Get my growth audit"
+    },
+    {
+     "type": "text",
+     "heading": "Scaling ads without losing money is hard",
+     "text": "Every platform claims credit for the same sale, so your reports add up to more orders than you actually received. You cannot tell where to spend the next amount.\n\nWhen you raise budgets, costs jump and returns fall, and nobody explains why."
+    },
+    {
+     "type": "features",
+     "heading": "How we run performance marketing",
+     "items": [
+      {
+       "title": "One view of cost per customer",
+       "text": "We join ad, analytics and order data so each channel is judged on real sales."
+      },
+      {
+       "title": "Budgets moved weekly",
+       "text": "Spend shifts to the channels and campaigns hitting your target, and away from those that are not."
+      },
+      {
+       "title": "Creative tested constantly",
+       "text": "New ads go into testing every [your cadence] so performance does not fade."
+      },
+      {
+       "title": "Profit, not only revenue",
+       "text": "We factor in margin and returns so growth does not cost you money."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the audit",
+       "text": "Tell us your channels and your target cost per customer."
+      },
+      {
+       "title": "Share view-only access",
+       "text": "We send the audit with your current numbers and first changes."
+      },
+      {
+       "title": "Scale with a plan",
+       "text": "We take over the channels on a monthly plan with weekly reporting."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add anonymised client results showing cost per customer before and after, with permission, and a short quote.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which channels do you run?",
+       "text": "[Your channels, for example Google, Meta, TikTok and Microsoft ads]."
+      },
+      {
+       "title": "What do you need from us?",
+       "text": "Access to accounts, your margins and order data, and quick feedback on creative."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model]. Ad spend is paid directly to the platforms."
+      },
+      {
+       "title": "How quickly will we see results?",
+       "text": "Expect a learning period of [your typical timeframe] before steady improvement."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Know your numbers first",
+     "text": "The audit is free and view-only. We reply [within 1 working day].",
+     "button": "Get my growth audit"
+    },
+    {
+     "type": "form",
+     "heading": "Request a performance marketing audit",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my growth audit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.digital_marketing.search_engine_marketing": [
+  {
+   "key": "ppc_audit",
+   "goal": "Request a Google Ads audit",
+   "title": "Google Ads that show up when buyers search for you",
+   "description": "Search engine marketing for local and online businesses: Google and Microsoft Ads managed for calls, bookings and sales. Request a free account audit.",
+   "thanks": "Thanks. We reply [within 1 working day] asking for view-only access. You then get a written audit showing wasted search terms, missing keywords and the first fixes we would make.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Appear when someone searches for exactly what you sell",
+     "text": "For businesses paying for Google or Microsoft Ads, or about to start. Get an audit showing which searches waste money and which you are missing.",
+     "button": "Get my Google Ads audit"
+    },
+    {
+     "type": "text",
+     "heading": "Search ads can burn money quietly",
+     "text": "Your ads show for searches that have nothing to do with what you sell, and you only find out when you look at the search terms report, if anyone does.\n\nCompetitors appear above you for your own brand name, and the calls you get are rarely the jobs you want."
+    },
+    {
+     "type": "features",
+     "heading": "What we fix first",
+     "items": [
+      {
+       "title": "Search terms cleaned up",
+       "text": "We add negative keywords so you stop paying for irrelevant searches."
+      },
+      {
+       "title": "Ads matched to intent",
+       "text": "Each group of searches gets its own ad and landing page that answers it."
+      },
+      {
+       "title": "Calls and forms tracked",
+       "text": "We track calls, forms and bookings so bids follow real enquiries."
+      },
+      {
+       "title": "Local targeting set right",
+       "text": "Ads show only where you serve and when you can answer."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the audit",
+       "text": "Tell us your website and what you want more of."
+      },
+      {
+       "title": "Share view-only access",
+       "text": "We send a written audit with wasted spend and quick wins."
+      },
+      {
+       "title": "Run or hand over",
+       "text": "Use it yourself, or we manage the account on a monthly plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add account screenshots, with permission, showing cost per lead before and after, and a quote from a client about the enquiries they now get.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the audit free?",
+       "text": "Yes, and you keep it whether or not you hire us."
+      },
+      {
+       "title": "What if I have no account yet?",
+       "text": "We will plan a starter account and estimate costs from keyword data."
+      },
+      {
+       "title": "How much should I spend?",
+       "text": "It depends on your area and competition. The audit includes a realistic range."
+      },
+      {
+       "title": "Do you lock me into a contract?",
+       "text": "[Your contract terms]. The account stays in your name."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Stop the waste first",
+     "text": "The audit is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my Google Ads audit"
+    },
+    {
+     "type": "form",
+     "heading": "Request a free Google Ads audit",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my Google Ads audit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.digital_marketing.search_engine_optimization": [
+  {
+   "key": "seo_audit",
+   "goal": "Request an SEO audit",
+   "title": "Get found on Google without paying for every click",
+   "description": "SEO for small and mid-size businesses: technical fixes, content and local search. Request an audit showing why you are not ranking and what to fix first.",
+   "thanks": "Thanks. We reply [within 1 working day] to confirm your main services and areas. You then get an SEO audit covering technical issues, content gaps, local listings and the keywords you could realistically win.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Show up on Google when buyers search for what you do",
+     "text": "For businesses that are invisible in search or losing ground to competitors. Get an audit of what is holding your site back, free and yours to keep.",
+     "button": "Get my SEO audit"
+    },
+    {
+     "type": "text",
+     "heading": "Why your site does not rank",
+     "text": "You built a website but it does not show up for the searches that matter. Competitors with weaker services sit above you.\n\nYou have been sold SEO before and received a monthly report full of jargon, with no change in calls or enquiries."
+    },
+    {
+     "type": "features",
+     "heading": "What we work on",
+     "items": [
+      {
+       "title": "Technical problems fixed",
+       "text": "Slow pages, broken links and indexing errors that stop Google reading your site."
+      },
+      {
+       "title": "Pages for every service and area",
+       "text": "Clear pages for each thing you sell and each place you serve."
+      },
+      {
+       "title": "Local listings and reviews",
+       "text": "Your business profile, directory listings and review requests set up properly."
+      },
+      {
+       "title": "Reporting in plain words",
+       "text": "Rankings, visits and enquiries from search, explained monthly."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the audit",
+       "text": "Tell us your website, services and areas."
+      },
+      {
+       "title": "Get the findings",
+       "text": "We send a written audit with the fixes ranked by impact."
+      },
+      {
+       "title": "Fix and grow",
+       "text": "Do it yourself or have us work through it on a monthly plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add 2-3 client examples showing search visibility or enquiries before and after, with permission, and a short client quote.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long does SEO take?",
+       "text": "Usually [your typical timeframe] to see steady change. Nobody can honestly promise a position on Google."
+      },
+      {
+       "title": "Can you guarantee first place?",
+       "text": "No. Anyone who guarantees rankings is guessing. We focus on the work that tends to move them."
+      },
+      {
+       "title": "Do I need a new website?",
+       "text": "Rarely. Most sites can be fixed."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model]. You own all content and accounts."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See what is holding you back",
+     "text": "The audit is free and yours to keep. We reply [within 1 working day].",
+     "button": "Get my SEO audit"
+    },
+    {
+     "type": "form",
+     "heading": "Request an SEO audit",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my SEO audit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.digital_marketing.social_media_marketing": [
+  {
+   "key": "social_review",
+   "goal": "Request a social media review",
+   "title": "Social media that brings enquiries, not just likes",
+   "description": "Social media management for small businesses: content, posting, community replies and paid social. Request a review of your current accounts and a content plan.",
+   "thanks": "Thanks. We reply [within 1 working day] to ask which accounts you run. You then get a review of your profiles and posts with a content plan showing what to post, how often and what to stop.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Posts that turn followers into customers",
+     "text": "For owners who post when they can and get little back. Get a review of your accounts and a simple content plan, free to keep.",
+     "button": "Get my social review"
+    },
+    {
+     "type": "text",
+     "heading": "Posting without a plan wears you out",
+     "text": "You know you should post, so you do it late at night when the work is done. Likes come from friends, not buyers.\n\nComments and messages go unanswered for days, and each platform seems to want something different."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A plan for each platform",
+       "text": "We pick the platforms your buyers use and drop the rest."
+      },
+      {
+       "title": "Content made from your work",
+       "text": "Photos, short videos and stories from your real jobs, products and team."
+      },
+      {
+       "title": "Replies handled",
+       "text": "Comments and messages answered within [your response window] in your voice."
+      },
+      {
+       "title": "Paid boosts that target buyers",
+       "text": "Small paid budgets aimed at your area and customer type."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the review",
+       "text": "Tell us your accounts and what you want from social."
+      },
+      {
+       "title": "Get the plan",
+       "text": "We send findings and a content plan."
+      },
+      {
+       "title": "We post and reply",
+       "text": "We create, schedule and manage your accounts, reporting monthly."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add screenshots of client accounts you manage, with permission, and quotes from owners about the enquiries social now brings.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which platforms should I be on?",
+       "text": "Only where your buyers are. The review tells you which."
+      },
+      {
+       "title": "Do I need to film videos?",
+       "text": "Short clips from your phone are often enough. We guide you on what to capture."
+      },
+      {
+       "title": "How often will you post?",
+       "text": "[Your posting frequency], agreed in the plan."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model]. Ad spend is separate."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get the plan free",
+     "text": "The review is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my social review"
+    },
+    {
+     "type": "form",
+     "heading": "Request a social media review",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my social review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.market_intelligence.brand_research": [
+  {
+   "key": "research_proposal",
+   "goal": "Request a brand research proposal",
+   "title": "Find out what buyers really think of your brand",
+   "description": "Brand research for growing businesses: awareness, perception and positioning studies. Request a proposal with method, sample and timeline.",
+   "thanks": "Thanks. We reply [within 1 working day] to book a scoping call. You then get a research proposal with the questions we would answer, the method, the sample and a cost and timeline.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know how buyers see your brand before you spend on changing it",
+     "text": "For marketing leads planning a rebrand, launch or repositioning. Get a research proposal with method and cost before committing.",
+     "button": "Get my research proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Brand decisions made on gut feel",
+     "text": "Your team argues about whether the brand feels premium or cheap, and every opinion is from inside the business.\n\nYou are about to spend on a new name, logo or campaign without knowing what buyers think of you today or how you compare with competitors."
+    },
+    {
+     "type": "features",
+     "heading": "What brand research tells you",
+     "items": [
+      {
+       "title": "Awareness and recall",
+       "text": "How many in your target market know you, and what they remember."
+      },
+      {
+       "title": "Perception against competitors",
+       "text": "Where buyers place you on price, quality and trust next to the names they consider."
+      },
+      {
+       "title": "Words buyers use",
+       "text": "Interviews reveal the language buyers use, ready for your messaging."
+      },
+      {
+       "title": "A baseline to track",
+       "text": "Repeat the study later to see if your marketing moved perception."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the decision you are facing and your market."
+      },
+      {
+       "title": "Get the proposal",
+       "text": "After a scoping call we send method, sample, cost and timeline."
+      },
+      {
+       "title": "Get answers",
+       "text": "We run the study and present findings with clear recommendations."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Studies we have run",
+     "text": "Add 2-3 anonymised examples of research questions you answered and the decision each client made, plus a quote from a client.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Survey or interviews?",
+       "text": "Often both: interviews to explore, a survey to measure. The proposal explains why."
+      },
+      {
+       "title": "Who takes part?",
+       "text": "People in your target market, recruited through [your panel or recruitment method], plus your own customers if useful."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Typically [your typical timeline] from approval to findings."
+      },
+      {
+       "title": "Is our data kept private?",
+       "text": "Yes. Results are confidential and handled under [your data protection policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Scope it with no commitment",
+     "text": "The scoping call and proposal are free. We reply [within 1 working day].",
+     "button": "Get my research proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a brand research proposal",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my research proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.market_intelligence.competitor_intelligence": [
+  {
+   "key": "competitor_snapshot",
+   "goal": "Request a competitor snapshot",
+   "title": "See what your competitors are doing before your customers do",
+   "description": "Competitor intelligence for growing businesses: pricing, products, messaging, hiring and ad activity tracked and summarised. Request a snapshot of your main competitors.",
+   "thanks": "Thanks. We reply [within 1 working day] to confirm which competitors and topics matter most. You then get a snapshot covering their offers, pricing signals, messaging and recent moves, built from public sources.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stop being surprised by competitor moves",
+     "text": "For owners and sales leads who hear about a rival's new offer from a lost customer. Get a snapshot of your main competitors from public sources.",
+     "button": "Get my competitor snapshot"
+    },
+    {
+     "type": "text",
+     "heading": "Finding out too late",
+     "text": "A customer tells you a competitor launched something cheaper last month. Your sales team guesses at rival prices on every call.\n\nNobody has time to check competitor sites, ads, job posts and reviews every week, so you react rather than plan."
+    },
+    {
+     "type": "features",
+     "heading": "What we track for you",
+     "items": [
+      {
+       "title": "Offers and pricing signals",
+       "text": "Changes to products, packages and published prices."
+      },
+      {
+       "title": "Messaging and ads",
+       "text": "What they claim, which ads they run and where they spend."
+      },
+      {
+       "title": "Hiring and expansion",
+       "text": "Job posts, new locations and partnerships that hint at their next move."
+      },
+      {
+       "title": "Battlecards for sales",
+       "text": "Short summaries your team can use on calls to handle comparisons."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Name your main competitors and what you want to know."
+      },
+      {
+       "title": "Get the snapshot",
+       "text": "We research public sources and send a written snapshot."
+      },
+      {
+       "title": "Stay updated",
+       "text": "Optionally, we send updates [every month] and alerts on big moves."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients do with it",
+     "text": "Add an anonymised sample page of a snapshot or battlecard and a quote from a client about how they used it.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this legal?",
+       "text": "We only use public and legitimately available sources. We do not pose as customers or access private data."
+      },
+      {
+       "title": "How many competitors can you cover?",
+       "text": "As many as you need. The snapshot usually covers [your typical number]."
+      },
+      {
+       "title": "How fresh is the information?",
+       "text": "Snapshots reflect the date of research. Ongoing tracking keeps it current."
+      },
+      {
+       "title": "Can sales use it directly?",
+       "text": "Yes. We write battlecards in plain language for calls."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with one snapshot",
+     "text": "No ongoing commitment needed. We reply [within 1 working day].",
+     "button": "Get my competitor snapshot"
+    },
+    {
+     "type": "form",
+     "heading": "Request a competitor snapshot",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my competitor snapshot",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.market_intelligence.consumer_behavior_analysis": [
+  {
+   "key": "behavior_study",
+   "goal": "Request a consumer behaviour study proposal",
+   "title": "Understand why customers buy, hesitate or walk away",
+   "description": "Consumer behaviour research for retail, food and consumer brands: shopper interviews, diaries and journey mapping. Request a study proposal.",
+   "thanks": "Thanks. We reply [within 1 working day] to talk through the behaviour you want to understand. You then get a proposal with method, participants, timeline and cost.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Learn why shoppers choose, delay or switch",
+     "text": "For consumer brands and retailers facing a sales puzzle. Get a study proposal using interviews, diaries or in-store observation, with cost and timeline.",
+     "button": "Get my study proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Data shows what, not why",
+     "text": "Your sales data shows people drop off or switch, but not why. Guesses fill the gap, and campaigns are built on them.\n\nSurveys give polite answers that do not match what shoppers actually do at the shelf or the checkout."
+    },
+    {
+     "type": "features",
+     "heading": "How we get to the why",
+     "items": [
+      {
+       "title": "Watching real decisions",
+       "text": "In-store or online observation of how people actually choose."
+      },
+      {
+       "title": "Shopper diaries",
+       "text": "Participants record purchases and moments over days, capturing what surveys miss."
+      },
+      {
+       "title": "Journey maps",
+       "text": "A clear map of triggers, doubts and deciding moments in your category."
+      },
+      {
+       "title": "Actions, not just insights",
+       "text": "Findings turned into changes to pack, price, shelf or message to test."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Describe the behaviour you want to understand."
+      },
+      {
+       "title": "Get the proposal",
+       "text": "We suggest method, participants and timeline with cost."
+      },
+      {
+       "title": "See the findings",
+       "text": "We run the study and present journey maps and recommendations."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Studies we have run",
+     "text": "Add anonymised examples of studies with the question asked and the change the client made, and a short client quote.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How many people take part?",
+       "text": "Enough to see patterns for qualitative work. The proposal sets the number for your question."
+      },
+      {
+       "title": "Are participants paid?",
+       "text": "Usually yes, with an incentive set in the proposal."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Typically [your typical timeline]."
+      },
+      {
+       "title": "Is participant data protected?",
+       "text": "Yes, under [your data protection policy], with consent from every participant."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talk it through first",
+     "text": "The proposal is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my study proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a consumer behaviour study proposal",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my study proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.market_intelligence.customer_analytics": [
+  {
+   "key": "data_review",
+   "goal": "Book a customer data review",
+   "title": "Turn your customer data into repeat sales",
+   "description": "Customer analytics for retailers, e-commerce and subscription businesses: segmentation, lifetime value and churn analysis from data you already hold. Book a data review.",
+   "thanks": "Thanks. We reply [within 1 working day] to book a call and ask what data you hold. After a review you get a summary of what your data can answer, the gaps and a proposal for analysis.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know which customers are worth most and who is about to leave",
+     "text": "For businesses with orders in a till, shop platform or CRM but no clear view of customers. Book a review of what your data can tell you.",
+     "button": "Book my data review"
+    },
+    {
+     "type": "text",
+     "heading": "Lots of data, few answers",
+     "text": "You have years of orders and customer records, but nobody can tell you who your best customers are or why some never come back.\n\nReports show totals, not people. Marketing goes to everyone the same way."
+    },
+    {
+     "type": "features",
+     "heading": "What customer analytics gives you",
+     "items": [
+      {
+       "title": "Segments you can act on",
+       "text": "Groups such as new, loyal, lapsing and high-value, built from purchase behaviour."
+      },
+      {
+       "title": "Lifetime value by channel",
+       "text": "See which channels bring customers who keep buying."
+      },
+      {
+       "title": "Churn warning signs",
+       "text": "Patterns that show who is drifting so you can act early."
+      },
+      {
+       "title": "Dashboards your team reads",
+       "text": "Simple views updated from your systems, not one-off spreadsheets."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the review",
+       "text": "Tell us your systems and questions."
+      },
+      {
+       "title": "See what is possible",
+       "text": "We review a data sample and send findings and a proposal."
+      },
+      {
+       "title": "Get the analysis",
+       "text": "We build segments, models and dashboards and train your team."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add anonymised dashboards or segment charts from past projects and a quote from a client about the decisions they changed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What data do you need?",
+       "text": "Usually order history and customer IDs from [your typical systems]. We say exactly what in the review."
+      },
+      {
+       "title": "Is our data safe?",
+       "text": "Data is handled under [your data protection policy] and a data processing agreement."
+      },
+      {
+       "title": "Do we need a data team?",
+       "text": "No. We deliver views your team can use."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Typically [your typical timeline]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See what your data can do",
+     "text": "The review is free with no obligation. We reply [within 1 working day].",
+     "button": "Book my data review"
+    },
+    {
+     "type": "form",
+     "heading": "Book a customer data review",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Book my data review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.market_intelligence.industry_research": [
+  {
+   "key": "industry_report_quote",
+   "goal": "Request an industry report quote",
+   "title": "Industry research for decisions on markets, entry and growth",
+   "description": "Industry research for investors, lenders and growing businesses: market size, trends, players and risks for a sector or region. Request a quote for a tailored report.",
+   "thanks": "Thanks. We reply [within 1 working day] to confirm the sector, region and decision. You then get a quote with report scope, sources and delivery date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A clear picture of your industry before a big decision",
+     "text": "For owners, investors and planners weighing an expansion, entry or investment. Get a quote for a tailored industry report with sources you can check.",
+     "button": "Get my report quote"
+    },
+    {
+     "type": "text",
+     "heading": "Off-the-shelf reports rarely fit",
+     "text": "You bought a generic market report and found most of it was about a region or segment you do not serve. The numbers had no sources you could check.\n\nYou need an answer to one decision, not a hundred pages."
+    },
+    {
+     "type": "features",
+     "heading": "What a tailored report gives you",
+     "items": [
+      {
+       "title": "Scope set by your decision",
+       "text": "We start from the question you need answered and build the report around it."
+      },
+      {
+       "title": "Sources shown",
+       "text": "Every figure comes with its source so you can check it."
+      },
+      {
+       "title": "Players and trends mapped",
+       "text": "Who competes, how the market is changing and what drives it."
+      },
+      {
+       "title": "Risks stated plainly",
+       "text": "Regulation, supply and demand risks called out, not buried."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the sector, region and decision."
+      },
+      {
+       "title": "Get the quote",
+       "text": "We send the scope, sources and delivery date."
+      },
+      {
+       "title": "Receive the report",
+       "text": "We deliver the report and walk you through it."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Reports we have produced",
+     "text": "Add sample pages from past reports, with permission, and a quote from a client about the decision it informed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long does a report take?",
+       "text": "Typically [your typical timeline] depending on scope."
+      },
+      {
+       "title": "Do you do interviews?",
+       "text": "Yes, with industry experts where desk research is not enough."
+      },
+      {
+       "title": "Can we share the report?",
+       "text": "Usage rights are set in [your terms]."
+      },
+      {
+       "title": "Is it confidential?",
+       "text": "Yes. Your question and findings are kept private."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get the scope first",
+     "text": "The quote is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my report quote"
+    },
+    {
+     "type": "form",
+     "heading": "Request a quote for an industry report",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my report quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.market_intelligence.market_research": [
+  {
+   "key": "market_research_quote",
+   "goal": "Request a market research quote",
+   "title": "Market research small businesses can afford and act on",
+   "description": "Market research for small and mid-size businesses: surveys, focus groups and demand testing for new products, prices and locations. Request a quote.",
+   "thanks": "Thanks. We reply [within 1 working day] to book a short call about the decision you face. You then get a quote with method, sample, timeline and what you will get at the end.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Test demand before you launch, price or open",
+     "text": "For businesses about to launch a product, set a price or open a new location. Get a research quote sized to your decision and budget.",
+     "button": "Get my research quote"
+    },
+    {
+     "type": "text",
+     "heading": "Launching on a hunch is costly",
+     "text": "You are sure there is demand, but so was the last business that tried. A wrong launch, price or location can cost a year.\n\nBig research firms quote for projects far beyond your budget, and free online surveys reach the wrong people."
+    },
+    {
+     "type": "features",
+     "heading": "What we offer",
+     "items": [
+      {
+       "title": "Research sized to the decision",
+       "text": "Small studies for smaller decisions, so the cost fits the risk."
+      },
+      {
+       "title": "The right respondents",
+       "text": "People who match your buyers, from [your panel or recruitment method]."
+      },
+      {
+       "title": "Surveys, groups or tests",
+       "text": "Method chosen to fit the question: measure, explore or test."
+      },
+      {
+       "title": "A clear recommendation",
+       "text": "Findings end with a plain go, adjust or stop view."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the decision you need to make."
+      },
+      {
+       "title": "Get the quote",
+       "text": "We send method, sample, timeline and cost."
+      },
+      {
+       "title": "Get your answer",
+       "text": "We run the research and present findings and recommendation."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Decisions we have helped with",
+     "text": "Add anonymised examples of decisions clients made after your research and a short client quote.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does research cost?",
+       "text": "It depends on method and sample. The quote is sized to your decision."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Typically [your typical timeline]."
+      },
+      {
+       "title": "Can you survey our own customers?",
+       "text": "Yes, with their consent and under [your data protection policy]."
+      },
+      {
+       "title": "Do you guarantee the result?",
+       "text": "No research can promise an outcome, but it lowers the risk of a costly guess."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Sized to your budget",
+     "text": "The quote is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my research quote"
+    },
+    {
+     "type": "form",
+     "heading": "Request a market research quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my research quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.market_intelligence.pricing_intelligence": [
+  {
+   "key": "pricing_review",
+   "goal": "Request a pricing review",
+   "title": "Price with confidence, based on the market and your buyers",
+   "description": "Pricing intelligence for retailers, distributors and service businesses: competitor price tracking, willingness-to-pay studies and price structure reviews. Request a pricing review.",
+   "thanks": "Thanks. We reply [within 1 working day] to ask about your products, channels and competitors. You then get a pricing review proposal with the data we would collect and the questions we would answer.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stop guessing your prices and leaving margin behind",
+     "text": "For businesses unsure if they are too cheap or too dear. Get a pricing review using competitor prices and buyer research.",
+     "button": "Get my pricing review"
+    },
+    {
+     "type": "text",
+     "heading": "Pricing by guesswork",
+     "text": "You set prices years ago and nudge them up when costs rise. You suspect some products are underpriced, but you fear losing customers.\n\nCompetitor prices change constantly online and your team cannot keep up."
+    },
+    {
+     "type": "features",
+     "heading": "What we look at",
+     "items": [
+      {
+       "title": "Competitor prices tracked",
+       "text": "Prices across rival sites and marketplaces collected and compared."
+      },
+      {
+       "title": "What buyers will pay",
+       "text": "Willingness-to-pay research shows where price starts to cost you sales."
+      },
+      {
+       "title": "Price structure",
+       "text": "Bundles, tiers and discounts reviewed for margin leaks."
+      },
+      {
+       "title": "Rules your team can use",
+       "text": "Clear price rules and alerts instead of case-by-case guesses."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your products and channels."
+      },
+      {
+       "title": "Get the proposal",
+       "text": "We send the data plan and questions."
+      },
+      {
+       "title": "Get recommendations",
+       "text": "We deliver price findings, rules and optional tracking."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients changed",
+     "text": "Add anonymised examples of pricing changes clients made after a review and a quote about the margin effect, in their words.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will raising prices lose customers?",
+       "text": "Sometimes. The research shows where that risk is before you act."
+      },
+      {
+       "title": "How do you collect competitor prices?",
+       "text": "From public sources and [your tracking tools]."
+      },
+      {
+       "title": "Can you track prices ongoing?",
+       "text": "Yes, with [your update frequency] reports."
+      },
+      {
+       "title": "How long does a review take?",
+       "text": "Typically [your typical timeline]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Review before you reprice",
+     "text": "The proposal is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my pricing review"
+    },
+    {
+     "type": "form",
+     "heading": "Request a pricing review",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my pricing review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.public_relations.corporate_pr": [
+  {
+   "key": "pr_consult",
+   "goal": "Book a PR consultation",
+   "title": "Corporate PR that builds trust with customers, staff and partners",
+   "description": "Corporate public relations for growing businesses: company news, leadership profiles, announcements and internal communication. Book a consultation.",
+   "thanks": "Thanks. We reply [within 1 working day] to book a consultation. Afterwards you get a short note with story ideas, audiences to reach and a proposed approach with cost.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your company known for what it actually does well",
+     "text": "For businesses with a story to tell and nobody telling it. Book a consultation and leave with story ideas you can use.",
+     "button": "Book my PR consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Good work, no profile",
+     "text": "You have grown, hired, won contracts and invested, but none of it appears anywhere outside your own website.\n\nWhen journalists, buyers or recruits search for you, they find little, and competitors with less to say get the coverage."
+    },
+    {
+     "type": "features",
+     "heading": "What corporate PR does",
+     "items": [
+      {
+       "title": "Stories found inside your business",
+       "text": "We look for news in hires, contracts, milestones and expertise."
+      },
+      {
+       "title": "Leaders made visible",
+       "text": "Profiles, comment pieces and speaking slots for your senior team."
+      },
+      {
+       "title": "Announcements handled",
+       "text": "Releases, media lists and follow-up for company news."
+      },
+      {
+       "title": "Staff kept in the loop",
+       "text": "Internal messages aligned with what you say outside."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the consultation",
+       "text": "Tell us about your business and goals."
+      },
+      {
+       "title": "Get the approach",
+       "text": "We send story ideas, audiences and a proposal."
+      },
+      {
+       "title": "Get coverage",
+       "text": "We write, pitch and report on coverage and reach."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Coverage we have secured",
+     "text": "Add links to real coverage you secured for clients and a short quote from a client about the effect.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you guarantee coverage?",
+       "text": "No. Journalists decide what to run. We improve the odds with good stories and the right contacts."
+      },
+      {
+       "title": "Do we need big news?",
+       "text": "No. Expertise and useful comment often get coverage too."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model]."
+      },
+      {
+       "title": "How fast can you start?",
+       "text": "Usually within [your typical start time]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with ideas",
+     "text": "The consultation is free with no obligation. We reply [within 1 working day].",
+     "button": "Book my PR consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book a PR consultation",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my PR consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.public_relations.crisis_communications": [
+  {
+   "key": "crisis_callback",
+   "goal": "Request an urgent callback",
+   "title": "Crisis communications support when something has gone wrong",
+   "description": "Crisis communications for businesses facing a complaint going public, incident, data breach or negative press. Request an urgent callback or a preparedness plan.",
+   "thanks": "Thanks. If this is urgent, we call you back [within your urgent response time] on the number you gave. If you asked for a preparedness plan, we reply [within 1 working day] to book a call.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Calm, clear help when your business is in the spotlight",
+     "text": "For businesses facing an incident, viral complaint or press enquiry, or planning for one. Request a callback and speak to someone [within your urgent response time].",
+     "button": "Request my callback"
+    },
+    {
+     "type": "text",
+     "heading": "The first hours decide the story",
+     "text": "Something has happened and a journalist is calling, or a complaint is spreading online. You do not know what to say or who should say it.\n\nSaying the wrong thing, or nothing, can turn a bad day into a lasting reputation problem."
+    },
+    {
+     "type": "features",
+     "heading": "How we help",
+     "items": [
+      {
+       "title": "A holding statement fast",
+       "text": "We help you say something accurate and human quickly, without admitting what is not yet known."
+      },
+      {
+       "title": "One spokesperson, one message",
+       "text": "We prepare your spokesperson and keep staff messages consistent."
+      },
+      {
+       "title": "Media and social handled",
+       "text": "Press enquiries and online comments managed and logged."
+      },
+      {
+       "title": "Plans for next time",
+       "text": "Afterwards we build a crisis plan and run practice drills."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us briefly what has happened and how to reach you."
+      },
+      {
+       "title": "Speak to us",
+       "text": "We call back and agree first steps and a statement."
+      },
+      {
+       "title": "Manage it through",
+       "text": "We support you until the story settles, then review."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Situations we have handled",
+     "text": "Add short, anonymised summaries of situations you have handled and how they were resolved, with client permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this confidential?",
+       "text": "Yes. What you tell us stays private under [your confidentiality terms]."
+      },
+      {
+       "title": "Do you give legal advice?",
+       "text": "No. We work alongside your lawyer on anything legal."
+      },
+      {
+       "title": "What if it is out of hours?",
+       "text": "[Your out-of-hours arrangements]."
+      },
+      {
+       "title": "Can we prepare before a crisis?",
+       "text": "Yes. A preparedness plan and drills are the best time to start."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talk to someone now",
+     "text": "Requesting a callback places you under no obligation. Urgent requests are answered [within your urgent response time].",
+     "button": "Request my callback"
+    },
+    {
+     "type": "form",
+     "heading": "Request an urgent callback",
+     "fields": [
+      "name",
+      "phone",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Request my callback",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.public_relations.government_relations": [
+  {
+   "key": "gr_briefing",
+   "goal": "Book a government relations briefing",
+   "title": "Make your case to government and regulators the right way",
+   "description": "Government relations for businesses and associations affected by policy, regulation or public contracts. Book a briefing on how to engage decision-makers transparently.",
+   "thanks": "Thanks. We reply [within 1 working day] to book a confidential briefing. Afterwards you get a note on the policy context, who decides and a proposed engagement approach.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your voice heard before decisions are made",
+     "text": "For businesses and associations affected by new rules, planning or public spending. Book a confidential briefing on how to engage officials properly.",
+     "button": "Book my briefing"
+    },
+    {
+     "type": "text",
+     "heading": "Policy happens to you",
+     "text": "New rules, licences or funding decisions affect your business, and you only hear about them when they are final.\n\nYou are not sure who decides, when consultations open or how to engage without breaking lobbying rules."
+    },
+    {
+     "type": "features",
+     "heading": "What we do",
+     "items": [
+      {
+       "title": "Policy monitoring",
+       "text": "Consultations, bills and rule changes that affect your sector, tracked and summarised."
+      },
+      {
+       "title": "Who decides, mapped",
+       "text": "Officials, committees and advisers relevant to your issue."
+      },
+      {
+       "title": "Evidence-based submissions",
+       "text": "Consultation responses and briefings built on your data and real impact."
+      },
+      {
+       "title": "Engagement within the rules",
+       "text": "All contact follows [your lobbying register and disclosure rules]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the briefing",
+       "text": "Tell us the issue and your goal."
+      },
+      {
+       "title": "Get the approach",
+       "text": "We send context, decision-makers and a plan."
+      },
+      {
+       "title": "Engage",
+       "text": "We prepare submissions and meetings and keep you updated."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Issues we have worked on",
+     "text": "Add examples of consultations or policy issues you have worked on, where public, and a quote from a client.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this lobbying?",
+       "text": "It can be. We follow [your lobbying register and disclosure rules] and are open about who we represent."
+      },
+      {
+       "title": "Can you guarantee an outcome?",
+       "text": "No. Decisions rest with officials. We make sure your case is heard clearly."
+      },
+      {
+       "title": "Do you work with associations?",
+       "text": "Yes, and with single businesses."
+      },
+      {
+       "title": "Is the briefing confidential?",
+       "text": "Yes."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Brief us in confidence",
+     "text": "The briefing is free with no obligation. We reply [within 1 working day].",
+     "button": "Book my briefing"
+    },
+    {
+     "type": "form",
+     "heading": "Book a government relations briefing",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my briefing",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.public_relations.investor_relations": [
+  {
+   "key": "ir_consult",
+   "goal": "Book an investor relations consultation",
+   "title": "Investor communication that keeps shareholders informed and confident",
+   "description": "Investor relations for growing and listed companies: results materials, investor updates, shareholder meetings and fundraising narratives. Book a consultation.",
+   "thanks": "Thanks. We reply [within 1 working day] to book a confidential consultation. Afterwards you get a note on your current investor materials and a proposed programme with cost.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clear, consistent updates your investors trust",
+     "text": "For founders, CFOs and boards raising money or reporting to shareholders. Book a confidential consultation on your investor communication.",
+     "button": "Book my IR consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Investors fill silence with doubt",
+     "text": "Updates go out late or inconsistently, and every investor meeting needs a new deck built from scratch.\n\nWhen results disappoint, there is no clear story to explain them, and questions land on the CEO's phone."
+    },
+    {
+     "type": "features",
+     "heading": "What we provide",
+     "items": [
+      {
+       "title": "A clear equity story",
+       "text": "One narrative about strategy and progress, used in every update."
+      },
+      {
+       "title": "Results and update materials",
+       "text": "Decks, letters and Q&A prepared on a set calendar."
+      },
+      {
+       "title": "Meetings organised",
+       "text": "Investor meetings, roadshows and shareholder events planned and briefed."
+      },
+      {
+       "title": "Disclosure discipline",
+       "text": "Materials checked against [your disclosure and market rules] with your advisers."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the consultation",
+       "text": "Tell us your stage and investor base."
+      },
+      {
+       "title": "Get the programme",
+       "text": "We review materials and propose a programme."
+      },
+      {
+       "title": "Communicate",
+       "text": "We prepare and run updates and meetings with you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done",
+     "text": "Add examples of investor materials you produced, where public, and a quote from a CFO or founder you worked with.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you give financial advice?",
+       "text": "No. We help communicate; financial and legal advice comes from your advisers."
+      },
+      {
+       "title": "Do you work with private companies?",
+       "text": "Yes, for fundraising and shareholder updates."
+      },
+      {
+       "title": "Is this confidential?",
+       "text": "Yes, under [your confidentiality terms]."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talk in confidence",
+     "text": "The consultation is free with no obligation. We reply [within 1 working day].",
+     "button": "Book my IR consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book an investor relations consultation",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Book my IR consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.public_relations.media_relations": [
+  {
+   "key": "story_review",
+   "goal": "Request a free story review",
+   "title": "Get your business in the press, the honest way",
+   "description": "Media relations for small and mid-size businesses: press releases, journalist pitching and expert comment. Send your story idea for a free review.",
+   "thanks": "Thanks. We reply [within 1 working day] with an honest view of your story: whether it is newsworthy, which outlets might take it and how we would pitch it.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Press coverage that makes buyers trust you",
+     "text": "For businesses with news, expertise or a story that deserves coverage. Send your idea and get an honest review of its press chances, free.",
+     "button": "Get my story review"
+    },
+    {
+     "type": "text",
+     "heading": "Press releases that go nowhere",
+     "text": "You wrote a press release, sent it to a list and heard nothing. You are not sure if the story was weak or the wrong people got it.\n\nJournalists get hundreds of pitches a day, and the ones that land are written the way they work."
+    },
+    {
+     "type": "features",
+     "heading": "How we get stories placed",
+     "items": [
+      {
+       "title": "Story sharpened first",
+       "text": "We find the angle a journalist would care about, not the one the business likes."
+      },
+      {
+       "title": "Pitched to the right person",
+       "text": "Targeted to journalists who cover your topic, not a mass list."
+      },
+      {
+       "title": "Ready for comment requests",
+       "text": "We set you up to respond quickly to journalists seeking expert comment."
+      },
+      {
+       "title": "Coverage tracked",
+       "text": "Every piece logged with links and reach."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your story",
+       "text": "Use the form to tell us your news or expertise."
+      },
+      {
+       "title": "Get our view",
+       "text": "We reply with an honest review and plan."
+      },
+      {
+       "title": "Pitch and place",
+       "text": "We write, pitch and follow up, then report coverage."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Coverage we have secured",
+     "text": "Add links to coverage you secured, with the outlet name, and a quote from a client about what it led to.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you promise coverage?",
+       "text": "No. Journalists choose. We give your story the best chance."
+      },
+      {
+       "title": "What makes a good story?",
+       "text": "Something new, useful or surprising for that outlet's readers. The review tells you if yours fits."
+      },
+      {
+       "title": "Local or national?",
+       "text": "Both, depending on the story."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model, for example per campaign or a monthly retainer]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "An honest view, free",
+     "text": "The review costs nothing and you are under no obligation. We reply [within 1 working day].",
+     "button": "Get my story review"
+    },
+    {
+     "type": "form",
+     "heading": "Send your story for a free review",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my story review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.public_relations.public_affairs": [
+  {
+   "key": "pa_assessment",
+   "goal": "Request a public affairs assessment",
+   "title": "Public affairs support for issues that affect your licence to operate",
+   "description": "Public affairs for businesses and organisations facing planning, community or regulatory issues. Request an assessment of stakeholders, risks and engagement options.",
+   "thanks": "Thanks. We reply [within 1 working day] to book a confidential call. You then get an assessment of the issue, the stakeholders involved and options for engagement.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Win support from the community and officials who decide",
+     "text": "For businesses facing a planning decision, local opposition or a public issue. Get a confidential assessment of stakeholders and options.",
+     "button": "Get my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "When local opinion decides your project",
+     "text": "A planning application, expansion or change is going to a decision, and local groups are organising against it.\n\nYou have a good case but no plan for who to talk to, when, or how to show local benefit."
+    },
+    {
+     "type": "features",
+     "heading": "What we do",
+     "items": [
+      {
+       "title": "Stakeholders mapped",
+       "text": "Residents, groups, councillors and officials who influence the decision."
+      },
+      {
+       "title": "Consultation run properly",
+       "text": "Public events, letters and feedback that show you listened."
+      },
+      {
+       "title": "Local benefit made clear",
+       "text": "Jobs, investment and community effects explained with your real figures."
+      },
+      {
+       "title": "Coalitions built",
+       "text": "Supporters identified and given a way to speak up."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the issue and timeline."
+      },
+      {
+       "title": "Get the assessment",
+       "text": "We send stakeholders, risks and options."
+      },
+      {
+       "title": "Engage",
+       "text": "We run consultation and engagement and report progress."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Projects we have supported",
+     "text": "Add short summaries of public issues or projects you supported, where public, and a client quote.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this the same as lobbying?",
+       "text": "It overlaps. All contact follows [your lobbying and disclosure rules]."
+      },
+      {
+       "title": "Can you guarantee approval?",
+       "text": "No. We help make your case and respond to concerns."
+      },
+      {
+       "title": "How early should we start?",
+       "text": "As early as possible, ideally before plans are final."
+      },
+      {
+       "title": "Is it confidential?",
+       "text": "Yes."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Assess before you act",
+     "text": "The assessment call is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Request a public affairs assessment",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.public_relations.reputation_management": [
+  {
+   "key": "reputation_audit",
+   "goal": "Request an online reputation audit",
+   "title": "Fix what people find when they search your business",
+   "description": "Reputation management for local and online businesses: reviews, search results and social mentions. Request an audit of what buyers see when they look you up.",
+   "thanks": "Thanks. We reply [within 1 working day] with an audit of your search results, review profiles and mentions, plus the first steps we would take.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Make your reviews and search results match your real work",
+     "text": "For businesses losing customers to a few bad reviews or old search results. Get an audit of what buyers see when they search you.",
+     "button": "Get my reputation audit"
+    },
+    {
+     "type": "text",
+     "heading": "One bad review can outweigh years of good work",
+     "text": "A few angry reviews sit at the top of your profile, while happy customers never think to leave one.\n\nAn old article or complaint shows up when people search your name, and you do not know what you can do about it."
+    },
+    {
+     "type": "features",
+     "heading": "What we do",
+     "items": [
+      {
+       "title": "More reviews from happy customers",
+       "text": "A simple, compliant request process after each job or order."
+      },
+      {
+       "title": "Replies that show you care",
+       "text": "Calm, professional responses to every review, good or bad."
+      },
+      {
+       "title": "Search results improved",
+       "text": "Strong profiles and fresh content so accurate results rank higher."
+      },
+      {
+       "title": "Mentions monitored",
+       "text": "Alerts when you are mentioned so you can respond quickly."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the audit",
+       "text": "Tell us your business name and website."
+      },
+      {
+       "title": "Get the findings",
+       "text": "We send what buyers see and the first steps."
+      },
+      {
+       "title": "Improve it",
+       "text": "We run review requests, replies and content monthly."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add examples of review profiles before and after, with permission, and a quote from a client.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you delete bad reviews?",
+       "text": "Only platforms can remove reviews, and only if they break the platform's rules. We never post fake reviews."
+      },
+      {
+       "title": "Is buying reviews allowed?",
+       "text": "No, and we never do it."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Usually [your typical timeframe] to see a change."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See what buyers see",
+     "text": "The audit is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my reputation audit"
+    },
+    {
+     "type": "form",
+     "heading": "Request an online reputation audit",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my reputation audit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.sales_services.appointment_setting": [
+  {
+   "key": "pipeline_call",
+   "goal": "Book a pipeline call",
+   "title": "Qualified sales meetings booked into your calendar",
+   "description": "Appointment setting for B2B companies: researched outreach by phone and email that books qualified meetings for your sales team. Book a pipeline call.",
+   "thanks": "Thanks. We reply [within 1 working day] to book a call about your ideal customer and offer. Afterwards you get a proposal with target lists, outreach approach and how meetings are qualified.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "More qualified meetings, less time chasing cold leads",
+     "text": "For B2B sales teams whose best sellers spend their days prospecting. Book a call and see how we would fill your calendar with meetings that fit.",
+     "button": "Book my pipeline call"
+    },
+    {
+     "type": "text",
+     "heading": "Your closers are stuck prospecting",
+     "text": "Your best salespeople spend hours dialling and emailing instead of selling. Calendars stay half empty.\n\nMeetings that do get booked often turn out to be the wrong person or a company with no budget."
+    },
+    {
+     "type": "features",
+     "heading": "What we do",
+     "items": [
+      {
+       "title": "Target lists built for you",
+       "text": "Companies and contacts matched to your ideal customer profile."
+      },
+      {
+       "title": "Multi-touch outreach",
+       "text": "Calls, emails and LinkedIn messages in a planned sequence."
+      },
+      {
+       "title": "Meetings qualified before booking",
+       "text": "Each meeting checked against criteria you agree, such as role, need and timing."
+      },
+      {
+       "title": "Notes handed over",
+       "text": "Your rep gets context on every meeting before it starts."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the call",
+       "text": "Tell us your offer and ideal customer."
+      },
+      {
+       "title": "Agree the plan",
+       "text": "We send lists, scripts and qualification rules."
+      },
+      {
+       "title": "Meetings arrive",
+       "text": "We book meetings into your calendar and report weekly."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add 2-3 short client quotes on meeting quality, with name, role and company type, and sample outreach messages.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model, for example monthly or per qualified meeting]."
+      },
+      {
+       "title": "What counts as qualified?",
+       "text": "You set the criteria with us before outreach starts."
+      },
+      {
+       "title": "Do you follow data rules?",
+       "text": "Yes. Outreach follows [your local data protection and calling rules]."
+      },
+      {
+       "title": "How soon do meetings start?",
+       "text": "Usually [your typical ramp-up time] after lists and scripts are approved."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call, no commitment",
+     "text": "The pipeline call is free. We reply [within 1 working day].",
+     "button": "Book my pipeline call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a pipeline call",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my pipeline call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.sales_services.business_development": [
+  {
+   "key": "growth_session",
+   "goal": "Book a growth strategy session",
+   "title": "Business development support to open new markets and partnerships",
+   "description": "Outsourced business development for growing companies: new markets, partnerships and key accounts. Book a strategy session to map your next growth route.",
+   "thanks": "Thanks. We reply [within 1 working day] to book a strategy session. Afterwards you get a written summary of growth options, target partners or accounts and a proposed engagement.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A clear route to your next market, partner or big account",
+     "text": "For owners and directors who know where they want to grow but lack time or contacts. Book a session and leave with a plan.",
+     "button": "Book my strategy session"
+    },
+    {
+     "type": "text",
+     "heading": "Growth stuck on the to-do list",
+     "text": "You know there is a bigger market, a partner or a key account worth chasing, but daily operations always come first.\n\nWithout the right introductions and a steady approach, opportunities go to faster competitors."
+    },
+    {
+     "type": "features",
+     "heading": "How we help you grow",
+     "items": [
+      {
+       "title": "Opportunities ranked",
+       "text": "Markets, partners and accounts scored by fit and effort."
+      },
+      {
+       "title": "Introductions made",
+       "text": "Warm approaches to decision-makers, not cold lists."
+      },
+      {
+       "title": "Proposals and pitches built",
+       "text": "Offers and decks shaped for each target."
+      },
+      {
+       "title": "Pipeline you can see",
+       "text": "Every opportunity tracked with next steps."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the session",
+       "text": "Tell us where you want to grow."
+      },
+      {
+       "title": "Get the plan",
+       "text": "We send options, targets and engagement terms."
+      },
+      {
+       "title": "Open doors",
+       "text": "We approach targets and manage the pipeline with you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add short case notes on partnerships or accounts you helped clients win, with client permission, and a quote.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are you an employee or an adviser?",
+       "text": "We work as [your engagement model]."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model]."
+      },
+      {
+       "title": "Do you work in our sector?",
+       "text": "We focus on [your sectors]."
+      },
+      {
+       "title": "How long until results?",
+       "text": "Business development takes time. We agree milestones up front."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Map it together",
+     "text": "The session is free with no obligation. We reply [within 1 working day].",
+     "button": "Book my strategy session"
+    },
+    {
+     "type": "form",
+     "heading": "Book a growth strategy session",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my strategy session",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.sales_services.channel_management": [
+  {
+   "key": "channel_review",
+   "goal": "Request a channel programme review",
+   "title": "Resellers and distributors who sell more of your product",
+   "description": "Channel management for manufacturers and software firms: partner recruitment, enablement, incentives and reporting. Request a review of your channel programme.",
+   "thanks": "Thanks. We reply [within 1 working day] to ask about your partners and sales model. You then get a review of your channel programme with the gaps and first actions.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your partners actively selling, not just signed up",
+     "text": "For manufacturers and software firms selling through resellers, dealers or distributors. Get a review of what is holding your channel back.",
+     "button": "Get my channel review"
+    },
+    {
+     "type": "text",
+     "heading": "Lots of partners, little revenue",
+     "text": "Most of your sales come from a handful of partners, while the rest signed an agreement and went quiet.\n\nYou cannot see their pipeline, conflicts with your direct team cause friction, and incentives reward the wrong things."
+    },
+    {
+     "type": "features",
+     "heading": "What we fix",
+     "items": [
+      {
+       "title": "Partners segmented",
+       "text": "Active, growing and dormant partners identified and managed differently."
+      },
+      {
+       "title": "Enablement that sticks",
+       "text": "Training, sales kits and demo material partners actually use."
+      },
+      {
+       "title": "Deal registration and rules",
+       "text": "Clear rules to stop channel conflict with your direct sales."
+      },
+      {
+       "title": "Incentives tied to growth",
+       "text": "Rebates and tiers that reward new customers and growth."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the review",
+       "text": "Tell us your partner model and markets."
+      },
+      {
+       "title": "Get findings",
+       "text": "We send gaps and first actions."
+      },
+      {
+       "title": "Run the programme",
+       "text": "We manage recruitment, enablement and reporting with you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add short case notes on partner programmes you improved, with permission, and a quote from a channel lead.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you recruit new partners?",
+       "text": "Yes, matched to your markets and product."
+      },
+      {
+       "title": "Which tools do you use?",
+       "text": "We work with your PRM or CRM, or recommend [your tools]."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model]."
+      },
+      {
+       "title": "Can you cover other countries?",
+       "text": "We cover [your regions served]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Review before you rebuild",
+     "text": "The review call is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my channel review"
+    },
+    {
+     "type": "form",
+     "heading": "Request a channel programme review",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my channel review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.sales_services.crm_consulting": [
+  {
+   "key": "crm_assessment",
+   "goal": "Book a CRM assessment",
+   "title": "A CRM your sales team actually uses",
+   "description": "CRM consulting for small and mid-size businesses: selection, setup, data clean-up, automation and training. Book an assessment of your current CRM or needs.",
+   "thanks": "Thanks. We reply [within 1 working day] to book an assessment. Afterwards you get a summary of what is working, what is not and a proposed setup or clean-up plan with cost.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A CRM that shows your pipeline and saves your team time",
+     "text": "For sales teams with a CRM nobody updates, or spreadsheets that have outgrown themselves. Book an assessment of what you need.",
+     "button": "Book my CRM assessment"
+    },
+    {
+     "type": "text",
+     "heading": "The CRM became a chore",
+     "text": "You paid for a CRM, but reps keep deals in their heads and inboxes. Forecasts are guesses.\n\nData is duplicated and outdated, and nobody trusts the reports enough to act on them."
+    },
+    {
+     "type": "features",
+     "heading": "What we do",
+     "items": [
+      {
+       "title": "The right system for your size",
+       "text": "We compare options against your process and budget, or fix the one you have."
+      },
+      {
+       "title": "Pipeline that mirrors your sales",
+       "text": "Stages, fields and rules set to how you actually sell."
+      },
+      {
+       "title": "Admin automated",
+       "text": "Follow-ups, reminders and data entry handled automatically."
+      },
+      {
+       "title": "Training your team will use",
+       "text": "Short, role-based training and simple guides."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the assessment",
+       "text": "Tell us your current tools and team."
+      },
+      {
+       "title": "Get the plan",
+       "text": "We send findings and a setup or clean-up plan."
+      },
+      {
+       "title": "Go live",
+       "text": "We configure, migrate data, train and support."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add before-and-after notes on CRMs you set up, with client permission, and a quote from a sales manager.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which CRMs do you work with?",
+       "text": "[Your platforms, for example HubSpot, Salesforce, Zoho or Pipedrive]."
+      },
+      {
+       "title": "Can you move our data?",
+       "text": "Yes, with clean-up and duplicate removal."
+      },
+      {
+       "title": "How long does setup take?",
+       "text": "Usually [your typical timeline]."
+      },
+      {
+       "title": "Do you resell licences?",
+       "text": "[Your licensing position]. You own your account and data."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Assess before you buy",
+     "text": "The assessment is free with no obligation. We reply [within 1 working day].",
+     "button": "Book my CRM assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book a CRM assessment",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Book my CRM assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.sales_services.lead_generation": [
+  {
+   "key": "lead_sample",
+   "goal": "Request a sample lead list",
+   "title": "B2B leads that match your ideal customer",
+   "description": "Lead generation for B2B companies: researched contact lists, outbound campaigns and inbound lead capture. Request a sample of leads matched to your ideal customer.",
+   "thanks": "Thanks. We reply [within 1 working day] to confirm your ideal customer profile. You then get a small sample of researched leads so you can judge quality before any commitment.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Leads that fit your ideal customer, checked before you pay",
+     "text": "For B2B companies tired of bought lists full of wrong contacts. Request a sample of leads matched to your criteria and judge the quality yourself.",
+     "button": "Get my sample leads"
+    },
+    {
+     "type": "text",
+     "heading": "Bad leads waste good salespeople",
+     "text": "You bought a list and half the emails bounced. The rest were the wrong role or the wrong size of company.\n\nYour team spends more time cleaning data than talking to buyers."
+    },
+    {
+     "type": "features",
+     "heading": "How our leads are different",
+     "items": [
+      {
+       "title": "Built to your profile",
+       "text": "Industry, size, location, role and trigger events you choose."
+      },
+      {
+       "title": "Checked contacts",
+       "text": "Emails and roles verified before delivery."
+      },
+      {
+       "title": "Campaigns that warm them up",
+       "text": "Optional outreach so leads arrive with interest, not cold."
+      },
+      {
+       "title": "Delivered into your CRM",
+       "text": "Leads pushed straight into your system, tagged by source."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a sample",
+       "text": "Tell us your ideal customer."
+      },
+      {
+       "title": "Judge quality",
+       "text": "We send a sample for you to check."
+      },
+      {
+       "title": "Scale up",
+       "text": "Order lists or campaigns on a plan that fits."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add 2-3 quotes from clients on lead quality, with name, role and company type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this data compliant?",
+       "text": "Lists are built and used under [your local data protection rules]."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model, for example per lead or monthly]."
+      },
+      {
+       "title": "Can you replace bad contacts?",
+       "text": "[Your replacement policy]."
+      },
+      {
+       "title": "What industries do you cover?",
+       "text": "[Your sectors and regions]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Judge the quality first",
+     "text": "The sample is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my sample leads"
+    },
+    {
+     "type": "form",
+     "heading": "Request a sample lead list",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my sample leads",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.sales_services.sales_enablement": [
+  {
+   "key": "enablement_audit",
+   "goal": "Request a sales enablement audit",
+   "title": "Give your sellers the content, training and tools to close",
+   "description": "Sales enablement for B2B teams: playbooks, sales content, onboarding and coaching. Request an audit of what your reps have and what they need.",
+   "thanks": "Thanks. We reply [within 1 working day] to book a call with your sales lead. You then get an audit of your current playbook, content and onboarding with the first fixes.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Reps who ramp faster and win more of their deals",
+     "text": "For sales leaders whose new hires take too long to ramp and whose content is hard to find. Get an audit of what your team has and needs.",
+     "button": "Get my enablement audit"
+    },
+    {
+     "type": "text",
+     "heading": "Every rep sells differently",
+     "text": "New reps learn by shadowing whoever has time, and each seller pitches in their own way.\n\nMarketing makes content that reps never use, and the useful slides live in someone's downloads folder."
+    },
+    {
+     "type": "features",
+     "heading": "What we build",
+     "items": [
+      {
+       "title": "A playbook from your best deals",
+       "text": "Talk tracks, questions and objection handling taken from what your top sellers do."
+      },
+      {
+       "title": "Content reps can find",
+       "text": "Case notes, decks and one-pagers organised by stage and buyer."
+      },
+      {
+       "title": "Faster onboarding",
+       "text": "A structured plan so new hires sell sooner."
+      },
+      {
+       "title": "Coaching from real calls",
+       "text": "Call reviews and practice built around your own deals."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the audit",
+       "text": "Tell us your team size and sales motion."
+      },
+      {
+       "title": "Get findings",
+       "text": "We send gaps and the first fixes."
+      },
+      {
+       "title": "Build and coach",
+       "text": "We create the playbook, content and onboarding and coach your team."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add quotes from sales leaders you worked with on ramp time and win rates, in their words, and sample playbook pages.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you replace our trainer?",
+       "text": "No. We support your managers and give them tools."
+      },
+      {
+       "title": "Which tools do you use?",
+       "text": "We work with your CRM and content tools."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Usually [your typical timeline] for the core playbook."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with an audit",
+     "text": "The audit call is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my enablement audit"
+    },
+    {
+     "type": "form",
+     "heading": "Request a sales enablement audit",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my enablement audit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.sales_services.sales_outsourcing": [
+  {
+   "key": "outsourced_sales_proposal",
+   "goal": "Request an outsourced sales proposal",
+   "title": "An outsourced sales team that sells your product as if it were ours",
+   "description": "Sales outsourcing for B2B companies: dedicated reps who prospect, demo and close under your brand. Request a proposal for an outsourced sales team.",
+   "thanks": "Thanks. We reply [within 1 working day] to book a call about your product, market and targets. You then get a proposal with team setup, ramp plan, reporting and cost.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A trained sales team without the hiring risk",
+     "text": "For companies entering a new market or testing a product without hiring a full team. Get a proposal for dedicated reps under your brand.",
+     "button": "Get my sales proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Hiring sales staff is slow and risky",
+     "text": "Recruiting reps takes months, and if the hire does not work out you start again. Meanwhile the market waits.\n\nYou are not sure yet if a new market or product justifies a full in-house team."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Dedicated reps under your brand",
+       "text": "Reps trained on your product who speak as part of your team."
+      },
+      {
+       "title": "Managed and coached",
+       "text": "We handle recruiting, management and quality."
+      },
+      {
+       "title": "Full pipeline visibility",
+       "text": "Activity, pipeline and wins reported in your CRM."
+      },
+      {
+       "title": "Flexible scale",
+       "text": "Add or reduce reps as results come in."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a proposal",
+       "text": "Tell us your product, market and targets."
+      },
+      {
+       "title": "Agree the setup",
+       "text": "We send team design, ramp plan and cost."
+      },
+      {
+       "title": "Start selling",
+       "text": "Reps are trained and start outreach and deals."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add short client case notes on markets you opened with outsourced reps, with permission, and a client quote.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will customers know you are outsourced?",
+       "text": "Reps work under your brand, as agreed in [your contract]."
+      },
+      {
+       "title": "How long to ramp?",
+       "text": "Usually [your typical ramp time]."
+      },
+      {
+       "title": "What is the minimum term?",
+       "text": "[Your minimum term]."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model, for example base fee plus commission]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See the plan first",
+     "text": "The proposal is free with no obligation. We reply [within 1 working day].",
+     "button": "Get my sales proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request an outsourced sales proposal",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my sales proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "marketing_17.sales_services.telemarketing": [
+  {
+   "key": "telemarketing_pilot",
+   "goal": "Request a telemarketing pilot quote",
+   "title": "Phone campaigns that reach decision-makers and book real conversations",
+   "description": "B2B telemarketing for lead qualification, appointment booking, event invitations and customer re-activation. Request a quote for a pilot campaign.",
+   "thanks": "Thanks. We reply [within 1 working day] to ask about your target audience, offer and data. You then get a quote for a pilot campaign with scripts, call volumes and reporting.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Real conversations with the buyers your emails never reach",
+     "text": "For B2B firms who need decision-makers on the phone. Start with a small pilot so you see call quality before committing.",
+     "button": "Get my pilot quote"
+    },
+    {
+     "type": "text",
+     "heading": "Cold calling done badly hurts your brand",
+     "text": "You tried a call centre that read scripts word for word and annoyed your prospects. Nothing useful came back.\n\nYour own team does not have the hours to call through a list properly."
+    },
+    {
+     "type": "features",
+     "heading": "How we run calls",
+     "items": [
+      {
+       "title": "Callers who understand B2B",
+       "text": "Callers trained on your offer to hold a real conversation."
+      },
+      {
+       "title": "Scripts as guides, not cages",
+       "text": "Talking points and questions, not robotic reading."
+      },
+      {
+       "title": "Calls recorded and reviewed",
+       "text": "Recordings available so you hear exactly how you are represented."
+      },
+      {
+       "title": "Outcomes logged in your CRM",
+       "text": "Every call result, note and next step recorded."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a pilot quote",
+       "text": "Tell us your audience and goal."
+      },
+      {
+       "title": "Approve the pilot",
+       "text": "We send scripts, volumes and cost."
+      },
+      {
+       "title": "Hear the results",
+       "text": "We call, then report outcomes and recordings."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work we have done for businesses like yours",
+     "text": "Add sample call recordings with client permission and quotes from clients on the conversations booked.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is cold calling legal?",
+       "text": "Yes, when it follows [your local telemarketing and do-not-call rules]. We screen numbers before calling."
+      },
+      {
+       "title": "Can we hear the calls?",
+       "text": "Yes. Recordings are shared [per your recording policy]."
+      },
+      {
+       "title": "Do you provide the data?",
+       "text": "We can source data or use yours."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "[Your fee model, for example per hour or per outcome]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try a pilot first",
+     "text": "The quote is free and a pilot lets you judge quality before a longer campaign. We reply [within 1 working day].",
+     "button": "Get my pilot quote"
+    },
+    {
+     "type": "form",
+     "heading": "Request a telemarketing pilot quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my pilot quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

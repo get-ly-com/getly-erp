@@ -1,0 +1,4142 @@
+{
+ "healthcare_13.healthcare_technology.telemedicine": [
+  {
+   "key": "book_video_consult",
+   "goal": "Book a video consultation",
+   "title": "See a doctor by video without leaving home",
+   "description": "Book a video consultation with a [your qualifications] clinician from your phone or laptop. Notes and, where appropriate, prescriptions sent after the call, without the waiting room.",
+   "thanks": "We have your request. Our team will email you a time slot and a secure video link [within your reply time]. Before the call, have your current medicines and any recent test results to hand. If your symptoms get worse in the meantime, call your local emergency number.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Talk to a clinician by video, from wherever you are",
+     "text": "For adults who need advice on everyday health problems without taking time off. Pick a slot, join from your phone, no travel and no waiting room.",
+     "button": "Book my video consult"
+    },
+    {
+     "type": "text",
+     "heading": "Getting a simple appointment should not take a week",
+     "text": "You call first thing, sit on hold, and the next slot is days away. For a rash, a repeat question or a follow-up, that wait makes no sense.\n\nWhen you do get in, you lose half a day to travel and the waiting room for a short chat."
+    },
+    {
+     "type": "features",
+     "heading": "What a video visit gives you",
+     "items": [
+      {
+       "title": "Slots that fit your day",
+       "text": "Choose a morning, lunchtime or evening slot from [your booking hours] and join from wherever you are."
+      },
+      {
+       "title": "No app to learn",
+       "text": "You get a secure link by email. Tap it at the booked time and the call opens in your browser."
+      },
+      {
+       "title": "Notes you can keep",
+       "text": "After the call you receive a written summary of what was discussed and the next steps."
+      },
+      {
+       "title": "Prescriptions where suitable",
+       "text": "If the clinician decides a medicine is right for you, it can be sent to [your pharmacy options]."
+      },
+      {
+       "title": "Referral when you need to be seen",
+       "text": "If you need an exam in person, we tell you where to go and send your notes ahead."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the short form",
+       "text": "Tell us what you need help with and when suits you."
+      },
+      {
+       "title": "Get your link",
+       "text": "We email a confirmed time and a secure video link."
+      },
+      {
+       "title": "Talk to the clinician",
+       "text": "Join the call, get advice, and receive your written summary afterwards."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What patients say about video visits",
+     "text": "Add 2-3 short quotes from patients about how easy the call was, with first name and town, and your rating on Google or Trustpilot.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a video consultation cost?",
+       "text": "Fees are [your consultation fee]. We confirm the cost before your appointment."
+      },
+      {
+       "title": "What can you not treat by video?",
+       "text": "Emergencies, chest pain, severe breathing problems and anything that needs a physical exam. For an emergency, call your local emergency number."
+      },
+      {
+       "title": "Who will I speak to?",
+       "text": "A clinician from our team: [your qualifications]."
+      },
+      {
+       "title": "Is the call private?",
+       "text": "Calls run over an encrypted link and are not recorded unless you agree. Your notes are stored under [your data policy]."
+      },
+      {
+       "title": "Can I cancel or move my slot?",
+       "text": "Yes. Use the link in your email up to [your cancellation window] before the call."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask for a slot now, decide later",
+     "text": "Sending the form does not commit you to anything. We reply [within your reply time] with times and the fee, and you choose whether to go ahead.",
+     "button": "Book my video consult"
+    },
+    {
+     "type": "form",
+     "heading": "Book your video consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my video consult",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.healthcare_technology.wearable_health_devices": [
+  {
+   "key": "request_pilot",
+   "goal": "Request a device pilot",
+   "title": "Wearable health monitoring for your patients: request a pilot",
+   "description": "Request a pilot of our wearable health devices for your clinic, care home or workplace. We set up a small group, connect the data and review it with you.",
+   "thanks": "Thanks. A member of our team will contact you [within your reply time] to agree the size of the pilot, the setting and what data your team wants to see. We will send a device spec sheet and the data handling terms before anything ships.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See your patients' readings between visits, not only during them",
+     "text": "For clinics, care providers and employers who want continuous readings without more paperwork. Start with a small pilot before you commit.",
+     "button": "Request my pilot"
+    },
+    {
+     "type": "text",
+     "heading": "Spot checks miss what happens at home",
+     "text": "You see a reading once a month in the clinic, and the bad nights happen in between. Patients forget to log, and paper diaries come back half filled.\n\nThe devices you tried before either sat in a drawer or sent data nobody had time to look at."
+    },
+    {
+     "type": "features",
+     "heading": "What the pilot covers",
+     "items": [
+      {
+       "title": "Readings that arrive on their own",
+       "text": "Devices sync over [your connectivity] so your team sees data without patients typing anything."
+      },
+      {
+       "title": "Alerts your team can tune",
+       "text": "You set the thresholds that matter, so staff are not flooded with notifications."
+      },
+      {
+       "title": "Devices people keep wearing",
+       "text": "We help you pick the form factor, wrist, patch or ring, that suits your group and check comfort in the first week."
+      },
+      {
+       "title": "Data that fits your records",
+       "text": "Exports to [your supported formats] so readings sit alongside your existing records."
+      },
+      {
+       "title": "A review at the end",
+       "text": "We go through the pilot data with you and agree whether to roll out, change or stop."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the request",
+       "text": "Tell us your setting, group size and what you want to monitor."
+      },
+      {
+       "title": "Agree the pilot",
+       "text": "We confirm devices, timeline and data terms in a short call."
+      },
+      {
+       "title": "Run and review",
+       "text": "Your group wears the devices, then we review the results together."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Organisations running pilots",
+     "text": "Add 1-2 short quotes from clinical or operations leads who ran a pilot, with role and type of organisation, plus any published case summary.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are the devices medical grade?",
+       "text": "Classification depends on the model. We share [your regulatory status per device] before the pilot starts."
+      },
+      {
+       "title": "Who owns the data?",
+       "text": "Your organisation. Storage and access follow [your data policy], and we sign a data agreement before setup."
+      },
+      {
+       "title": "How long does a pilot run?",
+       "text": "Usually [your typical pilot length], agreed with you up front."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Pilot pricing is [your pilot pricing]. We confirm it in writing before devices ship."
+      },
+      {
+       "title": "Do patients need a smartphone?",
+       "text": "It depends on the device. We tell you which models work without one."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A pilot is the low-risk way to find out",
+     "text": "No long contract to sign today. We reply [within your reply time] with a pilot outline you can take to your team.",
+     "button": "Request my pilot"
+    },
+    {
+     "type": "form",
+     "heading": "Request a pilot for your organisation",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Request my pilot",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.hospitals.children_s_hospitals": [
+  {
+   "key": "book_child_appointment",
+   "goal": "Book an appointment for a child",
+   "title": "Children's hospital appointments for babies, children and teenagers",
+   "description": "Book a specialist appointment for your child at a hospital built around children. Child-friendly rooms, a parent stays close, and clear explanations at every step.",
+   "thanks": "Thank you. Our children's booking team will call or email you [within your reply time] to arrange a time and tell you what to bring, including any referral letter and your child's medicine list. If your child is very unwell now, call your local emergency number.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Care for your child, explained so you both understand it",
+     "text": "For parents of babies, children and teenagers who need a specialist opinion. Send a request with or without a referral and we guide you from there.",
+     "button": "Book my child's visit"
+    },
+    {
+     "type": "text",
+     "heading": "Hospital visits are hard enough for a child",
+     "text": "Adult waiting rooms, long corridors and staff in a hurry can frighten a child before anything has happened.\n\nAnd as a parent you leave with more questions than answers, unsure what the next step is or who to call."
+    },
+    {
+     "type": "features",
+     "heading": "Built around your child",
+     "items": [
+      {
+       "title": "Staff who work with children every day",
+       "text": "Our doctors and nurses are [your qualifications], used to examining and talking with young patients."
+      },
+      {
+       "title": "A parent close at all times",
+       "text": "You stay with your child during exams and, for stays, [your parent accommodation]."
+      },
+      {
+       "title": "Play and calm spaces",
+       "text": "Waiting areas and rooms are set up so children have something to do while they wait."
+      },
+      {
+       "title": "Plain-language plans",
+       "text": "You get a written plan after each visit, so you know what happens next and who to contact."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your child and what the visit is for."
+      },
+      {
+       "title": "We arrange the visit",
+       "text": "Our team confirms the date, the department and what to bring."
+      },
+      {
+       "title": "Come in and get a plan",
+       "text": "Your child is seen and you leave with written next steps."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "From families we have cared for",
+     "text": "Add 2-3 short quotes from parents, with first name and town and their consent, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need a referral?",
+       "text": "For some departments, yes. Send the form anyway and we tell you what is needed for [your departments]."
+      },
+      {
+       "title": "Can both parents come?",
+       "text": "Usually yes. Our visitor policy is [your visitor policy]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on the department and cover. We confirm [your fees or insurance terms] before the visit."
+      },
+      {
+       "title": "Which ages do you see?",
+       "text": "We see patients from [your age range]."
+      },
+      {
+       "title": "What if we need to cancel?",
+       "text": "Let us know as early as you can, ideally [your cancellation window] ahead, so another child can take the slot."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, we will guide you",
+     "text": "Sending the form does not commit you. We reply [within your reply time] and explain the options for your child.",
+     "button": "Book my child's visit"
+    },
+    {
+     "type": "form",
+     "heading": "Request an appointment for your child",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my child's visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.hospitals.emergency_hospitals": [
+  {
+   "key": "request_callback",
+   "goal": "Request a non-urgent callback",
+   "title": "Emergency hospital: non-urgent callback for follow-up, records and visiting",
+   "description": "For an emergency, call your local emergency number or come to our emergency department. For non-urgent questions about follow-up, records or visiting, request a callback.",
+   "thanks": "We have your message. This form is for non-urgent matters only. Our team will call you back [within your reply time]. If anyone's condition gets worse, call your local emergency number now or come to the emergency department.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Answers after the emergency, without the switchboard queue",
+     "text": "In an emergency call your local emergency number. For follow-up, records, visiting or a question after discharge, ask for a callback here.",
+     "button": "Request my callback"
+    },
+    {
+     "type": "text",
+     "heading": "After the emergency, the questions start",
+     "text": "You were seen, treated and sent home, and now you are not sure when to follow up or who has your results.\n\nRinging the main switchboard means queues and being passed from desk to desk."
+    },
+    {
+     "type": "features",
+     "heading": "What we help with by callback",
+     "items": [
+      {
+       "title": "Follow-up after discharge",
+       "text": "We tell you which clinic will see you next and when to expect the letter."
+      },
+      {
+       "title": "Copies of records and results",
+       "text": "We explain how to request your notes and what you need to provide under [your records policy]."
+      },
+      {
+       "title": "Visiting a patient",
+       "text": "We give you current visiting times and what to bring for someone admitted."
+      },
+      {
+       "title": "Directions and parking",
+       "text": "We send you the quickest route to the emergency entrance and [your parking details]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us briefly what your question is about. Not for emergencies."
+      },
+      {
+       "title": "We call you back",
+       "text": "The right desk calls you during [your callback hours]."
+      },
+      {
+       "title": "You get your answer",
+       "text": "We answer, or connect you to the department that can."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What patients and families say",
+     "text": "Add 2-3 short quotes about how staff explained things or helped after discharge, with first name and town, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can I use this form in an emergency?",
+       "text": "No. Call your local emergency number or come straight to the emergency department."
+      },
+      {
+       "title": "How long is the wait in the department?",
+       "text": "Waits change through the day and patients are seen by urgency, not arrival order. [your live wait time link, if you have one]."
+      },
+      {
+       "title": "Do I need to pay?",
+       "text": "Charges depend on [your funding or insurance terms]."
+      },
+      {
+       "title": "Can someone else call on my behalf?",
+       "text": "Yes, with your consent. We may need to confirm who they are before sharing details."
+      },
+      {
+       "title": "Where do I park?",
+       "text": "[your parking details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A callback costs you nothing",
+     "text": "Send your question and the right person calls back [within your reply time]. No queue on the switchboard.",
+     "button": "Request my callback"
+    },
+    {
+     "type": "form",
+     "heading": "Ask a non-urgent question",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Request my callback",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.hospitals.general_hospitals": [
+  {
+   "key": "book_appointment",
+   "goal": "Book a hospital appointment",
+   "title": "Book a consultant appointment, scan or test at your general hospital",
+   "description": "Book an outpatient appointment, scan or test at our general hospital. One place for your consultant, tests and follow-up.",
+   "thanks": "Thanks. Our appointments team will contact you [within your reply time] with a date, the department and what to bring, such as your referral letter and medicine list.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get seen by the right specialist without chasing the hospital",
+     "text": "For adults who need an outpatient appointment, a scan or a test. Send one request and we find the right clinic for you.",
+     "button": "Book my appointment"
+    },
+    {
+     "type": "text",
+     "heading": "Booking a hospital appointment should not take five phone calls",
+     "text": "You ring the switchboard, get transferred, and end up on hold for a department that turns out to be the wrong one.\n\nThen the tests are booked separately, on another day, in another building."
+    },
+    {
+     "type": "features",
+     "heading": "What booking with us gives you",
+     "items": [
+      {
+       "title": "One request, the right clinic",
+       "text": "Our team reads your request and sends it to the correct department, so you do not have to."
+      },
+      {
+       "title": "Tests on the same visit where possible",
+       "text": "We try to group your scan or blood test with your consultant appointment."
+      },
+      {
+       "title": "Reminders before you come",
+       "text": "You get a reminder with the time, place and what to bring."
+      },
+      {
+       "title": "Letters you can read",
+       "text": "After the visit you receive a summary of what was found and what happens next."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what you need and add your referral if you have one."
+      },
+      {
+       "title": "Get a date",
+       "text": "We confirm the department, time and any preparation."
+      },
+      {
+       "title": "Attend and follow up",
+       "text": "You are seen and receive your written summary."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What patients say about us",
+     "text": "Add 2-3 short quotes from patients about booking and their visit, with first name and town, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need a referral?",
+       "text": "Some clinics need one. We tell you which applies to [your departments]."
+      },
+      {
+       "title": "How long is the wait?",
+       "text": "It depends on the clinic. We give you a date when we reply."
+      },
+      {
+       "title": "What will it cost?",
+       "text": "Fees follow [your fees or insurance terms]. We confirm before you attend."
+      },
+      {
+       "title": "Where are you?",
+       "text": "[your address and parking details]."
+      },
+      {
+       "title": "Can I change my date?",
+       "text": "Yes, contact us at least [your cancellation window] before."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Send the request, we do the chasing",
+     "text": "No obligation. We reply [within your reply time] with options and costs, and you decide.",
+     "button": "Book my appointment"
+    },
+    {
+     "type": "form",
+     "heading": "Request your hospital appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my appointment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.hospitals.maternity_hospitals": [
+  {
+   "key": "book_maternity_tour",
+   "goal": "Book a maternity tour or booking visit",
+   "title": "Maternity hospital: book a tour or your first booking visit",
+   "description": "See the birth rooms, meet the midwives and plan your care from early pregnancy to the weeks after birth. Book a tour or a first visit.",
+   "thanks": "Thank you. Our maternity team will contact you [within your reply time] to arrange your tour or booking visit. If you have bleeding, severe pain or reduced baby movements, call [your maternity triage line] or your local emergency number straight away.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know where you will give birth, and who will be with you",
+     "text": "For pregnant women and their partners choosing where to have their baby. Visit the unit, meet the team and ask everything before you decide.",
+     "button": "Book my maternity tour"
+    },
+    {
+     "type": "text",
+     "heading": "You want to feel ready, not rushed",
+     "text": "You have read a lot, and you still do not know what the rooms look like, who will be there or what happens if plans change.\n\nAppointments feel short, and it is hard to ask the questions that matter to you."
+    },
+    {
+     "type": "features",
+     "heading": "Planning your birth with us",
+     "items": [
+      {
+       "title": "See the rooms before the day",
+       "text": "Tour the labour, birth and recovery rooms so the place feels familiar."
+      },
+      {
+       "title": "Midwives you meet in advance",
+       "text": "Your care is led by [your qualifications] midwives, with doctors on hand when needed."
+      },
+      {
+       "title": "A birth plan you write together",
+       "text": "We go through your preferences for pain relief, positions and who will be with you."
+      },
+      {
+       "title": "Support after birth",
+       "text": "Feeding help and checks for you and your baby in the days after, [your postnatal services]."
+      },
+      {
+       "title": "A place for your partner",
+       "text": "Partners can stay with you, following [your partner policy]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us how many weeks pregnant you are and whether you want a tour or a booking visit."
+      },
+      {
+       "title": "We arrange a time",
+       "text": "A midwife confirms your tour or appointment."
+      },
+      {
+       "title": "Visit and plan",
+       "text": "Meet the team and start your birth plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "From families who had their babies here",
+     "text": "Add 2-3 short quotes from parents, with first name and town and their consent, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "When should I book?",
+       "text": "Many women book early in pregnancy, but you can contact us at any stage. We advise on timing."
+      },
+      {
+       "title": "What does care cost?",
+       "text": "It depends on [your fees or insurance terms]. We give you the details at the first visit."
+      },
+      {
+       "title": "Can my partner stay overnight?",
+       "text": "Our policy is [your partner policy]."
+      },
+      {
+       "title": "What if I need a caesarean?",
+       "text": "Our team and theatres are on site. We discuss options with you during pregnancy."
+      },
+      {
+       "title": "Can I visit more than once?",
+       "text": "Yes, ask when you book."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A tour commits you to nothing",
+     "text": "We reply [within your reply time] with dates. You decide afterwards where to have your baby.",
+     "button": "Book my maternity tour"
+    },
+    {
+     "type": "form",
+     "heading": "Book your maternity tour or first visit",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my maternity tour",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.hospitals.private_hospitals": [
+  {
+   "key": "request_procedure_quote",
+   "goal": "Request a procedure quote",
+   "title": "Private hospital treatment: request a written quote and a consultant date",
+   "description": "Get a written price and a date for your private consultation, scan or procedure. Self-pay or insured, with your own consultant and a private room.",
+   "thanks": "Thank you. Our private patient team will contact you [within your reply time] to discuss the procedure, your consultant options and a written quote. If you are insured, have your policy number and pre-authorisation code ready.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know the price and the date before you commit",
+     "text": "For self-paying and insured patients who want to be seen sooner. Ask for a written quote with no obligation.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Waiting is the hardest part",
+     "text": "You have been told you need a procedure, and the waiting list stretches on while the problem affects your work and sleep.\n\nWhen you look at going private, prices are vague and nobody tells you what is actually included."
+    },
+    {
+     "type": "features",
+     "heading": "What going private with us means",
+     "items": [
+      {
+       "title": "A written price up front",
+       "text": "Your quote lists the consultant, theatre, stay and follow-up, so you know what is included."
+      },
+      {
+       "title": "Dates that suit you",
+       "text": "We offer consultation and procedure dates with [your consultants] so you can plan time off."
+      },
+      {
+       "title": "Your own room",
+       "text": "Recover in a private room with [your room facilities]."
+      },
+      {
+       "title": "Help with insurance",
+       "text": "We check pre-authorisation with your insurer and explain any shortfall before you book."
+      },
+      {
+       "title": "Follow-up listed in the plan",
+       "text": "Your post-operative checks are listed in the quote, not billed as a surprise."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the procedure or symptom and whether you are self-pay or insured."
+      },
+      {
+       "title": "Get your quote",
+       "text": "We send a written price and consultant options."
+      },
+      {
+       "title": "Book your dates",
+       "text": "Choose your consultation and procedure dates."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What our patients say",
+     "text": "Add 2-3 short quotes from patients about the process and their stay, with first name and town, and your rating on Google or Doctify.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much will it cost?",
+       "text": "It depends on the procedure and consultant. We send a written quote based on [your package pricing]."
+      },
+      {
+       "title": "Do you accept my insurer?",
+       "text": "We work with [your insurers]. We check your cover before you book."
+      },
+      {
+       "title": "Can I pay in instalments?",
+       "text": "[your payment options]."
+      },
+      {
+       "title": "How quickly can I be seen?",
+       "text": "Usually [your typical wait], confirmed when we reply."
+      },
+      {
+       "title": "What if I need to cancel?",
+       "text": "Our cancellation terms are [your cancellation policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote has no strings",
+     "text": "Ask now, read the written price at home, and decide when you are ready. We reply [within your reply time].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Ask for your treatment quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.hospitals.public_hospitals": [
+  {
+   "key": "request_information",
+   "goal": "Ask about an appointment or visit",
+   "title": "Public hospital: ask about your referral, appointment or visit",
+   "description": "Find out about your appointment, referral status, visiting or patient services at our public hospital. Send a question and the right department replies.",
+   "thanks": "We have your request. The relevant department will reply [within your reply time]. Please keep your hospital or patient number handy. For urgent medical problems call your local emergency number.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get a straight answer about your hospital appointment",
+     "text": "For patients and families using our public hospital. Ask about a referral, a date, visiting or support, and we route it for you.",
+     "button": "Send my question"
+    },
+    {
+     "type": "text",
+     "heading": "Waiting without news is stressful",
+     "text": "You were referred weeks ago and have heard nothing. The phone line is busy, and you are not sure who to ask.\n\nWhen you do get through, you are passed between departments that each think someone else has your file."
+    },
+    {
+     "type": "features",
+     "heading": "How we help",
+     "items": [
+      {
+       "title": "One form, the right department",
+       "text": "We route your question to outpatients, records, patient services or the ward."
+      },
+      {
+       "title": "Referral status updates",
+       "text": "We check where your referral is and tell you the expected next step."
+      },
+      {
+       "title": "Support services listed",
+       "text": "We point you to interpreters, transport and [your patient support services] if you need them."
+      },
+      {
+       "title": "Accessible visits",
+       "text": "Tell us about access needs and we plan for them before you arrive."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your question",
+       "text": "Include your patient number if you have one."
+      },
+      {
+       "title": "We route it",
+       "text": "The right team picks it up."
+      },
+      {
+       "title": "You get a reply",
+       "text": "By phone or email, with the next step."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Patient feedback",
+     "text": "Add 2-3 short quotes from patients or carers about the help they received, with first name and town, and any public patient survey link you are allowed to share.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is treatment free?",
+       "text": "It depends on your eligibility under [your public funding rules]. We can explain what applies to you."
+      },
+      {
+       "title": "Can I change my appointment?",
+       "text": "Yes, tell us at least [your cancellation window] before."
+      },
+      {
+       "title": "Can a family member ask for me?",
+       "text": "Yes, with your consent. We may confirm details first."
+      },
+      {
+       "title": "Do you have interpreters?",
+       "text": "[your interpreter service]."
+      },
+      {
+       "title": "What are visiting times?",
+       "text": "[your visiting hours]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking is free and quick",
+     "text": "We reply [within your reply time]. Nothing changes on your record unless you ask us to.",
+     "button": "Send my question"
+    },
+    {
+     "type": "form",
+     "heading": "Ask about your appointment or visit",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Send my question",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.hospitals.rehabilitation_hospitals": [
+  {
+   "key": "request_admission_assessment",
+   "goal": "Request a rehabilitation assessment",
+   "title": "Inpatient rehabilitation after stroke, surgery or injury",
+   "description": "Request an assessment for inpatient or day rehabilitation after a stroke, surgery, injury or long illness. Therapists, nurses and doctors plan the return home together.",
+   "thanks": "Thank you. Our admissions team will contact you [within your reply time] to talk through the current situation and arrange an assessment. Please have the latest discharge summary or medical letter ready if you can.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get back to walking, washing and home life after hospital",
+     "text": "For patients and families planning the next step after a stroke, surgery, injury or long illness. Ask for an assessment before discharge.",
+     "button": "Request my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Leaving hospital is not the same as being ready for home",
+     "text": "Your relative is medically stable, but still cannot manage the stairs, dress or cook alone.\n\nOutpatient therapy is once a week at best, and the family is left to fill the gaps without training."
+    },
+    {
+     "type": "features",
+     "heading": "What rehabilitation here looks like",
+     "items": [
+      {
+       "title": "Therapy most days",
+       "text": "Physio, occupational and speech therapy planned together, [your therapy schedule]."
+      },
+      {
+       "title": "Goals you set with us",
+       "text": "We agree concrete goals, like walking to the shops or making a meal, and review them weekly."
+      },
+      {
+       "title": "Practice rooms that mirror home",
+       "text": "Kitchen, bathroom and stairs set up so people practise real tasks."
+      },
+      {
+       "title": "Family training",
+       "text": "We show family members how to help safely before discharge."
+      },
+      {
+       "title": "A plan for home",
+       "text": "Our team arranges equipment and home visits before the day you leave."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about the patient and where they are now."
+      },
+      {
+       "title": "Assessment",
+       "text": "A clinician reviews records and meets the patient."
+      },
+      {
+       "title": "Admission and plan",
+       "text": "If suitable, we agree a start date and goals."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "From patients and families",
+     "text": "Add 2-3 short quotes about progress and the team, with first name, town and consent, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who is suitable?",
+       "text": "Adults who are medically stable and can take part in therapy. Our assessment decides."
+      },
+      {
+       "title": "How long is a typical stay?",
+       "text": "It varies by person and goals. We give an estimate after assessment."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Costs follow [your fees or insurance terms]. We confirm before admission."
+      },
+      {
+       "title": "Can family visit?",
+       "text": "Yes, [your visiting hours]. We encourage family to join some sessions."
+      },
+      {
+       "title": "Can the hospital refer directly?",
+       "text": "Yes. Ward staff can send us the referral, or you can use this form."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "An assessment does not commit you",
+     "text": "We reply [within your reply time] and help you decide whether rehab here is the right next step.",
+     "button": "Request my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Ask for a rehabilitation assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Request my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.hospitals.specialty_hospitals": [
+  {
+   "key": "request_specialist_review",
+   "goal": "Request a specialist case review",
+   "title": "Specialist hospital: ask for a review of your case by our [your specialty] team",
+   "description": "Send your diagnosis or referral and our [your specialty] team reviews whether treatment here is right for you, then explains the options.",
+   "thanks": "Thank you. A coordinator from our [your specialty] team will contact you [within your reply time] and ask for your latest letters, scans or test results. A consultant reviews them before you are offered an appointment.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A team that treats your condition every day",
+     "text": "For patients with a [your specialty] diagnosis who want a focused second look. Send your details and records, and we tell you honestly if we can help.",
+     "button": "Request my case review"
+    },
+    {
+     "type": "text",
+     "heading": "General clinics only go so far with a complex condition",
+     "text": "You have seen several doctors, each covering part of the problem, and nobody has the full picture.\n\nYou are not sure whether a specialist centre would change anything, or how to even get in front of one."
+    },
+    {
+     "type": "features",
+     "heading": "Why a specialist centre",
+     "items": [
+      {
+       "title": "One team for your condition",
+       "text": "Consultants, nurses and therapists in [your specialty] meet to plan your care together."
+      },
+      {
+       "title": "Tests and treatment under one roof",
+       "text": "Imaging, procedures and follow-up happen here, so your records stay in one place."
+      },
+      {
+       "title": "A coordinator who knows your case",
+       "text": "You have a named contact for questions between visits."
+      },
+      {
+       "title": "Letters copied to your own doctor",
+       "text": "Your regular doctor gets each update, so care at home stays joined up."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your diagnosis and who is treating you now."
+      },
+      {
+       "title": "Records review",
+       "text": "A consultant looks at your letters and results."
+      },
+      {
+       "title": "Your options",
+       "text": "We offer an appointment or explain why another route fits better."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "From patients we have treated",
+     "text": "Add 2-3 short quotes from patients about being understood and kept informed, with first name, town and consent, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need a referral?",
+       "text": "Often yes. We tell you what [your referral rules] require."
+      },
+      {
+       "title": "Will you take over from my current doctor?",
+       "text": "We work alongside them and send letters after each visit."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on treatment and cover. We confirm [your fees or insurance terms] in writing."
+      },
+      {
+       "title": "How long until I am seen?",
+       "text": "We give an expected date after the records review."
+      },
+      {
+       "title": "Can I bring a family member?",
+       "text": "Yes, we encourage it."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A review comes before any commitment",
+     "text": "We reply [within your reply time]. You decide on next steps only after you hear what we think.",
+     "button": "Request my case review"
+    },
+    {
+     "type": "form",
+     "heading": "Ask for a specialist review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Request my case review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.hospitals.teaching_hospitals": [
+  {
+   "key": "request_referral_info",
+   "goal": "Request a referral or clinic appointment",
+   "title": "Teaching hospital: specialist clinics, second opinions and research studies",
+   "description": "Ask for an appointment at our teaching hospital, where consultants train the next generation of doctors and run clinical research alongside patient care.",
+   "thanks": "Thank you. Our patient access team will contact you [within your reply time] about the right clinic and what referral is needed. If you asked about research studies, a research nurse will explain what is open and whether you may be eligible. Taking part is always your choice.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Specialist care where the latest research happens",
+     "text": "For patients who need a specialist clinic or a second opinion. Ask about appointments, and about research studies you might choose to join.",
+     "button": "Request my appointment"
+    },
+    {
+     "type": "text",
+     "heading": "Complex problems deserve more than a quick slot",
+     "text": "You have been told your case is unusual, and local clinics keep referring you on.\n\nYou have heard teaching hospitals run studies, but you do not know how to ask or what it would involve."
+    },
+    {
+     "type": "features",
+     "heading": "What a teaching hospital offers",
+     "items": [
+      {
+       "title": "Consultants in many specialties",
+       "text": "Cases can be discussed across departments when a problem crosses more than one area."
+      },
+      {
+       "title": "Access to studies, if you want it",
+       "text": "We tell you about research you may be eligible for. Saying no never affects your care."
+      },
+      {
+       "title": "Teams that include trainees",
+       "text": "Trainee doctors may join your appointment under supervision. You can ask to see the consultant alone."
+      },
+      {
+       "title": "Clear written plans",
+       "text": "After each visit you receive a letter with findings and next steps."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the clinic or condition, and whether you have a referral."
+      },
+      {
+       "title": "We check the route",
+       "text": "Our team confirms the clinic and referral needed."
+      },
+      {
+       "title": "Attend your appointment",
+       "text": "See the specialist and get your written plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Patient experiences",
+     "text": "Add 2-3 short quotes from patients about their clinic visits, with first name, town and consent, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will students be present?",
+       "text": "Sometimes, under supervision. You can say no at any time."
+      },
+      {
+       "title": "Can I join a clinical trial?",
+       "text": "It depends on your condition and the studies open. A research nurse explains, and joining is voluntary."
+      },
+      {
+       "title": "Do I need a referral?",
+       "text": "Usually. We tell you what [your referral rules] require."
+      },
+      {
+       "title": "What will it cost?",
+       "text": "It depends on [your fees or funding rules]."
+      },
+      {
+       "title": "Where are clinics held?",
+       "text": "[your sites and parking details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking about a clinic is free",
+     "text": "We reply [within your reply time] with the right route. Nothing is booked until you agree.",
+     "button": "Request my appointment"
+    },
+    {
+     "type": "form",
+     "heading": "Ask for a teaching hospital appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Request my appointment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.aesthetic_medicine": [
+  {
+   "key": "book_consultation",
+   "goal": "Book an aesthetic consultation",
+   "title": "Aesthetic medicine consultation: injectables and skin treatments, assessed first",
+   "description": "Book a face-to-face consultation for injectables, skin boosters or laser. A [your qualifications] practitioner assesses you first and talks through realistic options.",
+   "thanks": "Thanks. We will contact you [within your reply time] to book your consultation. You will receive a short medical history form to fill in before you come. No treatment is done until you have had time to think.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A natural-looking result, planned with a medical practitioner",
+     "text": "For adults thinking about injectables, skin boosters or laser who want honest advice first. Consultation before any treatment, with time to decide.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "You want to look like yourself, only rested",
+     "text": "You have seen overdone results and you do not want to be next. Some places sell you a package before anyone has looked at your face.\n\nAnd it is hard to tell who is medically trained and who did a weekend course."
+    },
+    {
+     "type": "features",
+     "heading": "How we work",
+     "items": [
+      {
+       "title": "Assessment before treatment",
+       "text": "We look at your skin, face shape and history, then suggest what suits you, or nothing at all."
+      },
+      {
+       "title": "Treated by [your qualifications]",
+       "text": "You know who is treating you and what training they have."
+      },
+      {
+       "title": "Clear aftercare",
+       "text": "You leave with written aftercare and a review appointment."
+      },
+      {
+       "title": "Photos to track change",
+       "text": "We take before and after photos, with your consent, so you can see the difference."
+      },
+      {
+       "title": "Time to decide",
+       "text": "There is a cooling-off period between consultation and treatment."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what you would like to change."
+      },
+      {
+       "title": "Consultation",
+       "text": "Meet your practitioner and get a written plan and price."
+      },
+      {
+       "title": "Treatment and review",
+       "text": "Book treatment if you choose, and come back for your review."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 short quotes from clients about how they were advised, with first name and consent, plus your Google rating. Only show before and after photos with written consent and local advertising rules in mind.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much do treatments cost?",
+       "text": "Prices depend on the treatment. See [your price list] or ask at consultation."
+      },
+      {
+       "title": "Is the consultation charged?",
+       "text": "[your consultation fee policy]."
+      },
+      {
+       "title": "Does it hurt?",
+       "text": "Most treatments cause mild discomfort. We discuss numbing options at consultation."
+      },
+      {
+       "title": "How long do results last?",
+       "text": "It varies by treatment and person. Your practitioner explains what to expect for you."
+      },
+      {
+       "title": "What if I am not happy?",
+       "text": "Contact us and we arrange a review under [your review policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A consultation is not a commitment",
+     "text": "You leave with a plan and a price, and decide later. We reply [within your reply time].",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book your aesthetic consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.cardiology": [
+  {
+   "key": "book_heart_check",
+   "goal": "Book a cardiology appointment",
+   "title": "Cardiology clinic: heart checks, ECG and echo with a cardiologist",
+   "description": "Book an appointment for palpitations, chest discomfort on exertion, high blood pressure or a family history of heart problems. Tests and consultation in one visit where possible.",
+   "thanks": "Thanks. Our team will contact you [within your reply time] to book your appointment and explain any preparation for tests. If you have chest pain now, shortness of breath or fainting, call your local emergency number.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Find out what your heart symptoms mean",
+     "text": "For adults with palpitations, breathlessness, high blood pressure or a family history of heart disease. See a cardiologist, with tests on the same day where possible.",
+     "button": "Book my heart check"
+    },
+    {
+     "type": "text",
+     "heading": "Heart worries are hard to put aside",
+     "text": "A flutter in your chest, a high reading at the pharmacy, or a parent's heart attack, and it stays on your mind.\n\nWaiting for a cardiology referral can take a long time, and tests often end up spread across separate days."
+    },
+    {
+     "type": "features",
+     "heading": "What your visit includes",
+     "items": [
+      {
+       "title": "Tests where you are seen",
+       "text": "ECG, echo and [your tests] can be done during your visit where suitable."
+      },
+      {
+       "title": "A cardiologist who explains",
+       "text": "Your [your qualifications] cardiologist goes through results with you in plain words."
+      },
+      {
+       "title": "Home monitoring if needed",
+       "text": "Heart rhythm or blood pressure monitors can be fitted to catch symptoms that come and go."
+      },
+      {
+       "title": "A letter for your own doctor",
+       "text": "Results and the plan are sent to your regular doctor."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your symptoms or reason for the visit."
+      },
+      {
+       "title": "Book tests and consultation",
+       "text": "We arrange them together where we can."
+      },
+      {
+       "title": "Get your results and plan",
+       "text": "Discuss results and next steps with the cardiologist."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What patients say",
+     "text": "Add 2-3 short quotes from patients about being reassured and kept informed, with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this for emergencies?",
+       "text": "No. Chest pain at rest, severe breathlessness or fainting needs your local emergency number."
+      },
+      {
+       "title": "Do I need a referral?",
+       "text": "[your referral policy]."
+      },
+      {
+       "title": "What will it cost?",
+       "text": "Consultation and tests follow [your price list or insurance terms]."
+      },
+      {
+       "title": "How should I prepare?",
+       "text": "Wear loose clothing and bring your medicine list. We tell you about anything else."
+      },
+      {
+       "title": "How quickly will I know results?",
+       "text": "Many results are discussed on the day. Others follow by [your results timeline]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Getting checked is the calm option",
+     "text": "No obligation. We reply [within your reply time] with dates and costs.",
+     "button": "Book my heart check"
+    },
+    {
+     "type": "form",
+     "heading": "Book your cardiology appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my heart check",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.dentistry": [
+  {
+   "key": "book_dental_appointment",
+   "goal": "Book a dental appointment",
+   "title": "Dentist accepting new patients: check-ups, fillings and same-week pain appointments",
+   "description": "Book a dental check-up, hygiene visit or appointment for toothache. Clear prices before treatment and gentle care for nervous patients.",
+   "thanks": "Thanks. Our reception will contact you [within your reply time] to offer a time. If you are in pain, tell us and we will look for the earliest slot. Please bring a list of any medicines you take.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Healthy teeth, and a dentist you do not dread",
+     "text": "For adults and families looking for a new dentist, a check-up or help with toothache. Prices explained before any treatment starts.",
+     "button": "Book my dental visit"
+    },
+    {
+     "type": "text",
+     "heading": "Finding a dentist should not be this hard",
+     "text": "Practices near you are not taking new patients, or the first slot is months away.\n\nAnd when you do sit in the chair, the price for the work only becomes clear after it is done."
+    },
+    {
+     "type": "features",
+     "heading": "What you get with us",
+     "items": [
+      {
+       "title": "Same-week help for pain",
+       "text": "We keep slots for toothache and broken teeth, [your emergency slot policy]."
+      },
+      {
+       "title": "A treatment plan with prices",
+       "text": "After your check-up you get a written plan with costs for each item."
+      },
+      {
+       "title": "Gentle with nervous patients",
+       "text": "Tell us you are anxious and we go slower, explain each step and agree a stop signal."
+      },
+      {
+       "title": "Hygienist visits",
+       "text": "Cleaning and advice to keep gums healthy between check-ups."
+      },
+      {
+       "title": "Family bookings",
+       "text": "Book back-to-back appointments for children and adults."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us if it is a check-up, pain or something else."
+      },
+      {
+       "title": "Get a time",
+       "text": "We call or email with an appointment."
+      },
+      {
+       "title": "Visit and plan",
+       "text": "See the dentist and get a written plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What patients say",
+     "text": "Add 2-3 short quotes from patients, especially nervous ones, with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are you taking new patients?",
+       "text": "Yes, for [your new patient options]."
+      },
+      {
+       "title": "How much is a check-up?",
+       "text": "See [your price list]. We confirm costs before treatment."
+      },
+      {
+       "title": "Do you take insurance or payment plans?",
+       "text": "[your insurance and payment options]."
+      },
+      {
+       "title": "I am very nervous. Can you help?",
+       "text": "Yes. Tell us in the form and we plan a slower first visit."
+      },
+      {
+       "title": "What if I need to cancel?",
+       "text": "Please give [your cancellation window] notice."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Booking is free, the plan is clear",
+     "text": "We reply [within your reply time]. You see prices before any treatment.",
+     "button": "Book my dental visit"
+    },
+    {
+     "type": "form",
+     "heading": "Book your dental appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my dental visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.dermatology": [
+  {
+   "key": "book_skin_consultation",
+   "goal": "Book a dermatology consultation",
+   "title": "Dermatologist appointments for moles, acne, eczema and psoriasis",
+   "description": "Book a consultation for a changing mole, persistent acne, eczema, psoriasis or a rash that will not settle. Mole checks with dermoscopy available.",
+   "thanks": "Thanks. We will contact you [within your reply time] to book your consultation. If you are worried about a mole, mention it and we prioritise those requests. You can attach photos when we reply.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your skin problem properly diagnosed",
+     "text": "For adults and children with skin, hair or nail problems that over-the-counter creams have not fixed. See a dermatologist and leave with a plan.",
+     "button": "Book my skin consult"
+    },
+    {
+     "type": "text",
+     "heading": "Creams that do not work, and a mole you keep checking",
+     "text": "You have tried product after product and the eczema or acne keeps coming back.\n\nOr a mole looks different, and you cannot get it looked at soon enough to stop worrying."
+    },
+    {
+     "type": "features",
+     "heading": "What the clinic covers",
+     "items": [
+      {
+       "title": "Mole checks with a dermatoscope",
+       "text": "Moles are examined under magnification and photographed so changes can be compared over time."
+      },
+      {
+       "title": "Long-term plans for eczema and psoriasis",
+       "text": "A treatment plan for flares and maintenance, reviewed at follow-up."
+      },
+      {
+       "title": "Acne treatment that fits your skin",
+       "text": "Options matched to your skin type and history, explained clearly."
+      },
+      {
+       "title": "Minor procedures on site",
+       "text": "Biopsies and removals where needed, [your procedures]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the skin concern and how long you have had it."
+      },
+      {
+       "title": "Consultation",
+       "text": "The dermatologist examines your skin and explains findings."
+      },
+      {
+       "title": "Treatment plan",
+       "text": "Start treatment with a follow-up date."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What patients say",
+     "text": "Add 2-3 short quotes from patients with first name and town, and your Google rating. Do not use before and after photos without written consent.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a consultation?",
+       "text": "See [your price list]. Any procedure is quoted before it is done."
+      },
+      {
+       "title": "Do I need a referral?",
+       "text": "[your referral policy]."
+      },
+      {
+       "title": "Can you check all my moles?",
+       "text": "Yes, ask for a full skin check when you book."
+      },
+      {
+       "title": "Do you see children?",
+       "text": "We see patients from [your age range]."
+      },
+      {
+       "title": "Will insurance cover it?",
+       "text": "It depends on your policy. We can provide codes for [your insurers]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Peace of mind starts with a booking",
+     "text": "No obligation to book treatment. We reply [within your reply time].",
+     "button": "Book my skin consult"
+    },
+    {
+     "type": "form",
+     "heading": "Book your skin consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my skin consult",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.ent": [
+  {
+   "key": "book_ent_appointment",
+   "goal": "Book an ENT appointment",
+   "title": "ENT clinic: ears, nose, throat, hearing and sinus problems",
+   "description": "Book an appointment with an ear, nose and throat specialist for hearing loss, blocked ears, sinus trouble, snoring or a sore throat that keeps returning.",
+   "thanks": "Thanks. We will contact you [within your reply time] to book your appointment. Please bring a list of medicines and any previous hearing tests or scans.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Breathe, hear and sleep better",
+     "text": "For adults and children with ear, nose or throat problems that keep coming back. See an ENT specialist, with hearing tests on site.",
+     "button": "Book my ENT visit"
+    },
+    {
+     "type": "text",
+     "heading": "Months of blocked sinuses and repeat antibiotics",
+     "text": "You have had course after course for sinus or ear infections, and the problem returns each winter.\n\nOr your partner says your snoring is getting worse, and you wake up tired."
+    },
+    {
+     "type": "features",
+     "heading": "What the clinic offers",
+     "items": [
+      {
+       "title": "Camera checks in the room",
+       "text": "The specialist can look into the nose and throat with a small scope at your visit."
+      },
+      {
+       "title": "Hearing tests on site",
+       "text": "Hearing and middle ear tests done the same day, [your audiology services]."
+      },
+      {
+       "title": "Ear wax removal by microsuction",
+       "text": "Blocked ears cleared under a microscope."
+      },
+      {
+       "title": "Snoring and sleep assessment",
+       "text": "We look for the cause and talk through options."
+      },
+      {
+       "title": "Children's ear and tonsil problems",
+       "text": "Assessment for glue ear, tonsils and adenoids."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Describe your ear, nose or throat problem."
+      },
+      {
+       "title": "Appointment",
+       "text": "See the specialist, with tests where needed."
+      },
+      {
+       "title": "Plan",
+       "text": "Get a treatment plan and follow-up."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What patients say",
+     "text": "Add 2-3 short quotes from patients with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a visit?",
+       "text": "See [your price list]."
+      },
+      {
+       "title": "Do you see children?",
+       "text": "Yes, from [your age range]."
+      },
+      {
+       "title": "Can I book only wax removal?",
+       "text": "Yes, [your microsuction booking]."
+      },
+      {
+       "title": "Do I need a referral?",
+       "text": "[your referral policy]."
+      },
+      {
+       "title": "Is surgery always needed?",
+       "text": "No. Many problems are treated without surgery. Your specialist explains options."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No pressure, just answers",
+     "text": "We reply [within your reply time] with a time and cost. You choose whether to book.",
+     "button": "Book my ENT visit"
+    },
+    {
+     "type": "form",
+     "heading": "Book your ENT appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my ENT visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.family_medicine": [
+  {
+   "key": "register_family",
+   "goal": "Register your family",
+   "title": "Family doctor for all ages: register your household",
+   "description": "Register your family with a doctor who sees babies, parents and grandparents. Check-ups, vaccinations, long-term conditions and same-day concerns.",
+   "thanks": "Thank you. Our team will contact you [within your reply time] to complete registration for each family member and book a first check if you want one. Please have any previous medical records or vaccination cards to hand.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "One doctor who knows your whole family",
+     "text": "For households who want one practice for children, adults and grandparents. Register together and book check-ups in one place.",
+     "button": "Register my family"
+    },
+    {
+     "type": "text",
+     "heading": "Different clinics for every family member is exhausting",
+     "text": "The children see one doctor, you see another, and grandparents somewhere else, each with different booking rules.\n\nNobody has the full picture when the same bug goes round the house."
+    },
+    {
+     "type": "features",
+     "heading": "Care for every age",
+     "items": [
+      {
+       "title": "Baby and child checks",
+       "text": "Development checks and [your vaccination services] for children."
+      },
+      {
+       "title": "Adult health reviews",
+       "text": "Blood pressure, cholesterol and lifestyle reviews."
+      },
+      {
+       "title": "Long-term conditions",
+       "text": "Regular reviews for diabetes, asthma and blood pressure."
+      },
+      {
+       "title": "Care for older relatives",
+       "text": "Medicine reviews and home visits where needed, [your home visit policy]."
+      },
+      {
+       "title": "Back-to-back family bookings",
+       "text": "Book the whole family in one go."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us who in your household wants to register."
+      },
+      {
+       "title": "Complete registration",
+       "text": "We send forms for each person."
+      },
+      {
+       "title": "First visit",
+       "text": "Book a new patient check if you want one."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Families who see us",
+     "text": "Add 2-3 short quotes from parents or carers, with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are you taking new patients?",
+       "text": "Yes, within [your catchment area]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "[your fees or funding terms]."
+      },
+      {
+       "title": "Can I get a same-day appointment?",
+       "text": "We keep [your same-day policy]."
+      },
+      {
+       "title": "Do you do home visits?",
+       "text": "[your home visit policy]."
+      },
+      {
+       "title": "What are your hours?",
+       "text": "[your opening hours]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Registering is free and quick",
+     "text": "We reply [within your reply time]. You can leave at any time.",
+     "button": "Register my family"
+    },
+    {
+     "type": "form",
+     "heading": "Register your family with us",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Register my family",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.fertility_clinics": [
+  {
+   "key": "book_fertility_consultation",
+   "goal": "Book a fertility consultation",
+   "title": "Fertility clinic: first consultation, tests and treatment options explained",
+   "description": "Book a first consultation to talk through fertility tests and options such as IUI, IVF and egg freezing. Clear costs and a named contact.",
+   "thanks": "Thank you. A fertility coordinator will contact you [within your reply time] to book your first consultation and send a health questionnaire. Bring any previous test results. Everything you share is treated in confidence.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Understand your options to start a family",
+     "text": "For couples and individuals who have been trying to conceive, or who want to plan ahead. A first consultation with a fertility specialist, with costs explained.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Trying for a baby can feel like a lonely wait",
+     "text": "Month after month passes, and you are told to keep trying without anyone looking into why.\n\nWhen you look at clinics, prices are hard to compare and the extra costs only appear later."
+    },
+    {
+     "type": "features",
+     "heading": "How we support you",
+     "items": [
+      {
+       "title": "Tests to understand why",
+       "text": "Hormone tests, scans and semen analysis to build a full picture."
+      },
+      {
+       "title": "Options explained plainly",
+       "text": "Your specialist talks through each option and what it involves for you."
+      },
+      {
+       "title": "Costs set out in writing",
+       "text": "A written cost plan before treatment, including medicines and extras."
+      },
+      {
+       "title": "A named coordinator",
+       "text": "One person to call between appointments."
+      },
+      {
+       "title": "Emotional support",
+       "text": "Access to [your counselling services] at any stage."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us a little about your situation."
+      },
+      {
+       "title": "First consultation",
+       "text": "Meet the specialist and plan tests."
+      },
+      {
+       "title": "Your plan",
+       "text": "Get results and a personal treatment plan with costs."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Stories from patients",
+     "text": "Add 1-2 short quotes from patients who agree to share, with first name only, and your Google rating. Do not publish success rates unless they are your official, audited figures with the source.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does treatment cost?",
+       "text": "It depends on the treatment. See [your price list] and we give you a written plan."
+      },
+      {
+       "title": "What are my chances?",
+       "text": "It depends on many factors. Your specialist discusses this honestly at consultation."
+      },
+      {
+       "title": "Do you treat single people and same-sex couples?",
+       "text": "[your patient eligibility policy]."
+      },
+      {
+       "title": "Is funding available?",
+       "text": "[your funding or finance options]."
+      },
+      {
+       "title": "How soon can we start?",
+       "text": "After tests, usually [your typical timeline]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A conversation, not a commitment",
+     "text": "Your first consultation is about information. We reply [within your reply time].",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book your fertility consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.general_practice": [
+  {
+   "key": "book_gp_appointment",
+   "goal": "Book a GP appointment",
+   "title": "GP appointments this week, in person or by phone",
+   "description": "Book a GP appointment for a new symptom, a repeat prescription review, a sick note or a health check. In person or by phone.",
+   "thanks": "Thanks. Our reception will contact you [within your reply time] with an appointment. If your symptoms are severe or getting worse quickly, call your local emergency number.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See a GP this week, not next month",
+     "text": "For adults who need a doctor for a new symptom, a review or a health check. Choose in person or by phone.",
+     "button": "Book my GP appointment"
+    },
+    {
+     "type": "text",
+     "heading": "The morning phone rush is not a booking system",
+     "text": "You ring the moment lines open and every slot is gone by the time you get through.\n\nSo small problems drag on, and you end up at urgent care for something a GP could have sorted."
+    },
+    {
+     "type": "features",
+     "heading": "What you can book",
+     "items": [
+      {
+       "title": "New symptoms",
+       "text": "Time with a GP to examine and talk through what is going on."
+      },
+      {
+       "title": "Phone appointments",
+       "text": "A GP calls you at a booked time for problems that do not need an exam."
+      },
+      {
+       "title": "Medicine reviews",
+       "text": "Check your repeat prescriptions are still right for you."
+      },
+      {
+       "title": "Health checks",
+       "text": "Blood pressure, blood tests and lifestyle advice, [your health check options]."
+      },
+      {
+       "title": "Letters and sick notes",
+       "text": "Fit notes and letters when you need them, [your letters policy]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us briefly what the appointment is for."
+      },
+      {
+       "title": "Get a time",
+       "text": "We offer an in-person or phone slot."
+      },
+      {
+       "title": "See the GP",
+       "text": "Get advice, tests or a prescription as needed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What patients say",
+     "text": "Add 2-3 short quotes from patients about getting seen, with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need to be registered?",
+       "text": "[your registration policy]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "[your fees or funding terms]."
+      },
+      {
+       "title": "Can I choose a male or female doctor?",
+       "text": "Yes, tell us in the form and we try to arrange it."
+      },
+      {
+       "title": "What are your hours?",
+       "text": "[your opening hours]."
+      },
+      {
+       "title": "What if I need to cancel?",
+       "text": "Tell us as early as you can so someone else can use the slot."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Request a slot, no queue",
+     "text": "We reply [within your reply time]. No waiting on hold.",
+     "button": "Book my GP appointment"
+    },
+    {
+     "type": "form",
+     "heading": "Book your GP appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my GP appointment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.gynecology": [
+  {
+   "key": "book_gynecology_appointment",
+   "goal": "Book a gynaecology appointment",
+   "title": "Gynaecologist appointments for periods, menopause, smear tests and pelvic pain",
+   "description": "Book a private gynaecology appointment for heavy or painful periods, menopause symptoms, cervical screening, contraception or pelvic pain.",
+   "thanks": "Thank you. We will contact you [within your reply time] to book your appointment. You can ask for a female clinician and a chaperone. Bring a list of medicines and any recent results.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Be listened to about your periods, pelvis or menopause",
+     "text": "For women with period problems, menopause symptoms, pelvic pain or screening needs. Unrushed appointments with a gynaecologist, with a chaperone if you want one.",
+     "button": "Book my appointment"
+    },
+    {
+     "type": "text",
+     "heading": "Too many women are told it is normal",
+     "text": "Heavy, painful periods or hot flushes are disrupting work and sleep, and you have been told to just put up with it.\n\nShort appointments leave no time to explain, and intimate exams feel uncomfortable when you are rushed."
+    },
+    {
+     "type": "features",
+     "heading": "What we offer",
+     "items": [
+      {
+       "title": "Time to talk",
+       "text": "Appointments long enough to go through your history properly."
+      },
+      {
+       "title": "Scans in clinic",
+       "text": "Pelvic ultrasound where needed, [your scan services]."
+      },
+      {
+       "title": "Menopause care",
+       "text": "Options for symptoms discussed with you, including HRT where suitable."
+      },
+      {
+       "title": "Screening and contraception",
+       "text": "Smear tests, coil fitting and contraceptive advice."
+      },
+      {
+       "title": "Your choice of clinician",
+       "text": "Ask for a female clinician and a chaperone at any exam."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what you would like help with."
+      },
+      {
+       "title": "Appointment",
+       "text": "See the gynaecologist, with tests if needed."
+      },
+      {
+       "title": "Plan",
+       "text": "Agree treatment and follow-up together."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What patients say",
+     "text": "Add 2-3 short quotes with first name only and consent, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can I see a female doctor?",
+       "text": "Tell us in the form and we arrange it where possible."
+      },
+      {
+       "title": "How much is a consultation?",
+       "text": "See [your price list]."
+      },
+      {
+       "title": "Do I need a referral?",
+       "text": "[your referral policy]."
+      },
+      {
+       "title": "Can you do a smear test on the day?",
+       "text": "Yes, [your screening options]."
+      },
+      {
+       "title": "Is it confidential?",
+       "text": "Yes. Your information is handled under [your data policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide in your own time",
+     "text": "No obligation. We reply [within your reply time].",
+     "button": "Book my appointment"
+    },
+    {
+     "type": "form",
+     "heading": "Book your gynaecology appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my appointment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.internal_medicine": [
+  {
+   "key": "book_internist",
+   "goal": "Book an internal medicine consultation",
+   "title": "Internal medicine specialist for complex or unexplained symptoms",
+   "description": "Book a consultation with an internist for several conditions at once, unexplained tiredness, weight loss or abnormal blood results.",
+   "thanks": "Thanks. We will contact you [within your reply time] to book. Please gather recent blood results, letters and your medicine list, so the consultation can start with the full picture.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "One doctor who looks at the whole picture",
+     "text": "For adults with several conditions, many medicines or symptoms no one has explained. A longer consultation with an internal medicine specialist.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Each specialist sees one part of you",
+     "text": "Your heart, kidney and diabetes doctors each adjust your treatment, and nobody checks how it all fits together.\n\nOr you feel unwell and tired, your tests come back slightly off, and you are told to wait and see."
+    },
+    {
+     "type": "features",
+     "heading": "What the consultation covers",
+     "items": [
+      {
+       "title": "A full review of your history",
+       "text": "We go through every condition and result together."
+      },
+      {
+       "title": "Medicine review",
+       "text": "We check for overlaps and interactions in what you take."
+      },
+      {
+       "title": "Targeted tests",
+       "text": "Only the tests that help answer your question."
+      },
+      {
+       "title": "A plan your other doctors can follow",
+       "text": "A clear letter for your GP and specialists."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your main concerns and conditions."
+      },
+      {
+       "title": "Consultation",
+       "text": "A longer appointment with the internist."
+      },
+      {
+       "title": "Your plan",
+       "text": "Results, a written summary and follow-up."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What patients say",
+     "text": "Add 2-3 short quotes about feeling heard, with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long is the consultation?",
+       "text": "Usually [your consultation length]."
+      },
+      {
+       "title": "What will it cost?",
+       "text": "See [your price list]. Tests are quoted before they are done."
+      },
+      {
+       "title": "Do I need a referral?",
+       "text": "[your referral policy]."
+      },
+      {
+       "title": "Will you replace my GP?",
+       "text": "No. We work alongside your GP."
+      },
+      {
+       "title": "Can a relative come?",
+       "text": "Yes, many patients bring someone."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A review costs you nothing to request",
+     "text": "We reply [within your reply time] with a date and price.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book your internal medicine consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.neurology": [
+  {
+   "key": "book_neurology_appointment",
+   "goal": "Book a neurology appointment",
+   "title": "Neurologist appointments for headaches, numbness, seizures and memory concerns",
+   "description": "Book a consultation with a neurologist for migraines, numbness or tingling, tremor, seizures, dizziness or memory changes.",
+   "thanks": "Thank you. We will contact you [within your reply time] to book your appointment. A symptom diary, a list of medicines and any scan reports help a lot. For sudden weakness, face drooping or slurred speech, call your local emergency number straight away.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Find out what is behind your headaches, numbness or tremor",
+     "text": "For adults with neurological symptoms who want a specialist opinion. Consultation with a neurologist, with scans and tests arranged when needed.",
+     "button": "Book my neurology visit"
+    },
+    {
+     "type": "text",
+     "heading": "Nerve symptoms are frightening when no one explains them",
+     "text": "Headaches that stop you working, numb hands, or a tremor you cannot control, and you have been waiting a long time for an answer.\n\nYou search online at night and end up more worried."
+    },
+    {
+     "type": "features",
+     "heading": "What your appointment includes",
+     "items": [
+      {
+       "title": "A full neurological exam",
+       "text": "Reflexes, strength, balance and senses checked in detail."
+      },
+      {
+       "title": "Scans and nerve tests arranged",
+       "text": "MRI, EEG or nerve conduction tests booked where needed, [your test services]."
+      },
+      {
+       "title": "A plan for headaches",
+       "text": "Triggers, treatment and a diary to track progress."
+      },
+      {
+       "title": "Clear explanations",
+       "text": "The neurologist explains findings and what they mean for daily life."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Describe your symptoms and how long you have had them."
+      },
+      {
+       "title": "Consultation",
+       "text": "See the neurologist for an exam."
+      },
+      {
+       "title": "Tests and plan",
+       "text": "Get tests if needed and a written plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What patients say",
+     "text": "Add 2-3 short quotes with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this for emergencies?",
+       "text": "No. Sudden weakness, face drooping, slurred speech or a first seizure needs your local emergency number."
+      },
+      {
+       "title": "How much is a consultation?",
+       "text": "See [your price list]."
+      },
+      {
+       "title": "Do I need a referral?",
+       "text": "[your referral policy]."
+      },
+      {
+       "title": "How long until I get scan results?",
+       "text": "Usually [your results timeline]."
+      },
+      {
+       "title": "Can I bring someone?",
+       "text": "Yes. A witness to your symptoms can be very helpful."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "An answer is worth asking for",
+     "text": "No obligation. We reply [within your reply time] with dates.",
+     "button": "Book my neurology visit"
+    },
+    {
+     "type": "form",
+     "heading": "Book your neurology appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my neurology visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.ophthalmology": [
+  {
+   "key": "book_eye_appointment",
+   "goal": "Book an eye appointment",
+   "title": "Eye specialist: cataract, glaucoma, retina and dry eye appointments",
+   "description": "Book an appointment with an ophthalmologist for blurred vision, cataract assessment, glaucoma checks, diabetic eye checks or dry eyes.",
+   "thanks": "Thanks. We will contact you [within your reply time] to book. Your pupils may be dilated, so please do not plan to drive straight after. For sudden loss of vision or flashes with a curtain over your sight, seek urgent care now.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See clearly again, or know your eyes are healthy",
+     "text": "For adults with blurred vision, cataracts, glaucoma risk, diabetes or dry eyes. A full eye exam with an ophthalmologist.",
+     "button": "Book my eye check"
+    },
+    {
+     "type": "text",
+     "heading": "Blurry vision creeps up on you",
+     "text": "Driving at night gets harder, reading needs more light, and new glasses do not seem to help.\n\nOr you have been told you have raised eye pressure and are unsure what happens next."
+    },
+    {
+     "type": "features",
+     "heading": "What we check",
+     "items": [
+      {
+       "title": "Full eye exam with scans",
+       "text": "Pressure, retina scans and vision tests in one visit, [your test equipment]."
+      },
+      {
+       "title": "Cataract assessment",
+       "text": "We assess whether surgery would help and explain the options and lens choices."
+      },
+      {
+       "title": "Glaucoma monitoring",
+       "text": "Regular pressure and field checks to track changes."
+      },
+      {
+       "title": "Diabetic eye checks",
+       "text": "Retina checks for people with diabetes."
+      },
+      {
+       "title": "Dry eye care",
+       "text": "Causes and treatment options for sore, gritty eyes."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your eye concern."
+      },
+      {
+       "title": "Eye exam",
+       "text": "Tests and consultation with the ophthalmologist."
+      },
+      {
+       "title": "Plan",
+       "text": "Treatment or monitoring, with a date for review."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What patients say",
+     "text": "Add 2-3 short quotes with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can I drive after the exam?",
+       "text": "Not if your pupils are dilated. Please bring someone or plan transport."
+      },
+      {
+       "title": "How much does it cost?",
+       "text": "See [your price list]. Surgery is quoted in writing."
+      },
+      {
+       "title": "Do I need a referral?",
+       "text": "[your referral policy]."
+      },
+      {
+       "title": "How long does the visit take?",
+       "text": "Allow [your visit length]."
+      },
+      {
+       "title": "Do you see children?",
+       "text": "[your paediatric eye policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Your eyes deserve a check",
+     "text": "No obligation. We reply [within your reply time] with a date and price.",
+     "button": "Book my eye check"
+    },
+    {
+     "type": "form",
+     "heading": "Book your eye appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my eye check",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.orthopedics": [
+  {
+   "key": "book_orthopedic_consultation",
+   "goal": "Book an orthopaedic consultation",
+   "title": "Orthopaedic consultation for knee, hip, shoulder, back and sports injuries",
+   "description": "Book an appointment with an orthopaedic specialist for joint pain, sports injuries, fractures or arthritis. X-ray or scan arranged when needed.",
+   "thanks": "Thanks. We will contact you [within your reply time] to book your consultation. Bring any scans or X-ray reports and wear clothing that lets us see the joint.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Move without the joint pain holding you back",
+     "text": "For adults with knee, hip, shoulder, back or sports injuries. See an orthopaedic specialist, with imaging and a plan that may not involve surgery.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Painkillers and rest have not fixed it",
+     "text": "Your knee aches on the stairs, your shoulder wakes you at night, or a sports injury never healed right.\n\nYou are worried the only answer is surgery, and nobody has explained the alternatives."
+    },
+    {
+     "type": "features",
+     "heading": "What the clinic offers",
+     "items": [
+      {
+       "title": "Diagnosis with imaging",
+       "text": "X-ray, ultrasound or MRI arranged quickly, [your imaging services]."
+      },
+      {
+       "title": "Options before surgery",
+       "text": "Physio, injections and activity changes explained alongside surgical options."
+      },
+      {
+       "title": "Sports injury care",
+       "text": "Assessment and a return-to-sport plan."
+      },
+      {
+       "title": "Surgery quoted clearly",
+       "text": "If surgery is right, you get a written plan and price."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us which joint and what happened."
+      },
+      {
+       "title": "Consultation",
+       "text": "Exam and imaging with the specialist."
+      },
+      {
+       "title": "Your plan",
+       "text": "Agree treatment, with or without surgery."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What patients say",
+     "text": "Add 2-3 short quotes about getting back to activity, with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need a referral?",
+       "text": "[your referral policy]."
+      },
+      {
+       "title": "Will I need surgery?",
+       "text": "Not always. Your specialist explains all options."
+      },
+      {
+       "title": "How much is a consultation?",
+       "text": "See [your price list]."
+      },
+      {
+       "title": "Do you treat children?",
+       "text": "[your age range]."
+      },
+      {
+       "title": "Is insurance accepted?",
+       "text": "We work with [your insurers]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out your options first",
+     "text": "A consultation commits you to nothing. We reply [within your reply time].",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book your orthopaedic consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.pediatrics": [
+  {
+   "key": "book_pediatric_visit",
+   "goal": "Book a paediatrician visit",
+   "title": "Paediatrician appointments for babies, children and teens",
+   "description": "Book a paediatrician for a sick child, development questions, vaccines or a long-term condition like asthma or allergies.",
+   "thanks": "Thank you. We will contact you [within your reply time] with an appointment. Bring your child's health record and vaccination card. If your child has trouble breathing, a high fever with a rash or is hard to wake, call your local emergency number.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Answers about your child's health from a paediatrician",
+     "text": "For parents of babies, children and teenagers. Same-week visits for sick children and longer slots for development questions.",
+     "button": "Book my child's visit"
+    },
+    {
+     "type": "text",
+     "heading": "Worrying about your child in the night is the worst",
+     "text": "A fever that will not drop, a cough that goes on for weeks, or a milestone that seems late, and you just want someone who knows children to look.\n\nGeneral clinics can feel rushed and not set up for little ones."
+    },
+    {
+     "type": "features",
+     "heading": "Care made for children",
+     "items": [
+      {
+       "title": "Same-week sick visits",
+       "text": "Slots kept for unwell children, [your same-day policy]."
+      },
+      {
+       "title": "Development checks",
+       "text": "Growth, speech and movement checked against age."
+      },
+      {
+       "title": "Vaccinations",
+       "text": "Childhood vaccines on schedule, [your vaccination services]."
+      },
+      {
+       "title": "Asthma and allergy care",
+       "text": "Plans and reviews for long-term conditions."
+      },
+      {
+       "title": "Child-friendly rooms",
+       "text": "A calm space and staff used to small patients."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your child's age and the concern."
+      },
+      {
+       "title": "Visit",
+       "text": "See the paediatrician."
+      },
+      {
+       "title": "Plan",
+       "text": "Leave with advice and a follow-up date if needed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "From parents",
+     "text": "Add 2-3 short quotes from parents with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which ages do you see?",
+       "text": "[your age range]."
+      },
+      {
+       "title": "How much is a visit?",
+       "text": "See [your price list]."
+      },
+      {
+       "title": "Can I get a same-day slot?",
+       "text": "[your same-day policy]."
+      },
+      {
+       "title": "Do you give vaccines?",
+       "text": "[your vaccination services]."
+      },
+      {
+       "title": "Can both parents attend?",
+       "text": "Yes."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, worry less",
+     "text": "No obligation. We reply [within your reply time].",
+     "button": "Book my child's visit"
+    },
+    {
+     "type": "form",
+     "heading": "Book your child's appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my child's visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.physiotherapy": [
+  {
+   "key": "book_physio_assessment",
+   "goal": "Book a physiotherapy assessment",
+   "title": "Physiotherapy for back pain, sports injuries and recovery after surgery",
+   "description": "Book a physiotherapy assessment for back or neck pain, sports injuries, joint problems or rehab after surgery. Hands-on treatment and an exercise plan.",
+   "thanks": "Thanks. We will contact you [within your reply time] to book your first assessment. Wear comfortable clothes that let us see and move the area, and bring any scan reports.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Move without pain and stay that way",
+     "text": "For adults with back, neck or joint pain, sports injuries or recovery after surgery. Assessment, hands-on treatment and exercises you can do at home.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Rest and painkillers only take the edge off",
+     "text": "The pain eases, then comes back the moment you lift, run or sit at your desk too long.\n\nYou have been handed a sheet of exercises before, with nobody to check you are doing them right."
+    },
+    {
+     "type": "features",
+     "heading": "How we help you recover",
+     "items": [
+      {
+       "title": "A proper assessment",
+       "text": "We find what is driving the pain, not only where it hurts."
+      },
+      {
+       "title": "Hands-on treatment",
+       "text": "Manual therapy, soft tissue work and [your techniques]."
+      },
+      {
+       "title": "An exercise plan you can follow",
+       "text": "Exercises shown in the session and sent as videos or sheets."
+      },
+      {
+       "title": "Progress you can see",
+       "text": "We measure movement and strength and review it each session."
+      },
+      {
+       "title": "Return to sport or work",
+       "text": "A step-by-step plan back to what you want to do."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us where it hurts and how long."
+      },
+      {
+       "title": "Assessment",
+       "text": "Your physiotherapist examines you and starts treatment."
+      },
+      {
+       "title": "Treatment plan",
+       "text": "Follow-up sessions and home exercises."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What patients say",
+     "text": "Add 2-3 short quotes about getting back to activity, with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How many sessions will I need?",
+       "text": "It depends on the problem. We give an estimate after assessment."
+      },
+      {
+       "title": "How much is a session?",
+       "text": "See [your price list]."
+      },
+      {
+       "title": "Do I need a doctor's referral?",
+       "text": "[your referral policy]."
+      },
+      {
+       "title": "Do you accept insurance?",
+       "text": "[your insurers]."
+      },
+      {
+       "title": "What should I wear?",
+       "text": "Loose clothing that lets us see the area."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with one assessment",
+     "text": "No package to buy upfront. We reply [within your reply time].",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book your physiotherapy assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.psychiatry": [
+  {
+   "key": "book_psychiatry_assessment",
+   "goal": "Book a psychiatric assessment",
+   "title": "Private psychiatrist assessment for anxiety, depression, ADHD and more",
+   "description": "Book an assessment with a psychiatrist for anxiety, low mood, ADHD, bipolar or other mental health concerns. Confidential, in person or by video.",
+   "thanks": "Thank you for reaching out. Our team will contact you [within your reply time] to book your assessment and send a confidential questionnaire. If you are thinking of harming yourself or are in crisis, call your local emergency number or a crisis line now.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get a clear assessment and a plan for your mental health",
+     "text": "For adults who want to understand what they are going through and the treatment options. Confidential appointments with a psychiatrist, in person or by video.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Asking for help is hard enough",
+     "text": "You have finally decided to talk to someone, and the wait for an assessment feels endless.\n\nYou are not sure whether you need a psychiatrist, a therapist or both, and you worry about being rushed."
+    },
+    {
+     "type": "features",
+     "heading": "What the assessment gives you",
+     "items": [
+      {
+       "title": "Time to tell your story",
+       "text": "A long first appointment to understand your history and how you feel now."
+      },
+      {
+       "title": "A diagnosis where appropriate",
+       "text": "An assessment carried out by [your qualifications]."
+      },
+      {
+       "title": "Treatment options explained",
+       "text": "Medicine, talking therapies or both, with pros and cons."
+      },
+      {
+       "title": "Joined-up care",
+       "text": "A letter to your GP and referral to therapy if helpful, with your consent."
+      },
+      {
+       "title": "Video or in person",
+       "text": "Choose what feels comfortable."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share as much or as little as you like."
+      },
+      {
+       "title": "Assessment",
+       "text": "Meet the psychiatrist in person or by video."
+      },
+      {
+       "title": "Your plan",
+       "text": "Get a written summary and follow-up plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What patients say",
+     "text": "Add 1-2 short anonymous quotes with consent, and your Google rating. Never share identifying details.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this confidential?",
+       "text": "Yes, under [your confidentiality policy]. We only share with your GP with consent, except where the law requires it."
+      },
+      {
+       "title": "How much is an assessment?",
+       "text": "See [your price list]."
+      },
+      {
+       "title": "Do you assess ADHD?",
+       "text": "[your ADHD assessment services]."
+      },
+      {
+       "title": "Do I need a referral?",
+       "text": "[your referral policy]."
+      },
+      {
+       "title": "What if I am in crisis now?",
+       "text": "Call your local emergency number or a crisis line. This form is not monitored around the clock."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Reaching out commits you to nothing",
+     "text": "We reply [within your reply time] and answer your questions first.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book a confidential assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.medical_clinics.veterinary_clinics": [
+  {
+   "key": "book_vet_appointment",
+   "goal": "Book a vet appointment",
+   "title": "Vet appointments for dogs, cats and small pets, including vaccinations and check-ups",
+   "description": "Book a vet appointment for vaccinations, health checks, a poorly pet or neutering. Prices explained before treatment.",
+   "thanks": "Thanks. We will contact you [within your reply time] with an appointment. Bring your pet's vaccination card and any medicines. If your pet has collapsed, is bleeding heavily or cannot breathe, call us or your nearest emergency vet now.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A healthy pet and a vet who explains every step",
+     "text": "For dog, cat and small pet owners who need a check-up, vaccines or help with a pet who is unwell. Costs explained before treatment.",
+     "button": "Book my pet's visit"
+    },
+    {
+     "type": "text",
+     "heading": "Vet visits can feel rushed and expensive",
+     "text": "Your pet is off their food, and the earliest appointment is days away.\n\nWhen you get in, the bill at the end is a surprise because nobody talked costs first."
+    },
+    {
+     "type": "features",
+     "heading": "What we offer",
+     "items": [
+      {
+       "title": "Same-day slots for poorly pets",
+       "text": "Appointments kept for pets who are unwell, [your same-day policy]."
+      },
+      {
+       "title": "Vaccines and yearly checks",
+       "text": "Nose-to-tail check with each vaccination."
+      },
+      {
+       "title": "Estimates before treatment",
+       "text": "A written estimate before tests or surgery."
+      },
+      {
+       "title": "Neutering and dental care",
+       "text": "Planned procedures with clear aftercare."
+      },
+      {
+       "title": "Calm handling",
+       "text": "Quiet waiting areas and time for nervous pets."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your pet's species, age and the reason for the visit."
+      },
+      {
+       "title": "Appointment",
+       "text": "The vet examines your pet."
+      },
+      {
+       "title": "Plan and estimate",
+       "text": "Agree treatment and costs together."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What pet owners say",
+     "text": "Add 2-3 short quotes from owners, with first name and pet name, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a consultation?",
+       "text": "See [your price list]."
+      },
+      {
+       "title": "Do you see exotic pets?",
+       "text": "[your species list]."
+      },
+      {
+       "title": "What about out-of-hours emergencies?",
+       "text": "[your out-of-hours arrangement]."
+      },
+      {
+       "title": "Do you offer health plans?",
+       "text": "[your pet health plan]."
+      },
+      {
+       "title": "Do you accept pet insurance?",
+       "text": "Yes, [your insurance claim process]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Booking is free, estimates come first",
+     "text": "We reply [within your reply time]. You see costs before treatment.",
+     "button": "Book my pet's visit"
+    },
+    {
+     "type": "form",
+     "heading": "Book your pet's appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my pet's visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.pharmaceutical_services.clinical_trials": [
+  {
+   "key": "request_study_proposal",
+   "goal": "Request a trial services proposal",
+   "title": "Clinical trial site and study services: request a feasibility review",
+   "description": "Sponsors and CROs: send your protocol synopsis for a site feasibility review covering patient population, recruitment approach, staffing and timelines.",
+   "thanks": "Thank you. Our study start-up team will contact you [within your reply time] to agree a confidentiality agreement, then review your protocol synopsis and return a feasibility response covering patient access, investigators and indicative timelines.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Trial sites that recruit the patients your protocol needs",
+     "text": "For sponsors and CROs planning phase [your phases] studies. Send a synopsis and get a feasibility response before you commit to a site.",
+     "button": "Request my feasibility review"
+    },
+    {
+     "type": "text",
+     "heading": "Sites promise patients and then do not deliver",
+     "text": "You select sites on optimistic numbers, and months later enrolment is behind and the timeline slips.\n\nStart-up drags on contracts and ethics paperwork while your budget keeps running."
+    },
+    {
+     "type": "features",
+     "heading": "What we bring to your study",
+     "items": [
+      {
+       "title": "Honest feasibility",
+       "text": "We check your criteria against [your patient population source] before quoting recruitment."
+      },
+      {
+       "title": "Investigators and coordinators",
+       "text": "Study teams with [your qualifications] in [your therapeutic areas]."
+      },
+      {
+       "title": "Faster start-up",
+       "text": "Template contracts and a set start-up checklist for ethics and regulatory submissions."
+      },
+      {
+       "title": "Data you can monitor",
+       "text": "Source documents and EDC entry ready for remote or on-site monitoring."
+      },
+      {
+       "title": "Regular enrolment reports",
+       "text": "Weekly screening and enrolment figures sent to your study team."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share the therapeutic area, phase and timelines."
+      },
+      {
+       "title": "Feasibility review",
+       "text": "Under confidentiality, we assess your protocol synopsis."
+      },
+      {
+       "title": "Proposal",
+       "text": "Receive feasibility response, budget and start-up plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Sponsors we work with",
+     "text": "Add 1-2 quotes from sponsor or CRO study managers with role and company type, with permission, and a list of therapeutic areas you have run studies in.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which phases do you run?",
+       "text": "[your phases]."
+      },
+      {
+       "title": "Do you sign a CDA first?",
+       "text": "Yes. We sign a confidentiality agreement before reviewing protocol details."
+      },
+      {
+       "title": "How are budgets set?",
+       "text": "Per-patient and start-up costs based on [your budgeting approach]."
+      },
+      {
+       "title": "Which ethics committees do you work with?",
+       "text": "[your ethics and regulatory routes]."
+      },
+      {
+       "title": "Can you support decentralised visits?",
+       "text": "[your remote visit capabilities]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A feasibility review costs nothing",
+     "text": "No commitment until you approve the proposal. We reply [within your reply time].",
+     "button": "Request my feasibility review"
+    },
+    {
+     "type": "form",
+     "heading": "Request a feasibility review for your study",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Request my feasibility review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.pharmaceutical_services.contract_manufacturing": [
+  {
+   "key": "request_manufacturing_quote",
+   "goal": "Request a manufacturing quote",
+   "title": "Contract pharmaceutical manufacturing: request a quote for your product",
+   "description": "Pharma and biotech companies: request a quote for contract manufacturing of tablets, capsules, liquids or [your dosage forms], from tech transfer to commercial batches.",
+   "thanks": "Thank you. Our business development team will contact you [within your reply time] to sign a confidentiality agreement and collect the product details we need: dosage form, batch size, annual volume and target market. You will then receive a technical review and quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Batches made to your spec, released on the date you planned",
+     "text": "For pharma and biotech teams that need a manufacturing partner for clinical or commercial supply. Request a quote with a technical review.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Your launch depends on someone else's schedule",
+     "text": "Your current manufacturer keeps pushing your slot back, and every delay hits supply.\n\nTech transfer to a new site feels risky, and quotes rarely say what is actually included."
+    },
+    {
+     "type": "features",
+     "heading": "Why work with us",
+     "items": [
+      {
+       "title": "Tech transfer with a plan",
+       "text": "A written transfer plan with milestones, documents and responsibilities."
+      },
+      {
+       "title": "Capacity you can book",
+       "text": "Production slots confirmed against your forecast."
+      },
+      {
+       "title": "Quality systems you can audit",
+       "text": "Operations under [your GMP status], with audits welcome."
+      },
+      {
+       "title": "Clear quotes",
+       "text": "Pricing broken down by development, validation and per-batch costs."
+      },
+      {
+       "title": "Packaging and release",
+       "text": "Packaging, labelling and QP release, [your services]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the product, dosage form and volumes."
+      },
+      {
+       "title": "Technical review",
+       "text": "Under NDA, our team reviews your process."
+      },
+      {
+       "title": "Quote and plan",
+       "text": "Receive a quote and a project timeline."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Clients and audits",
+     "text": "Add 1-2 quotes from client supply or quality leads with role and company type, with permission, plus your most recent regulatory inspection history as you are allowed to state it.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which dosage forms do you make?",
+       "text": "[your dosage forms]."
+      },
+      {
+       "title": "What batch sizes can you run?",
+       "text": "[your batch size range]."
+      },
+      {
+       "title": "Which markets do you supply?",
+       "text": "[your approved markets]."
+      },
+      {
+       "title": "Can we audit your site?",
+       "text": "Yes, by arrangement."
+      },
+      {
+       "title": "How long does tech transfer take?",
+       "text": "It depends on the product. We give a timeline after the technical review."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote is free and confidential",
+     "text": "We sign an NDA first. We reply [within your reply time].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Request a contract manufacturing quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.pharmaceutical_services.drug_development": [
+  {
+   "key": "book_development_call",
+   "goal": "Book a development scoping call",
+   "title": "Drug development services from candidate to clinic: book a scoping call",
+   "description": "Biotech and pharma teams: book a call to scope preclinical, CMC and regulatory work to move your candidate toward first-in-human studies.",
+   "thanks": "Thanks. A development lead will contact you [within your reply time] to arrange a call under confidentiality. Please have your target product profile and current data package ready.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Move your candidate to the clinic with a plan you trust",
+     "text": "For biotech founders and pharma teams with a candidate that needs preclinical, CMC and regulatory work. Start with a scoping call.",
+     "button": "Book my scoping call"
+    },
+    {
+     "type": "text",
+     "heading": "Development stalls in the gaps between vendors",
+     "text": "Your chemistry, toxicology and regulatory work sit with different suppliers, and nobody owns the whole timeline.\n\nInvestors ask when you will reach the clinic, and you cannot give a firm answer."
+    },
+    {
+     "type": "features",
+     "heading": "What we cover",
+     "items": [
+      {
+       "title": "A single development plan",
+       "text": "One timeline across preclinical, CMC and regulatory workstreams."
+      },
+      {
+       "title": "Gap analysis of your data",
+       "text": "We review what you have and what regulators will expect next."
+      },
+      {
+       "title": "Regulatory strategy",
+       "text": "Planning for [your regulatory submissions] and scientific advice meetings."
+      },
+      {
+       "title": "Vendor management",
+       "text": "We coordinate external labs and keep them on schedule."
+      },
+      {
+       "title": "Budget tracking",
+       "text": "Costs reported against plan at each milestone."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your candidate and stage."
+      },
+      {
+       "title": "Scoping call",
+       "text": "Under CDA, we discuss data and goals."
+      },
+      {
+       "title": "Proposal",
+       "text": "Receive a development plan with costs and milestones."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Programmes we have supported",
+     "text": "Add 1-2 quotes from biotech or pharma clients with role and company type, with permission, and list programme types you have supported.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What stages do you work on?",
+       "text": "[your development stages]."
+      },
+      {
+       "title": "Do you sign a CDA?",
+       "text": "Yes, before any detailed discussion."
+      },
+      {
+       "title": "How is work priced?",
+       "text": "[your pricing model]."
+      },
+      {
+       "title": "Which regulators do you work with?",
+       "text": "[your regulatory experience]."
+      },
+      {
+       "title": "Can you work with our existing vendors?",
+       "text": "Yes, we can coordinate them."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call commits you to nothing",
+     "text": "We reply [within your reply time] to set a time.",
+     "button": "Book my scoping call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a development scoping call",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my scoping call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.pharmaceutical_services.hospital_pharmacies": [
+  {
+   "key": "request_service_proposal",
+   "goal": "Request a pharmacy service proposal",
+   "title": "Outsourced hospital pharmacy services: request a proposal",
+   "description": "Hospital and clinic managers: request a proposal for outsourced pharmacy services, aseptic compounding, ward stock management and medicine reviews.",
+   "thanks": "Thank you. Our team will contact you [within your reply time] to understand your bed numbers, current set-up and gaps, and arrange a site visit before sending a proposal.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The right medicine on every ward, on time",
+     "text": "For hospital and clinic managers who need reliable pharmacy cover without adding headcount. Request a proposal after a site visit.",
+     "button": "Request my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Pharmacy gaps show up on the wards",
+     "text": "Stock runs out at night, nurses chase missing doses, and expired items pile up in cupboards.\n\nRecruiting pharmacists is slow, and agency cover does not know your formulary."
+    },
+    {
+     "type": "features",
+     "heading": "What we provide",
+     "items": [
+      {
+       "title": "Ward stock top-ups",
+       "text": "Regular checks and top-ups so wards are not running short."
+      },
+      {
+       "title": "Aseptic compounding",
+       "text": "Prepared doses from [your compounding facility]."
+      },
+      {
+       "title": "Medicine reviews",
+       "text": "Pharmacist reviews of inpatient charts for interactions and doses, [your qualifications]."
+      },
+      {
+       "title": "Controlled drug records",
+       "text": "Accurate registers and audits."
+      },
+      {
+       "title": "Stock and waste reports",
+       "text": "Monthly reports on usage, expiries and spend."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your hospital and needs."
+      },
+      {
+       "title": "Site visit",
+       "text": "We review your current pharmacy set-up."
+      },
+      {
+       "title": "Proposal",
+       "text": "Receive a service plan and pricing."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Hospitals we support",
+     "text": "Add 1-2 quotes from hospital pharmacy or operations leads with role and hospital type, with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What size hospitals do you support?",
+       "text": "[your client size range]."
+      },
+      {
+       "title": "Do you cover nights and weekends?",
+       "text": "[your cover hours]."
+      },
+      {
+       "title": "Who are your pharmacists?",
+       "text": "[your qualifications]."
+      },
+      {
+       "title": "How is it priced?",
+       "text": "[your pricing model]."
+      },
+      {
+       "title": "How long does it take to start?",
+       "text": "We give a mobilisation timeline in the proposal."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A proposal comes before any contract",
+     "text": "We reply [within your reply time].",
+     "button": "Request my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a hospital pharmacy proposal",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Request my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.pharmaceutical_services.pharmaceutical_distribution": [
+  {
+   "key": "open_trade_account",
+   "goal": "Open a trade account",
+   "title": "Pharmaceutical wholesale distribution for pharmacies and clinics: open an account",
+   "description": "Pharmacies, clinics and hospitals: open a trade account for licensed pharmaceutical supply with temperature-controlled delivery and clear order cut-offs.",
+   "thanks": "Thank you. Our account team will contact you [within your reply time] and send the account application, including the licence and registration details we need to verify before your first order.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Medicines on your shelf when you need them",
+     "text": "For pharmacies, clinics and hospitals that want dependable stock and delivery. Open a trade account and order online or by phone.",
+     "button": "Open my account"
+    },
+    {
+     "type": "text",
+     "heading": "Short supply and late deliveries hit your patients",
+     "text": "Orders arrive incomplete, substitutes appear without warning, and patients are sent away to come back tomorrow.\n\nCold chain items arrive without temperature records you can trust."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Clear order cut-offs",
+       "text": "Order before [your cut-off time] for delivery on [your delivery schedule]."
+      },
+      {
+       "title": "Temperature-controlled delivery",
+       "text": "Cold chain items shipped with temperature records."
+      },
+      {
+       "title": "Shortage alerts",
+       "text": "We tell you early about supply problems and alternatives."
+      },
+      {
+       "title": "Online ordering",
+       "text": "Order, track and download invoices through [your ordering portal]."
+      },
+      {
+       "title": "An account manager",
+       "text": "A named contact for your account."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your organisation and location."
+      },
+      {
+       "title": "Verification",
+       "text": "We check your licences and set up the account."
+      },
+      {
+       "title": "Start ordering",
+       "text": "Place your first order online or by phone."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Customers we supply",
+     "text": "Add 1-2 quotes from pharmacy or procurement customers with role and organisation type, with permission, plus your wholesale licence details as you are allowed to show them.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who can open an account?",
+       "text": "Licensed pharmacies, clinics and hospitals within [your area served]."
+      },
+      {
+       "title": "What do you need from us?",
+       "text": "[your account verification requirements]."
+      },
+      {
+       "title": "What are the payment terms?",
+       "text": "[your payment terms]."
+      },
+      {
+       "title": "Do you supply controlled drugs?",
+       "text": "[your controlled drug supply policy]."
+      },
+      {
+       "title": "What areas do you deliver to?",
+       "text": "[your area served]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Opening an account is free",
+     "text": "No minimum commitment to apply. We reply [within your reply time].",
+     "button": "Open my account"
+    },
+    {
+     "type": "form",
+     "heading": "Open a pharmaceutical trade account",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Open my account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.pharmaceutical_services.pharmaceutical_research": [
+  {
+   "key": "request_research_proposal",
+   "goal": "Request a research proposal",
+   "title": "Contract pharmaceutical research: request a study proposal",
+   "description": "Pharma and biotech teams: request a proposal for contract research covering assay development, formulation studies, analytical testing or [your research services].",
+   "thanks": "Thanks. A scientist from our team will contact you [within your reply time] to sign a confidentiality agreement and discuss your study goals, then send a written proposal with method, timeline and cost.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Research data you can rely on, delivered when promised",
+     "text": "For pharma and biotech scientists who need extra lab capacity. Get a study proposal with a clear method, timeline and price.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Your lab is full and the project cannot wait",
+     "text": "Internal capacity is booked for months, and the study you need now keeps slipping.\n\nPast outsourcing came back late, with methods that did not match what you agreed."
+    },
+    {
+     "type": "features",
+     "heading": "How we work",
+     "items": [
+      {
+       "title": "Agreed method upfront",
+       "text": "Study plan signed off by you before work starts."
+      },
+      {
+       "title": "Lab capabilities",
+       "text": "[your instruments and methods]."
+      },
+      {
+       "title": "Quality systems",
+       "text": "Work run under [your quality standard]."
+      },
+      {
+       "title": "Regular updates",
+       "text": "Progress calls and interim data on a set schedule."
+      },
+      {
+       "title": "Reports ready to use",
+       "text": "Final reports in a format you can drop into your documentation."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the research question and timing."
+      },
+      {
+       "title": "Scoping",
+       "text": "Under CDA, we discuss design and data."
+      },
+      {
+       "title": "Proposal",
+       "text": "Receive method, timeline and cost."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Research partners",
+     "text": "Add 1-2 quotes from client scientists with role and company type, with permission, and list the study types you run.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What studies do you run?",
+       "text": "[your research services]."
+      },
+      {
+       "title": "Do you sign a CDA?",
+       "text": "Yes, before any detail is shared."
+      },
+      {
+       "title": "How is pricing set?",
+       "text": "Fixed price per study or [your pricing model]."
+      },
+      {
+       "title": "Who owns the data?",
+       "text": "You do, as set out in the contract."
+      },
+      {
+       "title": "How fast can you start?",
+       "text": "Depends on scope. We give a start date in the proposal."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A proposal is free",
+     "text": "We reply [within your reply time]. You approve before work begins.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a research proposal",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.pharmaceutical_services.pharmacovigilance": [
+  {
+   "key": "request_pv_proposal",
+   "goal": "Request a pharmacovigilance proposal",
+   "title": "Outsourced pharmacovigilance: case processing, signal detection and safety reporting",
+   "description": "Marketing authorisation holders: request a proposal for outsourced pharmacovigilance covering case intake, literature screening, signal management and periodic reports.",
+   "thanks": "Thank you. Our pharmacovigilance team will contact you [within your reply time] to understand your portfolio, markets and case volumes, then send a proposal and transition plan.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Safety reporting that stays on time, every time",
+     "text": "For pharma and biotech companies that need reliable pharmacovigilance without building an in-house team. Get a proposal for your portfolio.",
+     "button": "Request my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Missed deadlines are not an option in safety",
+     "text": "Case volumes rise, and your small team struggles to meet reporting timelines.\n\nInspections are coming, and you are not confident your processes and records will stand up."
+    },
+    {
+     "type": "features",
+     "heading": "What we cover",
+     "items": [
+      {
+       "title": "Case intake and processing",
+       "text": "Adverse event reports received, coded and submitted within required timelines."
+      },
+      {
+       "title": "Literature screening",
+       "text": "Regular searches for safety information on your products."
+      },
+      {
+       "title": "Signal management",
+       "text": "Ongoing review of safety data to spot new risks."
+      },
+      {
+       "title": "Periodic reports",
+       "text": "Preparation of [your periodic report types]."
+      },
+      {
+       "title": "Inspection readiness",
+       "text": "Documented processes and audit trails ready for review."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your products and markets."
+      },
+      {
+       "title": "Scoping call",
+       "text": "We review volumes and current processes."
+      },
+      {
+       "title": "Proposal",
+       "text": "Receive a service scope, pricing and transition plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Clients and audits",
+     "text": "Add 1-2 quotes from client safety or regulatory leads with role and company type, with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which markets do you cover?",
+       "text": "[your markets]."
+      },
+      {
+       "title": "Can you provide a qualified person for PV?",
+       "text": "[your QPPV or local contact services]."
+      },
+      {
+       "title": "How is pricing set?",
+       "text": "[your pricing model]."
+      },
+      {
+       "title": "How do you handle the transition?",
+       "text": "With a written transition plan and a parallel run period."
+      },
+      {
+       "title": "Which safety database do you use?",
+       "text": "[your safety database]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A proposal is free and confidential",
+     "text": "We reply [within your reply time].",
+     "button": "Request my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a pharmacovigilance proposal",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Request my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.pharmaceutical_services.retail_pharmacies": [
+  {
+   "key": "request_prescription_service",
+   "goal": "Sign up for prescription collection and delivery",
+   "title": "Local pharmacy: repeat prescriptions ready when you need them",
+   "description": "Sign up for repeat prescription ordering, collection or home delivery, and ask the pharmacist about medicines, minor ailments and health checks.",
+   "thanks": "Thanks. We will contact you [within your reply time] to confirm your details and your GP surgery, then set up your repeat prescriptions. We tell you when your medicines are ready or on their way.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your medicines ready when you need them, no queue",
+     "text": "For people on regular medicines who want repeats ordered for them, ready to collect or delivered. Sign up once, and we handle the rest.",
+     "button": "Sign me up"
+    },
+    {
+     "type": "text",
+     "heading": "Running out of medicine is stressful",
+     "text": "You forget to order, the surgery takes days, and you arrive at the pharmacy to find it is not ready.\n\nQueuing at the counter for advice is awkward when you want to ask something private."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Repeats ordered for you",
+       "text": "We request your prescription from your GP before you run out."
+      },
+      {
+       "title": "Collection or delivery",
+       "text": "Collect from the counter or have it delivered, [your delivery area]."
+      },
+      {
+       "title": "A text when ready",
+       "text": "We let you know when your medicines are ready."
+      },
+      {
+       "title": "Private consultation room",
+       "text": "Talk to the pharmacist in private."
+      },
+      {
+       "title": "Help with minor ailments",
+       "text": "Advice and treatment for common problems, [your pharmacy services]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your GP surgery and how you want to get your medicines."
+      },
+      {
+       "title": "We set it up",
+       "text": "We link your prescriptions to our pharmacy."
+      },
+      {
+       "title": "Collect or receive",
+       "text": "We tell you when your medicines are ready."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What customers say",
+     "text": "Add 2-3 short quotes from customers with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Does it cost anything?",
+       "text": "[your prescription and delivery fees]."
+      },
+      {
+       "title": "Which areas do you deliver to?",
+       "text": "[your delivery area]."
+      },
+      {
+       "title": "Can I collect for someone else?",
+       "text": "Yes, with their consent."
+      },
+      {
+       "title": "What are your opening hours?",
+       "text": "[your opening hours]."
+      },
+      {
+       "title": "Can I change pharmacy back later?",
+       "text": "Yes, at any time."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Switching is simple and free",
+     "text": "You can change your mind any time. We reply [within your reply time].",
+     "button": "Sign me up"
+    },
+    {
+     "type": "form",
+     "heading": "Sign up for repeat prescriptions",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Sign me up",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

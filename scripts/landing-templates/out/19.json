@@ -1,0 +1,3813 @@
+{
+ "sports_19.fitness.crossfit_facilities": [
+  {
+   "key": "book_free_class",
+   "goal": "Book a free intro class",
+   "title": "Free intro class at [your box name] - CrossFit for every fitness level",
+   "description": "Book a free intro class. A coach scales every movement to you, teaches the lifts safely and shows you how classes run before you commit.",
+   "thanks": "Thanks. A coach will reply [within 1 working day] with intro class times. Bring trainers, water and a towel. We will go through any injuries with you before you lift anything.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get strong and fit without feeling lost in class",
+     "text": "For beginners and lapsed athletes near [your area]. Your first class is a free coached intro, and every workout is scaled to what you can do today.",
+     "button": "Book my free class"
+    },
+    {
+     "type": "text",
+     "heading": "Why most people never walk into a box",
+     "text": "You have seen the videos and worry you are not fit enough to start. Or you tried a class once and nobody showed you how to do a clean safely.\n\nBig gym memberships leave you guessing what to do, and generic classes do the same workout for everyone, whatever your joints say."
+    },
+    {
+     "type": "features",
+     "heading": "What you get here",
+     "items": [
+      {
+       "title": "Coached form from day one",
+       "text": "A coach watches your squat, deadlift and press and corrects you before weight goes on the bar."
+      },
+      {
+       "title": "Workouts scaled to you",
+       "text": "Every WOD has a lighter, shorter or simpler version, so you train with the class at your level."
+      },
+      {
+       "title": "Progress you can see",
+       "text": "Your lifts and benchmark workouts are logged, so you can compare month to month."
+      },
+      {
+       "title": "A class that knows your name",
+       "text": "Small groups and the same coaches mean people notice when you show up, and when you do not."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your goals and any injuries. It takes a minute."
+      },
+      {
+       "title": "Come to your free intro",
+       "text": "A coach takes you through warm-up, basic movements and a short scaled workout."
+      },
+      {
+       "title": "Pick your plan",
+       "text": "If it suits you, choose a membership that fits how often you want to train."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Members say it best",
+     "text": "Add 2-3 short quotes from members who started as beginners, with first name and how long they have trained, plus your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "I am not fit. Can I still start?",
+       "text": "Yes. That is what the intro is for. Every movement has a scaled option and a coach shows you which one to use."
+      },
+      {
+       "title": "How much is membership?",
+       "text": "Plans start from [your price]. We go through the options after your intro, with no pressure to sign up on the day."
+      },
+      {
+       "title": "What times are classes?",
+       "text": "Classes run [your class times]. The intro can be booked at a time that suits you."
+      },
+      {
+       "title": "Is it safe with an old injury?",
+       "text": "Tell your coach before class. We adapt or swap movements. If you are unsure, check with your doctor first."
+      },
+      {
+       "title": "Can I cancel my membership?",
+       "text": "Our cancellation terms are [your notice period]. We explain them before you join."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try one class before you decide anything",
+     "text": "The intro is free and there is no obligation to join. We reply [within 1 working day] to set a time.",
+     "button": "Book my free class"
+    },
+    {
+     "type": "form",
+     "heading": "Book your free intro class",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my free class",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.fitness.fitness_studios": [
+  {
+   "key": "book_trial_class",
+   "goal": "Book a trial class",
+   "title": "Trial class at [your studio name] - small group fitness classes near you",
+   "description": "Book a trial class at our studio. Small groups, a coach who knows your name and a timetable built around work hours.",
+   "thanks": "Thanks. We will reply [within 1 working day] with a trial class time and what to bring. Arrive 10 minutes early so the instructor can meet you.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Classes you will look forward to, at times that fit your week",
+     "text": "For busy people who want a structured workout without a big gym. Your first class is [your trial offer], and you can book online in seconds.",
+     "button": "Book my trial class"
+    },
+    {
+     "type": "text",
+     "heading": "Tired of gyms that feel empty or classes that feel crowded?",
+     "text": "You pay for a big gym and never go because you do not know what to do. Or you book a class and it is so full the instructor never sees you.\n\nTimes clash with work, and nobody notices when you stop coming."
+    },
+    {
+     "type": "features",
+     "heading": "Why people stay",
+     "items": [
+      {
+       "title": "Small classes",
+       "text": "Groups are capped at [your class size], so the instructor can correct form and adjust moves."
+      },
+      {
+       "title": "A timetable for working days",
+       "text": "Early, lunchtime and evening slots, so training fits around your job."
+      },
+      {
+       "title": "Mix of class styles",
+       "text": "Strength, HIIT, mobility and [your class types] in one membership."
+      },
+      {
+       "title": "Book and cancel from your phone",
+       "text": "Reserve your place online and free it up if plans change."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us which class you want to try and when you are free."
+      },
+      {
+       "title": "Take your trial class",
+       "text": "Meet the instructor and train with the group."
+      },
+      {
+       "title": "Choose a pass",
+       "text": "Pick a class pack or membership if you want to keep going."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the studio in use",
+     "text": "Add photos of real classes, 2-3 member quotes with first names, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a trial cost?",
+       "text": "[your trial offer]. We confirm it before you come."
+      },
+      {
+       "title": "I am a total beginner. Is that fine?",
+       "text": "Yes. Instructors give easier options for every move. Tell us when you book."
+      },
+      {
+       "title": "What should I bring?",
+       "text": "Comfortable clothes, trainers, water and a towel. [your shower and locker details]."
+      },
+      {
+       "title": "How do class packs work?",
+       "text": "You can buy [your pack options] or a monthly membership. We explain them after your trial."
+      },
+      {
+       "title": "What if I cannot make my booked class?",
+       "text": "Cancel up to [your cancellation window] before and your place is freed with no charge."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No pressure, just one class",
+     "text": "Trying a class does not sign you up for anything. We reply [within 1 working day].",
+     "button": "Book my trial class"
+    },
+    {
+     "type": "form",
+     "heading": "Book your trial class",
+     "fields": [
+      "name",
+      "email",
+      "phone"
+     ],
+     "button": "Book my trial class",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.fitness.gyms": [
+  {
+   "key": "book_gym_tour",
+   "goal": "Book a gym tour and free session",
+   "title": "Tour [your gym name] and train free - gym membership near [your area]",
+   "description": "Book a tour and a free session at our gym. See the equipment, meet the staff and get a starter plan before you join.",
+   "thanks": "Thanks. A member of staff will contact you [within 1 working day] to set your tour time. Bring gym kit if you want to train after the tour.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A gym you will actually keep going to",
+     "text": "For anyone near [your area] who wants proper equipment and some help getting started. Take a free tour and session before you pay anything.",
+     "button": "Book my free tour"
+    },
+    {
+     "type": "text",
+     "heading": "The usual gym story",
+     "text": "You join in January, nobody shows you around, and you stick to the treadmill because the weights area feels like a club you are not part of.\n\nThen you find out the contract runs for a year and cancelling means a letter and a fee."
+    },
+    {
+     "type": "features",
+     "heading": "What is different here",
+     "items": [
+      {
+       "title": "A starter plan for your goal",
+       "text": "Staff build a simple first programme, whether that is strength, weight loss or getting back in shape."
+      },
+      {
+       "title": "Equipment that is not always taken",
+       "text": "[your equipment list] across the floor, so you are not queuing at peak times."
+      },
+      {
+       "title": "Clear membership terms",
+       "text": "Monthly options with [your notice period] notice. No surprises at the end."
+      },
+      {
+       "title": "Open when you are free",
+       "text": "Open [your opening hours], so early starts and late shifts both work."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Choose a day and time for your tour."
+      },
+      {
+       "title": "Tour and free session",
+       "text": "See the gym, ask questions and try the equipment with a staff member nearby."
+      },
+      {
+       "title": "Join if it fits",
+       "text": "Pick a membership and get your starter plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let new members see the floor",
+     "text": "Add photos of your gym floor at busy and quiet times, 2-3 member quotes with first names, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is membership?",
+       "text": "Memberships start from [your price] a month. We go through every option on your tour."
+      },
+      {
+       "title": "Is there a joining fee?",
+       "text": "[your joining fee policy]. You will know before you sign."
+      },
+      {
+       "title": "When is it busy?",
+       "text": "Peak times are usually [your peak hours]. Staff can suggest quieter slots."
+      },
+      {
+       "title": "Do you have personal trainers?",
+       "text": "Yes, [your PT details]. You can meet one on your tour."
+      },
+      {
+       "title": "How do I cancel?",
+       "text": "Give [your notice period] notice. The terms are written in plain words in your agreement."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it before you sign",
+     "text": "A tour and free session cost nothing and commit you to nothing. We reply [within 1 working day].",
+     "button": "Book my free tour"
+    },
+    {
+     "type": "form",
+     "heading": "Book your free tour",
+     "fields": [
+      "name",
+      "email",
+      "phone"
+     ],
+     "button": "Book my free tour",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.fitness.martial_arts_schools": [
+  {
+   "key": "book_trial_lesson",
+   "goal": "Book a free trial lesson",
+   "title": "Free trial martial arts lesson for kids and adults at [your school name]",
+   "description": "Book a free trial lesson in [your martial art]. Beginner classes for kids and adults, taught by instructors with [your qualifications].",
+   "thanks": "Thanks. We will reply [within 1 working day] with the right beginner class time. Wear loose sportswear. We will lend any kit you need for the first lesson.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Confidence, discipline and fitness, one class at a time",
+     "text": "Beginner [your martial art] classes for children from [your minimum age] and adults. Your first lesson is free and you do not need a uniform.",
+     "button": "Book my free lesson"
+    },
+    {
+     "type": "text",
+     "heading": "Worried about starting?",
+     "text": "Parents worry a club will be too rough, or that kids will be thrown in with older students. Adults worry they are too old, too unfit or will get hurt sparring on day one.\n\nAnd some clubs push long contracts and expensive gradings before you know if you like it."
+    },
+    {
+     "type": "features",
+     "heading": "How we teach",
+     "items": [
+      {
+       "title": "Classes split by age and level",
+       "text": "Little ones, juniors and adults train separately, and beginners start in a beginners group."
+      },
+      {
+       "title": "No sparring until you are ready",
+       "text": "Contact is introduced step by step, with protective kit and close supervision."
+      },
+      {
+       "title": "Clear belt path",
+       "text": "You know what each grading needs, so progress feels earned."
+      },
+      {
+       "title": "Respect built into every class",
+       "text": "Bowing in, listening and helping lower grades are part of the lesson, not an extra."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us who is training, their age and any experience."
+      },
+      {
+       "title": "Try a free lesson",
+       "text": "Join a beginner class and meet the instructor."
+      },
+      {
+       "title": "Enrol if they love it",
+       "text": "Choose a membership and get your uniform when you are ready."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Parents trust other parents",
+     "text": "Add 2-3 quotes from parents and adult students with first names, photos of real classes, and your Google rating. Show [your qualifications] and safeguarding checks as they apply to you.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What age can children start?",
+       "text": "Our youngest class starts at [your minimum age]. We will suggest the right group."
+      },
+      {
+       "title": "Is it safe?",
+       "text": "Beginners learn technique and control first. Sparring is supervised and uses protective kit. Tell us about any health conditions before class."
+      },
+      {
+       "title": "How much are lessons?",
+       "text": "Membership is [your price]. Gradings and uniform are [your grading and uniform costs]."
+      },
+      {
+       "title": "Can adults start as complete beginners?",
+       "text": "Yes. Many adults start with no experience. You train at your own pace."
+      },
+      {
+       "title": "Is there a contract?",
+       "text": "[your membership terms]. We explain them before anyone signs."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Watch, try, then decide",
+     "text": "The first lesson is free and there is no obligation. We reply [within 1 working day].",
+     "button": "Book my free lesson"
+    },
+    {
+     "type": "form",
+     "heading": "Book your free trial lesson",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my free lesson",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.fitness.online_fitness": [
+  {
+   "key": "start_free_trial",
+   "goal": "Start a free trial",
+   "title": "Train at home with [your programme name] - follow-along workouts and coaching",
+   "description": "Start a free trial of our online training. Home workouts for your space and kit, with a coach checking in on your progress.",
+   "thanks": "Thanks. Check your inbox [within 1 working day] for your login and first week plan. Reply to that email with any injuries so your coach can adjust it.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get fit at home without guessing what to do next",
+     "text": "For people who cannot get to a gym. Follow-along workouts for the time and kit you have, with [your trial offer] to try it first.",
+     "button": "Start my free trial"
+    },
+    {
+     "type": "text",
+     "heading": "Why home workouts usually stall",
+     "text": "Free videos are endless, so you spend more time choosing than training. Nothing builds week to week, and nobody notices when you skip three days.\n\nMost plans assume a full gym, not a living room and a pair of dumbbells."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A plan for your kit and space",
+       "text": "Choose bodyweight, bands or dumbbells and the plan adapts."
+      },
+      {
+       "title": "Short sessions that build",
+       "text": "[your session length] workouts that progress each week, so you are not repeating the same video."
+      },
+      {
+       "title": "A coach who checks in",
+       "text": "Send questions and form videos. Your coach replies [your reply time]."
+      },
+      {
+       "title": "Track it in one app",
+       "text": "Log workouts and see your streaks and lifts over time."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your goal, your kit and how many days you can train."
+      },
+      {
+       "title": "Get your plan",
+       "text": "Log in and start week one the same day."
+      },
+      {
+       "title": "Check in with your coach",
+       "text": "Review progress and adjust the plan as you go."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show real progress, honestly",
+     "text": "Add 2-3 member quotes with first name and how long they have trained, plus screenshots of the app. Do not show before-and-after claims you cannot stand behind.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is it after the trial?",
+       "text": "[your price] a month. Cancel before the trial ends and you pay nothing."
+      },
+      {
+       "title": "Do I need equipment?",
+       "text": "No. Bodyweight plans are included. Kit options are there if you have it."
+      },
+      {
+       "title": "How long is each workout?",
+       "text": "[your session length]. You choose how many days a week."
+      },
+      {
+       "title": "What if I have an injury?",
+       "text": "Tell your coach. Exercises can be swapped. For anything serious, check with your doctor first."
+      },
+      {
+       "title": "Can I cancel any time?",
+       "text": "Yes, from your account settings, [your cancellation terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try it for free, keep it if it works",
+     "text": "No commitment during the trial. We send your login [within 1 working day].",
+     "button": "Start my free trial"
+    },
+    {
+     "type": "form",
+     "heading": "Start your free trial",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Start my free trial",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.fitness.personal_training": [
+  {
+   "key": "book_consultation",
+   "goal": "Book a free consultation",
+   "title": "Personal training in [your area] - free consultation with [your name]",
+   "description": "Book a free consultation for one-to-one personal training. A plan built around your goal, schedule and any injuries.",
+   "thanks": "Thanks. I will message you [within 1 working day] to set a time for your consultation. Have a think about your goal and anything that has stopped you before.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Reach your goal with a coach in your corner every session",
+     "text": "One-to-one training for people who want results and accountability. Start with a free consultation where we look at your goal and plan the first month.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Why going it alone has not worked",
+     "text": "You know roughly what to do, but you do not do it consistently. Or you push hard for two weeks, get sore or injured, and stop.\n\nGym inductions are one session long, and online plans cannot see your squat."
+    },
+    {
+     "type": "features",
+     "heading": "What one-to-one gives you",
+     "items": [
+      {
+       "title": "A plan only for you",
+       "text": "Built around your goal, your history and the days you can actually train."
+      },
+      {
+       "title": "Technique checked every rep",
+       "text": "I watch, correct and adjust weights so you progress without getting hurt."
+      },
+      {
+       "title": "Someone expecting you",
+       "text": "Booked sessions and check-ins make it much harder to skip."
+      },
+      {
+       "title": "Habits outside the gym",
+       "text": "Simple guidance on sleep, steps and eating that fits your week, within [your qualifications]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your goal and when you are free."
+      },
+      {
+       "title": "Free consultation",
+       "text": "We talk through your history, do a movement check and set targets."
+      },
+      {
+       "title": "Start training",
+       "text": "Choose a session package and begin your first block."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Clients sell personal training",
+     "text": "Add 2-3 client quotes with first name and goal, photos of sessions, and your Google rating. List [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much are sessions?",
+       "text": "Sessions are [your price], with packages from [your package details]."
+      },
+      {
+       "title": "Where do we train?",
+       "text": "[your training location]: in a gym, at home or outdoors."
+      },
+      {
+       "title": "How often should I train?",
+       "text": "Most clients train [your recommended frequency]. We agree what is realistic for you."
+      },
+      {
+       "title": "I have an injury. Can you help?",
+       "text": "We work around it and adjust exercises. If needed I will ask you to get clearance from a doctor or physio first."
+      },
+      {
+       "title": "What if I need to cancel a session?",
+       "text": "Give [your cancellation notice] notice and it moves at no cost."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talk first, decide after",
+     "text": "The consultation is free and you are not signing up to anything. I reply [within 1 working day].",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book your free consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.fitness.pilates_studios": [
+  {
+   "key": "book_intro_class",
+   "goal": "Book an intro Pilates class",
+   "title": "Intro Pilates class at [your studio name] - mat and reformer near you",
+   "description": "Book an intro Pilates class. Learn the basics on the mat or reformer in a small class with an instructor who checks your alignment.",
+   "thanks": "Thanks. We will reply [within 1 working day] with intro class times. Wear fitted clothes and grip socks if you have them. Tell us about any injuries before class.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A stronger core and a back that feels better",
+     "text": "Pilates for beginners and returners near [your area]. Start with an intro class at [your intro price] that teaches the basics before you join a full class.",
+     "button": "Book my intro class"
+    },
+    {
+     "type": "text",
+     "heading": "Why Pilates can feel hard to start",
+     "text": "Reformers look intimidating and you are not sure which class is for beginners. Large classes mean nobody checks whether you are engaging the right muscles.\n\nIf you have back or pelvic floor concerns, a generic fitness class can feel risky."
+    },
+    {
+     "type": "features",
+     "heading": "How we help",
+     "items": [
+      {
+       "title": "Beginner intro first",
+       "text": "Learn breathing, neutral spine and reformer set-up before joining a full class."
+      },
+      {
+       "title": "Small classes",
+       "text": "Capped at [your class size] so the instructor can adjust your position."
+      },
+      {
+       "title": "Mat and reformer",
+       "text": "Choose the style that suits you, or mix both in one pass."
+      },
+      {
+       "title": "Options for your body",
+       "text": "Pre and postnatal, back care and [your specialist classes] taught by instructors with [your qualifications]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your experience and any injuries."
+      },
+      {
+       "title": "Take your intro class",
+       "text": "Learn the basics with an instructor."
+      },
+      {
+       "title": "Pick a class pack",
+       "text": "Book regular classes that fit your week."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let clients describe the feeling",
+     "text": "Add 2-3 short quotes from clients with first names, photos of your studio, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Mat or reformer: which should I start with?",
+       "text": "Either works. Tell us your goal and we will suggest one."
+      },
+      {
+       "title": "How much are classes?",
+       "text": "Intro is [your intro price]. Packs and memberships are [your pricing]."
+      },
+      {
+       "title": "Is it safe during pregnancy or with back pain?",
+       "text": "Tell us before class. Our instructors adapt exercises, and we may ask you to check with your doctor or physio first."
+      },
+      {
+       "title": "What should I wear?",
+       "text": "Fitted clothes and grip socks. [your grip sock policy]."
+      },
+      {
+       "title": "What is your cancellation policy?",
+       "text": "Cancel at least [your cancellation window] before class to keep your credit."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with one class",
+     "text": "The intro class does not tie you in. We reply [within 1 working day].",
+     "button": "Book my intro class"
+    },
+    {
+     "type": "form",
+     "heading": "Book your intro class",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my intro class",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.fitness.swimming_schools": [
+  {
+   "key": "book_assessment",
+   "goal": "Book a swim assessment",
+   "title": "Swimming lessons for children and adults at [your school name] - book an assessment",
+   "description": "Book a free swim assessment. We place your child or you in the right level, with small groups and teachers with [your qualifications].",
+   "thanks": "Thanks. We will reply [within 1 working day] with assessment times at [your pool locations]. Bring a swimsuit, towel and goggles if they use them.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Watch your child swim confidently, safely and happily",
+     "text": "Lessons for babies, children and adults near [your area]. Start with a free assessment so every swimmer joins the right group.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "What parents tell us about other lessons",
+     "text": "Groups are so big your child spends most of the lesson waiting at the side. There is a waiting list for months, and nobody explains what level they are at.\n\nAdults who never learned feel embarrassed to ask."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Placed in the right level",
+       "text": "A short assessment means no one is out of their depth or bored."
+      },
+      {
+       "title": "Small groups",
+       "text": "Up to [your group size] swimmers per teacher, so more time in the water."
+      },
+      {
+       "title": "Clear progress",
+       "text": "Termly reports and badges so you know what your child is working on."
+      },
+      {
+       "title": "Adult lessons without the audience",
+       "text": "Private or small adult classes at [your adult lesson times]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the swimmer's age and experience."
+      },
+      {
+       "title": "Free assessment",
+       "text": "A teacher watches them in the water and suggests a level."
+      },
+      {
+       "title": "Book a space",
+       "text": "Pick a lesson day and time and start the term."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Parents choose on trust",
+     "text": "Add 2-3 parent quotes with first names, photos of lessons, and your Google rating. Show [your qualifications] and safeguarding checks as they apply.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much are lessons?",
+       "text": "Lessons are [your price] per [term or month]. We confirm this at the assessment."
+      },
+      {
+       "title": "What age can my child start?",
+       "text": "Baby and toddler classes start at [your minimum age]."
+      },
+      {
+       "title": "Can parents watch?",
+       "text": "[your viewing policy]."
+      },
+      {
+       "title": "What happens if we miss a lesson?",
+       "text": "[your make-up lesson policy]."
+      },
+      {
+       "title": "I am an adult who cannot swim. Is that fine?",
+       "text": "Yes. Adult beginners are very common. We start in shallow water at your pace."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find the right level, free",
+     "text": "The assessment is free and you choose whether to book. We reply [within 1 working day].",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book your free assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.fitness.yoga_studios": [
+  {
+   "key": "book_first_class",
+   "goal": "Book a first yoga class",
+   "title": "First yoga class at [your studio name] - beginner-friendly yoga near you",
+   "description": "Book your first yoga class. Beginner-friendly classes, mats provided and teachers who give options for every pose.",
+   "thanks": "Thanks. We will reply [within 1 working day] with beginner class times. Arrive 10 minutes early. Mats and props are ready for you.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Feel calmer, move easier and sleep better after class",
+     "text": "Yoga for beginners and regulars near [your area]. Your first class is [your first class offer], mats are provided and every pose has an easier option.",
+     "button": "Book my first class"
+    },
+    {
+     "type": "text",
+     "heading": "Why yoga can feel off-putting",
+     "text": "You think you need to be flexible first. You walk into a hot, packed room where everyone knows the poses and the teacher never looks your way.\n\nAnd the timetable lists names like vinyasa and yin without saying who they are for."
+    },
+    {
+     "type": "features",
+     "heading": "What makes it easy here",
+     "items": [
+      {
+       "title": "Clear class levels",
+       "text": "Each class is marked beginner, all levels or experienced, with a plain description."
+      },
+      {
+       "title": "Options for every pose",
+       "text": "Teachers show props and simpler versions so stiff bodies are welcome."
+      },
+      {
+       "title": "Calm, small rooms",
+       "text": "Classes capped at [your class size] with space for your mat."
+      },
+      {
+       "title": "Styles for how you feel",
+       "text": "Slow flow, yin, restorative and [your class styles] for energy or rest."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your experience and what you want from yoga."
+      },
+      {
+       "title": "Come to your first class",
+       "text": "We suggest a beginner class and set you up with a mat."
+      },
+      {
+       "title": "Choose a pass",
+       "text": "Pick a class pack or membership if you want to keep coming."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let students set the tone",
+     "text": "Add 2-3 student quotes with first names, photos of your studio, and your Google rating. List [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need to be flexible?",
+       "text": "No. Flexibility comes with practice. Every pose has an easier version."
+      },
+      {
+       "title": "How much are classes?",
+       "text": "Your first class is [your first class offer]. Passes are [your pricing]."
+      },
+      {
+       "title": "What should I bring?",
+       "text": "Comfortable clothes and water. Mats and props are provided."
+      },
+      {
+       "title": "Is yoga OK if I have an injury or am pregnant?",
+       "text": "Tell the teacher before class. They can adapt poses. Check with your doctor if you are unsure."
+      },
+      {
+       "title": "Can I cancel a booking?",
+       "text": "Cancel up to [your cancellation window] before class with no charge."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "One class, no commitment",
+     "text": "Your first class does not sign you up to anything. We reply [within 1 working day].",
+     "button": "Book my first class"
+    },
+    {
+     "type": "form",
+     "heading": "Book your first class",
+     "fields": [
+      "name",
+      "email",
+      "phone"
+     ],
+     "button": "Book my first class",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.sports_organizations.amateur_sports_clubs": [
+  {
+   "key": "join_taster_session",
+   "goal": "Come to a taster session",
+   "title": "Join [your club name] - taster session for new players in [your area]",
+   "description": "Come to a free taster session at our [your sport] club. All abilities welcome, kit to borrow, and a friendly squad to train with.",
+   "thanks": "Thanks. Our membership secretary will reply [within 1 working day] with the next taster session time and where to meet. Bring sports kit and water.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Play [your sport] again with a team you look forward to",
+     "text": "For adults and juniors near [your area], whether you last played at school or play every week. Come to a free taster session before you pay any subs.",
+     "button": "Book my taster session"
+    },
+    {
+     "type": "text",
+     "heading": "Getting back into a team sport is harder than it should be",
+     "text": "Club websites are out of date, nobody answers the contact email, and you are not sure if they want beginners or only players who can make the first team.\n\nYou turn up once, nobody introduces you, and it is easier not to go back."
+    },
+    {
+     "type": "features",
+     "heading": "Why players stay with us",
+     "items": [
+      {
+       "title": "A team at your level",
+       "text": "Social, development and competitive sides, so you play matches that suit you."
+      },
+      {
+       "title": "Someone to meet you",
+       "text": "A named contact meets new players at the taster and introduces you to the squad."
+      },
+      {
+       "title": "Kit to borrow",
+       "text": "Try it with club kit before you buy your own."
+      },
+      {
+       "title": "Life off the pitch",
+       "text": "Socials, club nights and [your club events] so you get to know people."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your experience and whether it is for you or a junior."
+      },
+      {
+       "title": "Come to a taster",
+       "text": "Train with the squad and meet the coaches."
+      },
+      {
+       "title": "Join the club",
+       "text": "Pay your subs and get picked for your first match."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the club as it is",
+     "text": "Add photos from training and matches, 2-3 quotes from members who joined recently with first names, and your club's affiliation details as they apply.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much are subs?",
+       "text": "Membership is [your subs] per season, with [your concessions]. Match fees are [your match fees]."
+      },
+      {
+       "title": "Do I need to be good already?",
+       "text": "No. We have players of all levels and a team to match."
+      },
+      {
+       "title": "When and where do you train?",
+       "text": "[your training times] at [your venue]."
+      },
+      {
+       "title": "Can my child join?",
+       "text": "Junior sessions run for ages [your junior age range], with coaches who have [your safeguarding checks]."
+      },
+      {
+       "title": "What if I can only play some weeks?",
+       "text": "That is fine. Tell the captain your availability each week."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Come once and see",
+     "text": "The taster is free and you do not have to join. We reply [within 1 working day].",
+     "button": "Book my taster session"
+    },
+    {
+     "type": "form",
+     "heading": "Book your taster session",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my taster session",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.sports_organizations.professional_sports_clubs": [
+  {
+   "key": "request_hospitality",
+   "goal": "Request a hospitality or partnership proposal",
+   "title": "Matchday hospitality and partnerships at [your club name] - request a proposal",
+   "description": "Request a proposal for matchday hospitality, box hire or a commercial partnership with [your club name]. Packages built around your guests and goals.",
+   "thanks": "Thanks. Our commercial team will reply [within 1 working day] with available fixtures and package options. If you have a date or budget in mind, add it when you reply.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Matchdays your clients and staff will remember",
+     "text": "For companies hosting clients, rewarding staff or building their brand with [your club name]. Tell us your date and group size and we send a proposal with no obligation.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Corporate matchdays often fall flat",
+     "text": "You book a package from a brochure and find out later the seats are behind a pillar or the fixture is not the one your guests wanted.\n\nPartnership offers come as fixed bundles with logos you cannot measure, and nobody follows up after the season starts."
+    },
+    {
+     "type": "features",
+     "heading": "What we offer",
+     "items": [
+      {
+       "title": "Fixtures to suit your guests",
+       "text": "Pick the match, the lounge and the seating, with live availability from our team."
+      },
+      {
+       "title": "Hosting handled for you",
+       "text": "Dining, parking, programmes and [your hospitality extras] arranged so you can focus on guests."
+      },
+      {
+       "title": "Partnerships built around your goals",
+       "text": "Shirt, stadium, digital and community rights matched to the audience you want to reach."
+      },
+      {
+       "title": "A named account manager",
+       "text": "One contact for bookings, changes and reporting through the season."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your company, the occasion and rough guest numbers."
+      },
+      {
+       "title": "Receive your proposal",
+       "text": "We send fixture options, package details and pricing."
+      },
+      {
+       "title": "Confirm and host",
+       "text": "Book your dates and we manage the matchday with you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the matchday experience",
+     "text": "Add photos of lounges and boxes on a real matchday, 2-3 quotes from corporate guests with name and company, and logos of partners who agree to be shown.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is hospitality?",
+       "text": "Packages range from [your price range] per guest depending on fixture and lounge."
+      },
+      {
+       "title": "Can we pick a specific match?",
+       "text": "Yes, subject to availability. Popular fixtures sell early, so tell us your preferences."
+      },
+      {
+       "title": "What is included?",
+       "text": "Typically [your package inclusions]. Every proposal lists it in full."
+      },
+      {
+       "title": "Can we change guest numbers later?",
+       "text": "Changes can be made up to [your change deadline] before the match."
+      },
+      {
+       "title": "Do you offer season-long partnerships?",
+       "text": "Yes. We build partnership packages around your objectives and budget."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A proposal costs you nothing",
+     "text": "No obligation and no deposit to ask. Our team replies [within 1 working day].",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request your proposal",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.sports_organizations.sports_academies": [
+  {
+   "key": "book_trial_session",
+   "goal": "Book a trial or assessment session",
+   "title": "[your sport] academy trials at [your academy name] - book an assessment",
+   "description": "Book a trial session at our [your sport] academy. Structured coaching, player reports and a clear development pathway for young athletes.",
+   "thanks": "Thanks. Our academy coordinator will reply [within 1 working day] with trial dates and what to bring. Parents are welcome to stay and watch.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Coaching that helps your child reach their next level",
+     "text": "For players aged [your age range] who want more than weekend club training. Book a trial where coaches assess their game and recommend a group.",
+     "button": "Book my trial"
+    },
+    {
+     "type": "text",
+     "heading": "Talented players often stall",
+     "text": "Club sessions are a mix of abilities, so stronger players get bored and others get left behind. You do not get feedback beyond a quick word at pickup.\n\nAnd it is hard to tell which academies actually develop players and which just sell kit and badges."
+    },
+    {
+     "type": "features",
+     "heading": "How the academy works",
+     "items": [
+      {
+       "title": "Grouped by ability, not just age",
+       "text": "Players train with others at their level after an assessment."
+      },
+      {
+       "title": "Written player reports",
+       "text": "Regular feedback on technical, physical and mental parts of their game."
+      },
+      {
+       "title": "Coaching plan by term",
+       "text": "Each block focuses on specific skills, so progress builds."
+      },
+      {
+       "title": "Pathway explained",
+       "text": "We explain options for [your pathway: school teams, county, trials] honestly, with no promises of selection."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the player's age, position and current club."
+      },
+      {
+       "title": "Attend a trial",
+       "text": "Coaches run drills and small games and note strengths."
+      },
+      {
+       "title": "Get feedback and join",
+       "text": "We recommend a group and you choose whether to enrol."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Parents want to see the coaching",
+     "text": "Add photos and short clips of sessions, 2-3 parent quotes with first names, and coaches' [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does the academy cost?",
+       "text": "Fees are [your fees] per [term or month]. The trial is [your trial cost]."
+      },
+      {
+       "title": "Will my child get scouted?",
+       "text": "We cannot promise selection by any team. We focus on development and share opportunities when they come up."
+      },
+      {
+       "title": "When are sessions?",
+       "text": "[your session times] at [your venue]."
+      },
+      {
+       "title": "Do they need to leave their club?",
+       "text": "No. Most players train with us alongside their club."
+      },
+      {
+       "title": "What safeguarding is in place?",
+       "text": "All staff have [your safeguarding checks]. Ask us for our policy."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See the coaching first",
+     "text": "The trial does not commit you to enrol. We reply [within 1 working day].",
+     "button": "Book my trial"
+    },
+    {
+     "type": "form",
+     "heading": "Book your trial session",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my trial",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.sports_organizations.sports_associations": [
+  {
+   "key": "member_enquiry",
+   "goal": "Ask about association membership",
+   "title": "Membership of [your association name] - support for [your sport] clubs and members",
+   "description": "Ask about joining [your association name]. Insurance, competitions, coaching courses and a voice for clubs in [your sport].",
+   "thanks": "Thanks. Our membership team will reply [within 1 working day] with the right membership category, the benefits and how to apply.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Run your club with the support of an association behind you",
+     "text": "For clubs, coaches and individual members in [your sport]. Tell us who you are and we send the membership options that fit, with no obligation.",
+     "button": "Get membership details"
+    },
+    {
+     "type": "text",
+     "heading": "Running a club alone is a lot",
+     "text": "Volunteers juggle insurance, safeguarding, fixtures and coaching courses, often with nobody to ask when something goes wrong.\n\nWithout a recognised body behind you, finding competitions, grants and qualified officials takes far longer."
+    },
+    {
+     "type": "features",
+     "heading": "What members get",
+     "items": [
+      {
+       "title": "Cover and compliance help",
+       "text": "Access to [your insurance and policy templates] so committees are not starting from scratch."
+      },
+      {
+       "title": "Competitions and rankings",
+       "text": "Entry to [your competitions] and recognised results for your players."
+      },
+      {
+       "title": "Coach and official courses",
+       "text": "Courses and CPD at [your course venues or online]."
+      },
+      {
+       "title": "A voice for your sport",
+       "text": "Representation with [your governing bodies or councils] on facilities and funding."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us if you are a club, coach or individual and where you are."
+      },
+      {
+       "title": "Get the right category",
+       "text": "We send membership options, benefits and fees."
+      },
+      {
+       "title": "Join and register",
+       "text": "Complete your application and access member services."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show what membership does",
+     "text": "Add 2-3 quotes from member club secretaries with name and club, and examples of recent competitions or courses you ran.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is membership?",
+       "text": "Fees depend on category: [your fee schedule]."
+      },
+      {
+       "title": "What does insurance cover?",
+       "text": "Cover details are set out in [your policy document]. We send it with your options."
+      },
+      {
+       "title": "How long does joining take?",
+       "text": "Applications are usually processed within [your processing time]."
+      },
+      {
+       "title": "Can individuals join without a club?",
+       "text": "[your individual membership policy]."
+      },
+      {
+       "title": "Do we have to renew every year?",
+       "text": "Membership runs [your membership period] with reminders before renewal."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide later",
+     "text": "Asking for details does not sign you up. We reply [within 1 working day].",
+     "button": "Get membership details"
+    },
+    {
+     "type": "form",
+     "heading": "Get membership details",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get membership details",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.sports_organizations.sports_federations": [
+  {
+   "key": "affiliation_enquiry",
+   "goal": "Ask about affiliation or event sanctioning",
+   "title": "Affiliate with [your federation name] - recognition for clubs and sanctioned events",
+   "description": "Ask about affiliating your club or getting an event sanctioned by [your federation name]. Official rules, registered athletes and recognised results.",
+   "thanks": "Thanks. Our affiliation office will reply [within 1 working day] with the requirements, documents needed and timeline for your application.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your club and events officially recognised",
+     "text": "For clubs, regional bodies and event organisers in [your sport]. Tell us what you need and we send the affiliation or sanctioning steps that apply.",
+     "button": "Start my application"
+    },
+    {
+     "type": "text",
+     "heading": "Why recognition matters",
+     "text": "Without affiliation, your athletes' results may not count toward rankings or selection, and some venues and sponsors will not work with you.\n\nThe rules and forms are often spread across old documents, so applications stall for months."
+    },
+    {
+     "type": "features",
+     "heading": "What affiliation gives you",
+     "items": [
+      {
+       "title": "Recognised results",
+       "text": "Sanctioned events feed into [your rankings or selection system]."
+      },
+      {
+       "title": "Registered athletes",
+       "text": "Athletes get federation registration and eligibility for [your national events]."
+      },
+      {
+       "title": "Technical officials",
+       "text": "Access to qualified referees, judges and [your officials] for your events."
+      },
+      {
+       "title": "Clear rules and support",
+       "text": "Current rulebooks, anti-doping and safeguarding policies, and a contact to answer questions."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your club, region or event."
+      },
+      {
+       "title": "Receive the checklist",
+       "text": "We send the requirements and documents for your case."
+      },
+      {
+       "title": "Submit and get approved",
+       "text": "We review your application and confirm affiliation or sanctioning."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show your standing",
+     "text": "Add a list of member associations that agree to be named, your international affiliations as they apply, and examples of recently sanctioned events.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What are the fees?",
+       "text": "Affiliation and sanctioning fees are set out in [your fee schedule]."
+      },
+      {
+       "title": "How long does approval take?",
+       "text": "Typically [your approval timeline], once all documents are in."
+      },
+      {
+       "title": "What documents do we need?",
+       "text": "Usually [your required documents]. We send the full list."
+      },
+      {
+       "title": "Can international events be sanctioned?",
+       "text": "[your international sanctioning policy]."
+      },
+      {
+       "title": "Who do we contact with rule questions?",
+       "text": "Your affiliation officer, or [your technical committee contact]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out exactly what is needed",
+     "text": "Asking is free and commits you to nothing. We reply [within 1 working day].",
+     "button": "Start my application"
+    },
+    {
+     "type": "form",
+     "heading": "Start your application",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Start my application",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.sports_organizations.sports_leagues": [
+  {
+   "key": "register_team",
+   "goal": "Register a team",
+   "title": "Register your team for [your league name] - [your sport] league in [your area]",
+   "description": "Register your team for the next season of [your league name]. Fixtures set, officials booked and results tracked so captains just turn up and play.",
+   "thanks": "Thanks. The league office will reply [within 1 working day] with the season dates, fees and team registration form. Spaces in each division are limited by the fixture schedule.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Play a full season of matches without organising them yourself",
+     "text": "For adult and junior teams in [your area] who want regular fixtures at their level. Register interest now and we send season details before you pay.",
+     "button": "Register my team"
+    },
+    {
+     "type": "text",
+     "heading": "Organising your own games is a part-time job",
+     "text": "Friendlies get cancelled, opponents are mismatched, and you chase pitch bookings and referees every week.\n\nCaptains end up as admin staff, and players drift away when games fall through."
+    },
+    {
+     "type": "features",
+     "heading": "What the league handles",
+     "items": [
+      {
+       "title": "Fixtures and venues",
+       "text": "A full season schedule with pitches or courts booked at [your venues]."
+      },
+      {
+       "title": "Officials every game",
+       "text": "Referees or umpires assigned, so you do not have to find one."
+      },
+      {
+       "title": "Divisions by standard",
+       "text": "Teams placed so matches are competitive, with promotion and relegation."
+      },
+      {
+       "title": "Results and tables online",
+       "text": "Scores, tables and player stats updated after each round."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your team, standard and preferred match day."
+      },
+      {
+       "title": "Get season details",
+       "text": "We send dates, fees and the registration form."
+      },
+      {
+       "title": "Confirm your place",
+       "text": "Pay the team fee and receive your fixtures."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the league in action",
+     "text": "Add photos from match days, 2-3 quotes from team captains with first name and team, and a link to last season's tables.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost to enter?",
+       "text": "Team fees are [your team fee] per season, plus [your match fees]."
+      },
+      {
+       "title": "When does the season start?",
+       "text": "The next season starts [your season start date]."
+      },
+      {
+       "title": "Can individual players join?",
+       "text": "Yes, [your free agent policy]. We try to place you in a team."
+      },
+      {
+       "title": "What if we have to forfeit a game?",
+       "text": "[your forfeit policy]. Contact the league office as early as possible."
+      },
+      {
+       "title": "Is there a minimum squad size?",
+       "text": "Teams need at least [your minimum squad size] registered players."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Hold your interest with no fee",
+     "text": "Registering interest is free and does not commit your team. We reply [within 1 working day].",
+     "button": "Register my team"
+    },
+    {
+     "type": "form",
+     "heading": "Register your team",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Register my team",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.sports_organizations.sports_management": [
+  {
+   "key": "book_athlete_call",
+   "goal": "Book a call about representation",
+   "title": "Athlete management and representation - book a call with [your agency name]",
+   "description": "Book a confidential call about athlete management. Contract negotiation, sponsorship and career planning for athletes in [your sports].",
+   "thanks": "Thanks. An agent will reply [within 1 working day] to arrange a confidential call. Have your current contract dates and any offers to hand.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Focus on performing while someone handles the deals",
+     "text": "For professional and emerging athletes in [your sports]. Book a confidential call to talk through your contract, sponsors and next move.",
+     "button": "Book my call"
+    },
+    {
+     "type": "text",
+     "heading": "Athletes often lose out off the field",
+     "text": "You sign a contract without knowing what is normal, or a sponsor approaches you and you have no idea what the deal is worth.\n\nSome agents sign dozens of athletes and you hear from them only when a fee is due."
+    },
+    {
+     "type": "features",
+     "heading": "What we do for you",
+     "items": [
+      {
+       "title": "Contract negotiation",
+       "text": "We review offers, compare terms and negotiate on your behalf."
+      },
+      {
+       "title": "Commercial deals",
+       "text": "Sponsorship and endorsement deals matched to your profile and values."
+      },
+      {
+       "title": "Career and transition planning",
+       "text": "Plans for injury, retirement and life after sport, built with you."
+      },
+      {
+       "title": "A small roster",
+       "text": "We represent [your roster size] athletes, so you get time and attention."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your sport, level and what you need help with."
+      },
+      {
+       "title": "Confidential call",
+       "text": "We talk through your situation with no commitment."
+      },
+      {
+       "title": "Agree a plan",
+       "text": "If we are a fit, we set out terms and start work."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Athletes trust athletes",
+     "text": "Add 2-3 quotes from athletes you represent who agree to be named, and examples of the types of deals you handle. Show [your licences or registrations] as they apply.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How are you paid?",
+       "text": "Our fee is [your commission structure]. It is written into the agreement."
+      },
+      {
+       "title": "Are you licensed?",
+       "text": "We hold [your licences or registrations] where required by the sport."
+      },
+      {
+       "title": "Can I leave if it is not working?",
+       "text": "Agreements run [your term] with [your exit terms]."
+      },
+      {
+       "title": "Do you work with young athletes?",
+       "text": "Yes, with parents or guardians involved and within [your sport's rules on minors]."
+      },
+      {
+       "title": "Is the first call confidential?",
+       "text": "Yes. Nothing you share is passed on without your agreement."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A first call is free and private",
+     "text": "No obligation and no fee to talk. We reply [within 1 working day].",
+     "button": "Book my call"
+    },
+    {
+     "type": "form",
+     "heading": "Book your confidential call",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.sports_products_services.sports_analytics": [
+  {
+   "key": "book_demo",
+   "goal": "Book a performance analytics demo",
+   "title": "Performance analytics for teams and coaches - book a demo with [your company name]",
+   "description": "Book a demo of our sports analytics service. Match data, player load and opposition reports that coaches can act on before the next game.",
+   "thanks": "Thanks. An analyst will reply [within 1 working day] to set a demo time. If you can, share a recent match video or the data you already collect so we can show your own numbers.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Turn your match footage into decisions coaches actually use",
+     "text": "For clubs, academies and performance staff who collect data but lack time to analyse it. Book a demo using your own match, with no obligation.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Data is piling up, decisions are not changing",
+     "text": "You have GPS files, video and spreadsheets in different places, and by the time someone pulls a report the next fixture has come and gone.\n\nGeneric dashboards show dozens of charts, but coaches want three clear points for Monday's session."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Reports before the next session",
+       "text": "Post-match reports delivered within [your turnaround time]."
+      },
+      {
+       "title": "Load and injury-risk flags",
+       "text": "Training and match load tracked per player so staff can adjust volume."
+      },
+      {
+       "title": "Opposition scouting",
+       "text": "Patterns from your next opponent's recent games, summarised for the coaching staff."
+      },
+      {
+       "title": "Works with your kit",
+       "text": "We import from [your supported devices and video tools]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your sport, level and what data you collect."
+      },
+      {
+       "title": "See a demo on your match",
+       "text": "We run your footage or files through our process."
+      },
+      {
+       "title": "Start a trial block",
+       "text": "Agree a scope and get reports for [your trial period]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Coaches buy from coaches",
+     "text": "Add 2-3 quotes from head coaches or performance leads with name and club, and a sample report with names removed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "Pricing depends on squad size and services: [your pricing model]."
+      },
+      {
+       "title": "Do we need new equipment?",
+       "text": "Usually not. We work with [your supported devices]."
+      },
+      {
+       "title": "Who owns the data?",
+       "text": "You do. Our data terms are set out in [your data agreement]."
+      },
+      {
+       "title": "How fast are reports?",
+       "text": "Standard turnaround is [your turnaround time] after a match."
+      },
+      {
+       "title": "Can we start mid-season?",
+       "text": "Yes. We can onboard at any point in the season."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See your own match analysed",
+     "text": "The demo is free with no commitment. We reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book your analytics demo",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.sports_products_services.sports_apparel": [
+  {
+   "key": "request_teamwear_quote",
+   "goal": "Get a teamwear quote",
+   "title": "Custom teamwear for clubs and schools - get a quote from [your company name]",
+   "description": "Get a quote for custom kit: shirts, training wear and leisurewear with your club colours, crest and sponsor logos.",
+   "thanks": "Thanks. Our design team will reply [within 1 working day] with a quote and a free mock-up. Send your crest and sponsor logos in the best quality you have.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Kit your whole club in one order that arrives on time",
+     "text": "For clubs, schools and teams who need matching kit with crests, numbers and sponsors. Send your squad size and we reply with a quote and a free design mock-up.",
+     "button": "Get my kit quote"
+    },
+    {
+     "type": "text",
+     "heading": "Kit orders usually go wrong in the same ways",
+     "text": "Sizes run small, colours do not match the crest, and the order turns up the week after the season starts.\n\nThen a new player joins and you cannot reorder one shirt without a minimum order."
+    },
+    {
+     "type": "features",
+     "heading": "Why clubs order here",
+     "items": [
+      {
+       "title": "Free design mock-up",
+       "text": "See your kit with crest, sponsors and numbers before you pay."
+      },
+      {
+       "title": "Size samples first",
+       "text": "Borrow a size run so players can try before the order is made."
+      },
+      {
+       "title": "Clear delivery dates",
+       "text": "Production and delivery dates agreed in writing up front: [your lead time]."
+      },
+      {
+       "title": "Top-ups any time",
+       "text": "Reorder single items in the same design, [your reorder minimums]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your team, items and rough numbers."
+      },
+      {
+       "title": "Approve your mock-up",
+       "text": "We send designs and a quote to sign off."
+      },
+      {
+       "title": "Receive your kit",
+       "text": "We make, print and deliver to your club."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show kit on real players",
+     "text": "Add photos of finished kit worn by clubs who agree to be shown, plus 2-3 quotes from club secretaries with name and club.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a minimum order?",
+       "text": "Minimums are [your minimum order]. Small squads are welcome."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Typical lead time is [your lead time] from mock-up approval."
+      },
+      {
+       "title": "Can players order individually?",
+       "text": "Yes, [your club shop option] lets parents and players order and pay online."
+      },
+      {
+       "title": "What if sizes are wrong?",
+       "text": "[your returns or exchange policy]. Size samples help avoid this."
+      },
+      {
+       "title": "Do you print sponsor logos and numbers?",
+       "text": "Yes. Names, numbers and sponsor logos are included in the quote."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A mock-up and quote cost nothing",
+     "text": "No obligation to order. We reply [within 1 working day].",
+     "button": "Get my kit quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your teamwear quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my kit quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.sports_products_services.sports_broadcasting": [
+  {
+   "key": "request_production_quote",
+   "goal": "Get a broadcast production quote",
+   "title": "Live streaming and broadcast production for sport - get a quote from [your company name]",
+   "description": "Get a quote to film and stream your matches or events. Multi-camera coverage, graphics and commentary delivered to your channel or platform.",
+   "thanks": "Thanks. Our production manager will reply [within 1 working day] with questions about your venue, then a quote. Venue photos and connectivity details help us price faster.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Put your matches in front of fans who cannot be there",
+     "text": "For clubs, leagues and event organisers who want professional live coverage. Tell us about your event and we send a production quote with no obligation.",
+     "button": "Get my production quote"
+    },
+    {
+     "type": "text",
+     "heading": "Streaming sport is harder than it looks",
+     "text": "A single phone camera loses the ball, the venue wifi drops mid-match, and there is no score on screen for viewers.\n\nFull broadcast crews are priced for big leagues, not for clubs and regional events."
+    },
+    {
+     "type": "features",
+     "heading": "What we deliver",
+     "items": [
+      {
+       "title": "Multi-camera coverage",
+       "text": "[your camera setup] with replays so viewers follow every play."
+      },
+      {
+       "title": "Graphics and scores",
+       "text": "Live scoreboard, lineups and sponsor graphics on screen."
+      },
+      {
+       "title": "Commentary options",
+       "text": "Bring your own commentators or use ours."
+      },
+      {
+       "title": "Your channel, your rights",
+       "text": "Streams sent to [your supported platforms] with recordings handed over after."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the sport, venue and dates."
+      },
+      {
+       "title": "Site check and quote",
+       "text": "We check the venue and connection and send a quote."
+      },
+      {
+       "title": "Go live",
+       "text": "Our crew sets up, streams and delivers the recording."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show your coverage",
+     "text": "Add short clips or links to past streams from clients who agree to be shown, and 2-3 quotes from event organisers with name and organisation.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a stream cost?",
+       "text": "Pricing depends on cameras, hours and graphics: [your pricing]."
+      },
+      {
+       "title": "What if the venue internet is weak?",
+       "text": "We test it first and can bring [your bonded connection option]."
+      },
+      {
+       "title": "Can we sell pay-per-view?",
+       "text": "Yes, through [your supported platforms], subject to your rights."
+      },
+      {
+       "title": "How far ahead should we book?",
+       "text": "Ideally [your booking lead time] ahead, especially in peak season."
+      },
+      {
+       "title": "Do you cover multi-day events?",
+       "text": "Yes. We quote per day or per event."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a quote before you commit",
+     "text": "Quotes are free and carry no obligation. We reply [within 1 working day].",
+     "button": "Get my production quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your production quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my production quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.sports_products_services.sports_equipment": [
+  {
+   "key": "request_bulk_quote",
+   "goal": "Get an equipment quote",
+   "title": "Sports equipment for clubs, schools and gyms - get a quote from [your company name]",
+   "description": "Get a quote for training equipment, match kit and facility fittings. Bulk pricing for clubs, schools and gyms with delivery to your site.",
+   "thanks": "Thanks. Our team will reply [within 1 working day] with a quote and stock dates. If you have a list or budget, add it when you reply and we will match items to it.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get the right kit in stock for the start of the season",
+     "text": "For clubs, schools, gyms and coaches buying equipment in quantity. Send your list and we reply with a quote and delivery dates.",
+     "button": "Get my equipment quote"
+    },
+    {
+     "type": "text",
+     "heading": "Buying sports equipment in bulk wastes time",
+     "text": "Retail sites are built for single orders, so you are clicking through carts and paying retail prices. Key items are out of stock just when the season starts.\n\nAnd when something breaks, getting a replacement part takes weeks."
+    },
+    {
+     "type": "features",
+     "heading": "Why buyers use us",
+     "items": [
+      {
+       "title": "One quote for your whole list",
+       "text": "Balls, goals, mats, cones and [your product range] priced together."
+      },
+      {
+       "title": "Trade pricing",
+       "text": "Account pricing for clubs, schools and facilities: [your trade terms]."
+      },
+      {
+       "title": "Stock dates up front",
+       "text": "We confirm availability and delivery before you order."
+      },
+      {
+       "title": "Spares and servicing",
+       "text": "Replacement parts and [your servicing or installation options]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your list, quantities and delivery site."
+      },
+      {
+       "title": "Receive your quote",
+       "text": "We confirm prices, stock and delivery dates."
+      },
+      {
+       "title": "Approve and receive",
+       "text": "Place your order and we deliver to site."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show who you supply",
+     "text": "Add 2-3 quotes from club, school or gym buyers with name and organisation, and photos of installed equipment.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a minimum order?",
+       "text": "[your minimum order]. We also handle small top-up orders."
+      },
+      {
+       "title": "Do you offer accounts or invoicing?",
+       "text": "Yes, for schools, clubs and businesses: [your account terms]."
+      },
+      {
+       "title": "How fast is delivery?",
+       "text": "Stock items arrive in [your delivery time]."
+      },
+      {
+       "title": "Do you install larger items?",
+       "text": "[your installation service] for goals, rigs and fixed equipment."
+      },
+      {
+       "title": "What about warranties?",
+       "text": "Warranty terms depend on the manufacturer and are listed on your quote."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Price it before you buy",
+     "text": "A quote is free and you are not obliged to order. We reply [within 1 working day].",
+     "button": "Get my equipment quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your equipment quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my equipment quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.sports_products_services.sports_event_management": [
+  {
+   "key": "request_event_proposal",
+   "goal": "Get an event proposal",
+   "title": "Sports event management - get a proposal from [your company name]",
+   "description": "Get a proposal to plan and run your race, tournament or sports day. Entries, permits, venue, timing and staffing handled end to end.",
+   "thanks": "Thanks. An event manager will reply [within 1 working day] to talk through your event and dates, then send a proposal and timeline.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Run a sports event that goes to plan on the day",
+     "text": "For organisers of races, tournaments, corporate sports days and charity events. Tell us your idea and we send a proposal with a timeline and budget.",
+     "button": "Get my event proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Running events alone is risky",
+     "text": "Permits, insurance, marshals, timing and first aid all have deadlines, and one missed detail can stop the event.\n\nVolunteers burn out, entries come in late, and on the day nobody knows who is in charge."
+    },
+    {
+     "type": "features",
+     "heading": "What we take on",
+     "items": [
+      {
+       "title": "Entries and participant comms",
+       "text": "Online registration, waivers and pre-event emails to every participant."
+      },
+      {
+       "title": "Permits and safety plans",
+       "text": "Event plans, risk assessments and liaison with [your local authorities]."
+      },
+      {
+       "title": "Course, venue and timing",
+       "text": "Course design, equipment, chip timing and results."
+      },
+      {
+       "title": "Staff on the day",
+       "text": "Event controllers, marshals and [your on-site services]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the event type, date and expected numbers."
+      },
+      {
+       "title": "Receive a proposal",
+       "text": "We send scope, timeline and budget."
+      },
+      {
+       "title": "We deliver the event",
+       "text": "We run planning and the day itself with you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show events you have run",
+     "text": "Add photos from past events that clients agree to show, and 2-3 quotes from organisers with name and organisation.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does event management cost?",
+       "text": "It depends on size and scope: [your pricing model]."
+      },
+      {
+       "title": "How far ahead should we start?",
+       "text": "For most events, [your recommended lead time] gives time for permits and entries."
+      },
+      {
+       "title": "Can you run just part of it?",
+       "text": "Yes. We can handle timing only, entries only or the full event."
+      },
+      {
+       "title": "What about insurance?",
+       "text": "We hold [your insurance] and advise what cover your event needs."
+      },
+      {
+       "title": "Do you work outside [your area]?",
+       "text": "Yes, [your area served]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A proposal is free",
+     "text": "No obligation to book. We reply [within 1 working day].",
+     "button": "Get my event proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Get your event proposal",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my event proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.sports_products_services.sports_nutrition": [
+  {
+   "key": "request_trade_samples",
+   "goal": "Request trade samples and pricing",
+   "title": "Sports nutrition for gyms and retailers - request trade samples from [your brand name]",
+   "description": "Request trade samples and wholesale pricing for our protein, hydration and energy products, for gyms, shops and clubs.",
+   "thanks": "Thanks. Our trade team will reply [within 1 working day] to confirm your address for samples and send our wholesale price list.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stock sports nutrition your members actually reorder",
+     "text": "For gyms, sports shops, clubs and online retailers. Request trade samples and wholesale pricing before you commit to a first order.",
+     "button": "Get my trade samples"
+    },
+    {
+     "type": "text",
+     "heading": "Stocking supplements can go wrong",
+     "text": "You fill a shelf with flavours nobody buys, or a brand is out of stock just as customers start asking for it.\n\nLabels make claims you are not comfortable repeating, and it is hard to know what is properly tested."
+    },
+    {
+     "type": "features",
+     "heading": "Why stockists choose us",
+     "items": [
+      {
+       "title": "Taste before you stock",
+       "text": "Samples of [your product range] so your team can try them first."
+      },
+      {
+       "title": "Clear labels",
+       "text": "Ingredients and nutrition information on every pack, with [your testing or certification details as they apply]."
+      },
+      {
+       "title": "Low first order",
+       "text": "Start with [your minimum order] and reorder what sells."
+      },
+      {
+       "title": "Point-of-sale support",
+       "text": "Shelf displays and product information for your staff."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your business and where you sell."
+      },
+      {
+       "title": "Try the samples",
+       "text": "We send samples and our trade price list."
+      },
+      {
+       "title": "Place your first order",
+       "text": "Order the lines that suit your customers."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show stockists, not claims",
+     "text": "Add 2-3 quotes from gym owners or shop buyers with name and business, and photos of products on shelves. Avoid health or performance claims.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What are your wholesale prices?",
+       "text": "Our trade price list covers [your pricing terms]. We send it with samples."
+      },
+      {
+       "title": "What is the minimum order?",
+       "text": "[your minimum order]."
+      },
+      {
+       "title": "Are products tested?",
+       "text": "[your testing or certification details]. Ask for documents for any product."
+      },
+      {
+       "title": "How fast do you deliver?",
+       "text": "Trade orders ship in [your delivery time]."
+      },
+      {
+       "title": "Can we sell online too?",
+       "text": "Yes, within [your online reseller policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try it with no commitment",
+     "text": "Samples and pricing come with no obligation to order. We reply [within 1 working day].",
+     "button": "Get my trade samples"
+    },
+    {
+     "type": "form",
+     "heading": "Request your trade samples",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my trade samples",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.sports_products_services.sports_sponsorship": [
+  {
+   "key": "request_sponsorship_plan",
+   "goal": "Get a sponsorship plan",
+   "title": "Sports sponsorship strategy for brands - get a plan from [your agency name]",
+   "description": "Get a sponsorship plan that matches your brand to the right teams, athletes and events, with rights negotiated and results measured.",
+   "thanks": "Thanks. A sponsorship lead will reply [within 1 working day] to book a short call about your audience, budget and goals, then send a first plan.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Sponsorship that reaches your customers, not just a logo on a shirt",
+     "text": "For brands and marketing teams new to sport or unhappy with current deals. Tell us your goals and we send a first sponsorship plan with no obligation.",
+     "button": "Get my sponsorship plan"
+    },
+    {
+     "type": "text",
+     "heading": "Sponsorship money is easy to waste",
+     "text": "You pay for a logo on a board, and at the end of the season nobody can say what it did for sales or awareness.\n\nRights holders send packs full of assets, and it is hard to know which ones your audience will ever see."
+    },
+    {
+     "type": "features",
+     "heading": "What we do",
+     "items": [
+      {
+       "title": "Find the right property",
+       "text": "Teams, athletes and events matched to your audience and region."
+      },
+      {
+       "title": "Negotiate the rights",
+       "text": "Fees and assets negotiated so you pay for what you will use."
+      },
+      {
+       "title": "Activation ideas",
+       "text": "Content, hospitality and fan campaigns that put the deal to work."
+      },
+      {
+       "title": "Measure the return",
+       "text": "Agreed metrics tracked and reported through the season."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, audience and budget range."
+      },
+      {
+       "title": "Get a first plan",
+       "text": "We suggest properties, rights and activation."
+      },
+      {
+       "title": "Sign and activate",
+       "text": "We negotiate the deal and run the programme with you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show campaigns you have worked on",
+     "text": "Add case notes from brands who agree to be named, with what you did and how it was measured, and 2-3 quotes from marketing leads.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "Our fee is [your fee model], separate from the rights fee."
+      },
+      {
+       "title": "What budget do we need?",
+       "text": "Deals range widely. Tell us your range and we focus on what fits."
+      },
+      {
+       "title": "Do you represent the teams too?",
+       "text": "[your conflict of interest policy]."
+      },
+      {
+       "title": "How do you measure results?",
+       "text": "We agree metrics up front: [your measurement approach]."
+      },
+      {
+       "title": "How long do deals run?",
+       "text": "Most run [your typical deal length], with review points."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A first plan is free",
+     "text": "No obligation and no fee to ask. We reply [within 1 working day].",
+     "button": "Get my sponsorship plan"
+    },
+    {
+     "type": "form",
+     "heading": "Get your sponsorship plan",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my sponsorship plan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.sports_products_services.sports_technology": [
+  {
+   "key": "book_product_demo",
+   "goal": "Book a product demo",
+   "title": "Club and facility software for sport - book a demo of [your product name]",
+   "description": "Book a demo of our sports software for bookings, memberships, payments and player registration, set up around how your club or venue runs.",
+   "thanks": "Thanks. A product specialist will reply [within 1 working day] to book your demo. Tell us what you use today so we can show how switching works.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Run bookings, members and payments without the spreadsheets",
+     "text": "For clubs, leagues and sports venues tired of juggling apps. Book a demo set up around your club, with no obligation.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Admin is eating your volunteers' evenings",
+     "text": "Memberships live in one spreadsheet, court bookings in another, and payments arrive by bank transfer with no reference.\n\nEvery new tool promises to fix it but ends up as one more login."
+    },
+    {
+     "type": "features",
+     "heading": "What it does",
+     "items": [
+      {
+       "title": "Online bookings",
+       "text": "Members book courts, pitches or classes from their phone."
+      },
+      {
+       "title": "Memberships and renewals",
+       "text": "Automatic renewals, reminders and member records in one place."
+      },
+      {
+       "title": "Payments collected",
+       "text": "Fees and bookings paid online and matched to the right member."
+      },
+      {
+       "title": "Moving over is handled",
+       "text": "We import your member lists and set up [your migration support]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your club or venue and current tools."
+      },
+      {
+       "title": "See a demo",
+       "text": "We show the product set up for your type of club."
+      },
+      {
+       "title": "Start your setup",
+       "text": "Choose a plan and we help import your data."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show clubs using it",
+     "text": "Add 2-3 quotes from club secretaries or venue managers with name and club, and screenshots of the product.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "Plans are [your pricing]. The demo is free."
+      },
+      {
+       "title": "Can we import our member list?",
+       "text": "Yes. We import from spreadsheets and [your supported systems]."
+      },
+      {
+       "title": "How long does setup take?",
+       "text": "Most clubs are live in [your setup time]."
+      },
+      {
+       "title": "Is member data secure?",
+       "text": "Data is stored [your data hosting and security details]."
+      },
+      {
+       "title": "Is there a contract?",
+       "text": "[your contract terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it working for your club",
+     "text": "The demo is free and carries no commitment. We reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book your product demo",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.wellness.barbershops": [
+  {
+   "key": "book_cut",
+   "goal": "Book a haircut",
+   "title": "Book a haircut or beard trim at [your barbershop name] in [your area]",
+   "description": "Book a cut, fade or beard trim with a barber who listens. Pick your barber and time online and skip the wait.",
+   "thanks": "Thanks. We will confirm your appointment [within 1 working day]. Bring a photo of the style you want if you have one. Running late? Call us on [your phone number].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A fresh cut that looks right, without the wait",
+     "text": "Fades, classic cuts and beard trims near [your area]. Choose your barber and time, and you are in the chair when you arrive.",
+     "button": "Book my cut"
+    },
+    {
+     "type": "text",
+     "heading": "You know the feeling",
+     "text": "You walk in, wait forty minutes, then get a barber who does not quite get what you asked for.\n\nOr your regular barber is fully booked and there is no easy way to grab the next free slot."
+    },
+    {
+     "type": "features",
+     "heading": "Why people come back",
+     "items": [
+      {
+       "title": "Book your barber",
+       "text": "Pick the same barber every time so they remember your cut."
+      },
+      {
+       "title": "Fades and beard work",
+       "text": "Skin fades, tapers, hot towel shaves and beard shaping: [your services]."
+      },
+      {
+       "title": "On time",
+       "text": "Appointments run to the booked time, so you are not losing your lunch break."
+      },
+      {
+       "title": "Kids and walk-ins",
+       "text": "Kids cuts and [your walk-in policy]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Choose your service, barber and preferred time."
+      },
+      {
+       "title": "Get confirmed",
+       "text": "We confirm your slot by message."
+      },
+      {
+       "title": "Sit down and get your cut",
+       "text": "Show up and we start on time."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let the cuts speak",
+     "text": "Add photos of real cuts from your chairs, your Google rating and 2-3 short quotes from regulars with first names.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a cut?",
+       "text": "Cuts are from [your price]. Full price list: [your price list]."
+      },
+      {
+       "title": "Do you take walk-ins?",
+       "text": "[your walk-in policy]. Booking guarantees your time."
+      },
+      {
+       "title": "How long does a cut take?",
+       "text": "Around [your appointment length]."
+      },
+      {
+       "title": "What if I need to cancel?",
+       "text": "Let us know [your cancellation window] ahead so someone else can take the slot."
+      },
+      {
+       "title": "Do you cut kids' hair?",
+       "text": "Yes, [your kids cut details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Lock in your chair",
+     "text": "Booking costs nothing up front [or your deposit policy]. We confirm [within 1 working day].",
+     "button": "Book my cut"
+    },
+    {
+     "type": "form",
+     "heading": "Book your cut",
+     "fields": [
+      "name",
+      "email",
+      "phone"
+     ],
+     "button": "Book my cut",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.wellness.beauty_salons": [
+  {
+   "key": "book_appointment",
+   "goal": "Book a salon appointment",
+   "title": "Hair, nails and beauty at [your salon name] - book your appointment",
+   "description": "Book hair, nails, brows or skin treatments at our salon. Patch tests and consultations included where needed.",
+   "thanks": "Thanks. We will confirm your appointment [within 1 working day]. If you are booking colour, lashes or brows, we will arrange a patch test at least [your patch test lead time] before.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Leave the salon feeling like yourself, only better",
+     "text": "Hair, nails, lashes and brows near [your area]. Book online and get a free consultation for colour and new treatments.",
+     "button": "Book my appointment"
+    },
+    {
+     "type": "text",
+     "heading": "What goes wrong at other salons",
+     "text": "You ask for a subtle change and leave with something else. The price on the board is not the price at the till.\n\nPatch tests get skipped, and nobody asks about your skin or hair history."
+    },
+    {
+     "type": "features",
+     "heading": "What you can expect",
+     "items": [
+      {
+       "title": "A consultation first",
+       "text": "We talk through what you want and show examples before we start."
+      },
+      {
+       "title": "Prices agreed up front",
+       "text": "You know the cost before your treatment begins."
+      },
+      {
+       "title": "Patch tests done properly",
+       "text": "For colour, lashes and tints we patch test ahead, as product guidance requires."
+      },
+      {
+       "title": "Treatments under one roof",
+       "text": "Hair, nails, lashes, brows and [your treatments] with [your qualifications] staff."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the treatment you want and when you are free."
+      },
+      {
+       "title": "Consultation or patch test",
+       "text": "We confirm details and patch test if needed."
+      },
+      {
+       "title": "Enjoy your appointment",
+       "text": "Relax while we do the work you agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show real results",
+     "text": "Add before and after photos from your clients with permission, your Google rating, and 2-3 short quotes with first names.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much do treatments cost?",
+       "text": "See [your price list]. We confirm the exact price at consultation."
+      },
+      {
+       "title": "Do I need a patch test?",
+       "text": "For colour, lash and brow tints, yes, at least [your patch test lead time] before."
+      },
+      {
+       "title": "Can I book more than one treatment?",
+       "text": "Yes. Tell us and we will plan the time."
+      },
+      {
+       "title": "What is your cancellation policy?",
+       "text": "Please give [your cancellation window] notice. [your deposit policy]."
+      },
+      {
+       "title": "I have sensitive skin. Is that OK?",
+       "text": "Tell us when you book. We will discuss products and may suggest a test first."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Book with confidence",
+     "text": "Consultations are free and there is no obligation to go ahead. We confirm [within 1 working day].",
+     "button": "Book my appointment"
+    },
+    {
+     "type": "form",
+     "heading": "Book your appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my appointment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.wellness.corporate_wellness": [
+  {
+   "key": "request_programme_proposal",
+   "goal": "Get a workplace wellness proposal",
+   "title": "Corporate wellness programmes for your team - get a proposal from [your company name]",
+   "description": "Get a proposal for a workplace wellness programme: fitness, stress, ergonomics and health days designed around your staff and shifts.",
+   "thanks": "Thanks. A programme lead will reply [within 1 working day] to book a short call about your team size, locations and goals, then send a proposal.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A wellness programme your staff actually take part in",
+     "text": "For HR and operations leads at companies with office, remote or shift-based teams. Tell us about your workforce and we send a proposal with no obligation.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Why most wellness schemes go unused",
+     "text": "You buy an app or a gym discount, announce it once, and a handful of people sign up. Shift workers and remote staff are left out entirely.\n\nAnd at budget review there is nothing to show whether it made any difference."
+    },
+    {
+     "type": "features",
+     "heading": "What the programme includes",
+     "items": [
+      {
+       "title": "Sessions people can attend",
+       "text": "On-site, online and on-shift options so every team can take part."
+      },
+      {
+       "title": "Built around your needs",
+       "text": "A short staff survey shapes which topics we cover: movement, stress, sleep or [your topics]."
+      },
+      {
+       "title": "Managers on board",
+       "text": "Briefings so team leads support participation."
+      },
+      {
+       "title": "Participation reported",
+       "text": "Regular reports on uptake and feedback, with no personal health data shared."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your company size, locations and goals."
+      },
+      {
+       "title": "Receive a proposal",
+       "text": "We send a programme outline, schedule and price."
+      },
+      {
+       "title": "Launch with your team",
+       "text": "We run the programme and report back each [your reporting period]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show workplace results honestly",
+     "text": "Add 2-3 quotes from HR leads with name and company, and examples of programme formats. Do not claim health outcomes you cannot evidence.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a programme cost?",
+       "text": "Pricing depends on headcount and format: [your pricing model]."
+      },
+      {
+       "title": "Can you support multiple sites or remote staff?",
+       "text": "Yes. We run [your delivery options] across locations."
+      },
+      {
+       "title": "Is staff data kept private?",
+       "text": "Yes. Reports are anonymous and handled under [your data policy]."
+      },
+      {
+       "title": "Who runs the sessions?",
+       "text": "Practitioners with [your qualifications]."
+      },
+      {
+       "title": "How long is the commitment?",
+       "text": "Programmes run [your programme length], with options to pilot first."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with a proposal, not a contract",
+     "text": "Proposals are free and carry no obligation. We reply [within 1 working day].",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Get your wellness proposal",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.wellness.holistic_wellness": [
+  {
+   "key": "book_discovery_call",
+   "goal": "Book a discovery call",
+   "title": "Holistic wellness sessions with [your practice name] - book a free discovery call",
+   "description": "Book a free discovery call to talk through how you feel and whether [your therapies] are right for you, before booking a session.",
+   "thanks": "Thanks. [your name] will reply [within 1 working day] to arrange a short call. There is nothing to prepare, just think about what you would like to feel different.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Feel more balanced in body and mind",
+     "text": "Gentle [your therapies] for people looking for a whole-person approach alongside their usual care. Start with a free discovery call, no commitment.",
+     "button": "Book my discovery call"
+    },
+    {
+     "type": "text",
+     "heading": "When everyday stress builds up",
+     "text": "You have tried apps and quick fixes, but you still feel tense, tired or disconnected. Appointments elsewhere feel rushed and nobody asks how you are really doing.\n\nAnd it can be hard to know which therapy is right for you."
+    },
+    {
+     "type": "features",
+     "heading": "How I work",
+     "items": [
+      {
+       "title": "Time to listen",
+       "text": "Sessions start with a conversation about how you are and what you want."
+      },
+      {
+       "title": "A plan that suits you",
+       "text": "A mix of [your therapies] chosen together, not one approach for everyone."
+      },
+      {
+       "title": "Alongside your usual care",
+       "text": "This work supports, and does not replace, advice from your doctor."
+      },
+      {
+       "title": "A calm space",
+       "text": "Sessions at [your location] or online, at a pace that feels right."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell me a little about what brings you here."
+      },
+      {
+       "title": "Free discovery call",
+       "text": "We talk about your needs and whether we are a good fit."
+      },
+      {
+       "title": "Book your first session",
+       "text": "If it feels right, we plan your sessions together."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let clients describe it in their words",
+     "text": "Add 2-3 client quotes with first name only and permission, and list [your qualifications] and memberships. Avoid any claims to treat or cure conditions.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What happens in a session?",
+       "text": "We start with a chat, then [your session format]. You can stop or pause at any time."
+      },
+      {
+       "title": "How much are sessions?",
+       "text": "Sessions are [your price]. The discovery call is free."
+      },
+      {
+       "title": "Can this help with a medical condition?",
+       "text": "I do not diagnose or treat medical conditions. Please keep seeing your doctor, and tell me about any conditions or medication."
+      },
+      {
+       "title": "How many sessions will I need?",
+       "text": "It varies. We review how you feel after [your review point]."
+      },
+      {
+       "title": "Can I cancel?",
+       "text": "Please give [your cancellation window] notice."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call costs nothing",
+     "text": "The discovery call is free and you are under no obligation. I reply [within 1 working day].",
+     "button": "Book my discovery call"
+    },
+    {
+     "type": "form",
+     "heading": "Book your discovery call",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my discovery call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.wellness.massage_therapy": [
+  {
+   "key": "book_massage",
+   "goal": "Book a massage",
+   "title": "Massage therapy in [your area] - book sports, deep tissue or relaxation massage",
+   "description": "Book a massage with a therapist with [your qualifications]. Sports, deep tissue and relaxation treatments with a short health check first.",
+   "thanks": "Thanks. We will confirm your appointment [within 1 working day]. Please arrive 5 minutes early to fill in a short health form, and tell us about any injuries or conditions.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Ease the tension in your back, neck and shoulders",
+     "text": "Sports, deep tissue and relaxation massage near [your area]. Book online, choose your pressure, and we check your health history before we start.",
+     "button": "Book my massage"
+    },
+    {
+     "type": "text",
+     "heading": "Why some massages leave you disappointed",
+     "text": "The pressure is too light or too heavy and you do not like to say. The session runs short, or it feels like a routine rather than focused on where you hurt.\n\nAnd nobody asks about your injuries or medication first."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Health check first",
+       "text": "A short form and chat so the treatment suits your body and history."
+      },
+      {
+       "title": "Pressure you choose",
+       "text": "We check in during the session and adjust."
+      },
+      {
+       "title": "Focus where you need it",
+       "text": "Desk neck, runner's legs or general tension, the session targets your problem areas."
+      },
+      {
+       "title": "Full booked time",
+       "text": "[your session lengths] on the table, not including the chat."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Pick a massage type and time."
+      },
+      {
+       "title": "Arrive and check in",
+       "text": "Fill in a short health form and talk to your therapist."
+      },
+      {
+       "title": "Relax",
+       "text": "Enjoy your treatment and get simple aftercare tips."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the room and the therapist",
+     "text": "Add photos of your treatment room, your Google rating, 2-3 client quotes with first names, and [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a massage?",
+       "text": "Prices start from [your price] for [your session length]."
+      },
+      {
+       "title": "Which massage should I choose?",
+       "text": "Tell us how you feel when you book and we will suggest one."
+      },
+      {
+       "title": "Is massage safe for me?",
+       "text": "Most people can have a massage. Some conditions, pregnancy or medications need care. Tell us first, and ask your doctor if unsure."
+      },
+      {
+       "title": "Do you offer gift vouchers?",
+       "text": "Yes, [your voucher details]."
+      },
+      {
+       "title": "What if I need to cancel?",
+       "text": "Please give [your cancellation window] notice."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Book your time on the table",
+     "text": "No upfront payment needed [or your deposit policy]. We confirm [within 1 working day].",
+     "button": "Book my massage"
+    },
+    {
+     "type": "form",
+     "heading": "Book your massage",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my massage",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.wellness.meditation_centers": [
+  {
+   "key": "book_intro_session",
+   "goal": "Book a free intro session",
+   "title": "Learn to meditate at [your centre name] - free beginners session",
+   "description": "Book a free beginners meditation session. Learn simple techniques in a quiet group, with a teacher to answer questions.",
+   "thanks": "Thanks. We will reply [within 1 working day] with the next beginners session time. Wear comfortable clothes. Cushions and chairs are provided.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A quieter mind, even on busy days",
+     "text": "Meditation for complete beginners near [your area] and online. Start with a free intro session where you learn one simple technique you can use at home.",
+     "button": "Book my intro session"
+    },
+    {
+     "type": "text",
+     "heading": "Why meditation has not stuck before",
+     "text": "You downloaded an app, managed three days, then stopped. Sitting still alone feels awkward, and you are never sure if you are doing it right.\n\nSome groups feel too spiritual or too serious for a first try."
+    },
+    {
+     "type": "features",
+     "heading": "What helps here",
+     "items": [
+      {
+       "title": "Plain, practical teaching",
+       "text": "Techniques explained simply, with no prior belief needed."
+      },
+      {
+       "title": "A group to practise with",
+       "text": "Regular sessions make it easier to keep going."
+      },
+      {
+       "title": "Chairs as well as cushions",
+       "text": "Sit however is comfortable for your body."
+      },
+      {
+       "title": "Courses that build",
+       "text": "[your course format] so each week adds one skill."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us if you want to come in person or online."
+      },
+      {
+       "title": "Join a free intro",
+       "text": "Learn a simple technique and ask questions."
+      },
+      {
+       "title": "Choose a course or drop-ins",
+       "text": "Keep practising in the way that suits you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Let people share how it feels",
+     "text": "Add 2-3 quotes from regulars with first names, photos of your space, and [your teachers' backgrounds]. Avoid medical claims.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need experience?",
+       "text": "No. The intro is for complete beginners."
+      },
+      {
+       "title": "How much are classes?",
+       "text": "The intro is free. Courses and drop-ins are [your pricing]."
+      },
+      {
+       "title": "Is it religious?",
+       "text": "[your approach]. You do not need any beliefs to take part."
+      },
+      {
+       "title": "Can it help with anxiety?",
+       "text": "Many people find it calming, but it is not a treatment. If you are struggling, please also speak to your doctor."
+      },
+      {
+       "title": "Can I join online?",
+       "text": "Yes, [your online options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try it once, free",
+     "text": "No obligation to sign up for anything. We reply [within 1 working day].",
+     "button": "Book my intro session"
+    },
+    {
+     "type": "form",
+     "heading": "Book your free intro session",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Book my intro session",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.wellness.recovery_centers": [
+  {
+   "key": "book_recovery_session",
+   "goal": "Book a recovery session",
+   "title": "Sports recovery at [your centre name] - cold plunge, sauna and compression",
+   "description": "Book a recovery session with cold plunge, sauna, compression and [your recovery services], for athletes and active people.",
+   "thanks": "Thanks. We will confirm your session [within 1 working day] and send a short health questionnaire. Bring swimwear and a towel, or use ours.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Recover faster between training sessions and feel ready again",
+     "text": "For runners, gym-goers and athletes near [your area]. Book a first session with an induction, and we check your health questionnaire before you use cold or heat.",
+     "button": "Book my session"
+    },
+    {
+     "type": "text",
+     "heading": "Recovery is the part everyone skips",
+     "text": "You train hard but your legs still ache days later, and a home ice bath is more hassle than it is worth.\n\nYou are not sure how long to stay in the sauna or plunge, or if it is safe for you."
+    },
+    {
+     "type": "features",
+     "heading": "What you can use",
+     "items": [
+      {
+       "title": "Cold plunge and sauna",
+       "text": "Contrast sessions with guidance on times and temperatures."
+      },
+      {
+       "title": "Compression boots",
+       "text": "Sit back while compression works on your legs."
+      },
+      {
+       "title": "[your other services]",
+       "text": "Massage guns, stretching areas and [your recovery services]."
+      },
+      {
+       "title": "Induction first",
+       "text": "Staff show you how to use everything safely on your first visit."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Choose a time and complete our health questionnaire."
+      },
+      {
+       "title": "Induction and session",
+       "text": "A staff member walks you through each station."
+      },
+      {
+       "title": "Come back as needed",
+       "text": "Book single visits or a membership."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the space and the people",
+     "text": "Add photos of your facility, 2-3 quotes from members with first names, and your Google rating. Avoid medical or injury-cure claims.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a session?",
+       "text": "Sessions are [your price]. Memberships are [your membership pricing]."
+      },
+      {
+       "title": "Is cold plunge safe for me?",
+       "text": "It is not suitable for everyone, including some heart conditions and pregnancy. Complete our questionnaire and check with your doctor if unsure."
+      },
+      {
+       "title": "How long is a session?",
+       "text": "[your session length], including the induction on your first visit."
+      },
+      {
+       "title": "What should I bring?",
+       "text": "Swimwear, flip-flops and a towel. [your towel policy]."
+      },
+      {
+       "title": "Can I cancel or reschedule?",
+       "text": "Yes, with [your cancellation window] notice."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Your first visit comes with an induction",
+     "text": "No membership needed to try it. We confirm [within 1 working day].",
+     "button": "Book my session"
+    },
+    {
+     "type": "form",
+     "heading": "Book your recovery session",
+     "fields": [
+      "name",
+      "email",
+      "phone"
+     ],
+     "button": "Book my session",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.wellness.retreat_centers": [
+  {
+   "key": "enquire_retreat",
+   "goal": "Ask about a retreat",
+   "title": "Wellness retreats at [your retreat name] - check dates and availability",
+   "description": "Ask about upcoming retreat dates, rooms and what each day includes. Small groups, set daily rhythm and time to rest.",
+   "thanks": "Thanks. We will reply [within 1 working day] with available dates, room options and a sample day schedule. Ask us anything about diet, access or travel.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A few days away to rest, reset and come home clearer",
+     "text": "Small-group retreats at [your location] with [your activities], meals and quiet time. Ask about dates and rooms with no booking needed.",
+     "button": "Check my retreat dates"
+    },
+    {
+     "type": "text",
+     "heading": "Holidays do not always restore you",
+     "text": "You come back from a trip more tired than when you left. Retreat websites are vague about what each day looks like and who else will be there.\n\nAnd you worry about dietary needs, room sharing or whether you will fit in."
+    },
+    {
+     "type": "features",
+     "heading": "What a stay includes",
+     "items": [
+      {
+       "title": "A clear daily rhythm",
+       "text": "Morning practice, meals, free time and evening sessions: [your daily schedule]."
+      },
+      {
+       "title": "Small groups",
+       "text": "Up to [your group size] guests, so it feels personal."
+      },
+      {
+       "title": "Meals that suit you",
+       "text": "[your food style], with dietary needs handled when you tell us."
+      },
+      {
+       "title": "Room choices",
+       "text": "Private and shared rooms: [your room options]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us which dates or retreat you are interested in."
+      },
+      {
+       "title": "Get details and hold a place",
+       "text": "We send options and hold your room for [your hold period]."
+      },
+      {
+       "title": "Arrive and settle in",
+       "text": "We meet you at [your arrival point] and take care of the rest."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the place and the people",
+     "text": "Add photos of rooms, grounds and sessions, 2-3 guest quotes with first name and country, and your rating on [your booking platform].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a retreat?",
+       "text": "Prices are [your price range] depending on dates and room."
+      },
+      {
+       "title": "What is included?",
+       "text": "[your inclusions]. Travel to the venue is [your travel policy]."
+      },
+      {
+       "title": "Can I come alone?",
+       "text": "Yes. Many guests come on their own."
+      },
+      {
+       "title": "What if I need to cancel?",
+       "text": "Our terms are [your cancellation policy]. We recommend travel insurance."
+      },
+      {
+       "title": "Can you handle dietary needs?",
+       "text": "Tell us when you book and we will confirm what we can provide."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, book later",
+     "text": "Asking costs nothing and does not reserve or charge you. We reply [within 1 working day].",
+     "button": "Check my retreat dates"
+    },
+    {
+     "type": "form",
+     "heading": "Check your retreat dates",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check my retreat dates",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.wellness.spas": [
+  {
+   "key": "book_spa_day",
+   "goal": "Book a spa day or treatment",
+   "title": "Spa days and treatments at [your spa name] - book your visit",
+   "description": "Book a spa day, facial or massage. Use of [your facilities], treatments with therapists with [your qualifications], and packages for couples and groups.",
+   "thanks": "Thanks. We will confirm your booking [within 1 working day] and send a short health form. Arrive [your arrival time] early to enjoy the facilities.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A full day of calm, with nothing to think about",
+     "text": "Spa days, couples packages and single treatments at [your location]. Choose your package and we handle the rest, including a health check before treatments.",
+     "button": "Book my spa day"
+    },
+    {
+     "type": "text",
+     "heading": "Why spa visits disappoint",
+     "text": "The pool is crowded, treatments run late, and you spend half your day waiting for a robe.\n\nPackages look great online but the add-ons cost extra, and you only find out at checkout."
+    },
+    {
+     "type": "features",
+     "heading": "What your day includes",
+     "items": [
+      {
+       "title": "Facilities to yourself",
+       "text": "[your facilities] with limited guest numbers per session."
+      },
+      {
+       "title": "Treatments on time",
+       "text": "Treatment slots booked in advance, so your day flows."
+      },
+      {
+       "title": "Clear package prices",
+       "text": "Everything in your package is listed before you book."
+      },
+      {
+       "title": "Gifts and groups",
+       "text": "Vouchers, couples packages and group bookings for celebrations."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Choose your package or treatment and date."
+      },
+      {
+       "title": "Get confirmed",
+       "text": "We confirm your times and send a health form."
+      },
+      {
+       "title": "Arrive and relax",
+       "text": "Check in, change and enjoy your day."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the experience",
+     "text": "Add photos of your facilities, your Google rating, and 2-3 guest quotes with first names.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a spa day?",
+       "text": "Spa days start from [your price]. Each package lists what is included."
+      },
+      {
+       "title": "Can I use the spa if I am pregnant?",
+       "text": "Some facilities and treatments are not suitable. Tell us when you book and we will advise."
+      },
+      {
+       "title": "What should I bring?",
+       "text": "Swimwear. Robes, towels and slippers are [your provision]."
+      },
+      {
+       "title": "Do you sell gift vouchers?",
+       "text": "Yes, [your voucher details]."
+      },
+      {
+       "title": "What is your cancellation policy?",
+       "text": "[your cancellation window] notice is needed to rebook or refund."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Book your day with no surprises",
+     "text": "Your package price is confirmed before you pay. We reply [within 1 working day].",
+     "button": "Book my spa day"
+    },
+    {
+     "type": "form",
+     "heading": "Book your spa day",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my spa day",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "sports_19.wellness.wellness_centers": [
+  {
+   "key": "book_wellness_consultation",
+   "goal": "Book a wellness consultation",
+   "title": "Wellness centre in [your area] - book a consultation with [your centre name]",
+   "description": "Book a consultation at our wellness centre. Physio, nutrition, massage and [your services] under one roof, with a plan that brings them together.",
+   "thanks": "Thanks. Our team will reply [within 1 working day] to set your consultation time. Bring a list of any medication and recent health information you want to share.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "One joined-up plan for how you move, sleep and feel",
+     "text": "For adults wanting support with movement, stress, sleep or diet near [your area]. Start with a consultation to plan which services suit you.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Looking after your health can feel scattered",
+     "text": "You see one practitioner for your back, another for nutrition and an app for sleep, and none of them talk to each other.\n\nIt is hard to know which service to start with, and costs add up fast."
+    },
+    {
+     "type": "features",
+     "heading": "What we offer",
+     "items": [
+      {
+       "title": "A starting consultation",
+       "text": "We talk about your goals and suggest where to begin."
+      },
+      {
+       "title": "Services under one roof",
+       "text": "[your services] with practitioners holding [your qualifications]."
+      },
+      {
+       "title": "One plan, shared notes",
+       "text": "Practitioners can see your plan, with your consent, so advice lines up."
+      },
+      {
+       "title": "Packages to manage cost",
+       "text": "Bundles and memberships at [your package pricing]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what you want help with."
+      },
+      {
+       "title": "Consultation",
+       "text": "We review your goals and suggest a plan."
+      },
+      {
+       "title": "Start your sessions",
+       "text": "Book the services that fit your plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the team and the space",
+     "text": "Add photos of your centre, practitioner profiles with [your qualifications], your Google rating and 2-3 client quotes with first names. Avoid treatment outcome claims.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a consultation?",
+       "text": "The consultation is [your consultation price]. Services are priced separately."
+      },
+      {
+       "title": "Do I need a referral?",
+       "text": "No referral is needed for most services. [your referral policy]."
+      },
+      {
+       "title": "Is this a replacement for my doctor?",
+       "text": "No. We work alongside your usual healthcare. Keep your doctor informed."
+      },
+      {
+       "title": "Can I use health insurance?",
+       "text": "[your insurance policy]."
+      },
+      {
+       "title": "What is your cancellation policy?",
+       "text": "Please give [your cancellation window] notice."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with one conversation",
+     "text": "No obligation to book further sessions. We reply [within 1 working day].",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book your consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

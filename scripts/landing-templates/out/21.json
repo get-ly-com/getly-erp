@@ -1,0 +1,2446 @@
+{
+ "automotive_21.mobility_services.automotive_software": [
+  {
+   "key": "book_demo",
+   "goal": "Book a product demo",
+   "title": "Software for workshops and dealers that fits how your bays really run",
+   "description": "Workshop and dealership software built around job cards, parts and the service desk. Book a demo on your own data and see if it fits before you commit.",
+   "thanks": "Thanks. We will reply [within 1 working day] to set a demo time. Before the call, send us a typical job card or a parts list if you can, so we can show the software working on your own setup.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See every job, part and invoice in one place",
+     "text": "For workshops, dealer groups and fleet operators. Book a live demo on a sample of your data, with no install needed to look.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Why your current system slows the service desk",
+     "text": "You key the same customer and vehicle details into the booking tool, the parts system and the invoice. Technicians write on paper, and someone retypes it at the end of the day.\n\nWhen a customer calls for an update, nobody can see where the car is without walking to the bay. Reports arrive late, and links to parts suppliers or manufacturer portals break after each update."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when the software fits the workshop",
+     "items": [
+      {
+       "title": "One vehicle record from booking to invoice",
+       "text": "Registration, VIN, history and open jobs follow the car through every step, so nobody retypes them."
+      },
+      {
+       "title": "Technicians log work on the bay tablet",
+       "text": "Time, parts used and photos go straight onto the job card instead of a paper sheet."
+      },
+      {
+       "title": "Parts ordered from the job",
+       "text": "Missing parts raise a request against the job, so you can see what is waiting and why."
+      },
+      {
+       "title": "Customers updated without a phone call",
+       "text": "Status changes can trigger a message, so the desk spends less time chasing updates."
+      },
+      {
+       "title": "Connects to the tools you already use",
+       "text": "We map the links to your [parts suppliers / accounting / OEM portals] during the demo."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your number of sites, bays and the systems you use today."
+      },
+      {
+       "title": "Watch a demo on your setup",
+       "text": "We walk through a job from booking to invoice using your sample data."
+      },
+      {
+       "title": "Get a rollout plan",
+       "text": "You receive a written scope, timeline and quote for your sites."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What other workshops say",
+     "text": "Add 2-3 short quotes from service managers or owners who use the software, with their role and town, and a screenshot of a real job board with customer details hidden.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "Pricing depends on sites, users and modules. You get a written quote after the demo, see [your pricing approach]."
+      },
+      {
+       "title": "How long does it take to go live?",
+       "text": "It depends on data migration and integrations. Most of the time goes on importing your customer and vehicle history; we set a date with you."
+      },
+      {
+       "title": "Can we import our old data?",
+       "text": "We can usually import customers, vehicles and history from [supported systems]. We check a sample before promising anything."
+      },
+      {
+       "title": "Do technicians need training?",
+       "text": "Bay screens are kept simple. We include [your training offer] for the desk and the workshop."
+      },
+      {
+       "title": "Is our data safe?",
+       "text": "Ask us for [your hosting and security details]. You stay the owner of your data and can export it."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A demo costs you nothing but an hour",
+     "text": "There is no obligation and no install. We reply [within 1 working day] and you can stop at any point.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo on your workshop data",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.mobility_services.autonomous_mobility": [
+  {
+   "key": "plan_pilot",
+   "goal": "Plan a pilot",
+   "title": "Plan an autonomous shuttle or delivery pilot for your site",
+   "description": "Autonomous vehicle pilots for campuses, ports, industrial sites and business parks. Talk through your route, safety case and permits before any commitment.",
+   "thanks": "Thanks. A project lead will reply [within 2 working days] to arrange a first call. Have a rough map of the route and the hours you want covered ready, and we will tell you what a pilot on your site would involve.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Move people or goods on your site without adding drivers",
+     "text": "For campus, port, logistics and business park operators. Start with a scoped pilot on one route, so you learn before you scale.",
+     "button": "Plan my pilot"
+    },
+    {
+     "type": "text",
+     "heading": "Why autonomous projects stall",
+     "text": "You hear about autonomous vehicles at every conference, but nobody tells you what it takes on your own roads: mixed traffic, pedestrians, weather and local rules.\n\nVendors pitch a full rollout, while your board wants proof on a small route first. And the safety, insurance and permit questions land on your desk with no clear owner."
+    },
+    {
+     "type": "features",
+     "heading": "What a well-run pilot gives you",
+     "items": [
+      {
+       "title": "A route assessment before any vehicle arrives",
+       "text": "We survey your route, crossings and loading points and flag what needs changing."
+      },
+      {
+       "title": "A safety case your insurer can read",
+       "text": "We prepare [your safety documentation] with operating limits, supervision and incident steps."
+      },
+      {
+       "title": "Clear operating hours and limits",
+       "text": "The pilot runs on agreed times, speeds and zones, so staff know what to expect."
+      },
+      {
+       "title": "Data you can take to the board",
+       "text": "Trips, stops, interventions and rider feedback are logged for your review."
+      },
+      {
+       "title": "A decision point, not a lock-in",
+       "text": "At the end you choose to extend, change the route or stop."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your site, the route and what you want to move."
+      },
+      {
+       "title": "Site visit and route study",
+       "text": "We walk the route with your team and outline permits and risks."
+      },
+      {
+       "title": "Pilot plan and quote",
+       "text": "You get a written plan with timeline, staffing and cost."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show what you have run before",
+     "text": "Add a short description of past pilots with the site type and duration, photos of vehicles in service and a quote from a site manager, with their permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is it legal to run on our site?",
+       "text": "It depends on whether roads are private or public and on local rules. We check this in the route study and work with [your permitting process]."
+      },
+      {
+       "title": "Is there a safety operator on board?",
+       "text": "Pilots usually start with [your supervision model]. We agree this with you and your insurer."
+      },
+      {
+       "title": "How long is a pilot?",
+       "text": "It is set per site; we propose [your usual pilot length] after the route study."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Cost depends on vehicles, hours and route. You get a written quote before you commit."
+      },
+      {
+       "title": "What happens in bad weather?",
+       "text": "Operating limits for rain, fog and snow are written into the plan, with a fallback service."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A first call commits you to nothing",
+     "text": "We listen, look at your route and tell you honestly if a pilot makes sense. We reply [within 2 working days].",
+     "button": "Plan my pilot"
+    },
+    {
+     "type": "form",
+     "heading": "Plan a pilot on your site",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Plan my pilot",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.mobility_services.electric_vehicle_charging": [
+  {
+   "key": "site_survey",
+   "goal": "Book a charger site survey",
+   "title": "EV chargers for your business, depot or car park, planned around your power supply",
+   "description": "Workplace, depot and car park EV charging, from site survey to installation and back office. Book a survey and get a written quote.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to book the survey. It helps if you can send a photo of your main electrical board and a rough sketch of where you want chargers.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Charge your fleet and visitors without overloading your supply",
+     "text": "For businesses, depots, hotels and car park owners. We survey your site, check power capacity and quote the full job in writing.",
+     "button": "Book my site survey"
+    },
+    {
+     "type": "text",
+     "heading": "Why charger projects go wrong",
+     "text": "You get quotes that only cover the box on the wall. Then the cable runs, groundworks or a grid upgrade turn up later and the price climbs.\n\nOnce installed, chargers go offline, drivers cannot pay, and you have no idea who used how much power or how to bill it back."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A survey that checks your supply first",
+       "text": "We measure your available capacity before suggesting how many chargers fit."
+      },
+      {
+       "title": "Load management built in",
+       "text": "Chargers share power so they do not trip your site at peak times."
+      },
+      {
+       "title": "One quote for the full job",
+       "text": "Hardware, cabling, groundworks and connection are listed line by line."
+      },
+      {
+       "title": "Usage you can bill or report",
+       "text": "See sessions per driver or vehicle and set tariffs for visitors or staff."
+      },
+      {
+       "title": "Someone to call when a charger stops",
+       "text": "Remote monitoring and [your maintenance plan] keep chargers working."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your site, parking spaces and the vehicles you need to charge."
+      },
+      {
+       "title": "We survey the site",
+       "text": "An engineer checks power, cable routes and parking layout."
+      },
+      {
+       "title": "Get your written quote",
+       "text": "You receive a design and itemised price, with grant options if they apply."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show finished installs",
+     "text": "Add photos of installed chargers at local businesses, the site type and number of chargers, and a short quote from the owner or facilities manager.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much will it cost?",
+       "text": "It depends on the number of chargers, distance from your board and your power supply. The survey gives you an itemised price."
+      },
+      {
+       "title": "Do we need a grid upgrade?",
+       "text": "Not always. Load management often avoids one. The survey tells you before you commit."
+      },
+      {
+       "title": "Are there grants?",
+       "text": "Some areas offer support for workplace or depot charging. We check [your local schemes] for you."
+      },
+      {
+       "title": "How long does installation take?",
+       "text": "Small sites are often quick; larger jobs depend on groundworks and the network operator. We give dates in the quote."
+      },
+      {
+       "title": "Who maintains the chargers?",
+       "text": "We offer [your maintenance plan], or you can use your own contractor."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A survey answers the hard questions upfront",
+     "text": "No obligation to go ahead. We reply [within 1 working day] to book a time.",
+     "button": "Book my site survey"
+    },
+    {
+     "type": "form",
+     "heading": "Book your charger site survey",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my site survey",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.mobility_services.fleet_management": [
+  {
+   "key": "fleet_review",
+   "goal": "Get a fleet cost review",
+   "title": "Fleet management that cuts downtime and paperwork for your vans and cars",
+   "description": "Fleet management for businesses running vans, cars and trucks: maintenance scheduling, compliance checks and running cost reports. Request a free fleet review.",
+   "thanks": "Thanks. A fleet manager will reply [within 1 working day]. Send a list of your vehicles with registration and mileage if you have it, and we will come back with where your costs and risks sit.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Keep every vehicle on the road and every check on time",
+     "text": "For businesses running vans, cars or trucks. We review your current fleet and show you where downtime and cost are going.",
+     "button": "Get my fleet review"
+    },
+    {
+     "type": "text",
+     "heading": "What fleet admin really costs you",
+     "text": "Services, inspections, tax and insurance renewals sit in someone's spreadsheet or inbox. One missed date means a vehicle off the road or a fine.\n\nYou pay for fuel, tyres and repairs from several suppliers, and nobody can tell you the true cost per vehicle or which ones should be replaced."
+    },
+    {
+     "type": "features",
+     "heading": "What changes with us",
+     "items": [
+      {
+       "title": "No missed service or inspection dates",
+       "text": "Every vehicle has a schedule, with reminders to you and the driver."
+      },
+      {
+       "title": "Driver checks done on a phone",
+       "text": "Daily walk-around checks with photos, and defects go straight to the workshop."
+      },
+      {
+       "title": "Cost per vehicle you can trust",
+       "text": "Fuel, repairs, tyres and leasing are pulled into one view per vehicle."
+      },
+      {
+       "title": "Repairs booked for you",
+       "text": "We arrange servicing and repairs with [your supplier network] and keep the paperwork."
+      },
+      {
+       "title": "Replace vehicles at the right time",
+       "text": "See which vehicles cost more to keep than to replace."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us how many vehicles you run and what types."
+      },
+      {
+       "title": "Fleet review",
+       "text": "We look at your list, dates and costs and show the gaps."
+      },
+      {
+       "title": "Your plan and quote",
+       "text": "You get a written proposal for the service level you want."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show results from real fleets",
+     "text": "Add a short case note from a client fleet with the business type and fleet size, and a quote from their operations manager. Use only figures they agree to share.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "Usually a monthly fee per vehicle, set by the services you choose. See [your pricing model]."
+      },
+      {
+       "title": "Do we have to change our garages?",
+       "text": "No. We can work with your current garages or [your supplier network]."
+      },
+      {
+       "title": "Do drivers need an app?",
+       "text": "For daily checks, yes. It works on standard phones and takes a few minutes."
+      },
+      {
+       "title": "Can you handle mixed fleets?",
+       "text": "Yes, cars, vans and trucks can sit in one account, with rules per type."
+      },
+      {
+       "title": "What if we want to stop?",
+       "text": "Contracts follow [your notice period], and you keep all your vehicle records."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The review is free and you keep the findings",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my fleet review"
+    },
+    {
+     "type": "form",
+     "heading": "Get your free fleet review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my fleet review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.mobility_services.parking_operations": [
+  {
+   "key": "operator_proposal",
+   "goal": "Get a car park management proposal",
+   "title": "Car park management that brings in more revenue with fewer complaints",
+   "description": "Parking management for landlords, retailers, hotels and property managers: enforcement, payments and permits. Request a proposal for your car park.",
+   "thanks": "Thanks. We will reply [within 2 working days] to arrange a visit. Send the address and rough number of spaces, and tell us the main problem you want fixed.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Free up your car park for the people you want to serve",
+     "text": "For landowners, retailers, hotels and property managers. We visit, look at how the car park is used and send a written proposal.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Why car parks become a headache",
+     "text": "Spaces get taken by commuters or neighbours, while your customers or tenants circle and leave. Meanwhile, you have no figures on who parks or for how long.\n\nAnd when enforcement is handled badly, you get angry reviews, disputes and calls to the front desk instead of revenue."
+    },
+    {
+     "type": "features",
+     "heading": "What we do for your car park",
+     "items": [
+      {
+       "title": "Rules that match your site",
+       "text": "Free time limits, permits, staff bays or paid stays set to fit your tenants and customers."
+      },
+      {
+       "title": "Pay by app, card or plate",
+       "text": "Drivers pay in the way they expect, without queueing at a broken machine."
+      },
+      {
+       "title": "Fair, documented enforcement",
+       "text": "Every notice comes with photos and timestamps, with a clear appeals route."
+      },
+      {
+       "title": "Permits managed online",
+       "text": "Tenants and staff register vehicles themselves, so the front desk is not involved."
+      },
+      {
+       "title": "Monthly occupancy and income reports",
+       "text": "See peak times, stay lengths and revenue per space."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us where the car park is and what is going wrong."
+      },
+      {
+       "title": "Site visit",
+       "text": "We look at signs, entrances and usage at different times."
+      },
+      {
+       "title": "Written proposal",
+       "text": "You get the setup, equipment, and revenue share or fee options."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show sites you already run",
+     "text": "Add photos of sites you manage with the site type, and a quote from a landlord or facilities manager about the change.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost us?",
+       "text": "Options include [no-cost revenue share / monthly fee]. The proposal sets out the numbers for your site."
+      },
+      {
+       "title": "Will customers get unfair tickets?",
+       "text": "Signs, grace periods and appeals are set before anything goes live, and you can review the rules."
+      },
+      {
+       "title": "Do you install cameras or barriers?",
+       "text": "Depending on the site, we use [your equipment options]. We recommend the lightest option that works."
+      },
+      {
+       "title": "How long is the contract?",
+       "text": "Contracts run for [your usual term] with a notice period agreed upfront."
+      },
+      {
+       "title": "Can tenants or staff park free?",
+       "text": "Yes. Exempt vehicles and permits are added online."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A visit and proposal are free",
+     "text": "There is no obligation. We reply [within 2 working days].",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Get a proposal for your car park",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.mobility_services.spare_parts_distribution": [
+  {
+   "key": "trade_account",
+   "goal": "Open a trade account",
+   "title": "Right part first time, delivered to your workshop when you need it",
+   "description": "Trade parts supply for garages, body shops and fleet workshops: OE and aftermarket parts, local delivery runs and trade pricing. Apply for a trade account.",
+   "thanks": "Thanks. Our trade desk will reply [within 1 working day] with your account details and your local delivery runs. Send a recent parts invoice if you want us to compare prices on the parts you buy most.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The right part on your bench before the car leaves the ramp",
+     "text": "For independent garages, body shops and fleet workshops. Open a trade account with [your delivery runs] and order by VIN or registration.",
+     "button": "Open my trade account"
+    },
+    {
+     "type": "text",
+     "heading": "Waiting for parts costs you bays",
+     "text": "You order a part, it arrives wrong, and the car sits on the ramp another day. The customer calls, and you lose the slot.\n\nYou ring three suppliers to find stock and still do not know the real delivery time. Returns take weeks to be credited."
+    },
+    {
+     "type": "features",
+     "heading": "Why workshops switch to us",
+     "items": [
+      {
+       "title": "Parts matched by VIN or registration",
+       "text": "We check fitment before dispatch to cut wrong parts."
+      },
+      {
+       "title": "Delivery runs you can plan around",
+       "text": "Local runs through the day on [your delivery schedule]."
+      },
+      {
+       "title": "Live stock and price when you order",
+       "text": "See what is in the branch and what it costs at your trade rate."
+      },
+      {
+       "title": "Returns credited without a fight",
+       "text": "Collected on the next run and credited to your account."
+      },
+      {
+       "title": "OE and aftermarket choices",
+       "text": "Pick the quality level your customer wants to pay for."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your workshop and the parts you buy most."
+      },
+      {
+       "title": "Account set up",
+       "text": "We confirm terms, pricing and your delivery runs."
+      },
+      {
+       "title": "Order and receive",
+       "text": "Order by phone, online or at the counter and get parts on the next run."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show workshops you supply",
+     "text": "Add 2-3 quotes from garage owners with their town, and photos of your branch, vans and stock.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What are your trade terms?",
+       "text": "Terms depend on volume and credit checks. See [your credit terms]."
+      },
+      {
+       "title": "How fast is delivery?",
+       "text": "Within our area we run [your delivery schedule]. Outside it, we use a courier."
+      },
+      {
+       "title": "What if the part is wrong?",
+       "text": "Tell us and we collect it on the next run. Credit follows [your returns policy]."
+      },
+      {
+       "title": "Do you carry OE parts?",
+       "text": "We stock [your brands] and can source others on request."
+      },
+      {
+       "title": "Which areas do you deliver to?",
+       "text": "We cover [your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Opening an account is free",
+     "text": "No minimum order to get started. We reply [within 1 working day].",
+     "button": "Open my trade account"
+    },
+    {
+     "type": "form",
+     "heading": "Open your trade account",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Open my trade account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.vehicle_care.auto_body_repair": [
+  {
+   "key": "repair_estimate",
+   "goal": "Get a repair estimate",
+   "title": "Accident and dent repair with a clear estimate from your photos",
+   "description": "Collision repair, dents, scratches and paint matching. Send photos of the damage and get an estimate before you book, insurance or private.",
+   "thanks": "Thanks. A body shop estimator will look at your photos and reply [within 1 working day] with an estimate or a time to inspect the car. If you are claiming on insurance, have your claim number ready.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your car back looking like the accident never happened",
+     "text": "For drivers after a bump, scrape or dent. Send a few photos and get an estimate first, with no need to drive in.",
+     "button": "Get my estimate"
+    },
+    {
+     "type": "text",
+     "heading": "Why body repair feels like a gamble",
+     "text": "You do not know what the repair will cost until the car is already in the shop. Then the date slips while parts are ordered.\n\nAnd you worry the new paint will not match, or that the insurer's chosen garage will rush the job."
+    },
+    {
+     "type": "features",
+     "heading": "What you can expect",
+     "items": [
+      {
+       "title": "An estimate from your photos",
+       "text": "We price the visible damage from photos, then confirm after inspecting the car."
+      },
+      {
+       "title": "Paint matched to your car",
+       "text": "We mix to your paint code and check it in daylight before handover."
+      },
+      {
+       "title": "Insurance handled with you",
+       "text": "We can deal with [your insurer process] and send the photos and estimate they ask for."
+      },
+      {
+       "title": "Updates while it is in the shop",
+       "text": "You get a message when parts arrive, paint is done and the car is ready."
+      },
+      {
+       "title": "A courtesy car if you need one",
+       "text": "Ask about [your courtesy car options] when you book."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form with photos",
+       "text": "Add photos of the damage and the whole side of the car."
+      },
+      {
+       "title": "Get your estimate",
+       "text": "We reply with a price range or book a quick inspection."
+      },
+      {
+       "title": "Repair and collect",
+       "text": "Drop the car off on the agreed day and collect it repaired."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show before and after",
+     "text": "Add before-and-after photos of real repairs, 2-3 quotes from drivers with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can I use you instead of my insurer's garage?",
+       "text": "Often yes; it depends on your policy. Check with your insurer and we can send them our estimate."
+      },
+      {
+       "title": "How long will the repair take?",
+       "text": "It depends on parts and damage. Small dents can be quick; we give you a date with the estimate."
+      },
+      {
+       "title": "Will the paint match?",
+       "text": "We match to your paint code and blend into nearby panels where needed."
+      },
+      {
+       "title": "Is the work guaranteed?",
+       "text": "Ask us about [your workmanship warranty] before you book."
+      },
+      {
+       "title": "Do I have to pay upfront?",
+       "text": "Payment follows [your payment terms]. Insurance jobs follow your policy excess."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "An estimate is free and you decide after",
+     "text": "No obligation to book. We reply [within 1 working day].",
+     "button": "Get my estimate"
+    },
+    {
+     "type": "form",
+     "heading": "Send photos, get your estimate",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my estimate",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.vehicle_care.automotive_detailing": [
+  {
+   "key": "book_detail",
+   "goal": "Book a detail",
+   "title": "Make your car look and smell new again, inside and out",
+   "description": "Hand wash, paint correction, ceramic coating and interior deep cleaning. Tell us about your car and get a package and price before you book.",
+   "thanks": "Thanks. We will reply [within 1 working day] with a recommended package, the price and the first free slot. Photos of the paint and interior help us quote accurately.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your car looking showroom fresh, inside and out",
+     "text": "For owners who want more than a car wash. Tell us about your car and get a package and price before you book, with [mobile or studio] options.",
+     "button": "Book my detail"
+    },
+    {
+     "type": "text",
+     "heading": "Why a car wash is not enough",
+     "text": "Automatic washes leave swirl marks, and quick valets miss the seats, vents and door shuts. The car looks clean for a day.\n\nYou also hear big claims about coatings with no clear idea of what you are paying for or how long it really lasts on your car."
+    },
+    {
+     "type": "features",
+     "heading": "What a proper detail gives you",
+     "items": [
+      {
+       "title": "Paint that reflects again",
+       "text": "Machine polishing removes swirls and light scratches before protection goes on."
+      },
+      {
+       "title": "Protection you can choose",
+       "text": "Wax, sealant or ceramic coating, explained in plain terms so you pick what suits your use."
+      },
+      {
+       "title": "A cabin that is truly clean",
+       "text": "Seats, carpets, vents and headliner cleaned, with stains and odours treated."
+      },
+      {
+       "title": "Done at your place or ours",
+       "text": "Mobile service at home or work, or [your studio address] for longer jobs."
+      },
+      {
+       "title": "Aftercare you can follow",
+       "text": "You get simple advice on washing so the finish lasts."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the car, its condition and what bothers you."
+      },
+      {
+       "title": "Get your package and price",
+       "text": "We suggest the right level and confirm a time."
+      },
+      {
+       "title": "Collect a transformed car",
+       "text": "We inspect it with you at handover."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the shine",
+     "text": "Add before-and-after photos, short videos of finished paint, and quotes from owners with first name and car model.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a detail cost?",
+       "text": "It depends on size, condition and package. See [your price list] or send photos for a quote."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "A valet can take a few hours; paint correction and coatings may need [your usual time]."
+      },
+      {
+       "title": "Do you come to me?",
+       "text": "We offer [mobile service in your area]. Some jobs need our studio."
+      },
+      {
+       "title": "Is ceramic coating worth it?",
+       "text": "It suits cars that are kept outside or washed often. We explain the trade-offs before you choose."
+      },
+      {
+       "title": "What if I need to cancel?",
+       "text": "Please give [your cancellation notice] so we can offer the slot to someone else."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a price before you commit",
+     "text": "No obligation. We reply [within 1 working day] with your options.",
+     "button": "Book my detail"
+    },
+    {
+     "type": "form",
+     "heading": "Book your detail",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my detail",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.vehicle_care.automotive_diagnostics": [
+  {
+   "key": "book_diagnostic",
+   "goal": "Book a diagnostic check",
+   "title": "Find out what that warning light really means before it gets worse",
+   "description": "Engine, electrical and warning light diagnostics with a clear report in plain words. Book a diagnostic check and decide on repairs after you know the cause.",
+   "thanks": "Thanks. We will call or email you [within 1 working day] to book a slot. Note when the problem happens and any warning lights, as this helps the technician find the fault faster.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know exactly what is wrong before you pay for repairs",
+     "text": "For drivers with a warning light, odd noise or a fault nobody has fixed. You get a written report of the cause and options, then decide.",
+     "button": "Book my diagnostic"
+    },
+    {
+     "type": "text",
+     "heading": "Why faults keep coming back",
+     "text": "A quick code read clears the light, and two days later it is back. Parts get swapped on guesswork, and you pay each time.\n\nNobody explains what the code means or whether it is safe to keep driving."
+    },
+    {
+     "type": "features",
+     "heading": "What our diagnostic includes",
+     "items": [
+      {
+       "title": "Dealer-level scan tools",
+       "text": "We read all modules, not just the engine, using [your diagnostic equipment]."
+      },
+      {
+       "title": "Testing, not guessing",
+       "text": "We check wiring, sensors and live data to confirm the cause before replacing anything."
+      },
+      {
+       "title": "A report in plain words",
+       "text": "You get the fault, the cause, and repair options with prices."
+      },
+      {
+       "title": "Safe-to-drive advice",
+       "text": "We tell you honestly whether the car can wait or should be fixed now."
+      },
+      {
+       "title": "No pressure to repair here",
+       "text": "Take the report anywhere you like."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the car and the symptoms."
+      },
+      {
+       "title": "Diagnostic appointment",
+       "text": "The technician tests the car and finds the cause."
+      },
+      {
+       "title": "Get your report",
+       "text": "You receive the findings and options and choose what to do."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show faults you have solved",
+     "text": "Add 2-3 short stories from drivers whose fault was found after other garages missed it, with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a diagnostic?",
+       "text": "See [your diagnostic fee]. Some faults need extra testing time, and we ask before going further."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "A standard check takes [your usual time]. Intermittent faults may need the car longer."
+      },
+      {
+       "title": "Is it safe to drive with the light on?",
+       "text": "It depends on the light and symptoms. If it is flashing or red, call us before driving."
+      },
+      {
+       "title": "Do you work on hybrids and EVs?",
+       "text": "We work on [your vehicle types]. Tell us your model when you book."
+      },
+      {
+       "title": "Will you fix it the same day?",
+       "text": "If parts are in stock and you approve the price, often yes."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out first, decide later",
+     "text": "The report is yours, with no obligation to repair here. We reply [within 1 working day].",
+     "button": "Book my diagnostic"
+    },
+    {
+     "type": "form",
+     "heading": "Book your diagnostic check",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my diagnostic",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.vehicle_care.roadside_assistance": [
+  {
+   "key": "request_callback",
+   "goal": "Request help or a callback",
+   "title": "Broken down? Get help to your car fast",
+   "description": "Breakdown help, jump starts, flat tyres, lockouts and recovery in [your area]. Send your location and we call you back to dispatch help.",
+   "thanks": "Thanks. We will call you back [within your response time] on the number you gave. If you are in a dangerous spot, get out of the car on the safe side, stand behind the barrier and call [your emergency number] now.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Back on the road, or safely home, without a long wait",
+     "text": "For drivers stuck at the roadside in [your area]. Send your location and we call you straight back with an arrival time.",
+     "button": "Get help now"
+    },
+    {
+     "type": "text",
+     "heading": "Why waiting for a breakdown truck is so stressful",
+     "text": "You sit at the roadside not knowing when anyone will come. The call centre asks the same questions twice, and the arrival time keeps moving.\n\nThen you find out the price only after the truck turns up."
+    },
+    {
+     "type": "features",
+     "heading": "What happens when you call us",
+     "items": [
+      {
+       "title": "A real person calls you back",
+       "text": "A dispatcher confirms your location and the problem by phone."
+      },
+      {
+       "title": "An arrival time you can rely on",
+       "text": "We send the nearest available vehicle and update you if it changes."
+      },
+      {
+       "title": "Fix on the spot where we can",
+       "text": "Jump starts, tyre changes, fuel and lockouts are often fixed at the roadside."
+      },
+      {
+       "title": "Recovery when it cannot be fixed",
+       "text": "We tow the car to your home, garage or [your partner garage]."
+      },
+      {
+       "title": "The price before we set off",
+       "text": "You hear the call-out cost before we dispatch, see [your pricing]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form or call",
+       "text": "Share where you are and what has happened."
+      },
+      {
+       "title": "We call you back",
+       "text": "We confirm the price and send help with an arrival time."
+      },
+      {
+       "title": "Fixed or recovered",
+       "text": "We fix the car on the spot or take it where you need."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show you turn up",
+     "text": "Add 2-3 quotes from drivers you helped, with first name and the road or town, your Google rating and photos of your vans.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How fast can you get here?",
+       "text": "It depends on traffic and location. We give you a time on the callback, see [your typical response]."
+      },
+      {
+       "title": "How much does it cost?",
+       "text": "Call-out and towing prices are confirmed on the phone before we dispatch, see [your pricing]."
+      },
+      {
+       "title": "Do I need to be a member?",
+       "text": "No. We help non-members on a pay-per-call basis."
+      },
+      {
+       "title": "Can you tow an EV or automatic?",
+       "text": "Yes, we use [your recovery equipment] suited to EVs and automatics."
+      },
+      {
+       "title": "What area do you cover?",
+       "text": "We cover [your area]. Outside it, we can arrange a partner."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "You only pay once you agree the price",
+     "text": "We call back [within your response time] and confirm the cost before we send anyone.",
+     "button": "Get help now"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us where you are",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get help now",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.vehicle_care.tire_services": [
+  {
+   "key": "book_fitting",
+   "goal": "Book a tyre fitting",
+   "title": "New tyres fitted at a time that suits you, priced before you book",
+   "description": "Tyre supply and fitting, puncture repair, balancing and alignment. Tell us your size and get a fitted price and a slot before you come in.",
+   "thanks": "Thanks. We will reply [within 1 working day] with tyre options and fitted prices for your size, plus available slots. Your tyre size is on the sidewall, for example 205/55 R16.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The right tyres fitted today, with the price agreed upfront",
+     "text": "For drivers who need new tyres or a puncture fixed. Send your size and get budget, mid-range and premium options with fitting included.",
+     "button": "Get my tyre price"
+    },
+    {
+     "type": "text",
+     "heading": "Why buying tyres is confusing",
+     "text": "Every brand claims to be the safest, and prices online leave out fitting, valves and disposal. At the counter, the price changes.\n\nThen you wait hours because the tyre is not in stock, or the car pulls to one side after fitting."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Fitted prices with nothing hidden",
+       "text": "Your quote includes fitting, valves, balancing and disposal."
+      },
+      {
+       "title": "Choice at three levels",
+       "text": "Budget, mid-range and premium options, with what you gain for the extra cost."
+      },
+      {
+       "title": "Stock checked before you arrive",
+       "text": "We hold your tyres for your booked slot."
+      },
+      {
+       "title": "Alignment check offered",
+       "text": "We check tracking so new tyres wear evenly."
+      },
+      {
+       "title": "Puncture repair where it is safe",
+       "text": "We repair if the damage allows, and tell you honestly when it does not."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your tyre size or registration."
+      },
+      {
+       "title": "Choose your tyres and slot",
+       "text": "We send options and you pick one."
+      },
+      {
+       "title": "Drive in and out",
+       "text": "Fitting and balancing done while you wait."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show drivers trust you",
+     "text": "Add 2-3 quotes from customers with first name and town, your Google rating and a photo of your fitting bay.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much will it cost?",
+       "text": "It depends on size and brand. Your quote lists the fitted price for each option."
+      },
+      {
+       "title": "Can I wait while you fit them?",
+       "text": "Yes. A set usually takes [your usual time]."
+      },
+      {
+       "title": "Do you fix punctures?",
+       "text": "Yes, when the damage is within the repairable area of the tread."
+      },
+      {
+       "title": "Do you do mobile fitting?",
+       "text": "Ask about [your mobile fitting area]."
+      },
+      {
+       "title": "Can I bring my own tyres?",
+       "text": "Ask us first; see [your fitting-only policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A price costs you nothing",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my tyre price"
+    },
+    {
+     "type": "form",
+     "heading": "Get your fitted tyre price",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my tyre price",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.vehicle_care.vehicle_inspection": [
+  {
+   "key": "book_inspection",
+   "goal": "Book an inspection",
+   "title": "Pass your vehicle inspection with no surprises",
+   "description": "Roadworthiness inspections and pre-purchase checks for cars and vans. Book a slot and get a clear written result.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm your slot. Bring the vehicle documents and any previous inspection report.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your inspection done on time, with the result explained",
+     "text": "For car and van owners due an inspection, or buying a used vehicle. Book a slot online and get a written result in plain words.",
+     "button": "Book my inspection"
+    },
+    {
+     "type": "text",
+     "heading": "Why inspections feel stressful",
+     "text": "You never know if the car will pass, and if it fails you are told little more than a code. Some places push you into expensive repairs on the spot.\n\nIf you are buying a used car, you are trusting the seller's word on its condition."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A slot that fits your day",
+       "text": "Book a time and get a reminder before the appointment."
+      },
+      {
+       "title": "A clear written result",
+       "text": "Each item checked, with any fail or advisory explained in plain words."
+      },
+      {
+       "title": "No pressure to repair here",
+       "text": "You get the list and choose where to fix it."
+      },
+      {
+       "title": "Retest arranged quickly",
+       "text": "If anything fails, we book the retest under [your retest rules]."
+      },
+      {
+       "title": "Pre-purchase checks",
+       "text": "Book an independent check before you buy a used car."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the vehicle and when it is due."
+      },
+      {
+       "title": "Inspection appointment",
+       "text": "The inspector checks the vehicle against [your inspection standard]."
+      },
+      {
+       "title": "Get your result",
+       "text": "You receive the written result and any next steps."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show reliability",
+     "text": "Add 2-3 quotes from customers with first name and town, your Google rating and your [your authorisation details] shown as the official document.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is it?",
+       "text": "See [your inspection fee]. Pre-purchase checks are priced separately."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "An inspection usually takes [your usual time]."
+      },
+      {
+       "title": "What if it fails?",
+       "text": "You get the reasons in writing. Retest conditions follow [your retest rules]."
+      },
+      {
+       "title": "Can I book early?",
+       "text": "Check [your local rules] on how early you can inspect without losing time."
+      },
+      {
+       "title": "What do I need to bring?",
+       "text": "The vehicle, its registration document and [any other required papers]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Booking is free to change",
+     "text": "Need another time? Move your slot with [your notice period]. We reply [within 1 working day].",
+     "button": "Book my inspection"
+    },
+    {
+     "type": "form",
+     "heading": "Book your inspection",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my inspection",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.vehicle_care.vehicle_repair": [
+  {
+   "key": "repair_quote",
+   "goal": "Get a repair quote",
+   "title": "Get your car fixed properly, at a price you agree first",
+   "description": "Mechanical repairs for cars and vans: brakes, clutch, suspension, exhaust and more. Describe the problem and get a quote before any work starts.",
+   "thanks": "Thanks. A technician will reply [within 1 working day] with a quote or a time to look at the car. Tell us your registration if you have not already, so we can check parts.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your car fixed right the first time, at an agreed price",
+     "text": "For drivers with a noise, leak or part that needs replacing. Get a written quote before we touch the car.",
+     "button": "Get my repair quote"
+    },
+    {
+     "type": "text",
+     "heading": "Why garage visits feel risky",
+     "text": "You drop the car off and get a call later with a bigger bill. You cannot tell which extras are needed and which are upselling.\n\nAnd the car is gone for days with no updates."
+    },
+    {
+     "type": "features",
+     "heading": "How we work",
+     "items": [
+      {
+       "title": "Quote before work starts",
+       "text": "No work begins until you approve the price in writing."
+      },
+      {
+       "title": "Old parts shown to you",
+       "text": "Ask to see what was replaced and why."
+      },
+      {
+       "title": "Photo or video updates",
+       "text": "We send pictures of worn parts so you see what we see."
+      },
+      {
+       "title": "Parts quality you choose",
+       "text": "OE or quality aftermarket parts, with the difference explained."
+      },
+      {
+       "title": "A date you can plan around",
+       "text": "We order parts before you drop off, so the car is not sitting idle."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Describe the problem and your car."
+      },
+      {
+       "title": "Get your quote",
+       "text": "We price from your description or after a quick check."
+      },
+      {
+       "title": "Repair and collect",
+       "text": "We fix it on the agreed day and explain the work."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show honest work",
+     "text": "Add 2-3 quotes from customers with first name and town, your Google rating and photos of your workshop.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much will it cost?",
+       "text": "It depends on the part and labour. You get a written price before work starts."
+      },
+      {
+       "title": "How long will it take?",
+       "text": "Many jobs are same day once parts are in. We confirm on the quote."
+      },
+      {
+       "title": "Is the repair guaranteed?",
+       "text": "Ask about [your parts and labour warranty]."
+      },
+      {
+       "title": "Will it affect my manufacturer warranty?",
+       "text": "Servicing and repairs with suitable parts are usually fine, but check [your local rules] and your warranty terms."
+      },
+      {
+       "title": "Can I wait or get a lift?",
+       "text": "Ask about [your waiting area or courtesy options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote costs nothing",
+     "text": "No obligation to go ahead. We reply [within 1 working day].",
+     "button": "Get my repair quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your repair quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my repair quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.vehicle_care.vehicle_servicing": [
+  {
+   "key": "book_service",
+   "goal": "Book a service",
+   "title": "Keep your car serviced on schedule without losing a day",
+   "description": "Interim and full services for all makes, following the manufacturer's schedule. Get a fixed service price and book a slot that suits you.",
+   "thanks": "Thanks. We will reply [within 1 working day] with your service price and the next free slots. Your mileage and service book help us pick the right service.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A properly serviced car, with the price fixed before you book",
+     "text": "For drivers due a service. Get a fixed price for your car and model, with [your collection or waiting options].",
+     "button": "Book my service"
+    },
+    {
+     "type": "text",
+     "heading": "Why servicing feels like a chore",
+     "text": "Dealer prices are high, and cheap garages are hard to trust. You are not sure which service your car actually needs.\n\nThen you lose a day waiting and the service book is not stamped properly."
+    },
+    {
+     "type": "features",
+     "heading": "What is included",
+     "items": [
+      {
+       "title": "Service to the manufacturer schedule",
+       "text": "We follow the checklist for your model and mileage."
+      },
+      {
+       "title": "Fixed price for your car",
+       "text": "Oil, filters and labour priced upfront for your model."
+      },
+      {
+       "title": "Service history recorded",
+       "text": "We update your book or digital record."
+      },
+      {
+       "title": "Extra work only with your approval",
+       "text": "If we find anything else, we call you with a price first."
+      },
+      {
+       "title": "Reminders for next time",
+       "text": "We let you know when the next service is due."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your car and mileage."
+      },
+      {
+       "title": "Get your price and slot",
+       "text": "Choose a time that suits you."
+      },
+      {
+       "title": "Drop off and collect",
+       "text": "Your car is serviced and the history updated."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show regulars",
+     "text": "Add 2-3 quotes from regular customers with first name and town, your Google rating and photos of your workshop.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a service?",
+       "text": "It depends on your car and the service type. See [your service price list]."
+      },
+      {
+       "title": "Do you do my make?",
+       "text": "We service [your makes]. Tell us your model when you book."
+      },
+      {
+       "title": "Will it keep my warranty valid?",
+       "text": "Using suitable parts and the right schedule usually does; check [your local rules] and your warranty."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Most services take [your usual time]."
+      },
+      {
+       "title": "Can you collect my car?",
+       "text": "Ask about [your collection service]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A price before you commit",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my service"
+    },
+    {
+     "type": "form",
+     "heading": "Book your service",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my service",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.vehicle_care.vehicle_washing": [
+  {
+   "key": "book_wash",
+   "goal": "Book a wash",
+   "title": "A properly clean car without the queue or the scratches",
+   "description": "Hand car wash and valeting, with plans for regulars and business fleets. Book a time slot and skip the queue.",
+   "thanks": "Thanks. We will confirm your slot [within 1 working day]. If it is a fleet or a monthly plan, tell us the number of vehicles and we send options.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A clean car, booked in, done while you wait",
+     "text": "For drivers and small fleets who want a hand wash done properly. Book your slot and skip the queue.",
+     "button": "Book my wash"
+    },
+    {
+     "type": "text",
+     "heading": "Why car washes disappoint",
+     "text": "Brush washes leave fine scratches, and the drive-through misses the wheels and sills. Hand wash queues eat your lunch break.\n\nInside is rushed: a quick vacuum and the dashboard still dusty."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Hand wash that is safe on paint",
+       "text": "Clean mitts and fresh water to avoid swirl marks."
+      },
+      {
+       "title": "Wheels and sills done properly",
+       "text": "Dedicated wheel cleaning and a full rinse underneath the edges."
+      },
+      {
+       "title": "Interior options",
+       "text": "From a quick vacuum to a full valet with seats and glass."
+      },
+      {
+       "title": "Booked slots, no queue",
+       "text": "Arrive at your time and we start straight away."
+      },
+      {
+       "title": "Monthly plans and fleet accounts",
+       "text": "Regular washes for staff cars and vans, with one invoice."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Pick the wash type and time."
+      },
+      {
+       "title": "We confirm your slot",
+       "text": "You get a confirmation and reminder."
+      },
+      {
+       "title": "Drive away clean",
+       "text": "We check it with you at the end."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the finish",
+     "text": "Add before-and-after photos, 2-3 quotes from regulars with first name, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a wash?",
+       "text": "See [your price list]. Larger vehicles cost more."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "A wash takes [your usual time]; a full valet longer."
+      },
+      {
+       "title": "Do you do vans and fleets?",
+       "text": "Yes. Tell us the number of vehicles for a fleet price."
+      },
+      {
+       "title": "Is it safe for my paint?",
+       "text": "We use hand washing methods to reduce scratching risk."
+      },
+      {
+       "title": "Can I cancel?",
+       "text": "Please give [your cancellation notice]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Book now, change it later",
+     "text": "No upfront payment needed to book. We reply [within 1 working day].",
+     "button": "Book my wash"
+    },
+    {
+     "type": "form",
+     "heading": "Book your wash",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my wash",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.vehicle_sales_finance.used_vehicle_dealerships": [
+  {
+   "key": "book_test_drive",
+   "goal": "Book a test drive",
+   "title": "A used car you can trust, checked and explained before you buy",
+   "description": "Inspected used cars with full history checks and honest descriptions. Book a test drive or ask us to find the car you want.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm the car is still available and book your test drive. Bring your driving licence, and tell us if you have a part-exchange.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The right used car, with its history checked and no surprises",
+     "text": "For buyers who want a used car without the guesswork. Book a test drive and see the inspection report before you decide.",
+     "button": "Book my test drive"
+    },
+    {
+     "type": "text",
+     "heading": "Why buying used is nerve-racking",
+     "text": "You worry about hidden accident damage, clocked mileage or outstanding finance. Private sellers vanish after the sale.\n\nAt some dealers, the advertised price grows with fees once you sit down."
+    },
+    {
+     "type": "features",
+     "heading": "Why buy here",
+     "items": [
+      {
+       "title": "History checks on every car",
+       "text": "We check [your history check provider] for finance, write-offs and mileage."
+      },
+      {
+       "title": "Inspection report you can read",
+       "text": "See what was checked and what was fixed before sale."
+      },
+      {
+       "title": "The price you see is the price",
+       "text": "On-the-road price shown, with any fees listed."
+      },
+      {
+       "title": "Part-exchange valued fairly",
+       "text": "Send details and we give you a figure before you visit."
+      },
+      {
+       "title": "Help after you drive away",
+       "text": "Ask about [your warranty options] and aftercare."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the car you like, or what you are looking for."
+      },
+      {
+       "title": "Test drive",
+       "text": "We have it ready with the report and history check."
+      },
+      {
+       "title": "Decide in your own time",
+       "text": "Reserve, buy or walk away without pressure."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show happy buyers",
+     "text": "Add 2-3 quotes from buyers with first name, town and car bought, your Google rating and photos of handovers, with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can I see the history check?",
+       "text": "Yes, we show it for every car before you buy."
+      },
+      {
+       "title": "Do you offer finance?",
+       "text": "We can introduce you to [your finance partners], subject to status. We do not give financial advice."
+      },
+      {
+       "title": "Do you take part-exchange?",
+       "text": "Yes. Send your car details for a valuation."
+      },
+      {
+       "title": "Is there a warranty?",
+       "text": "Ask about [your warranty options] for the car you choose."
+      },
+      {
+       "title": "Can I reserve a car?",
+       "text": "Yes, with [your deposit terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A test drive puts you under no obligation",
+     "text": "We reply [within 1 working day].",
+     "button": "Book my test drive"
+    },
+    {
+     "type": "form",
+     "heading": "Book your test drive",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my test drive",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.vehicle_sales_finance.vehicle_dealerships": [
+  {
+   "key": "book_test_drive",
+   "goal": "Book a test drive",
+   "title": "Drive the new model you are considering, with a clear offer on the table",
+   "description": "New car sales with test drives, factory orders and transparent offers. Book a test drive and get your price and delivery date in writing.",
+   "thanks": "Thanks. A sales advisor will reply [within 1 working day] to book your test drive. Tell us the trim or colour you want, and whether you have a car to part-exchange.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The right new car, with the real price before you commit",
+     "text": "For buyers comparing new models. Book a test drive and get your offer, part-exchange and delivery date in writing.",
+     "button": "Book my test drive"
+    },
+    {
+     "type": "text",
+     "heading": "Why new car buying is exhausting",
+     "text": "Every dealer seems to have a different price and a different offer. Delivery dates change after you have signed.\n\nAnd the showroom visit becomes a long sit-down while someone checks with the manager."
+    },
+    {
+     "type": "features",
+     "heading": "What you get here",
+     "items": [
+      {
+       "title": "Test drive at a time that suits",
+       "text": "Book online and the car is ready when you arrive."
+      },
+      {
+       "title": "One written offer",
+       "text": "Price, extras, part-exchange and fees on one page."
+      },
+      {
+       "title": "Order or stock, explained",
+       "text": "We tell you what is in stock and the realistic factory lead time."
+      },
+      {
+       "title": "Handover done properly",
+       "text": "We set up the car's features and app with you."
+      },
+      {
+       "title": "Servicing at the same place",
+       "text": "Book future servicing in our [your service department]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the model and when you would like to drive it."
+      },
+      {
+       "title": "Test drive and offer",
+       "text": "Drive the car and get your written offer."
+      },
+      {
+       "title": "Order and collect",
+       "text": "Confirm your order and collect on the agreed date."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show real customers",
+     "text": "Add photos of handovers with permission, 2-3 quotes from buyers with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can I test drive alone?",
+       "text": "Ask about [your test drive policy]."
+      },
+      {
+       "title": "What is the delivery time?",
+       "text": "It depends on the model and spec; we give a date in writing based on stock or factory slots."
+      },
+      {
+       "title": "Do you offer finance?",
+       "text": "We can introduce you to [your finance partners], subject to status. We do not give financial advice."
+      },
+      {
+       "title": "Will you value my car?",
+       "text": "Yes. Send details for a part-exchange figure."
+      },
+      {
+       "title": "Can I cancel an order?",
+       "text": "Cancellation terms follow [your order terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A test drive is free and commits you to nothing",
+     "text": "We reply [within 1 working day].",
+     "button": "Book my test drive"
+    },
+    {
+     "type": "form",
+     "heading": "Book your test drive",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my test drive",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.vehicle_sales_finance.vehicle_financing": [
+  {
+   "key": "finance_enquiry",
+   "goal": "Start a finance enquiry",
+   "title": "Car finance explained in plain words, before you choose a car",
+   "description": "Vehicle finance enquiries for personal and business buyers. Tell us what you need and we explain the options before any credit search.",
+   "thanks": "Thanks. A finance team member will reply [within 1 working day] to explain the options. No credit search happens until you agree to apply. We are [your regulatory status] and cannot give personal financial advice.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know your finance options before you pick the car",
+     "text": "For personal and business buyers. Tell us your budget and the car type, and we explain the options in plain words, with no credit search at this stage.",
+     "button": "Check my options"
+    },
+    {
+     "type": "text",
+     "heading": "Why car finance feels risky",
+     "text": "The monthly figure looks fine, but the total cost, the final payment and the mileage limits are buried in the small print.\n\nYou worry that asking for a quote will mark your credit file, and you do not know which type of agreement suits you."
+    },
+    {
+     "type": "features",
+     "heading": "What we do",
+     "items": [
+      {
+       "title": "Options explained side by side",
+       "text": "Hire purchase, personal contract purchase and leasing compared in plain words."
+      },
+      {
+       "title": "Total cost shown, not just monthly",
+       "text": "You see deposit, monthly, final payment and total payable."
+      },
+      {
+       "title": "No credit search to enquire",
+       "text": "A search only happens if you decide to apply."
+      },
+      {
+       "title": "Business finance as well",
+       "text": "Options for sole traders and companies buying vans or cars."
+      },
+      {
+       "title": "Clear on who we are",
+       "text": "We act as [your regulatory status] and work with [your lender panel]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your budget and what you want to finance."
+      },
+      {
+       "title": "Talk through the options",
+       "text": "We explain the agreements and the total cost."
+      },
+      {
+       "title": "Apply if you choose",
+       "text": "Only then do we submit an application to a lender."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show trust properly",
+     "text": "Add your regulatory status and registration details from [your regulator], plus 2-3 quotes from customers with first name, without any figures they have not agreed to share.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will this affect my credit score?",
+       "text": "An enquiry does not. A full application involves a credit search; we tell you before that happens."
+      },
+      {
+       "title": "What deposit do I need?",
+       "text": "It depends on the lender and the agreement. We show the options."
+      },
+      {
+       "title": "Can I settle early?",
+       "text": "Most agreements allow early settlement under their terms. Check the agreement you are offered."
+      },
+      {
+       "title": "Can I get finance with poor credit?",
+       "text": "Lenders decide on approval. We cannot promise an outcome."
+      },
+      {
+       "title": "Do you charge a fee?",
+       "text": "See [your fee and commission disclosure]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "An enquiry is free and leaves your credit file alone",
+     "text": "No obligation and no credit search to ask. We reply [within 1 working day].",
+     "button": "Check my options"
+    },
+    {
+     "type": "form",
+     "heading": "Check your finance options",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check my options",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.vehicle_sales_finance.vehicle_leasing": [
+  {
+   "key": "lease_quote",
+   "goal": "Get a lease quote",
+   "title": "A new car or van for a fixed monthly cost, with no resale worry",
+   "description": "Personal and business car and van leasing. Tell us the vehicle, mileage and term, and get a written lease quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] with a lease quote based on your vehicle, mileage and term. Tell us if you want maintenance included.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A new vehicle for one fixed monthly cost, then hand it back",
+     "text": "For drivers and businesses who would rather not own. Get a written quote with mileage, term and what is included.",
+     "button": "Get my lease quote"
+    },
+    {
+     "type": "text",
+     "heading": "Why leasing deals are hard to compare",
+     "text": "Every advert shows a low monthly price, but the upfront payment, mileage and term are all different.\n\nAnd at the end, you fear charges for small scratches or extra miles."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Quotes you can compare",
+       "text": "Upfront rental, monthly cost, term and mileage shown clearly."
+      },
+      {
+       "title": "Maintenance option",
+       "text": "Add servicing and tyres for one fixed payment."
+      },
+      {
+       "title": "Business and personal",
+       "text": "Contract hire for companies and personal leasing for individuals."
+      },
+      {
+       "title": "Return conditions explained upfront",
+       "text": "Fair wear and tear guidelines shared before you sign."
+      },
+      {
+       "title": "Delivery to your door",
+       "text": "Ask about [your delivery options]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the vehicle, mileage and term you want."
+      },
+      {
+       "title": "Get your quote",
+       "text": "We send options from [your funder panel]."
+      },
+      {
+       "title": "Sign and take delivery",
+       "text": "We arrange paperwork and delivery."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show lease customers",
+     "text": "Add 2-3 quotes from personal and business customers with first name or company type, and your Google rating. Show your [regulatory status] where required.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the upfront payment?",
+       "text": "Usually a number of monthly rentals; you choose from the options quoted."
+      },
+      {
+       "title": "What if I go over the mileage?",
+       "text": "Excess miles are charged per mile under the agreement. Choose a realistic mileage upfront."
+      },
+      {
+       "title": "Can I end early?",
+       "text": "Early termination usually costs more; terms are in the agreement."
+      },
+      {
+       "title": "Is a credit check needed?",
+       "text": "Yes, the funder runs one when you apply."
+      },
+      {
+       "title": "What counts as damage at return?",
+       "text": "We share [your wear and tear guide] before you sign."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote is free and you can compare it anywhere",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my lease quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get your lease quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my lease quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.vehicle_sales_finance.vehicle_manufacturing": [
+  {
+   "key": "rfq",
+   "goal": "Request a quote",
+   "title": "Specialist vehicles and bodies built to your spec and on schedule",
+   "description": "Low-volume vehicle and body manufacturing for fleets, conversions and special purpose vehicles. Send your spec and get a quote and lead time.",
+   "thanks": "Thanks. Our engineering team will reply [within 2 working days]. Send drawings, specs or a reference vehicle if you have them, and the quantity and delivery window you need.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Vehicles built to your spec, delivered when you need them",
+     "text": "For fleet buyers, converters and businesses needing special purpose vehicles or bodies. Send your spec for a quote and realistic lead time.",
+     "button": "Request my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Why sourcing custom vehicles is slow",
+     "text": "Large manufacturers will not touch small runs, and small builders miss dates or cut corners on compliance paperwork.\n\nYou get prototypes that do not match the drawings and no single person who owns the project."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Engineering review of your spec",
+       "text": "We check your requirements and suggest changes before quoting."
+      },
+      {
+       "title": "A prototype before the run",
+       "text": "You approve a first build before production starts."
+      },
+      {
+       "title": "Compliance paperwork prepared",
+       "text": "We prepare [your type approval and documentation process]."
+      },
+      {
+       "title": "One project lead",
+       "text": "A named contact for drawings, changes and delivery."
+      },
+      {
+       "title": "After-sales parts and support",
+       "text": "Parts and service information for your fleet."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your spec, quantity and timing."
+      },
+      {
+       "title": "Engineering review and quote",
+       "text": "We confirm feasibility, price and lead time."
+      },
+      {
+       "title": "Prototype and production",
+       "text": "Approve the first unit, then we build the run."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show what you build",
+     "text": "Add photos of vehicles you have built with the client type, a short project summary, and a quote from a fleet or procurement manager with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is your minimum order?",
+       "text": "See [your minimum quantity]. We also quote one-off builds."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Lead time depends on chassis supply and complexity. We give dates in the quote."
+      },
+      {
+       "title": "Can you work from our drawings?",
+       "text": "Yes, or we can develop drawings from your requirements."
+      },
+      {
+       "title": "Who handles approvals?",
+       "text": "We work through [your approval process] and tell you what is needed."
+      },
+      {
+       "title": "What about warranty?",
+       "text": "Ask about [your warranty terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "An engineering review commits you to nothing",
+     "text": "No obligation. We reply [within 2 working days].",
+     "button": "Request my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Request a quote for your build",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "automotive_21.vehicle_sales_finance.vehicle_rental": [
+  {
+   "key": "reserve_vehicle",
+   "goal": "Reserve a vehicle",
+   "title": "The right car or van when you need it, with the full price shown upfront",
+   "description": "Car and van hire by the day, week or month, for personal and business use. Tell us your dates and get a full price before you reserve.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm availability and the full price for your dates. Have your driving licence ready, and check [your age and licence rules].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The vehicle you need, with no surprises at the desk",
+     "text": "For personal trips, house moves and business hire. Tell us your dates and get the full price, insurance and deposit before you reserve.",
+     "button": "Reserve my vehicle"
+    },
+    {
+     "type": "text",
+     "heading": "Why renting a vehicle is frustrating",
+     "text": "The price online doubles at the desk with insurance and extras. The vehicle you booked is not the one you get.\n\nAt return, you are charged for scratches that were already there."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Full price before you reserve",
+       "text": "Hire, insurance options and deposit shown in your quote."
+      },
+      {
+       "title": "The vehicle class you booked",
+       "text": "We confirm the vehicle type ahead of collection."
+      },
+      {
+       "title": "Photo check at collection and return",
+       "text": "We record the condition with you, so nobody argues later."
+      },
+      {
+       "title": "Flexible hire periods",
+       "text": "Daily, weekly or monthly, with business accounts available."
+      },
+      {
+       "title": "Delivery and collection",
+       "text": "Ask about [your delivery area]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us dates, location and vehicle type."
+      },
+      {
+       "title": "Get your price and confirm",
+       "text": "We hold the vehicle once you confirm."
+      },
+      {
+       "title": "Collect and drive",
+       "text": "Quick handover with a photo condition check."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show reliable rentals",
+     "text": "Add 2-3 quotes from customers with first name and town, your Google rating and photos of your fleet.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "It depends on dates, vehicle and cover. See [your price list] or get a quote."
+      },
+      {
+       "title": "Is there a deposit?",
+       "text": "Yes; see [your deposit terms]."
+      },
+      {
+       "title": "What do I need to rent?",
+       "text": "A valid licence and [your ID requirements]."
+      },
+      {
+       "title": "Can I cancel?",
+       "text": "Cancellation follows [your cancellation terms]."
+      },
+      {
+       "title": "Is mileage limited?",
+       "text": "See [your mileage policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Reserve now, confirm when you are sure",
+     "text": "No payment to ask for a quote. We reply [within 1 working day].",
+     "button": "Reserve my vehicle"
+    },
+    {
+     "type": "form",
+     "heading": "Reserve your vehicle",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Reserve my vehicle",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

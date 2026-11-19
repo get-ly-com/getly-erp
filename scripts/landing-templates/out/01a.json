@@ -1,0 +1,4625 @@
+{
+ "agriculture_1.agricultural_services.agricultural_equipment_rental": [
+  {
+   "key": "reserve_machine",
+   "goal": "Reserve a machine for my dates",
+   "title": "Farm machinery hire when your season needs it | [Your business]",
+   "description": "Hire tractors, balers, seed drills and loaders for the exact days you need them. Check availability, get a hire quote and book delivery to your farm.",
+   "thanks": "Thanks. We are checking the machine and dates you asked for. You will get a hire quote with delivery, fuel terms and deposit [within 1 working day]. Nothing is booked until you confirm.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The right machine on your field the day you need it",
+     "text": "For growers and contractors who need extra horsepower for a few days or a full season. Tell us the job and dates, we tell you what is free. No commitment to ask.",
+     "button": "Check my dates"
+    },
+    {
+     "type": "text",
+     "heading": "When the weather window opens, you cannot wait",
+     "text": "You have a short window to drill, cut or bale, and the dealer says the machine is out until next week. Or it turns up with a flat tyre and no one answers the phone.\n\nBuying a machine you use a few days a year ties up money you need elsewhere. Renting should fill that gap, not add another worry to the busiest week of your year."
+    },
+    {
+     "type": "features",
+     "heading": "Why farmers hire from us",
+     "items": [
+      {
+       "title": "Machines matched to the job",
+       "text": "Tell us acreage, crop and soil and we suggest the size of tractor and implement that suits."
+      },
+      {
+       "title": "Delivered and collected",
+       "text": "We bring the machine to your yard or field gate on a low loader and take it away when you are done."
+      },
+      {
+       "title": "Checked before it leaves",
+       "text": "Each machine gets a pre-hire check of tyres, hydraulics, PTO and lights, with the checklist handed over at delivery."
+      },
+      {
+       "title": "Flexible hire periods",
+       "text": "Book by the day, week or season, and ask to extend if the weather holds you up."
+      },
+      {
+       "title": "Breakdown help in season",
+       "text": "Call [your breakdown line] and we arrange a repair or a swap machine as fast as we can."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your dates",
+       "text": "Tell us the machine or job, your farm location and the days you need it."
+      },
+      {
+       "title": "Get your hire quote",
+       "text": "We confirm availability, delivery cost, fuel terms and deposit in writing."
+      },
+      {
+       "title": "Work your field",
+       "text": "We deliver, show you the controls, and collect when the job is done."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What other farmers say",
+     "text": "Add 2-3 short quotes from local growers or contractors, with first name and town, and photos of your machines working on real farms.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost to hire?",
+       "text": "Rates depend on the machine and the length of hire. Our rates are [your rates or on request]. Your quote shows every cost before you book."
+      },
+      {
+       "title": "Do I need to put down a deposit?",
+       "text": "[Your deposit terms]. We explain it clearly in the quote."
+      },
+      {
+       "title": "Who pays for fuel and wear parts?",
+       "text": "[Your fuel and wear part policy]. We note fuel level at delivery and collection."
+      },
+      {
+       "title": "Is the machine insured while I have it?",
+       "text": "Cover arrangements are [your insurance terms]. Ask us and we will explain what you need on your side."
+      },
+      {
+       "title": "How far do you deliver?",
+       "text": "We deliver within [your delivery area]. Further afield is possible at an extra cost."
+      },
+      {
+       "title": "What if it rains and I cannot use it?",
+       "text": "Talk to us early. [Your policy on weather delays and changing dates]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide when you have the quote",
+     "text": "Checking dates costs nothing and holds you to nothing. We reply [within 1 working day], faster in peak season.",
+     "button": "Check my dates"
+    },
+    {
+     "type": "form",
+     "heading": "Check machine availability for your dates",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check my dates",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_services.agricultural_insurance": [
+  {
+   "key": "insurance_review",
+   "goal": "Request a farm cover review",
+   "title": "Farm insurance reviewed by people who know farming | [Your business]",
+   "description": "Cover for crops, livestock, machinery, buildings and farm liability, explained in plain words. Ask for a free review of your current farm policy.",
+   "thanks": "Thanks. A member of our team will call you [within 1 working day] to talk through your farm, your current cover and renewal date. You are under no obligation to change anything.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Farm cover that fits the farm you run today",
+     "text": "For arable, livestock and mixed farms that want their policy checked against how they really work. A review is free and you keep your current insurer unless you choose otherwise.",
+     "button": "Review my cover"
+    },
+    {
+     "type": "text",
+     "heading": "Most farm policies are bought once and never read again",
+     "text": "You added a new shed, bought more cattle or started selling at the farm gate, and your policy still describes the farm you had years ago. You only find out at claim time.\n\nThe forms are long, the wording is dense, and the person on the phone has never stood in a cattle yard. You deserve cover explained by someone who understands what a hailstorm or a disease outbreak means for your year."
+    },
+    {
+     "type": "features",
+     "heading": "What a review gives you",
+     "items": [
+      {
+       "title": "Your policy in plain words",
+       "text": "We go through what is covered, what is excluded and what the excess is, line by line."
+      },
+      {
+       "title": "Gaps found before a claim",
+       "text": "We compare your cover with your real stock, machines, buildings and side activities like contracting or a farm shop."
+      },
+      {
+       "title": "Options side by side",
+       "text": "Where it helps, we set out [your panel of insurers or products] so you can compare cover, not just price."
+      },
+      {
+       "title": "One contact at claim time",
+       "text": "If something goes wrong, you call [your claims contact] and we help you through the paperwork."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your farm type, rough size and renewal date."
+      },
+      {
+       "title": "Talk it through",
+       "text": "We call or visit to go over your current schedule and how the farm runs today."
+      },
+      {
+       "title": "Get your summary",
+       "text": "You receive a written summary of gaps and options. You decide what, if anything, to change."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Why farmers trust us",
+     "text": "Add 2-3 quotes from farm clients with first name and county, and your regulatory registration details as they must appear by law.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the review really free?",
+       "text": "There is no fee for the review. [Explain how you are paid, for example commission from the insurer]."
+      },
+      {
+       "title": "Will you push me to switch?",
+       "text": "No. If your current cover fits, we tell you so."
+      },
+      {
+       "title": "What do I need to have ready?",
+       "text": "Your current policy schedule, a list of main machinery and stock numbers. Rough figures are fine to start."
+      },
+      {
+       "title": "Do you cover crop and livestock loss?",
+       "text": "We can look at [the types of cover you arrange]. What is available depends on your area and insurer terms."
+      },
+      {
+       "title": "Which areas do you work in?",
+       "text": "We work with farms in [your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out where you stand before renewal",
+     "text": "A short conversation, no obligation and no hard sell. We get back to you [within 1 working day].",
+     "button": "Review my cover"
+    },
+    {
+     "type": "form",
+     "heading": "Get your free farm cover review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Review my cover",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_services.agricultural_logistics": [
+  {
+   "key": "freight_quote",
+   "goal": "Get a farm freight quote",
+   "title": "Grain, feed and produce haulage on your schedule | [Your business]",
+   "description": "Haulage for grain, fertiliser, feed, fresh produce and bulk farm goods, from farm gate to store, mill or port. Send your load details for a quote.",
+   "thanks": "Thanks. We are pricing your load now. You will get a quote with vehicle type, collection window and rate [within 1 working day]. Call [your phone] if the load is urgent.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your harvest moved before it loses value",
+     "text": "For farms, co-ops and merchants who need grain, feed or produce collected on time and delivered in condition. Send the load and route, get a clear rate back.",
+     "button": "Get my freight quote"
+    },
+    {
+     "type": "text",
+     "heading": "Harvest waits for no lorry",
+     "text": "The crop is in, the store is full, and the haulier you booked cannot come until Thursday. Every day the load sits, quality and price can move against you.\n\nThen the paperwork arrives late, weights do not match the ticket, and you spend hours chasing a delivery note. You need a carrier who turns up when promised and tells you where your load is."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "The right trailer for the load",
+       "text": "Tippers for grain, curtainsiders for bagged goods, walking floors for bulk, and [refrigerated units] for fresh produce."
+      },
+      {
+       "title": "Collection windows you can plan around",
+       "text": "We give you a booked slot and call ahead if anything changes."
+      },
+      {
+       "title": "Weights and tickets sent the same day",
+       "text": "Weighbridge tickets and delivery notes go to your email so your records match."
+      },
+      {
+       "title": "Peak season capacity",
+       "text": "Book harvest runs ahead and we hold vehicles for your busiest weeks."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your load details",
+       "text": "Product, tonnage, pickup and delivery points and the dates you want."
+      },
+      {
+       "title": "Get a rate and slot",
+       "text": "We confirm the vehicle, the collection window and the price."
+      },
+      {
+       "title": "Load moved and documented",
+       "text": "We collect, deliver and send you the signed paperwork."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works for hauliers",
+     "text": "Add 2-3 quotes from farm or merchant customers with first name and business type, and photos of your fleet loading on farm.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do you price a load?",
+       "text": "By distance, tonnage, product and vehicle type. Your quote shows the full rate before you book."
+      },
+      {
+       "title": "How soon can you collect?",
+       "text": "Usually [your typical lead time]. At harvest, book as early as you can."
+      },
+      {
+       "title": "Do you handle food-grade loads?",
+       "text": "Tell us the product and we confirm the vehicle and cleaning standard we can offer for it."
+      },
+      {
+       "title": "What area do you cover?",
+       "text": "We run regularly across [your area and main routes]."
+      },
+      {
+       "title": "What if my load is not ready on the day?",
+       "text": "Let us know as soon as you can. [Your waiting time and cancellation terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Price the load now, book when you are ready",
+     "text": "No obligation and no account needed to get a rate. We reply [within 1 working day].",
+     "button": "Get my freight quote"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your load",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my freight quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_services.commodity_trading": [
+  {
+   "key": "price_offer",
+   "goal": "Request a price for my crop",
+   "title": "Sell your grain and oilseed with a clear price and fair terms | [Your business]",
+   "description": "Get a firm price for wheat, barley, maize, oilseed or pulses, spot or forward. We explain the contract, the collection and when you get paid.",
+   "thanks": "Thanks. A trader will contact you [within 1 working day] with a price indication for your crop and the contract terms that come with it. Nothing is agreed until you confirm in writing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A fair price for your crop and clear terms behind it",
+     "text": "For growers who want to sell spot or fix a forward price without guesswork. Tell us crop, tonnage and quality, and we come back with a firm indication.",
+     "button": "Get my price"
+    },
+    {
+     "type": "text",
+     "heading": "The price you hear is rarely the price you get",
+     "text": "Deductions for moisture, screenings and admix appear after collection. Payment dates slip. The contract has terms you were never told about on the phone.\n\nAnd when markets move fast, you can wait days for a call back. You need a buyer who tells you the full picture before the lorry comes, not after."
+    },
+    {
+     "type": "features",
+     "heading": "How we buy",
+     "items": [
+      {
+       "title": "Price with the deductions shown",
+       "text": "Your offer shows the quality spec and how any deductions are worked out, before you agree."
+      },
+      {
+       "title": "Spot or forward, your choice",
+       "text": "Sell what is in store now, or fix a price for part of next harvest."
+      },
+      {
+       "title": "Collection arranged for you",
+       "text": "We book haulage from your farm and send weighbridge tickets."
+      },
+      {
+       "title": "Payment terms in writing",
+       "text": "You know the payment date from day one: [your payment terms]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us what you have",
+       "text": "Crop, variety, tonnage, storage location and any test results."
+      },
+      {
+       "title": "Get a firm indication",
+       "text": "A trader calls with a price and the contract terms."
+      },
+      {
+       "title": "Agree, load and get paid",
+       "text": "Sign the contract, we collect, and payment follows on the agreed date."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that builds trust",
+     "text": "Add 2-3 quotes from growers with first name and region, and your trade association membership if you hold one.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the price fixed when you call?",
+       "text": "An indication is given by phone. It becomes firm once both sides confirm the contract in writing."
+      },
+      {
+       "title": "What if my crop does not meet spec?",
+       "text": "We agree how deductions or rejections are handled before you sign, using [your contract standard]."
+      },
+      {
+       "title": "When do I get paid?",
+       "text": "[Your payment terms]. They are written on every contract."
+      },
+      {
+       "title": "Do you buy small tonnages?",
+       "text": "Our minimum is [your minimum load or tonnage]."
+      },
+      {
+       "title": "Is this financial advice?",
+       "text": "No. We give you a price and terms. Marketing decisions stay yours."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking for a price commits you to nothing",
+     "text": "You decide after you see the full terms. A trader replies [within 1 working day].",
+     "button": "Get my price"
+    },
+    {
+     "type": "form",
+     "heading": "Request a price for your crop",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my price",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_services.crop_spraying": [
+  {
+   "key": "book_spraying",
+   "goal": "Book a spraying job",
+   "title": "Crop spraying on time, at the right rate | [Your business]",
+   "description": "Contract spraying for herbicide, fungicide, insecticide and liquid feed, applied by operators with [your qualifications]. Book a slot for your fields.",
+   "thanks": "Thanks. We will call [within 1 working day] to confirm your fields, product and timing, and give you a price per hectare. A spray record is sent after each job.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your crop sprayed in the window that matters",
+     "text": "For growers who need timely, accurate spraying without owning a sprayer. Send your fields and timing, we book you in and confirm the rate.",
+     "button": "Book my spraying"
+    },
+    {
+     "type": "text",
+     "heading": "A spray a week late can cost a crop",
+     "text": "Disease and weeds do not wait for a contractor's diary. When the window comes, everyone wants the same dry days and you end up at the bottom of the list.\n\nThen there is drift on a windy day, missed strips near hedges and no record of what was applied where. You need spraying done properly and written down."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Applied in the right window",
+       "text": "We plan slots around growth stages and weather, and tell you early if we need to move."
+      },
+      {
+       "title": "Accurate rates and coverage",
+       "text": "GPS section control and calibrated nozzles keep overlaps and misses down."
+      },
+      {
+       "title": "Drift kept in check",
+       "text": "We check wind and set nozzles and boom height for fields next to water, homes or other crops."
+      },
+      {
+       "title": "Records for every field",
+       "text": "Product, rate, date, weather and operator are logged and sent to you for your farm records."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your fields",
+       "text": "Field locations, crop, the product or problem, and when you need it done."
+      },
+      {
+       "title": "Confirm slot and price",
+       "text": "We agree timing and price per hectare with you."
+      },
+      {
+       "title": "Sprayed and recorded",
+       "text": "We spray and send you the application record."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add 2-3 quotes from farm customers with first name and area, and photos of your sprayers working in local fields.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you supply the chemical?",
+       "text": "We can apply your products or source them for you. [Your supply policy]."
+      },
+      {
+       "title": "How is the price worked out?",
+       "text": "Usually per hectare, depending on field size, access and product. Your quote shows it before we start."
+      },
+      {
+       "title": "What if the weather turns?",
+       "text": "We do not spray when conditions are unsafe. We move your slot and tell you as soon as we can."
+      },
+      {
+       "title": "Are your operators qualified?",
+       "text": "Our operators hold [your qualifications]. Ask and we will share details."
+      },
+      {
+       "title": "What area do you cover?",
+       "text": "[Your area]. Further away on request."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Book your slot before the rush",
+     "text": "No obligation until you confirm the price. We reply [within 1 working day].",
+     "button": "Book my spraying"
+    },
+    {
+     "type": "form",
+     "heading": "Book your spraying slot",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my spraying",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_services.farm_consulting": [
+  {
+   "key": "farm_review",
+   "goal": "Book a farm review call",
+   "title": "A clear plan to make your farm pay better | [Your business]",
+   "description": "Independent farm advice on cropping, livestock, costs, grants and planning. Book a first call to talk through what is holding your farm back.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to set a time for your first call. Have last year's figures to hand if you can, but rough numbers are fine.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know which parts of your farm make money and which do not",
+     "text": "For farm owners and managers who want an outside view on costs, cropping, stock and next steps. Start with a no-obligation call.",
+     "button": "Book my farm review"
+    },
+    {
+     "type": "text",
+     "heading": "You work every hour and still are not sure it adds up",
+     "text": "Input costs go up, prices swing, and it is hard to see which crop, field or enterprise is carrying the rest. The accounts arrive months later and tell you little.\n\nAdvice you have had before came as a long report that sat in a drawer. You want someone who walks the farm, looks at your numbers and helps you decide what to do this season."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Margins by enterprise",
+       "text": "We break down costs and returns for each crop or livestock group so you see where money is made."
+      },
+      {
+       "title": "A plan you can act on",
+       "text": "You get a short list of changes in priority order, with the cost and effort of each."
+      },
+      {
+       "title": "Grant and scheme help",
+       "text": "We point out [schemes in your country] you may qualify for and help with the forms."
+      },
+      {
+       "title": "Follow-up through the season",
+       "text": "Regular check-ins so the plan gets done, not filed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the call",
+       "text": "Tell us about your farm and what you want to change."
+      },
+      {
+       "title": "Farm visit and figures",
+       "text": "We walk the farm and go through your numbers with you."
+      },
+      {
+       "title": "Your plan",
+       "text": "You receive a clear action plan and a quote for any ongoing support."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for advisers",
+     "text": "Add 2-3 quotes from farm clients with first name and farm type, describing what changed, plus [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "The first call is [free or your fee]. Ongoing work is quoted before you agree to it."
+      },
+      {
+       "title": "Are you independent?",
+       "text": "[State how you are paid and any links to suppliers.]"
+      },
+      {
+       "title": "What size of farm do you work with?",
+       "text": "[Your typical farm sizes and types]."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "A first review usually takes [your timeline]."
+      },
+      {
+       "title": "Can you guarantee better profits?",
+       "text": "No adviser can. We help you see the numbers and make better-informed decisions."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A first conversation costs you nothing",
+     "text": "No obligation and no pressure to sign up. We get back to you [within 1 working day].",
+     "button": "Book my farm review"
+    },
+    {
+     "type": "form",
+     "heading": "Book your farm review call",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my farm review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_services.harvesting_services": [
+  {
+   "key": "book_harvest",
+   "goal": "Book harvest contracting",
+   "title": "Contract combining and harvesting when your crop is ready | [Your business]",
+   "description": "Combining, forage harvesting, baling and carting with operators who know local fields. Book your acreage early and get a confirmed rate.",
+   "thanks": "Thanks. We will be in touch [within 1 working day] to confirm your acreage, crops and expected timing, and to give you a rate. We keep you updated as harvest approaches.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your crop cut and in store while it is at its best",
+     "text": "For growers who need reliable combining, silage or baling without the cost of owning the kit. Book your acres now and get a confirmed rate.",
+     "button": "Book my harvest"
+    },
+    {
+     "type": "text",
+     "heading": "Your crop is ready and the contractor is not",
+     "text": "You book early, then the call comes that they are behind and will be with you next week. Meanwhile the grain shatters, moisture climbs or the grass goes past its best.\n\nAdd losses out the back of the combine, ruts in wet fields and a bill that does not match the acres cut. You need a contractor who shows up, harvests cleanly and charges what was agreed."
+    },
+    {
+     "type": "features",
+     "heading": "Why book with us",
+     "items": [
+      {
+       "title": "A place in the rota",
+       "text": "Booked acres are planned into our harvest rota, and we tell you early where you sit."
+      },
+      {
+       "title": "Low losses at the header",
+       "text": "Operators set the machine for your crop and check losses as they go."
+      },
+      {
+       "title": "Carting and storage handled",
+       "text": "Grain trailers or forage wagons run with the harvester so nothing waits in the field."
+      },
+      {
+       "title": "Acreage measured by GPS",
+       "text": "You are charged for the area mapped, and you get the map."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your acres",
+       "text": "Crops, acreage, field locations and the timing you expect."
+      },
+      {
+       "title": "Confirm rate and rota",
+       "text": "We agree a rate and where you sit in our plan."
+      },
+      {
+       "title": "Harvested and mapped",
+       "text": "We harvest, cart and send you the field maps and invoice."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add 2-3 quotes from growers with first name and area, and photos or video of your kit working local fields.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much do you charge?",
+       "text": "Rates are per acre or hectare, by crop and service. [Your rates or quoted per job]."
+      },
+      {
+       "title": "How do you decide the order of farms?",
+       "text": "By crop readiness, booking date and route. We keep you informed."
+      },
+      {
+       "title": "What if it rains on my day?",
+       "text": "We stop when conditions are not right and come back at the first chance."
+      },
+      {
+       "title": "Do you cart to my store or to a buyer?",
+       "text": "Either. Tell us where the crop goes."
+      },
+      {
+       "title": "How far do you travel?",
+       "text": "We work within [your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Book now and keep your options open",
+     "text": "No obligation until you confirm the rate. We reply [within 1 working day].",
+     "button": "Book my harvest"
+    },
+    {
+     "type": "form",
+     "heading": "Book your harvest slot",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my harvest",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_services.irrigation_services": [
+  {
+   "key": "site_survey",
+   "goal": "Book an irrigation site survey",
+   "title": "Irrigation that gets water where your crop needs it | [Your business]",
+   "description": "Design, installation and repair of drip, sprinkler and pivot irrigation for farms and orchards. Book a site survey and get a written proposal.",
+   "thanks": "Thanks. We will call you [within 1 working day] to arrange a site survey. Please have your water source details and a field map ready if you have them.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Even water across every row, without wasted pumping",
+     "text": "For growers, orchards and market gardens planning a new system or fixing an old one. We survey the site, then send a written proposal.",
+     "button": "Book my survey"
+    },
+    {
+     "type": "text",
+     "heading": "Dry patches, high bills and a system no one understands",
+     "text": "One end of the field floods while the other wilts. Pumps run longer than they should and the energy bill keeps rising.\n\nYour last installer has gone, there are no drawings, and every leak is a guess. You need a system designed for your soil, crop and water, and someone who can fix it."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Designed for your field",
+       "text": "We size pipes, emitters and pumps to your soil, slope, crop and water supply."
+      },
+      {
+       "title": "Lower pumping costs",
+       "text": "Correct pressure and zoning mean water and power go where they are needed."
+      },
+      {
+       "title": "Repairs and upgrades",
+       "text": "We fix leaks, replace worn parts and add controllers to systems you already have."
+      },
+      {
+       "title": "Drawings you keep",
+       "text": "You get a plan of the layout so anyone can maintain it later."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the survey",
+       "text": "Tell us your crop, area and water source."
+      },
+      {
+       "title": "Site visit and proposal",
+       "text": "We visit, test flow and pressure, and send a written design and price."
+      },
+      {
+       "title": "Installed and handed over",
+       "text": "We install, test every zone and show you how to run it."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add before and after photos of fields or orchards, and 2-3 quotes from growers with first name and area.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a system cost?",
+       "text": "It depends on area, crop and water source. Your proposal shows a full price before you agree."
+      },
+      {
+       "title": "Is the survey free?",
+       "text": "[Your survey fee or free survey policy]."
+      },
+      {
+       "title": "Can you work with my existing pump?",
+       "text": "Often yes. We test it during the survey and tell you honestly."
+      },
+      {
+       "title": "How long does installation take?",
+       "text": "Usually [your typical timeline], depending on size."
+      },
+      {
+       "title": "Do you offer servicing?",
+       "text": "Yes, [your service plan options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A survey tells you what you need, with no pressure to buy",
+     "text": "We reply [within 1 working day] to set a date.",
+     "button": "Book my survey"
+    },
+    {
+     "type": "form",
+     "heading": "Book your irrigation survey",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my survey",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_services.soil_testing": [
+  {
+   "key": "order_soil_test",
+   "goal": "Order a soil test",
+   "title": "Soil testing that tells you what your fields need | [Your business]",
+   "description": "Soil sampling and lab analysis for pH, nutrients and organic matter, with clear lime and fertiliser recommendations. Order a test for your fields.",
+   "thanks": "Thanks. We will confirm your fields and test package [within 1 working day] and arrange sampling or send you a sampling kit. Results usually follow in [your turnaround time].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Spend on fertiliser only where your soil needs it",
+     "text": "For farmers and growers who want field-by-field results they can act on. Order sampling or a kit, and get clear recommendations back.",
+     "button": "Order my soil test"
+    },
+    {
+     "type": "text",
+     "heading": "Fertiliser by habit costs money",
+     "text": "You spread the same rate every year because that is what has always been done. Some fields get too much, others not enough, and you cannot tell which.\n\nLab reports you have had before were columns of numbers with no explanation. You want to know what to put on, where, and how much."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Sampled properly",
+       "text": "We take cores on a set pattern or grid so the result reflects the whole field."
+      },
+      {
+       "title": "Results you can read",
+       "text": "pH, phosphate, potash, magnesium and organic matter shown against target ranges."
+      },
+      {
+       "title": "Clear recommendations",
+       "text": "Lime and fertiliser suggestions per field for the crop you plan to grow."
+      },
+      {
+       "title": "Maps if you want them",
+       "text": "Grid sampling can produce variable-rate maps for your spreader."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Order your test",
+       "text": "Tell us how many fields, the crop and whether you want sampling or a kit."
+      },
+      {
+       "title": "Sample and analyse",
+       "text": "We take the samples or you send them back, and the lab runs the tests."
+      },
+      {
+       "title": "Read and act",
+       "text": "You get results and recommendations, and we can talk them through."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add a sample report with client details removed and 2-3 quotes from growers with first name and area.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a test cost?",
+       "text": "Price is per sample, by test package: [your prices]."
+      },
+      {
+       "title": "How long do results take?",
+       "text": "Usually [your turnaround time] after the lab receives samples."
+      },
+      {
+       "title": "Can I take samples myself?",
+       "text": "Yes. We send a kit with instructions."
+      },
+      {
+       "title": "How often should I test?",
+       "text": "Many growers test each field every few years. We can advise for your rotation."
+      },
+      {
+       "title": "Which lab do you use?",
+       "text": "[Your lab and any accreditation it holds]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Order now, pay once you agree the package",
+     "text": "No obligation until we confirm your order. We reply [within 1 working day].",
+     "button": "Order my soil test"
+    },
+    {
+     "type": "form",
+     "heading": "Order your soil test",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Order my soil test",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_technology_agtech.aeroponics": [
+  {
+   "key": "system_quote",
+   "goal": "Get an aeroponic system quote",
+   "title": "Aeroponic growing systems sized for your crop and space | [Your business]",
+   "description": "Aeroponic towers and root-misting systems for leafy greens, herbs and seed potatoes. Tell us your space and crop, get a system design and quote.",
+   "thanks": "Thanks. We will review your space and crop and reply [within 1 working day] with questions or a first system outline. A full quote follows after a short call.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Grow more in less space, with roots fed by mist",
+     "text": "For growers, restaurants and farm start-ups planning indoor aeroponic production. Send your space and crop and get a system outline before you spend anything.",
+     "button": "Get my system quote"
+    },
+    {
+     "type": "text",
+     "heading": "Aeroponics looks simple until the nozzles clog",
+     "text": "A blocked mister or a pump failure can dry out roots fast, and many kits come with no plan for backup or cleaning. You only learn the weak points after losing a crop.\n\nSuppliers sell towers, not results. You need a system sized for your crop, your room and your power supply, with someone to call when it misbehaves."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Sized to your room",
+       "text": "We plan tower count, spacing, lighting and airflow from your floor plan."
+      },
+      {
+       "title": "Mist that keeps running",
+       "text": "Filtration, spare nozzles and pump backup are part of the design, with alerts if pressure drops."
+      },
+      {
+       "title": "Crop plans included",
+       "text": "Nutrient and misting cycles set for your chosen crop, adjustable as you learn."
+      },
+      {
+       "title": "Training for your team",
+       "text": "We show your staff daily checks, cleaning and harvest routines."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your space and crop",
+       "text": "Room size, power, water and what you want to grow."
+      },
+      {
+       "title": "Review the design",
+       "text": "We send a layout, equipment list and quote, and talk it through."
+      },
+      {
+       "title": "Install and first harvest",
+       "text": "We install, commission and support you through your first crop cycle."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add photos or video of systems you have installed, and 2-3 quotes from growers with first name and business type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a system cost?",
+       "text": "It depends on size and crop. Your quote lists every part and the installation cost."
+      },
+      {
+       "title": "What yields can I expect?",
+       "text": "That depends on crop, light and management. We will not promise a figure before seeing your set-up."
+      },
+      {
+       "title": "How much power does it use?",
+       "text": "We estimate power for pumps, lights and climate control in your quote."
+      },
+      {
+       "title": "Do you support after installation?",
+       "text": "Yes, [your support plan]."
+      },
+      {
+       "title": "Where do you install?",
+       "text": "[Your service area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A first outline costs you nothing",
+     "text": "No obligation until you approve a quote. We reply [within 1 working day].",
+     "button": "Get my system quote"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your growing space",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my system quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_technology_agtech.agricultural_biotechnology": [
+  {
+   "key": "project_enquiry",
+   "goal": "Discuss a research or trial project",
+   "title": "Crop and soil biotech solutions, tested on your terms | [Your business]",
+   "description": "Biological inputs, seed and plant science services for growers, seed companies and agri businesses. Tell us your challenge and discuss a trial.",
+   "thanks": "Thanks. A member of our technical team will reply [within 2 working days] to understand your goals and suggest whether a trial or lab project fits. Your details stay confidential.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Science you can test on your own fields first",
+     "text": "For seed companies, growers and agri businesses looking at biologicals, trait work or lab services. Start with a confidential conversation about your challenge.",
+     "button": "Discuss my project"
+    },
+    {
+     "type": "text",
+     "heading": "New biological products are hard to judge",
+     "text": "Every product claims results, but trial data is often from another climate, another soil and another crop. You are asked to trust it at full scale.\n\nAnd lab partners can be slow, vague on method and hard to reach once work begins. You need clear protocols, honest data and a team that explains what the results mean."
+    },
+    {
+     "type": "features",
+     "heading": "How we work",
+     "items": [
+      {
+       "title": "Trials designed with you",
+       "text": "We agree plots, controls and measurements before anything is applied."
+      },
+      {
+       "title": "Methods you can see",
+       "text": "Protocols and raw data are shared, not only a summary slide."
+      },
+      {
+       "title": "Regulatory awareness",
+       "text": "We flag the approvals your use may need in [your markets]."
+      },
+      {
+       "title": "Plain reporting",
+       "text": "Results explained in terms of your crop and your decisions."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us the challenge",
+       "text": "Crop, problem, region and what a good outcome looks like."
+      },
+      {
+       "title": "Agree a plan",
+       "text": "We propose a trial or lab scope, timeline and cost."
+      },
+      {
+       "title": "Run and report",
+       "text": "We carry out the work and share data and conclusions."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add summaries of published or shareable trial work, your [your qualifications], and quotes from partner organisations with their permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is our information confidential?",
+       "text": "Yes. We can sign [your NDA terms] before details are shared."
+      },
+      {
+       "title": "How long does a trial take?",
+       "text": "Field trials follow the crop season. Lab work is usually [your timeline]."
+      },
+      {
+       "title": "Can you promise a yield gain?",
+       "text": "No. Trials are designed to find out what works, not to confirm a promise."
+      },
+      {
+       "title": "What does a project cost?",
+       "text": "It depends on scope. You get a written proposal before any commitment."
+      },
+      {
+       "title": "Do you handle regulatory submissions?",
+       "text": "[Your regulatory support scope]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A first conversation is free and confidential",
+     "text": "No obligation. Our technical team replies [within 2 working days].",
+     "button": "Discuss my project"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your project",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Discuss my project",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_technology_agtech.agricultural_drones": [
+  {
+   "key": "drone_quote",
+   "goal": "Book a drone survey or spraying job",
+   "title": "Drone crop mapping and spot spraying for your fields | [Your business]",
+   "description": "Drone surveys for crop health, plant counts and drainage, plus drone spot spraying where ground rigs cannot go. Book a flight for your farm.",
+   "thanks": "Thanks. We will check airspace and weather for your location and reply [within 1 working day] with available flight dates and a price.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See every corner of your fields from the air",
+     "text": "For growers and estates who want crop health maps, plant counts or precise spraying on wet or steep ground. Book a flight and get your maps within days.",
+     "button": "Book my drone flight"
+    },
+    {
+     "type": "text",
+     "heading": "Walking the crop only shows you the edges",
+     "text": "Problems in the middle of a field stay hidden until the yield map shows them at harvest. By then it is too late to act.\n\nAnd some ground is simply too wet, steep or tight for a tractor sprayer. You need eyes and treatment where your machines cannot reach."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Crop health maps",
+       "text": "Multispectral imagery shows stressed areas so you can scout the right spots."
+      },
+      {
+       "title": "Plant counts and gaps",
+       "text": "Emergence counts help you decide early about re-drilling."
+      },
+      {
+       "title": "Spot spraying",
+       "text": "Treat patches of weeds or disease only, on ground a sprayer cannot cross, where [your permits] allow."
+      },
+      {
+       "title": "Flown by licensed pilots",
+       "text": "Flights planned and logged by pilots holding [your licences]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the flight",
+       "text": "Send fields, crop and what you want to find out or treat."
+      },
+      {
+       "title": "We fly",
+       "text": "We check airspace, fly the fields and process the data."
+      },
+      {
+       "title": "Get your maps",
+       "text": "You receive maps and a short summary, ready to share with your agronomist."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add sample maps with farm names removed, short video clips of flights, and 2-3 quotes from growers with first name and area.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a flight cost?",
+       "text": "Priced per hectare or per visit: [your rates]."
+      },
+      {
+       "title": "How soon do I get results?",
+       "text": "Usually [your turnaround] after the flight."
+      },
+      {
+       "title": "Is drone spraying allowed here?",
+       "text": "Rules vary by country and product. We only spray where [your permits] and local law allow."
+      },
+      {
+       "title": "What if the weather is bad?",
+       "text": "We reschedule to the next safe day at no extra charge."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "[Your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check dates now, decide later",
+     "text": "No obligation until you confirm. We reply [within 1 working day].",
+     "button": "Book my drone flight"
+    },
+    {
+     "type": "form",
+     "heading": "Book your drone flight",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my drone flight",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_technology_agtech.agricultural_robotics": [
+  {
+   "key": "book_demo",
+   "goal": "Book a robot demo on my farm",
+   "title": "Farm robots that take on the repetitive work | [Your business]",
+   "description": "Robots for weeding, picking, milking support or field scouting. Book a demo to see how one would work on your farm and your crop.",
+   "thanks": "Thanks. We will contact you [within 2 working days] to learn about your farm and plan a demo, either on your site or at [your demo location].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Fewer hours of hand weeding and picking, less hunting for labour",
+     "text": "For growers and livestock farms short on seasonal staff. Book a demo and see a robot working on a crop like yours before you decide.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Labour is harder to find every season",
+     "text": "You plan the season, then the workers do not arrive or leave mid-harvest. Hand weeding and picking eat the margin you hoped to keep.\n\nRobots promise to help, but you have seen glossy videos that never match your rows, your slopes or your weather. You want to see it work on your kind of farm."
+    },
+    {
+     "type": "features",
+     "heading": "What a demo shows you",
+     "items": [
+      {
+       "title": "Tested on your crop",
+       "text": "We demo on your rows or a similar crop, so you judge it on real ground."
+      },
+      {
+       "title": "Fits your layout",
+       "text": "We check row width, headlands, slopes and connectivity before proposing anything."
+      },
+      {
+       "title": "Your team trained",
+       "text": "Staff learn to set up, supervise and maintain the robot."
+      },
+      {
+       "title": "Support in season",
+       "text": "[Your support terms] when the robot needs attention."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the demo",
+       "text": "Tell us your crop, area and the job you want to automate."
+      },
+      {
+       "title": "See it work",
+       "text": "We run the robot on your site or a similar field."
+      },
+      {
+       "title": "Get your proposal",
+       "text": "You receive purchase or lease options and a rollout plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add video of robots working on client farms and 2-3 quotes from farm managers with first name and crop.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a robot cost?",
+       "text": "We offer [purchase, lease or service options]. You get a full cost picture after the demo."
+      },
+      {
+       "title": "Will it work on my slopes and soil?",
+       "text": "We check during the demo and tell you honestly if it will not."
+      },
+      {
+       "title": "Does it need internet?",
+       "text": "[Your connectivity requirements]."
+      },
+      {
+       "title": "What happens if it breaks down?",
+       "text": "[Your service and repair terms]."
+      },
+      {
+       "title": "How long until it pays back?",
+       "text": "That depends on your labour costs and crop. We work through it with your own figures."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Seeing it work costs you nothing",
+     "text": "No obligation after the demo. We reply [within 2 working days].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo on your farm",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_technology_agtech.automated_irrigation": [
+  {
+   "key": "controller_quote",
+   "goal": "Get an automated irrigation quote",
+   "title": "Irrigation that switches itself on when the soil needs it | [Your business]",
+   "description": "Soil sensors, smart controllers and remote valves that water by need, not by timer. Get a quote to automate your existing or new irrigation.",
+   "thanks": "Thanks. We will review your set-up and reply [within 1 working day] to arrange a call or visit. Please have details of your pumps, valves and zones handy.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Water only when the soil is dry, from your phone",
+     "text": "For growers with drip, sprinkler or pivot systems who are tired of manual valves and fixed timers. Add sensors and control to the system you already have.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Timers water in the rain",
+     "text": "A fixed schedule runs whether the soil is wet or dry. Fields get too much one week and too little the next, and someone has to drive out to open valves.\n\nWhen a pump trips at night, you find out in the morning from wilted plants. You need a system that waters by need and tells you when something is wrong."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Sensor-led watering",
+       "text": "Soil moisture probes trigger zones only when they reach your set point."
+      },
+      {
+       "title": "Control from anywhere",
+       "text": "Start, stop and check zones on your phone, without driving to the field."
+      },
+      {
+       "title": "Alerts on faults",
+       "text": "Low pressure, pump trips or leaks send you a message straight away."
+      },
+      {
+       "title": "Works with your kit",
+       "text": "We retrofit controllers to many existing valves and pumps."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your set-up",
+       "text": "Crop, area, zones, pumps and water source."
+      },
+      {
+       "title": "Get a design and quote",
+       "text": "We propose sensors, controllers and installation cost."
+      },
+      {
+       "title": "Installed and tuned",
+       "text": "We install, set thresholds with you and check results over the first weeks."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add screenshots of the control app with client data removed, and 2-3 quotes from growers with first name and crop.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you automate my current system?",
+       "text": "Often yes. We check your valves and pumps first."
+      },
+      {
+       "title": "Is there a monthly fee?",
+       "text": "[Your subscription or one-off pricing]."
+      },
+      {
+       "title": "What if the signal is weak?",
+       "text": "We test coverage and can use [your connectivity options]."
+      },
+      {
+       "title": "Will it save water?",
+       "text": "Many growers use less when watering by need, but results depend on your site. We will not promise a figure."
+      },
+      {
+       "title": "Where do you install?",
+       "text": "[Your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get the quote first, then decide",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Automate your irrigation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_technology_agtech.crop_monitoring": [
+  {
+   "key": "start_trial",
+   "goal": "Start a crop monitoring trial",
+   "title": "Spot crop problems before they spread | [Your business]",
+   "description": "Satellite, sensor and field scouting data in one view, with alerts when a field needs attention. Start a trial on your own fields.",
+   "thanks": "Thanks. We will set up a trial for the fields you listed and send login details [within 1 working day]. We will walk you through your first maps on a short call.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know which field needs you this week",
+     "text": "For growers and agronomists who cannot walk every field every week. Try monitoring on your own fields and see what it flags.",
+     "button": "Start my trial"
+    },
+    {
+     "type": "text",
+     "heading": "By the time you see it, it has spread",
+     "text": "Disease, pests or water stress often start in the middle of a field. You find them late, treat the whole field and still lose yield.\n\nAnd your data is everywhere: satellite images in one app, weather in another, scouting notes on paper. You need one place that tells you where to look."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Field alerts",
+       "text": "Changes in crop vigour trigger an alert so you scout the right spot."
+      },
+      {
+       "title": "Weather and disease risk",
+       "text": "Local weather and risk models in the same view as your fields."
+      },
+      {
+       "title": "Scouting notes with photos",
+       "text": "Your team logs findings in the field, pinned to the map."
+      },
+      {
+       "title": "Share with your agronomist",
+       "text": "Give advisers access to the same maps and notes."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your fields",
+       "text": "Field boundaries or a map, and your main crops."
+      },
+      {
+       "title": "Start the trial",
+       "text": "We load your fields and send your login."
+      },
+      {
+       "title": "Act on alerts",
+       "text": "See flagged areas, scout them and decide what to do."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add example field maps with names removed and 2-3 quotes from growers or agronomists with first name and region.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long is the trial?",
+       "text": "[Your trial length]. No card needed to start."
+      },
+      {
+       "title": "What does it cost after the trial?",
+       "text": "[Your pricing, for example per hectare per year]."
+      },
+      {
+       "title": "Do I need sensors?",
+       "text": "No. Satellite monitoring works without hardware. Sensors are optional."
+      },
+      {
+       "title": "Who owns my data?",
+       "text": "You do. [Your data policy]."
+      },
+      {
+       "title": "Does it work for my crop?",
+       "text": "Tell us the crop and we will confirm."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try it on your own fields first",
+     "text": "No obligation and no long contract to start. We reply [within 1 working day].",
+     "button": "Start my trial"
+    },
+    {
+     "type": "form",
+     "heading": "Start your crop monitoring trial",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Start my trial",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_technology_agtech.farm_management_software": [
+  {
+   "key": "book_demo",
+   "goal": "Book a farm software demo",
+   "title": "All your farm records, stock and costs in one place | [Your business]",
+   "description": "Farm management software for field records, livestock, inventory, labour and costs. Book a demo using your own farm as the example.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to book a demo time. Tell us your main enterprises and we will set the demo up around them.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Stop chasing paper and spreadsheets at month end",
+     "text": "For farm owners and managers who want field, stock, labour and cost records in one system. See it with your own farm set up in the demo.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Your records live in five places",
+     "text": "Spray records in a notebook, stock in a spreadsheet, invoices in an email inbox. When an inspector or the bank asks for figures, you lose a day pulling them together.\n\nSoftware you tried before was built for someone else's farm, took weeks to set up and nobody used it. You want something your team will actually fill in."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Field records in minutes",
+       "text": "Log spraying, fertiliser and drilling from your phone in the field."
+      },
+      {
+       "title": "Stock and inventory",
+       "text": "Track animals, feed, seed and chemicals with low-stock warnings."
+      },
+      {
+       "title": "Costs per field or enterprise",
+       "text": "See where money goes by field, crop or herd."
+      },
+      {
+       "title": "Ready for inspections",
+       "text": "Pull compliance reports for [your farm assurance schemes] when asked."
+      },
+      {
+       "title": "Set up with you",
+       "text": "We help load your fields, stock and starting figures."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the demo",
+       "text": "Tell us your enterprises and size."
+      },
+      {
+       "title": "See your own farm",
+       "text": "We walk you through the system set up for a farm like yours."
+      },
+      {
+       "title": "Go live",
+       "text": "Choose a plan and we help you load your data."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add 2-3 quotes from farm users with first name and farm type, and screenshots of real reports with data removed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "[Your pricing plans]. You see the price before you sign up."
+      },
+      {
+       "title": "Does it work offline?",
+       "text": "[Your offline capability]."
+      },
+      {
+       "title": "Can I import my spreadsheets?",
+       "text": "Yes, we help import fields, stock and opening balances."
+      },
+      {
+       "title": "How long to set up?",
+       "text": "Usually [your typical setup time]."
+      },
+      {
+       "title": "Can my staff use it?",
+       "text": "Yes. You control who sees and edits what."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A demo is free and you choose afterwards",
+     "text": "No obligation and no card needed. We reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book your farm software demo",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_technology_agtech.greenhouse_technology": [
+  {
+   "key": "site_assessment",
+   "goal": "Book a greenhouse assessment",
+   "title": "Greenhouse climate control that keeps your crop on track | [Your business]",
+   "description": "Climate control, screens, lighting and fertigation systems for commercial greenhouses. Book an assessment of your current or planned glasshouse.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to arrange an assessment visit. Share your crop, glasshouse size and current equipment if you can.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Steady climate, healthier plants and a lower energy bill",
+     "text": "For commercial greenhouse growers upgrading or building new. We assess your site and propose controls, screens and lighting that suit your crop.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Energy costs and climate swings eat your margin",
+     "text": "Heating bills climb, humidity spikes cause disease, and your old controller cannot keep up. You adjust vents by hand and hope.\n\nEquipment suppliers each sell their own box, and nothing talks to anything else. You need one plan that brings climate, water and light under control."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "One climate computer",
+       "text": "Heating, vents, screens and fans controlled together to your crop setpoints."
+      },
+      {
+       "title": "Energy screens and LED options",
+       "text": "We assess where screens and lighting would cut energy use for your crop."
+      },
+      {
+       "title": "Fertigation in the loop",
+       "text": "Water and nutrient dosing linked to light and climate."
+      },
+      {
+       "title": "Remote monitoring",
+       "text": "See conditions and alarms from your phone, day and night."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the assessment",
+       "text": "Tell us your crop, glasshouse size and current equipment."
+      },
+      {
+       "title": "Site visit and proposal",
+       "text": "We review your structure and systems and send a written plan and price."
+      },
+      {
+       "title": "Install and tune",
+       "text": "We install, commission and fine-tune settings through your first crop."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add photos of greenhouse projects, and 2-3 quotes from growers with first name and crop.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does an upgrade cost?",
+       "text": "It depends on size and scope. You get a full proposal before you commit."
+      },
+      {
+       "title": "Can you work with my existing equipment?",
+       "text": "Often yes. We check compatibility during the visit."
+      },
+      {
+       "title": "How much energy will I save?",
+       "text": "That depends on your structure, crop and fuel. We estimate it for your site rather than quote a general figure."
+      },
+      {
+       "title": "Do you install during a crop?",
+       "text": "We can plan work in stages to avoid disrupting production."
+      },
+      {
+       "title": "Where do you work?",
+       "text": "[Your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "An assessment shows you options with no pressure",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book your greenhouse assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_technology_agtech.hydroponics": [
+  {
+   "key": "system_quote",
+   "goal": "Get a hydroponic system quote",
+   "title": "Hydroponic systems built for commercial growing | [Your business]",
+   "description": "NFT, deep water and drip hydroponic systems for leafy greens, herbs, tomatoes and strawberries. Tell us your space and crop and get a quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] with a few questions about your space and crop, then send a system outline and quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Year-round harvests without soil",
+     "text": "For growers, farm start-ups and food businesses planning hydroponic production. Tell us your crop and space, get a system outline and quote.",
+     "button": "Get my system quote"
+    },
+    {
+     "type": "text",
+     "heading": "Hydroponics is easy to start and easy to get wrong",
+     "text": "A kit that suits a hobby grower will not hold up to daily harvests. Nutrient swings, root disease and pump failures can wipe out a crop.\n\nAnd it is hard to know which system fits your crop: NFT, deep water or drip. You need it sized and planned for the business you want to run."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "The right system for your crop",
+       "text": "NFT for greens, deep water for lettuce rafts, drip for fruiting crops, matched to what you sell."
+      },
+      {
+       "title": "Nutrient dosing under control",
+       "text": "pH and EC monitoring with automatic dosing options."
+      },
+      {
+       "title": "Built to be cleaned",
+       "text": "Layout planned so channels, tanks and lines are easy to clean between crops."
+      },
+      {
+       "title": "Start-up support",
+       "text": "Crop schedules and help through your first harvests."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your plans",
+       "text": "Space, crop, water source and harvest goals."
+      },
+      {
+       "title": "Review the outline",
+       "text": "We send a layout, equipment list and quote."
+      },
+      {
+       "title": "Install and grow",
+       "text": "We install, commission and support your first crop cycle."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add photos of systems you have built and 2-3 quotes from growers with first name and crop.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a system cost?",
+       "text": "It depends on size, crop and automation. Every part is listed in your quote."
+      },
+      {
+       "title": "Can I grow in a warehouse?",
+       "text": "Yes, with lighting and climate control. We include these in the plan if needed."
+      },
+      {
+       "title": "How much water does it use?",
+       "text": "Recirculating systems reuse water. We estimate use for your plan."
+      },
+      {
+       "title": "Do you supply nutrients and seeds?",
+       "text": "[Your supply options]."
+      },
+      {
+       "title": "Do you offer support after setup?",
+       "text": "Yes, [your support plan]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "An outline and quote cost you nothing",
+     "text": "No obligation until you approve. We reply [within 1 working day].",
+     "button": "Get my system quote"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your hydroponic plans",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my system quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_technology_agtech.precision_agriculture": [
+  {
+   "key": "farm_assessment",
+   "goal": "Book a precision farming assessment",
+   "title": "Put inputs only where each part of the field pays | [Your business]",
+   "description": "GPS guidance, yield mapping, variable-rate seeding and fertiliser for arable farms. Book an assessment using your own field data.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to book an assessment. If you have yield maps or soil data, have them ready to share.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Spend on seed and fertiliser where it brings a return",
+     "text": "For arable farms that want to use the GPS kit they already have, or add it. We look at your fields and data and show you where variable rates could help.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Your tractor has GPS and you use a fraction of it",
+     "text": "The terminal can do variable rate, section control and mapping, but nobody set it up. Yield maps sit on a USB stick in a drawer.\n\nMeanwhile you apply one rate across fields that clearly vary. You need someone to turn the data you have into a plan you can run."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Zones from your data",
+       "text": "We build management zones from yield maps, soil tests and imagery."
+      },
+      {
+       "title": "Variable-rate files ready to run",
+       "text": "Seed and fertiliser prescriptions in the format your terminal reads."
+      },
+      {
+       "title": "Guidance and section control set up",
+       "text": "We configure your kit so overlaps and misses drop."
+      },
+      {
+       "title": "Season review",
+       "text": "After harvest we compare results by zone with you."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the assessment",
+       "text": "Tell us your fields, crops and kit."
+      },
+      {
+       "title": "Data review and plan",
+       "text": "We review your data and propose zones and rates."
+      },
+      {
+       "title": "Run and review",
+       "text": "You apply the plan and we review the results with you after harvest."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add example zone maps with farm names removed, and 2-3 quotes from growers with first name and area.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need new equipment?",
+       "text": "Often not. We check what your current terminal and implements can do."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "[Your pricing, for example per hectare or per season]."
+      },
+      {
+       "title": "I have no yield data. Can you help?",
+       "text": "Yes, we can start from soil sampling and satellite imagery."
+      },
+      {
+       "title": "Will it raise my yields?",
+       "text": "Results vary by field and season. We focus on matching inputs to each zone and reviewing the results honestly."
+      },
+      {
+       "title": "What area do you cover?",
+       "text": "[Your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "An assessment costs you nothing to ask for",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book your precision farming assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_technology_agtech.smart_farming": [
+  {
+   "key": "book_demo",
+   "goal": "Book a smart farm walkthrough",
+   "title": "Sensors, cameras and alerts across your whole farm | [Your business]",
+   "description": "Connect water troughs, tanks, gates, weather stations and livestock sensors into one dashboard with alerts. Book a walkthrough for your farm.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to understand your farm and book a walkthrough. Tell us which checks take up most of your time.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Check tanks, troughs and gates without driving round the farm",
+     "text": "For livestock and mixed farms spread over many sites. Put sensors on the checks you do every day and get an alert only when something needs you.",
+     "button": "Book my walkthrough"
+    },
+    {
+     "type": "text",
+     "heading": "Daily checks take hours of driving",
+     "text": "You drive to every trough, tank and gate to see if all is well, most days it is, and the one day it is not you find out too late.\n\nSmart farm kits exist, but each one has its own app and none covers the whole farm. You need one view and alerts you can trust."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Water and tank levels",
+       "text": "Know when a trough is empty or a tank is low before animals suffer."
+      },
+      {
+       "title": "Gate and fence alerts",
+       "text": "Get a message if a gate is left open or an electric fence goes down."
+      },
+      {
+       "title": "Local weather",
+       "text": "A farm weather station for rainfall, wind and frost on your own land."
+      },
+      {
+       "title": "One dashboard",
+       "text": "All sensors on one screen with alerts to the right person."
+      },
+      {
+       "title": "Coverage for remote land",
+       "text": "[Your network options] for sites with no mobile signal."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the walkthrough",
+       "text": "Tell us your farm size, sites and the checks you do most."
+      },
+      {
+       "title": "Plan the sensors",
+       "text": "We map where sensors go and send a quote."
+      },
+      {
+       "title": "Install and alert",
+       "text": "We install, set alerts and train your team."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add photos of installed sensors on client farms and 2-3 quotes from farmers with first name and farm type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "Sensors and subscription are priced per site: [your pricing]."
+      },
+      {
+       "title": "What if I have no mobile signal?",
+       "text": "We check coverage and use [your network options]."
+      },
+      {
+       "title": "Can I add more sensors later?",
+       "text": "Yes. Start with the checks that matter most and grow from there."
+      },
+      {
+       "title": "Who maintains the sensors?",
+       "text": "[Your maintenance terms, for example battery life and replacement]."
+      },
+      {
+       "title": "Which area do you install in?",
+       "text": "[Your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A walkthrough costs nothing and commits you to nothing",
+     "text": "We reply [within 1 working day].",
+     "button": "Book my walkthrough"
+    },
+    {
+     "type": "form",
+     "heading": "Book your smart farm walkthrough",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my walkthrough",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_technology_agtech.soil_analytics": [
+  {
+   "key": "soil_report",
+   "goal": "Request a soil analytics report",
+   "title": "Soil data turned into decisions for every field | [Your business]",
+   "description": "Soil sensing, carbon and nutrient mapping, with field-by-field insight for growers, agronomists and land managers. Request a sample report.",
+   "thanks": "Thanks. We will send a sample report and set up a call [within 1 working day] to understand your fields and goals.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Understand your soil field by field, not by guesswork",
+     "text": "For growers, agronomists and land managers who want soil carbon, nutrients and structure mapped and explained. Start with a sample report.",
+     "button": "Get my sample report"
+    },
+    {
+     "type": "text",
+     "heading": "A few soil samples cannot describe a whole field",
+     "text": "Results are averaged over large areas, so you miss the poor patches and over-treat the good ones.\n\nAnd when buyers or schemes ask about soil carbon or soil health, you have no consistent data to show. You need measurements that are repeatable and easy to read."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "High-resolution soil maps",
+       "text": "Sensor scans and targeted sampling show variation across each field."
+      },
+      {
+       "title": "Carbon and organic matter tracked",
+       "text": "Baseline and repeat measurements using [your measurement method]."
+      },
+      {
+       "title": "Nutrient and pH zones",
+       "text": "Maps your spreader or agronomist can use straight away."
+      },
+      {
+       "title": "Reports for buyers and schemes",
+       "text": "Clear summaries for [your target schemes or buyer programmes]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the report",
+       "text": "Tell us your fields, area and goals."
+      },
+      {
+       "title": "Scan and sample",
+       "text": "We scan the fields and take targeted samples."
+      },
+      {
+       "title": "Get your maps",
+       "text": "You receive maps, data files and a plain-language summary."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add a sample map with client details removed, [your lab or method accreditation], and quotes from growers or agronomists with first name.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "Per hectare by service: [your pricing]."
+      },
+      {
+       "title": "How accurate are the maps?",
+       "text": "Accuracy depends on soil and method. We explain the method and its limits in every report."
+      },
+      {
+       "title": "Can you measure soil carbon for credits?",
+       "text": "We can provide data. Whether it qualifies depends on [the scheme rules]."
+      },
+      {
+       "title": "When can you scan?",
+       "text": "Best when soil conditions allow, often [your typical scanning windows]."
+      },
+      {
+       "title": "What area do you cover?",
+       "text": "[Your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See a report before you commit",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my sample report"
+    },
+    {
+     "type": "form",
+     "heading": "Request your sample soil report",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my sample report",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.agricultural_technology_agtech.vertical_farming": [
+  {
+   "key": "supply_enquiry",
+   "goal": "Request a produce supply quote",
+   "title": "Fresh greens grown indoors, delivered on a fixed schedule | [Your business]",
+   "description": "Locally grown leafy greens, herbs and microgreens from our vertical farm, for restaurants, grocers and caterers. Request a supply quote and samples.",
+   "thanks": "Thanks. We will reply [within 1 working day] with our current crop list and to arrange samples. Tell us the products and weekly volumes you need.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Consistent greens every week, whatever the weather outside",
+     "text": "For chefs, grocers and caterers who need fresh, clean leaves on a reliable schedule. Ask for a supply quote and samples.",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "text",
+     "heading": "Imported greens arrive tired and prices jump",
+     "text": "Leaves travel for days, wilt fast and get thrown out. When weather hits a growing region, supply shrinks and prices go up overnight.\n\nYou need greens that arrive fresh, keep longer in your cold room and come in the same quality every week."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Harvested close to delivery",
+       "text": "We cut to order and deliver within [your harvest-to-delivery time]."
+      },
+      {
+       "title": "Same spec every week",
+       "text": "Indoor growing keeps size, taste and colour steady across the year."
+      },
+      {
+       "title": "Clean leaves",
+       "text": "Grown indoors without soil, so less washing and trimming in your kitchen."
+      },
+      {
+       "title": "Standing orders",
+       "text": "Set weekly volumes and adjust when your menu changes."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your needs",
+       "text": "Products, weekly volumes and delivery days."
+      },
+      {
+       "title": "Taste the samples",
+       "text": "We send or drop off samples and a price list."
+      },
+      {
+       "title": "Start your standing order",
+       "text": "Regular deliveries on your chosen days."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add quotes from chefs or store buyers with first name and venue type, photos of your growing rooms, and your food safety registration.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What do you grow?",
+       "text": "Our current range is [your crop list]. We can discuss custom crops."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Prices depend on product and volume. Your quote shows them per unit."
+      },
+      {
+       "title": "Is there a minimum order?",
+       "text": "[Your minimum order]."
+      },
+      {
+       "title": "Where do you deliver?",
+       "text": "[Your delivery area and days]."
+      },
+      {
+       "title": "Is your produce organic?",
+       "text": "Only state certifications you actually hold: [your certifications or none]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try the samples before you order",
+     "text": "No obligation and no contract to start. We reply [within 1 working day].",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "form",
+     "heading": "Request your supply quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my supply quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.animal_feed_production": [
+  {
+   "key": "feed_quote",
+   "goal": "Get a feed price for my herd or flock",
+   "title": "Livestock feed made to your ration, delivered to your farm | [Your business]",
+   "description": "Compound feed, blends and minerals for cattle, sheep, pigs and poultry, made to spec and delivered in bulk or bags. Get a price for your ration.",
+   "thanks": "Thanks. Our feed team will contact you [within 1 working day] to confirm your animals, ration and volumes, and send a delivered price.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Feed your animals the same ration every load, delivered on time",
+     "text": "For livestock farms buying feed by the tonne. Tell us your stock and current ration and get a delivered price, bulk or bagged.",
+     "button": "Get my feed price"
+    },
+    {
+     "type": "text",
+     "heading": "Feed is your biggest bill and the hardest to compare",
+     "text": "Prices change without warning, specs vary between loads, and the rep who knew your farm has moved on. You cannot tell if a drop in yield is the feed or something else.\n\nAnd when the bin is empty, a late delivery means a scramble. You need consistent feed, clear specs and a lorry that comes when booked."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Made to your spec",
+       "text": "Rations formulated for your stock and forage, with [your nutritionist support]."
+      },
+      {
+       "title": "Analysis on every product",
+       "text": "A spec sheet with protein, energy and minerals so you know what you are feeding."
+      },
+      {
+       "title": "Bulk or bagged",
+       "text": "Blower lorry delivery to bins, or bags on pallets for smaller sites."
+      },
+      {
+       "title": "Delivery you can plan",
+       "text": "Regular delivery days and reminders before your bin runs low."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your stock",
+       "text": "Species, numbers, current ration and monthly tonnage."
+      },
+      {
+       "title": "Get a delivered price",
+       "text": "We send a spec and price per tonne including delivery."
+      },
+      {
+       "title": "First load delivered",
+       "text": "We deliver on your chosen day and review results with you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add 2-3 quotes from livestock farmers with first name and farm type, and your feed safety registration as required.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is feed priced?",
+       "text": "Per tonne by product and volume, delivered. Raw material prices move, so we explain how long a price holds."
+      },
+      {
+       "title": "What is the minimum order?",
+       "text": "[Your minimum bulk and bagged order]."
+      },
+      {
+       "title": "Can you match my current feed?",
+       "text": "Send us the label or spec and we will propose a match."
+      },
+      {
+       "title": "How quickly can you deliver?",
+       "text": "Usually [your lead time]."
+      },
+      {
+       "title": "Do you deliver to my area?",
+       "text": "We deliver across [your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get the price now, order when it suits",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my feed price"
+    },
+    {
+     "type": "form",
+     "heading": "Get a delivered feed price",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my feed price",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.beef_production": [
+  {
+   "key": "order_beef",
+   "goal": "Order a beef box or half carcass",
+   "title": "Grass-fed beef from our farm to your freezer | [Your business]",
+   "description": "Beef boxes, quarters and half carcasses from cattle raised on our farm, butchered and packed to order. Reserve your share from the next batch.",
+   "thanks": "Thanks. We have noted your order request. We will confirm the cut list, weight range, price and collection or delivery date [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know exactly where your beef comes from",
+     "text": "For families and food lovers who want farm-raised beef, hung and cut properly. Reserve a box or a share from our next batch.",
+     "button": "Reserve my beef"
+    },
+    {
+     "type": "text",
+     "heading": "Supermarket beef tells you little",
+     "text": "You do not know the breed, the farm or how long it was hung. Steaks shrink in the pan and taste of very little.\n\nBuying direct from a farm sounds good, but you are not sure how much freezer space you need or what cuts you will get. We make that simple."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Raised on our land",
+       "text": "Cattle reared on [your farm and grazing system], with the breed named on every box."
+      },
+      {
+       "title": "Hung for flavour",
+       "text": "Beef dry-aged for [your hanging time] before cutting."
+      },
+      {
+       "title": "Cut the way you cook",
+       "text": "Choose steaks, joints, mince and stewing cuts, labelled and vacuum packed."
+      },
+      {
+       "title": "Sizes for any freezer",
+       "text": "Small boxes up to half carcass, with the freezer space each one needs."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Reserve your share",
+       "text": "Choose a box size and tell us your cut preferences."
+      },
+      {
+       "title": "Confirm and pay",
+       "text": "We confirm weight, price and date for your batch."
+      },
+      {
+       "title": "Collect or receive",
+       "text": "Collect from the farm or get it delivered, frozen or chilled."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add photos of your cattle and cuts, and 2-3 quotes from customers with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "Priced per kilo or per box: [your prices]."
+      },
+      {
+       "title": "How much freezer space do I need?",
+       "text": "Roughly [your guide per box size]."
+      },
+      {
+       "title": "When is the next batch?",
+       "text": "Our next batch is [your date]. Reservations are filled in order."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "We deliver within [your area] or you can collect from the farm."
+      },
+      {
+       "title": "Can I choose my cuts?",
+       "text": "Yes, within what each part of the animal gives."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Reserve now, pay when we confirm",
+     "text": "No payment until your order is confirmed. We reply [within 1 working day].",
+     "button": "Reserve my beef"
+    },
+    {
+     "type": "form",
+     "heading": "Reserve your beef",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Reserve my beef",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.beekeeping_and_honey_production": [
+  {
+   "key": "honey_order",
+   "goal": "Order honey or book pollination hives",
+   "title": "Raw local honey and pollination hives | [Your business]",
+   "description": "Raw honey from our own hives, by the jar or in bulk for shops, plus hives placed on farms and orchards for pollination. Send an order or enquiry.",
+   "thanks": "Thanks. We will reply [within 1 working day] with current honey availability and prices, or to discuss hive numbers and dates for pollination.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Honey from hives you can visit, not a blend from far away",
+     "text": "For households, shops and growers. Order raw local honey by the jar or case, or book hives for your crop's flowering.",
+     "button": "Send my order"
+    },
+    {
+     "type": "text",
+     "heading": "Most honey on the shelf is a blend",
+     "text": "You cannot tell where it came from, which flowers the bees worked, or whether it was heated and filtered until the flavour went.\n\nGrowers have a different problem: hives arrive late for bloom, or not at all. Either way, you want honey and bees from someone you can actually talk to."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Raw and lightly strained",
+       "text": "Our honey is [your processing, for example cold extracted and lightly strained]."
+      },
+      {
+       "title": "Named by season and place",
+       "text": "Each batch shows where the hives were and the main forage."
+      },
+      {
+       "title": "Trade cases for shops",
+       "text": "Labelled jars by the case with [your trade terms]."
+      },
+      {
+       "title": "Pollination hives on time",
+       "text": "Strong colonies placed before flowering and removed after."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your order or enquiry",
+       "text": "Jars, cases or hive numbers and dates."
+      },
+      {
+       "title": "Get availability and price",
+       "text": "We confirm stock or hive dates and the cost."
+      },
+      {
+       "title": "Delivered or placed",
+       "text": "We deliver honey or move hives onto your land."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add photos of your apiaries and jars, and 2-3 quotes from customers or growers with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is your honey?",
+       "text": "[Your prices per jar and per case]."
+      },
+      {
+       "title": "Why has my honey set?",
+       "text": "Raw honey often crystallises naturally. Stand the jar in warm water to soften it."
+      },
+      {
+       "title": "How many hives do I need?",
+       "text": "It depends on crop and area. We advise based on your orchard or field."
+      },
+      {
+       "title": "Is honey safe for babies?",
+       "text": "Honey is not recommended for children under one year old."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "Within [your area], or collect from [your location]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, nothing to pay until we confirm",
+     "text": "We reply [within 1 working day].",
+     "button": "Send my order"
+    },
+    {
+     "type": "form",
+     "heading": "Order honey or book hives",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Send my order",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.camel_farming": [
+  {
+   "key": "camel_enquiry",
+   "goal": "Enquire about camel milk or animals",
+   "title": "Fresh camel milk and well-kept camels | [Your business]",
+   "description": "Camel milk, dairy products and breeding or riding camels from our herd. Ask about supply, prices and visiting the farm.",
+   "thanks": "Thanks. We will reply [within 1 working day] with availability and prices for what you asked about. Animal viewings can be arranged by appointment.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Camel milk and animals from a herd you can see",
+     "text": "For families, shops and buyers looking for fresh camel milk or healthy breeding and riding camels. Ask about supply or animals today.",
+     "button": "Ask about supply"
+    },
+    {
+     "type": "text",
+     "heading": "Good camel milk is hard to find fresh",
+     "text": "Much of what is sold is frozen, of unclear origin, or arrives with a short shelf life. Shops struggle to get a steady supply.\n\nBuying a camel is a bigger decision: you want to know its health history, temperament and lineage before you pay. You need a herd owner who answers questions openly."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Milked and chilled on site",
+       "text": "Milk handled under [your hygiene and cold chain standards]."
+      },
+      {
+       "title": "Regular supply for shops",
+       "text": "Weekly volumes agreed in advance, with delivery days set."
+      },
+      {
+       "title": "Animals with records",
+       "text": "Breeding, health and vaccination records shared for every camel sold."
+      },
+      {
+       "title": "Visits welcome",
+       "text": "See the herd and the milking area before you buy."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your enquiry",
+       "text": "Milk, products or animals, and the quantity you need."
+      },
+      {
+       "title": "Get prices and options",
+       "text": "We share availability, prices and a visit time if you want one."
+      },
+      {
+       "title": "Supply or handover",
+       "text": "Regular milk delivery or animal handover with records."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add photos of your herd and milking area, and 2-3 quotes from customers with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is camel milk?",
+       "text": "[Your prices per litre and per product]."
+      },
+      {
+       "title": "How long does it keep?",
+       "text": "Fresh milk keeps [your shelf life] when chilled."
+      },
+      {
+       "title": "Can I visit before buying an animal?",
+       "text": "Yes, by appointment."
+      },
+      {
+       "title": "Do you transport animals?",
+       "text": "[Your transport terms]."
+      },
+      {
+       "title": "Are there health claims for camel milk?",
+       "text": "We sell it as a food. For health questions, please speak to your doctor."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide after you see the herd",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Ask about supply"
+    },
+    {
+     "type": "form",
+     "heading": "Ask about camel milk or animals",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Ask about supply",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.cattle_farming": [
+  {
+   "key": "buy_cattle",
+   "goal": "Request cattle for sale",
+   "title": "Store cattle and breeding stock from a known herd | [Your business]",
+   "description": "Store cattle, heifers and bulls from our herd, with health records and known breeding. Tell us what you are looking for and we will match animals.",
+   "thanks": "Thanks. We will check current stock against your request and reply [within 1 working day] with available animals, weights and prices, and a viewing time.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Cattle that settle in and grow, with records to prove their history",
+     "text": "For farmers buying store cattle, replacement heifers or bulls. Tell us what you need and we offer animals off our own farm with full records.",
+     "button": "Find my cattle"
+    },
+    {
+     "type": "text",
+     "heading": "Buying through the ring is a gamble",
+     "text": "You know little about how the animals were reared, what they were vaccinated against, or why they were sold. Mixing groups from many farms brings disease risk home.\n\nAnd transport and market days add stress that sets cattle back. Buying direct from one herd with records takes much of that risk away."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "One herd, one health status",
+       "text": "Animals come from a single herd with [your herd health scheme] status."
+      },
+      {
+       "title": "Records with every animal",
+       "text": "Breed, age, weights, vaccinations and treatments shared before sale."
+      },
+      {
+       "title": "Matched to your system",
+       "text": "We suggest animals that suit your grazing, housing and target finish."
+      },
+      {
+       "title": "Direct delivery",
+       "text": "We can arrange haulage to your farm with [your transport terms]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us what you need",
+       "text": "Type, breed, number, weight range and when."
+      },
+      {
+       "title": "View the animals",
+       "text": "We share details and you can see them on farm."
+      },
+      {
+       "title": "Agree and deliver",
+       "text": "Agree a price, and we arrange movement and paperwork."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add 2-3 quotes from buyers with first name and area, and photos of your cattle at grass and in the shed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How are prices set?",
+       "text": "By animal type and weight, with reference to [your pricing basis]."
+      },
+      {
+       "title": "Can I view before buying?",
+       "text": "Yes, viewings are by appointment."
+      },
+      {
+       "title": "What records do you give?",
+       "text": "[Your records list, for example passports, vaccinations and weights]."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "We can arrange haulage within [your area]."
+      },
+      {
+       "title": "Can I reserve animals ahead?",
+       "text": "Yes, we can hold animals with [your reservation terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, buy only when you have seen them",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Find my cattle"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us what cattle you need",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Find my cattle",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.chicken_farming": [
+  {
+   "key": "egg_supply",
+   "goal": "Set up a regular egg or chicken order",
+   "title": "Fresh eggs and free-range chicken, straight from our farm | [Your business]",
+   "description": "Free-range eggs and whole or portioned chicken for households, shops, cafes and caterers. Set up a regular order from the farm.",
+   "thanks": "Thanks. We will reply [within 1 working day] with our price list, delivery days and minimum order, and confirm your first delivery.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Eggs laid this week and chicken you can trace",
+     "text": "For households, shops, cafes and caterers who want farm-fresh eggs and chicken on a steady schedule. Set up your order in minutes.",
+     "button": "Start my order"
+    },
+    {
+     "type": "text",
+     "heading": "Fresh should mean days, not weeks",
+     "text": "Shop eggs can be weeks old by the time you crack them, and chicken has travelled through several hands. You rarely know how the birds lived.\n\nCafes and shops also struggle with supply that runs out at the worst time. A local farm with a fixed delivery day solves both."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Laid and packed fresh",
+       "text": "Eggs collected daily, graded and dated before delivery."
+      },
+      {
+       "title": "Birds that roam",
+       "text": "Hens kept [your housing and range system], shown openly on the farm."
+      },
+      {
+       "title": "Fixed delivery day",
+       "text": "Same day each week, with easy changes by message."
+      },
+      {
+       "title": "Trade and home sizes",
+       "text": "Trays for kitchens, boxes for homes, and chicken whole or portioned."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us what you need",
+       "text": "Eggs, chicken, quantities and how often."
+      },
+      {
+       "title": "Confirm your order",
+       "text": "We send prices and your delivery day."
+      },
+      {
+       "title": "Receive each week",
+       "text": "Fresh eggs and chicken delivered on schedule."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add photos of your hens outdoors, quotes from customers or cafe owners with first name and town, and any scheme you are part of.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much do eggs and chicken cost?",
+       "text": "[Your price list]."
+      },
+      {
+       "title": "Is there a minimum order?",
+       "text": "[Your minimum for home and trade]."
+      },
+      {
+       "title": "Where do you deliver?",
+       "text": "[Your delivery area and days]."
+      },
+      {
+       "title": "Can I pause my order?",
+       "text": "Yes, tell us [your notice period] before delivery."
+      },
+      {
+       "title": "Are your birds free range?",
+       "text": "[Describe your system honestly, and any certification you actually hold]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start small and change any time",
+     "text": "No contract. We reply [within 1 working day].",
+     "button": "Start my order"
+    },
+    {
+     "type": "form",
+     "heading": "Set up your egg and chicken order",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Start my order",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.dairy_farming": [
+  {
+   "key": "milk_supply",
+   "goal": "Request a dairy supply quote",
+   "title": "Farm-fresh milk, cream and dairy for your business | [Your business]",
+   "description": "Milk, cream, butter and cheese from our own herd, supplied to cafes, shops, schools and processors. Request a supply quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] with our product list, delivery days and prices for the volumes you need.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Milk from one herd, delivered fresh to your door",
+     "text": "For cafes, shops, schools and food makers who want consistent local milk and dairy. Tell us your weekly volume and get a supply quote.",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "text",
+     "heading": "Big dairy suppliers do not care about small orders",
+     "text": "Your order is too small to matter, deliveries change at short notice, and nobody can tell you where the milk came from.\n\nBaristas notice when milk foams differently week to week. Customers ask if it is local. A farm supplier answers both."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Milk from our own cows",
+       "text": "Every litre comes from [your herd and farm], with traceable batches."
+      },
+      {
+       "title": "Cream, butter and cheese too",
+       "text": "One supplier for [your product range]."
+      },
+      {
+       "title": "Delivered chilled",
+       "text": "Cold-chain delivery on set days."
+      },
+      {
+       "title": "Easy weekly changes",
+       "text": "Adjust volumes by message before [your cut-off]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your volumes",
+       "text": "Products, weekly quantities and delivery days."
+      },
+      {
+       "title": "Get your quote",
+       "text": "We send prices and a sample delivery."
+      },
+      {
+       "title": "Regular supply",
+       "text": "Chilled deliveries on your days."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add quotes from cafe or shop owners with first name and venue type, herd photos, and your dairy hygiene registration.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "Prices by product and volume: [your price list]."
+      },
+      {
+       "title": "Is your milk pasteurised?",
+       "text": "[Your processing, for example pasteurised and non-homogenised]."
+      },
+      {
+       "title": "Where do you deliver?",
+       "text": "[Your delivery area and days]."
+      },
+      {
+       "title": "Is there a minimum order?",
+       "text": "[Your minimum order]."
+      },
+      {
+       "title": "Can I try it first?",
+       "text": "Yes, ask for a sample delivery."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try a sample before committing",
+     "text": "No long contract to start. We reply [within 1 working day].",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "form",
+     "heading": "Request your dairy supply quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my supply quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.duck_farming": [
+  {
+   "key": "duck_order",
+   "goal": "Order ducks or duck eggs",
+   "title": "Farm-raised duck and duck eggs for kitchens and homes | [Your business]",
+   "description": "Whole ducks, breasts, legs and fresh duck eggs for restaurants, butchers and home cooks. Order from the farm for collection or delivery.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm availability, weights and price, and set a collection or delivery date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Duck with proper flavour and eggs that bake beautifully",
+     "text": "For chefs, butchers and home cooks who want farm-raised duck and fresh duck eggs. Order whole birds, portions or eggs.",
+     "button": "Order my duck"
+    },
+    {
+     "type": "text",
+     "heading": "Good duck is hard to source",
+     "text": "Most duck is imported frozen, with little information on breed or rearing. Duck eggs disappear from shop shelves for weeks.\n\nRestaurants need consistent bird weights and reliable delivery to keep duck on the menu. You need a farm that plans supply with you."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Breed and rearing named",
+       "text": "Birds are [your breed] reared [your system]."
+      },
+      {
+       "title": "Consistent weights",
+       "text": "Whole birds graded by weight so portions stay steady."
+      },
+      {
+       "title": "Portions for kitchens",
+       "text": "Breasts, legs and fat packed separately for trade."
+      },
+      {
+       "title": "Fresh eggs weekly",
+       "text": "Duck eggs collected daily, dated and packed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your order",
+       "text": "Birds, portions or eggs, and quantities."
+      },
+      {
+       "title": "Confirm the details",
+       "text": "We confirm weights, price and date."
+      },
+      {
+       "title": "Collect or receive",
+       "text": "Collect from the farm or get it delivered chilled."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add quotes from chefs or customers with first name and town, and photos of your birds and produce.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a duck cost?",
+       "text": "[Your prices per bird or per kilo]."
+      },
+      {
+       "title": "Do you supply restaurants regularly?",
+       "text": "Yes, with standing orders on set days."
+      },
+      {
+       "title": "Are duck eggs good for baking?",
+       "text": "Many bakers like them for their larger yolks. Adjust recipes for their size."
+      },
+      {
+       "title": "Where do you deliver?",
+       "text": "[Your delivery area]."
+      },
+      {
+       "title": "How far ahead should I order for holidays?",
+       "text": "Please order by [your holiday cut-off]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Order now, pay when we confirm",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Order my duck"
+    },
+    {
+     "type": "form",
+     "heading": "Order ducks or duck eggs",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Order my duck",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.goat_farming": [
+  {
+   "key": "goat_enquiry",
+   "goal": "Enquire about goats, milk or meat",
+   "title": "Goats, goat milk and goat meat from our farm | [Your business]",
+   "description": "Breeding goats, kids, fresh goat milk and goat meat from our herd. Ask about animals, supply or a farm visit.",
+   "thanks": "Thanks. We will reply [within 1 working day] with availability and prices for what you asked about, and a visit time if you would like one.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Healthy goats and goat produce from a herd you can meet",
+     "text": "For smallholders buying breeding stock, and households or shops wanting goat milk or meat. Ask what is available now.",
+     "button": "Ask what is available"
+    },
+    {
+     "type": "text",
+     "heading": "Buying goats online is risky",
+     "text": "Photos look fine, then the animal arrives thin, untested or not the breed you were promised. Some sellers disappear after payment.\n\nGoat milk and meat are also hard to find from a known source. You want a herd owner who shares records and lets you visit."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Health records shared",
+       "text": "Testing, vaccination and worming history for every goat sold."
+      },
+      {
+       "title": "Breeds named honestly",
+       "text": "[Your breeds], with parentage where known."
+      },
+      {
+       "title": "Fresh milk and meat",
+       "text": "Milk and cuts from our own herd, [your processing]."
+      },
+      {
+       "title": "Starter advice",
+       "text": "New goat keepers get advice on housing, feeding and handling."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your enquiry",
+       "text": "Animals, milk or meat, and how much you need."
+      },
+      {
+       "title": "See and choose",
+       "text": "We share details and you can visit the herd."
+      },
+      {
+       "title": "Take them home",
+       "text": "Collect animals or receive produce with records."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add photos of your herd and 2-3 quotes from buyers with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much are your goats?",
+       "text": "[Your prices by age and type]."
+      },
+      {
+       "title": "Can I visit first?",
+       "text": "Yes, by appointment."
+      },
+      {
+       "title": "Do you deliver animals?",
+       "text": "[Your transport terms]."
+      },
+      {
+       "title": "Is your milk raw or pasteurised?",
+       "text": "[Your processing, following local rules]."
+      },
+      {
+       "title": "Do I need to register my goats?",
+       "text": "Rules depend on your country. We can point you to [your local registration body]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide after you visit",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Ask what is available"
+    },
+    {
+     "type": "form",
+     "heading": "Ask about goats, milk or meat",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Ask what is available",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.horse_breeding": [
+  {
+   "key": "foal_enquiry",
+   "goal": "Enquire about a horse or stud service",
+   "title": "Well-bred foals, young horses and stud services | [Your business]",
+   "description": "Foals and young horses for sale, plus stallion services for mare owners. Ask about available horses, bloodlines and booking your mare.",
+   "thanks": "Thanks. We will reply [within 1 working day] with details on the horses or stud service you asked about, and offer a time to visit.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A well-bred horse with a known start in life",
+     "text": "For riders, breeders and mare owners. See our young horses or book your mare to our stallion, with bloodlines and records shared.",
+     "button": "Ask about a horse"
+    },
+    {
+     "type": "text",
+     "heading": "Buying a young horse is a leap of faith",
+     "text": "Videos hide a lot. You worry about temperament, soundness and whether the breeding is what the seller says.\n\nMare owners face a different worry: clear stud terms, good handling and honest advice on the match. You need a breeder who is open about all of it."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Bloodlines on paper",
+       "text": "Pedigrees and registrations shared for every horse."
+      },
+      {
+       "title": "Handled from birth",
+       "text": "Young horses handled daily, used to [your handling routine]."
+      },
+      {
+       "title": "Clear stud terms",
+       "text": "Stud fee, live foal terms and mare care written before you book: [your terms]."
+      },
+      {
+       "title": "Vetting welcome",
+       "text": "Bring your own vet for a pre-purchase exam."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your enquiry",
+       "text": "Tell us what you are looking for or about your mare."
+      },
+      {
+       "title": "Visit the stud",
+       "text": "See horses in person and ask your questions."
+      },
+      {
+       "title": "Agree and plan",
+       "text": "Agree sale or stud terms in writing and plan the next steps."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add photos and video of your horses, breed society membership, and quotes from buyers with first name and discipline.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much are your horses?",
+       "text": "[Your price range or on request]."
+      },
+      {
+       "title": "What is your stud fee?",
+       "text": "[Your stud fee and terms]."
+      },
+      {
+       "title": "Can my vet examine the horse?",
+       "text": "Yes, a pre-purchase vetting is welcome."
+      },
+      {
+       "title": "Do you ship horses?",
+       "text": "[Your transport options]."
+      },
+      {
+       "title": "Can I visit?",
+       "text": "Yes, by appointment."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now and visit before deciding",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Ask about a horse"
+    },
+    {
+     "type": "form",
+     "heading": "Ask about a horse or stud service",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Ask about a horse",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.livestock_breeding": [
+  {
+   "key": "genetics_enquiry",
+   "goal": "Request breeding stock or genetics",
+   "title": "Breeding stock and genetics to improve your herd or flock | [Your business]",
+   "description": "Pedigree bulls, rams, boars and semen or embryos with recorded performance data. Tell us your breeding goals and we will match animals.",
+   "thanks": "Thanks. Our breeding team will reply [within 1 working day] with animals or genetics that fit your goals and the records behind them.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Improve your next generation with genetics you can check",
+     "text": "For commercial and pedigree farmers buying sires, females, semen or embryos. Tell us your goals and see recorded animals that match.",
+     "button": "Find my breeding stock"
+    },
+    {
+     "type": "text",
+     "heading": "A new sire is a decision you live with for years",
+     "text": "Bad feet, poor fertility or the wrong temperament show up long after you paid. Sale catalogues rarely show the data you need.\n\nYou want performance records, health status and honest advice on what fits your system, not just a good-looking animal in the ring."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Recorded performance",
+       "text": "Growth, fertility and maternal figures from [your recording scheme]."
+      },
+      {
+       "title": "Health status shared",
+       "text": "Herd or flock health status and tests for each animal."
+      },
+      {
+       "title": "Matched to your goals",
+       "text": "We suggest animals for your system, market and breeding targets."
+      },
+      {
+       "title": "Semen and embryos",
+       "text": "Genetics available as [your available products] for wider use."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your goals",
+       "text": "Species, breed, system and what you want to improve."
+      },
+      {
+       "title": "Review the matches",
+       "text": "We send animals and records that fit."
+      },
+      {
+       "title": "Buy and deliver",
+       "text": "Agree terms and we arrange delivery or shipment."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add progeny photos and data, breed society membership, and quotes from buyers with first name and region.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How are prices set?",
+       "text": "By animal type and records. [Your price range or on request]."
+      },
+      {
+       "title": "Do you export?",
+       "text": "[Your export options and countries]."
+      },
+      {
+       "title": "Can I see the animal first?",
+       "text": "Yes, on farm by appointment."
+      },
+      {
+       "title": "What if a sire proves infertile?",
+       "text": "[Your fertility terms]."
+      },
+      {
+       "title": "Do you give breeding advice?",
+       "text": "Yes, general advice on matching. Final choices are yours."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide when you have seen the records",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Find my breeding stock"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us your breeding goals",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Find my breeding stock",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.pig_farming": [
+  {
+   "key": "pork_order",
+   "goal": "Order pork or weaners",
+   "title": "Outdoor-reared pork and weaners from our farm | [Your business]",
+   "description": "Pork boxes, half pigs and sausages for households, plus weaners for smallholders and farms. Reserve your order from the next batch.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm your order, weights, price and collection or delivery date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Pork with real flavour, from pigs you can see",
+     "text": "For families who want proper pork and for smallholders buying weaners. Reserve a box, half pig or weaners from our next batch.",
+     "button": "Reserve my order"
+    },
+    {
+     "type": "text",
+     "heading": "Cheap pork tastes of water",
+     "text": "Shop pork shrinks in the pan and says little about how the pig was kept. Crackling refuses to crackle.\n\nAnd if you want to raise your own pigs, finding healthy weaners from a reliable farm is harder than it should be."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Pigs kept [your system]",
+       "text": "Reared [your system and breed], shown openly on the farm."
+      },
+      {
+       "title": "Butchered to order",
+       "text": "Chops, joints, belly, sausages and bacon packed and labelled."
+      },
+      {
+       "title": "Healthy weaners",
+       "text": "Weaned at [your weaning age], with health history shared."
+      },
+      {
+       "title": "Box sizes for any freezer",
+       "text": "From small boxes to half pigs."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Reserve your order",
+       "text": "Choose pork box, half pig or weaners."
+      },
+      {
+       "title": "Confirm and pay",
+       "text": "We confirm weights, price and date."
+      },
+      {
+       "title": "Collect or receive",
+       "text": "Collect from the farm or get it delivered."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add photos of your pigs and cuts, and 2-3 quotes from customers or smallholders with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "[Your prices per box, per kilo or per weaner]."
+      },
+      {
+       "title": "When is the next batch?",
+       "text": "[Your next batch date]."
+      },
+      {
+       "title": "Do I need to register to keep pigs?",
+       "text": "In many countries, yes. Check with [your local authority]."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "Within [your area]."
+      },
+      {
+       "title": "Can I choose my cuts?",
+       "text": "Yes, within what each pig gives."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Reserve now, pay when we confirm",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Reserve my order"
+    },
+    {
+     "type": "form",
+     "heading": "Reserve pork or weaners",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Reserve my order",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.poultry_farming": [
+  {
+   "key": "trade_supply",
+   "goal": "Request a wholesale poultry supply quote",
+   "title": "Wholesale poultry and eggs on a reliable schedule | [Your business]",
+   "description": "Chicken, turkey and eggs supplied to butchers, restaurants, retailers and processors. Request a wholesale quote for your weekly volumes.",
+   "thanks": "Thanks. Our sales team will reply [within 1 working day] with specs, prices and delivery options for your volumes.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Poultry and eggs in the spec and volume you need, every week",
+     "text": "For butchers, kitchens, retailers and processors buying poultry by the case. Tell us your weekly volumes and get a wholesale quote.",
+     "button": "Get my wholesale quote"
+    },
+    {
+     "type": "text",
+     "heading": "Supply gaps empty your counter",
+     "text": "Your supplier cuts volumes when demand rises, bird weights vary from week to week, and the paperwork for your customers is always late.\n\nYou need a producer who plans volumes with you, keeps the spec steady and sends traceability documents with every delivery."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Agreed specs",
+       "text": "Bird weights, cuts and egg grades fixed in your supply agreement."
+      },
+      {
+       "title": "Planned volumes",
+       "text": "Weekly volumes reserved for you in advance."
+      },
+      {
+       "title": "Traceability with every load",
+       "text": "Batch codes and documents sent with each delivery."
+      },
+      {
+       "title": "Cold chain delivery",
+       "text": "Chilled vehicles on set days."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your volumes",
+       "text": "Products, specs, weekly quantities and delivery points."
+      },
+      {
+       "title": "Get your quote",
+       "text": "We send specs, prices and a trial delivery date."
+      },
+      {
+       "title": "Start supply",
+       "text": "Regular deliveries under an agreed schedule."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add quotes from trade buyers with first name and business type, and the food safety registrations you hold.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How are prices set?",
+       "text": "By product, spec and volume. Your quote lists them."
+      },
+      {
+       "title": "Is there a minimum order?",
+       "text": "[Your minimum order]."
+      },
+      {
+       "title": "What area do you supply?",
+       "text": "[Your delivery area]."
+      },
+      {
+       "title": "Can I trial before committing?",
+       "text": "Yes, a trial delivery can be arranged."
+      },
+      {
+       "title": "What contract terms apply?",
+       "text": "[Your contract length and notice terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get the quote first, commit later",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my wholesale quote"
+    },
+    {
+     "type": "form",
+     "heading": "Request your wholesale quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my wholesale quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.rabbit_farming": [
+  {
+   "key": "rabbit_order",
+   "goal": "Order rabbit meat or breeding rabbits",
+   "title": "Farm-raised rabbit meat and healthy breeding stock | [Your business]",
+   "description": "Whole and jointed rabbit for kitchens and home cooks, plus breeding rabbits for small farms. Order or ask about current stock.",
+   "thanks": "Thanks. We will reply [within 1 working day] with availability, weights and prices, and arrange collection or delivery.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Lean, tender rabbit and healthy breeding stock",
+     "text": "For chefs, home cooks and small farms. Order whole or jointed rabbit, or ask about breeding does and bucks.",
+     "button": "Ask about my order"
+    },
+    {
+     "type": "text",
+     "heading": "Rabbit is hard to buy well",
+     "text": "Most is wild with shot in it, or imported frozen with no history. Chefs need consistent sizes to keep it on the menu.\n\nBreeders face sick or poorly bred stock from unknown sellers. You want a farm that knows its lines and shares records."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Consistent sizes",
+       "text": "Rabbits graded by weight for kitchens."
+      },
+      {
+       "title": "Jointed if you like",
+       "text": "Whole, jointed or boned, packed and labelled."
+      },
+      {
+       "title": "Known breeding lines",
+       "text": "[Your breeds] with records for breeding stock."
+      },
+      {
+       "title": "Health checked",
+       "text": "Stock checked before sale with [your health routine]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your request",
+       "text": "Meat or breeding stock, and how many."
+      },
+      {
+       "title": "Confirm the details",
+       "text": "We confirm weights, price and date."
+      },
+      {
+       "title": "Collect or receive",
+       "text": "Collect from the farm or get delivery."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add photos of your rabbitry and produce, and quotes from chefs or buyers with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does rabbit cost?",
+       "text": "[Your prices]."
+      },
+      {
+       "title": "Do you supply restaurants?",
+       "text": "Yes, with standing orders."
+      },
+      {
+       "title": "Can I visit before buying breeding stock?",
+       "text": "Yes, by appointment."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "Within [your area]."
+      },
+      {
+       "title": "How do I cook rabbit?",
+       "text": "We can share simple recipes with your order."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, pay only when confirmed",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Ask about my order"
+    },
+    {
+     "type": "form",
+     "heading": "Order rabbit or breeding stock",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Ask about my order",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.sheep_farming": [
+  {
+   "key": "lamb_order",
+   "goal": "Order lamb or buy breeding sheep",
+   "title": "Grass-fed lamb boxes and breeding sheep from our flock | [Your business]",
+   "description": "Lamb and hogget boxes, half lambs and breeding ewes and rams. Reserve from our next batch or ask about flock sales.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm your lamb order or send details of sheep available, with prices and dates.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Lamb raised on our hills, cut ready for your kitchen",
+     "text": "For families who want proper lamb and farmers buying ewes or rams. Reserve a box or ask about breeding sheep.",
+     "button": "Reserve my lamb"
+    },
+    {
+     "type": "text",
+     "heading": "Most lamb has travelled far before it reaches you",
+     "text": "You rarely know where it grazed or how long it was hung. Breeding sheep bought through markets bring unknown health risks.\n\nA flock you can visit, with clear records, takes the guesswork out of both."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Grass-fed on our land",
+       "text": "Lambs graze [your grazing and breed]."
+      },
+      {
+       "title": "Box or half lamb",
+       "text": "Chops, legs, shoulders and mince, labelled and vacuum packed."
+      },
+      {
+       "title": "Breeding sheep with records",
+       "text": "Ewes and rams with [your flock health scheme] status and scanning records where available."
+      },
+      {
+       "title": "Seasonal batches",
+       "text": "Spring lamb and hogget at [your seasons]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Reserve or enquire",
+       "text": "Lamb box size, or breeding sheep needed."
+      },
+      {
+       "title": "Confirm and pay",
+       "text": "We confirm the details and price."
+      },
+      {
+       "title": "Collect or deliver",
+       "text": "From the farm or delivered."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add photos of your flock and cuts, and 2-3 quotes from customers or buyers with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a lamb box?",
+       "text": "[Your prices]."
+      },
+      {
+       "title": "When is lamb available?",
+       "text": "[Your season dates]."
+      },
+      {
+       "title": "Can I view breeding sheep?",
+       "text": "Yes, by appointment."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "Within [your area]."
+      },
+      {
+       "title": "What is hogget?",
+       "text": "Sheep aged one to two years, with a deeper flavour than spring lamb."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Reserve now, pay once confirmed",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Reserve my lamb"
+    },
+    {
+     "type": "form",
+     "heading": "Reserve your lamb",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Reserve my lamb",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.animal_husbandry_livestock.turkey_farming": [
+  {
+   "key": "turkey_order",
+   "goal": "Reserve a turkey for the holiday",
+   "title": "Farm-reared turkeys, reserved for your table | [Your business]",
+   "description": "Whole turkeys and crowns in a range of sizes, reared on our farm and ready for collection before the holidays. Reserve yours early.",
+   "thanks": "Thanks. Your turkey is on our list. We will confirm size, price and collection slot [within 1 working day]. A reminder will come before collection.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The centrepiece of your holiday meal, sorted early",
+     "text": "For families and hosts who want a farm-reared turkey in the right size. Reserve now, collect fresh before the holiday.",
+     "button": "Reserve my turkey"
+    },
+    {
+     "type": "text",
+     "heading": "Last-minute turkey shopping is stressful",
+     "text": "Shops sell out of the size you need, frozen birds take days to thaw, and you do not know how they were reared.\n\nYou want a fresh turkey sized for your guests, collected at a time that suits you, from a farm you can trust."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Sized for your table",
+       "text": "Choose by weight band, with a guide to how many each feeds."
+      },
+      {
+       "title": "Reared [your system]",
+       "text": "Birds raised [your system and breed]."
+      },
+      {
+       "title": "Collection slots",
+       "text": "Pick a collection time so there is no queue."
+      },
+      {
+       "title": "Cooking guide included",
+       "text": "Timings and tips with every bird."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Reserve your bird",
+       "text": "Choose size and collection date."
+      },
+      {
+       "title": "Confirm and pay",
+       "text": "We confirm price and slot, deposit if needed."
+      },
+      {
+       "title": "Collect fresh",
+       "text": "Collect your turkey on your chosen day."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add quotes from returning customers with first name and town, and photos of your birds on the farm.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is a turkey?",
+       "text": "Priced per kilo: [your prices]."
+      },
+      {
+       "title": "What size do I need?",
+       "text": "As a guide [your size guide]."
+      },
+      {
+       "title": "Do I need to pay a deposit?",
+       "text": "[Your deposit terms]."
+      },
+      {
+       "title": "When can I collect?",
+       "text": "Collection runs [your collection dates]."
+      },
+      {
+       "title": "Can you deliver?",
+       "text": "[Your delivery options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Reserve early, pay when we confirm",
+     "text": "No obligation until confirmed. We reply [within 1 working day].",
+     "button": "Reserve my turkey"
+    },
+    {
+     "type": "form",
+     "heading": "Reserve your turkey",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Reserve my turkey",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.aquaculture_fisheries.commercial_fishing": [
+  {
+   "key": "catch_supply",
+   "goal": "Request a fresh catch supply quote",
+   "title": "Fresh fish off our boats, landed and delivered fast | [Your business]",
+   "description": "Day-boat catch for restaurants, fishmongers and wholesalers, with species, landing day and port named. Request a supply quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] with what we are landing this season, prices and delivery days to your kitchen or counter.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Fish landed this week, with the boat and port named",
+     "text": "For chefs, fishmongers and wholesalers who want fresh catch direct from the boat. Tell us species and volumes, get a supply quote.",
+     "button": "Get my catch quote"
+    },
+    {
+     "type": "text",
+     "heading": "Fish sold as fresh is often days old",
+     "text": "By the time it passes through auctions and middlemen, the catch has lost days of shelf life. You rarely know which boat or ground it came from.\n\nAnd supply depends on weather and quotas, so your menu needs a supplier who tells you honestly what is coming in."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Boat and landing date named",
+       "text": "Every box labelled with vessel, port and landing date."
+      },
+      {
+       "title": "Iced at sea",
+       "text": "Fish handled and iced on board to keep quality."
+      },
+      {
+       "title": "Honest catch updates",
+       "text": "We message you what is landing so you can plan specials."
+      },
+      {
+       "title": "Direct delivery",
+       "text": "Chilled delivery to your door on set days."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your needs",
+       "text": "Species, sizes, volumes and delivery days."
+      },
+      {
+       "title": "Get catch updates and prices",
+       "text": "We send what is landing and the price."
+      },
+      {
+       "title": "Delivered fresh",
+       "text": "Chilled boxes to your door."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add quotes from chefs or fishmongers with first name and venue, boat photos, and catch certifications you actually hold.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How are prices set?",
+       "text": "By species and market each landing. We confirm before delivery."
+      },
+      {
+       "title": "What if the weather stops the boats?",
+       "text": "We tell you early and offer what is available."
+      },
+      {
+       "title": "Which species do you land?",
+       "text": "[Your main species by season]."
+      },
+      {
+       "title": "Where do you deliver?",
+       "text": "[Your delivery area]."
+      },
+      {
+       "title": "Is your catch certified sustainable?",
+       "text": "Only claim schemes you hold: [your certifications or none]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See what is landing before you commit",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my catch quote"
+    },
+    {
+     "type": "form",
+     "heading": "Request your fresh catch quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my catch quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.aquaculture_fisheries.crab_farming": [
+  {
+   "key": "crab_order",
+   "goal": "Order live or cooked crab",
+   "title": "Farmed mud crabs, live or cooked, sized to order | [Your business]",
+   "description": "Live and cooked crabs graded by size for restaurants, seafood shops and home cooks. Send your order or ask about regular supply.",
+   "thanks": "Thanks. We will reply [within 1 working day] to confirm sizes, prices and the next harvest date for your order.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Lively crabs in the size you want, when you want them",
+     "text": "For restaurants, seafood shops and home cooks. Order live or cooked crab graded by size, or set up a standing weekly order.",
+     "button": "Order my crabs"
+    },
+    {
+     "type": "text",
+     "heading": "Wild crab supply is a lottery",
+     "text": "Sizes vary, half the batch is weak by the time it arrives, and prices jump when catches drop. Planning a crab menu feels like a gamble.\n\nFarmed crab harvested to order means steady sizes, stronger animals and supply you can count on."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Graded by size",
+       "text": "Crabs sorted into [your size grades] so portions stay consistent."
+      },
+      {
+       "title": "Harvested to order",
+       "text": "Pulled from our ponds close to dispatch."
+      },
+      {
+       "title": "Live or cooked",
+       "text": "Packed live for kitchens or cooked and chilled."
+      },
+      {
+       "title": "Weekly standing orders",
+       "text": "Set volume and day, adjust as needed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your order",
+       "text": "Sizes, quantity, live or cooked."
+      },
+      {
+       "title": "Confirm harvest date",
+       "text": "We confirm availability and price."
+      },
+      {
+       "title": "Delivered or collected",
+       "text": "Packed and sent, or collected from the farm."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add photos of your ponds and crabs, and quotes from chefs or shop owners with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much are crabs?",
+       "text": "Priced per kilo by grade: [your prices]."
+      },
+      {
+       "title": "How long do live crabs keep?",
+       "text": "Kept cool and damp, usually [your guidance]."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "Within [your area]."
+      },
+      {
+       "title": "Is there a minimum order?",
+       "text": "[Your minimum]."
+      },
+      {
+       "title": "Can I visit the farm?",
+       "text": "[Your visit policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Order now, pay when we confirm",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Order my crabs"
+    },
+    {
+     "type": "form",
+     "heading": "Order your crabs",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Order my crabs",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "agriculture_1.aquaculture_fisheries.fish_farming": [
+  {
+   "key": "fish_supply",
+   "goal": "Order fish or fingerlings",
+   "title": "Farm-raised fish and healthy fingerlings | [Your business]",
+   "description": "Table fish such as [your species] for kitchens and retailers, plus fingerlings for pond owners and fish farms. Order or request a supply quote.",
+   "thanks": "Thanks. We will reply [within 1 working day] with current sizes, prices and the next harvest or dispatch date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Fresh fish in steady sizes, and fingerlings that thrive",
+     "text": "For restaurants, retailers and pond owners. Order table fish by size, or stock your ponds with healthy fingerlings.",
+     "button": "Order my fish"
+    },
+    {
+     "type": "text",
+     "heading": "Size and supply are never steady",
+     "text": "Fish arrive in mixed sizes, sometimes not at all. Pond owners buy fingerlings that die in the first week from stress or disease.\n\nYou need a farm that grades its fish, harvests to order, and sells fingerlings that have been checked and packed for the journey."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Graded table fish",
+       "text": "Fish sorted by weight band for consistent portions."
+      },
+      {
+       "title": "Harvested to order",
+       "text": "Harvested close to delivery and chilled straight away."
+      },
+      {
+       "title": "Fingerlings packed to travel",
+       "text": "Oxygenated bags and [your health checks] before dispatch."
+      },
+      {
+       "title": "Stocking advice",
+       "text": "Guidance on stocking rates and feeding for new pond owners."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your order",
+       "text": "Species, sizes, quantities and date."
+      },
+      {
+       "title": "Confirm and schedule",
+       "text": "We confirm price and harvest or dispatch date."
+      },
+      {
+       "title": "Delivered or collected",
+       "text": "Chilled fish or live fingerlings, delivered or collected."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that works",
+     "text": "Add photos of your ponds or tanks, and quotes from buyers or pond owners with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which species do you farm?",
+       "text": "[Your species]."
+      },
+      {
+       "title": "How much do fish cost?",
+       "text": "Priced per kilo or per fingerling: [your prices]."
+      },
+      {
+       "title": "Do you deliver live fingerlings?",
+       "text": "Yes, within [your area], packed for travel."
+      },
+      {
+       "title": "Is there a minimum order?",
+       "text": "[Your minimum]."
+      },
+      {
+       "title": "Can you advise on my pond?",
+       "text": "Yes, general stocking and feeding advice is included."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, pay only when confirmed",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Order my fish"
+    },
+    {
+     "type": "form",
+     "heading": "Order fish or fingerlings",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Order my fish",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

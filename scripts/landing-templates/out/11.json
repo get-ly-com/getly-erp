@@ -1,0 +1,5761 @@
+{
+ "banking_11.banking.central_banking": [
+  {
+   "key": "request_briefing",
+   "goal": "Request a briefing",
+   "title": "Clear answers on reserve, settlement and reporting rules | [Your company]",
+   "description": "For commercial banks, payment firms and treasury teams dealing with [your institution]. Request a briefing with the relevant desk, with no commitment needed.",
+   "thanks": "Thank you. Your request has been logged and passed to the relevant department. Expect a reply [within 5 working days], or sooner if the matter concerns live settlement.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clear answers on reserve, settlement and reporting rules",
+     "text": "For commercial banks, payment firms and treasury teams dealing with [your institution]. Request a briefing with the relevant desk, with no commitment needed.",
+     "button": "Request my briefing"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You need a straight answer on a reserve requirement, a settlement window or a reporting template, and the published guidance leaves room for doubt.\n\nGeneral inboxes are slow, and the wrong reading means a resubmission or a supervisory query you could have avoided."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Reach the right desk first time",
+       "text": "Tell us whether your question is about reserves, settlement, licensing or statistical returns and it goes straight to that team."
+      },
+      {
+       "title": "Guidance you can file",
+       "text": "Answers are confirmed in writing so your compliance team has a record to point to."
+      },
+      {
+       "title": "Briefings for new entrants",
+       "text": "Newly licensed firms can request a walkthrough of reporting calendars and settlement access before going live."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your question",
+       "text": "Use the form to say which area it concerns and what your institution does."
+      },
+      {
+       "title": "We route it",
+       "text": "The relevant department reviews it and may ask for supporting documents."
+      },
+      {
+       "title": "Get a written response or briefing",
+       "text": "You receive a reply or a scheduled session in [your briefing format]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add links to your official channels and publications, plus a short note from a participating institution about how a briefing helped them prepare, with their permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who can request a briefing?",
+       "text": "Regulated institutions, applicants and their advisers. Members of the public should use [your public enquiries channel]."
+      },
+      {
+       "title": "Is a briefing a formal ruling?",
+       "text": "No. Briefings explain published rules. Formal decisions follow [your formal process]."
+      },
+      {
+       "title": "Does requesting a briefing commit my institution to anything?",
+       "text": "No. A briefing request is not a filing or an application. It simply puts your question in front of the right department."
+      },
+      {
+       "title": "How long does a response take?",
+       "text": "Most requests get a reply [within 5 working days]. Questions about live settlement or a reporting deadline are flagged and handled first."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "A briefing request is not a submission and creates no supervisory record against you. Tell us the area and your question, and the relevant desk replies [within 5 working days].",
+     "button": "Request my briefing"
+    },
+    {
+     "type": "form",
+     "heading": "Request a briefing",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my briefing",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.banking.challenger_banks": [
+  {
+   "key": "open_account",
+   "goal": "Open an account",
+   "title": "A bank account you open from your phone, not a branch queue | [Your company]",
+   "description": "For people and sole traders tired of paper forms and branch hours. Register your interest and we guide you through opening in the app, at [your account fee].",
+   "thanks": "Thanks for registering. Check your inbox for the app link. Once you finish verification in the app, you can start using your account.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A bank account you open from your phone, not a branch queue",
+     "text": "For people and sole traders tired of paper forms and branch hours. Register your interest and we guide you through opening in the app, at [your account fee].",
+     "button": "Start my account"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Opening an account the old way means printing documents, booking a branch slot and waiting days for a card.\n\nThen fees appear that nobody mentioned, and spending alerts arrive a day late, if at all."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Open from your sofa",
+       "text": "Verify your identity with your ID and a selfie in the app, at a time that suits you."
+      },
+      {
+       "title": "See every payment as it happens",
+       "text": "Instant notifications and spending categories show where your money went."
+      },
+      {
+       "title": "Pots for bills and savings",
+       "text": "Set money aside for rent or a holiday so it is not spent by accident."
+      },
+      {
+       "title": "Fees shown up front",
+       "text": "Our fee list is on one page: [link to your tariff]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Register your interest",
+       "text": "Send the form with your email so we can send your app link."
+      },
+      {
+       "title": "Verify in the app",
+       "text": "Upload your ID and confirm your details, usually in one sitting."
+      },
+      {
+       "title": "Start using your card",
+       "text": "Add it to your phone wallet while the physical card is posted."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add your app store rating with a link to the store page, plus 2-3 short quotes from customers with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is my money protected?",
+       "text": "Deposits are covered by [your deposit protection scheme], up to its limits. Check the scheme details for your situation."
+      },
+      {
+       "title": "What do I need to open an account?",
+       "text": "Usually a valid photo ID and proof of address. Requirements are set out in [your eligibility page]."
+      },
+      {
+       "title": "Does starting an application open an account straight away?",
+       "text": "No. Your account opens only after identity checks pass and you accept the account terms in the app."
+      },
+      {
+       "title": "How long until I can use my account?",
+       "text": "Most checks finish [within 1 working day]. If we need another document, we tell you by email what to upload."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Starting costs nothing and you can stop at any step. Your account only opens once checks pass and you accept the terms, usually [within 1 working day].",
+     "button": "Start my account"
+    },
+    {
+     "type": "form",
+     "heading": "Open an account",
+     "fields": [
+      "name",
+      "email",
+      "phone"
+     ],
+     "button": "Start my account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.banking.commercial_banking": [
+  {
+   "key": "book_relationship_call",
+   "goal": "Talk to a business banker",
+   "title": "Business banking from someone who knows your account by name | [Your company]",
+   "description": "For established businesses that need accounts, overdrafts and lending in one place. Book a call with a relationship manager. No obligation.",
+   "thanks": "Thank you. A relationship manager will contact you [within 1 working day] to arrange a call at a time that suits you.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Business banking from someone who knows your account by name",
+     "text": "For established businesses that need accounts, overdrafts and lending in one place. Book a call with a relationship manager. No obligation.",
+     "button": "Book my call"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You call the bank and reach a different person each time, explaining your business from scratch.\n\nCredit decisions drag on for weeks, and nobody tells you what is missing from the application."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "One named contact",
+       "text": "A relationship manager who learns your cash cycle and seasonal peaks."
+      },
+      {
+       "title": "Lending conversations early",
+       "text": "Discuss facilities before you need them, not when payroll is due."
+      },
+      {
+       "title": "Accounts that fit your flows",
+       "text": "Payroll, collections and currency accounts set up around how money actually moves in your business."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book your call",
+       "text": "Tell us your sector and what you need help with."
+      },
+      {
+       "title": "Meet your banker",
+       "text": "A short call to understand your business and current setup."
+      },
+      {
+       "title": "Receive a proposal",
+       "text": "You get a written proposal with terms, fees and the documents needed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add a short case story from a business client (with permission) describing their situation before and after, and any industry associations you belong to.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I have to move all my banking?",
+       "text": "No. Many clients start with one product. We discuss what makes sense for you."
+      },
+      {
+       "title": "What size of business do you work with?",
+       "text": "We usually work with businesses at [your turnover range]. If you are outside it, we will say so."
+      },
+      {
+       "title": "Does booking a call mean I have to move my banking?",
+       "text": "No. The call is a chance to talk through your accounts, lending and payments. You decide afterwards whether a switch makes sense."
+      },
+      {
+       "title": "When will a business banker call me?",
+       "text": "A named banker contacts you [within 1 working day] to fix a time. If a facility or payment issue is pressing, say so in the message."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Booking a call commits your business to nothing. A business banker replies [within 1 working day] and any fees or facility terms are set out in writing before you decide.",
+     "button": "Book my call"
+    },
+    {
+     "type": "form",
+     "heading": "Talk to a business banker",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.banking.corporate_banking": [
+  {
+   "key": "request_proposal",
+   "goal": "Request a corporate banking proposal",
+   "title": "Cash management and credit lines built around your group structure | [Your company]",
+   "description": "For finance directors and treasurers of mid-size and larger groups. Request a proposal covering accounts, liquidity and financing, prepared after a scoping call.",
+   "thanks": "Thank you. Your coverage team will contact you [within 1 working day] to set up a scoping session.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Cash management and credit lines built around your group structure",
+     "text": "For finance directors and treasurers of mid-size and larger groups. Request a proposal covering accounts, liquidity and financing, prepared after a scoping call.",
+     "button": "Request a proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Your group has entities in several countries and visibility on cash depends on spreadsheets assembled every morning.\n\nFacilities sit with different lenders on different terms, and every renewal turns into a long negotiation."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Group-wide cash visibility",
+       "text": "Pooling and consolidated reporting across entities and currencies."
+      },
+      {
+       "title": "Financing under one framework",
+       "text": "Revolving facilities, trade finance and guarantees coordinated by one coverage team."
+      },
+      {
+       "title": "Connections to your ERP",
+       "text": "Statement and payment files that feed your treasury and accounting systems directly."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a proposal",
+       "text": "Share your group size, countries and main needs."
+      },
+      {
+       "title": "Scoping session",
+       "text": "Our coverage team meets your finance team to map flows and facilities."
+      },
+      {
+       "title": "Written proposal",
+       "text": "You receive structure, pricing and an onboarding plan to review with your board."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add anonymised deal summaries or case stories from corporate clients with their consent, and the sectors you cover.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which countries can you support?",
+       "text": "Our coverage includes [your countries]. Partner banks may be used elsewhere."
+      },
+      {
+       "title": "How long does onboarding take?",
+       "text": "It depends on group complexity and due diligence. We give an estimate at the scoping stage."
+      },
+      {
+       "title": "Does requesting a proposal bind our company to anything?",
+       "text": "No. A proposal is a written outline of facilities, cash management and pricing for your treasury and finance team to review. Nothing is agreed until both sides sign."
+      },
+      {
+       "title": "How soon will a relationship manager respond?",
+       "text": "A relationship manager acknowledges your request [within 1 working day] and agrees a timetable for the proposal based on what you need covered."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Requesting a proposal is a no-commitment step your treasury team can take today. A relationship manager replies [within 1 working day] and sets out pricing and terms in writing.",
+     "button": "Request a proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a corporate banking proposal",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request a proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.banking.digital_banking": [
+  {
+   "key": "get_started",
+   "goal": "Get started online",
+   "title": "Do all your banking online, and still reach a real person | [Your company]",
+   "description": "For customers who want to bank from an app and browser without giving up support. Sign up here and we send your setup link.",
+   "thanks": "Thanks for signing up. Your secure setup link is on its way. If you do not see it within a few minutes, check your spam folder.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Do all your banking online, and still reach a real person",
+     "text": "For customers who want to bank from an app and browser without giving up support. Sign up here and we send your setup link.",
+     "button": "Get started"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Some online banks are easy to join and impossible to talk to when something goes wrong.\n\nOthers have an app that cannot do half of what the branch can, so you end up going in anyway."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Everything in the app",
+       "text": "Payments, statements, card controls and documents without a branch visit."
+      },
+      {
+       "title": "Support inside the app",
+       "text": "Chat with our team during [your support hours] and get a named reply."
+      },
+      {
+       "title": "Freeze and unfreeze your card",
+       "text": "Lock a lost card in one tap and switch it back on if it turns up."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Sign up",
+       "text": "Send your email so we can send a secure setup link."
+      },
+      {
+       "title": "Verify and set up",
+       "text": "Confirm your identity and choose your login and security options."
+      },
+      {
+       "title": "Bank online",
+       "text": "Start making payments and managing your account."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add your app store ratings with links, and 2-3 customer quotes with first name and town about how support handled a problem.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is online banking safe?",
+       "text": "We use [your security measures]. You can also set alerts and limits yourself."
+      },
+      {
+       "title": "Can I still talk to someone?",
+       "text": "Yes, through in-app chat and phone during [your support hours]."
+      },
+      {
+       "title": "If I sign up, am I locked in?",
+       "text": "No. You can stop the sign-up at any step. Once open, you can close the account from the app under [your closure terms]."
+      },
+      {
+       "title": "How long does sign-up take?",
+       "text": "Most people finish in a few minutes on their phone. Identity checks usually complete [within 1 working day]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Signing up costs nothing to start and you can stop at any point. You see the fees and account terms in the app before anything is opened.",
+     "button": "Get started"
+    },
+    {
+     "type": "form",
+     "heading": "Get started online",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Get started",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.banking.investment_banking": [
+  {
+   "key": "book_advisory_meeting",
+   "goal": "Book an advisory meeting",
+   "title": "Raise capital or sell your company with advisers who know your sector | [Your company]",
+   "description": "For founders, owners and boards considering a sale, acquisition or capital raise. Book a confidential first meeting at no charge.",
+   "thanks": "Thank you. A senior adviser will contact you personally [within 1 working day] to arrange a confidential conversation.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Raise capital or sell your company with advisers who know your sector",
+     "text": "For founders, owners and boards considering a sale, acquisition or capital raise. Book a confidential first meeting at no charge.",
+     "button": "Book a confidential call"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You have had calls from buyers or investors, but you do not know what your business is worth or whether the timing is right.\n\nLarge banks do not return calls for deals your size, and generalists do not know your buyers."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Sector buyer and investor network",
+       "text": "We map likely acquirers and funds active in [your sectors]."
+      },
+      {
+       "title": "A prepared process",
+       "text": "Information memorandum, data room and timeline ready before you go to market."
+      },
+      {
+       "title": "Negotiation on your side",
+       "text": "We manage bids and terms so you can keep running the business."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a call",
+       "text": "Tell us briefly what you are considering. Everything is treated confidentially."
+      },
+      {
+       "title": "Initial assessment",
+       "text": "We discuss options, likely interest and timing."
+      },
+      {
+       "title": "Engagement proposal",
+       "text": "If it makes sense, you receive a written mandate with scope and fees."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add tombstones of completed deals you are permitted to publish, and a quote from a former client with their permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will this be confidential?",
+       "text": "Yes. We can sign a non-disclosure agreement before you share details."
+      },
+      {
+       "title": "How are your fees structured?",
+       "text": "Typically a retainer and a success fee. Exact terms are set out in [your engagement letter]."
+      },
+      {
+       "title": "Is the first call confidential, and does it commit us to a mandate?",
+       "text": "The call is held in confidence and creates no mandate. Any engagement is set out in a signed engagement letter with fees agreed upfront."
+      },
+      {
+       "title": "How quickly will a banker get back to us?",
+       "text": "A senior banker replies [within 1 working day]. If a transaction timetable is already running, say so and we will prioritise the call."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "A first call is confidential and creates no mandate. A senior banker replies [within 1 working day], and fees are only agreed in a signed engagement letter.",
+     "button": "Book a confidential call"
+    },
+    {
+     "type": "form",
+     "heading": "Book an advisory meeting",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book a confidential call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.banking.islamic_banking": [
+  {
+   "key": "open_account",
+   "goal": "Open a Sharia-compliant account",
+   "title": "Everyday banking that follows your faith, without compromise | [Your company]",
+   "description": "For individuals and families who want accounts and finance free of interest. Start your application and a team member will guide you, with products reviewed by [your Sharia board].",
+   "thanks": "Thank you. An adviser will call you [within 1 working day] to explain the account and the documents you will need.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Everyday banking that follows your faith, without compromise",
+     "text": "For individuals and families who want accounts and finance free of interest. Start your application and a team member will guide you, with products reviewed by [your Sharia board].",
+     "button": "Open my account"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You want to bank in line with Islamic principles, but many banks offer little more than a label.\n\nIt is hard to know how profit is earned on your money and who has checked the structure."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Accounts without interest",
+       "text": "Current and savings accounts based on [your qard or mudaraba structure], explained in plain words."
+      },
+      {
+       "title": "Oversight you can read",
+       "text": "The Sharia board's role and pronouncements are published at [your link]."
+      },
+      {
+       "title": "Home and car finance options",
+       "text": "Murabaha, ijara and diminishing musharaka, with the steps of each contract laid out."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Start your application",
+       "text": "Send your details and the account you are interested in."
+      },
+      {
+       "title": "Talk to an adviser",
+       "text": "We explain how the product works and check eligibility."
+      },
+      {
+       "title": "Open and use your account",
+       "text": "Sign your documents and start banking."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add your Sharia supervisory board details and 2-3 quotes from customers with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do I earn on savings?",
+       "text": "Savings may share in profit under [your structure]. Returns are not guaranteed and depend on actual results."
+      },
+      {
+       "title": "Can non-Muslims open an account?",
+       "text": "Yes, accounts are open to anyone who meets [your eligibility criteria]."
+      },
+      {
+       "title": "If I apply, must I open the account?",
+       "text": "No. You review the account terms and the Sharia structure before you accept. Nothing opens until you agree."
+      },
+      {
+       "title": "How long until my account is ready?",
+       "text": "We aim to complete checks [within 1 working day]. If we need more documents, we tell you exactly which."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Applying is free and commits you to nothing. You see the terms and how the account follows Sharia principles, approved by [your Sharia board], before you accept.",
+     "button": "Open my account"
+    },
+    {
+     "type": "form",
+     "heading": "Open a Sharia-compliant account",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Open my account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.banking.microfinance": [
+  {
+   "key": "apply_loan",
+   "goal": "Apply for a small business loan",
+   "title": "A small loan to grow your stall, shop or workshop | [Your company]",
+   "description": "For market traders, small producers and home businesses that banks turn away. Check if you qualify in a few minutes. A loan officer can visit you.",
+   "thanks": "Thank you. A loan officer will call you [within 2 working days] to arrange a visit and explain what to prepare.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A small loan to grow your stall, shop or workshop",
+     "text": "For market traders, small producers and home businesses that banks turn away. Check if you qualify in a few minutes. A loan officer can visit you.",
+     "button": "Check if I qualify"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Banks ask for collateral and paperwork you do not have, so the answer is no before you start.\n\nMoneylenders say yes quickly, then the repayments take everything you earn."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Loans sized to your trade",
+       "text": "Amounts from [your minimum] to [your maximum], matched to what your business can repay."
+      },
+      {
+       "title": "Repayments you can plan",
+       "text": "Weekly or monthly schedules agreed with you before you sign."
+      },
+      {
+       "title": "A loan officer who visits",
+       "text": "We come to your market or village so you do not lose a day of trading."
+      },
+      {
+       "title": "Group options",
+       "text": "Join a lending group if you do not have collateral, where [your group model] applies."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your details",
+       "text": "Tell us your trade and how much you need."
+      },
+      {
+       "title": "Meet a loan officer",
+       "text": "We visit or call to understand your business and explain the terms."
+      },
+      {
+       "title": "Receive your decision",
+       "text": "If approved, funds are paid by [your payment method]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add stories of local borrowers (with permission) with first name, trade and town, and photos of their businesses.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What will it cost?",
+       "text": "The full cost, including any fees, is shown in writing before you sign. See [your pricing page]."
+      },
+      {
+       "title": "What if I miss a payment?",
+       "text": "Talk to your loan officer early. We look at options under [your hardship policy]."
+      },
+      {
+       "title": "Does checking if I qualify commit me to a loan?",
+       "text": "No. Checking only tells you whether you could apply. You choose whether to take a loan after seeing the amount, repayments and all charges."
+      },
+      {
+       "title": "How soon will I hear back?",
+       "text": "A loan officer contacts you [within 2 working days], often by phone. If you have no email, leave a phone number and say the best time to call."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Checking costs nothing and commits you to nothing. A loan officer calls [within 2 working days] and explains the repayments and charges in plain words before you decide.",
+     "button": "Check if I qualify"
+    },
+    {
+     "type": "form",
+     "heading": "Apply for a small business loan",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check if I qualify",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.banking.private_banking": [
+  {
+   "key": "book_private_meeting",
+   "goal": "Book a private meeting",
+   "title": "Banking, lending and investments handled by one private banker | [Your company]",
+   "description": "For individuals and families with [your minimum relationship size] in assets. Arrange a private meeting at a time and place that suits you.",
+   "thanks": "Thank you. A private banker will contact you discreetly [within 1 working day] to arrange your meeting.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Banking, lending and investments handled by one private banker",
+     "text": "For individuals and families with [your minimum relationship size] in assets. Arrange a private meeting at a time and place that suits you.",
+     "button": "Arrange my meeting"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Your accounts, mortgages and investments are spread across institutions that do not talk to each other.\n\nWhen you need a decision quickly, such as financing a property, you are passed between departments."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "A private banker who knows your family",
+       "text": "One person coordinating banking, lending and investment specialists."
+      },
+      {
+       "title": "Lending against your wider wealth",
+       "text": "Property and portfolio-backed lending considered as one picture."
+      },
+      {
+       "title": "Discretion by default",
+       "text": "Meetings at your home or office, and contact on your terms."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a meeting",
+       "text": "Leave your details and your preferred way to be contacted."
+      },
+      {
+       "title": "Private conversation",
+       "text": "We understand your situation and priorities."
+      },
+      {
+       "title": "A tailored proposal",
+       "text": "You receive a written outline of services and fees."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add a short note on your approach from your head of private banking and any client quotes you have permission to use, without names.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a minimum?",
+       "text": "Our service usually starts at [your minimum]. We can explain alternatives if you are below it."
+      },
+      {
+       "title": "Is investment advice included?",
+       "text": "Investment services are provided by [your regulated entity]. Investments can fall as well as rise."
+      },
+      {
+       "title": "Does a first meeting commit me to becoming a client?",
+       "text": "No. The meeting is a discreet conversation about your situation. You become a client only if you choose to, after seeing our proposal and fees."
+      },
+      {
+       "title": "How soon will a private banker contact me?",
+       "text": "A private banker contacts you personally [within 1 working day] to arrange a time and place that suits you."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "A first meeting is private and carries no obligation. A private banker contacts you [within 1 working day], and all fees are set out in writing before you decide.",
+     "button": "Arrange my meeting"
+    },
+    {
+     "type": "form",
+     "heading": "Book a private meeting",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Arrange my meeting",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.banking.retail_banking": [
+  {
+   "key": "book_appointment",
+   "goal": "Book a branch appointment",
+   "title": "Sort your mortgage, savings or account in one visit | [Your company]",
+   "description": "For people who want to speak to someone face to face about their money. Book an appointment at your local branch and skip the queue.",
+   "thanks": "Thank you. We will confirm your appointment by email [within 1 working day], with the documents to bring.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Sort your mortgage, savings or account in one visit",
+     "text": "For people who want to speak to someone face to face about their money. Book an appointment at your local branch and skip the queue.",
+     "button": "Book my appointment"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You turn up at the branch and wait, only to be told the person you need is not in today.\n\nPhone lines keep you on hold and still ask you to come in with documents."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "A booked slot, no queue",
+       "text": "Choose a time and see an adviser at your branch in [your town]."
+      },
+      {
+       "title": "Know what to bring",
+       "text": "We tell you which documents you need before you come in."
+      },
+      {
+       "title": "One visit for several things",
+       "text": "Bring account, savings and mortgage questions to the same appointment."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book your slot",
+       "text": "Choose your branch and tell us the topic."
+      },
+      {
+       "title": "Get a confirmation",
+       "text": "We confirm the time and list what to bring."
+      },
+      {
+       "title": "Meet your adviser",
+       "text": "Sort it in person and leave with clear next steps."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add your Google rating for each branch and 2-3 customer quotes with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which branches are open?",
+       "text": "Our branches and opening hours are listed at [your branch finder]."
+      },
+      {
+       "title": "Can I do this by phone instead?",
+       "text": "Yes. Leave your number and write phone in the message box."
+      },
+      {
+       "title": "Do I have to open anything at the appointment?",
+       "text": "No. You can use the appointment just to ask questions about accounts, savings or a mortgage. You decide what, if anything, to sign up for."
+      },
+      {
+       "title": "When will my appointment be confirmed?",
+       "text": "We confirm your appointment at [your branch] [within 1 working day] by email or text, and list what to bring."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Booking is free and you can cancel or move it any time. We confirm [within 1 working day] and tell you which documents to bring so the visit is worth your time.",
+     "button": "Book my appointment"
+    },
+    {
+     "type": "form",
+     "heading": "Book a branch appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my appointment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.banking.sme_banking": [
+  {
+   "key": "open_business_account",
+   "goal": "Open a business account",
+   "title": "A business account that keeps up with how you get paid | [Your company]",
+   "description": "For small businesses and growing teams. Apply online in one sitting and talk to a business specialist if you get stuck.",
+   "thanks": "Thank you. Check your email for the next steps of your application. A business specialist is available on [your phone number] if you need help.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A business account that keeps up with how you get paid",
+     "text": "For small businesses and growing teams. Apply online in one sitting and talk to a business specialist if you get stuck.",
+     "button": "Open my business account"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Your bank treats you like a big corporate when it comes to paperwork and like a consumer when it comes to service.\n\nCard payments, invoices and supplier runs all sit in different places, so reconciling takes your evenings."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Get paid faster",
+       "text": "Card terminals, payment links and invoices that settle into one account."
+      },
+      {
+       "title": "Books that match the bank",
+       "text": "Feeds into your accounting software so reconciliation stops eating evenings."
+      },
+      {
+       "title": "Credit when cash is tight",
+       "text": "Overdraft and short-term finance reviewed by people who understand small firms."
+      },
+      {
+       "title": "Cards for your team",
+       "text": "Issue cards with a limit per employee."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Apply online",
+       "text": "Send your company details and what you need."
+      },
+      {
+       "title": "Quick checks",
+       "text": "We verify your business and directors."
+      },
+      {
+       "title": "Start trading",
+       "text": "Your account and cards are ready to use."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add 2-3 quotes from small business customers with name, business and town, and your rating on review sites.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "Our business tariff is published at [your tariff page]."
+      },
+      {
+       "title": "Can I keep my current bank?",
+       "text": "Yes. Many customers open a second account first."
+      },
+      {
+       "title": "If I start an application, does my business have to open the account?",
+       "text": "No. You see the account fees and terms before anything opens, and you can stop the application at any point."
+      },
+      {
+       "title": "How long until my business account is open?",
+       "text": "Most applications complete [within 2 working days] once we have your company details and ID for each director."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Starting an application is free and commits your business to nothing. You see the monthly fees and terms before the account opens, usually [within 2 working days].",
+     "button": "Open my business account"
+    },
+    {
+     "type": "form",
+     "heading": "Open a business account",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Open my business account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.capital_markets.asset_management": [
+  {
+   "key": "request_fund_info",
+   "goal": "Request fund information",
+   "title": "Funds and mandates managed to a process you can actually follow | [Your company]",
+   "description": "For pension trustees, charities and advisers selecting a manager. Request our fund factsheets and a call with a portfolio manager. Capital is at risk.",
+   "thanks": "Thank you. We will email the fund documents [within 1 working day] and suggest times for a call with the portfolio manager.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Funds and mandates managed to a process you can actually follow",
+     "text": "For pension trustees, charities and advisers selecting a manager. Request our fund factsheets and a call with a portfolio manager. Capital is at risk.",
+     "button": "Send me the details"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Manager presentations all sound alike, and it is hard to see how decisions are really made or what you are paying in total.\n\nReporting arrives late and in a format your committee cannot use."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "A process you can inspect",
+       "text": "We walk you through how ideas are researched, sized and sold, with real portfolio examples."
+      },
+      {
+       "title": "All costs on one page",
+       "text": "Management, transaction and fund costs shown together in [your cost disclosure]."
+      },
+      {
+       "title": "Reporting your committee can use",
+       "text": "Quarterly reports formatted for trustee and investment committee meetings."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request information",
+       "text": "Tell us your organisation type and the strategy you are reviewing."
+      },
+      {
+       "title": "Receive documents",
+       "text": "We send factsheets, key documents and the latest report."
+      },
+      {
+       "title": "Meet the manager",
+       "text": "Book a call with the portfolio manager to ask your questions."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add your fund's published performance only from official factsheets, with the required risk warnings, and quotes from consultants or clients you have permission to use.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the minimum investment?",
+       "text": "Minimums depend on the vehicle. See [your fund documents] or ask in the form."
+      },
+      {
+       "title": "Can past performance guide me?",
+       "text": "No. Past performance does not predict future returns, and the value of investments can fall."
+      },
+      {
+       "title": "Does requesting fund information commit me to invest?",
+       "text": "No. You receive factsheets and fund documents to read in your own time. Investing only happens through a separate application."
+      },
+      {
+       "title": "How quickly will I receive the documents?",
+       "text": "We send the documents [within 1 working day]. If you are a professional investor, say so and we will include the relevant share classes."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Requesting information commits you to nothing. We send the factsheet, key documents and fees [within 1 working day]. The value of investments can fall as well as rise.",
+     "button": "Send me the details"
+    },
+    {
+     "type": "form",
+     "heading": "Request fund information",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Send me the details",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.capital_markets.bond_markets": [
+  {
+   "key": "request_desk_call",
+   "goal": "Talk to the fixed income desk",
+   "title": "Pricing and liquidity on the bonds your mandate actually holds | [Your company]",
+   "description": "For treasurers, asset managers and insurers buying or selling government and corporate bonds. Get set up with our fixed income desk after a short onboarding.",
+   "thanks": "Thank you. A member of the desk will contact you [within 1 working day] to start onboarding.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Pricing and liquidity on the bonds your mandate actually holds",
+     "text": "For treasurers, asset managers and insurers buying or selling government and corporate bonds. Get set up with our fixed income desk after a short onboarding.",
+     "button": "Contact the desk"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Quotes on smaller or less liquid issues are slow, wide or never come back.\n\nYour current counterparty focuses on its biggest clients, so your tickets wait in the queue."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Coverage of the issues you hold",
+       "text": "We quote in [your markets and currencies], including off-the-run and smaller corporate issues."
+      },
+      {
+       "title": "A named salesperson",
+       "text": "One contact who knows your mandate limits and preferred maturities."
+      },
+      {
+       "title": "New issue access",
+       "text": "Hear about primary deals that fit your criteria before books close."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Contact the desk",
+       "text": "Tell us your institution and the bonds you trade."
+      },
+      {
+       "title": "Complete onboarding",
+       "text": "We handle account opening and the required checks."
+      },
+      {
+       "title": "Start trading",
+       "text": "Request prices by phone, chat or [your platforms]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add the markets and platforms you are connected to, and comments from institutional clients you have permission to share.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you deal with retail investors?",
+       "text": "No. This service is for [your eligible counterparties]."
+      },
+      {
+       "title": "How long does onboarding take?",
+       "text": "It depends on your documents and checks. We give you a list on the first call."
+      },
+      {
+       "title": "Does contacting the desk commit us to a trade?",
+       "text": "No. Contacting the desk opens a conversation about pricing, liquidity or a new issue. Trades are only agreed when terms are confirmed."
+      },
+      {
+       "title": "How quickly does the desk respond?",
+       "text": "The desk responds during [your market hours], usually the same day. For time-sensitive pricing, leave a direct number."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Contacting the desk commits your firm to nothing. We respond during [your market hours] and confirm any onboarding and pricing terms in writing first.",
+     "button": "Contact the desk"
+    },
+    {
+     "type": "form",
+     "heading": "Talk to the fixed income desk",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Contact the desk",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.capital_markets.brokerage_firms": [
+  {
+   "key": "open_trading_account",
+   "goal": "Open a trading account",
+   "title": "Buy shares and funds with costs you can see before you trade | [Your company]",
+   "description": "For investors who want to manage their own portfolio. Open an account online and see every fee before you place an order. Capital is at risk.",
+   "thanks": "Thanks. Your application link is in your inbox. Once your identity is verified, you can fund the account and start trading.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Buy shares and funds with costs you can see before you trade",
+     "text": "For investors who want to manage their own portfolio. Open an account online and see every fee before you place an order. Capital is at risk.",
+     "button": "Open my account"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Brokers advertise low dealing costs, then add custody, currency and inactivity fees later.\n\nWhen something goes wrong with a trade, support is a chatbot."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Costs shown before each order",
+       "text": "Commission and currency charges displayed on the order screen."
+      },
+      {
+       "title": "Markets you want",
+       "text": "Shares, funds and bonds on [your exchanges]."
+      },
+      {
+       "title": "Support from people",
+       "text": "Call or chat with our dealing team during [your hours]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Start your application",
+       "text": "Send your details to receive the application link."
+      },
+      {
+       "title": "Verify and fund",
+       "text": "Confirm your identity and add money by [your funding methods]."
+      },
+      {
+       "title": "Place your first order",
+       "text": "Search, review the costs and trade."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add your rating on independent review sites and 2-3 client quotes with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What are your fees?",
+       "text": "All charges are listed at [your fee page]."
+      },
+      {
+       "title": "Do you give investment advice?",
+       "text": "No. We provide execution only. Consider independent advice if you are unsure."
+      },
+      {
+       "title": "If I start an application, do I have to fund the account?",
+       "text": "No. You can complete the application and decide later whether to deposit. Fees and account terms are shown before you agree."
+      },
+      {
+       "title": "How long until I can trade?",
+       "text": "Accounts are usually approved [within 1 working day] once your identity is verified. You can then fund and place orders."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Opening an account is free to start and carries no obligation to deposit. You see all trading fees first. Investing involves risk and you may lose money.",
+     "button": "Open my account"
+    },
+    {
+     "type": "form",
+     "heading": "Open a trading account",
+     "fields": [
+      "name",
+      "email",
+      "phone"
+     ],
+     "button": "Open my account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.capital_markets.commodity_exchanges": [
+  {
+   "key": "request_membership_info",
+   "goal": "Request membership information",
+   "title": "Trade and hedge physical commodities on a regulated market | [Your company]",
+   "description": "For producers, traders and processors who want transparent prices and clearing. Request membership and access details for [your contracts].",
+   "thanks": "Thank you. Our membership team will send the rulebook summary and access options [within 2 working days].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Trade and hedge physical commodities on a regulated market",
+     "text": "For producers, traders and processors who want transparent prices and clearing. Request membership and access details for [your contracts].",
+     "button": "Get membership details"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Bilateral deals leave you exposed if a buyer does not pay or a seller does not deliver.\n\nPrices are hard to benchmark, so you never know if you got a fair deal."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Central clearing",
+       "text": "Trades are cleared through [your clearing house], reducing counterparty exposure."
+      },
+      {
+       "title": "Published prices",
+       "text": "Daily settlement prices you can use for contracts and reporting."
+      },
+      {
+       "title": "Contracts matched to delivery",
+       "text": "Specifications for grade, location and delivery written for [your commodities]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request details",
+       "text": "Tell us your business and the commodities you trade."
+      },
+      {
+       "title": "Choose your access",
+       "text": "Direct membership or access through a member firm."
+      },
+      {
+       "title": "Start trading",
+       "text": "Complete onboarding and begin hedging or trading."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add your list of member firms, contract specifications and comments from members you have permission to quote.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need to be a member?",
+       "text": "No. You can trade through an existing member firm. We will explain both routes."
+      },
+      {
+       "title": "What are the fees?",
+       "text": "Exchange and clearing fees are published at [your fee schedule]."
+      },
+      {
+       "title": "Does requesting membership details start an application?",
+       "text": "No. We send the membership categories, rulebook extract and fee schedule for your team to review. Applying is a separate step."
+      },
+      {
+       "title": "How soon will we receive the membership information?",
+       "text": "Our membership team replies [within 2 working days] and can arrange a call to explain clearing and connectivity options."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Requesting details creates no application and no commitment. Our membership team replies [within 2 working days] with fees and requirements set out in writing.",
+     "button": "Get membership details"
+    },
+    {
+     "type": "form",
+     "heading": "Request membership information",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get membership details",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.capital_markets.derivatives": [
+  {
+   "key": "request_hedging_call",
+   "goal": "Discuss a hedging need",
+   "title": "Hedge your rate, currency or price risk without overcomplicating it | [Your company]",
+   "description": "For finance teams with exposure to interest rates, currency or commodity prices. Book a call to discuss a hedging approach suited to your exposure.",
+   "thanks": "Thank you. A specialist will contact you [within 1 working day] to arrange the call.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Hedge your rate, currency or price risk without overcomplicating it",
+     "text": "For finance teams with exposure to interest rates, currency or commodity prices. Book a call to discuss a hedging approach suited to your exposure.",
+     "button": "Discuss my hedge"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Your bank offers complex structures that are hard to explain to your board.\n\nYou are not sure whether to hedge, how much, or what it will cost if things move the other way."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Start from your exposure",
+       "text": "We map the risk from your forecasts and contracts before suggesting any instrument."
+      },
+      {
+       "title": "Instruments you can explain",
+       "text": "Swaps, forwards and options described in plain terms, including what happens in a bad scenario."
+      },
+      {
+       "title": "Accounting considered early",
+       "text": "We note the hedge accounting questions to raise with your auditor."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a call",
+       "text": "Describe the exposure you are worried about."
+      },
+      {
+       "title": "Review together",
+       "text": "We discuss scenarios and possible instruments."
+      },
+      {
+       "title": "Receive indicative terms",
+       "text": "You get indicative pricing and documentation needed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add a case description of a hedging programme you set up (anonymised, with consent) and any industry memberships.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this suitable for us?",
+       "text": "Derivatives carry risk and are only suitable for [your eligible clients]. We assess this before any trade."
+      },
+      {
+       "title": "Do we need special documentation?",
+       "text": "Usually a master agreement such as [your documentation]. We explain what is needed."
+      },
+      {
+       "title": "Does discussing a hedge commit us to a trade?",
+       "text": "No. We talk through your exposure and possible structures. No trade happens until you approve terms in writing."
+      },
+      {
+       "title": "How quickly can we talk?",
+       "text": "A specialist contacts you [within 1 working day]. If your exposure is live, mention the date in the message."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Discussing your hedge commits you to nothing. A specialist replies [within 1 working day] and explains costs and risks in writing before any trade. Derivatives carry risk.",
+     "button": "Discuss my hedge"
+    },
+    {
+     "type": "form",
+     "heading": "Discuss a hedging need",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Discuss my hedge",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.capital_markets.family_offices": [
+  {
+   "key": "book_introductory_meeting",
+   "goal": "Arrange an introductory meeting",
+   "title": "One office to run your family's investments, entities and reporting | [Your company]",
+   "description": "For families with significant wealth spread across advisers and jurisdictions. Arrange a confidential introductory meeting.",
+   "thanks": "Thank you. A partner will contact you personally [within 1 working day] to arrange a confidential meeting.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "One office to run your family's investments, entities and reporting",
+     "text": "For families with significant wealth spread across advisers and jurisdictions. Arrange a confidential introductory meeting.",
+     "button": "Arrange a meeting"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Each adviser sees only one piece of the picture, so nobody owns the whole.\n\nThe next generation is not involved, and decisions depend on one person."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "A consolidated view",
+       "text": "Holdings across banks, private investments and property reported together."
+      },
+      {
+       "title": "Governance for the family",
+       "text": "Family meetings, investment policy and decision rights set out clearly."
+      },
+      {
+       "title": "Coordinated advisers",
+       "text": "We coordinate lawyers, tax advisers and managers so nothing falls between them."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a meeting",
+       "text": "Leave your details. Everything is confidential."
+      },
+      {
+       "title": "Understand your situation",
+       "text": "We meet the family and review the current structure."
+      },
+      {
+       "title": "Receive an outline",
+       "text": "A proposed scope of services and fees."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add a description of the type of families you serve and comments from families or advisers you have permission to share, without names.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you manage investments directly?",
+       "text": "It depends on our scope. Some families use us to oversee external managers. We explain on [your services page]."
+      },
+      {
+       "title": "How are you paid?",
+       "text": "Fees are set out in [your fee structure], and we disclose any third-party payments."
+      },
+      {
+       "title": "Does an introductory meeting commit the family to anything?",
+       "text": "No. It is a confidential conversation about the family's goals. Any service is agreed later in a written mandate."
+      },
+      {
+       "title": "How soon will someone be in touch?",
+       "text": "A senior adviser contacts you personally [within 2 working days] to arrange a meeting at a time and place that suits the family."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "An introductory meeting is confidential and carries no commitment. A senior adviser contacts you [within 2 working days], and any fees are agreed in writing.",
+     "button": "Arrange a meeting"
+    },
+    {
+     "type": "form",
+     "heading": "Arrange an introductory meeting",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Arrange a meeting",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.capital_markets.foreign_exchange": [
+  {
+   "key": "get_fx_quote",
+   "goal": "Get an FX quote",
+   "title": "Pay overseas suppliers without losing money on the exchange rate | [Your company]",
+   "description": "For importers, exporters and companies paying staff abroad. Get a quote and compare it with your bank rate. No obligation to trade.",
+   "thanks": "Thank you. A dealer will contact you [within 1 working day] with an indicative rate and the steps to open an account.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Pay overseas suppliers without losing money on the exchange rate",
+     "text": "For importers, exporters and companies paying staff abroad. Get a quote and compare it with your bank rate. No obligation to trade.",
+     "button": "Get my rate"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Your bank adds a margin you cannot see, and international transfers take days.\n\nWhen the currency moves, your margin on a deal can disappear overnight."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Rates you can compare",
+       "text": "We show the rate and fee so you can compare with your bank."
+      },
+      {
+       "title": "Forward contracts",
+       "text": "Fix a rate for a future payment to protect your margin."
+      },
+      {
+       "title": "Payments in [your currencies]",
+       "text": "Pay suppliers in their local currency with tracking."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a quote",
+       "text": "Tell us the currencies and typical payment size."
+      },
+      {
+       "title": "Open an account",
+       "text": "We complete identity and business checks."
+      },
+      {
+       "title": "Book and pay",
+       "text": "Trade at the agreed rate and send the payment."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add 2-3 quotes from business clients with name and sector, and your rating on review sites.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are my funds safeguarded?",
+       "text": "Client money is held under [your safeguarding arrangement]."
+      },
+      {
+       "title": "Is there a minimum trade size?",
+       "text": "Our minimum is [your minimum]."
+      },
+      {
+       "title": "Does asking for a rate commit me to a transfer?",
+       "text": "No. A quote shows the rate and any fee. You book a transfer only if you choose to accept it."
+      },
+      {
+       "title": "How quickly will I get my rate?",
+       "text": "Rates are given [within 1 working hour] during [your trading hours]. Rates move, so a quote is valid only for the time stated."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Asking for a rate commits you to nothing. You see the exchange rate and every fee before you book, during [your trading hours].",
+     "button": "Get my rate"
+    },
+    {
+     "type": "form",
+     "heading": "Get an FX quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my rate",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.capital_markets.hedge_funds": [
+  {
+   "key": "request_investor_pack",
+   "goal": "Request the investor pack",
+   "title": "Read how the strategy works before you commit capital | [Your company]",
+   "description": "For professional and eligible investors assessing a new allocation. Request the investor pack and a call with the investment team. Capital at risk.",
+   "thanks": "Thank you. After confirming your eligibility, we will send the investor pack [within 2 working days].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Read how the strategy works before you commit capital",
+     "text": "For professional and eligible investors assessing a new allocation. Request the investor pack and a call with the investment team. Capital at risk.",
+     "button": "Request the pack"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Fund marketing often hides how returns are generated and what drives losses.\n\nOperational due diligence questions go unanswered for weeks."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Strategy explained",
+       "text": "How positions are sourced, sized and risk-managed, in plain language."
+      },
+      {
+       "title": "Due diligence ready",
+       "text": "Answers to standard operational questionnaires available on request."
+      },
+      {
+       "title": "Direct access to the team",
+       "text": "Talk to the portfolio managers, not just investor relations."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the pack",
+       "text": "Confirm you are an eligible investor and send your details."
+      },
+      {
+       "title": "Receive documents",
+       "text": "We send the offering documents and recent letters."
+      },
+      {
+       "title": "Meet the team",
+       "text": "Arrange a call or visit."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add the names of your administrator, auditor and prime broker, and any client feedback you are allowed to publish.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who can invest?",
+       "text": "Only [your eligible investor categories]. We confirm eligibility before sending documents."
+      },
+      {
+       "title": "What are the liquidity terms?",
+       "text": "Redemption terms are set out in [your offering documents]."
+      },
+      {
+       "title": "Does requesting the pack commit me to invest?",
+       "text": "No. The pack is for review only. Any subscription follows eligibility checks and the fund's offering documents."
+      },
+      {
+       "title": "How soon will I receive the pack?",
+       "text": "We review your eligibility and send the pack [within 2 working days]. The fund is open only to [your eligible investor types]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Requesting the pack carries no obligation. We confirm eligibility and reply [within 2 working days]. Past performance is not a guide to future returns.",
+     "button": "Request the pack"
+    },
+    {
+     "type": "form",
+     "heading": "Request the investor pack",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request the pack",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.capital_markets.private_equity": [
+  {
+   "key": "submit_company",
+   "goal": "Introduce your company",
+   "title": "Growth capital and a partner who has built companies like yours | [Your company]",
+   "description": "For owners of profitable companies planning growth, buyouts or succession. Start a confidential conversation with our deal team.",
+   "thanks": "Thank you. A member of the deal team will review your note and reply [within 3 working days].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Growth capital and a partner who has built companies like yours",
+     "text": "For owners of profitable companies planning growth, buyouts or succession. Start a confidential conversation with our deal team.",
+     "button": "Start the conversation"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You want to grow or step back, but selling to a competitor feels wrong and banks will not fund the plan.\n\nInvestors ask for a deck, then disappear."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Clear interest early",
+       "text": "We tell you quickly whether the business fits our criteria."
+      },
+      {
+       "title": "Value beyond capital",
+       "text": "Help with hiring, add-on acquisitions and systems, from people who have done it."
+      },
+      {
+       "title": "Options for owners",
+       "text": "Partial sale, management buyout or growth investment."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Introduce your company",
+       "text": "Share a brief description and key figures."
+      },
+      {
+       "title": "First meeting",
+       "text": "We discuss your plans and our approach."
+      },
+      {
+       "title": "Indicative offer",
+       "text": "If there is a fit, you receive an indicative offer."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add portfolio companies you can name publicly and quotes from founders you have backed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What size companies do you invest in?",
+       "text": "Typically [your size criteria]."
+      },
+      {
+       "title": "Will I lose control?",
+       "text": "It depends on the deal. We discuss governance before any offer."
+      },
+      {
+       "title": "Does introducing my company commit me to a deal?",
+       "text": "No. An introduction lets us understand your business. Any investment is subject to due diligence and agreed terms."
+      },
+      {
+       "title": "How long until you reply?",
+       "text": "We review every introduction and reply [within 5 working days], either with questions or to arrange a meeting."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Introducing your company commits you to nothing and is treated in confidence. We reply [within 5 working days] with a clear yes, no or next question.",
+     "button": "Start the conversation"
+    },
+    {
+     "type": "form",
+     "heading": "Introduce your company",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Start the conversation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.capital_markets.securities_trading": [
+  {
+   "key": "request_execution_setup",
+   "goal": "Set up an execution relationship",
+   "title": "Execution on your equity orders, with costs you can measure | [Your company]",
+   "description": "For asset managers and trading desks. Talk to our execution team about algorithms, market access and transaction cost analysis.",
+   "thanks": "Thank you. The execution team will contact you [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Execution on your equity orders, with costs you can measure",
+     "text": "For asset managers and trading desks. Talk to our execution team about algorithms, market access and transaction cost analysis.",
+     "button": "Talk to execution"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You do not know whether your broker is getting you the best result on large orders.\n\nAnalysis of execution quality arrives too late to change anything."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Order handling you can audit",
+       "text": "Transaction cost reports for each order."
+      },
+      {
+       "title": "Algorithms tuned to your flow",
+       "text": "Strategies adjusted to your liquidity and urgency."
+      },
+      {
+       "title": "Market access",
+       "text": "Connectivity to [your venues]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Contact us",
+       "text": "Tell us your trading needs."
+      },
+      {
+       "title": "Onboard",
+       "text": "Complete documentation and connectivity tests."
+      },
+      {
+       "title": "Start routing orders",
+       "text": "Begin trading and receive cost reports."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add the venues you connect to and client comments you have permission to use.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which clients do you serve?",
+       "text": "[Your eligible counterparties]."
+      },
+      {
+       "title": "How do you charge?",
+       "text": "Commission schedules are agreed in [your terms]."
+      },
+      {
+       "title": "Does talking to execution commit us to routing orders?",
+       "text": "No. We discuss your markets, order types and costs first. Onboarding and terms are agreed before any order is sent."
+      },
+      {
+       "title": "How quickly will the execution team respond?",
+       "text": "The execution team responds [within 1 working day] and can share a cost summary for your flow."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Talking to execution commits your firm to nothing. We reply [within 1 working day] and set out commissions and onboarding steps in writing.",
+     "button": "Talk to execution"
+    },
+    {
+     "type": "form",
+     "heading": "Set up an execution relationship",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Talk to execution",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.capital_markets.stock_exchanges": [
+  {
+   "key": "request_listing_info",
+   "goal": "Explore a listing",
+   "title": "Take your company public on a market sized for growing firms | [Your company]",
+   "description": "For founders and CFOs considering a listing. Request a listing guide and a meeting with our listings team.",
+   "thanks": "Thank you. Our listings team will send the guide and contact you [within 2 working days].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Take your company public on a market sized for growing firms",
+     "text": "For founders and CFOs considering a listing. Request a listing guide and a meeting with our listings team.",
+     "button": "Explore a listing"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Going public sounds expensive and slow, and advisers each tell a different story.\n\nYou are unsure which market segment fits your size."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "A clear route to listing",
+       "text": "We explain the steps, advisers and documents for [your segments]."
+      },
+      {
+       "title": "Introductions to advisers",
+       "text": "Meet listed sponsors and advisers who work with companies your size."
+      },
+      {
+       "title": "Support after listing",
+       "text": "Investor events and visibility programmes for listed companies."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the guide",
+       "text": "Tell us about your company."
+      },
+      {
+       "title": "Meet the listings team",
+       "text": "Discuss readiness and options."
+      },
+      {
+       "title": "Plan your route",
+       "text": "Get a timeline with the advisers you need."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add the number of listed companies only from official data, and quotes from listed company CEOs with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does listing cost?",
+       "text": "Exchange fees are published at [your fee schedule]. Adviser costs vary."
+      },
+      {
+       "title": "Is my company ready?",
+       "text": "We discuss typical criteria in [your listing rules]."
+      },
+      {
+       "title": "Does exploring a listing start the listing process?",
+       "text": "No. It is an early conversation about readiness, market segments and timelines. A formal application is a separate step."
+      },
+      {
+       "title": "How soon will the listings team contact us?",
+       "text": "Our listings team replies [within 2 working days] and can arrange a meeting with your advisers."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Exploring a listing creates no application and no fees. Our listings team replies [within 2 working days] with requirements and costs in writing.",
+     "button": "Explore a listing"
+    },
+    {
+     "type": "form",
+     "heading": "Explore a listing",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Explore a listing",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.capital_markets.venture_capital": [
+  {
+   "key": "submit_pitch",
+   "goal": "Pitch your startup",
+   "title": "Funding from investors who read your deck and reply | [Your company]",
+   "description": "For founders at [your stage] in [your sectors]. Send your pitch and get a response either way.",
+   "thanks": "Thanks for sending your pitch. A member of the team will reply [within 10 working days].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Funding from investors who read your deck and reply",
+     "text": "For founders at [your stage] in [your sectors]. Send your pitch and get a response either way.",
+     "button": "Send my pitch"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Most investors never reply, and you waste weeks chasing.\n\nWhen they do, they want traction you cannot show yet."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "A reply to every pitch",
+       "text": "We answer each submission, even when it is a no."
+      },
+      {
+       "title": "Partners who know your space",
+       "text": "Investors with operating background in [your sectors]."
+      },
+      {
+       "title": "Help after the cheque",
+       "text": "Intros to customers, hires and next-round investors."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your pitch",
+       "text": "Add your deck and a short summary."
+      },
+      {
+       "title": "First call",
+       "text": "A partner calls if there is a fit."
+      },
+      {
+       "title": "Decision",
+       "text": "We share feedback and next steps."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add logos of portfolio companies you can disclose and founder quotes with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What stage do you invest in?",
+       "text": "[Your stage and cheque size]."
+      },
+      {
+       "title": "Do you sign NDAs?",
+       "text": "Generally no at first contact. Share only what you are comfortable with."
+      },
+      {
+       "title": "Does sending my pitch give you rights over my company?",
+       "text": "No. Sending a pitch creates no obligation on either side. Any investment depends on due diligence and a signed term sheet."
+      },
+      {
+       "title": "When will I hear back about my pitch?",
+       "text": "We reply to every pitch [within 10 working days], even when it is not a fit for our focus."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Sending your pitch costs nothing and gives us no rights. We reply to every founder [within 10 working days] with a clear answer or a request for a call.",
+     "button": "Send my pitch"
+    },
+    {
+     "type": "form",
+     "heading": "Pitch your startup",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Send my pitch",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_services.accounting": [
+  {
+   "key": "get_quote",
+   "goal": "Get an accounting quote",
+   "title": "Accounts filed on time, and an accountant who answers your emails | [Your company]",
+   "description": "For small businesses and sole traders. Get a fixed-fee quote for year-end accounts, tax returns and payroll.",
+   "thanks": "Thank you. We will call you [within 1 working day] to confirm what you need and send a fixed-fee quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Accounts filed on time, and an accountant who answers your emails",
+     "text": "For small businesses and sole traders. Get a fixed-fee quote for year-end accounts, tax returns and payroll.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Your accountant only appears at year end, and you find out what you owe when it is too late to plan.\n\nBills arrive for every phone call, so you stop asking questions."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "A fixed monthly fee",
+       "text": "Agreed up front for [your services], so calls are not billed."
+      },
+      {
+       "title": "Deadlines handled",
+       "text": "We track filing dates and remind you what we need."
+      },
+      {
+       "title": "Know your tax bill early",
+       "text": "Estimates during the year so it is not a surprise."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a quote",
+       "text": "Tell us your business type and what you need."
+      },
+      {
+       "title": "Quick call",
+       "text": "We confirm the scope."
+      },
+      {
+       "title": "Fixed-fee proposal",
+       "text": "You receive a written quote and engagement letter."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add your Google rating and 2-3 quotes from clients with name, business and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "It depends on your business size. We quote a fixed fee after a short call."
+      },
+      {
+       "title": "Can you take over from my current accountant?",
+       "text": "Yes. We handle the professional clearance with them."
+      },
+      {
+       "title": "Does asking for a quote mean I have to switch accountant?",
+       "text": "No. You get a fixed quote for your accounts and returns. You decide whether to switch after seeing it."
+      },
+      {
+       "title": "How quickly will I get my quote?",
+       "text": "We send your quote [within 1 working day]. If a filing deadline is close, say so and we will call you."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Asking for a quote commits you to nothing. You receive the price for your accounts and returns in writing [within 1 working day], with what is included spelled out.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get an accounting quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_services.auditing": [
+  {
+   "key": "request_audit_proposal",
+   "goal": "Request an audit proposal",
+   "title": "An audit that keeps to the timetable your board agreed | [Your company]",
+   "description": "For finance directors of companies and charities needing a statutory or voluntary audit. Request a proposal with team, timetable and fee.",
+   "thanks": "Thank you. An audit partner will contact you [within 2 working days] to arrange a planning conversation.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "An audit that keeps to the timetable your board agreed",
+     "text": "For finance directors of companies and charities needing a statutory or voluntary audit. Request a proposal with team, timetable and fee.",
+     "button": "Request a proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Last year the audit overran, the team changed halfway, and the same questions were asked twice.\n\nFindings came too late to act on before signing."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "A stable audit team",
+       "text": "The same manager and senior through the engagement where possible."
+      },
+      {
+       "title": "An agreed timetable",
+       "text": "Planning, fieldwork and sign-off dates set before we start."
+      },
+      {
+       "title": "Findings as we go",
+       "text": "Issues raised during fieldwork, not at the end."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a proposal",
+       "text": "Share your entity type, size and year end."
+      },
+      {
+       "title": "Planning meeting",
+       "text": "We understand your systems and risks."
+      },
+      {
+       "title": "Written proposal",
+       "text": "Team, approach, timetable and fee."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add the sectors you audit, your regulator registration as [your registration], and client comments with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are you registered to audit us?",
+       "text": "We are registered with [your regulatory body]. We confirm independence before accepting."
+      },
+      {
+       "title": "How is the fee set?",
+       "text": "Based on size and complexity, agreed before work begins."
+      },
+      {
+       "title": "Does requesting a proposal appoint you as auditor?",
+       "text": "No. Appointment follows your board's or shareholders' decision and a signed engagement letter. The proposal is for your review."
+      },
+      {
+       "title": "How long until we receive a proposal?",
+       "text": "We hold a short scoping call and send the proposal [within 5 working days], including fees and timetable."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Requesting a proposal commits your company to nothing. After a scoping call, we send fees and the audit timetable in writing [within 5 working days].",
+     "button": "Request a proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request an audit proposal",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request a proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_services.bookkeeping": [
+  {
+   "key": "get_quote",
+   "goal": "Get a bookkeeping quote",
+   "title": "Books that are up to date every month, not every year | [Your company]",
+   "description": "For small business owners doing their own books at midnight. Get a monthly quote for bookkeeping, reconciliations and VAT preparation.",
+   "thanks": "Thank you. We will send a monthly quote [within 1 working day] based on your details.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Books that are up to date every month, not every year",
+     "text": "For small business owners doing their own books at midnight. Get a monthly quote for bookkeeping, reconciliations and VAT preparation.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Receipts pile up in a shoebox and bank lines go unreconciled for months.\n\nThen your accountant asks for everything at once, and the bill goes up."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Monthly reconciliations",
+       "text": "Bank and card lines matched every month in [your accounting software]."
+      },
+      {
+       "title": "Receipts captured from your phone",
+       "text": "Snap and upload, and we file them."
+      },
+      {
+       "title": "Reports you can read",
+       "text": "A short monthly summary of sales, costs and cash."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a quote",
+       "text": "Tell us your transaction volume and software."
+      },
+      {
+       "title": "Get set up",
+       "text": "We connect your bank feeds and catch up any backlog."
+      },
+      {
+       "title": "Monthly books",
+       "text": "Receive reconciled books and a summary each month."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add 2-3 quotes from clients with name, business and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which software do you use?",
+       "text": "We work with [your supported software]."
+      },
+      {
+       "title": "Can you catch up past months?",
+       "text": "Yes. We quote separately for any backlog."
+      },
+      {
+       "title": "If I get a quote, do I have to sign up?",
+       "text": "No. Your quote shows the monthly price for your transaction volume. You choose whether to go ahead."
+      },
+      {
+       "title": "How fast will I get my quote?",
+       "text": "We reply [within 1 working day]. If your books are behind, say how far and we will include catch-up work."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Getting a quote is free and you can say no. You see the monthly price and what it covers [within 1 working day], including any catch-up work.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a bookkeeping quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_services.corporate_finance": [
+  {
+   "key": "book_consultation",
+   "goal": "Book a corporate finance consultation",
+   "title": "Raise funding or sell your business with a plan buyers believe | [Your company]",
+   "description": "For owner-managed businesses considering a sale, acquisition or funding round. Book a confidential consultation.",
+   "thanks": "Thank you. A partner will contact you confidentially [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Raise funding or sell your business with a plan buyers believe",
+     "text": "For owner-managed businesses considering a sale, acquisition or funding round. Book a confidential consultation.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You have one shot at selling the company, and you do not know how buyers will value it.\n\nWithout a prepared process, due diligence drags and the price slips."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Valuation grounded in your numbers",
+       "text": "A realistic range based on earnings, sector and buyer type."
+      },
+      {
+       "title": "Due diligence prepared early",
+       "text": "Issues fixed before buyers find them."
+      },
+      {
+       "title": "A competitive process",
+       "text": "Several parties approached to support price and terms."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a consultation",
+       "text": "Share what you are planning."
+      },
+      {
+       "title": "Assessment",
+       "text": "We review your figures and options."
+      },
+      {
+       "title": "Engagement",
+       "text": "A written proposal with fees and timeline."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add deals you can disclose and client quotes with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "When should I start?",
+       "text": "Ideally [your typical lead time] before you want to complete."
+      },
+      {
+       "title": "How are fees charged?",
+       "text": "Usually a retainer plus a success fee, set out in [your terms]."
+      },
+      {
+       "title": "Does a consultation commit us to a mandate?",
+       "text": "No. The consultation helps you see your options for raising capital, selling or buying. Any engagement is agreed in a signed letter."
+      },
+      {
+       "title": "How quickly can we talk?",
+       "text": "An adviser contacts you [within 1 working day] to arrange a confidential call."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "A consultation is confidential and creates no mandate. An adviser replies [within 1 working day], and fees are agreed in writing before any work starts.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book a corporate finance consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_services.credit_rating": [
+  {
+   "key": "request_rating_info",
+   "goal": "Request rating information",
+   "title": "An independent rating that opens the door to investors and lenders | [Your company]",
+   "description": "For issuers, banks and companies planning debt or seeking credit. Request information on our rating process and fees.",
+   "thanks": "Thank you. A business development contact will send information [within 2 working days].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "An independent rating that opens the door to investors and lenders",
+     "text": "For issuers, banks and companies planning debt or seeking credit. Request information on our rating process and fees.",
+     "button": "Request information"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Investors want an independent view of your credit, and without it, financing is more expensive or unavailable.\n\nThe rating process seems opaque and slow."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "A published methodology",
+       "text": "Criteria for [your sectors] available before you engage."
+      },
+      {
+       "title": "A clear process",
+       "text": "Timeline, documents and analyst meetings explained up front."
+      },
+      {
+       "title": "Ongoing surveillance",
+       "text": "Ratings reviewed under [your surveillance policy]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request information",
+       "text": "Tell us about the issuer and the debt planned."
+      },
+      {
+       "title": "Engagement and data",
+       "text": "We agree scope and collect information."
+      },
+      {
+       "title": "Committee decision",
+       "text": "A rating committee decides and the rating is published as agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add your regulatory recognition as [your registration] and links to methodologies.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you guarantee a rating?",
+       "text": "No. Ratings are independent opinions decided by committee."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Fees are published at [your fee schedule]."
+      },
+      {
+       "title": "Does requesting information commit us to a rating?",
+       "text": "No. We send our methodology summary and fee schedule. A rating is only assigned after a signed engagement."
+      },
+      {
+       "title": "How soon will we hear back?",
+       "text": "Our team replies [within 2 working days] and can arrange a call to explain the process and timeline."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Requesting information creates no engagement. We reply [within 2 working days] with the process, timeline and fees in writing.",
+     "button": "Request information"
+    },
+    {
+     "type": "form",
+     "heading": "Request rating information",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request information",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_services.debt_collection": [
+  {
+   "key": "request_collection_quote",
+   "goal": "Get help recovering debts",
+   "title": "Get paid on overdue invoices without losing the customer | [Your company]",
+   "description": "For businesses with unpaid invoices. Send your details for a quote on recovery, with fees on [your fee basis].",
+   "thanks": "Thank you. We will review your details and send terms [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get paid on overdue invoices without losing the customer",
+     "text": "For businesses with unpaid invoices. Send your details for a quote on recovery, with fees on [your fee basis].",
+     "button": "Recover my debts"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You have chased the same invoice for months, and your own staff are tired of making the calls.\n\nAggressive agencies recover the money but damage relationships."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Firm but fair contact",
+       "text": "Polite, compliant contact in line with [your code of conduct]."
+      },
+      {
+       "title": "Fees tied to results",
+       "text": "Charged on [your fee basis], agreed in writing."
+      },
+      {
+       "title": "Updates on each case",
+       "text": "Online status for every debt passed to us."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your details",
+       "text": "Tell us how many invoices and their age."
+      },
+      {
+       "title": "Agree terms",
+       "text": "We confirm fees and the approach."
+      },
+      {
+       "title": "Recovery starts",
+       "text": "We contact your debtors and report progress."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add 2-3 client quotes with name and business, and your licence as [your licence].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this legal?",
+       "text": "We operate under [your licence] and applicable rules."
+      },
+      {
+       "title": "What if the debtor disputes it?",
+       "text": "We pause and refer back to you with the details."
+      },
+      {
+       "title": "Do I pay anything just to ask for help?",
+       "text": "No. We review the debts you describe and explain our fees before you instruct us. You decide whether to go ahead."
+      },
+      {
+       "title": "How quickly will you start?",
+       "text": "We reply [within 1 working day]. Once you instruct us, we contact your debtors under [your process]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Asking for help costs nothing. We review your unpaid invoices and reply [within 1 working day] with our fees and approach in writing.",
+     "button": "Recover my debts"
+    },
+    {
+     "type": "form",
+     "heading": "Get help recovering debts",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Recover my debts",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_services.financial_planning": [
+  {
+   "key": "book_first_meeting",
+   "goal": "Book a financial planning meeting",
+   "title": "Know whether you can retire when you want to | [Your company]",
+   "description": "For people planning retirement, a pension change or a family milestone. Book a first meeting at no cost.",
+   "thanks": "Thank you. A planner will contact you [within 1 working day] to arrange your first meeting.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know whether you can retire when you want to",
+     "text": "For people planning retirement, a pension change or a family milestone. Book a first meeting at no cost.",
+     "button": "Book my meeting"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Your pensions and savings are scattered, and you have no idea if they add up to enough.\n\nAdvisers seem keen to sell a product before understanding your plans."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "A cashflow plan",
+       "text": "See how your income and savings may develop under different scenarios."
+      },
+      {
+       "title": "Pensions brought together",
+       "text": "Review old pensions to see what you have."
+      },
+      {
+       "title": "Fees agreed up front",
+       "text": "Fees explained before any work begins."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a meeting",
+       "text": "Tell us what you want help with."
+      },
+      {
+       "title": "Initial meeting",
+       "text": "We understand your goals and situation."
+      },
+      {
+       "title": "Your plan",
+       "text": "A written plan with recommendations and fees."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add 2-3 client quotes with first name and town, and your regulatory status as [your authorisation].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do you charge?",
+       "text": "Fees are set out in [your fee guide]. The first meeting has no charge."
+      },
+      {
+       "title": "Are you independent?",
+       "text": "We are [your adviser status]. We explain what that means."
+      },
+      {
+       "title": "Does booking a meeting commit me to advice?",
+       "text": "No. The first meeting is a chance to talk about your goals. Any advice and its cost are agreed in writing first."
+      },
+      {
+       "title": "How soon will a planner contact me?",
+       "text": "A planner contacts you [within 1 working day] to arrange a meeting in person or by video."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "A first meeting carries no obligation. A planner contacts you [within 1 working day], and you see the cost of any advice before you agree.",
+     "button": "Book my meeting"
+    },
+    {
+     "type": "form",
+     "heading": "Book a financial planning meeting",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my meeting",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_services.financial_research": [
+  {
+   "key": "request_trial",
+   "goal": "Request a research trial",
+   "title": "Research on the companies you cover, ready before the market opens | [Your company]",
+   "description": "For analysts and portfolio managers. Request a trial of our research and models.",
+   "thanks": "Thank you. Your trial login will arrive [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Research on the companies you cover, ready before the market opens",
+     "text": "For analysts and portfolio managers. Request a trial of our research and models.",
+     "button": "Start my trial"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You spend mornings collecting data instead of thinking about positions.\n\nCoverage of smaller companies is thin or out of date."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Coverage where others are thin",
+       "text": "Research on [your coverage universe]."
+      },
+      {
+       "title": "Models you can adjust",
+       "text": "Download the spreadsheets behind each note."
+      },
+      {
+       "title": "Analyst access",
+       "text": "Call the analyst who wrote the note."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a trial",
+       "text": "Tell us your role and coverage interests."
+      },
+      {
+       "title": "Get access",
+       "text": "We set up your login."
+      },
+      {
+       "title": "Use the research",
+       "text": "Read notes and talk to analysts during the trial."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add quotes from subscribers with role and firm type, with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long is the trial?",
+       "text": "[Your trial length]."
+      },
+      {
+       "title": "Is the research independent?",
+       "text": "Our policy is described at [your conflicts policy]."
+      },
+      {
+       "title": "Do I have to subscribe after the trial?",
+       "text": "No. The trial ends on its own unless you choose to subscribe. You will not be charged automatically."
+      },
+      {
+       "title": "How quickly will my trial start?",
+       "text": "We set up your access [within 1 working day] and send a login to the email you give."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Starting a trial commits you to nothing and ends on its own. Access is set up [within 1 working day], and subscription prices are shared in writing.",
+     "button": "Start my trial"
+    },
+    {
+     "type": "form",
+     "heading": "Request a research trial",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Start my trial",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_services.financial_restructuring": [
+  {
+   "key": "book_confidential_call",
+   "goal": "Book a confidential call",
+   "title": "A way through when cash is running out | [Your company]",
+   "description": "For directors of companies under financial pressure. Book a confidential call with a restructuring adviser.",
+   "thanks": "Thank you. An adviser will call you [within 4 working hours].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A way through when cash is running out",
+     "text": "For directors of companies under financial pressure. Book a confidential call with a restructuring adviser.",
+     "button": "Talk to us now"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Creditors are calling, the bank is asking questions, and you are not sure what your duties as a director are.\n\nWaiting makes the options narrower."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "A clear view of the options",
+       "text": "Refinancing, a creditor arrangement or a sale explained in plain words."
+      },
+      {
+       "title": "Cash forecasting",
+       "text": "A short-term cash forecast to buy time."
+      },
+      {
+       "title": "Talking to lenders",
+       "text": "We support conversations with banks and creditors."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a call",
+       "text": "Tell us briefly what is happening."
+      },
+      {
+       "title": "Assessment",
+       "text": "We review the position."
+      },
+      {
+       "title": "Plan",
+       "text": "A recommended route and next steps."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add anonymised case outcomes with consent and your professional registration as [your licence].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this confidential?",
+       "text": "Yes. Conversations are confidential."
+      },
+      {
+       "title": "Will I lose my company?",
+       "text": "Not necessarily. Many options keep the business running."
+      },
+      {
+       "title": "Is the first call confidential, and does it commit us?",
+       "text": "Yes, it is confidential, and no, it commits you to nothing. We listen, give a first view of options, and set out fees in writing if you want to proceed."
+      },
+      {
+       "title": "How fast can you respond?",
+       "text": "We aim to call back [within 4 working hours]. If a creditor deadline is close, give a phone number and the date."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "A first call is confidential and commits you to nothing. We call back [within 4 working hours] and set out options and fees in writing.",
+     "button": "Talk to us now"
+    },
+    {
+     "type": "form",
+     "heading": "Book a confidential call",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Talk to us now",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_services.tax_advisory": [
+  {
+   "key": "book_tax_review",
+   "goal": "Book a tax review",
+   "title": "Plan your tax before the year ends, not after | [Your company]",
+   "description": "For business owners and individuals with complex tax affairs. Book a review with a tax adviser.",
+   "thanks": "Thank you. A tax adviser will contact you [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Plan your tax before the year ends, not after",
+     "text": "For business owners and individuals with complex tax affairs. Book a review with a tax adviser.",
+     "button": "Book my review"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You find out about reliefs only after the deadline has passed.\n\nRules change every year and you are not sure what applies to you."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "A review of reliefs",
+       "text": "Check which reliefs and allowances may apply."
+      },
+      {
+       "title": "Planning before deadlines",
+       "text": "Actions mapped to your year end."
+      },
+      {
+       "title": "Help with enquiries",
+       "text": "Support if the tax authority asks questions."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a review",
+       "text": "Tell us about your situation."
+      },
+      {
+       "title": "Review meeting",
+       "text": "We look at your figures."
+      },
+      {
+       "title": "Written advice",
+       "text": "A summary of options and fees."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add 2-3 client quotes and your professional body membership as [your membership].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "Fees are agreed in advance."
+      },
+      {
+       "title": "Do you handle international tax?",
+       "text": "We cover [your jurisdictions]."
+      },
+      {
+       "title": "Does a tax review commit me to further work?",
+       "text": "No. The review shows where you stand. Any further work and its fee are agreed in writing first."
+      },
+      {
+       "title": "How quickly will you reply?",
+       "text": "We reply [within 1 working day]. If you have a tax deadline or an enquiry from the tax authority, say so."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Booking a review commits you to nothing. We reply [within 1 working day] and agree the fee for any further work in writing first.",
+     "button": "Book my review"
+    },
+    {
+     "type": "form",
+     "heading": "Book a tax review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_services.treasury_management": [
+  {
+   "key": "book_treasury_review",
+   "goal": "Book a treasury review",
+   "title": "Know your cash position every morning across every bank | [Your company]",
+   "description": "For finance managers handling several bank accounts and currencies. Book a review of your treasury setup.",
+   "thanks": "Thank you. A treasury specialist will contact you [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know your cash position every morning across every bank",
+     "text": "For finance managers handling several bank accounts and currencies. Book a review of your treasury setup.",
+     "button": "Book my review"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You log into five banking portals to build one cash report.\n\nSurplus cash sits idle while another entity uses an overdraft."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Daily cash visibility",
+       "text": "Bank balances pulled into one view."
+      },
+      {
+       "title": "Liquidity across entities",
+       "text": "Options for pooling and intercompany funding."
+      },
+      {
+       "title": "Payment controls",
+       "text": "Approval workflows to reduce fraud risk."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a review",
+       "text": "Share your bank and entity setup."
+      },
+      {
+       "title": "Assessment",
+       "text": "We map your cash flows."
+      },
+      {
+       "title": "Recommendations",
+       "text": "A written plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add case outcomes with permission and the systems you work with.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do we need new software?",
+       "text": "Not always. We review your existing tools first."
+      },
+      {
+       "title": "How long is a review?",
+       "text": "Typically [your timeframe]."
+      },
+      {
+       "title": "Does a treasury review commit us to anything?",
+       "text": "No. The review looks at your cash, liquidity and risk. Any ongoing service is agreed separately in writing."
+      },
+      {
+       "title": "How soon will you contact us?",
+       "text": "A treasury specialist contacts you [within 1 working day] to agree the scope and which data to share."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "A treasury review commits your company to nothing. A specialist replies [within 1 working day] and sets out scope and fees in writing.",
+     "button": "Book my review"
+    },
+    {
+     "type": "form",
+     "heading": "Book a treasury review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_services.wealth_management": [
+  {
+   "key": "book_portfolio_review",
+   "goal": "Book a portfolio review",
+   "title": "Investments managed around your goals, reported in plain English | [Your company]",
+   "description": "For individuals and families with investable assets of [your minimum]. Book a complimentary portfolio review. Capital is at risk.",
+   "thanks": "Thank you. A wealth manager will contact you [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Investments managed around your goals, reported in plain English",
+     "text": "For individuals and families with investable assets of [your minimum]. Book a complimentary portfolio review. Capital is at risk.",
+     "button": "Book my review"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You are not sure what you own, what you pay or whether it suits your goals.\n\nReports are long but tell you little."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "A review of what you hold",
+       "text": "Costs, risk and overlap across your accounts."
+      },
+      {
+       "title": "A portfolio linked to your goals",
+       "text": "Built around income needs and time horizon."
+      },
+      {
+       "title": "Clear reporting",
+       "text": "Short reports with performance after all costs."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a review",
+       "text": "Tell us about your investments."
+      },
+      {
+       "title": "Meet a manager",
+       "text": "Discuss goals and risk."
+      },
+      {
+       "title": "Proposal",
+       "text": "A written recommendation and fees."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add client quotes with first name and town and your authorisation as [your authorisation].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What are your fees?",
+       "text": "Set out in [your fee schedule]."
+      },
+      {
+       "title": "Is there a minimum?",
+       "text": "[Your minimum]."
+      },
+      {
+       "title": "Does a portfolio review commit me to moving my investments?",
+       "text": "No. The review shows how your portfolio is set up. You choose whether to move anything, after seeing our proposal and fees."
+      },
+      {
+       "title": "How quickly will an adviser contact me?",
+       "text": "An adviser contacts you [within 1 working day] to arrange the review."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "A portfolio review carries no obligation to move your investments. An adviser contacts you [within 1 working day], and all fees are set out in writing. Investments can fall in value.",
+     "button": "Book my review"
+    },
+    {
+     "type": "form",
+     "heading": "Book a portfolio review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_technology_fintech.buy_now_pay_later": [
+  {
+   "key": "merchant_signup",
+   "goal": "Offer pay later at checkout",
+   "title": "Let your customers split the bill, and you get paid in full | [Your company]",
+   "description": "For online and in-store retailers with higher-value baskets. Add pay later to your checkout; we explain merchant fees on a short call.",
+   "thanks": "Thank you. Our merchant team will contact you [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Let your customers split the bill, and you get paid in full",
+     "text": "For online and in-store retailers with higher-value baskets. Add pay later to your checkout; we explain merchant fees on a short call.",
+     "button": "Talk to sales"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Shoppers leave at checkout when the total feels too big to pay at once.\n\nOffering finance yourself means credit checks and chasing late payers."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Paid up front",
+       "text": "You receive the order value, less [your merchant fee], while we collect instalments."
+      },
+      {
+       "title": "Plugins for your store",
+       "text": "Integrations with [your supported platforms]."
+      },
+      {
+       "title": "Clear terms for shoppers",
+       "text": "Instalments and any late fees shown before they agree."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Talk to sales",
+       "text": "Tell us your platform and average order value."
+      },
+      {
+       "title": "Integrate",
+       "text": "Install the plugin and test."
+      },
+      {
+       "title": "Go live",
+       "text": "Pay later appears at checkout."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add merchant quotes with store name and logos you have permission to show.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who carries the credit risk?",
+       "text": "We do, under [your merchant terms]."
+      },
+      {
+       "title": "Is this regulated?",
+       "text": "We operate under [your licence]."
+      },
+      {
+       "title": "Does talking to sales commit my store to a contract?",
+       "text": "No. We discuss your checkout, order values and merchant fees first. You sign only if the terms work for you."
+      },
+      {
+       "title": "How soon will sales get back to me?",
+       "text": "A sales contact replies [within 1 working day] and can share integration guides for [your platforms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Talking to sales commits your store to nothing. We reply [within 1 working day] with merchant fees and integration steps in writing.",
+     "button": "Talk to sales"
+    },
+    {
+     "type": "form",
+     "heading": "Offer pay later at checkout",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Talk to sales",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_technology_fintech.crowdfunding": [
+  {
+   "key": "submit_campaign",
+   "goal": "Launch a campaign",
+   "title": "Raise money from the people who already believe in your idea | [Your company]",
+   "description": "For founders, makers and community projects. Tell us about your project and get feedback on your campaign before launch.",
+   "thanks": "Thanks. A campaign specialist will reply [within 2 working days] with feedback.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Raise money from the people who already believe in your idea",
+     "text": "For founders, makers and community projects. Tell us about your project and get feedback on your campaign before launch.",
+     "button": "Start my campaign"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Most campaigns fail quietly because nobody saw them in the first days.\n\nPlatform rules and fees are hard to compare."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Campaign review before launch",
+       "text": "Feedback on your page, rewards and goal."
+      },
+      {
+       "title": "Launch planning",
+       "text": "A checklist for your first days."
+      },
+      {
+       "title": "Clear fees",
+       "text": "[Your platform fee] shown before you publish."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us about your project",
+       "text": "Share your idea and goal."
+      },
+      {
+       "title": "Review",
+       "text": "We comment on your draft."
+      },
+      {
+       "title": "Launch",
+       "text": "Go live and track pledges."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add stories of funded campaigns with permission and links to their pages.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What if I do not reach my goal?",
+       "text": "It depends on the model: [your all-or-nothing or keep-it-all rule]."
+      },
+      {
+       "title": "Can I raise equity?",
+       "text": "Equity raises follow [your regulatory rules]."
+      },
+      {
+       "title": "Does starting a campaign commit me to launch?",
+       "text": "No. You can draft your campaign and review fees before anything goes live. Launch only happens when you approve it."
+      },
+      {
+       "title": "How quickly will you review my campaign?",
+       "text": "We review new campaigns [within 3 working days] and tell you if anything needs changing before launch."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Starting a draft costs nothing and nothing goes live without your approval. We review your campaign [within 3 working days] and show our fees upfront.",
+     "button": "Start my campaign"
+    },
+    {
+     "type": "form",
+     "heading": "Launch a campaign",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Start my campaign",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_technology_fintech.digital_lending": [
+  {
+   "key": "check_eligibility",
+   "goal": "Check your eligibility",
+   "title": "See what you could borrow before it affects your credit file | [Your company]",
+   "description": "For individuals and small firms needing a loan. Check eligibility with a soft search. Borrowing must be repaid.",
+   "thanks": "Thanks. Your eligibility result will be emailed to you shortly.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See what you could borrow before it affects your credit file",
+     "text": "For individuals and small firms needing a loan. Check eligibility with a soft search. Borrowing must be repaid.",
+     "button": "Check my eligibility"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Applying to several lenders leaves marks on your credit file.\n\nThe headline rate is not what you are offered."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Soft search first",
+       "text": "Check eligibility without affecting your score, where [your process] allows."
+      },
+      {
+       "title": "Personal rate shown",
+       "text": "See your actual rate and total cost before you apply."
+      },
+      {
+       "title": "Decision online",
+       "text": "Upload documents in the app."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Check eligibility",
+       "text": "Enter your details."
+      },
+      {
+       "title": "See your offer",
+       "text": "Review your rate and repayments."
+      },
+      {
+       "title": "Apply",
+       "text": "Accept and receive funds if approved."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add your review site rating and customer quotes with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will this affect my credit score?",
+       "text": "An eligibility check uses a soft search. A full application uses a hard search."
+      },
+      {
+       "title": "What if I cannot repay?",
+       "text": "Contact us early. See [your financial difficulty policy]."
+      },
+      {
+       "title": "Will checking my eligibility affect my credit file?",
+       "text": "Checking eligibility uses [your type of credit search]. You only apply after seeing the amount, rate and repayments."
+      },
+      {
+       "title": "How quickly will I get an answer?",
+       "text": "Most eligibility checks give an answer in minutes. A full decision follows [within 1 working day] if you apply."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Checking your eligibility commits you to nothing. You see the rate, repayments and all fees before you apply. Borrow only what you can repay.",
+     "button": "Check my eligibility"
+    },
+    {
+     "type": "form",
+     "heading": "Check your eligibility",
+     "fields": [
+      "name",
+      "email",
+      "phone"
+     ],
+     "button": "Check my eligibility",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_technology_fintech.digital_wallets": [
+  {
+   "key": "get_app",
+   "goal": "Get the wallet",
+   "title": "Pay, send and receive money from one phone wallet | [Your company]",
+   "description": "For people who want to pay in shops, online and to friends without carrying cards. Get the download link.",
+   "thanks": "Thanks. The download link is in your inbox.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Pay, send and receive money from one phone wallet",
+     "text": "For people who want to pay in shops, online and to friends without carrying cards. Get the download link.",
+     "button": "Send me the link"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You juggle several cards and apps to pay different people.\n\nSending money to family takes days and costs too much."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Tap to pay",
+       "text": "Pay in shops with your phone."
+      },
+      {
+       "title": "Send to anyone",
+       "text": "Transfer to contacts by phone number."
+      },
+      {
+       "title": "Spending at a glance",
+       "text": "See every payment in one list."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Get the link",
+       "text": "Enter your email."
+      },
+      {
+       "title": "Set up",
+       "text": "Verify your identity in the app."
+      },
+      {
+       "title": "Pay",
+       "text": "Add money and start paying."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add app store ratings and user quotes with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are there fees?",
+       "text": "See [your fee page]."
+      },
+      {
+       "title": "Is my money protected?",
+       "text": "Funds are held under [your safeguarding arrangement]."
+      },
+      {
+       "title": "Do I have to load money after I get the link?",
+       "text": "No. You can download the wallet and look around first. You add money only when you choose to."
+      },
+      {
+       "title": "How soon will I get the link?",
+       "text": "We send the download link to your email straight away. Identity checks usually finish [within 1 working day]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Getting the link costs nothing. You see all wallet fees in the app before you add money, and you can stop at any time.",
+     "button": "Send me the link"
+    },
+    {
+     "type": "form",
+     "heading": "Get the wallet",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Send me the link",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_technology_fintech.embedded_finance": [
+  {
+   "key": "book_demo",
+   "goal": "Book a demo",
+   "title": "Offer payments, cards or lending inside your own product | [Your company]",
+   "description": "For software companies and marketplaces. Book a demo of our embedded finance APIs.",
+   "thanks": "Thank you. A solutions engineer will contact you [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Offer payments, cards or lending inside your own product",
+     "text": "For software companies and marketplaces. Book a demo of our embedded finance APIs.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Your users leave your platform to pay, borrow or get paid.\n\nBuilding financial features yourself means licences and long compliance work."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Licensed infrastructure",
+       "text": "Run on [your licence or partner bank]."
+      },
+      {
+       "title": "APIs and components",
+       "text": "Cards, accounts and payouts via API."
+      },
+      {
+       "title": "Revenue share",
+       "text": "Earn on transactions under [your terms]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a demo",
+       "text": "Tell us your product and which finance features you want to add."
+      },
+      {
+       "title": "Sandbox",
+       "text": "Build against test APIs."
+      },
+      {
+       "title": "Launch",
+       "text": "Go live after compliance review."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add customer logos you can publish and a short case story with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long does integration take?",
+       "text": "It depends on scope. We estimate after the demo."
+      },
+      {
+       "title": "Who handles compliance?",
+       "text": "Shared responsibilities set out in [your terms]."
+      },
+      {
+       "title": "Does a demo commit our product team to integrate?",
+       "text": "No. A demo shows the APIs and how finance features fit your product. Commercial terms come later, in writing."
+      },
+      {
+       "title": "How soon can we see a demo?",
+       "text": "We reply [within 1 working day] to book a time with a solutions engineer."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "A demo commits your team to nothing. A solutions engineer replies [within 1 working day] and shares pricing and integration steps in writing.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_technology_fintech.financial_apis": [
+  {
+   "key": "get_api_keys",
+   "goal": "Get sandbox access",
+   "title": "Account, payment and identity data through one API | [Your company]",
+   "description": "For developers building finance features. Request sandbox access and documentation.",
+   "thanks": "Thanks. Your sandbox keys and docs link are on their way.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Account, payment and identity data through one API",
+     "text": "For developers building finance features. Request sandbox access and documentation.",
+     "button": "Get sandbox keys"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Each bank or provider has its own format and auth flow.\n\nYou spend weeks on integration before writing product code."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "One API, many sources",
+       "text": "Normalised data from [your connected providers]."
+      },
+      {
+       "title": "Sandbox with test data",
+       "text": "Build without real accounts."
+      },
+      {
+       "title": "Clear docs",
+       "text": "Reference and examples at [your docs link]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request access",
+       "text": "Send your email and use case."
+      },
+      {
+       "title": "Build",
+       "text": "Use sandbox keys."
+      },
+      {
+       "title": "Go live",
+       "text": "Apply for production access."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add developer quotes with permission and links to apps built on your API.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does production cost?",
+       "text": "See [your pricing page]."
+      },
+      {
+       "title": "What about security?",
+       "text": "Described at [your security page]."
+      },
+      {
+       "title": "Do sandbox keys cost anything or lock us in?",
+       "text": "No. Sandbox access is for testing with test data. Live access and pricing are agreed separately."
+      },
+      {
+       "title": "How quickly do I get keys?",
+       "text": "Sandbox keys are sent [within 1 working day]. Our docs at [your docs link] help you start in the meantime."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Sandbox access is free and carries no commitment. Keys arrive [within 1 working day], and live pricing is shared in writing when you are ready.",
+     "button": "Get sandbox keys"
+    },
+    {
+     "type": "form",
+     "heading": "Get sandbox access",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get sandbox keys",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_technology_fintech.mobile_payments": [
+  {
+   "key": "merchant_signup",
+   "goal": "Accept mobile payments",
+   "title": "Take card and phone payments with just your phone | [Your company]",
+   "description": "For market stalls, tradespeople and pop-ups. Sign up to accept payments at [your transaction fee].",
+   "thanks": "Thanks. Check your email to finish setup.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Take card and phone payments with just your phone",
+     "text": "For market stalls, tradespeople and pop-ups. Sign up to accept payments at [your transaction fee].",
+     "button": "Start accepting payments"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Customers ask to pay by card and you lose sales without a terminal.\n\nTraditional terminals mean contracts and monthly fees."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "No terminal needed",
+       "text": "Accept contactless on your phone where supported."
+      },
+      {
+       "title": "Payment links",
+       "text": "Send a link by text."
+      },
+      {
+       "title": "Fast payouts",
+       "text": "Money in your account by [your payout timing]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Sign up",
+       "text": "Enter your business details."
+      },
+      {
+       "title": "Verify",
+       "text": "Confirm your identity."
+      },
+      {
+       "title": "Take payments",
+       "text": "Start charging customers."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add quotes from small merchants with business and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What are the fees?",
+       "text": "[Your transaction fee], no monthly charge where [your terms] apply."
+      },
+      {
+       "title": "When do I get paid?",
+       "text": "[Your payout timing]."
+      },
+      {
+       "title": "Am I tied into a contract if I sign up?",
+       "text": "Not by signing up. You see the transaction fees and terms before you accept, and [your notice terms] apply after that."
+      },
+      {
+       "title": "How fast can I start accepting payments?",
+       "text": "Most businesses are approved [within 2 working days] once identity and bank details are checked."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Signing up costs nothing to start. You see every fee per transaction before you accept the terms, and approval usually takes [within 2 working days].",
+     "button": "Start accepting payments"
+    },
+    {
+     "type": "form",
+     "heading": "Accept mobile payments",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company"
+     ],
+     "button": "Start accepting payments",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_technology_fintech.open_banking": [
+  {
+   "key": "book_demo",
+   "goal": "Book a demo",
+   "title": "Get paid by bank transfer, with no card fees | [Your company]",
+   "description": "For businesses collecting payments or verifying income. Book a demo of our open banking payments and data.",
+   "thanks": "Thank you. We will contact you [within 1 working day] to book your demo. Have your monthly payment or income-check volume ready.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get paid by bank transfer, with no card fees",
+     "text": "For businesses collecting payments or verifying income. Book a demo of our open banking payments and data.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Card fees eat your margin and chargebacks cost you time.\n\nManual income checks slow approvals."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Account-to-account payments",
+       "text": "Customers pay from their bank app."
+      },
+      {
+       "title": "Verified account data",
+       "text": "Income and affordability checks with consent."
+      },
+      {
+       "title": "Regulated access",
+       "text": "Via [your authorisation]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a demo",
+       "text": "Tell us whether you want to collect payments, check income, or both."
+      },
+      {
+       "title": "Integrate",
+       "text": "Use our API or hosted pages."
+      },
+      {
+       "title": "Go live",
+       "text": "Start collecting."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add client logos and a short case story, with permission, showing how payment fees or approval times changed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is customer consent required?",
+       "text": "Yes. Customers approve access in their bank app."
+      },
+      {
+       "title": "Which banks are covered?",
+       "text": "See [your coverage list]."
+      },
+      {
+       "title": "Does a demo commit us to integrating open banking?",
+       "text": "No. The demo shows payments and data flows for your use case. Pricing and contracts come later, in writing."
+      },
+      {
+       "title": "When can we see the demo?",
+       "text": "We contact you [within 1 working day] to book a time with someone who knows your use case."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "A demo commits your business to nothing. We reply [within 1 working day] and share per-payment pricing and the integration plan in writing.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_technology_fintech.payment_gateways": [
+  {
+   "key": "get_pricing",
+   "goal": "Get gateway pricing",
+   "title": "Checkout that accepts the payment methods your customers use | [Your company]",
+   "description": "For online shops and SaaS businesses. Get a pricing proposal based on your volume.",
+   "thanks": "Thank you. Your pricing proposal will arrive [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Checkout that accepts the payment methods your customers use",
+     "text": "For online shops and SaaS businesses. Get a pricing proposal based on your volume.",
+     "button": "Get my pricing"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Payments fail and you do not know why.\n\nAdding a local payment method takes a new contract."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Methods your buyers prefer",
+       "text": "Cards, wallets and [your local methods]."
+      },
+      {
+       "title": "Fewer failed payments",
+       "text": "Retries and routing rules."
+      },
+      {
+       "title": "Dashboard and reports",
+       "text": "Payouts reconciled to orders."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request pricing",
+       "text": "Share volume and platform."
+      },
+      {
+       "title": "Integrate",
+       "text": "Use plugins or API."
+      },
+      {
+       "title": "Go live",
+       "text": "Start accepting payments."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add merchant quotes and integration partners you can name.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What will it cost?",
+       "text": "Pricing depends on volume. We send a proposal."
+      },
+      {
+       "title": "Which platforms?",
+       "text": "[Your supported platforms]."
+      },
+      {
+       "title": "Does getting pricing commit me to switching gateways?",
+       "text": "No. You receive pricing for your volumes and card mix. You switch only if it makes sense for you."
+      },
+      {
+       "title": "How quickly will I get my pricing?",
+       "text": "We send pricing [within 1 working day] based on the monthly volume you share."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Getting pricing commits you to nothing. You receive rates for your volumes in writing [within 1 working day], including any setup or monthly fees.",
+     "button": "Get my pricing"
+    },
+    {
+     "type": "form",
+     "heading": "Get gateway pricing",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my pricing",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_technology_fintech.payment_processing": [
+  {
+   "key": "request_rate_review",
+   "goal": "Request a rate review",
+   "title": "See exactly what you pay on every card transaction | [Your company]",
+   "description": "For merchants with card volumes who suspect they pay too much. Send a recent statement for a free rate review.",
+   "thanks": "Thank you. We will send your rate review [within 2 working days].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See exactly what you pay on every card transaction",
+     "text": "For merchants with card volumes who suspect they pay too much. Send a recent statement for a free rate review.",
+     "button": "Review my rates"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Your statement lists dozens of fees you do not understand.\n\nRates crept up since you signed."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Line-by-line review",
+       "text": "We explain each fee on your statement."
+      },
+      {
+       "title": "Clear pricing",
+       "text": "[Your pricing model] shown on one page."
+      },
+      {
+       "title": "Switching support",
+       "text": "We help move terminals and gateways."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send a statement",
+       "text": "Upload or describe your volumes."
+      },
+      {
+       "title": "Review",
+       "text": "We compare costs."
+      },
+      {
+       "title": "Proposal",
+       "text": "See your potential rate."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add merchant quotes with business name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a contract?",
+       "text": "Terms are set out in [your agreement]."
+      },
+      {
+       "title": "Will switching disrupt sales?",
+       "text": "We plan the switch with you."
+      },
+      {
+       "title": "Does a rate review mean I have to switch processor?",
+       "text": "No. We compare your current statement with our rates. You decide whether switching is worth it."
+      },
+      {
+       "title": "How fast will I get the review?",
+       "text": "Send a recent statement and we reply [within 2 working days] with a side-by-side comparison."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "A rate review commits you to nothing. Share a recent statement and we reply [within 2 working days] with a clear comparison of fees.",
+     "button": "Review my rates"
+    },
+    {
+     "type": "form",
+     "heading": "Request a rate review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Review my rates",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_technology_fintech.regtech": [
+  {
+   "key": "book_demo",
+   "goal": "Book a compliance demo",
+   "title": "Spend less time on regulatory reporting and checks | [Your company]",
+   "description": "For compliance teams at banks, fintechs and payment firms. Book a demo of our screening and reporting tools.",
+   "thanks": "Thank you. We will contact you [within 1 working day] to book your demo with someone who knows your regulatory area.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Spend less time on regulatory reporting and checks",
+     "text": "For compliance teams at banks, fintechs and payment firms. Book a demo of our screening and reporting tools.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Your team spends days on manual screening and reports.\n\nFalse positives bury the real risks."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Automated screening",
+       "text": "Customer and transaction checks against [your data sources]."
+      },
+      {
+       "title": "Fewer false positives",
+       "text": "Rules you can tune and audit."
+      },
+      {
+       "title": "Audit trail",
+       "text": "Every decision logged."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a demo",
+       "text": "Tell us your obligations."
+      },
+      {
+       "title": "Pilot",
+       "text": "Test with your data."
+      },
+      {
+       "title": "Roll out",
+       "text": "Go live with support."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add client logos and a case story, with permission, about how checks or reports got faster for a compliance team.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Does it replace our team?",
+       "text": "No. It supports your analysts' decisions."
+      },
+      {
+       "title": "Where is data hosted?",
+       "text": "[Your hosting locations]."
+      },
+      {
+       "title": "Does a demo commit our compliance team to buy?",
+       "text": "No. The demo shows how the tool fits your checks and reporting. Licences and terms are agreed later, in writing."
+      },
+      {
+       "title": "When can we see the demo?",
+       "text": "We reply [within 1 working day] to book a session with someone who knows your regulatory area."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "A demo commits your compliance team to nothing. We reply [within 1 working day] with licence pricing and an onboarding plan in writing.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a compliance demo",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.financial_technology_fintech.wealthtech": [
+  {
+   "key": "start_investing",
+   "goal": "Start investing",
+   "title": "Invest regularly without picking stocks yourself | [Your company]",
+   "description": "For people starting to invest. Open an account and choose a ready-made portfolio. Capital is at risk.",
+   "thanks": "Thanks. Check your email to finish opening your account.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Invest regularly without picking stocks yourself",
+     "text": "For people starting to invest. Open an account and choose a ready-made portfolio. Capital is at risk.",
+     "button": "Start my account"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You know you should invest but do not know where to start.\n\nAdvice seems expensive for small amounts."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Ready-made portfolios",
+       "text": "Matched to [your risk levels]."
+      },
+      {
+       "title": "Monthly contributions",
+       "text": "Invest small amounts automatically."
+      },
+      {
+       "title": "All fees shown",
+       "text": "See [your fee page]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Sign up",
+       "text": "Enter your email."
+      },
+      {
+       "title": "Answer questions",
+       "text": "About goals and risk."
+      },
+      {
+       "title": "Invest",
+       "text": "Fund your account."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add app ratings and user quotes with first name and town.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can I lose money?",
+       "text": "Yes. Investments can fall in value."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "See [your fee page]."
+      },
+      {
+       "title": "If I start an account, do I have to invest?",
+       "text": "No. You can open the account and invest later, or not at all. Fees are shown before you put money in."
+      },
+      {
+       "title": "How quickly can I start?",
+       "text": "Accounts are usually verified [within 1 working day]. You can then add money and choose how to invest."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Starting an account costs nothing and you do not have to invest. You see all fees first. The value of investments can go down as well as up.",
+     "button": "Start my account"
+    },
+    {
+     "type": "form",
+     "heading": "Start investing",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Start my account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.islamic_finance.ijara_financing": [
+  {
+   "key": "request_quote",
+   "goal": "Get an ijara quote",
+   "title": "Use the vehicle or equipment you need through a lease, without interest | [Your company]",
+   "description": "For businesses and individuals needing vehicles, machinery or property. Get an ijara quote with rental terms explained.",
+   "thanks": "Thank you. A specialist will contact you [within 1 working day] to discuss the asset and the rental schedule.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Use the vehicle or equipment you need through a lease, without interest",
+     "text": "For businesses and individuals needing vehicles, machinery or property. Get an ijara quote with rental terms explained.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You need equipment now but do not want an interest-based loan.\n\nIjara offers elsewhere are hard to compare."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Rental terms in writing",
+       "text": "Rent and term agreed before signing."
+      },
+      {
+       "title": "Ownership options",
+       "text": "Transfer at the end under [your structure]."
+      },
+      {
+       "title": "Board-reviewed contracts",
+       "text": "Reviewed by [your Sharia board]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a quote",
+       "text": "Tell us the asset."
+      },
+      {
+       "title": "Assessment",
+       "text": "We check the asset, its value and your ability to pay the rentals."
+      },
+      {
+       "title": "Contract",
+       "text": "Sign and take use of the asset."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add Sharia board details and client quotes.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who maintains the asset?",
+       "text": "Responsibilities are set out in [your contract]."
+      },
+      {
+       "title": "Can I end early?",
+       "text": "Terms are in [your contract]."
+      },
+      {
+       "title": "Does getting an ijara quote commit me to the lease?",
+       "text": "No. The quote shows the rental schedule and terms. You sign only if you accept them."
+      },
+      {
+       "title": "How quickly will I get my quote?",
+       "text": "A specialist sends your quote [within 1 working day] once we know the asset and its value."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Getting a quote commits you to nothing. You see the full rental schedule and terms, approved by [your Sharia board], before you sign.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get an ijara quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.islamic_finance.islamic_asset_management": [
+  {
+   "key": "request_fund_info",
+   "goal": "Request fund information",
+   "title": "Grow your savings in funds screened for Sharia compliance | [Your company]",
+   "description": "For investors and institutions seeking Sharia-compliant portfolios. Request fund documents. Capital is at risk.",
+   "thanks": "Thank you. Documents will arrive [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Grow your savings in funds screened for Sharia compliance",
+     "text": "For investors and institutions seeking Sharia-compliant portfolios. Request fund documents. Capital is at risk.",
+     "button": "Send me the details"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You are unsure whether a fund labelled Islamic really screens its holdings.\n\nPurification and fees are rarely explained."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Screening explained",
+       "text": "Criteria published at [your screening policy]."
+      },
+      {
+       "title": "Purification reported",
+       "text": "How impure income is handled."
+      },
+      {
+       "title": "Board oversight",
+       "text": "[Your Sharia board]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request info",
+       "text": "Send your details."
+      },
+      {
+       "title": "Documents",
+       "text": "We send factsheets."
+      },
+      {
+       "title": "Call",
+       "text": "Talk to the team."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add Sharia board details and client comments with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are returns guaranteed?",
+       "text": "No. Values can fall."
+      },
+      {
+       "title": "What are the fees?",
+       "text": "See [your fund documents]."
+      },
+      {
+       "title": "Does requesting fund details mean I must invest?",
+       "text": "No. You receive the fund documents and Sharia screening details to read. Investing is a separate step."
+      },
+      {
+       "title": "How soon will I receive the details?",
+       "text": "We send the fund documents [within 1 working day], including how holdings are screened."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Requesting details commits you to nothing. We send the documents and screening policy [within 1 working day]. Investments can fall as well as rise.",
+     "button": "Send me the details"
+    },
+    {
+     "type": "form",
+     "heading": "Request fund information",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Send me the details",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.islamic_finance.islamic_investment_funds": [
+  {
+   "key": "request_fund_info",
+   "goal": "Request fund documents",
+   "title": "Invest in a Sharia-compliant fund with clear reporting | [Your company]",
+   "description": "For individual and professional investors. Request the fund prospectus and latest report. Capital is at risk.",
+   "thanks": "Thank you. Documents are on their way.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Invest in a Sharia-compliant fund with clear reporting",
+     "text": "For individual and professional investors. Request the fund prospectus and latest report. Capital is at risk.",
+     "button": "Get fund documents"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You want ethical, Sharia-compliant investing but cannot find clear documents.\n\nReturns and charges are hard to compare."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Prospectus and reports",
+       "text": "Sent promptly."
+      },
+      {
+       "title": "Screened holdings",
+       "text": "Reviewed by [your Sharia board]."
+      },
+      {
+       "title": "Regular updates",
+       "text": "[Your reporting frequency] reports."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request",
+       "text": "Send the form."
+      },
+      {
+       "title": "Read",
+       "text": "Review documents."
+      },
+      {
+       "title": "Invest",
+       "text": "Apply through [your channel]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add official fund ratings only from published sources, and investor comments with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the minimum?",
+       "text": "[Your minimum investment]."
+      },
+      {
+       "title": "How do I redeem?",
+       "text": "See [your dealing terms]."
+      },
+      {
+       "title": "Does requesting fund documents commit me to subscribe?",
+       "text": "No. The documents are for you to review. Subscribing happens only through the fund's application process."
+      },
+      {
+       "title": "How quickly will the documents arrive?",
+       "text": "We email the prospectus, factsheet and Sharia certificate [within 1 working day]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Requesting documents carries no obligation. They arrive [within 1 working day], with fees and Sharia oversight set out. Returns are not guaranteed.",
+     "button": "Get fund documents"
+    },
+    {
+     "type": "form",
+     "heading": "Request fund documents",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get fund documents",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.islamic_finance.islamic_microfinance": [
+  {
+   "key": "apply_finance",
+   "goal": "Apply for small business finance",
+   "title": "Interest-free finance to grow your small business | [Your company]",
+   "description": "For traders and home businesses. Check if you qualify for Sharia-compliant microfinance.",
+   "thanks": "Thank you. A field officer will call you [within 2 working days].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Interest-free finance to grow your small business",
+     "text": "For traders and home businesses. Check if you qualify for Sharia-compliant microfinance.",
+     "button": "Check if I qualify"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Banks will not lend small amounts, and you avoid interest-based loans.\n\nInformal lenders are costly."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Murabaha for stock",
+       "text": "We buy goods and sell them to you at a disclosed markup."
+      },
+      {
+       "title": "Qard hasan options",
+       "text": "Where [your programme] allows."
+      },
+      {
+       "title": "Officers who visit",
+       "text": "Help at your place of work."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Apply",
+       "text": "Tell us about your business and how much finance you need."
+      },
+      {
+       "title": "Visit",
+       "text": "A field officer meets you."
+      },
+      {
+       "title": "Decision",
+       "text": "Receive financing if approved."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add borrower stories with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What will I repay?",
+       "text": "The full amount is agreed in writing before you sign."
+      },
+      {
+       "title": "What if I struggle to repay?",
+       "text": "Talk to us early about [your hardship policy]."
+      },
+      {
+       "title": "Does checking if I qualify commit me to finance?",
+       "text": "No. You see the amount, the structure and all charges first. You choose whether to go ahead."
+      },
+      {
+       "title": "How soon will I hear back?",
+       "text": "An officer contacts you [within 2 working days], often by phone. Leave the best number and time to call."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Checking costs nothing and commits you to nothing. An officer calls [within 2 working days] and explains the finance structure and charges in plain words.",
+     "button": "Check if I qualify"
+    },
+    {
+     "type": "form",
+     "heading": "Apply for small business finance",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check if I qualify",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.islamic_finance.murabaha_financing": [
+  {
+   "key": "request_quote",
+   "goal": "Get a murabaha quote",
+   "title": "Buy what you need at an agreed price, paid in instalments | [Your company]",
+   "description": "For individuals and businesses. Get a murabaha quote with cost and profit disclosed.",
+   "thanks": "Thank you. We will contact you [within 1 working day]. Have the seller's quote or invoice for the item ready.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Buy what you need at an agreed price, paid in instalments",
+     "text": "For individuals and businesses. Get a murabaha quote with cost and profit disclosed.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You want to finance a purchase without interest.\n\nYou are unsure how the markup is set."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Price disclosed",
+       "text": "Cost and profit shown before you sign."
+      },
+      {
+       "title": "Fixed instalments",
+       "text": "Agreed schedule."
+      },
+      {
+       "title": "Board-approved",
+       "text": "Reviewed by [your Sharia board]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request",
+       "text": "Tell us what you want to buy."
+      },
+      {
+       "title": "Assessment",
+       "text": "We check the item, the seller's price and your ability to pay."
+      },
+      {
+       "title": "Purchase",
+       "text": "We buy and sell to you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add client quotes and board details.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can the price change?",
+       "text": "Not once agreed, under [your contract]."
+      },
+      {
+       "title": "Early settlement?",
+       "text": "See [your policy]."
+      },
+      {
+       "title": "Does getting a murabaha quote commit me to the purchase?",
+       "text": "No. You see the cost price, our profit and the instalments first. You sign only if you agree."
+      },
+      {
+       "title": "How quickly will I get my quote?",
+       "text": "We send your quote [within 1 working day] once you tell us what you want to buy and its price."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Getting a quote commits you to nothing. You see the cost, profit and instalment schedule in writing before you sign.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a murabaha quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.islamic_finance.sharia_compliant_banking": [
+  {
+   "key": "open_account",
+   "goal": "Open an account",
+   "title": "Business and personal accounts run on Sharia principles | [Your company]",
+   "description": "For customers who want banking without interest. Start your application.",
+   "thanks": "Thank you. We will contact you [within 1 working day] with the next step. Keep your ID and proof of address to hand.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Business and personal accounts run on Sharia principles",
+     "text": "For customers who want banking without interest. Start your application.",
+     "button": "Open my account"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You want everything, from current accounts to finance, to follow Sharia principles.\n\nMany banks only offer one or two products."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Full range",
+       "text": "Accounts, finance and cards."
+      },
+      {
+       "title": "Published rulings",
+       "text": "[Your Sharia board] rulings."
+      },
+      {
+       "title": "Clear profit sharing",
+       "text": "Explained in [your terms]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Apply",
+       "text": "Send your name, ID details and the account you want."
+      },
+      {
+       "title": "Verify",
+       "text": "Confirm identity."
+      },
+      {
+       "title": "Bank",
+       "text": "Start using your account."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add board details and customer quotes.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is it open to all?",
+       "text": "Yes, subject to [your eligibility]."
+      },
+      {
+       "title": "Are deposits protected?",
+       "text": "See [your deposit protection scheme]."
+      },
+      {
+       "title": "If I apply, is the account opened automatically?",
+       "text": "No. You review the account terms and how they follow Sharia before anything opens."
+      },
+      {
+       "title": "When will my account be ready?",
+       "text": "Checks usually complete [within 1 working day]. We tell you if any other document is needed."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Applying commits you to nothing. You see the account terms and the Sharia approval from [your Sharia board] before the account opens.",
+     "button": "Open my account"
+    },
+    {
+     "type": "form",
+     "heading": "Open an account",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Open my account",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.islamic_finance.sukuk": [
+  {
+   "key": "request_issuance_call",
+   "goal": "Discuss a sukuk issuance",
+   "title": "Raise capital through sukuk structured for your assets | [Your company]",
+   "description": "For corporates and public bodies. Discuss structure, documentation and investors.",
+   "thanks": "Thank you. A sukuk specialist will contact you [within 1 working day] to arrange a confidential call.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Raise capital through sukuk structured for your assets",
+     "text": "For corporates and public bodies. Discuss structure, documentation and investors.",
+     "button": "Discuss my issuance"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "You want Sharia-compliant funding but sukuk structures seem complex.\n\nFinding investors takes time."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Structure options",
+       "text": "Ijara, wakala and other structures explained."
+      },
+      {
+       "title": "Documentation",
+       "text": "Coordinated with counsel and [your Sharia board]."
+      },
+      {
+       "title": "Investor access",
+       "text": "Distribution through [your network]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Contact",
+       "text": "Share funding needs."
+      },
+      {
+       "title": "Structuring",
+       "text": "Agree the approach."
+      },
+      {
+       "title": "Issue",
+       "text": "Launch and settle."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add issuances you can disclose with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long does it take?",
+       "text": "It depends on structure and approvals."
+      },
+      {
+       "title": "What size?",
+       "text": "Typically [your size range]."
+      },
+      {
+       "title": "Does discussing an issuance commit us to a mandate?",
+       "text": "No. We discuss structure, size and timing first. Any mandate is agreed in a signed letter."
+      },
+      {
+       "title": "How quickly will a specialist respond?",
+       "text": "A sukuk specialist replies [within 1 working day] to arrange a confidential call."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Discussing your issuance is confidential and creates no mandate. A specialist replies [within 1 working day], and fees are agreed in writing.",
+     "button": "Discuss my issuance"
+    },
+    {
+     "type": "form",
+     "heading": "Discuss a sukuk issuance",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Discuss my issuance",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "banking_11.islamic_finance.takaful": [
+  {
+   "key": "get_quote",
+   "goal": "Get a takaful quote",
+   "title": "Protect your family, car or home through cooperative cover | [Your company]",
+   "description": "For families and businesses wanting Sharia-compliant cover. Get a quote.",
+   "thanks": "Thank you. Your quote will arrive [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Protect your family, car or home through cooperative cover",
+     "text": "For families and businesses wanting Sharia-compliant cover. Get a quote.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Sound familiar?",
+     "text": "Conventional insurance does not sit right with you.\n\nTakaful terms can be hard to understand."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Shared risk",
+       "text": "Participants contribute to a common fund."
+      },
+      {
+       "title": "Surplus sharing",
+       "text": "Under [your surplus policy]."
+      },
+      {
+       "title": "Clear cover",
+       "text": "Exclusions explained."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a quote",
+       "text": "Tell us what to cover."
+      },
+      {
+       "title": "Review",
+       "text": "Read the terms."
+      },
+      {
+       "title": "Join",
+       "text": "Start cover."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What others say",
+     "text": "Add customer quotes and your claims process.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is covered?",
+       "text": "See [your policy wording]."
+      },
+      {
+       "title": "How are claims paid?",
+       "text": "Through [your claims process]."
+      },
+      {
+       "title": "Does getting a takaful quote commit me to cover?",
+       "text": "No. You see the contribution, what is covered and how surplus is handled. You join only if you choose to."
+      },
+      {
+       "title": "When will my quote arrive?",
+       "text": "We send your quote [within 1 working day]. If you need cover by a set date, say so in the message."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs you nothing",
+     "text": "Getting a quote commits you to nothing. You see the contribution, cover and exclusions in writing before you join.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a takaful quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

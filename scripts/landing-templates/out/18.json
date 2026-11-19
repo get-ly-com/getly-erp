@@ -1,0 +1,6062 @@
+{
+ "hospitality_18.accommodation.boutique_hotels": [
+  {
+   "key": "book_stay",
+   "goal": "Request a room booking",
+   "title": "A small hotel with rooms that each have their own character | [Your hotel]",
+   "description": "A boutique hotel in [your area] with individually styled rooms and staff who know your name. Send your dates and get a direct rate and room options.",
+   "thanks": "Thank you. We will check your dates against our rooms and reply [within a few hours] with the rooms that fit, the direct rate and what is included. Nothing is booked until you confirm.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A room you will remember, not one you forget by checkout",
+     "text": "For travellers who want a stay with personality in [your area]. Send your dates and we reply with the rooms free and our direct rate, with no booking fee.",
+     "button": "Check my dates"
+    },
+    {
+     "type": "text",
+     "heading": "Chain hotels all look the same, and booking sites hide the details",
+     "text": "You scroll past photos of identical beige rooms and still cannot tell which one faces the street or has the bath.\n\nThen you arrive, wait at a long desk and get the room nobody else wanted."
+    },
+    {
+     "type": "features",
+     "heading": "Why guests book direct with us",
+     "items": [
+      {
+       "title": "Pick the actual room",
+       "text": "We tell you which room is free, its view, bed and bathroom, so you choose the one you like."
+      },
+      {
+       "title": "A welcome that knows you",
+       "text": "Tell us the occasion or your arrival time and we prepare the room and the welcome around it."
+      },
+      {
+       "title": "Local tips from people who live here",
+       "text": "We send our own short list of places to eat and walk near the hotel before you arrive."
+      },
+      {
+       "title": "Direct rate, direct answers",
+       "text": "You deal with the hotel itself, so changes and requests go to the people who make them happen."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your dates",
+       "text": "Tell us when you arrive, how many guests and any room you liked in the photos."
+      },
+      {
+       "title": "Get your room options",
+       "text": "We reply with the free rooms, the direct rate and what is included."
+      },
+      {
+       "title": "Confirm and arrive",
+       "text": "Say yes, we hold the room and send arrival details and our local tips."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What our guests say",
+     "text": "Add 2-3 short guest quotes with first name and home city, photos of named rooms, and your rating on Google or a travel review site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the rate better than on booking sites?",
+       "text": "We offer a direct rate of [your direct-booking terms]. Ask with your dates and compare."
+      },
+      {
+       "title": "What is your cancellation policy?",
+       "text": "[Your cancellation terms]. We state them clearly in the reply before you confirm."
+      },
+      {
+       "title": "Is breakfast included?",
+       "text": "[Your breakfast terms]. We tell you in the quote what each rate includes."
+      },
+      {
+       "title": "Do you have parking?",
+       "text": "[Your parking details]. Tell us if you are driving and we will include directions."
+      },
+      {
+       "title": "Can I request a specific room?",
+       "text": "Yes. Name the room from the photos and we will hold it if it is free."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking costs nothing",
+     "text": "Sending your dates does not book or charge anything. We reply [within a few hours] and you decide.",
+     "button": "Check my dates"
+    },
+    {
+     "type": "form",
+     "heading": "Check dates and get our direct rate",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check my dates",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.accommodation.business_hotels": [
+  {
+   "key": "corporate_rate",
+   "goal": "Request a corporate rate",
+   "title": "Business hotel with workspace, fast Wi-Fi and company billing | [Your hotel]",
+   "description": "A hotel built for work trips in [your area]: quiet rooms, meeting space and one monthly invoice for your company. Ask for a corporate rate.",
+   "thanks": "Thank you. We will look at your expected room nights and dates and send a corporate rate offer [within 1 working day], with billing options and meeting room availability.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Work trips that run on time, billed on one invoice",
+     "text": "For companies sending staff to [your area] on a regular basis. Tell us your travel pattern and get a corporate rate, with no minimum commitment to start.",
+     "button": "Get my corporate rate"
+    },
+    {
+     "type": "text",
+     "heading": "Your travellers lose hours to bad Wi-Fi and slow receipts",
+     "text": "Your staff land late, find a noisy room and a desk too small for a laptop. The Wi-Fi drops in the middle of a call.\n\nThen finance chases a pile of separate receipts at month end, and nobody can see what was spent."
+    },
+    {
+     "type": "features",
+     "heading": "What your company gets",
+     "items": [
+      {
+       "title": "A room set up for work",
+       "text": "Proper desk, good chair, strong Wi-Fi and quiet floors kept for business guests."
+      },
+      {
+       "title": "One invoice per month",
+       "text": "Stays are billed to your company account with each traveller and cost centre shown."
+      },
+      {
+       "title": "Early breakfast, late check-in",
+       "text": "Breakfast from [your time] and a desk that is staffed for late arrivals."
+      },
+      {
+       "title": "Meeting rooms by the hour",
+       "text": "Book a room for a client meeting or interviews right in the hotel."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your company, how many room nights a month and the usual dates."
+      },
+      {
+       "title": "Get a rate offer",
+       "text": "We send a corporate rate, billing set-up and meeting room options."
+      },
+      {
+       "title": "Your staff book",
+       "text": "Travellers book with your company code and you get one monthly invoice."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Companies that stay with us",
+     "text": "Add the names of companies who agreed to be named, a short quote from a travel manager, and your rating on a business travel site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a minimum number of nights?",
+       "text": "[Your minimum terms]. Many companies start with a trial rate before committing."
+      },
+      {
+       "title": "Can we pay by invoice?",
+       "text": "Yes, subject to [your credit terms]. We set up a company account after approval."
+      },
+      {
+       "title": "Can travellers change bookings late?",
+       "text": "[Your corporate cancellation terms], stated in the rate offer."
+      },
+      {
+       "title": "Do you have meeting rooms?",
+       "text": "Yes, [your meeting room sizes]. Ask and we include them in the offer."
+      },
+      {
+       "title": "How far are you from [your business district or airport]?",
+       "text": "[Your travel time and transport options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No contract needed to get a rate",
+     "text": "Sending the form commits you to nothing. We reply with an offer [within 1 working day].",
+     "button": "Get my corporate rate"
+    },
+    {
+     "type": "form",
+     "heading": "Get a corporate rate for your team",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my corporate rate",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.accommodation.eco_lodges": [
+  {
+   "key": "book_stay",
+   "goal": "Request a lodge booking",
+   "title": "Eco lodge stays close to nature, low impact by design | [Your lodge]",
+   "description": "Stay in [your setting] at a lodge run on [your energy and water approach], with local food and guided walks. Send your dates for availability.",
+   "thanks": "Thank you. We will check your dates and reply [within 1 day] with the cabins free, the rate, how to reach us and what to pack for the season.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Wake up in the wild without leaving a mess behind",
+     "text": "For travellers who want quiet nature and a light footprint in [your setting]. Send your dates and get cabin options, with clear directions to reach us.",
+     "button": "Check my dates"
+    },
+    {
+     "type": "text",
+     "heading": "Green labels are everywhere, and hard to trust",
+     "text": "Plenty of places call themselves eco and still run diesel generators all night and serve imported food.\n\nAnd remote stays often leave you guessing about roads, power and what is actually provided once you get there."
+    },
+    {
+     "type": "features",
+     "heading": "What staying here is really like",
+     "items": [
+      {
+       "title": "You see how it runs",
+       "text": "We explain our power, water and waste set-up in plain words: [your approach]."
+      },
+      {
+       "title": "Food from nearby",
+       "text": "Meals use produce from [your local suppliers or garden] where the season allows."
+      },
+      {
+       "title": "Guided time outside",
+       "text": "Walks and activities led by [your local guides], timed for wildlife and weather."
+      },
+      {
+       "title": "No guessing on arrival",
+       "text": "You get road conditions, transfer options and a packing list before you travel."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your dates",
+       "text": "Tell us when, how many guests and what you want to do while here."
+      },
+      {
+       "title": "Get cabin options",
+       "text": "We reply with free cabins, rates and how to reach the lodge."
+      },
+      {
+       "title": "Confirm and travel",
+       "text": "Confirm your stay and we send the arrival guide and packing list."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Guests on their stay",
+     "text": "Add 2-3 guest quotes with first name and country, photos taken on site, and any eco programme you genuinely belong to with its link.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there electricity and Wi-Fi?",
+       "text": "[Your power and connectivity details]. We tell you honestly what to expect."
+      },
+      {
+       "title": "How do we get there?",
+       "text": "[Your access route and transfer options]. We send directions with the reply."
+      },
+      {
+       "title": "Are meals included?",
+       "text": "[Your meal terms]. Tell us any diet needs and we plan for them."
+      },
+      {
+       "title": "Is it suitable for children?",
+       "text": "[Your age policy and family options]."
+      },
+      {
+       "title": "What if weather closes the road?",
+       "text": "[Your weather and rebooking policy], stated before you confirm."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask first, decide later",
+     "text": "Sending your dates holds nothing and costs nothing. We reply [within 1 day].",
+     "button": "Check my dates"
+    },
+    {
+     "type": "form",
+     "heading": "Check cabin availability",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check my dates",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.accommodation.guesthouses": [
+  {
+   "key": "book_stay",
+   "goal": "Request a room",
+   "title": "A homely guesthouse with breakfast and hosts who help | [Your guesthouse]",
+   "description": "Simple, clean rooms in [your area] with home-cooked breakfast and hosts who know the town. Send your dates for a room and price.",
+   "thanks": "Thank you. We will check our rooms for your dates and reply [within a few hours] with what is free, the price per night and how to find us.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A clean room and a friendly host, at a fair price",
+     "text": "For travellers who want a home feel in [your area] instead of a big hotel. Send your dates and we reply personally, with no booking fee.",
+     "button": "Check my room"
+    },
+    {
+     "type": "text",
+     "heading": "Big hotels feel cold, and cheap rentals can be a gamble",
+     "text": "You pay for a lobby and services you never use, or you book a rental and find nobody answers when the key does not work.\n\nWhat you want is a tidy room, a good breakfast and someone to ask where to eat."
+    },
+    {
+     "type": "features",
+     "heading": "What you get with us",
+     "items": [
+      {
+       "title": "A host you can reach",
+       "text": "We live on site or nearby, so questions get an answer the same day."
+      },
+      {
+       "title": "Breakfast made in the house",
+       "text": "[Your breakfast style], served at a table where you can plan your day."
+      },
+      {
+       "title": "Tips for the town",
+       "text": "Where to eat, park and walk, from people who live here."
+      },
+      {
+       "title": "Flexible arrival",
+       "text": "Tell us your time and we arrange key handover around it."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your dates",
+       "text": "Tell us the nights, how many guests and your arrival time."
+      },
+      {
+       "title": "We reply personally",
+       "text": "You get the free rooms, price and directions from your host."
+      },
+      {
+       "title": "Confirm and come",
+       "text": "Confirm your stay and we see you at the door."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Guests who stayed",
+     "text": "Add 2-3 guest quotes with first name and town, a photo of you as host, and your rating on Google or a travel site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much per night?",
+       "text": "[Your nightly rates]. We confirm the exact price for your dates in the reply."
+      },
+      {
+       "title": "Is breakfast included?",
+       "text": "[Your breakfast terms]."
+      },
+      {
+       "title": "Is there parking?",
+       "text": "[Your parking details]."
+      },
+      {
+       "title": "Can I cancel?",
+       "text": "[Your cancellation terms], stated before you confirm."
+      },
+      {
+       "title": "Are rooms en suite?",
+       "text": "[Your room bathroom details]. We say which room has what."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A question costs nothing",
+     "text": "Your dates are not booked until you confirm. We reply [within a few hours].",
+     "button": "Check my room"
+    },
+    {
+     "type": "form",
+     "heading": "Ask about a room",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check my room",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.accommodation.hostels": [
+  {
+   "key": "book_bed",
+   "goal": "Request a bed or private room",
+   "title": "Social hostel with clean dorms, lockers and a good common room | [Your hostel]",
+   "description": "Budget beds in [your area] with secure lockers, a shared kitchen and a place to meet other travellers. Send your dates for dorm and private room options.",
+   "thanks": "Thank you. We will check beds and private rooms for your dates and reply [within a few hours] with prices, check-in times and how to reach us from [your nearest station].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A cheap bed you can actually sleep in",
+     "text": "For backpackers and groups visiting [your area] on a budget. Send your dates and get dorm and private options, with the price per bed upfront.",
+     "button": "Check my bed"
+    },
+    {
+     "type": "text",
+     "heading": "Cheap often means dirty, loud and unsafe",
+     "text": "You have stayed in places with broken lockers, no curtains and a bathroom you did not want to touch.\n\nAnd the cheapest price online grows once towels, linen and city tax are added at the desk."
+    },
+    {
+     "type": "features",
+     "heading": "Why travellers stay here",
+     "items": [
+      {
+       "title": "Sleep properly",
+       "text": "Bunks with [your bed features such as curtains, lights and sockets] and quiet hours at night."
+      },
+      {
+       "title": "Your things stay safe",
+       "text": "A locker for every bed and keycard access to the rooms."
+      },
+      {
+       "title": "Meet people without trying",
+       "text": "Common room, shared kitchen and [your social events] most nights."
+      },
+      {
+       "title": "Price shown in full",
+       "text": "We tell you what is included, linen and towels, before you book."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your dates",
+       "text": "Tell us the nights, number of people and dorm or private."
+      },
+      {
+       "title": "Get your options",
+       "text": "We reply with free beds, the full price and check-in details."
+      },
+      {
+       "title": "Confirm and check in",
+       "text": "Confirm, arrive and pick up your keycard at the desk."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What travellers say",
+     "text": "Add 2-3 short quotes from guests with first name and country, photos of dorms and the common room, and your hostel review rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are there female-only dorms?",
+       "text": "[Your dorm options]. Ask and we tell you what is free."
+      },
+      {
+       "title": "Is linen included?",
+       "text": "[Your linen and towel terms]."
+      },
+      {
+       "title": "Do you take groups?",
+       "text": "Yes, [your group size limits and terms]. Add the group size in the form."
+      },
+      {
+       "title": "Is there an age limit?",
+       "text": "[Your age policy]."
+      },
+      {
+       "title": "What time is check-in?",
+       "text": "[Your check-in and check-out times]. Late arrivals, tell us your time."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Nothing is charged by asking",
+     "text": "Your bed is not booked until you confirm. We reply [within a few hours].",
+     "button": "Check my bed"
+    },
+    {
+     "type": "form",
+     "heading": "Check beds for your dates",
+     "fields": [
+      "name",
+      "email",
+      "message"
+     ],
+     "button": "Check my bed",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.accommodation.luxury_hotels": [
+  {
+   "key": "reserve_suite",
+   "goal": "Request a reservation",
+   "title": "Luxury hotel stays arranged around you, from suite to dinner | [Your hotel]",
+   "description": "Rooms and suites in [your area] with a personal reservations contact who plans your stay before you arrive. Share your dates and wishes.",
+   "thanks": "Thank you. A member of our reservations team will contact you [within a few hours] with suite options, rates and suggestions for your stay, arranged around what you told us.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your stay planned before you land",
+     "text": "For guests who expect every detail handled in [your area]. Share your dates and wishes and a reservations contact prepares your options personally.",
+     "button": "Plan my stay"
+    },
+    {
+     "type": "text",
+     "heading": "At this level, small misses ruin the stay",
+     "text": "You booked the best room and still had to repeat your pillow request, wait for a transfer and chase a dinner table.\n\nWhat you are paying for is not marble. It is not having to ask twice."
+    },
+    {
+     "type": "features",
+     "heading": "How we look after you",
+     "items": [
+      {
+       "title": "One contact from booking to checkout",
+       "text": "A named person handles your stay, so every request goes to someone who knows you."
+      },
+      {
+       "title": "Room prepared to your preferences",
+       "text": "Pillows, minibar, room layout and temperature set before arrival."
+      },
+      {
+       "title": "Transfers and tables arranged",
+       "text": "Car from [your airport or station], spa times and dinner reservations booked ahead."
+      },
+      {
+       "title": "Occasions handled quietly",
+       "text": "Anniversaries and proposals planned with you in confidence."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Share your dates",
+       "text": "Tell us your dates, guests and anything we should arrange."
+      },
+      {
+       "title": "Receive your proposal",
+       "text": "Your contact sends suite options, rate and suggested arrangements."
+      },
+      {
+       "title": "Confirm and arrive",
+       "text": "Approve the plan and arrive to a stay already prepared."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "In our guests' words",
+     "text": "Add 2-3 guest quotes, with permission and only first name or initials, and press mentions or ratings you can link to.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What do your rates include?",
+       "text": "[Your rate inclusions]. Your proposal lists everything clearly."
+      },
+      {
+       "title": "Can you arrange airport transfers?",
+       "text": "Yes, [your transfer options and terms]."
+      },
+      {
+       "title": "What is the cancellation policy?",
+       "text": "[Your cancellation terms], shown before you confirm."
+      },
+      {
+       "title": "Can you keep our stay private?",
+       "text": "Yes. Tell us your needs and we handle your details with discretion."
+      },
+      {
+       "title": "Do you host celebrations?",
+       "text": "Yes, [your private dining and event options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A conversation, not a commitment",
+     "text": "Sharing your wishes books nothing. Your contact replies [within a few hours].",
+     "button": "Plan my stay"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your stay",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Plan my stay",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.accommodation.motels": [
+  {
+   "key": "book_room",
+   "goal": "Request a room",
+   "title": "Easy roadside rooms with parking at your door | [Your motel]",
+   "description": "Clean rooms on [your road or highway] with free parking outside, simple check-in and late arrivals welcome. Send your night and get a room.",
+   "thanks": "Thank you. We will check rooms for your night and reply [within an hour during desk hours] with the price, check-in instructions and the best exit to reach us.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Pull in, park and sleep",
+     "text": "For drivers on [your road or route] who need a clean room without detours. Send your night and arrival time and we hold a room, with late check-in available.",
+     "button": "Hold my room"
+    },
+    {
+     "type": "text",
+     "heading": "After a long drive, you need a room, not a hassle",
+     "text": "You get off the road tired and find a city hotel with paid parking, a long desk queue and no space for the trailer.\n\nOr you take a chance on a roadside place and the room is not what the photos showed."
+    },
+    {
+     "type": "features",
+     "heading": "What you get on the road",
+     "items": [
+      {
+       "title": "Park right outside",
+       "text": "Your car stays in sight at your door. [Your space for trucks or trailers]."
+      },
+      {
+       "title": "Check in fast",
+       "text": "Quick desk check-in, or [your after-hours key method] if you arrive late."
+      },
+      {
+       "title": "A clean, simple room",
+       "text": "Fresh linen, working shower, [your room basics such as fridge or microwave]."
+      },
+      {
+       "title": "Back on the road early",
+       "text": "Coffee from [your time] and easy access back to [your road]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your night",
+       "text": "Tell us the date, how many guests and your rough arrival time."
+      },
+      {
+       "title": "We hold a room",
+       "text": "You get the price and late check-in instructions."
+      },
+      {
+       "title": "Arrive and rest",
+       "text": "Park, collect your key and sleep."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Drivers who stopped here",
+     "text": "Add 2-3 short quotes from guests with first name and where they were driving, photos of rooms and parking, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What if I arrive after midnight?",
+       "text": "[Your late arrival process]. Tell us your time in the form."
+      },
+      {
+       "title": "Do you allow pets?",
+       "text": "[Your pet policy]."
+      },
+      {
+       "title": "Is there room for a truck or trailer?",
+       "text": "[Your large vehicle parking]."
+      },
+      {
+       "title": "How do I pay?",
+       "text": "[Your payment methods]."
+      },
+      {
+       "title": "Can I cancel if plans change?",
+       "text": "[Your cancellation terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Hold a room now, no payment to ask",
+     "text": "[Your hold terms]. We reply [within an hour during desk hours].",
+     "button": "Hold my room"
+    },
+    {
+     "type": "form",
+     "heading": "Hold a room for tonight",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Hold my room",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.accommodation.resorts": [
+  {
+   "key": "plan_holiday",
+   "goal": "Request a holiday quote",
+   "title": "Resort holidays with everything on site, priced for your group | [Your resort]",
+   "description": "Pools, dining and activities in one place at [your location]. Tell us who is travelling and when, and get a holiday quote with the right room and meal plan.",
+   "thanks": "Thank you. We will look at your dates and group and send a quote [within 1 working day] with room types, meal plan options and the activities that suit your group.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A holiday where nobody has to plan anything",
+     "text": "For families, couples and groups who want to arrive and relax at [your location]. Tell us who is coming and get a full quote, with meal plans explained upfront.",
+     "button": "Get my holiday quote"
+    },
+    {
+     "type": "text",
+     "heading": "Resort prices are hard to compare, and extras add up",
+     "text": "The headline rate looks fine, then drinks, kids club and activities appear on the bill at checkout.\n\nAnd it is hard to tell which room really fits two adults and three children."
+    },
+    {
+     "type": "features",
+     "heading": "What your quote covers",
+     "items": [
+      {
+       "title": "The right room for your group",
+       "text": "We match room or villa layout to the exact ages and number of guests."
+      },
+      {
+       "title": "Meal plan made clear",
+       "text": "We show what each plan covers so there are no surprises at the bar."
+      },
+      {
+       "title": "Something for every age",
+       "text": "[Your kids club, pools, spa and activities], with times and any extra cost."
+      },
+      {
+       "title": "Transfers sorted",
+       "text": "Pick-up from [your airport] arranged with your booking."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your dates, who is coming and what kind of holiday you want."
+      },
+      {
+       "title": "Get your quote",
+       "text": "Room options, meal plan prices and suggested activities in one email."
+      },
+      {
+       "title": "Book and relax",
+       "text": "Confirm and we send your arrival plan and transfer details."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Guests on their holiday",
+     "text": "Add 2-3 guest quotes with first name and home country, real photos of pools and rooms, and your rating on a travel review site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is it all-inclusive?",
+       "text": "[Your meal plan options]. The quote shows exactly what each includes."
+      },
+      {
+       "title": "Is there a kids club?",
+       "text": "[Your kids club ages and hours]."
+      },
+      {
+       "title": "Do you need a deposit?",
+       "text": "[Your deposit and payment terms]."
+      },
+      {
+       "title": "What if we need to cancel?",
+       "text": "[Your cancellation policy], stated in the quote."
+      },
+      {
+       "title": "Can you arrange airport transfers?",
+       "text": "Yes, [your transfer terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote is free and holds no obligation",
+     "text": "We reply [within 1 working day]. Nothing is booked until you say so.",
+     "button": "Get my holiday quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your holiday",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my holiday quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.accommodation.serviced_apartments": [
+  {
+   "key": "long_stay_quote",
+   "goal": "Request a stay quote",
+   "title": "Serviced apartments for weeks or months, with a kitchen and cleaning | [Your company]",
+   "description": "Fully furnished apartments in [your area] with a kitchen, Wi-Fi, regular cleaning and flexible terms. Tell us your dates for a stay quote.",
+   "thanks": "Thank you. We will check apartments for your dates and send a quote [within 1 working day] with layouts, the weekly or monthly rate and what is included.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Live like a local for weeks, without signing a lease",
+     "text": "For relocating staff, project teams and families between homes in [your area]. Tell us your dates and get a quote, with monthly rates and invoicing available.",
+     "button": "Get my stay quote"
+    },
+    {
+     "type": "text",
+     "heading": "Hotels are too small for long stays, and leases too rigid",
+     "text": "Living out of a hotel room means eating out every night and paying for services you do not need.\n\nA normal rental wants a long lease, a deposit and furniture you do not have."
+    },
+    {
+     "type": "features",
+     "heading": "Why longer stays work here",
+     "items": [
+      {
+       "title": "A real home setup",
+       "text": "Full kitchen, washer and separate living space in every apartment."
+      },
+      {
+       "title": "Cleaning and linen handled",
+       "text": "[Your cleaning frequency] cleaning and fresh linen included."
+      },
+      {
+       "title": "Flexible length",
+       "text": "Stay from [your minimum stay] and extend as plans change."
+      },
+      {
+       "title": "Simple billing for companies",
+       "text": "One invoice to your company with [your billing terms]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your dates",
+       "text": "Tell us when, how long, how many people and the area."
+      },
+      {
+       "title": "Get your quote",
+       "text": "Apartment options, rate and what is included."
+      },
+      {
+       "title": "Move in",
+       "text": "Confirm, sign a short agreement and collect your keys."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Guests and companies who stayed",
+     "text": "Add 2-3 quotes from long-stay guests or HR managers with first name and company if allowed, and photos of real apartments.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a minimum stay?",
+       "text": "[Your minimum stay]."
+      },
+      {
+       "title": "Are utilities included?",
+       "text": "[Your utility and Wi-Fi terms]."
+      },
+      {
+       "title": "Is there a deposit?",
+       "text": "[Your deposit terms]."
+      },
+      {
+       "title": "Can my company pay?",
+       "text": "Yes, [your corporate billing options]."
+      },
+      {
+       "title": "Are pets allowed?",
+       "text": "[Your pet policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get the numbers before you decide",
+     "text": "A quote is free and holds nothing. We reply [within 1 working day].",
+     "button": "Get my stay quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your stay",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my stay quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.accommodation.vacation_rentals": [
+  {
+   "key": "book_rental",
+   "goal": "Request rental availability",
+   "title": "Holiday home rentals with honest photos and a local contact | [Your company]",
+   "description": "Whole homes in [your area] for families and friends, with a local contact on call. Send your dates for availability and the full price.",
+   "thanks": "Thank you. We will check the homes free for your dates and reply [within 1 working day] with options, the full price including cleaning, and the house rules.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A whole home for your group, without nasty surprises",
+     "text": "For families and friends renting in [your area]. Send your dates and group size and we reply with homes that fit and the full price, fees included.",
+     "button": "Check my dates"
+    },
+    {
+     "type": "text",
+     "heading": "Rental listings do not always match the house",
+     "text": "The photos were wide-angle, the cleaning fee appeared at the last step, and nobody picked up when the hot water failed.\n\nYou want to know the home is as shown and that someone local will help if something goes wrong."
+    },
+    {
+     "type": "features",
+     "heading": "What you get when you rent with us",
+     "items": [
+      {
+       "title": "Homes we look after ourselves",
+       "text": "We manage and inspect every home, so the photos and the house match."
+      },
+      {
+       "title": "Full price upfront",
+       "text": "Cleaning, linen and any taxes shown in one total before you book."
+      },
+      {
+       "title": "A local contact during your stay",
+       "text": "Call or message [your contact hours] if anything needs fixing."
+      },
+      {
+       "title": "Easy arrival",
+       "text": "Clear directions and [your key or code method] sent before you travel."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your dates",
+       "text": "Tell us when, how many guests and what you need, such as a pool or parking."
+      },
+      {
+       "title": "Get matching homes",
+       "text": "We send the homes free, full prices and house rules."
+      },
+      {
+       "title": "Book and arrive",
+       "text": "Confirm, pay [your deposit terms] and get your arrival guide."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Guests who rented with us",
+     "text": "Add 2-3 guest quotes with first name and home town, and your review rating on the rental sites you list on.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is cleaning included?",
+       "text": "[Your cleaning terms]. It is shown in the full price."
+      },
+      {
+       "title": "Is there a security deposit?",
+       "text": "[Your deposit terms]."
+      },
+      {
+       "title": "Can we bring pets?",
+       "text": "[Your pet policy per home]."
+      },
+      {
+       "title": "What is the minimum stay?",
+       "text": "[Your minimum nights by season]."
+      },
+      {
+       "title": "What is the cancellation policy?",
+       "text": "[Your cancellation terms], stated before you book."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask freely, nothing is booked yet",
+     "text": "We reply [within 1 working day] and hold nothing until you confirm.",
+     "button": "Check my dates"
+    },
+    {
+     "type": "form",
+     "heading": "Check homes for your dates",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check my dates",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.entertainment_recreation.amusement_parks": [
+  {
+   "key": "group_visit",
+   "goal": "Request a group visit quote",
+   "title": "Group days out at our amusement park, priced and planned for you | [Your park]",
+   "description": "School trips, staff outings and birthday groups at [your park]. Tell us your group size and date and get a group price with rides, food and timings.",
+   "thanks": "Thank you. We will check your date and send a group quote [within 1 working day] with ticket prices, meal options and a suggested plan for the day.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A day out your whole group talks about for weeks",
+     "text": "For schools, clubs and companies bringing a group to [your park]. Send your date and numbers and get a group price, with free planning help.",
+     "button": "Get my group quote"
+    },
+    {
+     "type": "text",
+     "heading": "Organising a group trip is a lot of chasing",
+     "text": "You collect money from everyone, then find out the gate price is the only price and queues eat half the day.\n\nAnd you still have to work out lunch, a meeting point and what to do if it rains."
+    },
+    {
+     "type": "features",
+     "heading": "What your group gets",
+     "items": [
+      {
+       "title": "One group price",
+       "text": "A single per-person price for tickets, with [your group meal options] if you want them."
+      },
+      {
+       "title": "A plan for the day",
+       "text": "We suggest a ride order and meeting point that suits the ages in your group."
+      },
+      {
+       "title": "Food sorted ahead",
+       "text": "Pre-ordered lunches ready at a set time, so nobody wanders off hungry."
+      },
+      {
+       "title": "Easier for leaders",
+       "text": "[Your free leader places and accessibility support], confirmed in the quote."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your date, group size, ages and any access needs."
+      },
+      {
+       "title": "Get your quote",
+       "text": "Ticket price, meal options and a suggested day plan."
+      },
+      {
+       "title": "Book and visit",
+       "text": "Confirm, pay [your deposit terms] and arrive at the group entrance."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Groups who visited",
+     "text": "Add 2-3 quotes from teachers or organisers with first name and school or club if allowed, and photos of groups on the day.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the minimum group size?",
+       "text": "[Your minimum group size]."
+      },
+      {
+       "title": "Do leaders go free?",
+       "text": "[Your leader ratio and terms]."
+      },
+      {
+       "title": "What if it rains?",
+       "text": "[Your weather policy and indoor options]."
+      },
+      {
+       "title": "Can we change numbers later?",
+       "text": "Yes, up to [your deadline for changes]."
+      },
+      {
+       "title": "Is there coach parking?",
+       "text": "[Your coach parking details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free to ask, easy to change",
+     "text": "A quote holds no obligation. We reply [within 1 working day].",
+     "button": "Get my group quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your group",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my group quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.entertainment_recreation.bowling_centers": [
+  {
+   "key": "book_lanes",
+   "goal": "Request a lane or party booking",
+   "title": "Book bowling lanes for parties, teams and nights out | [Your bowling centre]",
+   "description": "Lanes, shoes and food for birthdays, work socials and league nights at [your centre]. Send your date and group size to reserve.",
+   "thanks": "Thank you. We will check lane times for your date and reply [within a few hours] with free slots, the price for your group and any party package that fits.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A night out where everyone plays, not just watches",
+     "text": "For birthdays, work teams and friends at [your centre]. Send your date and group size and we hold lanes for you, with party packages if you want food.",
+     "button": "Book my lanes"
+    },
+    {
+     "type": "text",
+     "heading": "Walk-ins on a busy night mean waiting",
+     "text": "You turn up on a Friday and every lane is full for an hour. Or your party gets split across lanes at opposite ends.\n\nThen food arrives late and half the group is still waiting for shoes."
+    },
+    {
+     "type": "features",
+     "heading": "What your booking includes",
+     "items": [
+      {
+       "title": "Lanes held side by side",
+       "text": "Your group plays together on lanes next to each other."
+      },
+      {
+       "title": "Party packages",
+       "text": "[Your packages], with food ready when you finish your first game."
+      },
+      {
+       "title": "Bumpers and ramps for kids",
+       "text": "Set up before you arrive for younger bowlers."
+      },
+      {
+       "title": "Team nights and leagues",
+       "text": "Regular slots for work teams and leagues, [your league schedule]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your date, time, group size and occasion."
+      },
+      {
+       "title": "Get your slot",
+       "text": "We reply with free lanes, price and package options."
+      },
+      {
+       "title": "Arrive and bowl",
+       "text": "Shoes and lanes are ready when you walk in."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "People who partied here",
+     "text": "Add 2-3 quotes from party hosts with first name, photos of real party lanes, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How many people per lane?",
+       "text": "[Your players per lane]."
+      },
+      {
+       "title": "Is shoe hire included?",
+       "text": "[Your shoe hire terms]."
+      },
+      {
+       "title": "Do I need a deposit?",
+       "text": "[Your deposit terms]."
+      },
+      {
+       "title": "Can we bring a cake?",
+       "text": "[Your outside food policy]."
+      },
+      {
+       "title": "What if we are late?",
+       "text": "[Your late arrival policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Hold your lanes with one message",
+     "text": "Nothing is charged until you confirm. We reply [within a few hours].",
+     "button": "Book my lanes"
+    },
+    {
+     "type": "form",
+     "heading": "Book lanes for your group",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my lanes",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.entertainment_recreation.cinemas": [
+  {
+   "key": "private_screening",
+   "goal": "Request a private screening",
+   "title": "Private screenings and group bookings at your local cinema | [Your cinema]",
+   "description": "Hire a screen for a birthday, school group or company event at [your cinema]. Choose the film and time, and get a quote with snacks included.",
+   "thanks": "Thank you. We will check screen availability and film licensing for your date and send a quote [within 1 working day] with the price, timings and snack options.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your own screen, your film, your guests",
+     "text": "For birthdays, schools and companies who want the cinema to themselves at [your cinema]. Tell us your date and film and get a private screening quote.",
+     "button": "Get my screening quote"
+    },
+    {
+     "type": "text",
+     "heading": "Group trips to the cinema rarely go smoothly",
+     "text": "Seats are scattered across the room, half the group queues for snacks during the trailers, and strangers talk through the film.\n\nAnd for a company event, there is nowhere to say a few words before it starts."
+    },
+    {
+     "type": "features",
+     "heading": "What a private screening gives you",
+     "items": [
+      {
+       "title": "The whole screen",
+       "text": "Only your guests in the room, seated where you want them."
+      },
+      {
+       "title": "Pick the film",
+       "text": "Current releases or titles we can license, [your licensing notes]."
+      },
+      {
+       "title": "Snacks ready on arrival",
+       "text": "Popcorn and drinks bundles handed out at the door."
+      },
+      {
+       "title": "Speak before the film",
+       "text": "Use the screen for a welcome, slides or a short video."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the date, rough guest count and the film you want."
+      },
+      {
+       "title": "Get your quote",
+       "text": "We confirm the screen, the film and the price with snacks."
+      },
+      {
+       "title": "Arrive and watch",
+       "text": "Your guests walk straight in to reserved seats."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Events held here",
+     "text": "Add 2-3 quotes from organisers with first name and occasion, and photos of a private screening set up.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How many guests can we bring?",
+       "text": "[Your screen sizes]."
+      },
+      {
+       "title": "Can we show our own content?",
+       "text": "[Your policy on private content]."
+      },
+      {
+       "title": "What times are available?",
+       "text": "[Your private screening slots], usually outside public showtimes."
+      },
+      {
+       "title": "Is there a deposit?",
+       "text": "[Your deposit terms]."
+      },
+      {
+       "title": "Can we bring food?",
+       "text": "[Your outside food policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote first, no commitment",
+     "text": "Asking is free. We reply [within 1 working day].",
+     "button": "Get my screening quote"
+    },
+    {
+     "type": "form",
+     "heading": "Plan your private screening",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my screening quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.entertainment_recreation.event_venues": [
+  {
+   "key": "venue_viewing",
+   "goal": "Request a venue viewing",
+   "title": "Event venue for weddings, parties and company events | [Your venue]",
+   "description": "A venue in [your area] for [your capacity range] guests with flexible layouts, in-house catering and an events coordinator. Check your date and book a viewing.",
+   "thanks": "Thank you. We will check your date and reply [within 1 working day] with availability, an indicative quote for your guest count and times to come and see the venue.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your date held at a venue that fits your guest list",
+     "text": "For couples, families and companies planning an event in [your area]. Send your date and guest count and get availability, a quote and a viewing.",
+     "button": "Check my date"
+    },
+    {
+     "type": "text",
+     "heading": "Venue hunting eats weekends",
+     "text": "You visit venue after venue, only to learn the price excluded the bar, the AV and the late licence.\n\nOr the date you wanted went while you were still waiting for a reply."
+    },
+    {
+     "type": "features",
+     "heading": "What the venue gives you",
+     "items": [
+      {
+       "title": "A coordinator from first call to last guest",
+       "text": "One person plans layout, timings and suppliers with you."
+      },
+      {
+       "title": "Layouts for your guest count",
+       "text": "Theatre, banquet or standing, [your capacity range], shown on a floor plan."
+      },
+      {
+       "title": "Catering and bar on site",
+       "text": "[Your catering options], so you deal with one team."
+      },
+      {
+       "title": "A clear quote",
+       "text": "Room hire, catering, AV and any late finish listed line by line."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your date",
+       "text": "Tell us the type of event, date and guest count."
+      },
+      {
+       "title": "Get availability and a quote",
+       "text": "We confirm the date and send an indicative quote."
+      },
+      {
+       "title": "Come and see it",
+       "text": "Book a viewing and walk the space with your coordinator."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Events we have hosted",
+     "text": "Add 2-3 quotes from couples or event managers with first name, photos of real events in each layout, and your rating on a venue site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How many guests can you hold?",
+       "text": "[Your capacity by layout]."
+      },
+      {
+       "title": "Can we bring our own caterer?",
+       "text": "[Your outside supplier policy]."
+      },
+      {
+       "title": "What time must we finish?",
+       "text": "[Your finish time and licence]."
+      },
+      {
+       "title": "How do I secure the date?",
+       "text": "[Your deposit and hold terms]."
+      },
+      {
+       "title": "Is there parking?",
+       "text": "[Your parking and access details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check your date before it goes",
+     "text": "Asking holds no obligation. We reply [within 1 working day].",
+     "button": "Check my date"
+    },
+    {
+     "type": "form",
+     "heading": "Check your date and book a viewing",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Check my date",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.entertainment_recreation.gaming_centers": [
+  {
+   "key": "book_session",
+   "goal": "Request a gaming booking",
+   "title": "Gaming centre bookings for parties, squads and tournaments | [Your gaming centre]",
+   "description": "PCs, consoles and VR at [your centre] for birthday parties, team nights and tournaments. Send your date and group to book stations.",
+   "thanks": "Thank you. We will check stations for your date and reply [within a few hours] with free slots, the price for your group and the games set up for you.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your squad on fast machines, side by side",
+     "text": "For gamers, birthday parties and teams at [your centre]. Tell us your date and group and we hold stations together, with your games ready.",
+     "button": "Book my session"
+    },
+    {
+     "type": "text",
+     "heading": "Gaming together at home has limits",
+     "text": "Not everyone has the same setup, the connection lags and there is no room for six people on the sofa.\n\nAnd for a kid's party, you need someone watching the time and the screens."
+    },
+    {
+     "type": "features",
+     "heading": "What you get here",
+     "items": [
+      {
+       "title": "Stations next to each other",
+       "text": "Your group plays together on [your PC, console and VR setups]."
+      },
+      {
+       "title": "Games ready to go",
+       "text": "Tell us the titles and we have them installed and logged in."
+      },
+      {
+       "title": "Party hosting",
+       "text": "A staff member runs the party, with [your food and drink options]."
+      },
+      {
+       "title": "Tournaments and leagues",
+       "text": "Bracket set up, screens for spectators and [your tournament format]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the date, group size, ages and games."
+      },
+      {
+       "title": "Get your slot",
+       "text": "We confirm stations, price and setup."
+      },
+      {
+       "title": "Arrive and play",
+       "text": "Sit down to machines already set up for you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Players who booked here",
+     "text": "Add 2-3 quotes from parents or players with first name, photos of a party setup, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What age is it suitable for?",
+       "text": "[Your age policy and game ratings]."
+      },
+      {
+       "title": "Do parents need to stay?",
+       "text": "[Your supervision policy]."
+      },
+      {
+       "title": "Can we bring our own accounts?",
+       "text": "[Your account policy]."
+      },
+      {
+       "title": "How long is a session?",
+       "text": "[Your session lengths]."
+      },
+      {
+       "title": "What if someone cancels?",
+       "text": "[Your cancellation terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free to ask, nothing charged yet",
+     "text": "We reply [within a few hours]. Your slot is held only when you confirm.",
+     "button": "Book my session"
+    },
+    {
+     "type": "form",
+     "heading": "Book stations for your group",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my session",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.entertainment_recreation.outdoor_activities": [
+  {
+   "key": "book_activity",
+   "goal": "Request an activity booking",
+   "title": "Guided outdoor activities for groups, families and teams | [Your company]",
+   "description": "[Your activities] in [your area] with guides, kit and safety briefings included. Send your date and group to book.",
+   "thanks": "Thank you. We will check guides and conditions for your date and reply [within 1 working day] with the activity plan, price and what to bring.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get outside and do something you will remember",
+     "text": "For families, friends and company teams in [your area]. Tell us your date and group and get a guided activity plan, with all kit provided.",
+     "button": "Book my activity"
+    },
+    {
+     "type": "text",
+     "heading": "Outdoor plans fall apart without the right people",
+     "text": "You find an activity online, then learn it needs a minimum group, your own kit or a fitness level nobody mentioned.\n\nAnd if the weather turns, nobody tells you what happens to your money."
+    },
+    {
+     "type": "features",
+     "heading": "What a booking includes",
+     "items": [
+      {
+       "title": "Guides who know the ground",
+       "text": "[Your guide qualifications], briefing and leading every session."
+      },
+      {
+       "title": "Kit provided",
+       "text": "[Your kit list] fitted to each person before you start."
+      },
+      {
+       "title": "Matched to your group",
+       "text": "We pick routes and levels for the ages and fitness you tell us."
+      },
+      {
+       "title": "A plan for bad weather",
+       "text": "We check conditions and move or change the activity if needed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your date, group size, ages and what you would like to try."
+      },
+      {
+       "title": "Get your plan",
+       "text": "We send the activity, timings, price and what to bring."
+      },
+      {
+       "title": "Meet us and go",
+       "text": "Arrive at the meeting point, get kitted up and head out."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Groups who came out with us",
+     "text": "Add 2-3 quotes from participants with first name, action photos from real sessions, and your rating on Google or a travel site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do we need experience?",
+       "text": "[Your experience requirements per activity]."
+      },
+      {
+       "title": "Is there an age or weight limit?",
+       "text": "[Your limits]."
+      },
+      {
+       "title": "What happens if the weather is bad?",
+       "text": "[Your weather and rebooking policy]."
+      },
+      {
+       "title": "What should we wear?",
+       "text": "We send a clothing list with your booking."
+      },
+      {
+       "title": "Are you insured?",
+       "text": "[Your insurance details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Plan first, pay later",
+     "text": "Asking is free. We reply [within 1 working day] with a plan you can change.",
+     "button": "Book my activity"
+    },
+    {
+     "type": "form",
+     "heading": "Book an activity for your group",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my activity",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.entertainment_recreation.parking_facilities": [
+  {
+   "key": "parking_quote",
+   "goal": "Request a parking quote",
+   "title": "Monthly and contract parking near [your location] | [Your car park]",
+   "description": "Reserved and monthly parking for commuters, businesses and events at [your car park]. Tell us how many spaces and when, and get a quote.",
+   "thanks": "Thank you. We will check space for your dates and reply [within 1 working day] with the rate, access method and what is included.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A parking space waiting for you every morning",
+     "text": "For commuters, businesses and event organisers near [your location]. Tell us what you need and get a quote for monthly or reserved spaces.",
+     "button": "Get my parking quote"
+    },
+    {
+     "type": "text",
+     "heading": "Hunting for a space costs time every day",
+     "text": "You circle the block, pay daily rates that add up, and still risk a ticket when the meter runs out.\n\nFor a business, staff and visitors arrive late and stressed because nobody knows where to park."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A space you can count on",
+       "text": "Monthly or reserved spaces held for you, [your reserved or unreserved options]."
+      },
+      {
+       "title": "Simple access",
+       "text": "[Your access method, such as permits, plates or cards]."
+      },
+      {
+       "title": "One bill for businesses",
+       "text": "Spaces for your staff on one monthly invoice."
+      },
+      {
+       "title": "Event and visitor parking",
+       "text": "Block bookings for events and client visits."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us how many spaces, which days and your start date."
+      },
+      {
+       "title": "Get your quote",
+       "text": "We send the rate, access method and terms."
+      },
+      {
+       "title": "Start parking",
+       "text": "Sign up, get your access and park."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Who parks with us",
+     "text": "Add names of businesses who agreed to be listed, a short quote from a regular parker, and photos of the entrance and lighting.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the car park secure?",
+       "text": "[Your security features, such as CCTV, lighting and staffing]."
+      },
+      {
+       "title": "What are the opening hours?",
+       "text": "[Your hours]."
+      },
+      {
+       "title": "Can I change my plan?",
+       "text": "[Your notice period]."
+      },
+      {
+       "title": "Do you have EV charging?",
+       "text": "[Your charging details]."
+      },
+      {
+       "title": "Is there height restriction?",
+       "text": "[Your height limit]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a price, then decide",
+     "text": "A quote is free. We reply [within 1 working day].",
+     "button": "Get my parking quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your parking",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my parking quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.entertainment_recreation.recreation_centers": [
+  {
+   "key": "join_or_book",
+   "goal": "Request a membership or booking",
+   "title": "Community recreation centre: classes, pool and courts near you | [Your centre]",
+   "description": "Fitness classes, pool sessions, courts and kids' activities at [your centre]. Ask about membership or book a space for your group.",
+   "thanks": "Thank you. We will reply [within 1 working day] with the timetable, membership options or room availability for what you asked about.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Something for every member of the family, close to home",
+     "text": "For families and neighbours in [your area]. Ask about membership, classes or room hire and we send you the options, with a guest visit to try us out.",
+     "button": "Get my options"
+    },
+    {
+     "type": "text",
+     "heading": "Keeping everyone active takes too much driving",
+     "text": "The gym is in one place, swimming in another, and the kids' club is across town.\n\nAnd timetables are hard to find, so you never know when the pool is actually open."
+    },
+    {
+     "type": "features",
+     "heading": "What the centre offers",
+     "items": [
+      {
+       "title": "Everything under one roof",
+       "text": "[Your facilities] in one building, so the family can split up and meet after."
+      },
+      {
+       "title": "A timetable that fits",
+       "text": "Classes and sessions from [your opening hours], sent to you as a clear list."
+      },
+      {
+       "title": "Activities for kids",
+       "text": "[Your kids' programmes] during term and holidays."
+      },
+      {
+       "title": "Rooms for community groups",
+       "text": "Hire a hall or court for clubs, meetings and parties."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us who in your family is interested and in what."
+      },
+      {
+       "title": "Get your options",
+       "text": "We send the timetable, membership options and a guest pass."
+      },
+      {
+       "title": "Visit and join",
+       "text": "Try the centre, then join or book."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Members of our community",
+     "text": "Add 2-3 quotes from members with first name and neighbourhood, and photos of real classes and sessions.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need to be a member?",
+       "text": "[Your pay-as-you-go options]."
+      },
+      {
+       "title": "Is there a family membership?",
+       "text": "[Your family plans]."
+      },
+      {
+       "title": "Can I freeze or cancel?",
+       "text": "[Your membership terms]."
+      },
+      {
+       "title": "Is the centre accessible?",
+       "text": "[Your accessibility details]."
+      },
+      {
+       "title": "Can we hire a room?",
+       "text": "Yes, [your room hire options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try us before you commit",
+     "text": "Asking is free and [your guest pass terms]. We reply [within 1 working day].",
+     "button": "Get my options"
+    },
+    {
+     "type": "form",
+     "heading": "Get your timetable and options",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my options",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.entertainment_recreation.sports_facilities": [
+  {
+   "key": "book_facility",
+   "goal": "Request a facility booking",
+   "title": "Book pitches, courts and halls for clubs, leagues and events | [Your facility]",
+   "description": "Hire [your pitches, courts or halls] for regular training, leagues and tournaments. Tell us your sport, day and time for availability and a block-booking price.",
+   "thanks": "Thank you. We will check slots for your sport and reply [within 1 working day] with availability, the price for one-off or block bookings and access details.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A regular slot your team can count on all season",
+     "text": "For clubs, schools and leagues needing [your pitches, courts or halls]. Tell us your sport and times and get availability with a block-booking price.",
+     "button": "Check my slot"
+    },
+    {
+     "type": "text",
+     "heading": "Teams lose slots and training nights",
+     "text": "You agree a slot by phone, then get bumped for a tournament. The floodlights are off or the changing rooms are locked.\n\nAnd paying session by session makes a season budget impossible."
+    },
+    {
+     "type": "features",
+     "heading": "What your club gets",
+     "items": [
+      {
+       "title": "Slots held for the season",
+       "text": "Block bookings keep your day and time, [your block terms]."
+      },
+      {
+       "title": "Ready to play",
+       "text": "Lines marked, nets up, lights on and changing rooms open when you arrive."
+      },
+      {
+       "title": "Tournament hosting",
+       "text": "Multiple courts or pitches, scheduling help and [your spectator facilities]."
+      },
+      {
+       "title": "One invoice per term",
+       "text": "Pay for the block on one invoice instead of every week."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the sport, days, times and season dates."
+      },
+      {
+       "title": "Get availability",
+       "text": "We send free slots and one-off and block prices."
+      },
+      {
+       "title": "Start playing",
+       "text": "Confirm and get access details for your first session."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Clubs who play here",
+     "text": "Add names of clubs who agreed to be listed, a quote from a coach or league organiser, and photos of the surfaces.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What surfaces do you have?",
+       "text": "[Your surfaces]."
+      },
+      {
+       "title": "Are changing rooms included?",
+       "text": "[Your changing room terms]."
+      },
+      {
+       "title": "What if we cancel a session?",
+       "text": "[Your cancellation terms]."
+      },
+      {
+       "title": "Do you have floodlights?",
+       "text": "[Your lighting and hours]."
+      },
+      {
+       "title": "Is equipment provided?",
+       "text": "[Your equipment list]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check before slots go",
+     "text": "Asking is free. We reply [within 1 working day].",
+     "button": "Check my slot"
+    },
+    {
+     "type": "form",
+     "heading": "Check slots for your team",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Check my slot",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.entertainment_recreation.theme_parks": [
+  {
+   "key": "group_package",
+   "goal": "Request a themed day package",
+   "title": "Theme park packages for families, schools and company days | [Your park]",
+   "description": "Tickets, themed shows and meals at [your park] in one package. Tell us your date and group and get a package price.",
+   "thanks": "Thank you. We will send a package quote [within 1 working day] with tickets, show times, meal options and any add-ons for your date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Step into the story for a whole day",
+     "text": "For families, schools and companies visiting [your park]. Tell us your date and group and get a package with tickets, shows and meals together.",
+     "button": "Get my package"
+    },
+    {
+     "type": "text",
+     "heading": "A big day out can turn into a long queue",
+     "text": "You pay at the gate, then queue for each land, miss the show times and pay park prices for every meal.\n\nWith a group, keeping everyone together and on budget feels impossible."
+    },
+    {
+     "type": "features",
+     "heading": "What a package gives you",
+     "items": [
+      {
+       "title": "Tickets and meals in one price",
+       "text": "No surprises at lunch, [your meal options] included."
+      },
+      {
+       "title": "Show times planned",
+       "text": "We send the show and character schedule so you see what matters to you."
+      },
+      {
+       "title": "Group seating for shows",
+       "text": "Reserved seating for your group where available."
+      },
+      {
+       "title": "Company and school days",
+       "text": "Private areas, branded welcome and [your corporate options]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your date, group size and ages."
+      },
+      {
+       "title": "Get your package",
+       "text": "Price, inclusions and a suggested day plan."
+      },
+      {
+       "title": "Arrive and explore",
+       "text": "Walk in with tickets ready and your day mapped out."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Visitors on their day",
+     "text": "Add 2-3 quotes from families or organisers with first name and town, and photos of themed areas.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are meals included?",
+       "text": "[Your package meal terms]."
+      },
+      {
+       "title": "Can we upgrade later?",
+       "text": "[Your upgrade options]."
+      },
+      {
+       "title": "Is there a height limit on rides?",
+       "text": "[Your ride limits], listed by ride."
+      },
+      {
+       "title": "What if we cannot come?",
+       "text": "[Your date change and refund terms]."
+      },
+      {
+       "title": "Is there accessibility support?",
+       "text": "[Your access services]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get your price first",
+     "text": "The quote is free and holds no obligation. We reply [within 1 working day].",
+     "button": "Get my package"
+    },
+    {
+     "type": "form",
+     "heading": "Get a package price",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my package",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.entertainment_recreation.water_parks": [
+  {
+   "key": "book_party",
+   "goal": "Request a party or group booking",
+   "title": "Water park parties, cabanas and group days | [Your water park]",
+   "description": "Birthday parties, cabana hire and group tickets at [your water park], with lifeguards on every slide. Send your date and group for a quote.",
+   "thanks": "Thank you. We will check your date and reply [within 1 working day] with group ticket prices, party or cabana options and what to bring.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A splash day where you can relax too",
+     "text": "For families, birthday parties and groups at [your water park]. Send your date and numbers and get a quote, with a shaded base for your group.",
+     "button": "Get my splash quote"
+    },
+    {
+     "type": "text",
+     "heading": "Busy water park days are hard work for adults",
+     "text": "You arrive to find every sunbed taken, lockers full and food queues long.\n\nAnd with a group of kids, keeping track of everyone between slides is tiring."
+    },
+    {
+     "type": "features",
+     "heading": "What your booking includes",
+     "items": [
+      {
+       "title": "A shaded base",
+       "text": "Reserved cabana or party area so your group has a place to meet."
+      },
+      {
+       "title": "Lifeguards on watch",
+       "text": "[Your lifeguard cover] on every pool and slide."
+      },
+      {
+       "title": "Party food served",
+       "text": "[Your party menus] delivered to your area at a set time."
+      },
+      {
+       "title": "Lockers and towels ready",
+       "text": "[Your locker and towel options] in the package."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your date, group size and ages."
+      },
+      {
+       "title": "Get your quote",
+       "text": "Ticket price, party or cabana options and timings."
+      },
+      {
+       "title": "Arrive and splash",
+       "text": "Go to your reserved area and enjoy the day."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Families who splashed with us",
+     "text": "Add 2-3 quotes from parents with first name, photos of real party areas, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the minimum age or height?",
+       "text": "[Your age and height rules per slide]."
+      },
+      {
+       "title": "Do children need adult supervision?",
+       "text": "[Your supervision ratio]."
+      },
+      {
+       "title": "What if it rains or is cold?",
+       "text": "[Your weather policy]."
+      },
+      {
+       "title": "Can we bring food?",
+       "text": "[Your outside food policy]."
+      },
+      {
+       "title": "Is the park open all year?",
+       "text": "[Your season dates]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free to ask, easy to plan",
+     "text": "A quote holds nothing. We reply [within 1 working day].",
+     "button": "Get my splash quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your group",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my splash quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.food_beverage_services.bakeries": [
+  {
+   "key": "custom_order",
+   "goal": "Request a custom cake or bulk order",
+   "title": "Custom cakes and fresh bakes ordered ahead | [Your bakery]",
+   "description": "Celebration cakes, bread and pastry trays baked to order at [your bakery]. Tell us the date, size and design and get a price.",
+   "thanks": "Thank you. We will check our baking schedule for your date and reply [within 1 working day] with a price, design notes and pickup or delivery options.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The cake everyone photographs before they eat it",
+     "text": "For birthdays, weddings, offices and cafes ordering from [your bakery]. Tell us your date and idea and get a price, with design changes before we bake.",
+     "button": "Order my bake"
+    },
+    {
+     "type": "text",
+     "heading": "Supermarket cakes look the same, and custom ones can go wrong",
+     "text": "You want something personal but end up with a generic sponge and a printed photo on top.\n\nOr you order custom and nobody confirms the design, the flavour or whether it will survive the drive."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from our ovens",
+     "items": [
+      {
+       "title": "Designed with you",
+       "text": "We sketch or describe the design back to you before we bake."
+      },
+      {
+       "title": "Flavours and allergy needs",
+       "text": "[Your flavour list] and options for [your dietary options], with ingredients shown."
+      },
+      {
+       "title": "Baked for your date",
+       "text": "Made fresh for pickup or delivery on the day you need it."
+      },
+      {
+       "title": "Trays for offices and cafes",
+       "text": "Regular bread and pastry orders for businesses, [your wholesale terms]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the date, servings, flavour and design idea."
+      },
+      {
+       "title": "Approve the design and price",
+       "text": "We send the price and design notes for your yes."
+      },
+      {
+       "title": "Pick up or receive it",
+       "text": "Collect from the shop or get it delivered, boxed for travel."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Cakes we have made",
+     "text": "Add photos of real cakes and bakes, 2-3 quotes from customers with first name, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How far ahead should I order?",
+       "text": "[Your lead time] for custom cakes."
+      },
+      {
+       "title": "Can you do gluten-free or vegan?",
+       "text": "[Your dietary options]. We are honest about shared kitchen risk."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "[Your delivery area and fee]."
+      },
+      {
+       "title": "Is there a deposit?",
+       "text": "[Your deposit terms]."
+      },
+      {
+       "title": "Can I change the design?",
+       "text": "Yes, until [your change deadline]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a price before you commit",
+     "text": "Asking is free. We reply [within 1 working day].",
+     "button": "Order my bake"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your order",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Order my bake",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.food_beverage_services.buffets": [
+  {
+   "key": "group_booking",
+   "goal": "Request a group booking",
+   "title": "Buffet dining for families, groups and celebrations | [Your restaurant]",
+   "description": "All you can eat at [your restaurant] with [your cuisines], fresh trays all service. Reserve tables for your group or party.",
+   "thanks": "Thank you. We will check tables for your date and reply [within a few hours] with confirmation, the group price and any celebration extras.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A table for your whole group and food everyone likes",
+     "text": "For families, birthdays and office groups in [your area]. Send your date and numbers and we hold tables together, with the group price upfront.",
+     "button": "Reserve my table"
+    },
+    {
+     "type": "text",
+     "heading": "Feeding a mixed group is hard",
+     "text": "Someone is vegetarian, someone hates spice, the kids eat nothing on the menu, and the bill splits badly.\n\nAt busy buffets, trays sit half-empty and your group waits for a table near the food."
+    },
+    {
+     "type": "features",
+     "heading": "What your group gets",
+     "items": [
+      {
+       "title": "Choice for every eater",
+       "text": "[Your cuisines and stations], with labels for vegetarian and allergens."
+      },
+      {
+       "title": "Trays kept full and hot",
+       "text": "Small batches refilled through service, [your refill practice]."
+      },
+      {
+       "title": "Tables together",
+       "text": "Your group seated as one, reserved before you arrive."
+      },
+      {
+       "title": "One clear price",
+       "text": "Per-person price for adults and children, stated before you book."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the date, time and numbers of adults and children."
+      },
+      {
+       "title": "Get confirmation",
+       "text": "We hold your tables and confirm the price."
+      },
+      {
+       "title": "Arrive and eat",
+       "text": "Walk in to your reserved tables."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Diners who came back",
+     "text": "Add 2-3 quotes from diners with first name, photos of the buffet line, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the price per person?",
+       "text": "[Your adult and child prices]."
+      },
+      {
+       "title": "Is there a time limit?",
+       "text": "[Your dining time]."
+      },
+      {
+       "title": "Do you label allergens?",
+       "text": "Yes, [your allergen practice]. Ask staff for details."
+      },
+      {
+       "title": "Can we bring a cake?",
+       "text": "[Your cake policy]."
+      },
+      {
+       "title": "Do you take large groups?",
+       "text": "Yes, up to [your largest group]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Hold your table now",
+     "text": "Reserving is free. We reply [within a few hours].",
+     "button": "Reserve my table"
+    },
+    {
+     "type": "form",
+     "heading": "Reserve tables for your group",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Reserve my table",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.food_beverage_services.cafes": [
+  {
+   "key": "reserve_table",
+   "goal": "Request a table or small event",
+   "title": "A neighbourhood cafe for brunch, meetings and small gatherings | [Your cafe]",
+   "description": "Brunch, coffee and light lunches at [your cafe]. Book a table for a group or the space for a small gathering.",
+   "thanks": "Thank you. We will check your date and reply [within a few hours] to confirm your table or send options for your gathering.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A relaxed table for brunch, without the queue",
+     "text": "For friends, families and small groups near [your area]. Tell us your time and group size and we save a table, or the whole space for a gathering.",
+     "button": "Save my table"
+    },
+    {
+     "type": "text",
+     "heading": "Weekend brunch means waiting on the pavement",
+     "text": "The places you like do not take bookings, so your group stands outside while food gets cold elsewhere.\n\nAnd finding a cosy place for a baby shower or a small birthday is harder than it should be."
+    },
+    {
+     "type": "features",
+     "heading": "What we offer",
+     "items": [
+      {
+       "title": "Tables held for groups",
+       "text": "Bookings for [your group size range] so you are not left waiting."
+      },
+      {
+       "title": "Food made in our kitchen",
+       "text": "[Your menu highlights], with options for [your dietary choices]."
+      },
+      {
+       "title": "Space for small events",
+       "text": "Hire the cafe [your hire times] for showers, birthdays and meetups."
+      },
+      {
+       "title": "Laptop-friendly hours",
+       "text": "[Your Wi-Fi and work hours] for those who need a quiet corner."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your date, time and group size."
+      },
+      {
+       "title": "We confirm",
+       "text": "We save your table or send options for your event."
+      },
+      {
+       "title": "Come in",
+       "text": "Your table is ready when you arrive."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Regulars who love it",
+     "text": "Add 2-3 quotes from regulars with first name, photos of real dishes and the room, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you take walk-ins?",
+       "text": "Yes, [your walk-in policy]."
+      },
+      {
+       "title": "Can we hire the whole cafe?",
+       "text": "[Your hire terms and capacity]."
+      },
+      {
+       "title": "Do you have vegan options?",
+       "text": "[Your options]."
+      },
+      {
+       "title": "Is there a minimum spend for events?",
+       "text": "[Your minimum spend]."
+      },
+      {
+       "title": "Are you child-friendly?",
+       "text": "[Your high chairs and kids' menu]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Booking is free",
+     "text": "We reply [within a few hours].",
+     "button": "Save my table"
+    },
+    {
+     "type": "form",
+     "heading": "Save a table at our cafe",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Save my table",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.food_beverage_services.casual_dining": [
+  {
+   "key": "reserve_table",
+   "goal": "Request a reservation",
+   "title": "Easy-going restaurant for family meals and nights out | [Your restaurant]",
+   "description": "Generous plates and friendly service at [your restaurant]. Book a table for your family, friends or a party.",
+   "thanks": "Thank you. We will confirm your table [within a few hours] and note any birthday, high chair or dietary needs you mentioned.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Good food, no fuss, and a table waiting",
+     "text": "For families and friends in [your area] who want a relaxed meal out. Send your time and group size and we hold the table, with kids welcome.",
+     "button": "Book my table"
+    },
+    {
+     "type": "text",
+     "heading": "A simple dinner out should not be a gamble",
+     "text": "You arrive on a Saturday to a long wait, or the kids' meal comes after the adults have finished.\n\nAnd the menu has nothing for the one friend with an allergy."
+    },
+    {
+     "type": "features",
+     "heading": "Why families book with us",
+     "items": [
+      {
+       "title": "Kids looked after",
+       "text": "High chairs, a kids' menu and their food served first if you ask."
+      },
+      {
+       "title": "Menus for every diet",
+       "text": "Allergen info and [your vegetarian and gluten-free options] on every menu."
+      },
+      {
+       "title": "Party tables",
+       "text": "Group tables and [your celebration extras] for birthdays."
+      },
+      {
+       "title": "Tables held for you",
+       "text": "Booked tables kept for [your hold time] past your time."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the date, time and number of guests."
+      },
+      {
+       "title": "Get confirmation",
+       "text": "We confirm your table and note your requests."
+      },
+      {
+       "title": "Enjoy your meal",
+       "text": "Arrive and sit straight down."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Diners who keep coming back",
+     "text": "Add 2-3 guest quotes with first name, photos of popular dishes, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you take large groups?",
+       "text": "Yes, up to [your largest group]."
+      },
+      {
+       "title": "Is there a set menu for parties?",
+       "text": "[Your party menus]."
+      },
+      {
+       "title": "Can you handle allergies?",
+       "text": "[Your allergen practice]. Tell us in the form."
+      },
+      {
+       "title": "Is there parking?",
+       "text": "[Your parking]."
+      },
+      {
+       "title": "What if we are running late?",
+       "text": "Call us on [your phone]; we hold tables for [your hold time]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free to book, easy to change",
+     "text": "We reply [within a few hours].",
+     "button": "Book my table"
+    },
+    {
+     "type": "form",
+     "heading": "Book a table",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my table",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.food_beverage_services.catering": [
+  {
+   "key": "catering_quote",
+   "goal": "Request a catering quote",
+   "title": "Event catering for weddings, parties and gatherings | [Your catering company]",
+   "description": "Menus, staff and setup for events in [your area], planned with you from tasting to clean-up. Tell us your date and guest count for a quote.",
+   "thanks": "Thank you. We will review your event details and send a menu proposal and quote [within 2 working days], with tasting options if you want them.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Food your guests talk about, served without stress",
+     "text": "For weddings, family celebrations and private events in [your area]. Tell us your date and guest count and get a menu and quote, with a tasting before you book.",
+     "button": "Get my catering quote"
+    },
+    {
+     "type": "text",
+     "heading": "Event food is where things often go wrong",
+     "text": "Caterers send a generic menu, quotes leave out staff and hire, and you only find out at the event that there is not enough.\n\nYou want to enjoy the day, not manage the kitchen."
+    },
+    {
+     "type": "features",
+     "heading": "What your quote includes",
+     "items": [
+      {
+       "title": "A menu built for your event",
+       "text": "Dishes chosen for your guests, season and style, [your cuisine range]."
+      },
+      {
+       "title": "Taste before you decide",
+       "text": "A tasting session for [your tasting terms]."
+      },
+      {
+       "title": "Staff and kit counted in",
+       "text": "Servers, chefs, plates and hire items itemised in the quote."
+      },
+      {
+       "title": "Diet needs handled",
+       "text": "Separate plates for allergies and diets, labelled on the day."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the date, venue, guest count and style of service."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "Menu options, staffing plan and full quote."
+      },
+      {
+       "title": "Taste and confirm",
+       "text": "Try the menu, adjust it and lock in your date."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Events we have catered",
+     "text": "Add photos of real events and food, 2-3 quotes from hosts with first name and occasion, and your rating on Google or a wedding site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the minimum guest count?",
+       "text": "[Your minimum]."
+      },
+      {
+       "title": "Do you provide staff and tableware?",
+       "text": "[Your inclusions]."
+      },
+      {
+       "title": "Can you cater at any venue?",
+       "text": "[Your service area and venue needs]."
+      },
+      {
+       "title": "How do I secure the date?",
+       "text": "[Your deposit terms]."
+      },
+      {
+       "title": "What if numbers change?",
+       "text": "Final numbers due [your deadline]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Plan the menu before you pay",
+     "text": "A quote is free. We reply [within 2 working days].",
+     "button": "Get my catering quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your event",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my catering quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.food_beverage_services.cloud_kitchens": [
+  {
+   "key": "brand_partner",
+   "goal": "Request a kitchen partnership call",
+   "title": "Delivery-only kitchen space and brand partnerships | [Your kitchen]",
+   "description": "Run your delivery brand from our kitchen in [your area], or add our menus to your platform. Tell us what you want to launch.",
+   "thanks": "Thank you. We will review your concept and reply [within 2 working days] to set a call about kitchen time, menu setup and costs.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Launch a delivery brand without opening a restaurant",
+     "text": "For food founders and restaurant owners who want to sell on delivery apps from [your area]. Tell us your concept and get a partnership call.",
+     "button": "Book my call"
+    },
+    {
+     "type": "text",
+     "heading": "Opening a kitchen for delivery is a heavy bet",
+     "text": "A lease, a fit-out and a team before you even know if the menu will sell online.\n\nAnd once orders come in, slow prep and missed tickets hurt your ratings fast."
+    },
+    {
+     "type": "features",
+     "heading": "What we provide",
+     "items": [
+      {
+       "title": "Kitchen space ready to cook",
+       "text": "Equipped stations in [your area] with [your hours]."
+      },
+      {
+       "title": "Order flow handled",
+       "text": "Tickets from delivery apps routed to the line and packed for riders."
+      },
+      {
+       "title": "Menus built for travel",
+       "text": "We help adjust dishes and packaging so food arrives as intended."
+      },
+      {
+       "title": "Start small, grow by data",
+       "text": "Begin with [your starter arrangement] and expand when orders prove it."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your brand, cuisine and launch timeline."
+      },
+      {
+       "title": "Talk with us",
+       "text": "We discuss space, menu setup and costs on a call."
+      },
+      {
+       "title": "Launch",
+       "text": "Cook, list on apps and start taking orders."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Brands cooking here",
+     "text": "Add the names of brands who agreed to be listed, a quote from a partner founder, and photos of the kitchen.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "[Your pricing model]. We go through it on the call."
+      },
+      {
+       "title": "Do I need my own staff?",
+       "text": "[Your staffing options]."
+      },
+      {
+       "title": "Which delivery apps do you work with?",
+       "text": "[Your platforms]."
+      },
+      {
+       "title": "Is there a minimum term?",
+       "text": "[Your term]."
+      },
+      {
+       "title": "Who handles food safety records?",
+       "text": "[Your arrangement for hygiene and records]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call first, no commitment",
+     "text": "Asking is free. We reply [within 2 working days].",
+     "button": "Book my call"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us what you want to launch",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.food_beverage_services.coffee_shops": [
+  {
+   "key": "office_coffee",
+   "goal": "Request coffee for your office or event",
+   "title": "Coffee for meetings, events and office orders | [Your coffee shop]",
+   "description": "Batch brew, pastries and a mobile coffee bar from [your coffee shop] for offices and events nearby. Tell us your headcount for a quote.",
+   "thanks": "Thank you. We will reply [within 1 working day] with a quote for your order or event, delivery times and what is included.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Proper coffee for your meeting, not a jar of instant",
+     "text": "For offices, event hosts and teams near [your area]. Tell us your headcount and time and get a quote, with drop-off or a barista on site.",
+     "button": "Get my coffee quote"
+    },
+    {
+     "type": "text",
+     "heading": "Office coffee runs waste a morning",
+     "text": "Someone collects a dozen orders, waits in line and comes back with cold drinks.\n\nFor events, hiring a coffee cart feels expensive and hard to arrange."
+    },
+    {
+     "type": "features",
+     "heading": "What we deliver",
+     "items": [
+      {
+       "title": "Batch boxes for meetings",
+       "text": "Hot coffee in boxes with cups, milk and [your alternatives]."
+      },
+      {
+       "title": "A barista at your event",
+       "text": "[Your mobile bar setup] serving espresso drinks on site."
+      },
+      {
+       "title": "Pastries and snacks",
+       "text": "[Your bakery items] added to any order."
+      },
+      {
+       "title": "Regular office orders",
+       "text": "Weekly drop-offs on one monthly invoice."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the date, time, headcount and address."
+      },
+      {
+       "title": "Get your quote",
+       "text": "We confirm the price, menu and delivery slot."
+      },
+      {
+       "title": "Coffee arrives",
+       "text": "We drop off or set up and serve."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Who we brew for",
+     "text": "Add names of local businesses who agreed to be listed, a quote from an office manager, and photos of your setup.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much notice do you need?",
+       "text": "[Your lead time]."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "[Your delivery area]."
+      },
+      {
+       "title": "Do you have dairy-free milk?",
+       "text": "[Your options]."
+      },
+      {
+       "title": "Can we pay by invoice?",
+       "text": "[Your invoice terms]."
+      },
+      {
+       "title": "What does the barista need on site?",
+       "text": "[Your power and space needs]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free to ask",
+     "text": "We reply [within 1 working day] with a clear price.",
+     "button": "Get my coffee quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get coffee for your team",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my coffee quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.food_beverage_services.corporate_catering": [
+  {
+   "key": "corporate_catering_quote",
+   "goal": "Request a corporate catering quote",
+   "title": "Office lunches, meeting catering and staff food programmes | [Your company]",
+   "description": "Daily lunches, meeting platters and event menus for companies in [your area], with dietary labels and one monthly invoice. Ask for a proposal.",
+   "thanks": "Thank you. We will review your headcount and needs and send a proposal [within 2 working days] with menus, ordering process and pricing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Staff lunches that arrive on time, labelled and on budget",
+     "text": "For office managers and HR teams feeding staff in [your area]. Tell us your headcount and schedule and get a proposal, with a trial lunch to start.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Feeding a team every week is a chore",
+     "text": "You collect orders, chase restaurants, and someone always gets the wrong dish or misses an allergy.\n\nThen finance asks for a dozen receipts from different suppliers."
+    },
+    {
+     "type": "features",
+     "heading": "What your company gets",
+     "items": [
+      {
+       "title": "Every dish labelled",
+       "text": "Allergens and diet labels on each portion, matched to your staff list."
+      },
+      {
+       "title": "Rotating menus",
+       "text": "[Your menu rotation] so staff do not get bored."
+      },
+      {
+       "title": "Simple ordering",
+       "text": "[Your ordering method], with cut-off times that suit your office."
+      },
+      {
+       "title": "One monthly invoice",
+       "text": "All orders billed to your company with cost centres."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your headcount, days and any dietary needs."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "Menus, process and pricing, with a trial lunch."
+      },
+      {
+       "title": "Start your programme",
+       "text": "We deliver on your schedule and invoice monthly."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Companies we feed",
+     "text": "Add names of companies who agreed to be listed, a quote from an office or HR manager, and photos of delivered setups.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a minimum order?",
+       "text": "[Your minimum]."
+      },
+      {
+       "title": "Do you handle allergies?",
+       "text": "Yes, [your allergen process]. We label every item."
+      },
+      {
+       "title": "How late can we change numbers?",
+       "text": "[Your cut-off]."
+      },
+      {
+       "title": "Do you deliver to our building?",
+       "text": "[Your delivery area]."
+      },
+      {
+       "title": "Can we try before signing?",
+       "text": "[Your trial terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try it before you sign anything",
+     "text": "A proposal is free. We reply [within 2 working days].",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Get a proposal for your office",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.food_beverage_services.fast_food": [
+  {
+   "key": "group_order",
+   "goal": "Request a group or party order",
+   "title": "Fast food for team orders, parties and events | [Your restaurant]",
+   "description": "Big orders from [your restaurant] ready on time for offices, parties and sports teams. Send your headcount and time for a price.",
+   "thanks": "Thank you. We will confirm your order, price and pickup or delivery time [within a few hours].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Hot food for the whole group, ready when you are",
+     "text": "For offices, parties and sports clubs ordering big from [your restaurant]. Send your time and headcount and get a price, ready to collect or delivered.",
+     "button": "Order for my group"
+    },
+    {
+     "type": "text",
+     "heading": "Large orders on apps go wrong",
+     "text": "Twenty items split across bags, half arrive cold, and the app adds fees for every extra.\n\nAnd you never know if the kitchen can handle a big order at lunchtime."
+    },
+    {
+     "type": "features",
+     "heading": "What your order gets",
+     "items": [
+      {
+       "title": "Ready at your time",
+       "text": "Big orders cooked in a planned slot, not squeezed between walk-ins."
+      },
+      {
+       "title": "Packed by person",
+       "text": "Bags labelled by name or group so handing out is quick."
+      },
+      {
+       "title": "Combos for groups",
+       "text": "[Your party and team bundles] at one clear price."
+      },
+      {
+       "title": "Pickup or delivery",
+       "text": "[Your delivery area] or a fast collection point."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the time, headcount and rough order."
+      },
+      {
+       "title": "Get your price",
+       "text": "We confirm the menu, price and time."
+      },
+      {
+       "title": "Collect or receive",
+       "text": "Your food is ready, hot and labelled."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Groups we have fed",
+     "text": "Add 2-3 quotes from organisers with first name and team or club, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much notice do you need?",
+       "text": "[Your lead time for large orders]."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "[Your delivery area]."
+      },
+      {
+       "title": "Can we pay by invoice?",
+       "text": "[Your payment options]."
+      },
+      {
+       "title": "Do you have vegetarian options?",
+       "text": "[Your options]."
+      },
+      {
+       "title": "Is there a group discount?",
+       "text": "[Your group terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free to ask",
+     "text": "We reply [within a few hours].",
+     "button": "Order for my group"
+    },
+    {
+     "type": "form",
+     "heading": "Order for your group",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Order for my group",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.food_beverage_services.fine_dining": [
+  {
+   "key": "reserve_table",
+   "goal": "Request a reservation",
+   "title": "Tasting menus and private dining for special evenings | [Your restaurant]",
+   "description": "A seasonal tasting menu at [your restaurant], with wine pairing and private dining for occasions. Request your table.",
+   "thanks": "Thank you. We will confirm your reservation [within a few hours] and contact you about any occasion, allergy or pairing request.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "An evening worth dressing up for",
+     "text": "For guests marking a special occasion in [your city]. Request your date and we confirm your table personally, with any dietary needs planned ahead.",
+     "button": "Request my table"
+    },
+    {
+     "type": "text",
+     "heading": "Special dinners carry high expectations",
+     "text": "You booked weeks ahead for an anniversary and the table was by the kitchen door, and nobody knew it was a celebration.\n\nOr the tasting menu could not adapt to one guest's allergy."
+    },
+    {
+     "type": "features",
+     "heading": "How we prepare for you",
+     "items": [
+      {
+       "title": "Menu adapted ahead",
+       "text": "Tell us diets and allergies and the kitchen plans your courses in advance."
+      },
+      {
+       "title": "Pairings explained",
+       "text": "[Your wine or drinks pairing], introduced at each course."
+      },
+      {
+       "title": "Occasions noted",
+       "text": "Anniversaries and proposals arranged quietly with you."
+      },
+      {
+       "title": "Private dining",
+       "text": "A private room for [your private dining capacity]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request your date",
+       "text": "Tell us the date, guests and occasion."
+      },
+      {
+       "title": "We confirm personally",
+       "text": "We confirm your table and any arrangements."
+      },
+      {
+       "title": "Arrive and enjoy",
+       "text": "Your evening is ready when you are."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Our guests' evenings",
+     "text": "Add 2-3 guest quotes with first name, press mentions you can link to, and your rating on a dining site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is there a dress code?",
+       "text": "[Your dress code]."
+      },
+      {
+       "title": "Do you take a deposit?",
+       "text": "[Your deposit and cancellation terms]."
+      },
+      {
+       "title": "Can you adapt the menu?",
+       "text": "Yes, with notice, for [your adaptable diets]."
+      },
+      {
+       "title": "How long is the tasting menu?",
+       "text": "[Your typical duration]."
+      },
+      {
+       "title": "Do you host private events?",
+       "text": "Yes, [your private dining options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Request now, confirm when ready",
+     "text": "We reply [within a few hours] and hold nothing without your confirmation.",
+     "button": "Request my table"
+    },
+    {
+     "type": "form",
+     "heading": "Request your table",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Request my table",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.food_beverage_services.food_trucks": [
+  {
+   "key": "book_truck",
+   "goal": "Request a food truck booking",
+   "title": "Book our food truck for parties, weddings and corporate events | [Your food truck]",
+   "description": "[Your cuisine] served from our truck at your event in [your area]. Tell us your date, guests and location for a quote.",
+   "thanks": "Thank you. We will check our calendar for your date and send a quote [within 1 working day] with menu options, service time and what we need on site.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Street food your guests queue for, at your party",
+     "text": "For weddings, office parties and festivals in [your area]. Send your date and guest count and get a quote, with a menu set for your crowd.",
+     "button": "Book my truck"
+    },
+    {
+     "type": "text",
+     "heading": "Event food is often dull and slow",
+     "text": "Trays of cold canapes, or a single caterer with a long line and nothing for vegetarians.\n\nYou want food that feels fun and keeps the queue moving."
+    },
+    {
+     "type": "features",
+     "heading": "What you get with the truck",
+     "items": [
+      {
+       "title": "Cooked fresh on the spot",
+       "text": "[Your signature dishes] made to order at your event."
+      },
+      {
+       "title": "A menu sized for your crowd",
+       "text": "A short menu chosen to serve your guest count quickly."
+      },
+      {
+       "title": "Self-contained setup",
+       "text": "We bring [your power and water setup] and need [your space needs]."
+      },
+      {
+       "title": "Pay per guest or per plate",
+       "text": "[Your pricing options] agreed before the day."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the date, location, guests and occasion."
+      },
+      {
+       "title": "Get your quote",
+       "text": "Menu, service time and price."
+      },
+      {
+       "title": "We roll up and serve",
+       "text": "We arrive, set up and feed your guests."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Events we have served",
+     "text": "Add photos of the truck at real events, 2-3 quotes from hosts with first name, and your social media following.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much space do you need?",
+       "text": "[Your truck size and access needs]."
+      },
+      {
+       "title": "Do you need power?",
+       "text": "[Your power needs]."
+      },
+      {
+       "title": "What is the minimum booking?",
+       "text": "[Your minimum]."
+      },
+      {
+       "title": "Do you have vegetarian options?",
+       "text": "[Your options]."
+      },
+      {
+       "title": "Do you hold the required permits?",
+       "text": "[Your permit and hygiene details]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Hold your date with a question",
+     "text": "Asking is free. We reply [within 1 working day].",
+     "button": "Book my truck"
+    },
+    {
+     "type": "form",
+     "heading": "Book our truck for your event",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my truck",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.food_beverage_services.institutional_catering": [
+  {
+   "key": "tender_request",
+   "goal": "Request a catering proposal",
+   "title": "Catering contracts for schools, hospitals and workplaces | [Your company]",
+   "description": "Daily meal service for schools, care homes, hospitals and factories, run to your nutrition standards and budget. Request a proposal or site visit.",
+   "thanks": "Thank you. We will review your site and meal numbers and contact you [within 2 working days] to arrange a site visit and prepare a proposal.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Meals that meet the standard, every day, within budget",
+     "text": "For facilities and procurement managers at schools, care homes, hospitals and workplaces. Tell us your site and meal count and get a site visit and proposal.",
+     "button": "Request my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Running a canteen is a constant compliance job",
+     "text": "You juggle nutrition rules, special diets, food safety records and staff absence, while costs per meal keep rising.\n\nAnd complaints land on your desk, not the caterer's."
+    },
+    {
+     "type": "features",
+     "heading": "What a contract with us covers",
+     "items": [
+      {
+       "title": "Menus built to your standards",
+       "text": "Planned against [your nutrition or sector standards], reviewed with you."
+      },
+      {
+       "title": "Special diets managed",
+       "text": "Texture-modified, allergen-free and cultural diets tracked per person."
+      },
+      {
+       "title": "Records ready for inspection",
+       "text": "Temperature, allergen and cleaning logs kept daily."
+      },
+      {
+       "title": "Cost per meal reported",
+       "text": "Monthly reports so you see spend against budget."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the site type, meals per day and contract start."
+      },
+      {
+       "title": "Site visit",
+       "text": "We visit your kitchen and talk with your team."
+      },
+      {
+       "title": "Receive the proposal",
+       "text": "Menus, staffing, service model and cost per meal."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Sites we serve",
+     "text": "Add names of sites who agreed to be listed, a quote from a facility manager, and food hygiene ratings you can show.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you take on existing staff?",
+       "text": "[Your staff transfer approach]."
+      },
+      {
+       "title": "Can you work with our kitchen equipment?",
+       "text": "Yes, we assess it on the site visit."
+      },
+      {
+       "title": "How do you handle special diets?",
+       "text": "[Your diet management process]."
+      },
+      {
+       "title": "What contract lengths do you offer?",
+       "text": "[Your contract terms]."
+      },
+      {
+       "title": "Can you start mid-year?",
+       "text": "[Your mobilisation time]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A site visit carries no obligation",
+     "text": "We reply [within 2 working days] and prepare a proposal you can compare.",
+     "button": "Request my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a proposal for your site",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.food_beverage_services.restaurants": [
+  {
+   "key": "reserve_table",
+   "goal": "Request a reservation",
+   "title": "Book a table for dinner, celebrations and group meals | [Your restaurant]",
+   "description": "[Your cuisine] at [your restaurant] in [your area]. Reserve a table or ask about group menus and private hire.",
+   "thanks": "Thank you. We will confirm your booking [within a few hours] and note any occasion or dietary request you mentioned.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your table ready, your evening sorted",
+     "text": "For couples, families and groups who want a good meal in [your area]. Send your time and guests and we hold your table, with group menus on request.",
+     "button": "Reserve my table"
+    },
+    {
+     "type": "text",
+     "heading": "Getting a table at the right time is harder than it should be",
+     "text": "You call and no one answers, or you turn up and the wait is an hour.\n\nFor a group, you never know if they can seat you together or handle the allergies."
+    },
+    {
+     "type": "features",
+     "heading": "What you can expect",
+     "items": [
+      {
+       "title": "A table held for you",
+       "text": "Booked tables kept for [your hold time] past your time."
+      },
+      {
+       "title": "Group and set menus",
+       "text": "[Your group menus] for birthdays and work dinners."
+      },
+      {
+       "title": "Allergies taken seriously",
+       "text": "Tell us ahead and the kitchen plans for it."
+      },
+      {
+       "title": "Private hire",
+       "text": "Book [your private space] for parties."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your date, time and guest count."
+      },
+      {
+       "title": "We confirm",
+       "text": "You get confirmation and notes on your requests."
+      },
+      {
+       "title": "Arrive and dine",
+       "text": "Your table is waiting."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Diners who keep coming back",
+     "text": "Add 2-3 guest quotes with first name, photos of signature dishes, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you take walk-ins?",
+       "text": "[Your walk-in policy]."
+      },
+      {
+       "title": "Is there a deposit for groups?",
+       "text": "[Your group deposit]."
+      },
+      {
+       "title": "Do you cater for allergies?",
+       "text": "[Your allergen practice]."
+      },
+      {
+       "title": "Is there parking?",
+       "text": "[Your parking]."
+      },
+      {
+       "title": "Can we bring our own wine?",
+       "text": "[Your corkage policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free to book",
+     "text": "We reply [within a few hours].",
+     "button": "Reserve my table"
+    },
+    {
+     "type": "form",
+     "heading": "Reserve your table",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Reserve my table",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.tourism.adventure_tourism": [
+  {
+   "key": "trip_plan",
+   "goal": "Request an adventure trip plan",
+   "title": "Guided adventure trips: trekking, rafting and climbing | [Your company]",
+   "description": "Small-group and private adventure trips in [your region], with guides, kit and safety planning. Tell us your dates and level for a trip plan.",
+   "thanks": "Thank you. We will match your dates and fitness to a route and send a trip plan [within 2 working days] with itinerary, price and kit list.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A real adventure, with people who know the way back",
+     "text": "For travellers ready for [your activities] in [your region]. Tell us your dates and level and get a trip plan matched to you, with all safety gear included.",
+     "button": "Plan my adventure"
+    },
+    {
+     "type": "text",
+     "heading": "Adventure trips go wrong in the planning",
+     "text": "Routes are pitched as easy when they are not, gear is rented from someone you never meet, and nobody explains what happens if the weather turns.\n\nYou want the thrill, not the guesswork."
+    },
+    {
+     "type": "features",
+     "heading": "What your trip includes",
+     "items": [
+      {
+       "title": "Matched to your level",
+       "text": "We ask about experience and fitness and pick a route that fits."
+      },
+      {
+       "title": "Guides who lead safely",
+       "text": "[Your guide qualifications], with briefings and ratio of [your guide ratio]."
+      },
+      {
+       "title": "Kit checked and supplied",
+       "text": "[Your kit list] maintained and fitted before you start."
+      },
+      {
+       "title": "A plan for bad days",
+       "text": "Backup routes and [your weather policy] set out in advance."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your dates, group, experience and what you want to do."
+      },
+      {
+       "title": "Get your trip plan",
+       "text": "Itinerary, price, kit list and fitness notes."
+      },
+      {
+       "title": "Go",
+       "text": "Meet your guide and set off."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Travellers who went with us",
+     "text": "Add 2-3 traveller quotes with first name and country, action photos from real trips, and your rating on a travel review site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need experience?",
+       "text": "[Your experience requirements per trip]."
+      },
+      {
+       "title": "Is travel insurance needed?",
+       "text": "[Your insurance requirement]. We advise checking your policy covers the activity."
+      },
+      {
+       "title": "What if the weather is bad?",
+       "text": "[Your weather and refund policy]."
+      },
+      {
+       "title": "How big are the groups?",
+       "text": "[Your group size]."
+      },
+      {
+       "title": "What is included in the price?",
+       "text": "[Your inclusions], listed in the trip plan."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Plan first, book later",
+     "text": "A trip plan is free. We reply [within 2 working days].",
+     "button": "Plan my adventure"
+    },
+    {
+     "type": "form",
+     "heading": "Plan your adventure",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Plan my adventure",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.tourism.business_tourism": [
+  {
+   "key": "mice_proposal",
+   "goal": "Request a business event proposal",
+   "title": "Conferences, incentive trips and business travel programmes | [Your company]",
+   "description": "We plan conferences, offsites and incentive trips in [your destination], from venues and hotels to transfers and activities. Request a proposal.",
+   "thanks": "Thank you. We will review your brief and send a proposal [within 3 working days] with venue, hotel and programme options and a cost breakdown.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "An offsite your team remembers, run without a hitch",
+     "text": "For HR, sales and events leads planning conferences or incentive trips in [your destination]. Send your brief and get a costed proposal.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Planning a company trip on top of your day job",
+     "text": "You chase venues, hotels and coach companies separately and juggle a dozen quotes in different formats.\n\nThen on the day, a delayed transfer or missing AV becomes your problem."
+    },
+    {
+     "type": "features",
+     "heading": "What we handle for you",
+     "items": [
+      {
+       "title": "One partner for every part",
+       "text": "Venue, rooms, transfers, meals and activities arranged together."
+      },
+      {
+       "title": "Costs in one breakdown",
+       "text": "Every line itemised against your budget."
+      },
+      {
+       "title": "Staff on the ground",
+       "text": "[Your on-site team] at the venue throughout."
+      },
+      {
+       "title": "Programmes with purpose",
+       "text": "Team activities and visits chosen for your goals."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your brief",
+       "text": "Tell us dates, group size, goals and budget."
+      },
+      {
+       "title": "Receive your proposal",
+       "text": "Options, programme and cost breakdown."
+      },
+      {
+       "title": "We run the event",
+       "text": "We handle logistics and staff it on the day."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Travellers who went with us",
+     "text": "Add names of companies who agreed to be listed, a quote from an event lead, and photos of real events.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What group sizes do you handle?",
+       "text": "[Your group size range]."
+      },
+      {
+       "title": "How far ahead should we plan?",
+       "text": "[Your recommended lead time]."
+      },
+      {
+       "title": "How do payments work?",
+       "text": "[Your payment schedule]."
+      },
+      {
+       "title": "Can you handle visas and invitations?",
+       "text": "[Your visa support]."
+      },
+      {
+       "title": "What if dates change?",
+       "text": "[Your change terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A proposal costs nothing",
+     "text": "We reply [within 3 working days].",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Send us your event brief",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.tourism.cultural_tourism": [
+  {
+   "key": "tour_request",
+   "goal": "Request a cultural tour",
+   "title": "Cultural tours with local guides: food, crafts, music and history | [Your company]",
+   "description": "Small-group and private tours in [your destination] led by local guides who open doors to workshops, kitchens and performances.",
+   "thanks": "Thank you. We will send a suggested itinerary [within 2 working days] built around your interests, with prices and dates.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Meet the culture, not just the postcard",
+     "text": "For curious travellers visiting [your destination]. Tell us your interests and get an itinerary with local guides, makers and performers.",
+     "button": "Plan my tour"
+    },
+    {
+     "type": "text",
+     "heading": "Many tours skim the surface",
+     "text": "You follow a flag through crowded sights, hear the same script, and never meet anyone who lives there.\n\nYou leave with photos but little understanding of the place."
+    },
+    {
+     "type": "features",
+     "heading": "What your trip includes",
+     "items": [
+      {
+       "title": "Guides from the community",
+       "text": "[Your guides] who share their own stories and language."
+      },
+      {
+       "title": "Hands-on moments",
+       "text": "Workshops, cooking and music with [your local partners]."
+      },
+      {
+       "title": "Small groups",
+       "text": "[Your group size] so you can ask questions and be welcomed."
+      },
+      {
+       "title": "Respectful visits",
+       "text": "We brief you on customs and dress before each visit."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your dates, group and interests."
+      },
+      {
+       "title": "Get your itinerary",
+       "text": "A day-by-day plan with prices."
+      },
+      {
+       "title": "Travel and explore",
+       "text": "Meet your guide and step in."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Travellers who went with us",
+     "text": "Add 2-3 traveller quotes with first name and country, photos of real workshops and guides, and your rating on a travel site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are tours private or shared?",
+       "text": "[Your options]."
+      },
+      {
+       "title": "Is it suitable for children?",
+       "text": "[Your family options]."
+      },
+      {
+       "title": "Do I need to speak the language?",
+       "text": "No, [your guide languages]."
+      },
+      {
+       "title": "What is included?",
+       "text": "[Your inclusions]."
+      },
+      {
+       "title": "Can I change the itinerary?",
+       "text": "Yes, before [your change deadline]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask for an itinerary, no strings",
+     "text": "We reply [within 2 working days].",
+     "button": "Plan my tour"
+    },
+    {
+     "type": "form",
+     "heading": "Plan your cultural tour",
+     "fields": [
+      "name",
+      "email",
+      "message"
+     ],
+     "button": "Plan my tour",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.tourism.desert_tourism": [
+  {
+   "key": "safari_booking",
+   "goal": "Request a desert trip",
+   "title": "Desert safaris, dune drives and overnight camps | [Your company]",
+   "description": "Dune drives, camel treks and starlit camps in [your desert], with experienced drivers and hotel pickup. Send your date for availability.",
+   "thanks": "Thank you. We will check your date and reply [within a few hours] with trip options, pickup time, price and what to wear.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Sunset on the dunes, dinner under the stars",
+     "text": "For travellers and groups visiting [your desert]. Send your date and group and get trip options, with hotel pickup included.",
+     "button": "Book my desert trip"
+    },
+    {
+     "type": "text",
+     "heading": "Desert trips vary a lot in quality",
+     "text": "Crowded camps, rushed dune drives, and vehicles that look tired.\n\nAnd it is hard to tell from listings what happens when, or if it is safe for kids or older travellers."
+    },
+    {
+     "type": "features",
+     "heading": "What your trip includes",
+     "items": [
+      {
+       "title": "Drivers who know the sand",
+       "text": "[Your driver experience and vehicle checks]."
+      },
+      {
+       "title": "Choose your pace",
+       "text": "Gentle drives or thrill bashing, matched to your group."
+      },
+      {
+       "title": "A camp that is not packed",
+       "text": "[Your camp size and setup]."
+      },
+      {
+       "title": "Pickup and drop-off",
+       "text": "From [your pickup area] at times that fit the light."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the date, group and type of trip."
+      },
+      {
+       "title": "Get options",
+       "text": "Trip choices, pickup time and price."
+      },
+      {
+       "title": "Head out",
+       "text": "We collect you and go."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Travellers who went with us",
+     "text": "Add 2-3 traveller quotes with first name and country, photos of your camp and vehicles, and your rating on a travel site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is it safe for children?",
+       "text": "[Your age guidance per activity]."
+      },
+      {
+       "title": "What should I wear?",
+       "text": "We send a short clothing list with your booking."
+      },
+      {
+       "title": "Is food included?",
+       "text": "[Your meal inclusions]."
+      },
+      {
+       "title": "Can we stay overnight?",
+       "text": "[Your overnight options]."
+      },
+      {
+       "title": "What if it is cancelled for weather?",
+       "text": "[Your weather policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free to ask",
+     "text": "We reply [within a few hours] and hold nothing until you confirm.",
+     "button": "Book my desert trip"
+    },
+    {
+     "type": "form",
+     "heading": "Check your desert trip date",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my desert trip",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.tourism.ecotourism": [
+  {
+   "key": "trip_plan",
+   "goal": "Request a nature trip plan",
+   "title": "Nature trips with low impact and local guides | [Your company]",
+   "description": "Wildlife, forest and conservation trips in [your region] with small groups and local guides. Tell us your dates for a trip plan.",
+   "thanks": "Thank you. We will send a trip plan [within 2 working days] with route, stays, price and how the trip supports [your conservation or community partners].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See wild places and leave them better",
+     "text": "For travellers who care about nature in [your region]. Tell us your dates and get a trip plan with local guides and small groups.",
+     "button": "Plan my nature trip"
+    },
+    {
+     "type": "text",
+     "heading": "It is hard to know which trips really care",
+     "text": "Plenty of tours say eco, but crowd wildlife and send money elsewhere.\n\nYou want to see real nature, travel lightly and know where your money goes."
+    },
+    {
+     "type": "features",
+     "heading": "What your trip includes",
+     "items": [
+      {
+       "title": "Small groups, quiet visits",
+       "text": "[Your group size] so wildlife is not disturbed."
+      },
+      {
+       "title": "Local guides and stays",
+       "text": "Guides and lodges from [your local communities]."
+      },
+      {
+       "title": "Where your money goes",
+       "text": "We explain how fees support [your partners]."
+      },
+      {
+       "title": "Low-impact travel",
+       "text": "[Your transport and waste practices]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your dates, interests and group."
+      },
+      {
+       "title": "Get your plan",
+       "text": "Route, stays and price."
+      },
+      {
+       "title": "Travel lightly",
+       "text": "Meet your guide and explore."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Travellers who went with us",
+     "text": "Add 2-3 traveller quotes, photos from real trips, and the names of conservation partners who agreed to be listed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What wildlife will we see?",
+       "text": "[Your typical sightings], though nothing in nature is guaranteed."
+      },
+      {
+       "title": "How fit do I need to be?",
+       "text": "[Your fitness guidance]."
+      },
+      {
+       "title": "Where do we stay?",
+       "text": "[Your accommodation]."
+      },
+      {
+       "title": "What is the best season?",
+       "text": "[Your seasons]."
+      },
+      {
+       "title": "What is included?",
+       "text": "[Your inclusions]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A plan, no pressure",
+     "text": "Asking is free. We reply [within 2 working days].",
+     "button": "Plan my nature trip"
+    },
+    {
+     "type": "form",
+     "heading": "Plan your nature trip",
+     "fields": [
+      "name",
+      "email",
+      "message"
+     ],
+     "button": "Plan my nature trip",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.tourism.heritage_tourism": [
+  {
+   "key": "tour_request",
+   "goal": "Request a heritage tour",
+   "title": "Heritage tours of historic sites, old towns and monuments | [Your company]",
+   "description": "Guided visits to [your heritage sites] with historians and storytellers, skip-the-line where possible. Request a tour for your dates.",
+   "thanks": "Thank you. We will send tour options [within 2 working days] with times, entry arrangements and price for your group.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Walk through history with someone who knows it well",
+     "text": "For travellers, schools and history lovers visiting [your heritage sites]. Tell us your dates and get a guided tour plan, with entries arranged.",
+     "button": "Plan my heritage tour"
+    },
+    {
+     "type": "text",
+     "heading": "Historic sites can be confusing alone",
+     "text": "You queue for tickets, read faded signs and miss the stories that make the place matter.\n\nGuided groups are often too large to hear the guide."
+    },
+    {
+     "type": "features",
+     "heading": "What your trip includes",
+     "items": [
+      {
+       "title": "Guides who know the history",
+       "text": "[Your guide background] who bring dates and names to life."
+      },
+      {
+       "title": "Entries arranged",
+       "text": "[Your ticket and timed-entry arrangements]."
+      },
+      {
+       "title": "Groups you can hear",
+       "text": "[Your group size] with [your audio equipment]."
+      },
+      {
+       "title": "Routes for your interests",
+       "text": "Architecture, war history or daily life, chosen with you."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your dates, group and interests."
+      },
+      {
+       "title": "Get tour options",
+       "text": "Times, entries and price."
+      },
+      {
+       "title": "Step into the past",
+       "text": "Meet your guide at the site."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Travellers who went with us",
+     "text": "Add 2-3 quotes from visitors or teachers with first name, and your rating on a travel site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long is a tour?",
+       "text": "[Your tour lengths]."
+      },
+      {
+       "title": "Are entry fees included?",
+       "text": "[Your inclusions]."
+      },
+      {
+       "title": "Is it accessible?",
+       "text": "[Your accessibility notes per site]."
+      },
+      {
+       "title": "Do you do school groups?",
+       "text": "Yes, [your school options]."
+      },
+      {
+       "title": "Which languages do you offer?",
+       "text": "[Your languages]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free to ask",
+     "text": "We reply [within 2 working days].",
+     "button": "Plan my heritage tour"
+    },
+    {
+     "type": "form",
+     "heading": "Plan your heritage tour",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Plan my heritage tour",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.tourism.luxury_tourism": [
+  {
+   "key": "bespoke_itinerary",
+   "goal": "Request a bespoke itinerary",
+   "title": "Private, tailor-made luxury travel | [Your company]",
+   "description": "Private journeys to [your destinations] designed around you, with hand-picked stays, guides and access. Share your ideas for a bespoke itinerary.",
+   "thanks": "Thank you. Your travel designer will contact you [within 1 working day] to talk through your ideas before preparing your itinerary.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A journey designed only for you",
+     "text": "For travellers who want private, unhurried trips to [your destinations]. Share your ideas and a travel designer builds your itinerary.",
+     "button": "Design my journey"
+    },
+    {
+     "type": "text",
+     "heading": "At this level, generic packages miss the point",
+     "text": "Off-the-shelf luxury feels the same everywhere, and every detail still needs your attention.\n\nYou want someone who listens and handles it all quietly."
+    },
+    {
+     "type": "features",
+     "heading": "What working with us feels like",
+     "items": [
+      {
+       "title": "A designer who listens",
+       "text": "One person learns your style and builds every step."
+      },
+      {
+       "title": "Stays chosen by people who visited",
+       "text": "[Your hand-picked hotels and villas]."
+      },
+      {
+       "title": "Private guides and access",
+       "text": "Guides and experiences arranged for you alone."
+      },
+      {
+       "title": "Support while you travel",
+       "text": "[Your on-trip contact hours]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Share your ideas",
+       "text": "Tell us when, where and how you like to travel."
+      },
+      {
+       "title": "Talk with your designer",
+       "text": "A call to shape the trip."
+      },
+      {
+       "title": "Receive your itinerary",
+       "text": "Day-by-day plan and price for approval."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Travellers who went with us",
+     "text": "Add 2-3 client quotes with initials only and permission, and press mentions you can link to.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How far ahead should I plan?",
+       "text": "[Your recommended lead time]."
+      },
+      {
+       "title": "Is there a planning fee?",
+       "text": "[Your fee terms]."
+      },
+      {
+       "title": "Can you handle private jets or yachts?",
+       "text": "[Your options]."
+      },
+      {
+       "title": "How do payments work?",
+       "text": "[Your payment schedule]."
+      },
+      {
+       "title": "What if plans change during the trip?",
+       "text": "Your contact rearranges things for you, subject to supplier terms."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A conversation, not a commitment",
+     "text": "Sharing your ideas is free. We reply [within 1 working day].",
+     "button": "Design my journey"
+    },
+    {
+     "type": "form",
+     "heading": "Share your travel ideas",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Design my journey",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.tourism.marine_tourism": [
+  {
+   "key": "book_trip",
+   "goal": "Request a boat trip or dive booking",
+   "title": "Boat trips, snorkelling and diving | [Your company]",
+   "description": "Snorkel, dive and boat trips in [your waters] with briefings, gear and crew. Send your date and group for availability.",
+   "thanks": "Thank you. We will check boats and sea conditions for your date and reply [within a few hours] with trip options, times and price.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clear water, good crew, a day at sea to remember",
+     "text": "For snorkellers, divers and families in [your waters]. Send your date and we reply with trip options, gear included.",
+     "button": "Book my sea trip"
+    },
+    {
+     "type": "text",
+     "heading": "A bad boat trip is a long day",
+     "text": "Overcrowded decks, old gear and no briefing for nervous swimmers.\n\nAnd when the sea is rough, you are not sure if you will get your money back."
+    },
+    {
+     "type": "features",
+     "heading": "What your trip includes",
+     "items": [
+      {
+       "title": "Briefings for every level",
+       "text": "Safety and snorkel briefing before entering the water."
+      },
+      {
+       "title": "Gear that fits",
+       "text": "[Your gear list], checked before each trip."
+      },
+      {
+       "title": "Crew who watch the water",
+       "text": "[Your crew and safety equipment]."
+      },
+      {
+       "title": "Honest about conditions",
+       "text": "We check the sea each morning and move trips if needed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your date, group and swim or dive level."
+      },
+      {
+       "title": "Get options",
+       "text": "Trips, times and price."
+      },
+      {
+       "title": "Head out",
+       "text": "Meet at [your harbour] and board."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Travellers who went with us",
+     "text": "Add 2-3 guest quotes with first name and country, underwater photos from real trips, and your rating on a travel site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can non-swimmers come?",
+       "text": "[Your non-swimmer options]."
+      },
+      {
+       "title": "Do I need a dive certificate?",
+       "text": "[Your certification requirements and intro dive options]."
+      },
+      {
+       "title": "What if the sea is rough?",
+       "text": "[Your weather policy]."
+      },
+      {
+       "title": "Is lunch included?",
+       "text": "[Your inclusions]."
+      },
+      {
+       "title": "Are children allowed?",
+       "text": "[Your age rules]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free to ask",
+     "text": "We reply [within a few hours].",
+     "button": "Book my sea trip"
+    },
+    {
+     "type": "form",
+     "heading": "Book your sea trip",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my sea trip",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.tourism.medical_tourism": [
+  {
+   "key": "care_coordination",
+   "goal": "Request a care coordination call",
+   "title": "Medical travel coordination: clinics, travel and recovery stays | [Your company]",
+   "description": "We help you plan treatment abroad in [your destination]: clinic contact, appointments, travel, accommodation and an interpreter. We do not give medical advice.",
+   "thanks": "Thank you. A coordinator will contact you [within 2 working days] to understand your needs and explain the next steps. Any medical decision stays between you and the treating clinic.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Treatment abroad, with the logistics handled",
+     "text": "For patients and families considering treatment in [your destination]. Tell us what you need and a coordinator helps with clinics, travel and stay.",
+     "button": "Talk to a coordinator"
+    },
+    {
+     "type": "text",
+     "heading": "Planning care abroad feels overwhelming",
+     "text": "You compare clinics you cannot visit, chase records, and book flights and hotels without knowing your recovery time.\n\nAnd a language barrier makes every call harder."
+    },
+    {
+     "type": "features",
+     "heading": "What coordination covers",
+     "items": [
+      {
+       "title": "Clinic contact arranged",
+       "text": "We pass your records to [your partner clinics] for their own review."
+      },
+      {
+       "title": "Travel and stay planned",
+       "text": "Flights, transfers and a recovery stay near the clinic."
+      },
+      {
+       "title": "Interpreter on hand",
+       "text": "[Your interpreter languages] for appointments."
+      },
+      {
+       "title": "One coordinator",
+       "text": "A single contact before, during and after your trip."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us what treatment you are looking at and when."
+      },
+      {
+       "title": "Talk to a coordinator",
+       "text": "We explain options and the clinics' review process."
+      },
+      {
+       "title": "Plan your trip",
+       "text": "Once the clinic confirms, we arrange travel and stay."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Travellers who went with us",
+     "text": "Add 2-3 quotes from patients who gave written permission, first name only, about the coordination service, never about medical results.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you give medical advice?",
+       "text": "No. Medical advice and treatment come only from the clinic's qualified staff."
+      },
+      {
+       "title": "How are clinics chosen?",
+       "text": "[Your clinic selection criteria]. You decide which clinic to use."
+      },
+      {
+       "title": "What does coordination cost?",
+       "text": "[Your fee terms], separate from clinic fees."
+      },
+      {
+       "title": "Is my information private?",
+       "text": "Yes, shared only with clinics you approve, [your privacy policy]."
+      },
+      {
+       "title": "Can a family member travel with me?",
+       "text": "Yes, we plan for companions."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A first call is free",
+     "text": "No obligation. We reply [within 2 working days].",
+     "button": "Talk to a coordinator"
+    },
+    {
+     "type": "form",
+     "heading": "Talk to a care coordinator",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Talk to a coordinator",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.tourism.religious_tourism": [
+  {
+   "key": "pilgrimage_package",
+   "goal": "Request a pilgrimage package",
+   "title": "Pilgrimage packages with travel, stay and guidance | [Your company]",
+   "description": "Group and family pilgrimages to [your destinations], with flights, hotels near the sites, transport and a guide. Send your dates for a package.",
+   "thanks": "Thank you. We will send package options [within 2 working days] with hotels, distance to the sites, transport, price and documents needed.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Focus on your journey, we handle the travel",
+     "text": "For families and groups planning a pilgrimage to [your destinations]. Tell us your dates and group and get package options, with documents explained.",
+     "button": "Get my package"
+    },
+    {
+     "type": "text",
+     "heading": "Pilgrimage logistics can distract from the purpose",
+     "text": "Hotels listed as near turn out far, transport is unclear, and paperwork rules change.\n\nWith elderly family members, every long walk and delay matters."
+    },
+    {
+     "type": "features",
+     "heading": "What your package includes",
+     "items": [
+      {
+       "title": "Hotels close to the sites",
+       "text": "Distance to [your key sites] stated for each hotel."
+      },
+      {
+       "title": "Documents explained",
+       "text": "[Your visa and permit support], with a checklist."
+      },
+      {
+       "title": "Guidance on the way",
+       "text": "[Your guides or scholars] accompanying the group."
+      },
+      {
+       "title": "Care for older pilgrims",
+       "text": "Wheelchair and rest arrangements on request."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your dates, group and departure city."
+      },
+      {
+       "title": "Get your options",
+       "text": "Packages, hotels and price."
+      },
+      {
+       "title": "Prepare and travel",
+       "text": "We guide you through documents and departure."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Travellers who went with us",
+     "text": "Add 2-3 quotes from pilgrims with first name and city, and photos from past groups with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is included in the package?",
+       "text": "[Your inclusions]."
+      },
+      {
+       "title": "Do you arrange visas?",
+       "text": "[Your visa support]."
+      },
+      {
+       "title": "How far are hotels from the sites?",
+       "text": "Listed per hotel in your options."
+      },
+      {
+       "title": "Can elderly family members join?",
+       "text": "Yes, tell us their needs."
+      },
+      {
+       "title": "What is the payment plan?",
+       "text": "[Your payment schedule]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask with no obligation",
+     "text": "We reply [within 2 working days].",
+     "button": "Get my package"
+    },
+    {
+     "type": "form",
+     "heading": "Get pilgrimage package options",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my package",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.tourism.sports_tourism": [
+  {
+   "key": "sports_trip",
+   "goal": "Request a sports trip quote",
+   "title": "Sports tours, training camps and match trips | [Your company]",
+   "description": "Tickets, travel and stays for fans, plus training camps for teams in [your destinations]. Tell us the event or camp for a quote.",
+   "thanks": "Thank you. We will check availability for your event or camp and send a quote [within 2 working days] with tickets, stay, transport and price.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Be there for the match, or train where the pros do",
+     "text": "For fans and teams travelling to [your events or venues]. Tell us what you want to see or train for and get a quote with tickets, stay and transfers.",
+     "button": "Get my sports trip"
+    },
+    {
+     "type": "text",
+     "heading": "Sports trips are a puzzle of separate bookings",
+     "text": "Tickets from one place, hotels from another, and transport on match day left to chance.\n\nFor teams, finding pitches, rooms and meals in one place is even harder."
+    },
+    {
+     "type": "features",
+     "heading": "What your trip includes",
+     "items": [
+      {
+       "title": "Tickets sorted",
+       "text": "[Your ticket sourcing] for the events you want."
+      },
+      {
+       "title": "Stays near the venue",
+       "text": "Hotels chosen for match-day access."
+      },
+      {
+       "title": "Team camps arranged",
+       "text": "Pitches, gyms and meals for squads, [your camp options]."
+      },
+      {
+       "title": "Match-day transport",
+       "text": "Transfers to and from the venue."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the event or camp, dates and group."
+      },
+      {
+       "title": "Get your quote",
+       "text": "Tickets, stay, transport and price."
+      },
+      {
+       "title": "Travel and cheer",
+       "text": "Head out with everything booked."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Travellers who went with us",
+     "text": "Add 2-3 quotes from fans or coaches with first name and club, and photos from past trips.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are tickets guaranteed?",
+       "text": "[Your ticket terms]."
+      },
+      {
+       "title": "Can you arrange team training camps?",
+       "text": "Yes, [your camp facilities]."
+      },
+      {
+       "title": "What if the match is rescheduled?",
+       "text": "[Your change policy]."
+      },
+      {
+       "title": "What is the deposit?",
+       "text": "[Your deposit terms]."
+      },
+      {
+       "title": "Do you handle groups?",
+       "text": "Yes, [your group sizes]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free quote, no obligation",
+     "text": "We reply [within 2 working days].",
+     "button": "Get my sports trip"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your sports trip",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my sports trip",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.travel_services.airline_booking": [
+  {
+   "key": "fare_request",
+   "goal": "Request a fare quote",
+   "title": "Flight booking help for complex trips and group fares | [Your agency]",
+   "description": "Multi-city routes, group fares and last-minute changes handled by a booking agent at [your agency]. Send your route and dates for fare options.",
+   "thanks": "Thank you. We will search fares for your route and reply [within 1 working day] with options, baggage rules and change terms side by side.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The right flight, with the fine print explained",
+     "text": "For travellers and groups with routes too complex for a quick search. Send your route and dates and an agent compares fares for you, with baggage and change rules spelled out.",
+     "button": "Get my fare options"
+    },
+    {
+     "type": "text",
+     "heading": "Booking sites show prices, not the catch",
+     "text": "The cheap fare has no bag, no seat and no changes, and the multi-city route will not price at all.\n\nWhen a flight is cancelled, you sit on hold with the airline alone."
+    },
+    {
+     "type": "features",
+     "heading": "What an agent does for you",
+     "items": [
+      {
+       "title": "Fares compared honestly",
+       "text": "Options shown with baggage, seat and change rules, not only price."
+      },
+      {
+       "title": "Complex routes built",
+       "text": "Multi-city, open-jaw and stopovers priced as one trip."
+      },
+      {
+       "title": "Group seats held",
+       "text": "Fares for [your group size range] with name changes allowed where possible."
+      },
+      {
+       "title": "Help when plans break",
+       "text": "We rebook with the airline for you during [your support hours]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your route, dates, passengers and flexibility."
+      },
+      {
+       "title": "Compare options",
+       "text": "We send fares with rules side by side."
+      },
+      {
+       "title": "Book and fly",
+       "text": "Choose, pay and get your e-tickets."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Travellers we have booked",
+     "text": "Add 2-3 quotes from travellers with first name and route, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you charge a booking fee?",
+       "text": "[Your service fee]."
+      },
+      {
+       "title": "Are your fares cheaper than online?",
+       "text": "Sometimes, sometimes not. We show you the options and the rules so you can decide."
+      },
+      {
+       "title": "Can you book group travel?",
+       "text": "Yes, [your group terms]."
+      },
+      {
+       "title": "What if my flight is cancelled?",
+       "text": "We help rebook, subject to airline rules."
+      },
+      {
+       "title": "How do I pay?",
+       "text": "[Your payment methods]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Compare before you commit",
+     "text": "Asking costs nothing. We reply [within 1 working day].",
+     "button": "Get my fare options"
+    },
+    {
+     "type": "form",
+     "heading": "Get fare options for your trip",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my fare options",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.travel_services.corporate_travel_management": [
+  {
+   "key": "travel_review",
+   "goal": "Request a travel programme review",
+   "title": "Corporate travel management for growing companies | [Your company]",
+   "description": "Bookings, policy, duty of care and reporting for company travel, with a dedicated team. Request a review of your current travel spend and process.",
+   "thanks": "Thank you. We will contact you [within 2 working days] to set up a review of your travel volumes, policy and booking process, then send a proposal.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Company travel under control, without slowing anyone down",
+     "text": "For finance, HR and operations leads managing staff travel. Tell us your travel volume and get a review of spend and process, with a proposal to follow.",
+     "button": "Request my review"
+    },
+    {
+     "type": "text",
+     "heading": "Travel spend is hard to see and harder to manage",
+     "text": "Staff book on their own cards, policy is ignored, and receipts arrive weeks later.\n\nWhen something goes wrong abroad, nobody knows exactly who is where."
+    },
+    {
+     "type": "features",
+     "heading": "What your company gets",
+     "items": [
+      {
+       "title": "One booking channel",
+       "text": "Flights, hotels and rail booked through [your booking tool or team]."
+      },
+      {
+       "title": "Policy built in",
+       "text": "Approvals and limits applied before a booking is made."
+      },
+      {
+       "title": "Know where people are",
+       "text": "Traveller tracking and [your duty-of-care support]."
+      },
+      {
+       "title": "Spend reports monthly",
+       "text": "Spend by team, route and supplier in one report."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your company, travellers and yearly trips."
+      },
+      {
+       "title": "Review call",
+       "text": "We look at your current process and spend."
+      },
+      {
+       "title": "Receive a proposal",
+       "text": "Service model, fees and onboarding plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Companies we manage travel for",
+     "text": "Add names of companies who agreed to be listed and a quote from a finance or travel manager.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How are you paid?",
+       "text": "[Your fee model]."
+      },
+      {
+       "title": "Can we keep our airline deals?",
+       "text": "Yes, we load your existing agreements."
+      },
+      {
+       "title": "Do you support travellers around the clock?",
+       "text": "[Your support hours]."
+      },
+      {
+       "title": "How long does onboarding take?",
+       "text": "[Your onboarding time]."
+      },
+      {
+       "title": "Do you integrate with our expense system?",
+       "text": "[Your integrations]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A review carries no obligation",
+     "text": "We reply [within 2 working days].",
+     "button": "Request my review"
+    },
+    {
+     "type": "form",
+     "heading": "Request a travel programme review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.travel_services.cruise_booking": [
+  {
+   "key": "cruise_quote",
+   "goal": "Request a cruise quote",
+   "title": "Cruise booking with cabin advice from people who know the ships | [Your agency]",
+   "description": "Ocean and river cruises matched to your style, with cabin choice, flights and transfers arranged. Tell us when and where for a quote.",
+   "thanks": "Thank you. We will match ships and sailings to your request and send options [within 2 working days] with cabin advice and full price.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "The right ship, the right cabin, nothing left to chance",
+     "text": "For couples, families and groups planning a cruise. Tell us your dates and wishes and get sailings and cabin advice, with flights and transfers included if you want.",
+     "button": "Get my cruise quote"
+    },
+    {
+     "type": "text",
+     "heading": "Cruise choice is overwhelming",
+     "text": "Hundreds of sailings, dozens of cabin grades, and prices that change with drinks packages and port fees.\n\nPick the wrong cabin and you are under the nightclub for a week."
+    },
+    {
+     "type": "features",
+     "heading": "What we do for you",
+     "items": [
+      {
+       "title": "Ships matched to you",
+       "text": "Quiet, family, adventure or luxury, chosen to fit how you like to travel."
+      },
+      {
+       "title": "Cabin advice",
+       "text": "We flag noise, motion and view before you choose."
+      },
+      {
+       "title": "Full price shown",
+       "text": "Fares, port fees, gratuities and packages totalled."
+      },
+      {
+       "title": "Flights and transfers",
+       "text": "Arranged to reach the port with time to spare."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us dates, region, travellers and budget."
+      },
+      {
+       "title": "Get your options",
+       "text": "Sailings, cabins and full prices."
+      },
+      {
+       "title": "Book and sail",
+       "text": "Confirm, pay [your deposit terms] and receive your documents."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Cruisers we have helped",
+     "text": "Add 2-3 quotes from clients with first name and the cruise they took, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you charge more than the cruise line?",
+       "text": "[Your pricing terms]."
+      },
+      {
+       "title": "What is the deposit?",
+       "text": "[Your deposit terms]."
+      },
+      {
+       "title": "Can you book drinks and excursions?",
+       "text": "[Your add-on options]."
+      },
+      {
+       "title": "What if I need to cancel?",
+       "text": "Cruise line rules apply. We explain them before you book."
+      },
+      {
+       "title": "Do I need a visa?",
+       "text": "We tell you what to check for your ports."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free to ask",
+     "text": "We reply [within 2 working days].",
+     "button": "Get my cruise quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get cruise options",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my cruise quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.travel_services.destination_management": [
+  {
+   "key": "dmc_proposal",
+   "goal": "Request a ground services proposal",
+   "title": "Destination management: ground handling for agents and event planners | [Your company]",
+   "description": "Local ground services in [your destination] for tour operators, agencies and event planners: transfers, guides, hotels, venues and activities.",
+   "thanks": "Thank you. We will review your group details and send a ground services proposal [within 3 working days] with net rates and a draft programme.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A local partner who makes your clients' trip run on time",
+     "text": "For tour operators, agencies and event planners sending groups to [your destination]. Send your brief and get net rates and a draft programme.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Remote ground handling is where trips fail",
+     "text": "You book transfers and guides from afar and hope they show up.\n\nWhen a coach is late or a venue changes, you find out from an angry client."
+    },
+    {
+     "type": "features",
+     "heading": "What we handle on the ground",
+     "items": [
+      {
+       "title": "Transfers and coaches",
+       "text": "Vehicles and drivers from [your fleet or partners], tracked on the day."
+      },
+      {
+       "title": "Guides and activities",
+       "text": "Licensed guides and activities in [your languages]."
+      },
+      {
+       "title": "Hotel and venue contracting",
+       "text": "Local rates negotiated and held for your groups."
+      },
+      {
+       "title": "A local contact on call",
+       "text": "[Your on-call hours] while your group is in country."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your brief",
+       "text": "Tell us dates, pax, budget and the client profile."
+      },
+      {
+       "title": "Receive the proposal",
+       "text": "Net rates, programme and terms."
+      },
+      {
+       "title": "We deliver on the ground",
+       "text": "We run services and report back after."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Partners who work with us",
+     "text": "Add names of agencies who agreed to be listed and a quote from a partner operator.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you offer net rates?",
+       "text": "Yes, [your rate terms]."
+      },
+      {
+       "title": "What is your payment schedule?",
+       "text": "[Your terms]."
+      },
+      {
+       "title": "Can you handle large events?",
+       "text": "[Your capacity]."
+      },
+      {
+       "title": "What languages do your guides speak?",
+       "text": "[Your languages]."
+      },
+      {
+       "title": "How fast do you quote?",
+       "text": "[Your quote turnaround]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A proposal costs nothing",
+     "text": "We reply [within 3 working days].",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Send us your group brief",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.travel_services.online_travel_agencies": [
+  {
+   "key": "trip_help",
+   "goal": "Request booking help",
+   "title": "Book flights, hotels and packages online, with real people to help | [Your agency]",
+   "description": "Search and book trips at [your site], and get help from our team when you need to change or cancel. Ask us for help with a trip.",
+   "thanks": "Thank you. Our team will reply [within a few hours during support hours] with options or help with your booking.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Book online, with someone to call if it goes wrong",
+     "text": "For travellers who like to book online but want backup. Tell us your trip and get options, or help with an existing booking.",
+     "button": "Get trip help"
+    },
+    {
+     "type": "text",
+     "heading": "Online booking is easy until something changes",
+     "text": "Then you are stuck in a chatbot loop, your refund disappears and nobody owns the problem.\n\nYou want the speed of online with a human when it counts."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Real people to reach",
+       "text": "[Your support channels and hours]."
+      },
+      {
+       "title": "Packages that save",
+       "text": "Flight and hotel together at [your package terms]."
+      },
+      {
+       "title": "Clear change and refund rules",
+       "text": "Shown before you pay, for each option."
+      },
+      {
+       "title": "Your trips in one place",
+       "text": "Bookings, documents and receipts in your account."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your trip or booking reference."
+      },
+      {
+       "title": "We reply with options",
+       "text": "Choices or a fix for your booking."
+      },
+      {
+       "title": "Book or confirm",
+       "text": "Book online or let us complete it."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Travellers who booked with us",
+     "text": "Add 2-3 quotes from customers with first name and your rating on a review site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you charge booking fees?",
+       "text": "[Your fees]."
+      },
+      {
+       "title": "How do I change my booking?",
+       "text": "[Your change process]."
+      },
+      {
+       "title": "How long do refunds take?",
+       "text": "Depends on the supplier. [Your refund process]."
+      },
+      {
+       "title": "Is my payment secure?",
+       "text": "[Your payment security details]."
+      },
+      {
+       "title": "Do you offer travel insurance?",
+       "text": "[Your insurance options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free help, no obligation",
+     "text": "We reply [within a few hours during support hours].",
+     "button": "Get trip help"
+    },
+    {
+     "type": "form",
+     "heading": "Get help with your trip",
+     "fields": [
+      "name",
+      "email",
+      "message"
+     ],
+     "button": "Get trip help",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.travel_services.tour_operators": [
+  {
+   "key": "book_tour",
+   "goal": "Request a tour booking",
+   "title": "Small-group and private tours in [your destination] | [Your company]",
+   "description": "Multi-day tours with guides, stays and transport included in one price. Send your dates and group for availability.",
+   "thanks": "Thank you. We will check departures for your dates and reply [within 1 working day] with the itinerary, price and what is included.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Everything planned, so you can just enjoy the trip",
+     "text": "For travellers who want a guided tour of [your destination]. Send your dates and group and get tour options, with stays and transport included.",
+     "button": "Find my tour"
+    },
+    {
+     "type": "text",
+     "heading": "Planning a trip yourself takes weeks",
+     "text": "You piece together hotels, transport and guides, then lose a day to a missed connection.\n\nAnd big coach tours rush you through everything."
+    },
+    {
+     "type": "features",
+     "heading": "What every tour includes",
+     "items": [
+      {
+       "title": "One price, clearly listed",
+       "text": "Stays, transport, guides and [your meals] in the price."
+      },
+      {
+       "title": "Groups you can enjoy",
+       "text": "[Your group size] so you get time at each stop."
+      },
+      {
+       "title": "Guides who live there",
+       "text": "[Your guide team] with local knowledge."
+      },
+      {
+       "title": "Private departures",
+       "text": "Your own dates for families or friends."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your dates, group and interests."
+      },
+      {
+       "title": "Get tour options",
+       "text": "Itinerary, price and inclusions."
+      },
+      {
+       "title": "Book and travel",
+       "text": "Confirm and receive your pre-trip pack."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Travellers on our tours",
+     "text": "Add 2-3 traveller quotes with first name and country, and your rating on a tour review site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the group size?",
+       "text": "[Your group size]."
+      },
+      {
+       "title": "Are flights included?",
+       "text": "[Your flight terms]."
+      },
+      {
+       "title": "Can single travellers join?",
+       "text": "[Your single supplement terms]."
+      },
+      {
+       "title": "What is the cancellation policy?",
+       "text": "[Your terms]."
+      },
+      {
+       "title": "How active are the tours?",
+       "text": "[Your activity levels]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free to ask",
+     "text": "We reply [within 1 working day].",
+     "button": "Find my tour"
+    },
+    {
+     "type": "form",
+     "heading": "Find a tour for your dates",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Find my tour",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.travel_services.travel_agencies": [
+  {
+   "key": "trip_plan",
+   "goal": "Request a trip plan",
+   "title": "Holiday planning by a local travel agent | [Your agency]",
+   "description": "Holidays, honeymoons and family trips planned by an agent at [your agency], with flights, hotels and transfers booked together.",
+   "thanks": "Thank you. Your agent will reply [within 1 working day] with a few trip ideas and prices, then refine them with you.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your holiday planned by someone who listens",
+     "text": "For families, couples and friends who want help planning a trip. Tell us your dates and wishes and an agent sends ideas and prices, at no cost to ask.",
+     "button": "Plan my holiday"
+    },
+    {
+     "type": "text",
+     "heading": "Planning a holiday online can take weeks",
+     "text": "Endless tabs, reviews that contradict each other and prices that change every time you refresh.\n\nThen if something goes wrong, there is nobody to call."
+    },
+    {
+     "type": "features",
+     "heading": "What your agent does",
+     "items": [
+      {
+       "title": "Ideas that fit you",
+       "text": "Destinations and hotels chosen for your budget and style."
+      },
+      {
+       "title": "Everything booked together",
+       "text": "Flights, hotels, transfers and tours in one booking."
+      },
+      {
+       "title": "Someone to call",
+       "text": "Your agent helps if plans change, [your support hours]."
+      },
+      {
+       "title": "Special trips handled",
+       "text": "Honeymoons, birthdays and family reunions planned with care."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us dates, travellers, budget and ideas."
+      },
+      {
+       "title": "Get trip ideas",
+       "text": "Options and prices from your agent."
+      },
+      {
+       "title": "Book and go",
+       "text": "Confirm and receive your documents."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Clients we have sent away",
+     "text": "Add 2-3 quotes from clients with first name and destination, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you charge a fee?",
+       "text": "[Your service fee]."
+      },
+      {
+       "title": "Can I pay in instalments?",
+       "text": "[Your payment plan]."
+      },
+      {
+       "title": "Is my booking protected?",
+       "text": "[Your financial protection details]."
+      },
+      {
+       "title": "Can you help with visas?",
+       "text": "[Your visa support]."
+      },
+      {
+       "title": "Do you offer travel insurance?",
+       "text": "[Your insurance options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ideas first, decide later",
+     "text": "Asking costs nothing. We reply [within 1 working day].",
+     "button": "Plan my holiday"
+    },
+    {
+     "type": "form",
+     "heading": "Plan your holiday",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Plan my holiday",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.travel_services.travel_insurance_services": [
+  {
+   "key": "insurance_quote",
+   "goal": "Request a travel insurance quote",
+   "title": "Travel insurance quotes explained in plain words | [Your company]",
+   "description": "Single trip, annual and group travel cover with an adviser who explains what is and is not covered. Request a quote for your trip.",
+   "thanks": "Thank you. We will send quote options [within 1 working day] with a plain summary of cover, exclusions and excess for each. The policy wording is the final word on cover.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know what you are covered for before you travel",
+     "text": "For travellers, families and companies buying travel cover. Tell us your trip and get quote options, with exclusions explained in plain words.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Travel insurance fine print catches people out",
+     "text": "Pre-existing conditions, adventure activities and excess rules are buried in long documents.\n\nYou only find out what is excluded when you make a claim."
+    },
+    {
+     "type": "features",
+     "heading": "What we do for you",
+     "items": [
+      {
+       "title": "Options compared",
+       "text": "[Your insurer panel or products] shown side by side."
+      },
+      {
+       "title": "Exclusions in plain words",
+       "text": "A short summary of what is not covered for each option."
+      },
+      {
+       "title": "Declare conditions properly",
+       "text": "We help you answer health questions correctly."
+      },
+      {
+       "title": "Help with claims",
+       "text": "[Your claims support]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us trip dates, destinations, travellers and activities."
+      },
+      {
+       "title": "Get quote options",
+       "text": "Prices with cover summaries."
+      },
+      {
+       "title": "Buy and travel",
+       "text": "Choose a policy and receive your documents."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Customers we have helped",
+     "text": "Add 2-3 quotes from customers with first name, your regulator registration as it legally appears, and your rating on a review site.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you cover pre-existing conditions?",
+       "text": "It depends on the insurer and the condition. We help you declare it and show options."
+      },
+      {
+       "title": "Is adventure sport covered?",
+       "text": "[Your activity cover options]."
+      },
+      {
+       "title": "What is the excess?",
+       "text": "Shown on each quote."
+      },
+      {
+       "title": "Are you regulated?",
+       "text": "[Your regulatory status]."
+      },
+      {
+       "title": "Can I cancel the policy?",
+       "text": "[Your cooling-off terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote is free",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a travel insurance quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "hospitality_18.travel_services.visa_assistance": [
+  {
+   "key": "visa_check",
+   "goal": "Request a visa document check",
+   "title": "Visa application help: forms, documents and appointments | [Your company]",
+   "description": "We help you prepare visa applications for [your countries], check documents and book appointments. We do not decide visas; the embassy does.",
+   "thanks": "Thank you. We will review your travel details and reply [within 1 working day] with the documents you need, our fee and the next available appointment steps.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A visa application prepared right the first time",
+     "text": "For travellers, students and business visitors applying for [your countries]. Tell us your trip and get a document checklist and help with the form.",
+     "button": "Check my documents"
+    },
+    {
+     "type": "text",
+     "heading": "Visa rejections often come from small mistakes",
+     "text": "A missing bank letter, the wrong photo size or a form answer that does not match your booking.\n\nAnd official websites are long and change without notice."
+    },
+    {
+     "type": "features",
+     "heading": "What we help with",
+     "items": [
+      {
+       "title": "A checklist for your case",
+       "text": "Documents listed for your visa type and situation."
+      },
+      {
+       "title": "Forms checked",
+       "text": "We review your answers for gaps and mismatches before you submit."
+      },
+      {
+       "title": "Appointments booked",
+       "text": "[Your appointment booking support]."
+      },
+      {
+       "title": "Updates as rules change",
+       "text": "We check current requirements before each application."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your nationality, destination, purpose and dates."
+      },
+      {
+       "title": "Get your checklist",
+       "text": "Documents needed and our fee."
+      },
+      {
+       "title": "Prepare and submit",
+       "text": "We check your file and help you book the appointment."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Applicants we have helped",
+     "text": "Add 2-3 quotes from clients with first name and visa type, and your Google rating. Do not state approval rates.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you guarantee approval?",
+       "text": "No. Only the embassy or consulate decides."
+      },
+      {
+       "title": "What is your fee?",
+       "text": "[Your fee], separate from government fees."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Processing time is set by the embassy. [Your preparation time]."
+      },
+      {
+       "title": "Which countries do you handle?",
+       "text": "[Your countries]."
+      },
+      {
+       "title": "Is my data kept private?",
+       "text": "Yes, [your privacy policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check first, pay later",
+     "text": "The first check is free. We reply [within 1 working day].",
+     "button": "Check my documents"
+    },
+    {
+     "type": "form",
+     "heading": "Get your visa document checklist",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check my documents",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

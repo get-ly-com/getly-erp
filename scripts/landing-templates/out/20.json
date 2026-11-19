@@ -1,0 +1,3037 @@
+{
+ "entertainment_20.creative_business_services.artist_management": [
+  {
+   "key": "book_intro_call",
+   "goal": "Book an intro call with management",
+   "title": "Artist management that grows your career while you make the work",
+   "description": "Independent artists: get help with bookings, releases, deals and planning, so you can spend your time on music and shows. Book a free intro call.",
+   "thanks": "Thanks for reaching out. A manager will listen to the links you sent and reply [within 2 working days] to set up a short intro call. Bring your release plans, your current team and the one thing that is holding you back.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Spend your time making music, not chasing emails",
+     "text": "For independent artists ready for a team behind them. Send us your links and get a no-pressure intro call to see if we fit.",
+     "button": "Book my intro call"
+    },
+    {
+     "type": "text",
+     "heading": "Talent is not the problem. Time is.",
+     "text": "You write, record and perform, then spend the rest of the week answering promoters, chasing payments and guessing at release dates. The admin eats the creative time.\n\nAnd when a deal does arrive, you sign it alone, without knowing what is standard or what you are giving away."
+    },
+    {
+     "type": "features",
+     "heading": "What a manager takes off your plate",
+     "items": [
+      {
+       "title": "A release plan you can follow",
+       "text": "We map singles, content and shows on one calendar so each drop has a run-up, not a scramble."
+      },
+      {
+       "title": "Bookings that make sense",
+       "text": "We pitch you to promoters and venues that fit your stage, and handle fees, riders and dates."
+      },
+      {
+       "title": "Someone in your corner on deals",
+       "text": "We read label, publishing and brand offers with you and bring in [your legal partner] when contracts need it."
+      },
+      {
+       "title": "Money you can track",
+       "text": "Show fees, merch and royalties logged in one place, so you know what came in and what is owed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your links",
+       "text": "Tell us where you are now and share your music, socials and any upcoming dates."
+      },
+      {
+       "title": "Talk it through",
+       "text": "On a short call we hear your goals and say honestly what management could change for you."
+      },
+      {
+       "title": "Get a first-season plan",
+       "text": "If we fit, you get a written plan for releases, shows and priorities before anything is signed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Artists we work with",
+     "text": "Add 2-3 short quotes from artists you manage, with their artist name and a link to their music, plus logos of venues or festivals they played.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does management cost?",
+       "text": "Most managers take a commission on earnings. Our rate is [your commission rate], and we explain what it covers before you sign anything."
+      },
+      {
+       "title": "Do I need a big following first?",
+       "text": "No. We look at the music, the work rate and the plan. Tell us honestly where you are."
+      },
+      {
+       "title": "How long is the contract?",
+       "text": "Our standard term is [your term length], with a review point. We encourage you to have it checked independently."
+      },
+      {
+       "title": "Which genres do you manage?",
+       "text": "We focus on [your genres]. If you are outside that, we will say so and point you elsewhere if we can."
+      },
+      {
+       "title": "Can I keep my current booker or label?",
+       "text": "Yes. We work alongside the people already on your team."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call costs you nothing",
+     "text": "No contract, no fee for the first conversation. We reply [within 2 working days], even if the answer is not yet.",
+     "button": "Book my intro call"
+    },
+    {
+     "type": "form",
+     "heading": "Book your free intro call",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my intro call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.creative_business_services.event_production": [
+  {
+   "key": "get_event_quote",
+   "goal": "Request an event production quote",
+   "title": "Event production for launches, conferences and live shows, from one crew",
+   "description": "Stage, sound, lighting, screens and run of show handled by one production team. Tell us your date and venue and get an itemised quote.",
+   "thanks": "Thanks. A producer will review your date, venue and audience size and reply [within 1 working day]. If the venue needs a site visit, we will suggest times. Your itemised quote follows once we understand the brief.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "An event that runs on time, with nothing going wrong on stage",
+     "text": "For companies and agencies planning launches, conferences and live shows. Get an itemised quote with no obligation, and one producer from first call to load-out.",
+     "button": "Get my event quote"
+    },
+    {
+     "type": "text",
+     "heading": "Five suppliers, one stage, and you in the middle",
+     "text": "You book sound from one company, lighting from another, screens from a third. On the day, nobody owns the run of show and you end up fixing gaps between suppliers.\n\nAnd quotes arrive as one total with no breakdown, so you cannot tell what to cut when the budget moves."
+    },
+    {
+     "type": "features",
+     "heading": "Why event teams hand us the whole show",
+     "items": [
+      {
+       "title": "One producer, one point of contact",
+       "text": "Your producer owns crew, kit and timings, so you are not passing messages between suppliers."
+      },
+      {
+       "title": "Itemised quotes you can adjust",
+       "text": "Every line of audio, lighting, video and staging is priced separately, so you can trade up or down."
+      },
+      {
+       "title": "A tested run of show",
+       "text": "We write the cue sheet with your speakers and run a technical rehearsal before doors open."
+      },
+      {
+       "title": "Venue checks done early",
+       "text": "We confirm power, rigging points, access and curfew with the venue before kit is loaded."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your brief",
+       "text": "Date, venue, audience size and the kind of event. A rough budget helps."
+      },
+      {
+       "title": "Site visit and plan",
+       "text": "We check the venue and send an itemised quote and draft production schedule."
+      },
+      {
+       "title": "Show day",
+       "text": "Our crew loads in, rehearses with you and runs the show through to load-out."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Events we have produced",
+     "text": "Add photos or a short video from 3 recent events, with the type of event and venue, and a quote from the client contact with their role and company.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How far ahead should I book?",
+       "text": "For larger events, [your recommended lead time] is safer. We can sometimes help at short notice, so ask."
+      },
+      {
+       "title": "Do you work in my venue?",
+       "text": "We work at [your area or venue list] and travel further for the right event. Tell us where it is."
+      },
+      {
+       "title": "What if numbers or the agenda change?",
+       "text": "Changes happen. We update the quote and run of show and tell you what it means for cost before confirming."
+      },
+      {
+       "title": "Is crew and transport included?",
+       "text": "The quote lists crew, transport and setup as separate lines, so nothing appears later."
+      },
+      {
+       "title": "What is your cancellation policy?",
+       "text": "Our terms are [your cancellation terms], set out in writing before you confirm."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a real number before you commit",
+     "text": "The quote is free and carries no obligation. A producer replies [within 1 working day].",
+     "button": "Get my event quote"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your event",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my event quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.creative_business_services.fashion_and_creative_arts": [
+  {
+   "key": "book_consultation",
+   "goal": "Book a design consultation",
+   "title": "Made-to-order fashion and creative work, designed around you",
+   "description": "Commission a garment, collection piece or creative project from a studio that shows you sketches and fabrics before anything is cut. Book a consultation.",
+   "thanks": "Thanks for your enquiry. We will look at your notes and reply [within 2 working days] to arrange a consultation, in the studio or by video. Bring images you like, your timing and any event date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A piece that fits you and nobody else has",
+     "text": "For people who want made-to-order clothing or a creative commission. Start with a no-obligation consultation and see sketches before you commit.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Off the rack rarely feels like yours",
+     "text": "Shop clothes fit an average body and look like everyone else's. Alterations help a little, but the cut and fabric were never chosen for you.\n\nCommissioning feels risky too: you worry about paying a deposit and getting something different from what you pictured."
+    },
+    {
+     "type": "features",
+     "heading": "What working with the studio is like",
+     "items": [
+      {
+       "title": "See it before it is made",
+       "text": "You get sketches and fabric swatches to approve before the first cut."
+      },
+      {
+       "title": "Fitted to your measurements",
+       "text": "We take measurements and hold fittings so the shape works on your body."
+      },
+      {
+       "title": "A date you can plan around",
+       "text": "We agree a finish date at the start and work back from your event."
+      },
+      {
+       "title": "Small runs for brands",
+       "text": "Designers and shops can order samples or limited runs from the same studio."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your idea",
+       "text": "Tell us what you want made, any images you like and when you need it."
+      },
+      {
+       "title": "Consultation and sketches",
+       "text": "We talk through style, fabric and budget, then send sketches and a quote."
+      },
+      {
+       "title": "Fittings and handover",
+       "text": "After fittings and final adjustments, you collect your finished piece."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Recent pieces",
+     "text": "Add photos of 4-6 finished pieces, worn by the client where possible, with a short quote from them and their first name.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a commission cost?",
+       "text": "It depends on fabric, complexity and time. Pieces usually start from [your starting price], and you get a written quote first."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Most pieces take [your typical timeframe]. Tell us your date and we will say honestly if it is possible."
+      },
+      {
+       "title": "Do I need to know what I want?",
+       "text": "No. Bring a few images or a feeling, and we will shape the idea with you."
+      },
+      {
+       "title": "How many fittings are there?",
+       "text": "Usually [your number of fittings], more if the piece needs it."
+      },
+      {
+       "title": "What if I change my mind on a detail?",
+       "text": "Changes before cutting are easy. Later changes may add time or cost, and we tell you first."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A consultation is just a conversation",
+     "text": "No deposit is taken until you approve the sketch and quote. We reply [within 2 working days].",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book your design consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.creative_business_services.intellectual_property_licensing": [
+  {
+   "key": "request_licensing_review",
+   "goal": "Request a licensing review",
+   "title": "Licensing your characters, brand or artwork, without giving away control",
+   "description": "For creators and brand owners who want to license their IP. Send us what you own and get a review of where it could be licensed and on what terms.",
+   "thanks": "Thanks. We will review what you sent and reply [within 3 working days] to arrange a call. Have a list of what you own, any existing licences and categories you would never allow.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Earn from your IP while you keep the final say",
+     "text": "For artists, studios and brands with characters, designs or titles others want to use. Start with a review call, with no obligation.",
+     "button": "Request my review"
+    },
+    {
+     "type": "text",
+     "heading": "Licensing offers arrive, but the terms are a mystery",
+     "text": "A manufacturer wants your characters on products. You do not know what royalty is fair, which territories to grant or how to check quality.\n\nOr nobody is asking at all, and your IP sits unused while you have no time to find partners."
+    },
+    {
+     "type": "features",
+     "heading": "How we help you license with confidence",
+     "items": [
+      {
+       "title": "Partners that fit your brand",
+       "text": "We find licensees in categories that suit your IP and screen them before they reach you."
+      },
+      {
+       "title": "Deal terms you understand",
+       "text": "Royalty, minimum guarantee, territory and term laid out plainly, with [your legal partner] reviewing contracts."
+      },
+      {
+       "title": "Approvals that protect quality",
+       "text": "You sign off concepts, samples and final products before anything goes on sale."
+      },
+      {
+       "title": "Royalty reports you can check",
+       "text": "We track sales reports and payments from each licensee so missed payments are spotted."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send what you own",
+       "text": "Tell us about your IP, where it is registered and any deals already in place."
+      },
+      {
+       "title": "Review call",
+       "text": "We discuss categories and markets that could fit and how we would approach them."
+      },
+      {
+       "title": "Licensing plan",
+       "text": "If we work together, you get a plan of target partners and deal terms before outreach starts."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Licensing work",
+     "text": "Add 2-3 examples of products made under licences you managed, with the brand owner's permission, and a short quote from an IP owner with their role.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does this cost?",
+       "text": "Most of our work is paid as [your fee structure, e.g. a share of royalties]. We explain it fully before you agree."
+      },
+      {
+       "title": "Do I need my IP registered first?",
+       "text": "It helps. We can talk through what you have, but for legal advice on registration we refer you to [your legal partner]."
+      },
+      {
+       "title": "Will I lose control of my brand?",
+       "text": "No. You approve partners, products and use. Nothing is signed without your consent."
+      },
+      {
+       "title": "Which markets do you cover?",
+       "text": "We work mainly in [your territories and categories]."
+      },
+      {
+       "title": "How long before income arrives?",
+       "text": "Deals take time to agree and produce. We give you a realistic timeline on the review call."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The review is free and confidential",
+     "text": "We treat what you share as confidential and reply [within 3 working days]. No obligation.",
+     "button": "Request my review"
+    },
+    {
+     "type": "form",
+     "heading": "Request your licensing review",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Request my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.creative_business_services.talent_management": [
+  {
+   "key": "apply_for_representation",
+   "goal": "Apply for representation",
+   "title": "Talent representation for actors, presenters and creators",
+   "description": "Looking for an agent who will put you up for the right castings and handle the deal side? Send your details for a representation review.",
+   "thanks": "Thanks for applying. We review every submission and will reply [within 10 working days]. If we would like to meet, we will invite you to a meeting or self-tape. Please do not send a second submission in the meantime.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get put up for work that fits you, not just any work",
+     "text": "For actors, presenters, models and creators ready for representation. Send your details and showreel, and we will review them personally.",
+     "button": "Apply now"
+    },
+    {
+     "type": "text",
+     "heading": "Being your own agent is a second job",
+     "text": "You spend hours finding castings, writing to producers and negotiating rates, and still miss the briefs that never get posted publicly.\n\nWhen a job comes in, you are not sure if the fee or usage terms are fair, and there is nobody to ask."
+    },
+    {
+     "type": "features",
+     "heading": "What representation gives you",
+     "items": [
+      {
+       "title": "Access to castings",
+       "text": "We submit you for briefs from casting directors and brands that are not posted publicly."
+      },
+      {
+       "title": "Fees and usage negotiated",
+       "text": "We agree rates, buyouts and usage periods so your image is not used beyond what was paid for."
+      },
+      {
+       "title": "A plan for your profile",
+       "text": "We help with headshots, showreel and the roles or brands you should aim for next."
+      },
+      {
+       "title": "Diary and invoicing handled",
+       "text": "We confirm bookings, chase payments and keep a record of every job."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your details",
+       "text": "Share your headshot, showreel or portfolio and a short note on your experience."
+      },
+      {
+       "title": "Meet us",
+       "text": "If we see a fit, we invite you to a meeting or self-tape to get to know you."
+      },
+      {
+       "title": "Start working together",
+       "text": "We agree terms in writing and begin submitting you for suitable work."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Talent we represent",
+     "text": "Add a short gallery of represented talent who agree to be shown, with a note on recent work and a quote from one client with their first name.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you charge a joining fee?",
+       "text": "[Your policy on fees]. We earn commission of [your commission rate] on work we secure."
+      },
+      {
+       "title": "What experience do I need?",
+       "text": "We look at training, credits and potential. Tell us honestly where you are."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "We represent talent for [your areas, e.g. screen, commercial, presenting] mainly in [your region]."
+      },
+      {
+       "title": "Can I have another agent?",
+       "text": "Usually not for the same type of work. We discuss this at the meeting."
+      },
+      {
+       "title": "How long will a reply take?",
+       "text": "We aim to reply [within 10 working days] to every application."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Applying is free and private",
+     "text": "Your details are only seen by our agents. No fees to apply, and you will get a reply.",
+     "button": "Apply now"
+    },
+    {
+     "type": "form",
+     "heading": "Apply for representation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Apply now",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.culture_heritage.art_galleries": [
+  {
+   "key": "book_viewing",
+   "goal": "Book a private viewing",
+   "title": "Original art for your home or office, viewed in person first",
+   "description": "Find work by living artists and see it on your wall before you decide. Book a private viewing at the gallery or ask about a home trial.",
+   "thanks": "Thanks. We will confirm your viewing time [within 1 working day]. Tell us the room, wall size and colours if you can, and we will have a few works ready to show you.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Find the piece you will still love in ten years",
+     "text": "For collectors, first-time buyers and offices furnishing a space. Book a private viewing with no pressure to buy.",
+     "button": "Book my viewing"
+    },
+    {
+     "type": "text",
+     "heading": "Buying art should not feel intimidating",
+     "text": "Many galleries feel like you need to know the right words before you walk in. Prices are hidden, and asking feels awkward.\n\nBuying online is worse: a work that looks right on a screen can feel wrong in your room, and returns are a headache."
+    },
+    {
+     "type": "features",
+     "heading": "Why people buy here",
+     "items": [
+      {
+       "title": "Private time with the work",
+       "text": "A viewing outside busy hours, with someone who knows each artist and piece."
+      },
+      {
+       "title": "Try it on your wall",
+       "text": "Ask about a home or office trial so you see the piece in your own light."
+      },
+      {
+       "title": "Pay over time",
+       "text": "Spread the cost with [your payment plan option], where available."
+      },
+      {
+       "title": "Framing and hanging sorted",
+       "text": "We can arrange framing, delivery and hanging so the piece arrives ready."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book your viewing",
+       "text": "Choose a time and tell us what you are looking for and your space."
+      },
+      {
+       "title": "See the work",
+       "text": "We show you pieces that fit your taste, size and budget, with the story behind each."
+      },
+      {
+       "title": "Take it home",
+       "text": "Reserve, buy or arrange a trial, and we handle delivery and hanging."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Artists and collectors",
+     "text": "Add photos of works installed in buyers' homes or offices, with a short quote from the buyer and their first name, and the artists you represent.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is the price range?",
+       "text": "Works range from [your price range]. We share prices openly, and you can ask anything."
+      },
+      {
+       "title": "Do I have to buy on the day?",
+       "text": "No. Viewings are for looking. Many people come back or reserve a piece."
+      },
+      {
+       "title": "Do you deliver?",
+       "text": "We deliver within [your delivery area] and can arrange shipping further."
+      },
+      {
+       "title": "Can I return a piece?",
+       "text": "Our returns policy is [your returns policy], explained before you buy."
+      },
+      {
+       "title": "Do you sell for offices?",
+       "text": "Yes. We help businesses choose and hang art for workspaces and can quote for several pieces."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A viewing is free and there is no obligation",
+     "text": "We confirm [within 1 working day]. Come, look and decide in your own time.",
+     "button": "Book my viewing"
+    },
+    {
+     "type": "form",
+     "heading": "Book your private viewing",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my viewing",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.culture_heritage.cultural_institutions": [
+  {
+   "key": "book_group_visit",
+   "goal": "Book a group or school visit",
+   "title": "Group and school visits with a programme planned for your group",
+   "description": "Schools, clubs and companies: plan a guided visit with talks, workshops and a timetable that fits your group. Send your date and group size.",
+   "thanks": "Thanks. Our learning team will check availability for your date and reply [within 2 working days] with options for talks, workshops and timings. Tell us about any access needs and we will plan around them.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A visit your group will talk about long after",
+     "text": "For teachers, group leaders and companies planning a cultural day out. Tell us your group and date, and we will propose a programme with no obligation.",
+     "button": "Plan my group visit"
+    },
+    {
+     "type": "text",
+     "heading": "Group trips take more planning than they should",
+     "text": "You need a programme that suits your group's age and interests, a clear timetable, and answers on access, lunch space and supervision. Getting all that by email can take weeks.\n\nThen on the day, groups are left to wander, and the visit feels like a missed chance."
+    },
+    {
+     "type": "features",
+     "heading": "What your group gets",
+     "items": [
+      {
+       "title": "A programme for your group",
+       "text": "Talks, tours and workshops chosen for the age, subject or interest of your group."
+      },
+      {
+       "title": "A timetable you can share",
+       "text": "Arrival, sessions, breaks and departure set out so leaders and parents know the plan."
+      },
+      {
+       "title": "Access planned in advance",
+       "text": "Tell us about mobility, sensory or language needs and we arrange the visit around them."
+      },
+      {
+       "title": "Resources before and after",
+       "text": "Pre-visit notes and follow-up activities for schools, where available."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your request",
+       "text": "Your date, group size, ages and what you would like the visit to cover."
+      },
+      {
+       "title": "Get a proposed programme",
+       "text": "We send a timetable, pricing and what to bring."
+      },
+      {
+       "title": "Visit with a host",
+       "text": "A member of our team welcomes your group and leads the sessions you chose."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What groups say",
+     "text": "Add 2-3 short quotes from teachers or group leaders, with their role and school or organisation name, and photos of groups in sessions (with permission).",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a group visit cost?",
+       "text": "Group rates are [your group pricing]. Some school sessions may be [free or subsidised, if true]."
+      },
+      {
+       "title": "What group sizes can you take?",
+       "text": "We can host groups of [your group size range]. Larger groups can be split across sessions."
+      },
+      {
+       "title": "Is there somewhere to eat?",
+       "text": "[Your lunch space or cafe arrangements]. Tell us your needs when booking."
+      },
+      {
+       "title": "Can you help with risk assessments?",
+       "text": "We can share [your visit information pack] to help with your planning."
+      },
+      {
+       "title": "What if we need to change the date?",
+       "text": "Let us know as early as you can. Our policy is [your change and cancellation policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide later",
+     "text": "A request does not commit you to anything. We reply [within 2 working days] with options.",
+     "button": "Plan my group visit"
+    },
+    {
+     "type": "form",
+     "heading": "Plan your group visit",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Plan my group visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.culture_heritage.fine_arts": [
+  {
+   "key": "commission_artwork",
+   "goal": "Commission an artwork",
+   "title": "Commission an original painting, portrait or sculpture",
+   "description": "Work directly with the artist on a portrait, landscape or sculpture made for you or your space. See sketches before work starts. Send your idea.",
+   "thanks": "Thanks for your idea. I will reply [within 3 working days] with questions, a rough timeline and a quote range. If it is a portrait, start gathering a few photos you like.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "An original work made for your wall, your story, your space",
+     "text": "For people commissioning a portrait, a gift or a piece for a home or business. Share your idea and get a quote and sketch before you commit.",
+     "button": "Start my commission"
+    },
+    {
+     "type": "text",
+     "heading": "Prints are easy. Something meaningful is harder.",
+     "text": "You want a work that means something: a portrait of someone you love, a place that matters, a piece sized to an exact wall. Prints and shop art never quite fit.\n\nBut commissioning feels uncertain. What will it cost, how long, and what if it does not look how you hoped?"
+    },
+    {
+     "type": "features",
+     "heading": "How commissioning works here",
+     "items": [
+      {
+       "title": "Sketch approval first",
+       "text": "You see a sketch or study and agree the direction before the main work begins."
+      },
+      {
+       "title": "Sized to your space",
+       "text": "Tell me the wall or plinth and the work is planned for that spot and light."
+      },
+      {
+       "title": "Progress you can follow",
+       "text": "You get photos at key stages and can comment while changes are still easy."
+      },
+      {
+       "title": "Ready to hang or display",
+       "text": "Framing, mounting or a base can be arranged so it arrives finished."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Share your idea",
+       "text": "Subject, size, any photos or references, and your date if it is a gift."
+      },
+      {
+       "title": "Sketch and quote",
+       "text": "You receive a quote and a sketch to approve before work starts."
+      },
+      {
+       "title": "Delivery",
+       "text": "The finished work is delivered or collected, ready to hang or display."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Past commissions",
+     "text": "Add photos of 4-6 finished commissions in place, with a short quote from the person who commissioned each, using first name only.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a commission cost?",
+       "text": "It depends on size, medium and detail. Commissions typically start from [your starting price]."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Usually [your typical timeframe]. If you have a date in mind, tell me early."
+      },
+      {
+       "title": "Is there a deposit?",
+       "text": "A deposit of [your deposit terms] secures your place once you approve the sketch."
+      },
+      {
+       "title": "Can you work from photos?",
+       "text": "Yes. Good photos with natural light work best. I will tell you if more are needed."
+      },
+      {
+       "title": "What if I am not happy with the sketch?",
+       "text": "We adjust it until the direction feels right before the main work begins."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Nothing is owed until you approve the sketch",
+     "text": "Asking costs nothing. I reply [within 3 working days] with honest timings and a quote.",
+     "button": "Start my commission"
+    },
+    {
+     "type": "form",
+     "heading": "Start your commission",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Start my commission",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.culture_heritage.museums": [
+  {
+   "key": "book_tickets",
+   "goal": "Book museum tickets or a guided tour",
+   "title": "Plan your museum visit and skip the queue",
+   "description": "Choose your time slot, add a guided tour if you like, and arrive knowing what to see. Send a request for tickets, tours or private visits.",
+   "thanks": "Thanks. We will confirm your visit details [within 1 working day], including your time slot, entrance and what to see first. If you asked about a tour or private visit, we will include options.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See the collection without the queue or the guesswork",
+     "text": "For families, visitors to [your town] and private groups. Reserve a time slot or guided tour, and get a visit plan with your confirmation.",
+     "button": "Reserve my visit"
+    },
+    {
+     "type": "text",
+     "heading": "A great collection is easy to miss",
+     "text": "You arrive to a queue, pay at the door and then walk past the most interesting objects because nobody told you where to look.\n\nWith children or limited time, a visit without a plan ends up tiring rather than memorable."
+    },
+    {
+     "type": "features",
+     "heading": "Make the most of your visit",
+     "items": [
+      {
+       "title": "A time slot that is yours",
+       "text": "Reserve ahead and walk in at your chosen time."
+      },
+      {
+       "title": "Guided tours with the stories",
+       "text": "A guide brings the objects to life and answers questions as you go."
+      },
+      {
+       "title": "Family trails",
+       "text": "Activity trails and quieter routes help children enjoy the galleries."
+      },
+      {
+       "title": "Private and after-hours visits",
+       "text": "Book exclusive time for groups, celebrations or company events."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your request",
+       "text": "Pick a date, number of visitors and any tour or private visit."
+      },
+      {
+       "title": "Get confirmation",
+       "text": "We confirm your slot with a short plan of what to see."
+      },
+      {
+       "title": "Enjoy your visit",
+       "text": "Arrive at your time, and our team helps you from the door."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Visitor experiences",
+     "text": "Add 2-3 short quotes from visitors with first name and home town, your Google rating, and photos of tours or family trails in action.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much are tickets?",
+       "text": "Prices are [your ticket prices]. [Any free entry or concessions you offer]."
+      },
+      {
+       "title": "How long should we allow?",
+       "text": "Most visitors spend [your typical visit length]. A guided tour takes [your tour length]."
+      },
+      {
+       "title": "Is the museum accessible?",
+       "text": "[Your access details: step-free routes, lifts, seating, quiet hours]."
+      },
+      {
+       "title": "Can I change my booking?",
+       "text": "Yes, subject to [your change policy]. Just reply to your confirmation."
+      },
+      {
+       "title": "Can we hire the museum for an event?",
+       "text": "Yes. Use the form to tell us about your event and we will send options."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Reserving takes a minute",
+     "text": "No obligation. We confirm [within 1 working day] and you can change plans if needed.",
+     "button": "Reserve my visit"
+    },
+    {
+     "type": "form",
+     "heading": "Reserve your visit",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Reserve my visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.digital_interactive_entertainment.animation": [
+  {
+   "key": "get_animation_quote",
+   "goal": "Request an animation quote",
+   "title": "Animated explainers, ads and series, scripted to storyboard to final",
+   "description": "Brands, agencies and producers: get a 2D or 3D animation scoped and quoted, with storyboard approval before production starts.",
+   "thanks": "Thanks. A producer will read your brief and reply [within 2 working days] with questions or a call invite. Your quote will set out each stage, from script to final delivery, with review rounds.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Animation that explains your idea in seconds",
+     "text": "For companies and producers who need explainers, ads or series animation. Send your brief and get a staged quote with no obligation.",
+     "button": "Get my animation quote"
+    },
+    {
+     "type": "text",
+     "heading": "Animation projects drift when nobody shows the plan",
+     "text": "You approve a script, then wait weeks to see anything. By the time the first render arrives, changes are expensive.\n\nQuotes come as one figure, so you do not know what a revision costs or where your budget goes."
+    },
+    {
+     "type": "features",
+     "heading": "How we keep animation on track",
+     "items": [
+      {
+       "title": "Storyboard before production",
+       "text": "You approve every frame as a sketch, so changes happen when they are cheap."
+      },
+      {
+       "title": "Review rounds written into the quote",
+       "text": "Each stage includes [your number of revision rounds], and extra rounds are priced upfront."
+      },
+      {
+       "title": "Style frames early",
+       "text": "See the look of the final piece before full animation starts."
+      },
+      {
+       "title": "Delivered for every channel",
+       "text": "Cut-downs and aspect ratios for web, social and broadcast, as agreed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your brief",
+       "text": "What it is for, length, style references and deadline."
+      },
+      {
+       "title": "Script, storyboard and quote",
+       "text": "We send a staged quote, then develop the script and storyboard with you."
+      },
+      {
+       "title": "Animate and deliver",
+       "text": "Production with reviews at each stage, then final files in the formats you need."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Recent animation work",
+     "text": "Add a showreel and 2-3 project examples with the client's name (with permission), the goal of the piece, and a quote from the client contact with their role.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does animation cost?",
+       "text": "It depends on length, style and complexity. Projects typically start from [your starting price]."
+      },
+      {
+       "title": "How long does a project take?",
+       "text": "A short explainer usually takes [your typical timeframe]. We plan back from your deadline."
+      },
+      {
+       "title": "Do you write the script?",
+       "text": "We can write it, or work from yours."
+      },
+      {
+       "title": "Who owns the final animation?",
+       "text": "Usage rights are set out in the quote. [Your standard rights terms]."
+      },
+      {
+       "title": "Can you add voiceover and music?",
+       "text": "Yes. We can source voice talent and licensed music and include them in the quote."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote first, no commitment",
+     "text": "Send the brief, get a staged quote and decide. We reply [within 2 working days].",
+     "button": "Get my animation quote"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your animation project",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my animation quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.digital_interactive_entertainment.digital_entertainment": [
+  {
+   "key": "request_partnership_call",
+   "goal": "Request a content partnership call",
+   "title": "Digital entertainment content and campaigns that audiences actually watch",
+   "description": "Brands and platforms: commission short-form series, interactive content or creator-led campaigns. Book a partnership call to discuss your audience.",
+   "thanks": "Thanks. We will review your goals and reply [within 2 working days] to set up a call. It helps to share your audience, platforms and any campaign dates.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Content your audience chooses to watch, not skip",
+     "text": "For brands and platforms wanting short-form series, interactive formats or creator campaigns. Start with a partnership call, no obligation.",
+     "button": "Book my partnership call"
+    },
+    {
+     "type": "text",
+     "heading": "Most branded content gets scrolled past",
+     "text": "You fund a campaign and it looks like an advert, so viewers skip it. Or it is entertaining but nobody remembers the brand.\n\nAnd reporting comes late, in a format that does not show what worked."
+    },
+    {
+     "type": "features",
+     "heading": "What we build with you",
+     "items": [
+      {
+       "title": "Formats built for each platform",
+       "text": "Series, shorts and interactive pieces made for how people watch on each platform."
+      },
+      {
+       "title": "Creators who fit your audience",
+       "text": "We match you with creators and talent your audience already follows."
+      },
+      {
+       "title": "Clear reporting",
+       "text": "Views, watch time and engagement reported in [your reporting format] during the campaign."
+      },
+      {
+       "title": "Room to test",
+       "text": "We trial concepts on a small scale before committing the full budget."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your goals",
+       "text": "Your audience, platforms, timing and rough budget."
+      },
+      {
+       "title": "Partnership call",
+       "text": "We share concepts and formats that fit, and how we would measure them."
+      },
+      {
+       "title": "Make and launch",
+       "text": "After you approve the plan, we produce, publish and report."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Campaigns and partners",
+     "text": "Add 2-3 campaign examples with partner logos (with permission), the format and platform, and a short quote from the partner contact with their role.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What budget do you need?",
+       "text": "Campaigns usually start from [your minimum budget]. We will be clear if your goal needs more."
+      },
+      {
+       "title": "How fast can we launch?",
+       "text": "Typically [your typical timeline] from approval to first release."
+      },
+      {
+       "title": "Who owns the content?",
+       "text": "Rights and usage are agreed in writing before production."
+      },
+      {
+       "title": "Which platforms do you cover?",
+       "text": "We produce for [your platforms]."
+      },
+      {
+       "title": "Can we approve everything before it goes live?",
+       "text": "Yes. You sign off scripts and final edits."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "One call, no strings",
+     "text": "We reply [within 2 working days]. If we are not the right fit, we will tell you.",
+     "button": "Book my partnership call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a partnership call",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my partnership call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.digital_interactive_entertainment.esports": [
+  {
+   "key": "register_team",
+   "goal": "Register a team or player",
+   "title": "Esports tournaments, leagues and training sessions for your team",
+   "description": "Register for our next tournament or league, or book training and practice time at our venue. Send your team details and we will confirm your place.",
+   "thanks": "Thanks for registering. We will confirm your place, rules and schedule [within 2 working days]. Check your inbox for the check-in time and what each player needs to bring.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Play competitive matches on a schedule you can trust",
+     "text": "For teams and players looking for organised tournaments, leagues and practice. Register now and get rules, dates and check-in details sent to you.",
+     "button": "Register my team"
+    },
+    {
+     "type": "text",
+     "heading": "Organised play is harder to find than it should be",
+     "text": "Online brackets get cancelled, matches start late, and disputes go nowhere. Your team prepares for a slot that never happens.\n\nAnd finding a venue with decent setups and low latency for practice is guesswork."
+    },
+    {
+     "type": "features",
+     "heading": "Why teams play with us",
+     "items": [
+      {
+       "title": "Published schedule and rules",
+       "text": "Brackets, match times and rules shared before registration closes."
+      },
+      {
+       "title": "Admins on hand",
+       "text": "Match disputes and technical issues handled by [your admin team] during play."
+      },
+      {
+       "title": "Venue setups for practice",
+       "text": "Book [your setup details] for scrims and team training."
+      },
+      {
+       "title": "Leagues for every level",
+       "text": "Divisions for [your skill levels] so your matches are competitive."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Register",
+       "text": "Send team name, game, players and your preferred division."
+      },
+      {
+       "title": "Get confirmation",
+       "text": "We confirm your slot with rules, schedule and check-in time."
+      },
+      {
+       "title": "Play",
+       "text": "Check in, play your matches and follow the bracket live."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Teams and events",
+     "text": "Add photos or clips from past events, the games you run, and 2-3 short quotes from team captains with their team name.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much is the entry fee?",
+       "text": "Entry is [your entry fee] per [team or player]. [Any prize details, if you offer them]."
+      },
+      {
+       "title": "Which games do you run?",
+       "text": "We currently run [your game titles]."
+      },
+      {
+       "title": "Are there age limits?",
+       "text": "Players must be [your age policy]. Under-18s need [your guardian consent process]."
+      },
+      {
+       "title": "Can we change our roster?",
+       "text": "Roster changes are allowed until [your roster lock rule]."
+      },
+      {
+       "title": "What if we cannot make a match?",
+       "text": "Our policy for no-shows and reschedules is [your policy], shared with the rules."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Register now, confirm later",
+     "text": "Registering holds your interest. We confirm [within 2 working days] before any payment.",
+     "button": "Register my team"
+    },
+    {
+     "type": "form",
+     "heading": "Register your team",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Register my team",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.digital_interactive_entertainment.photography": [
+  {
+   "key": "check_date",
+   "goal": "Check availability for your shoot",
+   "title": "Photography for weddings, portraits, products and events",
+   "description": "Tell us your date and what you need photographed. We will confirm availability and send a package that fits.",
+   "thanks": "Thanks. We will check the date and reply [within 1 working day] with availability and packages. If your date is open, we can hold it for [your hold period] while you decide.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Photos you will be glad you have, years from now",
+     "text": "For couples, families, brands and event organisers. Check if your date is free and get a package with no obligation.",
+     "button": "Check my date"
+    },
+    {
+     "type": "text",
+     "heading": "Bad photos cannot be retaken",
+     "text": "The day happens once. A photographer who misses key moments, or delivers months late, leaves you with nothing to fix it.\n\nPackages are confusing too: hours, edits, albums and extras that are hard to compare."
+    },
+    {
+     "type": "features",
+     "heading": "What you can count on",
+     "items": [
+      {
+       "title": "A plan before the shoot",
+       "text": "We agree a shot list and timings so the moments that matter are covered."
+      },
+      {
+       "title": "Clear packages",
+       "text": "Hours, number of edited images and delivery time written down upfront."
+      },
+      {
+       "title": "A delivery date you know",
+       "text": "Edited images delivered within [your delivery time] through a private online gallery."
+      },
+      {
+       "title": "Directing that feels natural",
+       "text": "Gentle direction so you look relaxed, not posed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Check your date",
+       "text": "Send your date, location and the kind of shoot."
+      },
+      {
+       "title": "Plan the shoot",
+       "text": "We agree a package, shot list and timings."
+      },
+      {
+       "title": "Get your photos",
+       "text": "After the shoot, your edited gallery arrives by the agreed date."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Recent shoots",
+     "text": "Add a gallery from 3-4 recent shoots and 2-3 short quotes from clients with first name and the type of shoot, plus your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a shoot cost?",
+       "text": "Packages start from [your starting price]. You get a written quote before booking."
+      },
+      {
+       "title": "Do you travel?",
+       "text": "We cover [your area], and travel further for [your travel terms]."
+      },
+      {
+       "title": "How many photos will we get?",
+       "text": "It depends on the package and length. We give a guide range in your quote."
+      },
+      {
+       "title": "How do I secure the date?",
+       "text": "A booking fee of [your deposit terms] holds the date."
+      },
+      {
+       "title": "What if we need to reschedule?",
+       "text": "We will move the date where we can, under [your reschedule policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Checking a date is free",
+     "text": "No obligation. We reply [within 1 working day] and can hold the date while you decide.",
+     "button": "Check my date"
+    },
+    {
+     "type": "form",
+     "heading": "Check your date",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check my date",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.digital_interactive_entertainment.video_games": [
+  {
+   "key": "request_dev_quote",
+   "goal": "Request a game development quote",
+   "title": "Game development and co-development for studios and brands",
+   "description": "Need a game prototype, extra developers for your title, or a branded game? Send your brief and get a scoped quote with milestones.",
+   "thanks": "Thanks. A producer will review your brief and reply [within 2 working days]. If you have a design document, build or pitch deck, have it ready for the call.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Ship your game on a plan you can trust",
+     "text": "For studios needing co-development, and brands commissioning a game. Get a milestone-based quote, with no obligation.",
+     "button": "Get my game quote"
+    },
+    {
+     "type": "text",
+     "heading": "Game projects slip when scope is vague",
+     "text": "Features creep, milestones move, and you only see progress at the end. Outsourcing art or code adds a team you cannot see into.\n\nFor brands, it is hard to know what a game should cost, or whether it will actually be played."
+    },
+    {
+     "type": "features",
+     "heading": "How we work on your game",
+     "items": [
+      {
+       "title": "Milestones with playable builds",
+       "text": "Each milestone ends with a build you can play and review."
+      },
+      {
+       "title": "Scope agreed in writing",
+       "text": "Features listed per milestone, so changes are visible and priced."
+      },
+      {
+       "title": "Fits into your pipeline",
+       "text": "We work in [your engines and tools] and follow your repository and review process."
+      },
+      {
+       "title": "Planned for the platforms you need",
+       "text": "Builds for [your supported platforms], including store submission support if agreed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your brief",
+       "text": "Genre, platforms, current stage, timing and budget range."
+      },
+      {
+       "title": "Scope and quote",
+       "text": "We break the work into milestones with deliverables and costs."
+      },
+      {
+       "title": "Build and review",
+       "text": "Development with playable builds at each milestone through to launch."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Games we have worked on",
+     "text": "Add titles you have shipped or supported (with permission), store links and a short quote from a studio or brand contact with their role.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a game cost?",
+       "text": "It depends on scope and platforms. Projects usually start from [your starting price]."
+      },
+      {
+       "title": "How long does development take?",
+       "text": "A prototype can take [your prototype timeframe]. Full projects are scoped by milestone."
+      },
+      {
+       "title": "Who owns the code and assets?",
+       "text": "Ownership is set in the contract. [Your standard IP terms]."
+      },
+      {
+       "title": "Can you join an existing project?",
+       "text": "Yes. We regularly add art, code or QA capacity to existing teams."
+      },
+      {
+       "title": "Do you sign an NDA?",
+       "text": "Yes, before you share confidential material."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A scoped quote before any commitment",
+     "text": "We reply [within 2 working days] and can sign an NDA first.",
+     "button": "Get my game quote"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your game",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my game quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.film_music_performing_arts.comedy": [
+  {
+   "key": "book_comedian",
+   "goal": "Book a comedian or comedy night",
+   "title": "Book stand-up comedy for your venue, party or company event",
+   "description": "Comedians and hosted comedy nights for pubs, venues, private parties and corporate events, matched to your audience. Send your date for a quote.",
+   "thanks": "Thanks. We will check comedians available for your date and reply [within 1 working day] with options and a quote. Let us know your audience and any topics to avoid.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A night that has the whole room laughing",
+     "text": "For venues, party hosts and event planners. Tell us your date and audience and get a quote for the right act.",
+     "button": "Get my comedy quote"
+    },
+    {
+     "type": "text",
+     "heading": "The wrong comedian can ruin a good night",
+     "text": "Some acts are too edgy for a work crowd. Others fall flat with a pub audience. You only find out once they are on stage.\n\nAnd booking acts yourself means chasing agents, riders and last-minute dropouts."
+    },
+    {
+     "type": "features",
+     "heading": "Why bookers come to us",
+     "items": [
+      {
+       "title": "Acts matched to your crowd",
+       "text": "Clean sets for company events, sharper sets for late shows, as you choose."
+      },
+      {
+       "title": "A full night, if you want it",
+       "text": "A host, support acts and headliner booked and timed together."
+      },
+      {
+       "title": "Backup if an act drops out",
+       "text": "We line up a replacement so the show goes on."
+      },
+      {
+       "title": "Simple logistics",
+       "text": "We confirm timings, sound needs and stage setup with your venue."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your date",
+       "text": "Venue or event, audience size and the tone you want."
+      },
+      {
+       "title": "Pick your act",
+       "text": "We send options and a quote."
+      },
+      {
+       "title": "Showtime",
+       "text": "The comedian arrives, sets up and performs to the agreed timings."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Shows we have booked",
+     "text": "Add short clips of acts you book, venues or event types you have worked with, and a quote from an organiser with their role.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a comedian cost?",
+       "text": "Fees depend on the act and the length of set. Prices start from [your starting price]."
+      },
+      {
+       "title": "Can you guarantee a clean set?",
+       "text": "We brief acts on your audience and topics to avoid, and book comedians experienced with that crowd."
+      },
+      {
+       "title": "Do I need sound equipment?",
+       "text": "Usually a microphone and speaker. We can supply [your equipment option]."
+      },
+      {
+       "title": "How far in advance should I book?",
+       "text": "[Your recommended lead time] is best, but ask for short-notice dates."
+      },
+      {
+       "title": "What if I need to cancel?",
+       "text": "Our cancellation terms are [your terms], set out with the booking."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get options before you commit",
+     "text": "The quote is free. We reply [within 1 working day].",
+     "button": "Get my comedy quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a comedy quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my comedy quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.film_music_performing_arts.concert_promotion": [
+  {
+   "key": "pitch_show",
+   "goal": "Pitch a show or book a date",
+   "title": "Concert promotion for touring artists and venues",
+   "description": "Artists, agents and venues: pitch a show or request a date. We handle ticketing, marketing and settlement on the night.",
+   "thanks": "Thanks. We will look at the artist, routing and dates and reply [within 3 working days]. If it fits our calendar, we will propose a venue, deal outline and on-sale plan.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A full room on the night, and a clean settlement after",
+     "text": "For artists, agents and venues looking for a promoter. Send the show and get a deal outline with no obligation.",
+     "button": "Pitch my show"
+    },
+    {
+     "type": "text",
+     "heading": "A show can lose money long before doors open",
+     "text": "Tickets go on sale late, marketing starts too slowly, and a strong act plays to a half-empty room.\n\nThen settlement is unclear, with costs you never saw coming deducted from the door."
+    },
+    {
+     "type": "features",
+     "heading": "What we bring to a show",
+     "items": [
+      {
+       "title": "An on-sale and marketing plan",
+       "text": "Announce, on-sale and push dates planned from the day the deal is agreed."
+      },
+      {
+       "title": "The right room",
+       "text": "We match the act to venues in [your territory] that fit the expected draw."
+      },
+      {
+       "title": "Transparent settlement",
+       "text": "Costs agreed upfront and a written settlement sheet on the night."
+      },
+      {
+       "title": "Production and hospitality handled",
+       "text": "We advance the show with the venue, crew and tour manager."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the show",
+       "text": "Artist, preferred dates, routing and expected capacity."
+      },
+      {
+       "title": "Deal outline",
+       "text": "We propose a venue, ticket price, deal terms and on-sale plan."
+      },
+      {
+       "title": "Show night",
+       "text": "We run marketing, advance the show and settle on the night."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Shows we have promoted",
+     "text": "Add a list of recent shows with artist names and venues (with permission), photos from the night and a quote from an agent or artist manager.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What kind of deals do you offer?",
+       "text": "We work on [your deal types, e.g. guarantee, door split or versus deals], agreed show by show."
+      },
+      {
+       "title": "Which venues do you use?",
+       "text": "We promote mainly at [your venues or territory]."
+      },
+      {
+       "title": "How are tickets sold?",
+       "text": "Through [your ticketing partner], with sales reports shared [your reporting frequency]."
+      },
+      {
+       "title": "What if sales are slow?",
+       "text": "We share weekly numbers and adjust marketing early, together with you."
+      },
+      {
+       "title": "Do you work with new artists?",
+       "text": "Yes, where the draw and timing make sense. Tell us honestly where the artist is."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Pitching is free",
+     "text": "No obligation. We reply [within 3 working days], even if the date does not work.",
+     "button": "Pitch my show"
+    },
+    {
+     "type": "form",
+     "heading": "Pitch your show",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Pitch my show",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.film_music_performing_arts.dance": [
+  {
+   "key": "book_trial_class",
+   "goal": "Book a trial dance class",
+   "title": "Dance classes for adults and children, starting with a trial class",
+   "description": "Ballet, contemporary, street and more, in classes grouped by age and level. Book a trial class and see if it suits you or your child.",
+   "thanks": "Thanks. We will reply [within 1 working day] with a class that fits the age and level you mentioned, the time, and what to wear. Arrive [10 minutes] early so we can say hello.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Feel confident moving, even if you have never danced",
+     "text": "For complete beginners, returning dancers and children of all ages. Book a trial class first, with nothing to sign up for.",
+     "button": "Book my trial class"
+    },
+    {
+     "type": "text",
+     "heading": "Starting dance can feel daunting",
+     "text": "You worry you will be the only beginner, or that the class will move too fast. For children, finding the right level and a teacher who keeps them keen is hard.\n\nAnd many schools want a full term paid before you even know if you like it."
+    },
+    {
+     "type": "features",
+     "heading": "Why dancers stay",
+     "items": [
+      {
+       "title": "Classes by level",
+       "text": "Beginner, improver and advanced classes, so you dance with people at your stage."
+      },
+      {
+       "title": "Try before you commit",
+       "text": "A trial class first, then choose a term or pay as you go if offered."
+      },
+      {
+       "title": "Exams and shows, if you want them",
+       "text": "Optional [your exam board, if any] grades and an end-of-term show."
+      },
+      {
+       "title": "A timetable for busy weeks",
+       "text": "Evening and weekend classes for [your age groups]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a trial",
+       "text": "Tell us the style, age and experience level."
+      },
+      {
+       "title": "Come to class",
+       "text": "Join a class at the right level and meet the teacher."
+      },
+      {
+       "title": "Choose your plan",
+       "text": "If you enjoy it, pick a term or class pass."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Our dancers",
+     "text": "Add photos from classes and shows (with permission), and 2-3 quotes from students or parents with first name, plus your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much are classes?",
+       "text": "Classes cost [your class prices]. The trial class is [your trial price]."
+      },
+      {
+       "title": "What should I wear?",
+       "text": "Comfortable clothes you can move in. We will tell you about shoes for your style."
+      },
+      {
+       "title": "What ages do you teach?",
+       "text": "We teach from [your youngest age] to adults."
+      },
+      {
+       "title": "Can parents watch?",
+       "text": "[Your viewing policy, e.g. watch weeks each term]."
+      },
+      {
+       "title": "What if we miss a class?",
+       "text": "[Your make-up class policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try one class first",
+     "text": "No term fee to start. We reply [within 1 working day] with your class details.",
+     "button": "Book my trial class"
+    },
+    {
+     "type": "form",
+     "heading": "Book your trial class",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my trial class",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.film_music_performing_arts.film_and_cinema": [
+  {
+   "key": "book_screening",
+   "goal": "Book a private screening or event",
+   "title": "Private screenings, cinema hire and film events",
+   "description": "Hire the cinema for a private screening, party, company event or premiere. Tell us your date and guests, and get a package quote.",
+   "thanks": "Thanks. We will check screen availability and reply [within 1 working day] with options for film, food and drink and timings. For premieres or film festivals, we will ask a few more questions about your technical needs.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your own big-screen night, for your guests only",
+     "text": "For birthdays, company events, film clubs and filmmakers. Get a quote for a private screening, with no obligation.",
+     "button": "Get my screening quote"
+    },
+    {
+     "type": "text",
+     "heading": "Watching together should feel special",
+     "text": "Booking a group into a public showing means split seats, adverts and strangers. A function room with a projector is not the same as a real cinema.\n\nFilmmakers face a different problem: finding a screen that plays their format properly for a premiere."
+    },
+    {
+     "type": "features",
+     "heading": "What a private screening includes",
+     "items": [
+      {
+       "title": "The whole screen to yourselves",
+       "text": "Your guests, your film, your start time."
+      },
+      {
+       "title": "Food and drink packages",
+       "text": "Popcorn, drinks or catering added to suit the occasion."
+      },
+      {
+       "title": "Your own content on screen",
+       "text": "Play a licensed film, your own film, slides or a welcome message."
+      },
+      {
+       "title": "Premiere-ready projection",
+       "text": "We test your files in advance in [your supported formats]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your request",
+       "text": "Date, guest numbers and what you would like to show."
+      },
+      {
+       "title": "Pick a package",
+       "text": "We send options for film, food and drink and timings."
+      },
+      {
+       "title": "Enjoy the screening",
+       "text": "Your guests arrive, settle in and the film starts on time."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Events we have hosted",
+     "text": "Add photos from past private events and premieres, and 2-3 quotes from hosts with first name and the type of event.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a private screening cost?",
+       "text": "Hire starts from [your starting price], depending on screen, time and packages."
+      },
+      {
+       "title": "Can we choose any film?",
+       "text": "Most films can be shown with a licence we arrange. We will confirm your choice."
+      },
+      {
+       "title": "How many guests can we bring?",
+       "text": "Our screens hold [your capacity range]."
+      },
+      {
+       "title": "Can we bring our own film?",
+       "text": "Yes. Send the file early so we can test it."
+      },
+      {
+       "title": "What if we need to change the date?",
+       "text": "We will move it where possible under [your change policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote costs nothing",
+     "text": "We reply [within 1 working day] with dates and prices.",
+     "button": "Get my screening quote"
+    },
+    {
+     "type": "form",
+     "heading": "Plan your screening",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my screening quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.film_music_performing_arts.live_music": [
+  {
+   "key": "check_band_availability",
+   "goal": "Check band availability",
+   "title": "Live music for weddings, parties and corporate events",
+   "description": "Book a live band, duo or solo musician for your event. Send your date and we will check availability and send a quote.",
+   "thanks": "Thanks. We will check availability for your date and reply [within 1 working day] with line-up options, set lengths and a quote. Send any must-play songs or a first-dance request when you are ready.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A packed dance floor from the first song to the last",
+     "text": "For couples, party hosts and event planners. Check if your date is free and get a quote, with no obligation.",
+     "button": "Check my date"
+    },
+    {
+     "type": "text",
+     "heading": "The band can make or break the night",
+     "text": "You hear a great demo video, then on the night the sound is too loud for the room, the setlist is wrong for your guests, and breaks run long.\n\nAnd questions about power, set times and song requests go unanswered until the last week."
+    },
+    {
+     "type": "features",
+     "heading": "What you get with us",
+     "items": [
+      {
+       "title": "A setlist for your guests",
+       "text": "We build sets around your crowd and add your must-play songs."
+      },
+      {
+       "title": "Sound sized to your venue",
+       "text": "Volume and equipment planned for your room and any venue limits."
+      },
+      {
+       "title": "Music between sets",
+       "text": "A playlist or DJ cover between sets so the energy does not drop."
+      },
+      {
+       "title": "Everything confirmed early",
+       "text": "Arrival, set times, power and space agreed with you and your venue."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Check your date",
+       "text": "Send date, venue and type of event."
+      },
+      {
+       "title": "Plan the music",
+       "text": "Choose your line-up, set times and requests."
+      },
+      {
+       "title": "Enjoy the night",
+       "text": "We arrive, set up quietly and play to the agreed timings."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Hear us play",
+     "text": "Add a live video (not just a studio demo), photos from real events, and 2-3 quotes from couples or organisers with first name and venue.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a band cost?",
+       "text": "Prices start from [your starting price], depending on line-up, date and travel."
+      },
+      {
+       "title": "Can you learn a song for us?",
+       "text": "Yes, usually. Ask early, as [your learn-a-song terms] may apply."
+      },
+      {
+       "title": "How much space do you need?",
+       "text": "Around [your space requirement] and [your power requirement]."
+      },
+      {
+       "title": "Do you travel?",
+       "text": "We play across [your area], with travel quoted for further away."
+      },
+      {
+       "title": "How do we secure the date?",
+       "text": "A deposit of [your deposit terms] confirms the booking."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Checking is free and quick",
+     "text": "We reply [within 1 working day] and can hold your date while you decide.",
+     "button": "Check my date"
+    },
+    {
+     "type": "form",
+     "heading": "Check your date",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Check my date",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.film_music_performing_arts.music_publishing": [
+  {
+   "key": "submit_catalogue",
+   "goal": "Submit your catalogue for review",
+   "title": "Music publishing and royalty collection for songwriters",
+   "description": "Songwriters and composers: make sure your songs are registered and earning everywhere they are played. Submit your catalogue for a review.",
+   "thanks": "Thanks. We will review your catalogue and registrations and reply [within 5 working days]. If we see royalties that may be missing or opportunities for sync, we will explain them on a call.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get paid every time your songs are played",
+     "text": "For songwriters and composers with released music. Submit your catalogue for a no-obligation review of registrations and royalties.",
+     "button": "Submit my catalogue"
+    },
+    {
+     "type": "text",
+     "heading": "Your songs may be earning money you never see",
+     "text": "Songs get played on radio, streamed or used in videos, but registrations are incomplete or wrong, so royalties sit unclaimed.\n\nAnd statements arrive in formats that are impossible to check."
+    },
+    {
+     "type": "features",
+     "heading": "What a publisher does for you",
+     "items": [
+      {
+       "title": "Registrations done properly",
+       "text": "Works and splits registered with [your collection societies] so royalties can find you."
+      },
+      {
+       "title": "Royalties collected worldwide",
+       "text": "Collection through [your network of sub-publishers or partners]."
+      },
+      {
+       "title": "Statements you can read",
+       "text": "Clear statements showing where your income came from."
+      },
+      {
+       "title": "Sync pitching",
+       "text": "We pitch suitable songs for film, TV, ads and games."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Submit your catalogue",
+       "text": "Song titles, writers, splits and release links."
+      },
+      {
+       "title": "Review call",
+       "text": "We show you what we found and how we would work."
+      },
+      {
+       "title": "Agreement and registration",
+       "text": "If we work together, we register and start collecting."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Writers we publish",
+     "text": "Add writers you publish (with permission), a few placements or releases, and a short quote from a writer with their name.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a publisher take?",
+       "text": "Our share is [your publishing share], explained before you sign."
+      },
+      {
+       "title": "Do I give up my copyright?",
+       "text": "[Your deal type, e.g. admin deal where you keep ownership]. We explain the difference clearly."
+      },
+      {
+       "title": "How long is the deal?",
+       "text": "Our term is [your term], with [your retention period] after."
+      },
+      {
+       "title": "Do I need released songs?",
+       "text": "It helps, but tell us about unreleased work too."
+      },
+      {
+       "title": "Can I sign with you if I have a label?",
+       "text": "Usually yes. Labels and publishers handle different rights."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A review costs you nothing",
+     "text": "Your details are kept private. We reply [within 5 working days].",
+     "button": "Submit my catalogue"
+    },
+    {
+     "type": "form",
+     "heading": "Submit your catalogue",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Submit my catalogue",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.film_music_performing_arts.music_recording": [
+  {
+   "key": "book_studio_session",
+   "goal": "Book a studio session",
+   "title": "Recording studio sessions with an engineer, for artists and bands",
+   "description": "Record, mix or master in a treated studio with an engineer at the desk. Tell us what you are working on and book your session.",
+   "thanks": "Thanks. We will check availability and reply [within 1 working day] with session times and rates. Send demos or references so the engineer can prepare before you arrive.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Leave the studio with a track that sounds finished",
+     "text": "For artists, bands and podcasters ready to record. Book a session with an engineer, and check rates before you commit.",
+     "button": "Book my session"
+    },
+    {
+     "type": "text",
+     "heading": "Home recordings only go so far",
+     "text": "You can hear what the song should sound like, but the room, the gear and the mix are not getting there.\n\nThen you book a studio and lose half the session to setup and guesswork."
+    },
+    {
+     "type": "features",
+     "heading": "Why artists record here",
+     "items": [
+      {
+       "title": "An engineer who prepares",
+       "text": "We listen to your demos first, so setup is quick and time goes on takes."
+      },
+      {
+       "title": "Rooms for full bands",
+       "text": "Space and mics for [your room setup], with live and overdub recording."
+      },
+      {
+       "title": "Mixing and mastering in-house",
+       "text": "Finish the track here, with [your revision rounds] mix revisions."
+      },
+      {
+       "title": "Files you own",
+       "text": "Session files and stems handed over at the end."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a session",
+       "text": "Tell us what you are recording and preferred dates."
+      },
+      {
+       "title": "Prepare",
+       "text": "Send demos and references so we set up for your sound."
+      },
+      {
+       "title": "Record and finish",
+       "text": "Track, mix and master, then take home your files."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Recorded here",
+     "text": "Add streaming links to tracks recorded here (with permission), photos of the rooms, and quotes from artists with their artist name.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What are your rates?",
+       "text": "Sessions start from [your hourly or day rate], with an engineer included."
+      },
+      {
+       "title": "How long does a song take?",
+       "text": "Typically [your typical recording time] to record, plus mixing time."
+      },
+      {
+       "title": "Do I need to bring instruments?",
+       "text": "Bring your own if you like. We have [your backline list]."
+      },
+      {
+       "title": "Can I just book mixing?",
+       "text": "Yes. Send your stems and we will quote."
+      },
+      {
+       "title": "What is your cancellation policy?",
+       "text": "[Your cancellation policy], so please let us know early."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask about dates, no commitment",
+     "text": "We reply [within 1 working day] with times and rates.",
+     "button": "Book my session"
+    },
+    {
+     "type": "form",
+     "heading": "Book your studio session",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my session",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.film_music_performing_arts.performing_arts": [
+  {
+   "key": "book_performance",
+   "goal": "Book a performance for your event",
+   "title": "Performers for festivals, events and private occasions",
+   "description": "Book dancers, circus and street performers, actors or musicians for your festival, launch or celebration. Send your brief for a quote.",
+   "thanks": "Thanks. We will read your brief and reply [within 2 working days] with performer options, timings and a quote. Share your venue, audience and any theme so we can tailor the act.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "An event your guests remember because of what they saw",
+     "text": "For festivals, venues, brands and private hosts. Get a performance quote for your event, with no obligation.",
+     "button": "Get my performance quote"
+    },
+    {
+     "type": "text",
+     "heading": "Booking performers is full of unknowns",
+     "text": "Will the act suit your audience? Does the venue have the space, height or power they need? What happens if it rains?\n\nAnd you are often dealing with several performers separately, each with their own terms."
+    },
+    {
+     "type": "features",
+     "heading": "What we arrange",
+     "items": [
+      {
+       "title": "Acts matched to your brief",
+       "text": "Walkabout, stage or interactive acts chosen for your audience and theme."
+      },
+      {
+       "title": "Technical needs checked",
+       "text": "Space, rigging, floor and power confirmed with your venue."
+      },
+      {
+       "title": "Weather and backup plans",
+       "text": "Indoor alternatives or adjusted acts if conditions change outdoors."
+      },
+      {
+       "title": "One contract for everyone",
+       "text": "We book all performers under one agreement."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your brief",
+       "text": "Event, date, audience and theme."
+      },
+      {
+       "title": "Choose your acts",
+       "text": "We send options, timings and a quote."
+      },
+      {
+       "title": "Showtime",
+       "text": "Performers arrive, set up and perform to your schedule."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Performances we have delivered",
+     "text": "Add photos and video from past performances, event types and a quote from an organiser with their role.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a performer cost?",
+       "text": "Fees start from [your starting price], depending on the act, duration and travel."
+      },
+      {
+       "title": "Do performers have insurance?",
+       "text": "Performers carry [your insurance details]. Ask and we will share documents."
+      },
+      {
+       "title": "How long do performances last?",
+       "text": "Typical sets are [your typical set length], arranged around your event."
+      },
+      {
+       "title": "Can acts be tailored to our theme?",
+       "text": "Often yes, including costume and content."
+      },
+      {
+       "title": "What if we cancel?",
+       "text": "Our terms are [your cancellation terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get ideas and a price first",
+     "text": "No obligation. We reply [within 2 working days].",
+     "button": "Get my performance quote"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your event",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my performance quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.film_music_performing_arts.television_and_streaming": [
+  {
+   "key": "pitch_production",
+   "goal": "Request a production call",
+   "title": "TV and streaming production for broadcasters, platforms and brands",
+   "description": "Commissioners, platforms and brands: develop and produce a series, documentary or branded show. Book a production call to discuss your idea.",
+   "thanks": "Thanks. A producer will read your note and reply [within 3 working days] to set up a call. Share any format, budget range and delivery deadline you have.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your series delivered on budget and ready for broadcast",
+     "text": "For broadcasters, streaming platforms and brands commissioning shows. Start with a production call, no obligation.",
+     "button": "Book my production call"
+    },
+    {
+     "type": "text",
+     "heading": "Commissioning a show carries real risk",
+     "text": "Budgets drift, schedules slip and the cut you see is far from the pitch. Delivery specs get missed and the show fails QC.\n\nFor brands, it is hard to find a team who can make something people want to watch, not an advert."
+    },
+    {
+     "type": "features",
+     "heading": "How we produce",
+     "items": [
+      {
+       "title": "Budget and schedule upfront",
+       "text": "A line-by-line budget and shooting schedule agreed before production."
+      },
+      {
+       "title": "Regular cut reviews",
+       "text": "You see assemblies and rough cuts with time to give notes."
+      },
+      {
+       "title": "Broadcast-ready delivery",
+       "text": "Files, captions and paperwork to [your delivery specs]."
+      },
+      {
+       "title": "Rights cleared",
+       "text": "Music, archive and contributor releases tracked and handed over."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a call",
+       "text": "Tell us the idea, format and audience."
+      },
+      {
+       "title": "Development and budget",
+       "text": "We develop the treatment, budget and schedule."
+      },
+      {
+       "title": "Production and delivery",
+       "text": "Shoot, edit and deliver to spec."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Our productions",
+     "text": "Add titles you have produced with broadcaster or platform names (with permission), clips, and a quote from a commissioner with their role.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What budgets do you work with?",
+       "text": "Productions range from [your budget range]."
+      },
+      {
+       "title": "Do you develop original ideas?",
+       "text": "Yes. We also produce formats you own."
+      },
+      {
+       "title": "Who owns the show?",
+       "text": "Rights are agreed in the production contract."
+      },
+      {
+       "title": "Can you deliver internationally?",
+       "text": "We deliver to [your delivery standards and territories]."
+      },
+      {
+       "title": "How long does a series take?",
+       "text": "Typically [your typical production timeline] from green light to delivery."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A first call, no commitment",
+     "text": "We can sign an NDA before you share ideas. We reply [within 3 working days].",
+     "button": "Book my production call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a production call",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my production call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.film_music_performing_arts.theatre": [
+  {
+   "key": "book_group_tickets",
+   "goal": "Book tickets or group seats",
+   "title": "Theatre tickets, group bookings and private hire",
+   "description": "Book seats for our current show, reserve group tickets, or ask about hiring the theatre. Send your request and we will confirm seats.",
+   "thanks": "Thanks. We will confirm your seats or group booking [within 1 working day]. For group bookings, we will include any group rate and the arrival information for your party.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Great seats for the show you have been waiting to see",
+     "text": "For theatre lovers, school groups, clubs and companies. Request seats or a group booking, and we will confirm the details.",
+     "button": "Request my seats"
+    },
+    {
+     "type": "text",
+     "heading": "Booking for a group is harder than it should be",
+     "text": "Online seat maps do not handle groups well, and you end up split across rows. Group rates are hidden and access questions go unanswered.\n\nFor one-off events, finding a theatre to hire takes weeks of emails."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Seats together",
+       "text": "We keep your group seated together where possible."
+      },
+      {
+       "title": "Group rates",
+       "text": "Rates for [your group size threshold] or more."
+      },
+      {
+       "title": "Access needs planned",
+       "text": "Wheelchair spaces, captioned and relaxed performances, where offered."
+      },
+      {
+       "title": "Pre-show options",
+       "text": "Food, drinks or a backstage talk for groups, where available."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your request",
+       "text": "Show, date, number of seats and any access needs."
+      },
+      {
+       "title": "Confirm your booking",
+       "text": "We confirm seats and price."
+      },
+      {
+       "title": "Enjoy the show",
+       "text": "Collect tickets and enjoy the performance."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Audience voices",
+     "text": "Add short quotes from audience members or group organisers with first name and town, and press quotes you have permission to use.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much are tickets?",
+       "text": "Prices range from [your price range]. Group rates are [your group rates]."
+      },
+      {
+       "title": "Is the show suitable for children?",
+       "text": "[Your age guidance for the current show]."
+      },
+      {
+       "title": "Is the theatre accessible?",
+       "text": "[Your access details]."
+      },
+      {
+       "title": "Can I exchange tickets?",
+       "text": "[Your exchange policy]."
+      },
+      {
+       "title": "Can we hire the theatre?",
+       "text": "Yes. Tell us about your event in the form and we will send availability."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Reserve with no obligation",
+     "text": "We confirm [within 1 working day] before you pay.",
+     "button": "Request my seats"
+    },
+    {
+     "type": "form",
+     "heading": "Request your seats",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Request my seats",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.publishing.books_and_literature": [
+  {
+   "key": "submit_manuscript",
+   "goal": "Submit your manuscript",
+   "title": "Submit your manuscript for editorial review",
+   "description": "Fiction and non-fiction writers: send your manuscript for a reading by our editors. We reply to every submission.",
+   "thanks": "Thanks for sending your manuscript. Our editors will read your submission and reply [within your response time, e.g. 8 weeks]. Please do not resend in the meantime.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your book read by editors who reply",
+     "text": "For fiction and non-fiction writers with a finished draft. Submit your synopsis and opening chapters for an editorial review.",
+     "button": "Submit my manuscript"
+    },
+    {
+     "type": "text",
+     "heading": "Writing the book was the easy part",
+     "text": "You send submissions and hear nothing back. You do not know if the book was read, or what to fix.\n\nAnd paid publishing offers make it hard to tell what is fair."
+    },
+    {
+     "type": "features",
+     "heading": "What happens with your book",
+     "items": [
+      {
+       "title": "Every submission read",
+       "text": "Each manuscript is read by an editor, not filtered by software."
+      },
+      {
+       "title": "A clear response",
+       "text": "You get a reply, even when the answer is no."
+      },
+      {
+       "title": "Editing and design included",
+       "text": "If we publish, [your publishing model and what it includes]."
+      },
+      {
+       "title": "Distribution",
+       "text": "Print and ebook distribution through [your distribution channels]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Submit",
+       "text": "Send a synopsis, opening chapters and a short bio."
+      },
+      {
+       "title": "Editorial review",
+       "text": "An editor reads and decides whether to request the full manuscript."
+      },
+      {
+       "title": "Offer",
+       "text": "If it is a fit, we discuss an offer and publishing plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Books we publish",
+     "text": "Add covers of titles you have published, with author names and a short quote from an author about working with you.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you charge to publish?",
+       "text": "[Your publishing model]. We explain all costs before you sign anything."
+      },
+      {
+       "title": "Which genres do you publish?",
+       "text": "We publish [your genres]."
+      },
+      {
+       "title": "Can I submit to other publishers?",
+       "text": "Yes, simultaneous submissions are fine. Let us know if you accept an offer."
+      },
+      {
+       "title": "Do you need an agent?",
+       "text": "No, we accept unagented submissions."
+      },
+      {
+       "title": "How long until I hear back?",
+       "text": "We aim to reply within [your response time]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Submission is free",
+     "text": "Your work stays yours and is only read by our editors.",
+     "button": "Submit my manuscript"
+    },
+    {
+     "type": "form",
+     "heading": "Submit your manuscript",
+     "fields": [
+      "name",
+      "email",
+      "message"
+     ],
+     "button": "Submit my manuscript",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.publishing.digital_publishing": [
+  {
+   "key": "request_demo",
+   "goal": "Request a digital publishing demo",
+   "title": "Turn your content into ebooks, digital magazines and paid newsletters",
+   "description": "Publishers and content teams: publish and sell digital editions across stores and your own site. Book a demo to see the workflow.",
+   "thanks": "Thanks. We will reply [within 1 working day] to book your demo. Tell us what you publish now and where you sell it, so we can show your workflow.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Publish once and reach readers on every screen",
+     "text": "For publishers, magazines and content teams going digital. Book a demo and see the full workflow, with no obligation.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Digital editions should not mean double work",
+     "text": "You produce for print, then rebuild everything for ebooks, apps and newsletters. Each channel has its own format and its own sales report.\n\nAnd subscription and paywall tools never connect to your content."
+    },
+    {
+     "type": "features",
+     "heading": "What digital publishing looks like here",
+     "items": [
+      {
+       "title": "One source, many formats",
+       "text": "Convert files into EPUB, digital editions and web articles from one master."
+      },
+      {
+       "title": "Sell through stores and your site",
+       "text": "Distribute to [your channels] and sell direct with subscriptions."
+      },
+      {
+       "title": "Sales in one report",
+       "text": "See revenue from every channel in one place."
+      },
+      {
+       "title": "Reader data you own",
+       "text": "Subscriber lists and reading data stay with you."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a demo",
+       "text": "Tell us what you publish and how."
+      },
+      {
+       "title": "See your workflow",
+       "text": "We show how your content moves from file to store."
+      },
+      {
+       "title": "Pilot",
+       "text": "Start with one title or issue before moving the rest."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Publishers using it",
+     "text": "Add logos of publishers you work with (with permission), a short case example and a quote from a publisher with their role.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "Pricing is [your pricing model]. We give a quote after the demo."
+      },
+      {
+       "title": "Can we keep our current tools?",
+       "text": "We work with [your integrations]."
+      },
+      {
+       "title": "How long does setup take?",
+       "text": "Usually [your setup timeframe]."
+      },
+      {
+       "title": "Who owns the content?",
+       "text": "You do. We only process it to publish."
+      },
+      {
+       "title": "Is there a contract?",
+       "text": "[Your contract terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A demo is just a look",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book your demo",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "entertainment_20.publishing.publishing": [
+  {
+   "key": "request_publishing_quote",
+   "goal": "Request a publishing quote",
+   "title": "Publishing services: editing, design, print and distribution",
+   "description": "Authors, companies and organisations: get your book, report or magazine edited, designed, printed and distributed. Request a quote.",
+   "thanks": "Thanks. We will review your project and reply [within 2 working days] with questions and a quote broken down by stage. Let us know your page count, format and deadline if you have them.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A professionally published book, report or magazine, on time",
+     "text": "For authors, companies and organisations with something to publish. Get a stage-by-stage quote with no obligation.",
+     "button": "Get my publishing quote"
+    },
+    {
+     "type": "text",
+     "heading": "Publishing has too many moving parts",
+     "text": "You need an editor, a designer, a printer and distribution, each with their own quotes and schedules.\n\nWhen one slips, the launch date moves, and costs are hard to compare."
+    },
+    {
+     "type": "features",
+     "heading": "What we handle",
+     "items": [
+      {
+       "title": "Editing and proofreading",
+       "text": "Structural and copy editing, plus proofreading before print."
+      },
+      {
+       "title": "Design and typesetting",
+       "text": "Cover and interior design suited to your audience and format."
+      },
+      {
+       "title": "Print and ebook",
+       "text": "Print runs or print on demand, plus ebook versions."
+      },
+      {
+       "title": "Distribution",
+       "text": "Listing with [your distribution channels] and ISBN support where needed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your project",
+       "text": "Type, length, format, deadline and quantity."
+      },
+      {
+       "title": "Quote and schedule",
+       "text": "A quote by stage and a production schedule."
+      },
+      {
+       "title": "Publish",
+       "text": "Edit, design, print and distribute to the agreed dates."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Titles we have published",
+     "text": "Add covers of projects you have published, with the client or author name (with permission), and a quote from one client with their role.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does publishing cost?",
+       "text": "It depends on length, format and print run. Projects start from [your starting price]."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Typically [your typical timeframe] from final manuscript to print."
+      },
+      {
+       "title": "Do I keep the rights?",
+       "text": "[Your rights terms]."
+      },
+      {
+       "title": "What print runs do you handle?",
+       "text": "From print on demand to [your largest run]."
+      },
+      {
+       "title": "Can you just do one stage?",
+       "text": "Yes, for example only editing or only design."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a quote before you decide",
+     "text": "No obligation. We reply [within 2 working days].",
+     "button": "Get my publishing quote"
+    },
+    {
+     "type": "form",
+     "heading": "Request your publishing quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my publishing quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

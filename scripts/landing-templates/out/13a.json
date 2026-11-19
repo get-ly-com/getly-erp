@@ -1,0 +1,4050 @@
+{
+ "healthcare_13.biotechnology_life_sciences.agricultural_biotechnology": [
+  {
+   "key": "request_trial_plan",
+   "goal": "Request a trait or field trial plan",
+   "title": "Trait development and field trials for seed and crop companies",
+   "description": "Plan trait, transformation or field trial work with one team from greenhouse to plot. Send your crop and target trait to get a scoped plan.",
+   "thanks": "Thanks. A scientist from [your team] will read your crop, trait and timeline, then reply [within 2 working days] with questions or a first scoped plan. Nothing starts until you approve the plan and cost.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your crop trait from greenhouse to field plots on time",
+     "text": "For seed companies, breeders and growers' groups that need trait work done. Tell us the crop and the trait, and we send a scoped plan before you commit to anything.",
+     "button": "Get my trial plan"
+    },
+    {
+     "type": "text",
+     "heading": "Why trait projects stall",
+     "text": "You lose a whole season when a construct fails late or greenhouse data does not hold up in the field. One missed planting window can push a launch back a year.\n\nYou also get passed between a lab, a greenhouse and a trial site that do not talk to each other, so data arrives in three formats and nobody owns the timeline."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when one team runs it",
+     "items": [
+      {
+       "title": "Planting windows planned backwards",
+       "text": "We build the schedule from your sowing date, so transformation and greenhouse work finish in time for the plot."
+      },
+      {
+       "title": "Early go or no-go calls",
+       "text": "Greenhouse screening rounds flag weak events before you spend a season on them."
+      },
+      {
+       "title": "One data format from lab to field",
+       "text": "Event IDs, genotypes and plot yields sit in one record you can export for your regulatory file."
+      },
+      {
+       "title": "Trial sites matched to your target region",
+       "text": "[your trial locations] chosen for the soils and climate your growers farm in."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your crop and trait",
+       "text": "Use the form to tell us the species, the trait and the season you are aiming for."
+      },
+      {
+       "title": "Review a scoped plan",
+       "text": "We reply with stages, decision points and a cost range for you to approve."
+      },
+      {
+       "title": "Track it to the plot",
+       "text": "You get regular event and plot reports until harvest data is in."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What other breeders say",
+     "text": "Add 1-2 short quotes from seed company or breeder clients, with role and crop, plus a summary of a past programme you are allowed to share.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a programme cost?",
+       "text": "It depends on the crop, the trait and how many events you need. We send a cost range with the plan, before any work starts. [your typical starting point]"
+      },
+      {
+       "title": "Which crops do you work with?",
+       "text": "[your crop list]. If yours is not listed, send it anyway and we will say honestly if it fits."
+      },
+      {
+       "title": "Who owns the events and data?",
+       "text": "Ownership is set out in the agreement you sign before work starts. [your standard IP terms]"
+      },
+      {
+       "title": "Do you handle regulatory permits?",
+       "text": "We can prepare the data your permit needs. Who files is agreed per project, based on [your countries]."
+      },
+      {
+       "title": "How long until field data?",
+       "text": "Usually [your typical timeline] from construct to first field season, depending on the crop cycle."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a plan before you commit a season",
+     "text": "Sending the form costs nothing and does not sign you up. You get a reply [within 2 working days] and a scoped plan you can take to your team.",
+     "button": "Get my trial plan"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us your crop and trait",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my trial plan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.biotechnology_life_sciences.bioinformatics": [
+  {
+   "key": "request_analysis_quote",
+   "goal": "Request an analysis quote",
+   "title": "Bioinformatics analysis for sequencing data, from raw reads to answers",
+   "description": "Send your sequencing data question and get a quote for analysis that ends in figures and plain explanations your team can use.",
+   "thanks": "Thanks. A bioinformatician will look at your data type and question, then reply [within 1 working day] to confirm scope, turnaround and a quote. You share files only after you agree.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Turn your sequencing files into results you can publish",
+     "text": "For labs and biotech teams sitting on RNA-seq, WGS or single-cell data without an analyst. Tell us your question and get a fixed-scope quote first.",
+     "button": "Get my analysis quote"
+    },
+    {
+     "type": "text",
+     "heading": "Data piling up, answers not",
+     "text": "You paid for the sequencing run, and now the FASTQ files sit on a drive while your one analyst is busy with three other projects.\n\nWhen analysis is outsourced, you often get a folder of plots with no methods, no code and no one to explain why a gene list changed between versions."
+    },
+    {
+     "type": "features",
+     "heading": "How the analysis works for you",
+     "items": [
+      {
+       "title": "A question first, then a pipeline",
+       "text": "We agree the biological question and comparisons before running anything, so results answer what you asked."
+      },
+      {
+       "title": "Methods you can paste into a paper",
+       "text": "Every delivery includes tool versions, parameters and a methods text draft."
+      },
+      {
+       "title": "Code you keep",
+       "text": "You receive the scripts or notebooks so your team can rerun or extend the work."
+      },
+      {
+       "title": "A call to walk through results",
+       "text": "We go through the figures with you and adjust once if the comparison needs changing."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Describe your data and question",
+       "text": "Use the form: data type, sample count and what you want to find out."
+      },
+      {
+       "title": "Approve the scope and quote",
+       "text": "We confirm the analysis plan, deliverables and turnaround in writing."
+      },
+      {
+       "title": "Get results and a walkthrough",
+       "text": "You receive figures, tables, methods and code, then a call to go through them."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show your past analyses",
+     "text": "Add 2-3 quotes from researchers or lab heads, with role and institution type, and links to papers that used your analysis if they are public.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is the price set?",
+       "text": "By data type, sample count and the number of comparisons. [your pricing approach] You get the figure before we start."
+      },
+      {
+       "title": "How do you handle sensitive or human data?",
+       "text": "Files go to [your secure storage], access is limited to the analyst on your project, and we follow [your data agreements]."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Typically [your turnaround] once the data and scope are confirmed."
+      },
+      {
+       "title": "Can you fix a previous analysis?",
+       "text": "Yes. Send what you have and we will say what can be reused and what needs to be rerun."
+      },
+      {
+       "title": "What if the result is not what we hoped?",
+       "text": "We report what the data shows. We can discuss extra analyses, but we will not tune results to a hypothesis."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide after the quote",
+     "text": "A quote is free and does not commit you. Expect a reply [within 1 working day]. You do not need to send any data until the scope is agreed.",
+     "button": "Get my analysis quote"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your data",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my analysis quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.biotechnology_life_sciences.biomanufacturing": [
+  {
+   "key": "request_production_quote",
+   "goal": "Request a production quote",
+   "title": "Contract biomanufacturing from process transfer to batch release",
+   "description": "Get a quote to produce your protein, enzyme or biologic at the scale you need. Tell us your molecule, expression system and target quantity.",
+   "thanks": "Thanks. Our process team will review your molecule and volume, then reply [within 2 working days] to book a technical call and send a first slot and cost estimate.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your batches made on schedule at the scale you need",
+     "text": "For biotech companies moving a process out of the lab. Tell us your molecule and quantity, and get a slot and cost estimate before you sign anything.",
+     "button": "Get my production quote"
+    },
+    {
+     "type": "text",
+     "heading": "Where scale-up goes wrong",
+     "text": "You wait months for a slot at a large manufacturer, then find your small batch is not a priority on their schedule.\n\nWhen the process does get transferred, yields drop at scale and you only learn why after the batch fails and the cost is already on your invoice."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from a smaller line",
+     "items": [
+      {
+       "title": "A slot sized to your batch",
+       "text": "Our [your bioreactor range] fits pilot and early clinical volumes, so you are not queued behind large runs."
+      },
+      {
+       "title": "Tech transfer with your scientists",
+       "text": "Your team joins the transfer runs and sees the data from each step."
+      },
+      {
+       "title": "Batch records you can audit",
+       "text": "Every batch comes with records, deviations and release data in one package."
+      },
+      {
+       "title": "Yield checks before full scale",
+       "text": "An engineering run tests the process at scale before your committed batch."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us the molecule and quantity",
+       "text": "Send expression system, current titre and target amount through the form."
+      },
+      {
+       "title": "Technical call and estimate",
+       "text": "We discuss the process and send a slot and cost estimate."
+      },
+      {
+       "title": "Transfer, run and release",
+       "text": "We transfer the process, run your batches and hand over the documentation."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for a production partner",
+     "text": "Add 1-2 quotes from biotech clients with role and product type, and the quality standards your site actually holds, listed as [your certifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a batch cost?",
+       "text": "It depends on scale, process steps and analytics. We send an estimate after the technical call."
+      },
+      {
+       "title": "How soon can you start?",
+       "text": "Current lead time is [your lead time]. We will tell you the first open slot in our reply."
+      },
+      {
+       "title": "Which expression systems do you run?",
+       "text": "[your systems, e.g. microbial, mammalian]. Ask if yours is different."
+      },
+      {
+       "title": "Who owns the process?",
+       "text": "You keep your process and IP. Terms are set in [your agreement]."
+      },
+      {
+       "title": "Can we visit the site?",
+       "text": "Yes, audits and visits can be arranged before you commit."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a slot and estimate with no commitment",
+     "text": "Asking costs nothing. You will hear back [within 2 working days] and can review the estimate with your team before deciding.",
+     "button": "Get my production quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a production slot and estimate",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my production quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.biotechnology_life_sciences.cell_therapy": [
+  {
+   "key": "book_partnering_call",
+   "goal": "Book a partnering call",
+   "title": "Cell therapy process development and manufacturing support",
+   "description": "Book a call about process development, analytics or manufacturing for your autologous or allogeneic cell therapy programme.",
+   "thanks": "Thanks. Someone from [your team] will reply [within 1 working day] to set a call time. Before the call we will send a short non-confidential questionnaire so the time is used well.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your cell therapy process ready for the clinic",
+     "text": "For cell therapy developers who need process, analytics or manufacturing support. Book a call to talk through your programme before any agreement.",
+     "button": "Book my call"
+    },
+    {
+     "type": "text",
+     "heading": "What slows cell therapy programmes",
+     "text": "You have a process that works on the bench, but it relies on open steps and one scientist's hands. That will not survive a move to the clinic.\n\nManufacturing slots for cell therapies are scarce, and when you do find one, comparability and release testing turn into months of extra work."
+    },
+    {
+     "type": "features",
+     "heading": "How we help your programme",
+     "items": [
+      {
+       "title": "Closed, repeatable processing",
+       "text": "We help move open manual steps to closed systems so runs can be repeated by any trained operator."
+      },
+      {
+       "title": "Release assays planned early",
+       "text": "Potency, identity and safety assays are designed alongside the process, not after it."
+      },
+      {
+       "title": "Chain of identity built in",
+       "text": "Patient or donor material is tracked through every step with [your tracking system]."
+      },
+      {
+       "title": "Clear transfer packages",
+       "text": "You get documentation your future manufacturer or regulator can follow."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the call",
+       "text": "Use the form to share your cell type and stage."
+      },
+      {
+       "title": "Talk through your programme",
+       "text": "We discuss gaps and what support fits, under confidentiality if needed."
+      },
+      {
+       "title": "Get a proposal",
+       "text": "You receive a scoped proposal with stages and decision points."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show your track record carefully",
+     "text": "Add 1-2 quotes from developer clients, with permission, and a list of the programme stages you have supported. Do not name clinical results.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What stage do you work with?",
+       "text": "[your stages, e.g. preclinical to early clinical]. Tell us where you are."
+      },
+      {
+       "title": "Is our information protected?",
+       "text": "We can sign a confidentiality agreement before you share anything detailed."
+      },
+      {
+       "title": "What does support cost?",
+       "text": "It depends on scope. We send a proposal with costs after the call."
+      },
+      {
+       "title": "Do you manufacture for clinical trials?",
+       "text": "[your manufacturing capability]. If not, we help prepare transfer to a partner."
+      },
+      {
+       "title": "How fast can you start?",
+       "text": "We will give you a realistic start window on the call."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call commits you to nothing",
+     "text": "We reply [within 1 working day]. Share as much or as little as you want before a confidentiality agreement is in place.",
+     "button": "Book my call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a call about your programme",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.biotechnology_life_sciences.gene_therapy": [
+  {
+   "key": "request_vector_quote",
+   "goal": "Request a vector quote",
+   "title": "Viral vector development and production for gene therapy programmes",
+   "description": "Get a quote for AAV or lentiviral vector work, from design and small lots to process development. Tell us the construct and the amount you need.",
+   "thanks": "Thanks. A vector scientist will review your serotype, construct and quantity, then reply [within 2 working days] with questions and a first quote and lead time.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get the vector lots your gene therapy studies need",
+     "text": "For gene therapy developers who need AAV or lentiviral vector made. Send your construct details and quantity and get a quote and lead time first.",
+     "button": "Get my vector quote"
+    },
+    {
+     "type": "text",
+     "heading": "Why vector supply holds you back",
+     "text": "You plan a study, then find vector lead times stretch longer than the study itself. Each delay pushes your next data readout and funding milestone.\n\nWhen lots do arrive, titres and full-to-empty ratios vary from batch to batch, so your results are hard to compare."
+    },
+    {
+     "type": "features",
+     "heading": "What you get with your lots",
+     "items": [
+      {
+       "title": "Lots matched to your study stage",
+       "text": "Research-grade or [your grades], sized for the study in front of you."
+      },
+      {
+       "title": "Titre and quality data in every lot",
+       "text": "Each delivery includes titre, purity and [your analytics] so you can compare batches."
+      },
+      {
+       "title": "Process notes for scale-up",
+       "text": "We record what we learn so the process can move to larger runs later."
+      },
+      {
+       "title": "A scientist you can reach",
+       "text": "One named contact answers questions about your construct and lots."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send construct and quantity",
+       "text": "Use the form: vector type, serotype, transgene size and amount."
+      },
+      {
+       "title": "Approve quote and lead time",
+       "text": "We confirm deliverables, analytics and dates in writing."
+      },
+      {
+       "title": "Receive lots with data",
+       "text": "Lots ship with their certificate of analysis and run notes."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Build trust with developers",
+     "text": "Add 1-2 quotes from gene therapy researchers with role and organisation type, and a short note on vector types you have produced.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a lot cost?",
+       "text": "It depends on vector type, scale and analytics. You get a quote before work starts."
+      },
+      {
+       "title": "What is the lead time?",
+       "text": "Currently [your lead time] for research lots. We confirm dates in the quote."
+      },
+      {
+       "title": "Which vectors do you make?",
+       "text": "[your vector types and serotypes]."
+      },
+      {
+       "title": "Is our construct confidential?",
+       "text": "Yes. We sign confidentiality terms before you share sequences."
+      },
+      {
+       "title": "Can you make material for clinical use?",
+       "text": "[your capability]. We will be clear about what grade we can supply."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a quote before you plan the study",
+     "text": "No commitment, no cost to ask. We reply [within 2 working days] so you can plan around a real date.",
+     "button": "Get my vector quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a vector quote and lead time",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my vector quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.biotechnology_life_sciences.genetic_engineering": [
+  {
+   "key": "request_cell_line_quote",
+   "goal": "Request a cell line or editing quote",
+   "title": "Gene editing and engineered cell lines made to your design",
+   "description": "Order knockouts, knock-ins and engineered cell lines or strains. Tell us the target and the edit, and get a quote with a clear validation plan.",
+   "thanks": "Thanks. A scientist will review your target, edit type and cell line, then reply [within 1 working day] with a design approach, validation plan and quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get the edited cell line you need, validated and ready to use",
+     "text": "For research teams that need knockouts, knock-ins or engineered strains. Send your target and edit, and get a design and quote before you order.",
+     "button": "Get my editing quote"
+    },
+    {
+     "type": "text",
+     "heading": "Edits that eat your time",
+     "text": "You spend months screening clones yourself, only to find the edit is mosaic or the line has drifted.\n\nWhen you buy a line in, it often arrives with a single gel picture as proof, and you have to revalidate it before you trust any result."
+    },
+    {
+     "type": "features",
+     "heading": "What comes with your line",
+     "items": [
+      {
+       "title": "Design agreed before cutting",
+       "text": "We share guide and donor designs for you to approve before work starts."
+      },
+      {
+       "title": "Validation you can show reviewers",
+       "text": "Sequencing of the edited locus and [your validation assays] for every clone delivered."
+      },
+      {
+       "title": "More than one clone",
+       "text": "You receive [your clone count] confirmed clones so you have backups."
+      },
+      {
+       "title": "Clear notes on off-target checks",
+       "text": "We tell you what was checked and what was not."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send target and edit",
+       "text": "Use the form to describe the gene, the edit and the parent line."
+      },
+      {
+       "title": "Approve design and quote",
+       "text": "We send guide design, validation plan, cost and timeline."
+      },
+      {
+       "title": "Receive validated clones",
+       "text": "Clones ship frozen with sequencing data and a short report."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show the work",
+     "text": "Add 2-3 quotes from researchers with role and lab type, and example validation reports with client details removed.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does an edit cost?",
+       "text": "It depends on the edit type and cell line. You get a quote before we start."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Typically [your timeline] from design approval to shipped clones."
+      },
+      {
+       "title": "What if the edit fails?",
+       "text": "We tell you early and agree next steps. [your policy on failed projects]"
+      },
+      {
+       "title": "Can you edit our own cell line?",
+       "text": "Yes, if it can be shipped and grown. Tell us the line in the form."
+      },
+      {
+       "title": "Do you work with microbes or plants?",
+       "text": "[your organism list]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask for a design before you commit",
+     "text": "Asking is free. We reply [within 1 working day] with a design idea you can review with your PI or team lead.",
+     "button": "Get my editing quote"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us your target and edit",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my editing quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.biotechnology_life_sciences.genomics": [
+  {
+   "key": "request_sequencing_quote",
+   "goal": "Request a sequencing quote",
+   "title": "Genomic sequencing services from sample to data",
+   "description": "Get a quote for whole genome, exome or targeted sequencing. Tell us sample type, count and the coverage you need.",
+   "thanks": "Thanks. We will check your sample type and count, then reply [within 1 working day] with a quote, sample submission guide and expected turnaround.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get clean sequencing data back when your project needs it",
+     "text": "For research groups and companies sending samples out for sequencing. Tell us your samples and coverage and get a quote and turnaround before shipping.",
+     "button": "Get my sequencing quote"
+    },
+    {
+     "type": "text",
+     "heading": "The usual sequencing headaches",
+     "text": "You ship samples and then hear nothing for weeks, only to learn some failed quality control at the start.\n\nOr the data comes back at lower coverage than you asked for, and re-running means another wait you did not plan for."
+    },
+    {
+     "type": "features",
+     "heading": "How we handle your samples",
+     "items": [
+      {
+       "title": "QC results before sequencing",
+       "text": "You see sample quality results and decide what goes forward before sequencing starts."
+      },
+      {
+       "title": "Coverage you agreed on",
+       "text": "We sequence to the coverage in your quote and report what was reached for each sample."
+      },
+      {
+       "title": "Updates at each stage",
+       "text": "You get a note when samples arrive, pass QC, run and ship."
+      },
+      {
+       "title": "Data delivered your way",
+       "text": "Files delivered via [your delivery method] with read stats per sample."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send sample details",
+       "text": "Use the form: sample type, number, application and coverage."
+      },
+      {
+       "title": "Ship your samples",
+       "text": "We send a quote and submission guide; you ship to [your lab address]."
+      },
+      {
+       "title": "Download your data",
+       "text": "You receive files and a QC report when the run is complete."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Prove your turnaround",
+     "text": "Add 2-3 quotes from research clients about turnaround and data quality, with role and institution type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does sequencing cost?",
+       "text": "It depends on application, sample count and coverage. You get the quote before shipping."
+      },
+      {
+       "title": "How long until I get data?",
+       "text": "Usually [your turnaround] from sample receipt."
+      },
+      {
+       "title": "Do you accept human samples?",
+       "text": "[your policy and consent requirements for human samples]."
+      },
+      {
+       "title": "What if a sample fails QC?",
+       "text": "We tell you before sequencing and you decide whether to resend or proceed."
+      },
+      {
+       "title": "Do you offer analysis too?",
+       "text": "[your analysis options], or we deliver raw data only."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote before you ship anything",
+     "text": "No obligation. Reply [within 1 working day]. You only ship once you are happy with the price and timing.",
+     "button": "Get my sequencing quote"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your samples",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my sequencing quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.biotechnology_life_sciences.industrial_biotechnology": [
+  {
+   "key": "request_feasibility_study",
+   "goal": "Request a feasibility study",
+   "title": "Bioprocess development for enzymes, chemicals and bio-based materials",
+   "description": "Find out if your product can be made by fermentation or enzymes at a cost that works. Request a feasibility review from a bioprocess team.",
+   "thanks": "Thanks. A process engineer will review your target product and current route, then reply [within 2 working days] to set a call and outline a feasibility study.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Find out if a bio-based route can cut your production cost",
+     "text": "For manufacturers looking at fermentation or enzymes to replace a chemical step. Tell us the product, and get a feasibility outline before any spend.",
+     "button": "Get my feasibility review"
+    },
+    {
+     "type": "text",
+     "heading": "Why bio-based projects stall",
+     "text": "You hear that a fermentation route could be cheaper or cleaner, but nobody can tell you if it holds at your volume.\n\nPilot projects run for a year in a lab and then fail on titre or downstream cost, which is the part your board cares about."
+    },
+    {
+     "type": "features",
+     "heading": "What a feasibility study gives you",
+     "items": [
+      {
+       "title": "Cost model early",
+       "text": "We model titre, yield and downstream cost against your current route before lab work."
+      },
+      {
+       "title": "Strain and enzyme screening",
+       "text": "Lab work focuses on the numbers the cost model says matter most."
+      },
+      {
+       "title": "Pilot runs at [your scale]",
+       "text": "Fermentation runs at a scale that shows how the process behaves outside the flask."
+      },
+      {
+       "title": "A clear go or no-go",
+       "text": "You get a written recommendation, including when the answer is no."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us the product",
+       "text": "Use the form to share target molecule, volume and current route."
+      },
+      {
+       "title": "Feasibility call",
+       "text": "We discuss the case and send a study outline with cost."
+      },
+      {
+       "title": "Get the findings",
+       "text": "You receive cost model, lab data and a recommendation."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for industrial buyers",
+     "text": "Add 1-2 quotes from operations or R&D leads at manufacturing clients, plus a public case study if you have one.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a feasibility study cost?",
+       "text": "It depends on scope. You receive a cost with the study outline."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Typically [your timeline]."
+      },
+      {
+       "title": "Who owns new strains or processes?",
+       "text": "Agreed in writing before work starts. [your IP terms]"
+      },
+      {
+       "title": "Can you scale to production?",
+       "text": "[your scale range], and we can help you find a manufacturer for larger volumes."
+      },
+      {
+       "title": "What if it is not viable?",
+       "text": "We tell you clearly, with the data, so you do not spend more."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get an honest answer first",
+     "text": "No commitment. Reply [within 2 working days]. You decide on a study only after seeing the outline.",
+     "button": "Get my feasibility review"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us your product and volume",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my feasibility review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.biotechnology_life_sciences.medical_biotechnology": [
+  {
+   "key": "book_scoping_call",
+   "goal": "Book a scoping call",
+   "title": "Preclinical research and assay development for medical biotech",
+   "description": "Book a scoping call for assay development, preclinical studies or lab support for your therapeutic or diagnostic programme.",
+   "thanks": "Thanks. A project lead will reply [within 1 working day] to set a call. You can ask for a confidentiality agreement before sharing details.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get the preclinical data your next funding round asks for",
+     "text": "For biotech founders and R&D teams needing assays or studies run. Book a call to scope the work before any agreement.",
+     "button": "Book my scoping call"
+    },
+    {
+     "type": "text",
+     "heading": "Where early programmes lose time",
+     "text": "You need specific data for investors or a regulator, but your lab is small and busy with the core science.\n\nOutsourcing feels risky: studies come back designed for someone else's question, and changing them later costs months."
+    },
+    {
+     "type": "features",
+     "heading": "How the work is set up",
+     "items": [
+      {
+       "title": "Studies built around your milestone",
+       "text": "We design from the data package your investors or regulator expect."
+      },
+      {
+       "title": "Assays you can carry forward",
+       "text": "Methods are documented so your team or a later partner can run them."
+      },
+      {
+       "title": "Regular data drops",
+       "text": "You see results as they come, not just at the end."
+      },
+      {
+       "title": "Work under [your quality system]",
+       "text": "Study records kept to the standard your stage needs."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the call",
+       "text": "Use the form to tell us your modality and stage."
+      },
+      {
+       "title": "Agree the scope",
+       "text": "We send a study proposal with cost and timeline."
+      },
+      {
+       "title": "Get your data package",
+       "text": "Results and reports arrive in a form you can share with investors."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that fits research",
+     "text": "Add 1-2 quotes from founders or R&D leads with role and company stage. Do not quote study outcomes or efficacy.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does a study cost?",
+       "text": "It depends on design and scale. You get a proposal with costs after the call."
+      },
+      {
+       "title": "Is our IP safe?",
+       "text": "We sign confidentiality terms before detailed discussions. Your results and IP stay yours under [your terms]."
+      },
+      {
+       "title": "What areas do you cover?",
+       "text": "[your therapeutic areas and assay types]."
+      },
+      {
+       "title": "How soon can work start?",
+       "text": "We give you a realistic start date on the call."
+      },
+      {
+       "title": "Can you support a regulatory filing?",
+       "text": "We can produce data to [your quality standard]; filing strategy stays with your regulatory advisers."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call is free and confidential",
+     "text": "No obligation. We reply [within 1 working day], and confidentiality can be in place before you say anything sensitive.",
+     "button": "Book my scoping call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a call about your programme",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my scoping call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.biotechnology_life_sciences.proteomics": [
+  {
+   "key": "request_proteomics_quote",
+   "goal": "Request a proteomics quote",
+   "title": "Mass spectrometry proteomics from sample prep to protein lists",
+   "description": "Get a quote for discovery, targeted or PTM proteomics. Tell us your sample type and question.",
+   "thanks": "Thanks. A mass spec scientist will check your samples and question, then reply [within 1 working day] with a recommended method, quote and sample prep guide.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get protein data you can trust, from samples you send",
+     "text": "For labs needing protein identification, quantification or modification mapping. Describe your samples and get a method and quote first.",
+     "button": "Get my proteomics quote"
+    },
+    {
+     "type": "text",
+     "heading": "Why proteomics data disappoints",
+     "text": "You send samples and get back a long protein list with no sense of which changes are real and which are noise.\n\nSample prep varies so much that a rerun months later cannot be compared with the first batch."
+    },
+    {
+     "type": "features",
+     "heading": "What your results include",
+     "items": [
+      {
+       "title": "Method chosen for your question",
+       "text": "Discovery, targeted or PTM workflows picked for what you need to learn."
+      },
+      {
+       "title": "Prep advice before you ship",
+       "text": "We tell you how to collect and store samples so they arrive usable."
+      },
+      {
+       "title": "Statistics explained",
+       "text": "Quantified results with the tests used and what the cut-offs mean."
+      },
+      {
+       "title": "Raw files included",
+       "text": "You get raw and processed files for your own reanalysis."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Describe samples and question",
+       "text": "Use the form: sample type, number and what you need to find."
+      },
+      {
+       "title": "Ship prepared samples",
+       "text": "We send a quote and prep guide; you ship to [your lab address]."
+      },
+      {
+       "title": "Get results and a review",
+       "text": "Results arrive with a report and an optional call to go through them."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show your data quality",
+     "text": "Add 2-3 quotes from researchers with role and lab type, and links to public papers using your data.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "It depends on sample number and method. Quote before shipping."
+      },
+      {
+       "title": "How long until results?",
+       "text": "Typically [your turnaround] after samples arrive."
+      },
+      {
+       "title": "Which sample types work?",
+       "text": "[your sample types, e.g. cells, tissue, plasma]. Ask if unsure."
+      },
+      {
+       "title": "Can you find low-abundance proteins?",
+       "text": "It depends on the sample. We will tell you what is realistic before you commit."
+      },
+      {
+       "title": "Do you offer enrichment for modifications?",
+       "text": "[your PTM workflows]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask about your samples first",
+     "text": "No cost to ask. Reply [within 1 working day] with a method suggestion you can check before shipping.",
+     "button": "Get my proteomics quote"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your samples",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Get my proteomics quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.biotechnology_life_sciences.synthetic_biology": [
+  {
+   "key": "request_build_quote",
+   "goal": "Request a strain build quote",
+   "title": "Strain and genetic circuit design, build and test",
+   "description": "Get a quote to design, build and test a microbial strain or genetic circuit for your product. Share your target and host.",
+   "thanks": "Thanks. A design scientist will review your target and host, then reply [within 2 working days] to set a call and outline design-build-test rounds with cost.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get a working strain built and tested, round by round",
+     "text": "For startups and R&D teams engineering microbes to make a product. Tell us the target and host, and get a round-by-round plan before committing.",
+     "button": "Get my build quote"
+    },
+    {
+     "type": "text",
+     "heading": "Why strain engineering drags on",
+     "text": "You start with a promising pathway, but each round of building and testing takes weeks and the learning gets lost between rounds.\n\nYour team ends up doing cloning instead of the science, and nobody can say when the strain will hit the titre you need."
+    },
+    {
+     "type": "features",
+     "heading": "How the rounds work",
+     "items": [
+      {
+       "title": "Design-build-test cycles with set dates",
+       "text": "Each round has a scope, a date and a decision at the end."
+      },
+      {
+       "title": "Libraries, not single guesses",
+       "text": "We build and screen [your library size] variants per round where it helps."
+      },
+      {
+       "title": "Every construct recorded",
+       "text": "Sequences, parts and results stored in one record you receive."
+      },
+      {
+       "title": "Titre goals tracked",
+       "text": "Each round reports progress against the target you set."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Share target and host",
+       "text": "Use the form: product, host organism and target titre."
+      },
+      {
+       "title": "Agree the first round",
+       "text": "We send a round plan with cost and dates."
+      },
+      {
+       "title": "Build, test, decide",
+       "text": "You get results each round and choose what to do next."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for build partners",
+     "text": "Add 1-2 quotes from startup founders or R&D leads, with role, plus the host organisms you work with.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a round cost?",
+       "text": "It depends on design size and screening. You get the cost before each round."
+      },
+      {
+       "title": "How many rounds will it take?",
+       "text": "No one can promise. We set targets per round and review honestly."
+      },
+      {
+       "title": "Who owns the strain?",
+       "text": "Set out in the agreement before starting. [your IP terms]"
+      },
+      {
+       "title": "Which hosts do you use?",
+       "text": "[your hosts, e.g. E. coli, yeast]."
+      },
+      {
+       "title": "Can you scale fermentation?",
+       "text": "[your fermentation scale] or we help with transfer."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with one round, no long contract",
+     "text": "Asking is free. Reply [within 2 working days]. You commit one round at a time.",
+     "button": "Get my build quote"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us your target and host",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my build quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.care_services.assisted_living": [
+  {
+   "key": "book_tour",
+   "goal": "Book a tour",
+   "title": "Assisted living with private rooms and help when it is needed",
+   "description": "Visit our assisted living home, meet the staff and see the rooms. Book a tour for you or a parent, with no obligation to move in.",
+   "thanks": "Thanks. [your admissions contact] will call you [within 1 working day] to set a tour time that suits you and anyone you want to bring. Bring your questions; there is no paperwork at a tour.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A safe home where your parent keeps their independence",
+     "text": "For older adults who want their own room with help close by, and for families choosing for them. Book a tour, meet the team and stay for a meal if you like.",
+     "button": "Book my tour"
+    },
+    {
+     "type": "text",
+     "heading": "Choosing is hard",
+     "text": "You worry about your parent living alone, but they do not want to give up their own space or routine. Most places you look at feel like a hospital or a hotel, not a home.\n\nBrochures all look the same, and it is hard to learn what daily life, food and staffing are really like until it is too late to change your mind."
+    },
+    {
+     "type": "features",
+     "heading": "What life here looks like",
+     "items": [
+      {
+       "title": "Their own room, their own things",
+       "text": "Private rooms that residents furnish with their own furniture and photos."
+      },
+      {
+       "title": "Help only where it is needed",
+       "text": "Support with medication reminders, bathing or dressing is agreed in a personal plan and reviewed with the family."
+      },
+      {
+       "title": "Days with something to do",
+       "text": "A weekly programme of [your activities] that residents can join or skip."
+      },
+      {
+       "title": "Families kept in the loop",
+       "text": "Regular updates and open visiting times of [your visiting hours]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a tour",
+       "text": "Use the form to choose a time for you and your family."
+      },
+      {
+       "title": "Visit and ask everything",
+       "text": "See rooms, meet staff and residents, and try a meal."
+      },
+      {
+       "title": "Get a personal plan",
+       "text": "If you want to go ahead, we assess needs and agree a plan and move-in date."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What families tell us",
+     "text": "Add 2-3 quotes from residents' families with first name and town, your latest inspection report link, and photos of real rooms and shared spaces.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "Fees depend on the room and the level of support. [your fee range or 'we explain fees at the tour'] There are no hidden extras."
+      },
+      {
+       "title": "Can my parent bring a pet?",
+       "text": "[your pet policy]."
+      },
+      {
+       "title": "What if their needs change?",
+       "text": "We review the care plan regularly and talk with you about any changes, including if another type of care becomes more suitable."
+      },
+      {
+       "title": "Is there a waiting list?",
+       "text": "[your current availability]. We will tell you honestly at the tour."
+      },
+      {
+       "title": "Can we try a short stay first?",
+       "text": "[your respite or trial stay option]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A tour is just a visit",
+     "text": "There is no commitment and nothing to sign. We will call [within 1 working day] to arrange a time.",
+     "button": "Book my tour"
+    },
+    {
+     "type": "form",
+     "heading": "Book a tour for you or your family",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my tour",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.care_services.elderly_care": [
+  {
+   "key": "request_care_assessment",
+   "goal": "Request a free care assessment",
+   "title": "Care and companionship for older people at home",
+   "description": "Help with daily tasks, meals and company for older people who want to stay in their own home. Ask for a home visit to talk through needs.",
+   "thanks": "Thanks. A care coordinator will call you [within 1 working day] to book a home visit. At the visit we listen, ask about routines and preferences, then send you a written care plan and cost.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Help for your mum or dad so they can stay at home",
+     "text": "For older people who need a hand with meals, washing, shopping or company, and for families who live too far to help every day. Start with a home visit and no commitment.",
+     "button": "Book my home visit"
+    },
+    {
+     "type": "text",
+     "heading": "When you cannot be there every day",
+     "text": "You see your parent struggling with meals or the stairs, but you work and live miles away. Calling every evening does not tell you if they ate.\n\nWhen you look at agencies, you hear about rushed short visits and a different face every time, which is the last thing your parent wants."
+    },
+    {
+     "type": "features",
+     "heading": "How we support your parent",
+     "items": [
+      {
+       "title": "The same small team of carers",
+       "text": "We match [your matching approach] so your parent sees familiar faces."
+      },
+      {
+       "title": "Visits long enough to matter",
+       "text": "Visit lengths are set by what your parent needs, not squeezed into a rota."
+      },
+      {
+       "title": "Care shaped around their routine",
+       "text": "Meal times, bath days and favourite programmes go into the plan."
+      },
+      {
+       "title": "A note after every visit",
+       "text": "Family can see what was done and how they seemed via [your family app or log]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a home visit",
+       "text": "Use the form and we call to arrange a time."
+      },
+      {
+       "title": "Agree a care plan",
+       "text": "We write a plan with you and your parent and confirm the cost."
+      },
+      {
+       "title": "Meet your carers",
+       "text": "Visits start on a date you choose, with the carer introduced first."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Families trust families",
+     "text": "Add 2-3 quotes from families with first name and town, plus your latest inspection rating with a link to the official report.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does home care cost?",
+       "text": "It depends on visit length and how often. [your hourly rate or 'we confirm cost after the visit'] You get the cost in writing first."
+      },
+      {
+       "title": "Can we change or cancel visits?",
+       "text": "Yes, with [your notice period] notice."
+      },
+      {
+       "title": "Are carers checked and trained?",
+       "text": "All carers go through [your background checks and training]."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[your service area]."
+      },
+      {
+       "title": "What if my parent does not get on with a carer?",
+       "text": "Tell us and we will change the carer."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The first visit is free and without obligation",
+     "text": "We call [within 1 working day]. You decide afterwards, with the plan and price in front of you.",
+     "button": "Book my home visit"
+    },
+    {
+     "type": "form",
+     "heading": "Book a home visit",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my home visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.care_services.home_healthcare": [
+  {
+   "key": "request_nurse_visit",
+   "goal": "Arrange home health care",
+   "title": "Nursing and health care visits at home after hospital or for ongoing needs",
+   "description": "Wound care, medication support and nursing visits at home. Tell us what you or a family member needs and we will call to arrange it.",
+   "thanks": "Thanks. A nurse coordinator will call you [within 1 working day], or sooner for discharge dates, to understand the care needed and any instructions from the hospital or GP.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Skilled nursing at home, so recovery happens in your own bed",
+     "text": "For people leaving hospital or managing a condition at home who need a nurse to visit. Tell us the care needed and we call back to plan it with your doctor's instructions.",
+     "button": "Arrange my care"
+    },
+    {
+     "type": "text",
+     "heading": "Going home should not mean going without",
+     "text": "You are sent home with dressings, new medication and a sheet of instructions, but no one to check the wound is healing.\n\nTrips back to the clinic are tiring, and waiting for a community nurse slot can take longer than you have."
+    },
+    {
+     "type": "features",
+     "heading": "What the visits cover",
+     "items": [
+      {
+       "title": "Care that follows your doctor's plan",
+       "text": "Our nurses work from the instructions of your GP or hospital team."
+      },
+      {
+       "title": "Wound, catheter and injection care",
+       "text": "Clinical tasks done at home by [your qualifications] staff."
+      },
+      {
+       "title": "Medication set up and checked",
+       "text": "We help organise medication and flag concerns to your doctor."
+      },
+      {
+       "title": "Visit times you can plan around",
+       "text": "You get a visit window in advance, not a whole day of waiting."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us the care needed",
+       "text": "Use the form, including discharge date if known."
+      },
+      {
+       "title": "We plan with your doctor",
+       "text": "We confirm instructions and agree a visit schedule and cost."
+      },
+      {
+       "title": "Nurse visits start",
+       "text": "Visits begin on the agreed date, with notes shared with you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Help people trust the nurses",
+     "text": "Add 2-3 quotes from patients or families with first name and town, and the registration details of your service as [your registration].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this covered by insurance?",
+       "text": "Some plans cover home nursing. [your accepted insurers or funding routes] We can check with you."
+      },
+      {
+       "title": "How soon can visits start?",
+       "text": "Often within [your typical start time], depending on the care needed."
+      },
+      {
+       "title": "Do I need a referral?",
+       "text": "[your referral policy]. We will need care instructions from your doctor for clinical tasks."
+      },
+      {
+       "title": "What areas do you serve?",
+       "text": "[your service area]."
+      },
+      {
+       "title": "What if something goes wrong between visits?",
+       "text": "Call [your out-of-hours number]; for emergencies always call your local emergency number."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking is free",
+     "text": "No commitment. We call [within 1 working day] and explain cost and timing before any visit.",
+     "button": "Arrange my care"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us what care is needed",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Arrange my care",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.care_services.hospice_care": [
+  {
+   "key": "request_callback",
+   "goal": "Request a call back",
+   "title": "Hospice and end-of-life care for patients and families",
+   "description": "Comfort-focused care at home or in our hospice, with support for the whole family. Ask for a quiet call back to talk about what is possible.",
+   "thanks": "Thank you for reaching out. A member of our care team will call you [within 1 working day], at a time you choose if you note it. You do not need to have any decisions made before we talk.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Comfort, dignity and support for the time that matters",
+     "text": "For people with a life-limiting illness and the families caring for them. Ask for a call back; we listen first and explain what support is available.",
+     "button": "Request a call back"
+    },
+    {
+     "type": "text",
+     "heading": "You do not have to do this alone",
+     "text": "You may be caring for someone you love while trying to manage pain, appointments and paperwork, often with little sleep.\n\nIt is hard to know what hospice care involves, when to ask for it, or whether it means giving up on treatment."
+    },
+    {
+     "type": "features",
+     "heading": "How we support you",
+     "items": [
+      {
+       "title": "Care focused on comfort",
+       "text": "Our team works with your doctors to manage pain and symptoms, guided by [your qualifications] staff."
+      },
+      {
+       "title": "Care where the person wants to be",
+       "text": "At home, in our hospice or in a care home, depending on wishes and needs."
+      },
+      {
+       "title": "Support for the family too",
+       "text": "Help with practical tasks, respite and emotional support for carers."
+      },
+      {
+       "title": "Help after a death",
+       "text": "Bereavement support for families for [your bereavement support period]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Ask for a call",
+       "text": "Use the form, telling us a good time to call."
+      },
+      {
+       "title": "Talk with our team",
+       "text": "We listen, answer questions and explain options and any referral needed."
+      },
+      {
+       "title": "Care begins",
+       "text": "If it is right for you, we arrange a visit and agree a plan together."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Words from families",
+     "text": "Add 1-2 short quotes from families, only with their written permission and first name, and a link to your inspection report.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Does hospice mean stopping treatment?",
+       "text": "Not always. We can talk through how hospice care works alongside other care with you and your doctors."
+      },
+      {
+       "title": "Is there a cost?",
+       "text": "[your funding and cost information]. We will explain this clearly on the call."
+      },
+      {
+       "title": "Do we need a referral?",
+       "text": "[your referral process]. We can help with it."
+      },
+      {
+       "title": "Can care happen at home?",
+       "text": "Yes, where possible. We cover [your service area]."
+      },
+      {
+       "title": "Can I call just to ask questions?",
+       "text": "Yes. Many families call early just to understand what is available."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A gentle first conversation",
+     "text": "There is no obligation. We call [within 1 working day] and go at your pace.",
+     "button": "Request a call back"
+    },
+    {
+     "type": "form",
+     "heading": "Ask for a call from our care team",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Request a call back",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.care_services.long_term_care": [
+  {
+   "key": "book_visit",
+   "goal": "Book a visit",
+   "title": "Long-term residential care with nursing on site",
+   "description": "A care home for people who need help day and night. Visit, meet the nurses and see how residents spend their days before you decide.",
+   "thanks": "Thanks. [your admissions contact] will call [within 1 working day] to arrange a visit. If the need is urgent, note it and we will tell you about current availability straight away.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Round-the-clock care that still feels like home",
+     "text": "For people who can no longer live safely alone and need care day and night, and for families deciding on their behalf. Book a visit and see daily life for yourself.",
+     "button": "Book my visit"
+    },
+    {
+     "type": "text",
+     "heading": "The hardest decision",
+     "text": "You have tried carers at home, but nights, falls or complex needs mean it is no longer safe. You may feel guilty even thinking about a care home.\n\nWhen you visit homes, you are shown a tidy lounge, but not how staff treat residents at mealtime or at three in the morning."
+    },
+    {
+     "type": "features",
+     "heading": "What care here includes",
+     "items": [
+      {
+       "title": "Nurses on site day and night",
+       "text": "[your nursing staffing] so medical needs are handled without waiting for a visit."
+      },
+      {
+       "title": "Care plans reviewed with you",
+       "text": "Plans written with the resident and family and reviewed [your review frequency]."
+      },
+      {
+       "title": "Meals that suit each person",
+       "text": "Menus built around diets, textures and favourite foods."
+      },
+      {
+       "title": "Visit when you like",
+       "text": "[your visiting policy], so family life carries on."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a visit",
+       "text": "Use the form; visit at a mealtime if you want to see daily life."
+      },
+      {
+       "title": "Needs assessment",
+       "text": "Our nurse meets your relative to make sure we can meet their needs."
+      },
+      {
+       "title": "Plan the move",
+       "text": "We agree a care plan and a move-in date with you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof families look for",
+     "text": "Add 2-3 quotes from residents' families with first name and town, and link to your latest official inspection report.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What are the fees?",
+       "text": "Fees depend on care needs and room. [your fee information] We explain what is included in writing."
+      },
+      {
+       "title": "Can you care for dementia?",
+       "text": "[your dementia care approach and capacity]."
+      },
+      {
+       "title": "Is funding help available?",
+       "text": "[your local funding routes]. We can point you to who to ask."
+      },
+      {
+       "title": "Is there a bed available now?",
+       "text": "[your availability]. We tell you honestly when we call."
+      },
+      {
+       "title": "Can we bring personal belongings?",
+       "text": "Yes, residents are encouraged to bring furniture, photos and keepsakes."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Visiting is free and without pressure",
+     "text": "No commitment. We call [within 1 working day] to arrange a time that suits you.",
+     "button": "Book my visit"
+    },
+    {
+     "type": "form",
+     "heading": "Book a visit to our home",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.care_services.mental_health_services": [
+  {
+   "key": "book_consultation",
+   "goal": "Book a first appointment",
+   "title": "Talking therapy and mental health support with qualified clinicians",
+   "description": "Book a first appointment with a qualified therapist for anxiety, low mood, stress or other concerns. In person or online.",
+   "thanks": "Thanks for taking this step. Someone from [your practice] will contact you [within 1 working day] to find a time and answer any questions. If you are in crisis or at risk, please call [your local emergency or crisis line] now.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Talk to someone who listens, at a time that suits you",
+     "text": "For adults dealing with anxiety, low mood, stress or life changes who want to talk to a professional. Book a first appointment, in person or online.",
+     "button": "Book my appointment"
+    },
+    {
+     "type": "text",
+     "heading": "Getting help should not be this hard",
+     "text": "You may have waited a long time to ask for help, only to face long waiting lists or a referral maze.\n\nIt can also be hard to know which kind of therapist is right for you, or to tell your story again and again to new people."
+    },
+    {
+     "type": "features",
+     "heading": "What you can expect",
+     "items": [
+      {
+       "title": "A first session to see if it fits",
+       "text": "Talk about what is going on and decide together whether to continue."
+      },
+      {
+       "title": "A therapist matched to your concern",
+       "text": "[your therapists and approaches], matched to what you want help with."
+      },
+      {
+       "title": "Online or in the room",
+       "text": "Choose video sessions or visit [your location]."
+      },
+      {
+       "title": "Private and confidential",
+       "text": "Your sessions are confidential, within the limits we explain at the start."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book through the form",
+       "text": "Tell us a little about what you would like help with, only what you are comfortable sharing."
+      },
+      {
+       "title": "We match you and confirm a time",
+       "text": "We suggest a therapist and send available times."
+      },
+      {
+       "title": "Your first session",
+       "text": "Meet your therapist and agree how to continue."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Build trust carefully",
+     "text": "Add your clinicians' [your qualifications] and professional memberships, and 1-2 anonymous client quotes only with written consent. Do not describe treatment outcomes.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a session cost?",
+       "text": "[your session fee]. Some insurers may cover sessions: [your insurers]."
+      },
+      {
+       "title": "How long is the wait?",
+       "text": "Currently [your waiting time]."
+      },
+      {
+       "title": "Is it confidential?",
+       "text": "Yes, with exceptions if there is a serious risk of harm, which we explain before starting."
+      },
+      {
+       "title": "Do I need a referral from my doctor?",
+       "text": "[your referral policy]."
+      },
+      {
+       "title": "What if I need to cancel?",
+       "text": "Please give [your cancellation notice]; [your cancellation policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Reaching out commits you to nothing",
+     "text": "You can ask questions before booking anything. We reply [within 1 working day]. In an emergency, call [your local emergency or crisis line].",
+     "button": "Book my appointment"
+    },
+    {
+     "type": "form",
+     "heading": "Book a first appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my appointment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.care_services.nursing_care": [
+  {
+   "key": "request_nursing_quote",
+   "goal": "Request a nursing care plan",
+   "title": "Private nursing care at home, day or night",
+   "description": "Registered nurses for complex care at home, including overnight and live-in support. Tell us the care needed to get a plan and cost.",
+   "thanks": "Thanks. A nurse manager will call you [within 1 working day] to understand the clinical needs and arrange an assessment. You get a written plan and cost before care starts.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Hospital-level nursing skills at home, around the clock if needed",
+     "text": "For families caring for someone with complex medical needs who want a nurse at home, including nights. Tell us the needs and get an assessment and cost.",
+     "button": "Get my care plan"
+    },
+    {
+     "type": "text",
+     "heading": "When care gets complex",
+     "text": "You are managing feeds, tracheostomy care or medication that a regular carer cannot do, and you are exhausted from the nights.\n\nAgencies send whoever is free, so you spend each shift explaining the same routine to a new face."
+    },
+    {
+     "type": "features",
+     "heading": "What nursing care looks like",
+     "items": [
+      {
+       "title": "Nurses with the right skills",
+       "text": "Staff with [your qualifications] matched to the clinical tasks needed."
+      },
+      {
+       "title": "Day, night or live-in",
+       "text": "Shifts arranged around the person and family, from a few hours to [your coverage]."
+      },
+      {
+       "title": "A consistent team",
+       "text": "A core team learns the person's care and routine."
+      },
+      {
+       "title": "Clear clinical records",
+       "text": "Notes kept for each shift and shared with doctors when needed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us the care needed",
+       "text": "Use the form to describe needs and hours."
+      },
+      {
+       "title": "Nurse assessment",
+       "text": "A nurse manager visits and writes a care plan with costs."
+      },
+      {
+       "title": "Care begins",
+       "text": "Your nursing team starts on the agreed date."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for families",
+     "text": "Add 2-3 quotes from families with first name and town, and your service registration as [your registration].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does nursing care cost?",
+       "text": "It depends on hours and clinical needs. [your rate or 'cost given after assessment']"
+      },
+      {
+       "title": "Can funding cover this?",
+       "text": "[your accepted funding routes]. We help you find out what applies."
+      },
+      {
+       "title": "How fast can you start?",
+       "text": "Often within [your start time], depending on needs and staffing."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[your service area]."
+      },
+      {
+       "title": "Can we change the hours later?",
+       "text": "Yes, with [your notice period] notice."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Assessment first, decision later",
+     "text": "No commitment. We call [within 1 working day] and you see the plan and cost before agreeing.",
+     "button": "Get my care plan"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about the care needed",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get my care plan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.care_services.occupational_therapy": [
+  {
+   "key": "book_assessment",
+   "goal": "Book an assessment",
+   "title": "Occupational therapy assessments at home, school or work",
+   "description": "Practical help to manage daily tasks after injury, illness or with a disability. Book an assessment with an occupational therapist.",
+   "thanks": "Thanks. Our team will contact you [within 1 working day] to book an assessment and ask a few questions so the therapist arrives prepared.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get back to doing everyday things on your own terms",
+     "text": "For adults and children finding daily tasks hard after injury, illness or with a disability. Book an assessment at home, school or work.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Small tasks, big problems",
+     "text": "Getting dressed, cooking, writing or getting into the bath can become daily struggles, and nobody has looked at how you actually live.\n\nYou may have been given equipment that does not fit your home, or advice that does not fit your routine."
+    },
+    {
+     "type": "features",
+     "heading": "What an assessment gives you",
+     "items": [
+      {
+       "title": "Seen where it matters",
+       "text": "We assess in your home, school or workplace, where the difficulties happen."
+      },
+      {
+       "title": "Practical changes first",
+       "text": "Simple changes to routines, layout and technique before costly equipment."
+      },
+      {
+       "title": "Equipment that fits",
+       "text": "Advice on aids and adaptations measured for your space."
+      },
+      {
+       "title": "A written report",
+       "text": "A report you can share with funders, schools or employers."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book through the form",
+       "text": "Tell us what is hard and where."
+      },
+      {
+       "title": "Assessment visit",
+       "text": "An occupational therapist with [your qualifications] visits and observes."
+      },
+      {
+       "title": "Your plan and report",
+       "text": "Receive goals, recommendations and any follow-up sessions."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show your results honestly",
+     "text": "Add 2-3 quotes from clients or parents with first name and town, and your therapists' [your qualifications] and registration.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does an assessment cost?",
+       "text": "[your assessment fee]. Reports and follow-ups are [your pricing]."
+      },
+      {
+       "title": "Do you see children?",
+       "text": "[your age groups]."
+      },
+      {
+       "title": "Can insurance or funding pay?",
+       "text": "[your funding routes, e.g. insurers, case managers]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "[your service area]."
+      },
+      {
+       "title": "How soon can you visit?",
+       "text": "Usually within [your waiting time]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No obligation to book further sessions",
+     "text": "We reply [within 1 working day]. You decide on any follow-up after you see the assessment.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book an occupational therapy assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.care_services.rehabilitation": [
+  {
+   "key": "book_assessment",
+   "goal": "Book a rehab assessment",
+   "title": "Rehabilitation after injury, surgery or stroke",
+   "description": "Structured rehab with physiotherapy and therapy support after injury, surgery or stroke. Book an assessment to plan your programme.",
+   "thanks": "Thanks. Our team will contact you [within 1 working day] to book your assessment and ask for any reports from your doctor or hospital.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Rebuild strength and confidence after injury, surgery or stroke",
+     "text": "For people recovering from surgery, injury or a stroke who want more rehab than they are getting. Book an assessment and get a programme planned around your goals.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Recovery stalls without a plan",
+     "text": "You were discharged with a sheet of exercises, but no one checks your progress and you are not sure if you are doing them right.\n\nWeekly sessions feel too short to make a difference, and you are left wondering how much more you can get back."
+    },
+    {
+     "type": "features",
+     "heading": "How your programme works",
+     "items": [
+      {
+       "title": "Goals that mean something to you",
+       "text": "Walking to the shop, returning to work or playing with grandchildren, written into your plan."
+      },
+      {
+       "title": "A team that works together",
+       "text": "[your therapy disciplines] coordinate rather than treating you separately."
+      },
+      {
+       "title": "Progress measured",
+       "text": "Regular reviews show what is improving and what needs to change."
+      },
+      {
+       "title": "Home exercises you understand",
+       "text": "Exercises shown and checked, with [your home programme tool]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book your assessment",
+       "text": "Use the form and share any hospital reports."
+      },
+      {
+       "title": "Plan your programme",
+       "text": "We assess and agree goals, frequency and cost."
+      },
+      {
+       "title": "Start sessions",
+       "text": "Sessions start at [your location] or at home."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that is careful",
+     "text": "Add 2-3 quotes from clients with first name and town and their consent, and your clinicians' [your qualifications]. Do not promise recovery outcomes.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does rehab cost?",
+       "text": "[your fees]. You get a programme cost before starting."
+      },
+      {
+       "title": "Can insurance pay?",
+       "text": "[your insurers or funding routes]."
+      },
+      {
+       "title": "How long will I need rehab?",
+       "text": "It depends on the person and the injury. We review progress with you regularly."
+      },
+      {
+       "title": "Do I need a referral?",
+       "text": "[your referral policy]."
+      },
+      {
+       "title": "Can you come to my home?",
+       "text": "[your home visit options and area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Assessment first, no long contract",
+     "text": "No obligation. We reply [within 1 working day], and you choose whether to continue after the assessment.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book a rehab assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.diagnostics.ct_scanning": [
+  {
+   "key": "book_scan",
+   "goal": "Book a CT scan",
+   "title": "CT scans with short waits and reports sent to your doctor",
+   "description": "Book a CT scan with a doctor's referral and get your report sent to your doctor. Short waits and clear preparation instructions.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to check your referral, confirm a scan time and send preparation instructions.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your CT scan done soon, not in months",
+     "text": "For patients with a doctor's referral who do not want to wait. Send your details and we book a slot and send your report to your doctor.",
+     "button": "Book my scan"
+    },
+    {
+     "type": "text",
+     "heading": "Waiting is the worst part",
+     "text": "Your doctor wants a scan, and the waiting list is long. Every week of not knowing adds worry.\n\nWhen the scan does happen, you are not sure how to prepare, and the report can take another while to reach your doctor."
+    },
+    {
+     "type": "features",
+     "heading": "What happens with us",
+     "items": [
+      {
+       "title": "Short waiting times",
+       "text": "Slots usually available within [your typical wait]."
+      },
+      {
+       "title": "Clear preparation",
+       "text": "Instructions for fasting, contrast and medication sent before your visit."
+      },
+      {
+       "title": "Reported by a radiologist",
+       "text": "Scans reviewed by [your qualifications] radiologists."
+      },
+      {
+       "title": "Report sent to your doctor",
+       "text": "Your doctor receives the report within [your reporting time]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your details",
+       "text": "Use the form; have your referral ready."
+      },
+      {
+       "title": "Confirm your slot",
+       "text": "We check the referral and book a time."
+      },
+      {
+       "title": "Scan and report",
+       "text": "Have your scan; the report goes to your doctor."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Help patients feel safe",
+     "text": "Add 2-3 patient quotes with first name and town and your Google rating, plus your accreditation as [your accreditation].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need a referral?",
+       "text": "Yes, a CT scan needs a referral from [your accepted referrers]."
+      },
+      {
+       "title": "How much does it cost?",
+       "text": "[your prices or 'we confirm cost when booking']. Some insurers cover scans: [your insurers]."
+      },
+      {
+       "title": "Is CT safe?",
+       "text": "CT uses X-rays. Your referring doctor and our team weigh the need for the scan; ask us any questions before booking."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "The scan itself is usually short; plan for [your visit length] including preparation."
+      },
+      {
+       "title": "Can I get my results directly?",
+       "text": "Results go to your referring doctor, who explains them to you."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Booking is quick and free to ask",
+     "text": "No cost to request a slot. We reply [within 1 working day] with a time and preparation guide.",
+     "button": "Book my scan"
+    },
+    {
+     "type": "form",
+     "heading": "Request your CT scan slot",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my scan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.diagnostics.genetic_testing": [
+  {
+   "key": "book_consultation",
+   "goal": "Book a genetic counselling consultation",
+   "title": "Genetic testing with counselling before and after your results",
+   "description": "Talk to a genetic counsellor about whether testing is right for you, then test with support at every step.",
+   "thanks": "Thanks. A member of our team will contact you [within 1 working day] to book a counselling appointment. No sample is taken until you have talked it through and agreed.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Understand your genetic risk with support, not just a report",
+     "text": "For people with a family history of a condition, or a doctor's suggestion to test. Start with counselling and decide about testing with the facts in front of you.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Results without support are hard",
+     "text": "You may know a condition runs in your family and want to know your own risk, but worry about what a result could mean for you and your relatives.\n\nOnline tests send a report you cannot interpret, with no one to ask what to do next."
+    },
+    {
+     "type": "features",
+     "heading": "How testing works here",
+     "items": [
+      {
+       "title": "Counselling before you test",
+       "text": "Talk through what a test can and cannot tell you before deciding."
+      },
+      {
+       "title": "The right test for the question",
+       "text": "Tests chosen for your family history, not a one-size panel."
+      },
+      {
+       "title": "Results explained in person",
+       "text": "A counsellor goes through your result and next steps with you."
+      },
+      {
+       "title": "Help sharing with family",
+       "text": "Support on how and whether to tell relatives."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a consultation",
+       "text": "Use the form; share only what you are comfortable with."
+      },
+      {
+       "title": "Decide together",
+       "text": "Talk with a counsellor and choose whether to test."
+      },
+      {
+       "title": "Results and follow-up",
+       "text": "Get your result explained and a referral if needed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Trust signals for a sensitive service",
+     "text": "Add your counsellors' [your qualifications], your lab's [your accreditation], and 1-2 anonymous quotes only with consent.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "[your consultation and test fees]. Some insurers cover testing: [your insurers]."
+      },
+      {
+       "title": "How long do results take?",
+       "text": "Usually [your turnaround] depending on the test."
+      },
+      {
+       "title": "Who sees my results?",
+       "text": "Only you and those you agree to, under [your privacy policy]."
+      },
+      {
+       "title": "Can a result affect insurance?",
+       "text": "Rules differ by country. We explain what applies in [your country] before you test."
+      },
+      {
+       "title": "Do I need a doctor's referral?",
+       "text": "[your referral policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Talking first is free of pressure",
+     "text": "Booking a conversation does not commit you to a test. We reply [within 1 working day].",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book a genetic counselling consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.diagnostics.medical_laboratories": [
+  {
+   "key": "book_blood_test",
+   "goal": "Book a blood test",
+   "title": "Blood tests and lab checks with quick appointments and online results",
+   "description": "Book a blood test or lab check at a time that suits you. Results sent to you or your doctor.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to confirm your appointment, the tests requested and any fasting instructions.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your blood test done quickly and see results sooner",
+     "text": "For anyone who needs a blood test from a doctor's request or for a personal check. Pick a time, have the sample taken and get results [your result method].",
+     "button": "Book my test"
+    },
+    {
+     "type": "text",
+     "heading": "Why lab visits frustrate people",
+     "text": "You queue for an hour at a walk-in clinic, only to be told you should have fasted.\n\nThen you wait days, chasing your doctor's office to find out if results are back."
+    },
+    {
+     "type": "features",
+     "heading": "What makes it easier",
+     "items": [
+      {
+       "title": "Booked appointments",
+       "text": "Choose a time and skip the queue."
+      },
+      {
+       "title": "Preparation sent in advance",
+       "text": "You know about fasting or medicine timing before you come."
+      },
+      {
+       "title": "Results without chasing",
+       "text": "Results sent to [your result method] and to your doctor if you wish."
+      },
+      {
+       "title": "Home or office visits",
+       "text": "[your home collection option]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book through the form",
+       "text": "Tell us which tests and when suits you."
+      },
+      {
+       "title": "Visit for your sample",
+       "text": "A trained phlebotomist takes the sample."
+      },
+      {
+       "title": "Receive your results",
+       "text": "Results arrive within [your turnaround]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for a lab",
+     "text": "Add 2-3 patient quotes with first name and town, your Google rating, and your lab accreditation as [your accreditation].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a test cost?",
+       "text": "Depends on the test. [your price list link]"
+      },
+      {
+       "title": "Do I need a doctor's form?",
+       "text": "[your policy on self-requested tests]."
+      },
+      {
+       "title": "Do I need to fast?",
+       "text": "Some tests require it; we tell you when we confirm the booking."
+      },
+      {
+       "title": "Where are you located?",
+       "text": "[your locations and hours]."
+      },
+      {
+       "title": "Who explains my results?",
+       "text": "Your doctor, or [your result consultation option]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Book a slot, no commitment",
+     "text": "Asking is free. We reply [within 1 working day] with a time and instructions.",
+     "button": "Book my test"
+    },
+    {
+     "type": "form",
+     "heading": "Book your blood test",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my test",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.diagnostics.medical_screening": [
+  {
+   "key": "book_health_check",
+   "goal": "Book a health check",
+   "title": "Health screening checks with results explained by a clinician",
+   "description": "Book a health check that looks at heart, blood and lifestyle markers, with results explained by a clinician.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to choose a check, confirm a date and send preparation instructions.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know where your health stands, with time to ask questions",
+     "text": "For adults who want a check-up beyond a quick appointment. Choose a screening package and talk through your results with a clinician.",
+     "button": "Book my health check"
+    },
+    {
+     "type": "text",
+     "heading": "Why people put off check-ups",
+     "text": "You know you should check your health, but short appointments leave no time for questions.\n\nOnline test kits give numbers without context, so you do not know what is normal for you or what to do next."
+    },
+    {
+     "type": "features",
+     "heading": "What your check includes",
+     "items": [
+      {
+       "title": "Checks chosen for your age and history",
+       "text": "Packages built around [your screening packages]."
+      },
+      {
+       "title": "Time with a clinician",
+       "text": "Results explained in a dedicated session, not a rushed slot."
+      },
+      {
+       "title": "A written summary",
+       "text": "A clear report you can keep and share with your doctor."
+      },
+      {
+       "title": "Referral if something needs follow-up",
+       "text": "We tell you when to see your doctor or a specialist."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book through the form",
+       "text": "Tell us about you and the check you want."
+      },
+      {
+       "title": "Attend your check",
+       "text": "Tests and measurements at [your location]."
+      },
+      {
+       "title": "Review results",
+       "text": "Go through your results and next steps with a clinician."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for health checks",
+     "text": "Add 2-3 client quotes with first name and town, your Google rating, and your clinicians' [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a check cost?",
+       "text": "[your package prices]."
+      },
+      {
+       "title": "Do screening tests catch everything?",
+       "text": "No test is perfect. We explain what each check can and cannot find."
+      },
+      {
+       "title": "How long does it take?",
+       "text": "Plan for [your visit length]."
+      },
+      {
+       "title": "Can my employer pay?",
+       "text": "[your corporate billing option]."
+      },
+      {
+       "title": "What if something is found?",
+       "text": "We explain it and refer you to your doctor or a specialist."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask with no obligation",
+     "text": "We reply [within 1 working day] and help you pick a check that suits you.",
+     "button": "Book my health check"
+    },
+    {
+     "type": "form",
+     "heading": "Book your health check",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my health check",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.diagnostics.molecular_diagnostics": [
+  {
+   "key": "request_lab_partnership",
+   "goal": "Request testing services",
+   "title": "Molecular testing services for clinics and hospitals",
+   "description": "PCR and molecular testing for clinics, hospitals and labs that need fast, reliable results. Ask about panels, turnaround and courier pick-up.",
+   "thanks": "Thanks. Our lab liaison will contact you [within 1 working day] to discuss your test menu, volumes and sample logistics.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Molecular results back fast enough to guide treatment",
+     "text": "For clinics, hospitals and labs that send out PCR and molecular tests. Tell us your volumes and tests and get a service proposal.",
+     "button": "Get my service proposal"
+    },
+    {
+     "type": "text",
+     "heading": "When send-out testing slows care",
+     "text": "Your clinicians wait days for molecular results, so treatment decisions wait too.\n\nSample collection, couriers and result reporting each run on separate systems, and your staff spend time chasing results by phone."
+    },
+    {
+     "type": "features",
+     "heading": "What your clinic gets",
+     "items": [
+      {
+       "title": "Turnaround you can plan on",
+       "text": "Agreed turnaround of [your turnaround] for each panel."
+      },
+      {
+       "title": "Pick-ups on your schedule",
+       "text": "Courier collection at [your collection times]."
+      },
+      {
+       "title": "Results into your system",
+       "text": "Reports delivered via [your result integration or portal]."
+      },
+      {
+       "title": "A named lab contact",
+       "text": "One person to call about samples, results or add-on tests."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your needs",
+       "text": "Use the form: tests, volumes and location."
+      },
+      {
+       "title": "Agree the service",
+       "text": "We send a proposal covering menu, pricing and logistics."
+      },
+      {
+       "title": "Start sending samples",
+       "text": "Courier pick-ups and reporting begin."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for clinical partners",
+     "text": "Add 1-2 quotes from lab managers or clinic leads, with role, and your lab accreditation listed as [your accreditation].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What tests do you offer?",
+       "text": "[your test menu]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Pricing depends on test and volume. You receive a proposal."
+      },
+      {
+       "title": "How are samples transported?",
+       "text": "[your courier and packaging arrangements]."
+      },
+      {
+       "title": "Which area do you serve?",
+       "text": "[your service area]."
+      },
+      {
+       "title": "Can results connect to our system?",
+       "text": "[your integration options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A proposal costs nothing",
+     "text": "No commitment. We reply [within 1 working day].",
+     "button": "Get my service proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your testing needs",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my service proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.diagnostics.mri_centers": [
+  {
+   "key": "book_scan",
+   "goal": "Book an MRI scan",
+   "title": "MRI scans with short waits and a calm, clear process",
+   "description": "Book an MRI with a referral, with clear safety checks and your report sent to your doctor.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to check your referral, go through the safety questions and confirm a time.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your MRI booked soon, with a calm scan experience",
+     "text": "For patients with a referral who want a shorter wait. Send your details and we book a slot, explain the safety checks and send the report to your doctor.",
+     "button": "Book my MRI"
+    },
+    {
+     "type": "text",
+     "heading": "Waiting and worrying",
+     "text": "Your doctor has asked for an MRI, and the public waiting list stretches for weeks or months.\n\nYou may also worry about being in the scanner, the noise, or whether an implant means you cannot have one."
+    },
+    {
+     "type": "features",
+     "heading": "How we make it easier",
+     "items": [
+      {
+       "title": "Short waits",
+       "text": "Slots usually within [your typical wait]."
+      },
+      {
+       "title": "Safety checked before you arrive",
+       "text": "We go through the metal and implant questions with you by phone."
+      },
+      {
+       "title": "Comfort during the scan",
+       "text": "Headphones, [your comfort options] and a radiographer talking to you throughout."
+      },
+      {
+       "title": "Report sent to your doctor",
+       "text": "Reported by [your qualifications] radiologists within [your reporting time]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your details",
+       "text": "Use the form and have your referral ready."
+      },
+      {
+       "title": "Safety call and booking",
+       "text": "We complete safety questions and book your slot."
+      },
+      {
+       "title": "Scan and report",
+       "text": "Have your scan; the report goes to your doctor."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for patients",
+     "text": "Add 2-3 patient quotes with first name and town, your Google rating and your accreditation as [your accreditation].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need a referral?",
+       "text": "Yes, from [your accepted referrers]."
+      },
+      {
+       "title": "How much does it cost?",
+       "text": "[your price or 'confirmed at booking']. Insurers: [your insurers]."
+      },
+      {
+       "title": "I am claustrophobic. Can I still have a scan?",
+       "text": "Tell us when booking. We explain options such as [your options] and you can visit the scanner first."
+      },
+      {
+       "title": "How long does an MRI take?",
+       "text": "Usually [your scan length], depending on the area scanned."
+      },
+      {
+       "title": "Can I have an MRI with a pacemaker or implant?",
+       "text": "It depends on the device. We check this with you before booking."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Asking for a slot is free",
+     "text": "No commitment. We reply [within 1 working day].",
+     "button": "Book my MRI"
+    },
+    {
+     "type": "form",
+     "heading": "Request your MRI slot",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my MRI",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.diagnostics.pathology": [
+  {
+   "key": "request_service_proposal",
+   "goal": "Request a service proposal",
+   "title": "Histopathology and cytology reporting for clinics and hospitals",
+   "description": "Tissue and cytology reporting for clinics, surgeons and hospitals, with clear turnaround and a pathologist you can call.",
+   "thanks": "Thanks. Our lab manager will contact you [within 1 working day] to discuss specimen types, volumes, logistics and reporting.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Pathology reports on time, with a pathologist you can talk to",
+     "text": "For surgeons, dermatologists and clinics sending tissue or cytology. Tell us your specimen volumes and get a service proposal.",
+     "button": "Get my service proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Pathology delays hold up patients",
+     "text": "Your patients wait anxiously for biopsy results while reports sit in a queue at a large lab.\n\nWhen you have a question about a report, you cannot reach the pathologist who wrote it."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Agreed turnaround times",
+       "text": "[your turnaround] for routine specimens, faster for urgent cases."
+      },
+      {
+       "title": "Direct line to the pathologist",
+       "text": "Discuss cases with the reporting pathologist."
+      },
+      {
+       "title": "Specimen pick-up",
+       "text": "Courier collection on [your schedule], with supplies provided."
+      },
+      {
+       "title": "Reports where you need them",
+       "text": "Delivered via [your portal or integration]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us your needs",
+       "text": "Use the form: specimen types and volumes."
+      },
+      {
+       "title": "Agree the service",
+       "text": "Receive a proposal on turnaround, logistics and pricing."
+      },
+      {
+       "title": "Start sending specimens",
+       "text": "We set up supplies, pick-ups and reporting."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for referring clinicians",
+     "text": "Add 1-2 quotes from referring surgeons or clinic managers with role, and your lab accreditation as [your accreditation].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What specimens do you report?",
+       "text": "[your specimen types and specialties]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Pricing depends on specimen type and volume; you receive a proposal."
+      },
+      {
+       "title": "Do you offer second opinions?",
+       "text": "[your second opinion service]."
+      },
+      {
+       "title": "Which area do you cover?",
+       "text": "[your service area]."
+      },
+      {
+       "title": "How are reports delivered?",
+       "text": "[your reporting methods]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A proposal before any commitment",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Get my service proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us about your specimens",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my service proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.diagnostics.radiology": [
+  {
+   "key": "book_xray",
+   "goal": "Book an X-ray or imaging appointment",
+   "title": "X-ray and imaging with quick appointments and reports to your doctor",
+   "description": "Book an X-ray or other imaging appointment with your referral. Walk in at a set time, with your report sent to your doctor.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to check which imaging you need and confirm a time.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your X-ray or imaging done without a long wait",
+     "text": "For patients with a referral for an X-ray or other imaging. Choose a time, have your scan and your report goes to your doctor.",
+     "button": "Book my appointment"
+    },
+    {
+     "type": "text",
+     "heading": "Waiting rooms and lost referrals",
+     "text": "You sit for hours in a walk-in queue, or your referral gets lost between offices.\n\nWhen imaging is finally done, you do not know when your doctor will see the report."
+    },
+    {
+     "type": "features",
+     "heading": "What we make simple",
+     "items": [
+      {
+       "title": "Booked times, short waits",
+       "text": "Appointments within [your typical wait]."
+      },
+      {
+       "title": "Several types of imaging in one place",
+       "text": "[your imaging types] under one roof."
+      },
+      {
+       "title": "Reported by radiologists",
+       "text": "Images read by [your qualifications] radiologists."
+      },
+      {
+       "title": "Reports sent quickly",
+       "text": "Your doctor gets the report within [your reporting time]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book with the form",
+       "text": "Tell us the imaging type and preferred time."
+      },
+      {
+       "title": "Come in for imaging",
+       "text": "Bring your referral and ID."
+      },
+      {
+       "title": "Report sent to your doctor",
+       "text": "Your doctor reviews results with you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Help patients choose you",
+     "text": "Add 2-3 patient quotes with first name and town, your Google rating, and [your accreditation].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need a referral?",
+       "text": "Most imaging needs one. [your referral policy]"
+      },
+      {
+       "title": "What does it cost?",
+       "text": "[your prices]. Insurers: [your insurers]."
+      },
+      {
+       "title": "Do you have parking or access?",
+       "text": "[your location and access details]."
+      },
+      {
+       "title": "Can I bring someone with me?",
+       "text": "Yes, though they may wait outside the room during imaging."
+      },
+      {
+       "title": "When will I get results?",
+       "text": "Your doctor will have the report within [your reporting time]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Booking is free and quick",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my appointment"
+    },
+    {
+     "type": "form",
+     "heading": "Book your imaging appointment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my appointment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.diagnostics.ultrasound": [
+  {
+   "key": "book_scan",
+   "goal": "Book an ultrasound scan",
+   "title": "Ultrasound scans, including pregnancy and general scans",
+   "description": "Book a pregnancy or general ultrasound with a qualified sonographer, at a time that suits you.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to confirm the type of scan, any preparation such as a full bladder, and a time.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See clearly what is happening, at a time that suits you",
+     "text": "For expectant parents and patients needing a general ultrasound. Book a time, bring your partner if you wish, and get clear next steps.",
+     "button": "Book my scan"
+    },
+    {
+     "type": "text",
+     "heading": "Rushed and unclear",
+     "text": "Scans can feel rushed, with little time to ask questions or see the screen.\n\nYou might not know how to prepare, and come back another day because of it."
+    },
+    {
+     "type": "features",
+     "heading": "How your scan works",
+     "items": [
+      {
+       "title": "Time to ask questions",
+       "text": "Appointments long enough for the sonographer to explain what they are looking at."
+      },
+      {
+       "title": "Preparation explained first",
+       "text": "Instructions sent when you book."
+      },
+      {
+       "title": "Pregnancy and general scans",
+       "text": "[your scan types]."
+      },
+      {
+       "title": "Images and report",
+       "text": "[your image and report options], with a report to your doctor where needed."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book through the form",
+       "text": "Choose your scan type and a time."
+      },
+      {
+       "title": "Your scan",
+       "text": "A sonographer with [your qualifications] performs the scan."
+      },
+      {
+       "title": "Next steps",
+       "text": "Get images or a report, and a referral if needed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for scan clinics",
+     "text": "Add 2-3 quotes from patients with first name and town, and your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a scan cost?",
+       "text": "[your prices]."
+      },
+      {
+       "title": "Can my partner come?",
+       "text": "[your guest policy]."
+      },
+      {
+       "title": "Is a pregnancy scan a replacement for routine care?",
+       "text": "No. Private scans add to, not replace, your routine pregnancy care."
+      },
+      {
+       "title": "Do I need a referral?",
+       "text": "[your referral policy]."
+      },
+      {
+       "title": "How soon can I book?",
+       "text": "Usually within [your typical wait]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Booking is free to ask",
+     "text": "No commitment. We reply [within 1 working day].",
+     "button": "Book my scan"
+    },
+    {
+     "type": "form",
+     "heading": "Book your ultrasound",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my scan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.healthcare_technology.digital_therapeutics": [
+  {
+   "key": "book_demo",
+   "goal": "Book a demo",
+   "title": "Digital therapeutic programmes for clinics, payers and employers",
+   "description": "See how a clinician-guided digital programme can fit into your care pathway. Book a demo for your clinic, health plan or employer group.",
+   "thanks": "Thanks. Someone from [your team] will reply [within 1 working day] to set a demo time and ask which patient group you want to support.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Give patients support between appointments that clinicians can follow",
+     "text": "For clinics, health plans and employers looking at app-based programmes for patients. Book a demo to see the patient app and the clinician view.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "The gap between visits",
+     "text": "Your patients get advice in a short appointment, then manage alone for weeks. Many stop the programme long before the next visit.\n\nApps you have tried before either sit unused or give your clinicians no view of what patients actually did."
+    },
+    {
+     "type": "features",
+     "heading": "What your team sees",
+     "items": [
+      {
+       "title": "A clinician dashboard",
+       "text": "See who is engaging and who has dropped off, so staff can follow up."
+      },
+      {
+       "title": "Programmes built on [your evidence base]",
+       "text": "Content based on [your clinical basis], described honestly in your materials."
+      },
+      {
+       "title": "Fits your referral flow",
+       "text": "Patients can be enrolled from [your referral options]."
+      },
+      {
+       "title": "Data handled carefully",
+       "text": "Patient data stored under [your data protection standards]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a demo",
+       "text": "Use the form to tell us your organisation and patient group."
+      },
+      {
+       "title": "See the programme",
+       "text": "We show the patient app and clinician view live."
+      },
+      {
+       "title": "Plan a pilot",
+       "text": "If it fits, we agree a pilot scope and success measures."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Show credible evidence",
+     "text": "Add 1-2 quotes from clinical leads with role and organisation type, and link to any published study or regulatory status as [your regulatory status]. Do not claim outcomes you cannot cite.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "Pricing depends on patient numbers and scope. [your pricing model]"
+      },
+      {
+       "title": "Is it regulated as a medical device?",
+       "text": "[your regulatory status in your markets]."
+      },
+      {
+       "title": "How does it connect to our records?",
+       "text": "[your integration options]."
+      },
+      {
+       "title": "How long does a pilot take to set up?",
+       "text": "Typically [your setup time]."
+      },
+      {
+       "title": "Who supports patients with the app?",
+       "text": "[your patient support arrangements]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A demo commits you to nothing",
+     "text": "We reply [within 1 working day]. No contract is needed to see the product.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo for your organisation",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.healthcare_technology.electronic_health_records": [
+  {
+   "key": "book_demo",
+   "goal": "Book a demo",
+   "title": "Electronic health records for small and mid-size practices",
+   "description": "An EHR built for clinics that want faster notes, simpler billing and easy patient records. Book a demo with your own workflow.",
+   "thanks": "Thanks. A product specialist will contact you [within 1 working day] to set a demo and ask about your specialty, number of clinicians and current system.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Spend less time on notes and more time with patients",
+     "text": "For clinic owners and practice managers tired of slow, clunky record systems. Book a demo and see your own specialty's workflow.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Your system works against you",
+     "text": "Your clinicians finish notes after hours because the record system takes too many clicks.\n\nSwitching feels risky: you worry about moving years of patient data and losing a week of bookings to training."
+    },
+    {
+     "type": "features",
+     "heading": "What changes for your practice",
+     "items": [
+      {
+       "title": "Notes built for your specialty",
+       "text": "Templates for [your supported specialties] so common visits take fewer clicks."
+      },
+      {
+       "title": "Scheduling, records and billing together",
+       "text": "One system from booking to invoice or claim."
+      },
+      {
+       "title": "Data moved for you",
+       "text": "We migrate records from [your supported systems] with a check before go-live."
+      },
+      {
+       "title": "Training around your clinic hours",
+       "text": "Sessions planned so bookings carry on."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a demo",
+       "text": "Use the form to tell us your specialty and size."
+      },
+      {
+       "title": "See your workflow",
+       "text": "We demo a typical day in your practice."
+      },
+      {
+       "title": "Plan the switch",
+       "text": "Receive a migration plan, timeline and quote."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for clinics",
+     "text": "Add 2-3 quotes from practice managers or clinicians with role and practice type, and your security and compliance standards as [your certifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "[your pricing model, e.g. per clinician per month]."
+      },
+      {
+       "title": "How long does switching take?",
+       "text": "Usually [your migration time], depending on data size."
+      },
+      {
+       "title": "Is patient data secure?",
+       "text": "Data is stored under [your security standards and hosting region]."
+      },
+      {
+       "title": "Can it handle our insurance claims?",
+       "text": "[your billing and claims support]."
+      },
+      {
+       "title": "What if we need help?",
+       "text": "Support available [your support hours and channels]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it before you decide",
+     "text": "A demo is free with no obligation. We reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo of the EHR",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.healthcare_technology.healthcare_analytics": [
+  {
+   "key": "book_demo",
+   "goal": "Book a demo",
+   "title": "Healthcare analytics dashboards for clinics and hospitals",
+   "description": "Turn scheduling, billing and clinical data into dashboards your managers use. Book a demo with sample data from your type of organisation.",
+   "thanks": "Thanks. An analyst will reply [within 1 working day] to set a demo and ask which systems you use and what questions you want answered.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See where your clinic loses time and money, in one view",
+     "text": "For operations and finance leads at clinics and hospitals. Book a demo to see dashboards built on the data you already have.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Data everywhere, answers nowhere",
+     "text": "Your data sits in the scheduling system, the billing system and a pile of spreadsheets. Monthly reports take days and are out of date when they land.\n\nYou suspect no-shows, denied claims or idle rooms are costing you, but you cannot prove where."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Dashboards for the questions you ask",
+       "text": "No-shows, claim denials, room use and [your standard metrics] in one place."
+      },
+      {
+       "title": "Connected to your systems",
+       "text": "Data pulled from [your supported integrations], refreshed [your refresh frequency]."
+      },
+      {
+       "title": "Drill down to the cause",
+       "text": "Go from a number to the clinic, clinician or payer behind it."
+      },
+      {
+       "title": "Access by role",
+       "text": "Managers see what they need under [your access controls]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a demo",
+       "text": "Use the form to tell us your systems and priorities."
+      },
+      {
+       "title": "See your use case",
+       "text": "We demo dashboards for organisations like yours."
+      },
+      {
+       "title": "Connect a pilot",
+       "text": "Agree a pilot on your own data with a set scope."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for data buyers",
+     "text": "Add 1-2 quotes from operations or finance leads with role and organisation type, plus your data security standards as [your certifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "[your pricing model]."
+      },
+      {
+       "title": "How long to connect our data?",
+       "text": "Typically [your setup time], depending on systems."
+      },
+      {
+       "title": "Where is data stored?",
+       "text": "[your hosting region and security standards]."
+      },
+      {
+       "title": "Do we need a data team?",
+       "text": "No. [your support and onboarding approach]."
+      },
+      {
+       "title": "Can we build our own reports?",
+       "text": "[your custom reporting options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it on real examples first",
+     "text": "No commitment. We reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book an analytics demo",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.healthcare_technology.healthtech": [
+  {
+   "key": "book_demo",
+   "goal": "Book a demo",
+   "title": "Clinic software for bookings, reminders and patient messages",
+   "description": "Online booking, reminders and patient messaging for small clinics. Book a demo to see how patients book and how your front desk works.",
+   "thanks": "Thanks. Someone from [your team] will reply [within 1 working day] to set a short demo at a time that suits your clinic.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Fill your diary and free your front desk from the phone",
+     "text": "For clinic owners and practice managers juggling phones, paper and missed appointments. Book a short demo to see the patient and staff view.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "The phone never stops",
+     "text": "Your front desk spends the day answering calls to book, move and confirm appointments, and patients still forget to turn up.\n\nYou have looked at software, but it felt built for hospitals, with long contracts and long setup."
+    },
+    {
+     "type": "features",
+     "heading": "What your clinic gets",
+     "items": [
+      {
+       "title": "Online booking around the clock",
+       "text": "Patients book and move appointments themselves, within rules you set."
+      },
+      {
+       "title": "Reminders that cut no-shows",
+       "text": "Text and email reminders sent automatically before each visit."
+      },
+      {
+       "title": "Two-way patient messages",
+       "text": "Answer questions without phone tag, under [your privacy standards]."
+      },
+      {
+       "title": "Quick setup",
+       "text": "Running in [your setup time] with help from our team."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a short demo",
+       "text": "Use the form to tell us about your clinic."
+      },
+      {
+       "title": "See it in action",
+       "text": "We walk through booking, reminders and messages."
+      },
+      {
+       "title": "Go live",
+       "text": "We set up your services and calendars with you."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof clinics trust",
+     "text": "Add 2-3 quotes from clinic owners or managers with role and town, and your rating on [your review site].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "[your pricing model]."
+      },
+      {
+       "title": "Is there a long contract?",
+       "text": "[your contract terms]."
+      },
+      {
+       "title": "Does it work with our current system?",
+       "text": "[your integrations]."
+      },
+      {
+       "title": "Is patient data safe?",
+       "text": "Stored under [your security standards and hosting region]."
+      },
+      {
+       "title": "Who helps us set it up?",
+       "text": "[your onboarding support]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A short demo, no pressure",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo for your clinic",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.healthcare_technology.hospital_management_systems": [
+  {
+   "key": "book_demo",
+   "goal": "Book a demo",
+   "title": "Hospital management system for admissions, wards, pharmacy and billing",
+   "description": "One system for admissions, beds, pharmacy, lab and billing in small and mid-size hospitals. Book a demo for your departments.",
+   "thanks": "Thanks. A solutions lead will reply [within 1 working day] to set a demo and ask about your bed count, departments and current systems.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know every bed, order and bill in your hospital in one system",
+     "text": "For hospital directors, administrators and IT leads in small and mid-size hospitals. Book a demo built around your departments.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Departments that do not talk",
+     "text": "Admissions, wards, pharmacy and billing use separate systems, so staff re-enter the same patient details again and again.\n\nCharges get missed at discharge, and nobody can see bed availability without phoning the wards."
+    },
+    {
+     "type": "features",
+     "heading": "What one system changes",
+     "items": [
+      {
+       "title": "Live bed board",
+       "text": "See admissions, transfers and discharges across wards in real time."
+      },
+      {
+       "title": "Orders flow to lab and pharmacy",
+       "text": "Orders placed on the ward reach lab and pharmacy without paper."
+      },
+      {
+       "title": "Charges captured as care happens",
+       "text": "Services and medication added to the bill as they are given."
+      },
+      {
+       "title": "Rolled out department by department",
+       "text": "A phased plan so the hospital keeps running during the switch."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a demo",
+       "text": "Use the form to share your size and departments."
+      },
+      {
+       "title": "See your departments",
+       "text": "We demo the modules you need."
+      },
+      {
+       "title": "Get a rollout plan",
+       "text": "Receive a phased plan, timeline and quote."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for hospitals",
+     "text": "Add 1-2 quotes from hospital administrators or IT leads with role and hospital type, and your compliance standards as [your certifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "[your pricing model]. You receive a quote with the rollout plan."
+      },
+      {
+       "title": "How long does implementation take?",
+       "text": "Typically [your implementation time] depending on modules."
+      },
+      {
+       "title": "Can we keep some current systems?",
+       "text": "[your integration options]."
+      },
+      {
+       "title": "Is it cloud or on-site?",
+       "text": "[your deployment options]."
+      },
+      {
+       "title": "How do you train staff?",
+       "text": "[your training approach]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A demo is free",
+     "text": "No commitment. We reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a hospital system demo",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.healthcare_technology.medical_ai": [
+  {
+   "key": "book_demo",
+   "goal": "Book a demo",
+   "title": "AI tools that support clinicians with documentation and image review",
+   "description": "See AI tools that help clinicians with [your use case, e.g. notes or image triage], with a clinician always making the decision. Book a demo.",
+   "thanks": "Thanks. Our clinical team will reply [within 1 working day] to set a demo and ask about your specialty and the workflow you want to support.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Give your clinicians time back without taking away their judgement",
+     "text": "For clinical leads and practice owners exploring AI support. Book a demo to see how it works, what it does not do, and how data is handled.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Hype versus your workflow",
+     "text": "You hear AI will transform medicine, but your clinicians are still typing notes late into the evening.\n\nYou also worry about accuracy, patient data and who is responsible when the tool gets something wrong."
+    },
+    {
+     "type": "features",
+     "heading": "What the tool does",
+     "items": [
+      {
+       "title": "Supports, never decides",
+       "text": "Suggestions are reviewed and signed off by a clinician every time."
+      },
+      {
+       "title": "Fits inside your current system",
+       "text": "Works with [your integrations] so staff do not switch screens."
+      },
+      {
+       "title": "Clear about its limits",
+       "text": "We explain where it performs well and where it should not be used."
+      },
+      {
+       "title": "Patient data protected",
+       "text": "Processed under [your data protection standards and hosting region]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a demo",
+       "text": "Use the form to tell us your specialty."
+      },
+      {
+       "title": "See it on sample cases",
+       "text": "We demonstrate on de-identified examples."
+      },
+      {
+       "title": "Plan a supervised pilot",
+       "text": "Agree a limited pilot with review measures."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Evidence buyers expect",
+     "text": "Add 1-2 quotes from clinical leads with role, and link to [your regulatory status] and any published validation. Do not claim accuracy figures you cannot cite.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "[your pricing model]."
+      },
+      {
+       "title": "Is it a regulated medical device?",
+       "text": "[your regulatory status in your markets]."
+      },
+      {
+       "title": "Who is responsible for decisions?",
+       "text": "The clinician. The tool provides suggestions only."
+      },
+      {
+       "title": "Is patient data used to train the model?",
+       "text": "[your data use policy]."
+      },
+      {
+       "title": "How long is setup?",
+       "text": "Typically [your setup time]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Look closely before you decide",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a medical AI demo",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "healthcare_13.healthcare_technology.remote_patient_monitoring": [
+  {
+   "key": "book_demo",
+   "goal": "Book a demo",
+   "title": "Remote patient monitoring for clinics managing chronic conditions",
+   "description": "Connected devices and a care team dashboard to monitor patients with chronic conditions between visits. Book a demo.",
+   "thanks": "Thanks. Someone from [your team] will reply [within 1 working day] to set a demo and ask about your patient groups and care team.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Spot patients who need attention before their next visit",
+     "text": "For clinics caring for patients with blood pressure, diabetes or heart conditions. Book a demo to see devices, alerts and the care team view.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Blind between appointments",
+     "text": "You see patients every few months, and in between their readings live in paper diaries, if at all.\n\nYour nurses do not have time to call everyone, so the patients who need help most often reach you too late."
+    },
+    {
+     "type": "features",
+     "heading": "What your care team gets",
+     "items": [
+      {
+       "title": "Readings sent automatically",
+       "text": "Patients use [your device types] that send readings without typing."
+      },
+      {
+       "title": "Alerts on thresholds you set",
+       "text": "Your clinicians decide the limits that trigger a review."
+      },
+      {
+       "title": "A worklist, not a flood",
+       "text": "Staff see patients ordered by who needs attention first."
+      },
+      {
+       "title": "Patient onboarding handled",
+       "text": "[your onboarding and device logistics]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a demo",
+       "text": "Use the form to tell us your patient groups."
+      },
+      {
+       "title": "See the full flow",
+       "text": "From device to alert to clinician review."
+      },
+      {
+       "title": "Plan your programme",
+       "text": "Agree patient numbers, devices and staff workflow."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof for clinics",
+     "text": "Add 1-2 quotes from clinic leads or nurses with role and clinic type, and [your device certifications]. Do not claim clinical outcomes.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "[your pricing model]. Reimbursement rules vary by country: [your guidance]."
+      },
+      {
+       "title": "Which devices are included?",
+       "text": "[your device list]."
+      },
+      {
+       "title": "Who watches the alerts?",
+       "text": "Your care team, or [your monitoring service option]."
+      },
+      {
+       "title": "Is it an emergency service?",
+       "text": "No. Patients should call emergency services for urgent symptoms."
+      },
+      {
+       "title": "How is data protected?",
+       "text": "Under [your data protection standards]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it before committing",
+     "text": "No commitment. We reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a monitoring demo",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}
