@@ -47,11 +47,13 @@ function ContentApp() {
   const [editing, setEditing] = useState<Partial<Item> | null>(null);
 
   const load = useCallback(async () => {
-    try { setItems(await rpc<Item[]>('marketing', 'content_list', { p_kind: kind, p_search: search })); setError(''); }
+    // Ask for every type so each filter can show its count; the type filter is applied below.
+    try { setItems(await rpc<Item[]>('marketing', 'content_list', { p_kind: '', p_search: search })); setError(''); }
     catch (err: any) { setError(err.message); }
-  }, [kind, search]);
+  }, [search]);
   useEffect(() => { const t = setTimeout(load, 200); return () => clearTimeout(t); }, [load]);
 
+  const shown = items ? items.filter((i) => !kind || i.kind === kind) : null;
   const copy = (i: Item) => navigator.clipboard.writeText(i.kind === 'image' ? i.data.url : asText(i))
     .then(() => toast.success('Copied', { detail: 'Paste it into a campaign, journey step or experience.' }), () => toast.error('Couldn’t copy'));
 
@@ -61,23 +63,38 @@ function ContentApp() {
       <PageHead title="Content" line="Images, reusable blocks and ready-made messages for every channel, kept in one place.">
         {canEdit && <button className="primary" onClick={() => setEditing({ kind: kind || 'email', data: {}, tags: [] })}>Add content</button>}
       </PageHead>
-      <div className="report-filters">
-        <FilterPills label="Type" value={kind} onChange={(v) => setKind(v as any)} options={KINDS} />
-        <input aria-label="Search" placeholder="Search name, folder or tag" value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 260 }} />
+      {items && items.some((i) => i.kind === 'image' && !i.data.alt) && (
+        <section className="card" aria-labelledby="ct-next">
+          <h2 id="ct-next" className={m.title}>Needs your attention</h2>
+          <ul className={m.attention}>
+            {items.filter((i) => i.kind === 'image' && !i.data.alt).slice(0, 5).map((i) => (
+              <li key={i.id}><span><span className="badge warn">No description</span> <strong>{i.name}</strong>: screen readers can’t describe this image.</span>
+                {canEdit && <button type="button" className="ghost" onClick={() => setEditing(i)}>Describe it<span className="sr-only">: {i.name}</span></button>}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <div className={m.toolbar}>
+        <input type="search" aria-label="Search content by name, folder or tag" placeholder="Search name, folder or tag" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <FilterPills label="Type" value={kind} onChange={(v) => setKind(v as any)}
+          options={KINDS.map((k) => ({ id: k.id, label: k.label, count: items ? items.filter((i) => !k.id || i.kind === k.id).length : undefined }))} />
       </div>
+      {shown && <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'item' : 'items'} shown</p>}
       {error ? <ErrorNotice title="The library didn’t load" message={error} onRetry={load} />
-        : !items ? <SkeletonTable rows={4} columns={3} />
-        : items.length === 0 ? <div className="card"><EmptyState icon="inbox" title={search || kind ? 'Nothing matches' : 'The library is empty'} line="Save the emails, texts, images and blocks you use again and again." action={canEdit ? { label: 'Add content', onClick: () => setEditing({ kind: kind || 'email', data: {}, tags: [] }) } : undefined} /></div>
+        : !shown ? <div aria-busy="true"><SkeletonTable rows={4} columns={3} /></div>
+        : shown.length === 0 ? <div className="card">{search || kind
+          ? <EmptyState icon="inbox" title="Nothing matches" line="Nothing fits this search and type." action={{ label: 'Clear filters', onClick: () => { setSearch(''); setKind(''); } }} />
+          : <EmptyState icon="inbox" title="The library is empty" line="Save the emails, texts, images and blocks you use again and again." action={canEdit ? { label: 'Add content', onClick: () => setEditing({ kind: kind || 'email', data: {}, tags: [] }) } : undefined} />}</div>
         : (
-          <div className={m.grid}>{items.map((i) => (
-            <div key={i.id} className="card" {...rowOpener(() => canEdit && setEditing(i))} tabIndex={0} style={{ cursor: canEdit ? 'pointer' : undefined }}>
+          <div className={m.grid}>{shown.map((i) => (
+            <div key={i.id} className="card" {...rowOpener(() => canEdit && setEditing(i))} tabIndex={0} aria-label={`${canEdit ? 'Edit' : 'View'} ${i.name}`} style={{ cursor: canEdit ? 'pointer' : undefined }}>
               <div className={m.fields}>
                 <div className={m.blockHead}><strong>{i.name}</strong><span className="badge draft">{label(i.kind)}</span></div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {i.kind === 'image' && i.data.url && <img src={i.data.url} alt={i.data.alt || ''} style={{ width: '100%', maxHeight: 160, objectFit: 'cover', borderRadius: 8 }} />}
                 {i.kind !== 'image' && <span className="small muted" style={{ whiteSpace: 'pre-wrap' }}>{asText(i).slice(0, 220)}</span>}
                 <span className="small muted">{[i.folder, ...i.tags.map((t) => `#${t}`)].filter(Boolean).join(' · ')}{(i.folder || i.tags.length) ? ' · ' : ''}{dayText(i.updated_at)}</span>
-                <div className={m.row} onClick={(e) => e.stopPropagation()}><button className="small" onClick={() => copy(i)}>Copy</button></div>
+                <div className={m.row} onClick={(e) => e.stopPropagation()}><button className="small" onClick={() => copy(i)} aria-label={`Copy ${i.name}`}>Copy</button></div>
               </div>
             </div>
           ))}</div>
@@ -124,9 +141,9 @@ function ItemModal({ item, onClose, onDone }: { item: Partial<Item>; onClose: ()
           <label className={m.grow}>Tags<input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="sale, vip" /></label>
         </div>
         <span className={m.hint}>Personal tokens work anywhere: {'{{first_name}}'}, {'{{company}}'}, {'{{recommendations}}'}, {'{{offer_text}}'}.</span>
-        {error && <ErrorNotice message={error} />}
+        {error && <div role="alert"><ErrorNotice message={error} /></div>}
         <div className="form-actions">
-          <button className="primary" disabled={busy}>Save</button><button type="button" onClick={onClose}>Cancel</button>
+          <button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Save'}</button><button type="button" onClick={onClose}>Cancel</button>
           {item.id && <button type="button" className="ghost" onClick={remove} disabled={busy}>Delete</button>}
         </div>
       </form>

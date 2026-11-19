@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { PageHead, rowOpener } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -37,18 +38,22 @@ function MMSApp() {
       <PageHead title="MMS" line="Send multimedia messages with images and video.">
         {canEdit && <button className="primary" onClick={() => setEditing({ id: '', name: '', message: '', status: 'draft', stats: { sent: 0 }, created_at: '' })}>New campaign</button>}
       </PageHead>
+      <section className="card" aria-labelledby="mm-next">
+        <h2 id="mm-next" className={m.title}>Needs your attention</h2>
+        <p className="small" style={{ margin: 0 }}><span className="badge warn">Not connected</span> MMS sending isn’t connected for this workspace yet, so campaigns aren’t sent or saved. Use <Link href="/saas/marketing/sms">SMS</Link> or <Link href="/saas/marketing/whatsapp">WhatsApp</Link> to reach people on their phones today.</p>
+      </section>
       {error ? <ErrorNotice title="Couldn't load" message={error} onRetry={load} />
-        : !campaigns ? <SkeletonTable rows={4} columns={3} />
+        : !campaigns ? <div aria-busy="true"><SkeletonTable rows={4} columns={3} /></div>
         : campaigns.length === 0 ? <div className="card"><EmptyState icon="image" title="No MMS campaigns" line="Create a campaign with images or video." action={canEdit ? { label: 'Create campaign', onClick: () => setEditing({ id: '', name: '', message: '', status: 'draft', stats: { sent: 0 }, created_at: '' }) } : undefined} /></div>
         : (
           <div className="card table-wrap"><table>
-            <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Sent</th><th scope="col">Delivered</th></tr></thead>
+            <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col" className="num">Sent</th><th scope="col" className="num">Delivered</th></tr></thead>
             <tbody>{campaigns.map((c) => (
               <tr key={c.id} {...rowOpener(() => canEdit && setEditing(c))} style={{ cursor: canEdit ? 'pointer' : undefined }}>
                 <td><strong>{c.name}</strong></td>
                 <td><span className="badge">{c.status}</span></td>
-                <td>{c.stats.sent}</td>
-                <td>{c.stats.delivered}</td>
+                <td className="num">{c.stats.sent}</td>
+                <td className="num">{c.stats.delivered}</td>
               </tr>
             ))}</tbody>
           </table></div>
@@ -87,7 +92,7 @@ function CampaignEditor({ campaign, onClose, onDone }: { campaign: Campaign; onC
         <label>Media URL<input value={mediaUrl} onChange={(e) => setMediaUrl(e.target.value)} type="url" placeholder="https://" /></label>
         {mediaUrl && <div style={{ marginBottom: 12 }}>
           {mediaType === 'image' ? (
-            <img src={mediaUrl} alt="preview" style={{ maxWidth: '100%', maxHeight: 200, borderRadius: 4 }} />
+            <img src={mediaUrl} alt="Preview of the media in this message" style={{ maxWidth: '100%', maxHeight: 200, borderRadius: 4 }} />
           ) : (
             <video controls style={{ maxWidth: '100%', maxHeight: 200, borderRadius: 4 }}>
               <source src={mediaUrl} />
@@ -95,9 +100,9 @@ function CampaignEditor({ campaign, onClose, onDone }: { campaign: Campaign; onC
           )}
         </div>}
 
-        {error && <ErrorNotice message={error} />}
+        {error && <div role="alert"><ErrorNotice message={error} /></div>}
         <div className="form-actions">
-          <button className="primary" disabled={busy || !name || !message || !mediaUrl} onClick={submit}>Save</button>
+          <button className="primary" aria-busy={busy || undefined} disabled={busy || !name || !message || !mediaUrl} onClick={submit}>Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </div>

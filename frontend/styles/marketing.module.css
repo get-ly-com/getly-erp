@@ -111,3 +111,6 @@
   .hideSm { display: none; }
   .toolbar input[type='search'], .toolbar button { min-height: 44px; }
 }
+
+/* Email builder canvas */
+.canvas { min-height: 320px; border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-3); background: var(--sunken); display: grid; gap: var(--s-2); align-content: start; }

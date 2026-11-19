@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { PageHead, rowOpener } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -37,18 +38,22 @@ function PushApp() {
       <PageHead title="Mobile Push" line="Send push notifications to app users via Firebase and APNs.">
         {canEdit && <button className="primary" onClick={() => setEditing({ id: '', name: '', title: '', message: '', status: 'draft', stats: { sent: 0, opened: 0, clicked: 0 }, created_at: '' })}>New campaign</button>}
       </PageHead>
+      <section className="card" aria-labelledby="pu-next">
+        <h2 id="pu-next" className={m.title}>Needs your attention</h2>
+        <p className="small" style={{ margin: 0 }}><span className="badge warn">Not connected</span> push sending isn’t connected for this workspace yet, so campaigns aren’t sent or saved. Use <Link href="/saas/marketing/sms">SMS</Link> or <Link href="/saas/marketing/whatsapp">WhatsApp</Link> to reach people on their phones today.</p>
+      </section>
       {error ? <ErrorNotice title="Couldn't load" message={error} onRetry={load} />
-        : !campaigns ? <SkeletonTable rows={4} columns={4} />
+        : !campaigns ? <div aria-busy="true"><SkeletonTable rows={4} columns={4} /></div>
         : campaigns.length === 0 ? <div className="card"><EmptyState icon="bell" title="No push campaigns" line="Create a campaign to send push notifications to your app." action={canEdit ? { label: 'Create campaign', onClick: () => setEditing({ id: '', name: '', title: '', message: '', status: 'draft', stats: { sent: 0, opened: 0, clicked: 0 }, created_at: '' }) } : undefined} /></div>
         : (
           <div className="card table-wrap"><table>
-            <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Sent</th><th scope="col">Opened</th><th scope="col">Clicked</th></tr></thead>
+            <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col" className="num">Sent</th><th scope="col" className={`num ${m.hideSm}`}>Opened</th><th scope="col">Clicked</th></tr></thead>
             <tbody>{campaigns.map((c) => (
               <tr key={c.id} {...rowOpener(() => canEdit && setEditing(c))} style={{ cursor: canEdit ? 'pointer' : undefined }}>
                 <td><strong>{c.name}</strong></td>
                 <td><span className="badge">{c.status}</span></td>
-                <td>{c.stats.sent}</td>
-                <td>{c.stats.opened}</td>
+                <td className="num">{c.stats.sent}</td>
+                <td className={`num ${m.hideSm}`}>{c.stats.opened}</td>
                 <td>{c.stats.clicked}</td>
               </tr>
             ))}</tbody>
@@ -87,9 +92,9 @@ function CampaignEditor({ campaign, onClose, onDone }: { campaign: Campaign; onC
 
         <span className={m.hint}>Firebase will send to iOS via APNs. Your app must be configured with Firebase Cloud Messaging.</span>
 
-        {error && <ErrorNotice message={error} />}
+        {error && <div role="alert"><ErrorNotice message={error} /></div>}
         <div className="form-actions">
-          <button className="primary" disabled={busy || !name || !title || !message} onClick={submit}>Save</button>
+          <button className="primary" aria-busy={busy || undefined} disabled={busy || !name || !title || !message} onClick={submit}>Save</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </div>
