@@ -3,7 +3,10 @@ import { FormEvent, useEffect, useState } from 'react';
 import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { act, copyText, Field, origin, Table, Tabs, useRpc } from '@/components/IndustryTools';
+import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
+import ProjectsNav from '@/components/ProjectsNav';
+import ps from '@/styles/projects.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
@@ -22,11 +25,16 @@ const TABS: [Tab, string][] = [['royalties', 'Royalty terms'], ['statements', 'S
 const monthStart = () => `${today().slice(0, 7)}-01`;
 
 function MediaTools() {
-  const [tab, setTab] = useState<Tab>('royalties');
+  const [tab, setTabState] = useState<Tab>('royalties');
   const router = useRouter();
-  useEffect(() => { const q = router.query.tab as Tab; if (TABS.some(([k]) => k === q)) setTab(q); }, [router.query.tab]);
+  useEffect(() => { const q = router.query.tab as Tab; if (TABS.some(([k]) => k === q)) setTabState(q); }, [router.query.tab]);
+  const setTab = (next: Tab) => {
+    setTabState(next);
+    router.replace({ pathname: router.pathname, query: next === 'royalties' ? {} : { tab: next } }, undefined, { shallow: true });
+  };
   return (
     <div className="stack">
+      <ProjectsNav />
       <div className="page-head">
         <div>
           <h1>Media tools</h1>
@@ -63,10 +71,11 @@ function RoyaltyTerms() {
         <div className="form-grid">
           <Field label="From"><input type="date" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} /></Field>
           <Field label="To"><input type="date" value={range.to} onChange={(e) => setRange({ ...range, to: e.target.value })} /></Field>
-          <div><button className="primary" disabled={busy} onClick={pull}>Bring in sales</button></div>
+          <div><button type="button" className="primary" disabled={busy} aria-busy={busy || undefined} onClick={pull}>{busy ? 'Bringing in…' : 'Bring in sales'}</button></div>
         </div>
       </div>
-      {!d ? <SkeletonTable rows={4} columns={6} /> : (
+      <ErrorNotice message={data.error} onRetry={data.reload} />
+      {!d ? (data.error ? null : <SkeletonTable rows={4} columns={6} />) : (
         <Table empty="No royalty contracts yet. Add them on the Media page." rows={d.contracts} columns={[
           { label: 'Author or artist', render: (c) => <><strong>{c.payee}</strong><div className="muted small">{c.title}</div></> },
           { label: 'Sales come from', render: (c) => [c.item_name && `Product: ${c.item_name}`, c.match_text && `Lines mentioning "${c.match_text}"`].filter(Boolean).join(' · ') || <span className="muted">Entered by hand</span> },
@@ -108,7 +117,7 @@ function TermsForm({ contract, items, base, onClose, onDone }: { contract: any; 
         <Field label="Hold back against returns (% of royalties earned)"><input type="number" min={0} max={100} step="0.01" value={f.reserve_pct} onChange={(e) => setF({ ...f, reserve_pct: e.target.value })} /></Field>
         <Field label="Release the held amount after (months)"><input type="number" min={0} value={f.reserve_release_months} onChange={(e) => setF({ ...f, reserve_release_months: e.target.value })} /></Field>
         <Field label={`Statement currency (blank: ${base})`}><input value={f.currency} maxLength={3} onChange={(e) => setF({ ...f, currency: e.target.value.toUpperCase() })} placeholder="USD" /></Field>
-        <div className="actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+        <div className="actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Savingâ€¦' : 'Save'}</button></div>
       </form>
     </Modal>
   );
@@ -140,10 +149,17 @@ function Statements() {
     } catch (err: any) { toast.error(err.message); }
   });
   const d: any = base.data;
+  const unsent = (d?.statements || []).filter((s: any) => !extraOf(s.id).emailed_at);
   return (
     <div className="stack">
+      <ErrorNotice message={base.error || extra.error} onRetry={() => { base.reload(); extra.reload(); }} />
+      {d && extra.data && d.statements.length > 0 && (
+        unsent.length
+          ? <p className={ps.callout} role="status"><b>{unsent.length} of {d.statements.length} statement{d.statements.length === 1 ? ' has' : 's have'} not been emailed.</b> Use “Email” on each so authors see what they earned.</p>
+          : <p className={`${ps.callout} ${ps.calloutGood}`} role="status">Every statement has been emailed.</p>
+      )}
       <p className="muted">Post statements on the <Link href="/saas/projects/media?tab=royalties">Media royalties</Link> tab. Here you can email each one and give authors their own page with every statement and recent sales.</p>
-      {!d || !extra.data ? <SkeletonTable rows={4} columns={7} /> : (
+      {!d || !extra.data ? ((base.error || extra.error) ? null : <SkeletonTable rows={4} columns={7} />) : (
         <>
           <Table empty="No statements yet." rows={d.statements} columns={[
             { label: 'Author', render: (s) => <><strong>{s.payee}</strong><div className="muted small">{s.title}</div></> },
@@ -152,13 +168,13 @@ function Statements() {
             { label: 'Held / released', render: (s) => `${money(extraOf(s.id).reserve_held)} / ${money(extraOf(s.id).reserve_released)}`, right: true },
             { label: 'Due', render: (s) => <>{money(s.payable)}{extraOf(s.id).currency && extraOf(s.id).currency !== extra.data.base_currency && <div className="muted small">{extraOf(s.id).currency} {extraOf(s.id).payable_fx}</div>}</>, right: true },
             { label: 'Emailed', render: (s) => (extraOf(s.id).emailed_at ? formatDate(extraOf(s.id).emailed_at) : '–') },
-            { label: '', render: (s) => <button disabled={busy} onClick={() => email(s)}>Email</button> }
+            { label: '', render: (s) => <button type="button" disabled={busy} onClick={() => email(s)} aria-label={`Email statement to ${s.payee}`}>Email</button> }
           ]} />
           <h3>Author pages</h3>
           <Table empty="No contracts." rows={extra.data.contracts} columns={[
             { label: 'Author', render: (c) => `${c.payee} · ${c.title}` },
             { label: 'Page', render: (c) => (c.has_portal ? 'Shared' : 'Not shared yet') },
-            { label: '', render: (c) => <><button disabled={busy} onClick={() => portal(c.id)}>Copy link</button> {c.has_portal && <button disabled={busy} onClick={() => window.confirm('Make a new link? The old one stops working.') && portal(c.id, true)}>New link</button>}</> }
+            { label: '', render: (c) => <><button type="button" disabled={busy} onClick={() => portal(c.id)} aria-label={`Copy author page link for ${c.payee}`}>Copy link</button> {c.has_portal && <button type="button" disabled={busy} aria-label={`Make a new author page link for ${c.payee}`} onClick={() => window.confirm('Make a new link? The old one stops working.') && portal(c.id, true)}>New link</button>}</> }
           ]} />
         </>
       )}
@@ -180,14 +196,18 @@ function Costs() {
   return (
     <div className="stack">
       <p className="muted">Costs added against a production's budget can go straight into the books: choose the cost account and where it was paid from (or the supplier account it is owed on).</p>
-      {!d ? <SkeletonTable rows={4} columns={6} /> : (
+      <ErrorNotice message={data.error} onRetry={data.reload} />
+      {d && (d.costs || []).some((c: any) => !c.entry_id) && (
+        <p className={ps.callout} role="status"><b>{d.costs.filter((c: any) => !c.entry_id).length} cost{d.costs.filter((c: any) => !c.entry_id).length === 1 ? ' is' : 's are'} not in the books yet</b> ({money(d.costs.filter((c: any) => !c.entry_id).reduce((s: number, c: any) => s + Number(c.amount || 0), 0))}).</p>
+      )}
+      {!d ? (data.error ? null : <SkeletonTable rows={4} columns={6} />) : (
         <Table empty="No production costs yet." rows={d.costs} columns={[
           { label: 'Production', render: (c) => <><strong>{c.project}</strong><div className="muted small">{c.department}</div></> },
           { label: 'Date', render: (c) => formatDate(c.cost_date) },
           { label: 'Supplier', render: (c) => c.supplier || '' },
           { label: 'Amount', render: (c) => money(c.amount), right: true },
           { label: 'In the books', render: (c) => (c.entry_id ? <span className="badge success">Journal {c.entry_number}</span> : 'Not yet') },
-          { label: '', render: (c) => !c.entry_id && isManager && <button onClick={() => setPosting({ ...c, expense: d.expense_accounts[0]?.id || '', credit: d.credit_accounts[0]?.id || '' })}>Put in the books</button> }
+          { label: '', render: (c) => !c.entry_id && isManager && <button type="button" aria-label={`Put ${c.project} ${money(c.amount)} in the books`} onClick={() => setPosting({ ...c, expense: d.expense_accounts[0]?.id || '', credit: d.credit_accounts[0]?.id || '' })}>Put in the books</button> }
         ]} />
       )}
       {posting && (
@@ -195,7 +215,7 @@ function Costs() {
           <form className="stack" onSubmit={post}>
             <Field label="Cost account"><select value={posting.expense} onChange={(e) => setPosting({ ...posting, expense: e.target.value })}>{d.expense_accounts.map((a: any) => <option key={a.id} value={a.id}>{a.name}</option>)}</select></Field>
             <Field label="Paid from, or owed on"><select value={posting.credit} onChange={(e) => setPosting({ ...posting, credit: e.target.value })}>{d.credit_accounts.map((a: any) => <option key={a.id} value={a.id}>{a.name}</option>)}</select></Field>
-            <div className="actions"><button type="button" onClick={() => setPosting(null)}>Cancel</button><button className="primary" disabled={busy}>Post</button></div>
+            <div className="actions"><button type="button" onClick={() => setPosting(null)}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Posting…' : 'Post'}</button></div>
           </form>
         </Modal>
       )}
@@ -229,8 +249,9 @@ function Rights() {
         <Field label="Media"><input value={q.media} placeholder="TV, Streaming, Print" onChange={(e) => setQ({ ...q, media: e.target.value })} /></Field>
         <Field label="From"><input type="date" value={q.from} onChange={(e) => setQ({ ...q, from: e.target.value })} required /></Field>
         <Field label="To (blank: open-ended)"><input type="date" value={q.to} onChange={(e) => setQ({ ...q, to: e.target.value })} /></Field>
-        <div><button className="primary" disabled={busy}>Check availability</button></div>
+        <div><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Checking…' : 'Check availability'}</button></div>
       </form>
+      {res && <p className="sr-only" aria-live="polite">{res.length} title{res.length === 1 ? '' : 's'} checked</p>}
       {res && (
         <Table empty="No titles match." rows={res} columns={[
           { label: 'Title', render: (r) => <strong>{r.title}</strong> },
@@ -241,11 +262,12 @@ function Rights() {
       )}
       <h3>Holdbacks on licences you sold</h3>
       <p className="muted">A holdback stops you selling other media or territories until a date, for example no streaming until six months after the TV window.</p>
-      {!rights.data ? <SkeletonTable rows={3} columns={4} /> : (
+      <ErrorNotice message={rights.error} onRetry={rights.reload} />
+      {!rights.data ? (rights.error ? null : <SkeletonTable rows={3} columns={4} />) : (
         <Table empty="No licences sold yet." rows={rights.data.filter((r: any) => r.direction === 'out')} columns={[
           { label: 'Licence', render: (r) => `${r.title} to ${r.party} (${r.territory}${r.media ? `, ${r.media}` : ''})` },
           { label: 'Holdback', render: (r) => (r.holdback_until ? `${r.holdback_media || 'All media'} in ${r.holdback_territory || 'all territories'} until ${formatDate(r.holdback_until)}` : 'None') },
-          { label: '', render: (r) => <button onClick={() => setHold({ ...r })}>Set holdback</button> }
+          { label: '', render: (r) => <button type="button" onClick={() => setHold({ ...r })} aria-label={`Set holdback on ${r.title} to ${r.party}`}>Set holdback</button> }
         ]} />
       )}
       {hold && (
@@ -254,7 +276,7 @@ function Rights() {
             <Field label="Media held back (blank: all)"><input value={hold.holdback_media || ''} onChange={(e) => setHold({ ...hold, holdback_media: e.target.value })} /></Field>
             <Field label="Territory (blank: all)"><input value={hold.holdback_territory || ''} onChange={(e) => setHold({ ...hold, holdback_territory: e.target.value })} /></Field>
             <Field label="Until (blank removes the holdback)"><input type="date" value={hold.holdback_until || ''} onChange={(e) => setHold({ ...hold, holdback_until: e.target.value })} /></Field>
-            <div className="actions"><button type="button" onClick={() => setHold(null)}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+            <div className="actions"><button type="button" onClick={() => setHold(null)}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Savingâ€¦' : 'Save'}</button></div>
           </form>
         </Modal>
       )}
@@ -298,7 +320,11 @@ function Traffic() {
         <Field label="Import a traffic log (CSV)"><input type="file" accept=".csv,text/csv" disabled={busy} onChange={(e) => e.target.files?.[0] && importCsv(e.target.files[0])} /></Field>
       </div>
       <p className="muted small">CSV columns: io_number, slot, run_date, status (aired or missed), aired_at, spots, impressions, proof, external_ref.</p>
-      {!d ? <SkeletonTable rows={4} columns={7} /> : (
+      <ErrorNotice message={data.error} onRetry={data.reload} />
+      {d && (d.lines || []).some((l: any) => l.missed > l.made_good) && (
+        <p className={`${ps.callout} ${ps.calloutDanger}`} role="status"><b>{d.lines.filter((l: any) => l.missed > l.made_good).reduce((n: number, l: any) => n + l.missed - l.made_good, 0)} missed spots are not made good yet.</b> Use “Make good” to book replacements at no charge.</p>
+      )}
+      {!d ? (data.error ? null : <SkeletonTable rows={4} columns={7} />) : (
         <>
           <Table empty="No booked spots in these dates." rows={d.lines} columns={[
             { label: 'Order', render: (l) => <><strong>IO-{String(l.io_number).padStart(4, '0')}</strong> {l.customer}{l.makegood_of && <span className="badge"> Make-good</span>}</> },
@@ -308,17 +334,17 @@ function Traffic() {
             { label: 'Aired', render: (l) => l.aired, right: true },
             { label: 'Missed', render: (l) => l.missed, right: true },
             { label: 'Made good', render: (l) => l.made_good, right: true },
-            { label: '', render: (l) => <><button disabled={busy} onClick={() => mark(l, 'aired')}>Aired</button> <button disabled={busy} onClick={() => mark(l, 'missed')}>Missed</button>{l.missed > l.made_good && <> <button onClick={() => setMg({ ...l, date: today(), qty: l.missed - l.made_good })}>Make good</button></>}</> }
+            { label: '', render: (l) => <><button type="button" disabled={busy} onClick={() => mark(l, 'aired')} aria-label={`Mark ${l.slot} ${formatDate(l.run_date)} aired`}>Aired</button> <button type="button" disabled={busy} onClick={() => mark(l, 'missed')} aria-label={`Mark ${l.slot} ${formatDate(l.run_date)} missed`}>Missed</button>{l.missed > l.made_good && <> <button type="button" aria-label={`Make good ${l.slot} ${formatDate(l.run_date)}`} onClick={() => setMg({ ...l, date: today(), qty: l.missed - l.made_good })}>Make good</button></>}</> }
           ]} />
           <h3>Ad server and playout connections</h3>
           <p className="muted">Your ad server or playout system can post proof of play to <code>{origin()}/api/media/traffic</code> with its key in the <code>X-Getly-Token</code> header. Each airing is added once (send an external_ref).</p>
-          {isManager && <div><button onClick={() => setConn({ name: '', kind: 'broadcast', is_active: true })}>New connection</button></div>}
+          {isManager && <div><button type="button" onClick={() => setConn({ name: '', kind: 'broadcast', is_active: true })}>New connection</button></div>}
           <Table empty="No connections yet." rows={d.connections} columns={[
             { label: 'Name', render: (c) => <strong>{c.name}</strong> },
             { label: 'Kind', render: (c) => ({ ad_server: 'Ad server', broadcast: 'Playout or broadcast', other: 'Other' } as any)[c.kind] },
             { label: 'Airings received', render: (c) => c.received, right: true },
             { label: 'Last', render: (c) => (c.last_at ? formatDate(c.last_at) : 'Never') },
-            { label: '', render: (c) => c.token && <><button onClick={() => copyText(c.token, 'Key')}>Copy key</button> <button onClick={() => setConn({ ...c, new_token: true })}>New key</button></> }
+            { label: '', render: (c) => c.token && <><button type="button" onClick={() => copyText(c.token, 'Key')} aria-label={`Copy key for ${c.name}`}>Copy key</button> <button type="button" onClick={() => setConn({ ...c, new_token: true })} aria-label={`Make a new key for ${c.name}`}>New key</button></> }
           ]} />
         </>
       )}
@@ -328,7 +354,7 @@ function Traffic() {
             <p className="muted">Books replacement spots on the same order at no charge.</p>
             <Field label="Date"><input type="date" value={mg.date} onChange={(e) => setMg({ ...mg, date: e.target.value })} required /></Field>
             <Field label="Spots"><input type="number" min={1} value={mg.qty} onChange={(e) => setMg({ ...mg, qty: e.target.value })} /></Field>
-            <div className="actions"><button type="button" onClick={() => setMg(null)}>Cancel</button><button className="primary" disabled={busy}>Book make-good</button></div>
+            <div className="actions"><button type="button" onClick={() => setMg(null)}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Booking…' : 'Book make-good'}</button></div>
           </form>
         </Modal>
       )}
@@ -338,7 +364,7 @@ function Traffic() {
             <Field label="Name"><input value={conn.name} onChange={(e) => setConn({ ...conn, name: e.target.value })} required /></Field>
             <Field label="Kind"><select value={conn.kind} onChange={(e) => setConn({ ...conn, kind: e.target.value })}><option value="ad_server">Ad server</option><option value="broadcast">Playout or broadcast</option><option value="other">Other</option></select></Field>
             {conn.new_token && <p className="muted">Saving makes a new key. The old one stops working.</p>}
-            <div className="actions"><button type="button" onClick={() => setConn(null)}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+            <div className="actions"><button type="button" onClick={() => setConn(null)}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Savingâ€¦' : 'Save'}</button></div>
           </form>
         </Modal>
       )}
@@ -375,8 +401,12 @@ function Residuals() {
   return (
     <div className="stack">
       <p className="muted">Residuals pay guilds and unions a share of what a production earns later. Work them out from licence fees invoiced for the production, or from a figure you enter.</p>
-      {isManager && <div><button className="primary" onClick={() => setRule({ project_id: d?.projects[0]?.id || '', guild: '', payee: '', pct: '', basis: 'licence_fees' })}>New residual</button></div>}
-      {!d ? <SkeletonTable rows={3} columns={6} /> : (
+      <ErrorNotice message={data.error} onRetry={data.reload} />
+      {d && (d.runs || []).some((x: any) => !x.paid_at) && (
+        <p className={ps.callout} role="status"><b>{money(d.runs.filter((x: any) => !x.paid_at).reduce((s: number, x: any) => s + Number(x.amount || 0), 0))} in residuals is owed and not paid</b> across {d.runs.filter((x: any) => !x.paid_at).length} period{d.runs.filter((x: any) => !x.paid_at).length === 1 ? '' : 's'}.</p>
+      )}
+      {isManager && <div><button type="button" className="primary" onClick={() => setRule({ project_id: d?.projects[0]?.id || '', guild: '', payee: '', pct: '', basis: 'licence_fees' })}>New residual</button></div>}
+      {!d ? (data.error ? null : <SkeletonTable rows={3} columns={6} />) : (
         <>
           <Table empty="No residuals set up." rows={d.rules} columns={[
             { label: 'Production', render: (r) => <strong>{r.project}</strong> },
@@ -384,7 +414,7 @@ function Residuals() {
             { label: 'Share', render: (r) => `${r.pct}% of ${r.basis === 'manual' ? 'receipts you enter' : 'licence fees'}` },
             { label: 'Owed', render: (r) => money(r.owed), right: true },
             { label: 'Paid', render: (r) => money(r.paid), right: true },
-            { label: '', render: (r) => isManager && <><button onClick={() => { setPreview(null); setRunFor({ ...r, from: r.last_period_end || monthStart(), to: today(), base: '' }); }}>Work out</button> <button onClick={() => setRule(r)}>Edit</button></> }
+            { label: '', render: (r) => isManager && <><button type="button" aria-label={`Work out ${r.guild} for ${r.project}`} onClick={() => { setPreview(null); setRunFor({ ...r, from: r.last_period_end || monthStart(), to: today(), base: '' }); }}>Work out</button> <button type="button" aria-label={`Edit ${r.guild} for ${r.project}`} onClick={() => setRule(r)}>Edit</button></> }
           ]} />
           <h3>Worked out</h3>
           <Table empty="Nothing worked out yet." rows={d.runs} columns={[
@@ -392,7 +422,7 @@ function Residuals() {
             { label: 'Period', render: (x) => `${formatDate(x.period_start)} to ${formatDate(x.period_end)}` },
             { label: 'Based on', render: (x) => money(x.base_amount), right: true },
             { label: 'Amount', render: (x) => money(x.amount), right: true },
-            { label: 'Paid', render: (x) => (x.paid_at ? formatDate(x.paid_at) : isManager ? <button onClick={() => setPay({ ...x, account: cash.data?.cash_accounts?.[0]?.id || '', date: today() })}>Pay</button> : 'Not yet') }
+            { label: 'Paid', render: (x) => (x.paid_at ? formatDate(x.paid_at) : isManager ? <button type="button" aria-label={`Pay ${x.guild} ${money(x.amount)}`} onClick={() => setPay({ ...x, account: cash.data?.cash_accounts?.[0]?.id || '', date: today() })}>Pay</button> : 'Not yet') }
           ]} />
         </>
       )}
@@ -404,7 +434,7 @@ function Residuals() {
             <Field label="Paid to"><input value={rule.payee} onChange={(e) => setRule({ ...rule, payee: e.target.value })} required /></Field>
             <Field label="Share (%)"><input type="number" step="0.001" min={0} max={100} value={rule.pct} onChange={(e) => setRule({ ...rule, pct: e.target.value })} required /></Field>
             <Field label="Based on"><select value={rule.basis} onChange={(e) => setRule({ ...rule, basis: e.target.value })}><option value="licence_fees">Licence fees invoiced for the production</option><option value="manual">A figure I enter each time</option></select></Field>
-            <div className="actions"><button type="button" onClick={() => setRule(null)}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+            <div className="actions"><button type="button" onClick={() => setRule(null)}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Savingâ€¦' : 'Save'}</button></div>
           </form>
         </Modal>
       )}
@@ -414,8 +444,8 @@ function Residuals() {
             <Field label="From"><input type="date" value={runFor.from} onChange={(e) => { setPreview(null); setRunFor({ ...runFor, from: e.target.value }); }} /></Field>
             <Field label="To"><input type="date" value={runFor.to} onChange={(e) => { setPreview(null); setRunFor({ ...runFor, to: e.target.value }); }} /></Field>
             {runFor.basis === 'manual' && <Field label="Receipts for the period"><input type="number" step="0.01" value={runFor.base} onChange={(e) => { setPreview(null); setRunFor({ ...runFor, base: e.target.value }); }} /></Field>}
-            {preview && <p>Based on {money(preview.base_amount)}: <strong>{money(preview.amount)}</strong> owed.</p>}
-            <div className="actions"><button onClick={doPreview} disabled={busy}>Preview</button><button className="primary" disabled={busy || !preview} onClick={doPost}>Put in the books</button></div>
+            {preview && <p aria-live="polite">Based on {money(preview.base_amount)}: <strong>{money(preview.amount)}</strong> owed.</p>}
+            <div className="actions"><button type="button" onClick={doPreview} disabled={busy}>Preview</button><button type="button" className="primary" disabled={busy || !preview} aria-busy={busy || undefined} onClick={() => { if (window.confirm(`Put ${money(preview?.amount)} owed to ${runFor.payee} in the books?`)) doPost(); }}>{busy ? 'Posting…' : 'Put in the books'}</button></div>
           </div>
         </Modal>
       )}
@@ -424,7 +454,7 @@ function Residuals() {
           <form className="stack" onSubmit={doPay}>
             <Field label="Paid from"><select value={pay.account} onChange={(e) => setPay({ ...pay, account: e.target.value })}>{(cash.data?.cash_accounts || []).map((a: any) => <option key={a.id} value={a.id}>{a.name}</option>)}</select></Field>
             <Field label="Date"><input type="date" value={pay.date} onChange={(e) => setPay({ ...pay, date: e.target.value })} /></Field>
-            <div className="actions"><button type="button" onClick={() => setPay(null)}>Cancel</button><button className="primary" disabled={busy}>Record payment</button></div>
+            <div className="actions"><button type="button" onClick={() => setPay(null)}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Record payment'}</button></div>
           </form>
         </Modal>
       )}

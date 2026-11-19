@@ -3,6 +3,10 @@ import { useRouter } from 'next/router';
 import { FormEvent, ReactNode, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import { CompareBars } from '@/components/ui/DataViz';
+import ps from '@/styles/projects.module.css';
 import Modal from '@/components/Modal';
 import ProjectsNav from '@/components/ProjectsNav';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -25,11 +29,15 @@ const right = { textAlign: 'right' as const };
 
 function MediaApp() {
   const router = useRouter();
-  const [tab, setTab] = useState<Tab>('productions');
+  const [tab, setTabState] = useState<Tab>('productions');
   useEffect(() => {
     const q = router.query.tab as Tab;
-    if (TABS.some(([k]) => k === q)) setTab(q);
+    if (TABS.some(([k]) => k === q)) setTabState(q);
   }, [router.query.tab]);
+  const setTab = (next: Tab) => {
+    setTabState(next);
+    router.replace({ pathname: router.pathname, query: next === 'productions' ? {} : { tab: next } }, undefined, { shallow: true });
+  };
   return (
     <div className="stack">
       <ProjectsNav />
@@ -39,11 +47,7 @@ function MediaApp() {
           <p className="muted">Budgets for each production, the rights you hold and sell, what you owe authors and artists, and the ad space you sell. <Link href="/saas/projects/media-more">More: automatic royalty sales, statements by email, rights search, ad traffic and residuals</Link>.</p>
         </div>
       </div>
-      <div className="tabs" role="tablist" aria-label="Media">
-        {TABS.map(([key, label]) => (
-          <button key={key} type="button" role="tab" aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>
-        ))}
-      </div>
+      <Segmented label="Media section" value={tab} onChange={setTab} options={TABS.map(([value, label]) => ({ value, label }))} />
       {tab === 'productions' && <Productions />}
       {tab === 'rights' && <Rights />}
       {tab === 'royalties' && <Royalties />}
@@ -64,7 +68,10 @@ function Productions() {
   const [open, setOpen] = useState<string | null>(null);
   const [budgetFor, setBudgetFor] = useState<string | null>(null);
   const [costFor, setCostFor] = useState<string | null>(null);
-  const load = () => rpc<any[]>('projects', 'media_productions').then(setList).catch((err) => { toast.error(err.message); setList([]); });
+  const [error, setError] = useState('');
+  const load = () => rpc<any[]>('projects', 'media_productions').then((d) => { setList(d); setError(''); }).catch((err) => { setError(err.message); setList([]); });
+  const overProductions = (list || []).filter((p) => num(p.actual) > num(p.budget));
+  const overDepts = (list || []).flatMap((p) => (p.departments || []).filter((d: any) => num(d.actual) > num(d.budget)).map((d: any) => `${d.department} on ${p.name}`));
   useEffect(() => {
     load();
     rpc<any[]>('projects', 'list_projects').then((d) => setProjects([...(d || [])].sort((a, b) => String(a.name).localeCompare(String(b.name))))).catch(() => undefined);
@@ -77,12 +84,20 @@ function Productions() {
 
   return (
     <div className="stack">
-      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-        <button onClick={() => setCostFor('')}>Add a cost</button>
-        <button className="primary" onClick={() => setBudgetFor('')}>Set a department budget</button>
+      <ErrorNotice message={error} onRetry={load} />
+      {list && list.length > 0 && (
+        <p className={ps.headline}>{list.length} production{list.length === 1 ? '' : 's'}: <span className="num">{money(list.reduce((s, p) => s + num(p.actual), 0))}</span> spent of <span className="num">{money(list.reduce((s, p) => s + num(p.budget), 0))}</span> budgeted.</p>
+      )}
+      {overDepts.length > 0 && (
+        <p className={`${ps.callout} ${ps.calloutDanger}`} role="status"><b>Over budget:</b> {overDepts.slice(0, 4).join(', ')}{overDepts.length > 4 ? ` and ${overDepts.length - 4} more` : ''}{overProductions.length ? `. ${overProductions.length} production${overProductions.length === 1 ? ' is' : 's are'} over in total` : ''}.</p>
+      )}
+      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--s-2)', flexWrap: 'wrap' }}>
+        <button type="button" onClick={() => setCostFor('')}>Add a cost</button>
+        <button type="button" className="primary" onClick={() => setBudgetFor('')}>Set a department budget</button>
       </div>
       {!list ? <SkeletonTable rows={4} columns={5} /> : list.length === 0 ? (
-        <div className="card"><EmptyState icon="projects" title="No production budgets yet" line="Pick a project for each film, show or book, set a budget for each department such as camera, cast or post-production, then add costs as they come in." /></div>
+        error ? null : <div className="card"><EmptyState icon="projects" title="No production budgets yet" line="Pick a project for each film, show or book, set a budget for each department such as camera, cast or post-production, then add costs as they come in."
+          action={{ label: 'Set a department budget', onClick: () => setBudgetFor('') }} /></div>
       ) : list.map((p) => {
         const over = num(p.actual) > num(p.budget);
         return (
@@ -91,35 +106,41 @@ function Productions() {
               <div><strong>{p.name}</strong> <span className="muted">{p.number}</span></div>
               <div className="muted">Budget {money(p.budget)} · Spent {money(p.actual)} · <span className={`badge ${over ? 'danger' : 'success'}`}>{over ? `${money(num(p.actual) - num(p.budget))} over` : `${money(num(p.budget) - num(p.actual))} left`}</span></div>
             </div>
+            {(p.departments || []).some((d: any) => num(d.budget) > 0) && (
+              <CompareBars rows={(p.departments || []).filter((d: any) => num(d.budget) > 0).slice(0, 8).map((d: any) => {
+                const pct = (num(d.actual) / num(d.budget)) * 100;
+                return { label: d.department, pct, tone: pct > 100 ? 'danger' : pct >= 90 ? 'warn' : 'good' };
+              })} note="Share of each department budget spent. Bars stop at 100%; the table has the exact figures." />
+            )}
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Department</th><th style={right}>Budget</th><th style={right}>Actual</th><th style={right}>Difference</th><th style={right}>Used</th></tr></thead>
+                <thead><tr><th scope="col">Department</th><th scope="col" className={`num ${ps.hideSm}`}>Budget</th><th scope="col" className={`num ${ps.hideSm}`}>Actual</th><th scope="col" className="num">Difference</th><th scope="col" className="num">Used</th></tr></thead>
                 <tbody>{(p.departments || []).map((d: any) => {
                   const diff = num(d.budget) - num(d.actual);
                   return (
                     <tr key={d.department}>
                       <td>{d.department}</td>
-                      <td style={right}>{money(d.budget)}</td>
-                      <td style={right}>{money(d.actual)}</td>
-                      <td style={right}><span className={diff < 0 ? 'badge danger' : ''}>{money(diff)}</span></td>
-                      <td style={right}>{num(d.budget) > 0 ? `${Math.round((num(d.actual) / num(d.budget)) * 100)}%` : '—'}</td>
+                      <td className={`num ${ps.hideSm}`}>{money(d.budget)}</td>
+                      <td className={`num ${ps.hideSm}`}>{money(d.actual)}</td>
+                      <td className="num"><span className={diff < 0 ? 'badge danger' : ''}>{money(diff)}{diff < 0 ? ' over' : ''}</span></td>
+                      <td className="num">{num(d.budget) > 0 ? `${Math.round((num(d.actual) / num(d.budget)) * 100)}%` : '—'}</td>
                     </tr>
                   );
                 })}</tbody>
               </table>
             </div>
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button className="link" onClick={() => setOpen(open === p.id ? null : p.id)}>{open === p.id ? 'Hide costs' : `Show ${p.costs.length} costs`}</button>
-              <button className="link" onClick={() => setCostFor(p.id)}>Add a cost</button>
-              <button className="link" onClick={() => setBudgetFor(p.id)}>Set a budget</button>
+            <div style={{ display: 'flex', gap: 'var(--s-2)', flexWrap: 'wrap' }}>
+              <button type="button" className="link" aria-expanded={open === p.id} onClick={() => setOpen(open === p.id ? null : p.id)}>{open === p.id ? 'Hide costs' : `Show ${p.costs.length} costs`}</button>
+              <button type="button" className="link" onClick={() => setCostFor(p.id)} aria-label={`Add a cost to ${p.name}`}>Add a cost</button>
+              <button type="button" className="link" onClick={() => setBudgetFor(p.id)} aria-label={`Set a budget for ${p.name}`}>Set a budget</button>
             </div>
             {open === p.id && (
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>Date</th><th>Department</th><th>Supplier</th><th>Note</th><th style={right}>Amount</th><th /></tr></thead>
+                  <thead><tr><th scope="col">Date</th><th scope="col">Department</th><th scope="col" className={ps.hideSm}>Supplier</th><th scope="col" className={ps.hideSm}>Note</th><th scope="col" className="num">Amount</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
                   <tbody>{p.costs.map((c: any) => (
-                    <tr key={c.id}><td>{formatDate(c.cost_date)}</td><td>{c.department}</td><td>{c.supplier || '—'}</td><td>{c.memo || '—'}</td><td style={right}>{money(c.amount)}</td>
-                      <td style={right}><button className="link" onClick={() => removeCost(c.id)}>Remove</button></td></tr>
+                    <tr key={c.id}><td>{formatDate(c.cost_date)}</td><td>{c.department}</td><td className={ps.hideSm}>{c.supplier || '—'}</td><td className={ps.hideSm}>{c.memo || '—'}</td><td className="num">{money(c.amount)}</td>
+                      <td className="num"><button type="button" className="link" onClick={() => removeCost(c.id)} aria-label={`Remove ${c.department} cost of ${money(c.amount)}`}>Remove</button></td></tr>
                   ))}</tbody>
                 </table>
               </div>
@@ -170,7 +191,7 @@ function BudgetForm({ projects, project, onClose, onSaved }: { projects: any[]; 
         </div>
         <datalist id="media-departments">{DEPARTMENTS.map((d) => <option key={d} value={d} />)}</datalist>
         <p className="muted small">Saving a department that already has a budget replaces it.</p>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save budget</button></div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Working…' : 'Save budget'}</button></div>
       </form>
     </Modal>
   );
@@ -206,7 +227,7 @@ function CostForm({ projects, project, onClose, onSaved }: { projects: any[]; pr
         <Field label="Note"><input maxLength={300} value={form.memo} onChange={set('memo')} /></Field>
         <datalist id="media-departments">{DEPARTMENTS.map((d) => <option key={d} value={d} />)}</datalist>
         <p className="muted small">This tracks the cost against the budget. Enter the supplier&apos;s bill under Spend so it reaches your books.</p>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Add cost</button></div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Working…' : 'Add cost'}</button></div>
       </form>
     </Modal>
   );
@@ -219,34 +240,65 @@ const STATE: Record<string, [string, string]> = { active: ['Active', 'success'],
 function Rights() {
   const [list, setList] = useState<any[] | null>(null);
   const [editing, setEditing] = useState<any>(null);
-  const load = () => rpc<any[]>('projects', 'media_rights_list').then(setList).catch((err) => { toast.error(err.message); setList([]); });
+  const [error, setError] = useState('');
+  const [show, setShow] = useState<'all' | 'out' | 'in'>('all');
+  const [search, setSearch] = useState('');
+  const load = () => rpc<any[]>('projects', 'media_rights_list').then((d) => { setList(d); setError(''); }).catch((err) => { setError(err.message); setList([]); });
   useEffect(() => { load(); }, []);
   const { busy, run } = useSubmit();
+  const soon = new Date(Date.now() + 60 * 86400000).toISOString().slice(0, 10);
+  const clashes = (list || []).filter((r) => num(r.clashes) > 0);
+  const expiring = (list || []).filter((r) => r.ends_on && r.ends_on >= today() && r.ends_on <= soon);
+  const unbilled = (list || []).filter((r) => r.direction === 'out' && num(r.fee) > 0 && !r.invoice_number);
+  const words = search.trim().toLowerCase();
+  const shown = (list || []).filter((r) => (show === 'all' || r.direction === show) && (!words || `${r.title} ${r.party} ${r.territory} ${r.media || ''}`.toLowerCase().includes(words)));
+  const clear = () => { setShow('all'); setSearch(''); };
   const invoice = (r: any) => run(async () => {
     if (!window.confirm(`Invoice ${r.party} ${money(r.fee)} for ${r.title}? The invoice is sent and posted to your books.`)) return;
     try { await rpc('projects', 'media_right_invoice', { p_id: r.id }); toast.success('Invoice created', { detail: 'Find it under Accounting, Invoices.' }); await load(); } catch (err: any) { toast.error(err.message); }
   });
   return (
     <div className="stack">
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}><button className="primary" onClick={() => setEditing({ direction: 'out', territory: 'Worldwide', starts_on: today(), exclusive: false })}>New licence</button></div>
+      <ErrorNotice message={error} onRetry={load} />
+      {(clashes.length > 0 || expiring.length > 0 || unbilled.length > 0) && (
+        <p className={`${ps.callout} ${clashes.length ? ps.calloutDanger : ''}`} role="status"><b>Needs attention:</b> {[
+          ...(clashes.length ? [`${clashes.length} licence${clashes.length === 1 ? ' overlaps' : 's overlap'} another`] : []),
+          ...(expiring.length ? [`${expiring.length} end${expiring.length === 1 ? 's' : ''} in the next 60 days`] : []),
+          ...(unbilled.length ? [`${unbilled.length} licence fee${unbilled.length === 1 ? ' is' : 's are'} not invoiced (${money(unbilled.reduce((s, r) => s + num(r.fee), 0))})`] : [])
+        ].join('; ')}.</p>
+      )}
+      <div className={ps.toolbar}>
+        {list && list.length > 0 && (
+          <>
+            <input type="search" aria-label="Search rights" placeholder="Title, party, territory" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <Segmented label="Show rights" size="sm" value={show} onChange={setShow}
+              options={[{ value: 'all', label: `All ${list.length}` }, { value: 'out', label: `Licensed out ${list.filter((r) => r.direction === 'out').length}` }, { value: 'in', label: `Bought in ${list.filter((r) => r.direction !== 'out').length}` }]} />
+            {(show !== 'all' || search) && <button type="button" className="small ghost always" onClick={clear}>Clear filters</button>}
+          </>
+        )}
+        <button type="button" className="primary" style={{ marginLeft: 'auto' }} onClick={() => setEditing({ direction: 'out', territory: 'Worldwide', starts_on: today(), exclusive: false })}>New licence</button>
+      </div>
       {!list ? <SkeletonTable rows={4} columns={7} /> : list.length === 0 ? (
-        <div className="card"><EmptyState icon="docs" title="No rights recorded yet" line="Record the rights you buy in from authors, studios or labels, and the licences you sell, with territory, media and dates. Exclusive licences that overlap are stopped." /></div>
+        error ? null : <div className="card"><EmptyState icon="docs" title="No rights recorded yet" line="Record the rights you buy in from authors, studios or labels, and the licences you sell, with territory, media and dates. Exclusive licences that overlap are stopped."
+          action={{ label: 'New licence', onClick: () => setEditing({ direction: 'out', territory: 'Worldwide', starts_on: today(), exclusive: false }) }} /></div>
+      ) : shown.length === 0 ? (
+        <div className="card"><EmptyState compact icon="search" title="No rights match" action={{ label: 'Clear filters', onClick: clear }} /></div>
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Title</th><th>Type</th><th>Other party</th><th>Territory and media</th><th>Period</th><th style={right}>Fee</th><th>Status</th><th /></tr></thead>
-            <tbody>{list.map((r) => (
+            <thead><tr><th scope="col">Title</th><th scope="col" className={ps.hideSm}>Type</th><th scope="col">Other party</th><th scope="col" className={ps.hideSm}>Territory and media</th><th scope="col" className={ps.hideSm}>Period</th><th scope="col" className={`num ${ps.hideSm}`}>Fee</th><th scope="col">Status</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
+            <tbody>{shown.map((r) => (
               <tr key={r.id}>
                 <td><strong>{r.title}</strong>{r.exclusive && <span className="badge" style={{ marginLeft: 6 }}>Exclusive</span>}</td>
-                <td>{r.direction === 'out' ? 'Licensed out' : 'Bought in'}</td>
+                <td className={ps.hideSm}>{r.direction === 'out' ? 'Licensed out' : 'Bought in'}</td>
                 <td>{r.party}</td>
-                <td>{r.territory}{r.media && <span className="muted"> · {r.media}</span>}</td>
-                <td>{formatDate(r.starts_on)} to {r.ends_on ? formatDate(r.ends_on) : 'open-ended'}</td>
-                <td style={right}>{money(r.fee)}</td>
+                <td className={ps.hideSm}>{r.territory}{r.media && <span className="muted"> · {r.media}</span>}</td>
+                <td className={ps.hideSm}>{formatDate(r.starts_on)} to {r.ends_on ? formatDate(r.ends_on) : 'open-ended'}{r.ends_on && r.ends_on >= today() && r.ends_on <= soon && <span className="badge warning" style={{ marginLeft: 6 }}>Ends soon</span>}</td>
+                <td className={`num ${ps.hideSm}`}>{money(r.fee)}</td>
                 <td><span className={`badge ${STATE[r.state][1]}`}>{STATE[r.state][0]}</span>{num(r.clashes) > 0 && <span className="badge danger" style={{ marginLeft: 6 }}>Overlaps</span>}</td>
                 <td style={{ ...right, whiteSpace: 'nowrap' }}>
-                  {r.direction === 'out' && num(r.fee) > 0 && (r.invoice_number ? <span className="muted">{r.invoice_number}</span> : <button className="link" disabled={busy} onClick={() => invoice(r)}>Invoice</button>)}{' '}
-                  <button className="link" onClick={() => setEditing(r)}>Edit</button>
+                  {r.direction === 'out' && num(r.fee) > 0 && (r.invoice_number ? <span className="muted">{r.invoice_number}</span> : <button type="button" className="link" disabled={busy} onClick={() => invoice(r)} aria-label={`Invoice ${r.party} for ${r.title}`}>Invoice</button>)}{' '}
+                  <button type="button" className="link" onClick={() => setEditing(r)} aria-label={`Edit ${r.title}`}>Edit</button>
                 </td>
               </tr>
             ))}</tbody>
@@ -306,7 +358,7 @@ function RightForm({ row, onClose, onSaved }: { row: any; onClose: () => void; o
           <label style={{ flexDirection: 'row', alignItems: 'center', gap: 8, display: 'flex' }}><input type="checkbox" checked={form.exclusive} onChange={(e) => setForm({ ...form, exclusive: e.target.checked })} /> Exclusive</label>
         </div>
         <Field label="Notes"><textarea rows={2} maxLength={2000} value={form.notes} onChange={set('notes')} /></Field>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save licence</button></div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Working…' : 'Save licence'}</button></div>
       </form>
     </Modal>
   );
@@ -321,18 +373,30 @@ function Royalties() {
   const [payFor, setPayFor] = useState<any>(null);
   const [importing, setImporting] = useState(false);
   const [settings, setSettings] = useState(false);
-  const load = () => rpc('projects', 'media_royalties').then(setData).catch((err) => { toast.error(err.message); setData({ contracts: [], statements: [], sales: [] }); });
+  const [error, setError] = useState('');
+  const load = () => rpc('projects', 'media_royalties').then((d: any) => { setData(d); setError(''); }).catch((err) => { setError(err.message); setData({ contracts: [], statements: [], sales: [] }); });
   useEffect(() => { load(); }, []);
   const owed = (data?.contracts || []).reduce((s: number, c: any) => s + num(c.owed), 0);
+  const unpaid = (data?.statements || []).filter((t: any) => !t.paid_at && num(t.payable) > 0);
+  const waiting = (data?.contracts || []).filter((c: any) => num(c.unbilled_revenue) > 0);
   return (
     <div className="stack">
-      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' }}>
-        <button onClick={() => setSettings(true)}>Accounts</button>
-        <button onClick={() => setImporting(true)} disabled={!data?.contracts?.length}>Add sales</button>
-        <button className="primary" onClick={() => setEditing({ rate_pct: '10', per_unit: '0', advance: '0', active: true })}>New royalty contract</button>
+      <ErrorNotice message={error} onRetry={load} />
+      {data && data.contracts.length > 0 && <p className={ps.headline}><span className="num">{money(owed)}</span> in royalties owed across {data.contracts.length} contract{data.contracts.length === 1 ? '' : 's'}.</p>}
+      {(unpaid.length > 0 || waiting.length > 0) && (
+        <p className={ps.callout} role="status"><b>Needs attention:</b> {[
+          ...(unpaid.length ? [`${unpaid.length} statement${unpaid.length === 1 ? ' is' : 's are'} posted but not paid (${money(unpaid.reduce((s: number, t: any) => s + num(t.payable), 0))})`] : []),
+          ...(waiting.length ? [`${waiting.length} contract${waiting.length === 1 ? ' has' : 's have'} sales not on a statement`] : [])
+        ].join('; ')}.</p>
+      )}
+      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--s-2)', flexWrap: 'wrap' }}>
+        <button type="button" onClick={() => setSettings(true)}>Accounts</button>
+        <button type="button" onClick={() => setImporting(true)} disabled={!data?.contracts?.length}>Add sales</button>
+        <button type="button" className="primary" onClick={() => setEditing({ rate_pct: '10', per_unit: '0', advance: '0', active: true })}>New royalty contract</button>
       </div>
       {!data ? <SkeletonTable rows={4} columns={7} /> : data.contracts.length === 0 ? (
-        <div className="card"><EmptyState icon="money" title="No royalty contracts yet" line="Add each author or artist with their rate: a percentage of net receipts, an amount per copy, or both, and any advance paid. Then add sales and post a statement." /></div>
+        <div className="card"><EmptyState icon="money" title="No royalty contracts yet" line="Add each author or artist with their rate: a percentage of net receipts, an amount per copy, or both, and any advance paid. Then add sales and post a statement."
+          action={{ label: 'New royalty contract', onClick: () => setEditing({ rate_pct: '10', per_unit: '0', advance: '0', active: true }) }} /></div>
       ) : (
         <>
           <div className="stats">
@@ -342,16 +406,16 @@ function Royalties() {
           </div>
           <div className="card table-wrap">
             <table>
-              <thead><tr><th>Author or artist</th><th>Title</th><th>Rate</th><th style={right}>Advance left</th><th style={right}>New sales</th><th style={right}>Owed</th><th /></tr></thead>
+              <thead><tr><th scope="col">Author or artist</th><th scope="col" className={ps.hideSm}>Title</th><th scope="col" className={ps.hideSm}>Rate</th><th scope="col" className={`num ${ps.hideSm}`}>Advance left</th><th scope="col" className={`num ${ps.hideSm}`}>New sales</th><th scope="col" className="num">Owed</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>{data.contracts.map((c: any) => (
                 <tr key={c.id}>
                   <td><strong>{c.payee}</strong>{!c.active && <span className="badge" style={{ marginLeft: 6 }}>Ended</span>}</td>
-                  <td>{c.title}</td>
-                  <td>{num(c.rate_pct) > 0 && `${num(c.rate_pct)}% of net`}{num(c.rate_pct) > 0 && num(c.per_unit) > 0 && ' + '}{num(c.per_unit) > 0 && `${money(c.per_unit)} a copy`}</td>
-                  <td style={right}>{money(Math.max(num(c.advance) - num(c.recouped_to_date), 0))}</td>
-                  <td style={right}>{num(c.unbilled_units)} units · {money(c.unbilled_revenue)}</td>
-                  <td style={right}>{money(c.owed)}</td>
-                  <td style={{ ...right, whiteSpace: 'nowrap' }}><button className="link" onClick={() => setStatementFor(c)}>Statement</button>{' '}<button className="link" onClick={() => setEditing(c)}>Edit</button></td>
+                  <td className={ps.hideSm}>{c.title}</td>
+                  <td className={ps.hideSm}>{num(c.rate_pct) > 0 && `${num(c.rate_pct)}% of net`}{num(c.rate_pct) > 0 && num(c.per_unit) > 0 && ' + '}{num(c.per_unit) > 0 && `${money(c.per_unit)} a copy`}</td>
+                  <td className={`num ${ps.hideSm}`}>{money(Math.max(num(c.advance) - num(c.recouped_to_date), 0))}</td>
+                  <td className={`num ${ps.hideSm}`}>{num(c.unbilled_units)} units · {money(c.unbilled_revenue)}</td>
+                  <td className="num">{money(c.owed)}</td>
+                  <td style={{ ...right, whiteSpace: 'nowrap' }}><button type="button" className="link" onClick={() => setStatementFor(c)} aria-label={`Statement for ${c.payee}`}>Statement</button>{' '}<button type="button" className="link" onClick={() => setEditing(c)} aria-label={`Edit ${c.payee} contract`}>Edit</button></td>
                 </tr>
               ))}</tbody>
             </table>
@@ -361,16 +425,16 @@ function Royalties() {
               <h2 style={{ margin: 0 }}>Statements</h2>
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>Author or artist</th><th>Period</th><th style={right}>Net sales</th><th style={right}>Earned</th><th style={right}>Against advance</th><th style={right}>Payable</th><th>Paid</th></tr></thead>
+                  <thead><tr><th scope="col">Author or artist</th><th scope="col" className={ps.hideSm}>Period</th><th scope="col" className={`num ${ps.hideSm}`}>Net sales</th><th scope="col" className={`num ${ps.hideSm}`}>Earned</th><th scope="col" className={`num ${ps.hideSm}`}>Against advance</th><th scope="col" className="num">Payable</th><th scope="col">Paid</th></tr></thead>
                   <tbody>{data.statements.map((t: any) => (
                     <tr key={t.id}>
                       <td>{t.payee} <span className="muted">· {t.title}</span></td>
-                      <td>{formatDate(t.period_start)} to {formatDate(t.period_end)}</td>
-                      <td style={right}>{money(t.net_revenue)}</td>
-                      <td style={right}>{money(t.earned)}</td>
-                      <td style={right}>{money(t.recouped)}</td>
-                      <td style={right}>{money(t.payable)}</td>
-                      <td>{t.paid_at ? formatDate(t.paid_at) : num(t.payable) > 0 ? <button className="link" onClick={() => setPayFor(t)}>Record payment</button> : '—'}</td>
+                      <td className={ps.hideSm}>{formatDate(t.period_start)} to {formatDate(t.period_end)}</td>
+                      <td className={`num ${ps.hideSm}`}>{money(t.net_revenue)}</td>
+                      <td className={`num ${ps.hideSm}`}>{money(t.earned)}</td>
+                      <td className={`num ${ps.hideSm}`}>{money(t.recouped)}</td>
+                      <td className="num">{money(t.payable)}</td>
+                      <td>{t.paid_at ? formatDate(t.paid_at) : num(t.payable) > 0 ? <button type="button" className="link" onClick={() => setPayFor(t)} aria-label={`Record payment to ${t.payee}`}>Record payment</button> : '—'}</td>
                     </tr>
                   ))}</tbody>
                 </table>
@@ -422,7 +486,7 @@ function ContractForm({ row, onClose, onSaved }: { row: any; onClose: () => void
         </div>
         <p className="muted small">Royalties are set against the advance first. Nothing is owed until the advance is earned back.</p>
         <Field label="Notes"><textarea rows={2} maxLength={2000} value={form.notes} onChange={set('notes')} /></Field>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save contract</button></div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Working…' : 'Save contract'}</button></div>
       </form>
     </Modal>
   );
@@ -463,7 +527,7 @@ function SalesImport({ contracts, onClose, onSaved }: { contracts: any[]; onClos
             <Field label="Net receipts"><input type="number" step="0.01" value={one.net_revenue} onChange={(e) => setOne({ ...one, net_revenue: e.target.value })} /></Field>
           </div>
           <Field label="Channel"><input maxLength={80} value={one.channel} onChange={(e) => setOne({ ...one, channel: e.target.value })} placeholder="Bookshop, Amazon, Spotify" /></Field>
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}><button className="primary" disabled={busy}>Add this sale</button></div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end' }}><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Working…' : 'Add this sale'}</button></div>
         </form>
         <hr />
         <Field label="Or import a sales report (CSV with title, date, units, net revenue, channel)"><input type="file" accept=".csv,text/csv" onChange={(e) => readFile(e.target.files?.[0])} /></Field>
@@ -489,11 +553,11 @@ function StatementModal({ contract, onClose, onSaved }: { contract: any; onClose
         {!preview ? <SkeletonTable rows={3} columns={2} /> : (
           <table>
             <tbody>
-              <tr><td>Units</td><td style={right}>{num(preview.units)}</td></tr>
-              <tr><td>Net receipts</td><td style={right}>{money(preview.net_revenue)}</td></tr>
-              <tr><td>Earned at {num(preview.rate_pct)}%{num(preview.per_unit) > 0 && ` + ${money(preview.per_unit)} a unit`}</td><td style={right}>{money(preview.earned)}</td></tr>
-              <tr><td>Set against the advance ({money(preview.advance_left)} left)</td><td style={right}>−{money(preview.recouped)}</td></tr>
-              <tr><td><strong>Payable now</strong></td><td style={right}><strong>{money(preview.payable)}</strong></td></tr>
+              <tr><td>Units</td><td className="num">{num(preview.units)}</td></tr>
+              <tr><td>Net receipts</td><td className="num">{money(preview.net_revenue)}</td></tr>
+              <tr><td>Earned at {num(preview.rate_pct)}%{num(preview.per_unit) > 0 && ` + ${money(preview.per_unit)} a unit`}</td><td className="num">{money(preview.earned)}</td></tr>
+              <tr><td>Set against the advance ({money(preview.advance_left)} left)</td><td className="num">−{money(preview.recouped)}</td></tr>
+              <tr><td><strong>Payable now</strong></td><td className="num"><strong>{money(preview.payable)}</strong></td></tr>
             </tbody>
           </table>
         )}
@@ -546,7 +610,7 @@ function RoyaltySettings({ data, onClose, onSaved }: { data: any; onClose: () =>
         <Field label="Royalty cost goes to"><select required value={expense} onChange={(e) => setExpense(e.target.value)}><option value="">Choose an expense account</option>{of('expense').map((a: any) => <option key={a.id} value={a.id}>{a.name}</option>)}</select></Field>
         <Field label="Royalties owed are held in"><select required value={payable} onChange={(e) => setPayable(e.target.value)}><option value="">Choose a liability account</option>{of('liability').map((a: any) => <option key={a.id} value={a.id}>{a.name}</option>)}</select></Field>
         <p className="muted small">Only owners and admins can change these.</p>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Savingâ€¦' : 'Save'}</button></div>
       </form>
     </Modal>
   );
@@ -558,7 +622,9 @@ function Ads() {
   const [data, setData] = useState<any>(null);
   const [slot, setSlot] = useState<any>(null);
   const [booking, setBooking] = useState(false);
-  const load = () => rpc('projects', 'media_ads').then(setData).catch((err) => { toast.error(err.message); setData({ slots: [], orders: [] }); });
+  const [error, setError] = useState('');
+  const load = () => rpc('projects', 'media_ads').then((d: any) => { setData(d); setError(''); }).catch((err) => { setError(err.message); setData({ slots: [], orders: [] }); });
+  const toBill = (data?.orders || []).filter((o: any) => o.status === 'booked' && (o.lines || []).some((l: any) => l.run_date < today()));
   useEffect(() => { load(); }, []);
   const { busy, run } = useSubmit();
   const act = (o: any, fn: string, ask: string, done: string) => run(async () => {
@@ -568,9 +634,18 @@ function Ads() {
   const STATUS: Record<string, string> = { booked: 'Booked', invoiced: 'Invoiced', cancelled: 'Cancelled' };
   return (
     <div className="stack">
-      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-        <button onClick={() => setSlot({ unit: 'spot', capacity_per_day: '1', active: true })}>New ad slot</button>
-        <button className="primary" disabled={!data?.slots?.some((s: any) => s.active)} onClick={() => setBooking(true)}>New insertion order</button>
+      <ErrorNotice message={error} onRetry={load} />
+      {data && data.slots.length > 0 && (() => {
+        const cap = data.slots.filter((s: any) => s.active).reduce((n: number, s: any) => n + s.capacity_per_day * 30, 0);
+        const booked = data.slots.filter((s: any) => s.active).reduce((n: number, s: any) => n + num(s.booked_next_30), 0);
+        return <p className={ps.headline}>{cap ? `${Math.round((booked / cap) * 100)}% of ad space booked for the next 30 days` : 'No ad space for sale'} ({booked} of {cap}).</p>;
+      })()}
+      {toBill.length > 0 && (
+        <p className={ps.callout} role="status"><b>{toBill.length} order{toBill.length === 1 ? ' has' : 's have'} run but not been invoiced</b> ({money(toBill.reduce((s: number, o: any) => s + num(o.total), 0))}). Use “Invoice” on each.</p>
+      )}
+      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--s-2)', flexWrap: 'wrap' }}>
+        <button type="button" onClick={() => setSlot({ unit: 'spot', capacity_per_day: '1', active: true })}>New ad slot</button>
+        <button type="button" className="primary" disabled={!data?.slots?.some((s: any) => s.active)} onClick={() => setBooking(true)}>New insertion order</button>
       </div>
       {!data ? <SkeletonTable rows={4} columns={5} /> : (
         <>
@@ -579,10 +654,10 @@ function Ads() {
             {data.slots.length === 0 ? <EmptyState compact icon="social" title="No ad slots yet" line="Add what you sell: a 30-second prime-time spot, a half page in the Sunday edition, a homepage banner. Set the rate and how many you can run each day." /> : (
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>Slot</th><th>Channel or edition</th><th style={right}>Rate</th><th style={right}>Per day</th><th style={right}>Booked next 30 days</th><th /></tr></thead>
+                  <thead><tr><th scope="col">Slot</th><th scope="col" className={ps.hideSm}>Channel or edition</th><th scope="col" className={`num ${ps.hideSm}`}>Rate</th><th scope="col" className={`num ${ps.hideSm}`}>Per day</th><th scope="col" className="num">Booked next 30 days</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
                   <tbody>{data.slots.map((s: any) => (
-                    <tr key={s.id}><td><strong>{s.name}</strong>{!s.active && <span className="badge" style={{ marginLeft: 6 }}>Not selling</span>}</td><td>{s.channel || '—'}</td><td style={right}>{money(s.rate)} a {s.unit}</td><td style={right}>{s.capacity_per_day}</td>
-                      <td style={right}>{num(s.booked_next_30)} of {s.capacity_per_day * 30}</td><td style={right}><button className="link" onClick={() => setSlot(s)}>Edit</button></td></tr>
+                    <tr key={s.id}><td><strong>{s.name}</strong>{!s.active && <span className="badge" style={{ marginLeft: 6 }}>Not selling</span>}</td><td className={ps.hideSm}>{s.channel || '—'}</td><td className={`num ${ps.hideSm}`}>{money(s.rate)} a {s.unit}</td><td className={`num ${ps.hideSm}`}>{s.capacity_per_day}</td>
+                      <td className="num">{num(s.booked_next_30)} of {s.capacity_per_day * 30}</td><td className="num"><button type="button" className="link" onClick={() => setSlot(s)} aria-label={`Edit ${s.name}`}>Edit</button></td></tr>
                   ))}</tbody>
                 </table>
               </div>
@@ -593,17 +668,17 @@ function Ads() {
             {data.orders.length === 0 ? <EmptyState compact icon="docs" title="No bookings yet" line="Book an advertiser into slots on the dates they want. Full days are refused, and one click invoices the order." /> : (
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>Order</th><th>Advertiser</th><th>Runs</th><th style={right}>Total</th><th>Status</th><th /></tr></thead>
+                  <thead><tr><th scope="col">Order</th><th scope="col">Advertiser</th><th scope="col" className={ps.hideSm}>Runs</th><th scope="col" className="num">Total</th><th scope="col">Status</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
                   <tbody>{data.orders.map((o: any) => (
                     <tr key={o.id}>
                       <td><strong>IO-{String(o.number).padStart(4, '0')}</strong>{o.campaign && <span className="muted"> · {o.campaign}</span>}</td>
                       <td>{o.customer_name}</td>
-                      <td>{o.lines.map((l: any) => `${l.quantity}× ${l.slot}, ${formatDate(l.run_date)}`).join('; ')}</td>
-                      <td style={right}>{money(o.total)}</td>
+                      <td className={`wrap ${ps.hideSm}`}>{o.lines.map((l: any) => `${l.quantity}× ${l.slot}, ${formatDate(l.run_date)}`).join('; ')}</td>
+                      <td className="num">{money(o.total)}</td>
                       <td><span className={`badge ${o.status === 'invoiced' ? 'success' : ''}`}>{STATUS[o.status]}</span>{o.invoice_number && <span className="muted"> {o.invoice_number}</span>}</td>
                       <td style={{ ...right, whiteSpace: 'nowrap' }}>{o.status === 'booked' && <>
-                        <button className="link" disabled={busy} onClick={() => act(o, 'media_io_invoice', `Invoice ${o.customer_name} ${money(o.total)}? The invoice is sent and posted to your books.`, 'Invoice created')}>Invoice</button>{' '}
-                        <button className="link" disabled={busy} onClick={() => act(o, 'media_io_cancel', 'Cancel this booking and free the slots?', 'Booking cancelled')}>Cancel</button></>}</td>
+                        <button type="button" className="link" disabled={busy} aria-label={`Invoice order ${o.number}`} onClick={() => act(o, 'media_io_invoice', `Invoice ${o.customer_name} ${money(o.total)}? The invoice is sent and posted to your books.`, 'Invoice created')}>Invoice</button>{' '}
+                        <button type="button" className="link" disabled={busy} aria-label={`Cancel order ${o.number}`} onClick={() => act(o, 'media_io_cancel', 'Cancel this booking and free the slots?', 'Booking cancelled')}>Cancel</button></>}</td>
                     </tr>
                   ))}</tbody>
                 </table>
@@ -643,7 +718,7 @@ function SlotForm({ row, onClose, onSaved }: { row: any; onClose: () => void; on
           <Field label="How many per day"><input type="number" min="1" step="1" required value={form.capacity_per_day} onChange={set('capacity_per_day')} /></Field>
           <label style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 8 }}><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} /> On sale</label>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save slot</button></div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Working…' : 'Save slot'}</button></div>
       </form>
     </Modal>
   );
@@ -684,7 +759,7 @@ function BookingForm({ slots, onClose, onSaved }: { slots: any[]; onClose: () =>
           <button type="button" className="link" onClick={() => setLines([...lines, { ...lines[lines.length - 1] }])}>Add another run</button>
           <strong>{money(total)}</strong>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Book</button></div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Working…' : 'Book'}</button></div>
       </form>
     </Modal>
   );

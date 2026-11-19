@@ -3,6 +3,10 @@ import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import { ShareBar } from '@/components/ui/DataViz';
+import ps from '@/styles/projects.module.css';
 import Modal from '@/components/Modal';
 import ProjectsNav from '@/components/ProjectsNav';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -56,13 +60,18 @@ function ContractsApp() {
   const [tab, setTab] = useState<Tab>('boq');
   const [error, setError] = useState('');
 
-  useEffect(() => {
+  const loadProjects = () => {
     rpc('projects', 'construction_projects').then((list: any[]) => {
       setProjects(list);
       const wanted = typeof router.query.project === 'string' ? router.query.project : '';
       setProjectId(list.find((p) => p.id === wanted)?.id || list[0]?.id || '');
     }).catch((err) => setError(err.message));
-  }, [router.query.project]);
+  };
+  useEffect(loadProjects, [router.query.project]);
+  const pickProject = (id: string) => {
+    setProjectId(id);
+    router.replace({ pathname: router.pathname, query: { project: id } }, undefined, { shallow: true });
+  };
 
   const load = async (id = projectId) => {
     if (!id) return;
@@ -88,18 +97,42 @@ function ContractsApp() {
           <p className="muted">Bill of quantities, progress claims with retention, and the daily site diary for each job.</p>
         </div>
         {projects && projects.length > 0 && (
-          <select value={projectId} onChange={(e) => setProjectId(e.target.value)} aria-label="Project" style={{ minWidth: 240 }}>
+          <select value={projectId} onChange={(e) => pickProject(e.target.value)} aria-label="Project" style={{ minWidth: 0, maxWidth: '100%' }}>
             {projects.map((p) => <option key={p.id} value={p.id}>{p.number} {p.name}</option>)}
           </select>
         )}
       </div>
 
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={() => (projects ? load() : loadProjects())} />
 
       {projects && projects.length === 0 ? (
         <div className="card"><EmptyState icon="projects" title="No projects yet" line="Create a project first, then build its bill of quantities here." action={{ label: 'New project', href: '/saas/projects?new=1' }} /></div>
       ) : !data ? (error ? null : <SkeletonTable rows={5} columns={6} />) : (
         <>
+          <p className={ps.headline}>
+            {num(data.contract_value) > 0
+              ? <>{Math.round((num(data.billed_to_date) / num(data.contract_value)) * 100)}% of the contract billed, <span className="num">{money(data.left_to_bill)}</span> left to bill.</>
+              : <>No contract value yet. Build the bill of quantities to set it.</>}
+          </p>
+          {(() => {
+            const notes: string[] = [];
+            const draft = (data.claims || []).some((c: any) => c.invoice_status === 'draft');
+            const losing = (data.boq || []).filter((row: any) => data.can_see_cost && num(row.amount) - num(row.actual_cost) < 0).length;
+            const lastDiary = (data.diary || [])[0]?.entry_date;
+            if (draft) notes.push('a claim invoice is still a draft; send it in Accounting before the next claim');
+            if (losing) notes.push(`${losing} BOQ line${losing === 1 ? ' is' : 's are'} losing money`);
+            if (data.can_edit && lastDiary !== today()) notes.push(lastDiary ? `no site diary since ${formatDate(lastDiary)}` : 'no site diary yet');
+            return notes.length ? <p className={ps.callout} role="status"><b>Needs attention:</b> {notes.join('; ')}.</p> : null;
+          })()}
+          {num(data.contract_value) > 0 && (
+            <div className="card">
+              <ShareBar title="Contract billed" total={num(data.contract_value)} parts={[
+                { label: 'Billed', amount: Math.max(0, num(data.billed_to_date) - num(data.retention_held)), tone: 'good' },
+                { label: 'Retention held', amount: num(data.retention_held), tone: 'warn' },
+                { label: 'Left to bill', amount: num(data.left_to_bill), tone: 'neutral' }
+              ]} />
+            </div>
+          )}
           <div className="stats">
             <div className="card"><span className="muted">Contract value</span><strong>{money(data.contract_value)}</strong></div>
             <div className="card"><span className="muted">Billed to date</span><strong>{money(data.billed_to_date)}</strong></div>
@@ -107,11 +140,12 @@ function ContractsApp() {
             <div className="card"><span className="muted">Left to bill</span><strong>{money(data.left_to_bill)}</strong></div>
           </div>
 
-          <div className="tabs" role="tablist" aria-label="Contract">
-            {([['boq', 'Bill of quantities'], ['claims', 'Progress claims'], ['diary', 'Site diary']] as [Tab, string][]).map(([key, label]) => (
-              <button key={key} type="button" role="tab" aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>
-            ))}
-          </div>
+          <Segmented label="Contract section" value={tab} onChange={setTab}
+            options={[
+              { value: 'boq', label: `Bill of quantities ${(data.boq || []).length}` },
+              { value: 'claims', label: `Claims ${(data.claims || []).length}` },
+              { value: 'diary', label: `Site diary ${(data.diary || []).length}` }
+            ]} />
 
           {tab === 'boq' && <BoqTab data={data} reload={load} />}
           {tab === 'claims' && <ClaimsTab data={data} reload={load} />}
@@ -127,13 +161,18 @@ function ContractsApp() {
 function BoqTab({ data, reload }: { data: any; reload: () => Promise<void> }) {
   const [editing, setEditing] = useState<any>(null);
   const [importing, setImporting] = useState(false);
+  const [search, setSearch] = useState('');
   const { busy, run } = useSubmit();
   const boq: any[] = data.boq;
+  const words = search.trim().toLowerCase();
   const sections = useMemo(() => {
     const map = new Map<string, any[]>();
-    for (const row of boq) map.set(row.section, [...(map.get(row.section) || []), row]);
+    for (const row of boq) {
+      if (words && !`${row.section} ${row.description} ${row.unit}`.toLowerCase().includes(words)) continue;
+      map.set(row.section, [...(map.get(row.section) || []), row]);
+    }
     return Array.from(map.entries());
-  }, [boq]);
+  }, [boq, words]);
   const cost = data.can_see_cost;
 
   const remove = (row: any) => run(async () => {
@@ -149,45 +188,51 @@ function BoqTab({ data, reload }: { data: any; reload: () => Promise<void> }) {
 
   return (
     <div className="stack">
-      {data.can_edit && (
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-          <button onClick={() => setImporting(true)}>Import or paste</button>
-          <button className="primary" onClick={() => setEditing({ section: sections[sections.length - 1]?.[0] || 'General', unit: 'item', quantity: 1, rate: 0 })}>Add line</button>
-        </div>
-      )}
+      <div className={ps.toolbar}>
+        {boq.length > 0 && <input type="search" aria-label="Search bill of quantities" placeholder="Search lines or sections" value={search} onChange={(e) => setSearch(e.target.value)} />}
+        {data.can_edit && (
+          <span style={{ display: 'flex', gap: 'var(--s-2)', marginLeft: 'auto', flexWrap: 'wrap' }}>
+            <button type="button" onClick={() => setImporting(true)}>Import or paste</button>
+            <button type="button" className="primary" onClick={() => setEditing({ section: sections[sections.length - 1]?.[0] || 'General', unit: 'item', quantity: 1, rate: 0 })}>Add line</button>
+          </span>
+        )}
+      </div>
       {boq.length === 0 ? (
-        <div className="card"><EmptyState icon="item" title="No bill of quantities yet" line="Paste it from a spreadsheet or add lines one by one. Each line is quantity times rate." /></div>
+        <div className="card"><EmptyState icon="item" title="No bill of quantities yet" line="Paste it from a spreadsheet or add lines one by one. Each line is quantity times rate."
+          action={data.can_edit ? { label: 'Import or paste', onClick: () => setImporting(true) } : undefined} /></div>
+      ) : sections.length === 0 ? (
+        <div className="card"><EmptyState compact icon="search" title="No lines match" action={{ label: 'Clear search', onClick: () => setSearch('') }} /></div>
       ) : (
         <div className="card table-wrap">
           <table>
             <thead>
-              <tr><th>Description</th><th>Unit</th><th style={{ textAlign: 'right' }}>Quantity</th><th style={{ textAlign: 'right' }}>Rate</th><th style={{ textAlign: 'right' }}>Amount</th><th style={{ textAlign: 'right' }}>Claimed</th>{cost && <th style={{ textAlign: 'right' }}>Actual cost</th>}{cost && <th style={{ textAlign: 'right' }}>Margin</th>}<th /></tr>
+              <tr><th scope="col">Description</th><th scope="col" className={ps.hideSm}>Unit</th><th scope="col" className={`num ${ps.hideSm}`}>Quantity</th><th scope="col" className={`num ${ps.hideSm}`}>Rate</th><th scope="col" className="num">Amount</th><th scope="col" className={`num ${ps.hideSm}`}>Claimed</th>{cost && <th scope="col" className={`num ${ps.hideSm}`}>Actual cost</th>}{cost && <th scope="col" className="num">Margin</th>}<th scope="col"><span className="sr-only">Actions</span></th></tr>
             </thead>
             <tbody>
               {sections.map(([section, lines]) => {
                 const subtotal = lines.reduce((sum, row) => sum + num(row.amount), 0);
                 const subcost = lines.reduce((sum, row) => sum + num(row.actual_cost), 0);
                 return [
-                  <tr key={`h-${section}`}><td colSpan={cost ? 9 : 7}><strong>{section}</strong></td></tr>,
+                  <tr key={`h-${section}`}><th scope="rowgroup" colSpan={cost ? 9 : 7} style={{ textAlign: 'left' }}>{section}</th></tr>,
                   ...lines.map((row) => (
                     <tr key={row.id}>
                       <td>{row.description}</td>
-                      <td>{row.unit}</td>
-                      <td style={{ textAlign: 'right' }}>{num(row.quantity)}</td>
-                      <td style={{ textAlign: 'right' }}>{money(row.rate)}</td>
-                      <td style={{ textAlign: 'right' }}>{money(row.amount)}</td>
-                      <td style={{ textAlign: 'right' }}>{num(row.claimed_pct)}%</td>
-                      {cost && <td style={{ textAlign: 'right' }}>{money(row.actual_cost)}</td>}
-                      {cost && <td style={{ textAlign: 'right' }} className={num(row.amount) - num(row.actual_cost) < 0 ? 'error' : ''}>{money(num(row.amount) - num(row.actual_cost))}</td>}
+                      <td className={ps.hideSm}>{row.unit}</td>
+                      <td className={`num ${ps.hideSm}`}>{num(row.quantity)}</td>
+                      <td className={`num ${ps.hideSm}`}>{money(row.rate)}</td>
+                      <td className="num">{money(row.amount)}</td>
+                      <td className={`num ${ps.hideSm}`}>{num(row.claimed_pct)}%</td>
+                      {cost && <td className={`num ${ps.hideSm}`}>{money(row.actual_cost)}</td>}
+                      {cost && <td className={`num ${num(row.amount) - num(row.actual_cost) < 0 ? ps.late : ''}`}>{money(num(row.amount) - num(row.actual_cost))}{num(row.amount) - num(row.actual_cost) < 0 ? ' loss' : ''}</td>}
                       <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                        {data.can_edit && <><button className="link" onClick={() => setEditing(row)}>Edit</button>{' '}<button className="link" disabled={busy} onClick={() => remove(row)}>Delete</button></>}
+                        {data.can_edit && <><button type="button" className="link" onClick={() => setEditing(row)} aria-label={`Edit ${row.description}`}>Edit</button>{' '}<button type="button" className="link" disabled={busy} onClick={() => remove(row)} aria-label={`Delete ${row.description}`}>Delete</button></>}
                       </td>
                     </tr>
                   )),
-                  <tr key={`t-${section}`}><td colSpan={4} className="muted">{section} total</td><td style={{ textAlign: 'right' }}><strong>{money(subtotal)}</strong></td><td />{cost && <td style={{ textAlign: 'right' }}>{money(subcost)}</td>}{cost && <td style={{ textAlign: 'right' }}>{money(subtotal - subcost)}</td>}<td /></tr>
+                  <tr key={`t-${section}`}><td className="muted">{section} total</td><td colSpan={3} className={ps.hideSm} /><td className="num"><strong>{money(subtotal)}</strong></td><td className={ps.hideSm} />{cost && <td className={`num ${ps.hideSm}`}>{money(subcost)}</td>}{cost && <td className="num">{money(subtotal - subcost)}</td>}<td /></tr>
                 ];
               })}
-              <tr><td colSpan={4}><strong>Bill of quantities total</strong></td><td style={{ textAlign: 'right' }}><strong>{money(data.boq_total)}</strong></td><td />{cost && <td style={{ textAlign: 'right' }}><strong>{money(data.actual_cost)}</strong></td>}{cost && <td style={{ textAlign: 'right' }}><strong>{money(num(data.boq_total) - num(data.actual_cost))}</strong></td>}<td /></tr>
+              <tr><td><strong>Bill of quantities total</strong></td><td colSpan={3} className={ps.hideSm} /><td className="num"><strong>{money(data.boq_total)}</strong></td><td className={ps.hideSm} />{cost && <td className={`num ${ps.hideSm}`}><strong>{money(data.actual_cost)}</strong></td>}{cost && <td className="num"><strong>{money(num(data.boq_total) - num(data.actual_cost))}</strong></td>}<td /></tr>
             </tbody>
           </table>
         </div>
@@ -239,7 +284,7 @@ function BoqLineForm({ projectId, line, cost, onClose, onSaved }: { projectId: s
         <p className="muted" style={{ margin: 0 }}>Amount: {money(Number(form.quantity || 0) * Number(form.rate || 0))}</p>
         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
           <button type="button" onClick={onClose}>Cancel</button>
-          <button className="primary" disabled={busy}>Save</button>
+          <button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Savingâ€¦' : 'Save'}</button>
         </div>
       </form>
     </Modal>
@@ -306,28 +351,29 @@ function ClaimsTab({ data, reload }: { data: any; reload: () => Promise<void> })
         <span>Retention: <strong>{num(data.retention_pct)}%</strong> of each claim</span>
         <span className="muted">Released so far {money(data.retention_released)}</span>
         <div style={{ flex: 1 }} />
-        {data.can_bill && <button onClick={() => setTerms(true)}>Contract terms</button>}
-        {data.can_bill && <button disabled={busy || draft || num(data.retention_held) <= 0} onClick={release}>Release retention</button>}
-        {data.can_bill && <button className="primary" disabled={draft} onClick={() => setClaiming(true)}>New progress claim</button>}
+        {data.can_bill && <button type="button" onClick={() => setTerms(true)}>Contract terms</button>}
+        {data.can_bill && <button type="button" disabled={busy || draft || num(data.retention_held) <= 0} aria-busy={busy || undefined} onClick={release}>{busy ? 'Working…' : 'Release retention'}</button>}
+        {data.can_bill && <button type="button" className="primary" disabled={draft} onClick={() => setClaiming(true)}>New progress claim</button>}
       </div>
-      {draft && <p className="muted" style={{ margin: 0 }}>A claim invoice is still a draft. Send or void it in Accounting before raising the next one. Totals count sent invoices only.</p>}
+      {draft && <p className={ps.callout} role="status" style={{ margin: 0 }}>A claim invoice is still a draft. Send or void it in Accounting before raising the next one. Totals count sent invoices only.</p>}
       {!data.can_bill && <p className="muted" style={{ margin: 0 }}>Only owners, admins and accountants can raise claims.</p>}
 
       {data.claims.length === 0 ? (
-        <div className="card"><EmptyState icon="invoice" title="No claims yet" line="Each claim bills the work done since the last one and holds back retention until the job is handed over." /></div>
+        <div className="card"><EmptyState icon="invoice" title="No claims yet" line="Each claim bills the work done since the last one and holds back retention until the job is handed over."
+          action={data.can_bill ? { label: 'New progress claim', onClick: () => setClaiming(true) } : undefined} /></div>
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Claim</th><th>Period to</th><th style={{ textAlign: 'right' }}>Work to date</th><th style={{ textAlign: 'right' }}>This claim</th><th style={{ textAlign: 'right' }}>Retention</th><th style={{ textAlign: 'right' }}>Due now</th><th>Invoice</th></tr></thead>
+            <thead><tr><th scope="col">Claim</th><th scope="col" className={ps.hideSm}>Period to</th><th scope="col" className={`num ${ps.hideSm}`}>Work to date</th><th scope="col" className={`num ${ps.hideSm}`}>This claim</th><th scope="col" className={`num ${ps.hideSm}`}>Retention</th><th scope="col" className="num">Due now</th><th scope="col">Invoice</th></tr></thead>
             <tbody>
               {data.claims.map((c: any) => (
                 <tr key={c.id}>
                   <td>{c.kind === 'release' ? `Retention release ${c.number}` : `Claim ${c.number}`}</td>
-                  <td>{formatDate(c.period_end)}</td>
-                  <td style={{ textAlign: 'right' }}>{c.kind === 'progress' ? money(c.gross_to_date) : ''}</td>
-                  <td style={{ textAlign: 'right' }}>{c.kind === 'progress' ? money(c.period_gross) : ''}</td>
-                  <td style={{ textAlign: 'right' }}>{c.kind === 'progress' ? `${money(c.retention_amount)} held` : `${money(c.retention_amount)} released`}</td>
-                  <td style={{ textAlign: 'right' }}>{money(c.invoice_total ?? c.net_amount)}</td>
+                  <td className={ps.hideSm}>{formatDate(c.period_end)}</td>
+                  <td className={`num ${ps.hideSm}`}>{c.kind === 'progress' ? money(c.gross_to_date) : ''}</td>
+                  <td className={`num ${ps.hideSm}`}>{c.kind === 'progress' ? money(c.period_gross) : ''}</td>
+                  <td className={`num ${ps.hideSm}`}>{c.kind === 'progress' ? `${money(c.retention_amount)} held` : `${money(c.retention_amount)} released`}</td>
+                  <td className="num">{money(c.invoice_total ?? c.net_amount)}</td>
                   <td>{c.invoice_id ? <Link href={`/saas/accounting/invoice/${c.invoice_id}`}>{c.invoice_number}</Link> : ''} <span className="badge">{STATUS[c.invoice_status] || c.invoice_status}</span></td>
                 </tr>
               ))}
@@ -367,7 +413,7 @@ function TermsForm({ data, onClose, onSaved }: { data: any; onClose: () => void;
         <p className="muted" style={{ margin: 0 }}>A new retention percent applies to claims raised from now on.</p>
         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
           <button type="button" onClick={onClose}>Cancel</button>
-          <button className="primary" disabled={busy}>Save</button>
+          <button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Savingâ€¦' : 'Save'}</button>
         </div>
       </form>
     </Modal>
@@ -428,13 +474,13 @@ function ClaimForm({ data, onClose, onSaved }: { data: any; onClose: () => void;
         {boq.length ? (
           <div className="table-wrap" style={{ maxHeight: 320, overflow: 'auto' }}>
             <table>
-              <thead><tr><th>Line</th><th style={{ textAlign: 'right' }}>Amount</th><th style={{ textAlign: 'right' }}>Complete to date %</th></tr></thead>
+              <thead><tr><th scope="col">Line</th><th scope="col" className="num">Amount</th><th scope="col" className="num">Complete to date %</th></tr></thead>
               <tbody>
                 {boq.map((row) => (
                   <tr key={row.id}>
                     <td>{row.section}: {row.description}</td>
-                    <td style={{ textAlign: 'right' }}>{money(row.amount)}</td>
-                    <td style={{ textAlign: 'right' }}><input type="number" min="0" max="100" step="0.01" style={{ width: 90 }} value={pcts[row.id]} onChange={(e) => setPcts({ ...pcts, [row.id]: e.target.value })} /></td>
+                    <td className="num">{money(row.amount)}</td>
+                    <td className="num"><input type="number" min="0" max="100" step="0.01" style={{ width: 90 }} value={pcts[row.id]} onChange={(e) => setPcts({ ...pcts, [row.id]: e.target.value })} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -491,11 +537,12 @@ function DiaryTab({ data, reload }: { data: any; reload: () => Promise<void> }) 
     <div className="stack">
       {data.can_edit && (
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <button className="primary" onClick={() => setEditing(diary.find((d) => d.entry_date === today()) || { entry_date: today(), photos: [] })}>Today&apos;s diary</button>
+          <button type="button" className="primary" onClick={() => setEditing(diary.find((d) => d.entry_date === today()) || { entry_date: today(), photos: [] })}>Today&apos;s diary</button>
         </div>
       )}
       {diary.length === 0 ? (
-        <div className="card"><EmptyState icon="docs" title="No diary entries yet" line="Log the weather, who was on site, what got done and anything that held you up. It is your record if a delay is disputed." /></div>
+        <div className="card"><EmptyState icon="docs" title="No diary entries yet" line="Log the weather, who was on site, what got done and anything that held you up. It is your record if a delay is disputed."
+          action={data.can_edit ? { label: 'Write today’s diary', onClick: () => setEditing({ entry_date: today(), photos: [] }) } : undefined} /></div>
       ) : diary.map((row) => (
         <div key={row.id} className="card stack">
           <div style={{ display: 'flex', gap: 12, alignItems: 'baseline', flexWrap: 'wrap' }}>
@@ -503,14 +550,14 @@ function DiaryTab({ data, reload }: { data: any; reload: () => Promise<void> }) 
             {row.weather && <span className="badge">{row.weather}</span>}
             <span className="muted">{row.workforce} on site</span>
             <div style={{ flex: 1 }} />
-            {data.can_edit && <><button className="link" onClick={() => setEditing(row)}>Edit</button><button className="link" disabled={busy} onClick={() => remove(row)}>Delete</button></>}
+            {data.can_edit && <><button type="button" className="link" onClick={() => setEditing(row)} aria-label={`Edit diary for ${formatDate(row.entry_date)}`}>Edit</button><button type="button" className="link" disabled={busy} onClick={() => remove(row)} aria-label={`Delete diary for ${formatDate(row.entry_date)}`}>Delete</button></>}
           </div>
           {row.work_done && <p style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{row.work_done}</p>}
           {row.delays && <p style={{ margin: 0, whiteSpace: 'pre-wrap' }}><strong>Delays:</strong> {row.delays}</p>}
           {row.photos?.length > 0 && (
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {row.photos.map((path: string) => urls[path]
-                ? <a key={path} href={urls[path]} target="_blank" rel="noreferrer"><img src={urls[path]} alt="Site photo" style={{ width: 96, height: 96, objectFit: 'cover', borderRadius: 6 }} /></a>
+                ? <a key={path} href={urls[path]} target="_blank" rel="noreferrer"><img src={urls[path]} alt={`Site photo, ${formatDate(row.entry_date)}`} loading="lazy" style={{ width: 96, height: 96, objectFit: 'cover', borderRadius: 6 }} /></a>
                 : <span key={path} className="muted">Photo</span>)}
             </div>
           )}

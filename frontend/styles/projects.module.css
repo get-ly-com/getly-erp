@@ -187,3 +187,51 @@ a.tile:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md);
 .peekFacts { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-4); margin: 0; font-size: var(--text-sm); }
 .peekFacts dt { color: var(--text-2); }
 .peekFacts dd { margin: 0; text-align: right; color: var(--text); }
+
+/* ---------- 5/5 quality bar helpers (shared by every Projects screen) ---------- */
+
+/* "Needs attention" callout: icon + words, never colour alone */
+.callout {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin: 0;
+  padding: var(--s-3) var(--s-4); border-radius: var(--r-md); border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--border));
+  background: color-mix(in srgb, var(--warn) 9%, var(--surface)); color: var(--text); font-size: var(--text-sm);
+}
+.callout > b { font-weight: 650; }
+.callout::before { content: '!'; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: var(--r-full); background: var(--warn); color: var(--surface); font-weight: 700; font-size: var(--text-xs); flex: none; }
+.calloutGood { border-color: color-mix(in srgb, var(--good) 45%, var(--border)); background: color-mix(in srgb, var(--good) 8%, var(--surface)); }
+.calloutGood::before { content: '✓'; background: var(--good); }
+.calloutDanger { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); background: color-mix(in srgb, var(--danger) 8%, var(--surface)); }
+.calloutDanger::before { background: var(--danger); }
+.callout button, .callout a { margin-left: auto; }
+
+/* Headline answer above the fold */
+.headline { margin: 0; font-size: var(--text-lg); font-weight: 600; color: var(--text); }
+.headline .num, .headline b { font-variant-numeric: tabular-nums; }
+
+/* Tiles that are buttons */
+button.tile { font: inherit; text-align: left; cursor: pointer; }
+button.tile:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+.tile:focus-visible { outline: none; box-shadow: var(--ring); }
+.tile[aria-pressed="true"] { border-color: var(--accent); }
+
+/* Counts inside filters */
+.filters { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+
+/* Phone: hide low-value columns, 44px touch targets, no horizontal page scroll */
+@media (max-width: 640px) {
+  .hideSm { display: none !important; }
+  .toolbar input[type="search"] { min-width: 0; max-width: none; flex-basis: 100%; }
+  .toolbarEnd { margin-left: 0; }
+  .toolbar button, .toolbar select, .toolbar input, .callout button, .callout a,
+  .iconButton, .addGhost, .personChip, .rowTitle, .cardFoot select, .weekNav button { min-height: 44px; }
+  .toolbar [role="radiogroup"] > button { min-height: 44px; }
+  .iconButton { width: 44px; }
+  .week { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile { padding: var(--s-3); }
+  .peekFacts { grid-template-columns: 1fr; }
+  .peekFacts dd { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile, .card, .split > span, .meterBar > span { transition: none; }
+}

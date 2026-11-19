@@ -3,6 +3,10 @@ import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import { BarChart } from '@/components/ui/DataViz';
+import ps from '@/styles/projects.module.css';
 import Modal from '@/components/Modal';
 import ProjectsNav from '@/components/ProjectsNav';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -27,13 +31,17 @@ function useForm(initial: Record<string, any>) {
   return { form, setForm, set };
 }
 const Actions = ({ onClose, busy, label = 'Save' }: { onClose: () => void; busy: boolean; label?: string }) => (
-  <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>{label}</button></div>
+  <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Saving…' : label}</button></div>
 );
 
 function FishingApp() {
   const router = useRouter();
-  const [tab, setTab] = useState<Tab>('trips');
-  useEffect(() => { if (router.query.tab === 'aqua' || router.query.tab === 'trips') setTab(router.query.tab); }, [router.query.tab]);
+  const [tab, setTabState] = useState<Tab>('trips');
+  useEffect(() => { if (router.query.tab === 'aqua' || router.query.tab === 'trips') setTabState(router.query.tab); }, [router.query.tab]);
+  const setTab = (next: Tab) => {
+    setTabState(next);
+    router.replace({ pathname: router.pathname, query: next === 'trips' ? {} : { tab: next } }, undefined, { shallow: true });
+  };
   return (
     <div className="stack">
       <ProjectsNav />
@@ -47,11 +55,8 @@ function FishingApp() {
           <Link href="/saas/projects/aqua-more" className="button">Feed, water, value and hatchery</Link>
         </div>
       </div>
-      <div className="tabs" role="tablist" aria-label="Fishing and aquaculture">
-        {([['trips', 'Vessels and trips'], ['aqua', 'Ponds and cages']] as [Tab, string][]).map(([key, label]) => (
-          <button key={key} type="button" role="tab" aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>
-        ))}
-      </div>
+      <Segmented label="Fishing section" value={tab} onChange={setTab}
+        options={[{ value: 'trips', label: 'Vessels and trips' }, { value: 'aqua', label: 'Ponds and cages' }]} />
       {tab === 'trips' ? <Trips /> : <Aqua />}
     </div>
   );
@@ -66,19 +71,33 @@ function Trips() {
   const [vessel, setVessel] = useState<any>(null);
   const [trip, setTrip] = useState<any>(null);
   const [open, setOpen] = useState<string | null>(null);
-  const load = () => rpc('projects', 'fishing_overview').then(setData).catch((err) => { toast.error(err.message); setData({ vessels: [], trips: [], species_year: [] }); });
+  const [error, setError] = useState('');
+  const [show, setShow] = useState<'all' | 'at_sea' | 'landed' | 'settled'>('all');
+  const [search, setSearch] = useState('');
+  const load = () => rpc('projects', 'fishing_overview').then((d: any) => { setData(d); setError(''); }).catch((err) => { setError(err.message); setData({ vessels: [], trips: [], species_year: [] }); });
   useEffect(() => { load(); }, []);
   if (!data) return <div className="card"><SkeletonTable rows={4} columns={6} /></div>;
+  const unsettled = data.trips.filter((t: any) => t.status === 'landed');
+  const tripCount = (key: string) => (key === 'all' ? data.trips.length : data.trips.filter((t: any) => t.status === key).length);
+  const trips = data.trips.filter((t: any) => (show === 'all' || t.status === show) && (!search.trim() || `${t.vessel} ${t.landing_port || ''}`.toLowerCase().includes(search.trim().toLowerCase())));
   const yearValue = data.species_year.reduce((s: number, x: any) => s + num(x.value), 0);
   const yearKg = data.species_year.reduce((s: number, x: any) => s + num(x.kg), 0);
   const current = data.trips.find((t: any) => t.id === open);
   return (
     <div className="stack">
-      <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-        <button onClick={() => setVessel({ crew_share_pct: 50, active: true })}>New vessel</button>
-        <button className="primary" disabled={data.vessels.length === 0} onClick={() => setTrip({ departed_on: today(), vessel_id: data.vessels[0]?.id })}>New trip</button>
+      <ErrorNotice message={error} onRetry={load} />
+      {data.vessels.length > 0 && (
+        <p className={ps.headline}><span className="num">{kg(yearKg)}</span> landed this year, worth <span className="num">{money(yearValue)}</span>.</p>
+      )}
+      {unsettled.length > 0 && (
+        <p className={ps.callout} role="status"><b>{unsettled.length} landed trip{unsettled.length === 1 ? ' is' : 's are'} not settled.</b> The crew is waiting on {money(unsettled.reduce((s: number, t: any) => s + num(t.crew_pool), 0))}. Open “Catch and crew” to settle.</p>
+      )}
+      <div style={{ display: 'flex', gap: 'var(--s-2)', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+        <button type="button" onClick={() => setVessel({ crew_share_pct: 50, active: true })}>New vessel</button>
+        <button type="button" className="primary" disabled={data.vessels.length === 0} onClick={() => setTrip({ departed_on: today(), vessel_id: data.vessels[0]?.id })}>New trip</button>
       </div>
-      {data.vessels.length === 0 ? <div className="card"><EmptyState icon="projects" title="No vessels yet" line="Add each boat with the share of the catch that goes to the crew. Then log trips, the catch by species and who sailed." /></div> : (
+      {data.vessels.length === 0 ? (error ? null : <div className="card"><EmptyState icon="projects" title="No vessels yet" line="Add each boat with the share of the catch that goes to the crew. Then log trips, the catch by species and who sailed."
+        action={{ label: 'New vessel', onClick: () => setVessel({ crew_share_pct: 50, active: true }) }} /></div>) : (
         <>
           <div className="stats">
             <div className="card"><span className="muted">Vessels</span><strong>{data.vessels.filter((v: any) => v.active).length}</strong></div>
@@ -86,19 +105,38 @@ function Trips() {
             <div className="card"><span className="muted">Landed value this year</span><strong>{money(yearValue)}</strong></div>
             <div className="card"><span className="muted">Top species</span><strong>{data.species_year[0]?.species || '—'}</strong></div>
           </div>
+          {data.species_year.length > 0 && (
+            <div className="card">
+              <BarChart label="Landed value by species this year" rows={data.species_year.slice(0, 12).map((x: any) => ({ key: x.species, label: x.species, value: num(x.value) }))}
+                fmt={(n) => money(n)} summary={<>Landed value by species this year. Hover or use arrow keys for each.</>} />
+              <details>
+                <summary>Show as a list</summary>
+                <ul>{data.species_year.map((x: any) => <li key={x.species}>{x.species}: <span className="num">{kg(x.kg)}</span>, <span className="num">{money(x.value)}</span></li>)}</ul>
+              </details>
+            </div>
+          )}
           <div className="card table-wrap">
-            <table><thead><tr><th>Vessel</th><th>Registration</th><th>Home port</th><th style={{ textAlign: 'right' }}>Crew share</th><th /></tr></thead>
-              <tbody>{data.vessels.map((v: any) => <tr key={v.id}><td><strong>{v.name}</strong>{!v.active && <span className="muted"> (not in use)</span>}</td><td>{v.registration || '—'}</td><td>{v.home_port || '—'}</td><td style={{ textAlign: 'right' }}>{num(v.crew_share_pct)}%</td><td style={{ textAlign: 'right' }}><button className="link" onClick={() => setVessel(v)}>Edit</button></td></tr>)}</tbody></table>
+            <table><thead><tr><th scope="col">Vessel</th><th scope="col" className={ps.hideSm}>Registration</th><th scope="col" className={ps.hideSm}>Home port</th><th scope="col" className="num">Crew share</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
+              <tbody>{data.vessels.map((v: any) => <tr key={v.id}><td><strong>{v.name}</strong>{!v.active && <span className="muted"> (not in use)</span>}</td><td className={ps.hideSm}>{v.registration || '—'}</td><td className={ps.hideSm}>{v.home_port || '—'}</td><td className="num">{num(v.crew_share_pct)}%</td><td className="num"><button type="button" className="link" onClick={() => setVessel(v)} aria-label={`Edit ${v.name}`}>Edit</button></td></tr>)}</tbody></table>
           </div>
           {data.trips.length > 0 && (
+            <div className={ps.toolbar}>
+              <input type="search" aria-label="Search trips" placeholder="Vessel or port" value={search} onChange={(e) => setSearch(e.target.value)} />
+              <Segmented label="Show trips" size="sm" value={show} onChange={setShow}
+                options={(['all', 'at_sea', 'landed', 'settled'] as const).map((key) => ({ value: key, label: `${key === 'all' ? 'All' : TRIP_STATUS[key]} ${tripCount(key)}` }))} />
+              {(show !== 'all' || search) && <button type="button" className="small ghost always" onClick={() => { setShow('all'); setSearch(''); }}>Clear filters</button>}
+            </div>
+          )}
+          {data.trips.length > 0 && trips.length === 0 && <div className="card"><EmptyState compact icon="search" title="No trips match" action={{ label: 'Clear filters', onClick: () => { setShow('all'); setSearch(''); } }} /></div>}
+          {trips.length > 0 && (
             <div className="card table-wrap">
-              <table><thead><tr><th>Vessel</th><th>Out</th><th>Back</th><th style={{ textAlign: 'right' }}>Catch</th><th style={{ textAlign: 'right' }}>Landed value</th><th style={{ textAlign: 'right' }}>Costs</th><th style={{ textAlign: 'right' }}>Crew pool</th><th>Status</th><th /></tr></thead>
-                <tbody>{data.trips.map((t: any) => (
-                  <tr key={t.id}><td><strong>{t.vessel}</strong></td><td>{formatDate(t.departed_on)}</td><td>{t.returned_on ? formatDate(t.returned_on) : '—'}</td>
-                    <td style={{ textAlign: 'right' }}>{kg(t.catch_kg)}</td><td style={{ textAlign: 'right' }}>{money(t.gross)}</td><td style={{ textAlign: 'right' }}>{money(t.expenses)}</td>
-                    <td style={{ textAlign: 'right' }}>{money(t.crew_pool)}</td>
+              <table><thead><tr><th scope="col">Vessel</th><th scope="col">Out</th><th scope="col" className={ps.hideSm}>Back</th><th scope="col" className={`num ${ps.hideSm}`}>Catch</th><th scope="col" className="num">Landed value</th><th scope="col" className={`num ${ps.hideSm}`}>Costs</th><th scope="col" className={`num ${ps.hideSm}`}>Crew pool</th><th scope="col">Status</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
+                <tbody>{trips.map((t: any) => (
+                  <tr key={t.id}><td><strong>{t.vessel}</strong></td><td>{formatDate(t.departed_on)}</td><td className={ps.hideSm}>{t.returned_on ? formatDate(t.returned_on) : '—'}</td>
+                    <td className={`num ${ps.hideSm}`}>{kg(t.catch_kg)}</td><td className="num">{money(t.gross)}</td><td className={`num ${ps.hideSm}`}>{money(t.expenses)}</td>
+                    <td className={`num ${ps.hideSm}`}>{money(t.crew_pool)}</td>
                     <td><span className={`badge ${t.status === 'settled' ? 'success' : t.status === 'at_sea' ? 'warning' : ''}`}>{TRIP_STATUS[t.status]}</span></td>
-                    <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}><button className="link" onClick={() => setOpen(t.id)}>Catch and crew</button>{t.status !== 'settled' && <>{' '}<button className="link" onClick={() => setTrip(t)}>Edit</button></>}</td></tr>
+                    <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}><button type="button" className="link" onClick={() => setOpen(t.id)} aria-label={`Catch and crew, ${t.vessel} ${formatDate(t.departed_on)}`}>Catch and crew</button>{t.status !== 'settled' && <>{' '}<button type="button" className="link" onClick={() => setTrip(t)} aria-label={`Edit trip, ${t.vessel} ${formatDate(t.departed_on)}`}>Edit</button></>}</td></tr>
                 ))}</tbody></table>
             </div>
           )}
@@ -181,22 +219,22 @@ function TripDetail({ trip, canPost, onClose, onChanged }: { trip: any; canPost:
     <Modal title={`${trip.vessel}, ${formatDate(trip.departed_on)}`} onClose={onClose}>
       <div className="stack">
         <h3 style={{ margin: 0 }}>Catch</h3>
-        {trip.catch.length > 0 && <div className="table-wrap"><table><thead><tr><th>Species</th><th style={{ textAlign: 'right' }}>Weight</th><th style={{ textAlign: 'right' }}>Price per kg</th><th style={{ textAlign: 'right' }}>Value</th><th /></tr></thead>
-          <tbody>{trip.catch.map((x: any) => <tr key={x.id}><td>{x.species}</td><td style={{ textAlign: 'right' }}>{kg(x.weight_kg)}</td><td style={{ textAlign: 'right' }}>{money(x.price_per_kg)}</td><td style={{ textAlign: 'right' }}>{money(x.landed_value)}</td><td style={{ textAlign: 'right' }}>{!locked && <button className="link" disabled={busy} onClick={() => remove('catch', x.id)}>Remove</button>}</td></tr>)}</tbody></table></div>}
+        {trip.catch.length > 0 && <div className="table-wrap"><table><thead><tr><th scope="col">Species</th><th scope="col" className="num">Weight</th><th scope="col" className="num">Price per kg</th><th scope="col" className="num">Value</th><th /></tr></thead>
+          <tbody>{trip.catch.map((x: any) => <tr key={x.id}><td>{x.species}</td><td className="num">{kg(x.weight_kg)}</td><td className="num">{money(x.price_per_kg)}</td><td className="num">{money(x.landed_value)}</td><td className="num">{!locked && <button className="link" disabled={busy} onClick={() => remove('catch', x.id)}>Remove</button>}</td></tr>)}</tbody></table></div>}
         {!locked && <form className="form-grid" onSubmit={addCatch}>
           <label>Species<input value={c.form.species} onChange={c.set('species')} required maxLength={80} placeholder="Tuna" /></label>
           <label>Weight (kg)<input type="number" min="0" step="0.01" value={c.form.weight} onChange={c.set('weight')} required /></label>
           <label>Price per kg<input type="number" min="0" step="0.01" value={c.form.price} onChange={c.set('price')} /></label>
-          <label>&nbsp;<button className="primary" disabled={busy}>Add catch</button></label>
+          <label>&nbsp;<button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Adding…' : 'Add catch'}</button></label>
         </form>}
         <h3 style={{ margin: 0 }}>Crew and shares</h3>
-        {trip.crew.length > 0 && <div className="table-wrap"><table><thead><tr><th>Name</th><th>Role</th><th style={{ textAlign: 'right' }}>Shares</th><th style={{ textAlign: 'right' }}>Pay</th><th /></tr></thead>
-          <tbody>{trip.crew.map((x: any) => <tr key={x.id}><td>{x.name}</td><td>{x.role || '—'}</td><td style={{ textAlign: 'right' }}>{num(x.shares)}</td><td style={{ textAlign: 'right' }}>{money(num(x.shares) * num(trip.per_share))}</td><td style={{ textAlign: 'right' }}>{!locked && <button className="link" disabled={busy} onClick={() => remove('crew', x.id)}>Remove</button>}</td></tr>)}</tbody></table></div>}
+        {trip.crew.length > 0 && <div className="table-wrap"><table><thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col" className="num">Shares</th><th scope="col" className="num">Pay</th><th /></tr></thead>
+          <tbody>{trip.crew.map((x: any) => <tr key={x.id}><td>{x.name}</td><td>{x.role || '—'}</td><td className="num">{num(x.shares)}</td><td className="num">{money(num(x.shares) * num(trip.per_share))}</td><td className="num">{!locked && <button className="link" disabled={busy} onClick={() => remove('crew', x.id)}>Remove</button>}</td></tr>)}</tbody></table></div>}
         {!locked && <form className="form-grid" onSubmit={addCrew}>
           <label>Name<input value={w.form.name} onChange={w.set('name')} required maxLength={120} /></label>
           <label>Role<input value={w.form.role} onChange={w.set('role')} maxLength={60} placeholder="Skipper" /></label>
           <label>Shares<input type="number" min="0.25" step="0.25" value={w.form.shares} onChange={w.set('shares')} required /></label>
-          <label>&nbsp;<button className="primary" disabled={busy}>Add crew</button></label>
+          <label>&nbsp;<button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Adding…' : 'Add crew'}</button></label>
         </form>}
         <div className="card" style={{ margin: 0 }}>
           <p style={{ margin: 0 }}>Landed value {money(trip.gross)} less trip costs {money(trip.expenses)} leaves <strong>{money(trip.net)}</strong>. The crew gets {num(trip.crew_share_pct)}%: <strong>{money(trip.crew_pool)}</strong>{num(trip.total_shares) > 0 && <> over {num(trip.total_shares)} shares, {money(trip.per_share)} a share</>}. The boat keeps {money(trip.owner_share)}.</p>
@@ -219,18 +257,31 @@ function Aqua() {
   const [unit, setUnit] = useState<any>(null);
   const [stocking, setStocking] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
-  const load = () => rpc('projects', 'aqua_overview').then(setData).catch((err) => { toast.error(err.message); setData({ units: [], batches: [], items: [] }); });
+  const [error, setError] = useState('');
+  const [show, setShow] = useState<'growing' | 'harvested' | 'lost' | 'all'>('growing');
+  const load = () => rpc('projects', 'aqua_overview').then((d: any) => { setData(d); setError(''); }).catch((err) => { setError(err.message); setData({ units: [], batches: [], items: [] }); });
   useEffect(() => { load(); }, []);
   if (!data) return <div className="card"><SkeletonTable rows={4} columns={6} /></div>;
   const growing = data.batches.filter((b: any) => b.status === 'growing');
+  const weak = growing.filter((b: any) => num(b.survival_pct) > 0 && num(b.survival_pct) < 70);
+  const batchCount = (key: string) => (key === 'all' ? data.batches.length : data.batches.filter((b: any) => b.status === key).length);
+  const batches = data.batches.filter((b: any) => show === 'all' || b.status === show);
   const current = data.batches.find((b: any) => b.id === open);
   return (
     <div className="stack">
-      <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-        <button onClick={() => setUnit({ kind: 'pond', size_unit: 'm2', active: true })}>New pond or cage</button>
-        <button className="primary" disabled={data.units.length === 0} onClick={() => setStocking(true)}>Stock a batch</button>
+      <ErrorNotice message={error} onRetry={load} />
+      {data.units.length > 0 && (
+        <p className={ps.headline}>{growing.length} batch{growing.length === 1 ? '' : 'es'} growing, about <span className="num">{kg(growing.reduce((s: number, b: any) => s + num(b.biomass_kg), 0))}</span> in the water.</p>
+      )}
+      {weak.length > 0 && (
+        <p className={`${ps.callout} ${ps.calloutDanger}`} role="status"><b>Low survival:</b> {weak.map((b: any) => `${b.species} in ${b.unit} (${num(b.survival_pct)}%)`).join(', ')}. Check water quality and feeding.</p>
+      )}
+      <div style={{ display: 'flex', gap: 'var(--s-2)', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+        <button type="button" onClick={() => setUnit({ kind: 'pond', size_unit: 'm2', active: true })}>New pond or cage</button>
+        <button type="button" className="primary" disabled={data.units.length === 0} onClick={() => setStocking(true)}>Stock a batch</button>
       </div>
-      {data.units.length === 0 ? <div className="card"><EmptyState icon="projects" title="No ponds or cages yet" line="Add each pond, cage or tank. Then stock a batch and log feed, deaths and growth samples to see survival and feed conversion." /></div> : (
+      {data.units.length === 0 ? (error ? null : <div className="card"><EmptyState icon="projects" title="No ponds or cages yet" line="Add each pond, cage or tank. Then stock a batch and log feed, deaths and growth samples to see survival and feed conversion."
+        action={{ label: 'New pond or cage', onClick: () => setUnit({ kind: 'pond', size_unit: 'm2', active: true }) }} /></div>) : (
         <>
           <div className="stats">
             <div className="card"><span className="muted">Batches growing</span><strong>{growing.length}</strong></div>
@@ -239,20 +290,27 @@ function Aqua() {
             <div className="card"><span className="muted">Cost in the water</span><strong>{money(growing.reduce((s: number, b: any) => s + num(b.total_cost), 0))}</strong></div>
           </div>
           <div className="card table-wrap">
-            <table><thead><tr><th>Pond or cage</th><th>Type</th><th>Size</th><th>Current batch</th><th /></tr></thead>
-              <tbody>{data.units.map((u: any) => <tr key={u.id}><td><strong>{u.name}</strong></td><td>{u.kind}</td><td>{u.size ? `${num(u.size)} ${u.size_unit}` : '—'}</td><td>{growing.filter((b: any) => b.unit_id === u.id).map((b: any) => b.species).join(', ') || <span className="muted">Empty</span>}</td><td style={{ textAlign: 'right' }}><button className="link" onClick={() => setUnit(u)}>Edit</button></td></tr>)}</tbody></table>
+            <table><thead><tr><th scope="col">Pond or cage</th><th scope="col" className={ps.hideSm}>Type</th><th scope="col" className={ps.hideSm}>Size</th><th scope="col">Current batch</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
+              <tbody>{data.units.map((u: any) => <tr key={u.id}><td><strong>{u.name}</strong></td><td className={ps.hideSm}>{u.kind}</td><td className={ps.hideSm}>{u.size ? `${num(u.size)} ${u.size_unit}` : '—'}</td><td>{growing.filter((b: any) => b.unit_id === u.id).map((b: any) => b.species).join(', ') || <span className="muted">Empty</span>}</td><td className="num"><button type="button" className="link" onClick={() => setUnit(u)} aria-label={`Edit ${u.name}`}>Edit</button></td></tr>)}</tbody></table>
           </div>
           {data.batches.length > 0 && (
+            <div className={ps.toolbar}>
+              <Segmented label="Show batches" size="sm" value={show} onChange={setShow}
+                options={(['growing', 'harvested', 'lost', 'all'] as const).map((key) => ({ value: key, label: `${key[0].toUpperCase()}${key.slice(1)} ${batchCount(key)}` }))} />
+            </div>
+          )}
+          {data.batches.length > 0 && batches.length === 0 && <div className="card"><EmptyState compact icon="search" title="No batches here" action={{ label: 'Show all', onClick: () => setShow('all') }} /></div>}
+          {batches.length > 0 && (
             <div className="card table-wrap">
-              <table><thead><tr><th>Batch</th><th>Stocked</th><th style={{ textAlign: 'right' }}>Alive</th><th style={{ textAlign: 'right' }}>Survival</th><th style={{ textAlign: 'right' }}>Avg weight</th><th style={{ textAlign: 'right' }}>Biomass</th><th style={{ textAlign: 'right' }}>Feed</th><th style={{ textAlign: 'right' }}>FCR</th><th style={{ textAlign: 'right' }}>Cost</th><th>Status</th><th /></tr></thead>
-                <tbody>{data.batches.map((b: any) => (
-                  <tr key={b.id}><td><strong>{b.species}</strong><span className="muted"> · {b.unit}</span></td><td>{formatDate(b.stocked_on)}</td>
-                    <td style={{ textAlign: 'right' }}>{num(b.alive).toLocaleString()}</td><td style={{ textAlign: 'right' }}>{num(b.survival_pct)}%</td>
-                    <td style={{ textAlign: 'right' }}>{num(b.avg_g)} g</td><td style={{ textAlign: 'right' }}>{kg(b.biomass_kg)}</td><td style={{ textAlign: 'right' }}>{kg(b.feed_kg)}</td>
-                    <td style={{ textAlign: 'right' }}>{b.fcr ?? '—'}</td>
-                    <td style={{ textAlign: 'right' }}>{money(b.total_cost)}{b.cost_per_kg && <div className="muted">{money(b.cost_per_kg)}/kg</div>}</td>
+              <table><thead><tr><th scope="col">Batch</th><th scope="col" className={ps.hideSm}>Stocked</th><th scope="col" className={`num ${ps.hideSm}`}>Alive</th><th scope="col" className="num">Survival</th><th scope="col" className={`num ${ps.hideSm}`}>Avg weight</th><th scope="col" className="num">Biomass</th><th scope="col" className={`num ${ps.hideSm}`}>Feed</th><th scope="col" className={`num ${ps.hideSm}`}>FCR</th><th scope="col" className={`num ${ps.hideSm}`}>Cost</th><th scope="col">Status</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
+                <tbody>{batches.map((b: any) => (
+                  <tr key={b.id}><td><strong>{b.species}</strong><span className="muted"> · {b.unit}</span></td><td className={ps.hideSm}>{formatDate(b.stocked_on)}</td>
+                    <td className={`num ${ps.hideSm}`}>{num(b.alive).toLocaleString()}</td><td className={`num ${b.status === 'growing' && num(b.survival_pct) > 0 && num(b.survival_pct) < 70 ? ps.late : ''}`}>{num(b.survival_pct)}%{b.status === 'growing' && num(b.survival_pct) > 0 && num(b.survival_pct) < 70 ? ' low' : ''}</td>
+                    <td className={`num ${ps.hideSm}`}>{num(b.avg_g)} g</td><td className="num">{kg(b.biomass_kg)}</td><td className={`num ${ps.hideSm}`}>{kg(b.feed_kg)}</td>
+                    <td className={`num ${ps.hideSm}`}>{b.fcr ?? '—'}</td>
+                    <td className={`num ${ps.hideSm}`}>{money(b.total_cost)}{b.cost_per_kg && <div className="muted">{money(b.cost_per_kg)}/kg</div>}</td>
                     <td><span className={`badge ${b.status === 'harvested' ? 'success' : b.status === 'lost' ? 'danger' : ''}`}>{b.status}</span></td>
-                    <td style={{ textAlign: 'right' }}><button className="link" onClick={() => setOpen(b.id)}>Open</button></td></tr>
+                    <td className="num"><button type="button" className="link" onClick={() => setOpen(b.id)} aria-label={`Open ${b.species} in ${b.unit}`}>Open</button></td></tr>
                 ))}</tbody></table>
             </div>
           )}
@@ -351,14 +409,14 @@ function BatchDetail({ batch, items, canPost, onClose, onChanged }: { batch: any
           </div>
           <div className="form-grid">
             <label>Note<input value={l.form.note} onChange={l.set('note')} maxLength={300} /></label>
-            <label>&nbsp;<button className="primary" disabled={busy}>Add</button></label>
+            <label>&nbsp;<button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Working…' : 'Add'}</button></label>
           </div>
         </form>}
-        {batch.logs.length > 0 && <div className="table-wrap"><table><thead><tr><th>Date</th><th>What</th><th style={{ textAlign: 'right' }}>Amount</th><th style={{ textAlign: 'right' }}>Cost</th><th>Note</th><th /></tr></thead>
+        {batch.logs.length > 0 && <div className="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">What</th><th scope="col" className="num">Amount</th><th scope="col" className="num">Cost</th><th scope="col">Note</th><th /></tr></thead>
           <tbody>{batch.logs.map((x: any) => <tr key={x.id}><td>{formatDate(x.log_date)}</td><td>{LOG_KINDS[x.kind]}</td>
-            <td style={{ textAlign: 'right' }}>{x.kind === 'feed' ? kg(x.qty) : x.kind === 'mortality' ? num(x.qty) : x.kind === 'sample' ? `${num(x.qty)} g` : '—'}</td>
-            <td style={{ textAlign: 'right' }}>{num(x.cost) ? money(x.cost) : '—'}</td><td>{x.note || ''}</td>
-            <td style={{ textAlign: 'right' }}>{growing && <button className="link" disabled={busy} onClick={() => removeLog(x.id)}>Remove</button>}</td></tr>)}</tbody></table></div>}
+            <td className="num">{x.kind === 'feed' ? kg(x.qty) : x.kind === 'mortality' ? num(x.qty) : x.kind === 'sample' ? `${num(x.qty)} g` : '—'}</td>
+            <td className="num">{num(x.cost) ? money(x.cost) : '—'}</td><td>{x.note || ''}</td>
+            <td className="num">{growing && <button className="link" disabled={busy} onClick={() => removeLog(x.id)}>Remove</button>}</td></tr>)}</tbody></table></div>}
         {growing && (canPost ? (
           <form className="card stack" style={{ margin: 0 }} onSubmit={harvest}>
             <strong>Harvest into stock</strong>
@@ -368,7 +426,7 @@ function BatchDetail({ batch, items, canPost, onClose, onChanged }: { batch: any
               <label>Date<input type="date" value={h.form.date} max={today()} onChange={h.set('date')} /></label>
             </div>
             <p className="muted" style={{ margin: 0 }}>Stock is counted in whole kilograms. Add the item under Inventory first if it is not listed.</p>
-            <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" disabled={busy} onClick={lost}>Mark batch lost</button><button className="primary" disabled={busy}>Harvest</button></div>
+            <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" disabled={busy} onClick={lost}>Mark batch lost</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Working…' : 'Harvest'}</button></div>
           </form>
         ) : <p className="muted">An owner or admin records the harvest.</p>)}
       </div>

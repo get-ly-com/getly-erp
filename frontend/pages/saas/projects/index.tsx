@@ -9,6 +9,8 @@ import Icon from '@/components/Icon';
 import { Avatars, BudgetMeter, Health, ProjectForm, ProjectStatus, Progress, STATUS_LABELS } from '@/components/ProjectForms';
 import ProjectsNav from '@/components/ProjectsNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
+import { ShareBar, Tone } from '@/components/ui/DataViz';
 import { api, formatDate, money, today } from '@/lib/api';
 import s from '@/styles/projects.module.css';
 
@@ -24,9 +26,9 @@ const FILTERS = [
   { key: 'done', label: 'Done' },
   { key: 'all', label: 'All' }
 ];
-const STATUS_TONE: Record<string, string> = {
-  planned: 'var(--stage-1)', active: 'var(--accent)', on_hold: 'var(--warn)', done: 'var(--good)', cancelled: 'var(--faint)'
-};
+const STATUS_TONE: Record<string, Tone> = { planned: 'neutral', active: 'accent', on_hold: 'warn', done: 'good', cancelled: 'neutral' };
+type Show = 'open' | 'active' | 'attention' | 'done' | 'all';
+const isAttention = (row: any) => OPEN.includes(row.status) && ['at_risk', 'over_budget'].includes(row.stats?.health);
 
 function ProjectsApp() {
   const router = useRouter();
@@ -35,7 +37,7 @@ function ProjectsApp() {
   const [summary, setSummary] = useState<any>(null);
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
-  const [show, setShow] = useState('open');
+  const [show, setShowState] = useState<Show>('open');
   const [search, setSearch] = useState('');
   const [peek, setPeek] = useState<any>(null);
 
@@ -54,12 +56,22 @@ function ProjectsApp() {
     load();
   }, []);
 
+  // Deep link: /saas/projects?show=attention
+  useEffect(() => {
+    const wanted = router.query.show;
+    if (typeof wanted === 'string' && FILTERS.some((f) => f.key === wanted)) setShowState(wanted as Show);
+  }, [router.query.show]);
+  const setShow = (next: Show) => {
+    setShowState(next);
+    router.replace({ pathname: router.pathname, query: next === 'open' ? {} : { show: next } }, undefined, { shallow: true });
+  };
+
   const shown = useMemo(() => {
     const words = search.trim().toLowerCase();
     return (projects || [])
       .filter((row) => {
         if (show === 'open') return OPEN.includes(row.status);
-        if (show === 'attention') return OPEN.includes(row.status) && ['at_risk', 'over_budget'].includes(row.stats?.health);
+        if (show === 'attention') return isAttention(row);
         if (show === 'all') return true;
         return row.status === show;
       })
@@ -72,6 +84,14 @@ function ProjectsApp() {
     return counts;
   }, [projects]);
   const total = (projects || []).length;
+  const counts: Record<Show, number> = {
+    open: (projects || []).filter((row) => OPEN.includes(row.status)).length,
+    active: byStatus.active || 0,
+    attention: (projects || []).filter(isAttention).length,
+    done: byStatus.done || 0,
+    all: total
+  };
+  const lateProjects = (projects || []).filter((row) => OPEN.includes(row.status) && row.end_date && row.end_date < today()).length;
   const attention = (summary?.at_risk?.length || 0) + (summary?.over_budget?.length || 0);
 
   return (
@@ -87,37 +107,41 @@ function ProjectsApp() {
 
       <ErrorNotice message={error} onRetry={() => load()} />
 
+      {summary && (
+        <p className={s.headline} aria-live="polite">
+          {attention || summary.overdue_count || lateProjects
+            ? <>{attention} project{attention === 1 ? '' : 's'} need{attention === 1 ? 's' : ''} attention, {summary.overdue_count || 0} task{summary.overdue_count === 1 ? ' is' : 's are'} overdue{lateProjects ? `, ${lateProjects} past the end date` : ''}.</>
+            : <>All {summary.open_projects} open projects are on track.</>}
+        </p>
+      )}
+      {summary && attention > 0 && show !== 'attention' && (
+        <div className={s.callout} role="status">
+          <span><b>Needs attention:</b> {summary.at_risk?.length || 0} at risk, {summary.over_budget?.length || 0} over budget.</span>
+          <button type="button" className="small always" onClick={() => setShow('attention')}>Show them</button>
+        </div>
+      )}
+
       {!summary ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>
           <div className={s.tile}>
             <span className={s.tileLabel}><Icon name="projects" size={15} /> Open projects</span>
             <span className={s.tileValue}>{summary.open_projects}</span>
             {total > 0 && (
-              <>
-                <div className={s.split} aria-hidden="true">
-                  {Object.keys(STATUS_LABELS).filter((key) => byStatus[key]).map((key) => (
-                    <span key={key} style={{ flexGrow: byStatus[key], background: STATUS_TONE[key] }} />
-                  ))}
-                </div>
-                <div className={s.legend}>
-                  {Object.keys(STATUS_LABELS).filter((key) => byStatus[key]).map((key) => (
-                    <span key={key}><i style={{ background: STATUS_TONE[key] }} />{STATUS_LABELS[key]} {byStatus[key]}</span>
-                  ))}
-                </div>
-              </>
+              <ShareBar title="By status" total={total} fmt={(n) => `${n} project${n === 1 ? '' : 's'}`}
+                parts={Object.keys(STATUS_LABELS).filter((key) => byStatus[key]).map((key) => ({ label: `${STATUS_LABELS[key]} ${byStatus[key]}`, amount: byStatus[key], tone: STATUS_TONE[key] }))} />
             )}
           </div>
           <button type="button" className={`${s.tile} ${attention ? s.tileWarn : ''}`} onClick={() => setShow('attention')}
-            style={{ font: 'inherit', cursor: 'pointer' }}>
+            aria-pressed={show === 'attention'}>
             <span className={s.tileLabel}><Icon name="warn" size={15} /> Needs attention</span>
             <span className={s.tileValue}>{attention}</span>
             <span className={s.tileNote}>{summary.at_risk?.length || 0} at risk · {summary.over_budget?.length || 0} over budget</span>
           </button>
-          <div className={`${s.tile} ${summary.overdue_count ? s.tileBad : ''}`}>
+          <Link href="/saas/projects/my-tasks" className={`${s.tile} ${summary.overdue_count ? s.tileBad : ''}`}>
             <span className={s.tileLabel}><Icon name="clock" size={15} /> Overdue tasks</span>
             <span className={s.tileValue}>{summary.overdue_count}</span>
             <span className={s.tileNote}>{summary.my_open_tasks} open tasks on your plate</span>
-          </div>
+          </Link>
           <Link href="/saas/projects/approvals" className={s.tile}>
             <span className={s.tileLabel}><Icon name="money" size={15} /> Ready to bill</span>
             <span className={s.tileValue}>{money(summary.unbilled_value)}</span>
@@ -128,11 +152,9 @@ function ProjectsApp() {
 
       <div className={s.toolbar}>
         <input type="search" aria-label="Search projects" placeholder="Search by name, customer or manager" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <div className="tabs" role="tablist" aria-label="Show">
-          {FILTERS.map((item) => (
-            <button key={item.key} type="button" role="tab" aria-selected={show === item.key} className={show === item.key ? 'active' : ''} onClick={() => setShow(item.key)}>{item.label}</button>
-          ))}
-        </div>
+        <Segmented label="Show projects" value={show} onChange={setShow}
+          options={FILTERS.map((item) => ({ value: item.key as Show, label: projects ? `${item.label} ${counts[item.key as Show]}` : item.label }))} />
+        {(show !== 'open' || search) && <button type="button" className="small ghost always" onClick={() => { setShow('open'); setSearch(''); }}>Clear filters</button>}
         {projects && <span className={s.toolbarEnd} aria-live="polite">{shown.length} of {total} projects</span>}
       </div>
 
@@ -142,12 +164,12 @@ function ProjectsApp() {
             action={canEdit ? { label: 'New project', onClick: () => setAdding(true) } : undefined} />
         </div>
       ) : shown.length === 0 ? (
-        <div className="card"><EmptyState compact icon="search" title="Nothing matches" line="Try another word or show all projects." action={{ label: 'Show all', onClick: () => { setShow('all'); setSearch(''); } }} /></div>
+        <div className="card"><EmptyState compact icon="search" title="Nothing matches" line="Try another word or show all projects." action={{ label: 'Clear filters', onClick: () => { setShow('all'); setSearch(''); } }} /></div>
       ) : (
         <div className="card table-wrap">
           <table>
             <thead>
-              <tr><th>Project</th><th>Customer</th><th>Lead</th><th>Status</th><th>Health</th><th>Progress</th><th>Hours</th><th>Due</th></tr>
+              <tr><th scope="col">Project</th><th scope="col" className={s.hideSm}>Customer</th><th scope="col" className={s.hideSm}>Lead</th><th scope="col" className={s.hideSm}>Status</th><th scope="col">Health</th><th scope="col">Progress</th><th scope="col" className={s.hideSm}>Hours</th><th scope="col" className={s.hideSm}>Due</th></tr>
             </thead>
             <tbody>
               {shown.map((row) => {
@@ -160,13 +182,13 @@ function ProjectsApp() {
                         <span className={s.projectNumber}>{row.number}{row.billing_type === 'fixed' && row.fixed_price ? ` · Fixed ${money(row.fixed_price)}` : row.hourly_rate ? ` · ${money(row.hourly_rate)}/h` : ''}</span>
                       </div>
                     </td>
-                    <td className="wrap">{row.customer_name || <span className="muted">—</span>}</td>
-                    <td>{row.manager_name ? <Avatars names={[row.manager_name]} /> : <span className="muted">—</span>}</td>
-                    <td><ProjectStatus status={row.status} /></td>
+                    <td className={`wrap ${s.hideSm}`}>{row.customer_name || <span className="muted">—</span>}</td>
+                    <td className={s.hideSm}>{row.manager_name ? <Avatars names={[row.manager_name]} /> : <span className="muted">—</span>}</td>
+                    <td className={s.hideSm}><ProjectStatus status={row.status} /></td>
                     <td><Health stats={row.stats} /></td>
                     <td><Progress value={row.stats?.progress} label={`${row.name} progress`} note={`${row.stats?.tasks_done || 0}/${row.stats?.tasks_total || 0}`} /></td>
-                    <td><BudgetMeter used={row.stats?.hours} budget={row.budget_hours} /></td>
-                    <td>{row.end_date ? <span className={late ? s.late : ''}>{formatDate(row.end_date)}</span> : <span className="muted">—</span>}</td>
+                    <td className={s.hideSm}><BudgetMeter used={row.stats?.hours} budget={row.budget_hours} /></td>
+                    <td className={s.hideSm}>{row.end_date ? <span className={late ? s.late : ''}>{formatDate(row.end_date)}{late ? ' · late' : ''}</span> : <span className="muted">—</span>}</td>
                   </tr>
                 );
               })}

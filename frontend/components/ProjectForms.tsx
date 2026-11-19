@@ -59,7 +59,7 @@ export function Health({ stats }: { stats?: any }) {
   };
   const [tone, label] = HEALTH[stats.health] || ['', stats.health];
   const why = (stats.health_reasons || []).join('. ');
-  return <span className={`badge ${tone}`} title={why || undefined}>{label}</span>;
+  return <span className={`badge ${tone}`} title={why || undefined}>{label}{why && <span className="sr-only">: {why}</span>}</span>;
 }
 
 // Each stage borrows one of the five stage colours; the last (done) stage is always green
@@ -110,7 +110,7 @@ export function Progress({ value, label, note }: { value: number; label: string;
   const pct = Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
   return (
     <div className={ps.meter}>
-      <div className={ps.meterBar} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+      <div className={ps.meterBar} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-valuetext={`${pct}% done`}>
         <span style={{ width: `${pct}%` }} />
       </div>
       <span className={ps.meterText}><span>{pct}% done</span>{note && <span>{note}</span>}</span>
@@ -125,10 +125,11 @@ export function BudgetMeter({ used, budget }: { used: number; budget?: number | 
   const pct = Math.round((hours / Number(budget)) * 100);
   return (
     <div className={ps.meter}>
-      <div className={`${ps.meterBar} ${pct > 100 ? ps.over : ''}`} role="progressbar" aria-label="Hours against budget" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(pct, 100)}>
+      <div className={`${ps.meterBar} ${pct > 100 ? ps.over : ''}`} role="progressbar" aria-label="Hours against budget" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(pct, 100)}
+        aria-valuetext={`${hours} of ${Number(budget)} hours, ${pct}%${pct > 100 ? ', over budget' : ''}`}>
         <span style={{ width: `${Math.min(pct, 100)}%`, background: pct > 100 ? undefined : 'var(--accent)' }} />
       </div>
-      <span className={ps.meterText}><span>{hours} / {Number(budget)} h</span><span>{pct}%</span></span>
+      <span className={ps.meterText}><span>{hours} / {Number(budget)} h</span><span className={pct > 100 ? ps.late : ''}>{pct > 100 ? `Over · ${pct}%` : `${pct}%`}</span></span>
     </div>
   );
 }
@@ -165,6 +166,10 @@ export function ProjectForm({ project, onClose, onSaved }: { project?: any; onCl
   const { busy, run } = useSubmit();
   const submit = (event: FormEvent) => {
     event.preventDefault();
+    if (form.start_date && form.end_date && form.end_date < form.start_date) {
+      setError('The end date is before the start date.');
+      return;
+    }
     return run(async () => {
       try {
         const body = {
@@ -197,7 +202,7 @@ export function ProjectForm({ project, onClose, onSaved }: { project?: any; onCl
     <Modal title={project ? 'Edit project' : 'New project'} onClose={onClose}>
       <form onSubmit={submit}>
         <div className="form-grid">
-          <label style={{ gridColumn: '1 / -1' }}>Name<input required maxLength={200} value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
+          <label style={{ gridColumn: '1 / -1' }}>Name <span aria-hidden="true">*</span><input required autoFocus maxLength={200} value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
           <label>Customer
             <select value={form.customer_id} onChange={(e) => set('customer_id', e.target.value)}>
               <option value="">No customer</option>
@@ -229,13 +234,13 @@ export function ProjectForm({ project, onClose, onSaved }: { project?: any; onCl
           <label>Hour budget<input type="number" min="0" step="0.5" value={form.budget_hours} onChange={(e) => set('budget_hours', e.target.value)} /></label>
           <label>Money budget<input type="number" min="0" step="0.01" value={form.budget_amount} onChange={(e) => set('budget_amount', e.target.value)} /></label>
           <label>Start<input type="date" value={form.start_date} onChange={(e) => set('start_date', e.target.value)} /></label>
-          <label>End<input type="date" value={form.end_date} onChange={(e) => set('end_date', e.target.value)} /></label>
+          <label>End<input type="date" min={form.start_date || undefined} value={form.end_date} onChange={(e) => set('end_date', e.target.value)} /></label>
           <label style={{ gridColumn: '1 / -1' }}>Description<textarea rows={3} maxLength={5000} value={form.description} onChange={(e) => set('description', e.target.value)} /></label>
         </div>
         {!project && <p className="muted">The board starts with To do, In progress, Review and Done. You can add stages later.</p>}
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
-          <button disabled={busy} className="primary">{project ? 'Save' : 'Create project'}</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{busy ? 'Saving…' : project ? 'Save' : 'Create project'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

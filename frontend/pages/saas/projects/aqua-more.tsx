@@ -1,11 +1,14 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import { useRouter } from 'next/router';
 import EmptyState from '@/components/EmptyState';
+import Segmented from '@/components/ui/Segmented';
+import ps from '@/styles/projects.module.css';
 import { CsvPicker, FeedLinks } from '@/components/IndFeeds';
 import Modal from '@/components/Modal';
 import ProjectsNav from '@/components/ProjectsNav';
-import { LoadState, Tabs, when } from '@/components/SectorKit';
+import { LoadState, when } from '@/components/SectorKit';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -25,7 +28,19 @@ const PARAMS: [string, string][] = [['temp_c', 'Temperature °C'], ['do_mg_l', '
 function AquaMoreApp() {
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
-  const [view, setView] = useState<View>('feed');
+  const router = useRouter();
+  const [view, setViewState] = useState<View>('feed');
+  useEffect(() => {
+    const q = router.query.view;
+    if (typeof q === 'string' && ['feed', 'water', 'value', 'harvest', 'hatchery'].includes(q)) setViewState(q as View);
+  }, [router.query.view]);
+  const setView = (next: View) => {
+    setViewState(next);
+    router.replace({ pathname: router.pathname, query: next === 'feed' ? {} : { view: next } }, undefined, { shallow: true });
+  };
+  const alerts = (data?.units || []).filter((u: any) => (u.last?.alerts || []).length > 0);
+  const stale = (data?.units || []).filter((u: any) => !u.last || Date.now() - Date.parse(u.last.at) > 2 * 86400000);
+  const growingNow = data ? growing(data) : [];
   const load = useCallback(async () => {
     try { setData(await rpc('projects', 'aqua_more')); setError(''); } catch (err: any) { setError(err.message); }
   }, []);
@@ -42,8 +57,27 @@ function AquaMoreApp() {
       </div>
       <LoadState error={error} data={data} reload={load} what="Aquaculture">
         {data && <>
-          <Tabs label="Aquaculture tools" value={view} onChange={setView} tabs={[['feed', 'Feed from stock'], ['water', 'Water quality'], ['value', 'Fair value'], ['harvest', 'Graded harvest'], ['hatchery', 'Hatchery']]} />
-          {data.units.length === 0 ? <div className="card"><EmptyState icon="projects" title="Add a pond or cage first" line="Everything here hangs off your ponds, cages and batches." /></div> : <>
+          {data.units.length > 0 && (
+            <p className={ps.headline}>{growingNow.length} batch{growingNow.length === 1 ? '' : 'es'} growing in {data.units.length} pond{data.units.length === 1 ? '' : 's'} or cage{data.units.length === 1 ? '' : 's'}; {alerts.length ? `${alerts.length} with water outside the safe range` : 'water is in range everywhere'}.</p>
+          )}
+          {(alerts.length > 0 || stale.length > 0) && (
+            <div className={`${ps.callout} ${alerts.length ? ps.calloutDanger : ''}`} role="status">
+              <span><b>Needs attention:</b> {[
+                ...(alerts.length ? [`check water in ${alerts.map((u: any) => u.name).join(', ')}`] : []),
+                ...(stale.length ? [`no reading in 2 days for ${stale.length} pond${stale.length === 1 ? '' : 's'}`] : [])
+              ].join('; ')}.</span>
+              {view !== 'water' && <button type="button" className="small always" onClick={() => setView('water')}>Water quality</button>}
+            </div>
+          )}
+          <Segmented label="Aquaculture tools" value={view} onChange={setView}
+            options={[
+              { value: 'feed', label: 'Feed' },
+              { value: 'water', label: alerts.length ? `Water · ${alerts.length} alert${alerts.length === 1 ? '' : 's'}` : 'Water' },
+              { value: 'value', label: 'Fair value' },
+              { value: 'harvest', label: 'Graded harvest' },
+              { value: 'hatchery', label: 'Hatchery' }
+            ]} />
+          {data.units.length === 0 ? <div className="card"><EmptyState icon="projects" title="Add a pond or cage first" line="Everything here hangs off your ponds, cages and batches." action={{ label: 'Go to ponds and batches', href: '/saas/projects/fishing?tab=aqua' }} /></div> : <>
             {view === 'feed' && <Feed data={data} onDone={load} />}
             {view === 'water' && <Water data={data} onDone={load} />}
             {view === 'value' && <FairValue data={data} onDone={load} />}
@@ -64,7 +98,7 @@ function Feed({ data, onDone }: { data: any; onDone: () => void }) {
   const [f, setF] = useState({ batch: batches[0]?.id || '', item: data.items[0]?.id || '', units: '', date: today(), note: '' });
   const { busy, run } = useSubmit();
   const item = data.items.find((i: any) => i.id === f.item);
-  if (batches.length === 0) return <div className="card"><EmptyState compact icon="projects" title="No growing batches" line="Stock a batch first." /></div>;
+  if (batches.length === 0) return <div className="card"><EmptyState compact icon="projects" title="No growing batches" line="Stock a batch first." action={{ label: 'Stock a batch', href: '/saas/projects/fishing?tab=aqua' }} /></div>;
   if (data.items.length === 0) return <div className="card"><EmptyState compact icon="inventory" title="No feed in stock" line="Add your feed as a stock item in Inventory (set its weight per bag), receive it, then use it here." action={{ label: 'Open Inventory', onClick: () => { window.location.href = '/saas/inventory'; } }} /></div>;
   return (
     <div className="card stack">
@@ -81,10 +115,10 @@ function Feed({ data, onDone }: { data: any; onDone: () => void }) {
           <span className="muted small">{item?.weight_kg ? `Each is ${item.weight_kg} kg` : 'No weight per unit set, so each unit counts as 1 kg'}</span></label>
         <label className="field"><span>Date</span><input type="date" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
         <label className="field"><span>Note (optional)</span><input value={f.note} onChange={(e) => setF({ ...f, note: e.target.value })} /></label>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'flex-end' }}><button className="primary" disabled={busy}>Take out of stock</button></div>
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'flex-end' }}><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Take out of stock'}</button></div>
       </form>
-      <div className="table-wrap"><table><thead><tr><th>Batch</th><th style={{ textAlign: 'right' }}>Feed so far</th><th style={{ textAlign: 'right' }}>Feed conversion</th><th style={{ textAlign: 'right' }}>Cost so far</th></tr></thead>
-        <tbody>{batches.map((b: any) => <tr key={b.id}><td>{b.unit}: {b.species}</td><td style={{ textAlign: 'right' }}>{kg(b.feed_kg)}</td><td style={{ textAlign: 'right' }}>{b.fcr ?? '—'}</td><td style={{ textAlign: 'right' }}>{money(b.total_cost)}</td></tr>)}</tbody></table></div>
+      <div className="table-wrap"><table><thead><tr><th scope="col">Batch</th><th scope="col" className="num">Feed so far</th><th scope="col" className="num">Feed conversion</th><th scope="col" className="num">Cost so far</th></tr></thead>
+        <tbody>{batches.map((b: any) => <tr key={b.id}><td>{b.unit}: {b.species}</td><td className="num">{kg(b.feed_kg)}</td><td className="num">{b.fcr ?? '—'}</td><td className="num">{money(b.total_cost)}</td></tr>)}</tbody></table></div>
     </div>
   );
 }
@@ -101,29 +135,29 @@ function Water({ data, onDone }: { data: any; onDone: () => void }) {
   return (
     <div className="stack">
       <div className="card table-wrap">
-        <table><thead><tr><th>Pond or cage</th><th>Last reading</th>{PARAMS.map(([k, l]) => <th key={k} style={{ textAlign: 'right' }}>{l}</th>)}<th>Status</th></tr></thead>
+        <table><caption className="sr-only">Latest water reading per pond. Values outside the safe range are marked with “!”.</caption><thead><tr><th scope="col">Pond or cage</th><th scope="col" className={ps.hideSm}>Last reading</th><th scope="col">Status</th>{PARAMS.map(([k, l]) => <th key={k} className={`num ${ps.hideSm}`}>{l}</th>)}</tr></thead>
           <tbody>{data.units.map((u: any) => {
             const r = u.last; const bad = new Set((r?.alerts || []).map((a: any) => a.param));
             return (
-              <tr key={u.id}><td><strong>{u.name}</strong></td><td>{r ? when(r.at) : <span className="muted">None yet</span>}</td>
-                {PARAMS.map(([k]) => <td key={k} style={{ textAlign: 'right', color: bad.has(k) ? 'var(--danger, #c0392b)' : undefined, fontWeight: bad.has(k) ? 600 : undefined }}>{r?.[k] ?? '—'}</td>)}
-                <td>{!r ? '—' : bad.size ? <span className="badge danger">Check: {Array.from(bad).map((p: any) => label(p)).join(', ')}</span> : <span className="badge success">OK</span>}</td></tr>
+              <tr key={u.id}><td><strong>{u.name}</strong></td><td className={ps.hideSm}>{r ? when(r.at) : <span className="muted">None yet</span>}</td>
+                <td>{!r ? <span className="muted">No reading</span> : bad.size ? <span className="badge danger">Check: {Array.from(bad).map((p: any) => label(p)).join(', ')}</span> : <span className="badge success">OK</span>}</td>
+                {PARAMS.map(([k]) => <td key={k} className={`num ${ps.hideSm} ${bad.has(k) ? ps.late : ''}`}>{r?.[k] ?? '—'}{bad.has(k) ? ' !' : ''}</td>)}</tr>
             );
           })}</tbody></table>
       </div>
       <div className="card stack">
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}><strong>Add a reading by hand</strong>{data.can_manage && <button className="link" onClick={() => setLimits(true)}>Set safe ranges</button>}</div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}><strong>Add a reading by hand</strong>{data.can_manage && <button type="button" className="link" onClick={() => setLimits(true)}>Set safe ranges</button>}</div>
         <form className="grid two" onSubmit={(e) => { e.preventDefault(); add([{ ...f, unit_id: f.unit, at: f.at ? new Date(f.at).toISOString() : '' }]); }}>
           <label className="field"><span>Pond or cage</span><select value={f.unit} onChange={(e) => setF({ ...f, unit: e.target.value })}>{data.units.map((u: any) => <option key={u.id} value={u.id}>{u.name}</option>)}</select></label>
           <label className="field"><span>When</span><input type="datetime-local" value={f.at} onChange={(e) => setF({ ...f, at: e.target.value })} /></label>
           {PARAMS.map(([k, l]) => <label key={k} className="field"><span>{l}</span><input type="number" step="any" value={f[k] || ''} onChange={(e) => setF({ ...f, [k]: e.target.value })} /></label>)}
-          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'flex-end' }}><button className="primary" disabled={busy}>Add</button></div>
+          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'flex-end' }}><button disabled={busy} aria-busy={busy || undefined}>{busy ? 'Adding…' : 'Add reading'}</button></div>
         </form>
         <CsvPicker label="Or upload a logger export (CSV)" columns={`unit (pond name), at, ${PARAMS.map(([k]) => k).join(', ')}`} onRows={(r) => r.length && add(r)} />
       </div>
       {data.readings.length > 0 && (
-        <div className="card table-wrap"><table><thead><tr><th>When</th><th>Pond</th>{PARAMS.map(([k, l]) => <th key={k} style={{ textAlign: 'right' }}>{l}</th>)}<th>From</th></tr></thead>
-          <tbody>{data.readings.slice(0, 60).map((r: any) => <tr key={r.id}><td>{when(r.at)}</td><td>{r.unit}</td>{PARAMS.map(([k]) => <td key={k} style={{ textAlign: 'right' }}>{r[k] ?? '—'}</td>)}<td>{({ manual: 'By hand', csv: 'File', feed: 'Sensor' } as any)[r.source]}</td></tr>)}</tbody></table></div>
+        <div className="card table-wrap"><table><caption className="sr-only">Recent water readings</caption><thead><tr><th scope="col">When</th><th scope="col">Pond</th>{PARAMS.map(([k, l]) => <th key={k} className={`num ${ps.hideSm}`}>{l}</th>)}<th scope="col" className={ps.hideSm}>From</th></tr></thead>
+          <tbody>{data.readings.slice(0, 60).map((r: any) => <tr key={r.id}><td>{when(r.at)}</td><td>{r.unit}</td>{PARAMS.map(([k]) => <td key={k} className={`num ${ps.hideSm}`}>{r[k] ?? '—'}</td>)}<td className={ps.hideSm}>{({ manual: 'By hand', csv: 'File', feed: 'Sensor' } as any)[r.source]}</td></tr>)}</tbody></table></div>
       )}
       <FeedLinks feed="water" canManage={data.can_manage} />
       {limits && <Limits data={data} onClose={() => setLimits(false)} onSaved={onDone} />}
@@ -144,7 +178,7 @@ function Limits({ data, onClose, onSaved }: { data: any; onClose: () => void; on
           <div key={k} className="grid two"><label className="field"><span>{label}, lowest</span><input type="number" step="any" value={l[k].min} onChange={(e) => setL({ ...l, [k]: { ...l[k], min: e.target.value } })} /></label>
             <label className="field"><span>highest</span><input type="number" step="any" value={l[k].max} onChange={(e) => setL({ ...l, [k]: { ...l[k], max: e.target.value } })} /></label></div>
         ))}
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Savingâ€¦' : 'Save'}</button></div>
       </form>
     </Modal>
   );
@@ -157,6 +191,7 @@ function FairValue({ data, onDone }: { data: any; onDone: () => void }) {
   const [preview, setPreview] = useState<any>(null);
   const { busy, run } = useSubmit();
   const go = (post: boolean) => run(async () => {
+    if (post && !window.confirm(`Post ${money(preview?.fair_value)} as the fair value to your books? The change of ${money(preview?.change)} goes to profit and loss.`)) return;
     try {
       const r: any = await rpc('projects', 'aqua_fair_value_run', { p_batch: f.batch, p_date: f.date, p_price: Number(f.price), p_cts_pct: Number(f.cts), p_post: post });
       if (post) { toast.success(`Fair value posted: ${money(r.fair_value)} (change ${money(r.change)})`); setPreview(null); onDone(); } else setPreview(r);
@@ -175,12 +210,12 @@ function FairValue({ data, onDone }: { data: any; onDone: () => void }) {
           <label className="field"><span>Market price per kg</span><input type="number" min="0" step="any" value={f.price} onChange={(e) => { setF({ ...f, price: e.target.value }); setPreview(null); }} /></label>
           <label className="field"><span>Costs to sell (% of value)</span><input type="number" min="0" max="99" step="any" value={f.cts} onChange={(e) => { setF({ ...f, cts: e.target.value }); setPreview(null); }} /><span className="muted small">Harvesting, transport and market fees</span></label>
         </div>
-        {preview && <p>Value today <strong>{money(preview.fair_value)}</strong> for {kg(preview.biomass_kg)}. Last value {money(preview.carrying_before)}, so the change is <strong>{money(preview.change)}</strong>.</p>}
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button disabled={busy || !f.price} onClick={() => go(false)}>Work it out</button><button className="primary" disabled={busy || !preview} onClick={() => go(true)}>Post to the books</button></div>
+        {preview && <p aria-live="polite">Value today <strong>{money(preview.fair_value)}</strong> for {kg(preview.biomass_kg)}. Last value {money(preview.carrying_before)}, so the change is <strong>{money(preview.change)}</strong>.</p>}
+        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" disabled={busy || !f.price} onClick={() => go(false)}>Work it out</button><button type="button" className="primary" disabled={busy || !preview} aria-busy={busy || undefined} onClick={() => go(true)}>{busy ? 'Working…' : 'Post to the books'}</button></div>
       </div>
       {b && b.valuations.length > 0 && (
-        <div className="card table-wrap"><table><thead><tr><th>Date</th><th style={{ textAlign: 'right' }}>Weight</th><th style={{ textAlign: 'right' }}>Price/kg</th><th style={{ textAlign: 'right' }}>Costs to sell</th><th style={{ textAlign: 'right' }}>Fair value</th><th style={{ textAlign: 'right' }}>Change</th></tr></thead>
-          <tbody>{b.valuations.map((v: any) => <tr key={v.id}><td>{formatDate(v.valued_on)}{v.at_harvest && <span className="muted"> (harvest)</span>}</td><td style={{ textAlign: 'right' }}>{kg(v.biomass_kg)}</td><td style={{ textAlign: 'right' }}>{money(v.price_per_kg)}</td><td style={{ textAlign: 'right' }}>{num(v.costs_to_sell_pct)}%</td><td style={{ textAlign: 'right' }}>{money(v.fair_value)}</td><td style={{ textAlign: 'right' }}>{money(v.change)}</td></tr>)}</tbody></table></div>
+        <div className="card table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col" className={`num ${ps.hideSm}`}>Weight</th><th scope="col" className={`num ${ps.hideSm}`}>Price/kg</th><th scope="col" className={`num ${ps.hideSm}`}>Costs to sell</th><th scope="col" className="num">Fair value</th><th scope="col" className="num">Change</th></tr></thead>
+          <tbody>{b.valuations.map((v: any) => <tr key={v.id}><td>{formatDate(v.valued_on)}{v.at_harvest && <span className="muted"> (harvest)</span>}</td><td className={`num ${ps.hideSm}`}>{kg(v.biomass_kg)}</td><td className={`num ${ps.hideSm}`}>{money(v.price_per_kg)}</td><td className={`num ${ps.hideSm}`}>{num(v.costs_to_sell_pct)}%</td><td className="num">{money(v.fair_value)}</td><td className="num">{money(v.change)}</td></tr>)}</tbody></table></div>
       )}
     </div>
   );
@@ -208,7 +243,7 @@ function Harvest({ data, onDone }: { data: any; onDone: () => void }) {
             <label className="field"><span>Harvest date</span><input type="date" value={date} onChange={(e) => setDate(e.target.value)} /></label>
             {b?.valuations?.length > 0 && <label className="field"><span>Market price per kg today (fair value batches)</span><input type="number" step="any" value={price} onChange={(e) => setPrice(e.target.value)} placeholder={`Last: ${b.valuations[0].price_per_kg}`} /></label>}
           </div>
-          <div className="table-wrap"><table><thead><tr><th>Size class</th><th>kg</th><th>Fish count</th><th>Into stock item</th><th>Price/kg (optional)</th><th /></tr></thead>
+          <div className="table-wrap"><table><thead><tr><th scope="col">Size class</th><th scope="col">kg</th><th scope="col">Fish count</th><th scope="col">Into stock item</th><th scope="col">Price/kg (optional)</th><th /></tr></thead>
             <tbody>{grades.map((g, i) => (
               <tr key={i}><td><input value={g.grade} onChange={(e) => setG(i, 'grade', e.target.value)} /></td>
                 <td><input type="number" min="0" step="any" value={g.kg} onChange={(e) => setG(i, 'kg', e.target.value)} style={{ width: 90 }} /></td>
@@ -230,8 +265,8 @@ function Harvest({ data, onDone }: { data: any; onDone: () => void }) {
       )}
       {harvested.map((x: any) => (
         <div className="card table-wrap" key={x.id}><strong>{x.unit}: {x.species}, harvested</strong>
-          <table><thead><tr><th>Size class</th><th style={{ textAlign: 'right' }}>kg</th><th style={{ textAlign: 'right' }}>Fish</th><th>Stock item</th><th style={{ textAlign: 'right' }}>Value</th><th style={{ textAlign: 'right' }}>Per kg</th></tr></thead>
-            <tbody>{x.grades.map((g: any, i: number) => <tr key={i}><td>{g.grade}</td><td style={{ textAlign: 'right' }}>{kg(g.kg)}</td><td style={{ textAlign: 'right' }}>{g.fish_count ?? '—'}</td><td>{g.item}</td><td style={{ textAlign: 'right' }}>{money(g.value)}</td><td style={{ textAlign: 'right' }}>{money(g.cost_per_kg)}</td></tr>)}</tbody></table></div>
+          <table><thead><tr><th scope="col">Size class</th><th scope="col" className="num">kg</th><th scope="col" className="num">Fish</th><th scope="col">Stock item</th><th scope="col" className="num">Value</th><th scope="col" className="num">Per kg</th></tr></thead>
+            <tbody>{x.grades.map((g: any, i: number) => <tr key={i}><td>{g.grade}</td><td className="num">{kg(g.kg)}</td><td className="num">{g.fish_count ?? '—'}</td><td>{g.item}</td><td className="num">{money(g.value)}</td><td className="num">{money(g.cost_per_kg)}</td></tr>)}</tbody></table></div>
       ))}
     </div>
   );
@@ -245,15 +280,15 @@ function Hatchery({ data, onDone }: { data: any; onDone: () => void }) {
   const active = data.broodstock.filter((b: any) => b.status === 'active');
   return (
     <div className="stack">
-      <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button onClick={() => setFish({ sex: 'female', status: 'active' })}>Add a broodfish</button><button className="primary" disabled={active.length === 0} onClick={() => setSpawn({ spawned_on: today(), females: [], males: [] })}>Record a spawning</button></div>
-      {data.broodstock.length === 0 ? <div className="card"><EmptyState compact icon="projects" title="No broodstock yet" line="Register each parent fish with its tag, then record spawnings and stock the fry into ponds." /></div> : (
-        <div className="card table-wrap"><table><thead><tr><th>Tag</th><th>Species</th><th>Sex</th><th>Tank</th><th style={{ textAlign: 'right' }}>Weight</th><th>Source</th><th>Status</th><th /></tr></thead>
-          <tbody>{data.broodstock.map((b: any) => <tr key={b.id}><td><strong>{b.tag}</strong></td><td>{b.species}</td><td>{b.sex}</td><td>{b.unit || '—'}</td><td style={{ textAlign: 'right' }}>{b.weight_g ? `${b.weight_g} g` : '—'}</td><td>{b.source || '—'}</td><td>{b.status}</td><td style={{ textAlign: 'right' }}><button className="link" onClick={() => setFish(b)}>Edit</button></td></tr>)}</tbody></table></div>
+      <div style={{ display: 'flex', gap: 'var(--s-2)', justifyContent: 'flex-end', flexWrap: 'wrap' }}><button type="button" onClick={() => setFish({ sex: 'female', status: 'active' })}>Add a broodfish</button><button type="button" className="primary" disabled={active.length === 0} onClick={() => setSpawn({ spawned_on: today(), females: [], males: [] })}>Record a spawning</button></div>
+      {data.broodstock.length === 0 ? <div className="card"><EmptyState compact icon="projects" title="No broodstock yet" line="Register each parent fish with its tag, then record spawnings and stock the fry into ponds." action={{ label: 'Add a broodfish', onClick: () => setFish({ sex: 'female', status: 'active' }) }} /></div> : (
+        <div className="card table-wrap"><table><thead><tr><th scope="col">Tag</th><th scope="col">Species</th><th scope="col" className={ps.hideSm}>Sex</th><th scope="col" className={ps.hideSm}>Tank</th><th scope="col" className={`num ${ps.hideSm}`}>Weight</th><th scope="col" className={ps.hideSm}>Source</th><th scope="col">Status</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
+          <tbody>{data.broodstock.map((b: any) => <tr key={b.id}><td><strong>{b.tag}</strong></td><td>{b.species}</td><td className={ps.hideSm}>{b.sex}</td><td className={ps.hideSm}>{b.unit || '—'}</td><td className={`num ${ps.hideSm}`}>{b.weight_g ? `${b.weight_g} g` : '—'}</td><td className={ps.hideSm}>{b.source || '—'}</td><td>{b.status}</td><td className="num"><button type="button" className="link" onClick={() => setFish(b)} aria-label={`Edit ${b.tag}`}>Edit</button></td></tr>)}</tbody></table></div>
       )}
       {data.spawns.length > 0 && (
-        <div className="card table-wrap"><table><thead><tr><th>Date</th><th>Species</th><th>Females</th><th>Males</th><th style={{ textAlign: 'right' }}>Eggs</th><th style={{ textAlign: 'right' }}>Hatched</th><th style={{ textAlign: 'right' }}>Fry</th><th style={{ textAlign: 'right' }}>Stocked out</th><th /></tr></thead>
-          <tbody>{data.spawns.map((s: any) => <tr key={s.id}><td>{formatDate(s.spawned_on)}</td><td>{s.species}</td><td>{s.female_tags || '—'}</td><td>{s.male_tags || '—'}</td><td style={{ textAlign: 'right' }}>{s.eggs ?? '—'}</td><td style={{ textAlign: 'right' }}>{s.hatched ?? '—'}</td><td style={{ textAlign: 'right' }}>{s.fry_count ?? '—'}</td><td style={{ textAlign: 'right' }}>{s.moved}</td>
-            <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}><button className="link" onClick={() => setSpawn({ ...s, females: s.females, males: s.males })}>Edit</button>{' '}<button className="link" disabled={!s.fry_count || num(s.moved) >= num(s.fry_count)} onClick={() => setStock(s)}>Stock fry</button></td></tr>)}</tbody></table></div>
+        <div className="card table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Species</th><th scope="col" className={ps.hideSm}>Females</th><th scope="col" className={ps.hideSm}>Males</th><th scope="col" className={`num ${ps.hideSm}`}>Eggs</th><th scope="col" className={`num ${ps.hideSm}`}>Hatched</th><th scope="col" className="num">Fry</th><th scope="col" className="num">Stocked out</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
+          <tbody>{data.spawns.map((s: any) => <tr key={s.id}><td>{formatDate(s.spawned_on)}</td><td>{s.species}</td><td className={ps.hideSm}>{s.female_tags || '—'}</td><td className={ps.hideSm}>{s.male_tags || '—'}</td><td className={`num ${ps.hideSm}`}>{s.eggs ?? '—'}</td><td className={`num ${ps.hideSm}`}>{s.hatched ?? '—'}</td><td className="num">{s.fry_count ?? '—'}</td><td className="num">{s.moved}</td>
+            <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}><button type="button" className="link" onClick={() => setSpawn({ ...s, females: s.females, males: s.males })} aria-label={`Edit spawning of ${formatDate(s.spawned_on)}`}>Edit</button>{' '}<button type="button" className="link" aria-label={`Stock fry from ${formatDate(s.spawned_on)}`} disabled={!s.fry_count || num(s.moved) >= num(s.fry_count)} onClick={() => setStock(s)}>Stock fry</button></td></tr>)}</tbody></table></div>
       )}
       {fish && <BroodForm row={fish} units={data.units} onClose={() => setFish(null)} onSaved={onDone} />}
       {spawn && <SpawnForm row={spawn} brood={active} onClose={() => setSpawn(null)} onSaved={onDone} />}
@@ -282,7 +317,7 @@ function BroodForm({ row, units, onClose, onSaved }: { row: any; units: any[]; o
           <label className="field"><span>Status</span><select value={f.status} onChange={set('status')}><option value="active">In use</option><option value="retired">Retired</option><option value="dead">Died</option></select></label>
         </div>
         <label className="field"><span>Notes</span><textarea value={f.notes} onChange={set('notes')} /></label>
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Savingâ€¦' : 'Save'}</button></div>
       </form>
     </Modal>
   );
@@ -314,7 +349,7 @@ function SpawnForm({ row, brood, onClose, onSaved }: { row: any; brood: any[]; o
           <label className="field"><span>Hatchery cost</span><input type="number" min="0" step="any" value={f.cost} onChange={set('cost')} /><span className="muted small">Shared across the batches the fry go into</span></label>
         </div>
         <label className="field"><span>Notes</span><textarea value={f.notes} onChange={set('notes')} /></label>
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Savingâ€¦' : 'Save'}</button></div>
       </form>
     </Modal>
   );
@@ -336,7 +371,7 @@ function StockFry({ spawn, units, onClose, onSaved }: { spawn: any; units: any[]
           <label className="field"><span>Average weight (g)</span><input type="number" min="0" step="any" value={f.avg} onChange={(e) => setF({ ...f, avg: e.target.value })} /></label>
           <label className="field"><span>Date</span><input type="date" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
         </div>
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Stock</button></div>
+        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Stocking…' : 'Stock'}</button></div>
       </form>
     </Modal>
   );

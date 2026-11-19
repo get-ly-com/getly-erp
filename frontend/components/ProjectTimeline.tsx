@@ -1,5 +1,7 @@
 import { PointerEvent as ReactPointerEvent, useMemo, useRef, useState } from 'react';
 import { toast } from '@/components/Toast';
+import Segmented from '@/components/ui/Segmented';
+import ps from '@/styles/projects.module.css';
 import { api, formatDate, today } from '@/lib/api';
 import s from '@/styles/timeline.module.css';
 
@@ -29,6 +31,8 @@ export default function ProjectTimeline({ stages, tasks, milestones, editable, n
   onOpen: (id: string) => void; onChanged: () => Promise<void>;
 }) {
   const [zoom, setZoom] = useState<Zoom>('week');
+  const [view, setView] = useState<'chart' | 'list'>('chart');
+  const [said, setSaid] = useState('');
   const [drag, setDrag] = useState<{ id: string; startX: number; delta: number; moved: boolean } | null>(null);
   const [saving, setSaving] = useState<string | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -73,6 +77,7 @@ export default function ProjectTimeline({ stages, tasks, milestones, editable, n
     return { rows: out, unscheduled: none, first: lo, last: hi, positions: pos };
   }, [stages, tasks, milestones, now, zoom]);
 
+  const lateCount = rows.filter((row) => row.kind === 'task' && row.late).length;
   const days = last - first + 1;
   const width = days * dw;
   const height = HEAD + rows.length * ROW;
@@ -144,7 +149,12 @@ export default function ProjectTimeline({ stages, tasks, milestones, editable, n
     if (!current || current.id !== task.id) return;
     if (!current.moved) { onOpen(task.id); return; }
     if (!editable || !current.delta) return;
-    const shift = (value: string | null) => { const d = toDay(value); return d === null ? null : fromDay(d + current.delta); };
+    await moveBy(task, current.delta);
+  };
+
+  // Shared by drag and the keyboard (Alt + arrow keys), so moving dates never needs a pointer
+  const moveBy = async (task: any, delta: number) => {
+    const shift = (value: string | null) => { const d = toDay(value); return d === null ? null : fromDay(d + delta); };
     const body: any = {};
     if (task.start_date) body.start_date = shift(task.start_date);
     if (task.due_date) body.due_date = shift(task.due_date);
@@ -152,8 +162,10 @@ export default function ProjectTimeline({ stages, tasks, milestones, editable, n
     try {
       await api.put(`/api/projects/tasks/${task.id}`, body);
       await onChanged();
+      setSaid(`${task.title} moved ${delta > 0 ? 'later' : 'earlier'} by ${Math.abs(delta)} day${Math.abs(delta) === 1 ? '' : 's'}`);
       toast.success('Dates moved', { detail: `${task.title}: ${formatDate(body.start_date || body.due_date)}${body.start_date && body.due_date ? ` → ${formatDate(body.due_date)}` : ''}` });
     } catch (err: any) {
+      setSaid(`Could not move ${task.title}`);
       toast.error('Could not move the task', { detail: err.message });
     } finally {
       setSaving(null);
@@ -163,20 +175,46 @@ export default function ProjectTimeline({ stages, tasks, milestones, editable, n
   return (
     <div className="stack">
       <div className={s.bar}>
-        <div className={s.zoom} role="group" aria-label="Zoom">
-          <button type="button" aria-pressed={zoom === 'week'} onClick={() => setZoom('week')}>Weeks</button>
-          <button type="button" aria-pressed={zoom === 'month'} onClick={() => setZoom('month')}>Months</button>
-        </div>
-        <button type="button" className={s.todayBtn} onClick={jumpToToday}>Today</button>
+        <Segmented label="Timeline view" size="sm" value={view} onChange={setView}
+          options={[{ value: 'chart', label: 'Chart' }, { value: 'list', label: 'List' }]} />
+        {view === 'chart' && (
+          <>
+            <Segmented label="Zoom" size="sm" value={zoom} onChange={setZoom}
+              options={[{ value: 'week', label: 'Weeks' }, { value: 'month', label: 'Months' }]} />
+            <button type="button" className={s.todayBtn} onClick={jumpToToday}>Today</button>
+          </>
+        )}
         <span className={s.legend}>
           <span><i className={s.keyBar} /> Task</span>
           <span><i className={`${s.keyBar} ${s.keyLate}`} /> Late</span>
           <span><i className={s.keyDiamond} /> Milestone</span>
-          {editable && <span className={s.hint}>Drag a bar to move its dates</span>}
+          {editable && view === 'chart' && <span className={s.hint}>Drag a bar, or focus it and press Alt + ← / →, to move its dates</span>}
         </span>
       </div>
+      <p className="sr-only" aria-live="polite">{said}</p>
+      {lateCount > 0 && (
+        <p className={ps.callout} role="status"><b>{lateCount} task{lateCount === 1 ? ' is' : 's are'} past due.</b> Late bars are marked “late” and outlined in red.</p>
+      )}
 
-      {rows.length === 0 ? (
+      {rows.length > 0 && view === 'list' ? (
+        <div className="card table-wrap">
+          <table>
+            <caption className="sr-only">Scheduled tasks by stage</caption>
+            <thead><tr><th scope="col">Task</th><th scope="col" className={ps.hideSm}>Stage</th><th scope="col">Start</th><th scope="col">Due</th><th scope="col">State</th></tr></thead>
+            <tbody>
+              {rows.filter((row) => row.kind === 'task').map((row: any) => (
+                <tr key={row.key}>
+                  <td className="wrap"><button type="button" className={ps.rowTitle} onClick={() => onOpen(row.task.id)}>{row.task.title}</button></td>
+                  <td className={ps.hideSm}>{stages.find((st) => st.id === row.task.stage_id)?.name || 'Other'}</td>
+                  <td>{row.task.start_date ? formatDate(row.task.start_date) : <span className="muted">—</span>}</td>
+                  <td>{row.task.due_date ? formatDate(row.task.due_date) : <span className="muted">—</span>}</td>
+                  <td>{row.task.is_done ? <span className="badge done">Done</span> : row.late ? <span className="badge overdue">Late</span> : <span className="badge">Open</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : rows.length === 0 ? (
         <p className={s.empty}>No task has a date yet. Give tasks a start or due date and they show up here.</p>
       ) : (
         <div className={s.frame}>
@@ -230,7 +268,13 @@ export default function ProjectTimeline({ stages, tasks, milestones, editable, n
                       style={{ top: HEAD + i * ROW + 7, left, width: row.marker ? Math.max(dw, 12) : barWidth, height: ROW - 14 }}
                       onPointerDown={(e) => onDown(e, task)} onPointerMove={onMove} onPointerUp={() => onUp(task)}
                       onPointerCancel={() => setDrag(null)}
-                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(task.id); } }}>
+                      aria-keyshortcuts={editable ? 'Alt+ArrowLeft Alt+ArrowRight' : undefined}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(task.id); }
+                        else if (editable && e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && saving !== task.id) {
+                          e.preventDefault(); moveBy(task, e.key === 'ArrowRight' ? 1 : -1);
+                        }
+                      }}>
                       {!row.marker && barWidth > 60 && <span>{task.title}</span>}
                     </button>
                   );
