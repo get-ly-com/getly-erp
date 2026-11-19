@@ -14,6 +14,7 @@ import { money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import ErrorNotice from '@/components/ErrorNotice';
 import s from '@/styles/scheduler.module.css';
+const hidePhone = s.hidePhone;
 
 export default function PatientPage() {
   return <AppShell><PatientRecord /></AppShell>;
@@ -42,7 +43,7 @@ function PatientRecord() {
     if (wanted) setTab(wanted);
   }, [router.query.tab]);
 
-  const { run } = useSubmit();
+  const { busy: saving, run } = useSubmit();
   const act = (work: () => Promise<any>, done?: string) => run(async () => {
     try {
       await work();
@@ -61,7 +62,7 @@ function PatientRecord() {
 
   const p = data.patient;
   const canWrite = data.level === 'manage' || data.level === 'write';
-  const ctx = { data, canWrite, act, reload: load, patientId: p.id };
+  const ctx = { data, canWrite, act, saving, reload: load, patientId: p.id };
   const animal = p.kind === 'animal';
   const todayIso = new Date().toISOString().slice(0, 10);
   const vaccinations: any[] = data.vaccinations || [];
@@ -117,7 +118,7 @@ function PatientRecord() {
   );
 }
 
-type Ctx = { data: any; canWrite: boolean; act: (work: () => Promise<any>, done?: string) => Promise<boolean | undefined>; reload: () => any; patientId: string };
+type Ctx = { data: any; canWrite: boolean; act: (work: () => Promise<any>, done?: string) => Promise<boolean | undefined>; saving: boolean; reload: () => any; patientId: string };
 
 const Field = ({ label, children }: { label: string; children: ReactNode }) => (
   <div><div className="stat-label">{label}</div><div style={{ whiteSpace: 'pre-wrap' }}>{children || <span className="muted">None recorded</span>}</div></div>
@@ -149,7 +150,7 @@ function RecordTab({ data }: Ctx) {
   );
 }
 
-function VisitsTab({ data, canWrite, act, patientId }: Ctx) {
+function VisitsTab({ data, canWrite, act, saving, patientId }: Ctx) {
   const [editing, setEditing] = useState<any>(null);
   return (
     <div className="stack">
@@ -181,7 +182,7 @@ function VisitsTab({ data, canWrite, act, patientId }: Ctx) {
             <label>Findings<textarea rows={4} value={editing.findings || ''} onChange={(e) => setEditing({ ...editing, findings: e.target.value })} /></label>
             <label>Diagnosis<input maxLength={2000} value={editing.diagnosis || ''} onChange={(e) => setEditing({ ...editing, diagnosis: e.target.value })} /></label>
             <label>Plan<textarea rows={3} value={editing.plan || ''} onChange={(e) => setEditing({ ...editing, plan: e.target.value })} /></label>
-            <div className="form-actions"><button className="primary">Save</button><button type="button" onClick={() => setEditing(null)}>Cancel</button></div>
+            <div className="form-actions"><button className="primary" disabled={saving} aria-busy={saving || undefined}>{saving ? 'Saving…' : 'Save'}</button><button type="button" onClick={() => setEditing(null)}>Cancel</button></div>
           </form>
         </Modal>
       )}
@@ -189,7 +190,7 @@ function VisitsTab({ data, canWrite, act, patientId }: Ctx) {
   );
 }
 
-function FilesTab({ data, canWrite, act, patientId }: Ctx) {
+function FilesTab({ data, canWrite, act, saving, patientId }: Ctx) {
   const [picking, setPicking] = useState(false);
   const [docs, setDocs] = useState<any[]>([]);
   const [search, setSearch] = useState('');
@@ -200,14 +201,14 @@ function FilesTab({ data, canWrite, act, patientId }: Ctx) {
     <div className="stack">
       <div className="card table-wrap">
         <table>
-          <thead><tr><th>File</th><th>Label</th><th>Added</th><th /></tr></thead>
+          <thead><tr><th>File</th><th className={hidePhone}>Label</th><th className={hidePhone}>Added</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {data.files.length === 0 && <tr><td colSpan={4}><EmptyState compact icon="docs" title="No files yet" line="Upload scans, X-rays or letters in Documents, then attach them here." /></td></tr>}
             {data.files.map((f: any) => (
               <tr key={f.id}>
                 <td><Link href={`/saas/docs?doc=${f.document_id}`}>{f.name}</Link></td>
-                <td>{f.label || '—'}</td>
-                <td>{dateText(f.added_at)}</td>
+                <td className={hidePhone}>{f.label || '—'}</td>
+                <td className={hidePhone}>{dateText(f.added_at)}</td>
                 <td>{canWrite && <button className="danger" onClick={() => window.confirm('Remove this file from the record? The file stays in Documents.') && act(() => clinic('file_remove', { p_file: f.id }), 'File removed from the record')}>Remove</button>}</td>
               </tr>
             ))}
@@ -238,7 +239,7 @@ function FilesTab({ data, canWrite, act, patientId }: Ctx) {
   );
 }
 
-function ConsentsTab({ data, canWrite, act, patientId }: Ctx) {
+function ConsentsTab({ data, canWrite, act, saving, patientId }: Ctx) {
   const [templates, setTemplates] = useState<any[]>([]);
   const [signing, setSigning] = useState<any>(null);
   const [viewing, setViewing] = useState<any>(null);
@@ -253,15 +254,15 @@ function ConsentsTab({ data, canWrite, act, patientId }: Ctx) {
       )}
       <div className="card table-wrap">
         <table>
-          <thead><tr><th>Form</th><th>Signed by</th><th>When</th><th>Witness</th><th>Status</th><th /></tr></thead>
+          <thead><tr><th>Form</th><th className={hidePhone}>Signed by</th><th className={hidePhone}>When</th><th className={hidePhone}>Witness</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {data.consents.length === 0 && <tr><td colSpan={6}><EmptyState compact icon="docs" title="No signed consent yet" line="Pick a consent form above and have the patient type their name to sign." /></td></tr>}
             {data.consents.map((c: any) => (
               <tr key={c.id}>
                 <td>{c.title}</td>
-                <td>{c.signed_name} <span className="muted">({c.signer_relation})</span></td>
-                <td>{dateTimeText(c.signed_at)}</td>
-                <td>{c.witnessed_by_email || '—'}</td>
+                <td className={hidePhone}>{c.signed_name} <span className="muted">({c.signer_relation})</span></td>
+                <td className={hidePhone}>{dateTimeText(c.signed_at)}</td>
+                <td className={hidePhone}>{c.witnessed_by_email || '—'}</td>
                 <td>{c.revoked_at ? <span className="badge void">Withdrawn {dateText(c.revoked_at)}</span> : <span className="badge paid">Signed</span>}</td>
                 <td className="row-actions">
                   <button onClick={() => setViewing(c)}>View</button>
@@ -286,7 +287,7 @@ function ConsentsTab({ data, canWrite, act, patientId }: Ctx) {
             </div>
             <label className="check"><input type="checkbox" checked={signing.agree} onChange={(e) => setSigning({ ...signing, agree: e.target.checked })} /> I have read this form and I agree to it</label>
             <p className="muted">The typed name, the date and time, you as witness and a fingerprint of this exact wording are kept with the record.</p>
-            <div className="form-actions"><button className="primary" disabled={!signing.agree}>Sign</button><button type="button" onClick={() => setSigning(null)}>Cancel</button></div>
+            <div className="form-actions"><button className="primary" disabled={!signing.agree || saving} aria-busy={saving || undefined}>{saving ? 'Signing…' : 'Sign'}</button><button type="button" onClick={() => setSigning(null)}>Cancel</button></div>
           </form>
         </Modal>
       )}
@@ -305,7 +306,7 @@ function ConsentsTab({ data, canWrite, act, patientId }: Ctx) {
 
 const TOOTH_STATUS: Record<string, string> = { existing: 'Found', planned: 'Planned', done: 'Done' };
 
-function TeethTab({ data, canWrite, act, patientId }: Ctx) {
+function TeethTab({ data, canWrite, act, saving, patientId }: Ctx) {
   const [selected, setSelected] = useState<string>('');
   const [entry, setEntry] = useState<any>(null);
   const byTooth: Record<string, any[]> = {};
@@ -344,13 +345,13 @@ function TeethTab({ data, canWrite, act, patientId }: Ctx) {
       </div>
       <div className="card table-wrap">
         <table>
-          <thead><tr><th>Tooth</th><th>Type</th><th>What</th><th>Surfaces</th><th>Status</th><th>Recorded</th><th /></tr></thead>
+          <thead><tr><th>Tooth</th><th className={hidePhone}>Type</th><th>What</th><th className={hidePhone}>Surfaces</th><th>Status</th><th className={hidePhone}>Recorded</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {list.length === 0 && <tr><td colSpan={7}><EmptyState compact icon="scheduler" title="Nothing charted" line="Record conditions like caries, and procedures like fillings, per tooth." /></td></tr>}
             {list.map((t: any) => (
               <tr key={t.id}>
-                <td>{t.tooth}</td><td>{t.kind === 'condition' ? 'Condition' : 'Procedure'}</td><td className="wrap">{t.label}{t.notes && <div className="muted">{t.notes}</div>}</td>
-                <td>{t.surfaces || '—'}</td><td>{TOOTH_STATUS[t.status]}</td><td>{dateText(t.recorded_at)}</td>
+                <td>{t.tooth}</td><td className={hidePhone}>{t.kind === 'condition' ? 'Condition' : 'Procedure'}</td><td className="wrap">{t.label}{t.notes && <div className="muted">{t.notes}</div>}</td>
+                <td className={hidePhone}>{t.surfaces || '—'}</td><td>{TOOTH_STATUS[t.status]}</td><td className={hidePhone}>{dateText(t.recorded_at)}</td>
                 <td className="row-actions">{canWrite && <>
                   <button onClick={() => setEntry({ ...t, surfaces: t.surfaces || '', notes: t.notes || '' })}>Edit</button>
                   <button className="danger" onClick={() => window.confirm('Remove this chart entry?') && act(() => clinic('tooth_remove', { p_entry: t.id }), 'Entry removed')}>Remove</button>
@@ -371,7 +372,7 @@ function TeethTab({ data, canWrite, act, patientId }: Ctx) {
               <label>Status<select value={entry.status} onChange={(e) => setEntry({ ...entry, status: e.target.value })}>{Object.entries(TOOTH_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
             </div>
             <label>Notes<textarea rows={2} value={entry.notes} onChange={(e) => setEntry({ ...entry, notes: e.target.value })} /></label>
-            <div className="form-actions"><button className="primary">Save</button><button type="button" onClick={() => setEntry(null)}>Cancel</button></div>
+            <div className="form-actions"><button className="primary" disabled={saving} aria-busy={saving || undefined}>{saving ? 'Saving…' : 'Save'}</button><button type="button" onClick={() => setEntry(null)}>Cancel</button></div>
           </form>
         </Modal>
       )}
@@ -381,7 +382,7 @@ function TeethTab({ data, canWrite, act, patientId }: Ctx) {
 
 const blankStep = () => ({ description: '', tooth: '', fee: '' });
 
-function PlansTab({ data, canWrite, act, reload, patientId }: Ctx) {
+function PlansTab({ data, canWrite, act, saving, reload, patientId }: Ctx) {
   const [editing, setEditing] = useState<any>(null);
   const { busy, run } = useSubmit();
   const invoice = (plan: any) => {
@@ -418,11 +419,11 @@ function PlansTab({ data, canWrite, act, reload, patientId }: Ctx) {
             {plan.notes && <p className="muted">{plan.notes}</p>}
             <div className="table-wrap">
               <table>
-                <thead><tr><th>#</th><th>Step</th><th>Tooth</th><th className="num">Fee</th><th>Answer</th><th>Invoice</th></tr></thead>
+                <thead><tr><th className={hidePhone}>#</th><th>Step</th><th className={hidePhone}>Tooth</th><th className="num">Fee</th><th>Answer</th><th className={hidePhone}>Invoice</th></tr></thead>
                 <tbody>
                   {plan.steps.map((s: any, i: number) => (
                     <tr key={s.id}>
-                      <td>{i + 1}</td><td className="wrap">{s.description}</td><td>{s.tooth || '—'}</td><td className="num">{money(s.fee)}</td>
+                      <td className={hidePhone}>{i + 1}</td><td className="wrap">{s.description}</td><td className={hidePhone}>{s.tooth || '—'}</td><td className="num">{money(s.fee)}</td>
                       <td>
                         {s.invoice_id || !canWrite ? <span className={`badge ${s.decision}`}>{s.decision}</span> : (
                           <div className="row-actions">
@@ -431,7 +432,7 @@ function PlansTab({ data, canWrite, act, reload, patientId }: Ctx) {
                           </div>
                         )}
                       </td>
-                      <td>{s.invoice_id ? <Link href={`/saas/accounting/invoice/${s.invoice_id}`}>{s.invoice_number}</Link> : '—'}</td>
+                      <td className={hidePhone}>{s.invoice_id ? <Link href={`/saas/accounting/invoice/${s.invoice_id}`}>{s.invoice_number}</Link> : '—'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -455,7 +456,7 @@ function PlansTab({ data, canWrite, act, reload, patientId }: Ctx) {
             <button type="button" onClick={() => setEditing({ ...editing, steps: [...editing.steps, blankStep()] })}>Add a step</button>
             <label style={{ marginTop: 12 }}>Notes<textarea rows={2} value={editing.notes} onChange={(e) => setEditing({ ...editing, notes: e.target.value })} /></label>
             <p className="muted">Steps already on an invoice can't be changed.</p>
-            <div className="form-actions"><button className="primary">Save</button><button type="button" onClick={() => setEditing(null)}>Cancel</button></div>
+            <div className="form-actions"><button className="primary" disabled={saving} aria-busy={saving || undefined}>{saving ? 'Saving…' : 'Save'}</button><button type="button" onClick={() => setEditing(null)}>Cancel</button></div>
           </form>
         </Modal>
       )}
@@ -463,7 +464,7 @@ function PlansTab({ data, canWrite, act, reload, patientId }: Ctx) {
   );
 }
 
-function VaccinesTab({ data, canWrite, act, patientId }: Ctx) {
+function VaccinesTab({ data, canWrite, act, saving, patientId }: Ctx) {
   const [entry, setEntry] = useState<any>(null);
   const today = new Date().toISOString().slice(0, 10);
   return (
@@ -471,7 +472,7 @@ function VaccinesTab({ data, canWrite, act, patientId }: Ctx) {
       {canWrite && <div><button className="primary" onClick={() => setEntry({ vaccine: '', given_on: today, due_on: '', batch: '', notes: '' })}><Icon name="plus" size={16} />Record a vaccination</button></div>}
       <div className="card table-wrap">
         <table>
-          <thead><tr><th>Vaccine</th><th className={s.hidePhone}>Given</th><th>Next due</th><th className={s.hidePhone}>Batch</th><th><span className="sr-only">Actions</span></th></tr></thead>
+          <thead><tr><th>Vaccine</th><th className={hidePhone}>Given</th><th>Next due</th><th className={hidePhone}>Batch</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {data.vaccinations.length === 0 && <tr><td colSpan={5}><EmptyState compact icon="scheduler" title="No vaccinations recorded" line="Record what was given and when the next dose is due. Due dates show on the Clinical page." /></td></tr>}
             {data.vaccinations.map((v: any) => {
@@ -479,9 +480,9 @@ function VaccinesTab({ data, canWrite, act, patientId }: Ctx) {
               return (
                 <tr key={v.id}>
                   <td>{v.vaccine}{v.notes && <div className="muted">{v.notes}</div>}</td>
-                  <td className={s.hidePhone}>{dateText(v.given_on)}</td>
+                  <td className={hidePhone}>{dateText(v.given_on)}</td>
                   <td>{dateText(v.due_on)} {overdue && <span className="badge overdue">Overdue</span>}</td>
-                  <td className={s.hidePhone}>{v.batch || '—'}</td>
+                  <td className={hidePhone}>{v.batch || '—'}</td>
                   <td className="row-actions">{canWrite && <>
                     <button onClick={() => setEntry({ ...v, given_on: v.given_on || '', due_on: v.due_on || '', batch: v.batch || '', notes: v.notes || '' })}>Edit</button>
                     <button className="danger" aria-label={`Remove ${v.vaccine}`} onClick={() => window.confirm(`Remove the ${v.vaccine} vaccination from this record?`) && act(() => clinic('vaccination_remove', { p_entry: v.id }), 'Removed')}>Remove</button>
@@ -502,7 +503,7 @@ function VaccinesTab({ data, canWrite, act, patientId }: Ctx) {
               <label>Batch<input maxLength={80} value={entry.batch} onChange={(e) => setEntry({ ...entry, batch: e.target.value })} /></label>
             </div>
             <label>Notes<input maxLength={1000} value={entry.notes} onChange={(e) => setEntry({ ...entry, notes: e.target.value })} /></label>
-            <div className="form-actions"><button className="primary">Save</button><button type="button" onClick={() => setEntry(null)}>Cancel</button></div>
+            <div className="form-actions"><button className="primary" disabled={saving} aria-busy={saving || undefined}>{saving ? 'Saving…' : 'Save'}</button><button type="button" onClick={() => setEntry(null)}>Cancel</button></div>
           </form>
         </Modal>
       )}
@@ -510,7 +511,7 @@ function VaccinesTab({ data, canWrite, act, patientId }: Ctx) {
   );
 }
 
-function LabTab({ data, canWrite, act, patientId }: Ctx) {
+function LabTab({ data, canWrite, act, saving, patientId }: Ctx) {
   const [ordering, setOrdering] = useState(false);
   const [tests, setTests] = useState<any[]>([]);
   const [chosen, setChosen] = useState<string[]>([]);
@@ -522,12 +523,12 @@ function LabTab({ data, canWrite, act, patientId }: Ctx) {
       {canWrite && <div><button className="primary" onClick={() => { setChosen([]); setOrdering(true); }}><Icon name="plus" size={16} />Order tests</button></div>}
       <div className="card table-wrap">
         <table>
-          <thead><tr><th>Order</th><th>Sample</th><th>Tests</th><th>Ordered</th><th>Status</th><th /></tr></thead>
+          <thead><tr><th>Order</th><th className={hidePhone}>Sample</th><th>Tests</th><th className={hidePhone}>Ordered</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {data.lab_orders.length === 0 && <tr><td colSpan={6}><EmptyState compact icon="scheduler" title="No lab orders" line="Order tests to get a sample label, track the sample and release a report." /></td></tr>}
             {data.lab_orders.map((o: any) => (
               <tr key={o.id}>
-                <td>{o.order_number}</td><td>{o.sample_code}</td><td className="wrap">{o.tests}</td><td>{dateText(o.ordered_at)}</td>
+                <td>{o.order_number}</td><td className={hidePhone}>{o.sample_code}</td><td className="wrap">{o.tests}</td><td className={hidePhone}>{dateText(o.ordered_at)}</td>
                 <td><span className={`badge ${SAMPLE_BADGE[o.status]}`}>{SAMPLE_STATUS[o.status]}</span></td>
                 <td><Link href={`/saas/scheduler/lab-report?id=${o.id}`}>{o.status === 'reported' ? 'Report' : 'Results'}</Link></td>
               </tr>
@@ -549,7 +550,7 @@ function LabTab({ data, canWrite, act, patientId }: Ctx) {
               <label>Priority<select value={priority} onChange={(e) => setPriority(e.target.value)}><option value="routine">Routine</option><option value="urgent">Urgent</option></select></label>
               <label>Notes for the lab<input maxLength={2000} value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
             </div>
-            <div className="form-actions"><button className="primary" disabled={chosen.length === 0}>Order</button><button type="button" onClick={() => setOrdering(false)}>Cancel</button></div>
+            <div className="form-actions"><button className="primary" disabled={chosen.length === 0 || saving} aria-busy={saving || undefined}>{saving ? 'Ordering…' : 'Order'}</button><button type="button" onClick={() => setOrdering(false)}>Cancel</button></div>
           </form>
         </Modal>
       )}
@@ -559,7 +560,7 @@ function LabTab({ data, canWrite, act, patientId }: Ctx) {
 
 const blankClaim = { insurer: '', policy_number: '', claim_reference: '', invoice_id: '', amount_claimed: '', amount_approved: '', status: 'draft', notes: '' };
 
-function ClaimsTab({ data, canWrite, act, patientId }: Ctx) {
+function ClaimsTab({ data, canWrite, act, saving, patientId }: Ctx) {
   const [editing, setEditing] = useState<any>(null);
   const invoices: { id: string; number: string }[] = [];
   data.plans.forEach((pl: any) => pl.steps.forEach((s: any) => { if (s.invoice_id && !invoices.some((i) => i.id === s.invoice_id)) invoices.push({ id: s.invoice_id, number: s.invoice_number }); }));
@@ -568,14 +569,14 @@ function ClaimsTab({ data, canWrite, act, patientId }: Ctx) {
       {canWrite && <div><button className="primary" onClick={() => setEditing({ ...blankClaim })}><Icon name="plus" size={16} />New claim</button></div>}
       <div className="card table-wrap">
         <table>
-          <thead><tr><th>Insurer</th><th>Policy</th><th>Reference</th><th className="num">Claimed</th><th className="num">Approved</th><th>Invoice</th><th>Status</th><th /></tr></thead>
+          <thead><tr><th>Insurer</th><th className={hidePhone}>Policy</th><th className={hidePhone}>Reference</th><th className="num">Claimed</th><th className={`num ${hidePhone}`}>Approved</th><th className={hidePhone}>Invoice</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {data.claims.length === 0 && <tr><td colSpan={8}><EmptyState compact icon="money" title="No insurance claims" line="Keep track of what was claimed from the insurer and where it stands." /></td></tr>}
             {data.claims.map((c: any) => (
               <tr key={c.id}>
-                <td>{c.insurer}</td><td>{c.policy_number || '—'}</td><td>{c.claim_reference || '—'}</td>
-                <td className="num">{money(c.amount_claimed)}</td><td className="num">{c.amount_approved == null ? '—' : money(c.amount_approved)}</td>
-                <td>{c.invoice_id ? <Link href={`/saas/accounting/invoice/${c.invoice_id}`}>{c.invoice_number}</Link> : '—'}</td>
+                <td>{c.insurer}</td><td className={hidePhone}>{c.policy_number || '—'}</td><td className={hidePhone}>{c.claim_reference || '—'}</td>
+                <td className="num">{money(c.amount_claimed)}</td><td className={`num ${hidePhone}`}>{c.amount_approved == null ? '—' : money(c.amount_approved)}</td>
+                <td className={hidePhone}>{c.invoice_id ? <Link href={`/saas/accounting/invoice/${c.invoice_id}`}>{c.invoice_number}</Link> : '—'}</td>
                 <td><span className={`badge ${CLAIM_BADGE[c.status]}`}>{CLAIM_STATUS[c.status]}</span></td>
                 <td>{canWrite && <button onClick={() => setEditing({ ...blankClaim, ...Object.fromEntries(Object.entries(c).map(([k, v]) => [k, v == null ? '' : String(v)])) })}>Edit</button>}</td>
               </tr>
@@ -596,7 +597,7 @@ function ClaimsTab({ data, canWrite, act, patientId }: Ctx) {
               <label>Status<select value={editing.status} onChange={(e) => setEditing({ ...editing, status: e.target.value })}>{Object.entries(CLAIM_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
             </div>
             <label>Notes<textarea rows={2} value={editing.notes} onChange={(e) => setEditing({ ...editing, notes: e.target.value })} /></label>
-            <div className="form-actions"><button className="primary">Save</button><button type="button" onClick={() => setEditing(null)}>Cancel</button></div>
+            <div className="form-actions"><button className="primary" disabled={saving} aria-busy={saving || undefined}>{saving ? 'Saving…' : 'Save'}</button><button type="button" onClick={() => setEditing(null)}>Cancel</button></div>
           </form>
         </Modal>
       )}
@@ -608,9 +609,9 @@ function AccessTab({ data }: Ctx) {
   return (
     <div className="card table-wrap">
       <table>
-        <thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead>
+        <thead><tr><th>When</th><th className={hidePhone}>Who</th><th>What</th></tr></thead>
         <tbody>
-          {(data.recent_access || []).map((a: any, i: number) => <tr key={i}><td>{dateTimeText(a.at)}</td><td>{a.email || '—'}</td><td>{a.action}</td></tr>)}
+          {(data.recent_access || []).map((a: any, i: number) => <tr key={i}><td>{dateTimeText(a.at)}</td><td className={hidePhone}>{a.email || '—'}</td><td>{a.action}</td></tr>)}
         </tbody>
       </table>
       <p className="muted">The last 20 times this record was opened or changed. The full log is on the <Link href="/saas/scheduler/clinical">Clinical</Link> page.</p>
