@@ -1,4 +1,5 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import Segmented from '@/components/ui/Segmented';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
@@ -45,6 +46,13 @@ function SspApp() {
     } catch (err) { toast.error('Could not delete', { detail: errorText(err) }); }
   });
 
+  const [q, setQ] = useState('');
+  const [show, setShow] = useState<'all' | 'over_time' | 'point'>('all');
+  const list = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return (data?.ssp || []).filter((s) => (show === 'all' || s.recognition === show) && (!needle || `${s.name} ${s.notes || ''}`.toLowerCase().includes(needle)));
+  }, [data, q, show]);
+
   const head = (
     <div className="page-head">
       <div>
@@ -69,19 +77,38 @@ function SspApp() {
         <div className="card"><EmptyState icon="money" title="No selling prices yet" line="Add one for each product or service you bundle, using the price you charge when it is sold alone."
           action={canEdit ? { label: 'New selling price', onClick: () => setEditing('new') } : undefined} /></div>
       ) : (
+        <>
+        {data.ssp.some((s) => s.method === 'residual') && (
+          <div className={`card ${r.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul><li><b>{data.ssp.filter((s) => s.method === 'residual').length}</b> {data.ssp.filter((s) => s.method === 'residual').length === 1 ? 'price uses' : 'prices use'} the residual method. Auditors expect it only when a price is highly variable; replace it with an observed or market price when you can.</li></ul>
+          </div>
+        )}
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Product or service</th><th className="num">Price</th><th>How it was set</th><th>Earned</th><th>From</th><th /></tr></thead>
+          <div className={r.toolbar}>
+            <label className={r.search}><span className="sr-only">Search selling prices</span>
+              <input type="search" placeholder="Search product or note" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+            <Segmented label="Show prices earned" size="sm" value={show} onChange={setShow} options={[
+              { value: 'all', label: `All ${data.ssp.length}` },
+              { value: 'over_time', label: `Over time ${data.ssp.filter((s) => s.recognition === 'over_time').length}` },
+              { value: 'point', label: `On delivery ${data.ssp.filter((s) => s.recognition !== 'over_time').length}` },
+            ]} />
+          </div>
+          {list.length === 0 ? (
+            <EmptyState icon="search" title="No selling prices match" line="Try another search or show all." action={{ label: 'Clear filters', onClick: () => { setQ(''); setShow('all'); } }} />
+          ) : (
+          <table className={r.collapse}>
+            <thead><tr><th>Product or service</th><th className="num">Price</th><th className={r.lo}>How it was set</th><th>Earned</th><th className={r.lo}>From</th><th /></tr></thead>
             <tbody>
-              {data.ssp.map((s) => (
+              {list.map((s) => (
                 <tr key={s.id} onClick={(ev) => { if (!(ev.target as HTMLElement).closest('a,button,input,select')) setPeek(s); }}
                   onKeyDown={(ev) => { if (ev.target === ev.currentTarget && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); setPeek(s); } }}
                   tabIndex={0} aria-label={`Open ${s.name} details`} style={{ cursor: 'pointer' }}>
                   <td className="wrap"><strong>{s.name}</strong>{itemName(s.item_id) && <div className="muted small">Stock item {itemName(s.item_id)!.sku}</div>}{s.notes && <div className="muted small">{s.notes}</div>}</td>
                   <td className="num">{cur(s.price, s.currency)}</td>
-                  <td>{SSP_METHOD[s.method]}</td>
+                  <td className={r.lo}>{SSP_METHOD[s.method]}{s.method === 'residual' && <> <span className="badge warn">Check</span></>}</td>
                   <td>{s.recognition === 'over_time' ? `Evenly over ${s.months} months` : 'When delivered'}</td>
-                  <td>{day(s.effective_from)}</td>
+                  <td className={r.lo}>{day(s.effective_from)}</td>
                   <td>{canEdit && <div className="row-actions">
                     <button className="small" onClick={() => setEditing(s)}>Edit</button>
                     <button className="small danger" disabled={busy} onClick={() => remove(s)}>Delete</button>
@@ -90,7 +117,9 @@ function SspApp() {
               ))}
             </tbody>
           </table>
+          )}
         </div>
+        </>
       )}
       <p className="muted small">The newest price on or before a contract’s start date is used. Residual is only for a price that is highly variable or not yet known; use it sparingly.</p>
       <Drawer open={!!peek} title={peek?.name || ''} subtitle={peek ? cur(peek.price, peek.currency) : undefined} onClose={() => setPeek(null)}
