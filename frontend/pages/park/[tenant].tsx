@@ -44,7 +44,7 @@ export default function ParkBooking() {
   const payNow = async () => {
     setBusy(true); setProblem('');
     try {
-      const r = await pub('pk_public_pay', { p_tenant: tenant, p_code: done.code });
+      const r = await pub('pk_public_pay', { p_tenant: tenant, p_code: done.code, p_secret: done.secret });
       // Only leave the page when card payments are actually switched on for this server
       const info = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/pay/${r.token}`, { cache: 'no-store' }).then((x) => x.json()).catch(() => null);
       if (!info?.ready) { setCanPay(false); setProblem('Card payment isn’t available right now. Please pay when you arrive.'); setBusy(false); return; }
