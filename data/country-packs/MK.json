@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "country": "MK",
+  "name": "North Macedonia",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "MKD",
+    "languages": [
+      "mk",
+      "sq",
+      "en"
+    ],
+    "date_format": "DD.MM.YYYY",
+    "number_format": "1.234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Europe/Skopje"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1000",
+      "name": "Cash and bank accounts (denar)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1010",
+      "name": "Foreign currency bank accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Other receivables and prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Input VAT receivable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventories (goods and materials)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1800",
+      "name": "Accumulated depreciation and intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued liabilities",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries and wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Social security contributions payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Output VAT payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provisions and employee benefits (retirement/jubilee)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Revenue from sales of goods and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4900",
+      "name": "Other operating income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Other operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and employee benefits",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Interest and finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Corporate income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "DDV",
+      "name": "Danok na dodadena vrednost (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 18,
+          "from": "2012-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 5,
+          "from": "2012-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2012-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": 2000000,
+      "reverse_charge_b2b": null,
+      "filing_frequency": "monthly"
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Dividends and profit distributions to non-residents",
+      "rate": null,
+      "note": "Rate to verify; treaty relief may apply"
+    },
+    {
+      "service": "Interest and royalties to non-residents",
+      "rate": null,
+      "note": "Rate to verify"
+    },
+    {
+      "service": "Management and consulting fees to non-residents",
+      "rate": null,
+      "note": "Rate to verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 10,
+    "threshold": null,
+    "note": "Flat 10% on profit; 0% on retained profit reinvested; verify distributed-profit rate (10%) and 5% rate-related rules"
+  },
+  "einvoicing": {
+    "mandate": "planned",
+    "system": "Fiscalization (cash registers) / e-invoicing pending",
+    "format": null,
+    "from": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "Seller name, address and tax number (EDB)",
+    "Buyer tax number for B2B",
+    "Sequential invoice number and date",
+    "Description, quantity and unit price",
+    "Taxable base and VAT amount per rate"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Pension and disability insurance (PIOM)",
+        "employee_pct": 18.8,
+        "employer_pct": 0
+      },
+      {
+        "name": "Health insurance",
+        "employee_pct": 7.5,
+        "employer_pct": 0
+      },
+      {
+        "name": "Unemployment insurance",
+        "employee_pct": 1.2,
+        "employer_pct": 0
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "Personal income tax 10% (verify current rate and local surtax)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-01-07",
+      "name": "Orthodox Christmas"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-05-24",
+      "name": "Saints Cyril and Methodius Day"
+    },
+    {
+      "date": "2027-08-02",
+      "name": "Ilinden (Republic Day)"
+    },
+    {
+      "date": "2027-09-08",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-10-11",
+      "name": "Day of Macedonian Revolutionary Struggle (Uprising)"
+    },
+    {
+      "date": "2027-10-23",
+      "name": "Day of the Armed Forces"
+    },
+    {
+      "date": "2027-12-08",
+      "name": "Republic Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "ISO 20022 pain.001 (verify)"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.ujp.gov.mk",
+    "https://www.mof.gov.mk",
+    "https://www.nbrm.mk"
+  ],
+  "verify_notes": [
+    "VAT: standard 18% and reduced 5% believed in force since 2012; verify no change as of 2026-11-10; registration threshold (EUR 50,000 equivalent, MKD 2,000,000 approx.) and monthly filing to confirm.",
+    "Corporate income tax 10% assumed; verify 2026 status and distributed-profit rules.",
+    "Payroll contribution rates (employee-side PIOM 18.8%, health 7.5%, unemployment 1.2%) and employer rates need verification; personal income tax 10% and local surtax unverified.",
+    "Holidays: 2027 dates are fixed by law but Orthodox Christmas (Jan 7) and any Easter/Bayram-related days are not included beyond fixed ones; verify official 2027 calendar and any moved days.",
+    "Chart of accounts is a starter mapping based on the Macedonian Rulebook on accounting; local account codes should be validated against the official chart.",
+    "E-invoicing: no confirmed mandate found; fiscalization of cash sales exists but e-invoicing status unknown.",
+    "Withholding rates left null: verify statutory rates and treaty relief.",
+    "Banking: IBAN not used domestically; payment formats unverified."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+ "country": "HT",
+ "taxes": [
+  {
+   "code": "TCA",
+   "kind": "vat",
+   "name": "Taxe sur le Chiffre d'Affaires",
+   "rates": [
+    {
+     "from": null,
+     "rate": 10,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": 10000000
+  }
+ ],
+ "corporate_tax": {
+  "rate": 30,
+  "note": "30% per DGI 2015 tariff table; new Code fiscal reportedly effective 2026-10-01, not verified.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Not checked.",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "10-01",
+ "sources": [
+  "https://dgi.gouv.ht/wp-content/uploads/2015/06/TABLEAU-TARIFS-IMPOTS.DROITS-ET-TAXES-DGI.pdf (IS 30%, 2015, snippet)",
+  "https://www.lookuptax.com/docs/country/haiti-vat-guidelines-indirect-tax (TCA 10%, HTG 10m franchise, secondary)",
+  "https://lookuptax.com/tax-changes/haiti/code-fiscal-decree-2026-tca (new code 2026-10-01)",
+  "https://lookuptax.com/tax-changes/haiti/code-fiscal-decree-2026-tca (opened, secondary: new Code fiscal in force 2026-10-01, TCA 10% art.186, franchise < HTG 10m art.193, monthly return by 15th art.190, checked 2026-11-18)"
+ ],
+ "verify_notes": "New Code fiscal (Le Moniteur Special 48-A, 2026-09-30) in force 2026-10-01; TCA 10%, HTG 10m franchise, monthly filing from secondary source. IS 30% only from 2015 DGI table; 2026 IS, IR brackets, ONA/OFATMA rates not found in any opened source. PwC Haiti 404.",
+ "confidence": "low"
+}

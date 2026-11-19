@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "country": "BI",
+  "name": "Burundi",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "BIF",
+    "languages": [
+      "fr",
+      "rn",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Africa/Bujumbura"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": null,
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "5010",
+      "name": "Cash and bank - BIF accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "5020",
+      "name": "Cash and bank - foreign currency accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "4110",
+      "name": "Trade receivables - customers",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "4180",
+      "name": "Other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "4450",
+      "name": "VAT recoverable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "3100",
+      "name": "Inventories - merchandise and supplies",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "2310",
+      "name": "Property, plant and equipment - cost",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "2813",
+      "name": "Accumulated depreciation - PPE",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2100",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1010",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "1100",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4010",
+      "name": "Trade payables - suppliers",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "4290",
+      "name": "Accrued liabilities",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "4210",
+      "name": "Payroll payable - net salaries",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "4370",
+      "name": "Social security payable (INSS)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "4431",
+      "name": "VAT collected (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "4411",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "5210",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "4480",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "1610",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "4700",
+      "name": "Provision for staff severance / end-of-service",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "7010",
+      "name": "Sales of goods",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "7060",
+      "name": "Sales of services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "7700",
+      "name": "Interest and other financial income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "6010",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6100",
+      "name": "Purchases of other supplies and services",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6400",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6230",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6810",
+      "name": "Depreciation and amortisation expense",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6660",
+      "name": "Interest and bank charges",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "6770",
+      "name": "Foreign exchange losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "8700",
+      "name": "Corporate income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TVA",
+      "name": "Taxe sur la valeur ajoutée (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 18,
+          "from": "2009-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Withholding on dividends, interest, and services by non-residents",
+      "rate": null,
+      "note": "Rates unverified; check Burundi Finance Code"
+    },
+    {
+      "service": "Withholding on rent",
+      "rate": null,
+      "note": "Unverified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 30,
+    "threshold": null,
+    "note": "Standard CIT rate believed 30%; verify current regime and any sector-specific rates"
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "Seller NIF (tax ID)",
+    "Buyer NIF for B2B",
+    "Invoice date and sequential number",
+    "Description, quantity, unit price",
+    "VAT rate and VAT amount"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "INSS (Institut National de Sécurité Sociale)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-02-05",
+      "name": "Unity Day (Fête de l'Unité nationale)"
+    },
+    {
+      "date": "2027-07-01",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-10-13",
+      "name": "Anniversary of the 1993 assassination of Melchior Ndadaye (Ndadaye Day)"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "iban": false,
+    "payment_file_formats": []
+  },
+  "sources": [
+    "https://www.impots.gov.bi",
+    "https://www.bon.bi",
+    "https://www.inss.bi"
+  ],
+  "verify_notes": [
+    "VAT standard rate 18% and effective date 2009-01-01 unverified; reduced rate, registration threshold, and filing frequency not confirmed.",
+    "Corporate income tax rate 30% from memory; verify current rate and any sector regimes.",
+    "Withholding tax rates and services list unverified; left null.",
+    "INSS contribution rates and end-of-service rules unknown; left null.",
+    "E-invoicing mandate status unknown; set to unknown.",
+    "Holidays: Unity Day, Independence Day, Ndadaye Day, New Year, Christmas listed as fixed-date; confirm official list and whether Ndadaye Day remains a holiday. Lunar holidays (Eid, Easter Monday, Ascension, Whit Monday) omitted.",
+    "Chart of accounts codes are illustrative of the PCEC-style structure; verify against the official Burundi chart (Plan comptable) and confirm account numbering."
+  ]
+}
