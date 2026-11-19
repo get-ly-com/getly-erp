@@ -30,7 +30,7 @@ export default function NextActions({ kind, id }: { kind: 'contact' | 'employee'
         {rows.map((row, index) => (
           <li key={`${row.href}-${index}`} className={styles[row.tone]}>
             <Link href={row.href}>
-              <strong>{row.title}</strong>
+              <strong>{row.tone !== 'info' && <span className="sr-only">{row.tone === 'bad' ? 'Urgent: ' : 'Soon: '}</span>}{row.title}</strong>
               <span className="muted small">{row.module} · {row.detail}</span>
             </Link>
             {row.amount !== null && row.amount !== undefined && <span className={styles.amount}>{money(row.amount)}</span>}

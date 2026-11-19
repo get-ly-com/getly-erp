@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Card } from '@/components/PlanningKit';
+import ErrorNotice from '@/components/ErrorNotice';
+import { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
@@ -33,13 +35,18 @@ function MorningPage() {
   const [prefs, setPrefs] = useState<Prefs | null>(null);
   const [preview, setPreview] = useState<{ subject: string; html: string; ai: boolean } | null>(null);
   const [busy, setBusy] = useState('');
+  const [loadError, setLoadError] = useState('');
+  const [previewError, setPreviewError] = useState('');
 
   const load = useCallback(async () => {
-    const p = await rpc<Prefs>('planning', 'morning_get_prefs');
-    if (p.allowed && !p.saved) p.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-    setPrefs(p);
+    try {
+      const p = await rpc<Prefs>('planning', 'morning_get_prefs');
+      if (p.allowed && !p.saved) p.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+      setPrefs(p);
+      setLoadError('');
+    } catch (e: any) { setLoadError(e.message || 'We couldn’t load your morning summary settings.'); }
   }, []);
-  useEffect(() => { if (tenant) load().catch((e) => toast.error(e.message)); }, [tenant, load]);
+  useEffect(() => { if (tenant) load(); }, [tenant, load]);
 
   const save = async (next: Prefs) => {
     setBusy('save');
@@ -50,23 +57,34 @@ function MorningPage() {
   };
   const showPreview = async () => {
     setBusy('preview');
-    try { setPreview(await post({ tenant, mode: 'preview' })); } catch (e: any) { toast.error(e.message); } finally { setBusy(''); }
+    setPreviewError('');
+    try { setPreview(await post({ tenant, mode: 'preview' })); } catch (e: any) { setPreviewError(e.message); } finally { setBusy(''); }
   };
   const sendNow = async () => {
     setBusy('send');
     try { await post({ tenant, mode: 'send' }); toast.success('Sent to your email'); load(); } catch (e: any) { toast.error(e.message); } finally { setBusy(''); }
   };
 
-  if (!prefs) return <div className="card">Loading…</div>;
+  if (loadError && !prefs) return <div className="card"><ErrorNotice title="Morning summary didn’t load" message={loadError} onRetry={load} /></div>;
+  if (!prefs) return <div className="card" aria-busy="true"><span className="sr-only" role="status">Loading your morning summary settings</span><SkeletonText lines={4} /></div>;
   if (!prefs.allowed) return <Card title="Morning summary"><p>Only owners and managers get the morning summary.</p></Card>;
 
+  const lastFailed = prefs.recent?.[0] && /fail|error/i.test(prefs.recent[0].status) ? prefs.recent[0] : null;
+  const row = { display: 'flex', gap: 8, alignItems: 'center', minHeight: 44 } as const;
+
   return (
-    <div style={{ display: 'grid', gap: 16, maxWidth: 760 }}>
+    <div style={{ display: 'grid', gap: 16, maxWidth: 760, minWidth: 0 }}>
       <h1>Morning summary</h1>
+      <p role="status" aria-live="polite" style={{ margin: 0, fontSize: 'var(--text-lg)', fontWeight: 550 }}>
+        {!prefs.saved ? 'Not set up yet. Choose a time below and save.'
+          : prefs.enabled ? `On: arrives at ${prefs.send_time.slice(0, 5)} (${prefs.tz})${prefs.whatsapp ? ', also on WhatsApp' : ''}.`
+            : 'Off: no summary is being sent.'}
+        {lastFailed && <span style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 400, color: 'var(--danger)' }}>Last send failed on {lastFailed.for_date}{lastFailed.error ? `: ${lastFailed.error}` : ''}. Check the settings, then email it to yourself to test.</span>}
+      </p>
       <p className="muted">One email each morning: your cash position and any shortfall, who owes you money, what your agents are waiting on you to approve, and today’s tasks. Approve or reject from the email in one tap.</p>
       <Card title="Settings">
         <form onSubmit={(e) => { e.preventDefault(); save(prefs); }} style={{ display: 'grid', gap: 12 }}>
-          <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <label style={row}>
             <input type="checkbox" checked={prefs.enabled} onChange={(e) => setPrefs({ ...prefs, enabled: e.target.checked })} /> Send me the morning summary
           </label>
           <label>Send at <input type="time" value={prefs.send_time} onChange={(e) => setPrefs({ ...prefs, send_time: e.target.value })} required /></label>
@@ -75,23 +93,40 @@ function MorningPage() {
               {Array.from(new Set(['UTC', prefs.tz, ...zones()])).map((z) => <option key={z} value={z}>{z}</option>)}
             </select>
           </label>
-          <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <label style={row}>
             <input type="checkbox" checked={prefs.whatsapp} onChange={(e) => setPrefs({ ...prefs, whatsapp: e.target.checked })} /> Also send a short version on WhatsApp
           </label>
-          {prefs.whatsapp && <label>WhatsApp number <input type="tel" placeholder="+447700900123" value={prefs.phone || ''} onChange={(e) => setPrefs({ ...prefs, phone: e.target.value })} /></label>}
+          {prefs.whatsapp && <label>WhatsApp number  <input type="tel" inputMode="tel" autoComplete="tel" placeholder="+447700900123" value={prefs.phone || ''} onChange={(e) => setPrefs({ ...prefs, phone: e.target.value })} /></label>}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button type="submit" className="primary" disabled={!!busy}>{busy === 'save' ? 'Saving…' : 'Save'}</button>
+            <button type="submit" className="primary" disabled={!!busy} aria-busy={busy === 'save'}>{busy === 'save' ? 'Saving…' : 'Save'}</button>
             <button type="button" onClick={showPreview} disabled={!!busy}>{busy === 'preview' ? 'Writing…' : 'See today’s summary'}</button>
-            <button type="button" onClick={sendNow} disabled={!!busy || !prefs.saved}>{busy === 'send' ? 'Sending…' : 'Email it to me now'}</button>
+            <button type="button" onClick={sendNow} disabled={!!busy || !prefs.saved} title={prefs.saved ? undefined : 'Save your settings first'}>{busy === 'send' ? 'Sending…' : 'Email it to me now'}</button>
           </div>
         </form>
+        {!prefs.saved && <p className="muted small" style={{ marginBottom: 0 }}>Save once to switch on “Email it to me now”.</p>}
         {!!prefs.recent?.length && (
-          <p className="muted" style={{ marginTop: 12 }}>Recent: {prefs.recent.map((r) => `${r.for_date} ${r.status}${r.error ? ` (${r.error})` : ''}`).join(' · ')}</p>
+          <div style={{ marginTop: 12 }}>
+            <h3 className="small" style={{ margin: '0 0 6px' }}>Recent sends</h3>
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 4 }}>
+              {prefs.recent.map((r) => {
+                const bad = /fail|error/i.test(r.status);
+                return (
+                  <li key={`${r.for_date}-${r.status}`} className="small" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'baseline' }}>
+                    <span className="num">{r.for_date}</span>
+                    <span className={`badge ${bad ? 'rejected' : 'active'}`}>{bad ? 'Failed' : r.status}</span>
+                    {r.error && <span className="muted" style={{ overflowWrap: 'anywhere' }}>{r.error}</span>}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         )}
       </Card>
+      <ErrorNotice title="We couldn’t write today’s summary" message={previewError} onRetry={showPreview} />
+      {busy === 'preview' && <div className="card" aria-busy="true"><span className="sr-only" role="status">Writing today’s summary</span><SkeletonText lines={6} /></div>}
       {preview && (
         <Card title={preview.subject} aside={preview.ai ? 'Written by Claude' : 'Plain version (AI not connected)'}>
-          <iframe title="Morning summary preview" srcDoc={preview.html.replace('<body', '<head><base target="_blank"></head><body')} style={{ width: '100%', height: 900, border: 0 }} />
+          <iframe title="Morning summary preview" srcDoc={preview.html.replace('<body', '<head><base target="_blank"></head><body')} style={{ width: '100%', height: 'min(900px, 75vh)', border: 0, display: 'block' }} />
         </Card>
       )}
     </div>

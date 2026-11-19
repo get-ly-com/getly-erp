@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '@/components/Icon';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
 import Skeleton from '@/components/Skeleton';
 import { api, formatDate, money } from '@/lib/api';
 import { cachedGet } from '@/lib/cache';
@@ -67,6 +69,7 @@ export function ForecastCard() {
   const [data, setData] = useState<Forecast | null>(null);
   const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading');
   const [showWhy, setShowWhy] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let current = true;
@@ -75,28 +78,26 @@ export function ForecastCard() {
       .then((result) => { if (current) { setData(result); setState('ok'); } })
       .catch(() => current && setState('error'));
     return () => { current = false; };
-  }, [days]);
+  }, [days, attempt]);
 
   const end = data?.points[data.points.length - 1];
   return (
     <section className={`card ${s.glanceCard}`} aria-labelledby="forecast-title">
       <div className={s.glanceHead}>
         <h3 id="forecast-title">Cash forecast</h3>
-        <div className={s.segmented} role="group" aria-label="How far ahead">
-          {[30, 60, 90].map((n) => (
-            <button key={n} type="button" className={`always ${days === n ? s.segOn : ''}`} aria-pressed={days === n} onClick={() => setDays(n)}>{n} days</button>
-          ))}
-        </div>
+        <Segmented size="sm" label="How far ahead" value={String(days) as '30' | '60' | '90'}
+          options={[{ value: '30', label: '30 days' }, { value: '60', label: '60 days' }, { value: '90', label: '90 days' }]}
+          onChange={(v) => setDays(Number(v))} />
       </div>
       {state === 'loading' && !data && <><Skeleton height={120} radius={8} /><Skeleton width="60%" height={12} style={{ marginTop: 10 }} /></>}
-      {state === 'error' && <p className="muted small">We couldn&apos;t make a forecast just now.</p>}
+      {state === 'error' && <ErrorNotice message="We couldn’t make a forecast just now." onRetry={() => setAttempt((n) => n + 1)} />}
       {data && state !== 'error' && (
         <div className={state === 'loading' ? s.fading : ''}>
           <ForecastChart data={data} />
           <dl className={s.figures}>
             <div><dt>Today</dt><dd className="num">{money(data.opening_balance, data.currency)}</dd></div>
             {end && <div><dt>In {end.days} days</dt><dd className="num">{money(end.balance, data.currency)}</dd></div>}
-            <div><dt>Lowest point</dt><dd className={`num ${data.lowest_point.balance < 0 ? s.bad : ''}`}>{money(data.lowest_point.balance, data.currency)}<small>{formatDate(data.lowest_point.date)}</small></dd></div>
+            <div><dt>Lowest point</dt><dd className={`num ${data.lowest_point.balance < 0 ? s.bad : ''}`}>{money(data.lowest_point.balance, data.currency)}{data.lowest_point.balance < 0 && <span className="sr-only"> (below zero)</span>}<small>{formatDate(data.lowest_point.date)}{data.lowest_point.balance < 0 ? ' · below zero' : ''}</small></dd></div>
           </dl>
           {data.warning && <p className={s.warnNote}><Icon name="warn" size={15} />{data.warning}</p>}
           {data.data_notes.map((text) => <p key={text} className="muted small">{text}</p>)}

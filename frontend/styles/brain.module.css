@@ -210,3 +210,18 @@
   .card, .card:hover { transition: none; transform: none; }
   .shimmerCard, .shimmerBlock i, .thinkingButton::after, .resultBox { animation: none; }
 }
+
+/* Brain headline: the one answer above the fold */
+.headline { display: grid; gap: 4px; min-height: 28px; }
+.headlineMain { margin: 0; font-size: var(--text-lg); font-weight: 600; line-height: 1.35; }
+.headlineMain strong { font-size: var(--text-2xl); margin-right: 2px; }
+.headlineNote { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0; font-size: var(--text-sm); color: var(--text-2); }
+.headlineNote :global(.icon) { color: var(--warn); flex: none; }
+
+/* Today: snooze and pin controls reach 44px on touch screens */
+@media (pointer: coarse), (max-width: 640px) {
+  .touch.touch { min-height: 44px; min-width: 44px; }
+}
+
+/* Low-value table columns hide on phones so the table fits without sideways scroll */
+@media (max-width: 640px) { .hideSm.hideSm { display: none; } }

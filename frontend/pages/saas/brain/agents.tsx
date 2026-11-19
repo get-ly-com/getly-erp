@@ -16,6 +16,7 @@ import { PortfolioData } from '@/lib/portfolio';
 import { Market, Overview, cockpitWeeks, forecast } from '@/lib/treasury';
 import useSubmit from '@/lib/useSubmit';
 import p from '@/styles/planning.module.css';
+import b from '@/styles/brain.module.css';
 
 // Agents prepare work; people decide. Each run writes a proposal. Nothing happens until an owner
 // or admin approves it, unless the company turns on auto-run for collections or purchasing with a
@@ -205,7 +206,7 @@ function Agents() {
         {!data && <Skeleton height={80} />}
         {data && pending.length === 0 && <EmptyState compact tone="done" icon="inbox" title="Nothing waiting" line="Every proposal has been decided. Run an agent when you want a fresh look." />}
         <div className="stack">
-          {pending.map((x) => <ProposalView key={x.id} proposal={x} base={base} manager={manager} vendors={vendors} emailConnected={data!.email_connected} isDemo={data!.is_demo} onChanged={load} />)}
+          {pending.map((x, i) => <ProposalView key={x.id} first={i === 0} proposal={x} base={base} manager={manager} vendors={vendors} emailConnected={data!.email_connected} isDemo={data!.is_demo} onChanged={load} />)}
         </div>
       </Card>
 
@@ -213,15 +214,15 @@ function Agents() {
         <Card title="Decided" aside="Last 90 days">
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Proposal</th><th>Agent</th><th>Result</th><th>Decided</th></tr></thead>
+              <thead><tr><th>Proposal</th><th className={b.hideSm}>Agent</th><th>Result</th><th className={b.hideSm}>Decided</th></tr></thead>
               <tbody>
                 {past.map((x) => (
                   <tr key={x.id} tabIndex={0} style={{ cursor: 'pointer' }} aria-label={`Open ${x.title}`}
                     onClick={() => setOpenPast(x)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenPast(x); } }}>
                     <td className="wrap">{x.title}{x.auto && <span className="chip">Auto-run</span>}</td>
-                    <td>{AGENTS[x.agent].name}</td>
+                    <td className={b.hideSm}>{AGENTS[x.agent].name}</td>
                     <td className="wrap"><span className={`badge ${STATUS_PILL[x.status]}`}>{STATUS_TEXT[x.status]}</span> <span className="muted small">{x.result?.message || x.result?.error || x.decision_note || ''}</span></td>
-                    <td className="muted small">{x.decided_at ? `${when(x.decided_at)}${x.decided_by_email ? ` by ${x.decided_by_email}` : ''}` : when(x.created_at)}</td>
+                    <td className={`muted small ${b.hideSm}`}>{x.decided_at ? `${when(x.decided_at)}${x.decided_by_email ? ` by ${x.decided_by_email}` : ''}` : when(x.created_at)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -438,7 +439,8 @@ function AgentSettings({ setting, info, base, onSaved }: { setting: Setting; inf
   );
 }
 
-function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isDemo, onChanged }: {
+function ProposalView({ first, proposal: x, base, manager, vendors, emailConnected, isDemo, onChanged }: {
+  first?: boolean;
   proposal: Proposal; base: string; manager: boolean; vendors: { id: string; name: string }[]; emailConnected: boolean; isDemo: boolean; onChanged: () => void;
 }) {
   const [skip, setSkip] = useState<string[]>([]);
@@ -758,7 +760,7 @@ function ProposalView({ proposal: x, base, manager, vendors, emailConnected, isD
           )}
           <label className="small">Note for the audit trail (optional)<input maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder={x.agent === 'cash' ? 'Why now, or why not' : 'Anything the team should know'} /></label>
           <div className="row-actions">
-            <button className="primary" disabled={busy.busy || (x.agent !== 'cash' && skip.length === x.items.length)} onClick={(e) => decide(true, e.currentTarget)}>
+            <button className={first ? 'primary' : ''} disabled={busy.busy || (x.agent !== 'cash' && skip.length === x.items.length)} onClick={(e) => decide(true, e.currentTarget)}>
               {x.agent === 'collections' ? (emailConnected && !isDemo ? 'Approve and send' : 'Approve') : x.agent === 'purchasing' ? 'Approve and make orders' : x.agent === 'banking' ? 'Approve and match' : x.agent === 'triage' ? 'Approve and update tickets' : x.agent === 'bills' ? 'Approve and create draft bills' : x.agent === 'expenses' ? 'Approve these claims' : x.agent === 'payroll' ? 'Approve clean pay runs' : x.agent === 'credit' ? 'Invoice orders within credit' : x.agent === 'stock' ? 'Approve and move stock' : x.agent === 'chase' ? 'Record these chases' : x.agent === 'renewals' ? 'Approve these decisions' : x.agent === 'quotes' ? 'Log these follow-ups' : x.agent === 'season' ? 'Make purchase requests' : x.agent === 'ship' ? 'Note these delays' : x.agent === 'winback' ? 'Log these check-ins' : x.agent === 'margin' ? 'Fix these leaks' : x.agent === 'billcheck' ? 'Hold these bills' : x.agent === 'prepay' ? 'Log these reminders' : x.agent === 'markdown' ? 'Lower these prices' : x.agent === 'payready' ? 'Approve clean hours' : x.agent === 'cashwatch' ? 'Chase and delay' : x.agent === 'close' ? 'Accept the checklist' : isRegistry(x.agent) ? 'Add to my to-do list' : 'Approve'}
             </button>
             <button disabled={busy.busy} onClick={() => decide(false)}>Turn down</button>

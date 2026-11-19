@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
 import { store } from '@/lib/ui';
@@ -64,6 +65,7 @@ export default function BusinessPulse({ tenant }: { tenant: string }) {
   const [error, setError] = useState('');
   const [ms, setMs] = useState<number | null>(null);
   const words = wordsOf(useIndustry(tenant));
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!tenant) return;
@@ -75,7 +77,7 @@ export default function BusinessPulse({ tenant }: { tenant: string }) {
       .then((p) => { if (!live) return; setPulse(p); setMs(Math.round(performance.now() - t0)); setError(''); store.set(key, p); })
       .catch((err) => { if (live) setError(err.message); });
     return () => { live = false; };
-  }, [tenant]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [tenant, attempt]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const tiles = useMemo<Tile[]>(() => {
     if (!pulse) return [];
@@ -99,17 +101,17 @@ export default function BusinessPulse({ tenant }: { tenant: string }) {
     return list;
   }, [pulse, words.customers]);
 
-  if (!pulse && error) return null;
+  if (!pulse && error) return <ErrorNotice title="Your business pulse didn’t load" message={error} onRetry={() => { setError(''); setAttempt((n) => n + 1); }} />;
   return (
     <section className={styles.pulse} aria-labelledby="pulse-title" aria-busy={!pulse}>
-      <h2 id="pulse-title" className={styles.headline}>
+      <h2 id="pulse-title" className={styles.headline} aria-live="polite">
         {pulse ? headline(pulse, (n) => compactMoney(n || 0, pulse.currency), words.customer.toLowerCase()) : 'Reading your business…'}
       </h2>
       <div className={styles.tiles}>
         {pulse
           ? tiles.map((t) => (
             <Link key={t.key} href={t.href} className={`${styles.tile} ${t.tone ? styles[t.tone] : ''}`}>
-              <span className={styles.label}>{t.label}</span>
+              <span className={styles.label}>{t.label}{t.tone === 'bad' ? <span className="sr-only"> (needs attention)</span> : t.tone === 'warn' ? <span className="sr-only"> (worth a look)</span> : null}</span>
               <span className={styles.value}>{t.value}</span>
               {t.spark && <Spark values={t.spark} />}
               <span className={styles.note}>{t.note}</span>

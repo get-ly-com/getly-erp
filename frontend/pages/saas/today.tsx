@@ -10,6 +10,8 @@ import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
+import b from '@/styles/brain.module.css';
 import { toast } from '@/components/Toast';
 import { money, today } from '@/lib/api';
 import { cachedGet, forget } from '@/lib/cache';
@@ -87,7 +89,8 @@ function TodayPage() {
       <header className="today-head">
         <p className="eyebrow">{dateLine || ' '}</p>
         <h1 className="greeting">{greeting}{name ? `, ${name}` : ''}</h1>
-        <button type="button" className={`small always ${focus ? 'primary' : 'ghost'}`} aria-pressed={focus} onClick={toggleFocus}
+        <NeedsYou feed={feed} inbox={inbox} marks={marks} tenant={tenant} />
+        <button type="button" className={`small always ${b.touch} ${focus ? 'primary' : 'ghost'}`} aria-pressed={focus} onClick={toggleFocus}
           title="Show only the three things that matter most" style={{ marginTop: 8 }}>
           <Icon name="star" size={14} /> {focus ? 'Focus on: top 3 only' : 'Focus'}
         </button>
@@ -119,6 +122,27 @@ function TodayPage() {
       </>
       )}
     </div>
+  );
+}
+
+// The answer above the fold: how many decisions and jobs are waiting, and the oldest decision
+function NeedsYou({ feed, inbox, marks, tenant }: { feed: Source<Feed>; inbox: Inbox; marks: Marks; tenant: string }) {
+  if (feed.state === 'loading' || inbox.state === 'loading') return <Skeleton width={260} height={16} style={{ marginTop: 6 }} />;
+  const done = tenant ? store.get<string[]>(doneKey(tenant, today()), []) : [];
+  const decisions = (inbox.data?.items || []).filter((item) => !marks.isSnoozed(item.key));
+  const jobs = (feed.data?.actions || []).filter((action) => !done.includes(action.id) && !marks.isSnoozed(`todo:${action.id}`));
+  const oldest = decisions.reduce<Approval | null>((old, item) => (!old || (item.since && item.since < old.since) ? item : old), null);
+  const oldestDays = oldest?.since ? Math.floor((Date.now() - new Date(oldest.since).getTime()) / 86400000) : 0;
+  const parts = [decisions.length ? plural(decisions.length, 'decision') : '', jobs.length ? plural(jobs.length, 'job') : ''].filter(Boolean);
+  return (
+    <p className="today-needs" aria-live="polite" style={{ margin: '4px 0 0', fontSize: 'var(--text-lg)', fontWeight: 550 }}>
+      {parts.length ? `${parts.join(' and ')} need${parts.length === 1 && (decisions.length || jobs.length) === 1 ? 's' : ''} you today.` : 'Nothing needs you right now.'}
+      {oldest && oldestDays >= 2 && (
+        <span className="muted" style={{ fontWeight: 400, fontSize: 'var(--text-sm)', display: 'block' }}>
+          <Icon name="clock" size={13} /> Oldest waiting: {oldest.title}, {oldestDays} days. <Link href={oldest.link}>Decide now</Link>
+        </span>
+      )}
+    </p>
   );
 }
 
@@ -227,10 +251,14 @@ function ToDo({ feed, tenant, setup, marks }: { feed: Source<Feed>; tenant: stri
   };
 
   const rows = todoRows(feed, setup);
-  const open = marks.arrange(rows.filter((row) => !done.includes(row.id)), (row) => `todo:${row.id}`);
+  const allOpen = marks.arrange(rows.filter((row) => !done.includes(row.id)), (row) => `todo:${row.id}`);
+  const [kind, setKind] = useState('all');
+  const kinds = Array.from(new Set(allOpen.map((row) => row.kind)));
+  const filter = kinds.includes(kind) ? kind : 'all';
+  const open = filter === 'all' ? allOpen : allOpen.filter((row) => row.kind === filter);
   const snoozedCount = rows.filter((row) => !done.includes(row.id) && marks.isSnoozed(`todo:${row.id}`)).length;
   const ready = feed.state !== 'loading';
-  const caughtUp = ready && feed.state === 'ok' && !feed.data?.note && open.length === 0;
+  const caughtUp = ready && feed.state === 'ok' && !feed.data?.note && allOpen.length === 0;
 
   // A small celebration the first time each day that everything is clear
   useEffect(() => {
@@ -265,8 +293,22 @@ function ToDo({ feed, tenant, setup, marks }: { feed: Source<Feed>; tenant: stri
           <h2 id="todo-title">To do</h2>
           <p className="muted">Things across your apps that need you, most urgent first.</p>
         </div>
-        {ready && open.length > 0 && <span className="count-pill">{open.length}</span>}
+        {ready && allOpen.length > 0 && <span className="count-pill" aria-label={`${allOpen.length} open`}>{allOpen.length}</span>}
       </div>
+
+      {ready && kinds.length > 1 && kinds.length <= 4 && (
+        <Segmented size="sm" label="Show to-dos for" value={filter} onChange={setKind}
+          options={[{ value: 'all', label: `All (${allOpen.length})` },
+            ...kinds.map((k) => ({ value: k, label: `${KIND_LABELS[k] || 'Other'} (${allOpen.filter((row) => row.kind === k).length})` }))]} />
+      )}
+      {ready && kinds.length > 4 && (
+        <label className="small" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>Show
+          <select value={filter} onChange={(e) => setKind(e.target.value)} className={b.touch} style={{ width: 'auto' }}>
+            <option value="all">All ({allOpen.length})</option>
+            {kinds.map((k) => <option key={k} value={k}>{KIND_LABELS[k] || 'Other'} ({allOpen.filter((row) => row.kind === k).length})</option>)}
+          </select>
+        </label>
+      )}
 
       {!ready && (
         <div className="todo-list" aria-busy="true">
@@ -288,7 +330,7 @@ function ToDo({ feed, tenant, setup, marks }: { feed: Source<Feed>; tenant: stri
             const ticking = checking.includes(row.id);
             return (
               <li key={row.id} className={`todo-row ${ticking ? 'is-checking' : ''}`}>
-                <button type="button" className="todo-check always" aria-label={`Mark "${row.title}" as done for today`} onClick={() => check(row)} disabled={ticking}>
+                <button type="button" className={`todo-check always ${b.touch}`} aria-label={`Mark "${row.title}" as done for today`} onClick={() => check(row)} disabled={ticking}>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M7.5 12.5l3 3 6-6.5" /></svg>
                 </button>
                 <span className="todo-icon" aria-hidden="true"><Icon name={KIND_ICONS[row.kind] || 'sparkle'} size={16} /></span>
@@ -298,7 +340,7 @@ function ToDo({ feed, tenant, setup, marks }: { feed: Source<Feed>; tenant: stri
                 </Link>
                 <span className="todo-meta">
                   <ItemControls itemKey={`todo:${row.id}`} title={row.title} marks={marks} />
-                  <span className="chip" title={KIND_LABELS[row.kind]}>{row.minutes === 1 ? '1 minute' : `${row.minutes} minutes`}</span>
+                  <span className="chip" title={KIND_LABELS[row.kind]} aria-label={`About ${row.minutes === 1 ? '1 minute' : `${row.minutes} minutes`}`}>{row.minutes === 1 ? '1 minute' : `${row.minutes} minutes`}</span>
                   <Link href={row.link} className="button ghost small todo-go">{row.linkLabel}<Icon name="arrow-right" size={14} /></Link>
                 </span>
               </li>
@@ -420,12 +462,12 @@ function ItemControls({ itemKey, title, marks }: { itemKey: string; title: strin
   const pinned = marks.isPinned(itemKey);
   return (
     <>
-      <button type="button" className="ghost small always" aria-pressed={pinned}
+      <button type="button" className={`ghost small always ${b.touch}`} aria-pressed={pinned}
         aria-label={pinned ? `Unpin "${title}"` : `Pin "${title}" to the top`} title={pinned ? 'Unpin' : 'Pin to top'}
         onClick={() => marks.pin(itemKey, !pinned)} style={pinned ? { color: 'var(--accent)' } : undefined}>
         <Icon name="star" size={14} />
       </button>
-      <select aria-label={`Snooze "${title}"`} title="Snooze" value=""
+      <select aria-label={`Snooze "${title}"`} title="Snooze" value="" className={b.touch}
         onChange={(e) => { const option = SNOOZES[Number(e.target.value)]; if (option) marks.snooze(itemKey, option.at(), title); }}
         style={{ width: 'auto', minWidth: 0, padding: '2px 6px', fontSize: 12 }}>
         <option value="" disabled>Snooze</option>
@@ -439,7 +481,7 @@ function SnoozedNote({ count: n, onShow }: { count: number; onShow: () => void }
   return (
     <p className="muted small" style={{ marginBottom: 0 }}>
       {plural(n, 'item')} snoozed.{' '}
-      <button type="button" className="always" onClick={onShow} style={{ padding: 0, background: 'none', border: 0, color: 'var(--accent)', cursor: 'pointer', font: 'inherit' }}>
+      <button type="button" className={`always ${b.touch}`} onClick={onShow} style={{ padding: 0, background: 'none', border: 0, color: 'var(--accent)', cursor: 'pointer', font: 'inherit' }}>
         Bring {n === 1 ? 'it' : 'them'} back now
       </button>
     </p>
@@ -460,15 +502,17 @@ const APPROVAL_ICONS: Record<string, string> = {
 
 function useInbox(tenant: string): Inbox {
   const [source, setSource] = useState<Inbox>({ data: null, state: 'loading' });
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!tenant) return;
     let current = true;
+    if (attempt) setSource({ data: null, state: 'loading' });
     rpc<any>('core', 'approvals_inbox')
       .then((data) => current && setSource({ data, state: 'ok' }))
       .catch(() => current && setSource({ data: null, state: 'error' }));
     return () => { current = false; };
-  }, [tenant]);
-  return source;
+  }, [tenant, attempt]);
+  return { ...source, retry: () => setAttempt((n) => n + 1) };
 }
 
 const waited = (since: string) => {
@@ -496,6 +540,14 @@ function ApprovalRow({ item, marks }: { item: Approval; marks: Marks }) {
 
 // One place for every decision waiting on you, from every app
 function Approvals({ inbox, marks }: { inbox: Inbox; marks: Marks }) {
+  if (inbox.state === 'error') {
+    return (
+      <section className="card todo" aria-labelledby="approvals-title">
+        <h2 id="approvals-title">Waiting for your approval</h2>
+        <ErrorNotice message="We couldn’t check what’s waiting for your approval just now." onRetry={inbox.retry} />
+      </section>
+    );
+  }
   if (inbox.state !== 'ok' || !inbox.data) return null;
   const all = inbox.data.items || [];
   if (all.length === 0) return null;
@@ -651,9 +703,12 @@ function Spark({ values, label }: { values: number[]; label: string }) {
   );
 }
 
-function PerfCard({ title, value, note, href, trend, delta, icon }: {
-  title: string; value: string; note?: string; href: string; trend?: number[]; delta?: ReturnType<typeof change>; icon: string;
+function PerfCard({ title, value, note, href, trend, delta, icon, fmt = count }: {
+  title: string; value: string; note?: string; href: string; trend?: number[]; delta?: ReturnType<typeof change>; icon: string; fmt?: (n: number) => string;
 }) {
+  // The trend in words: what a keyboard or screen-reader user gets instead of the picture
+  const hasTrend = !!trend && trend.length > 1 && trend.some((v) => v !== 0);
+  const trendWords = hasTrend ? `12-month high ${fmt(Math.max(...trend!))}, last month ${fmt(trend![trend!.length - 2])}` : '';
   return (
     <Link href={href} className="perf-card">
       <span className="perf-icon" aria-hidden="true"><Icon name={icon} size={16} /></span>
@@ -667,8 +722,9 @@ function PerfCard({ title, value, note, href, trend, delta, icon }: {
             {note && <span>{note}</span>}
           </span>
         )}
+        {trendWords && <span className="perf-note muted">{trendWords}</span>}
       </span>
-      {trend && <Spark values={trend} label={`${title} over the last 12 months`} />}
+      {hasTrend && <Spark values={trend!} label={`${title} by month, oldest first: ${trend!.map(fmt).join(', ')}`} />}
       <Icon name="chevron-right" size={16} className="perf-chevron" />
     </Link>
   );
@@ -691,7 +747,7 @@ function Performance({ dashboard, away }: { dashboard: Source<any>; away: Source
             title="Invoiced this month" icon="invoice" href="/saas/analytics"
             value={money(data.current.revenue, data.currency)}
             delta={change(data.current.revenue, data.previous.revenue)} note="vs last month"
-            trend={trend('revenue')}
+            trend={trend('revenue')} fmt={(n) => compactMoney(n, data.currency)}
           />
           <PerfCard
             title="Money owed to you" icon="money" href="/saas/accounting/follow-ups"
@@ -704,7 +760,7 @@ function Performance({ dashboard, away }: { dashboard: Source<any>; away: Source
             title="Open pipeline" icon="deal" href="/saas/crm/pipeline"
             value={money(data.pipeline.value, data.currency)}
             note={`${money(data.pipeline.weighted, data.currency)} likely to close`}
-            trend={trend('won_value')}
+            trend={trend('won_value')} fmt={(n) => compactMoney(n, data.currency)}
           />
           {data.marketing?.upcoming && (
             <PerfCard
