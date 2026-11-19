@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "country": "BT",
+  "name": "Bhutan",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "BTN",
+    "languages": [
+      "dz",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "07-01",
+    "week_start": "sunday",
+    "timezone": "Asia/Thimphu"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": null,
+    "local_book_needed": null
+  },
+  "coa": [
+    {
+      "code": "1010",
+      "name": "Cash and bank balances",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1020",
+      "name": "Fixed deposits (short-term)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Other receivables and prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1160",
+      "name": "Input GST receivable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1300",
+      "name": "Inventories",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1590",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2010",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2050",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2060",
+      "name": "Salaries and wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2070",
+      "name": "Provident fund and social security payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2100",
+      "name": "Output GST payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2150",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2200",
+      "name": "Short-term bank borrowings",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2250",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2400",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Employee end-of-service provision",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Administrative and other operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "GST",
+      "name": "Goods and Services Tax",
+      "kind": "gst",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "resident_contractor_payments",
+      "rate": null,
+      "note": "Rate not verified"
+    },
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Rate not verified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "Not verified; Bhutan corporate income tax rates by entity type to be confirmed with Department of Revenue and Customs"
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Provident Fund (Royal Government of Bhutan / RICBL-managed, to verify)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-02-17",
+      "name": "Losar"
+    },
+    {
+      "date": "2027-12-17",
+      "name": "National Day"
+    }
+  ],
+  "banking": {
+    "iban": false,
+    "payment_file_formats": []
+  },
+  "sources": [
+    "https://www.mof.gov.bt",
+    "https://www.tax.gov.bt",
+    "https://www.rma.org.bt"
+  ],
+  "verify_notes": [
+    "GST: Bhutan introduced GST effective 1 April 2023 at 50% of standard rate? Standard rate, reduced rates and exemptions were NOT verified; all rates left null.",
+    "Tax code and name 'GST' assumed; confirm current legislation (Goods and Services Tax Act 2024 / Bhutan Revenue Act).",
+    "Corporate income tax rates, thresholds and withholding rates not verified; left null.",
+    "Payroll: provident fund (employer/employee %) and end-of-service rules not verified; left null.",
+    "E-invoicing mandate status unknown; no system/format identified.",
+    "Holidays: only Losar (lunar-based, 2027-02-17 is unverified) and National Day (2027-12-17, fixed) listed; Losar date must be confirmed via official calendar before use. Other fixed-date holidays (e.g., Coronation/Birthday of the King, Teachers' Day) not verified.",
+    "Fiscal year start 07-01 assumed (Bhutan government fiscal year July–June); verify for private companies.",
+    "Chart of accounts is an illustrative starter based on IFRS-for-SMEs structure, not confirmed against the official Bhutan statutory chart; banking formats and IBAN usage unverified (IBAN set false as unknown)."
+  ]
+}

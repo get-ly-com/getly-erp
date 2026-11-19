@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "country": "MG",
+  "name": "Madagascar",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "MGA",
+    "languages": [
+      "mg",
+      "fr"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Indian/Antananarivo"
+  },
+  "gaap": {
+    "framework": "PCG (Plan Comptable Général, OHADA-style local GAAP)",
+    "ifrs_status": null,
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "512",
+      "name": "Banks",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "530",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "411",
+      "name": "Trade receivables (clients)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "416",
+      "name": "Doubtful receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "445",
+      "name": "VAT recoverable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "486",
+      "name": "Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "311",
+      "name": "Merchandise inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "312",
+      "name": "Raw materials inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "213",
+      "name": "Buildings",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "218",
+      "name": "Other tangible fixed assets",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "280",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "201",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "401",
+      "name": "Trade payables (suppliers)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "428",
+      "name": "Accrued liabilities",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "421",
+      "name": "Payroll payable (salaries)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "431",
+      "name": "Social security payable (CNaPS/OSTIE)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "4457",
+      "name": "VAT collected (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "444",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "519",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "269",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "164",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "151",
+      "name": "Provisions for risks and charges (incl. end-of-service)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "101",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "106",
+      "name": "Reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "120",
+      "name": "Retained earnings (profit carried forward)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "701",
+      "name": "Sales of goods",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "706",
+      "name": "Services revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "771",
+      "name": "Interest and financial income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "607",
+      "name": "Purchases of goods (cost of sales)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "621",
+      "name": "Subcontracting and external services",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "631",
+      "name": "Taxes and duties (other than income tax)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "641",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "645",
+      "name": "Social security charges (employer)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "604",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "676",
+      "name": "Foreign exchange losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "661",
+      "name": "Interest expense",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "891",
+      "name": "Corporate income tax expense (IRSA)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TVA",
+      "name": "Taxe sur la Valeur Ajoutée (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 20,
+          "from": "2026-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "reverse_charge_b2b": null,
+      "filing_frequency": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Unverified"
+    },
+    {
+      "service": "dividends",
+      "rate": null,
+      "note": "Unverified"
+    },
+    {
+      "service": "interest",
+      "rate": null,
+      "note": "Unverified"
+    },
+    {
+      "service": "management_or_professional_fees",
+      "rate": null,
+      "note": "Unverified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "IRSA (impôt sur le revenu des sociétés); standard rate believed 20% but unverified; reduced/special regimes exist and are not captured"
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller NIF and STAT number",
+    "buyer NIF for B2B",
+    "invoice date and sequential number",
+    "VAT rate and amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "CNaPS (pension and family benefits)",
+        "employer_pct": null,
+        "employee_pct": null
+      },
+      {
+        "name": "OSTIE (health, employer-funded)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "IRSA progressive scale on salaries; brackets not captured"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-03-29",
+      "name": "Martyrs' Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-06-26",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Assumption Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.impots.mg",
+    "https://www.cnaps.mg",
+    "https://www.bfm.mg"
+  ],
+  "verify_notes": [
+    "VAT standard rate 20% from 2026-01-01 is unverified; confirm against the current Finance Act. Reduced/zero/exempt rates and their scope are not captured.",
+    "No registration threshold, filing frequency, or reverse-charge rule captured.",
+    "Corporate income tax rate (believed 20%) and threshold are unverified; special regimes not captured.",
+    "Withholding rates all unknown; no rates entered.",
+    "CNaPS/OSTIE contribution rates and end-of-service rules unknown; IRSA brackets not captured.",
+    "Holidays: fixed-date only; Madagascar also observes lunar-based holidays (Easter Monday, Ascension, Whit Monday, Assumption of Mary is fixed) and Mid-year/Independence dates should be verified for 2027 official decrees. Lunar holidays omitted.",
+    "E-invoicing mandate status unknown; no system or format identified.",
+    "Chart of accounts uses PCG-style codes from memory; verify against the current plan comptable and the mapping to IFRS codes."
+  ]
+}
