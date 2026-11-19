@@ -10,6 +10,7 @@ import { rpc } from '@/lib/db';
 import { RULE_KIND, cur, day, errorText, pct } from '@/lib/revenue';
 import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/revenue.module.css';
+import styles from '@/styles/crm.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
 
 export default function Pricing() {
@@ -92,6 +93,12 @@ function PricingApp() {
     <div className="stack">
       <CrmNav />
       {head}
+      {data.approvals.length > 0 && tab !== 'approvals' && (
+        <div className={styles.attention} role="note">
+          <span className="grow"><strong>{data.approvals.length} {data.approvals.length === 1 ? 'quote is' : 'quotes are'} waiting for a discount decision.</strong> The customer can't get the quote until someone decides.</span>
+          <button type="button" onClick={() => setTab('approvals' as any)}>Review now</button>
+        </div>
+      )}
       <div className="tabs" role="tablist">
         {TABS.map((t) => (
           <button key={t.key} role="tab" aria-selected={tab === t.key} className={tab === t.key ? 'active' : ''} onClick={() => setTab(t.key)}>
@@ -131,8 +138,8 @@ function PricingApp() {
                 {canEdit && (
                   <div className="row-actions">
                     <button className="small" onClick={() => setEditing({ kind: 'entry', row: { price_book_id: book.id } })}>Add price</button>
-                    <button className="small" onClick={() => setEditing({ kind: 'book', row: book })}>Edit</button>
-                    <button className="small danger" disabled={busy} onClick={() => remove('delete_price_book', book.id, book.name)}>Delete</button>
+                    <button className="small" aria-label={`Edit ${book.name}`} onClick={() => setEditing({ kind: 'book', row: book })}>Edit</button>
+                    <button className="small danger" disabled={busy} aria-label={`Delete ${book.name}`} onClick={() => remove('delete_price_book', book.id, book.name)}>Delete</button>
                   </div>
                 )}
               </div>
@@ -148,8 +155,8 @@ function PricingApp() {
                           <td className="num">{cur(e.unit_price, book.currency)}</td>
                           <td className="num">{e.floor_price === null ? <span className="muted">None</span> : cur(e.floor_price, book.currency)}</td>
                           <td>{canEdit && <div className="row-actions">
-                            <button className="small" onClick={() => setEditing({ kind: 'entry', row: { ...e, price_book_id: book.id } })}>Edit</button>
-                            <button className="small danger" disabled={busy} onClick={() => remove('delete_price_entry', e.id, e.name)}>Delete</button>
+                            <button className="small" aria-label={`Edit price for ${e.name}`} onClick={() => setEditing({ kind: 'entry', row: { ...e, price_book_id: book.id } })}>Edit</button>
+                            <button className="small danger" disabled={busy} aria-label={`Delete price for ${e.name}`} onClick={() => remove('delete_price_entry', e.id, e.name)}>Delete</button>
                           </div>}</td>
                         </tr>
                       ))}
@@ -179,8 +186,8 @@ function PricingApp() {
                     <td className="wrap">{rule.kind === 'volume' ? `${Number(rule.min_quantity)} or more` : rule.kind === 'bundle' ? 'All of them on one quote' : rule.group_name ? `Customer in ${rule.group_name}` : 'Every customer'}</td>
                     <td className="num">{pct(rule.discount_percent)}</td>
                     <td>{canEdit && <div className="row-actions">
-                      <button className="small" onClick={() => setEditing({ kind: 'rule', row: rule })}>Edit</button>
-                      <button className="small danger" disabled={busy} onClick={() => remove('delete_pricing_rule', rule.id, rule.name)}>Delete</button>
+                      <button className="small" aria-label={`Edit ${rule.name}`} onClick={() => setEditing({ kind: 'rule', row: rule })}>Edit</button>
+                      <button className="small danger" disabled={busy} aria-label={`Delete ${rule.name}`} onClick={() => remove('delete_pricing_rule', rule.id, rule.name)}>Delete</button>
                     </div>}</td>
                   </tr>
                 ))}
@@ -202,8 +209,8 @@ function PricingApp() {
                     <td className="wrap">{g.customers.map((c) => c.name).join(', ') || <span className="muted">Nobody yet</span>}</td>
                     <td>{data.books.filter((b) => b.group_id === g.id).map((b) => b.name).join(', ') || <span className="muted">Default book</span>}</td>
                     <td>{canEdit && <div className="row-actions">
-                      <button className="small" onClick={() => setEditing({ kind: 'group', row: g })}>Edit</button>
-                      <button className="small danger" disabled={busy} onClick={() => remove('delete_customer_group', g.id, g.name)}>Delete</button>
+                      <button className="small" aria-label={`Edit ${g.name}`} onClick={() => setEditing({ kind: 'group', row: g })}>Edit</button>
+                      <button className="small danger" disabled={busy} aria-label={`Delete ${g.name}`} onClick={() => remove('delete_customer_group', g.id, g.name)}>Delete</button>
                     </div>}</td>
                   </tr>
                 ))}

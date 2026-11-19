@@ -152,11 +152,20 @@ function DealApp() {
             actions={(
               <>
                 <button onClick={() => setEditing(true)}>Edit</button>
-                <button disabled={busy} className="danger ghost" onClick={remove}>Delete</button>
+                <button disabled={busy} className="danger ghost" aria-label={`Delete ${deal.title}`} onClick={remove}>Delete</button>
                 <button className="primary" onClick={() => setQuoting(true)}>New quote</button>
               </>
             )}
           />
+
+          {deal.stage?.kind === 'open' && (!deal.expected_close || deal.expected_close < new Date().toISOString().slice(0, 10)) && (
+            <div className={styles.attention} role="note">
+              <span className="grow">{deal.expected_close
+                ? <><strong>Past its expected close ({formatDate(deal.expected_close)}).</strong> Move it forward, mark it won or lost, or give it a new date so the forecast stays honest.</>
+                : <><strong>No expected close date.</strong> Add one so this deal counts in the forecast.</>}</span>
+              <button type="button" onClick={() => setEditing(true)}>Set the date</button>
+            </div>
+          )}
 
           <div className={styles.stepper} ref={stepper} role="group" aria-label="Stage">
             {stages.map((stage: any, index: number) => {

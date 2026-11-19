@@ -11,6 +11,7 @@ import { api, today } from '@/lib/api';
 import { usePrefill } from '@/lib/prefill';
 import { store } from '@/lib/ui';
 import styles from '@/styles/crm.module.css';
+import Stat from '@/components/ui/Stat';
 import ErrorNotice from '@/components/ErrorNotice';
 
 export default function Activities() {
@@ -121,6 +122,14 @@ function ActivitiesApp() {
           </select>
         </label>
       </div>
+
+      {tab !== 'calendar' && !loading && (
+        <div className="stats">
+          <Stat label="Overdue" value={counts.overdue} tone={counts.overdue ? 'bad' : 'good'} note={counts.overdue ? 'Do or reschedule these first' : 'Nothing late'} />
+          <Stat label="Due today" value={counts.today} tone={counts.today ? 'warn' : undefined} />
+          <Stat label="Coming up" value={counts.later} />
+        </div>
+      )}
 
       {tab !== 'calendar' && counts.overdue > 0 && (
         <div className={styles.attention} role="note">

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import { SkeletonTable, SkeletonText } from '@/components/Skeleton';
 import ErrorNotice from '@/components/ErrorNotice';
 import CrmNav from '@/components/CrmNav';
 import QuoteForm from '@/components/QuoteForm';
@@ -74,6 +75,7 @@ function QuoteApp() {
     <div className="stack">
       <div className="no-print"><CrmNav /></div>
       <div className="no-print"><ErrorNotice message={error} onRetry={() => load()} /></div>
+      {!quote && !error && <div className="no-print" aria-busy="true"><SkeletonText lines={2} /><SkeletonTable rows={4} columns={5} /></div>}
       {quote && (
         <>
           <div className="page-head no-print">

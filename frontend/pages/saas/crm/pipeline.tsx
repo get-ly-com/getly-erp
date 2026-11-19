@@ -183,6 +183,7 @@ function PipelineApp() {
   const staleCount = focusCount('stale');
   const overdueCount = focusCount('overdue');
   const nothingCount = focusCount('nothing');
+  const flaggedCount = openDeals.filter((deal) => ['stale', 'overdue', 'nothing'].some((focus) => matches(deal, focus))).length;
   const filtered = Boolean(filters.search || filters.owner || filters.tag || filters.focus || (view === 'list' && filters.status !== 'open'));
   const clearFilters = () => setFilters({ search: '', owner: '', tag: '', focus: '', status: 'open' });
   const bulkStages = pipelines.flatMap((row) => [...row.stages].sort((a: any, b: any) => a.position - b.position)
@@ -245,7 +246,7 @@ function PipelineApp() {
             { value: 'nothing', label: `Nothing planned ${nothingCount}` }
           ]} />
           <span className={styles.resultCount} aria-live="polite">
-            {staleCount + overdueCount + nothingCount === 0 ? 'Every open deal has a next step on time.' : `${plural(staleCount + overdueCount + nothingCount, 'flag')} on open deals.`}
+            {flaggedCount === 0 ? 'Every open deal has a next step on time.' : `${plural(flaggedCount, 'open deal')} need${flaggedCount === 1 ? 's' : ''} attention.`}
             {filtered && <> · <button type="button" className="link" onClick={clearFilters}>Clear filters</button></>}
           </span>
         </div>

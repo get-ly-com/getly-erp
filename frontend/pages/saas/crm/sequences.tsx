@@ -11,6 +11,8 @@ import { toast } from '@/components/Toast';
 import { api, formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import Stat from '@/components/ui/Stat';
+import styles from '@/styles/crm.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
 
 type Step = { kind: 'email' | 'task' | 'wait'; task_kind?: string; template_id?: string; subject?: string; body?: string; wait_days?: number | string };
@@ -116,9 +118,22 @@ function SequencesApp() {
 
       {sequences && (
         <>
+          {sequences.length > 0 && (
+            <div className="stats">
+              <Stat label="Emails ready to send" value={outbox.length} tone={outbox.length ? 'warn' : 'good'} note={outbox.length ? 'Waiting for you below' : 'Nothing waiting'} />
+              <Stat label="People active" value={sequences.reduce((sum, seq) => sum + Number(seq.active_count || 0), 0)} note={`in ${sequences.filter((seq) => seq.active).length} running ${sequences.filter((seq) => seq.active).length === 1 ? 'sequence' : 'sequences'}`} />
+              <Stat label="Finished" value={sequences.reduce((sum, seq) => sum + Number(seq.finished || 0), 0)} />
+            </div>
+          )}
+          {outbox.length > 0 && (
+            <div className={styles.attention} role="note">
+              <span className="grow"><strong>{outbox.length} {outbox.length === 1 ? 'email is' : 'emails are'} ready.</strong> Send or skip them so each sequence keeps moving.</span>
+              <a className="button" href="#outbox-title">Go to emails</a>
+            </div>
+          )}
           <div className="card table-wrap" aria-live="polite">
             <table>
-              <thead><tr><th>Sequence</th><th>Steps</th><th className="num">Enrolled</th><th className="num">Active</th><th className="num">Finished</th><th className="num">Stopped</th><th /></tr></thead>
+              <thead><tr><th>Sequence</th><th className={styles.hideSm}>Steps</th><th className={`num ${styles.hideSm}`}>Enrolled</th><th className="num">Active</th><th className={`num ${styles.hideSm}`}>Finished</th><th className={`num ${styles.hideSm}`}>Stopped</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {sequences.length === 0 && (
                   <tr><td colSpan={7}><EmptyState compact icon="sparkle" title="No sequences yet" line="Line up a few emails and calls once, then add people and let it run."
@@ -127,15 +142,15 @@ function SequencesApp() {
                 {sequences.map((seq) => (
                   <tr key={seq.id} {...rowOpener(() => setOpenId(seq.id))} aria-label={`Open sequence ${seq.name}`}>
                     <td className="wrap">{seq.name}{!seq.active && <span className="badge"> off</span>}{seq.description && <div className="muted">{seq.description}</div>}</td>
-                    <td className="wrap muted">{seq.steps.map((s: Step) => stepLine(s, templates)).join(' → ')}</td>
-                    <td className="num">{seq.enrolled}</td>
+                    <td className={`wrap muted ${styles.hideSm}`}>{seq.steps.map((s: Step) => stepLine(s, templates)).join(' → ')}</td>
+                    <td className={`num ${styles.hideSm}`}>{seq.enrolled}</td>
                     <td className="num">{seq.active_count}</td>
-                    <td className="num">{seq.finished}</td>
-                    <td className="num">{seq.stopped}</td>
+                    <td className={`num ${styles.hideSm}`}>{seq.finished}</td>
+                    <td className={`num ${styles.hideSm}`}>{seq.stopped}</td>
                     <td>
                       <div className="row-actions">
-                        <button disabled={!seq.active} onClick={() => setEnrolling(seq)}>Add people</button>
-                        <button onClick={() => setEditing(seq)}>Edit</button>
+                        <button disabled={!seq.active} aria-label={`Add people to ${seq.name}`} onClick={() => setEnrolling(seq)}>Add people</button>
+                        <button aria-label={`Edit ${seq.name}`} onClick={() => setEditing(seq)}>Edit</button>
                       </div>
                     </td>
                   </tr>
@@ -146,7 +161,7 @@ function SequencesApp() {
 
           {outbox.length > 0 && (
             <div className="card table-wrap">
-              <h2>Emails ready to send</h2>
+              <h2 id="outbox-title">Emails ready to send</h2>
               {!canSend && <p className="muted">{emailStatus?.configured ? 'You have reached today’s email limit. These will wait until tomorrow.' : 'Email sending isn’t set up yet, so these wait here. You can also find them in Activities.'}</p>}
               <table>
                 <thead><tr><th>To</th><th>Subject</th><th>Sequence</th><th /></tr></thead>
@@ -196,7 +211,7 @@ function SequencesApp() {
                         {row.status === 'active' && <button disabled={busy} onClick={() => act(row, 'pause')}>Pause</button>}
                         {row.status === 'paused' && <button disabled={busy} onClick={() => act(row, 'resume')}>Resume</button>}
                         {(row.status === 'active' || row.status === 'paused') && <button disabled={busy} onClick={() => act(row, 'replied')}>Replied</button>}
-                        <button disabled={busy} className="danger" onClick={() => act(row, 'remove')}>Remove</button>
+                        <button disabled={busy} className="danger" aria-label={`Remove ${row.contact_name} from ${row.sequence_name}`} onClick={() => act(row, 'remove')}>Remove</button>
                       </div>
                     </td>
                   </tr>
@@ -333,9 +348,9 @@ function SequenceForm({ initial, templates, onClose, onSaved }: { initial: any; 
               <label>Days<input required type="number" min="1" max="365" value={step.wait_days ?? ''} onChange={(e) => setStep(index, { wait_days: e.target.value })} /></label>
             )}
             <div className="row-actions">
-              <button type="button" aria-label="Move up" disabled={index === 0} onClick={() => move(index, -1)}>↑</button>
-              <button type="button" aria-label="Move down" disabled={index === steps.length - 1} onClick={() => move(index, 1)}>↓</button>
-              <button type="button" aria-label="Remove step" disabled={steps.length === 1} onClick={() => setSteps(steps.filter((_, i) => i !== index))}>×</button>
+              <button type="button" aria-label={`Move step ${index + 1} up`} disabled={index === 0} onClick={() => move(index, -1)}>↑</button>
+              <button type="button" aria-label={`Move step ${index + 1} down`} disabled={index === steps.length - 1} onClick={() => move(index, 1)}>↓</button>
+              <button type="button" aria-label={`Remove step ${index + 1}`} disabled={steps.length === 1} onClick={() => setSteps(steps.filter((_, i) => i !== index))}>×</button>
             </div>
           </div>
         ))}

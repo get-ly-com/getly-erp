@@ -11,6 +11,8 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import Stat from '@/components/ui/Stat';
+import styles from '@/styles/crm.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
 
 const ACTION_NAMES: Record<string, string> = { task: 'Task', alert: 'Alert', assign: 'Assign' };
@@ -78,7 +80,7 @@ function AutomationApp() {
       <div className="page-head">
         <h1>Automation</h1>
         <div className="row-actions">
-          <button disabled={busy} onClick={runNow}>Check now</button>
+          <button disabled={busy} aria-busy={busy || undefined} onClick={runNow}>{busy ? 'Checking…' : 'Check now'}</button>
           <button className="primary" onClick={() => setEditing(blankRule)}>New rule</button>
         </div>
       </div>
@@ -91,6 +93,24 @@ function AutomationApp() {
 
       {data && (
         <>
+          {data.rules.length > 0 && (() => {
+            const failing = data.rules.filter((rule: any) => Number(rule.failed_30) > 0);
+            const broken = data.rules.filter((rule: any) => rule.event === 'deal_stage' && !rule.stage_id);
+            return (
+              <>
+                <div className="stats">
+                  <Stat label="Rules on" value={data.rules.filter((rule: any) => rule.enabled).length} note={`of ${data.rules.length}`} />
+                  <Stat label="Runs, 30 days" value={data.rules.reduce((sum: number, rule: any) => sum + Number(rule.runs_30 || 0), 0)} />
+                  <Stat label="Rules with failures" value={failing.length + broken.length} tone={failing.length + broken.length ? 'bad' : 'good'} note={failing.length + broken.length ? 'Open them to see why' : 'All running cleanly'} />
+                </div>
+                {(failing.length > 0 || broken.length > 0) && (
+                  <div className={styles.attention} role="note">
+                    <span className="grow"><strong>Check {[...failing, ...broken].map((rule: any) => rule.name).filter((v: string, i: number, a: string[]) => a.indexOf(v) === i).join(', ')}.</strong> {failing.length > 0 && 'Some runs failed in the last 30 days. '}{broken.length > 0 && 'A stage these rules watch was deleted.'}</span>
+                  </div>
+                )}
+              </>
+            );
+          })()}
           <div className="card stack">
             <h2>Start from an example</h2>
             <Starters onChoose={setEditing} />
@@ -98,7 +118,7 @@ function AutomationApp() {
 
           <div className="card table-wrap" aria-live="polite">
             <table>
-              <thead><tr><th>Rule</th><th>When</th><th>Does</th><th>Last ran</th><th className="num">30 days</th><th /></tr></thead>
+              <thead><tr><th>Rule</th><th className={styles.hideSm}>When</th><th className={styles.hideSm}>Does</th><th className={styles.hideSm}>Last ran</th><th className="num">30 days</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {data.rules.length === 0 && (
                   <tr><td colSpan={6}><EmptyState compact icon="sparkle" title="No rules yet" line="Pick an example above, or make your own, and the busywork does itself."
@@ -107,18 +127,18 @@ function AutomationApp() {
                 {data.rules.map((rule: any) => (
                   <tr key={rule.id} {...rowOpener(() => setOpenId(rule.id))} aria-label={`Open rule ${rule.name}`}>
                     <td className="wrap">{rule.name}{!rule.enabled && <span className="badge"> off</span>}</td>
-                    <td className="wrap">
+                    <td className={`wrap ${styles.hideSm}`}>
                       {eventFor(rule.event)?.name}
                       {rule.event === 'deal_stage' && !rule.stage_id && <span className="late"> (its stage was deleted)</span>}
                     </td>
-                    <td className="wrap">{Array.from(new Set(rule.actions.map((action: any) => ACTION_NAMES[action.type]))).join(', ')}{rule.conditions && <span className="badge"> {rule.else_actions?.length ? 'if / otherwise' : 'with conditions'}</span>}</td>
-                    <td>{rule.last_run ? formatDate(rule.last_run) : 'Not yet'}</td>
+                    <td className={`wrap ${styles.hideSm}`}>{Array.from(new Set(rule.actions.map((action: any) => ACTION_NAMES[action.type]))).join(', ')}{rule.conditions && <span className="badge"> {rule.else_actions?.length ? 'if / otherwise' : 'with conditions'}</span>}</td>
+                    <td className={styles.hideSm}>{rule.last_run ? formatDate(rule.last_run) : 'Not yet'}</td>
                     <td className="num">{rule.runs_30}{Number(rule.failed_30) > 0 && <span className="late"> ({rule.failed_30} failed)</span>}</td>
                     <td>
                       <div className="row-actions">
-                        <button onClick={() => run(() => api.post(`/api/crm/automations/${rule.id}/enabled`, { enabled: !rule.enabled }))}>{rule.enabled ? 'Turn off' : 'Turn on'}</button>
-                        <button onClick={() => setEditing(rule)}>Edit</button>
-                        <button className="danger" onClick={() => remove(rule)}>Delete</button>
+                        <button disabled={busy} aria-label={`${rule.enabled ? 'Turn off' : 'Turn on'} ${rule.name}`} onClick={() => run(() => api.post(`/api/crm/automations/${rule.id}/enabled`, { enabled: !rule.enabled }))}>{rule.enabled ? 'Turn off' : 'Turn on'}</button>
+                        <button aria-label={`Edit ${rule.name}`} onClick={() => setEditing(rule)}>Edit</button>
+                        <button className="danger" disabled={busy} aria-label={`Delete ${rule.name}`} onClick={() => remove(rule)}>Delete</button>
                       </div>
                     </td>
                   </tr>
