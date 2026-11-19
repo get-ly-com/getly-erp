@@ -14,17 +14,6 @@
      "required": true
     },
     {
-     "key": "units",
-     "label": "Units",
-     "type": "number",
-     "required": true
-    },
-    {
-     "key": "trim",
-     "label": "Trim",
-     "type": "text"
-    },
-    {
      "key": "line",
      "label": "Line",
      "type": "select",
@@ -39,6 +28,17 @@
      "label": "Start date",
      "type": "date",
      "required": true
+    },
+    {
+     "key": "units",
+     "label": "Units",
+     "type": "number",
+     "required": true
+    },
+    {
+     "key": "trim",
+     "label": "Trim",
+     "type": "text"
     }
    ],
    "balance": {
@@ -55,7 +55,7 @@
    "fields": [
     {
      "key": "vin",
-     "label": "Vin",
+     "label": "VIN",
      "type": "text",
      "required": true
     },
@@ -66,15 +66,15 @@
      "required": true
     },
     {
-     "key": "engine_number",
-     "label": "Engine number",
-     "type": "text"
-    },
-    {
      "key": "build_sequence",
      "label": "Build sequence",
      "type": "number",
      "required": true
+    },
+    {
+     "key": "engine_number",
+     "label": "Engine number",
+     "type": "text"
     }
    ],
    "balance": {
@@ -91,8 +91,14 @@
    "fields": [
     {
      "key": "vin",
-     "label": "Vin",
+     "label": "VIN",
      "type": "text",
+     "required": true
+    },
+    {
+     "key": "audit_date",
+     "label": "Audit date",
+     "type": "date",
      "required": true
     },
     {
@@ -110,12 +116,6 @@
      "key": "passed",
      "label": "Passed",
      "type": "check"
-    },
-    {
-     "key": "audit_date",
-     "label": "Audit date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -166,12 +166,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "calibration_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "instrument",
      "label": "Instrument",
      "type": "text"
@@ -182,6 +176,17 @@
      "type": "text"
     },
     {
+     "key": "calibration_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
+     "key": "next_due",
+     "label": "Next due",
+     "type": "date"
+    },
+    {
      "key": "deviation",
      "label": "Deviation",
      "type": "number"
@@ -190,11 +195,6 @@
      "key": "passed",
      "label": "Passed",
      "type": "check"
-    },
-    {
-     "key": "next_due",
-     "label": "Next due",
-     "type": "date"
     }
    ],
    "balance": {
@@ -210,19 +210,8 @@
    "photos": true,
    "fields": [
     {
-     "key": "submission_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "supplier",
      "label": "Supplier",
-     "type": "text"
-    },
-    {
-     "key": "part_number",
-     "label": "Part number",
      "type": "text"
     },
     {
@@ -238,9 +227,20 @@
      ]
     },
     {
+     "key": "submission_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "samples",
      "label": "Samples",
      "type": "number"
+    },
+    {
+     "key": "part_number",
+     "label": "Part number",
+     "type": "text"
     },
     {
      "key": "approved",
@@ -261,12 +261,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "line",
      "label": "Line",
      "type": "text"
@@ -281,6 +275,12 @@
       "Lost time",
       "Serious"
      ]
+    },
+    {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "days_lost",
@@ -306,12 +306,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "issue_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "model",
      "label": "Model",
      "type": "text"
@@ -322,14 +316,20 @@
      "type": "text"
     },
     {
-     "key": "certificate_number",
-     "label": "Certificate number",
-     "type": "text"
+     "key": "issue_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "test_cost",
      "label": "Test cost",
      "type": "number"
+    },
+    {
+     "key": "certificate_number",
+     "label": "Certificate number",
+     "type": "text"
     }
    ],
    "balance": {
@@ -345,12 +345,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "claim_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "vin",
      "label": "VIN",
      "type": "text"
@@ -359,6 +353,12 @@
      "key": "component",
      "label": "Component",
      "type": "text"
+    },
+    {
+     "key": "claim_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "claim_cost",
@@ -398,10 +398,9 @@
      "required": true
     },
     {
-     "key": "budget",
-     "label": "Budget",
-     "type": "number",
-     "required": true
+     "key": "lead_date",
+     "label": "Lead date",
+     "type": "date"
     },
     {
      "key": "source",
@@ -411,13 +410,15 @@
       "Walk in",
       "Web",
       "Phone",
-      "Referral"
+      "Referral",
+      "Other"
      ]
     },
     {
-     "key": "lead_date",
-     "label": "Lead date",
-     "type": "date"
+     "key": "budget",
+     "label": "Budget",
+     "type": "number",
+     "required": true
     }
    ],
    "balance": {
@@ -445,6 +446,12 @@
      "required": true
     },
     {
+     "key": "drive_date",
+     "label": "Drive date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "km_driven",
      "label": "Km driven",
      "type": "number",
@@ -454,12 +461,6 @@
      "key": "licence_checked",
      "label": "Licence checked",
      "type": "check"
-    },
-    {
-     "key": "drive_date",
-     "label": "Drive date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -476,7 +477,7 @@
    "fields": [
     {
      "key": "vin",
-     "label": "Vin",
+     "label": "VIN",
      "type": "text",
      "required": true
     },
@@ -523,20 +524,20 @@
     },
     {
      "key": "vin",
-     "label": "Vin",
+     "label": "VIN",
      "type": "text",
-     "required": true
-    },
-    {
-     "key": "checks_done",
-     "label": "Checks done",
-     "type": "number",
      "required": true
     },
     {
      "key": "delivery_date",
      "label": "Delivery date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "checks_done",
+     "label": "Checks done",
+     "type": "number",
      "required": true
     }
    ],
@@ -553,20 +554,15 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "customer",
      "label": "Customer",
      "type": "text"
     },
     {
-     "key": "id_verified",
-     "label": "ID verified",
-     "type": "check"
+     "key": "check_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "deal_value",
@@ -577,6 +573,11 @@
      "key": "cash_amount",
      "label": "Cash amount",
      "type": "number"
+    },
+    {
+     "key": "id_verified",
+     "label": "ID verified",
+     "type": "check"
     }
    ],
    "balance": {
@@ -592,12 +593,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "vin",
      "label": "VIN",
      "type": "text"
@@ -608,14 +603,20 @@
      "type": "text"
     },
     {
-     "key": "outstanding",
-     "label": "Outstanding",
-     "type": "check"
+     "key": "check_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "labour_hours",
-     "label": "Labour hours",
+     "label": "Labour (hours)",
      "type": "number"
+    },
+    {
+     "key": "outstanding",
+     "label": "Outstanding",
+     "type": "check"
     }
    ],
    "balance": {
@@ -646,14 +647,9 @@
     },
     {
      "key": "mileage_km",
-     "label": "Mileage km",
+     "label": "Mileage (km)",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "offer",
-     "label": "Offer",
-     "type": "number"
     },
     {
      "key": "condition",
@@ -665,6 +661,11 @@
       "Fair",
       "Poor"
      ]
+    },
+    {
+     "key": "offer",
+     "label": "Offer",
+     "type": "number"
     }
    ],
    "balance": {
@@ -686,6 +687,11 @@
      "required": true
     },
     {
+     "key": "ready_date",
+     "label": "Ready date",
+     "type": "date"
+    },
+    {
      "key": "recon_cost",
      "label": "Recon cost",
      "type": "number",
@@ -695,11 +701,6 @@
      "key": "tasks",
      "label": "Tasks",
      "type": "longtext"
-    },
-    {
-     "key": "ready_date",
-     "label": "Ready date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -716,7 +717,7 @@
    "fields": [
     {
      "key": "vin",
-     "label": "Vin",
+     "label": "VIN",
      "type": "text",
      "required": true
     },
@@ -785,25 +786,25 @@
    "photos": true,
    "fields": [
     {
+     "key": "customer",
+     "label": "Customer",
+     "type": "text"
+    },
+    {
      "key": "check_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "customer",
-     "label": "Customer",
-     "type": "text"
+     "key": "deal_value",
+     "label": "Deal value",
+     "type": "number"
     },
     {
      "key": "id_verified",
      "label": "ID verified",
      "type": "check"
-    },
-    {
-     "key": "deal_value",
-     "label": "Deal value",
-     "type": "number"
     }
    ],
    "balance": {
@@ -819,12 +820,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "claim_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "vin",
      "label": "VIN",
      "type": "text"
@@ -833,6 +828,12 @@
      "key": "issue",
      "label": "Issue",
      "type": "text"
+    },
+    {
+     "key": "claim_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "cost",
@@ -873,7 +874,7 @@
     },
     {
      "key": "term_months",
-     "label": "Term months",
+     "label": "Term (months)",
      "type": "number",
      "required": true
     },
@@ -884,7 +885,7 @@
     },
     {
      "key": "mileage_allowance_km",
-     "label": "Mileage allowance km",
+     "label": "Mileage allowance (km)",
      "type": "number"
     }
    ],
@@ -913,8 +914,14 @@
      "required": true
     },
     {
+     "key": "inspection_date",
+     "label": "Inspection date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "excess_km",
-     "label": "Excess km",
+     "label": "Excess (km)",
      "type": "number",
      "required": true
     },
@@ -922,12 +929,6 @@
      "key": "damage_charge",
      "label": "Damage charge",
      "type": "number"
-    },
-    {
-     "key": "inspection_date",
-     "label": "Inspection date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -984,6 +985,11 @@
      "required": true
     },
     {
+     "key": "quote_date",
+     "label": "Quote date",
+     "type": "date"
+    },
+    {
      "key": "months_remaining",
      "label": "Months remaining",
      "type": "number",
@@ -993,11 +999,6 @@
      "key": "termination_fee",
      "label": "Termination fee",
      "type": "number"
-    },
-    {
-     "key": "quote_date",
-     "label": "Quote date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -1013,19 +1014,19 @@
    "photos": true,
    "fields": [
     {
+     "key": "contract",
+     "label": "Contract",
+     "type": "text"
+    },
+    {
      "key": "charge_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "contract",
-     "label": "Contract",
-     "type": "text"
-    },
-    {
      "key": "excess_km",
-     "label": "Excess km",
+     "label": "Excess (km)",
      "type": "number"
     },
     {
@@ -1052,12 +1053,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "contract",
      "label": "Contract",
      "type": "text"
@@ -1068,14 +1063,20 @@
      "type": "text"
     },
     {
-     "key": "cover_amount",
-     "label": "Cover amount",
-     "type": "number"
+     "key": "check_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "expiry_date",
      "label": "Expiry",
      "type": "date"
+    },
+    {
+     "key": "cover_amount",
+     "label": "Cover amount",
+     "type": "number"
     }
    ],
    "balance": {
@@ -1105,6 +1106,12 @@
      "required": true
     },
     {
+     "key": "pickup_date",
+     "label": "Pickup date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "days",
      "label": "Days",
      "type": "number",
@@ -1116,14 +1123,8 @@
      "type": "number"
     },
     {
-     "key": "pickup_date",
-     "label": "Pickup date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "deposit",
-     "label": "Deposit",
+     "label": "Deposit amount",
      "type": "number"
     }
    ],
@@ -1159,7 +1160,7 @@
     },
     {
      "key": "odometer_km",
-     "label": "Odometer km",
+     "label": "Odometer (km)",
      "type": "number",
      "required": true
     },
@@ -1188,6 +1189,12 @@
      "required": true
     },
     {
+     "key": "date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "cars_available",
      "label": "Cars available",
      "type": "number",
@@ -1197,12 +1204,6 @@
      "key": "cars_on_rent",
      "label": "Cars on rent",
      "type": "number"
-    },
-    {
-     "key": "date",
-     "label": "Date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -1243,7 +1244,8 @@
       "Speeding",
       "Parking",
       "Toll",
-      "Red light"
+      "Red light",
+      "Other"
      ]
     },
     {
@@ -1265,12 +1267,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "report_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "vehicle",
      "label": "Vehicle",
      "type": "text"
@@ -1281,9 +1277,10 @@
      "type": "text"
     },
     {
-     "key": "damage",
-     "label": "Damage",
-     "type": "longtext"
+     "key": "report_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "repair_cost",
@@ -1294,6 +1291,11 @@
      "key": "charged",
      "label": "Charged to customer",
      "type": "check"
+    },
+    {
+     "key": "damage",
+     "label": "Damage",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -1309,12 +1311,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "driver",
      "label": "Driver",
      "type": "text"
@@ -1323,6 +1319,12 @@
      "key": "licence_number",
      "label": "Licence number",
      "type": "text"
+    },
+    {
+     "key": "check_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "penalty_points",
@@ -1348,20 +1350,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "service_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "vehicle",
      "label": "Vehicle",
      "type": "text"
-    },
-    {
-     "key": "odometer_km",
-     "label": "Odometer km",
-     "type": "number"
     },
     {
      "key": "service_type",
@@ -1371,8 +1362,20 @@
       "Minor",
       "Major",
       "Tyres",
-      "Brakes"
+      "Brakes",
+      "Other"
      ]
+    },
+    {
+     "key": "service_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
+     "key": "odometer_km",
+     "label": "Odometer (km)",
+     "type": "number"
     },
     {
      "key": "cost",
@@ -1401,6 +1404,16 @@
      "required": true
     },
     {
+     "key": "decision",
+     "label": "Decision",
+     "type": "select",
+     "options": [
+      "Pending",
+      "Approved",
+      "Declined"
+     ]
+    },
+    {
      "key": "vehicle_price",
      "label": "Vehicle price",
      "type": "number",
@@ -1413,18 +1426,8 @@
     },
     {
      "key": "term_months",
-     "label": "Term months",
+     "label": "Term (months)",
      "type": "number"
-    },
-    {
-     "key": "decision",
-     "label": "Decision",
-     "type": "select",
-     "options": [
-      "Pending",
-      "Approved",
-      "Declined"
-     ]
     }
    ],
    "balance": {
@@ -1453,7 +1456,7 @@
     },
     {
      "key": "debt_burden_percent",
-     "label": "Debt burden percent",
+     "label": "Debt burden (%)",
      "type": "number"
     },
     {
@@ -1481,26 +1484,26 @@
      "required": true
     },
     {
-     "key": "instalment_amount",
-     "label": "Instalment amount",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "due_date",
      "label": "Due date",
      "type": "date",
      "required": true
     },
     {
-     "key": "paid",
-     "label": "Paid",
-     "type": "check"
+     "key": "instalment_amount",
+     "label": "Instalment amount",
+     "type": "number",
+     "required": true
     },
     {
      "key": "days_overdue",
      "label": "Days overdue",
      "type": "number"
+    },
+    {
+     "key": "paid",
+     "label": "Paid",
+     "type": "check"
     }
    ],
    "balance": {
@@ -1528,6 +1531,11 @@
      "required": true
     },
     {
+     "key": "case_date",
+     "label": "Case date",
+     "type": "date"
+    },
+    {
      "key": "arrears",
      "label": "Arrears",
      "type": "number",
@@ -1537,11 +1545,6 @@
      "key": "recovered",
      "label": "Recovered",
      "type": "check"
-    },
-    {
-     "key": "case_date",
-     "label": "Case date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -1557,15 +1560,20 @@
    "photos": true,
    "fields": [
     {
+     "key": "applicant",
+     "label": "Applicant",
+     "type": "text"
+    },
+    {
      "key": "check_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "applicant",
-     "label": "Applicant",
-     "type": "text"
+     "key": "risk_score",
+     "label": "Risk score",
+     "type": "number"
     },
     {
      "key": "id_verified",
@@ -1576,11 +1584,6 @@
      "key": "pep_screened",
      "label": "PEP screened",
      "type": "check"
-    },
-    {
-     "key": "risk_score",
-     "label": "Risk score",
-     "type": "number"
     }
    ],
    "balance": {
@@ -1597,15 +1600,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "applicant",
+     "label": "Applicant",
+     "type": "text"
+    },
+    {
      "key": "assessment_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "applicant",
-     "label": "Applicant",
-     "type": "text"
     },
     {
      "key": "monthly_income",
@@ -1636,12 +1639,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "complaint_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "customer",
      "label": "Customer",
      "type": "text"
@@ -1654,8 +1651,15 @@
       "Mis-selling",
       "Collections",
       "Charges",
-      "Service"
+      "Service",
+      "Other"
      ]
+    },
+    {
+     "key": "complaint_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "compensation",
@@ -1681,25 +1685,25 @@
    "photos": true,
    "fields": [
     {
+     "key": "vin",
+     "label": "VIN",
+     "type": "text"
+    },
+    {
      "key": "check_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "vin",
-     "label": "VIN",
-     "type": "text"
+     "key": "insurance_expiry",
+     "label": "Insurance expiry",
+     "type": "date"
     },
     {
      "key": "vehicle_value",
      "label": "Vehicle value",
      "type": "number"
-    },
-    {
-     "key": "insurance_expiry",
-     "label": "Insurance expiry",
-     "type": "date"
     },
     {
      "key": "lien_registered",
@@ -1734,8 +1738,14 @@
      "required": true
     },
     {
+     "key": "job_date",
+     "label": "Job date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "labour_hours",
-     "label": "Labour hours",
+     "label": "Labour (hours)",
      "type": "number",
      "required": true
     },
@@ -1743,12 +1753,6 @@
      "key": "complaint",
      "label": "Complaint",
      "type": "longtext"
-    },
-    {
-     "key": "job_date",
-     "label": "Job date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -1776,14 +1780,14 @@
      "required": true
     },
     {
-     "key": "job_card",
-     "label": "Job card",
-     "type": "text"
-    },
-    {
      "key": "unit_cost",
      "label": "Unit cost",
      "type": "number"
+    },
+    {
+     "key": "job_card",
+     "label": "Job card",
+     "type": "text"
     }
    ],
    "balance": {
@@ -1811,6 +1815,11 @@
      "required": true
     },
     {
+     "key": "estimate_date",
+     "label": "Estimate date",
+     "type": "date"
+    },
+    {
      "key": "estimate_amount",
      "label": "Estimate amount",
      "type": "number",
@@ -1820,11 +1829,6 @@
      "key": "approved",
      "label": "Approved",
      "type": "check"
-    },
-    {
-     "key": "estimate_date",
-     "label": "Estimate date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -1846,6 +1850,12 @@
      "required": true
     },
     {
+     "key": "work_date",
+     "label": "Work date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "hours_clocked",
      "label": "Hours clocked",
      "type": "number",
@@ -1855,12 +1865,6 @@
      "key": "hours_billed",
      "label": "Hours billed",
      "type": "number"
-    },
-    {
-     "key": "work_date",
-     "label": "Work date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -1876,20 +1880,15 @@
    "photos": true,
    "fields": [
     {
-     "key": "auth_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "job_card",
      "label": "Job card",
      "type": "text"
     },
     {
-     "key": "work",
-     "label": "Work authorised",
-     "type": "longtext"
+     "key": "auth_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "amount",
@@ -1900,6 +1899,11 @@
      "key": "authorised",
      "label": "Authorised",
      "type": "check"
+    },
+    {
+     "key": "work",
+     "label": "Work authorised",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -1915,10 +1919,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "inspection_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
+     "key": "inspector",
+     "label": "Inspector",
+     "type": "text"
     },
     {
      "key": "equipment",
@@ -1932,9 +1935,10 @@
      ]
     },
     {
-     "key": "inspector",
-     "label": "Inspector",
-     "type": "text"
+     "key": "inspection_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "defects",
@@ -1960,10 +1964,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "collection_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
+     "key": "carrier",
+     "label": "Carrier",
+     "type": "text"
     },
     {
      "key": "waste_type",
@@ -1974,18 +1977,20 @@
       "Batteries",
       "Coolant",
       "Filters",
-      "Brake fluid"
+      "Brake fluid",
+      "Other"
      ]
     },
     {
-     "key": "quantity",
-     "label": "Quantity litres or kg",
-     "type": "number"
+     "key": "collection_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
-     "key": "carrier",
-     "label": "Carrier",
-     "type": "text"
+     "key": "quantity",
+     "label": "Quantity litres or (kg)",
+     "type": "number"
     },
     {
      "key": "transfer_note",
@@ -2006,30 +2011,30 @@
    "photos": true,
    "fields": [
     {
+     "key": "original_job",
+     "label": "Original job",
+     "type": "text"
+    },
+    {
      "key": "return_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "original_job",
-     "label": "Original job",
-     "type": "text"
-    },
-    {
-     "key": "fault",
-     "label": "Fault",
-     "type": "longtext"
-    },
-    {
      "key": "rework_hours",
-     "label": "Rework hours",
+     "label": "Rework (hours)",
      "type": "number"
     },
     {
      "key": "customer_charged",
      "label": "Customer charged",
      "type": "check"
+    },
+    {
+     "key": "fault",
+     "label": "Fault",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -2059,6 +2064,12 @@
      "required": true
     },
     {
+     "key": "booking_date",
+     "label": "Booking date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "service",
      "label": "Service",
      "type": "select",
@@ -2071,14 +2082,8 @@
     },
     {
      "key": "odometer_km",
-     "label": "Odometer km",
+     "label": "Odometer (km)",
      "type": "number",
-     "required": true
-    },
-    {
-     "key": "booking_date",
-     "label": "Booking date",
-     "type": "date",
      "required": true
     }
    ],
@@ -2101,6 +2106,12 @@
      "required": true
     },
     {
+     "key": "inspection_date",
+     "label": "Inspection date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "items_checked",
      "label": "Items checked",
      "type": "number",
@@ -2115,12 +2126,6 @@
      "key": "tech",
      "label": "Tech",
      "type": "text"
-    },
-    {
-     "key": "inspection_date",
-     "label": "Inspection date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -2143,19 +2148,19 @@
     },
     {
      "key": "oil_litres",
-     "label": "Oil litres",
+     "label": "Oil (litres)",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "oil_grade",
-     "label": "Oil grade",
-     "type": "text"
     },
     {
      "key": "filters_changed",
      "label": "Filters changed",
      "type": "number"
+    },
+    {
+     "key": "oil_grade",
+     "label": "Oil grade",
+     "type": "text"
     }
    ],
    "balance": {
@@ -2183,15 +2188,15 @@
      "required": true
     },
     {
-     "key": "next_service_km",
-     "label": "Next service km",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "next_service_date",
      "label": "Next service date",
      "type": "date"
+    },
+    {
+     "key": "next_service_km",
+     "label": "Next service (km)",
+     "type": "number",
+     "required": true
     }
    ],
    "balance": {
@@ -2207,6 +2212,11 @@
    "photos": true,
    "fields": [
     {
+     "key": "carrier",
+     "label": "Carrier",
+     "type": "text"
+    },
+    {
      "key": "collection_date",
      "label": "Date",
      "type": "date",
@@ -2214,18 +2224,13 @@
     },
     {
      "key": "oil_litres",
-     "label": "Oil litres",
+     "label": "Oil (litres)",
      "type": "number"
     },
     {
      "key": "filters",
      "label": "Filters",
      "type": "number"
-    },
-    {
-     "key": "carrier",
-     "label": "Carrier",
-     "type": "text"
     },
     {
      "key": "transfer_note",
@@ -2246,20 +2251,15 @@
    "photos": true,
    "fields": [
     {
-     "key": "auth_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "vehicle",
      "label": "Vehicle",
      "type": "text"
     },
     {
-     "key": "additional_work",
-     "label": "Additional work",
-     "type": "longtext"
+     "key": "auth_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "amount",
@@ -2270,6 +2270,11 @@
      "key": "authorised",
      "label": "Authorised",
      "type": "check"
+    },
+    {
+     "key": "additional_work",
+     "label": "Additional work",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -2293,15 +2298,16 @@
      "required": true
     },
     {
+     "key": "scan_date",
+     "label": "Scan date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "fault_codes",
      "label": "Fault codes",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "codes_list",
-     "label": "Codes list",
-     "type": "longtext"
     },
     {
      "key": "scanner",
@@ -2309,10 +2315,9 @@
      "type": "text"
     },
     {
-     "key": "scan_date",
-     "label": "Scan date",
-     "type": "date",
-     "required": true
+     "key": "codes_list",
+     "label": "Codes list",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -2335,18 +2340,18 @@
     },
     {
      "key": "rpm",
-     "label": "Rpm",
+     "label": "RPM",
      "type": "number",
      "required": true
     },
     {
      "key": "coolant_temp_c",
-     "label": "Coolant temp c",
+     "label": "Coolant temp (°C)",
      "type": "number"
     },
     {
      "key": "fuel_trim_percent",
-     "label": "Fuel trim percent",
+     "label": "Fuel trim (%)",
      "type": "number"
     }
    ],
@@ -2417,6 +2422,12 @@
      "required": true
     },
     {
+     "key": "report_date",
+     "label": "Report date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "hours",
      "label": "Hours",
      "type": "number",
@@ -2426,12 +2437,6 @@
      "key": "root_cause",
      "label": "Root cause",
      "type": "longtext"
-    },
-    {
-     "key": "report_date",
-     "label": "Report date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -2447,15 +2452,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "tool",
+     "label": "Tool",
+     "type": "text"
+    },
+    {
      "key": "renewal_date",
      "label": "Renewal date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "tool",
-     "label": "Tool",
-     "type": "text"
     },
     {
      "key": "brands_covered",
@@ -2486,12 +2491,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "job_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "vehicle",
      "label": "Vehicle",
      "type": "text"
@@ -2507,14 +2506,20 @@
      ]
     },
     {
-     "key": "isolation_verified",
-     "label": "Isolation verified",
-     "type": "check"
+     "key": "job_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "voltage_reading",
      "label": "Residual voltage",
      "type": "number"
+    },
+    {
+     "key": "isolation_verified",
+     "label": "Isolation verified",
+     "type": "check"
     }
    ],
    "balance": {
@@ -2539,27 +2544,27 @@
      "required": true
     },
     {
-     "key": "tyres_fitted",
-     "label": "Tyres fitted",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "tyre_size",
      "label": "Tyre size",
      "type": "text",
      "required": true
     },
     {
-     "key": "brand",
-     "label": "Brand",
-     "type": "text"
-    },
-    {
      "key": "fit_date",
      "label": "Fit date",
      "type": "date",
      "required": true
+    },
+    {
+     "key": "tyres_fitted",
+     "label": "Tyres fitted",
+     "type": "number",
+     "required": true
+    },
+    {
+     "key": "brand",
+     "label": "Brand",
+     "type": "text"
     }
    ],
    "balance": {
@@ -2593,7 +2598,7 @@
     },
     {
      "key": "toe_mm",
-     "label": "Toe mm",
+     "label": "Toe (mm)",
      "type": "number"
     },
     {
@@ -2656,12 +2661,6 @@
      "required": true
     },
     {
-     "key": "tread_mm",
-     "label": "Tread mm",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "position",
      "label": "Position",
      "type": "select",
@@ -2674,8 +2673,14 @@
     },
     {
      "key": "pressure_psi",
-     "label": "Pressure psi",
+     "label": "Pressure (PSI)",
      "type": "number"
+    },
+    {
+     "key": "tread_mm",
+     "label": "Tread (mm)",
+     "type": "number",
+     "required": true
     }
    ],
    "balance": {
@@ -2691,15 +2696,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "vehicle",
+     "label": "Vehicle",
+     "type": "text"
+    },
+    {
      "key": "service_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "vehicle",
-     "label": "Vehicle",
-     "type": "text"
     },
     {
      "key": "sensors_replaced",
@@ -2725,6 +2730,11 @@
    "photos": true,
    "fields": [
     {
+     "key": "carrier",
+     "label": "Carrier",
+     "type": "text"
+    },
+    {
      "key": "collection_date",
      "label": "Date",
      "type": "date",
@@ -2734,11 +2744,6 @@
      "key": "tyres",
      "label": "Tyres",
      "type": "number"
-    },
-    {
-     "key": "carrier",
-     "label": "Carrier",
-     "type": "text"
     },
     {
      "key": "transfer_note",
@@ -2759,30 +2764,30 @@
    "photos": true,
    "fields": [
     {
+     "key": "vehicle",
+     "label": "Vehicle",
+     "type": "text"
+    },
+    {
      "key": "fit_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "vehicle",
-     "label": "Vehicle",
-     "type": "text"
-    },
-    {
      "key": "torque_nm",
-     "label": "Torque Nm",
+     "label": "Torque (Nm)",
      "type": "number"
-    },
-    {
-     "key": "retorque_advised",
-     "label": "Retorque advised",
-     "type": "check"
     },
     {
      "key": "checked_by",
      "label": "Checked by",
      "type": "text"
+    },
+    {
+     "key": "retorque_advised",
+     "label": "Retorque advised",
+     "type": "check"
     }
    ],
    "balance": {
@@ -2812,14 +2817,14 @@
      "required": true
     },
     {
-     "key": "insurer",
-     "label": "Insurer",
-     "type": "text"
-    },
-    {
      "key": "estimate",
      "label": "Estimate",
      "type": "number"
+    },
+    {
+     "key": "insurer",
+     "label": "Insurer",
+     "type": "text"
     },
     {
      "key": "photos_taken",
@@ -2852,14 +2857,14 @@
      "required": true
     },
     {
+     "key": "booth_minutes",
+     "label": "Booth (minutes)",
+     "type": "number"
+    },
+    {
      "key": "vehicle_plate",
      "label": "Vehicle plate",
      "type": "text"
-    },
-    {
-     "key": "booth_minutes",
-     "label": "Booth minutes",
-     "type": "number"
     }
    ],
    "balance": {
@@ -2893,11 +2898,6 @@
      "required": true
     },
     {
-     "key": "excess",
-     "label": "Excess",
-     "type": "number"
-    },
-    {
      "key": "status",
      "label": "Status",
      "type": "select",
@@ -2907,6 +2907,11 @@
       "In repair",
       "Completed"
      ]
+    },
+    {
+     "key": "excess",
+     "label": "Excess",
+     "type": "number"
     }
    ],
    "balance": {
@@ -2929,19 +2934,19 @@
     },
     {
      "key": "labour_hours",
-     "label": "Labour hours",
+     "label": "Labour (hours)",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "frame_straightened",
-     "label": "Frame straightened",
-     "type": "check"
     },
     {
      "key": "panels_replaced",
      "label": "Panels replaced",
      "type": "number"
+    },
+    {
+     "key": "frame_straightened",
+     "label": "Frame straightened",
+     "type": "check"
     }
    ],
    "balance": {
@@ -2957,19 +2962,19 @@
    "photos": true,
    "fields": [
     {
+     "key": "booth",
+     "label": "Booth",
+     "type": "text"
+    },
+    {
      "key": "service_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "booth",
-     "label": "Booth",
-     "type": "text"
-    },
-    {
      "key": "filter_hours",
-     "label": "Filter hours",
+     "label": "Filter (hours)",
      "type": "number"
     },
     {
@@ -2996,15 +3001,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "product",
+     "label": "Product",
+     "type": "text"
+    },
+    {
      "key": "log_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "product",
-     "label": "Product",
-     "type": "text"
     },
     {
      "key": "litres_used",
@@ -3030,15 +3035,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "job",
+     "label": "Job",
+     "type": "text"
+    },
+    {
      "key": "check_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "job",
-     "label": "Job",
-     "type": "text"
     },
     {
      "key": "paint_thickness_microns",
@@ -3089,9 +3094,9 @@
      ]
     },
     {
-     "key": "hours",
-     "label": "Hours",
-     "type": "number",
+     "key": "job_date",
+     "label": "Job date",
+     "type": "date",
      "required": true
     },
     {
@@ -3101,9 +3106,9 @@
      "required": true
     },
     {
-     "key": "job_date",
-     "label": "Job date",
-     "type": "date",
+     "key": "hours",
+     "label": "Hours",
+     "type": "number",
      "required": true
     }
    ],
@@ -3161,6 +3166,11 @@
      "required": true
     },
     {
+     "key": "stock_date",
+     "label": "Stock date",
+     "type": "date"
+    },
+    {
      "key": "units_used",
      "label": "Units used",
      "type": "number",
@@ -3170,11 +3180,6 @@
      "key": "units_received",
      "label": "Units received",
      "type": "number"
-    },
-    {
-     "key": "stock_date",
-     "label": "Stock date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -3202,15 +3207,15 @@
      "required": true
     },
     {
-     "key": "warranty_years",
-     "label": "Warranty years",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "applied_on",
      "label": "Applied on",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "warranty_years",
+     "label": "Warranty years",
+     "type": "number",
      "required": true
     }
    ],
@@ -3227,20 +3232,15 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_in_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "vehicle",
      "label": "Vehicle",
      "type": "text"
     },
     {
-     "key": "existing_damage",
-     "label": "Existing damage",
-     "type": "longtext"
+     "key": "check_in_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "scratches_noted",
@@ -3251,6 +3251,11 @@
      "key": "customer_signed",
      "label": "Customer signed",
      "type": "check"
+    },
+    {
+     "key": "existing_damage",
+     "label": "Existing damage",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -3281,19 +3286,20 @@
       "Exterior",
       "Full",
       "Underbody",
-      "Engine"
+      "Engine",
+      "Other"
      ]
-    },
-    {
-     "key": "washes",
-     "label": "Washes",
-     "type": "number",
-     "required": true
     },
     {
      "key": "wash_date",
      "label": "Wash date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "washes",
+     "label": "Washes",
+     "type": "number",
      "required": true
     }
    ],
@@ -3316,6 +3322,12 @@
      "required": true
     },
     {
+     "key": "log_date",
+     "label": "Log date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "cars_washed",
      "label": "Cars washed",
      "type": "number",
@@ -3323,14 +3335,8 @@
     },
     {
      "key": "water_litres",
-     "label": "Water litres",
+     "label": "Water (litres)",
      "type": "number"
-    },
-    {
-     "key": "log_date",
-     "label": "Log date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -3352,6 +3358,11 @@
      "required": true
     },
     {
+     "key": "renewal_date",
+     "label": "Renewal date",
+     "type": "date"
+    },
+    {
      "key": "washes_allowed",
      "label": "Washes allowed",
      "type": "number",
@@ -3361,11 +3372,6 @@
      "key": "washes_used",
      "label": "Washes used",
      "type": "number"
-    },
-    {
-     "key": "renewal_date",
-     "label": "Renewal date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -3387,6 +3393,12 @@
      "required": true
     },
     {
+     "key": "dosing_date",
+     "label": "Dosing date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "litres_used",
      "label": "Litres used",
      "type": "number",
@@ -3396,12 +3408,6 @@
      "key": "dilution_ratio",
      "label": "Dilution ratio",
      "type": "text"
-    },
-    {
-     "key": "dosing_date",
-     "label": "Dosing date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -3424,12 +3430,12 @@
     },
     {
      "key": "water_used_litres",
-     "label": "Water used litres",
+     "label": "Water used (litres)",
      "type": "number"
     },
     {
      "key": "recycled_percent",
-     "label": "Recycled percent",
+     "label": "Recycled (%)",
      "type": "number"
     },
     {
@@ -3451,20 +3457,15 @@
    "photos": true,
    "fields": [
     {
-     "key": "claim_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "vehicle",
      "label": "Vehicle",
      "type": "text"
     },
     {
-     "key": "damage",
-     "label": "Damage",
-     "type": "longtext"
+     "key": "claim_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "claim_amount",
@@ -3475,6 +3476,11 @@
      "key": "accepted",
      "label": "Accepted",
      "type": "check"
+    },
+    {
+     "key": "damage",
+     "label": "Damage",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -3505,19 +3511,20 @@
       "Annual",
       "Pre purchase",
       "Registration",
-      "Re test"
+      "Re test",
+      "Other"
      ]
-    },
-    {
-     "key": "fee",
-     "label": "Fee",
-     "type": "number",
-     "required": true
     },
     {
      "key": "booking_date",
      "label": "Booking date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "fee",
+     "label": "Fee",
+     "type": "number",
      "required": true
     }
    ],
@@ -3540,6 +3547,12 @@
      "required": true
     },
     {
+     "key": "inspection_date",
+     "label": "Inspection date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "points_checked",
      "label": "Points checked",
      "type": "number",
@@ -3554,12 +3567,6 @@
      "key": "passed",
      "label": "Passed",
      "type": "check"
-    },
-    {
-     "key": "inspection_date",
-     "label": "Inspection date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -3581,19 +3588,19 @@
      "required": true
     },
     {
+     "key": "smoke_opacity",
+     "label": "Smoke opacity",
+     "type": "number"
+    },
+    {
      "key": "co_percent",
-     "label": "Co percent",
+     "label": "Co (%)",
      "type": "number",
      "required": true
     },
     {
      "key": "hc_ppm",
-     "label": "Hc ppm",
-     "type": "number"
-    },
-    {
-     "key": "smoke_opacity",
-     "label": "Smoke opacity",
+     "label": "Hc (ppm)",
      "type": "number"
     },
     {
@@ -3627,15 +3634,15 @@
      "required": true
     },
     {
-     "key": "validity_months",
-     "label": "Validity months",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "issued_on",
      "label": "Issued on",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "validity_months",
+     "label": "Validity (months)",
+     "type": "number",
      "required": true
     }
    ],
@@ -3652,12 +3659,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "calibration_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "equipment",
      "label": "Equipment",
      "type": "select",
@@ -3669,6 +3670,17 @@
      ]
     },
     {
+     "key": "calibration_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
+     "key": "next_due",
+     "label": "Next due",
+     "type": "date"
+    },
+    {
      "key": "deviation",
      "label": "Deviation",
      "type": "number"
@@ -3677,11 +3689,6 @@
      "key": "passed",
      "label": "Passed",
      "type": "check"
-    },
-    {
-     "key": "next_due",
-     "label": "Next due",
-     "type": "date"
     }
    ],
    "balance": {
@@ -3703,11 +3710,6 @@
      "required": true
     },
     {
-     "key": "licence_number",
-     "label": "Licence",
-     "type": "text"
-    },
-    {
      "key": "expiry_date",
      "label": "Expiry",
      "type": "date"
@@ -3716,6 +3718,11 @@
      "key": "inspections_done",
      "label": "Inspections done",
      "type": "number"
+    },
+    {
+     "key": "licence_number",
+     "label": "Licence",
+     "type": "text"
     },
     {
      "key": "refresher_done",
@@ -3736,20 +3743,15 @@
    "photos": true,
    "fields": [
     {
-     "key": "appeal_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "vehicle",
      "label": "Vehicle",
      "type": "text"
     },
     {
-     "key": "reason",
-     "label": "Reason",
-     "type": "longtext"
+     "key": "appeal_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "fee_refunded",
@@ -3760,6 +3762,11 @@
      "key": "upheld",
      "label": "Upheld",
      "type": "check"
+    },
+    {
+     "key": "reason",
+     "label": "Reason",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -3789,9 +3796,9 @@
      "required": true
     },
     {
-     "key": "response_minutes",
-     "label": "Response minutes",
-     "type": "number",
+     "key": "callout_date",
+     "label": "Callout date",
+     "type": "date",
      "required": true
     },
     {
@@ -3807,9 +3814,9 @@
      ]
     },
     {
-     "key": "callout_date",
-     "label": "Callout date",
-     "type": "date",
+     "key": "response_minutes",
+     "label": "Response (minutes)",
+     "type": "number",
      "required": true
     }
    ],
@@ -3833,8 +3840,14 @@
      "required": true
     },
     {
+     "key": "tow_date",
+     "label": "Tow date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "tow_km",
-     "label": "Tow km",
+     "label": "Tow (km)",
      "type": "number",
      "required": true
     },
@@ -3847,12 +3860,6 @@
      "key": "truck",
      "label": "Truck",
      "type": "text"
-    },
-    {
-     "key": "tow_date",
-     "label": "Tow date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -3874,6 +3881,12 @@
      "required": true
     },
     {
+     "key": "check_date",
+     "label": "Check date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "batteries",
      "label": "Batteries",
      "type": "number",
@@ -3883,12 +3896,6 @@
      "key": "fuel_cans",
      "label": "Fuel cans",
      "type": "number"
-    },
-    {
-     "key": "check_date",
-     "label": "Check date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -3920,15 +3927,15 @@
      ]
     },
     {
+     "key": "renewal_date",
+     "label": "Renewal date",
+     "type": "date"
+    },
+    {
      "key": "callouts_used",
      "label": "Callouts used",
      "type": "number",
      "required": true
-    },
-    {
-     "key": "renewal_date",
-     "label": "Renewal date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -3944,30 +3951,30 @@
    "photos": true,
    "fields": [
     {
+     "key": "vehicle",
+     "label": "Vehicle",
+     "type": "text"
+    },
+    {
      "key": "check_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "vehicle",
-     "label": "Vehicle",
-     "type": "text"
+     "key": "odometer_km",
+     "label": "Odometer (km)",
+     "type": "number"
     },
     {
-     "key": "odometer_km",
-     "label": "Odometer km",
+     "key": "defects",
+     "label": "Defects",
      "type": "number"
     },
     {
      "key": "beacons_ok",
      "label": "Beacons working",
      "type": "check"
-    },
-    {
-     "key": "defects",
-     "label": "Defects",
-     "type": "number"
     }
    ],
    "balance": {
@@ -3983,12 +3990,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "location",
      "label": "Location",
      "type": "text"
@@ -4001,12 +4002,19 @@
       "Near miss",
       "Struck by vehicle",
       "Injury",
-      "Abuse"
+      "Abuse",
+      "Other"
      ]
     },
     {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "persons",
-     "label": "Persons",
+     "label": "People",
      "type": "number"
     },
     {
@@ -4028,6 +4036,11 @@
    "photos": true,
    "fields": [
     {
+     "key": "number",
+     "label": "Number",
+     "type": "text"
+    },
+    {
      "key": "document",
      "label": "Document",
      "type": "select",
@@ -4038,11 +4051,6 @@
       "Public liability",
       "Driver licence"
      ]
-    },
-    {
-     "key": "number",
-     "label": "Number",
-     "type": "text"
     },
     {
      "key": "expiry_date",
@@ -4081,11 +4089,6 @@
      "type": "text"
     },
     {
-     "key": "fits_models",
-     "label": "Fits models",
-     "type": "longtext"
-    },
-    {
      "key": "stock_on_hand",
      "label": "Stock on hand",
      "type": "number",
@@ -4095,6 +4098,11 @@
      "key": "bin_location",
      "label": "Bin location",
      "type": "text"
+    },
+    {
+     "key": "fits_models",
+     "label": "Fits models",
+     "type": "longtext"
     }
    ],
    "balance": {
@@ -4116,6 +4124,12 @@
      "required": true
     },
     {
+     "key": "expected_date",
+     "label": "Expected date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "lines",
      "label": "Lines",
      "type": "number",
@@ -4125,12 +4139,6 @@
      "key": "po_value",
      "label": "Po value",
      "type": "number"
-    },
-    {
-     "key": "expected_date",
-     "label": "Expected date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -4152,6 +4160,11 @@
      "required": true
     },
     {
+     "key": "dispatch_date",
+     "label": "Dispatch date",
+     "type": "date"
+    },
+    {
      "key": "parts_ordered",
      "label": "Parts ordered",
      "type": "number",
@@ -4161,11 +4174,6 @@
      "key": "order_value",
      "label": "Order value",
      "type": "number"
-    },
-    {
-     "key": "dispatch_date",
-     "label": "Dispatch date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -4205,7 +4213,8 @@
      "options": [
       "Core",
       "Warranty",
-      "Wrong part"
+      "Wrong part",
+      "Other"
      ]
     },
     {
@@ -4227,12 +4236,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "claim_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "part_number",
      "label": "Part number",
      "type": "text"
@@ -4241,6 +4244,12 @@
      "key": "supplier",
      "label": "Supplier",
      "type": "text"
+    },
+    {
+     "key": "claim_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "units",
@@ -4266,15 +4275,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "bin",
+     "label": "Bin",
+     "type": "text"
+    },
+    {
      "key": "count_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "bin",
-     "label": "Bin",
-     "type": "text"
     },
     {
      "key": "system_qty",
@@ -4319,8 +4328,13 @@
      "required": true
     },
     {
+     "key": "registration_expiry",
+     "label": "Registration expiry",
+     "type": "date"
+    },
+    {
      "key": "odometer_km",
-     "label": "Odometer km",
+     "label": "Odometer (km)",
      "type": "number",
      "required": true
     },
@@ -4328,11 +4342,6 @@
      "key": "assigned_driver",
      "label": "Assigned driver",
      "type": "text"
-    },
-    {
-     "key": "registration_expiry",
-     "label": "Registration expiry",
-     "type": "date"
     }
    ],
    "balance": {
@@ -4354,6 +4363,12 @@
      "required": true
     },
     {
+     "key": "fuel_date",
+     "label": "Fuel date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "litres",
      "label": "Litres",
      "type": "number",
@@ -4366,14 +4381,8 @@
     },
     {
      "key": "odometer_km",
-     "label": "Odometer km",
+     "label": "Odometer (km)",
      "type": "number"
-    },
-    {
-     "key": "fuel_date",
-     "label": "Fuel date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -4395,6 +4404,12 @@
      "required": true
     },
     {
+     "key": "week",
+     "label": "Week",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "harsh_events",
      "label": "Harsh events",
      "type": "number",
@@ -4409,12 +4424,6 @@
      "key": "score",
      "label": "Score",
      "type": "number"
-    },
-    {
-     "key": "week",
-     "label": "Week",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -4436,15 +4445,15 @@
      "required": true
     },
     {
-     "key": "service_due_km",
-     "label": "Service due km",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "last_service_date",
      "label": "Last service date",
      "type": "date"
+    },
+    {
+     "key": "service_due_km",
+     "label": "Service due (km)",
+     "type": "number",
+     "required": true
     },
     {
      "key": "overdue",
@@ -4465,12 +4474,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "check_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "driver",
      "label": "Driver",
      "type": "text"
@@ -4479,6 +4482,12 @@
      "key": "licence_number",
      "label": "Licence",
      "type": "text"
+    },
+    {
+     "key": "check_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "penalty_points",
@@ -4504,12 +4513,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "vehicle",
      "label": "Vehicle",
      "type": "text"
@@ -4518,6 +4521,12 @@
      "key": "driver",
      "label": "Driver",
      "type": "text"
+    },
+    {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "repair_cost",
@@ -4548,19 +4557,19 @@
    "photos": true,
    "fields": [
     {
+     "key": "vehicle",
+     "label": "Vehicle",
+     "type": "text"
+    },
+    {
      "key": "check_date",
      "label": "Date",
      "type": "date",
      "required": true
     },
     {
-     "key": "vehicle",
-     "label": "Vehicle",
-     "type": "text"
-    },
-    {
      "key": "odometer_km",
-     "label": "Odometer km",
+     "label": "Odometer (km)",
      "type": "number"
     },
     {
@@ -4636,12 +4645,6 @@
      "required": true
     },
     {
-     "key": "chargers",
-     "label": "Chargers",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "connector",
      "label": "Connector",
      "type": "select",
@@ -4653,14 +4656,20 @@
      ]
     },
     {
-     "key": "max_kw",
-     "label": "Max kw",
-     "type": "number"
-    },
-    {
      "key": "commissioned_on",
      "label": "Commissioned on",
      "type": "date"
+    },
+    {
+     "key": "chargers",
+     "label": "Chargers",
+     "type": "number",
+     "required": true
+    },
+    {
+     "key": "max_kw",
+     "label": "Max (kW)",
+     "type": "number"
     }
    ],
    "balance": {
@@ -4682,8 +4691,14 @@
      "required": true
     },
     {
+     "key": "session_date",
+     "label": "Session date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "kwh_delivered",
-     "label": "Kwh delivered",
+     "label": "kWh delivered",
      "type": "number",
      "required": true
     },
@@ -4696,12 +4711,6 @@
      "key": "tariff",
      "label": "Tariff",
      "type": "number"
-    },
-    {
-     "key": "session_date",
-     "label": "Session date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -4718,14 +4727,8 @@
    "fields": [
     {
      "key": "charger_id",
-     "label": "Charger id",
+     "label": "Charger ID",
      "type": "text",
-     "required": true
-    },
-    {
-     "key": "downtime_minutes",
-     "label": "Downtime minutes",
-     "type": "number",
      "required": true
     },
     {
@@ -4738,6 +4741,12 @@
       "Payment",
       "Power"
      ]
+    },
+    {
+     "key": "downtime_minutes",
+     "label": "Downtime (minutes)",
+     "type": "number",
+     "required": true
     },
     {
      "key": "resolved",
@@ -4764,21 +4773,21 @@
      "required": true
     },
     {
+     "key": "reading_date",
+     "label": "Reading date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "kwh_total",
-     "label": "Kwh total",
+     "label": "kWh total",
      "type": "number",
      "required": true
     },
     {
      "key": "peak_kw",
-     "label": "Peak kw",
+     "label": "Peak (kW)",
      "type": "number"
-    },
-    {
-     "key": "reading_date",
-     "label": "Reading date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -4794,15 +4803,15 @@
    "photos": true,
    "fields": [
     {
+     "key": "site",
+     "label": "Site",
+     "type": "text"
+    },
+    {
      "key": "inspection_date",
      "label": "Date",
      "type": "date",
      "required": true
-    },
-    {
-     "key": "site",
-     "label": "Site",
-     "type": "text"
     },
     {
      "key": "chargers_tested",
@@ -4810,14 +4819,14 @@
      "type": "number"
     },
     {
-     "key": "rcd_trip_ok",
-     "label": "RCD trip OK",
-     "type": "check"
-    },
-    {
      "key": "defects",
      "label": "Defects",
      "type": "number"
+    },
+    {
+     "key": "rcd_trip_ok",
+     "label": "RCD trip OK",
+     "type": "check"
     }
    ],
    "balance": {
@@ -4832,12 +4841,6 @@
    "sign": true,
    "photos": true,
    "fields": [
-    {
-     "key": "complaint_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
     {
      "key": "site",
      "label": "Site",
@@ -4855,8 +4858,14 @@
      ]
     },
     {
+     "key": "complaint_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "refund",
-     "label": "Refund",
+     "label": "Refund amount",
      "type": "number"
     }
    ],
@@ -4881,25 +4890,26 @@
      "required": true
     },
     {
-     "key": "ecus_affected",
-     "label": "Ecus affected",
-     "type": "number",
-     "required": true
-    },
-    {
      "key": "release_type",
      "label": "Release type",
      "type": "select",
      "options": [
       "OTA",
       "Dealer flash",
-      "Beta"
+      "Beta",
+      "Other"
      ]
     },
     {
      "key": "release_date",
      "label": "Release date",
      "type": "date",
+     "required": true
+    },
+    {
+     "key": "ecus_affected",
+     "label": "Ecus affected",
+     "type": "number",
      "required": true
     }
    ],
@@ -4922,6 +4932,11 @@
      "required": true
     },
     {
+     "key": "start_date",
+     "label": "Start date",
+     "type": "date"
+    },
+    {
      "key": "vehicles_targeted",
      "label": "Vehicles targeted",
      "type": "number",
@@ -4934,13 +4949,8 @@
     },
     {
      "key": "failed",
-     "label": "Failed",
+     "label": "Number failed",
      "type": "number"
-    },
-    {
-     "key": "start_date",
-     "label": "Start date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -4962,6 +4972,11 @@
      "required": true
     },
     {
+     "key": "renewal_date",
+     "label": "Renewal date",
+     "type": "date"
+    },
+    {
      "key": "licences",
      "label": "Licences",
      "type": "number",
@@ -4971,11 +4986,6 @@
      "key": "annual_fee",
      "label": "Annual fee",
      "type": "number"
-    },
-    {
-     "key": "renewal_date",
-     "label": "Renewal date",
-     "type": "date"
     }
    ],
    "balance": {
@@ -5033,12 +5043,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "assessment_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "component",
      "label": "Component",
      "type": "text"
@@ -5054,6 +5058,12 @@
       "C",
       "D"
      ]
+    },
+    {
+     "key": "assessment_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "hazards",
@@ -5079,20 +5089,9 @@
    "photos": true,
    "fields": [
     {
-     "key": "report_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "component",
      "label": "Component",
      "type": "text"
-    },
-    {
-     "key": "cvss_score",
-     "label": "CVSS score",
-     "type": "number"
     },
     {
      "key": "status",
@@ -5104,6 +5103,17 @@
       "Patched",
       "Accepted"
      ]
+    },
+    {
+     "key": "report_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
+     "key": "cvss_score",
+     "label": "CVSS score",
+     "type": "number"
     },
     {
      "key": "details",
@@ -5128,8 +5138,14 @@
    "fields": [
     {
      "key": "vehicle_id",
-     "label": "Vehicle id",
+     "label": "Vehicle ID",
      "type": "text",
+     "required": true
+    },
+    {
+     "key": "mission_date",
+     "label": "Mission date",
+     "type": "date",
      "required": true
     },
     {
@@ -5147,12 +5163,6 @@
      "key": "route",
      "label": "Route",
      "type": "text"
-    },
-    {
-     "key": "mission_date",
-     "label": "Mission date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -5169,14 +5179,8 @@
    "fields": [
     {
      "key": "vehicle_id",
-     "label": "Vehicle id",
+     "label": "Vehicle ID",
      "type": "text",
-     "required": true
-    },
-    {
-     "key": "disengagements",
-     "label": "Disengagements",
-     "type": "number",
      "required": true
     },
     {
@@ -5187,8 +5191,15 @@
       "Perception",
       "Planning",
       "Hardware",
-      "Safety driver"
+      "Safety driver",
+      "Other"
      ]
+    },
+    {
+     "key": "disengagements",
+     "label": "Disengagements",
+     "type": "number",
+     "required": true
     },
     {
      "key": "report",
@@ -5210,8 +5221,14 @@
    "fields": [
     {
      "key": "vehicle_id",
-     "label": "Vehicle id",
+     "label": "Vehicle ID",
      "type": "text",
+     "required": true
+    },
+    {
+     "key": "calibrated_on",
+     "label": "Calibrated on",
+     "type": "date",
      "required": true
     },
     {
@@ -5229,12 +5246,6 @@
      "key": "camera_ok",
      "label": "Camera ok",
      "type": "check"
-    },
-    {
-     "key": "calibrated_on",
-     "label": "Calibrated on",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -5256,6 +5267,12 @@
      "required": true
     },
     {
+     "key": "shift_date",
+     "label": "Shift date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "hours",
      "label": "Hours",
      "type": "number",
@@ -5263,14 +5280,8 @@
     },
     {
      "key": "vehicle_id",
-     "label": "Vehicle id",
+     "label": "Vehicle ID",
      "type": "text"
-    },
-    {
-     "key": "shift_date",
-     "label": "Shift date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -5292,9 +5303,9 @@
      "required": true
     },
     {
-     "key": "authority",
-     "label": "Authority",
-     "type": "text"
+     "key": "expiry_date",
+     "label": "Expiry",
+     "type": "date"
     },
     {
      "key": "vehicles_covered",
@@ -5302,9 +5313,9 @@
      "type": "number"
     },
     {
-     "key": "expiry_date",
-     "label": "Expiry",
-     "type": "date"
+     "key": "authority",
+     "label": "Authority",
+     "type": "text"
     },
     {
      "key": "conditions",
@@ -5325,12 +5336,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "incident_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "vehicle",
      "label": "Vehicle",
      "type": "text"
@@ -5344,6 +5349,12 @@
       "Manual",
       "Handover"
      ]
+    },
+    {
+     "key": "incident_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "persons_injured",
@@ -5374,12 +5385,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "deploy_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "vehicle",
      "label": "Vehicle",
      "type": "text"
@@ -5388,6 +5393,12 @@
      "key": "version",
      "label": "Version",
      "type": "text"
+    },
+    {
+     "key": "deploy_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "tests_passed",
@@ -5421,6 +5432,12 @@
      "required": true
     },
     {
+     "key": "count_time",
+     "label": "Count time",
+     "type": "datetime",
+     "required": true
+    },
+    {
      "key": "spaces_occupied",
      "label": "Spaces occupied",
      "type": "number",
@@ -5430,12 +5447,6 @@
      "key": "spaces_total",
      "label": "Spaces total",
      "type": "number"
-    },
-    {
-     "key": "count_time",
-     "label": "Count time",
-     "type": "datetime",
-     "required": true
     }
    ],
    "balance": {
@@ -5499,8 +5510,14 @@
      "required": true
     },
     {
+     "key": "expiry",
+     "label": "Expiry",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "permit_months",
-     "label": "Permit months",
+     "label": "Permit (months)",
      "type": "number",
      "required": true
     },
@@ -5508,12 +5525,6 @@
      "key": "permit_fee",
      "label": "Permit fee",
      "type": "number"
-    },
-    {
-     "key": "expiry",
-     "label": "Expiry",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -5535,6 +5546,12 @@
      "required": true
     },
     {
+     "key": "collection_date",
+     "label": "Collection date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "cash_collected",
      "label": "Cash collected",
      "type": "number",
@@ -5544,12 +5561,6 @@
      "key": "card_total",
      "label": "Card total",
      "type": "number"
-    },
-    {
-     "key": "collection_date",
-     "label": "Collection date",
-     "type": "date",
-     "required": true
     }
    ],
    "balance": {
@@ -5565,12 +5576,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "fault_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "equipment",
      "label": "Equipment",
      "type": "select",
@@ -5582,8 +5587,14 @@
      ]
     },
     {
+     "key": "fault_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
      "key": "downtime_minutes",
-     "label": "Downtime minutes",
+     "label": "Downtime (minutes)",
      "type": "number"
     },
     {
@@ -5605,12 +5616,6 @@
    "photos": true,
    "fields": [
     {
-     "key": "claim_date",
-     "label": "Date",
-     "type": "date",
-     "required": true
-    },
-    {
      "key": "plate",
      "label": "Plate",
      "type": "text"
@@ -5619,6 +5624,12 @@
      "key": "location",
      "label": "Location",
      "type": "text"
+    },
+    {
+     "key": "claim_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
     },
     {
      "key": "claim_amount",
