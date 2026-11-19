@@ -127,6 +127,8 @@ function Feed({ data, onDone }: { data: any; onDone: () => void }) {
 function Water({ data, onDone }: { data: any; onDone: () => void }) {
   const [f, setF] = useState<Record<string, string>>({ unit: data.units[0]?.id || '', at: '' });
   const [limits, setLimits] = useState(false);
+  const [pond, setPond] = useState('');
+  const readings = data.readings.filter((r: any) => !pond || r.unit === pond);
   const { busy, run } = useSubmit();
   const add = (rowsIn: any[]) => run(async () => {
     try { const n = await rpc('projects', 'aqua_water_import', { p_rows: rowsIn }); toast.success(`${n} readings added`); onDone(); } catch (err: any) { toast.error(err.message); }
@@ -155,10 +157,16 @@ function Water({ data, onDone }: { data: any; onDone: () => void }) {
         </form>
         <CsvPicker label="Or upload a logger export (CSV)" columns={`unit (pond name), at, ${PARAMS.map(([k]) => k).join(', ')}`} onRows={(r) => r.length && add(r)} />
       </div>
-      {data.readings.length > 0 && (
+      {data.readings.length > 0 && (<>
+        <label className="field"><span>Show readings for</span><select value={pond} onChange={(e) => setPond(e.target.value)}>
+          <option value="">All ponds ({data.readings.length})</option>
+          {Array.from(new Set<string>(data.readings.map((r: any) => r.unit))).map((u) => <option key={u} value={u}>{u} ({data.readings.filter((r: any) => r.unit === u).length})</option>)}
+        </select></label>
+        <p className="sr-only" role="status" aria-live="polite">{readings.length} readings shown</p>
+        {readings.length === 0 && pond && <EmptyState compact icon="search" title="No readings for this pond" line="Pick another pond or show all." action={{ label: 'Show all ponds', onClick: () => setPond('') }} />}
         <div className="card table-wrap"><table><caption className="sr-only">Recent water readings</caption><thead><tr><th scope="col">When</th><th scope="col">Pond</th>{PARAMS.map(([k, l]) => <th key={k} className={`num ${ps.hideSm}`}>{l}</th>)}<th scope="col" className={ps.hideSm}>From</th></tr></thead>
-          <tbody>{data.readings.slice(0, 60).map((r: any) => <tr key={r.id}><td>{when(r.at)}</td><td>{r.unit}</td>{PARAMS.map(([k]) => <td key={k} className={`num ${ps.hideSm}`}>{r[k] ?? '—'}</td>)}<td className={ps.hideSm}>{({ manual: 'By hand', csv: 'File', feed: 'Sensor' } as any)[r.source]}</td></tr>)}</tbody></table></div>
-      )}
+          <tbody>{readings.slice(0, 60).map((r: any) => <tr key={r.id}><td>{when(r.at)}</td><td>{r.unit}</td>{PARAMS.map(([k]) => <td key={k} className={`num ${ps.hideSm}`}>{r[k] ?? '—'}</td>)}<td className={ps.hideSm}>{({ manual: 'By hand', csv: 'File', feed: 'Sensor' } as any)[r.source]}</td></tr>)}</tbody></table></div>
+      </>)}
       <FeedLinks feed="water" canManage={data.can_manage} />
       {limits && <Limits data={data} onClose={() => setLimits(false)} onSaved={onDone} />}
     </div>

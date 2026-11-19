@@ -136,3 +136,14 @@
   .range { margin-left: 0; width: 100%; order: 3; }
   .nav { flex-wrap: wrap; }
 }
+
+/* Funeral planning calendar: a day-by-day list replaces the 7-column grid on phones. */
+.phoneOnly { display: none; }
+.dayList { list-style: none; margin: 0; padding: 0; gap: var(--s-3); }
+.dayList h3 { margin: 0 0 6px; color: var(--muted); }
+.dayList ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.dayList li li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+@media (max-width: 640px) {
+  .phoneOnly.dayList { display: grid; }
+  .dayList button { min-height: 44px; }
+}

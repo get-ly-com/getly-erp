@@ -179,7 +179,24 @@ function Calendar() {
             <div className="form-grid"><label>Week from<input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label></div>
             <p className="sr-only" role="status" aria-live="polite">{data.bookings.length} bookings this week</p>
             {data.resources.length === 0 ? <EmptyState compact icon="scheduler" title="No vehicles or venues yet" line={data.can_manage ? 'Add your hearses, cars, chapels and halls below.' : 'An owner or admin adds hearses, cars, chapels and halls.'} /> : (
-              <div className="table-wrap"><table>
+              <>
+              <ol className={`${s.phoneOnly} ${s.dayList}`} aria-label="Bookings by day">
+                {days.map((d) => {
+                  const start = d.getTime(); const end = start + 86400000;
+                  const here = data.bookings.filter((b: any) => new Date(b.starts_at).getTime() < end && new Date(b.ends_at).getTime() > start);
+                  return (
+                    <li key={start}>
+                      <h3 className="small">{d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' })}</h3>
+                      {here.length === 0 ? <p className="muted small">Nothing booked</p> : <ul>{here.map((b: any) => {
+                        const r = data.resources.find((x: any) => x.id === b.resource_id);
+                        return <li key={b.id}><strong>{new Date(b.starts_at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}</strong> {b.title} <span className="muted">· {r?.name || '—'}</span>
+                          <button className="ghost small" aria-label={`Remove ${b.title}`} disabled={busy} onClick={() => window.confirm('Remove this booking?') && act(() => rpc('scheduler', 'fn_booking_remove', { p_id: b.id }), 'Booking removed', 'Could not remove')}>Remove</button></li>;
+                      })}</ul>}
+                    </li>
+                  );
+                })}
+              </ol>
+              <div className={`table-wrap ${s.hidePhone}`}><table>
                 <thead><tr><th>Vehicle or venue</th>{days.map((d) => <th key={d.toISOString()}>{d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}</th>)}</tr></thead>
                 <tbody>{data.resources.filter((r: any) => r.active).map((r: any) => (
                   <tr key={r.id}><td>{r.name}<div className="muted small">{r.kind}</div></td>
@@ -194,6 +211,7 @@ function Calendar() {
                   </tr>
                 ))}</tbody>
               </table></div>
+              </>
             )}
           </section>
           {data.resources.length > 0 && (
