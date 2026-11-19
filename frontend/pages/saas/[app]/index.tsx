@@ -1,11 +1,39 @@
 import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useEffect, useRef } from 'react';
+
+// Catch-all for /saas/<something> that is not a real product. Says what was asked for and offers the likely next steps.
+const PLACES: [string, string, string][] = [
+  ['/saas', 'Today', 'Your daily overview and what needs attention'],
+  ['/saas/accounting', 'Accounting', 'Invoices, bills, bank and reports'],
+  ['/saas/industries', 'Industries', 'Your industry template and work screens'],
+  ['/saas/accounting/records', 'Industry records', 'Checklists, logs and signed records'],
+];
 
 export default function ComingSoon() {
+  const router = useRouter();
+  const app = typeof router.query.app === 'string' ? router.query.app : '';
+  const heading = useRef<HTMLHeadingElement>(null);
+  // Move focus to the heading so screen reader and keyboard users hear where they landed.
+  useEffect(() => { heading.current?.focus(); }, []);
+
   return (
-    <div className="auth">
-      <h1>Page not found</h1>
-      <p>This page doesn&apos;t exist. Pick a product from the menu.</p>
-      <Link href="/saas/accounting">Open Accounting</Link>
-    </div>
+    <main className="auth stack">
+      <p className="muted small">Error 404</p>
+      <h1 ref={heading} tabIndex={-1}>Page not found</h1>
+      <p>{app ? <>There is no page called <code>{app}</code>. It may have moved, or the link may be mistyped.</> : 'This page doesn’t exist. It may have moved, or the link may be mistyped.'}</p>
+      <nav aria-label="Where to go instead">
+        <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+          {PLACES.map(([href, label, line], i) => (
+            <li key={href}>
+              <Link href={href} className={i === 0 ? 'button primary' : 'button'} style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', minHeight: 44, width: '100%' }}>
+                <strong>{label}</strong><span className="small" style={{ opacity: 0.85 }}>{line}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <p className="muted small">Or use the browser’s Back button to return to where you were.</p>
+    </main>
   );
 }
