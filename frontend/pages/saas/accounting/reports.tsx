@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import {
   PageHead, Statement, StatementEmpty, StatementHeading, StatementLine, StatementSpacer, StatementTotal, StatusPill, styles
 } from '@/components/AccountingKit';
@@ -31,6 +32,7 @@ function ReportsApp() {
   const [basis, setBasis] = useState<'accrual' | 'cash'>('accrual');
   const [loaded, setLoaded] = useState<{ path: string; data: any } | null>(null);
   const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
 
   const report = REPORTS.find(({ id }) => id === reportId)!;
   const query = report.dates === 'range' ? `?from=${from}&to=${to}` : report.dates === 'single' ? `?as_of=${asOf}` : '';
@@ -56,7 +58,7 @@ function ReportsApp() {
     return () => {
       current = false;
     };
-  }, [path]);
+  }, [path, attempt]);
 
   const period = report.dates === 'range'
     ? `${formatDate(from)} to ${formatDate(to)}`
@@ -69,9 +71,9 @@ function ReportsApp() {
         <button className="primary always" onClick={() => window.print()}>Print or save as PDF</button>
       </PageHead>
 
-      <div className="tabs no-print">
+      <div className="tabs no-print" aria-label="Choose a report">
         {REPORTS.map(({ id, name }) => (
-          <button key={id} className={id === reportId ? 'active' : ''} onClick={() => setReportId(id)}>{name}</button>
+          <button key={id} className={id === reportId ? 'active' : ''} aria-pressed={id === reportId} onClick={() => setReportId(id)}>{name}</button>
         ))}
       </div>
 
@@ -96,7 +98,14 @@ function ReportsApp() {
         </div>
       )}
 
-      <ErrorNotice message={error} />
+      <ErrorNotice title="This report didn’t load" message={error} onRetry={() => setAttempt((n) => n + 1)} />
+
+      {reportId === 'balance-sheet' && data && !data.balanced && (
+        <div className={`card ${k.attention} no-print`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul><li>The balance sheet is out of balance as of {formatDate(asOf)}. Assets don’t equal liabilities plus equity, so check the journal for one-sided or unbalanced entries before sharing it.</li></ul>
+        </div>
+      )}
 
       <div className="card table-wrap" aria-live="polite">
         <div className={styles.statementHead}>

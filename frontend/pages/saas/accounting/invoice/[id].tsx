@@ -69,7 +69,7 @@ function InvoiceDocument() {
     }
   });
 
-  if (error && !invoice) return <ErrorNotice message={error} onRetry={load} />;
+  if (error && !invoice) return <ErrorNotice title="Invoice didn’t load" message={error} onRetry={load} />;
   if (!invoice) return (
     <div className="stack" role="status" aria-label="Loading invoice">
       <div className="page-head"><Skeleton width={90} height={14} /><Skeleton width={180} height={34} radius={8} /></div>
@@ -120,6 +120,16 @@ function InvoiceDocument() {
       </div>
 
       <div className="no-print"><ErrorNotice message={error} onRetry={load} /></div>
+
+      {payable && invoice.due_date < today() && (
+        <div className={`card no-print ${styles.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            <li>{money(balance, invoice.currency)} is overdue since {formatDate(invoice.due_date)}. {payUrl ? 'Resend the payment link' : 'Send a payment link'} or record the payment when it arrives.{' '}
+              <button type="button" className="small" onClick={() => setLinking(true)}>{payUrl ? 'Payment link' : 'Get payment link'}</button></li>
+          </ul>
+        </div>
+      )}
 
       <div className="card document">
         <div className="document-head">
@@ -208,14 +218,14 @@ function InvoiceDocument() {
       {invoice.payments.length > 0 && (
         <div className="card table-wrap no-print">
           <h2>Payments</h2>
-          <table>
-            <thead><tr><th>Date</th><th>Account</th><th>Reference</th><th className="num">Amount</th><th /></tr></thead>
+          <table className={styles.collapse}>
+            <thead><tr><th>Date</th><th className={styles.lo}>Account</th><th className={styles.lo}>Reference</th><th className="num">Amount</th><th /></tr></thead>
             <tbody>
               {invoice.payments.map((payment: any) => (
                 <tr key={payment.id}>
                   <td>{formatDate(payment.payment_date)}</td>
-                  <td>{payment.account?.code} {payment.account?.name}{payment.is_write_off && <> <span className="badge">Write-off</span></>}</td>
-                  <td className="wrap">{payment.reference || '—'}</td>
+                  <td className={styles.lo}>{payment.account?.code} {payment.account?.name}{payment.is_write_off && <> <span className="badge">Write-off</span></>}</td>
+                  <td className={`wrap ${styles.lo}`}>{payment.reference || '—'}</td>
                   <td className="num"><Amount value={payment.amount} currency={invoice.currency} dim={Boolean(payment.voided_at)} /></td>
                   <td className="num">
                     {!payment.voided_at && !payment.is_write_off && <Link className="button small" href={`/saas/accounting/receipt/${payment.id}`}>Receipt</Link>}{' '}
@@ -234,7 +244,7 @@ function InvoiceDocument() {
               ))}
               {invoice.payments.length > 1 && (
                 <tr className={styles.totalRow}>
-                  <td colSpan={3}>Total received</td>
+                  <td>Total received</td><td className={styles.lo} /><td className={styles.lo} />
                   <td className="num"><Amount value={invoice.payments.filter((payment: any) => !payment.voided_at && !payment.is_write_off).reduce((sum: number, payment: any) => sum + Number(payment.amount), 0)} currency={invoice.currency} strong /></td>
                   <td />
                 </tr>
@@ -247,14 +257,14 @@ function InvoiceDocument() {
       {invoice.credit_notes.length > 0 && (
         <div className="card table-wrap no-print">
           <h2>Credit notes</h2>
-          <table>
-            <thead><tr><th>Number</th><th>Date</th><th>Reason</th><th className="num">Amount</th><th /></tr></thead>
+          <table className={styles.collapse}>
+            <thead><tr><th>Number</th><th>Date</th><th className={styles.lo}>Reason</th><th className="num">Amount</th><th /></tr></thead>
             <tbody>
               {invoice.credit_notes.map((credit: any) => (
                 <tr key={credit.id}>
                   <td>{credit.credit_number}{credit.refund_account_id && <> <span className="badge">Refund</span></>}</td>
                   <td>{formatDate(credit.credit_date)}</td>
-                  <td className="wrap">{credit.reason}</td>
+                  <td className={`wrap ${styles.lo}`}>{credit.reason}</td>
                   <td className="num"><Amount value={credit.amount} currency={invoice.currency} dim={Boolean(credit.voided_at)} /></td>
                   <td className="num">
                     {credit.voided_at

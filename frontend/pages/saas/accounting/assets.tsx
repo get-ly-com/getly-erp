@@ -68,13 +68,25 @@ function AssetsApp() {
         <button className="primary" onClick={() => setAdding(true)}>New asset</button>
       </PageHead>
 
-      {error && <ErrorNotice message={error} onRetry={load} />}
+      {error && <ErrorNotice title="Fixed assets didn’t load" message={error} onRetry={load} />}
+
+      {!loading && (() => {
+        const spent = assets.filter((asset) => asset.status === 'active' && Number(asset.book_value) <= 0);
+        return spent.length > 0 && (
+          <div className={`card ${styles.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul>
+              <li>{spent.length} fully depreciated {spent.length === 1 ? 'asset is' : 'assets are'} still active ({spent.map((asset) => asset.name).join(', ')}). Dispose of {spent.length === 1 ? 'it' : 'them'} if no longer in use.</li>
+            </ul>
+          </div>
+        );
+      })()}
 
       <div className="card">
         <div className="report-filters">
           <label>Depreciate through<input type="date" value={through} onChange={(e) => setThrough(e.target.value)} /></label>
         </div>
-        <div className="form-actions"><button className="primary" disabled={!through} onClick={depreciate}>Run depreciation</button></div>
+        <div className="form-actions"><button disabled={!through || busy} onClick={depreciate}>Run depreciation</button></div>
       </div>
 
       {loading ? <SkeletonTable rows={4} columns={7} /> : assets.length === 0 ? (
@@ -84,23 +96,23 @@ function AssetsApp() {
         </div>
       ) : (
         <div className="card table-wrap" aria-live="polite">
-          <table>
+          <table className={styles.collapse}>
             <thead>
-              <tr><th>Asset</th><th>Start</th><th>Life</th><th className="num">Cost</th><th className="num">Depreciated</th><th className="num">Book value</th><th>Status</th><th /></tr>
+              <tr><th>Asset</th><th className={styles.lo}>Start</th><th className={styles.lo}>Life</th><th className="num">Cost</th><th className={`num ${styles.lo}`}>Depreciated</th><th className="num">Book value</th><th>Status</th><th /></tr>
             </thead>
             <tbody>
               {assets.map((asset) => (
                 <tr key={asset.id}>
                   <td className="wrap">{asset.name}</td>
-                  <td>{formatDate(asset.start_date)}</td>
-                  <td>{asset.life_months} months</td>
+                  <td className={styles.lo}>{formatDate(asset.start_date)}</td>
+                  <td className={styles.lo}>{asset.life_months} months</td>
                   <td className="num"><Amount value={asset.cost} /></td>
-                  <td className="num"><Amount value={asset.accumulated} /></td>
+                  <td className={`num ${styles.lo}`}><Amount value={asset.accumulated} /></td>
                   <td className="num"><Amount value={asset.book_value} strong /></td>
                   <td>{asset.status === 'disposed' ? <StatusPill status="disposed" label={`Disposed ${formatDate(asset.disposed_on)}`} /> : <StatusPill status="active" />}</td>
                   <td>
                     {asset.status === 'active' && (
-                      <div className="row-actions"><button className="danger" onClick={() => setDisposing(asset)}>Dispose</button></div>
+                      <div className="row-actions"><button className="small danger" onClick={() => setDisposing(asset)}>Dispose</button></div>
                     )}
                   </td>
                 </tr>
@@ -108,7 +120,7 @@ function AssetsApp() {
               <tr className={styles.totalRow}>
                 <td colSpan={3}>Total</td>
                 <td className="num"><Amount value={assets.reduce((sum, asset) => sum + Number(asset.cost || 0), 0)} /></td>
-                <td className="num"><Amount value={assets.reduce((sum, asset) => sum + Number(asset.accumulated || 0), 0)} /></td>
+                <td className={`num ${styles.lo}`}><Amount value={assets.reduce((sum, asset) => sum + Number(asset.accumulated || 0), 0)} /></td>
                 <td className="num"><Amount value={assets.reduce((sum, asset) => sum + Number(asset.book_value || 0), 0)} strong /></td>
                 <td colSpan={2} />
               </tr>

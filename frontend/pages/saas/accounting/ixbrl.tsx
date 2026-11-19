@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
+import EmptyState from '@/components/EmptyState';
+import Segmented from '@/components/ui/Segmented';
+import k from '@/styles/accounting.module.css';
 import FieldError from '@/components/FieldError';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
@@ -39,6 +42,7 @@ function Report() {
   const [data, setData] = useState<Data | null>(null);
   const [form, setForm] = useState({ lei: '', legal_name: '', country: '', currency: '', decimals: 0, framework: 'esef' });
   const [filter, setFilter] = useState('');
+  const [tagView, setTagView] = useState<'all' | 'untagged' | 'override'>('all');
   const [error, setError] = useState('');
   const [preview, setPreview] = useState(false);
   const { busy, run } = useSubmit();
@@ -82,13 +86,16 @@ function Report() {
   }, [data, form]);
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={8} columns={4} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="iXBRL report didn’t load" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={8} columns={4} />}</div>;
   }
 
   const errors = data.issues.filter((i) => i.severity === 'error');
   const warnings = data.issues.filter((i) => i.severity === 'warning');
   const fileBase = `${form.lei || 'entity'}-${to}-en`;
-  const accounts = data.accounts.filter((a) => !filter || `${a.code} ${a.name} ${a.concept || ''}`.toLowerCase().includes(filter.toLowerCase()));
+  const isUntagged = (a: Account) => !a.concept && (a.balance !== 0 || a.movement !== 0);
+  const inTagView = (a: Account, v: string) => v === 'all' ? true : v === 'untagged' ? isUntagged(a) : a.is_override;
+  const tc = (v: string) => data.accounts.filter((a) => inTagView(a, v)).length;
+  const accounts = data.accounts.filter((a) => inTagView(a, tagView) && (!filter || `${a.code} ${a.name} ${a.concept || ''}`.toLowerCase().includes(filter.toLowerCase())));
 
   const downloadXhtml = () => { download(`${fileBase}.xhtml`, xhtml, 'application/xhtml+xml'); toast.success('iXBRL file downloaded'); };
   const downloadZip = () => {
@@ -133,8 +140,9 @@ function Report() {
         <button type="button" disabled={busy} onClick={saveEntity}>Save entity details</button>
       </div>
 
-      <div className="card">
+      <div className={`card ${data.issues.length > 0 ? k.attention : ''}`} role={data.issues.length > 0 ? 'note' : undefined} aria-label={data.issues.length > 0 ? 'Needs attention' : undefined}>
         <h2>Validation</h2>
+        {tc('untagged') > 0 && <p><b>{tc('untagged')}</b> {tc('untagged') === 1 ? 'account with a balance has' : 'accounts with a balance have'} no tag. <button type="button" className="link" onClick={() => setTagView('untagged')}>Show them</button></p>}
         {data.issues.length === 0 && <p>No problems found. The report is ready to download.</p>}
         {errors.length > 0 && <><h3>Must fix ({errors.length})</h3><ul>{errors.map((i, n) => <li key={n}><FieldError alert>{i.message}</FieldError></li>)}</ul></>}
         {warnings.length > 0 && <><h3>Check ({warnings.length})</h3><ul>{warnings.map((i, n) => <li key={n}>{i.message}</li>)}</ul></>}
@@ -143,29 +151,36 @@ function Report() {
       <div className="card table-wrap">
         <h2>Tagging map</h2>
         <p className="muted">Each ledger account is tagged with an IFRS taxonomy concept. Suggestions come from the account code and name; change any tag to override it, or pick Default to go back to the suggestion.</p>
-        <input placeholder="Filter accounts" aria-label="Filter accounts" value={filter} onChange={(e) => setFilter(e.target.value)} />
+        <div className={k.listBar}>
+          <label className={k.search}><span className="sr-only">Search accounts</span>
+            <input type="search" placeholder="Search code, name or concept" value={filter} onChange={(e) => setFilter(e.target.value)} /></label>
+          <Segmented label="Show accounts" size="sm" value={tagView} onChange={setTagView} options={[
+            { value: 'all', label: `All ${tc('all')}` }, { value: 'untagged', label: `Untagged ${tc('untagged')}` }, { value: 'override', label: `Overridden ${tc('override')}` }]} />
+        </div>
         <p className="sr-only" role="status" aria-live="polite">{`${accounts.length} ${accounts.length === 1 ? 'account' : 'accounts'}`}</p>
-        <table>
-          <thead><tr><th>Account</th><th>Type</th><th className="num">Balance at {formatDate(to)}</th><th>Concept</th><th>Suggested</th></tr></thead>
+        {accounts.length === 0 ? <EmptyState compact icon="search" title="No accounts match" line="Try another search or filter." action={{ label: 'Clear filters', onClick: () => { setFilter(''); setTagView('all'); } }} /> : (
+        <table className={k.collapse}>
+          <thead><tr><th>Account</th><th className={k.lo}>Type</th><th className="num">Balance at {formatDate(to)}</th><th>Concept</th><th className={k.lo}>Suggested</th></tr></thead>
           <tbody>
             {accounts.map((a) => (
               <tr key={a.account_id}>
                 <td>{a.code} {a.name}</td>
-                <td className="muted">{a.type}</td>
+                <td className={`muted ${k.lo}`}>{a.type}</td>
                 <td className="num">{money(a.balance)}</td>
                 <td>
-                  <select disabled={busy} value={a.is_override ? (a.concept || 'ifrs-full:None') : ''} onChange={(e) => saveTag(a, e.target.value)}>
+                  <select aria-label={`Tag for ${a.code} ${a.name}`} disabled={busy} value={a.is_override ? (a.concept || 'ifrs-full:None') : ''} onChange={(e) => saveTag(a, e.target.value)}>
                     <option value="">Default{a.suggested ? ` (${a.suggested.replace('ifrs-full:', '')})` : ''}</option>
                     {data.concepts.map((c) => <option key={c.concept} value={c.concept}>{c.label} ({c.balance})</option>)}
                     <option value="ifrs-full:None">Do not tag</option>
                   </select>
                   {!a.concept && (a.balance !== 0 || a.movement !== 0) && <FieldError> Untagged</FieldError>}
                 </td>
-                <td className="muted">{a.suggested?.replace('ifrs-full:', '') || 'None'}</td>
+                <td className={`muted ${k.lo}`}>{a.suggested?.replace('ifrs-full:', '') || 'None'}</td>
               </tr>
             ))}
           </tbody>
         </table>
+        )}
       </div>
 
       <div className="card">
@@ -176,7 +191,7 @@ function Report() {
           : <p className="muted">For HMRC and Companies House, submit the single .xhtml file. UK filings normally also tag entity details with the FRC taxonomy (bus: concepts); add those in your filing software if required.</p>}
         {errors.length > 0 && <FieldError block>Fix the problems in the validation panel before filing. You can still download a draft.</FieldError>}
         <div className="actions">
-          <button type="button" onClick={downloadXhtml}>Download .xhtml</button>
+          <button type="button" className={errors.length === 0 ? 'primary' : undefined} onClick={downloadXhtml}>Download .xhtml</button>
           {form.framework === 'esef' && <button type="button" className="ghost" onClick={downloadZip}>Download ESEF package (.zip)</button>}
           <button type="button" className="ghost" onClick={() => setPreview(!preview)}>{preview ? 'Hide preview' : 'Show preview'}</button>
         </div>

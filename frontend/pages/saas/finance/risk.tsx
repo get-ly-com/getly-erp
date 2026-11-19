@@ -149,6 +149,22 @@ function RiskApp() {
 
       {view === 'overview' && (
         <>
+          {open.length > 0 && (
+            <div className={`card ${s.attention}`} role="note" aria-label="Needs attention">
+              <strong>Needs attention</strong>
+              <ul>
+                {open.slice(0, 4).map((x) => <li key={x.key}><b>{x.severity === 'breach' ? 'Over limit' : 'Close to limit'}:</b> {alertTitle(x)}.</li>)}
+                {open.length > 4 && <li>And {open.length - 4} more.</li>}
+              </ul>
+              <button type="button" className="small" onClick={() => setView('alerts')}>Review alerts</button>
+            </div>
+          )}
+          {missing.length > 0 && held > 0 && open.length === 0 && (
+            <div className={`card ${s.attention}`} role="note" aria-label="Needs attention">
+              <strong>Needs attention</strong>
+              <ul><li>No live price for <b>{missing.join(', ')}</b>, so {missing.length === 1 ? 'it is' : 'they are'} valued at cost and left out of value at risk.</li></ul>
+            </div>
+          )}
           <div className={s.grid2}>
             <Card title="Limits" aside={<button className="small" onClick={() => setView('limits')}>See all</button>}>
               <LimitMeters checks={checks} base={base} canEdit={canEdit} onEdit={() => setEditing(true)} compact />
@@ -317,22 +333,22 @@ function AlertsView({ alerts, acks, canEdit, hasLimits, onAck, onSetLimits }: {
             <p className="muted">{showValue(x, x.actual)} {x.kind === 'max' ? 'against a limit of' : 'against a minimum of'} {showValue(x, x.limit)}. {ADVICE[x.key]}</p>
             {x.worse && x.lastAck && <p className="muted small">Back because it got worse. Marked handled by {x.lastAck.acked_by || 'a teammate'} on {shortDay(x.lastAck.acked_at.slice(0, 10))} at {Number(x.lastAck.utilisation).toFixed(0)}% used.</p>}
           </div>
-          {canEdit && <button onClick={() => onAck(x)}>Mark handled</button>}
+          {canEdit && <button aria-label={`Mark handled: ${alertTitle(x)}`} onClick={() => onAck(x)}>Mark handled</button>}
         </div>
       ))}
       {acks.length > 0 && (
         <Card title="Handled" aside="Most recent first">
           <div className="table-wrap">
-            <table>
-              <thead><tr><th>When</th><th>Alert</th><th className="num">Used then</th><th>By</th><th>Note</th></tr></thead>
+            <table className={s.collapse}>
+              <thead><tr><th>When</th><th>Alert</th><th className="num">Used then</th><th className={s.lo}>By</th><th className={s.lo}>Note</th></tr></thead>
               <tbody>
                 {acks.slice(0, 15).map((k) => (
                   <tr key={k.id}>
                     <td>{day(k.acked_at.slice(0, 10))}</td>
                     <td>{LIMIT_LABEL[k.alert_key]} <span className={`badge ${k.severity === 'breach' ? 'overdue' : 'due'}`}>{k.severity === 'breach' ? 'Over' : 'Close'}</span></td>
                     <td className="num">{Number(k.utilisation).toFixed(0)}%</td>
-                    <td>{k.acked_by || '-'}</td>
-                    <td className="muted small">{k.note}</td>
+                    <td className={s.lo}>{k.acked_by || '-'}</td>
+                    <td className={`muted small ${s.lo}`}>{k.note}</td>
                   </tr>
                 ))}
               </tbody>

@@ -5,6 +5,7 @@ import {
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import kit from '@/styles/accounting.module.css';
 import FieldError from '@/components/FieldError';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -86,7 +87,21 @@ function BooksApp() {
         { id: 'pl', label: 'Profit and loss' }, { id: 'differences', label: 'Differences' }
       ]} />
 
-      {error && <ErrorNotice message={error} onRetry={load} />}
+      {error && <ErrorNotice title="Books didn’t load" message={error} onRetry={load} />}
+      {!loading && (() => {
+        const unlocked = books.filter((b) => !b.is_primary && b.is_active && !b.lock_date);
+        const noRules = books.filter((b) => !b.is_primary && b.is_active && b.basis === 'tax' && b.asset_rules.length === 0);
+        if (!unlocked.length && !noRules.length) return null;
+        return (
+          <div className={`card ${kit.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul>
+              {unlocked.length > 0 && <li><b>{unlocked.length}</b> {unlocked.length === 1 ? 'book has' : 'books have'} no lock date, so finished periods can still change: {unlocked.map((b) => b.code).join(', ')}. <button type="button" className="link" onClick={() => setTab('books')}>Edit books</button></li>}
+              {noRules.length > 0 && <li><b>{noRules.length}</b> tax {noRules.length === 1 ? 'book uses' : 'books use'} the register’s depreciation unchanged. Add a rule if tax lives differ: {noRules.map((b) => b.code).join(', ')}.</li>}
+            </ul>
+          </div>
+        );
+      })()}
       {loading ? <SkeletonTable rows={6} columns={4} /> : (
         <>
           {tab === 'books' && <BookList books={books} accounts={accounts} reload={load} onOpen={(id) => { setBookId(id); setTab('tb'); }} />}
@@ -165,8 +180,8 @@ function BookList({ books, accounts, reload, onOpen }: { books: Book[]; accounts
               </p>
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
-              <button className="btn" onClick={() => onOpen(b.id)}>Open reports</button>
-              <button className="btn" onClick={() => setForm({
+              <button className="btn small" onClick={() => onOpen(b.id)}>Open reports</button>
+              <button className="btn small" aria-label={`Edit ${b.name}`} onClick={() => setForm({
                 id: b.id, code: b.code, name: b.name, basis: b.basis, currency: b.currency,
                 lock_date: b.lock_date || '', is_active: b.is_active, notes: b.notes || ''
               })}>Edit</button>
@@ -184,7 +199,7 @@ function BookList({ books, accounts, reload, onOpen }: { books: Book[]; accounts
                   {b.exclusions.map((x) => (
                     <tr key={x.id}>
                       <td>{sourceName(x.source_type)}</td><td className="muted">{x.reason}</td>
-                      <td className="num"><button className="btn" disabled={busy} onClick={() => setExclusion(b.id, x.source_type, false)}>Include again</button></td>
+                      <td className="num"><button className="btn small" disabled={busy} onClick={() => setExclusion(b.id, x.source_type, false)}>Include again</button></td>
                     </tr>
                   ))}
                 </tbody>
@@ -214,7 +229,7 @@ function BookList({ books, accounts, reload, onOpen }: { books: Book[]; accounts
                       <td>{r.method === 'straight_line' ? 'Straight line' : r.method === 'declining_balance' ? 'Reducing balance' : 'No depreciation'}</td>
                       <td className="num">{r.life_months ?? '-'}</td>
                       <td className="num">{r.annual_rate != null ? `${(Number(r.annual_rate) * 100).toFixed(1)}%` : '-'}</td>
-                      <td className="num"><button className="btn" disabled={busy} onClick={() => saveRule(b.id, r.asset_account_id, null)}>Remove</button></td>
+                      <td className="num"><button className="btn small" disabled={busy} aria-label={`Remove rule for ${r.account_code} ${r.account_name}`} onClick={() => window.confirm(`Remove the depreciation rule for ${r.account_code} ${r.account_name}? This book goes back to the asset register's depreciation.`) && saveRule(b.id, r.asset_account_id, null)}>Remove</button></td>
                     </tr>
                   ))}
                 </tbody>
@@ -245,7 +260,7 @@ function BookList({ books, accounts, reload, onOpen }: { books: Book[]; accounts
               {b.asset_rules.length > 0 && (
                 <div className="report-filters" style={{ marginTop: 12 }}>
                   <label>Up to<input type="date" value={depDate} onChange={(e) => e.target.value && setDepDate(e.target.value)} /></label>
-                  <button className="btn primary" disabled={busy} onClick={() => runDep(b.id)}>Post depreciation difference</button>
+                  <button className="btn" disabled={busy} onClick={() => runDep(b.id)}>Post depreciation difference</button>
                 </div>
               )}
             </>
@@ -362,8 +377,8 @@ function Adjustments({ book, accounts, reload }: { book: Book; accounts: Account
       <div className="card table-wrap" aria-live="polite">
         <h2>Adjustments</h2>
         {!entries ? <SkeletonTable rows={4} columns={5} /> : (
-          <table className="table">
-            <thead><tr><th>#</th><th>Date</th><th>Memo</th><th>Lines</th><th className="num">Amount</th><th /></tr></thead>
+          <table className={`table ${kit.collapse}`}>
+            <thead><tr><th>#</th><th>Date</th><th>Memo</th><th className={kit.lo}>Lines</th><th className="num">Amount</th><th /></tr></thead>
             <tbody>
               {entries.length === 0 && <tr><td colSpan={6} className="muted">No adjustments yet</td></tr>}
               {entries.map((e) => (
@@ -376,10 +391,10 @@ function Adjustments({ book, accounts, reload }: { book: Book; accounts: Account
                     {e.primary_entry_number && <span className="muted"> · adjusts journal #{e.primary_entry_number}</span>}
                     {e.reversed && <span className="muted"> · reversed</span>}
                   </td>
-                  <td className="muted">{e.lines.map((l) => `${l.code} ${Number(l.debit) ? 'Dr' : 'Cr'} ${money(Number(l.debit) || Number(l.credit))}`).join(', ')}</td>
+                  <td className={`muted ${kit.lo}`}>{e.lines.map((l) => `${l.code} ${Number(l.debit) ? 'Dr' : 'Cr'} ${money(Number(l.debit) || Number(l.credit))}`).join(', ')}</td>
                   <td className="num">{money(e.total)}</td>
                   <td className="num">
-                    {!e.reversed && !e.reversal_of && <button className="btn" disabled={busy} onClick={() => reverse(e.id)}>Reverse</button>}
+                    {!e.reversed && !e.reversal_of && <button className="btn small" disabled={busy} aria-label={`Reverse adjustment ${e.entry_number}`} onClick={() => window.confirm(`Reverse adjustment #${e.entry_number}? A reversing entry is posted today in ${book.name}.`) && reverse(e.id)}>Reverse</button>}
                   </td>
                 </tr>
               ))}

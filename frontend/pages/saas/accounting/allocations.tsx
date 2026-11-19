@@ -4,6 +4,7 @@ import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -177,7 +178,7 @@ function AllocationsApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Allocations didn’t load" message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
   const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
@@ -188,7 +189,7 @@ function AllocationsApp() {
     <div className="stack">
       <AccountingNav />
       <PageHead title="Cost allocations" line="Spread shared costs such as rent or IT across cost centres each month. Rules run in step order, so a later step can pass on what an earlier step allocated to it.">
-        <button className="primary" onClick={() => setForm(newForm())}>Add rule</button>
+        <button onClick={() => setForm(newForm())}>Add rule</button>
       </PageHead>
 
       {error && <ErrorNotice message={error} onRetry={load} />}
@@ -301,24 +302,42 @@ function AllocationsApp() {
         </form>
       )}
 
+      {(() => {
+        const d = new Date(); const prev = new Date(d.getFullYear(), d.getMonth() - 1, 1);
+        const lastMonth = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, '0')}`;
+        const active = data.rules.filter((r) => r.active);
+        const notRun = active.filter((r) => !data.runs.some((x) => x.rule_id === r.id && x.status === 'posted' && x.period_start.slice(0, 7) === lastMonth));
+        const noStats = active.filter((r) => r.basis === 'statistic' && !data.statistics.find((st) => st.id === r.statistic_id)?.values.some((v) => v.month.slice(0, 7) === lastMonth));
+        if (!notRun.length && !noStats.length) return null;
+        return (
+          <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul>
+              {notRun.length > 0 && <li><b>{notRun.length}</b> active {notRun.length === 1 ? 'rule hasn’t' : 'rules haven’t'} been posted for {formatDate(`${lastMonth}-01`)}. <button type="button" className="link" onClick={() => { setPeriod(lastMonth); setScope(''); setPreview(null); }}>Set up the run</button></li>}
+              {noStats.length > 0 && <li><b>{noStats.length}</b> {noStats.length === 1 ? 'rule splits' : 'rules split'} by a statistic with no values for last month: {noStats.map((r) => r.name).join(', ')}.</li>}
+            </ul>
+          </div>
+        );
+      })()}
+
       <div className="card table-wrap" aria-live="polite">
         <h2>Rules</h2>
         {data.rules.length === 0 ? (
           <EmptyState compact icon="money" title="No allocation rules yet" line="Add a rule to spread a shared cost, like rent, over the cost centres that use it." />
         ) : (
-          <table>
-            <thead><tr><th>Step</th><th>Rule</th><th>Source</th><th>Split by</th><th>Targets</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Step</th><th>Rule</th><th className={k.lo}>Source</th><th>Split by</th><th className={k.lo}>Targets</th><th /></tr></thead>
             <tbody>
               {data.rules.map((r) => (
                 <tr key={r.id} className={r.active ? '' : 'muted'}>
                   <td>{r.step}</td>
                   <td><strong>{r.name}</strong>{!r.active && ' (off)'}<div className="muted">{r.source_mode === 'balance' ? 'Month-end balance' : 'Month activity'} · {r.credit_mode === 'offset' ? `offset to ${accountName(r.offset_account_id)}` : 'reverses the source'}</div></td>
-                  <td>{describe(r)}</td>
+                  <td className={k.lo}>{describe(r)}</td>
                   <td>{BASIS[r.basis]}{r.basis === 'statistic' && <div className="muted">{data.statistics.find((s) => s.id === r.statistic_id)?.name}</div>}
                     {r.basis === 'account' && <div className="muted">{accountName(r.driver_account_id)}</div>}</td>
-                  <td>{r.targets.map((t) => <div key={t.cost_center_id}>{ccName(t.cost_center_id)}{r.basis === 'fixed' && ` × ${Number(t.share)}`}{t.account_id && <span className="muted"> → {accountName(t.account_id)}</span>}</div>)}</td>
+                  <td className={k.lo}>{r.targets.map((t) => <div key={t.cost_center_id}>{ccName(t.cost_center_id)}{r.basis === 'fixed' && ` × ${Number(t.share)}`}{t.account_id && <span className="muted"> → {accountName(t.account_id)}</span>}</div>)}</td>
                   <td className="num">
-                    <button type="button" className="ghost small" onClick={() => setForm(editForm(r))}>Edit</button>
+                    <button type="button" className="ghost small" onClick={() => setForm(editForm(r))} aria-label={`Edit ${r.name}`}>Edit</button>
                     <button type="button" className="ghost small" disabled={busy} onClick={() => remove(r)}>Delete</button>
                   </td>
                 </tr>
@@ -424,15 +443,15 @@ function AllocationsApp() {
       <div className="card table-wrap">
         <h2>History</h2>
         {data.runs.length === 0 ? <p className="muted">No allocations posted yet.</p> : (
-          <table>
-            <thead><tr><th>Month</th><th>Rule</th><th className="num">Amount</th><th>Entry</th><th>Status</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Month</th><th>Rule</th><th className="num">Amount</th><th className={k.lo}>Entry</th><th>Status</th><th /></tr></thead>
             <tbody>
               {data.runs.map((r) => (
                 <tr key={r.id} className={r.status === 'posted' ? '' : 'muted'}>
                   <td>{formatDate(r.period_start)} to {formatDate(r.period_end)}</td>
                   <td>{r.rule}</td>
                   <td className="num">{money(r.amount)}</td>
-                  <td>{r.entry_number ? `#${r.entry_number}` : '—'}{r.reversal_number && ` reversed by #${r.reversal_number}`}</td>
+                  <td className={k.lo}>{r.entry_number ? `#${r.entry_number}` : '—'}{r.reversal_number && ` reversed by #${r.reversal_number}`}</td>
                   <td>{r.status === 'posted' ? 'Posted' : 'Reversed'}</td>
                   <td className="num">{r.status === 'posted' && <button type="button" className="ghost small" disabled={busy} onClick={() => reverse(r)}>Reverse</button>}</td>
                 </tr>

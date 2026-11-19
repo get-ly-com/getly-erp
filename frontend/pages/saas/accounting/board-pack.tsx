@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
+import { PageHead } from '@/components/AccountingKit';
+import EmptyState from '@/components/EmptyState';
 import AppShell from '@/components/AppShell';
 import BoardPackView from '@/components/BoardPackView';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -68,36 +70,39 @@ function BoardPacks() {
   };
 
   return (
-    <div>
+    <div className="stack">
       <div className="no-print"><AccountingNav /></div>
-      <div className="no-print" style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', margin: '16px 0' }}>
-        <h1 style={{ margin: 0, fontSize: 22, flex: '1 1 auto' }}>Board pack</h1>
-        <button className={tab === 'packs' ? 'btn' : 'btn secondary'} onClick={() => setTab('packs')}>Packs</button>
-        <button className={tab === 'budgets' ? 'btn' : 'btn secondary'} onClick={() => setTab('budgets')}>Department budgets</button>
+      <PageHead className="no-print" title="Board pack" line="P&L, balance sheet, cash, KPIs, budget vs actual and commentary for one month, ready to share." />
+      <div className="tabs no-print" role="tablist" aria-label="Board pack">
+        <button role="tab" aria-selected={tab === 'packs'} className={tab === 'packs' ? 'active' : ''} onClick={() => setTab('packs')}>Packs</button>
+        <button role="tab" aria-selected={tab === 'budgets'} className={tab === 'budgets' ? 'active' : ''} onClick={() => setTab('budgets')}>Department budgets</button>
       </div>
-      {error && <ErrorNotice message={error} onRetry={load} />}
+      {error && <ErrorNotice title="Board packs didn’t load" message={error} onRetry={load} />}
       {tab === 'budgets' ? <DepartmentBudgets /> : <>
-        <div className="no-print" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 16 }}>
-          <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} aria-label="Month" />
-          <button className="btn" disabled={busy} onClick={generate}>{busy ? 'Building…' : 'Build board pack'}</button>
+        <div className="no-print report-filters">
+          <label>Month<input type="month" value={month} onChange={(e) => setMonth(e.target.value)} /></label>
+          <button className="primary" disabled={busy} onClick={generate}>{busy ? 'Building…' : 'Build board pack'}</button>
           {packs.length > 0 && (
-            <select value={open?.id || ''} onChange={(e) => setOpen(packs.find((p) => p.id === e.target.value) || null)} aria-label="Saved packs">
-              {packs.map((p) => <option key={p.id} value={p.id}>{p.month.slice(0, 7)} · {new Date(p.created_at).toLocaleString()}</option>)}
-            </select>
+            <label>Saved pack
+              <select value={open?.id || ''} onChange={(e) => setOpen(packs.find((p) => p.id === e.target.value) || null)}>
+                {packs.map((p) => <option key={p.id} value={p.id}>{p.month.slice(0, 7)} · {new Date(p.created_at).toLocaleString()}</option>)}
+              </select>
+            </label>
           )}
           {open && <>
-            <button className="btn secondary" onClick={() => window.print()}>Download PDF</button>
-            <button className="btn secondary" onClick={() => share(30)}>{open.share_token ? 'New share link' : 'Share link'}</button>
-            {open.share_token && <button className="btn secondary" onClick={() => share(0)}>Turn off link</button>}
+            <button onClick={() => window.print()}>Download PDF</button>
+            <button onClick={() => share(30)}>{open.share_token ? 'New share link' : 'Share link'}</button>
+            {open.share_token && <button className="danger" onClick={() => { if (window.confirm('Turn off the share link? Anyone using it loses access.')) share(0); }}>Turn off link</button>}
           </>}
         </div>
         {open?.share_token && open.share_expires && new Date(open.share_expires) > new Date() && (
-          <p className="no-print" style={{ fontSize: 13, wordBreak: 'break-all' }}>
+          <p className="no-print muted small" style={{ wordBreak: 'break-all' }}>
             Shared: {typeof window !== 'undefined' ? window.location.origin : ''}/board/{open.share_token} (until {new Date(open.share_expires).toLocaleDateString()})
           </p>
         )}
         {open ? <BoardPackView data={open.data} commentary={open.commentary} />
-          : <p>Pick a month and build the first pack: P&amp;L, balance sheet, cash flow, KPIs, the 13-week cash forecast, budget vs actual and written commentary, in one click.</p>}
+          : <div className="card"><EmptyState icon="accounting" title="No board pack yet" line="Pick a month and build the first pack: P&L, balance sheet, cash flow, KPIs, the 13-week cash forecast, budget vs actual and written commentary, in one click."
+              action={{ label: busy ? 'Building…' : 'Build board pack', onClick: generate }} /></div>}
       </>}
     </div>
   );
@@ -150,25 +155,25 @@ function DepartmentBudgets() {
     } catch (e: any) { toast.error(e.message); }
   };
 
-  if (!budgets.length) return <p>Create a budget on the Budgets page first; department amounts are added on top of it.</p>;
-  if (!centres.length) return <p>Add departments on the Cost centers page first.</p>;
+  if (!budgets.length) return <div className="card"><EmptyState icon="accounting" title="No budget yet" line="Create a budget first; department amounts are added on top of it." /></div>;
+  if (!centres.length) return <div className="card"><EmptyState icon="accounting" title="No departments yet" line="Add departments on the Cost centers page first." /></div>;
   const set = (acc: string, m: number, v: string) => setGrid((g) => {
     const row = [...(g[acc] || Array(12).fill(0))]; row[m] = Math.max(0, Number(v) || 0); return { ...g, [acc]: row };
   });
 
   return (
-    <div>
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
-        <select value={budget} onChange={(e) => setBudget(e.target.value)} aria-label="Budget">
+    <div className="stack">
+      <div className="report-filters">
+        <label>Budget<select value={budget} onChange={(e) => setBudget(e.target.value)}>
           {budgets.map((b) => <option key={b.id} value={b.id}>{b.name} ({b.fiscal_year})</option>)}
-        </select>
-        <select value={centre} onChange={(e) => setCentre(e.target.value)} aria-label="Department">
+        </select></label>
+        <label>Department<select value={centre} onChange={(e) => setCentre(e.target.value)}>
           {centres.map((c) => <option key={c.id} value={c.id}>{c.code} {c.name}</option>)}
-        </select>
-        <button className="btn" onClick={save}>Save</button>
+        </select></label>
+        <button className="primary" onClick={save}>Save</button>
       </div>
-      <div style={{ overflowX: 'auto' }}>
-        <table style={{ borderCollapse: 'collapse', fontSize: 13 }}>
+      <div className="card table-wrap">
+        <table>
           <thead><tr><th style={{ textAlign: 'left' }}>Account</th>{MONTHS.map((m) => <th key={m}>{m}</th>)}<th>Year</th></tr></thead>
           <tbody>{accounts.map((a) => {
             const vals = grid[a.id] || Array(12).fill(0);

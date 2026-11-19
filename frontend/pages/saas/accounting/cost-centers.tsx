@@ -6,6 +6,8 @@ import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
+import k from '@/styles/accounting.module.css';
 import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
@@ -20,6 +22,8 @@ function CostCentersApp() {
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
   const canEdit = useAccount()?.canEdit;
+  const [q, setQ] = useState('');
+  const [show, setShow] = useState<'active' | 'inactive' | 'all'>('all');
 
   const load = async () => {
     try {
@@ -50,11 +54,15 @@ function CostCentersApp() {
     }
   });
 
+  const activeCount = centers.filter((c) => c.is_active).length;
+  const shown = centers.filter((c) => (show === 'all' || (show === 'active') === !!c.is_active)
+    && (!q || `${c.code} ${c.name}`.toLowerCase().includes(q.toLowerCase())));
+
   return (
     <div className="stack">
       <AccountingNav />
       <PageHead title="Cost centers" line="Tag invoices, bills, expenses and journal lines by branch or department, then see profit for each under Reports.">
-        <button className="primary" onClick={() => setAdding(true)}>New cost center</button>
+        {canEdit && <button className="primary" onClick={() => setAdding(true)}>New cost center</button>}
       </PageHead>
 
       {error && <ErrorNotice message={error} onRetry={load} />}
@@ -66,23 +74,32 @@ function CostCentersApp() {
         </div>
       ) : (
         <div className="card table-wrap" aria-live="polite">
+          {centers.length > 8 && (
+            <div className={k.listBar}>
+              <label className={k.search}><span className="sr-only">Search cost centers</span><input type="search" placeholder="Search code or name" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+              <Segmented label="Status" size="sm" value={show} onChange={setShow} options={[
+                { value: 'all', label: `All (${centers.length})` }, { value: 'active', label: `Active (${activeCount})` }, { value: 'inactive', label: `Inactive (${centers.length - activeCount})` }]} />
+            </div>
+          )}
+          {shown.length === 0 ? <EmptyState icon="search" title="No cost centers match" line="Try another search or status." action={{ label: 'Clear filters', onClick: () => { setQ(''); setShow('all'); } }} /> : (
           <table>
             <thead><tr><th>Code</th><th>Name</th><th>Status</th><th /></tr></thead>
             <tbody>
-              {centers.map((center) => (
+              {shown.map((center) => (
                 <tr key={center.id}>
                   <td>{center.code}</td>
                   <td className="wrap">{center.name}</td>
                   <td><StatusPill status={center.is_active ? 'active' : 'inactive'} /></td>
                   <td>
                     <div className="row-actions">
-                      <button disabled={busy} onClick={() => setActive(center, !center.is_active)}>{center.is_active ? 'Deactivate' : 'Activate'}</button>
+                      <button className="small" disabled={busy || !canEdit} onClick={() => setActive(center, !center.is_active)}>{center.is_active ? 'Deactivate' : 'Activate'}</button>
                     </div>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
+          )}
         </div>
       )}
 

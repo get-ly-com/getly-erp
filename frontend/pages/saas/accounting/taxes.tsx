@@ -76,7 +76,7 @@ function TaxesApp() {
         {open && <Facts items={[['Rate', `${Number(open.rate)}%`], ['Status', <StatusPill key="s" status={open.is_active ? 'active' : 'inactive'} />]]} />}
       </Drawer>
       {!loading && <p className="sr-only" role="status" aria-live="polite">{`${rates.length} ${rates.length === 1 ? 'tax rate' : 'tax rates'}`}</p>}
-      <ErrorNotice message={error} onRetry={() => { load(); }} />
+      <ErrorNotice title="Tax rates didn’t load" message={error} onRetry={() => { load(); }} />
 
       {loading ? <SkeletonTable rows={3} columns={4} /> : rates.length === 0 ? (
         <div className="card">
@@ -94,8 +94,8 @@ function TaxesApp() {
                   <td className="num">{Number(rate.rate)}%</td>
                   <td><StatusPill status={rate.is_active ? 'active' : 'inactive'} /></td>
                   <td>
-                    <div className="row-actions">
-                      <button onClick={() => setActive(rate, !rate.is_active)}>{rate.is_active ? 'Deactivate' : 'Activate'}</button>
+                    <div className="row-actions" onClick={(e) => e.stopPropagation()}>
+                      <button className="small" onClick={() => setActive(rate, !rate.is_active)}>{rate.is_active ? 'Deactivate' : 'Activate'}</button>
                     </div>
                   </td>
                 </tr>

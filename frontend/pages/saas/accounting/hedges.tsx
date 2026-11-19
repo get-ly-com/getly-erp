@@ -9,6 +9,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import k from '@/styles/accounting.module.css';
 
 export default function Hedges() {
   return <AppShell><HedgesApp /></AppShell>;
@@ -132,18 +133,18 @@ function HedgesApp() {
         {r.status === 'active' && <button type="button" className="ghost small" onClick={() => start(r, 'discontinue')}>Discontinue</button>}
       </div>
       {r.events.length === 0 ? <p className="muted">No measurements yet.</p> : (
-        <table>
-          <thead><tr><th>Date</th><th>Event</th><th className="num">Instrument FV</th><th className="num">Hedged item change</th>
-            <th className="num">Offset</th><th className="num">OCI</th><th className="num">P&amp;L</th><th>Note</th></tr></thead>
+        <table className={k.collapse}>
+          <thead><tr><th>Date</th><th>Event</th><th className={`num ${k.lo}`}>Instrument FV</th><th className={`num ${k.lo}`}>Hedged item change</th>
+            <th className="num">Offset</th><th className="num">OCI</th><th className="num">P&amp;L</th><th className={k.lo}>Note</th></tr></thead>
           <tbody>{r.events.map((e, i) => (
             <tr key={i}>
               <td>{formatDate(e.date)}</td><td>{KIND[e.kind]}</td>
-              <td className="num">{e.instrument_fv == null ? '—' : money(e.instrument_fv)}</td>
-              <td className="num">{e.hedged_change == null ? '—' : money(e.hedged_change)}</td>
+              <td className={`num ${k.lo}`}>{e.instrument_fv == null ? '—' : money(e.instrument_fv)}</td>
+              <td className={`num ${k.lo}`}>{e.hedged_change == null ? '—' : money(e.hedged_change)}</td>
               <td className="num">{e.offset_ratio == null ? '—' : `${(Number(e.offset_ratio) * 100).toFixed(1)}%`}</td>
               <td className="num">{Number(e.oci) ? money(e.oci) : '—'}</td>
               <td className="num">{Number(e.ineffective) ? money(e.ineffective) : '—'}</td>
-              <td className="muted">{e.kind === 'rebalance' && `Ratio ${Number(e.ratio_before)} → ${Number(e.ratio_after)}. `}{e.note}</td>
+              <td className={`muted ${k.lo}`}>{e.kind === 'rebalance' && `Ratio ${Number(e.ratio_before)} → ${Number(e.ratio_after)}. `}{e.note}</td>
             </tr>
           ))}</tbody>
         </table>
@@ -160,6 +161,23 @@ function HedgesApp() {
       </PageHead>
 
       {error && <ErrorNotice message={error} onRetry={load} />}
+
+      {(() => {
+        const active = data.relationships.filter((r) => r.status === 'active');
+        const cutoff = new Date(Date.now() - 92 * 86400000).toISOString().slice(0, 10);
+        const stale = active.filter((r) => !r.last_date || r.last_date < cutoff);
+        const outside = active.filter((r) => { const last = [...r.events].reverse().find((e) => e.offset_ratio != null); return last && (Number(last.offset_ratio) < 0.8 || Number(last.offset_ratio) > 1.25); });
+        if (!stale.length && !outside.length) return null;
+        return (
+          <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul>
+              {stale.length > 0 && <li><b>{stale.length}</b> active {stale.length === 1 ? 'hedge hasn’t' : 'hedges haven’t'} been remeasured in the last quarter: {stale.map((r) => r.name).join(', ')}.</li>}
+              {outside.length > 0 && <li><b>{outside.length}</b> {outside.length === 1 ? 'hedge has' : 'hedges have'} a last offset outside 80–125%. Check effectiveness or rebalance: {outside.map((r) => r.name).join(', ')}.</li>}
+            </ul>
+          </div>
+        );
+      })()}
 
       <div className="card">
         <p>Derivative assets <strong>{money(t.derivative_assets)}</strong> · derivative liabilities <strong>{money(t.derivative_liabilities)}</strong> · cash flow hedge reserve <strong>{money(t.reserve)}</strong> · net gain on derivatives and ineffectiveness <strong>{money(t.net_gain)}</strong></p>

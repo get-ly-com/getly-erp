@@ -3,6 +3,8 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
@@ -64,7 +66,7 @@ function TellerApp() {
     });
   };
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={4} columns={5} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Teller didn’t load" message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   const m = data.mine;
 
   return (
@@ -72,9 +74,19 @@ function TellerApp() {
       <AccountingNav />
       <PageHead title="Teller" line="Your till for the day: open with your starting cash, take deposits and withdrawals, and close with a cash count.">
         {!m && <button className="primary" onClick={() => setOpening({ cash: data.cash_accounts[0]?.id || '', amount: '' })}>Open my till</button>}
-        {m && <button className="primary" onClick={() => setClosing({ counts: {}, other: '', note: '' })}>Close and count</button>}
+        {m && <button onClick={() => setClosing({ counts: {}, other: '', note: '' })}>Close and count</button>}
       </PageHead>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice title="Something went wrong" message={error} onRetry={load} />}
+      {(() => {
+        const stale = data.sessions.filter((s) => s.status === 'open' && s.id !== m?.id);
+        const off = data.sessions.filter((s) => s.difference != null && Math.abs(Number(s.difference)) >= 0.005);
+        const items = [
+          m && m.pending > 0 && <li key="p"><b>{m.pending}</b> {m.pending === 1 ? 'transaction is' : 'transactions are'} waiting for a manager’s approval on the Deposits page.</li>,
+          stale.length > 0 && <li key="o"><b>{stale.length}</b> other {stale.length === 1 ? 'till is' : 'tills are'} still open.</li>,
+          off.length > 0 && <li key="d"><b>{off.length}</b> recent {off.length === 1 ? 'till' : 'tills'} closed with a cash difference.</li>,
+        ].filter(Boolean);
+        return items.length > 0 && <div className={`card ${k.attention}`} role="note" aria-label="Needs attention"><strong>Needs attention</strong><ul>{items}</ul></div>;
+      })()}
 
       {opening && (
         <form className="card" onSubmit={saveOpen}>
@@ -125,11 +137,11 @@ function TellerApp() {
 
           {m.txns.length > 0 && (
             <div className="card table-wrap">
-              <table>
-                <thead><tr><th>Time</th><th>Account</th><th>What</th><th className="num">Amount</th></tr></thead>
+              <table className={k.collapse}>
+                <thead><tr><th className={k.lo}>Time</th><th>Account</th><th>What</th><th className="num">Amount</th></tr></thead>
                 <tbody>{m.txns.map((t) => (
                   <tr key={t.id} className={t.status !== 'posted' ? 'muted' : ''}>
-                    <td>{new Date(t.created_at).toLocaleTimeString()}</td><td>{t.account} · {t.member}</td>
+                    <td className={k.lo}>{new Date(t.created_at).toLocaleTimeString()}</td><td>{t.account} · {t.member}</td>
                     <td>{t.kind === 'deposit' ? 'Deposit' : 'Withdrawal'}{t.status !== 'posted' && <span className="badge"> {t.status === 'pending' ? 'Waiting' : 'Rejected'}</span>}</td>
                     <td className="num">{money(t.amount)}</td>
                   </tr>))}
@@ -143,12 +155,12 @@ function TellerApp() {
       {data.sessions.length > 0 && (
         <div className="card table-wrap">
           <strong>Recent tills</strong>
-          <table>
-            <thead><tr><th>Date</th><th>Teller</th><th>Till</th><th className="num">Expected</th><th className="num">Counted</th><th className="num">Difference</th></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Date</th><th>Teller</th><th className={k.lo}>Till</th><th className={`num ${k.lo}`}>Expected</th><th className={`num ${k.lo}`}>Counted</th><th className="num">Difference</th></tr></thead>
             <tbody>{data.sessions.map((s) => (
               <tr key={s.id}>
-                <td>{formatDate(s.business_date)}{s.status === 'open' && <span className="badge"> Open</span>}</td><td>{s.teller}</td><td>{s.cash_account}</td>
-                <td className="num">{money(s.expected)}</td><td className="num">{s.counted == null ? '—' : money(s.counted)}</td>
+                <td>{formatDate(s.business_date)}{s.status === 'open' && <span className="badge"> Open</span>}</td><td>{s.teller}</td><td className={k.lo}>{s.cash_account}</td>
+                <td className={`num ${k.lo}`}>{money(s.expected)}</td><td className={`num ${k.lo}`}>{s.counted == null ? '—' : money(s.counted)}</td>
                 <td className="num">{s.difference == null ? '—' : Number(s.difference) === 0 ? 'Balanced' : <strong>{money(s.difference)}</strong>}</td>
               </tr>))}
             </tbody>

@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
@@ -106,7 +107,7 @@ function ProvisionsApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Provisions didn’t load" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
   const open = data.provisions.filter((p) => p.status === 'open');
@@ -115,6 +116,9 @@ function ProvisionsApp() {
   const total = recognised.reduce((s, p) => s + Number(p.balance), 0);
   const current = recognised.filter((p) => p.current).reduce((s, p) => s + Number(p.balance), 0);
 
+  const unwindDue = recognised.filter((p) => Number(p.unwind_due) > 0);
+  const pastSettle = open.filter((p) => p.expected_settlement && p.expected_settlement < today());
+
   const startMove = (p: Provision, kind: string) =>
     setMove({ p, kind, amount: kind === 'recognise' ? String(p.estimate) : '', date: today(), cash: data.cash_accounts[0]?.id || '', note: '' });
 
@@ -122,19 +126,19 @@ function ProvisionsApp() {
     <tr key={p.id} className={p.status === 'open' ? '' : 'muted'}>
       <td><strong>{p.name}</strong> <span className="muted">{CATEGORY[p.category]}</span><div className="muted">{p.basis}</div>
         {p.recognised && p.discount_rate !== null && <div className="muted">Discounted at {Number(p.discount_rate)}%{Number(p.unwind_due) > 0 && `, ${money(Number(p.unwind_due))} unwinding due to today`}</div>}</td>
-      <td>{p.expected_settlement ? formatDate(p.expected_settlement) : '—'}</td>
+      <td className={k.lo}>{p.expected_settlement ? formatDate(p.expected_settlement) : '—'}{p.status === 'open' && p.expected_settlement && p.expected_settlement < today() && <div className="small"><strong>Past date</strong></div>}</td>
       <td className="num">{p.recognised ? money(p.balance) : <span className="muted">est. {money(p.estimate)}</span>}</td>
-      <td className="muted">{p.movements.map((m, i) => <div key={i}>{formatDate(m.date)} {MOVE[m.kind]} {money(m.amount)}</div>)}</td>
+      <td className={`muted ${k.lo}`}>{p.movements.map((m, i) => <div key={i}>{formatDate(m.date)} {MOVE[m.kind]} {money(m.amount)}</div>)}</td>
       <td className="num">
         {p.status === 'open' && (p.recognised ? (
           <>
-            <button type="button" className="ghost small" onClick={() => startMove(p, 'use')}>Pay</button>
-            <button type="button" className="ghost small" onClick={() => startMove(p, 'increase')}>Increase</button>
-            <button type="button" className="ghost small" onClick={() => startMove(p, 'release')}>Release</button>
-            <button type="button" className="ghost small" onClick={() => startMove(p, 'unwind')}>Unwind</button>
-            <button type="button" className="ghost small" disabled={busy} onClick={() => setRate(p)}>Rate</button>
+            <button type="button" className="ghost small" aria-label={`Pay ${p.name}`} onClick={() => startMove(p, 'use')}>Pay</button>
+            <button type="button" className="ghost small" aria-label={`Increase ${p.name}`} onClick={() => startMove(p, 'increase')}>Increase</button>
+            <button type="button" className="ghost small" aria-label={`Release ${p.name}`} onClick={() => startMove(p, 'release')}>Release</button>
+            <button type="button" className="ghost small" aria-label={`Unwind ${p.name}`} onClick={() => startMove(p, 'unwind')}>Unwind</button>
+            <button type="button" className="ghost small" disabled={busy} aria-label={`Discount rate for ${p.name}`} onClick={() => setRate(p)}>Rate</button>
           </>
-        ) : <button type="button" className="ghost small" onClick={() => startMove(p, 'recognise')}>Recognise</button>)}
+        ) : <button type="button" className="ghost small" aria-label={`Recognise ${p.name}`} onClick={() => startMove(p, 'recognise')}>Recognise</button>)}
       </td>
     </tr>
   );
@@ -148,12 +152,22 @@ function ProvisionsApp() {
 
       <ErrorNotice message={error} onRetry={() => { load(); }} />
 
+      {(unwindDue.length > 0 || pastSettle.length > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {unwindDue.length > 0 && <li><b>{unwindDue.length}</b> discounted {unwindDue.length === 1 ? 'provision has' : 'provisions have'} {money(unwindDue.reduce((s, p) => s + Number(p.unwind_due), 0))} of unwinding due. <button type="button" className="link" disabled={busy} onClick={unwindAll}>Post unwinding</button></li>}
+            {pastSettle.length > 0 && <li><b>{pastSettle.length}</b> open {pastSettle.length === 1 ? 'item is' : 'items are'} past the expected settlement date: {pastSettle.slice(0, 3).map((p) => p.name).join(', ')}. Pay, release or update the estimate.</li>}
+          </ul>
+        </div>
+      )}
+
       <div className="card">
         <p>Provisions <strong>{money(total)}</strong> (current {money(current)}, non-current {money(total - current)}) · contingent liabilities disclosed <strong>{contingent.length}</strong>, estimated {money(contingent.reduce((s, p) => s + Number(p.estimate), 0))}</p>
         {recognised.some((p) => p.discount_rate !== null) && (
           <div className="report-filters">
             <label>Unwind discounts to<input type="date" max={today()} value={unwindTo} onChange={(e) => setUnwindTo(e.target.value)} /></label>
-            <button className="primary small" disabled={busy} onClick={unwindAll}>Post unwinding</button>
+            <button className="small" disabled={busy} onClick={unwindAll}>Post unwinding</button>
             <span className="muted">Balance × rate × days / 365 since the last unwind or recognition, for every discounted provision.</span>
           </div>
         )}
@@ -229,7 +243,7 @@ function ProvisionsApp() {
         {recognised.length === 0 ? (
           <EmptyState compact icon="money" title="No open provisions" line="Warranties, legal claims and restructurings you expect to pay show here." />
         ) : (
-          <table><thead><tr><th>Provision</th><th>Settles</th><th className="num">Balance</th><th>Movements</th><th /></tr></thead><tbody>{recognised.map(row)}</tbody></table>
+          <table className={k.collapse}><thead><tr><th>Provision</th><th className={k.lo}>Settles</th><th className="num">Balance</th><th className={k.lo}>Movements</th><th /></tr></thead><tbody>{recognised.map(row)}</tbody></table>
         )}
       </div>
 
@@ -238,14 +252,14 @@ function ProvisionsApp() {
         {contingent.length === 0 ? (
           <p className="muted">None. Add possible obligations here so they appear in your disclosures.</p>
         ) : (
-          <table><thead><tr><th>Item</th><th>Settles</th><th className="num">Estimate</th><th /><th /></tr></thead><tbody>{contingent.map(row)}</tbody></table>
+          <table className={k.collapse}><thead><tr><th>Item</th><th className={k.lo}>Settles</th><th className="num">Estimate</th><th className={k.lo} /><th /></tr></thead><tbody>{contingent.map(row)}</tbody></table>
         )}
       </div>
 
       {data.provisions.some((p) => p.status === 'closed') && (
         <div className="card table-wrap">
           <h2>Closed</h2>
-          <table><thead><tr><th>Provision</th><th>Settles</th><th className="num">Balance</th><th>Movements</th><th /></tr></thead>
+          <table className={k.collapse}><thead><tr><th>Provision</th><th className={k.lo}>Settles</th><th className="num">Balance</th><th className={k.lo}>Movements</th><th /></tr></thead>
             <tbody>{data.provisions.filter((p) => p.status === 'closed').map(row)}</tbody></table>
         </div>
       )}

@@ -169,16 +169,16 @@ function OverviewView({ data, weeks, fx, sofr, onOpen }: { data: Overview; weeks
           ? <p className="muted">No invoices or bills are due in the next 30 days.</p>
           : (
             <div className="table-wrap">
-              <table>
-                <thead><tr><th>Expected</th><th>Document</th><th>Who</th><th className="num">Amount</th><th>Note</th></tr></thead>
+              <table className={s.collapse}>
+                <thead><tr><th>Expected</th><th className={s.lo}>Document</th><th>Who</th><th className="num">Amount</th><th className={s.lo}>Note</th></tr></thead>
                 <tbody>
                   {next30.map((i) => (
                     <tr key={i.id}>
                       <td>{shortDay(i.expected_date)}</td>
-                      <td><strong>{i.number}</strong></td>
+                      <td className={s.lo}><strong>{i.number}</strong></td>
                       <td>{i.party}</td>
                       <td className="num"><Signed value={i.direction === 'in' ? 1 : -1}>{i.direction === 'in' ? '+' : '-'}{money(Number(i.base_open), base, 2)}</Signed></td>
-                      <td className="muted small">{i.days_late > 0 ? `Due ${shortDay(i.due_date)}, usually ${i.days_late} days late` : i.currency !== base ? `${money(Number(i.open_amount), i.currency, 2)}` : ''}</td>
+                      <td className={`muted small ${s.lo}`}>{i.days_late > 0 ? `Due ${shortDay(i.due_date)}, usually ${i.days_late} days late` : i.currency !== base ? `${money(Number(i.open_amount), i.currency, 2)}` : ''}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -244,17 +244,17 @@ function ForecastView({ data, weeks, collectOverdue, setCollectOverdue, reload }
       )}
 
       <div className="card table-wrap">
-        <table>
-          <thead><tr><th>Week of</th><th className="num">Opening</th><th className="num">Money in</th><th className="num">Money out</th><th className="num">Net</th><th className="num">Closing</th></tr></thead>
+        <table className={s.collapse}>
+          <thead><tr><th>Week of</th><th className={`num ${s.lo}`}>Opening</th><th className="num">Money in</th><th className="num">Money out</th><th className={`num ${s.lo}`}>Net</th><th className="num">Closing</th></tr></thead>
           <tbody>
             {weeks.map((w, i) => (
               <tr key={w.start} className={`${s.clickRow} ${w.closing < data.min_cash ? s.lowRow : ''} ${chosen === i ? s.selectedRow : ''}`} onClick={() => setChosen(i)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setChosen(i)}>
                 <td>{shortDay(w.start)}{i === 0 && <span className="muted small"> this week</span>}</td>
-                <td className="num">{money(w.opening, base)}</td>
+                <td className={`num ${s.lo}`}>{money(w.opening, base)}</td>
                 <td className="num">{w.receipts ? money(w.receipts, base) : '-'}</td>
                 <td className="num">{w.payments ? money(w.payments, base) : '-'}</td>
-                <td className="num"><Signed value={w.net}>{w.net ? `${w.net > 0 ? '+' : '-'}${money(Math.abs(w.net), base)}` : '-'}</Signed></td>
-                <td className="num"><strong>{money(w.closing, base)}</strong></td>
+                <td className={`num ${s.lo}`}><Signed value={w.net}>{w.net ? `${w.net > 0 ? '+' : '-'}${money(Math.abs(w.net), base)}` : '-'}</Signed></td>
+                <td className="num"><strong>{money(w.closing, base)}</strong>{w.closing < data.min_cash && <div className="small">Below minimum</div>}</td>
               </tr>
             ))}
           </tbody>
@@ -379,18 +379,18 @@ function DebtView({ data, sofr, reload }: { data: Overview; sofr: number | null;
         : (
           <>
             <div className="card table-wrap">
-              <table>
-                <thead><tr><th>Lender</th><th>Type</th><th className="num">Drawn</th><th className="num">Limit</th><th>Rate</th><th className="num">Rate today</th><th className="num">Interest a year</th><th>Due</th>{canEdit && <th />}</tr></thead>
+              <table className={s.collapse}>
+                <thead><tr><th>Lender</th><th className={s.lo}>Type</th><th className="num">Drawn</th><th className={`num ${s.lo}`}>Limit</th><th className={s.lo}>Rate</th><th className="num">Rate today</th><th className="num">Interest a year</th><th>Due</th>{canEdit && <th />}</tr></thead>
                 <tbody>
                   {data.facilities.map((f) => {
                     const r = effectiveRate(f, sofr);
                     return (
                       <tr key={f.id}>
                         <td><strong>{f.lender}</strong>{f.notes && <div className="muted small">{f.notes}</div>}</td>
-                        <td>{KIND_LABEL[f.kind]}</td>
+                        <td className={s.lo}>{KIND_LABEL[f.kind]}</td>
                         <td className="num">{money(Number(f.drawn), base)}</td>
-                        <td className="num">{f.limit_amount ? money(Number(f.limit_amount), base) : '-'}</td>
-                        <td>{f.rate_type === 'fixed' ? `Fixed ${Number(f.rate).toFixed(2)}%` : `SOFR + ${Number(f.rate).toFixed(2)}%`}</td>
+                        <td className={`num ${s.lo}`}>{f.limit_amount ? money(Number(f.limit_amount), base) : '-'}</td>
+                        <td className={s.lo}>{f.rate_type === 'fixed' ? `Fixed ${Number(f.rate).toFixed(2)}%` : `SOFR + ${Number(f.rate).toFixed(2)}%`}</td>
                         <td className="num">{Number.isFinite(r) ? `${r.toFixed(2)}%` : '-'}</td>
                         <td className="num">{Number.isFinite(r) ? money((Number(f.drawn) * r) / 100, base) : '-'}</td>
                         <td>{f.maturity ? <>{shortDay(f.maturity)} <span className="muted small">{new Date(f.maturity).getUTCFullYear()}</span></> : '-'}</td>
@@ -514,16 +514,16 @@ function FxView({ data, market, fx, reload }: { data: Overview; market: Market |
           ? <p className="muted" style={{ margin: 0 }}>All open invoices and bills are in {base}, so there’s no currency risk to hedge right now. Invoices or bills in another currency show here, with how much is covered.</p>
           : (
             <div className="table-wrap">
-              <table>
-                <thead><tr><th>Currency</th><th className="num">Owed to you</th><th className="num">You owe</th><th className="num">Net</th><th className="num">Hedged</th><th className="num">Unhedged in {base}</th><th className="num">Hedge value</th><th>Cover</th></tr></thead>
+              <table className={s.collapse}>
+                <thead><tr><th>Currency</th><th className={`num ${s.lo}`}>Owed to you</th><th className={`num ${s.lo}`}>You owe</th><th className="num">Net</th><th className={`num ${s.lo}`}>Hedged</th><th className="num">Unhedged in {base}</th><th className="num">Hedge value</th><th>Cover</th></tr></thead>
                 <tbody>
                   {fx.map((e) => (
                     <tr key={e.currency}>
                       <td><strong>{e.currency}</strong>{e.spot && <div className="muted small">{e.spot.toFixed(4)} {base}</div>}</td>
-                      <td className="num">{money(e.receivable, e.currency)}</td>
-                      <td className="num">{money(e.payable, e.currency)}</td>
+                      <td className={`num ${s.lo}`}>{money(e.receivable, e.currency)}</td>
+                      <td className={`num ${s.lo}`}>{money(e.payable, e.currency)}</td>
                       <td className="num">{money(e.net, e.currency)}</td>
-                      <td className="num">{money(e.hedged, e.currency)}</td>
+                      <td className={`num ${s.lo}`}>{money(e.hedged, e.currency)}</td>
                       <td className="num">{e.spot ? money(e.unhedged * e.spot, base) : '-'}</td>
                       <td className="num">{e.hedgeValue !== null ? <Signed value={e.hedgeValue}>{money(e.hedgeValue, base)}</Signed> : '-'}</td>
                       <td style={{ minWidth: 120 }}><Meter label="" value={`${Math.round(e.coverPct)}%`} pct={e.coverPct} level={e.coverPct > 110 ? 'warn' : e.coverPct >= 50 ? 'good' : 'warn'} /></td>
@@ -535,16 +535,16 @@ function FxView({ data, market, fx, reload }: { data: Overview; market: Market |
           )}
         {data.hedges.length > 0 && (
           <div className="table-wrap" style={{ marginTop: 16 }}>
-            <table>
-              <thead><tr><th>Hedge</th><th className="num">Amount</th><th className="num">Contract rate</th><th>Value date</th><th>Counterparty</th>{canEdit && <th />}</tr></thead>
+            <table className={s.collapse}>
+              <thead><tr><th>Hedge</th><th className="num">Amount</th><th className={`num ${s.lo}`}>Contract rate</th><th>Value date</th><th className={s.lo}>Counterparty</th>{canEdit && <th />}</tr></thead>
               <tbody>
                 {data.hedges.map((h) => (
                   <tr key={h.id}>
                     <td>Forward, {h.side} {h.currency}</td>
                     <td className="num">{money(Number(h.notional), h.currency)}</td>
-                    <td className="num">{Number(h.contract_rate).toFixed(4)}</td>
+                    <td className={`num ${s.lo}`}>{Number(h.contract_rate).toFixed(4)}</td>
                     <td>{shortDay(h.value_date)}</td>
-                    <td>{h.counterparty || '-'}</td>
+                    <td className={s.lo}>{h.counterparty || '-'}</td>
                     {canEdit && <td><div className={s.rowActions}><button className="small" disabled={busy} onClick={() => remove(h.id)}>Delete</button></div></td>}
                   </tr>
                 ))}

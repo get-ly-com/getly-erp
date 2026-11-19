@@ -20,6 +20,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import k from '@/styles/accounting.module.css';
 
 const blankLine = { description: '', account_id: '', amount: '', tax_rate_id: '', cost_center_id: '' };
 const blankBill = { vendor_id: '', vendor_ref: '', bill_date: '', due_date: '', notes: '', currency: '', exchange_rate: '1', line_items: [blankLine] };
@@ -63,6 +64,7 @@ function BillsApp() {
   const [paying, setPaying] = useState<any>(null);
   const [openId, setOpenId] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
+  const [q, setQ] = useState('');
   const router = useRouter();
 
   const load = async () => {
@@ -150,7 +152,8 @@ function BillsApp() {
   };
 
   const open = bills.find((bill) => bill.id === openId);
-  const shown = bills.filter(FILTERS[filter]);
+  const needle = q.trim().toLowerCase();
+  const shown = bills.filter(FILTERS[filter]).filter((bill) => !needle || [bill.bill_number, bill.vendor_ref, bill.vendor?.name].some((v) => String(v || '').toLowerCase().includes(needle)));
   const counts = (Object.keys(FILTERS) as Filter[]).reduce((all, key) => ({ ...all, [key]: bills.filter(FILTERS[key]).length }), {} as Record<Filter, number>);
   const listCurrency = sharedCurrency(shown);
 
@@ -171,6 +174,21 @@ function BillsApp() {
       </PageHead>
 
       {error && <ErrorNotice message={error} onRetry={load} />}
+
+      {!loading && (counts.overdue > 0 || counts.draft > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {counts.overdue > 0 && <li><b>{counts.overdue}</b> {counts.overdue === 1 ? 'bill is' : 'bills are'} overdue. <button type="button" className="link" onClick={() => setFilter('overdue')}>Show them</button></li>}
+            {counts.draft > 0 && <li><b>{counts.draft}</b> draft {counts.draft === 1 ? 'bill is' : 'bills are'} waiting for approval and not yet in your books. <button type="button" className="link" onClick={() => setFilter('draft')}>Show drafts</button></li>}
+          </ul>
+        </div>
+      )}
+
+      {!loading && bills.length > 8 && (
+        <label className={k.search}><span className="sr-only">Search bills</span>
+          <input type="search" placeholder="Search bill number, vendor or their ref" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+      )}
 
       {!loading && bills.length > 0 && (
         <FilterPills<Filter>
@@ -198,6 +216,8 @@ function BillsApp() {
                 : 'Add a bill when one arrives. Snap it and we fill in the date and amount.'}
               action={canEdit ? (vendors.length === 0 ? { label: 'Add a vendor', href: '/saas/accounting/vendors?new=1' } : { label: 'New bill', onClick: newBill }) : undefined}
             />
+          ) : needle ? (
+            <EmptyState icon="search" title="No bills match" line="Try another search or show all bills." action={{ label: 'Clear filters', onClick: () => { setQ(''); setFilter('all'); } }} />
           ) : filter === 'overdue' || filter === 'unpaid' ? (
             <EmptyState tone="done" icon="paid" title={filter === 'overdue' ? 'No overdue bills' : 'Nothing left to pay'} line="Your vendors are all paid up." secondary={{ label: 'See all bills', onClick: () => setFilter('all') }} />
           ) : (
@@ -206,9 +226,9 @@ function BillsApp() {
         </div>
       ) : (
         <div className="card table-wrap" aria-live="polite">
-          <table>
+          <table className={k.collapse}>
             <thead>
-              <tr><th>Bill</th><th>Vendor</th><th>Due</th><th>Status</th><th className="num">Amount</th><th className="num">Balance</th><th /></tr>
+              <tr><th>Bill</th><th>Vendor</th><th>Due</th><th>Status</th><th className={`num ${k.lo}`}>Amount</th><th className="num">Balance</th><th /></tr>
             </thead>
             <tbody>
               {shown.map((bill) => (
@@ -220,7 +240,7 @@ function BillsApp() {
                   <td className="wrap">{bill.vendor?.name}</td>
                   <td>{formatDate(bill.due_date)}</td>
                   <td><StatusPill status={shownStatus(bill)} /></td>
-                  <td className="num"><Amount value={bill.amount} currency={bill.currency} /></td>
+                  <td className={`num ${k.lo}`}><Amount value={bill.amount} currency={bill.currency} /></td>
                   <td className="num">
                     {bill.status === 'void' || bill.status === 'draft'
                       ? null
@@ -237,7 +257,7 @@ function BillsApp() {
               {listCurrency !== null && shown.length > 1 && (
                 <tr className={styles.totalRow}>
                   <td colSpan={4}>Total of {shown.length} bills</td>
-                  <td className="num"><Amount value={shown.reduce((sum, bill) => sum + Number(bill.amount), 0)} currency={listCurrency || undefined} strong /></td>
+                  <td className={`num ${k.lo}`}><Amount value={shown.reduce((sum, bill) => sum + Number(bill.amount), 0)} currency={listCurrency || undefined} strong /></td>
                   <td className="num"><Amount value={shown.filter((bill) => bill.status !== 'void' && bill.status !== 'draft').reduce((sum, bill) => sum + billBalance(bill), 0)} currency={listCurrency || undefined} strong /></td>
                   <td />
                 </tr>

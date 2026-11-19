@@ -103,7 +103,7 @@ function GroupReportingApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Group reporting didn’t load" message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
   const group = data.group;
@@ -136,7 +136,7 @@ function GroupReportingApp() {
                   <td><strong>{c.name}</strong> {c.is_parent && <span className="muted">Parent</span>}</td>
                   <td className="num">
                     {c.is_parent ? '100' : (
-                      <input type="number" min="50.0001" max="100" step="0.0001" style={{ width: '7rem' }} value={pct[c.id] ?? ''}
+                      <input type="number" aria-label={`Group ownership % of ${c.name}`} min="50.0001" max="100" step="0.0001" style={{ width: '7rem' }} value={pct[c.id] ?? ''}
                         onChange={(e) => setPct({ ...pct, [c.id]: e.target.value })} />
                     )}
                   </td>
@@ -226,7 +226,7 @@ function GroupReportingApp() {
       <div className="card table-wrap">
         <h2>Share register</h2>
         <div className="form-actions">
-          <button className="primary" onClick={() => setMove({ date: today(), kind: 'issue', shares: '', note: '' })}>Add movement</button>
+          <button onClick={() => setMove({ date: today(), kind: 'issue', shares: '', note: '' })}>Add movement</button>
         </div>
         {move && (
           <form onSubmit={addMove}>
@@ -260,7 +260,7 @@ function GroupReportingApp() {
                   <td className="num">{m.kind === 'buyback' ? '-' : ''}{shares(m.shares)}</td>
                   <td className="muted">{m.note}</td>
                   <td className="num"><button type="button" className="ghost small" disabled={busy}
-                    onClick={() => act(() => rpc('accounting', 'delete_share_movement', { p_movement: m.id }), 'Movement removed')}>Remove</button></td>
+                    onClick={() => window.confirm(`Remove this ${(KIND[m.kind] || "movement").toLowerCase()} of ${shares(m.shares)} shares? EPS is recalculated without it.`) && act(() => rpc('accounting', 'delete_share_movement', { p_movement: m.id }), 'Movement removed')}>Remove</button></td>
                 </tr>
               ))}
             </tbody>
@@ -271,7 +271,7 @@ function GroupReportingApp() {
       <div className="card table-wrap">
         <h2>Dilutive potential shares</h2>
         <div className="form-actions">
-          <button className="primary" onClick={() => setInst({ name: '', kind: 'option', shares: '', exercise: '', market: '', addback: '', issued: today(), ends: '' })}>Add</button>
+          <button onClick={() => setInst({ name: '', kind: 'option', shares: '', exercise: '', market: '', addback: '', issued: today(), ends: '' })}>Add</button>
         </div>
         {inst && (
           <form onSubmit={addInst}>
@@ -319,7 +319,7 @@ function GroupReportingApp() {
                   <td className="muted">{i.kind === 'option' ? `Exercise ${i.exercise_price}, market ${i.market_price}` : `Add-back ${money(i.profit_addback)}`}</td>
                   <td>{formatDate(i.issued_on)}{i.ends_on ? ` to ${formatDate(i.ends_on)}` : ' onwards'}</td>
                   <td className="num"><button type="button" className="ghost small" disabled={busy}
-                    onClick={() => act(() => rpc('accounting', 'delete_dilutive_instrument', { p_instrument: i.id }), 'Removed')}>Remove</button></td>
+                    onClick={() => window.confirm(`Remove ${i.name}? Diluted EPS is recalculated without it.`) && act(() => rpc('accounting', 'delete_dilutive_instrument', { p_instrument: i.id }), 'Removed')}>Remove</button></td>
                 </tr>
               ))}
             </tbody>

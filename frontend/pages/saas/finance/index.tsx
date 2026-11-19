@@ -160,10 +160,11 @@ function CommandApp() {
                 <div key={p.key} title={p.how}>
                   <Meter label={<>{p.label} <span className="muted small">{p.value}</span></>} value={`${Math.round(p.score)}/${p.max}`} pct={(p.score / p.max) * 100}
                     level={p.score / p.max >= 0.75 ? 'good' : p.score / p.max >= 0.4 ? 'warn' : 'danger'} />
+                  <span className="sr-only">{p.how}</span>
                 </div>
               ))}
             </div>
-            <p className={s.source}>Hover a line to see how it’s worked out.</p>
+            <p className={s.source} aria-hidden="true">Hover a line to see how it’s worked out.</p>
           </div>
         </section>
 

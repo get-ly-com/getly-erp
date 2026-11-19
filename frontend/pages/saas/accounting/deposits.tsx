@@ -1,6 +1,8 @@
 import { FormEvent, Fragment, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { PageHead, styles } from '@/components/AccountingKit';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -41,6 +43,8 @@ function DepositsApp() {
   const [txn, setTxn] = useState<null | { account: Account; kind: 'deposit' | 'withdrawal'; amount: string; txn_date: string; cash_account_id: string; reference: string }>(null);
   const [interest, setInterest] = useState<null | { mode: 'accrue' | 'post'; date: string }>(null);
   const [open, setOpen] = useState<{ id: string; st: Statement | null } | null>(null);
+  const [show, setShow] = useState<'open' | 'closed' | 'all'>('open');
+  const [q, setQ] = useState('');
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -102,7 +106,7 @@ function DepositsApp() {
     try { setOpen({ id, st: await rpc<Statement>('accounting', 'deposit_statement', { p_account: id }) }); } catch (err: any) { setError(err.message); setOpen(null); }
   };
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={5} columns={6} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Deposits didn’t load" message={error} onRetry={load} /> : <SkeletonTable rows={5} columns={6} />}</div>;
 
   const products = data.products.filter((p) => p.active);
   const cash = data.cash_accounts[0]?.id || '';
@@ -110,6 +114,13 @@ function DepositsApp() {
   const total = openAccts.reduce((n, a) => n + Number(a.balance), 0);
   const accrued = openAccts.reduce((n, a) => n + Number(a.accrued_unposted), 0);
   const pendingRuns = data.runs.filter((r) => r.kind === 'posting' && r.status === 'pending');
+  const forMe = data.is_manager ? data.pending.filter((p) => p.made_by !== data.me).length + pendingRuns.filter((r) => r.made_by !== data.me).length : 0;
+  const soon = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+  const maturing = openAccts.filter((a) => a.maturity_date && a.maturity_date <= soon).length;
+  const ledgerOff = Math.abs(total - Number(data.ledger.deposits)) >= 0.005;
+  const needle = q.trim().toLowerCase();
+  const shown = data.accounts.filter((a) => (show === 'all' || a.status === show)
+    && (!needle || `${a.number} ${a.member} ${a.product}`.toLowerCase().includes(needle)));
 
   return (
     <div className="stack">
@@ -120,7 +131,18 @@ function DepositsApp() {
         {data.is_manager && openAccts.length > 0 && <button onClick={() => setInterest({ mode: 'accrue', date: today() })}>Interest</button>}
         {products.length > 0 && <button className="primary" onClick={() => setAccount({ product_id: products[0].id, contact_id: '', opened_on: today() })}>Open account</button>}
       </PageHead>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={load} />}
+
+      {(forMe > 0 || maturing > 0 || ledgerOff) && (
+        <div className={`card ${styles.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {forMe > 0 && <li>{forMe} {forMe === 1 ? 'item waits' : 'items wait'} for your approval in the list below.</li>}
+            {maturing > 0 && <li>{maturing} fixed {maturing === 1 ? 'deposit matures' : 'deposits mature'} within 30 days or {maturing === 1 ? 'has' : 'have'} matured.</li>}
+            {ledgerOff && <li>Member balances ({money(total)}) don’t match the Member Deposits account ({money(data.ledger.deposits)}).</li>}
+          </ul>
+        </div>
+      )}
 
       <div className="stats">
         <div className="card"><span className="muted small">Open accounts</span><strong>{openAccts.length}</strong></div>
@@ -240,20 +262,34 @@ function DepositsApp() {
       )}
 
       {data.accounts.length === 0 ? (
-        <EmptyState title={products.length ? 'No deposit accounts yet' : 'Add a deposit product first'} line="A product sets the type (savings or fixed deposit) and the yearly rate you pay. Then open an account for a member from your contacts." />
+        <EmptyState icon="bank" title={products.length ? 'No deposit accounts yet' : 'Add a deposit product first'} line="A product sets the type (savings or fixed deposit) and the yearly rate you pay. Then open an account for a member from your contacts." />
       ) : (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Account</th><th>Member</th><th className="num">Balance</th><th className="num">Interest accrued</th><th>Matures</th><th></th></tr></thead>
+          <div className={styles.listBar}>
+            <label className={styles.search}><span className="sr-only">Search deposit accounts</span>
+              <input type="search" placeholder="Search number, member or product" value={q} onChange={(e) => setQ(e.target.value)} />
+            </label>
+            <Segmented size="sm" label="Account status" value={show} onChange={setShow} options={[
+              { value: 'open', label: `Open ${openAccts.length}` },
+              { value: 'closed', label: `Closed ${data.accounts.length - openAccts.length}` },
+              { value: 'all', label: `All ${data.accounts.length}` }
+            ]} />
+          </div>
+          {shown.length === 0 ? (
+            <EmptyState compact icon="search" title="No accounts match" line="Try another search or status."
+              action={{ label: 'Clear filters', onClick: () => { setQ(''); setShow('all'); } }} />
+          ) : (
+          <table className={styles.collapse}>
+            <thead><tr><th>Account</th><th>Member</th><th className="num">Balance</th><th className={`num ${styles.lo}`}>Interest accrued</th><th className={styles.lo}>Matures</th><th></th></tr></thead>
             <tbody>
-              {data.accounts.map((a) => (
+              {shown.map((a) => (
                 <Fragment key={a.id}>
                   <tr className={a.status === 'closed' ? 'muted' : ''}>
                     <td><strong>{a.number}</strong> <span className="muted small">{a.product}</span><div className="muted small">{KIND[a.kind]} · {Number(a.annual_rate)}%{a.accrued_through ? ` · accrued to ${formatDate(a.accrued_through)}` : ''}</div></td>
                     <td>{a.member}</td>
                     <td className="num">{money(a.balance)}</td>
-                    <td className="num">{Number(a.accrued_unposted) > 0 ? money(a.accrued_unposted) : '—'}</td>
-                    <td>{a.status === 'closed' ? 'Closed' : a.maturity_date ? formatDate(a.maturity_date) : '—'}</td>
+                    <td className={`num ${styles.lo}`}>{Number(a.accrued_unposted) > 0 ? money(a.accrued_unposted) : '—'}</td>
+                    <td className={styles.lo}>{a.status === 'closed' ? 'Closed' : a.maturity_date ? formatDate(a.maturity_date) : '—'}</td>
                     <td className="num">
                       <button type="button" className="ghost small" onClick={() => showStatement(a.id)}>{open?.id === a.id ? 'Hide' : 'Statement'}</button>
                       {a.status === 'open' && <>
@@ -288,6 +324,7 @@ function DepositsApp() {
               ))}
             </tbody>
           </table>
+          )}
         </div>
       )}
     </div>

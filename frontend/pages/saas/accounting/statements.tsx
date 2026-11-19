@@ -5,6 +5,7 @@ import { Amount, PageHead, styles } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import EmptyState from '@/components/EmptyState';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -45,6 +46,7 @@ function StatementsApp() {
   const [company, setCompany] = useState('');
   const [statement, setStatement] = useState<any>(null);
   const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     api.get('/api/accounting/customers').then(setCustomers).catch((err) => setError(err.message));
@@ -72,7 +74,7 @@ function StatementsApp() {
     return () => {
       current = false;
     };
-  }, [customerId, from, to]);
+  }, [customerId, from, to, attempt]);
 
   const currency = statement?.currency;
 
@@ -133,7 +135,20 @@ function StatementsApp() {
         <label>To<input type="date" value={to} onChange={(e) => e.target.value && setTo(e.target.value)} /></label>
       </div>
 
-      <div className="no-print"><ErrorNotice message={error} /></div>
+      <div className="no-print"><ErrorNotice title="The statement didn’t load" message={error} onRetry={customerId ? () => setAttempt((n) => n + 1) : undefined} /></div>
+
+      {statement && (() => {
+        const overdue = statement.open_invoices.filter((invoice: any) => invoice.days_overdue > 0);
+        if (overdue.length === 0) return null;
+        const owed = overdue.reduce((sum: number, invoice: any) => sum + Number(invoice.open), 0);
+        const oldest = Math.max(...overdue.map((invoice: any) => Number(invoice.days_overdue)));
+        return (
+          <div className={`card ${k.attention} no-print`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul><li><b>{overdue.length}</b> {overdue.length === 1 ? 'invoice is' : 'invoices are'} overdue for {statement.customer.name}, <b>{money(owed, currency)}</b> in all, the oldest by {oldest} days. Send this statement as a reminder.{mailto && <> <a href={mailto}>Email them</a></>}</li></ul>
+          </div>
+        );
+      })()}
 
       {!customerId && (
         <div className="card">
@@ -177,9 +192,9 @@ function StatementsApp() {
           </div>
 
           <div className="table-wrap">
-            <table>
+            <table className={k.collapse}>
               <thead>
-                <tr><th>Date</th><th>Item</th><th>Details</th><th className="num">Charges</th><th className="num">Payments and credits</th><th className="num">Balance</th></tr>
+                <tr><th>Date</th><th>Item</th><th className={k.lo}>Details</th><th className="num">Charges</th><th className="num">Payments and credits</th><th className="num">Balance</th></tr>
               </thead>
               <tbody>
                 <tr><td>{formatDate(statement.from)}</td><td colSpan={4}><strong>Opening balance</strong></td><td className="num"><Amount value={statement.opening} currency={currency} strong /></td></tr>
@@ -193,7 +208,7 @@ function StatementsApp() {
                         ? <Link href={`/saas/accounting/invoice/${line.invoice_id}`}>{line.reference}</Link>
                         : line.reference}
                     </td>
-                    <td className="wrap">{line.description}{line.due_date && <span className="muted"> · due {formatDate(line.due_date)}</span>}</td>
+                    <td className={`wrap ${k.lo}`}>{line.description}{line.due_date && <span className="muted"> · due {formatDate(line.due_date)}</span>}</td>
                     <td className="num"><Amount value={line.charge} currency={currency} blankZero /></td>
                     <td className="num"><Amount value={line.credit} currency={currency} blankZero /></td>
                     <td className="num"><Amount value={line.balance} currency={currency} /></td>
@@ -213,15 +228,15 @@ function StatementsApp() {
           {statement.open_invoices.length > 0 && (
             <div className="table-wrap">
               <h2>Still open on {formatDate(statement.to)}</h2>
-              <table>
-                <thead><tr><th>Invoice</th><th>Date</th><th>Due</th><th className="num">Total</th><th className="num">Still owed</th><th className="num">Days overdue</th></tr></thead>
+              <table className={k.collapse}>
+                <thead><tr><th>Invoice</th><th className={k.lo}>Date</th><th>Due</th><th className={`num ${k.lo}`}>Total</th><th className="num">Still owed</th><th className="num">Days overdue</th></tr></thead>
                 <tbody>
                   {statement.open_invoices.map((invoice: any) => (
                     <tr key={invoice.id}>
                       <td><Link href={`/saas/accounting/invoice/${invoice.id}`}>{invoice.invoice_number}</Link></td>
-                      <td>{formatDate(invoice.invoice_date)}</td>
+                      <td className={k.lo}>{formatDate(invoice.invoice_date)}</td>
                       <td>{formatDate(invoice.due_date)}</td>
-                      <td className="num"><Amount value={invoice.amount} currency={currency} /></td>
+                      <td className={`num ${k.lo}`}><Amount value={invoice.amount} currency={currency} /></td>
                       <td className="num"><Amount value={invoice.open} currency={currency} strong={invoice.days_overdue > 0} /></td>
                       <td className="num">{invoice.days_overdue > 0 ? <span style={{ color: 'var(--danger)' }}>{invoice.days_overdue}</span> : <span className="muted">Not yet</span>}</td>
                     </tr>

@@ -1,7 +1,8 @@
 import { FormEvent, useEffect, useState, KeyboardEvent } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead, StatusPill, Facts, rowOpener } from '@/components/AccountingKit';
+import { PageHead, StatusPill, Facts, rowOpener, styles } from '@/components/AccountingKit';
+import Segmented from '@/components/ui/Segmented';
 import Drawer from '@/components/Drawer';
 import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -46,6 +47,8 @@ function RecurringApp() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [form, setForm] = useState<any>(null);
+  const [show, setShow] = useState<'all' | 'active' | 'paused'>('all');
+  const [q, setQ] = useState('');
   const canEdit = useAccount()?.canEdit;
   const newPlan = () => setForm({ ...blankPlan, start_date: today() });
 
@@ -72,6 +75,12 @@ function RecurringApp() {
   useEffect(() => {
     load();
   }, []);
+
+  const activeCount = plans.filter((plan) => plan.is_active).length;
+  const ended = plans.filter((plan) => plan.is_active && plan.end_date && plan.end_date < today());
+  const needle = q.trim().toLowerCase();
+  const shown = plans.filter((plan) => (show === 'all' || (show === 'active') === !!plan.is_active)
+    && (!needle || `${plan.name} ${plan.customer?.name || ''}`.toLowerCase().includes(needle)));
 
   const { busy, run: once } = useSubmit();
   const generate = () => once(async () => {
@@ -113,13 +122,20 @@ function RecurringApp() {
         )}
       </Drawer>
       {!loading && <p className="sr-only" role="status" aria-live="polite">{`${plans.length} ${plans.length === 1 ? 'recurring invoice' : 'recurring invoices'}`}</p>}
-      <ErrorNotice message={error} onRetry={() => { load(); }} />
+      <ErrorNotice title="Recurring invoices didn’t load" message={error} onRetry={() => { load(); }} />
+
+      {ended.length > 0 && (
+        <div className={`card ${styles.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul><li>{ended.length} active {ended.length === 1 ? 'plan is' : 'plans are'} past {ended.length === 1 ? 'its' : 'their'} last date: {ended.map((plan) => plan.name).join(', ')}. Pause or extend {ended.length === 1 ? 'it' : 'them'}.</li></ul>
+        </div>
+      )}
 
       <div className="card">
         <div className="report-filters">
           <label>Create invoices due through<input type="date" value={through} onChange={(e) => setThrough(e.target.value)} /></label>
         </div>
-        <div className="form-actions"><button className="primary" disabled={!through} onClick={generate}>Create due invoices</button></div>
+        <div className="form-actions"><button disabled={!through || busy} onClick={generate}>Create due invoices</button></div>
       </div>
 
       {loading ? <SkeletonTable rows={4} columns={7} /> : plans.length === 0 ? (
@@ -129,27 +145,42 @@ function RecurringApp() {
         </div>
       ) : (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Name</th><th>Customer</th><th>Every</th><th>From</th><th className="num">Created</th><th>Status</th><th /></tr></thead>
+          <div className={styles.listBar}>
+            <label className={styles.search}><span className="sr-only">Search recurring invoices</span>
+              <input type="search" placeholder="Search name or customer" value={q} onChange={(e) => setQ(e.target.value)} />
+            </label>
+            <Segmented size="sm" label="Plan status" value={show} onChange={setShow} options={[
+              { value: 'all', label: `All ${plans.length}` },
+              { value: 'active', label: `Active ${activeCount}` },
+              { value: 'paused', label: `Paused ${plans.length - activeCount}` }
+            ]} />
+          </div>
+          {shown.length === 0 ? (
+            <EmptyState compact icon="search" title="No plans match" line="Try another search or status."
+              action={{ label: 'Clear filters', onClick: () => { setQ(''); setShow('all'); } }} />
+          ) : (
+          <table className={styles.collapse}>
+            <thead><tr><th>Name</th><th>Customer</th><th className={styles.lo}>Every</th><th className={styles.lo}>From</th><th className={`num ${styles.lo}`}>Created</th><th>Status</th><th /></tr></thead>
             <tbody>
-              {plans.map((plan) => (
+              {shown.map((plan) => (
                 <tr key={plan.id} {...openable(`Open recurring invoice ${plan.name}`, () => setOpen(plan))}>
                   <td className="wrap">{plan.name}</td>
                   <td className="wrap">{plan.customer?.name}</td>
-                  <td>{FREQUENCIES[plan.frequency] || plan.frequency}</td>
-                  <td>{formatDate(plan.start_date)}</td>
-                  <td className="num">{plan.runs_done}</td>
+                  <td className={styles.lo}>{FREQUENCIES[plan.frequency] || plan.frequency}</td>
+                  <td className={styles.lo}>{formatDate(plan.start_date)}</td>
+                  <td className={`num ${styles.lo}`}>{plan.runs_done}</td>
                   <td><StatusPill status={plan.is_active ? 'active' : 'paused'} /></td>
                   <td>
                     <div className="row-actions">
-                      <button onClick={() => setForm({ ...plan, end_date: plan.end_date || '', cost_center_id: plan.cost_center_id || '' })}>Edit</button>
-                      <button disabled={busy} onClick={() => setActive(plan, !plan.is_active)}>{plan.is_active ? 'Pause' : 'Resume'}</button>
+                      <button className="small" onClick={() => setForm({ ...plan, end_date: plan.end_date || '', cost_center_id: plan.cost_center_id || '' })}>Edit</button>
+                      <button className="small" disabled={busy} onClick={() => setActive(plan, !plan.is_active)}>{plan.is_active ? 'Pause' : 'Resume'}</button>
                     </div>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
+          )}
         </div>
       )}
 

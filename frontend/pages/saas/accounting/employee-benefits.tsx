@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { PageHead, styles } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import FieldError from '@/components/FieldError';
@@ -170,12 +170,16 @@ function EmployeeBenefitsApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Employee benefits didn’t load" message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
   const active = data.plans.filter((p) => p.status === 'active');
   const total = active.reduce((s, p) => s + Number(p.obligation), 0);
   const assets = active.reduce((s, p) => s + Number(p.plan_assets), 0);
+  const yearAgo = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
+  const stale = active.filter((p) => !p.valuations.some((v) => !v.reversed && v.date >= yearAgo));
+  const ledgerOff = Math.abs(total - Number(data.ledger_obligation)) >= 0.005;
+  const overCeiling = active.filter((p) => Number(p.ceiling_effect) > 0);
 
   // Live preview of the plan asset roll-forward.
   const paPreview = pa && (() => {
@@ -204,6 +208,17 @@ function EmployeeBenefitsApp() {
       </PageHead>
 
       {error && <ErrorNotice message={error} onRetry={load} />}
+
+      {(stale.length > 0 || ledgerOff || overCeiling.length > 0) && (
+        <div className={`card ${styles.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {stale.length > 0 && <li>{stale.length} {stale.length === 1 ? 'plan has' : 'plans have'} no valuation in the last 12 months: {stale.map((p) => p.name).join(', ')}.</li>}
+            {ledgerOff && <li>Plan obligations ({money(total)}) don’t match ledger 2900 ({money(data.ledger_obligation)}).</li>}
+            {overCeiling.length > 0 && <li>{overCeiling.length} {overCeiling.length === 1 ? 'plan has' : 'plans have'} a surplus above the asset ceiling.</li>}
+          </ul>
+        </div>
+      )}
 
       <div className="card">
         <p>Defined benefit obligation <strong>{money(total)}</strong> across {active.length} plan{active.length === 1 ? '' : 's'} · ledger 2900 {money(data.ledger_obligation)}</p>
@@ -362,7 +377,8 @@ function EmployeeBenefitsApp() {
       )}
 
       {data.plans.length === 0 ? (
-        <div className="card"><EmptyState compact icon="money" title="No benefit plans" line="Add your end-of-service gratuity or pension plan to book the IAS 19 obligation." /></div>
+        <div className="card"><EmptyState compact icon="money" title="No benefit plans" line="Add your end-of-service gratuity or pension plan to book the IAS 19 obligation."
+          action={{ label: 'Add plan', onClick: () => setForm({ name: '', type: 'end_of_service', rate: '5', growth: '3', opening: '0', date: today(), account: data.default_source || '', notes: '' }) }} /></div>
       ) : data.plans.map((p) => {
         const live = p.valuations.filter((v) => !v.reversed);
         return (
@@ -386,34 +402,34 @@ function EmployeeBenefitsApp() {
               </div>
             )}
             {p.valuations.length === 0 ? <p className="muted">No valuations yet.</p> : (
-              <table>
-                <thead><tr><th>Date</th><th className="num">Opening</th><th className="num">Service cost</th><th className="num">Interest</th>
-                  <th className="num">Benefits paid</th><th className="num">Remeasurement</th><th className="num">Closing</th><th>Source</th><th /></tr></thead>
+              <table className={styles.collapse}>
+                <thead><tr><th>Date</th><th className={`num ${styles.lo}`}>Opening</th><th className="num">Service cost</th><th className={`num ${styles.lo}`}>Interest</th>
+                  <th className="num">Benefits paid</th><th className="num">Remeasurement</th><th className="num">Closing</th><th className={styles.lo}>Source</th><th /></tr></thead>
                 <tbody>{p.valuations.map((v) => (
                   <tr key={v.id} className={v.reversed ? 'muted' : ''}>
                     <td>{formatDate(v.date)}{v.note && <div className="muted">{v.note}</div>}</td>
-                    <td className="num">{money(v.opening)}</td>
+                    <td className={`num ${styles.lo}`}>{money(v.opening)}</td>
                     <td className="num">{money(v.service_cost)}</td>
-                    <td className="num">{money(v.interest_cost)} <span className="muted">{v.discount_rate}%</span></td>
+                    <td className={`num ${styles.lo}`}>{money(v.interest_cost)} <span className="muted">{v.discount_rate}%</span></td>
                     <td className="num">({money(Number(v.benefits_paid) + Number(v.plan_benefits_paid || 0))}){Number(v.plan_benefits_paid) > 0 && <div className="muted">{money(v.plan_benefits_paid)} by the plan</div>}</td>
                     <td className="num">{Number(v.remeasurement) >= 0 ? money(v.remeasurement) : `(${money(-v.remeasurement)})`}</td>
                     <td className="num"><strong>{money(v.closing)}</strong></td>
-                    <td>{v.reversed ? 'Reversed' : v.source === 'actuary' ? 'Actuary' : 'Estimate'}</td>
+                    <td className={styles.lo}>{v.reversed ? 'Reversed' : v.source === 'actuary' ? 'Actuary' : 'Estimate'}</td>
                     <td className="num">{!v.reversed && live[0]?.id === v.id && <button type="button" className="ghost small" disabled={busy} onClick={() => reverse(v)}>Reverse</button>}</td>
                   </tr>
                 ))}</tbody>
               </table>
             )}
             {p.asset_movements.length > 0 && (
-              <table>
-                <thead><tr><th>Plan assets</th><th className="num">Opening</th><th className="num">Contributions</th><th className="num">Interest income</th>
+              <table className={styles.collapse}>
+                <thead><tr><th>Plan assets</th><th className={`num ${styles.lo}`}>Opening</th><th className="num">Contributions</th><th className={`num ${styles.lo}`}>Interest income</th>
                   <th className="num">Benefits paid</th><th className="num">Return excl. interest</th><th className="num">Closing</th><th /></tr></thead>
                 <tbody>{p.asset_movements.map((m, idx) => (
                   <tr key={m.id} className={m.reversed ? 'muted' : ''}>
                     <td>{formatDate(m.date)}{m.reversed && ' · reversed'}{m.note && <div className="muted">{m.note}</div>}</td>
-                    <td className="num">{money(m.opening)}</td>
+                    <td className={`num ${styles.lo}`}>{money(m.opening)}</td>
                     <td className="num">{money(m.contributions)}</td>
-                    <td className="num">{money(m.interest_income)} <span className="muted">{m.discount_rate}%</span></td>
+                    <td className={`num ${styles.lo}`}>{money(m.interest_income)} <span className="muted">{m.discount_rate}%</span></td>
                     <td className="num">({money(m.benefits_paid)})</td>
                     <td className="num">{Number(m.remeasurement) >= 0 ? money(m.remeasurement) : `(${money(-m.remeasurement)})`}</td>
                     <td className="num"><strong>{money(m.closing)}</strong></td>

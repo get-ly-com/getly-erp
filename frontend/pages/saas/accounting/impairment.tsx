@@ -3,6 +3,7 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -21,6 +22,7 @@ function ImpairmentApp() {
   const [data, setData] = useState<{ assets: Asset[]; tests: Test[] } | null>(null);
   const [form, setForm] = useState<null | { asset: Asset; date: string; recoverable: string; reason: string }>(null);
   const [error, setError] = useState('');
+  const [q, setQ] = useState('');
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -54,9 +56,14 @@ function ImpairmentApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={5} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Impairment didn’t load" message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={5} />}</div>;
   }
 
+  const yearAgo = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
+  const testedRecently = new Set(data.tests.filter((t) => String(t.test_date) >= yearAgo).map((t) => t.asset));
+  const untested = data.assets.filter((a) => !testedRecently.has(a.name));
+  const needle = q.trim().toLowerCase();
+  const shownAssets = data.assets.filter((a) => !needle || a.name.toLowerCase().includes(needle));
   const gap = form ? Number(form.asset.carrying) - Number(form.recoverable || 0) : 0;
 
   return (
@@ -86,20 +93,37 @@ function ImpairmentApp() {
         </form>
       )}
 
+      {data.assets.length > 0 && untested.length > 0 && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            <li><b>{untested.length}</b> of {data.assets.length} {data.assets.length === 1 ? 'asset has' : 'assets have'} not been tested in the last 12 months. Review them for signs of impairment at each reporting date.</li>
+          </ul>
+        </div>
+      )}
+
       <div className="card table-wrap" aria-live="polite">
+        {data.assets.length > 8 && (
+          <div className={k.listBar}>
+            <label className={k.search}><span className="sr-only">Search assets</span>
+              <input type="search" placeholder="Search assets" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+          </div>
+        )}
         {data.assets.length === 0 ? (
           <EmptyState compact icon="money" title="No active assets" line="Add assets on Fixed assets first." />
+        ) : shownAssets.length === 0 ? (
+          <EmptyState compact icon="search" title="No assets match" line="Try another search." action={{ label: 'Clear filters', onClick: () => setQ('') }} />
         ) : (
-          <table>
-            <thead><tr><th>Asset</th><th className="num">Cost</th><th className="num">Impaired so far</th><th className="num">Carrying amount</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Asset</th><th className={`num ${k.lo}`}>Cost</th><th className="num">Impaired so far</th><th className="num">Carrying amount</th><th /></tr></thead>
             <tbody>
-              {data.assets.map((a) => (
+              {shownAssets.map((a) => (
                 <tr key={a.id}>
-                  <td>{a.name}</td>
-                  <td className="num">{money(a.cost)}</td>
+                  <td>{a.name}{!testedRecently.has(a.name) && <span className="muted small"> · not tested this year</span>}</td>
+                  <td className={`num ${k.lo}`}>{money(a.cost)}</td>
                   <td className="num">{Number(a.impaired) ? money(a.impaired) : '—'}</td>
                   <td className="num">{money(a.carrying)}</td>
-                  <td className="num"><button type="button" className="ghost small" onClick={() => setForm({ asset: a, date: today(), recoverable: '', reason: '' })}>Test</button></td>
+                  <td className="num"><button type="button" className="ghost small" aria-label={`Test ${a.name}`} onClick={() => setForm({ asset: a, date: today(), recoverable: '', reason: '' })}>Test</button></td>
                 </tr>
               ))}
             </tbody>
@@ -110,15 +134,15 @@ function ImpairmentApp() {
       {data.tests.length > 0 && (
         <div className="card table-wrap">
           <h2>Impairment tests</h2>
-          <table>
-            <thead><tr><th>Date</th><th>Asset</th><th className="num">Carrying before</th><th className="num">Recoverable</th><th className="num">Loss / (reversal)</th><th>Reason</th></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Date</th><th>Asset</th><th className={`num ${k.lo}`}>Carrying before</th><th className={`num ${k.lo}`}>Recoverable</th><th className="num">Loss / (reversal)</th><th className={k.lo}>Reason</th></tr></thead>
             <tbody>
               {data.tests.map((t) => (
                 <tr key={t.id}>
                   <td>{formatDate(t.test_date)}</td><td>{t.asset}</td>
-                  <td className="num">{money(t.carrying_before)}</td><td className="num">{money(t.recoverable_amount)}</td>
+                  <td className={`num ${k.lo}`}>{money(t.carrying_before)}</td><td className={`num ${k.lo}`}>{money(t.recoverable_amount)}</td>
                   <td className="num">{Number(t.amount) >= 0 ? money(t.amount) : `(${money(-t.amount)})`}</td>
-                  <td className="muted">{t.reason}</td>
+                  <td className={`muted ${k.lo}`}>{t.reason}</td>
                 </tr>
               ))}
             </tbody>

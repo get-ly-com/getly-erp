@@ -1,6 +1,7 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import AccountingNav from '@/components/AccountingNav';
 import { FilterPills, PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -60,6 +61,23 @@ function Engine() {
         { id: 'calculator', label: 'Calculator' }, { id: 'rates', label: 'Rates' }, { id: 'jurisdictions', label: 'Jurisdictions' },
         { id: 'exemptions', label: 'Exemptions' }, { id: 'registrations', label: 'Registrations' }, { id: 'customers', label: 'Customer VAT' }]} />
       <ErrorNotice message={error} onRetry={() => { load(); }} />
+      {data && (() => {
+        const lapsed = data.exemptions.filter((x) => x.is_active && x.expired);
+        const soon = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+        const expiring = data.exemptions.filter((x) => x.is_active && !x.expired && x.expires_on && x.expires_on <= soon);
+        const unchecked = data.customers.filter((c) => c.is_business && c.vat_number && !c.vat_number_valid);
+        if (!lapsed.length && !expiring.length && !unchecked.length) return null;
+        return (
+          <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul>
+              {lapsed.length > 0 && <li>{lapsed.length} exemption certificate{lapsed.length === 1 ? ' has' : 's have'} expired, so tax is charged again <button type="button" className="small ghost" onClick={() => setTab('exemptions')}>Review</button></li>}
+              {expiring.length > 0 && <li>{expiring.length} exemption certificate{expiring.length === 1 ? ' expires' : 's expire'} within 30 days <button type="button" className="small ghost" onClick={() => setTab('exemptions')}>Review</button></li>}
+              {unchecked.length > 0 && <li>{unchecked.length} business customer{unchecked.length === 1 ? ' has' : 's have'} a VAT number nobody has checked, so no reverse charge applies <button type="button" className="small ghost" onClick={() => setTab('customers')}>Review</button></li>}
+            </ul>
+          </div>
+        );
+      })()}
       {!data ? <SkeletonTable rows={6} columns={5} /> : (
         <>
           {tab === 'calculator' && <Calculator data={data} />}
@@ -141,7 +159,7 @@ function Calculator({ data }: { data: Overview }) {
                       {data.categories.map((c) => <option key={c.id} value={c.code}>{c.name}</option>)}
                     </select>
                   </td>
-                  <td>{lines.length > 1 && <button type="button" onClick={() => setLines(lines.filter((_, j) => j !== i))}>Remove</button>}</td>
+                  <td>{lines.length > 1 && <button type="button" className="small" onClick={() => setLines(lines.filter((_, j) => j !== i))} aria-label={`Remove line ${i + 1}`}>Remove</button>}</td>
                 </tr>
               ))}
             </tbody>
@@ -206,6 +224,7 @@ function useSave(onSaved: () => void) {
     }
   });
   const remove = (kind: string, id: string) => run(async () => {
+    if (!window.confirm(`Remove this ${kind}? This can't be undone.`)) return;
     try {
       await rpc('accounting', 'tax_engine_delete', { p_kind: kind, p_id: id });
       toast.success('Removed');
@@ -263,7 +282,7 @@ function Rates({ data, canEdit, onSaved }: { data: Overview; canEdit: boolean; o
                 <td>{r.jurisdiction}</td><td>{r.category}</td><td className="num">{Number(r.rate)}%</td>
                 <td>{formatDate(r.effective_from)}</td><td>{r.effective_to ? formatDate(r.effective_to) : '—'}</td>
                 <td className="muted">{r.global ? (r.is_starter ? 'Starter rate, verify' : 'Shared') : (r.note || 'Yours')}</td>
-                <td>{canEdit && !r.global && <button disabled={busy} onClick={() => remove('rate', r.id)}>Remove</button>}</td>
+                <td>{canEdit && !r.global && <button className="small" disabled={busy} onClick={() => remove('rate', r.id)}>Remove</button>}</td>
               </tr>
             ))}
           </tbody>
@@ -341,7 +360,7 @@ function Jurisdictions({ data, canEdit, onSaved }: { data: Overview; canEdit: bo
               <td>{j.code}</td><td>{j.name}</td><td>{j.level}</td>
               <td className="wrap muted">{[j.country, j.region, j.county, j.city, j.postal_from && `${j.postal_from}–${j.postal_to}`].filter(Boolean).join(' · ')}</td>
               <td>{j.tax_name}</td><td>{j.registered ? 'Yes' : ''}</td>
-              <td>{canEdit && !j.global && <button disabled={busy} onClick={() => remove('jurisdiction', j.id)}>Remove</button>}</td>
+              <td>{canEdit && !j.global && <button className="small" disabled={busy} onClick={() => remove('jurisdiction', j.id)}>Remove</button>}</td>
             </tr>
           ))}</tbody>
         </table>
@@ -384,7 +403,7 @@ function Exemptions({ data, canEdit, onSaved }: { data: Overview; canEdit: boole
                 <td>{x.customer}</td><td>{x.certificate_number}</td><td>{x.jurisdiction || 'All'}</td><td className="muted">{x.reason}</td>
                 <td>{formatDate(x.valid_from)} – {x.expires_on ? formatDate(x.expires_on) : 'no expiry'}</td>
                 <td>{x.expired ? 'Expired' : x.is_active ? 'Active' : 'Inactive'}</td>
-                <td>{canEdit && <button disabled={busy} onClick={() => remove('exemption', x.id)}>Remove</button>}</td>
+                <td>{canEdit && <button className="small" disabled={busy} onClick={() => remove('exemption', x.id)}>Remove</button>}</td>
               </tr>
             ))}</tbody>
           </table>
@@ -426,7 +445,7 @@ function Registrations({ data, canEdit, onSaved }: { data: Overview; canEdit: bo
               <tr key={g.id}>
                 <td>{g.code} · {g.jurisdiction}</td><td>{g.registration_number || '—'}</td><td>{g.kind}</td>
                 <td>{formatDate(g.registered_from)}</td><td>{g.registered_to ? formatDate(g.registered_to) : '—'}</td>
-                <td>{canEdit && <button disabled={busy} onClick={() => remove('registration', g.id)}>Remove</button>}</td>
+                <td>{canEdit && <button className="small" disabled={busy} onClick={() => remove('registration', g.id)}>Remove</button>}</td>
               </tr>
             ))}</tbody>
           </table>
@@ -452,16 +471,16 @@ function Customers({ data, canEdit, onSaved }: { data: Overview; canEdit: boolea
             <td><input type="checkbox" checked={edit.vat_number_valid} onChange={(e) => setEdit({ ...edit, vat_number_valid: e.target.checked })} /></td>
             <td><input maxLength={2} value={edit.country || ''} onChange={(e) => setEdit({ ...edit, country: e.target.value.toUpperCase() })} /></td>
             <td><div className="row-actions">
-              <button className="primary" disabled={busy} onClick={async () => {
+              <button className="small primary" disabled={busy} onClick={async () => {
                 if (await save('customer', { customer_id: edit.id, is_business: edit.is_business, vat_number: edit.vat_number, vat_number_valid: edit.vat_number_valid, country: edit.country }, 'Customer tax details saved')) setEdit(null);
               }}>Save</button>
-              <button onClick={() => setEdit(null)}>Cancel</button>
+              <button className="small" onClick={() => setEdit(null)}>Cancel</button>
             </div></td>
           </tr>
         ) : (
           <tr key={c.id}>
-            <td>{c.name}</td><td>{c.is_business ? 'Yes' : ''}</td><td>{c.vat_number || '—'}</td><td>{c.vat_number_valid ? 'Yes' : ''}</td><td>{c.country || ''}</td>
-            <td>{canEdit && <button onClick={() => setEdit(c)}>Edit</button>}</td>
+            <td>{c.name}</td><td>{c.is_business ? 'Yes' : 'No'}</td><td>{c.vat_number || '—'}</td><td>{c.vat_number ? (c.vat_number_valid ? 'Yes' : 'Not checked') : '—'}</td><td>{c.country || ''}</td>
+            <td>{canEdit && <button className="small" onClick={() => setEdit(c)} aria-label={`Edit ${c.name}`}>Edit</button>}</td>
           </tr>
         ))}</tbody>
       </table>

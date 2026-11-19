@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import FieldError from '@/components/FieldError';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
@@ -142,7 +143,7 @@ function LeasesApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={6} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Leases didn’t load" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={6} />}</div>;
   }
 
   const active = data.leases.filter((l) => l.status === 'active');
@@ -150,6 +151,9 @@ function LeasesApp() {
   const currentLiab = active.reduce((s, l) => s + Number(l.current_liability), 0);
   const totalRou = active.reduce((s, l) => s + Number(l.carrying_rou), 0);
   const due = data.leases.reduce((s, l) => s + Number(l.due), 0);
+  const dueLeases = data.leases.filter((l) => Number(l.due) > 0);
+  const in90 = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
+  const ending = active.filter((l) => l.end_date && l.end_date >= today() && l.end_date <= in90);
   const pv = form ? presentValue(Number(form.payment), Number(form.months), Number(form.rate || 0), form.timing) : 0;
 
   return (
@@ -161,6 +165,16 @@ function LeasesApp() {
 
       <ErrorNotice message={error} onRetry={() => { load(); }} />
 
+      {(dueLeases.length > 0 || ending.length > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {dueLeases.length > 0 && <li><b>{due}</b> lease {due === 1 ? 'month is' : 'months are'} waiting to post across {dueLeases.length} {dueLeases.length === 1 ? 'lease' : 'leases'}. <button type="button" className="link" disabled={busy} onClick={post}>Post lease months</button></li>}
+            {ending.length > 0 && <li><b>{ending.length}</b> {ending.length === 1 ? 'lease ends' : 'leases end'} in the next 90 days: {ending.map((l) => l.name).join(', ')}. Decide whether to renew.</li>}
+          </ul>
+        </div>
+      )}
+
       <div className="card">
         <p>
           Lease liabilities <strong>{money(totalLiab)}</strong> (current {money(currentLiab)}, non-current {money(totalLiab - currentLiab)})
@@ -169,7 +183,7 @@ function LeasesApp() {
         </p>
         <div className="report-filters">
           <label>Post months ending on or before<input type="date" max={today()} value={through} onChange={(e) => setThrough(e.target.value)} /></label>
-          <button className="primary small" disabled={busy || data.leases.length === 0} onClick={post}>Post lease months</button>
+          <button className="small" disabled={busy || data.leases.length === 0} onClick={post}>Post lease months</button>
         </div>
       </div>
 
@@ -249,15 +263,15 @@ function LeasesApp() {
         {data.leases.length === 0 ? (
           <EmptyState compact icon="money" title="No leases yet" line="Add office, vehicle or equipment leases longer than 12 months." />
         ) : (
-          <table>
-            <thead><tr><th>Lease</th><th>Term</th><th className="num">Payment</th><th className="num">Rate</th><th className="num">Liability now</th><th className="num">ROU asset now</th><th>Posted</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Lease</th><th className={k.lo}>Term</th><th className={`num ${k.lo}`}>Payment</th><th className={`num ${k.lo}`}>Rate</th><th className="num">Liability now</th><th className="num">ROU asset now</th><th>Posted</th><th /></tr></thead>
             <tbody>
               {data.leases.map((l) => (
                 <tr key={l.id} className={l.status === 'active' ? '' : 'muted'}>
                   <td><button type="button" className="link" onClick={() => show(l.id)}>{l.name}</button>{l.lessor && <span className="muted"> {l.lessor}</span>}</td>
-                  <td>{formatDate(l.start_date)} – {formatDate(l.end_date)}</td>
-                  <td className="num">{money(l.payment)}</td>
-                  <td className="num">{Number(l.annual_rate)}%</td>
+                  <td className={k.lo}>{formatDate(l.start_date)} – {formatDate(l.end_date)}</td>
+                  <td className={`num ${k.lo}`}>{money(l.payment)}</td>
+                  <td className={`num ${k.lo}`}>{Number(l.annual_rate)}%</td>
                   <td className="num">{money(l.liability_now)}</td>
                   <td className="num">{money(l.carrying_rou)}</td>
                   <td>{l.terminated ? 'Terminated · ' : ''}{l.posted} of {l.periods || l.term_months}{l.due > 0 && <FieldError> · {l.due} due</FieldError>}</td>

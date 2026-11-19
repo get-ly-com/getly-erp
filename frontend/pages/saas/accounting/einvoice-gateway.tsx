@@ -7,6 +7,8 @@ import { toast } from '@/components/Toast';
 import { api, formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import Segmented from '@/components/ui/Segmented';
+import kit from '@/styles/accounting.module.css';
 
 // E-invoicing gateway (supabase-migration-119, backend accounting-service/einvoice).
 // ZATCA direct clearance stays on the E-invoicing page; this sends through a certified network.
@@ -95,7 +97,7 @@ function Gateway() {
       await refresh();
     } catch (err: any) { toast.error('Not sent', { detail: err.message }); await refresh(); }
   });
-  const action = (id: string, what: 'retry' | 'refresh' | 'cancel') => sendTo(`/api/accounting/einvoice/submissions/${id}/${what}`, {},
+  const action = (id: string, what: 'retry' | 'refresh' | 'cancel') => (what !== 'cancel' || window.confirm('Cancel this e-invoice submission with the provider?')) && sendTo(`/api/accounting/einvoice/submissions/${id}/${what}`, {},
     what === 'cancel' ? 'Cancelled' : what === 'retry' ? 'Sent again' : 'Status updated');
   const fetchInbound = () => run(async () => {
     try {
@@ -105,7 +107,12 @@ function Gateway() {
     } catch (err: any) { toast.error('Nothing was fetched', { detail: err.message }); }
   });
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={refresh} /> : <SkeletonTable rows={6} columns={5} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="E-invoicing didn’t load" message={error} onRetry={refresh} /> : <SkeletonTable rows={6} columns={5} />}</div>;
+
+  const rejected = data.counts.rejected || 0;
+  const queued = data.counts.queued || 0;
+  const unconfigured = form.enabled && chosen && !chosen.configured;
+  const total = Object.values(data.counts).reduce((n, v) => n + Number(v || 0), 0);
 
   return (
     <div className="stack">
@@ -116,6 +123,17 @@ function Gateway() {
           <span className="muted">Send invoices and receive supplier invoices through one certified e-invoicing network, routed by customer country. Off until you choose a provider and its keys are in place.</span>
         </div>
       </div>
+
+      {(rejected > 0 || queued > 0 || unconfigured) && (
+        <div className={`card ${kit.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {rejected > 0 && <li><b>{rejected}</b> {rejected === 1 ? 'submission was' : 'submissions were'} rejected. Fix the reason shown and retry. <button type="button" className="link" onClick={() => setStatus('rejected')}>Show rejected</button></li>}
+            {queued > 0 && <li><b>{queued}</b> {queued === 1 ? 'submission is' : 'submissions are'} still queued. <button type="button" className="link" onClick={() => setStatus('queued')}>Show queued</button></li>}
+            {unconfigured && <li>The gateway is on but {chosen!.name} has no keys yet, so nothing can be sent.</li>}
+          </ul>
+        </div>
+      )}
 
       <div className="card">
         <h2>Provider</h2>
@@ -147,7 +165,7 @@ function Gateway() {
         <div className="row-actions">
           <label><input type="checkbox" checked={form.enabled} disabled={!manager}
             onChange={(e) => setForm({ ...form, enabled: e.target.checked })} /> Gateway on</label>
-          {manager && <button className="primary" disabled={busy} onClick={save}>Save</button>}
+          {manager && <button disabled={busy} onClick={save}>Save</button>}
         </div>
         {form.enabled && chosen && !chosen.configured && <p className="notice">{chosen.name} is not configured — sign a contract and add keys before turning it on.</p>}
       </div>
@@ -166,8 +184,8 @@ function Gateway() {
           </tbody>
         </table></div>
         {manager && <div className="row-actions">
-          <input value={route.country} maxLength={2} placeholder="DE" onChange={(e) => setRoute({ ...route, country: e.target.value.toUpperCase() })} />
-          <select value={route.provider} onChange={(e) => setRoute({ ...route, provider: e.target.value })}>
+          <input aria-label="Customer country code" value={route.country} maxLength={2} placeholder="DE" onChange={(e) => setRoute({ ...route, country: e.target.value.toUpperCase() })} />
+          <select aria-label="Provider for this country" value={route.provider} onChange={(e) => setRoute({ ...route, provider: e.target.value })}>
             {(providers || []).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
           <button disabled={busy || route.country.length !== 2} onClick={() => saveRoute(route.country, route.provider)}>Add route</button>
         </div>}
@@ -176,7 +194,7 @@ function Gateway() {
       <div className="card">
         <h2>Send</h2>
         {data.invoices.length ? <div className="row-actions">
-          <select value={invoice} onChange={(e) => setInvoice(e.target.value)}>
+          <select aria-label="Invoice to send" value={invoice} onChange={(e) => setInvoice(e.target.value)}>
             {data.invoices.map((i) => <option key={i.id} value={i.id}>{i.number} · {i.customer || 'No customer'} · {money(i.amount, i.currency)}</option>)}
           </select>
           {manager && <button disabled={busy || !invoice} onClick={() => sendTo('/api/accounting/einvoice/test', { invoice_id: invoice }, 'Sandbox accepted the invoice')}>Send test (sandbox)</button>}
@@ -188,31 +206,29 @@ function Gateway() {
       <div className="card">
         <div className="page-head">
           <h2>Submissions</h2>
-          <select value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="">All</option>
-            {['queued', 'submitted', 'accepted', 'rejected', 'cancelled'].map((s) => <option key={s} value={s}>{s} ({data.counts[s] || 0})</option>)}
-          </select>
+          <Segmented label="Show submissions" size="sm" value={status} onChange={setStatus}
+            options={[{ value: '', label: `All ${total}` }, ...['queued', 'submitted', 'accepted', 'rejected', 'cancelled'].map((s) => ({ value: s, label: `${s.charAt(0).toUpperCase()}${s.slice(1)} ${data.counts[s] || 0}` }))]} />
         </div>
         {subs && <p className="sr-only" role="status" aria-live="polite">{`${subs.length} ${subs.length === 1 ? 'submission' : 'submissions'}`}</p>}
-        {!subs ? <SkeletonTable rows={4} columns={6} /> : <div className="table-wrap"><table>
-          <thead><tr><th>Invoice</th><th>Provider</th><th>Country</th><th>Status</th><th>Reference</th><th>Updated</th><th></th></tr></thead>
+        {!subs ? <SkeletonTable rows={4} columns={6} /> : <div className="table-wrap"><table className={kit.collapse}>
+          <thead><tr><th>Invoice</th><th className={kit.lo}>Provider</th><th className={kit.lo}>Country</th><th>Status</th><th>Reference</th><th className={kit.lo}>Updated</th><th></th></tr></thead>
           <tbody>
             {subs.map((s) => (
               <tr key={s.id}>
                 <td>{s.invoice_number}</td>
-                <td>{byId(s.provider)?.name || s.provider}{s.environment !== 'production' && <span className="muted small"> ({s.environment})</span>}</td>
-                <td>{s.buyer_country || '—'}</td>
+                <td className={kit.lo}>{byId(s.provider)?.name || s.provider}{s.environment !== 'production' && <span className="muted small"> ({s.environment})</span>}</td>
+                <td className={kit.lo}>{s.buyer_country || '—'}</td>
                 <td><span className={`badge ${BADGE[s.status] || ''}`}>{s.status}</span>
                   {s.last_error && <div className="small muted">{s.last_error}</div>}</td>
                 <td className="small">{s.provider_ref || '—'}{s.attempts > 1 && <div className="muted">{s.attempts} tries</div>}</td>
-                <td className="small">{formatDate(s.updated_at)}</td>
+                <td className={`small ${kit.lo}`}>{formatDate(s.updated_at)}</td>
                 <td><div className="row-actions">
                   {manager && ['queued', 'rejected'].includes(s.status) && <button className="small" disabled={busy} onClick={() => action(s.id, 'retry')}>Retry</button>}
                   {manager && s.status === 'submitted' && <button className="small" disabled={busy} onClick={() => action(s.id, 'refresh')}>Check status</button>}
                   {manager && ['queued', 'submitted', 'accepted'].includes(s.status) && <button className="small ghost" disabled={busy} onClick={() => action(s.id, 'cancel')}>Cancel</button>}
                 </div></td>
               </tr>))}
-            {!subs.length && <tr><td colSpan={7} className="muted">Nothing sent yet. Try a sandbox test above.</td></tr>}
+            {!subs.length && <tr><td colSpan={7} className="muted">{status ? <>No {status} submissions. <button type="button" className="link" onClick={() => setStatus('')}>Show all</button></> : 'Nothing sent yet. Try a sandbox test above.'}</td></tr>}
           </tbody>
         </table></div>}
       </div>

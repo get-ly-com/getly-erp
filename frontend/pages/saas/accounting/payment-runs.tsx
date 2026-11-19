@@ -10,6 +10,8 @@ import { formatDate, money, today } from '@/lib/api';
 import { downloadCsv } from '@/lib/csv';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import Segmented from '@/components/ui/Segmented';
+import kit from '@/styles/accounting.module.css';
 
 export default function PaymentRuns() {
   return <AppShell><PaymentRunsApp /></AppShell>;
@@ -36,6 +38,7 @@ function PaymentRunsApp() {
   const [plan, setPlan] = useState<null | { pay: string; due: string; bank: string; note: string; candidates: Candidate[] | null; picked: Set<string> }>(null);
   const [terms, setTerms] = useState<null | (Vendor & { pct: string; days: string })>(null);
   const [open, setOpen] = useState<string | null>(null);
+  const [runShow, setRunShow] = useState<'all' | 'draft' | 'approved' | 'paid' | 'cancelled'>('all');
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -94,9 +97,14 @@ function PaymentRunsApp() {
   ]);
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Could not load this page" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={6} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Payment runs didn’t load" message={error} onRetry={() => { load(); }} /> : <SkeletonTable rows={4} columns={6} />}</div>;
   }
 
+  const nRuns = (st: string) => data.runs.filter((r) => st === 'all' || r.status === st).length;
+  const runs = data.runs.filter((r) => runShow === 'all' || r.status === runShow);
+  const drafts = nRuns('draft');
+  const approved = nRuns('approved');
+  const noBank = data.vendors.filter((v) => ![v.bank_name, v.account_number, v.iban].some(Boolean)).length;
   const picked = plan?.candidates?.filter((c) => plan.picked.has(c.bill_id)) || [];
   const setField = (k: keyof Bank, v: string) => terms && setTerms({ ...terms, [k]: v });
 
@@ -110,6 +118,17 @@ function PaymentRunsApp() {
       </PageHead>
 
       <ErrorNotice message={error} onRetry={() => { load(); }} />
+
+      {(drafts > 0 || approved > 0 || noBank > 0) && (
+        <div className={`card ${kit.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {drafts > 0 && <li><b>{drafts}</b> draft {drafts === 1 ? 'run is' : 'runs are'} waiting for approval. <button type="button" className="link" onClick={() => setRunShow('draft')}>Show drafts</button></li>}
+            {approved > 0 && <li><b>{approved}</b> approved {approved === 1 ? 'run has' : 'runs have'} not been marked paid yet. <button type="button" className="link" onClick={() => setRunShow('approved')}>Show approved</button></li>}
+            {noBank > 0 && <li><b>{noBank}</b> {noBank === 1 ? 'vendor has' : 'vendors have'} no bank details, so their lines in the bank file will be blank.</li>}
+          </ul>
+        </div>
+      )}
 
       {plan && (
         <div className="card">
@@ -159,19 +178,28 @@ function PaymentRunsApp() {
 
       <div className="card table-wrap" aria-live="polite">
         <h2>Runs</h2>
+        {data.runs.length > 0 && (
+          <div className={kit.listBar}>
+            <Segmented label="Show runs" size="sm" value={runShow} onChange={setRunShow} options={[
+              { value: 'all', label: `All ${nRuns('all')}` }, { value: 'draft', label: `Draft ${drafts}` }, { value: 'approved', label: `Approved ${approved}` },
+              { value: 'paid', label: `Paid ${nRuns('paid')}` }, { value: 'cancelled', label: `Cancelled ${nRuns('cancelled')}` }]} />
+          </div>
+        )}
         {data.runs.length === 0 ? (
           <EmptyState compact icon="money" title="No payment runs yet" line="Create a run to pay a batch of approved bills." />
+        ) : runs.length === 0 ? (
+          <EmptyState compact icon="search" title={`No ${runShow} runs`} line="Pick another status." action={{ label: 'Clear filters', onClick: () => setRunShow('all') }} />
         ) : (
-          <table>
-            <thead><tr><th>Run</th><th>Pay on</th><th>From</th><th className="num">Bills</th><th className="num">Discount</th><th className="num">Paid out</th><th>Status</th><th /></tr></thead>
-            <tbody>{data.runs.map((r) => [
+          <table className={kit.collapse}>
+            <thead><tr><th>Run</th><th>Pay on</th><th className={kit.lo}>From</th><th className="num">Bills</th><th className={`num ${kit.lo}`}>Discount</th><th className="num">Paid out</th><th>Status</th><th /></tr></thead>
+            <tbody>{runs.map((r) => [
               <tr key={r.id}>
-                <td><button className="ghost small" onClick={() => setOpen(open === r.id ? null : r.id)}>{r.run_number}</button>
+                <td><button className="ghost small" aria-expanded={open === r.id} onClick={() => setOpen(open === r.id ? null : r.id)}>{r.run_number}</button>
                   {r.note && <div className="muted">{r.note}</div>}</td>
                 <td>{formatDate(r.pay_date)}</td>
-                <td>{r.bank}</td>
+                <td className={kit.lo}>{r.bank}</td>
                 <td className="num">{r.lines.length}</td>
-                <td className="num">{money(r.total_discount)}</td>
+                <td className={`num ${kit.lo}`}>{money(r.total_discount)}</td>
                 <td className="num">{money(r.total_cash)}</td>
                 <td><StatusPill status={r.status === 'paid' ? 'paid' : r.status === 'cancelled' ? 'void' : r.status === 'approved' ? 'open' : 'draft'} label={r.status.charAt(0).toUpperCase() + r.status.slice(1)} />
                   {r.approved_by && <div className="muted">Approved by {r.approved_by}</div>}</td>
@@ -243,7 +271,7 @@ function PaymentRunsApp() {
               <td>{v.name}</td>
               <td>{Number(v.discount_pct) > 0 ? `${Number(v.discount_pct)}% within ${v.discount_days} days` : '—'}</td>
               <td className="muted">{[v.bank_name, v.account_number, v.routing_code, v.iban, v.swift].filter(Boolean).join(' · ') || '—'}</td>
-              <td className="num">{data.is_manager && <button className="ghost small" onClick={() => setTerms({ ...v, pct: String(v.discount_pct), days: String(v.discount_days) })}>Edit</button>}</td>
+              <td className="num">{data.is_manager && <button className="ghost small" aria-label={`Edit ${v.name}`} onClick={() => setTerms({ ...v, pct: String(v.discount_pct), days: String(v.discount_days) })}>Edit</button>}</td>
             </tr>
           ))}</tbody>
         </table>

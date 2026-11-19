@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { PageHead, styles } from '@/components/AccountingKit';
+import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import { Tabs, useAccountingData, useAction } from '@/components/IndustryKit';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -27,7 +29,7 @@ function StatementsApp() {
   const { busy, act } = useAction(reload);
   const [tab, setTab] = useState<'ipsas' | 'gasb' | 'budget' | 'mapping'>('ipsas');
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={8} columns={2} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Statements didn’t load" message={error} onRetry={reload} /> : <SkeletonTable rows={8} columns={2} />}</div>;
   const L = (k: string) => data.lines[k] || { closing: 0, movement: 0 };
   const row = (label: string, value: number, strong = false) => <tr key={label}>{strong ? <><th>{label}</th><th className="num">{money(value)}</th></> : <><td>{label}</td><td className="num">{money(value)}</td></>}</tr>;
   const assetLines = ['cash', 'receivables', 'inventories', 'other_current_assets', 'ppe', 'other_noncurrent_assets'];
@@ -37,6 +39,8 @@ function StatementsApp() {
   const t = data.totals; const g = data.gasb;
   const unrestricted = t.net_assets - (g.capital_assets - g.capital_debt) - g.restricted;
   const cfBy = (a: string) => data.cash_flow.filter((x: any) => x.activity === a);
+  const outOfBalance = Math.abs(Number(t.assets) - Number(t.liabilities) - Number(t.net_assets)) >= 0.005;
+  const overBudget = data.budget_vs_actual.filter((b: any) => Number(b.final) > 0 && Number(b.actual) > Number(b.final));
 
   const exportAll = () => {
     const rows: (string | number)[][] = [['Statement', 'Line', 'Amount']];
@@ -55,9 +59,18 @@ function StatementsApp() {
     <div className="stack">
       <AccountingNav />
       <PageHead title="Statutory statements" line={`${data.organisation} · fiscal year ${data.fiscal_year} (${formatDate(data.from)} to ${formatDate(data.to)}). Prepared from your books as the basis for the audited statements.`}>
-        <label className="small">Year <input type="number" value={fy ?? data.fiscal_year} onChange={(e) => setFy(Number(e.target.value))} style={{ width: 90 }} /></label>
+        <label className="small">Fiscal year <input type="number" value={fy ?? data.fiscal_year} onChange={(e) => setFy(Number(e.target.value))} style={{ width: 90 }} /></label>
         <button onClick={exportAll}>Download CSV</button>
       </PageHead>
+      {(outOfBalance || overBudget.length > 0) && (
+        <div className={`card ${styles.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {outOfBalance && <li>Assets less liabilities ({money(Number(t.assets) - Number(t.liabilities))}) don’t equal net assets ({money(t.net_assets)}). Check the account lines.</li>}
+            {overBudget.length > 0 && <li>{overBudget.length} {overBudget.length === 1 ? 'appropriation is' : 'appropriations are'} over the final budget. <button type="button" className="small" onClick={() => setTab('budget')}>See budget vs actual</button></li>}
+          </ul>
+        </div>
+      )}
       <Tabs value={tab} onChange={setTab} options={[['ipsas', 'IPSAS'], ['gasb', 'GASB'], ['budget', 'Budget vs actual (IPSAS 24)'], ['mapping', 'Account lines']]} />
 
       {tab === 'ipsas' && <>
@@ -97,9 +110,10 @@ function StatementsApp() {
 
       {tab === 'budget' && (
         <div className="card table-wrap">
-          <table><thead><tr><th>Fund</th><th>Account</th><th className="num">Original budget</th><th className="num">Final budget</th><th className="num">Actual</th><th className="num">Difference</th></tr></thead>
-            <tbody>{data.budget_vs_actual.map((b: any, i: number) => <tr key={i}><td>{b.fund}</td><td>{b.account}</td><td className="num">{money(b.original)}</td><td className="num">{money(b.final)}</td><td className="num">{money(b.actual)}</td><td className="num">{money(b.difference)}</td></tr>)}</tbody></table>
-          {data.budget_vs_actual.length === 0 && <p className="muted">No appropriations for this year.</p>}
+          {data.budget_vs_actual.length === 0 ? <EmptyState compact icon="accounting" title="No appropriations for this year" line="Budget lines for public funds show here against actual spend." /> : (
+          <table className={styles.collapse}><thead><tr><th>Fund</th><th>Account</th><th className={`num ${styles.lo}`}>Original budget</th><th className="num">Final budget</th><th className="num">Actual</th><th className="num">Difference</th></tr></thead>
+            <tbody>{data.budget_vs_actual.map((b: any, i: number) => <tr key={i}><td>{b.fund}</td><td>{b.account}</td><td className={`num ${styles.lo}`}>{money(b.original)}</td><td className="num">{money(b.final)}</td><td className="num">{money(b.actual)}</td><td className="num">{money(b.difference)}{Number(b.final) > 0 && Number(b.actual) > Number(b.final) && <> <span className="badge overdue">Over</span></>}</td></tr>)}</tbody></table>
+          )}
         </div>
       )}
 
@@ -109,7 +123,7 @@ function StatementsApp() {
           <table><thead><tr><th>Account</th><th className="num">Balance</th><th>Line</th></tr></thead>
             <tbody>{data.accounts.filter((a: any) => Number(a.closing) !== 0 || Number(a.movement) !== 0).map((a: any) => (
               <tr key={a.account_id}><td>{a.code} {a.name}</td><td className="num">{money(a.closing)}</td>
-                <td><select value={a.line} disabled={!data.can_edit || busy} onChange={(e) => act(() => rpc('accounting', 'ps_stmt_map_save', { p_rows: [{ account_id: a.account_id, line: e.target.value }] }), 'Line changed')}>
+                <td><select aria-label={`Statement line for ${a.code} ${a.name}`} value={a.line} disabled={!data.can_edit || busy} onChange={(e) => act(() => rpc('accounting', 'ps_stmt_map_save', { p_rows: [{ account_id: a.account_id, line: e.target.value }] }), 'Line changed')}>
                   {Object.entries(LINE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></td></tr>
             ))}</tbody></table>
         </div>

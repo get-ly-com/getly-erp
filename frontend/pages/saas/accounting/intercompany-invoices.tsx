@@ -3,6 +3,8 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import EmptyState from '@/components/EmptyState';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, today } from '@/lib/api';
@@ -27,6 +29,7 @@ function IntercompanyApp() {
   const [options, setOptions] = useState<Options | null>(null);
   const [items, setItems] = useState<Item[] | null>(null);
   const [error, setError] = useState('');
+  const [q, setQ] = useState('');
   const [form, setForm] = useState({ to: '', date: today(), due: '', rate: '', memo: '' });
   const [lines, setLines] = useState<Line[]>([blankLine()]);
   const { busy, run } = useSubmit();
@@ -71,8 +74,8 @@ function IntercompanyApp() {
       <AccountingNav />
       <PageHead title="Intercompany invoices"
         line="Invoice another company in your group. Get-ly books the matching bill in their books and removes both from the consolidated accounts." />
-      {error && <ErrorNotice message={error} />}
-      {!options || !items ? <SkeletonTable /> : (
+      {error && <ErrorNotice title={!options || !items ? 'Intercompany invoices didn’t load' : undefined} message={error} onRetry={load} />}
+      {!options || !items ? (error ? null : <SkeletonTable />) : (
         <>
           {options.can_create && options.companies.length > 0 && (
             <section className="card">
@@ -97,16 +100,16 @@ function IntercompanyApp() {
                   <tbody>
                     {lines.map((l, i) => (
                       <tr key={i}>
-                        <td><input value={l.description} onChange={(e) => setLine(i, { description: e.target.value })} /></td>
-                        <td><input type="number" step="any" min="0" required value={l.quantity} onChange={(e) => setLine(i, { quantity: e.target.value })} /></td>
-                        <td><input type="number" step="any" min="0" required value={l.unit_price} onChange={(e) => setLine(i, { unit_price: e.target.value })} /></td>
+                        <td><input aria-label={`Line ${i + 1} description`} value={l.description} onChange={(e) => setLine(i, { description: e.target.value })} /></td>
+                        <td><input type="number" aria-label={`Line ${i + 1} quantity`} step="any" min="0" required value={l.quantity} onChange={(e) => setLine(i, { quantity: e.target.value })} /></td>
+                        <td><input type="number" aria-label={`Line ${i + 1} price`} step="any" min="0" required value={l.unit_price} onChange={(e) => setLine(i, { unit_price: e.target.value })} /></td>
                         <td>
-                          <select required value={l.expense_account} onChange={(e) => setLine(i, { expense_account: e.target.value })} disabled={!buyer}>
+                          <select aria-label={`Line ${i + 1} their expense account`} required value={l.expense_account} onChange={(e) => setLine(i, { expense_account: e.target.value })} disabled={!buyer}>
                             <option value="">Choose</option>
                             {buyer?.accounts.map((a) => <option key={a.id} value={a.id}>{a.code} {a.name}</option>)}
                           </select>
                         </td>
-                        <td>{lines.length > 1 && <button type="button" className="link" onClick={() => setLines(lines.filter((_, n) => n !== i))}>Remove</button>}</td>
+                        <td>{lines.length > 1 && <button type="button" className="link" aria-label={`Remove line ${i + 1}`} onClick={() => setLines(lines.filter((_, n) => n !== i))}>Remove</button>}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -116,7 +119,7 @@ function IntercompanyApp() {
                   <span style={{ marginLeft: 16 }}>Total {options.currency} {num(total)}
                     {needsRate && Number(form.rate) > 0 && <> · {buyer?.currency} {num(total * Number(form.rate))} in their books</>}</span>
                 </div>
-                <button type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send invoice and create their bill'}</button>
+                <button type="submit" className="primary" disabled={busy}>{busy ? 'Sending…' : 'Send invoice and create their bill'}</button>
               </form>
             </section>
           )}
@@ -125,21 +128,35 @@ function IntercompanyApp() {
           )}
           <section className="card">
             <h2>Invoices between group companies</h2>
-            {items.length === 0 ? <p className="muted">No intercompany invoices yet.</p> : (
-              <table>
-                <thead><tr><th>Number</th><th>Date</th><th>From</th><th>To</th><th>Description</th><th>Invoice</th><th>Bill</th><th>Status</th></tr></thead>
-                <tbody>
-                  {items.map((x) => (
-                    <tr key={x.id}>
-                      <td>{x.number}</td><td>{formatDate(x.date)}</td><td>{x.seller}</td><td>{x.buyer}</td><td>{x.memo}</td>
-                      <td>{x.currency} {num(x.amount)}</td>
-                      <td>{x.buyer_currency} {num(x.buyer_amount)}</td>
-                      <td>{x.invoice_status} / {x.bill_status}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            {items.length > 8 && (
+              <div className={k.listBar}>
+                <label className={k.search}><span className="sr-only">Search intercompany invoices</span>
+                  <input type="search" placeholder="Search number, company or description" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+              </div>
             )}
+            {(() => {
+              const needle = q.trim().toLowerCase();
+              const shown = items.filter((x) => !needle || [x.number, x.seller, x.buyer, x.memo].some((v) => String(v || '').toLowerCase().includes(needle)));
+              if (items.length === 0) return <EmptyState compact icon="invoice" title="No intercompany invoices yet" line="Invoices you raise to another group company show here with their matching bill." />;
+              if (shown.length === 0) return <EmptyState compact icon="search" title="No invoices match" line="Try another search." action={{ label: 'Clear filters', onClick: () => setQ('') }} />;
+              return (
+                <div className="table-wrap">
+                  <table className={k.collapse}>
+                    <thead><tr><th>Number</th><th className={k.lo}>Date</th><th>From</th><th>To</th><th className={k.lo}>Description</th><th className="num">Invoice</th><th className={`num ${k.lo}`}>Bill</th><th>Status</th></tr></thead>
+                    <tbody>
+                      {shown.map((x) => (
+                        <tr key={x.id}>
+                          <td>{x.number}</td><td className={k.lo}>{formatDate(x.date)}</td><td>{x.seller}</td><td>{x.buyer}</td><td className={k.lo}>{x.memo}</td>
+                          <td className="num">{x.currency} {num(x.amount)}</td>
+                          <td className={`num ${k.lo}`}>{x.buyer_currency} {num(x.buyer_amount)}</td>
+                          <td>Invoice {x.invoice_status} · bill {x.bill_status}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
+            })()}
           </section>
           <GroupCash />
         </>
@@ -171,21 +188,23 @@ function GroupCash() {
         <label>From<input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
         <label>To<input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>
       </div>
-      {error && <ErrorNotice message={error} />}
-      {!cash ? <SkeletonTable /> : (
-        <table>
-          <thead><tr><th>Company</th><th>Own currency closing</th><th>Opening</th><th>In</th><th>Out</th><th>Exchange effect</th><th>Closing ({cash.currency})</th></tr></thead>
+      {error && <ErrorNotice title="Group cash didn’t load" message={error} />}
+      {!cash ? (error ? null : <SkeletonTable />) : (
+        <div className="table-wrap">
+        <table className={k.collapse}>
+          <thead><tr><th>Company</th><th className={`num ${k.lo}`}>Own currency closing</th><th className="num">Opening</th><th className={`num ${k.lo}`}>In</th><th className={`num ${k.lo}`}>Out</th><th className="num">Exchange effect</th><th className="num">Closing ({cash.currency})</th></tr></thead>
           <tbody>
             {cash.companies.map((c) => (
               <tr key={c.id}>
-                <td>{c.name}</td><td>{c.currency} {num(c.closing)}</td><td>{num(c.group_opening)}</td><td>{num(c.group_in)}</td>
-                <td>{num(c.group_out)}</td><td>{num(c.fx_effect)}</td><td>{num(c.group_closing)}</td>
+                <td>{c.name}</td><td className={`num ${k.lo}`}>{c.currency} {num(c.closing)}</td><td className="num">{num(c.group_opening)}</td><td className={`num ${k.lo}`}>{num(c.group_in)}</td>
+                <td className={`num ${k.lo}`}>{num(c.group_out)}</td><td className="num">{num(c.fx_effect)}</td><td className="num">{num(c.group_closing)}</td>
               </tr>
             ))}
-            <tr><th>Group</th><th /><th>{num(cash.totals.opening)}</th><th>{num(cash.totals.cash_in)}</th><th>{num(cash.totals.cash_out)}</th>
-              <th>{num(cash.totals.fx_effect)}</th><th>{num(cash.totals.closing)}</th></tr>
+            <tr><th>Group</th><th className={k.lo} /><th className="num">{num(cash.totals.opening)}</th><th className={`num ${k.lo}`}>{num(cash.totals.cash_in)}</th><th className={`num ${k.lo}`}>{num(cash.totals.cash_out)}</th>
+              <th className="num">{num(cash.totals.fx_effect)}</th><th className="num">{num(cash.totals.closing)}</th></tr>
           </tbody>
         </table>
+        </div>
       )}
     </section>
   );

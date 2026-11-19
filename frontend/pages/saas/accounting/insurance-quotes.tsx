@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { PageHead, styles } from '@/components/AccountingKit';
+import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
 import AppShell from '@/components/AppShell';
 import { copyText, publicLink, Tabs, useAccountingData, useAction } from '@/components/IndustryKit';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -18,9 +21,20 @@ function QuotesApp() {
   const [tab, setTab] = useState<'quotes' | 'rating' | 'portal'>('quotes');
   const [rating, setRating] = useState<any | null>(null);
   const [quote, setQuote] = useState<any | null>(null);
+  const [show, setShow] = useState<'open' | 'all' | 'closed'>('open');
+  const [q, setQ] = useState('');
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={5} columns={6} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Quotes didn’t load" message={error} onRetry={reload} /> : <SkeletonTable rows={5} columns={6} />}</div>;
   const product = quote && data.products.find((p: any) => p.id === quote.product_id);
+  const isOpen = (x: any) => ['quoted', 'accepted'].includes(x.status);
+  const openQuotes = data.quotes.filter(isOpen);
+  const weekOut = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+  const lapsing = openQuotes.filter((x: any) => x.valid_until && x.valid_until <= weekOut).length;
+  const accepted = data.quotes.filter((x: any) => x.status === 'accepted').length;
+  const unrated = data.products.filter((p: any) => p.active && p.online && !(Number(p.base_rate) > 0)).length;
+  const needle = q.trim().toLowerCase();
+  const shownQuotes = data.quotes.filter((x: any) => (show === 'all' || (show === 'open') === isOpen(x))
+    && (!needle || `${x.number} ${x.name} ${x.email || ''} ${x.product}`.toLowerCase().includes(needle)));
 
   const saveRating = () => act(() => rpc('accounting', 'save_ins_rating', { p_product: rating.id, p_data: {
     base_rate: rating.base_rate, min_premium: rating.min_premium, online: rating.online, description: rating.description,
@@ -30,10 +44,20 @@ function QuotesApp() {
     <div className="stack">
       <AccountingNav />
       <PageHead title="Rating and quotes" line="Set how each product is priced, quote customers in seconds, let people get a price online, and give policyholders their own page." />
+      {(lapsing > 0 || accepted > 0 || unrated > 0) && (
+        <div className={`card ${styles.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {accepted > 0 && <li>{accepted} accepted {accepted === 1 ? 'quote is' : 'quotes are'} waiting to be issued as a policy.</li>}
+            {lapsing > 0 && <li>{lapsing} open {lapsing === 1 ? 'quote lapses' : 'quotes lapse'} within 7 days.</li>}
+            {unrated > 0 && <li>{unrated} {unrated === 1 ? 'product is' : 'products are'} offered online with no base rate. <button type="button" className="small" onClick={() => setTab('rating')}>Set rating</button></li>}
+          </ul>
+        </div>
+      )}
       <Tabs value={tab} onChange={setTab} options={[['quotes', 'Quotes'], ['rating', 'Rating'], ['portal', 'Online quotes and policyholder pages']]} />
 
       {tab === 'quotes' && <>
-        <button onClick={() => setQuote({ answers: {} })}>New quote</button>
+        <div><button className="primary" onClick={() => setQuote({ answers: {} })}>New quote</button></div>
         {quote && (
           <form className="card" onSubmit={(e) => { e.preventDefault(); act(() => rpc('accounting', 'ins_quote_create', { p_data: quote }), 'Quote made').then((r) => r && setQuote(null)); }}>
             <div className="form-grid">
@@ -52,17 +76,34 @@ function QuotesApp() {
           </form>
         )}
         <div className="card table-wrap">
-          <table><thead><tr><th>#</th><th>Customer</th><th>Product</th><th className="num">Insured</th><th className="num">Premium</th><th>Valid to</th><th>Status</th><th /></tr></thead>
-            <tbody>{data.quotes.map((q: any) => (
-              <tr key={q.id}><td>{q.number}</td><td>{q.name}<div className="muted small">{q.email} {q.source === 'online' ? '· online' : ''}</div></td><td>{q.product}</td>
-                <td className="num">{money(q.sum_insured)}</td><td className="num">{money(q.premium)}<div className="muted small">{q.breakdown.factors.map((f: any) => `${f.answer} ×${f.factor}`).join(' · ')}</div></td>
+          {data.quotes.length > 0 && (
+            <div className={styles.listBar}>
+              <label className={styles.search}><span className="sr-only">Search quotes</span>
+                <input type="search" placeholder="Search number, customer or product" value={q} onChange={(e) => setQ(e.target.value)} />
+              </label>
+              <Segmented size="sm" label="Quote status" value={show} onChange={setShow} options={[
+                { value: 'open', label: `Open ${openQuotes.length}` },
+                { value: 'closed', label: `Closed ${data.quotes.length - openQuotes.length}` },
+                { value: 'all', label: `All ${data.quotes.length}` }
+              ]} />
+            </div>
+          )}
+          {data.quotes.length > 0 && shownQuotes.length === 0 ? (
+            <EmptyState compact icon="search" title="No quotes match" line="Try another search or status."
+              action={{ label: 'Clear filters', onClick: () => { setQ(''); setShow('all'); } }} />
+          ) : data.quotes.length > 0 && (
+          <table className={styles.collapse}><thead><tr><th className={styles.lo}>#</th><th>Customer</th><th className={styles.lo}>Product</th><th className={`num ${styles.lo}`}>Insured</th><th className="num">Premium</th><th>Valid to</th><th>Status</th><th /></tr></thead>
+            <tbody>{shownQuotes.map((q: any) => (
+              <tr key={q.id}><td className={styles.lo}>{q.number}</td><td>{q.name}<div className="muted small">{q.email} {q.source === 'online' ? '· online' : ''}</div></td><td className={styles.lo}>{q.product}</td>
+                <td className={`num ${styles.lo}`}>{money(q.sum_insured)}</td><td className="num">{money(q.premium)}<div className="muted small">{q.breakdown.factors.map((f: any) => `${f.answer} ×${f.factor}`).join(' · ')}</div></td>
                 <td>{formatDate(q.valid_until)}</td><td>{q.status}</td>
                 <td>{['quoted', 'accepted'].includes(q.status) && <span className="row" style={{ gap: 6 }}>
                   {data.is_manager && <button className="small" onClick={() => { const start = window.prompt('Cover starts (YYYY-MM-DD)', today()); if (!start) return; const n = window.prompt('Number of instalments', '1');
                     act(() => rpc('accounting', 'ins_quote_convert', { p_quote: q.id, p_start: start, p_instalments: Number(n || 1) }), 'Policy issued'); }}>Issue policy</button>}
-                  <button className="small" onClick={() => act(() => rpc('accounting', 'ins_quote_decline', { p_quote: q.id }), 'Quote closed')}>Decline</button></span>}</td></tr>
+                  <button className="small" onClick={() => { if (window.confirm(`Decline quote ${q.number} for ${q.name}?`)) act(() => rpc('accounting', 'ins_quote_decline', { p_quote: q.id }), 'Quote closed'); }}>Decline</button></span>}</td></tr>
             ))}</tbody></table>
-          {data.quotes.length === 0 && <p className="muted">No quotes yet.</p>}
+          )}
+          {data.quotes.length === 0 && <EmptyState compact icon="invoice" title="No quotes yet" line="Price a product for a customer in seconds." action={{ label: 'New quote', onClick: () => setQuote({ answers: {} }) }} />}
         </div>
       </>}
 
@@ -104,7 +145,7 @@ function QuotesApp() {
                   <td>{p.factors.map((f: any) => f.question).join(', ') || '—'}</td><td>{p.online ? 'Yes' : 'No'}</td>
                   <td>{data.is_manager && <button className="small" onClick={() => setRating({ ...p, factors: p.factors.map((f: any) => ({ question: f.question, options: f.options })) })}>Set rating</button>}</td></tr>
               ))}</tbody></table>
-            {data.products.length === 0 && <p className="muted">Add products on the Insurance page first.</p>}
+            {data.products.length === 0 && <EmptyState compact icon="item" title="No products yet" line="Add products on the Insurance page first." />}
           </div>
         )}
       </>}
@@ -114,7 +155,7 @@ function QuotesApp() {
           <h2>Online quote page</h2>
           {data.portal?.quote_token ? <p>Anyone with this link can price the products marked online and accept a quote: <button className="small" onClick={() => copyText(publicLink(`/quote/${data.portal.quote_token}`))}>Copy link</button></p>
             : <p className="muted">Not published.</p>}
-          {data.is_manager && <button onClick={() => act(() => rpc('accounting', 'ins_portal_settings_save', { p_data: { publish: !data.portal?.quote_token } }), data.portal?.quote_token ? 'Page taken down' : 'Page published')}>
+          {data.is_manager && <button onClick={() => { if (data.portal?.quote_token && !window.confirm('Take the online quote page down? The current link stops working.')) return; act(() => rpc('accounting', 'ins_portal_settings_save', { p_data: { publish: !data.portal?.quote_token } }), data.portal?.quote_token ? 'Page taken down' : 'Page published'); }}>
             {data.portal?.quote_token ? 'Take the page down' : 'Publish the quote page'}</button>}
         </div>
         <div className="card table-wrap">
@@ -124,7 +165,7 @@ function QuotesApp() {
             <tbody>{data.holders.map((h: any) => (
               <tr key={h.contact_id}><td>{h.name}<div className="muted small">{h.email}</div></td><td className="num">{h.policies}</td>
                 <td className="row" style={{ gap: 6 }}>{h.link && <button className="small" onClick={() => copyText(publicLink(`/policyholder/${h.link}`))}>Copy link</button>}
-                  {data.is_manager && <button className="small" onClick={() => act(() => rpc('accounting', 'policyholder_link', { p_contact: h.contact_id, p_active: !h.link }), h.link ? 'Link turned off' : 'Page made')}>{h.link ? 'Turn off' : 'Make page'}</button>}</td></tr>
+                  {data.is_manager && <button className="small" onClick={() => { if (h.link && !window.confirm(`Turn off the page for ${h.name}? Their link stops working.`)) return; act(() => rpc('accounting', 'policyholder_link', { p_contact: h.contact_id, p_active: !h.link }), h.link ? 'Link turned off' : 'Page made'); }}>{h.link ? 'Turn off' : 'Make page'}</button>}</td></tr>
             ))}</tbody></table>
         </div>
         {data.web_claims.length > 0 && (

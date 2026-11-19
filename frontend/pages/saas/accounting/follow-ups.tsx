@@ -4,6 +4,7 @@ import { Amount, PageHead } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -45,6 +46,7 @@ function FollowUpsApp() {
   const [openId, setOpenId] = useState('');
   const [showSnoozed, setShowSnoozed] = useState(false);
   const [editingSteps, setEditingSteps] = useState(false);
+  const [q, setQ] = useState('');
 
   const load = async () => {
     try {
@@ -62,7 +64,9 @@ function FollowUpsApp() {
 
   if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <><SkeletonStats count={3} /><SkeletonTable rows={5} columns={5} /></>}</div>;
 
-  const rows = data.rows.filter((row: any) => showSnoozed || !row.snoozed);
+  const rows = data.rows.filter((row: any) => (showSnoozed || !row.snoozed) && (!q || String(row.name).toLowerCase().includes(q.toLowerCase())));
+  const ancient = data.rows.filter((row: any) => Number(row.oldest_days) > 90);
+  const never = data.rows.filter((row: any) => !row.last_at && !row.snoozed);
   const open = data.rows.find((row: any) => row.customer_id === openId);
 
   return (
@@ -80,14 +84,29 @@ function FollowUpsApp() {
         <div className="card"><div className="stat-label">Overdue in total</div><div className="stat-value"><Amount value={data.totals.overdue} currency={data.currency} /></div></div>
       </div>
 
+      {(ancient.length > 0 || never.length > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {ancient.length > 0 && <li>{ancient.length} customer{ancient.length === 1 ? ' has' : 's have'} an invoice over 90 days overdue: {ancient.slice(0, 3).map((r: any) => r.name).join(', ')}{ancient.length > 3 ? '…' : ''}</li>}
+            {never.length > 0 && <li>{never.length} overdue customer{never.length === 1 ? ' has' : 's have'} never been chased <button type="button" className="small ghost" onClick={() => setOpenId(never[0].customer_id)}>Start with {never[0].name}</button></li>}
+          </ul>
+        </div>
+      )}
+
+      <div className={k.listBar} style={{ padding: 0 }}>
+        {data.rows.length > 8 && <label className={k.search}><span className="sr-only">Search customers</span><input type="search" placeholder="Search customers" value={q} onChange={(e) => setQ(e.target.value)} /></label>}
       <label className="check">
         <input type="checkbox" checked={showSnoozed} onChange={(e) => setShowSnoozed(e.target.checked)} />
         Show customers waiting for a later follow-up date
       </label>
+      </div>
 
       {rows.length === 0 ? (
         <div className="card">
-          {data.rows.length ? (
+          {q ? (
+            <EmptyState icon="search" title="No customers match" line={`Nothing matches “${q}”.`} action={{ label: 'Clear search', onClick: () => setQ('') }} />
+          ) : data.rows.length ? (
             <EmptyState
               tone="done"
               icon="clock"
@@ -107,18 +126,18 @@ function FollowUpsApp() {
         </div>
       ) : (
       <div className="card table-wrap" aria-live="polite">
-        <table>
+        <table className={k.collapse}>
           <thead>
-            <tr><th>Customer</th><th className="num">Overdue</th><th className="num">Oldest</th><th>Suggested step</th><th>Last follow-up</th><th /></tr>
+            <tr><th>Customer</th><th className="num">Overdue</th><th className={`num ${k.lo}`}>Oldest</th><th className={k.lo}>Suggested step</th><th className={k.lo}>Last follow-up</th><th /></tr>
           </thead>
           <tbody>
             {rows.map((row: any) => (
               <tr key={row.customer_id}>
                 <td className="wrap">{row.name}<div className="muted">{row.overdue_count} overdue {row.overdue_count === 1 ? 'invoice' : 'invoices'}</div></td>
                 <td className="num"><Amount value={row.overdue_total} currency={data.currency} strong /></td>
-                <td className="num">{row.oldest_days} days</td>
-                <td>{row.level_name ? <span className="badge overdue">{row.level_name}</span> : <span className="muted">None yet</span>}</td>
-                <td className="wrap">
+                <td className={`num ${k.lo}`}>{row.oldest_days} days</td>
+                <td className={k.lo}>{row.level_name ? <span className="badge overdue">{row.level_name}</span> : <span className="muted">None yet</span>}</td>
+                <td className={`wrap ${k.lo}`}>
                   {row.last_at ? (
                     <>
                       {formatDate(row.last_at)}{row.last_level && ` · ${row.last_level}`}
@@ -126,7 +145,7 @@ function FollowUpsApp() {
                     </>
                   ) : <span className="muted">Not chased yet</span>}
                 </td>
-                <td className="num"><button className="always" onClick={() => setOpenId(row.customer_id)}>Follow up</button></td>
+                <td className="num"><button className="always small" onClick={() => setOpenId(row.customer_id)}>Follow up</button></td>
               </tr>
             ))}
           </tbody>

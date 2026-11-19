@@ -9,6 +9,8 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { CompareBars } from '@/components/ui/DataViz';
+import k from '@/styles/accounting.module.css';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -77,6 +79,9 @@ function BudgetsApp() {
     }
   });
 
+  const worse: any[] = (report?.rows || []).filter((row: any) => Number(row.variance) < 0).sort((a: any, b: any) => Number(a.variance) - Number(b.variance));
+  const budgetedRows: any[] = (report?.rows || []).filter((row: any) => Number(row.budgeted) > 0);
+
   return (
     <div className="stack">
       <AccountingNav />
@@ -116,6 +121,22 @@ function BudgetsApp() {
             <button disabled={busy} className="danger" onClick={remove}>Delete budget</button>
           </div>
 
+          {worse.length > 0 && (
+            <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+              <strong>Needs attention</strong>
+              <ul>
+                <li><b>{worse.length}</b> {worse.length === 1 ? 'account is' : 'accounts are'} doing worse than budget in these months, most of all {worse.slice(0, 3).map((row) => row.name).join(', ')}.</li>
+                {Number(report.total_variance) < 0 && <li>Overall the period is <b><Amount value={report.total_variance} /></b> against budget.</li>}
+              </ul>
+            </div>
+          )}
+          {budgetedRows.length > 1 && (
+            <div className="card">
+              <h2>Actual as a share of budget</h2>
+              <CompareBars rows={budgetedRows.slice(0, 10).map((row) => ({ label: `${row.code} ${row.name}`, pct: Math.round((Number(row.actual) / Number(row.budgeted)) * 100), tone: Number(row.variance) < 0 ? 'warn' : 'good' }))}
+                note="Amber means worse than budget. The full list with amounts is in the table below." />
+            </div>
+          )}
           <div className="card table-wrap" aria-live="polite">
             <h2>Budget against actual</h2>
             {!report ? <SkeletonTable rows={4} columns={4} /> : report.rows.length === 0 ? (
@@ -129,7 +150,7 @@ function BudgetsApp() {
                       <td className="wrap"><span className="muted">{row.code}</span> {row.name}</td>
                       <td className="num"><Amount value={row.budgeted} /></td>
                       <td className="num"><Amount value={row.actual} /></td>
-                      <td className="num"><Amount value={row.variance} /></td>
+                      <td className="num"><Amount value={row.variance} /> <span className="muted small">{Number(row.variance) < 0 ? 'worse' : Number(row.variance) > 0 ? 'better' : ''}</span></td>
                     </tr>
                   ))}
                   <tr className={styles.totalRow}><td colSpan={3}>Overall</td><td className="num"><Amount value={report.total_variance} strong /></td></tr>

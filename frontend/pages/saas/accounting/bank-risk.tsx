@@ -3,7 +3,10 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import { pct, Stat, Tabs, useAccountingData, useAction } from '@/components/IndustryKit';
+import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
+import { ShareBar } from '@/components/ui/DataViz';
+import k from '@/styles/accounting.module.css';
 import { downloadCsv } from '@/lib/csv';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -37,7 +40,7 @@ function BankRiskApp() {
   };
 
   const e = ecl.data; const c = cap.data;
-  if (!e || !c) return <div className="stack"><AccountingNav />{ecl.error || cap.error ? <p className="error">{ecl.error || cap.error}</p> : <SkeletonTable rows={6} columns={5} />}</div>;
+  if (!e || !c) return <div className="stack"><AccountingNav />{ecl.error || cap.error ? <ErrorNotice title="Credit risk didn’t load" message={ecl.error || cap.error} onRetry={reload} /> : <SkeletonTable rows={6} columns={5} />}</div>;
   const change = Number(e.ecl) - Number(e.allowance);
   const exportReturn = async (id: string) => {
     const r = await rpc<any>('accounting', 'reg_return', { p_id: id });
@@ -52,12 +55,34 @@ function BankRiskApp() {
     downloadCsv(`prudential-return-${r.as_of}.csv`, rows);
   };
 
+  const belowCar = c.car !== null && Number(c.car) < Number(c.settings.min_car);
+  const belowT1 = c.tier1_ratio !== null && Number(c.tier1_ratio) < Number(c.settings.min_tier1);
+  const belowLiq = c.liquidity_ratio !== null && Number(c.liquidity_ratio) < Number(c.settings.min_liquidity);
+  const largeCount = (c.large_exposures || []).filter((x: any) => Number(x.of_capital) > Number(c.settings.large_exposure_pct)).length;
+  const stage3 = (e.loans || []).filter((l: any) => Number(l.stage) === 3).length;
+  const draftReturns = (c.returns || []).filter((r: any) => r.status === 'draft').length;
+  const issues = [belowCar, belowT1, belowLiq].filter(Boolean).length + (largeCount ? 1 : 0) + (stage3 ? 1 : 0) + (Math.abs(change) >= 0.005 ? 1 : 0) + (draftReturns ? 1 : 0);
+
   return (
     <div className="stack">
       <AccountingNav />
       <PageHead title="Credit risk and capital" line="Expected credit loss, capital adequacy and liquidity, and your regulatory returns. Every rate and minimum is a setting you take from your regulator.">
         <label className="small">As of <input type="date" max={today()} value={asOf} onChange={(ev) => setAsOf(ev.target.value)} /></label>
       </PageHead>
+      {issues > 0 && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {belowCar && <li>Capital adequacy is <b>{pct(c.car)}</b>, below the {pct(c.settings.min_car)} minimum. <button type="button" className="link" onClick={() => setTab('capital')}>Show capital</button></li>}
+            {belowT1 && <li>Tier 1 ratio is <b>{pct(c.tier1_ratio)}</b>, below the {pct(c.settings.min_tier1)} minimum.</li>}
+            {belowLiq && <li>Liquidity is <b>{pct(c.liquidity_ratio)}</b>, below the {pct(c.settings.min_liquidity)} minimum.</li>}
+            {largeCount > 0 && <li><b>{largeCount}</b> {largeCount === 1 ? 'borrower is' : 'borrowers are'} over the large exposure limit.</li>}
+            {stage3 > 0 && <li><b>{stage3}</b> {stage3 === 1 ? 'loan is' : 'loans are'} credit impaired (stage 3). <button type="button" className="link" onClick={() => setTab('ecl')}>Show loans</button></li>}
+            {Math.abs(change) >= 0.005 && <li>The allowance in the books is <b>{money(Math.abs(change))}</b> {change > 0 ? 'short of' : 'above'} the expected credit loss. {e.is_manager ? 'Post the allowance on the first tab.' : ''}</li>}
+            {draftReturns > 0 && <li><b>{draftReturns}</b> regulatory {draftReturns === 1 ? 'return is' : 'returns are'} still a draft. <button type="button" className="link" onClick={() => setTab('returns')}>Show returns</button></li>}
+          </ul>
+        </div>
+      )}
       <Tabs value={tab} onChange={setTab} options={[['ecl', 'Expected credit loss'], ['capital', 'Capital and liquidity'], ['returns', 'Regulatory returns']]} />
 
       {tab === 'ecl' && <>
@@ -107,6 +132,12 @@ function BankRiskApp() {
             <div className="form-actions"><button type="button" onClick={() => setSettings(null)}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
           </form>
         )}
+        {Number(e.exposure) > 0 && (
+          <div className="card">
+            <ShareBar title="Exposure by stage" total={Number(e.exposure)} fmt={(n: number) => money(n)}
+              parts={e.stages.map((s: any) => ({ label: STAGE[s.stage], amount: Number(s.exposure), tone: s.stage === 3 ? 'danger' : s.stage === 2 ? 'warn' : 'good' }))} />
+          </div>
+        )}
         <div className="card table-wrap">
           <table>
             <thead><tr><th>Stage</th><th className="num">Loans</th><th className="num">Exposure</th><th className="num">ECL</th></tr></thead>
@@ -115,12 +146,12 @@ function BankRiskApp() {
         </div>
         {e.loans.length > 0 && (
           <div className="card table-wrap">
-            <table>
-              <thead><tr><th>Loan</th><th>Borrower</th><th className="num">Days late</th><th>Stage</th><th className="num">Exposure</th><th className="num">PD</th><th className="num">LGD</th><th className="num">ECL</th><th /></tr></thead>
+            <table className={k.collapse}>
+              <thead><tr><th>Loan</th><th>Borrower</th><th className="num">Days late</th><th>Stage</th><th className="num">Exposure</th><th className={`num ${k.lo}`}>PD</th><th className={`num ${k.lo}`}>LGD</th><th className="num">ECL</th><th /></tr></thead>
               <tbody>{e.loans.map((l: any) => (
                 <tr key={l.id}><td>{l.number}</td><td>{l.borrower}</td><td className="num">{l.days || '—'}</td>
                   <td>{l.stage}{l.manual && <span className="muted small" title={l.reason}> (set by hand)</span>}</td>
-                  <td className="num">{money(l.ead)}</td><td className="num">{pct(l.pd)}</td><td className="num">{pct(l.lgd)}</td><td className="num">{money(l.ecl)}</td>
+                  <td className="num">{money(l.ead)}</td><td className={`num ${k.lo}`}>{pct(l.pd)}</td><td className={`num ${k.lo}`}>{pct(l.lgd)}</td><td className="num">{money(l.ecl)}</td>
                   <td>{e.is_manager && <button className="small" onClick={() => moveStage(l)}>Change stage</button>}</td></tr>
               ))}</tbody>
             </table>

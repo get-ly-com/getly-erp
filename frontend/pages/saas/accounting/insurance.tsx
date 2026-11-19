@@ -3,6 +3,9 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -34,6 +37,8 @@ function InsuranceApp() {
   const [product, setProduct] = useState<null | { name: string; line: string; term_months: string; reinsurance_share: string }>(null);
   const [policy, setPolicy] = useState<null | { product_id: string; contact_id: string; start_date: string; end_date: string; premium: string; sum_insured: string; instalments: string; reinsurance_share: string; notes: string }>(null);
   const { busy, run } = useSubmit();
+  const [filter, setFilter] = useState<'all' | 'active' | 'cancelled'>('active');
+  const [q, setQ] = useState('');
 
   const load = async (d = asOf) => {
     try {
@@ -65,9 +70,13 @@ function InsuranceApp() {
     act(async () => { await rpc('accounting', 'cancel_policy', { p_policy: p.id, p_date: d }); toast.success('Policy cancelled'); });
   };
 
-  if (!data || !upr) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={5} columns={6} />}</div>;
+  if (!data || !upr) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Insurance didn’t load" message={error} onRetry={() => load()} /> : <SkeletonTable rows={5} columns={6} />}</div>;
   const products = data.products.filter((p) => p.active);
   const uprChange = Number(upr.upr) - Number(upr.ledger);
+  const pc = (st: string) => st === 'all' ? data.policies.length : data.policies.filter((p) => p.status === st).length;
+  const needle = q.trim().toLowerCase();
+  const shown = data.policies.filter((p) => (filter === 'all' || p.status === filter)
+    && (!needle || [String(p.number), p.insured, p.product].some((v) => String(v || '').toLowerCase().includes(needle))));
 
   return (
     <div className="stack">
@@ -77,7 +86,7 @@ function InsuranceApp() {
         {data.is_manager && Number(data.due_now.count) > 0 && <button disabled={busy} onClick={invoice}>Invoice {data.due_now.count} due</button>}
         {data.is_manager && products.length > 0 && <button className="primary" onClick={() => setPolicy({ product_id: products[0].id, contact_id: '', start_date: today(), end_date: '', premium: '', sum_insured: '', instalments: '1', reinsurance_share: String(products[0].reinsurance_share), notes: '' })}>Issue policy</button>}
       </PageHead>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice title="Something went wrong" message={error} onRetry={() => load()} />}
 
       <div className="stats">
         <div className="card"><span className="muted small">Active policies</span><strong>{data.policies.filter((p) => p.status === 'active').length}</strong></div>
@@ -85,6 +94,16 @@ function InsuranceApp() {
         <div className="card"><span className="muted small">Unearned premium</span><strong>{money(upr.upr)}</strong><span className="muted small">Reinsurers&apos; part {money(upr.reinsurer_share)}</span></div>
         <div className="card"><span className="muted small">Due to reinsurers</span><strong>{money(data.ledger.due_to_reinsurers)}</strong></div>
       </div>
+
+      {(Number(data.due_now.count) > 0 || Math.abs(uprChange) >= 0.005) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {Number(data.due_now.count) > 0 && <li><b>{data.due_now.count}</b> premium {Number(data.due_now.count) === 1 ? 'instalment is' : 'instalments are'} due and not invoiced ({money(data.due_now.total)}).{data.is_manager && <> <button type="button" className="link" disabled={busy} onClick={invoice}>Invoice them</button></>}</li>}
+            {Math.abs(uprChange) >= 0.005 && <li>The Unearned Premium Reserve in the books is <b>{money(Math.abs(uprChange))}</b> {uprChange > 0 ? 'below' : 'above'} the amount as of {formatDate(asOf)}.{data.is_manager && <> <button type="button" className="link" disabled={busy} onClick={postUpr}>Post the reserve</button></>}</li>}
+          </ul>
+        </div>
+      )}
 
       {product && (
         <form className="card" onSubmit={saveProduct}>
@@ -130,19 +149,27 @@ function InsuranceApp() {
         <EmptyState title={products.length ? 'No policies yet' : 'Add an insurance product first'} line="A product sets the usual cover period and reinsurance share. Then issue a policy for a policyholder from your contacts." />
       ) : (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Policy</th><th>Policyholder</th><th>Cover</th><th className="num">Sum insured</th><th className="num">Premium</th><th className="num">Invoiced</th><th>Next due</th><th></th></tr></thead>
-            <tbody>{data.policies.map((p) => (
+          <div className={k.listBar}>
+            <label className={k.search}><span className="sr-only">Search policies</span>
+              <input type="search" placeholder="Search policy, policyholder or product" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+            <Segmented label="Show policies" size="sm" value={filter} onChange={setFilter} options={[
+              { value: 'active', label: `Active ${pc('active')}` }, { value: 'cancelled', label: `Cancelled ${pc('cancelled')}` }, { value: 'all', label: `All ${pc('all')}` }]} />
+          </div>
+          {shown.length === 0 ? <EmptyState compact icon="search" title="No policies match" line="Try another search or status." action={{ label: 'Clear filters', onClick: () => { setQ(''); setFilter('all'); } }} /> : (
+          <table className={k.collapse}>
+            <thead><tr><th>Policy</th><th>Policyholder</th><th className={k.lo}>Cover</th><th className={`num ${k.lo}`}>Sum insured</th><th className="num">Premium</th><th className={`num ${k.lo}`}>Invoiced</th><th>Next due</th><th></th></tr></thead>
+            <tbody>{shown.map((p) => (
               <tr key={p.id} className={p.status === 'cancelled' ? 'muted' : ''}>
                 <td><strong>{p.number}</strong> <span className="muted small">{p.product}</span><div className="muted small">{p.instalments} instalment{p.instalments > 1 ? 's' : ''} · {Number(p.reinsurance_share)}% reinsured</div></td>
                 <td>{p.insured}</td>
-                <td>{formatDate(p.start_date)} to {formatDate(p.end_date)}{p.status === 'cancelled' && <span className="badge"> Cancelled {p.cancelled_on ? formatDate(p.cancelled_on) : ''}</span>}</td>
-                <td className="num">{money(p.sum_insured)}</td><td className="num">{money(p.premium)}</td><td className="num">{money(p.invoiced)}</td>
+                <td className={k.lo}>{formatDate(p.start_date)} to {formatDate(p.end_date)}{p.status === 'cancelled' && <span className="badge"> Cancelled {p.cancelled_on ? formatDate(p.cancelled_on) : ''}</span>}</td>
+                <td className={`num ${k.lo}`}>{money(p.sum_insured)}</td><td className="num">{money(p.premium)}</td><td className={`num ${k.lo}`}>{money(p.invoiced)}</td>
                 <td>{p.next_due ? formatDate(p.next_due) : '—'}</td>
-                <td className="num">{data.is_manager && p.status === 'active' && <button type="button" className="ghost small" onClick={() => cancel(p)}>Cancel</button>}</td>
+                <td className="num">{data.is_manager && p.status === 'active' && <button type="button" className="ghost small" onClick={() => cancel(p)} aria-label={`Cancel policy ${p.number}`}>Cancel</button>}</td>
               </tr>))}
             </tbody>
           </table>
+          )}
         </div>
       )}
 
@@ -150,7 +177,7 @@ function InsuranceApp() {
         <div className="page-head">
           <strong>Unearned premium</strong>
           <label className="small">As of <input type="date" max={today()} value={asOf} onChange={(e) => { setAsOf(e.target.value); load(e.target.value); }} /></label>
-          {data.is_manager && Math.abs(uprChange) >= 0.005 && <button className="primary" disabled={busy} onClick={postUpr}>Post reserve ({uprChange > 0 ? '+' : ''}{money(uprChange)})</button>}
+          {data.is_manager && Math.abs(uprChange) >= 0.005 && <button disabled={busy} onClick={postUpr}>Post reserve ({uprChange > 0 ? '+' : ''}{money(uprChange)})</button>}
         </div>
         <p className="muted small">For each invoiced instalment, the part of its cover still to run. Posting moves that part of premium income into the Unearned Premium Reserve. In the books now: {money(upr.ledger)}.</p>
         {upr.policies.length === 0 ? <p className="muted">No invoiced premium yet.</p> : (

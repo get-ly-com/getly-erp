@@ -3,6 +3,7 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import kit from '@/styles/accounting.module.css';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -101,7 +102,7 @@ function EquityApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={7} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Equity didn’t load" message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={7} />}</div>;
   }
 
   const startTxn = (kind: string) => setTxn({ kind, amount: kind === 'dividend_paid' && data.dividends_payable > 0 ? String(data.dividends_payable) : '',
@@ -118,6 +119,16 @@ function EquityApp() {
       </PageHead>
 
       {error && <ErrorNotice message={error} onRetry={load} />}
+
+      {((soce && !soce.reconciles) || Number(data.dividends_payable) > 0) && (
+        <div className={`card ${kit.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {soce && !soce.reconciles && <li>The statement of changes in equity doesn’t agree with balance sheet equity at {formatDate(to)} ({money(soce.balance_sheet_equity)} in the balance sheet, {money(soce.total.closing)} here). Check for postings straight to equity accounts.</li>}
+            {Number(data.dividends_payable) > 0 && <li><b>{money(data.dividends_payable)}</b> of declared dividends is still unpaid. <button type="button" className="link" onClick={() => startTxn('dividend_paid')}>Pay dividend</button></li>}
+          </ul>
+        </div>
+      )}
 
       <div className="card">
         <div className="report-filters">
@@ -219,7 +230,7 @@ function EquityApp() {
               <tr><td><strong>Total equity</strong></td>{COLUMNS.map(([k]) => <td key={k} className="num"><strong>{money(soce.total[k])}</strong></td>)}</tr>
             </tbody>
           </table>
-          <p className={soce.reconciles ? 'muted' : 'error'}>
+          <p className={soce.reconciles ? 'muted' : 'error'} role={soce.reconciles ? undefined : 'alert'}>
             Balance sheet equity at {formatDate(to)}: {money(soce.balance_sheet_equity)}{soce.reconciles ? ' (agrees)' : ' (does not agree)'}
           </p>
         </div>
@@ -230,10 +241,10 @@ function EquityApp() {
         {data.transactions.length === 0 ? (
           <EmptyState compact icon="money" title="No equity transactions yet" line="Share issues and dividends you record show here." />
         ) : (
-          <table><thead><tr><th>Date</th><th>Transaction</th><th className="num">Amount</th><th>Note</th></tr></thead>
+          <table className={kit.collapse}><thead><tr><th>Date</th><th>Transaction</th><th className="num">Amount</th><th className={kit.lo}>Note</th></tr></thead>
             <tbody>{data.transactions.map((t) => (
               <tr key={t.id}><td>{formatDate(t.date)}</td><td>{KIND[t.kind]}{t.shares ? <span className="muted"> {t.shares} shares</span> : null}</td>
-                <td className="num">{money(t.amount)}</td><td className="muted">{t.note}</td></tr>
+                <td className="num">{money(t.amount)}</td><td className={`muted ${kit.lo}`}>{t.note}</td></tr>
             ))}</tbody></table>
         )}
       </div>
@@ -243,10 +254,10 @@ function EquityApp() {
         {data.oci_items.length === 0 ? (
           <p className="muted">None. Revaluations, translation differences, FVOCI changes and pension remeasurements show here.</p>
         ) : (
-          <table><thead><tr><th>Date</th><th>Type</th><th>Account</th><th className="num">Gain / (loss)</th><th>Note</th></tr></thead>
+          <table className={kit.collapse}><thead><tr><th>Date</th><th>Type</th><th className={kit.lo}>Account</th><th className="num">Gain / (loss)</th><th className={kit.lo}>Note</th></tr></thead>
             <tbody>{data.oci_items.map((o) => (
-              <tr key={o.id}><td>{formatDate(o.date)}</td><td>{OCI[o.category]}</td><td>{o.account}</td>
-                <td className="num">{money(o.amount)}</td><td className="muted">{o.note}</td></tr>
+              <tr key={o.id}><td>{formatDate(o.date)}</td><td>{OCI[o.category]}</td><td className={kit.lo}>{o.account}</td>
+                <td className="num">{money(o.amount)}</td><td className={`muted ${kit.lo}`}>{o.note}</td></tr>
             ))}</tbody></table>
         )}
       </div>

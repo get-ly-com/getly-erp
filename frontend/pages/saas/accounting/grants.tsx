@@ -4,6 +4,8 @@ import AccountingNav from '@/components/AccountingNav';
 import { Amount, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -50,6 +52,10 @@ function GrantsApp() {
   };
 
   const setLine = (i: number, patch: Partial<Line>) => setLines(lines.map((l, j) => (j === i ? { ...l, ...patch } : l)));
+  const live = (data?.grants || []).filter((g) => g.status !== 'closed');
+  const over = live.filter((g) => Number(g.spent) > Number(g.budget) && Number(g.budget) > 0);
+  const soon = new Date(Date.now() + 60 * 86400000).toISOString().slice(0, 10);
+  const ending = live.filter((g) => g.ends_on && g.ends_on >= new Date().toISOString().slice(0, 10) && g.ends_on <= soon);
   const budgetTotal = lines.reduce((n, l) => n + Number(l.budget || 0), 0);
 
   return (
@@ -58,7 +64,16 @@ function GrantsApp() {
       <PageHead title="Grants" line="Each grant pays into a fund and has a budget by cost line. Spend comes from the costs tagged to that fund during the grant period.">
         {data?.can_edit && data.funds.length > 0 && <button className="primary" onClick={() => open()}>New grant</button>}
       </PageHead>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice title={data ? 'Something went wrong' : 'Grants didn’t load'} message={error} onRetry={load} />}
+      {data && (over.length > 0 || ending.length > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {over.length > 0 && <li>{over.length} grant{over.length === 1 ? ' is' : 's are'} over budget: {over.map((g) => g.name).join(', ')}</li>}
+            {ending.length > 0 && <li>{ending.length} active grant{ending.length === 1 ? ' ends' : 's end'} within 60 days: {ending.map((g) => g.name).join(', ')}</li>}
+          </ul>
+        </div>
+      )}
       {!data ? (error ? null : <SkeletonTable rows={4} columns={6} />) : data.funds.length === 0 ? (
         <div className="card"><EmptyState icon="money" title="Add a fund first" line="A grant pays into a restricted fund, so its costs can be tracked." action={{ label: 'Go to funds', href: '/saas/accounting/funds' }} /></div>
       ) : data.grants.length === 0 ? (
@@ -66,19 +81,19 @@ function GrantsApp() {
           action={data.can_edit ? { label: 'New grant', onClick: () => open() } : undefined} /></div>
       ) : (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Grant</th><th>Fund</th><th>Period</th><th>Awarded</th><th>Budget</th><th>Spent</th><th>Left</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Grant</th><th className={k.lo}>Fund</th><th className={k.lo}>Period</th><th className={k.lo}>Awarded</th><th>Budget</th><th>Spent</th><th>Left</th><th /></tr></thead>
             <tbody>
               {data.grants.map((g) => (
                 <tr key={g.id}>
                   <td><Link href={`/saas/accounting/grant/${g.id}`}><strong>{g.name}</strong></Link>{g.funder && <div className="muted small">{g.funder}{g.reference ? ` · ${g.reference}` : ''}</div>}{g.status === 'closed' && <span className="badge">Closed</span>}</td>
-                  <td>{g.fund}</td>
-                  <td className="small">{g.starts_on ? `${formatDate(g.starts_on)} to ${g.ends_on ? formatDate(g.ends_on) : 'open'}` : 'No dates'}</td>
-                  <td><Amount value={g.awarded} /></td>
+                  <td className={k.lo}>{g.fund}</td>
+                  <td className={`small ${k.lo}`}>{g.starts_on ? `${formatDate(g.starts_on)} to ${g.ends_on ? formatDate(g.ends_on) : 'open'}` : 'No dates'}</td>
+                  <td className={k.lo}><Amount value={g.awarded} /></td>
                   <td><Amount value={g.budget} /></td>
                   <td><Amount value={g.spent} /></td>
                   <td><Amount value={Number(g.budget) - Number(g.spent)} strong /></td>
-                  <td><div className="actions"><Link href={`/saas/accounting/grant/${g.id}`}>Report</Link>{data.can_edit && <button className="ghost" onClick={() => open(g)}>Edit</button>}</div></td>
+                  <td><div className="actions"><Link href={`/saas/accounting/grant/${g.id}`}>Report</Link>{data.can_edit && <button className="ghost small" onClick={() => open(g)} aria-label={`Edit ${g.name}`}>Edit</button>}</div></td>
                 </tr>
               ))}
             </tbody>

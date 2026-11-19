@@ -129,6 +129,16 @@ function AttributionApp() {
   return (
     <FinancePage title="Attribution" line={LINE} live={live} actions={actions}>
       <p className="sr-only" role="status" aria-live="polite">{`${PERIODS.find((p) => p.id === period)!.label}: time-weighted return ${pc(r.twr)}, ${r.holdings.length} ${r.holdings.length === 1 ? 'holding' : 'holdings'}, ${range}`}</p>
+      {(missingTraded.length > 0 || (r.active !== null && r.active < -0.01) || r.missingProxies.length > 0) && (
+        <div className={`card ${s.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {r.active !== null && r.active < -0.01 && <li>The portfolio trails its target mix by {pc(-r.active)} {periodLabel}. {e ? `Allocation ${pc(e.allocation)}, selection ${pc(e.selection)}.` : ''}</li>}
+            {missingTraded.length > 0 && <li>No prices for {missingTraded.join(', ')}, so {missingTraded.length === 1 ? 'it is' : 'they are'} left out of every return</li>}
+            {r.missingProxies.length > 0 && <li>Benchmark prices missing for {r.missingProxies.join(', ')}{canEdit && stored && <> <button type="button" className="small ghost" onClick={() => setEditing(true)}>Change benchmark funds</button></>}</li>}
+          </ul>
+        </div>
+      )}
       <div className="stats">
         <Stat label="Time-weighted return" value={pc(r.twr)} valueTone={r.twr} note={r.annualised !== null ? `${pc(r.annualised)} a year` : range} />
         <Stat label="Money-weighted return" value={pc(r.mwr)} valueTone={r.mwr ?? 0} note={r.mwrAnnual !== null ? `${pc(r.mwrAnnual, 1)} a year (XIRR)` : 'Not enough cash flows'} />
@@ -201,36 +211,36 @@ function ClassView({ r, data, proxies, targetMix, canEdit, onEdit, periodLabel }
   return (
     <>
       <div className="card table-wrap">
-        <table>
+        <table className={s.collapse}>
           <thead>
             <tr>
-              <th>Asset class</th><th>Benchmark fund</th><th className="num">Weight</th><th className="num">Target</th><th className="num">Return</th><th className="num">Benchmark return</th>
-              <th className="num">Allocation</th><th className="num">Selection</th><th className="num">Interaction</th><th className="num">Total</th>
+              <th>Asset class</th><th className={s.lo}>Benchmark fund</th><th className="num">Weight</th><th className={`num ${s.lo}`}>Target</th><th className="num">Return</th><th className={`num ${s.lo}`}>Benchmark return</th>
+              <th className={`num ${s.lo}`}>Allocation</th><th className={`num ${s.lo}`}>Selection</th><th className={`num ${s.lo}`}>Interaction</th><th className="num">Total</th>
             </tr>
           </thead>
           <tbody>
             {r.classes.map((c) => (
               <tr key={c.asset_class}>
                 <td><strong>{CLASS_LABEL[c.asset_class]}</strong></td>
-                <td>{c.proxy}</td>
+                <td className={s.lo}>{c.proxy}</td>
                 <td className="num">{(c.weight * 100).toFixed(1)}%</td>
-                <td className="num">{(c.target * 100).toFixed(1)}%</td>
+                <td className={`num ${s.lo}`}>{(c.target * 100).toFixed(1)}%</td>
                 <td className="num">{c.ret === null ? <span className="muted">not held</span> : <Signed value={c.ret}>{pc(c.ret)}</Signed>}</td>
-                <td className="num"><Signed value={c.benchRet}>{pc(c.benchRet)}</Signed></td>
-                <td className="num"><Signed value={c.allocation}>{pc(c.allocation)}</Signed></td>
-                <td className="num"><Signed value={c.selection}>{pc(c.selection)}</Signed></td>
-                <td className="num"><Signed value={c.interaction}>{pc(c.interaction)}</Signed></td>
+                <td className={`num ${s.lo}`}><Signed value={c.benchRet}>{pc(c.benchRet)}</Signed></td>
+                <td className={`num ${s.lo}`}><Signed value={c.allocation}>{pc(c.allocation)}</Signed></td>
+                <td className={`num ${s.lo}`}><Signed value={c.selection}>{pc(c.selection)}</Signed></td>
+                <td className={`num ${s.lo}`}><Signed value={c.interaction}>{pc(c.interaction)}</Signed></td>
                 <td className="num"><strong><Signed value={c.total}>{pc(c.total)}</Signed></strong></td>
               </tr>
             ))}
             <tr className={a.totals}>
-              <td>Total</td><td />
-              <td className="num">100%</td><td className="num">100%</td>
+              <td>Total</td><td className={s.lo} />
+              <td className="num">100%</td><td className={`num ${s.lo}`}>100%</td>
               <td className="num"><Signed value={r.twr}>{pc(r.twr)}</Signed></td>
-              <td className="num"><Signed value={r.bench ?? 0}>{pc(r.bench)}</Signed></td>
-              <td className="num"><Signed value={e.allocation}>{pc(e.allocation)}</Signed></td>
-              <td className="num"><Signed value={e.selection}>{pc(e.selection)}</Signed></td>
-              <td className="num"><Signed value={e.interaction}>{pc(e.interaction)}</Signed></td>
+              <td className={`num ${s.lo}`}><Signed value={r.bench ?? 0}>{pc(r.bench)}</Signed></td>
+              <td className={`num ${s.lo}`}><Signed value={e.allocation}>{pc(e.allocation)}</Signed></td>
+              <td className={`num ${s.lo}`}><Signed value={e.selection}>{pc(e.selection)}</Signed></td>
+              <td className={`num ${s.lo}`}><Signed value={e.interaction}>{pc(e.interaction)}</Signed></td>
               <td className="num"><Signed value={r.active ?? 0}>{pc(r.active)}</Signed></td>
             </tr>
           </tbody>
@@ -310,35 +320,35 @@ function HoldingsView({ r, all, base, periodLabel }: { r: Analysis; all: Holding
       </div>
 
       <div className="card table-wrap">
-        <table>
+        <table className={s.collapse}>
           <thead>
             <tr>
-              <th>Holding</th><th className="num">Weight</th><th className="num">Return</th><th className="num">Contribution</th><th className="num">Gain in period</th>
-              <th className="num">Realised</th><th className="num">Unrealised</th><th className="num">Dividends</th><th className="num">Value now</th>
+              <th>Holding</th><th className={`num ${s.lo}`}>Weight</th><th className="num">Return</th><th className="num">Contribution</th><th className={`num ${s.lo}`}>Gain in period</th>
+              <th className={`num ${s.lo}`}>Realised</th><th className={`num ${s.lo}`}>Unrealised</th><th className={`num ${s.lo}`}>Dividends</th><th className="num">Value now</th>
             </tr>
           </thead>
           <tbody>
             {r.holdings.map((h) => (
               <tr key={h.symbol}>
                 <td><strong>{h.symbol}</strong> <span className="muted small">{CLASS_LABEL[h.asset_class]}</span>{h.quantity === 0 && <div className="muted small">Sold</div>}</td>
-                <td className="num">{(h.weight * 100).toFixed(1)}%</td>
+                <td className={`num ${s.lo}`}>{(h.weight * 100).toFixed(1)}%</td>
                 <td className="num"><Signed value={h.ret ?? 0}>{pc(h.ret)}</Signed></td>
                 <td className="num"><strong><Signed value={h.contribution}>{pc(h.contribution)}</Signed></strong></td>
-                <td className="num"><Signed value={h.gain}>{signedMoney(h.gain, base)}</Signed></td>
-                <td className="num"><Signed value={h.realised}>{signedMoney(h.realised, base)}</Signed></td>
-                <td className="num"><Signed value={h.unrealised}>{signedMoney(h.unrealised, base)}</Signed></td>
-                <td className="num">{money(h.income, base)}</td>
+                <td className={`num ${s.lo}`}><Signed value={h.gain}>{signedMoney(h.gain, base)}</Signed></td>
+                <td className={`num ${s.lo}`}><Signed value={h.realised}>{signedMoney(h.realised, base)}</Signed></td>
+                <td className={`num ${s.lo}`}><Signed value={h.unrealised}>{signedMoney(h.unrealised, base)}</Signed></td>
+                <td className={`num ${s.lo}`}>{money(h.income, base)}</td>
                 <td className="num">{money(h.value, base)}</td>
               </tr>
             ))}
             <tr className={a.totals}>
-              <td>Total</td><td className="num">100%</td>
+              <td>Total</td><td className={`num ${s.lo}`}>100%</td>
               <td className="num"><Signed value={r.twr}>{pc(r.twr)}</Signed></td>
               <td className="num"><Signed value={r.twr}>{pc(r.twr)}</Signed></td>
-              <td className="num"><Signed value={r.gain}>{signedMoney(r.gain, base)}</Signed></td>
-              <td className="num">{signedMoney(sum('realised'), base)}</td>
-              <td className="num">{signedMoney(sum('unrealised'), base)}</td>
-              <td className="num">{money(sum('income'), base)}</td>
+              <td className={`num ${s.lo}`}><Signed value={r.gain}>{signedMoney(r.gain, base)}</Signed></td>
+              <td className={`num ${s.lo}`}>{signedMoney(sum('realised'), base)}</td>
+              <td className={`num ${s.lo}`}>{signedMoney(sum('unrealised'), base)}</td>
+              <td className={`num ${s.lo}`}>{money(sum('income'), base)}</td>
               <td className="num">{money(sum('value'), base)}</td>
             </tr>
           </tbody>

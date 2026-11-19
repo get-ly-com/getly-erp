@@ -3,6 +3,8 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
@@ -71,12 +73,15 @@ function LoansApp() {
     try { setOpen({ id, detail: await rpc<Detail>('accounting', 'loan_detail', { p_loan: id }) }); } catch (err: any) { setError(err.message); setOpen(null); }
   };
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={5} columns={6} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Loans didn’t load" message={error} onRetry={load} /> : <SkeletonTable rows={5} columns={6} />}</div>;
 
   const active = data.loans.filter((l) => l.status === 'active');
   const outstanding = active.reduce((n, l) => n + Number(l.principal_left), 0);
   const products = data.products.filter((p) => p.active);
   const cash = data.cash_accounts[0]?.id || '';
+  const late = active.filter((l) => Number(l.overdue) > 0);
+  const pending = data.loans.filter((l) => l.status === 'pending');
+  const ledgerOff = Math.abs(outstanding - Number(data.ledger)) >= 0.005;
 
   return (
     <div className="stack">
@@ -85,7 +90,17 @@ function LoansApp() {
         <button onClick={() => setProduct({ name: '', method: 'reducing', annual_rate: '', term_count: '12', frequency: 'monthly' })}>Add product</button>
         {products.length > 0 && <button className="primary" onClick={() => setLoan({ product_id: products[0].id, contact_id: '', principal: '', first_due: '' })}>New loan</button>}
       </PageHead>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} />}
+      {(late.length > 0 || pending.length > 0 || ledgerOff) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {late.length > 0 && <li>{late.length} loan{late.length === 1 ? ' has' : 's have'} overdue repayments ({money(late.reduce((n, l) => n + Number(l.overdue), 0))}): {late.map((l) => `${l.number} ${l.borrower}`).join(', ')}</li>}
+            {pending.length > 0 && <li>{pending.length} loan{pending.length === 1 ? ' is' : 's are'} created but not paid out yet</li>}
+            {ledgerOff && <li>Principal outstanding ({money(outstanding)}) does not match Loans Receivable ({money(data.ledger)})</li>}
+          </ul>
+        </div>
+      )}
 
       <div className="stats">
         <div className="card"><span className="muted small">Loans out</span><strong>{active.length}</strong></div>
@@ -164,20 +179,20 @@ function LoansApp() {
         <EmptyState title={products.length ? 'No loans yet' : 'Add a loan product first'} line="A product sets the interest method, rate, number of repayments and how often they are due. Then create a loan for a borrower from your contacts." />
       ) : (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Loan</th><th>Borrower</th><th className="num">Amount</th><th className="num">Principal left</th><th className="num">Overdue</th><th>Next due</th><th></th></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Loan</th><th>Borrower</th><th className={`num ${k.lo}`}>Amount</th><th className="num">Principal left</th><th className="num">Overdue</th><th className={k.lo}>Next due</th><th></th></tr></thead>
             <tbody>
               {data.loans.map((l) => (
                 <Fragment key={l.id}>
                   <tr className={l.status === 'closed' ? 'muted' : ''}>
                     <td><strong>{l.number}</strong> <span className="muted small">{l.product}</span><div className="muted small">{METHOD[l.method]} {Number(l.annual_rate)}% · {l.term_count} {FREQ[l.frequency]}</div></td>
                     <td>{l.borrower}</td>
-                    <td className="num">{money(l.principal)}</td>
+                    <td className={`num ${k.lo}`}>{money(l.principal)}</td>
                     <td className="num">{l.status === 'pending' ? <span className="badge">Not paid out</span> : money(l.principal_left)}</td>
                     <td className="num">{l.status === 'active' && Number(l.overdue) > 0 ? <strong>{money(l.overdue)}</strong> : '—'}</td>
-                    <td>{l.status === 'closed' ? 'Paid off' : l.next_due ? formatDate(l.next_due) : '—'}</td>
+                    <td className={k.lo}>{l.status === 'closed' ? 'Paid off' : l.next_due ? formatDate(l.next_due) : '—'}</td>
                     <td className="num">
-                      <button type="button" className="ghost small" onClick={() => showDetail(l.id)}>{open?.id === l.id ? 'Hide' : 'Schedule'}</button>
+                      <button type="button" className="ghost small" onClick={() => showDetail(l.id)} aria-expanded={open?.id === l.id}>{open?.id === l.id ? 'Hide' : 'Schedule'}</button>
                       {l.status === 'pending' && <button type="button" className="ghost small" onClick={() => setPayout({ loan: l, date: today(), cash })}>Pay out</button>}
                       {l.status === 'active' && <button type="button" className="ghost small" onClick={() => setRepay({ loan: l, amount: '', date: today(), cash, reference: '' })}>Repayment</button>}
                     </td>

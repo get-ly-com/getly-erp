@@ -11,6 +11,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import k from '@/styles/accounting.module.css';
 
 const TYPES = ['asset', 'liability', 'equity', 'revenue', 'expense'];
 const blankAccount = { code: '', name: '', type: 'expense', is_cash: false };
@@ -28,6 +29,7 @@ function AccountsApp() {
   const [form, setForm] = useState<any>(null);
   const [type, setType] = useState('all');
   const [open, setOpen] = useState<any>(null);
+  const [q, setQ] = useState('');
   const canEdit = useAccount()?.canEdit;
 
   const load = async () => {
@@ -44,6 +46,10 @@ function AccountsApp() {
   useEffect(() => {
     load();
   }, []);
+
+  const needle = q.trim().toLowerCase();
+  const shown = accounts.filter((account) => (type === 'all' || account.type === type)
+    && (!needle || `${account.code} ${account.name}`.toLowerCase().includes(needle)));
 
   const { busy, run: once } = useSubmit();
   const setActive = (account: any, is_active: boolean): Promise<void> => once(async () => {
@@ -66,15 +72,20 @@ function AccountsApp() {
         <button className="primary" onClick={() => setForm(blankAccount)}>New account</button>
       </PageHead>
 
-      {error && <ErrorNotice message={error} onRetry={load} />}
+      {error && <ErrorNotice title="Accounts didn’t load" message={error} onRetry={load} />}
 
       {!loading && accounts.length > 0 && (
+        <div className={k.listBar}>
+        <label className={k.search}><span className="sr-only">Search accounts</span>
+          <input type="search" placeholder="Search code or name" value={q} onChange={(e) => setQ(e.target.value)} />
+        </label>
         <FilterPills
           label="Account type"
           value={type}
           onChange={setType}
           options={[{ id: 'all', label: 'All', count: accounts.length }, ...TYPES.map((id) => ({ id, label: TYPE_LABELS[id], count: accounts.filter((account) => account.type === id).length }))]}
         />
+        </div>
       )}
 
       {loading ? <SkeletonTable rows={8} columns={5} /> : accounts.length === 0 ? (
@@ -82,16 +93,21 @@ function AccountsApp() {
           <EmptyState icon="accounting" title="No accounts yet" line="Add the accounts your business posts to."
             action={canEdit ? { label: 'New account', onClick: () => setForm(blankAccount) } : undefined} />
         </div>
+      ) : shown.length === 0 ? (
+        <div className="card">
+          <EmptyState icon="search" title="No accounts match" line="Try another search or type."
+            action={{ label: 'Clear filters', onClick: () => { setQ(''); setType('all'); } }} />
+        </div>
       ) : (
         <div className="card table-wrap" aria-live="polite">
-          <table>
-            <thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Status</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Code</th><th>Name</th><th className={k.lo}>Type</th><th>Status</th><th /></tr></thead>
             <tbody>
-              {accounts.filter((account) => type === 'all' || account.type === type).map((account) => (
+              {shown.map((account) => (
                 <tr key={account.id} {...rowOpener(() => setOpen(account))}>
                   <td>{account.code}</td>
                   <td className="wrap">{account.name}</td>
-                  <td>{account.is_cash ? 'Cash or bank' : TYPE_NAMES[account.type] || account.type}</td>
+                  <td className={k.lo}>{account.is_cash ? 'Cash or bank' : TYPE_NAMES[account.type] || account.type}</td>
                   <td><StatusPill status={account.is_active ? 'active' : 'inactive'} /></td>
                   <td>
                     <div className="row-actions" onClick={(e) => e.stopPropagation()}>

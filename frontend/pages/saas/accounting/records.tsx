@@ -4,6 +4,8 @@ import { FilterPills, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -111,7 +113,22 @@ function RecordsApp() {
         {canEdit && rt && <button onClick={() => setImporting(true)}>Import CSV</button>}
         {canEdit && rt && <button className="primary" onClick={() => setEditing({ status: 'open', data: {} })}>New {rt.name.toLowerCase()}</button>}
       </PageHead>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice title={!rows ? 'Records didn’t load' : undefined} message={error} onRetry={rt ? load : () => window.location.reload()} />}
+
+      {rows && (() => {
+        const failed = rows.filter((r) => r.status === 'failed').length;
+        const openN = rows.filter((r) => r.status === 'open').length;
+        if (!failed && !openN) return null;
+        return (
+          <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul>
+              {failed > 0 && <li><b>{failed}</b> {failed === 1 ? 'record has' : 'records have'} failed. Follow up on each one. <button type="button" className="link" onClick={() => setStatus('failed')}>Show failed</button></li>}
+              {openN > 0 && <li><b>{openN}</b> {openN === 1 ? 'record is' : 'records are'} still open. <button type="button" className="link" onClick={() => setStatus('open')}>Show open</button></li>}
+            </ul>
+          </div>
+        );
+      })()}
 
       {(start?.types || []).length > 1 && (
         <label className="field" style={{ maxWidth: 360 }}>Record type
@@ -134,29 +151,33 @@ function RecordsApp() {
 
       {rt?.delta && <TariffPanel rt={rt} canEdit={canEdit} onBilled={load} />}
 
-      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-        <input type="search" placeholder="Search records" aria-label="Search records" value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 280 }} />
+      <div className={k.listBar}>
+        <label className={k.search}><span className="sr-only">Search records</span>
+          <input type="search" placeholder="Search records" value={search} onChange={(e) => setSearch(e.target.value)} /></label>
         <FilterPills<Status> value={status} onChange={setStatus} label="Show"
           options={(['all', 'open', 'done', 'failed', 'cancelled'] as Status[]).map((id) => ({ id, label: id === 'all' ? 'All' : STATUS[id], count: id === 'all' ? undefined : (rows || []).filter((r) => r.status === id).length }))} />
       </div>
 
       {!rows || !rt ? (error ? null : <SkeletonTable rows={5} columns={5} />) : shown.length === 0 ? (
-        <div className="card"><EmptyState compact icon="docs" title={rows.length ? 'Nothing here' : `No ${rt.name.toLowerCase()} records yet`}
-          line={rows.length ? 'Try another filter or search.' : 'Add the first one, or import a CSV.'}
-          action={!rows.length && canEdit ? { label: `New ${rt.name.toLowerCase()}`, onClick: () => setEditing({ status: 'open', data: {} }) } : undefined} /></div>
+        <div className="card">{rows.length ? (
+          <EmptyState compact icon="search" title="No records match" line="Try another filter or search." action={{ label: 'Clear filters', onClick: () => { setSearch(''); setStatus('all'); } }} />
+        ) : (
+          <EmptyState compact icon="docs" title={`No ${rt.name.toLowerCase()} records yet`} line="Add the first one, or import a CSV."
+            action={canEdit ? { label: `New ${rt.name.toLowerCase()}`, onClick: () => setEditing({ status: 'open', data: {} }) } : undefined} />
+        )}</div>
       ) : (
         <div className="card table-wrap">
-          <table>
+          <table className={k.collapse}>
             <thead><tr><th>No.</th>{rt.link !== 'none' && <th>{rt.link === 'item' ? 'Item' : 'Customer'}</th>}
-              {rt.fields.slice(0, 3).map((f) => <th key={f.key}>{f.label}</th>)}{rt.delta && <th className="num">{rt.delta.label}</th>}<th>Status</th><th>Added</th></tr></thead>
+              {rt.fields.slice(0, 3).map((f, i) => <th key={f.key} className={i > 0 ? k.lo : undefined}>{f.label}</th>)}{rt.delta && <th className="num">{rt.delta.label}</th>}<th>Status</th><th className={k.lo}>Added</th></tr></thead>
             <tbody>{shown.map((r) => (
               <tr key={r.id} onClick={() => setOpenId(r.id)} style={{ cursor: 'pointer' }}>
-                <td><strong>{r.number}</strong>{r.locked && <span className="badge success" style={{ marginLeft: 6 }}>Signed</span>}</td>
+                <td><button type="button" className="link" style={{ fontWeight: 600, padding: 0 }} onClick={(e) => { e.stopPropagation(); setOpenId(r.id); }}>{r.number}</button>{r.locked && <span className="badge success" style={{ marginLeft: 6 }}>Signed</span>}</td>
                 {rt.link !== 'none' && <td>{rt.link === 'item' ? (r.item || '—') : (r.customer || '—')}</td>}
-                {rt.fields.slice(0, 3).map((f) => <td key={f.key} className="wrap">{show(f, r.data?.[f.key])}</td>)}
+                {rt.fields.slice(0, 3).map((f, i) => <td key={f.key} className={i > 0 ? `wrap ${k.lo}` : 'wrap'}>{show(f, r.data?.[f.key])}</td>)}
                 {rt.delta && <td className="num">{r.data?._usage ?? '—'}</td>}
                 <td><span className={`badge ${r.status === 'done' ? 'success' : r.status === 'failed' ? 'danger' : ''}`}>{STATUS[r.status]}</span></td>
-                <td className="small">{formatDate(r.created_at)}</td>
+                <td className={`small ${k.lo}`}>{formatDate(r.created_at)}</td>
               </tr>
             ))}</tbody>
           </table>

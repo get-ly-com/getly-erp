@@ -3,6 +3,8 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import { Tabs, useAccountingData, useAction } from '@/components/IndustryKit';
+import ErrorNotice from '@/components/ErrorNotice';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { downloadCsv } from '@/lib/csv';
 import { formatDate, money, today } from '@/lib/api';
@@ -25,7 +27,7 @@ function ReinsuranceApp() {
   const [broker, setBroker] = useState<any | null>(null);
   const [stmt, setStmt] = useState<any | null>(null);
 
-  if (!data) return <div className="stack"><AccountingNav />{error ? <p className="error">{error}</p> : <SkeletonTable rows={5} columns={6} />}</div>;
+  if (!data) return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Reinsurance didn’t load" message={error} onRetry={reload} /> : <SkeletonTable rows={5} columns={6} />}</div>;
   const bank = () => window.prompt(`Bank account number to use:\n${data.banks.map((b: any, i: number) => `${i + 1}. ${b.name}`).join('\n')}`, '1');
   const pickBank = () => { const n = Number(bank()); return data.banks[n - 1]?.id; };
 
@@ -42,6 +44,20 @@ function ReinsuranceApp() {
     <div className="stack">
       <AccountingNav />
       <PageHead title="Reinsurance and commissions" line="Treaties with your reinsurers and the bordereaux you send them, and commission statements for brokers and agents." />
+      {(() => {
+        const toSettle = data.bordereaux.filter((b: any) => b.status === 'posted');
+        const owed = data.statements.filter((s: any) => s.status === 'posted');
+        if (!toSettle.length && !owed.length) return null;
+        return (
+          <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul>
+              {toSettle.length > 0 && <li><b>{toSettle.length}</b> posted {toSettle.length === 1 ? 'bordereau is' : 'bordereaux are'} not settled ({money(toSettle.reduce((n: number, b: any) => n + Number(b.balance), 0))}). <button type="button" className="link" onClick={() => setTab('treaties')}>Show them</button></li>}
+              {owed.length > 0 && <li><b>{owed.length}</b> commission {owed.length === 1 ? 'statement is' : 'statements are'} owed ({money(owed.reduce((n: number, s: any) => n + Number(s.total), 0))}). <button type="button" className="link" onClick={() => setTab('commissions')}>Show them</button></li>}
+            </ul>
+          </div>
+        );
+      })()}
       <Tabs value={tab} onChange={setTab} options={[['treaties', 'Treaties and bordereaux'], ['commissions', 'Broker and agent commission']]} />
 
       {tab === 'treaties' && <>
@@ -99,11 +115,11 @@ function ReinsuranceApp() {
           </div>
         )}
         <div className="card table-wrap"><h2>Posted bordereaux</h2>
-          <table><thead><tr><th>Treaty</th><th>Period</th><th className="num">Premium</th><th className="num">Commission</th><th className="num">Claims</th><th className="num">Balance</th><th>Status</th><th /></tr></thead>
+          <table className={k.collapse}><thead><tr><th>Treaty</th><th className={k.lo}>Period</th><th className="num">Premium</th><th className={`num ${k.lo}`}>Commission</th><th className={`num ${k.lo}`}>Claims</th><th className="num">Balance</th><th>Status</th><th /></tr></thead>
             <tbody>{data.bordereaux.map((b: any) => (
-              <tr key={b.id}><td>{b.treaty}</td><td>{formatDate(b.period_from)} – {formatDate(b.period_to)}</td><td className="num">{money(b.premium)}</td><td className="num">{money(b.commission)}</td>
-                <td className="num">{money(b.claims)}</td><td className="num">{money(b.balance)}</td><td>{b.status}</td>
-                <td>{data.is_manager && b.status === 'posted' && <button className="small" onClick={() => { const acc = pickBank(); if (acc) act(() => rpc('accounting', 'settle_bordereau', { p_id: b.id, p_bank: acc, p_date: today() }), 'Settled'); }}>Settle</button>}</td></tr>
+              <tr key={b.id}><td>{b.treaty}</td><td className={k.lo}>{formatDate(b.period_from)} – {formatDate(b.period_to)}</td><td className="num">{money(b.premium)}</td><td className={`num ${k.lo}`}>{money(b.commission)}</td>
+                <td className={`num ${k.lo}`}>{money(b.claims)}</td><td className="num">{money(b.balance)}</td><td>{b.status === 'posted' ? 'Posted, not settled' : b.status === 'settled' ? 'Settled' : b.status}</td>
+                <td>{data.is_manager && b.status === 'posted' && <button className="small" onClick={() => { const acc = pickBank(); if (acc && window.confirm(`Settle ${money(b.balance)} with ${b.treaty}? This posts the payment to your books.`)) act(() => rpc('accounting', 'settle_bordereau', { p_id: b.id, p_bank: acc, p_date: today() }), 'Settled'); }}>Settle</button>}</td></tr>
             ))}</tbody></table>
         </div>
       </>}
@@ -160,7 +176,7 @@ function ReinsuranceApp() {
           <table><thead><tr><th>Broker or agent</th><th>Period</th><th className="num">Total</th><th>Status</th><th /></tr></thead>
             <tbody>{data.statements.map((s: any) => (
               <tr key={s.id}><td>{s.intermediary}</td><td>{formatDate(s.period_from)} – {formatDate(s.period_to)}</td><td className="num">{money(s.total)}</td><td>{s.status === 'paid' ? `Paid ${formatDate(s.paid_on)}` : 'Owed'}</td>
-                <td>{data.is_manager && s.status === 'posted' && <button className="small" onClick={() => { const acc = pickBank(); if (acc) act(() => rpc('accounting', 'pay_commission_statement', { p_id: s.id, p_bank: acc, p_date: today() }), 'Paid'); }}>Pay</button>}</td></tr>
+                <td>{data.is_manager && s.status === 'posted' && <button className="small" onClick={() => { const acc = pickBank(); if (acc && window.confirm(`Pay ${money(s.total)} commission to ${s.intermediary}? This posts the payment to your books.`)) act(() => rpc('accounting', 'pay_commission_statement', { p_id: s.id, p_bank: acc, p_date: today() }), 'Paid'); }}>Pay</button>}</td></tr>
             ))}</tbody></table>
         </div>
       </>}

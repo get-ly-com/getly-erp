@@ -135,11 +135,24 @@ function DerivativesApp() {
       {market.errors.length > 0 && <> Not available right now: {market.errors.join(', ')}.</>}
     </>
   );
+  const expiringSoon = book.positions.filter((p) => { const d = yearsTo(p.expiry) * 365; return d > 0 && d <= 14; });
+  const expired = book.positions.filter((p) => yearsTo(p.expiry) <= 0);
+  const noQuote = Array.from(new Set(book.positions.map((p) => p.symbol))).filter((sym) => missing.includes(sym));
   const actions = canEdit ? <button className="primary" onClick={() => setEditing({})}><Icon name="plus" size={16} /> Record option</button> : undefined;
 
   return (
     <FinancePage title="Derivatives" line={LINE} actions={actions} live={live}>
       <p className="sr-only" role="status" aria-live="polite">{book.positions.length} option {book.positions.length === 1 ? 'position' : 'positions'} recorded{ticker ? `, pricing ${ticker}` : ''}</p>
+      {(expiringSoon.length > 0 || expired.length > 0 || noQuote.length > 0) && (
+        <div className={`card ${s.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {expiringSoon.length > 0 && <li><b>{expiringSoon.length}</b> {expiringSoon.length === 1 ? 'option expires' : 'options expire'} within 14 days: {expiringSoon.slice(0, 3).map((p) => contractLabel(p)).join(', ')}. Decide whether to roll, exercise or let {expiringSoon.length === 1 ? 'it' : 'them'} lapse. <button type="button" className="link" onClick={() => setView('positions')}>Show positions</button></li>}
+            {expired.length > 0 && <li><b>{expired.length}</b> expired {expired.length === 1 ? 'position is' : 'positions are'} still recorded. Settle and remove {expired.length === 1 ? 'it' : 'them'} so the book shows only live risk.</li>}
+            {noQuote.length > 0 && <li>No live price for <b>{noQuote.join(', ')}</b>, so {noQuote.length === 1 ? 'its options are' : 'their options are'} not valued right now.</li>}
+          </ul>
+        </div>
+      )}
       <Tabs<View> value={view} onChange={setView} options={[
         { id: 'pricer', label: 'Option pricer' }, { id: 'volatility', label: 'Volatility' },
         { id: 'positions', label: 'Positions' }, { id: 'hedging', label: 'Hedging' }
@@ -590,7 +603,7 @@ function Positions({ book, quotes, missing, targeted, curve, market, window, set
                     <td className="num">{r.expired ? '-' : r.gamma.toFixed(2)}</td>
                     <td className="num">{r.expired ? '-' : signedMoney(r.vega, base)}</td>
                     <td className="num">{r.expired ? '-' : <Signed value={r.theta}>{signedMoney(r.theta, base)}</Signed>}</td>
-                    {canEdit && <td><div className={s.rowActions}><button className="small" onClick={() => onEdit(r)}>Edit</button><button className="small" disabled={busy} onClick={() => remove(r)}>Delete</button></div></td>}
+                    {canEdit && <td><div className={s.rowActions}><button className="small" aria-label={`Edit ${contractLabel(r)}`} onClick={() => onEdit(r)}>Edit</button><button className="small danger" aria-label={`Delete ${contractLabel(r)}`} disabled={busy} onClick={() => remove(r)}>Delete</button></div></td>}
                   </tr>
                 ))}
                 <tr className={d.totalRow}>

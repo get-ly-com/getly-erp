@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -57,8 +58,8 @@ function ReceiptDocument() {
     });
   };
 
-  if (error) return <div className="stack"><ErrorNotice message={error} /></div>;
-  if (router.isReady && !id) return <div className="stack"><p className="error">Open a receipt from a payment on an invoice.</p></div>;
+  if (error) return <div className="stack"><ErrorNotice title="The receipt didn’t load" message={error} onRetry={() => { load(); }} /></div>;
+  if (router.isReady && !id) return <div className="stack"><div className="card"><EmptyState icon="invoice" title="No receipt chosen" line="Open a receipt from a payment on an invoice." action={{ label: 'Go to invoices', href: '/saas/accounting' }} /></div></div>;
   if (!data) return <div className="stack"><div className="card"><SkeletonText lines={8} /></div></div>;
 
   const { payment: p, invoice: inv, customer: c } = data;
@@ -76,7 +77,7 @@ function ReceiptDocument() {
         </div>
       </div>
 
-      {p.voided && <p className="error no-print">This payment was voided, so this receipt is no longer valid.</p>}
+      {p.voided && <p className="error no-print" role="alert">This payment was voided, so this receipt is no longer valid.</p>}
 
       <div className="card stack">
         <div className="row-actions" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -137,7 +138,8 @@ function ReceiptDocument() {
             : canEdit
               ? (
                 <form className="row-actions" onSubmit={email}>
-                  <input type="email" required aria-label="Send to" placeholder="customer@example.com" value={to} onChange={(e) => setTo(e.target.value)} style={{ maxWidth: 320 }} />
+                  <label className="sr-only" htmlFor="receipt-to">Send to</label>
+                  <input id="receipt-to" type="email" required aria-label="Send to" placeholder="customer@example.com" value={to} onChange={(e) => setTo(e.target.value)} style={{ maxWidth: 320 }} />
                   <button className="primary" disabled={busy}>Email receipt</button>
                 </form>
               )

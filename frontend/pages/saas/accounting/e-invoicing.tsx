@@ -18,6 +18,7 @@ import { CATEGORIES, categoryName, docStatus, DocStatus, ENVIRONMENTS, EXEMPTION
 import { qrSvgPath } from '@/lib/qr';
 import useSubmit from '@/lib/useSubmit';
 import { linesForBooks, readZatcaXml, ZatcaDoc } from '@/lib/zatcaRead';
+import kit from '@/styles/accounting.module.css';
 import e from '@/styles/einvoice.module.css';
 
 export default function EInvoicing() {
@@ -140,8 +141,20 @@ function InvoicesTab({ data, canEdit, onOpen, reload, goSetup }: { data: Data; c
     } finally { setBusy(null); }
   };
 
+  const needCount = docs.filter(attention).length;
+
   return (
     <>
+      {(needCount > 0 || (st.late || 0) > 0 || (active && data.pending.length > 0)) && (
+        <div className={`card ${kit.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {needCount > 0 && <li>{needCount} e-invoice{needCount === 1 ? '' : 's'} rejected or failed and need fixing <button type="button" className="small ghost" onClick={() => setFilter('attention')}>Show them</button></li>}
+            {(st.late || 0) > 0 && <li>{st.late} past the 24-hour reporting limit</li>}
+            {active && data.pending.length > 0 && <li>{data.pending.length} invoice{data.pending.length === 1 ? '' : 's'} and credit notes not e-invoiced yet</li>}
+          </ul>
+        </div>
+      )}
       <div className="stats">
         <div className="card"><div className="stat-label">Accepted by ZATCA</div><div className="stat-value">{(st.cleared || 0) + (st.reported || 0)}</div><span className="muted">{st.cleared || 0} cleared, {st.reported || 0} reported</span></div>
         <div className="card"><div className="stat-label">Waiting to send</div><div className="stat-value">{(st.waiting || 0) + docs.filter((d) => d.status === 'failed' && d.next_attempt_at).length}</div><span className="muted">{st.late ? `${st.late} past the 24-hour limit` : 'Sent again automatically'}</span></div>
@@ -157,15 +170,15 @@ function InvoicesTab({ data, canEdit, onOpen, reload, goSetup }: { data: Data; c
           <EmptyState compact tone="done" icon="check" title="All caught up" line="Every invoice and credit note since your start date has been e-invoiced." />
         ) : (
           <div className="table-wrap">
-            <table>
-              <thead><tr><th>Document</th><th>Date</th><th>Customer</th><th>Goes as</th><th className="num">Amount</th><th /></tr></thead>
+            <table className={kit.collapse}>
+              <thead><tr><th>Document</th><th className={kit.lo}>Date</th><th>Customer</th><th className={kit.lo}>Goes as</th><th className="num">Amount</th><th /></tr></thead>
               <tbody>
                 {data.pending.slice(0, 50).map((row) => (
                   <tr key={row.source_id}>
                     <td><strong>{row.number}</strong><div className="muted small">{row.source_type === 'invoice' ? 'Invoice' : 'Credit note'}</div></td>
-                    <td>{formatDate(row.doc_date)}</td>
+                    <td className={kit.lo}>{formatDate(row.doc_date)}</td>
                     <td className="wrap">{row.customer}</td>
-                    <td>{row.b2b ? 'Standard (B2B)' : 'Simplified (B2C)'}</td>
+                    <td className={kit.lo}>{row.b2b ? 'Standard (B2B)' : 'Simplified (B2C)'}</td>
                     <td className="num"><Amount value={row.amount} currency={row.currency} /></td>
                     <td><div className="row-actions">{canEdit && <button className="small" disabled={!!busy} onClick={() => setIssuing(row)}>{busy === row.source_id ? 'Sending…' : 'Issue'}</button>}</div></td>
                   </tr>
@@ -187,21 +200,21 @@ function InvoicesTab({ data, canEdit, onOpen, reload, goSetup }: { data: Data; c
           ]} />
         </div>
         {shown.length === 0 ? (
-          <EmptyState compact icon="invoice" title={docs.length ? 'Nothing here' : 'No e-invoices yet'} line={docs.length ? 'Try another filter.' : 'Issue one from the list above and it shows here with ZATCA’s answer.'} />
+          <EmptyState compact icon={docs.length ? 'search' : 'invoice'} title={docs.length ? 'Nothing here' : 'No e-invoices yet'} line={docs.length ? 'Try another filter.' : 'Issue one from the list above and it shows here with ZATCA’s answer.'} action={docs.length ? { label: 'Clear filters', onClick: () => setFilter('all') } : undefined} />
         ) : (
           <div className="table-wrap">
-            <table>
-              <thead><tr><th>Number</th><th>Document</th><th>Customer</th><th>Type</th><th>Issued</th><th className="num">Total</th><th className="num">VAT</th><th>Status</th></tr></thead>
+            <table className={kit.collapse}>
+              <thead><tr><th className={kit.lo}>Number</th><th>Document</th><th>Customer</th><th className={kit.lo}>Type</th><th className={kit.lo}>Issued</th><th className="num">Total</th><th className="num">VAT</th><th>Status</th></tr></thead>
               <tbody>
                 {shown.map((d) => {
                   const s = docStatus(d);
                   return (
                     <tr key={d.id} {...rowOpener(() => onOpen(d.id))}>
-                      <td className="num">{d.icv}</td>
+                      <td className={`num ${kit.lo}`}>{d.icv}</td>
                       <td><strong>{d.number}</strong><div className="muted small">{KIND[d.doc_kind]}{d.billing_reference ? ` for ${d.billing_reference}` : ''}</div></td>
                       <td className="wrap">{d.customer_name || 'Walk-in customer'}</td>
-                      <td>{d.flow === 'clearance' ? 'Standard' : 'Simplified'}</td>
-                      <td>{formatDate(d.issue_at)}</td>
+                      <td className={kit.lo}>{d.flow === 'clearance' ? 'Standard' : 'Simplified'}</td>
+                      <td className={kit.lo}>{formatDate(d.issue_at)}</td>
                       <td className="num"><Amount value={d.total_incl} currency={d.currency || undefined} /></td>
                       <td className="num"><Amount value={d.vat_total} currency={d.currency || undefined} /></td>
                       <td>

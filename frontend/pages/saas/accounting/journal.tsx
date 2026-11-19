@@ -6,6 +6,8 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
+import k from '@/styles/accounting.module.css';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
@@ -33,6 +35,8 @@ function JournalApp() {
   const [error, setError] = useState('');
   const [creating, setCreating] = useState(false);
   const canEdit = useAccount()?.canEdit;
+  const [q, setQ] = useState('');
+  const [kind, setKind] = useState<'all' | 'manual' | 'auto'>('all');
 
   const load = async () => {
     try {
@@ -68,11 +72,17 @@ function JournalApp() {
     }
   });
 
+  const manualCount = entries.filter((x) => x.source_type === 'manual').length;
+  const needle = q.trim().toLowerCase();
+  const shown = entries.filter((x) => (kind === 'all' || (kind === 'manual') === (x.source_type === 'manual'))
+    && (!needle || String(x.entry_number) === needle || `${x.memo || ''} ${sourceLabel(x.source_type)} ${x.lines.map((l: any) => `${l.account.code} ${l.account.name}`).join(' ')}`.toLowerCase().includes(needle)));
+  const clearFilters = () => { setQ(''); setKind('all'); };
+
   return (
     <div className="stack">
       <AccountingNav />
       <PageHead title="Journal" line="Every entry in your books, newest first. Add one by hand for adjustments the app doesn't post for you.">
-        <button className="primary" onClick={() => setCreating(true)}>New journal entry</button>
+        {canEdit && <button className="primary" onClick={() => setCreating(true)}>New journal entry</button>}
       </PageHead>
 
       <ErrorNotice message={error} onRetry={() => { load(); }} />
@@ -84,14 +94,20 @@ function JournalApp() {
         </div>
       ) : (
         <div className="card table-wrap" aria-live="polite">
-          <table>
+          <div className={k.listBar}>
+            <label className={k.search}><span className="sr-only">Search journal</span><input type="search" placeholder="Search memo, account or number" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+            <Segmented label="Entry source" size="sm" value={kind} onChange={setKind} options={[
+              { value: 'all', label: `All (${entries.length})` }, { value: 'manual', label: `By hand (${manualCount})` }, { value: 'auto', label: `Automatic (${entries.length - manualCount})` }]} />
+          </div>
+          {shown.length === 0 ? <EmptyState icon="search" title="No entries match" line="Try another search or source." action={{ label: 'Clear filters', onClick: clearFilters }} /> : (
+          <table className={k.collapse}>
             <thead>
-              <tr><th>#</th><th>Date</th><th>Description</th><th>Account</th><th className="num">Debit</th><th className="num">Credit</th><th /></tr>
+              <tr><th className={k.lo}>#</th><th>Date</th><th>Description</th><th>Account</th><th className="num">Debit</th><th className="num">Credit</th><th /></tr>
             </thead>
             <tbody>
-              {entries.flatMap((entry) => entry.lines.map((line: any, index: number) => (
+              {shown.flatMap((entry) => entry.lines.map((line: any, index: number) => (
                 <tr key={line.id}>
-                  <td>{index === 0 ? entry.entry_number : ''}</td>
+                  <td className={k.lo}>{index === 0 ? entry.entry_number : ''}</td>
                   <td>{index === 0 ? formatDate(entry.entry_date) : ''}</td>
                   <td className="wrap">
                     {index === 0 && <>{entry.memo} <span className="badge">{sourceLabel(entry.source_type)}</span></>}
@@ -102,19 +118,21 @@ function JournalApp() {
                   <td className="num"><Amount value={line.credit} blankZero /></td>
                   <td>
                     {index === 0 && entry.source_type === 'manual' && !entry.reversal_of && !entry.reversed && (
-                      <div className="row-actions"><button disabled={busy} onClick={() => reverse(entry)}>Reverse</button></div>
+                      <div className="row-actions"><button className="small" disabled={busy || !canEdit} onClick={() => reverse(entry)}>Reverse</button></div>
                     )}
                   </td>
                 </tr>
               )))}
               <tr className={styles.totalRow}>
-                <td colSpan={4}>Total</td>
-                <td className="num"><Amount strong value={entries.reduce((sum, entry) => sum + entry.lines.reduce((inner: number, line: any) => inner + cents(line.debit), 0), 0) / 100} /></td>
-                <td className="num"><Amount strong value={entries.reduce((sum, entry) => sum + entry.lines.reduce((inner: number, line: any) => inner + cents(line.credit), 0), 0) / 100} /></td>
+                <td className={k.lo} />
+                <td colSpan={3}>Total{shown.length !== entries.length ? ` (${shown.length} of ${entries.length} entries)` : ''}</td>
+                <td className="num"><Amount strong value={shown.reduce((sum, entry) => sum + entry.lines.reduce((inner: number, line: any) => inner + cents(line.debit), 0), 0) / 100} /></td>
+                <td className="num"><Amount strong value={shown.reduce((sum, entry) => sum + entry.lines.reduce((inner: number, line: any) => inner + cents(line.credit), 0), 0) / 100} /></td>
                 <td />
               </tr>
             </tbody>
           </table>
+          )}
         </div>
       )}
 

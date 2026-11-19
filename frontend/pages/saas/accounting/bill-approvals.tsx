@@ -5,6 +5,8 @@ import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import FieldError from '@/components/FieldError';
 import EmptyState from '@/components/EmptyState';
+import Segmented from '@/components/ui/Segmented';
+import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
@@ -45,6 +47,7 @@ function BillApprovalsApp() {
   const [tol, setTol] = useState<null | { pct: string; amount: string }>(null);
   const [match, setMatch] = useState<null | { a: Approval; m: Match }>(null);
   const [filter, setFilter] = useState<'pending' | 'all'>('pending');
+  const [q, setQ] = useState('');
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -111,10 +114,16 @@ function BillApprovalsApp() {
   };
 
   if (!data) {
-    return <div className="stack"><AccountingNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={6} />}</div>;
+    return <div className="stack"><AccountingNav />{error ? <ErrorNotice title="Bill approvals didn’t load" message={error} onRetry={load} /> : <SkeletonTable rows={4} columns={6} />}</div>;
   }
 
-  const shown = data.approvals.filter((a) => filter === 'all' || a.status !== 'approved');
+  const needle = q.trim().toLowerCase();
+  const waitingAll = data.approvals.filter((a) => a.status !== 'approved');
+  const shown = data.approvals.filter((a) => (filter === 'all' || a.status !== 'approved')
+    && (!needle || [a.bill_number, a.vendor].some((v) => String(v || '').toLowerCase().includes(needle))));
+  const mineToDecide = data.approvals.filter((a) => a.status === 'pending' && a.can_approve).length;
+  const blocked = data.approvals.filter((a) => a.status !== 'approved' && a.match_status === 'exceptions' && !a.override_reason).length;
+  const rejected = data.approvals.filter((a) => a.status === 'rejected').length;
   const whoLabel = (r: Rule) => r.approver_user ? (r.approver_name || 'A member') : ROLE[r.approver_role || ''] || r.approver_role;
 
   return (
@@ -133,6 +142,17 @@ function BillApprovalsApp() {
       </PageHead>
 
       {error && <ErrorNotice message={error} onRetry={load} />}
+
+      {(mineToDecide > 0 || blocked > 0 || rejected > 0) && (
+        <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+          <strong>Needs attention</strong>
+          <ul>
+            {mineToDecide > 0 && <li><b>{mineToDecide}</b> {mineToDecide === 1 ? 'bill is' : 'bills are'} waiting for your approval. <button type="button" className="link" onClick={() => setFilter('pending')}>Show them</button></li>}
+            {blocked > 0 && <li><b>{blocked}</b> {blocked === 1 ? 'bill doesn’t' : 'bills don’t'} match the purchase order and can’t be approved until the match is fixed or overridden.</li>}
+            {rejected > 0 && <li><b>{rejected}</b> {rejected === 1 ? 'bill was' : 'bills were'} rejected and can’t be paid.</li>}
+          </ul>
+        </div>
+      )}
 
       <div className="card table-wrap" aria-live="polite">
         <h2>Approval rules</h2>
@@ -232,23 +252,25 @@ function BillApprovalsApp() {
       )}
 
       <div className="card table-wrap">
-        <h2>Bills
-          <span className="report-filters" style={{ display: 'inline-flex', marginLeft: 12 }}>
-            <button className={filter === 'pending' ? 'primary small' : 'ghost small'} onClick={() => setFilter('pending')}>Waiting</button>
-            <button className={filter === 'all' ? 'primary small' : 'ghost small'} onClick={() => setFilter('all')}>All</button>
-          </span>
-        </h2>
+        <h2>Bills</h2>
+        <div className={k.listBar}>
+          <label className={k.search}><span className="sr-only">Search bills</span>
+            <input type="search" placeholder="Search bill number or vendor" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+          <Segmented label="Show bills" size="sm" value={filter} onChange={setFilter} options={[
+            { value: 'pending', label: `Waiting ${waitingAll.length}` }, { value: 'all', label: `All ${data.approvals.length}` }]} />
+        </div>
         {shown.length === 0 ? (
+          needle ? <EmptyState compact icon="search" title="No bills match" line="Try another search." action={{ label: 'Clear filters', onClick: () => { setQ(''); setFilter('all'); } }} /> :
           <EmptyState compact icon="money" title="Nothing waiting for approval" line="Posted bills that need approval show here." />
         ) : (
-          <table>
-            <thead><tr><th>Bill</th><th>Vendor</th><th className="num">Amount</th><th>Due</th><th>Match</th><th>Approval</th><th>History</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Bill</th><th>Vendor</th><th className="num">Amount</th><th className={k.lo}>Due</th><th>Match</th><th>Approval</th><th className={k.lo}>History</th><th /></tr></thead>
             <tbody>{shown.map((a) => (
               <tr key={a.bill_id}>
                 <td><strong>{a.bill_number}</strong><div className="muted">{formatDate(a.bill_date)}{a.created_by && ` · entered by ${a.created_by}`}</div></td>
                 <td>{a.vendor}</td>
                 <td className="num">{money(a.amount)}</td>
-                <td>{a.due_date ? formatDate(a.due_date) : '—'}</td>
+                <td className={k.lo}>{a.due_date ? formatDate(a.due_date) : '—'}</td>
                 <td>
                   <button className="ghost small" disabled={busy} onClick={() => showMatch(a)}>{MATCH[a.match_status]}</button>
                   {a.match_status === 'exceptions' && a.exceptions.slice(0, 2).map((e, i) => <div key={i} className="muted">{e.message}</div>)}
@@ -256,7 +278,7 @@ function BillApprovalsApp() {
                 </td>
                 <td><StatusPill status={a.status === 'approved' ? 'paid' : a.status === 'rejected' ? 'void' : 'draft'} label={a.status === 'pending' ? 'Waiting' : a.status === 'approved' ? 'Approved' : 'Rejected'} />
                   {a.decided_by && <div className="muted">{a.decided_by}{a.comment && `: ${a.comment}`}</div>}</td>
-                <td className="muted">{a.log.map((l, i) => <div key={i}>{formatDate(l.at)} {ACTION[l.action] || l.action}{l.user && ` by ${l.user}`}{l.comment && ` (${l.comment})`}</div>)}</td>
+                <td className={`muted ${k.lo}`}>{a.log.map((l, i) => <div key={i}>{formatDate(l.at)} {ACTION[l.action] || l.action}{l.user && ` by ${l.user}`}{l.comment && ` (${l.comment})`}</div>)}</td>
                 <td className="num">
                   {a.status !== 'approved' && a.can_approve && (
                     <>
