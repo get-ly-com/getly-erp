@@ -1,7 +1,11 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
-import InventoryNav from '@/components/InventoryNav';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import { ShareBar } from '@/components/ui/DataViz';
+import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -23,6 +27,8 @@ function LocationsApp() {
   const [editing, setEditing] = useState<any>(null);
   const [moving, setMoving] = useState<any>(null);
   const [viewing, setViewing] = useState<any>(null);
+  const [search, setSearch] = useState('');
+  const [show, setShow] = useState<'active' | 'archived' | 'all'>('active');
 
   const load = async () => {
     try {
@@ -59,14 +65,26 @@ function LocationsApp() {
   const active = places.filter((place) => place.active);
   const totalUnits = active.reduce((sum, place) => sum + Number(place.quantity || 0), 0);
   const totalValue = active.reduce((sum, place) => sum + Number(place.value || 0), 0);
+  const archivedWithStock = places.filter((place) => !place.active && Number(place.quantity) > 0);
+  const emptyActive = active.filter((place) => !Number(place.quantity));
+  const q = search.trim().toLowerCase();
+  const shownPlaces = places.filter((place) => (show === 'all' || (show === 'active' ? place.active : !place.active)) && (!q || place.name.toLowerCase().includes(q)));
+  const tones = ['accent', 'good', 'warn', 'neutral'] as const;
+  const byValue = [...active].sort((a, b) => Number(b.value) - Number(a.value));
+  const shareParts = byValue.slice(0, 3).map((place, i) => ({ label: place.name, amount: Number(place.value || 0), tone: tones[i] as any }));
+  if (byValue.length > 3) shareParts.push({ label: 'Other places', amount: byValue.slice(3).reduce((sum, p) => sum + Number(p.value || 0), 0), tone: 'neutral' });
+  const archive = (place: any) => {
+    if (!window.confirm(`Archive ${place.name}? It stops showing in lists and forms. ${Number(place.quantity) ? `Its ${place.quantity} units stay counted until you move them.` : ''}`)) return;
+    save(place, { active: false });
+  };
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <div className="page-head">
         <h1>Warehouses</h1>
         <div className="row-actions">
-          {active.length > 1 && <button onClick={() => setMoving({})}>Move stock</button>}
-          <button className="primary" onClick={() => setEditing({ name: '' })}>New place</button>
+          {active.length > 1 && <button type="button" onClick={() => setMoving({})}>Move stock</button>}
+          <button type="button" className="primary" onClick={() => setEditing({ name: '' })}>New place</button>
         </div>
       </div>
       <InventoryNav />
@@ -75,16 +93,32 @@ function LocationsApp() {
         Shops, stores, vans or shelves: anywhere you keep stock. Bills bring stock into the main warehouse and invoices take it from
         the main warehouse first, then the other places. Moving stock between places doesn't change its value or the books.
       </p>
-      <ErrorNotice message={error} onRetry={() => load()} />
+      <ErrorNotice title="Could not load places" message={error} onRetry={() => load()} />
+      <p className="sr-only" role="status" aria-live="polite">{loaded ? `${shownPlaces.length} ${shownPlaces.length === 1 ? 'place' : 'places'} shown` : 'Loading places'}</p>
 
       {!loaded && !error && (<><SkeletonStats count={3} /><SkeletonTable rows={4} columns={5} /></>)}
 
       {loaded && places.length > 0 && (
-        <div className="stats" aria-live="polite">
-          <div className="card"><div className="stat-label">Active places</div><div className="stat-value">{active.length}</div></div>
-          <div className="card"><div className="stat-label">Units held</div><div className="stat-value">{totalUnits}</div></div>
-          <div className="card"><div className="stat-label">Value at cost</div><div className="stat-value">{money(totalValue)}</div></div>
-        </div>
+        <>
+          <Attention clear="Every active place holds stock and nothing sits in an archived place." points={[
+            archivedWithStock.length > 0 && { label: `${archivedWithStock.map((p) => p.name).join(', ')} ${archivedWithStock.length === 1 ? 'is' : 'are'} archived but still ${archivedWithStock.length === 1 ? 'holds' : 'hold'} stock. Move it out.`, action: 'Move stock', onClick: () => setMoving({ from: archivedWithStock[0].id }) },
+            emptyActive.length > 0 && active.length > 1 && { label: `${emptyActive.length} active ${emptyActive.length === 1 ? 'place is' : 'places are'} empty` }
+          ]} />
+          <div className={styles.statRow}>
+            <Stat label="Value at cost" value={money(totalValue)} note={`Across ${active.length} active ${active.length === 1 ? 'place' : 'places'}`} />
+            <Stat label="Units held" value={totalUnits} />
+            <Stat label="Active places" value={active.length} note={`${places.length - active.length} archived`} />
+          </div>
+          {active.length > 1 && totalValue > 0 && <ShareBar title="Where the value sits" total={totalValue} fmt={(n) => money(n)} parts={shareParts} />}
+          <div className={styles.toolbar}>
+            <SearchBox value={search} onChange={setSearch} label="Search places" placeholder="Name" />
+            <Segmented label="Show" value={show} onChange={setShow} options={[
+              { value: 'active', label: `Active ${active.length}` },
+              { value: 'archived', label: `Archived ${places.length - active.length}` },
+              { value: 'all', label: `All ${places.length}` }
+            ]} />
+          </div>
+        </>
       )}
 
       {loaded && places.length === 0 && !error && (
@@ -92,26 +126,31 @@ function LocationsApp() {
           action={{ label: 'New place', onClick: () => setEditing({ name: '' }) }} />
       )}
 
-      {loaded && places.length > 0 && (
-        <div className="card table-wrap" aria-live="polite">
+      {loaded && places.length > 0 && shownPlaces.length === 0 && (
+        <div className="card"><EmptyState compact icon="search" title="No places match" line="Try another name or filter."
+          action={{ label: 'Clear filters', onClick: () => { setSearch(''); setShow('all'); } }} /></div>
+      )}
+
+      {loaded && shownPlaces.length > 0 && (
+        <div className="card table-wrap">
           <table>
-            <thead><tr><th>Place</th><th className="num">Items</th><th className="num">Units</th><th className="num">Value at cost</th><th><span className="sr-only">Actions</span></th></tr></thead>
+            <thead><tr><th>Place</th><th className={`num ${styles.hideSm}`}>Items</th><th className="num">Units</th><th className="num">Value at cost</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
-              {places.map((place) => (
+              {shownPlaces.map((place) => (
                 <tr key={place.id} onClick={() => setViewing(place)} style={{ cursor: 'pointer' }}>
                   <td>
                     <button type="button" className="link" onClick={(e) => { e.stopPropagation(); setViewing(place); }}><strong>{place.name}</strong></button>{' '}
                     {place.is_main && <span className="badge new">Main</span>} {!place.active && <span className="badge inactive">Archived</span>}
                   </td>
-                  <td className="num">{place.items}</td>
+                  <td className={`num ${styles.hideSm}`}>{place.items}</td>
                   <td className="num">{place.quantity}</td>
                   <td className="num">{money(place.value)}</td>
                   <td onClick={(e) => e.stopPropagation()}>
                     <div className="row-actions">
-                      <button className="small" onClick={() => setEditing(place)}>Rename</button>
+                      <button type="button" className="small" aria-label={`Rename ${place.name}`} onClick={() => setEditing(place)}>Rename</button>
                       {place.active && !place.is_main && <button className="small" disabled={busy} onClick={() => save(place, { is_main: true })}>Make main</button>}
                       {!place.is_main && (place.active
-                        ? <button className="small" disabled={busy} onClick={() => save(place, { active: false })}>Archive</button>
+                        ? <button type="button" className="small" disabled={busy} aria-label={`Archive ${place.name}`} onClick={() => archive(place)}>Archive</button>
                         : <button className="small" disabled={busy} onClick={() => save(place, { active: true })}>Restore</button>)}
                     </div>
                   </td>
@@ -131,16 +170,16 @@ function LocationsApp() {
         ) : (
           <div className="card table-wrap">
             <table>
-              <thead><tr><th>#</th><th>Date</th><th>From</th><th>To</th><th>Items</th><th>Note</th></tr></thead>
+              <thead><tr><th className={styles.hideSm}>#</th><th>Date</th><th>From</th><th>To</th><th className={styles.hideSm}>Items</th><th className={styles.hideMd}>Note</th></tr></thead>
               <tbody>
                 {transfers.map((row) => (
                   <tr key={row.id}>
-                    <td>{row.number}</td>
+                    <td className={styles.hideSm}>{row.number}</td>
                     <td>{formatDate(row.created_at)}</td>
                     <td>{row.from?.name}</td>
                     <td>{row.to?.name}</td>
-                    <td className="wrap">{row.lines.map((line: any) => `${line.quantity} × ${line.name}`).join(', ')}</td>
-                    <td className="wrap">{row.note || '—'}</td>
+                    <td className={`wrap ${styles.hideSm}`}>{row.lines.map((line: any) => `${line.quantity} × ${line.name}`).join(', ')}</td>
+                    <td className={`wrap ${styles.hideMd}`}>{row.note || '—'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -190,7 +229,7 @@ function PlaceForm({ place, onClose, onSaved }: { place: any; onClose: () => voi
         <p className="muted">Only owners and admins can add or change places.</p>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">Save</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{busy ? 'Saving…' : 'Save'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

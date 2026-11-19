@@ -5,9 +5,12 @@ import { ScanWithCamera } from '@/components/BarcodeScanner';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
-import InventoryNav, { StockBar, stockLevel } from '@/components/InventoryNav';
+import InventoryNav, { Attention, SearchBox, StockBar, stockLevel } from '@/components/InventoryNav';
 import LotsPanel from '@/components/LotsPanel';
 import Modal from '@/components/Modal';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import { ShareBar } from '@/components/ui/DataViz';
 import Skeleton, { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money } from '@/lib/api';
@@ -152,73 +155,65 @@ function InventoryApp() {
   const outCount = items.filter((item) => item.quantity === 0).length;
   const placeName = places.find((row) => row.id === place)?.name;
   const filtered = Boolean(query || category || place || level);
+  const goodCount = items.length - lowCount;
+  const clearFilters = () => { setSearch(''); setCategory(''); setPlace(''); setLevel(''); };
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <div className="page-head">
         <div>
           <h1>Inventory</h1>
-          <p className="muted">{loading ? ' ' : `${count(items.length)} items, ${money(costValue)} at cost`}</p>
+          <p className="muted">{loading ? '\u00a0' : `${count(items.length)} items, ${money(costValue)} at cost`}</p>
         </div>
         <div className="row-actions">
-          <button onClick={() => setManagingCategories(true)}>Categories</button>
-          <button className="primary" onClick={() => setItemForm({ ...blankItem })}>New item</button>
+          <button type="button" onClick={() => setManagingCategories(true)}>Categories</button>
+          <button type="button" className="primary" onClick={() => setItemForm({ ...blankItem })}>New item</button>
         </div>
       </div>
       <InventoryNav />
 
-      <ErrorNotice message={error} onRetry={() => load()} />
-      <p className="sr-only" role="status" aria-live="polite">{visible.length} {visible.length === 1 ? 'item' : 'items'} shown</p>
+      <ErrorNotice title="Could not load inventory" message={error} onRetry={() => load()} />
+      <p className="sr-only" role="status" aria-live="polite">{loading ? 'Loading items' : `${visible.length} ${visible.length === 1 ? 'item' : 'items'} shown`}</p>
 
-      {loading ? <SkeletonStats count={4} /> : (
-        <div className="stats">
-          <div className="card"><div className="stat-label">Items</div><div className="stat-value">{count(items.length)}</div><div className="muted">{categories.length} categories</div></div>
-          <div className="card"><div className="stat-label">Stock value at cost</div><div className="stat-value">{money(costValue)}</div><div className="muted">Matches the Inventory account</div></div>
-          <div className="card"><div className="stat-label">At selling price</div><div className="stat-value">{money(priceValue)}</div>
-            {priceValue > costValue && costValue > 0 && <div className="muted">{money(priceValue - costValue)} above cost</div>}</div>
-          <div className="card">
-            <div className="stat-label">Low or out of stock</div>
-            <div className="stat-value">{lowCount}</div>
-            {lowCount > 0 ? (
-              <button type="button" className="link small always" aria-pressed={level === 'low'} onClick={() => setLevel(level === 'low' ? '' : 'low')}>
-                {level === 'low' ? 'Show everything' : `${outCount} out. Show them`}
-              </button>
-            ) : <div className="muted">All stocked up</div>}
+      {loading ? <SkeletonStats count={4} /> : items.length > 0 && (
+        <>
+          <Attention
+            clear="Every item is above its reorder level and has a cost."
+            tone={outCount > 0 ? 'bad' : 'warn'}
+            points={[
+              outCount > 0 && { label: `${count(outCount)} out of stock`, action: 'Show', onClick: () => setLevel('out') },
+              lowCount - outCount > 0 && { label: `${count(lowCount - outCount)} at or under the reorder level`, action: 'Show', onClick: () => setLevel('low') },
+              lowCount > 0 && { label: 'Order what is running low', action: 'Open Reorder', href: '/saas/inventory/reorder' },
+              uncosted > 0 && { label: `${count(uncosted)} with stock but no cost, so their sales show full profit. Open one and use Set cost.` }
+            ]} />
+          <div className={styles.statRow}>
+            <Stat label="Stock value at cost" value={money(costValue)} note="Matches the Inventory account" />
+            <Stat label="Items" value={count(items.length)} note={`${categories.length} ${categories.length === 1 ? 'category' : 'categories'}`} />
+            <Stat label="At selling price" value={money(priceValue)} note={priceValue > costValue && costValue > 0 ? `${money(priceValue - costValue)} above cost` : 'Where a price is set'} />
+            <Stat label="Low or out of stock" value={count(lowCount)} tone={outCount > 0 ? 'bad' : lowCount > 0 ? 'warn' : 'good'}
+              note={lowCount > 0 ? `${count(outCount)} out, ${count(lowCount - outCount)} low` : 'All stocked up'} />
           </div>
-        </div>
+          <ShareBar title="Stock health" total={items.length} fmt={(n) => `${count(n)} items`} parts={[
+            { label: 'In stock', amount: goodCount, tone: 'good' },
+            { label: 'Low', amount: lowCount - outCount, tone: 'warn' },
+            { label: 'Out', amount: outCount, tone: 'danger' }
+          ]} />
+        </>
       )}
 
-      {uncosted > 0 && (
-        <p className="muted">
-          <span className="badge low">{uncosted} without a cost</span>{' '}
-          {uncosted === 1 ? 'This item has' : 'These items have'} stock with no cost yet, so sales of {uncosted === 1 ? 'it' : 'them'} show full profit.
-          Use Set cost to value what&apos;s on hand. Buy new stock on a bill in Accounting so it comes in at what you paid.
-        </p>
-      )}
-
-      <form className="report-filters" onSubmit={lookUp}>
-        <label>Scan or type a barcode
+      <form className={styles.toolbar} onSubmit={lookUp} role="search" aria-label="Find items">
+        <label className={styles.grow}>Scan or type a barcode
           <span className="scan-box">
-            <input aria-label="Barcode or SKU" placeholder="Barcode or SKU, then Enter" value={scan} onChange={(e) => setScan(e.target.value)} />
+            <input placeholder="Barcode or SKU, then Enter" value={scan} onChange={(e) => setScan(e.target.value)} />
             <ScanWithCamera onCode={scannedWithCamera} label="Camera" />
           </span>
         </label>
-        <label>Search
-          <input type="search" aria-label="Search items" placeholder="Name, SKU or barcode" value={search} onChange={(e) => setSearch(e.target.value)} />
-        </label>
+        <SearchBox value={search} onChange={setSearch} label="Search items" placeholder="Name, SKU or barcode" />
         <label>Category
           <select value={category} onChange={(e) => setCategory(e.target.value)}>
             <option value="">All categories</option>
             {categories.map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}
             <option value="none">No category</option>
-          </select>
-        </label>
-        <label>Stock
-          <select value={level} onChange={(e) => setLevel(e.target.value)}>
-            <option value="">Any level</option>
-            <option value="low">Low or out</option>
-            <option value="out">Out of stock</option>
-            <option value="good">In stock</option>
           </select>
         </label>
         {places.length > 1 && (
@@ -230,6 +225,15 @@ function InventoryApp() {
           </label>
         )}
       </form>
+      <div className="row-actions" style={{ flexWrap: 'wrap', justifyContent: 'space-between' }}>
+        <Segmented label="Stock level" value={level || 'all'} onChange={(v) => setLevel(v === 'all' ? '' : v)} options={[
+          { value: 'all', label: `All ${count(items.length)}` },
+          { value: 'low', label: `Low or out ${count(lowCount)}` },
+          { value: 'out', label: `Out ${count(outCount)}` },
+          { value: 'good', label: `In stock ${count(goodCount)}` }
+        ]} />
+        {filtered && <button type="button" className="small ghost always" onClick={clearFilters}>Clear filters</button>}
+      </div>
 
       {loading ? <SkeletonTable rows={8} columns={6} /> : items.length === 0 ? (
         <div className="card">
@@ -241,16 +245,16 @@ function InventoryApp() {
           <EmptyState compact icon="search" title={level === 'low' && !query && !category && !place ? 'Nothing low on stock' : 'No matches'}
             line={level === 'low' && !query && !category && !place ? 'Every item is above its reorder level.' : 'Try another name or code, or clear the filters.'}
             tone={level === 'low' && !query && !category && !place ? 'done' : 'plain'}
-            action={filtered ? { label: 'Clear filters', onClick: () => { setSearch(''); setCategory(''); setPlace(''); setLevel(''); } } : undefined} />
+            action={filtered ? { label: 'Clear filters', onClick: clearFilters } : undefined} />
         </div>
       ) : (
         <div className={`card table-wrap ${styles.list}`}>
           <table>
             <thead>
               <tr>
-                <th>Item</th><th>SKU</th>
+                <th>Item</th><th className={styles.hideSm}>SKU</th>
                 <th>{placeName ? `At ${placeName}` : 'Stock'}</th>
-                <th className="num">Average cost</th><th className="num">Value</th><th className="num">Price</th><th className="num">Margin</th><th />
+                <th className={`num ${styles.hideSm}`}>Average cost</th><th className="num">Value</th><th className={`num ${styles.hideMd}`}>Price</th><th className={`num ${styles.hideMd}`}>Margin</th><th><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody>
@@ -260,18 +264,18 @@ function InventoryApp() {
                     <div className={styles.itemName}>{item.name}</div>
                     {item.category && <span className="muted small">{item.category.name}</span>}
                   </td>
-                  <td><span className={styles.sku}>{item.sku}</span></td>
+                  <td className={styles.hideSm}><span className={styles.sku}>{item.sku}</span></td>
                   <td>
                     <StockBar item={item} quantity={place ? levelAt(item, place) : undefined} />
                     {place && <div className="muted small">of {item.quantity} in all</div>}
                   </td>
-                  <td className="num">{Number(item.avg_cost) ? money(item.avg_cost) : '—'}</td>
+                  <td className={`num ${styles.hideSm}`}>{Number(item.avg_cost) ? money(item.avg_cost) : '—'}</td>
                   <td className="num">{money(item.stock_value)}</td>
-                  <td className="num">{item.price === null ? '—' : money(item.price)}</td>
-                  <td className="num">{margin(item)}</td>
+                  <td className={`num ${styles.hideMd}`}>{item.price === null ? '—' : money(item.price)}</td>
+                  <td className={`num ${styles.hideMd}`}>{margin(item)}</td>
                   <td>
                     <div className="row-actions">
-                      <button className="small" onClick={(e: MouseEvent) => { e.stopPropagation(); setAdjusting(item); }}>Adjust</button>
+                      <button type="button" className="small" aria-label={`Adjust stock of ${item.name}`} onClick={(e: MouseEvent) => { e.stopPropagation(); setAdjusting(item); }} onKeyDown={(e) => e.stopPropagation()}>Adjust</button>
                     </div>
                   </td>
                 </tr>
@@ -284,7 +288,7 @@ function InventoryApp() {
       <Drawer open={!!open} title={open?.name || ''} subtitle={open ? <span className={styles.sku}>{open.sku}</span> : undefined} onClose={() => setOpen(null)}
         footer={open && (
           <>
-            <button className="danger" disabled={busy} onClick={() => remove(open)}>Delete</button>
+            <button type="button" className="danger" disabled={busy} aria-busy={busy || undefined} onClick={() => remove(open)}>{busy ? 'Working…' : 'Delete'}</button>
             <button onClick={() => fromDrawer(() => setItemForm(editForm(open)))}>Edit</button>
             <button onClick={() => fromDrawer(() => setCosting(open))}>Set cost</button>
             <button className="primary" onClick={() => fromDrawer(() => setAdjusting(open))}>Adjust stock</button>
@@ -370,7 +374,7 @@ function ItemDetails({ item, places, suppliers }: { item: any; places: any[]; su
       <LotsPanel item={item} places={places} onChanged={() => setMoved((n) => n + 1)} />
 
       <h3 className={styles.section}>Stock changes</h3>
-      <ErrorNotice message={error} />
+      <ErrorNotice message={error} onRetry={() => setMoved((n) => n + 1)} />
       {!rows && !error && <div style={{ display: 'grid', gap: 12 }}>{[0, 1, 2].map((n) => <Skeleton key={n} height={28} />)}</div>}
       {rows && rows.length === 0 && <EmptyState compact icon="inventory" title="No stock changes yet" line="Sales, bills, counts and adjustments show up here." />}
       {rows && rows.length > 0 && (
@@ -470,7 +474,7 @@ function ItemForm({ initial, categories, suppliers, places, onClose, onSaved }: 
         )}
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">Save</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{busy ? 'Saving…' : 'Save'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -534,7 +538,7 @@ function AdjustForm({ item, places, onClose, onSaved }: { item: any; places: any
         )}
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">Save</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{busy ? 'Saving…' : 'Save'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -587,7 +591,7 @@ function CostForm({ item, onClose, onSaved }: { item: any; onClose: () => void; 
         )}
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">Set cost</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{busy ? 'Saving…' : 'Set cost'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -630,7 +634,7 @@ function Categories({ rows, onClose, onSaved }: { rows: any[]; onClose: () => vo
   };
 
   return (
-    <Modal title="Categories" onClose={() => setEditing(null)}>
+    <Modal title="Categories" onClose={onClose}>
       <form className="report-filters" onSubmit={add}>
         <label>New category<input required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} /></label>
         <div className="form-actions"><button disabled={busy} className="primary">Add</button></div>
@@ -654,8 +658,8 @@ function Categories({ rows, onClose, onSaved }: { rows: any[]; onClose: () => vo
                 <td className="num">{row.items}</td>
                 <td>
                   <div className="row-actions">
-                    <button onClick={() => setEditing({ id: row.id, name: row.name })}>Rename</button>
-                    <button className="danger" onClick={() => remove(row)}>Delete</button>
+                    <button type="button" aria-label={`Rename category ${row.name}`} onClick={() => setEditing({ id: row.id, name: row.name })}>Rename</button>
+                    <button type="button" className="danger" disabled={busy} aria-label={`Delete category ${row.name}`} onClick={() => remove(row)}>Delete</button>
                   </div>
                 </td>
               </tr>

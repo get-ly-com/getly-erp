@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -39,6 +40,7 @@ export default function LotsPanel({ item, places, onChanged }: { item: any; plac
   useEffect(() => { setData(null); load(); }, [load]);
 
   const toggle = () => run(async () => {
+    if (data?.tracks_lots && !window.confirm(`Stop tracking ${item.name} by lot? Goods in stops asking for lot numbers. Lots already recorded stay.`)) return;
     try {
       await rpc('inventory', 'set_tracks_lots', { p_item: item.id, p_on: !data?.tracks_lots });
       toast.success(data?.tracks_lots ? 'Lot tracking turned off' : 'Lot tracking turned on', { detail: data?.tracks_lots ? undefined : 'Goods in will ask for a lot number and expiry' });
@@ -50,25 +52,29 @@ export default function LotsPanel({ item, places, onChanged }: { item: any; plac
 
   const inLots = (data?.lots || []).reduce((sum, lot) => sum + Number(lot.quantity), 0);
   const unassigned = Math.max(0, Number(data?.on_hand || 0) - inLots);
+  const expiredLots = (data?.lots || []).filter((lot) => lot.days_left !== null && lot.days_left < 0);
 
   return (
     <>
       <h3 className={styles.section}>Lots and expiry</h3>
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice message={error} onRetry={load} />
       {!data && !error && <Skeleton height={28} />}
       {data && (
         <div style={{ display: 'grid', gap: 8, marginBottom: 20 }}>
           <div className="row-actions" style={{ justifyContent: 'space-between' }}>
             <span className="muted small">{data.tracks_lots ? 'Tracked by lot. Use the soonest expiry first.' : 'Not tracked by lot. Turn it on for food, medicine or anything with a use-by date.'}</span>
             <span className="row-actions">
-              {data.tracks_lots && <button className="small" onClick={() => setAdding(true)}>Add lot</button>}
-              <button className="small" disabled={busy} onClick={toggle}>{data.tracks_lots ? 'Stop tracking' : 'Track lots'}</button>
+              {data.tracks_lots && <button type="button" className="small" onClick={() => setAdding(true)}>Add lot</button>}
+              <button type="button" className="small" disabled={busy} aria-busy={busy || undefined} onClick={toggle}>{busy ? 'Saving…' : data.tracks_lots ? 'Stop tracking' : 'Track lots'}</button>
             </span>
           </div>
+          {expiredLots.length > 0 && (
+            <p className="small" role="note"><span className="badge overdue">{expiredLots.length} expired {expiredLots.length === 1 ? 'lot' : 'lots'}</span> still on the shelf. Take {expiredLots.length === 1 ? 'it' : 'them'} out so they are not sold.</p>
+          )}
           {data.lots.length > 0 && (
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Lot</th><th>Expiry</th><th className="num">On hand</th><th /></tr></thead>
+                <thead><tr><th>Lot</th><th>Expiry</th><th className="num">On hand</th><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>
                   {data.lots.map((lot) => {
                     const badge = expiryBadge(lot.days_left);
@@ -78,7 +84,7 @@ export default function LotsPanel({ item, places, onChanged }: { item: any; plac
                           <span className="muted small" style={{ display: 'block' }}>in {formatDate(lot.received_on)}{lot.receipt ? ` · ${lot.receipt}` : ''}{lot.location ? ` · ${lot.location}` : ''}</span></td>
                         <td>{lot.expiry_date ? formatDate(lot.expiry_date) : '—'}<span className={`badge ${badge.tone}`} style={{ display: 'table', marginTop: 4 }}>{badge.word}</span></td>
                         <td className="num">{lot.quantity}</td>
-                        <td><button className="small" onClick={() => setUsing(lot)}>Take out</button></td>
+                        <td><button type="button" className="small" aria-label={`Take out of lot ${lot.lot_number}`} onClick={() => setUsing(lot)}>Take out</button></td>
                       </tr>
                     );
                   })}
@@ -125,7 +131,7 @@ function AddLot({ item, places, room, onClose, onSaved }: { item: any; places: a
         <div className="form-grid">
           <label>Lot number<input required maxLength={60} value={form.lot_number} onChange={(e) => setForm({ ...form, lot_number: e.target.value })} /></label>
           <label>Expiry date<input type="date" value={form.expiry} onChange={(e) => setForm({ ...form, expiry: e.target.value })} /></label>
-          <label>How many<input type="number" min="1" max={room || undefined} step="1" required value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} /></label>
+          <label>How many<input type="number" inputMode="numeric" min="1" max={room || undefined} step="1" required value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} /></label>
           {places.length > 1 && (
             <label>Where
               <select value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })}>
@@ -135,9 +141,9 @@ function AddLot({ item, places, room, onClose, onSaved }: { item: any; places: a
             </label>
           )}
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
-          <button className="primary" disabled={busy}>Add lot</button>
+          <button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Adding…' : 'Add lot'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -169,12 +175,12 @@ function TakeOut({ lot, item, onClose, onSaved }: { lot: Lot; item: any; onClose
       <form onSubmit={submit}>
         <p className="muted small">This takes {item.name} out of stock and records it against the lot. {lot.quantity} left in this lot.</p>
         <div className="form-grid">
-          <label>How many<input type="number" min="1" max={lot.quantity} step="1" required value={quantity} onChange={(e) => setQuantity(e.target.value)} /></label>
+          <label>How many<input type="number" inputMode="numeric" min="1" max={lot.quantity} step="1" required value={quantity} onChange={(e) => setQuantity(e.target.value)} /></label>
           <label>Why<input maxLength={200} placeholder="Used, damaged, expired" value={reason} onChange={(e) => setReason(e.target.value)} /></label>
         </div>
-        {error && <p className="error">{error}</p>}
+        <ErrorNotice message={error} />
         <div className="form-actions">
-          <button className="primary" disabled={busy}>Take out</button>
+          <button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Taking out…' : 'Take out'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

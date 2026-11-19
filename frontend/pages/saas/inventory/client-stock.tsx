@@ -3,7 +3,10 @@ import { FormEvent, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
-import InventoryNav from '@/components/InventoryNav';
+import ErrorNotice from '@/components/ErrorNotice';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Stat from '@/components/ui/Stat';
+import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
 import { inv, useRpc } from '@/components/RetailKit';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -44,25 +47,44 @@ function ClientStockApp() {
   });
 
   const toBill = (data?.billing || []).filter((b: any) => !b.invoice_id && Number(b.amount) > 0);
+  const toBillTotal = toBill.reduce((s: number, b: any) => s + Number(b.amount), 0);
+  const noRate = (data?.billing || []).filter((b: any) => b.per_pallet_day == null && b.per_bin_day == null);
+  const [search, setSearch] = useState('');
+  const q = search.trim().toLowerCase();
+  const balances = (data?.balances || []).filter((b: any) => !q || `${b.customer} ${b.sku} ${b.description || ''}`.toLowerCase().includes(q));
+  const clients = new Set((data?.balances || []).map((b: any) => b.customer_id)).size;
+  const pallets = (data?.balances || []).reduce((n: number, b: any) => n + Number(b.pallets || 0), 0);
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <PageHead title="Client-owned stock" line="Goods you store for clients. They stay on the client's books, never in your stock value, and you bill them for the space they use.">
-        <button className="primary" onClick={() => setMoving('in')}>Book goods in</button>
-        <button onClick={() => setMoving('out')}>Book goods out</button>
+        <button type="button" className="primary" onClick={() => setMoving('in')}>Book goods in</button>
+        <button type="button" onClick={() => setMoving('out')}>Book goods out</button>
       </PageHead>
       <InventoryNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title="Could not load client stock" message={error} onRetry={reload} />
+      <p className="sr-only" role="status" aria-live="polite">{data ? `${balances.length} stock lines shown` : 'Loading client stock'}</p>
       {!data ? <SkeletonTable rows={4} columns={5} /> : (
         <>
+          <Attention clear={`Storage for ${month} is billed and every client has a rate.`} points={[
+            toBill.length > 0 && { label: `${money(toBillTotal)} of storage for ${month} is not billed yet (${toBill.length} ${toBill.length === 1 ? 'client' : 'clients'})`, action: data.can_bill ? 'Run billing' : undefined, onClick: data.can_bill ? () => setConfirming(true) : undefined },
+            noRate.length > 0 && { label: `${noRate.length} ${noRate.length === 1 ? 'client has' : 'clients have'} no storage rate, so nothing is billed for them` }
+          ]} />
+          <div className={styles.statRow}>
+            <Stat label={`To bill for ${month}`} value={money(toBillTotal)} tone={toBill.length ? 'warn' : 'good'} note={`${toBill.length} ${toBill.length === 1 ? 'client' : 'clients'}`} />
+            <Stat label="Clients storing goods" value={clients} />
+            <Stat label="Pallets on hand" value={pallets} />
+          </div>
           <section className="card">
             <h2 style={{ marginTop: 0 }}>On hand for clients</h2>
             <p className="muted small">None of this is in Stock value or your balance sheet.</p>
-            {data.balances.length === 0 ? <EmptyState compact icon="inventory" title="Nothing stored for clients" line="Book goods in when a client's delivery arrives." /> : (
+            {data.balances.length > 0 && <div style={{ marginBottom: 'var(--s-3)' }}><SearchBox value={search} onChange={setSearch} label="Search client stock" placeholder="Client or item" /></div>}
+            {data.balances.length === 0 ? <EmptyState compact icon="inventory" title="Nothing stored for clients" line="Book goods in when a client's delivery arrives." action={{ label: 'Book goods in', onClick: () => setMoving('in') }} />
+              : balances.length === 0 ? <EmptyState compact icon="search" title="No stock matches" line="Try another client or item." action={{ label: 'Clear filters', onClick: () => setSearch('') }} /> : (
               <div className="table-wrap"><table>
-                <thead><tr><th>Client</th><th>Item</th><th className="num">Quantity</th><th className="num">Pallets</th><th className="num">Bins</th></tr></thead>
-                <tbody>{data.balances.map((b: any) => (
+                <thead><tr><th>Client</th><th>Item</th><th className="num">Quantity</th><th className={`num ${styles.hideSm}`}>Pallets</th><th className={`num ${styles.hideSm}`}>Bins</th></tr></thead>
+                <tbody>{balances.map((b: any) => (
                   <tr key={b.customer_id + b.sku}><td>{b.customer}</td><td>{b.sku}<span className="muted small"> {b.description}</span></td>
-                    <td className="num">{Number(b.quantity)}</td><td className="num">{Number(b.pallets)}</td><td className="num">{Number(b.bins)}</td></tr>
+                    <td className="num">{Number(b.quantity)}</td><td className={`num ${styles.hideSm}`}>{Number(b.pallets)}</td><td className={`num ${styles.hideSm}`}>{Number(b.bins)}</td></tr>
                 ))}</tbody>
               </table></div>
             )}
@@ -71,27 +93,27 @@ function ClientStockApp() {
           <section className="card">
             <div style={{ display: 'flex', gap: 12, alignItems: 'end', flexWrap: 'wrap' }}>
               <h2 style={{ margin: 0, flex: 1 }}>Storage billing</h2>
-              <label style={{ maxWidth: 200 }}>Month<input type="month" value={month} onChange={(e) => setMonth(e.target.value)} /></label>
+              <label style={{ maxWidth: 200, width: '100%' }}>Month<input type="month" value={month} onChange={(e) => setMonth(e.target.value)} /></label>
             </div>
             <p className="muted small">Each day&apos;s closing pallets and bins per client, added up over the month, times the client&apos;s rate.</p>
-            {data.billing.length === 0 ? <p className="muted">No clients with stored goods or rates yet.</p> : (
+            {data.billing.length === 0 ? <EmptyState compact icon="invoice" title="No clients with stored goods or rates yet" line="Book goods in for a client, then set their rate." /> : (
               <div className="table-wrap"><table>
-                <thead><tr><th>Client</th><th className="num">Per pallet-day</th><th className="num">Per bin-day</th><th className="num">Pallet-days</th><th className="num">Bin-days</th><th className="num">Amount</th><th>Invoice</th><th /></tr></thead>
+                <thead><tr><th>Client</th><th className={`num ${styles.hideMd}`}>Per pallet-day</th><th className={`num ${styles.hideMd}`}>Per bin-day</th><th className={`num ${styles.hideSm}`}>Pallet-days</th><th className={`num ${styles.hideSm}`}>Bin-days</th><th className="num">Amount</th><th>Invoice</th><th><span className="sr-only">Rates</span></th></tr></thead>
                 <tbody>{data.billing.map((b: any) => (
                   <tr key={b.customer_id}><td>{b.customer}</td>
-                    <td className="num">{b.per_pallet_day == null ? <span className="muted">Not set</span> : money(b.per_pallet_day)}</td>
-                    <td className="num">{b.per_bin_day == null ? <span className="muted">Not set</span> : money(b.per_bin_day)}</td>
-                    <td className="num">{Number(b.pallet_days)}</td><td className="num">{Number(b.bin_days)}</td><td className="num">{money(b.amount)}</td>
+                    <td className={`num ${styles.hideMd}`}>{b.per_pallet_day == null ? <span className="muted">Not set</span> : money(b.per_pallet_day)}</td>
+                    <td className={`num ${styles.hideMd}`}>{b.per_bin_day == null ? <span className="muted">Not set</span> : money(b.per_bin_day)}</td>
+                    <td className={`num ${styles.hideSm}`}>{Number(b.pallet_days)}</td><td className={`num ${styles.hideSm}`}>{Number(b.bin_days)}</td><td className="num">{money(b.amount)}</td>
                     <td>{b.invoice_id ? <Link href={`/saas/accounting/invoices?open=${b.invoice_id}`}>Billed {money(b.billed)}</Link> : <span className="muted">Not yet</span>}</td>
-                    <td>{data.can_bill && <button className="small" onClick={() => setRate(b)}>Rates</button>}</td></tr>
+                    <td>{data.can_bill && <button type="button" className="small" aria-label={`Rates for ${b.customer}`} onClick={() => setRate(b)}>Rates</button>}</td></tr>
                 ))}</tbody>
               </table></div>
             )}
             {data.can_bill ? (
               <div className="form-actions">
-                {!confirming ? <button className="primary" disabled={busy || toBill.length === 0} onClick={() => setConfirming(true)}>Run billing for {month}</button> : (
-                  <><span className="small">This drafts {toBill.length} invoice{toBill.length === 1 ? '' : 's'} for {money(toBill.reduce((s: number, b: any) => s + Number(b.amount), 0))}. Clients already billed for this month are skipped.</span>
-                    <button className="primary" disabled={busy} onClick={bill}>Yes, draft them</button><button onClick={() => setConfirming(false)}>Cancel</button></>
+                {!confirming ? <button type="button" disabled={busy || toBill.length === 0} onClick={() => setConfirming(true)}>Run billing for {month}</button> : (
+                  <><span className="small" role="status">This drafts {toBill.length} invoice{toBill.length === 1 ? '' : 's'} for {money(toBill.reduce((s: number, b: any) => s + Number(b.amount), 0))}. Clients already billed for this month are skipped.</span>
+                    <button type="button" className="primary" disabled={busy} aria-busy={busy || undefined} onClick={bill}>{busy ? 'Drafting…' : 'Yes, draft them'}</button><button type="button" onClick={() => setConfirming(false)}>Cancel</button></>
                 )}
               </div>
             ) : <p className="muted small">Only owners and admins can set rates and run billing.</p>}
@@ -101,10 +123,10 @@ function ClientStockApp() {
             <section className="card">
               <h2 style={{ marginTop: 0 }}>Recent movements</h2>
               <div className="table-wrap"><table>
-                <thead><tr><th>Date</th><th>Client</th><th>Item</th><th className="num">Quantity</th><th className="num">Pallets</th><th className="num">Bins</th><th>Reference</th></tr></thead>
+                <thead><tr><th>Date</th><th>Client</th><th className={styles.hideSm}>Item</th><th className="num">Quantity</th><th className={`num ${styles.hideSm}`}>Pallets</th><th className={`num ${styles.hideSm}`}>Bins</th><th className={styles.hideMd}>Reference</th></tr></thead>
                 <tbody>{data.moves.map((m: any) => (
-                  <tr key={m.id}><td>{formatDate(m.moved_on)}</td><td>{m.customer}</td><td>{m.sku}</td><td className="num">{Number(m.quantity) > 0 ? '+' : ''}{Number(m.quantity)}</td>
-                    <td className="num">{Number(m.pallets)}</td><td className="num">{Number(m.bins)}</td><td>{m.reference}{m.location && <span className="muted small"> {m.location}</span>}</td></tr>
+                  <tr key={m.id}><td>{formatDate(m.moved_on)}</td><td>{m.customer}</td><td className={styles.hideSm}>{m.sku}</td><td className="num">{Number(m.quantity) > 0 ? '+' : ''}{Number(m.quantity)}</td>
+                    <td className={`num ${styles.hideSm}`}>{Number(m.pallets)}</td><td className={`num ${styles.hideSm}`}>{Number(m.bins)}</td><td className={styles.hideMd}>{m.reference}{m.location && <span className="muted small"> {m.location}</span>}</td></tr>
                 ))}</tbody>
               </table></div>
             </section>

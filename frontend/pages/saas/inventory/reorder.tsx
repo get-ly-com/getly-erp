@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
-import InventoryNav, { StockBar } from '@/components/InventoryNav';
+import InventoryNav, { Attention, SearchBox, StockBar } from '@/components/InventoryNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, money } from '@/lib/api';
@@ -22,6 +24,8 @@ function ReorderApp() {
   const [made, setMade] = useState<any[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
+  const [show, setShow] = useState<'all' | 'out' | 'nosupplier' | 'chosen'>('all');
 
   const load = async () => {
     try {
@@ -53,6 +57,13 @@ function ReorderApp() {
   const chosen = (rows || []).filter((row) => row.chosen);
   const total = chosen.reduce((sum, row) => sum + Number(row.quantity || 0) * Number(row.unit_price || 0), 0);
   const supplierCount = new Set(chosen.map((row) => row.vendor_id)).size;
+  const all = rows || [];
+  const outRows = all.filter((row) => Number(row.on_hand) <= 0);
+  const noSupplier = all.filter((row) => !row.vendor_id);
+  const q = search.trim().toLowerCase();
+  const visible = all.filter((row) => (show === 'all' || (show === 'out' ? Number(row.on_hand) <= 0 : show === 'chosen' ? row.chosen : !row.vendor_id))
+    && (!q || `${row.name} ${row.sku}`.toLowerCase().includes(q)));
+  const filtered = Boolean(q) || show !== 'all';
 
   const create = async () => {
     setBusy(true);
@@ -75,7 +86,7 @@ function ReorderApp() {
   };
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <div className="page-head">
         <div>
           <h1>Reorder</h1>
@@ -85,12 +96,26 @@ function ReorderApp() {
       <InventoryNav />
 
       {!rows ? <SkeletonStats count={4} /> : rows.length > 0 && (
-        <div className="stats">
-          <div className="card"><div className="stat-label">Items to reorder</div><div className="stat-value">{rows.length}</div></div>
-          <div className="card"><div className="stat-label">Out of stock</div><div className="stat-value">{rows.filter((row) => Number(row.on_hand) <= 0).length}</div></div>
-          <div className="card"><div className="stat-label">Chosen</div><div className="stat-value">{chosen.length}</div><div className="muted">{supplierCount} {supplierCount === 1 ? 'supplier' : 'suppliers'}</div></div>
-          <div className="card"><div className="stat-label">Order total</div><div className="stat-value">{money(total)}</div><div className="muted">before tax</div></div>
-        </div>
+        <>
+          <Attention tone={outRows.length ? 'bad' : 'warn'} points={[
+            outRows.length > 0 && { label: `${outRows.length} already out of stock`, action: 'Show', onClick: () => setShow('out') },
+            noSupplier.length > 0 && { label: `${noSupplier.length} without a supplier, so they cannot be ordered yet`, action: 'Show', onClick: () => setShow('nosupplier') }
+          ]} />
+          <div className={styles.statRow}>
+            <Stat label="Items to reorder" value={rows.length} tone="warn" note={`${outRows.length} out of stock`} />
+            <Stat label="Order total" value={money(total)} note="before tax" />
+            <Stat label="Chosen" value={chosen.length} note={`${supplierCount} ${supplierCount === 1 ? 'supplier' : 'suppliers'}`} />
+          </div>
+          <div className={styles.toolbar}>
+            <SearchBox value={search} onChange={setSearch} label="Search items" placeholder="Name or SKU" />
+            <Segmented label="Show" value={show} onChange={setShow} options={[
+              { value: 'all', label: `All ${all.length}` },
+              { value: 'out', label: `Out ${outRows.length}` },
+              { value: 'nosupplier', label: `No supplier ${noSupplier.length}` },
+              { value: 'chosen', label: `Chosen ${chosen.length}` }
+            ]} />
+          </div>
+        </>
       )}
 
       <p className="muted small">
@@ -100,7 +125,7 @@ function ReorderApp() {
       </p>
       <ErrorNotice message={error} onRetry={() => load()} />
       {made.length > 0 && (
-        <p className="notice">
+        <p className="notice" role="status">
           Made {made.map((order) => `${order.po_number} for ${order.vendor}`).join(', ')}.{' '}
           <Link href="/saas/accounting/purchase-orders">Open purchase orders</Link> to submit {made.length === 1 ? 'it' : 'them'} for approval.
         </p>
@@ -111,23 +136,28 @@ function ReorderApp() {
           <EmptyState tone="done" icon="inventory" title="Nothing needs reordering" line="Every item is above its reorder level. Set a reorder level on items to see suggestions here."
             action={{ label: 'See items', href: '/saas/inventory' }} />
         </div>
+      ) : visible.length === 0 ? (
+        <div className="card">
+          <EmptyState compact icon="search" title="No items match" line="Try another name or filter."
+            action={filtered ? { label: 'Clear filters', onClick: () => { setSearch(''); setShow('all'); } } : undefined} />
+        </div>
       ) : (
       <div className="card table-wrap">
           <table>
             <thead>
               <tr>
-                <th aria-label="Choose" /><th>Item</th><th className="num">On hand</th><th className="num">On order</th>
-                <th>Stock</th><th className="num">Order</th><th className="num">Cost each</th><th>Supplier</th><th className="num">Line total</th>
+                <th><span className="sr-only">Choose</span></th><th>Item</th><th className="num">On hand</th><th className={`num ${styles.hideSm}`}>On order</th>
+                <th className={styles.hideMd}>Stock</th><th className="num">Order</th><th className={`num ${styles.hideSm}`}>Cost each</th><th>Supplier</th><th className={`num ${styles.hideSm}`}>Line total</th>
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => (
+              {visible.map((row) => (
                 <tr key={row.item_id} className={row.chosen ? styles.chosenRow : ''}>
-                  <td><input type="checkbox" aria-label={`Order ${row.name}`} checked={row.chosen} onChange={(e) => set(row.item_id, 'chosen', e.target.checked)} style={{ width: 'auto' }} /></td>
+                  <td><input type="checkbox" aria-label={`Order ${row.name}`} checked={row.chosen} onChange={(e) => set(row.item_id, 'chosen', e.target.checked)} style={{ width: 22, height: 22 }} /></td>
                   <td className="wrap"><div className={styles.itemName}>{row.name}</div><span className={styles.sku}>{row.sku}</span></td>
-                  <td className="num">{row.on_hand} <span className="muted">{row.unit}</span></td>
-                  <td className="num">{Number(row.on_order) || <span className="muted">0</span>}</td>
-                  <td>
+                  <td className="num">{row.on_hand} <span className="muted">{row.unit}</span>{Number(row.on_hand) <= 0 && <> <span className="badge out">Out</span></>}{!row.vendor_id && <div className="muted small">No supplier</div>}</td>
+                  <td className={`num ${styles.hideSm}`}>{Number(row.on_order) || <span className="muted">0</span>}</td>
+                  <td className={styles.hideMd}>
                     <StockBar item={{ quantity: row.on_hand, reorder_level: row.reorder_level, reorder_to: row.reorder_to, unit: row.unit }} bare />
                     <div className="muted small" style={{ marginTop: 4 }}>Reorder at {row.reorder_level}{row.reorder_to > row.reorder_level ? `, up to ${row.reorder_to}` : ''}</div>
                   </td>
@@ -135,7 +165,7 @@ function ReorderApp() {
                     <input aria-label={`Quantity of ${row.name}`} type="number" min="1" step="1" style={{ width: 80 }}
                       value={row.quantity} onChange={(e) => set(row.item_id, 'quantity', e.target.value)} />
                   </td>
-                  <td className="num">
+                  <td className={`num ${styles.hideSm}`}>
                     <input aria-label={`Cost of ${row.name}`} type="number" min="0" step="0.0001" style={{ width: 100 }}
                       value={row.unit_price} onChange={(e) => set(row.item_id, 'unit_price', e.target.value)} />
                   </td>
@@ -145,7 +175,7 @@ function ReorderApp() {
                       {suppliers.map((supplier) => <option key={supplier.id} value={supplier.id}>{supplier.name}</option>)}
                     </select>
                   </td>
-                  <td className="num">{money(Number(row.quantity || 0) * Number(row.unit_price || 0))}</td>
+                  <td className={`num ${styles.hideSm}`}>{money(Number(row.quantity || 0) * Number(row.unit_price || 0))}</td>
                 </tr>
               ))}
             </tbody>
@@ -161,8 +191,8 @@ function ReorderApp() {
           </div>
           <label>Expected by<input type="date" value={expected} onChange={(e) => setExpected(e.target.value)} /></label>
           <div className="form-actions" style={{ margin: 0 }}>
-            <button className="primary" onClick={create} disabled={busy || chosen.length === 0 || chosen.some((row) => !row.vendor_id)}>
-              {chosen.length === 0 ? 'Choose items to order'
+            <button type="button" className="primary" onClick={create} aria-busy={busy || undefined} disabled={busy || chosen.length === 0 || chosen.some((row) => !row.vendor_id)}>
+              {busy ? 'Drafting orders…' : chosen.length === 0 ? 'Choose items to order'
                 : `Draft ${supplierCount} purchase ${supplierCount === 1 ? 'order' : 'orders'} (${money(total)} before tax)`}
             </button>
           </div>

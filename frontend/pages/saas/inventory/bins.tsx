@@ -5,7 +5,10 @@ import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
-import InventoryNav from '@/components/InventoryNav';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
 import { call, ops, qty, useProcure } from '@/components/OpsKit';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -33,6 +36,13 @@ function BinsApp() {
   const location = data?.locations.find((l: any) => l.id === place);
   const cycle: any[] = (data?.cycle || []).filter((c: any) => c.location_id === place);
   const due = cycle.filter((c) => c.overdue);
+  const never = cycle.filter((c) => !c.last_counted);
+  const [show, setShow] = useState<'all' | 'due' | 'never'>('all');
+  const [search, setSearch] = useState('');
+  const q = search.trim().toLowerCase();
+  const shownCycle = cycle.filter((c) => (show === 'all' || (show === 'due' ? c.overdue : !c.last_counted))
+    && (!q || `${c.name} ${c.sku || ''} ${c.bin || ''}`.toLowerCase().includes(q)));
+  const noHome = (data?.items || []).filter((item: any) => Number(item.levels?.[place] || 0) > 0 && !item.bins?.[place]);
 
   const startCount = (bin?: any) => run(async () => {
     try {
@@ -54,6 +64,7 @@ function BinsApp() {
   });
 
   const toggle = (bin: any) => run(async () => {
+    if (bin.active && !window.confirm(`Retire bin ${bin.code}? Pick lists stop using it. You can bring it back later.`)) return;
     try {
       await call('save_bin', { p_bin: bin.id, p_code: bin.code, p_zone: bin.zone, p_active: !bin.active });
       await reload();
@@ -63,19 +74,32 @@ function BinsApp() {
   });
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <PageHead title="Bins and cycle counts" line="Shelves and bins inside each warehouse, a home bin for every item, and little counts often instead of one big stocktake.">
-        <button className="primary" onClick={() => setAdding(true)} disabled={!place}>Add bins</button>
+        <button type="button" onClick={() => setAdding(true)} disabled={!place}>Add bins</button>
       </PageHead>
       <InventoryNav />
-      <ErrorNotice message={error} />
+      <ErrorNotice title="Could not load bins" message={error} onRetry={reload} />
+      <p className="sr-only" role="status" aria-live="polite">{data ? `${shownCycle.length} items in the cycle count list` : 'Loading bins'}</p>
 
       {data && data.locations.length > 1 && (
-        <div className="tabs" role="tablist" aria-label="Warehouse">
-          {data.locations.map((l: any) => (
-            <button key={l.id} role="tab" aria-selected={l.id === place} className={l.id === place ? 'active' : ''} onClick={() => setPlace(l.id)}>{l.name}</button>
-          ))}
-        </div>
+        <Segmented label="Warehouse" value={place} onChange={setPlace}
+          options={data.locations.map((l: any) => ({ value: l.id, label: `${l.name} ${(data.cycle || []).filter((c: any) => c.location_id === l.id && c.overdue).length ? '(due)' : ''}`.trim() }))} />
+      )}
+
+      {data && location && (
+        <>
+          <Attention clear={`Nothing due for counting at ${location.name}.`} points={[
+            due.length > 0 && { label: `${due.length} ${due.length === 1 ? 'item is' : 'items are'} due a cycle count here`, action: 'Start it', onClick: () => startCount() },
+            never.length > 0 && { label: `${never.length} never counted`, action: 'Show', onClick: () => setShow('never') },
+            noHome.length > 0 && { label: `${noHome.length} ${noHome.length === 1 ? 'item has' : 'items have'} stock here but no home bin, so pick lists cannot sort ${noHome.length === 1 ? 'it' : 'them'}` }
+          ]} />
+          <div className={styles.statRow}>
+            <Stat label="Due to count" value={due.length} tone={due.length ? 'warn' : 'good'} note={`of ${cycle.length} items here`} />
+            <Stat label="Bins" value={location.bins.filter((b: any) => b.active).length} note={`${location.bins.filter((b: any) => !b.active).length} retired`} />
+            <Stat label="Never counted" value={never.length} tone={never.length ? 'warn' : undefined} />
+          </div>
+        </>
       )}
 
       {!data ? <SkeletonTable rows={4} columns={4} /> : !location ? null : (
@@ -96,8 +120,9 @@ function BinsApp() {
                       {bin.items.length === 0 ? <span className="muted">Empty</span> : bin.items.map((item: any) => <span key={item.id}>{item.name} · {qty(item.quantity)}</span>)}
                     </div>
                     <div className={ops.row}>
-                      {bin.active && bin.items.length > 0 && <button className="small" disabled={busy} onClick={() => startCount(bin)}>Count this bin</button>}
-                      <button className="small ghost" disabled={busy} onClick={() => toggle(bin)}>{bin.active ? 'Retire' : 'Bring back'}</button>
+                      {bin.active && bin.items.length > 0 && <button type="button" className="small" disabled={busy} aria-label={`Count bin ${bin.code}`} onClick={() => startCount(bin)}>Count this bin</button>}
+                      <button type="button" className="small ghost" disabled={busy} aria-label={`${bin.active ? 'Retire' : 'Bring back'} bin ${bin.code}`} onClick={() => toggle(bin)}>{bin.active ? 'Retire' : 'Bring back'}</button>
+                      {!bin.active && <span className="badge inactive">Retired</span>}
                     </div>
                   </div>
                 ))}
@@ -114,26 +139,38 @@ function BinsApp() {
                   A count here is an ordinary stock count for just those items, so applying it works the same way.
                 </p>
               </div>
-              <button className="primary" disabled={busy || due.length === 0} onClick={() => startCount()}>{due.length ? `Count ${due.length} due ${due.length === 1 ? 'item' : 'items'}` : 'Nothing due'}</button>
+              <button type="button" className="primary" aria-busy={busy || undefined} disabled={busy || due.length === 0} onClick={() => startCount()}>{busy ? 'Starting…' : due.length ? `Count ${due.length} due ${due.length === 1 ? 'item' : 'items'}` : 'Nothing due'}</button>
             </div>
+            {cycle.length > 0 && (
+              <div className={styles.toolbar} style={{ marginBottom: 'var(--s-3)' }}>
+                <SearchBox value={search} onChange={setSearch} label="Search items" placeholder="Name, SKU or bin" />
+                <Segmented label="Show" value={show} onChange={setShow} options={[
+                  { value: 'all', label: `All ${cycle.length}` },
+                  { value: 'due', label: `Due ${due.length}` },
+                  { value: 'never', label: `Never counted ${never.length}` }
+                ]} />
+              </div>
+            )}
+            {cycle.length === 0 ? <EmptyState compact icon="inventory" title="Nothing is kept here yet" line="Items show here once they have stock at this place." />
+              : shownCycle.length === 0 ? <EmptyState compact icon="search" title="No items match" line="Try another name or filter." action={{ label: 'Clear filters', onClick: () => { setSearch(''); setShow('all'); } }} /> : (
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Class</th><th>Item</th><th>Bin</th><th className="num">Here</th><th>Last counted</th><th>Due</th></tr></thead>
+                <thead><tr><th>Class</th><th>Item</th><th className={styles.hideSm}>Bin</th><th className={`num ${styles.hideSm}`}>Here</th><th className={styles.hideMd}>Last counted</th><th>Due</th></tr></thead>
                 <tbody>
-                  {cycle.length === 0 && <tr><td colSpan={6} className="empty">Nothing is kept here yet</td></tr>}
-                  {cycle.map((c) => (
+                  {shownCycle.map((c) => (
                     <tr key={`${c.item_id}-${c.location_id}`}>
-                      <td><span className={`${ops.classPill} ${CLASS_CSS[c.class]}`}>{c.class}</span></td>
+                      <td><span className={`${ops.classPill} ${CLASS_CSS[c.class]}`} aria-label={`Class ${c.class}`}>{c.class}</span></td>
                       <td className="wrap">{c.name}<span className={ops.sub}>{c.sku}</span></td>
-                      <td>{c.bin ? <span className={ops.bin}>{c.bin}</span> : <span className="muted">None</span>}</td>
-                      <td className="num">{qty(c.quantity)}</td>
-                      <td>{c.last_counted ? formatDate(c.last_counted) : <span className="muted">Never</span>}</td>
+                      <td className={styles.hideSm}>{c.bin ? <span className={ops.bin}>{c.bin}</span> : <span className="muted">None</span>}</td>
+                      <td className={`num ${styles.hideSm}`}>{qty(c.quantity)}</td>
+                      <td className={styles.hideMd}>{c.last_counted ? formatDate(c.last_counted) : <span className="muted">Never</span>}</td>
                       <td>{c.overdue ? <span className="badge due">Due now</span> : formatDate(c.due_on)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+            )}
             {data.recent.length > 0 && (
               <p className="small" style={{ marginBottom: 0 }}>
                 Recent: {data.recent.map((r: any, i: number) => (

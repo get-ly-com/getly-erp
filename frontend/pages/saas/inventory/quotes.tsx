@@ -1,11 +1,14 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
-import { FilterPills, PageHead } from '@/components/AccountingKit';
+import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
-import InventoryNav from '@/components/InventoryNav';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
 import { call, ops, qty, useProcure } from '@/components/OpsKit';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -27,6 +30,7 @@ function QuotesApp() {
   const [entering, setEntering] = useState<{ rfq: any; vendor: any } | null>(null);
   const [awarding, setAwarding] = useState<{ rfq: any; vendor: any } | null>(null);
   const [adding, setAdding] = useState<any>(null);
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     api.get('/api/accounting/vendors').then((rows) => setVendors(rows.filter((v: any) => v.is_active !== false))).catch(() => setVendors([]));
@@ -40,7 +44,12 @@ function QuotesApp() {
     setTimeout(() => document.getElementById(`rfq-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
   }, [router.query.open, data]);
 
-  const rows = (data || []).filter((row) => (filter === 'open' ? row.status === 'open' : row.status !== 'open'));
+  const q = search.trim().toLowerCase();
+  const rows = (data || []).filter((row) => (filter === 'open' ? row.status === 'open' : row.status !== 'open')
+    && (!q || `${row.title} ${row.number} ${row.request_number || ''} ${row.vendors.map((v: any) => v.vendor).join(' ')}`.toLowerCase().includes(q)));
+  const openRfqs = (data || []).filter((row) => row.status === 'open');
+  const allIn = openRfqs.filter((row) => row.vendors.length > 0 && row.vendors.every((v: any) => v.quote));
+  const overdue = openRfqs.filter((row) => row.due_date && row.due_date < today() && row.vendors.some((v: any) => !v.quote));
   const cancel = async (rfq: any) => {
     if (!window.confirm(`Cancel ${rfq.number}? The request goes back to approved, so you can order it another way.`)) return;
     try {
@@ -53,22 +62,37 @@ function QuotesApp() {
   };
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <PageHead title="Quotes" line="Ask several suppliers, enter what each one quotes, and compare them side by side. Award one and the purchase order is made for you." />
       <InventoryNav />
-      <ErrorNotice message={error} />
-      <p className="sr-only" role="status" aria-live="polite">{rows.length} {rows.length === 1 ? 'quote' : 'quotes'} shown</p>
+      <ErrorNotice title="Could not load quotes" message={error} onRetry={reload} />
+      <p className="sr-only" role="status" aria-live="polite">{data ? `${rows.length} ${rows.length === 1 ? 'quote' : 'quotes'} shown` : 'Loading quotes'}</p>
 
-      <FilterPills<Filter> label="Show" value={filter} onChange={setFilter} options={[
-        { id: 'open', label: 'Waiting for a decision', count: (data || []).filter((row) => row.status === 'open').length },
-        { id: 'closed', label: 'Awarded and cancelled' }
-      ]} />
+      {data && data.length > 0 && (
+        <>
+          <Attention clear="No quote is waiting on you." points={[
+            allIn.length > 0 && { label: `${allIn.length} with every quote in, ready to award`, action: 'Show', onClick: () => setFilter('open') },
+            overdue.length > 0 && { label: `${overdue.length} past the due date with quotes still missing. Chase the suppliers.` }
+          ]} />
+          <div className={styles.statRow}>
+            <Stat label="Waiting for a decision" value={openRfqs.length} tone={openRfqs.length ? 'warn' : 'good'} note={`${allIn.length} with every quote in`} />
+            <Stat label="Awarded" value={(data || []).filter((row) => row.status === 'awarded').length} note="Turned into purchase orders" />
+          </div>
+        </>
+      )}
+      <div className={styles.toolbar}>
+        <SearchBox value={search} onChange={setSearch} label="Search quotes" placeholder="Title, number or supplier" />
+        <Segmented<Filter> label="Show" value={filter} onChange={setFilter} options={[
+          { value: 'open', label: `Waiting ${openRfqs.length}` },
+          { value: 'closed', label: `Awarded and cancelled ${(data || []).length - openRfqs.length}` }
+        ]} />
+      </div>
 
       {!data ? <SkeletonTable rows={4} columns={5} /> : rows.length === 0 ? (
         <div className="card">
           <EmptyState icon="quote" title={filter === 'open' ? 'No quotes to compare' : 'Nothing awarded yet'}
-            line="Quotes start from an approved purchase request: open it and choose Ask for quotes."
-            action={{ label: 'See purchase requests', href: '/saas/inventory/requests' }} />
+            line={q ? 'No quote matches that search.' : 'Quotes start from an approved purchase request: open it and choose Ask for quotes.'}
+            action={q ? { label: 'Clear filters', onClick: () => setSearch('') } : { label: 'See purchase requests', href: '/saas/inventory/requests' }} />
         </div>
       ) : rows.map((rfq) => (
         <RfqCard key={rfq.id} rfq={rfq} highlight={router.query.open === rfq.id}
@@ -140,8 +164,8 @@ function RfqCard({ rfq, highlight, onEnter, onAward, onAdd, onCancel }: {
           {rfq.status === 'open' ? <span className="badge pending">{quoted.length} of {rfq.vendors.length} quotes in</span>
             : rfq.status === 'awarded' ? <span className="badge approved">Awarded to {awarded?.vendor}</span> : <span className="badge cancelled">Cancelled</span>}
           {rfq.po_number && <Link className="button small" href="/saas/accounting/purchase-orders">{rfq.po_number}</Link>}
-          {rfq.status === 'open' && <button className="small" onClick={onAdd}>Add a supplier</button>}
-          {rfq.status === 'open' && <button className="small ghost" onClick={onCancel}>Cancel</button>}
+          {rfq.status === 'open' && <button type="button" className="small" onClick={onAdd}>Add a supplier</button>}
+          {rfq.status === 'open' && <button type="button" className="small ghost" aria-label={`Cancel ${rfq.number}`} onClick={onCancel}>Cancel</button>}
         </div>
       </div>
 

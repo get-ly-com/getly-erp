@@ -5,7 +5,10 @@ import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
-import InventoryNav from '@/components/InventoryNav';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
 import { call, ops, qty, useProcure } from '@/components/OpsKit';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -38,23 +41,39 @@ function ReceivingApp() {
   // ?late=1 (from the command palette) shows only orders past their expected date
   const router = useRouter();
   const onlyLate = router.query.late === '1';
-  const shown = onlyLate ? orders.filter((order) => order.late) : orders;
+  const [show, setShowState] = useState<'all' | 'late' | 'partly'>('all');
+  const [search, setSearch] = useState('');
+  const view = onlyLate ? 'late' : show;
+  const setShow = (v: 'all' | 'late' | 'partly') => {
+    setShowState(v);
+    if (onlyLate && v !== 'late') router.replace('/saas/inventory/receiving', undefined, { shallow: true });
+  };
+  const q = search.trim().toLowerCase();
+  const shown = orders.filter((order) => (view === 'all' || (view === 'late' ? order.late : order.partly))
+    && (!q || `${order.po_number} ${order.vendor} ${order.lines.map((l: any) => l.description).join(' ')}`.toLowerCase().includes(q)));
+  const partly = orders.filter((o) => o.partly).length;
+  const filtered = Boolean(q) || view !== 'all';
+  const clear = () => { setSearch(''); setShow('all'); };
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <PageHead title="Goods in" line="Record what arrives against its purchase order, even a part delivery. Stock goes on the shelf straight away." />
       <InventoryNav />
-      <ErrorNotice message={error} />
+      <ErrorNotice title="Could not load deliveries" message={error} onRetry={reload} />
       <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'order' : 'orders'} shown</p>
 
       {!data ? <SkeletonStats count={3} /> : (
-        <div className="stats">
-          <div className="card"><div className="stat-label">Orders to receive</div><div className="stat-value">{orders.length}</div><div className="muted">{orders.filter((o) => o.partly).length} part delivered</div></div>
-          <div className="card"><div className="stat-label">Late</div><div className={`stat-value ${late ? ops.bad : ''}`}>{late}</div><div className="muted">past the expected date</div></div>
-          <Link className="card stat-link" href="/saas/inventory/matching">
-            <div className="stat-label">Received, not billed yet</div><div className="stat-value">{money(data.grni)}</div><div className="muted">on account 2150</div>
-          </Link>
-        </div>
+        <>
+          <Attention tone="bad" clear="No delivery is late." points={[
+            late > 0 && { label: `${late} ${late === 1 ? 'delivery is' : 'deliveries are'} past the expected date. Chase the supplier.`, action: 'Show late', onClick: () => setShow('late') },
+            partly > 0 && { label: `${partly} part delivered, the rest still to come`, action: 'Show', onClick: () => setShow('partly') }
+          ]} />
+          <div className={styles.statRow}>
+            <Stat label="Orders to receive" value={orders.length} note={`${partly} part delivered`} />
+            <Stat label="Late" value={late} tone={late ? 'bad' : 'good'} note="past the expected date" />
+            <Stat label="Received, not billed yet" value={money(data.grni)} note="on account 2150. Open three-way match" href="/saas/inventory/matching" />
+          </div>
+        </>
       )}
 
       <p className="muted small">
@@ -62,32 +81,44 @@ function ReceivingApp() {
         the stock takes the price on the bill, so it is never counted twice. Rejected units don't go into stock and count against the supplier's quality score.
       </p>
 
-      {onlyLate && data && (
-        <p className="muted">{shown.length ? `Showing the ${shown.length} late ${shown.length === 1 ? 'order' : 'orders'}.` : 'No deliveries are late.'} <Link href="/saas/inventory/receiving">Show everything to receive</Link></p>
+      {data && orders.length > 0 && (
+        <div className={styles.toolbar}>
+          <SearchBox value={search} onChange={setSearch} label="Search orders" placeholder="Order, supplier or item" />
+          <Segmented label="Show" value={view} onChange={setShow} options={[
+            { value: 'all', label: `All ${orders.length}` },
+            { value: 'late', label: `Late ${late}` },
+            { value: 'partly', label: `Part delivered ${partly}` }
+          ]} />
+        </div>
       )}
       {!data ? <SkeletonTable rows={4} columns={6} /> : orders.length === 0 ? (
         <div className="card">
           <EmptyState tone="done" icon="inventory" title="Nothing on its way" line="Every approved order has arrived. New orders show here once they're approved."
             action={{ label: 'See purchase requests', href: '/saas/inventory/requests' }} />
         </div>
+      ) : shown.length === 0 ? (
+        <div className="card">
+          <EmptyState compact icon="search" tone={view === 'late' && !q ? 'done' : 'plain'} title={view === 'late' && !q ? 'No deliveries are late' : 'No orders match'}
+            line="Everything else to receive is still listed under All." action={filtered ? { label: 'Clear filters', onClick: clear } : undefined} />
+        </div>
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Order</th><th>Supplier</th><th>Expected</th><th>Still to come</th><th /></tr></thead>
+            <thead><tr><th>Order</th><th className={styles.hideSm}>Supplier</th><th>Expected</th><th className={styles.hideSm}>Still to come</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {shown.map((order) => {
                 const left = order.lines.filter((line: any) => Number(line.outstanding) > 0);
                 return (
                   <tr key={order.id}>
                     <td><span className={ops.title}>{order.po_number}</span><span className={ops.sub}>ordered {formatDate(order.order_date)}</span></td>
-                    <td>{order.vendor}</td>
+                    <td className={styles.hideSm}>{order.vendor}</td>
                     <td>
                       {order.expected_date ? formatDate(order.expected_date) : <span className="muted">Not set</span>}
                       {order.late && <span className="badge overdue" style={{ marginLeft: 6 }}>Late</span>}
                     </td>
-                    <td className="wrap small">{left.map((line: any) => `${qty(line.outstanding)} × ${line.description}`).join(', ')}
+                    <td className={`wrap small ${styles.hideSm}`}>{left.map((line: any) => `${qty(line.outstanding)} × ${line.description}`).join(', ')}
                       {order.partly && <span className={ops.sub}>Part delivered</span>}</td>
-                    <td><div className="row-actions"><TraceButton kind="po" id={order.id} label={order.po_number} /><button className="primary small" onClick={() => setReceiving(order)}>Receive</button></div></td>
+                    <td><div className="row-actions"><TraceButton kind="po" id={order.id} label={order.po_number} /><button type="button" className="primary small" aria-label={`Receive ${order.po_number}`} onClick={() => setReceiving(order)}>Receive</button></div></td>
                   </tr>
                 );
               })}
@@ -97,19 +128,21 @@ function ReceivingApp() {
       )}
 
       <h2>Recent deliveries</h2>
+      {!data ? <SkeletonTable rows={3} columns={5} /> : (data.receipts || []).length === 0 ? (
+        <div className="card"><EmptyState compact icon="inventory" title="No deliveries recorded yet" line="Press Receive on an order above when goods arrive." /></div>
+      ) : (
       <div className="card table-wrap">
         <table>
-          <thead><tr><th>Receipt</th><th>Date</th><th>Order</th><th>Supplier</th><th>Where</th><th>What came</th><th /></tr></thead>
+          <thead><tr><th>Receipt</th><th>Date</th><th className={styles.hideSm}>Order</th><th className={styles.hideMd}>Supplier</th><th className={styles.hideMd}>Where</th><th className={styles.hideSm}>What came</th><th><span className="sr-only">Trace</span></th></tr></thead>
           <tbody>
-            {(data?.receipts || []).length === 0 && <tr><td colSpan={7} className="empty">No deliveries recorded yet</td></tr>}
             {(data?.receipts || []).map((row: any) => (
               <tr key={row.id}>
                 <td><span className={ops.ref}>{row.number}</span>{row.delivery_ref && <span className={ops.sub}>Note {row.delivery_ref}</span>}</td>
                 <td>{formatDate(row.received_on)}</td>
-                <td>{row.po_number}</td>
-                <td>{row.vendor}</td>
-                <td>{row.location}</td>
-                <td className="wrap small">
+                <td className={styles.hideSm}>{row.po_number}</td>
+                <td className={styles.hideMd}>{row.vendor}</td>
+                <td className={styles.hideMd}>{row.location}</td>
+                <td className={`wrap small ${styles.hideSm}`}>
                   {row.lines.map((line: any, i: number) => (
                     <div key={i}>
                       {qty(line.quantity)} × {line.description}{line.bin && <> in <span className={ops.bin}>{line.bin}</span></>}
@@ -124,6 +157,7 @@ function ReceivingApp() {
           </tbody>
         </table>
       </div>
+      )}
 
       {receiving && (
         <ReceiveForm order={receiving} places={places} lotItems={lotItems} bins={data?.bins || []} onClose={() => setReceiving(null)}
@@ -226,7 +260,7 @@ function ReceiveForm({ order, places, bins, lotItems, onClose, onDone }: { order
         <label>Notes<input maxLength={500} placeholder="Damage, late driver, anything worth keeping" value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button className="primary" disabled={busy}>Record delivery</button>
+          <button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Recording…' : 'Record delivery'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

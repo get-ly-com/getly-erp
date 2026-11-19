@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import { Attention } from '@/components/InventoryNav';
 import { call, ops, qty } from '@/components/OpsKit';
+import styles from '@/styles/inventory.module.css';
 import { SkeletonPage } from '@/components/Skeleton';
 import { formatDate, queryId } from '@/lib/api';
 
@@ -18,19 +20,29 @@ function SlipApp() {
   const [list, setList] = useState<any>(null);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    if (id) call('pick_list', { p_id: id }).then(setList).catch((err) => setError(err.message));
-  }, [id]);
+  const load = () => {
+    if (!id) return;
+    setError('');
+    call('pick_list', { p_id: id }).then(setList).catch((err) => setError(err.message));
+  };
+  useEffect(load, [id]);
 
-  if (!list) return error ? <ErrorNotice message={error} /> : <SkeletonPage />;
+  if (!list) return error ? <ErrorNotice title="Could not load the packing slip" message={error} onRetry={load} /> : <SkeletonPage />;
   const byId = Object.fromEntries(list.lines.map((line: any) => [line.id, line]));
   const weight = list.cartons.reduce((sum: number, c: any) => sum + Number(c.weight_kg), 0);
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
+      <h1 className="sr-only">Packing slip for {list.source_ref}</h1>
       <div className={`${ops.spread} no-print`}>
-        <Link href={`/saas/inventory/shipping/${list.id}`}>Back to {list.number}</Link>
-        <button className="primary always" onClick={() => window.print()}>Print or save as PDF</button>
+        <Link className="button ghost" href={`/saas/inventory/shipping/${list.id}`}>Back to {list.number}</Link>
+        <button type="button" className="primary always" onClick={() => window.print()}>Print or save as PDF</button>
+      </div>
+      <div className="no-print">
+        <Attention title="Check before you print" points={[
+          !list.ship_to && { label: 'No delivery address, so the slip shows only the customer name', action: 'Add one', href: `/saas/inventory/shipping/${list.id}` },
+          list.cartons.length === 0 && { label: 'Not packed yet, so cartons and weight are missing', action: 'Pack it', href: `/saas/inventory/shipping/${list.id}` }
+        ]} />
       </div>
       <article className={ops.sheet}>
         <header className={ops.sheetHead}>
@@ -52,12 +64,12 @@ function SlipApp() {
           <div className={ops.address}>{list.ship_to || list.customer}</div>
         </section>
         <table>
-          <thead><tr><th>Item</th><th>SKU</th><th className="num">Quantity</th><th>Checked</th></tr></thead>
+          <thead><tr><th>Item</th><th className={styles.hideSm}>SKU</th><th className="num">Quantity</th><th>Checked</th></tr></thead>
           <tbody>
             {list.lines.map((line: any) => (
               <tr key={line.id}>
                 <td>{line.description}</td>
-                <td>{line.sku}</td>
+                <td className={styles.hideSm}>{line.sku}</td>
                 <td className="num">{qty(line.picked || line.quantity)} {line.unit}</td>
                 <td><span className={ops.tick} aria-hidden /></td>
               </tr>

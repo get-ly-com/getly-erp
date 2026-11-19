@@ -2,7 +2,10 @@ import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
-import InventoryNav from '@/components/InventoryNav';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import { BarChart } from '@/components/ui/DataViz';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { api, money } from '@/lib/api';
 import { downloadCsv } from '@/lib/csv';
@@ -19,7 +22,7 @@ function MarginBar({ profit, revenue }: { profit: number; revenue: number }) {
   return (
     <span className={styles.marginBar}>
       <span className={styles.marginTrack} aria-hidden="true"><span className={tone} style={{ width: `${Math.min(100, Math.abs(percent))}%` }} /></span>
-      {percent}%
+      {percent}%{percent < 0 ? ' loss' : percent < 20 ? ' thin' : ''}
     </span>
   );
 }
@@ -34,6 +37,9 @@ function ProfitApp() {
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [tries, setTries] = useState(0);
+  const [search, setSearch] = useState('');
+  const [show, setShow] = useState<'all' | 'loss' | 'thin' | 'nocost'>('all');
 
   useEffect(() => {
     if (!from || !to) return;
@@ -45,12 +51,22 @@ function ProfitApp() {
       })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
-  }, [from, to]);
+  }, [from, to, tries]);
 
   const chooseRange = (id: string) => {
     setRange(id);
     if (id !== 'custom') setDates(rangeDates(id));
   };
+
+  const items: any[] = data?.items || [];
+  const pct = (row: any) => (Number(row.revenue) ? (Number(row.profit) / Number(row.revenue)) * 100 : null);
+  const losses = items.filter((row) => Number(row.profit) < 0);
+  const thin = items.filter((row) => { const p = pct(row); return p !== null && p >= 0 && p < 20; });
+  const noCost = items.filter((row) => Number(row.revenue) > 0 && !Number(row.cost));
+  const q = search.trim().toLowerCase();
+  const rows = items.filter((row) => (show === 'all' || (show === 'loss' ? Number(row.profit) < 0 : show === 'nocost' ? noCost.includes(row) : thin.includes(row)))
+    && (!q || `${row.name} ${row.sku}`.toLowerCase().includes(q)));
+  const top = [...items].sort((a, b) => Number(b.profit) - Number(a.profit)).slice(0, 8);
 
   const download = () => downloadCsv(`product-profit-${from}-to-${to}.csv`, [
     ['SKU', 'Item', 'Sold', 'Sales', 'Cost', 'Profit', 'Margin', 'On hand', 'Stock value'],
@@ -61,17 +77,17 @@ function ProfitApp() {
   ]);
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <div className="page-head">
         <div>
           <h1>Profit by product</h1>
           <p className="muted">Which products earn the most, after what they cost you.</p>
         </div>
-        {data && data.items.length > 0 && <button onClick={download}>Download CSV</button>}
+        {data && data.items.length > 0 && <button type="button" onClick={download}>Download CSV</button>}
       </div>
       <InventoryNav />
 
-      <div className="report-filters">
+      <div className={styles.toolbar}>
         <label>Dates
           <select value={range} onChange={(e) => chooseRange(e.target.value)}>
             {RANGES.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
@@ -90,46 +106,73 @@ function ProfitApp() {
         invoice was sent. Credit notes aren't split by item, so they aren't taken off here.
       </p>
 
-      <ErrorNotice message={error} />
+      <ErrorNotice title="Could not load profit" message={error} onRetry={() => setTries((n) => n + 1)} />
+      <p className="sr-only" role="status" aria-live="polite">{loading ? 'Loading profit' : data ? `Gross profit ${money(data.profit)}, ${rows.length} products shown` : ''}</p>
 
       {!data && loading && <><SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></>}
       {data && (
         <>
-          <div className="stats" style={{ opacity: loading ? 0.6 : 1, transition: 'opacity var(--dur-2)' }}>
-            <div className="card"><div className="stat-label">Sales</div><div className="stat-value">{money(data.revenue)}</div></div>
-            <div className="card"><div className="stat-label">Cost of stock sold</div><div className="stat-value">{money(data.cost)}</div></div>
-            <div className="card"><div className="stat-label">Gross profit</div><div className="stat-value">{money(data.profit)}</div><div className="muted">{margin(Number(data.profit), Number(data.revenue))} margin</div></div>
-            <div className="card"><div className="stat-label">Stock value now</div><div className="stat-value">{money(data.stock_value)}</div></div>
+          {items.length > 0 && (
+            <Attention tone={losses.length ? 'bad' : 'warn'} clear="Every product sold at a healthy margin." points={[
+              losses.length > 0 && { label: `${losses.length} sold at a loss. Check the price or the cost.`, action: 'Show', onClick: () => setShow('loss') },
+              thin.length > 0 && { label: `${thin.length} with a thin margin, under 20%`, action: 'Show', onClick: () => setShow('thin') },
+              noCost.length > 0 && { label: `${noCost.length} sold with no cost, so profit is overstated`, action: 'Show', onClick: () => setShow('nocost') }
+            ]} />
+          )}
+          <div className={styles.statRow} aria-busy={loading || undefined} style={{ opacity: loading ? 0.6 : 1, transition: 'opacity var(--dur-2)' }}>
+            <Stat label="Gross profit" value={money(data.profit)} tone={Number(data.profit) < 0 ? 'bad' : 'good'} note={`${margin(Number(data.profit), Number(data.revenue))} margin`} />
+            <Stat label="Sales" value={money(data.revenue)} />
+            <Stat label="Cost of stock sold" value={money(data.cost)} />
+            <Stat label="Stock value now" value={money(data.stock_value)} />
           </div>
+          {top.length > 1 && (
+            <section className="card">
+              <BarChart label="Gross profit by product, top 8" rows={top.map((row) => ({ key: row.item_id, label: row.name, value: Math.max(0, Number(row.profit)) }))}
+                fmt={(n) => money(n)} summary={<><b>{top[0].name}</b> earns the most: {money(top[0].profit)}</>} />
+            </section>
+          )}
+          {items.length > 0 && (
+            <div className={styles.toolbar}>
+              <SearchBox value={search} onChange={setSearch} label="Search products" placeholder="Name or SKU" />
+              <Segmented label="Show" value={show} onChange={setShow} options={[
+                { value: 'all', label: `All ${items.length}` },
+                { value: 'loss', label: `Loss ${losses.length}` },
+                { value: 'thin', label: `Thin ${thin.length}` },
+                { value: 'nocost', label: `No cost ${noCost.length}` }
+              ]} />
+            </div>
+          )}
 
           {data.items.length === 0 ? (
-            <div className="card"><EmptyState compact icon="deal" title="No stock sold in these dates" line="Try a longer date range. Sales show up here once invoices with stock items are sent." /></div>
+            <div className="card"><EmptyState compact icon="deal" title="No stock sold in these dates" line="Try a longer date range. Sales show up here once invoices with stock items are sent." action={{ label: 'This year', onClick: () => chooseRange('year') }} /></div>
+          ) : rows.length === 0 ? (
+            <div className="card"><EmptyState compact icon="search" title="No products match" line="Try another name or filter." action={{ label: 'Clear filters', onClick: () => { setSearch(''); setShow('all'); } }} /></div>
           ) : (
           <div className="card table-wrap">
             <table>
-              <thead><tr><th>Item</th><th>SKU</th><th className="num">Sold</th><th className="num">Sales</th><th className="num">Cost</th><th className="num">Profit</th><th className="num">Margin</th><th className="num">On hand</th></tr></thead>
+              <thead><tr><th>Item</th><th className={styles.hideSm}>SKU</th><th className={`num ${styles.hideSm}`}>Sold</th><th className={`num ${styles.hideSm}`}>Sales</th><th className={`num ${styles.hideMd}`}>Cost</th><th className="num">Profit</th><th className="num">Margin</th><th className={`num ${styles.hideMd}`}>On hand</th></tr></thead>
               <tbody>
-                {data.items.map((row: any) => (
+                {rows.map((row: any) => (
                   <tr key={row.item_id}>
                     <td className="wrap"><span className={styles.itemName}>{row.name}</span></td>
-                    <td><span className={styles.sku}>{row.sku}</span></td>
-                    <td className="num">{Number(row.sold)}</td>
-                    <td className="num">{money(row.revenue)}</td>
-                    <td className="num">{money(row.cost)}{Number(row.revenue) > 0 && !Number(row.cost) && <> <span className="badge low">no cost</span></>}</td>
+                    <td className={styles.hideSm}><span className={styles.sku}>{row.sku}</span></td>
+                    <td className={`num ${styles.hideSm}`}>{Number(row.sold)}</td>
+                    <td className={`num ${styles.hideSm}`}>{money(row.revenue)}</td>
+                    <td className={`num ${styles.hideMd}`}>{money(row.cost)}{Number(row.revenue) > 0 && !Number(row.cost) && <> <span className="badge low">no cost</span></>}</td>
                     <td className={`num ${Number(row.profit) < 0 ? 'late' : ''}`}><strong>{money(row.profit)}</strong></td>
                     <td className="num"><MarginBar profit={Number(row.profit)} revenue={Number(row.revenue)} /></td>
-                    <td className="num">{row.on_hand}</td>
+                    <td className={`num ${styles.hideMd}`}>{row.on_hand}</td>
                   </tr>
                 ))}
               </tbody>
               <tfoot>
                 <tr>
-                  <td colSpan={3}><strong>Total</strong></td>
-                  <td className="num"><strong>{money(data.revenue)}</strong></td>
-                  <td className="num"><strong>{money(data.cost)}</strong></td>
+                  <td><strong>Total</strong></td><td className={styles.hideSm} /><td className={styles.hideSm} />
+                  <td className={`num ${styles.hideSm}`}><strong>{money(data.revenue)}</strong></td>
+                  <td className={`num ${styles.hideMd}`}><strong>{money(data.cost)}</strong></td>
                   <td className="num"><strong>{money(data.profit)}</strong></td>
                   <td className="num"><strong>{margin(Number(data.profit), Number(data.revenue))}</strong></td>
-                  <td />
+                  <td className={styles.hideMd} />
                 </tr>
               </tfoot>
             </table>

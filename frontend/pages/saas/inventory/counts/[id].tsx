@@ -6,7 +6,9 @@ import { ScanWithCamera } from '@/components/BarcodeScanner';
 import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
-import InventoryNav from '@/components/InventoryNav';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 import Skeleton, { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, queryId } from '@/lib/api';
@@ -29,7 +31,7 @@ function CountSheetApp() {
   const [counted, setCounted] = useState<Record<string, string>>({});
   const [filter, setFilter] = useState('');
   const [scan, setScan] = useState('');
-  const [onlyDifferent, setOnlyDifferent] = useState(false);
+  const [view, setView] = useState<'all' | 'todo' | 'diff'>('all');
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -63,7 +65,7 @@ function CountSheetApp() {
 
   if (!sheet) {
     return (
-      <div className="stack">
+      <div className={`stack ${styles.screen}`}>
         <InventoryNav />
         {error ? <ErrorNotice message={error} onRetry={() => load()} /> : (
           <div className="stack" role="status" aria-label="Loading">
@@ -167,12 +169,14 @@ function CountSheetApp() {
   ]);
 
   const query = filter.trim().toLowerCase();
+  const uncounted = total - countedLines;
   const shown = sheet.lines.filter((line: any) =>
     `${line.name} ${line.sku} ${line.barcode || ''}`.toLowerCase().includes(query)
-    && (!onlyDifferent || (differenceOf(line) || 0) !== 0));
+    && (view === 'all' || (view === 'diff' ? (differenceOf(line) || 0) !== 0 : !isCounted(line))));
+  const bigShort = changes.filter((line: any) => differenceOf(line) < 0).length;
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <div className="page-head">
         <div>
           <h1>Count {sheet.number} · {sheet.location?.name}</h1>
@@ -183,22 +187,26 @@ function CountSheetApp() {
           </div>
         </div>
         <div className="row-actions">
-          <button onClick={download}>Download CSV</button>
-          {open && <button className="danger" onClick={cancel} disabled={busy}>Cancel count</button>}
-          {open && <button onClick={() => run(async () => { await save(); toast.success('Count saved', { detail: `${countedLines} of ${total} counted so far.` }); await load(); })} disabled={busy || !dirty}>Save</button>}
-          {open && <button ref={applyButton} className="primary" onClick={apply} disabled={busy || countedLines === 0}><Icon name="check" size={15} /> Apply count</button>}
+          <button type="button" onClick={download}>Download CSV</button>
+          {open && <button type="button" className="danger" onClick={cancel} disabled={busy}>Cancel count</button>}
+          {open && <button type="button" onClick={() => run(async () => { await save(); toast.success('Count saved', { detail: `${countedLines} of ${total} counted so far.` }); await load(); })} disabled={busy || !dirty} aria-busy={busy || undefined}>{dirty ? 'Save' : 'Saved'}</button>}
+          {open && <button type="button" ref={applyButton} className="primary" onClick={apply} disabled={busy || countedLines === 0} aria-busy={busy || undefined}><Icon name="check" size={15} /> {busy ? 'Working…' : 'Apply count'}</button>}
         </div>
       </div>
       <InventoryNav />
 
-      <div className="stats">
-        <div className="card"><div className="stat-label">Counted</div><div className="stat-value">{countedLines} of {total}</div></div>
-        <div className="card"><div className="stat-label">Items that differ</div><div className="stat-value">{changes.length}</div></div>
-        <div className="card">
-          <div className="stat-label">{open ? 'Value change (estimate)' : 'Value change'}</div>
-          <div className="stat-value">{money(open ? estimate : sheet.value_change)}</div>
-        </div>
-        <div className="card"><div className="stat-label">Where</div><div className="stat-value">{sheet.location?.name || '—'}</div></div>
+      {open && (
+        <Attention clear="Every item is counted. Apply the count when you are happy." points={[
+          dirty && { label: 'You have counts that are not saved yet' },
+          uncounted > 0 && { label: `${uncounted} ${uncounted === 1 ? 'item' : 'items'} not counted yet`, action: 'Show', onClick: () => setView('todo') },
+          bigShort > 0 && { label: `${bigShort} ${bigShort === 1 ? 'item is' : 'items are'} short of what the books say`, action: 'Show', onClick: () => setView('diff') }
+        ]} />
+      )}
+      <div className={styles.statRow}>
+        <Stat label="Counted" value={`${countedLines} of ${total}`} tone={countedLines === total && total > 0 ? 'good' : 'warn'} note={`${progress}% done`} />
+        <Stat label="Items that differ" value={changes.length} tone={changes.length ? 'warn' : 'good'} note={`${bigShort} short, ${changes.length - bigShort} over`} />
+        <Stat label={open ? 'Value change (estimate)' : 'Value change'} value={money(open ? estimate : sheet.value_change)}
+          tone={(open ? estimate : Number(sheet.value_change)) < 0 ? 'bad' : undefined} note="Goes to Stock Adjustments" />
       </div>
 
       <ErrorNotice message={error} onRetry={() => load()} />
@@ -237,25 +245,29 @@ function CountSheetApp() {
         </div>
       ) : null}
 
-      <div className="report-filters">
-        <label>Find<input type="search" aria-label="Find item" placeholder="Name, SKU or barcode" value={filter} onChange={(e) => setFilter(e.target.value)} /></label>
-        <label className="check">
-          <input type="checkbox" checked={onlyDifferent} onChange={(e) => setOnlyDifferent(e.target.checked)} /> Only differences
-        </label>
+      <div className={styles.toolbar}>
+        <SearchBox value={filter} onChange={setFilter} label="Find an item" placeholder="Name, SKU or barcode" />
+        <Segmented label="Show" value={view} onChange={setView} options={[
+          { value: 'all', label: `All ${total}` },
+          { value: 'todo', label: `Not counted ${uncounted}` },
+          { value: 'diff', label: `Differences ${changes.length}` }
+        ]} />
       </div>
+      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'item' : 'items'} shown</p>
 
       {shown.length === 0 ? (
         <div className="card">
-          <EmptyState compact icon="search" title={onlyDifferent && !query ? 'No differences' : 'No matches'}
-            tone={onlyDifferent && !query ? 'done' : 'plain'}
-            line={onlyDifferent && !query ? 'Everything you counted matches what was expected.' : 'Try another name or code.'} />
+          <EmptyState compact icon="search" title={view === 'diff' && !query ? 'No differences' : view === 'todo' && !query ? 'Everything is counted' : 'No matches'}
+            tone={view !== 'all' && !query ? 'done' : 'plain'}
+            line={view === 'diff' && !query ? 'Everything you counted matches what was expected.' : view === 'todo' && !query ? 'Apply the count when you are ready.' : 'Try another name or code.'}
+            action={query || view !== 'all' ? { label: 'Clear filters', onClick: () => { setFilter(''); setView('all'); } } : undefined} />
         </div>
       ) : (
         <div className={`card table-wrap ${styles.sheet}`}>
           <table>
             <thead>
               <tr>
-                <th>Item</th><th>SKU</th>
+                <th>Item</th><th className={styles.hideSm}>SKU</th>
                 <th className="num">{open ? 'On hand now' : 'Expected'}</th>
                 <th className="num">Counted</th><th className="num">Difference</th>
               </tr>
@@ -271,7 +283,7 @@ function CountSheetApp() {
                       <div className={styles.itemName}>{line.name}</div>
                       {line.barcode && <span className={`${styles.sku} muted`}>{line.barcode}</span>}
                     </td>
-                    <td><span className={styles.sku}>{line.sku}</span></td>
+                    <td className={styles.hideSm}><span className={styles.sku}>{line.sku}</span></td>
                     <td className="num">
                       {open ? line.on_hand : line.expected} <span className="muted">{line.unit}</span>
                       {open && line.on_hand !== line.expected && <div className="muted small">was {line.expected} at start</div>}
@@ -283,7 +295,7 @@ function CountSheetApp() {
                       ) : (line.counted ?? '—')}
                     </td>
                     <td className={`num ${difference < 0 ? styles.diffDown : difference > 0 ? styles.diffUp : ''}`}>
-                      {difference === null || difference === undefined ? '—' : difference > 0 ? `+${difference}` : difference === 0 ? <span className="muted">0</span> : difference}
+                      {difference === null || difference === undefined ? '—' : difference > 0 ? <>+{difference} <span className="sr-only">over</span></> : difference === 0 ? <span className="muted">0</span> : <>{difference} <span className="sr-only">short</span></>}
                     </td>
                   </tr>
                 );

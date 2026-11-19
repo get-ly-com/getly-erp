@@ -1,12 +1,15 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
-import { DrawerActions, DrawerSection, Facts, FilterPills, PageHead } from '@/components/AccountingKit';
+import { DrawerActions, DrawerSection, Facts, PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
-import InventoryNav from '@/components/InventoryNav';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
 import { BudgetCheck, RequestPill, buyAccounts, call, ops, qty, useProcure } from '@/components/OpsKit';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -32,6 +35,7 @@ function RequestsApp() {
   const [form, setForm] = useState<any>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const [rules, setRules] = useState(false);
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     Promise.all([
@@ -54,11 +58,12 @@ function RequestsApp() {
   const role = data?.role || account?.role;
   const canApprove = (row: any) => row.status === 'pending' && (row.needs === 'owner' ? role === 'owner' : ['owner', 'admin'].includes(role));
   const requests: any[] = data?.requests || [];
-  const shown = requests.filter((row) =>
+  const q = search.trim().toLowerCase();
+  const shown = requests.filter((row) => (!q || `${row.title} ${row.number} ${row.requested_by_name || ''}`.toLowerCase().includes(q)) && (
     filter === 'all' ? true
       : filter === 'mine' ? row.requested_by === data?.me
         : filter === 'pending' ? row.status === 'pending' || row.status === 'draft' || row.status === 'rejected'
-          : row.status === 'approved');
+          : row.status === 'approved'));
   const open = requests.find((row) => row.id === openId) || null;
 
   const stats = useMemo(() => ({
@@ -72,30 +77,36 @@ function RequestsApp() {
 
   const newRequest = () => setForm({ title: '', needed_by: '', cost_center_id: '', notes: '', lines: [{ item_id: '', description: '', account_id: '', quantity: '1', est_price: '', vendor_id: '' }] });
   const manager = ['owner', 'admin'].includes(role);
+  const lateNeeds = requests.filter((row) => row.needed_by && row.needed_by < today() && ['draft', 'pending', 'approved'].includes(row.status)).length;
+  const openCount = requests.filter((row) => ['pending', 'draft', 'rejected'].includes(row.status)).length;
+  const mineCount = requests.filter((row) => row.requested_by === data?.me).length;
+  const openRow = (id: string) => setOpenId(id);
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <PageHead title="Purchase requests" line="Ask for what you need. The budget is checked as you type, and approval follows the company's rules.">
-        {manager && <button onClick={() => setRules(true)}>Approval rules</button>}
-        <button className="primary" onClick={newRequest}>New request</button>
+        {manager && <button type="button" onClick={() => setRules(true)}>Approval rules</button>}
+        <button type="button" className="primary" onClick={newRequest}>New request</button>
       </PageHead>
       <InventoryNav />
 
-      <ErrorNotice message={error} />
-      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'request' : 'requests'} shown</p>
+      <ErrorNotice title="Could not load requests" message={error} onRetry={reload} />
+      <p className="sr-only" role="status" aria-live="polite">{data ? `${shown.length} ${shown.length === 1 ? 'request' : 'requests'} shown` : 'Loading requests'}</p>
       {!data ? <SkeletonStats count={4} /> : (
-        <div className="stats">
-          <button type="button" className="card stat-link always" style={{ textAlign: 'left' }} onClick={() => setFilter('pending')}>
-            <div className="stat-label">Waiting for you</div><div className="stat-value">{stats.waiting}</div>
-            <div className="muted">{stats.waiting ? 'Ready for your decision' : 'Nothing to decide'}</div>
-          </button>
-          <button type="button" className="card stat-link always" style={{ textAlign: 'left' }} onClick={() => setFilter('approved')}>
-            <div className="stat-label">Approved, not ordered</div><div className="stat-value">{stats.approved.length}</div>
-            <div className="muted">{money(stats.approved.reduce((sum, row) => sum + Number(row.total), 0))}</div>
-          </button>
-          <div className="card"><div className="stat-label">Over budget</div><div className="stat-value">{stats.over}</div><div className="muted">open requests</div></div>
-          <div className="card"><div className="stat-label">Asked for this month</div><div className="stat-value">{money(stats.month)}</div><div className="muted">before tax</div></div>
-        </div>
+        <>
+          <Attention clear="Nothing is waiting for a decision." points={[
+            stats.waiting > 0 && { label: `${stats.waiting} waiting for your decision`, action: 'Show', onClick: () => setFilter('pending') },
+            stats.over > 0 && { label: `${stats.over} open ${stats.over === 1 ? 'request is' : 'requests are'} over budget` },
+            lateNeeds > 0 && { label: `${lateNeeds} past the date they were needed by, not ordered yet` },
+            stats.approved.length > 0 && { label: `${stats.approved.length} approved, still to order`, action: 'Show', onClick: () => setFilter('approved') }
+          ]} />
+          <div className={styles.statRow}>
+            <Stat label="Waiting for you" value={stats.waiting} tone={stats.waiting ? 'warn' : 'good'} note={stats.waiting ? 'Ready for your decision' : 'Nothing to decide'} />
+            <Stat label="Approved, not ordered" value={stats.approved.length} note={money(stats.approved.reduce((sum, row) => sum + Number(row.total), 0))} />
+            <Stat label="Over budget" value={stats.over} tone={stats.over ? 'bad' : undefined} note="open requests" />
+            <Stat label="Asked for this month" value={money(stats.month)} note="before tax" />
+          </div>
+        </>
       )}
 
       {data && (
@@ -110,30 +121,38 @@ function RequestsApp() {
         </div>
       )}
 
-      <FilterPills<Filter> label="Show" value={filter} onChange={setFilter} options={[
-        { id: 'pending', label: 'Open', count: requests.filter((row) => ['pending', 'draft', 'rejected'].includes(row.status)).length },
-        { id: 'approved', label: 'Approved', count: stats.approved.length },
-        { id: 'mine', label: 'Mine' },
-        { id: 'all', label: 'All' }
-      ]} />
+      <div className={styles.toolbar}>
+        <SearchBox value={search} onChange={setSearch} label="Search requests" placeholder="Title, number or who asked" />
+        <Segmented<Filter> label="Show" value={filter} onChange={setFilter} options={[
+          { value: 'pending', label: `Open ${openCount}` },
+          { value: 'approved', label: `Approved ${stats.approved.length}` },
+          { value: 'mine', label: `Mine ${mineCount}` },
+          { value: 'all', label: `All ${requests.length}` }
+        ]} />
+      </div>
 
       {!data ? <SkeletonTable rows={5} columns={6} /> : shown.length === 0 ? (
         <div className="card">
+          {q ? (
+            <EmptyState compact icon="search" title="No requests match" line="Try another word, or clear the search."
+              action={{ label: 'Clear filters', onClick: () => { setSearch(''); setFilter('all'); } }} />
+          ) : (
           <EmptyState icon="quote" title={filter === 'pending' ? 'Nothing waiting' : 'No requests here'}
             tone={filter === 'pending' && requests.length ? 'done' : 'plain'}
             line={requests.length ? 'Every request has been decided. Time is yours again.' : 'Ask for stock, supplies or a service. It goes to the right person to approve.'}
-            action={{ label: 'New request', onClick: newRequest }} />
+            action={{ label: 'New request', onClick: newRequest }} secondary={filter !== 'all' && requests.length ? { label: 'Show all', onClick: () => setFilter('all') } : undefined} />
+          )}
         </div>
       ) : (
         <div className={`card table-wrap ${ops.clickRow}`}>
           <table>
-            <thead><tr><th>Request</th><th>Asked by</th><th>Needed by</th><th className="num">Total</th><th>Status</th><th>Next</th></tr></thead>
+            <thead><tr><th>Request</th><th className={styles.hideSm}>Asked by</th><th className={styles.hideSm}>Needed by</th><th className="num">Total</th><th>Status</th><th className={styles.hideMd}>Next</th></tr></thead>
             <tbody>
               {shown.map((row) => (
-                <tr key={row.id} tabIndex={0} onClick={() => setOpenId(row.id)} onKeyDown={(e) => e.key === 'Enter' && setOpenId(row.id)}>
+                <tr key={row.id} tabIndex={0} aria-label={`Open ${row.number}: ${row.title}`} onClick={() => openRow(row.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRow(row.id); } }}>
                   <td className="wrap"><span className={ops.title}>{row.title}</span><span className={ops.sub}><span className={ops.ref}>{row.number}</span> · {row.lines.length} {row.lines.length === 1 ? 'line' : 'lines'}</span></td>
-                  <td>{row.requested_by_name || <span className="muted">Someone</span>}</td>
-                  <td>{row.needed_by ? formatDate(row.needed_by) : <span className="muted">Any time</span>}</td>
+                  <td className={styles.hideSm}>{row.requested_by_name || <span className="muted">Someone</span>}</td>
+                  <td className={styles.hideSm}>{row.needed_by ? formatDate(row.needed_by) : <span className="muted">Any time</span>}</td>
                   <td className="num">{money(row.total)}</td>
                   <td>
                     <div className={ops.row}>
@@ -141,7 +160,7 @@ function RequestsApp() {
                       {row.over_budget && <span className="badge overdue">Over budget</span>}
                     </div>
                   </td>
-                  <td className="wrap small">{nextStep(row, canApprove(row))}</td>
+                  <td className={`wrap small ${styles.hideMd}`}>{nextStep(row, canApprove(row))}</td>
                 </tr>
               ))}
             </tbody>

@@ -110,3 +110,44 @@ export function StockBar({ item, quantity, bare }: { item: any; quantity?: numbe
     </span>
   );
 }
+
+// "Needs attention": the one callout every inventory screen shows above its list, so the next job is obvious.
+// Each point is a sentence (never colour alone) with an optional action to jump to it.
+export type AttentionPoint = { label: string; href?: string; onClick?: () => void; action?: string };
+export function Attention({ points, clear, tone = 'warn', title = 'Needs attention' }: {
+  points: (AttentionPoint | false | null | undefined)[];
+  clear?: string;
+  tone?: 'warn' | 'bad';
+  title?: string;
+}) {
+  const shown = points.filter(Boolean) as AttentionPoint[];
+  if (!shown.length && !clear) return null;
+  return (
+    <section className={`${styles.attention} ${!shown.length ? styles.clear : tone === 'bad' ? styles.bad : ''}`} aria-label={shown.length ? title : 'All clear'}>
+      <div className={styles.attentionHead}>
+        <span aria-hidden="true">{shown.length ? '!' : '✓'}</span>
+        <span>{shown.length ? title : clear}</span>
+      </div>
+      {shown.length > 0 && (
+        <ul className={styles.attentionList}>
+          {shown.map((p) => (
+            <li key={p.label}>
+              <span>{p.label}</span>
+              {p.href ? <Link className="button small ghost always" href={p.href}>{p.action || 'Show'}</Link>
+                : p.onClick ? <button type="button" className="small ghost always" onClick={p.onClick}>{p.action || 'Show'}</button> : null}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+// Search box with a visible label, for the filter bar
+export function SearchBox({ value, onChange, placeholder, label = 'Search' }: { value: string; onChange: (v: string) => void; placeholder?: string; label?: string }) {
+  return (
+    <label className={styles.grow}>{label}
+      <input type="search" value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+    </label>
+  );
+}

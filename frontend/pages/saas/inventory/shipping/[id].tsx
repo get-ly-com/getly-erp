@@ -5,7 +5,9 @@ import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import { celebrate } from '@/components/Celebrate';
-import InventoryNav from '@/components/InventoryNav';
+import InventoryNav, { Attention } from '@/components/InventoryNav';
+import Stat from '@/components/ui/Stat';
+import styles from '@/styles/inventory.module.css';
 import { PickPill, PickSteps, call, ops, qty } from '@/components/OpsKit';
 import { SkeletonPage } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -36,7 +38,7 @@ function PickListApp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
-  if (!list) return <div className="stack"><InventoryNav />{error ? <ErrorNotice message={error} onRetry={() => load()} /> : <SkeletonPage />}</div>;
+  if (!list) return <div className={`stack ${styles.screen}`}><InventoryNav />{error ? <ErrorNotice message={error} onRetry={() => load()} /> : <SkeletonPage />}</div>;
 
   const cancel = async () => {
     if (!window.confirm(`Cancel ${list.number}? ${list.source_ref} goes back to the waiting list.`)) return;
@@ -49,11 +51,18 @@ function PickListApp() {
     }
   };
 
+  const units = list.lines.reduce((n: number, l: any) => n + Number(l.quantity || 0), 0);
+  const picked = list.lines.reduce((n: number, l: any) => n + Number(l.picked || 0), 0);
+  const short = list.lines.filter((l: any) => Number(l.picked) < Number(l.quantity));
+  const noBin = list.lines.filter((l: any) => !l.bin);
+  const nextStep = list.status === 'open' ? 'Pick the items below, in bin order' : list.status === 'picked' ? 'Pack the picked items into cartons and weigh them'
+    : list.status === 'packed' ? 'Book the carrier and mark it shipped' : '';
+
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <PageHead title={`${list.number} for ${list.source_ref}`} line={<>{list.customer}{list.wave && <> · part of <Link href={`/saas/inventory/shipping/wave/${list.wave.id}`}>wave {list.wave.number}</Link></>}</>}>
         <Link className="button" href={`/saas/inventory/shipping/slip/${list.id}`}>Packing slip</Link>
-        {list.status !== 'shipped' && list.status !== 'cancelled' && <button className="ghost" onClick={cancel}>Cancel list</button>}
+        {list.status !== 'shipped' && list.status !== 'cancelled' && <button type="button" className="ghost" onClick={cancel}>Cancel list</button>}
       </PageHead>
       <InventoryNav />
       <div className={ops.spread}>
@@ -61,6 +70,18 @@ function PickListApp() {
         <PickPill status={list.status} />
       </div>
       <ErrorNotice message={error} onRetry={() => load()} />
+      {nextStep && (
+        <Attention title={`Next: ${nextStep}`} points={[
+          list.status === 'open' && short.length > 0 && { label: `${short.length} ${short.length === 1 ? 'line' : 'lines'} still to pick` },
+          list.status === 'picked' && short.length > 0 && { label: `${short.length} ${short.length === 1 ? 'line was' : 'lines were'} picked short. Check before packing.` },
+          noBin.length > 0 && list.status === 'open' && { label: `${noBin.length} ${noBin.length === 1 ? 'item has' : 'items have'} no bin, so look for ${noBin.length === 1 ? 'it' : 'them'} by name`, action: 'Set bins', href: '/saas/inventory/bins' },
+          !list.ship_to && { label: 'No delivery address yet. Add one below so it prints on the slip.' }
+        ]} clear={`Next: ${nextStep}`} />
+      )}
+      <div className={styles.statRow}>
+        <Stat label="Picked" value={`${qty(picked)} of ${qty(units)}`} tone={picked >= units ? 'good' : 'warn'} note={`${list.lines.length} ${list.lines.length === 1 ? 'line' : 'lines'}`} />
+        <Stat label="Cartons" value={list.cartons.length} note={list.cartons.length ? `${qty(list.cartons.reduce((n: number, c: any) => n + Number(c.weight_kg || 0), 0))} kg` : 'Not packed yet'} />
+      </div>
 
       {(list.status === 'open' || list.status === 'picked') && <PickSection list={list} onSaved={load} />}
       {(list.status === 'picked' || list.status === 'packed') && <PackSection list={list} onSaved={load} />}
@@ -104,7 +125,7 @@ function PickSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
       </div>
       <div className="table-wrap" style={{ marginTop: 'var(--s-3)' }}>
         <table>
-          <thead><tr><th>Bin</th><th>Item</th><th className="num">Take</th><th className="num">Picked</th><th>From</th></tr></thead>
+          <thead><tr><th>Bin</th><th>Item</th><th className="num">Take</th><th className="num">Picked</th><th className={styles.hideSm}>From</th></tr></thead>
           <tbody>
             {lines.map((line, index) => (
               <tr key={line.id}>
@@ -112,10 +133,10 @@ function PickSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
                 <td className="wrap"><span className={ops.title}>{line.description}</span><span className={ops.sub}>{line.sku}{line.barcode ? ` · ${line.barcode}` : ''}</span></td>
                 <td className="num">{qty(line.quantity)} <span className="muted">{line.unit}</span></td>
                 <td className="num">
-                  <input aria-label={`Picked of ${line.description}`} className={ops.pickInput} type="number" min="0" max={line.quantity} step="1"
+                  <input aria-label={`Picked of ${line.description}`} className={ops.pickInput} inputMode="numeric" type="number" min="0" max={line.quantity} step="1"
                     value={line.picked} onChange={(e) => set(index, { picked: e.target.value })} />
                 </td>
-                <td>
+                <td className={styles.hideSm}>
                   <select aria-label={`Picked from for ${line.description}`} value={line.from} onChange={(e) => set(index, { from: e.target.value })}>
                     {list.places.map((p: any) => <option key={p.id} value={p.id}>{p.name}{p.id === line.location_id ? ' (as invoiced)' : ''}</option>)}
                   </select>
@@ -130,8 +151,8 @@ function PickSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
       )}
       <ErrorNotice message={error} />
       <div className="form-actions">
-        <button className="primary" disabled={busy} onClick={() => save(true)}>Picked everything</button>
-        <button disabled={busy} onClick={() => save(false)}>Save picks</button>
+        <button type="button" className="primary" disabled={busy} aria-busy={busy || undefined} onClick={() => save(true)}>{busy ? 'Saving…' : 'Picked everything'}</button>
+        <button type="button" disabled={busy} onClick={() => save(false)}>Save picks</button>
       </div>
     </section>
   );
@@ -174,8 +195,8 @@ function PackSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
       <div className={ops.spread}>
         <h2 style={{ margin: 0 }}>Pack</h2>
         <div className={ops.row}>
-          <button className="small" onClick={oneCarton}>Everything in one carton</button>
-          <button className="small" onClick={() => setCartons([...cartons, { ...blankCarton, contents: {} }])}>Add a carton</button>
+          <button type="button" className="small" onClick={oneCarton}>Everything in one carton</button>
+          <button type="button" className="small" onClick={() => setCartons([...cartons, { ...blankCarton, contents: {} }])}>Add a carton</button>
         </div>
       </div>
       {cartons.length === 0 && <p className="muted">Add a carton, or put everything in one, then weigh it.</p>}
@@ -188,7 +209,7 @@ function PackSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
               <label>Length (cm)<input type="number" min="0" step="0.1" value={carton.length_cm} onChange={(e) => setCarton(index, { length_cm: e.target.value })} /></label>
               <label>Width (cm)<input type="number" min="0" step="0.1" value={carton.width_cm} onChange={(e) => setCarton(index, { width_cm: e.target.value })} /></label>
               <label>Height (cm)<input type="number" min="0" step="0.1" value={carton.height_cm} onChange={(e) => setCarton(index, { height_cm: e.target.value })} /></label>
-              <button type="button" className="icon-button" aria-label={`Remove carton ${index + 1}`} onClick={() => setCartons(cartons.filter((_, i) => i !== index))}>×</button>
+              <button type="button" className="icon-button" aria-label={`Remove carton ${index + 1}`} onClick={() => { if (Object.values(carton.contents).some((v) => Number(v) > 0) && !window.confirm(`Remove carton ${index + 1} and what is in it?`)) return; setCartons(cartons.filter((_, i) => i !== index)); }}>×</button>
             </div>
             <div className={ops.contents}>
               {list.lines.map((line: any) => (
@@ -203,12 +224,12 @@ function PackSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
         ))}
       </div>
       {cartons.length > 0 && remaining.length > 0 && (
-        <p className="muted small">Still to pack: {remaining.map((line: any) => `${qty(Number(line.picked) - packed(line.id))} × ${line.description}`).join(', ')}</p>
+        <p className="muted small" role="status">Still to pack: {remaining.map((line: any) => `${qty(Number(line.picked) - packed(line.id))} × ${line.description}`).join(', ')}</p>
       )}
       <ErrorNotice message={error} />
       <div className="form-actions">
-        <button className="primary" disabled={busy || cartons.length === 0 || remaining.length > 0} onClick={() => save(true)}>Mark packed</button>
-        <button disabled={busy || cartons.length === 0} onClick={() => save(false)}>Save cartons</button>
+        <button type="button" className="primary" disabled={busy || cartons.length === 0 || remaining.length > 0} aria-busy={busy || undefined} onClick={() => save(true)}>{busy ? 'Saving…' : 'Mark packed'}</button>
+        <button type="button" disabled={busy || cartons.length === 0} onClick={() => save(false)}>Save cartons</button>
       </div>
     </section>
   );
@@ -219,13 +240,13 @@ function PackedSummary({ list }: { list: any }) {
   return (
     <div className="table-wrap">
       <table>
-        <thead><tr><th>Carton</th><th className="num">Weight</th><th>Size</th><th>Inside</th></tr></thead>
+        <thead><tr><th>Carton</th><th className="num">Weight</th><th className={styles.hideSm}>Size</th><th>Inside</th></tr></thead>
         <tbody>
           {list.cartons.map((c: any) => (
             <tr key={c.id}>
               <td>{c.number} of {list.cartons.length}</td>
               <td className="num">{qty(c.weight_kg)} kg</td>
-              <td>{c.length_cm ? `${qty(c.length_cm)} × ${qty(c.width_cm)} × ${qty(c.height_cm)} cm` : <span className="muted">Not given</span>}</td>
+              <td className={styles.hideSm}>{c.length_cm ? `${qty(c.length_cm)} × ${qty(c.width_cm)} × ${qty(c.height_cm)} cm` : <span className="muted">Not given</span>}</td>
               <td className="wrap small">{c.contents.map((x: any) => `${x.quantity} × ${byId[x.line_id]?.description || 'item'}`).join(', ')}</td>
             </tr>
           ))}
@@ -268,7 +289,7 @@ function ShipSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
           <label>Ship date<input type="date" required value={form.shipped_on} onChange={(e) => setForm({ ...form, shipped_on: e.target.value })} /></label>
         </div>
         <ErrorNotice message={error} />
-        <div className="form-actions"><button className="primary" disabled={busy}>Mark shipped</button></div>
+        <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Shipping…' : 'Mark shipped'}</button></div>
       </form>
     </section>
   );
@@ -293,13 +314,13 @@ function ShipToSection({ list, onSaved }: { list: any; onSaved: () => Promise<vo
     <section className="card">
       <div className={ops.spread}>
         <h2 style={{ margin: 0 }}>Deliver to</h2>
-        {!editing && list.status !== 'cancelled' && <button className="small" onClick={() => setEditing(true)}>Change</button>}
+        {!editing && list.status !== 'cancelled' && <button type="button" className="small" aria-label="Change delivery address" onClick={() => setEditing(true)}>Change</button>}
       </div>
       {editing ? (
         <div className="stack" style={{ gap: 8, marginTop: 8 }}>
           <label>Address<textarea rows={4} maxLength={500} value={shipTo} onChange={(e) => setShipTo(e.target.value)} /></label>
           <label>Notes for the packer<input maxLength={500} value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
-          <div className="form-actions"><button className="primary" disabled={busy} onClick={save}>Save</button><button onClick={() => setEditing(false)}>Cancel</button></div>
+          <div className="form-actions"><button type="button" disabled={busy} aria-busy={busy || undefined} onClick={save}>{busy ? 'Saving…' : 'Save address'}</button><button type="button" onClick={() => setEditing(false)}>Cancel</button></div>
         </div>
       ) : (
         <>

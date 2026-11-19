@@ -105,3 +105,34 @@
 /* Two copies of the scan pulse, so back to back scans each replay it */
 .scanRow.hit2 input { animation: hitRing2 var(--dur-4) var(--ease-out); border-color: var(--good); }
 @keyframes hitRing2 { 0% { box-shadow: 0 0 0 0 var(--good-soft); } 40% { box-shadow: 0 0 0 6px var(--good-soft); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+/* 5/5 screen kit: every inventory page root gets .screen */
+.screen { min-width: 0; }
+.screen :where(td, th, :global(.stat-value)) { font-variant-numeric: tabular-nums; }
+.screen :where(button, a:global(.button), select, input:not([type="checkbox"]):not([type="radio"])):focus-visible { outline: none; box-shadow: var(--ring); }
+
+/* Needs attention: what to look at next, with words not just colour */
+.attention { display: grid; gap: var(--s-2); padding: var(--s-3) var(--s-4); border: 1px solid var(--border); border-left: 4px solid var(--warn); border-radius: var(--r-md); background: var(--surface); }
+.attention.bad { border-left-color: var(--danger); }
+.attention.clear { border-left-color: var(--good); }
+.attentionHead { display: flex; align-items: center; gap: var(--s-2); font-weight: 600; }
+.attentionList { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.attentionList li { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); }
+.attentionList button, .attentionList a { min-height: 32px; }
+
+/* Filter bar: search plus Segmented, wraps on phone */
+.toolbar { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: flex-end; }
+.toolbar > label { flex: 1 1 220px; min-width: 0; }
+.toolbar .grow { flex: 1 1 220px; }
+.headline { font-size: var(--text-2xl); font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin: 0; }
+.statRow { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: var(--s-3); }
+
+@media (max-width: 640px) {
+  .hideSm { display: none !important; }
+  .screen :where(button, a:global(.button), select, input:not([type="checkbox"]):not([type="radio"])) { min-height: 44px; }
+  .screen :global(.subnav) a { min-height: 44px; display: inline-flex; align-items: center; }
+  .toolbar > * { flex: 1 1 100%; }
+  .screen [role="radiogroup"] button { min-height: 44px; }
+  .screen :where(table) { min-width: 0; }
+}
+@media (max-width: 900px) { .hideMd { display: none !important; } }

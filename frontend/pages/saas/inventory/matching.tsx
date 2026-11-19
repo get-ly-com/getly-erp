@@ -1,10 +1,13 @@
 import Link from 'next/link';
 import { useState } from 'react';
-import { FilterPills, PageHead } from '@/components/AccountingKit';
+import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
-import InventoryNav from '@/components/InventoryNav';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import styles from '@/styles/inventory.module.css';
 import { call, ops, pct, qty, useProcure } from '@/components/OpsKit';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -15,7 +18,7 @@ export default function Matching() {
   return <AppShell><MatchingApp /></AppShell>;
 }
 
-type Filter = 'attention' | 'all';
+type Filter = 'attention' | 'held' | 'all';
 
 const stateOf = (order: any) => {
   if (order.held) return { id: 'held', label: 'On hold', cls: 'overdue' };
@@ -28,10 +31,15 @@ const stateOf = (order: any) => {
 function MatchingApp() {
   const { data, error, reload } = useProcure<any>('match_overview');
   const [filter, setFilter] = useState<Filter>('attention');
+  const [search, setSearch] = useState('');
   const { busy, run } = useSubmit();
   const manager = ['owner', 'admin'].includes(data?.role);
   const orders: any[] = data?.orders || [];
-  const shown = orders.filter((order) => filter === 'all' || stateOf(order).id !== 'matched');
+  const q = search.trim().toLowerCase();
+  const shown = orders.filter((order) => (filter === 'all' || (filter === 'held' ? order.held : stateOf(order).id !== 'matched'))
+    && (!q || `${order.po_number} ${order.vendor}`.toLowerCase().includes(q)));
+  const tally = (id: string) => orders.filter((order) => stateOf(order).id === id).length;
+  const open = orders.filter((order) => stateOf(order).id !== 'matched').length;
   const tol = data?.settings;
 
   const release = (bill: any, order: any) => {
@@ -49,11 +57,27 @@ function MatchingApp() {
   };
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <PageHead title="Three-way match" line="Each bill is checked against its purchase order and what actually arrived. Bills that don't match are held until someone looks." />
       <InventoryNav />
-      <ErrorNotice message={error} />
-      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'order' : 'orders'} shown</p>
+      <ErrorNotice title="Could not load the match" message={error} onRetry={reload} />
+      <p className="sr-only" role="status" aria-live="polite">{data ? `${shown.length} ${shown.length === 1 ? 'order' : 'orders'} shown` : 'Loading orders'}</p>
+
+      {data && orders.length > 0 && (
+        <>
+          <Attention tone={tally('held') ? 'bad' : 'warn'} clear="Every bill agrees with its order and delivery." points={[
+            tally('held') > 0 && { label: `${tally('held')} ${tally('held') === 1 ? 'bill is' : 'bills are'} on hold and cannot be paid until someone releases ${tally('held') === 1 ? 'it' : 'them'}`, action: 'Show', onClick: () => setFilter('held') },
+            tally('bill') > 0 && { label: `${tally('bill')} received but not billed yet` },
+            tally('goods') > 0 && { label: `${tally('goods')} billed or ordered, goods still to come`, action: 'Goods in', href: '/saas/inventory/receiving' }
+          ]} />
+          <div className={styles.statRow}>
+            <Stat label="On hold" value={tally('held')} tone={tally('held') ? 'bad' : 'good'} note={manager ? 'You can release them' : 'An owner or admin releases them'} />
+            <Stat label="Waiting for the bill" value={tally('bill')} />
+            <Stat label="Waiting for goods" value={tally('goods')} />
+            <Stat label="Matched" value={tally('matched')} tone="good" />
+          </div>
+        </>
+      )}
 
       {data && (
         <div className={ops.callout}>
@@ -67,16 +91,21 @@ function MatchingApp() {
         </div>
       )}
 
-      <FilterPills<Filter> label="Show" value={filter} onChange={setFilter} options={[
-        { id: 'attention', label: 'Needs attention', count: orders.filter((order) => stateOf(order).id !== 'matched').length },
-        { id: 'all', label: 'All orders' }
-      ]} />
+      <div className={styles.toolbar}>
+        <SearchBox value={search} onChange={setSearch} label="Search orders" placeholder="Order number or supplier" />
+        <Segmented<Filter> label="Show" value={filter} onChange={setFilter} options={[
+          { value: 'attention', label: `Needs attention ${open}` },
+          { value: 'held', label: `On hold ${tally('held')}` },
+          { value: 'all', label: `All ${orders.length}` }
+        ]} />
+      </div>
 
       {!data ? <SkeletonTable rows={4} columns={5} /> : shown.length === 0 ? (
         <div className="card">
+          {q || filter === 'held' ? <EmptyState compact icon="search" title="No orders match" line="Try another order or supplier." action={{ label: 'Clear filters', onClick: () => { setSearch(''); setFilter('all'); } }} /> :
           <EmptyState tone={orders.length ? 'done' : 'plain'} icon="invoice" title={orders.length ? 'Everything matches' : 'Nothing to match yet'}
             line={orders.length ? 'Every bill agrees with its order and delivery. Time is yours again.' : 'Orders show here once goods arrive or a bill is drafted from them.'}
-            action={orders.length ? undefined : { label: 'Record a delivery', href: '/saas/inventory/receiving' }} />
+            action={orders.length ? { label: 'Show all orders', onClick: () => setFilter('all') } : { label: 'Record a delivery', href: '/saas/inventory/receiving' }} />}
         </div>
       ) : shown.map((order) => {
         const state = stateOf(order);

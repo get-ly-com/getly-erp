@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
-import { DrawerSection, FilterPills, PageHead } from '@/components/AccountingKit';
+import { DrawerSection, PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
-import InventoryNav from '@/components/InventoryNav';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 import Modal from '@/components/Modal';
 import { call, ops, qty, useProcure } from '@/components/OpsKit';
 import { DemandChart, StockMaths } from '@/components/PlanMaths';
@@ -21,7 +23,7 @@ export default function Replenishment() {
 }
 
 const LEVELS = ['80', '85', '90', '95', '97.5', '98', '99', '99.5'];
-type Filter = 'order' | 'all';
+type Filter = 'order' | 'below' | 'all';
 
 function PlanApp() {
   const router = useRouter();
@@ -33,6 +35,7 @@ function PlanApp() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [settings, setSettings] = useState(false);
   const [needed, setNeeded] = useState('');
+  const [search, setSearch] = useState('');
   const { busy, run } = useSubmit();
 
   useEffect(() => {
@@ -52,7 +55,12 @@ function PlanApp() {
   }, [router.query.item]);
 
   const set = (id: string, changes: any) => setRows(rows.map((row) => (row.item_id === id ? { ...row, ...changes } : row)));
-  const shown = rows.filter((row) => filter === 'all' || row.suggested > 0 || row.chosen);
+  const isBelow = (r: any) => r.status !== 'no_history' && r.on_hand <= r.safety_stock;
+  const below = rows.filter(isBelow);
+  const toOrder = rows.filter((r) => r.suggested > 0);
+  const q = search.trim().toLowerCase();
+  const shown = rows.filter((row) => (filter === 'all' || (filter === 'below' ? isBelow(row) : row.suggested > 0 || row.chosen))
+    && (!q || `${row.name} ${row.sku || ''}`.toLowerCase().includes(q)));
   const chosen = rows.filter((row) => row.chosen && Number(row.order) > 0);
   const total = chosen.reduce((sum, row) => sum + Number(row.order) * Number(row.price || 0), 0);
   const suppliers = new Set(chosen.map((row) => row.supplier || 'none')).size;
@@ -76,22 +84,28 @@ function PlanApp() {
   });
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <PageHead title="Replenishment plan" line="When to reorder each item and how much, from its forecast, how much it varies and how long the supplier takes.">
-        {account?.isManager && <button onClick={() => setSettings(true)}>Planning settings</button>}
+        {account?.isManager && <button type="button" onClick={() => setSettings(true)}>Planning settings</button>}
         <Link className="button" href="/saas/inventory/forecast">Demand forecast</Link>
       </PageHead>
       <InventoryNav />
-      <ErrorNotice message={error} />
-      <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'item' : 'items'} shown</p>
+      <ErrorNotice title="Could not load the plan" message={error} onRetry={reload} />
+      <p className="sr-only" role="status" aria-live="polite">{data ? `${shown.length} ${shown.length === 1 ? 'item' : 'items'} shown` : 'Loading the plan'}</p>
 
       {!data ? <SkeletonStats count={4} /> : (
-        <div className="stats">
-          <div className="card"><div className="stat-label">To order now</div><div className="stat-value">{rows.filter((r) => r.suggested > 0).length}</div><div className="muted">at or under the reorder point</div></div>
-          <div className="card"><div className="stat-label">Below safety stock</div><div className={`stat-value ${rows.some((r) => r.status !== 'no_history' && r.on_hand <= r.safety_stock) ? ops.bad : ''}`}>{rows.filter((r) => r.status !== 'no_history' && r.on_hand <= r.safety_stock).length}</div><div className="muted">on the shelf</div></div>
-          <div className="card"><div className="stat-label">Service level</div><div className="stat-value">{Number(s.service_level)}%</div><div className="muted">chance of not running out</div></div>
-          <div className="card"><div className="stat-label">Chosen</div><div className="stat-value">{money(total)}</div><div className="muted">{chosen.length} items, {suppliers} {suppliers === 1 ? 'supplier' : 'suppliers'}</div></div>
-        </div>
+        <>
+          <Attention tone={below.length ? 'bad' : 'warn'} clear="Every item is above its reorder point." points={[
+            below.length > 0 && { label: `${below.length} below safety stock: a stock-out is likely before new stock lands`, action: 'Show', onClick: () => setFilter('below') },
+            toOrder.length > 0 && { label: `${toOrder.length} at or under the reorder point`, action: 'Show', onClick: () => setFilter('order') }
+          ]} />
+          <div className={styles.statRow}>
+            <Stat label="To order now" value={toOrder.length} tone={toOrder.length ? 'warn' : 'good'} note="at or under the reorder point" />
+            <Stat label="Below safety stock" value={below.length} tone={below.length ? 'bad' : 'good'} note="on the shelf" />
+            <Stat label="Service level" value={`${Number(s.service_level)}%`} note="chance of not running out" />
+            <Stat label="Chosen" value={money(total)} note={`${chosen.length} items, ${suppliers} ${suppliers === 1 ? 'supplier' : 'suppliers'}`} />
+          </div>
+        </>
       )}
 
       <p className="muted small">
@@ -100,29 +114,38 @@ function PlanApp() {
         through the usual approval rules. Open an item to see its maths.
       </p>
 
-      <FilterPills<Filter> label="Show" value={filter} onChange={setFilter} options={[
-        { id: 'order', label: 'Suggested orders', count: rows.filter((r) => r.suggested > 0).length },
-        { id: 'all', label: 'All items', count: rows.length }
-      ]} />
+      <div className={styles.toolbar}>
+        <SearchBox value={search} onChange={setSearch} label="Search items" placeholder="Name or SKU" />
+        <Segmented<Filter> label="Show" value={filter} onChange={setFilter} options={[
+          { value: 'order', label: `Suggested ${toOrder.length}` },
+          { value: 'below', label: `Below safety ${below.length}` },
+          { value: 'all', label: `All ${rows.length}` }
+        ]} />
+      </div>
 
       {!data ? <SkeletonTable rows={6} columns={9} /> : shown.length === 0 ? (
         <div className="card">
+          {q || filter === 'below' ? (
+            <EmptyState compact icon="search" title="No items match" line="Try another name or filter."
+              action={{ label: 'Clear filters', onClick: () => { setSearch(''); setFilter('all'); } }} />
+          ) : (
           <EmptyState tone="done" icon="inventory" title="Nothing to order" line="Every item is above its reorder point, counting what's already on order. Time is yours again."
             action={{ label: 'See all items', onClick: () => setFilter('all') }} />
+          )}
         </div>
       ) : (
         <div className="card table-wrap">
           <table>
             <thead>
               <tr>
-                <th aria-label="Choose" /><th>Item</th><th className="num">On hand</th><th className="num">Coming</th><th className="num">Safety</th>
-                <th className="num">Reorder at</th><th className="num">Order</th><th className="num">Cost each</th><th>Supplier</th><th />
+                <th><span className="sr-only">Choose</span></th><th>Item</th><th className="num">On hand</th><th className={`num ${styles.hideSm}`}>Coming</th><th className={`num ${styles.hideMd}`}>Safety</th>
+                <th className={`num ${styles.hideMd}`}>Reorder at</th><th className="num">Order</th><th className={`num ${styles.hideSm}`}>Cost each</th><th className={styles.hideSm}>Supplier</th><th><span className="sr-only">Details</span></th>
               </tr>
             </thead>
             <tbody>
               {shown.map((row) => (
                 <tr key={row.item_id} className={row.chosen ? styles.chosenRow : ''}>
-                  <td><input type="checkbox" style={{ width: 'auto' }} aria-label={`Order ${row.name}`} checked={row.chosen} disabled={row.status === 'no_history' && !row.order}
+                  <td><input type="checkbox" style={{ width: 22, height: 22 }} aria-label={`Order ${row.name}`} checked={row.chosen} disabled={row.status === 'no_history' && !row.order}
                     onChange={(e) => set(row.item_id, { chosen: e.target.checked })} /></td>
                   <td className="wrap">
                     <span className={ops.title}>{row.name}</span>
@@ -132,21 +155,21 @@ function PlanApp() {
                   </td>
                   <td className="num">{qty(row.on_hand)} <span className="muted">{row.unit}</span>
                     {row.status !== 'no_history' && row.on_hand <= row.safety_stock && <span className={`${ops.sub} ${ops.bad}`}>Below safety</span>}</td>
-                  <td className="num">{qty(Number(row.on_order) + Number(row.requested))}{Number(row.requested) > 0 && <span className={ops.sub}>{qty(row.requested)} requested</span>}</td>
-                  <td className="num">{row.status === 'no_history' ? '' : qty(row.safety_stock)}</td>
-                  <td className="num">{row.status === 'no_history' ? '' : qty(row.reorder_point)}</td>
+                  <td className={`num ${styles.hideSm}`}>{qty(Number(row.on_order) + Number(row.requested))}{Number(row.requested) > 0 && <span className={ops.sub}>{qty(row.requested)} requested</span>}</td>
+                  <td className={`num ${styles.hideMd}`}>{row.status === 'no_history' ? '' : qty(row.safety_stock)}</td>
+                  <td className={`num ${styles.hideMd}`}>{row.status === 'no_history' ? '' : qty(row.reorder_point)}</td>
                   <td className="num"><input aria-label={`Quantity of ${row.name}`} className={ops.pickInput} type="number" min="0" step="1" value={row.order}
                     onChange={(e) => set(row.item_id, { order: e.target.value, chosen: Number(e.target.value) > 0 })} />
                     {row.suggested > 0 && Number(row.order) !== row.suggested && <span className={ops.sub}>suggested {row.suggested}</span>}
                   </td>
-                  <td className="num"><input aria-label={`Cost of ${row.name}`} type="number" min="0" step="0.0001" style={{ width: 90 }} value={row.price} onChange={(e) => set(row.item_id, { price: e.target.value })} /></td>
-                  <td>
+                  <td className={`num ${styles.hideSm}`}><input aria-label={`Cost of ${row.name}`} type="number" min="0" step="0.0001" style={{ width: 90 }} value={row.price} onChange={(e) => set(row.item_id, { price: e.target.value })} /></td>
+                  <td className={styles.hideSm}>
                     <select aria-label={`Supplier for ${row.name}`} value={row.supplier} onChange={(e) => set(row.item_id, { supplier: e.target.value })}>
                       <option value="">Choose later</option>
                       {vendors.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
                     </select>
                   </td>
-                  <td><button className="small" onClick={() => setOpenId(row.item_id)}>Why</button></td>
+                  <td><button type="button" className="small" aria-label={`Why order ${row.name}`} onClick={() => setOpenId(row.item_id)}>Why</button></td>
                 </tr>
               ))}
             </tbody>

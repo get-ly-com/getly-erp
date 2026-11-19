@@ -19,7 +19,7 @@ export function ScanWithCamera({ onCode, label = 'Use camera' }: { onCode: (code
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className="always scan-camera" onClick={() => setOpen(true)} title="Scan a barcode with the camera">
+      <button type="button" className="always scan-camera" onClick={() => setOpen(true)} title="Scan a barcode with the camera" aria-label="Scan a barcode with the camera" aria-haspopup="dialog" style={{ minHeight: 44 }}>
         {label}
       </button>
       {/* Drawn at the end of the page so it isn't part of the scan box's form or label */}
@@ -120,13 +120,13 @@ export default function BarcodeScanner({ onCode, onClose }: { onCode: (code: str
 
   return (
     <Modal title="Scan a barcode" onClose={onClose}>
-      {problem ? <p className="error">{problem}</p> : (
+      {problem ? <p className="error" role="alert">{problem}</p> : (
         <>
           <div className="scanner-view">
             <video ref={video} muted playsInline aria-label="Camera view" />
             <div className="scanner-aim" aria-hidden="true" />
           </div>
-          <p className="muted">{ready ? 'Hold the barcode inside the box. It is read as soon as it is clear.' : 'Starting the camera…'}</p>
+          <p className="muted" role="status" aria-live="polite">{ready ? 'Hold the barcode inside the box. It is read as soon as it is clear.' : 'Starting the camera…'}</p>
         </>
       )}
       <div className="form-actions">

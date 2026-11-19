@@ -3,7 +3,11 @@ import { FormEvent, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
-import InventoryNav from '@/components/InventoryNav';
+import ErrorNotice from '@/components/ErrorNotice';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Stat from '@/components/ui/Stat';
+import { BarChart } from '@/components/ui/DataViz';
+import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
 import { inv, useRpc } from '@/components/RetailKit';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -23,6 +27,13 @@ function VansApp() {
   const [action, setAction] = useState<{ kind: 'load' | 'unload' | 'sell'; van: any } | null>(null);
   const [scheme, setScheme] = useState<any>(null);
   const [tab, setTab] = useState<'vans' | 'schemes'>('vans');
+  const [search, setSearch] = useState('');
+  const vans: any[] = data?.vans || [];
+  const q = search.trim().toLowerCase();
+  const shownVans = vans.filter((v) => !q || `${v.name} ${v.plate || ''} ${v.rep || ''}`.toLowerCase().includes(q));
+  const emptyVans = vans.filter((v) => v.active && !v.stock.length);
+  const soldToday = vans.reduce((sum, v) => sum + Number(v.sales_today || 0), 0);
+  const onBoard = vans.reduce((sum, v) => sum + Number(v.value || 0), 0);
 
   const done = async (message?: string, detail?: string) => {
     setAction(null);
@@ -33,14 +44,15 @@ function VansApp() {
   };
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <PageHead title="Van sales" line="Each van is a stock location. Load it from the warehouse, sell and invoice straight off it on the road, then unload what's left.">
         {data?.is_manager && (tab === 'vans'
-          ? <button className="primary" onClick={() => setEditing({})}>Add a van</button>
-          : <button className="primary" onClick={() => setScheme({})}>Add a scheme</button>)}
+          ? <button type="button" className="primary" onClick={() => setEditing({})}>Add a van</button>
+          : <button type="button" className="primary" onClick={() => setScheme({})}>Add a scheme</button>)}
       </PageHead>
       <InventoryNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title="Could not load vans" message={error} onRetry={reload} />
+      <p className="sr-only" role="status" aria-live="polite">{data ? `${shownVans.length} ${shownVans.length === 1 ? 'van' : 'vans'} shown` : 'Loading vans'}</p>
       <div className="tabs" role="tablist" aria-label="Van sales">
         <button role="tab" aria-selected={tab === 'vans'} className={tab === 'vans' ? 'active' : ''} onClick={() => setTab('vans')}>Vans and van stock</button>
         <button role="tab" aria-selected={tab === 'schemes'} className={tab === 'schemes' ? 'active' : ''} onClick={() => setTab('schemes')}>Schemes and free goods</button>
@@ -53,41 +65,59 @@ function VansApp() {
           action={data.is_manager ? { label: 'Add a van', onClick: () => setEditing({}) } : undefined} />
       ) : (
         <>
-          <section className="card">
+          <Attention clear="Every active van has stock on board." points={[
+            emptyVans.length > 0 && { label: `${emptyVans.map((v) => v.name).join(', ')} ${emptyVans.length === 1 ? 'is' : 'are'} empty. Load before the next route.` }
+          ]} />
+          <div className={styles.statRow}>
+            <Stat label="Sold off vans today" value={money(soldToday)} tone={soldToday > 0 ? 'good' : undefined} note={`${vans.filter((v) => Number(v.sales_today) > 0).length} of ${vans.length} vans selling`} />
+            <Stat label="Stock on board" value={money(onBoard)} note={`${vans.reduce((n, v) => n + Number(v.units || 0), 0)} units at cost`} />
+            <Stat label="Vans" value={vans.filter((v) => v.active).length} note={`${emptyVans.length} empty`} />
+          </div>
+          {vans.length > 1 && (
+            <section className="card">
+              <BarChart label="Sold today by van" rows={vans.map((v) => ({ key: v.id, label: v.name, value: Number(v.sales_today || 0) }))}
+                fmt={(n) => money(n)} summary={<><b>{money(soldToday)}</b> sold off vans today</>} />
+            </section>
+          )}
+          <SearchBox value={search} onChange={setSearch} label="Search vans" placeholder="Van, plate or rep" />
+          {shownVans.length === 0 && (
+            <div className="card"><EmptyState compact icon="search" title="No vans match" line="Try another name." action={{ label: 'Clear filters', onClick: () => setSearch('') }} /></div>
+          )}
+          {shownVans.length > 0 && <section className="card">
             <h2 style={{ marginTop: 0 }}>Van stock report</h2>
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Van</th><th>Rep</th><th className="num">Units on board</th><th className="num">Stock value</th><th className="num">Sold today</th></tr></thead>
+                <thead><tr><th>Van</th><th className={styles.hideSm}>Rep</th><th className={`num ${styles.hideSm}`}>Units on board</th><th className="num">Stock value</th><th className="num">Sold today</th></tr></thead>
                 <tbody>
-                  {data.vans.map((v: any) => (
+                  {shownVans.map((v: any) => (
                     <tr key={v.id}>
                       <td>{v.name}{v.plate && <span className="muted small"> {v.plate}</span>}{!v.active && <span className="badge draft" style={{ marginLeft: 6 }}>Retired</span>}</td>
-                      <td>{v.rep || <span className="muted">Anyone</span>}</td>
-                      <td className="num">{v.units}</td><td className="num">{money(v.value)}</td><td className="num">{money(v.sales_today)}</td>
+                      <td className={styles.hideSm}>{v.rep || <span className="muted">Anyone</span>}</td>
+                      <td className={`num ${styles.hideSm}`}>{v.units}</td><td className="num">{money(v.value)}</td><td className="num">{money(v.sales_today)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          </section>
-          {data.vans.map((v: any) => (
+          </section>}
+          {shownVans.map((v: any) => (
             <section key={v.id} className="card">
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
                 <h2 style={{ margin: 0 }}>{v.name}</h2>
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                  {v.mine && v.active && <button className="primary small" onClick={() => setAction({ kind: 'sell', van: v })} disabled={!v.stock.length}>Sell from van</button>}
-                  {v.mine && v.active && <button className="small" onClick={() => setAction({ kind: 'load', van: v })}>Load</button>}
-                  {v.mine && <button className="small" onClick={() => setAction({ kind: 'unload', van: v })} disabled={!v.stock.length}>Unload</button>}
-                  {data.is_manager && <button className="small ghost" onClick={() => setEditing(v)}>Edit</button>}
+                  {v.mine && v.active && <button type="button" className="primary small" onClick={() => setAction({ kind: 'sell', van: v })} disabled={!v.stock.length}>Sell from van</button>}
+                  {v.mine && v.active && <button type="button" className="small" aria-label={`Load ${v.name}`} onClick={() => setAction({ kind: 'load', van: v })}>Load</button>}
+                  {v.mine && <button type="button" className="small" aria-label={`Unload ${v.name}`} onClick={() => setAction({ kind: 'unload', van: v })} disabled={!v.stock.length}>Unload</button>}
+                  {data.is_manager && <button type="button" className="small ghost" aria-label={`Edit ${v.name}`} onClick={() => setEditing(v)}>Edit</button>}
                 </div>
               </div>
-              {v.stock.length === 0 ? <p className="muted">The van is empty.</p> : (
+              {v.stock.length === 0 ? <EmptyState compact icon="inventory" title="The van is empty" line="Load it from the warehouse before the next route." action={v.mine && v.active ? { label: 'Load', onClick: () => setAction({ kind: 'load', van: v }) } : undefined} /> : (
                 <div className="table-wrap">
                   <table>
-                    <thead><tr><th>Item</th><th className="num">On board</th><th className="num">Price</th><th className="num">Value at cost</th></tr></thead>
+                    <thead><tr><th>Item</th><th className="num">On board</th><th className={`num ${styles.hideSm}`}>Price</th><th className="num">Value at cost</th></tr></thead>
                     <tbody>
                       {v.stock.map((s: any) => (
-                        <tr key={s.item_id}><td className="wrap">{s.name}<span className="muted small"> {s.sku}</span></td><td className="num">{s.quantity} <span className="muted">{s.unit}</span></td><td className="num">{money(s.price)}</td><td className="num">{money(s.value)}</td></tr>
+                        <tr key={s.item_id}><td className="wrap">{s.name}<span className="muted small"> {s.sku}</span></td><td className="num">{s.quantity} <span className="muted">{s.unit}</span></td><td className={`num ${styles.hideSm}`}>{money(s.price)}</td><td className="num">{money(s.value)}</td></tr>
                       ))}
                     </tbody>
                   </table>

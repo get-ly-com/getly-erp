@@ -2,7 +2,11 @@ import { FormEvent, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
-import InventoryNav from '@/components/InventoryNav';
+import ErrorNotice from '@/components/ErrorNotice';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
 import { inv, useRpc } from '@/components/RetailKit';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -22,65 +26,98 @@ function LcApp() {
   const [editing, setEditing] = useState<any>(null);
   const [margin, setMargin] = useState<{ lc: any; release: boolean } | null>(null);
 
-  const act = async (fn: string, params: Record<string, unknown>, done: string) => {
+  const [working, setWorking] = useState(false);
+  const [search, setSearch] = useState('');
+  const [show, setShow] = useState<'open' | 'expiring' | 'closed' | 'all'>('open');
+  const act = async (fn: string, params: Record<string, unknown>, done: string, ask?: string) => {
+    if (ask && !window.confirm(ask)) return;
+    setWorking(true);
     try {
       await inv(fn, params);
       toast.success(done);
       reload();
     } catch (err: any) {
       toast.error('That didn’t save', { detail: err.message });
+    } finally {
+      setWorking(false);
     }
   };
 
-  const open = (data?.letters || []).filter((l: any) => ['open', 'presented'].includes(l.status));
+  const letters: any[] = data?.letters || [];
+  const open = letters.filter((l: any) => ['open', 'presented'].includes(l.status));
+  const expiring = open.filter((l: any) => l.days_left <= 30);
+  const pastExpiry = open.filter((l: any) => l.days_left < 0);
+  const docsMissing = open.filter((l: any) => l.status === 'open' && l.days_left <= 30 && Number(l.docs_done) < Number(l.docs_total));
+  const marginHeld = letters.filter((l: any) => l.margin_posted && !l.margin_released).reduce((s: number, l: any) => s + Number(l.margin_amount), 0);
+  const q = search.trim().toLowerCase();
+  const shown = letters.filter((l: any) => (show === 'all' || (show === 'open' ? open.includes(l) : show === 'expiring' ? expiring.includes(l) : !open.includes(l)))
+    && (!q || `${l.number} ${l.bank} ${l.bank_ref || ''} ${l.counterparty || ''} ${l.po_number || ''}`.toLowerCase().includes(q)));
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <PageHead title="Letters of credit" line="Every LC with its bank, amount, expiry and document checklist, tied to the purchase or sales order it pays for.">
-        <button className="primary" onClick={() => setEditing({})}>New letter of credit</button>
+        <button type="button" className="primary" onClick={() => setEditing({})}>New letter of credit</button>
       </PageHead>
       <InventoryNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title="Could not load letters of credit" message={error} onRetry={reload} />
+      <p className="sr-only" role="status" aria-live="polite">{data ? `${shown.length} ${shown.length === 1 ? 'letter' : 'letters'} shown` : 'Loading'}</p>
       {!data ? <SkeletonTable rows={4} columns={6} /> : data.letters.length === 0 ? (
         <EmptyState icon="inventory" title="No letters of credit yet" line="Add an LC when your bank opens one for an import, or when a buyer opens one for your export." action={{ label: 'New letter of credit', onClick: () => setEditing({}) }} />
       ) : (
         <>
-          <div className="stats">
-            <div className="card"><span className="muted small">Open</span><b>{open.length}</b></div>
-            <div className="card"><span className="muted small">Expiring in 30 days</span><b>{open.filter((l: any) => l.days_left <= 30).length}</b></div>
-            <div className="card"><span className="muted small">Margin held by banks</span><b>{money(data.letters.filter((l: any) => l.margin_posted && !l.margin_released).reduce((s: number, l: any) => s + Number(l.margin_amount), 0))}</b></div>
+          <Attention tone={pastExpiry.length ? 'bad' : 'warn'} clear="No open letter of credit expires in the next 30 days." points={[
+            pastExpiry.length > 0 && { label: `${pastExpiry.length} past expiry but still open. Settle or cancel ${pastExpiry.length === 1 ? 'it' : 'them'}.` },
+            docsMissing.length > 0 && { label: `${docsMissing.length} expiring within 30 days with documents still missing`, action: 'Show', onClick: () => setShow('expiring') },
+            expiring.length - pastExpiry.length > 0 && { label: `${expiring.length - pastExpiry.length} expiring in the next 30 days`, action: 'Show', onClick: () => setShow('expiring') }
+          ]} />
+          <div className={styles.statRow}>
+            <Stat label="Open" value={open.length} />
+            <Stat label="Expiring in 30 days" value={expiring.length} tone={expiring.length ? 'warn' : 'good'} />
+            <Stat label="Margin held by banks" value={money(marginHeld)} />
           </div>
+          <div className={styles.toolbar}>
+            <SearchBox value={search} onChange={setSearch} label="Search letters" placeholder="Number, bank, counterparty or order" />
+            <Segmented label="Show" value={show} onChange={setShow} options={[
+              { value: 'open', label: `Open ${open.length}` },
+              { value: 'expiring', label: `Expiring ${expiring.length}` },
+              { value: 'closed', label: `Closed ${letters.length - open.length}` },
+              { value: 'all', label: `All ${letters.length}` }
+            ]} />
+          </div>
+          {shown.length === 0 ? (
+            <div className="card"><EmptyState compact icon="search" title="No letters match" line="Try another word or filter." action={{ label: 'Clear filters', onClick: () => { setSearch(''); setShow('all'); } }} /></div>
+          ) : (
           <div className="card table-wrap">
             <table>
-              <thead><tr><th>LC</th><th>Bank</th><th>Order</th><th className="num">Amount</th><th>Expiry</th><th>Documents</th><th>Margin</th><th>Status</th><th /></tr></thead>
+              <thead><tr><th>LC</th><th className={styles.hideSm}>Bank</th><th className={styles.hideMd}>Order</th><th className="num">Amount</th><th>Expiry</th><th className={styles.hideSm}>Documents</th><th className={styles.hideMd}>Margin</th><th className={styles.hideSm}>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
-                {data.letters.map((l: any) => (
+                {shown.map((l: any) => (
                   <tr key={l.id}>
                     <td>#{l.number} <span className="muted small">{l.direction === 'import' ? 'Import' : 'Export'}{l.counterparty ? ` · ${l.counterparty}` : ''}</span></td>
-                    <td>{l.bank}{l.bank_ref && <span className="muted small" style={{ display: 'block' }}>{l.bank_ref}</span>}</td>
-                    <td>{l.po_number || (l.order_number ? `Order #${l.order_number}` : <span className="muted">None</span>)}</td>
+                    <td className={styles.hideSm}>{l.bank}{l.bank_ref && <span className="muted small" style={{ display: 'block' }}>{l.bank_ref}</span>}</td>
+                    <td className={styles.hideMd}>{l.po_number || (l.order_number ? `Order #${l.order_number}` : <span className="muted">None</span>)}</td>
                     <td className="num">{money(l.amount, l.currency)}</td>
                     <td>{formatDate(l.expiry_date)} {['open', 'presented'].includes(l.status) && (
                       <span className={`badge ${l.days_left < 0 ? 'danger' : l.days_left <= 30 ? 'warn' : ''}`}>{l.days_left < 0 ? 'Past expiry' : `${l.days_left} days`}</span>)}</td>
-                    <td>
+                    <td className={styles.hideSm}>
                       <details>
                         <summary>{l.docs_done} of {l.docs_total} ready</summary>
                         {l.documents.map((d: any, i: number) => (
                           <label key={i} className="small" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                            <input type="checkbox" style={{ width: 'auto' }} checked={d.done} disabled={l.status !== 'open'}
+                            <input type="checkbox" style={{ width: 20, height: 20 }} checked={d.done} disabled={l.status !== 'open' || working}
                               onChange={() => act('lc_toggle_document', { p_id: l.id, p_index: i }, d.done ? 'Unticked' : 'Ticked off')} />{d.name}
                           </label>
                         ))}
                       </details>
                     </td>
-                    <td>{Number(l.margin_pct) ? `${l.margin_pct}%` : 'None'}{l.margin_posted && <span className="muted small" style={{ display: 'block' }}>{money(l.margin_amount)} {l.margin_released ? 'released' : 'held'}</span>}</td>
-                    <td><span className="badge">{STATUS[l.status]}</span></td>
+                    <td className={styles.hideMd}>{Number(l.margin_pct) ? `${l.margin_pct}%` : 'None'}{l.margin_posted && <span className="muted small" style={{ display: 'block' }}>{money(l.margin_amount)} {l.margin_released ? 'released' : 'held'}</span>}</td>
+                    <td className={styles.hideSm}><span className="badge">{STATUS[l.status]}</span></td>
                     <td className="wrap">
                       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                        <button className="small" onClick={() => setEditing(l)}>Edit</button>
-                        {l.status === 'open' && <button className="small" onClick={() => act('lc_set_status', { p_id: l.id, p_status: 'presented' }, 'Marked as presented to the bank')}>Present</button>}
-                        {l.status === 'presented' && <button className="small" onClick={() => act('lc_set_status', { p_id: l.id, p_status: 'settled' }, 'Marked as settled')}>Settled</button>}
-                        {data.can_post && Number(l.margin_pct) > 0 && !l.margin_posted && <button className="small" onClick={() => setMargin({ lc: l, release: false })}>Post margin</button>}
-                        {data.can_post && l.margin_posted && !l.margin_released && <button className="small" onClick={() => setMargin({ lc: l, release: true })}>Release margin</button>}
+                        <button type="button" className="small" aria-label={`Edit LC ${l.number}`} onClick={() => setEditing(l)}>Edit</button>
+                        {l.status === 'open' && <button type="button" className="small" disabled={working} aria-label={`Mark LC ${l.number} presented`} onClick={() => act('lc_set_status', { p_id: l.id, p_status: 'presented' }, 'Marked as presented to the bank', `Mark LC ${l.number} as presented to the bank? The document checklist locks.`)}>Present</button>}
+                        {l.status === 'presented' && <button type="button" className="small" disabled={working} aria-label={`Mark LC ${l.number} settled`} onClick={() => act('lc_set_status', { p_id: l.id, p_status: 'settled' }, 'Marked as settled', `Mark LC ${l.number} as settled? It closes.`)}>Settled</button>}
+                        {data.can_post && Number(l.margin_pct) > 0 && !l.margin_posted && <button type="button" className="small" onClick={() => setMargin({ lc: l, release: false })}>Post margin</button>}
+                        {data.can_post && l.margin_posted && !l.margin_released && <button type="button" className="small" onClick={() => setMargin({ lc: l, release: true })}>Release margin</button>}
                       </div>
                     </td>
                   </tr>
@@ -88,6 +125,7 @@ function LcApp() {
               </tbody>
             </table>
           </div>
+          )}
         </>
       )}
       {editing && data && <LcForm lc={editing} data={data} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); reload(); }} />}

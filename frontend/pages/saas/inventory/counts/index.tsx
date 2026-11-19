@@ -4,7 +4,9 @@ import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
-import InventoryNav from '@/components/InventoryNav';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import styles from '@/styles/inventory.module.css';
@@ -21,8 +23,11 @@ function CountsApp() {
   const [categories, setCategories] = useState<any[]>([]);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
+  const [status, setStatus] = useState<'all' | 'open' | 'applied' | 'cancelled'>('all');
 
-  useEffect(() => {
+  const load = () => {
+    setError('');
     Promise.all([
       api.get('/api/inventory/counts'),
       api.get('/api/inventory/locations'),
@@ -35,27 +40,68 @@ function CountsApp() {
       })
       .catch((err) => {
         setError(err.message);
-        setCounts([]);
+        setCounts((prev) => prev || []);
       });
-  }, []);
+  };
+  useEffect(() => { load(); }, []);
+
+  const all = counts || [];
+  const tally = (st: string) => all.filter((row) => row.status === st).length;
+  const open = all.filter((row) => row.status === 'open');
+  const stalled = open.filter((row) => Number(row.counted) < Number(row.lines));
+  const ready = open.filter((row) => Number(row.lines) > 0 && Number(row.counted) >= Number(row.lines));
+  const q = search.trim().toLowerCase();
+  const visible = all.filter((row) => (status === 'all' || row.status === status)
+    && (!q || `count ${row.number} ${row.location?.name || ''} ${row.category?.name || 'all items'} ${row.note || ''}`.toLowerCase().includes(q)));
+  const netChange = all.filter((row) => row.status === 'applied').reduce((sum, row) => sum + Number(row.value_change || 0), 0);
+  const filtered = Boolean(q) || status !== 'all';
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <div className="page-head">
         <div>
           <h1>Stock counts</h1>
           <p className="muted">Scan the shelves, then set stock to what is really there in one go.</p>
         </div>
-        <button className="primary" onClick={() => setStarting(true)}>Start a count</button>
+        <button type="button" className="primary" onClick={() => setStarting(true)}>Start a count</button>
       </div>
       <InventoryNav />
       <p className="muted small">
         Count what's really on the shelves, then apply the count: every counted item is set to what you found, in one go, and the
         difference in value goes to Stock Adjustments. Items you leave blank aren't changed.
       </p>
-      <ErrorNotice message={error} />
+      <ErrorNotice title="Could not load counts" message={error} onRetry={load} />
+      <p className="sr-only" role="status" aria-live="polite">{counts ? `${visible.length} ${visible.length === 1 ? 'count' : 'counts'} shown` : 'Loading counts'}</p>
 
-      {!counts ? <SkeletonTable rows={4} columns={6} /> : counts.length === 0 ? (
+      {counts && all.length > 0 && (
+        <>
+          <Attention clear="No count is waiting on you." points={[
+            ready.length > 0 && { label: `${ready.length} fully counted and ready to apply`, action: 'Show', onClick: () => setStatus('open') },
+            stalled.length > 0 && { label: `${stalled.length} still counting, ${stalled.reduce((n, r) => n + Number(r.lines) - Number(r.counted), 0)} items left`, action: 'Show', onClick: () => setStatus('open') }
+          ]} />
+          <div className={styles.statRow}>
+            <Stat label="Open counts" value={open.length} tone={open.length ? 'warn' : 'good'} note={open.length ? 'Finish and apply them' : 'Nothing in progress'} />
+            <Stat label="Applied" value={tally('applied')} note="Counts that set stock" />
+            <Stat label="Net value change" value={money(netChange)} tone={netChange < 0 ? 'bad' : undefined} note="From applied counts, to Stock Adjustments" />
+          </div>
+          <div className={styles.toolbar}>
+            <SearchBox value={search} onChange={setSearch} label="Search counts" placeholder="Number, place, category or note" />
+            <Segmented label="Status" value={status} onChange={setStatus} options={[
+              { value: 'all', label: `All ${all.length}` },
+              { value: 'open', label: `Counting ${tally('open')}` },
+              { value: 'applied', label: `Applied ${tally('applied')}` },
+              { value: 'cancelled', label: `Cancelled ${tally('cancelled')}` }
+            ]} />
+          </div>
+        </>
+      )}
+
+      {!counts ? <SkeletonTable rows={4} columns={6} /> : all.length > 0 && visible.length === 0 ? (
+        <div className="card">
+          <EmptyState compact icon="search" title="No counts match" line="Try another word or status."
+            action={filtered ? { label: 'Clear filters', onClick: () => { setSearch(''); setStatus('all'); } } : undefined} />
+        </div>
+      ) : all.length === 0 ? (
         <div className="card">
           <EmptyState icon="inventory" title="No counts yet" line="Start one for a shelf, a category or the whole warehouse. Scanning makes it quick."
             action={{ label: 'Start a count', onClick: () => setStarting(true) }} />
@@ -63,24 +109,24 @@ function CountsApp() {
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Count</th><th>Started</th><th>Where</th><th>Category</th><th>Status</th><th>Counted</th><th className="num">Value change</th></tr></thead>
+            <thead><tr><th>Count</th><th className={styles.hideSm}>Started</th><th>Where</th><th className={styles.hideMd}>Category</th><th>Status</th><th className={styles.hideSm}>Counted</th><th className={`num ${styles.hideSm}`}>Value change</th></tr></thead>
             <tbody>
-              {counts.map((row) => {
+              {visible.map((row) => {
                 const share = Number(row.lines) ? Math.round((Number(row.counted) / Number(row.lines)) * 100) : 0;
                 return (
                   <tr key={row.id}>
                     <td><Link href={`/saas/inventory/counts/${row.id}`}><strong>Count {row.number}</strong></Link></td>
-                    <td>{formatDate(row.created_at)}</td>
+                    <td className={styles.hideSm}>{formatDate(row.created_at)}</td>
                     <td>{row.location?.name}</td>
-                    <td>{row.category?.name || 'All items'}</td>
+                    <td className={styles.hideMd}>{row.category?.name || 'All items'}</td>
                     <td><span className={`badge ${row.status === 'applied' ? 'applied' : row.status === 'open' ? 'pending' : 'cancelled'}`}>{row.status === 'open' ? 'Counting' : row.status === 'applied' ? 'Applied' : 'Cancelled'}</span></td>
-                    <td>
+                    <td className={styles.hideSm}>
                       <div className={styles.progress} style={{ minWidth: 120 }}>
                         <div className={styles.progressTop}><span>{row.counted} of {row.lines}</span><span className="muted">{share}%</span></div>
-                        <div className={styles.progressTrack} style={{ height: 6 }}><span className={share === 100 ? styles.full : ''} style={{ width: `${share}%` }} /></div>
+                        <div className={styles.progressTrack} style={{ height: 6 }} role="progressbar" aria-label={`Count ${row.number} progress`} aria-valuenow={share} aria-valuemin={0} aria-valuemax={100}><span className={share === 100 ? styles.full : ''} style={{ width: `${share}%` }} /></div>
                       </div>
                     </td>
-                    <td className="num">{row.value_change === null ? '—' : money(row.value_change)}</td>
+                    <td className={`num ${styles.hideSm}`}>{row.value_change === null ? '—' : money(row.value_change)}</td>
                   </tr>
                 );
               })}
@@ -133,7 +179,7 @@ function StartForm({ places, categories, onClose }: { places: any[]; categories:
         </div>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy} className="primary">Start</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{busy ? 'Starting…' : 'Start'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

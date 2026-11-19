@@ -3,7 +3,11 @@ import { FormEvent, useMemo, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
-import InventoryNav from '@/components/InventoryNav';
+import ErrorNotice from '@/components/ErrorNotice';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
 import { inv, useRpc } from '@/components/RetailKit';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -24,14 +28,36 @@ function SerialsApp() {
   const [tracking, setTracking] = useState<any>(null);
   const tracked = (data?.items || []).filter((i: any) => i.tracked);
   const untracked = (data?.items || []).filter((i: any) => !i.tracked);
+  const [search, setSearch] = useState('');
+  const [show, setShow] = useState<'all' | 'gap'>('all');
+  const gapOf = (item: any) => Number(item.quantity) - Number(item.in_stock);
+  const gaps = tracked.filter((item: any) => gapOf(item) > 0);
+  const q = search.trim().toLowerCase();
+  const shown = tracked.filter((item: any) => (show === 'all' || gapOf(item) > 0) && (!q || `${item.name} ${item.sku || ''}`.toLowerCase().includes(q)));
+  const withSerials = tracked.reduce((n: number, item: any) => n + Number(item.in_stock || 0), 0);
+  const sold = tracked.reduce((n: number, item: any) => n + Number(item.sold || 0), 0);
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <PageHead title="Serial numbers" line="Track every unit by its serial or IMEI: record serials when stock arrives, pick the exact unit when you sell, and see where any unit has been.">
-        <button className="primary" onClick={() => setSelling(true)} disabled={!data?.available?.length}>Sell by serial</button>
+        <button type="button" className="primary" onClick={() => setSelling(true)} disabled={!data?.available?.length}>Sell by serial</button>
       </PageHead>
       <InventoryNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title="Could not load serial numbers" message={error} onRetry={reload} />
+      <p className="sr-only" role="status" aria-live="polite">{data ? `${shown.length} tracked ${shown.length === 1 ? 'item' : 'items'} shown` : 'Loading'}</p>
+
+      {data && tracked.length > 0 && (
+        <>
+          <Attention clear="Every unit on the shelf has a serial number." points={[
+            gaps.length > 0 && { label: `${gaps.reduce((n: number, item: any) => n + gapOf(item), 0)} units across ${gaps.length} ${gaps.length === 1 ? 'item' : 'items'} have no serial yet, so they cannot be sold by serial`, action: 'Show', onClick: () => setShow('gap') }
+          ]} />
+          <div className={styles.statRow}>
+            <Stat label="Units with serials" value={withSerials} note="In stock now" />
+            <Stat label="Sold by serial" value={sold} />
+            <Stat label="Missing serials" value={gaps.reduce((n: number, item: any) => n + gapOf(item), 0)} tone={gaps.length ? 'warn' : 'good'} note={`${tracked.length} items tracked`} />
+          </div>
+        </>
+      )}
 
       <Lookup />
 
@@ -41,22 +67,33 @@ function SerialsApp() {
           {tracked.length === 0 ? (
             <EmptyState compact icon="inventory" title="No items are serial-tracked yet" line="Turn it on for phones, laptops, appliances or anything you sell one unit at a time." />
           ) : (
+            <>
+            <div className={styles.toolbar} style={{ marginBottom: 'var(--s-3)' }}>
+              <SearchBox value={search} onChange={setSearch} label="Search tracked items" placeholder="Name or SKU" />
+              <Segmented label="Show" value={show} onChange={setShow} options={[
+                { value: 'all', label: `All ${tracked.length}` },
+                { value: 'gap', label: `Missing serials ${gaps.length}` }
+              ]} />
+            </div>
+            {shown.length === 0 ? (
+              <EmptyState compact icon="search" title="No items match" line="Try another name or filter." action={{ label: 'Clear filters', onClick: () => { setSearch(''); setShow('all'); } }} />
+            ) : (
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Item</th><th className="num">On hand</th><th className="num">With serials</th><th className="num">Sold</th><th>Warranty</th><th /></tr></thead>
+                <thead><tr><th>Item</th><th className={`num ${styles.hideSm}`}>On hand</th><th className="num">With serials</th><th className={`num ${styles.hideSm}`}>Sold</th><th className={styles.hideMd}>Warranty</th><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>
-                  {tracked.map((item: any) => {
+                  {shown.map((item: any) => {
                     const gap = Number(item.quantity) - Number(item.in_stock);
                     return (
                       <tr key={item.id}>
                         <td className="wrap">{item.name}<span className="muted small"> {item.sku}</span></td>
-                        <td className="num">{item.quantity}</td>
+                        <td className={`num ${styles.hideSm}`}>{item.quantity}</td>
                         <td className="num">{item.in_stock}{gap > 0 && <span className="badge due" style={{ marginLeft: 6 }}>{gap} without</span>}</td>
-                        <td className="num">{item.sold}</td>
-                        <td>{item.warranty_months ? `${item.warranty_months} months` : 'None'}</td>
+                        <td className={`num ${styles.hideSm}`}>{item.sold}</td>
+                        <td className={styles.hideMd}>{item.warranty_months ? `${item.warranty_months} months` : 'None'}</td>
                         <td className="num">
-                          <button className="small" onClick={() => setReceiving(item)}>Add serials</button>{' '}
-                          <button className="small ghost" onClick={() => setTracking(item)}>Settings</button>
+                          <button type="button" className="small" aria-label={`Add serials for ${item.name}`} onClick={() => setReceiving(item)}>Add serials</button>{' '}
+                          <button type="button" className="small ghost" aria-label={`Serial settings for ${item.name}`} onClick={() => setTracking(item)}>Settings</button>
                         </td>
                       </tr>
                     );
@@ -64,6 +101,8 @@ function SerialsApp() {
                 </tbody>
               </table>
             </div>
+            )}
+            </>
           )}
           {untracked.length > 0 && (
             <p className="small" style={{ marginBottom: 0 }}>
@@ -102,10 +141,12 @@ function Lookup() {
   return (
     <section className="card">
       <form onSubmit={search} style={{ display: 'flex', gap: 'var(--s-2)', flexWrap: 'wrap' }}>
-        <input aria-label="Serial or IMEI" placeholder="Look up a serial or IMEI" value={q} onChange={(e) => setQ(e.target.value)} style={{ flex: 1, minWidth: 200 }} />
-        <button className="primary" disabled={busy || q.trim().length < 2}>Look up</button>
+        <label style={{ flex: 1, minWidth: 200 }}>Look up a serial or IMEI
+          <input type="search" placeholder="At least 2 characters" value={q} onChange={(e) => setQ(e.target.value)} />
+        </label>
+        <button disabled={busy || q.trim().length < 2} aria-busy={busy || undefined} style={{ alignSelf: 'flex-end' }}>{busy ? 'Looking…' : 'Look up'}</button>
       </form>
-      {rows && rows.length === 0 && <p className="muted small">No unit has that serial.</p>}
+      <div role="status" aria-live="polite">{rows && rows.length === 0 && <p className="muted small">No unit has that serial.</p>}{rows && rows.length > 0 && <span className="sr-only">{rows.length} found</span>}</div>
       {rows && rows.map((s) => (
         <div key={s.id} style={{ marginTop: 'var(--s-3)' }}>
           <h3 style={{ margin: '0 0 4px' }}>{s.serial} <span className={`badge ${s.status === 'sold' ? 'paid' : 'draft'}`}>{STATUS[s.status] || s.status}</span></h3>

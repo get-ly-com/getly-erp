@@ -2,7 +2,11 @@ import { FormEvent, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
-import InventoryNav from '@/components/InventoryNav';
+import ErrorNotice from '@/components/ErrorNotice';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
 import { inv, useRpc } from '@/components/RetailKit';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -22,36 +26,62 @@ function CommodityApp() {
   const [issuing, setIssuing] = useState(false);
   const [pledging, setPledging] = useState<any>(null);
 
-  const act = async (id: string, action: string, done: string) => {
+  const [working, setWorking] = useState('');
+  const [search, setSearch] = useState('');
+  const [show, setShow] = useState<'store' | 'pledged' | 'delivered' | 'all'>('store');
+  const receipts: any[] = data?.receipts || [];
+  const inStore = receipts.filter((w) => w.status === 'issued');
+  const pledged = inStore.filter((w) => w.pledge_status === 'pledged');
+  const q = search.trim().toLowerCase();
+  const shown = receipts.filter((w) => (show === 'all' || (show === 'store' ? w.status === 'issued' : show === 'pledged' ? w.status === 'issued' && w.pledge_status === 'pledged' : w.status === 'delivered'))
+    && (!q || `wr-${w.number} ${w.lot_ref} ${w.item} ${w.depositor || ''} ${w.pledgee || ''}`.toLowerCase().includes(q)));
+  const netInStore = inStore.reduce((n, w) => n + Number(w.net_kg || 0), 0);
+  const noTable = (data?.tables || []).length === 0;
+
+  const act = async (id: string, action: string, done: string, ask?: string) => {
+    if (ask && !window.confirm(ask)) return;
+    setWorking(id);
     try {
       await inv('warehouse_receipt_action', { p_id: id, p_action: action });
       toast.success(done);
       reload();
     } catch (err: any) {
       toast.error('That didn’t save', { detail: err.message });
+    } finally {
+      setWorking('');
     }
   };
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <PageHead title="Warehouse receipts" line="Weigh each lot in, adjust weight and price for moisture and grade from your table, and issue a receipt that can be pledged to a bank.">
-        <button className="primary" disabled={!data} onClick={() => setIssuing(true)}>Issue a receipt</button>
-        <button onClick={() => setTable({})}>New quality table</button>
+        <button type="button" className="primary" disabled={!data} onClick={() => setIssuing(true)}>Issue a receipt</button>
+        <button type="button" onClick={() => setTable({})}>New quality table</button>
       </PageHead>
       <InventoryNav />
-      {error && <p className="error">{error}</p>}
+      <ErrorNotice title="Could not load warehouse receipts" message={error} onRetry={reload} />
+      <p className="sr-only" role="status" aria-live="polite">{data ? `${shown.length} ${shown.length === 1 ? 'receipt' : 'receipts'} shown` : 'Loading receipts'}</p>
       {!data ? <SkeletonTable rows={4} columns={6} /> : (
         <>
+          <Attention clear="Nothing pledged and a quality table is set up." points={[
+            pledged.length > 0 && { label: `${pledged.length} ${pledged.length === 1 ? 'receipt is' : 'receipts are'} pledged to a bank, ${money(pledged.reduce((n, w) => n + Number(w.pledge_amount || 0), 0))} in all. Release before delivering out.`, action: 'Show', onClick: () => setShow('pledged') },
+            noTable && { label: 'No quality table yet, so receipts are issued without moisture or grade adjustments', action: 'New table', onClick: () => setTable({}) }
+          ]} />
+          <div className={styles.statRow}>
+            <Stat label="Net weight in store" value={`${netInStore.toLocaleString()} kg`} note={`${inStore.length} ${inStore.length === 1 ? 'receipt' : 'receipts'}`} />
+            <Stat label="Pledged" value={pledged.length} tone={pledged.length ? 'warn' : undefined} note={money(pledged.reduce((n, w) => n + Number(w.pledge_amount || 0), 0))} />
+            <Stat label="Delivered out" value={receipts.filter((w) => w.status === 'delivered').length} />
+          </div>
           <section className="card">
             <h2 style={{ marginTop: 0 }}>Quality tables</h2>
-            {data.tables.length === 0 ? <p className="muted">No tables yet. A table says how much weight and price to take off for each moisture band and grade.</p> : (
+            {data.tables.length === 0 ? <EmptyState compact icon="inventory" title="No quality tables yet" line="A table says how much weight and price to take off for each moisture band and grade." action={{ label: 'New quality table', onClick: () => setTable({}) }} /> : (
               <div className="table-wrap"><table>
-                <thead><tr><th>Table</th><th>Base moisture</th><th>Moisture bands</th><th>Grades</th><th /></tr></thead>
+                <thead><tr><th>Table</th><th className={styles.hideSm}>Base moisture</th><th className={styles.hideSm}>Moisture bands</th><th className={styles.hideMd}>Grades</th><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>{data.tables.map((t: any) => (
-                  <tr key={t.id}><td>{t.name}</td><td>{Number(t.base_moisture)}%</td>
-                    <td className="wrap small">{t.moisture_bands.map((b: any) => `${b.from}–${b.to}%: −${b.weight_pct || 0}% kg${Number(b.price_pct) ? `, ${b.price_pct}% price` : ''}`).join('; ') || 'None'}</td>
-                    <td className="wrap small">{t.grades.map((g: any) => `${g.grade}: ${Number(g.weight_pct) ? `−${g.weight_pct}% kg, ` : ''}${g.price_pct || 0}% price`).join('; ') || 'None'}</td>
-                    <td><button className="small" onClick={() => setTable(t)}>Edit</button></td></tr>
+                  <tr key={t.id}><td>{t.name}</td><td className={styles.hideSm}>{Number(t.base_moisture)}%</td>
+                    <td className={`wrap small ${styles.hideSm}`}>{t.moisture_bands.map((b: any) => `${b.from}–${b.to}%: −${b.weight_pct || 0}% kg${Number(b.price_pct) ? `, ${b.price_pct}% price` : ''}`).join('; ') || 'None'}</td>
+                    <td className={`wrap small ${styles.hideMd}`}>{t.grades.map((g: any) => `${g.grade}: ${Number(g.weight_pct) ? `−${g.weight_pct}% kg, ` : ''}${g.price_pct || 0}% price`).join('; ') || 'None'}</td>
+                    <td><button type="button" className="small" aria-label={`Edit table ${t.name}`} onClick={() => setTable(t)}>Edit</button></td></tr>
                 ))}</tbody>
               </table></div>
             )}
@@ -60,29 +90,44 @@ function CommodityApp() {
           {data.receipts.length === 0 ? (
             <EmptyState icon="inventory" title="No warehouse receipts yet" line="Issue one when a lot is weighed into store." action={{ label: 'Issue a receipt', onClick: () => setIssuing(true) }} />
           ) : (
+            <>
+            <div className={styles.toolbar}>
+              <SearchBox value={search} onChange={setSearch} label="Search receipts" placeholder="Receipt, lot, commodity, depositor or bank" />
+              <Segmented label="Show" value={show} onChange={setShow} options={[
+                { value: 'store', label: `In store ${inStore.length}` },
+                { value: 'pledged', label: `Pledged ${pledged.length}` },
+                { value: 'delivered', label: `Delivered ${receipts.filter((w) => w.status === 'delivered').length}` },
+                { value: 'all', label: `All ${receipts.length}` }
+              ]} />
+            </div>
+            {shown.length === 0 ? (
+              <div className="card"><EmptyState compact icon="search" title="No receipts match" line="Try another word or filter." action={{ label: 'Clear filters', onClick: () => { setSearch(''); setShow('all'); } }} /></div>
+            ) : (
             <div className="card table-wrap"><table>
-              <thead><tr><th>Receipt</th><th>Lot</th><th>Depositor</th><th className="num">Gross kg</th><th>Moisture / grade</th><th className="num">Net kg</th><th className="num">Price</th><th>Pledge</th><th>Status</th><th /></tr></thead>
-              <tbody>{data.receipts.map((w: any) => (
+              <thead><tr><th>Receipt</th><th className={styles.hideSm}>Lot</th><th className={styles.hideMd}>Depositor</th><th className={`num ${styles.hideMd}`}>Gross kg</th><th className={styles.hideMd}>Moisture / grade</th><th className="num">Net kg</th><th className={`num ${styles.hideSm}`}>Price</th><th>Pledge</th><th className={styles.hideSm}>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
+              <tbody>{shown.map((w: any) => (
                 <tr key={w.id}>
                   <td>WR-{w.number}<span className="muted small" style={{ display: 'block' }}>{formatDate(w.issued_on)}</span></td>
-                  <td>{w.lot_ref}<span className="muted small" style={{ display: 'block' }}>{w.item}{w.location ? ` · ${w.location}` : ''}</span></td>
-                  <td>{w.depositor || <span className="muted">Own stock</span>}</td>
-                  <td className="num">{Number(w.gross_kg).toLocaleString()}</td>
-                  <td>{w.moisture_pct != null ? `${Number(w.moisture_pct)}%` : '–'}{w.grade ? ` · ${w.grade}` : ''}{Number(w.weight_deduct_pct) ? <span className="muted small" style={{ display: 'block' }}>−{Number(w.weight_deduct_pct)}% kg</span> : null}</td>
+                  <td className={styles.hideSm}>{w.lot_ref}<span className="muted small" style={{ display: 'block' }}>{w.item}{w.location ? ` · ${w.location}` : ''}</span></td>
+                  <td className={styles.hideMd}>{w.depositor || <span className="muted">Own stock</span>}</td>
+                  <td className={`num ${styles.hideMd}`}>{Number(w.gross_kg).toLocaleString()}</td>
+                  <td className={styles.hideMd}>{w.moisture_pct != null ? `${Number(w.moisture_pct)}%` : '–'}{w.grade ? ` · ${w.grade}` : ''}{Number(w.weight_deduct_pct) ? <span className="muted small" style={{ display: 'block' }}>−{Number(w.weight_deduct_pct)}% kg</span> : null}</td>
                   <td className="num"><b>{Number(w.net_kg).toLocaleString()}</b></td>
-                  <td className="num">{w.adjusted_price != null ? money(w.adjusted_price) : '–'}{Number(w.price_adjust_pct) ? <span className="muted small" style={{ display: 'block' }}>{Number(w.price_adjust_pct) > 0 ? '+' : ''}{Number(w.price_adjust_pct)}% of {money(w.base_price)}</span> : null}</td>
+                  <td className={`num ${styles.hideSm}`}>{w.adjusted_price != null ? money(w.adjusted_price) : '–'}{Number(w.price_adjust_pct) ? <span className="muted small" style={{ display: 'block' }}>{Number(w.price_adjust_pct) > 0 ? '+' : ''}{Number(w.price_adjust_pct)}% of {money(w.base_price)}</span> : null}</td>
                   <td><span className={`badge ${w.pledge_status === 'pledged' ? 'warn' : ''}`}>{PLEDGE[w.pledge_status]}</span>
                     {w.pledgee && <span className="muted small" style={{ display: 'block' }}>{w.pledgee}{w.pledge_amount ? ` · ${money(w.pledge_amount)}` : ''}</span>}</td>
-                  <td>{w.status === 'issued' ? 'In store' : w.status === 'delivered' ? 'Delivered' : 'Cancelled'}</td>
+                  <td className={styles.hideSm}>{w.status === 'issued' ? 'In store' : w.status === 'delivered' ? 'Delivered' : 'Cancelled'}</td>
                   <td className="wrap"><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                    {w.status === 'issued' && w.pledge_status !== 'pledged' && <button className="small" onClick={() => setPledging(w)}>Pledge</button>}
-                    {w.status === 'issued' && w.pledge_status === 'pledged' && <button className="small" onClick={() => act(w.id, 'release', 'Pledge released')}>Release pledge</button>}
-                    {w.status === 'issued' && w.pledge_status !== 'pledged' && <button className="small" onClick={() => act(w.id, 'deliver', 'Marked as delivered out')}>Delivered</button>}
-                    <button className="small" onClick={() => printReceipt(w)}>Print</button>
+                    {w.status === 'issued' && w.pledge_status !== 'pledged' && <button type="button" className="small" aria-label={`Pledge WR-${w.number}`} onClick={() => setPledging(w)}>Pledge</button>}
+                    {w.status === 'issued' && w.pledge_status === 'pledged' && <button type="button" className="small" disabled={working === w.id} aria-label={`Release pledge on WR-${w.number}`} onClick={() => act(w.id, 'release', 'Pledge released', `Release the pledge on WR-${w.number}${w.pledgee ? ` to ${w.pledgee}` : ''}? Do this only once the bank has agreed.`)}>{working === w.id ? 'Saving…' : 'Release pledge'}</button>}
+                    {w.status === 'issued' && w.pledge_status !== 'pledged' && <button type="button" className="small" disabled={working === w.id} aria-label={`Mark WR-${w.number} delivered`} onClick={() => act(w.id, 'deliver', 'Marked as delivered out', `Mark WR-${w.number} as delivered out of store? The receipt closes.`)}>{working === w.id ? 'Saving…' : 'Delivered'}</button>}
+                    <button type="button" className="small ghost" aria-label={`Print WR-${w.number}`} onClick={() => printReceipt(w)}>Print</button>
                   </div></td>
                 </tr>
               ))}</tbody>
             </table></div>
+            )}
+            </>
           )}
         </>
       )}

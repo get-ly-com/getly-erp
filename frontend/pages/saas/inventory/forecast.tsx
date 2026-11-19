@@ -5,7 +5,10 @@ import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
-import InventoryNav from '@/components/InventoryNav';
+import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
 import { call, monthName, ops, qty, useProcure } from '@/components/OpsKit';
 import { DemandChart, ForecastMaths, SeasonBars, Sparkline, StockMaths } from '@/components/PlanMaths';
@@ -24,16 +27,47 @@ function ForecastApp() {
   const items: any[] = data?.items || [];
   const open = items.find((item) => item.item_id === openId);
   const months = items[0]?.forecast?.slice(0, 3) || [];
+  const [search, setSearch] = useState('');
+  const [method, setMethod] = useState<'all' | 'seasonal' | 'average' | 'none'>('all');
+  const kind = (item: any) => (item.status === 'no_history' ? 'none' : item.seasonal ? 'seasonal' : 'average');
+  const q = search.trim().toLowerCase();
+  const shown = items.filter((item) => (method === 'all' || kind(item) === method) && (!q || `${item.name} ${item.sku || ''}`.toLowerCase().includes(q)));
+  const tally = (k: string) => items.filter((item) => kind(item) === k).length;
+  const toOrder = items.filter((item) => item.suggested > 0).length;
+  const nextMonth = items.reduce((sum, item) => sum + Number(item.forecast?.[0]?.quantity || 0), 0);
 
   return (
-    <div className="stack">
+    <div className={`stack ${styles.screen}`}>
       <PageHead title="Demand forecast" line="What each item is likely to sell in the coming months, learned from what it sold before.">
-        <button onClick={() => setImporting(true)}>Import past sales</button>
+        <button type="button" onClick={() => setImporting(true)}>Import past sales</button>
         <Link className="button primary" href="/saas/inventory/replenishment">Replenishment plan</Link>
       </PageHead>
       <InventoryNav />
-      <ErrorNotice message={error} />
-      <p className="sr-only" role="status" aria-live="polite">{items.length} {items.length === 1 ? 'item' : 'items'} shown</p>
+      <ErrorNotice title="Could not load the forecast" message={error} onRetry={reload} />
+      <p className="sr-only" role="status" aria-live="polite">{data ? `${shown.length} ${shown.length === 1 ? 'item' : 'items'} shown` : 'Loading the forecast'}</p>
+
+      {data && items.length > 0 && (
+        <>
+          <Attention clear="Every item has sales history and nothing needs ordering." points={[
+            toOrder > 0 && { label: `${toOrder} ${toOrder === 1 ? 'item is' : 'items are'} forecast to run short`, action: 'Open the plan', href: '/saas/inventory/replenishment' },
+            tally('none') > 0 && { label: `${tally('none')} with no sales yet, so no forecast. Import past sales to fill the gap.`, action: 'Import', onClick: () => setImporting(true) }
+          ]} />
+          <div className={styles.statRow}>
+            <Stat label={months[0] ? `Forecast for ${monthName(months[0].month)}` : 'Forecast next month'} value={`${qty(Math.round(nextMonth))} units`} note={`Across ${items.length} items`} />
+            <Stat label="Seasonal items" value={tally('seasonal')} note="Two full years of history" />
+            <Stat label="To order" value={toOrder} tone={toOrder ? 'warn' : 'good'} note="At or under the reorder point" href="/saas/inventory/replenishment" />
+          </div>
+          <div className={styles.toolbar}>
+            <SearchBox value={search} onChange={setSearch} label="Search items" placeholder="Name or SKU" />
+            <Segmented label="Method" value={method} onChange={setMethod} options={[
+              { value: 'all', label: `All ${items.length}` },
+              { value: 'seasonal', label: `Seasonal ${tally('seasonal')}` },
+              { value: 'average', label: `Average ${tally('average')}` },
+              { value: 'none', label: `No sales ${tally('none')}` }
+            ]} />
+          </div>
+        </>
+      )}
 
       <div className={ops.callout}>
         <p><strong>How it works.</strong> Monthly sales come from your sent invoices, plus any past sales you imported. With two full years, each calendar month gets a
@@ -44,27 +78,29 @@ function ForecastApp() {
 
       {!data ? <SkeletonTable rows={6} columns={6} /> : items.length === 0 ? (
         <div className="card"><EmptyState icon="item" title="No items yet" line="Add stock items and send invoices for them, and forecasts appear here." action={{ label: 'Add an item', href: '/saas/inventory?new=1' }} /></div>
+      ) : shown.length === 0 ? (
+        <div className="card"><EmptyState compact icon="search" title="No items match" line="Try another name or method." action={{ label: 'Clear filters', onClick: () => { setSearch(''); setMethod('all'); } }} /></div>
       ) : (
         <div className={`card table-wrap ${ops.clickRow}`}>
           <table>
             <thead>
               <tr>
-                <th>Item</th><th>Last 12 months, then next 3</th>
-                {months.map((m: any) => <th key={m.month} className="num">{monthName(m.month)}</th>)}
-                <th>Method</th><th className="num">Variability</th>
+                <th>Item</th><th className={styles.hideSm}>Last 12 months, then next 3</th>
+                {months.map((m: any, i: number) => <th key={m.month} className={`num ${i ? styles.hideSm : ''}`}>{monthName(m.month)}</th>)}
+                <th className={styles.hideSm}>Method</th><th className={`num ${styles.hideMd}`}>Variability</th>
               </tr>
             </thead>
             <tbody>
-              {items.map((item) => (
-                <tr key={item.item_id} tabIndex={0} onClick={() => setOpenId(item.item_id)} onKeyDown={(e) => e.key === 'Enter' && setOpenId(item.item_id)}>
+              {shown.map((item) => (
+                <tr key={item.item_id} tabIndex={0} aria-label={`Open forecast for ${item.name}`} onClick={() => setOpenId(item.item_id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenId(item.item_id); } }}>
                   <td className="wrap"><span className={ops.title}>{item.name}</span><span className={ops.sub}>{item.sku}</span></td>
-                  <td><Sparkline plan={item} /></td>
-                  {months.map((_: any, i: number) => <td key={i} className="num">{item.forecast[i] ? qty(Math.round(Number(item.forecast[i].quantity))) : ''} <span className="muted small">{i === 0 ? item.unit : ''}</span></td>)}
-                  <td>
+                  <td className={styles.hideSm}><Sparkline plan={item} /></td>
+                  {months.map((_: any, i: number) => <td key={i} className={`num ${i ? styles.hideSm : ''}`}>{item.forecast[i] ? qty(Math.round(Number(item.forecast[i].quantity))) : ''} <span className="muted small">{i === 0 ? item.unit : ''}</span></td>)}
+                  <td className={styles.hideSm}>
                     {item.status === 'no_history' ? <span className="badge inactive">No sales yet</span>
                       : item.seasonal ? <span className="badge new">Seasonal</span> : <span className="badge draft">Moving average</span>}
                   </td>
-                  <td className="num">±{qty(Math.round(Number(item.sigma) * 10) / 10)}</td>
+                  <td className={`num ${styles.hideMd}`}>±{qty(Math.round(Number(item.sigma) * 10) / 10)}</td>
                 </tr>
               ))}
             </tbody>
@@ -133,7 +169,7 @@ function ImportForm({ onClose, onDone }: { onClose: () => void; onDone: (result:
         <p className="small">{rows.length} {rows.length === 1 ? 'row' : 'rows'} ready</p>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button className="primary" disabled={busy || rows.length === 0}>Import</button>
+          <button className="primary" disabled={busy || rows.length === 0} aria-busy={busy || undefined}>{busy ? 'Importing…' : 'Import'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
