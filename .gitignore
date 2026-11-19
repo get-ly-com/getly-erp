@@ -17,3 +17,6 @@ out/
 .cache/
 .vercel/
 .railway/
+
+# Demo sign-ins for the QA test company (never commit)
+demo-logins.local.md

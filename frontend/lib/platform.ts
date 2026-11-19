@@ -11,6 +11,8 @@ export type PlatformUser = {
 
 export const platformApi = {
   isAdmin: () => call<boolean>('platform_admin_me'),
+  // One-time sign-in link for the demo customer or supplier portal (QA test company only)
+  demoPortalLink: (kind: 'customer' | 'supplier') => call<string>('platform_demo_portal_link', { p_kind: kind }),
   overview: () => call('platform_overview'),
   traction: () => call('platform_traction'),
   users: (query: string, limit = 50, offset = 0) => call<{ total: number; rows: PlatformUser[] }>('platform_users', { p_query: query || null, p_limit: limit, p_offset: offset }),

@@ -119,6 +119,37 @@ function OverviewTab() {
           </div>
         </div>
       </div>
+      <DemoSignIns />
+    </div>
+  );
+}
+
+// Try every role in the QA test company. Staff sign in with the passwords kept in demo-logins.local.md;
+// customers and suppliers have no passwords, so a fresh one-time link opens their portal in a new tab.
+function DemoSignIns() {
+  const open = async (kind: 'customer' | 'supplier') => {
+    const tab = window.open('about:blank', '_blank');
+    try {
+      const path = await platformApi.demoPortalLink(kind);
+      if (tab) tab.location.href = path; else window.location.href = path;
+    } catch (err: any) {
+      tab?.close();
+      toast.error(err.message);
+    }
+  };
+  return (
+    <div className="card">
+      <h3 style={{ marginTop: 0 }}>Demo sign-ins</h3>
+      <p className="muted small">All inside “AI QA Tenant (TEST DATA)”. Staff passwords are in demo-logins.local.md on the build machine. Sign in to staff accounts in a private window so this session stays open.</p>
+      <ul className="small" style={{ margin: '8px 0 12px', paddingLeft: 18 }}>
+        <li><strong>demo-admin@get-ly.test</strong>: company admin</li>
+        <li><strong>demo-accountant@get-ly.test</strong>: accountant</li>
+        <li><strong>demo-employee@get-ly.test</strong>: employee on the Customer desk role</li>
+      </ul>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <button className="small" onClick={() => open('customer')}>Open customer portal</button>
+        <button className="small" onClick={() => open('supplier')}>Open supplier portal</button>
+      </div>
     </div>
   );
 }
