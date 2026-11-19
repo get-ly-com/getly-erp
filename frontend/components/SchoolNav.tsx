@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import navStyles from '@/styles/school.module.css';
 
 export const SECTIONS = [
   { name: 'Classes', path: '/saas/school' },
@@ -31,7 +32,7 @@ export default function SchoolNav() {
     : pathname.startsWith('/saas/school/report-card/') ? '/saas/school/report-cards'
     : pathname.startsWith('/saas/school/exam-card/') ? '/saas/school/exams' : pathname;
   return (
-    <nav className="subnav no-print" aria-label="School">
+    <nav className={`subnav no-print ${navStyles.nav}`} aria-label="School">
       {SECTIONS.map(({ name, path }) => (
         <Link key={path} href={path} className={current === path ? 'active' : ''} aria-current={current === path ? 'page' : undefined}>{name}</Link>
       ))}

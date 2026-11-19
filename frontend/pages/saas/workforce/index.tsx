@@ -216,12 +216,13 @@ function WorkforceApp() {
 
 function SpendBars({ title, items, currency }: { title: string; items: any[]; currency: string }) {
   const top = Math.max(...items.map((row) => Number(row.amount || 0)), 1);
+  const total = items.reduce((sum, row) => sum + Number(row.amount || 0), 0) || 1;
   return (
-    <div className={s.bars}>
+    <div className={s.bars} role="list" aria-label={title}>
       <strong style={{ fontSize: 'var(--text-sm)' }}>{title}</strong>
       {items.map((row) => (
-        <div key={row.name} className={s.bar}>
-          <div className={s.barTop}><span>{row.name}</span><span className="num">{money(row.amount, currency)}</span></div>
+        <div key={row.name} className={s.bar} role="listitem">
+          <div className={s.barTop}><span>{row.name}</span><span className="num">{money(row.amount, currency)} <span className="muted">· {Math.round((Number(row.amount || 0) / total) * 100)}%</span></span></div>
           <div className={s.barTrack} aria-hidden="true"><span style={{ width: `${(Number(row.amount) / top) * 100}%` }} /></div>
         </div>
       ))}

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import navStyles from '@/styles/hr.module.css';
 
 export const SECTIONS = [
   { name: 'People', path: '/saas/hr' },
@@ -33,9 +34,9 @@ export default function HrNav() {
   const { pathname } = useRouter();
   const current = sectionOf(pathname);
   return (
-    <nav className="subnav">
+    <nav className={`subnav ${navStyles.nav}`} aria-label="People">
       {SECTIONS.map(({ name, path }) => (
-        <Link key={path} href={path} className={current === path ? 'active' : ''}>{name}</Link>
+        <Link key={path} href={path} className={current === path ? 'active' : ''} aria-current={current === path ? 'page' : undefined}>{name}</Link>
       ))}
     </nav>
   );

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import navStyles from '@/styles/workforce.module.css';
 
 export const SECTIONS = [
   { name: 'Overview', path: '/saas/workforce' },
@@ -15,9 +16,9 @@ export default function WorkforceNav() {
   // A record's own page belongs to its list
   const current = pathname.endsWith('/[id]') ? pathname.replace('/[id]', '') : pathname;
   return (
-    <nav className="subnav" aria-label="Hiring">
+    <nav className={`subnav ${navStyles.nav}`} aria-label="Hiring">
       {SECTIONS.map(({ name, path }) => (
-        <Link key={path} href={path} className={current === path ? 'active' : ''}>{name}</Link>
+        <Link key={path} href={path} className={current === path ? 'active' : ''} aria-current={current === path ? 'page' : undefined}>{name}</Link>
       ))}
     </nav>
   );

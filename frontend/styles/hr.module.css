@@ -224,3 +224,25 @@
   .slip { border: 0; box-shadow: none; max-width: none; }
   .slipNet { background: none; }
 }
+
+/* Section nav: 44px touch targets on phones, clear keyboard focus */
+.nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px), (pointer: coarse) {
+  .nav { gap: var(--s-1); }
+  .nav a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: var(--s-3); }
+}
+
+/* Needs attention: what to act on next, tone shown by dot AND wording */
+.attention h2 { margin: 0 0 var(--s-3); font-size: var(--text-md); }
+.attention ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.attention li { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; min-height: 44px; }
+.attention li > span:nth-child(2) { flex: 1 1 200px; }
+.dot { width: 8px; height: 8px; border-radius: var(--r-full); background: var(--accent); flex: none; }
+.attention li[data-tone="warn"] .dot { background: var(--warn); }
+.attention li[data-tone="danger"] .dot { background: var(--danger); }
+.allClear { display: flex; gap: var(--s-2); align-items: center; margin: 0; color: var(--good); }
+.filterField { display: grid; gap: var(--s-1); }
+@media (max-width: 640px) {
+  .wide { display: none; }
+  .attention li .button, .attention li button { min-height: 44px; }
+}
