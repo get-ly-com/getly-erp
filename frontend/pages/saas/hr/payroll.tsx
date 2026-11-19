@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import styles from '@/styles/hr.module.css';
+import { BarChart } from '@/components/ui/DataViz';
 import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
@@ -58,7 +60,22 @@ function PayrollApp() {
           <button className="primary" onClick={() => setCreating(true)}>New pay run</button>
         </div>
       </div>
-      {error && <ErrorNotice message={error} />}
+      {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
+
+      {runs && runs.length > 1 && (() => {
+        const chart = runs.filter((run) => run.status !== 'void').slice(0, 12).reverse();
+        const last = chart[chart.length - 1];
+        const prev = chart[chart.length - 2];
+        const change = last && prev && Number(prev.net) ? Math.round(((Number(last.net) - Number(prev.net)) / Number(prev.net)) * 100) : null;
+        return chart.length > 1 && (
+          <div className="card">
+            <h2 style={{ margin: '0 0 var(--s-3)', fontSize: 'var(--text-md)' }}>Take-home by month</h2>
+            <BarChart label="Take-home pay by month" fmt={(n) => money(n)}
+              rows={chart.map((run) => ({ key: run.id, label: monthName(run.period_start).slice(0, 3), value: Number(run.net) }))}
+              summary={change === null ? 'Hover or use arrow keys to read each month.' : <><b>{change > 0 ? '+' : ''}{change}%</b> vs the month before</>} />
+          </div>
+        );
+      })()}
 
       {runs && runs[0] && runs[0].status !== 'void' && (
         <Link href={`/saas/hr/payroll/${runs[0].id}`} className="card stat-link" style={{ display: 'grid', gap: 12 }}>
@@ -85,16 +102,16 @@ function PayrollApp() {
       ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Month</th><th>Pay date</th><th>Progress</th><th className="num">Gross</th><th className="num">Deductions</th><th className="num">Employer costs</th><th className="num">Take-home</th></tr></thead>
+            <thead><tr><th>Month</th><th className={styles.wide}>Pay date</th><th>Progress</th><th className={`num ${styles.wide}`}>Gross</th><th className={`num ${styles.wide}`}>Deductions</th><th className={`num ${styles.wide}`}>Employer costs</th><th className="num">Take-home</th></tr></thead>
             <tbody>
               {runs.map((run) => (
                 <tr key={run.id}>
                   <td><Link href={`/saas/hr/payroll/${run.id}`}><strong>{monthName(run.period_start)}</strong></Link><div className="muted small">Run {run.run_number}</div></td>
-                  <td>{formatDate(run.pay_date)}</td>
+                  <td className={styles.wide}>{formatDate(run.pay_date)}</td>
                   <td>{run.status === 'void' ? <span className="badge void">Void</span> : <PayStepper status={run.status} />}</td>
-                  <td className="num">{money(run.gross)}</td>
-                  <td className="num">{money(run.deductions)}</td>
-                  <td className="num">{money(run.employer_costs)}</td>
+                  <td className={`num ${styles.wide}`}>{money(run.gross)}</td>
+                  <td className={`num ${styles.wide}`}>{money(run.deductions)}</td>
+                  <td className={`num ${styles.wide}`}>{money(run.employer_costs)}</td>
                   <td className="num"><strong>{money(run.net)}</strong></td>
                 </tr>
               ))}
