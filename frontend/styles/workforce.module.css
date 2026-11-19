@@ -199,3 +199,7 @@ a.item:hover { background: var(--surface-2); color: inherit; }
   .nav { gap: var(--s-1); }
   .nav a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: var(--s-3); }
 }
+
+/* A name that opens the record: reads as text, keeps a visible keyboard focus ring */
+.nameButton { all: unset; cursor: pointer; font-weight: 600; border-radius: var(--r-sm); }
+.nameButton:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

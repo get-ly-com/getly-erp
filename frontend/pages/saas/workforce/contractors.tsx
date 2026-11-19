@@ -151,7 +151,7 @@ function ContractorsApp() {
                       <span className={s.person}>
                         <Avatar name={row.full_name} size={30} />
                         <span className={s.name}>
-                          <button type="button" className="link" style={{ all: 'unset', cursor: 'pointer', fontWeight: 600 }} onClick={(e) => { e.stopPropagation(); setOpenId(row.id); }}>{row.full_name}</button>
+                          <button type="button" className={`link ${s.nameButton}`} onClick={(e) => { e.stopPropagation(); setOpenId(row.id); }}>{row.full_name}</button>
                           <span className={s.sub}>{row.email || row.country || '—'}</span>
                         </span>
                       </span>

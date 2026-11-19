@@ -19,3 +19,7 @@
   .wide { display: none; }
   .rowLink, .attention .button { min-height: 44px; }
 }
+
+.clickRow { cursor: pointer; }
+.clickRow:focus-visible { outline: none; box-shadow: inset 3px 0 0 var(--accent); }
+.clickRow:focus-visible td, .clickRow:hover td { background: var(--hover); }

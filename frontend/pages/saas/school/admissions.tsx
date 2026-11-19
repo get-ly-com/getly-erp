@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
+import st from '@/styles/school.module.css';
+import EmptyState from '@/components/EmptyState';
+import Segmented from '@/components/ui/Segmented';
 import AppShell from '@/components/AppShell';
 import Modal from '@/components/Modal';
 import SchoolNav from '@/components/SchoolNav';
@@ -26,6 +29,7 @@ function AdmissionsApp() {
   const [open, setOpen] = useState<any>(null);
   const [form, setForm] = useState<Record<string, string>>({});
   const { busy, run } = useSubmit();
+  const [stage, setStage] = useState<'open' | 'new' | 'enrolled' | 'all'>('open');
   const load = useCallback(() => rpc('learning', 'school_admissions').then((d) => { setData(d); setError(''); }).catch((e) => setError(e.message)), []);
   useEffect(() => { load(); }, [load]);
   const act = (task: () => Promise<any>, done: string, fail: string, after?: () => void) => run(async () => {
@@ -34,6 +38,10 @@ function AdmissionsApp() {
   const link = data?.settings?.token && typeof window !== 'undefined' ? `${window.location.origin}/admissions/${data.settings.token}` : '';
   const show = (a: any) => { setOpen(a); setForm({ status: a.status, test_at: a.test_at ? a.test_at.slice(0, 16) : '', test_score: a.test_score ?? '', test_max: a.test_max ?? '', test_notes: a.test_notes || '', class_id: '', roll_no: '' }); };
 
+  const apps: any[] = data?.applications || [];
+  const inStage = (key: string) => apps.filter((a) => (key === 'open' ? ['new', 'test_booked', 'offered'].includes(a.status) : a.status === key));
+  const listed = stage === 'all' ? apps : inStage(stage);
+  const fresh = inStage('new').length;
   return (
     <div className="stack">
       <SchoolNav />
@@ -51,19 +59,37 @@ function AdmissionsApp() {
               </section>
             )}
             <section className="card">
-              {data.applications.length === 0 ? <p className="muted">No applications yet.</p> : (
+              {apps.length === 0 ? (
+                <EmptyState compact icon="docs" title="No applications yet" line={link ? 'Share the form link above with parents. New applications show up here.' : 'Turn on online admissions to get a form link for parents.'} />
+              ) : (
+                <>
+                <div className="page-head">
+                  <p className="muted" role="status" aria-live="polite">{fresh ? `${fresh} new ${fresh === 1 ? 'application' : 'applications'} to review.` : 'No new applications waiting.'}</p>
+                  <Segmented label="Show applications" size="sm" value={stage} onChange={setStage} options={[
+                    { value: 'open', label: `In progress ${inStage('open').length}` },
+                    { value: 'new', label: `New ${fresh}` },
+                    { value: 'enrolled', label: `Enrolled ${inStage('enrolled').length}` },
+                    { value: 'all', label: `All ${apps.length}` }
+                  ]} />
+                </div>
+                {listed.length === 0 ? (
+                  <EmptyState compact icon="search" title="None at this stage" line="Try another stage." action={{ label: 'Show all', onClick: () => setStage('all') }} />
+                ) : (
                 <div className="table-wrap"><table>
-                  <thead><tr><th>#</th><th>Child</th><th>For</th><th>Parent</th><th>Test</th><th>Status</th><th>Applied</th></tr></thead>
-                  <tbody>{data.applications.map((a: any) => (
-                    <tr key={a.id} onClick={() => show(a)} style={{ cursor: 'pointer' }}>
-                      <td>{a.number}</td><td>{a.child_name}{a.date_of_birth && <div className="muted small">born {formatDate(a.date_of_birth)}</div>}</td><td>{a.applying_for || '—'}</td>
-                      <td>{a.parent_name}<div className="muted small">{[a.email, a.phone].filter(Boolean).join(', ')}</div></td>
-                      <td>{a.test_score !== null ? `${Number(a.test_score)}${a.test_max ? ` / ${Number(a.test_max)}` : ''}` : a.test_at ? new Date(a.test_at).toLocaleString() : '—'}</td>
+                  <thead><tr><th className={st.wide}>#</th><th>Child</th><th className={st.wide}>For</th><th className={st.wide}>Parent</th><th className={st.wide}>Test</th><th>Status</th><th className={st.wide}>Applied</th></tr></thead>
+                  <tbody>{listed.map((a: any) => (
+                    <tr key={a.id} onClick={() => show(a)} tabIndex={0} aria-label={`Open application ${a.number}, ${a.child_name}`} className={st.clickRow}
+                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(a); } }}>
+                      <td className={st.wide}>{a.number}</td><td>{a.child_name}{a.date_of_birth && <div className="muted small">born {formatDate(a.date_of_birth)}</div>}</td><td className={st.wide}>{a.applying_for || '—'}</td>
+                      <td className={st.wide}>{a.parent_name}<div className="muted small">{[a.email, a.phone].filter(Boolean).join(', ')}</div></td>
+                      <td className={st.wide}>{a.test_score !== null ? `${Number(a.test_score)}${a.test_max ? ` / ${Number(a.test_max)}` : ''}` : a.test_at ? new Date(a.test_at).toLocaleString() : '—'}</td>
                       <td><span className={`badge ${STATUS[a.status].badge}`}>{STATUS[a.status].label}</span>{a.class && <div className="muted small">{a.class}</div>}</td>
-                      <td>{formatDate(a.created_at)}</td>
+                      <td className={st.wide}>{formatDate(a.created_at)}</td>
                     </tr>
                   ))}</tbody>
                 </table></div>
+                )}
+                </>
               )}
             </section>
           </>
