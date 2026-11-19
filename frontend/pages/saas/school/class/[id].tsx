@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import st from '@/styles/school.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
@@ -119,20 +120,27 @@ function ClassApp() {
             <div className="card"><EmptyState icon="contact" title="No students yet" line="Add the students in this class. Each one becomes a contact you can bill and message."
               action={klass.can_admin ? { label: 'Add student', onClick: () => setAdding(true) } : undefined} /></div>
           ) : (
+            <>
+            {klass.can_admin && (() => {
+              const owing = klass.students.filter((s) => Number(fees[s.contact_id]?.balance || 0) > 0);
+              const unlinked = klass.students.filter((s) => !s.customer);
+              const parts = [owing.length > 0 && `${owing.length} ${owing.length === 1 ? 'student owes' : 'students owe'} fees`, unlinked.length > 0 && `${unlinked.length} ${unlinked.length === 1 ? 'has' : 'have'} no fee account linked`].filter(Boolean);
+              return parts.length > 0 && <p className="notice" role="status"><strong>Needs attention:</strong> {parts.join('; ')}.</p>;
+            })()}
             <div className="card table-wrap">
               <table>
-                <thead><tr><th>Roll</th><th>Student</th><th>Contact</th>{klass.can_admin && <><th>Fees paid by</th><th>Balance</th><th><span className="sr-only">Actions</span></th></>}</tr></thead>
+                <thead><tr><th className={st.wide}>Roll</th><th>Student</th><th className={st.wide}>Contact</th>{klass.can_admin && <><th>Fees paid by</th><th>Balance</th><th><span className="sr-only">Actions</span></th></>}</tr></thead>
                 <tbody>
                   {klass.students.map((s) => (
                     <tr key={s.contact_id}>
-                      <td>{s.roll_no || '—'}</td>
+                      <td className={st.wide}>{s.roll_no || '—'}</td>
                       <td><Link href={`/saas/crm/contact/${s.contact_id}`}><strong>{s.name}</strong></Link></td>
-                      <td className="muted small">{[s.email, s.phone].filter(Boolean).join(' · ') || '—'}</td>
+                      <td className={`muted small ${st.wide}`}>{[s.email, s.phone].filter(Boolean).join(' · ') || '—'}</td>
                       {klass.can_admin && (
                         <>
-                          <td><button className="ghost" onClick={() => openFees(s)}>{s.customer || 'Link a fee account'}</button></td>
-                          <td>{fees[s.contact_id] ? money(fees[s.contact_id].balance, fees[s.contact_id].currency || undefined) : '—'}</td>
-                          <td><button className="ghost" disabled={busy} onClick={() => remove(s)}>Take out</button></td>
+                          <td><button className="ghost" aria-label={`Fee account for ${s.name}: ${s.customer || 'not linked'}`} onClick={() => openFees(s)}>{s.customer || 'Link a fee account'}</button></td>
+                          <td className="num">{fees[s.contact_id] ? (Number(fees[s.contact_id].balance) > 0 ? <span className="badge overdue">{money(fees[s.contact_id].balance, fees[s.contact_id].currency || undefined)} owed</span> : money(fees[s.contact_id].balance, fees[s.contact_id].currency || undefined)) : '—'}</td>
+                          <td><button className="ghost" aria-label={`Take ${s.name} out of the class`} disabled={busy} onClick={() => remove(s)}>Take out</button></td>
                         </>
                       )}
                     </tr>
@@ -140,6 +148,7 @@ function ClassApp() {
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </>
       )}
