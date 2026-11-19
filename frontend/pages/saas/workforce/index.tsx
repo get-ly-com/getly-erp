@@ -221,7 +221,7 @@ function SpendBars({ title, items, currency }: { title: string; items: any[]; cu
     <div className={s.bars} role="list" aria-label={title}>
       <strong style={{ fontSize: 'var(--text-sm)' }}>{title}</strong>
       {items.map((row) => (
-        <div key={row.name} className={s.bar} role="listitem">
+        <div key={row.name} className={s.bar} role="listitem" tabIndex={0} aria-label={`${row.name}: ${money(row.amount, currency)}, ${Math.round((Number(row.amount || 0) / total) * 100)}% of ${title.toLowerCase()}`}>
           <div className={s.barTop}><span>{row.name}</span><span className="num">{money(row.amount, currency)} <span className="muted">· {Math.round((Number(row.amount || 0) / total) * 100)}%</span></span></div>
           <div className={s.barTrack} aria-hidden="true"><span style={{ width: `${(Number(row.amount) / top) * 100}%` }} /></div>
         </div>

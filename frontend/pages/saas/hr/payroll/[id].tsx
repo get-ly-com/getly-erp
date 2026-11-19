@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ShareBar } from '@/components/ui/DataViz';
 import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
@@ -149,6 +150,17 @@ function PayRunApp() {
         <div className="card"><div className="stat-label">Employer costs</div><div className="stat-value">{money(run.employer_costs)}</div></div>
         <div className="card"><div className="stat-label">Take-home to pay staff</div><div className="stat-value">{money(run.net)}</div></div>
       </div>
+
+      {Number(run.gross) + Number(run.employer_costs) > 0 && (
+        <div className="card">
+          <ShareBar title="Where this run's cost goes" total={Number(run.gross) + Number(run.employer_costs)} fmt={(n) => money(n)}
+            parts={[
+              { label: 'Take-home', amount: Number(run.net), tone: 'accent' },
+              { label: 'Deductions paid over', amount: Number(run.deductions), tone: 'warn' },
+              { label: 'Employer costs', amount: Number(run.employer_costs), tone: 'neutral' }
+            ]} />
+        </div>
+      )}
 
       {run.lines.length === 0 ? (
         <div className="card">

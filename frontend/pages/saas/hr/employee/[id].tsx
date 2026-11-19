@@ -175,6 +175,17 @@ function EmployeeApp() {
         ))}
       </div>
 
+      {manager && shown === 'overview' && (() => {
+        const now = today();
+        const soon = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+        const probation = person.terms?.probation_end_date;
+        const notes = [
+          probation && probation >= now && probation <= soon && `Probation ends ${formatDate(probation)}. Decide whether to confirm them before then.`,
+          person.end_date && person.end_date >= now && person.end_date <= soon && `Last day is ${formatDate(person.end_date)}. Check the leaving checklist and final pay.`,
+          !person.manager && 'No manager is set, so leave requests have no one to decide them.'
+        ].filter(Boolean) as string[];
+        return notes.length > 0 && <div className="notice" role="status"><strong>Needs attention:</strong> {notes.join(' ')}</div>;
+      })()}
       {(manager || isMe) && shown === 'overview' && <NextActions kind="employee" id={person.id} />}
       {shown === 'activity' && <RecordTimeline kind="employee" id={person.id} name={fullName(person)} />}
       {shown === 'overview' && (
