@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import HrNav from '@/components/HrNav';
@@ -160,7 +161,7 @@ function Sites({ data, onDone }: { data: any; onDone: () => void }) {
           )}
         </section>
       )}
-      {problem && <p className="error">{problem}</p>}
+      {problem && <ErrorNotice message={problem} onRetry={() => window.location.reload()} />}
     </div>
   );
 }

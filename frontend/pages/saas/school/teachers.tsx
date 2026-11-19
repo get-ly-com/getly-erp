@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import EmptyState from '@/components/EmptyState';
+import Segmented from '@/components/ui/Segmented';
 import { useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import SchoolNav from '@/components/SchoolNav';
@@ -22,6 +24,9 @@ function TeachersApp() {
     try { const r = await task(); toast.success(done(r)); await load(); } catch (err: any) { toast.error(fail, { detail: err.message }); }
   });
   const suggestions = data ? data.teachers.filter((t: any) => t.suggested).length : 0;
+  const [show, setShow] = useState<'unlinked' | 'all'>('all');
+  const unlinked = data ? data.teachers.filter((t: any) => !t.employee_id) : [];
+  const rowsShown = data ? (show === 'unlinked' ? unlinked : data.teachers) : [];
   return (
     <div className="stack">
       <SchoolNav />
@@ -32,10 +37,20 @@ function TeachersApp() {
       <LoadState error={error} data={data} reload={load} what="Teachers">
         {data && (
           <section className="card">
-            {data.teachers.length === 0 ? <p className="muted">No teachers yet. Add them on the Timetable page.</p> : (
+            {data.teachers.length === 0 ? (
+              <EmptyState compact icon="team" title="No teachers yet" line="Teachers are added on the Timetable page, then linked to HR here." action={{ label: 'Open timetable', href: '/saas/school/timetable' }} />
+            ) : (
+              <>
+              <div className="page-head">
+                <p className="muted" role="status" aria-live="polite">{unlinked.length ? `${unlinked.length} of ${data.teachers.length} teachers still need a staff record.` : 'Every teacher is linked to HR.'}</p>
+                <Segmented label="Show teachers" size="sm" value={show} onChange={setShow} options={[
+                  { value: 'all', label: `All ${data.teachers.length}` },
+                  { value: 'unlinked', label: `Not linked ${unlinked.length}`, disabled: !unlinked.length }
+                ]} />
+              </div>
               <div className="table-wrap"><table>
-                <thead><tr><th>Teacher</th><th>Staff record</th><th /></tr></thead>
-                <tbody>{data.teachers.map((t: any) => (
+                <thead><tr><th>Teacher</th><th>Staff record</th><th>Status</th></tr></thead>
+                <tbody>{rowsShown.map((t: any) => (
                   <tr key={t.id}>
                     <td>{t.name}<div className="muted small">{t.email || ''}</div></td>
                     <td>
@@ -46,10 +61,11 @@ function TeachersApp() {
                       </select>
                       {t.suggested && <div className="muted small">Looks like {t.suggested.name}</div>}
                     </td>
-                    <td>{t.employee_id && <Link href={`/saas/hr/employee/${t.employee_id}`}>Open staff record</Link>}</td>
+                    <td>{t.employee_id ? <Link href={`/saas/hr/employee/${t.employee_id}`}>Open staff record</Link> : <span className="badge pending">Not linked</span>}</td>
                   </tr>
                 ))}</tbody>
               </table></div>
+              </>
             )}
           </section>
         )}

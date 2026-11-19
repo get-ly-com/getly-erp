@@ -192,3 +192,14 @@ a.item:hover { background: var(--surface-2); color: inherit; }
   .milestoneSide { grid-column: 2; justify-items: start; text-align: left; }
   .toolbarEnd { margin-left: 0; }
 }
+
+/* Section nav: 44px touch targets on phones, clear keyboard focus */
+.nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px), (pointer: coarse) {
+  .nav { gap: var(--s-1); }
+  .nav a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: var(--s-3); }
+}
+
+/* A name that opens the record: reads as text, keeps a visible keyboard focus ring */
+.nameButton { all: unset; cursor: pointer; font-weight: 600; border-radius: var(--r-sm); }
+.nameButton:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

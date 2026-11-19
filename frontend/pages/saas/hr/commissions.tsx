@@ -1,4 +1,5 @@
 import { FormEvent, Fragment, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -55,7 +56,7 @@ function CommissionsApp() {
         {data?.is_manager && <button className="primary" onClick={() => setRule({})}>Add a rule</button>}
       </PageHead>
       <HrNav />
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
 
       <section className="card" style={{ display: 'flex', gap: 'var(--s-3)', flexWrap: 'wrap', alignItems: 'end' }}>
         <label style={{ maxWidth: 180 }}>From<input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>

@@ -1,4 +1,6 @@
 import { useRouter } from 'next/router';
+import st from '@/styles/school.module.css';
+import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -83,7 +85,7 @@ function AttendanceApp() {
           <p className="muted">Mark the register for a class. Mark everyone present in one click, then change the few who are away.</p>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
 
       {overview && overview.classes.length === 0 ? (
         <div className="card"><EmptyState icon="docs" title="No classes yet" line="Add a class and its students first." action={{ label: 'Go to classes', href: '/saas/school' }} /></div>
@@ -106,13 +108,16 @@ function AttendanceApp() {
                 </button>
                 {unmarked > 0 && <button disabled={busy || !Object.keys(changes).length} onClick={() => save(false)}>Save only my changes</button>}
               </div>
+              <p className="muted small" role="status" aria-live="polite">
+                {STATUSES.map(([value, label]) => `${label} ${rows.filter((r) => statusOf(r) === value).length}`).join(' · ')}{unmarked ? ` · Not marked ${unmarked}` : ''}
+              </p>
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>Roll</th><th>Student</th><th>Status</th><th>Note</th></tr></thead>
+                  <thead><tr><th className={st.wide}>Roll</th><th>Student</th><th>Status</th><th>Note</th></tr></thead>
                   <tbody>
                     {rows.map((r) => (
                       <tr key={r.contact_id}>
-                        <td>{r.roll_no || '—'}</td>
+                        <td className={st.wide}>{r.roll_no || '—'}</td>
                         <td><strong>{r.name}</strong></td>
                         <td>
                           <div className="actions" role="radiogroup" aria-label={`Attendance for ${r.name}`}>
@@ -145,17 +150,17 @@ function AttendanceApp() {
         {!report ? <SkeletonTable rows={4} columns={5} /> : absent.length === 0 ? <p className="muted">No absences in this period.</p> : (
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Student</th><th>Class</th><th>Days marked</th><th>Absent</th><th>Late</th><th>Attendance</th><th>Days away</th></tr></thead>
+              <thead><tr><th>Student</th><th className={st.wide}>Class</th><th className={`num ${st.wide}`}>Days marked</th><th className="num">Absent</th><th className={`num ${st.wide}`}>Late</th><th className="num">Attendance</th><th className={st.wide}>Days away</th></tr></thead>
               <tbody>
                 {absent.map((r) => (
                   <tr key={`${r.class_id}-${r.contact_id}`}>
                     <td><strong>{r.name}</strong></td>
-                    <td>{r.class}</td>
-                    <td>{r.days}</td>
-                    <td>{r.absent}</td>
-                    <td>{r.late}</td>
-                    <td>{r.rate === null ? '—' : `${Number(r.rate)}%`}</td>
-                    <td className="small muted">{(r.absent_days as string[]).slice(-5).map(formatDate).join(', ')}{r.absent_days.length > 5 ? '…' : ''}</td>
+                    <td className={st.wide}>{r.class}</td>
+                    <td className={`num ${st.wide}`}>{r.days}</td>
+                    <td className="num">{r.absent}</td>
+                    <td className={`num ${st.wide}`}>{r.late}</td>
+                    <td className="num">{r.rate === null ? '—' : Number(r.rate) < 90 ? <span className="badge overdue">{Number(r.rate)}% low</span> : `${Number(r.rate)}%`}</td>
+                    <td className={`small muted ${st.wide}`}>{(r.absent_days as string[]).slice(-5).map(formatDate).join(', ')}{r.absent_days.length > 5 ? '…' : ''}</td>
                   </tr>
                 ))}
               </tbody>

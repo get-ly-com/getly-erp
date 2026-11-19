@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Segmented from '@/components/ui/Segmented';
 import ErrorNotice from '@/components/ErrorNotice';
 import { CSSProperties, useEffect, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -227,14 +228,8 @@ function LeaveApp() {
       <div className="card table-wrap">
         <div className="page-head">
           <h2>{filter === 'pending' ? 'Waiting' : 'All requests'}</h2>
-          <div className="tabs" role="tablist" aria-label="Show requests" style={{ borderBottom: 0 }}>
-            {['', ...LEAVE_STATUSES].map((status) => (
-              <button key={status || 'all'} type="button" role="tab" aria-selected={filter === status}
-                className={`always ${filter === status ? 'active' : ''}`} onClick={() => setFilter(status)}>
-                {status ? LEAVE_WORDS[status] : 'All'}
-              </button>
-            ))}
-          </div>
+          <Segmented label="Show requests" size="sm" value={filter} onChange={setFilter}
+            options={['', ...LEAVE_STATUSES].map((status) => ({ value: status, label: status ? LEAVE_WORDS[status] : 'All' }))} />
         </div>
         <p className="sr-only" role="status" aria-live="polite">{ready ? `${history.length} ${history.length === 1 ? 'request' : 'requests'} shown` : ''}</p>
         {!ready ? <SkeletonTable rows={4} columns={5} /> : history.length === 0 ? (

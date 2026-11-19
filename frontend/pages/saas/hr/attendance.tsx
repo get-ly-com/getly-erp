@@ -212,8 +212,10 @@ function AttendanceApp() {
         {!summary ? <SkeletonTable rows={4} columns={5} /> : summary.length === 0 ? (
           <EmptyState compact icon="clock" title="No one to show" line="You see your own time and the people who report to you." />
         ) : (
+          <>
+          {(() => { const w = summary.filter((row) => row.can_decide && row.waiting > 0); return w.length > 0 && <p className="notice" role="status">{w.length === 1 ? `${w[0].name} has` : `${w.length} people have`} time waiting for approval this week.</p>; })()}
           <table>
-            <thead><tr><th>Person</th><th className="num">Worked</th><th className="num">Approved</th><th>Now</th><th>Kiosk PIN</th><th /></tr></thead>
+            <thead><tr><th>Person</th><th className="num">Worked</th><th className="num">Approved</th><th>Now</th><th className={styles.wide}>Kiosk PIN</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {summary.map((row) => {
                 const usualHours = Number(row.usual_hours || 0);
@@ -236,11 +238,11 @@ function AttendanceApp() {
                     </td>
                     <td className="num">{hoursText(row.approved_hours)}{row.waiting > 0 && <div><span className="badge waiting">{row.waiting} waiting</span></div>}</td>
                     <td>{row.clocked_in_since ? <span className="badge active">In since {timeOf(row.clocked_in_since)}</span> : <span className="muted">Out</span>}</td>
-                    <td>{row.has_pin ? <span className="chip"><Icon name="check" size={12} /> Set</span> : <span className="muted">None</span>}</td>
+                    <td className={styles.wide}>{row.has_pin ? <span className="chip"><Icon name="check" size={12} /> Set</span> : <span className="muted">None</span>}</td>
                     <td>
                       <div className="row-actions">
-                        <button className="small always" onClick={() => setOpen(open?.employee_id === row.employee_id ? null : row)}>{open?.employee_id === row.employee_id ? 'Hide' : 'Entries'}</button>
-                        {row.can_decide && row.waiting > 0 && <button className="primary small" disabled={busy} onClick={() => approve(row)}>Approve week</button>}
+                        <button className="small always" aria-label={`${open?.employee_id === row.employee_id ? 'Hide' : 'Show'} entries for ${row.name}`} aria-expanded={open?.employee_id === row.employee_id} onClick={() => setOpen(open?.employee_id === row.employee_id ? null : row)}>{open?.employee_id === row.employee_id ? 'Hide' : 'Entries'}</button>
+                        {row.can_decide && row.waiting > 0 && <button className="small" aria-label={`Approve week for ${row.name}`} disabled={busy} onClick={() => approve(row)}>Approve week</button>}
                       </div>
                     </td>
                   </tr>
@@ -248,6 +250,7 @@ function AttendanceApp() {
               })}
             </tbody>
           </table>
+          </>
         )}
         <p className="muted small">Each person sees their own time; managers also see the people who report to them. Approved hours can be put on hourly pay from a draft pay run.</p>
       </div>

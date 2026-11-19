@@ -2,13 +2,18 @@ import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Stat from '@/components/ui/Stat';
+import Segmented from '@/components/ui/Segmented';
+import st from '@/styles/school.module.css';
 import Modal from '@/components/Modal';
 import SchoolNav, { className, Overview } from '@/components/SchoolNav';
-import { SkeletonTable } from '@/components/Skeleton';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { plural } from '@/lib/format';
 
 // Classes and sections, plus the terms and subjects report cards use. Students are CRM contacts.
 export default function School() {
@@ -21,6 +26,8 @@ function SchoolApp() {
   const [editing, setEditing] = useState<'class' | 'term' | 'subject' | null>(null);
   const [form, setForm] = useState<Record<string, string>>({});
   const { busy, run } = useSubmit();
+  const [search, setSearch] = useState('');
+  const [show, setShow] = useState<'active' | 'unmarked' | 'archived'>('active');
 
   const load = async () => {
     try {
@@ -54,6 +61,12 @@ function SchoolApp() {
   const students = active.reduce((n, c) => n + Number(c.students), 0);
   const marked = active.reduce((n, c) => n + Number(c.marked_today), 0);
   const present = active.reduce((n, c) => n + Number(c.present_today), 0);
+  const unmarked = active.filter((c) => Number(c.students) > 0 && !Number(c.marked_today));
+  const archived = (data?.classes || []).filter((c) => !c.is_active);
+  const query = search.trim().toLowerCase();
+  const visible = (show === 'active' ? active : show === 'unmarked' ? unmarked : archived)
+    .filter((c) => `${className(c)} ${c.year_label || ''} ${c.teacher || ''}`.toLowerCase().includes(query));
+  const rate = marked ? Math.round((present / marked) * 100) : 0;
 
   return (
     <div className="stack">
@@ -66,37 +79,73 @@ function SchoolApp() {
         {data?.can_admin && <button className="primary" onClick={() => open('class')}>New class</button>}
       </div>
 
-      {error && <p className="error">{error}</p>}
-      {!data ? (error ? null : <SkeletonTable rows={4} columns={4} />) : (
+      {error && <ErrorNotice message={error} onRetry={load} />}
+      {!data ? (error ? null : <><SkeletonStats count={3} /><SkeletonTable rows={4} columns={4} /></>) : (
         <>
           <div className="stats">
-            <div className="card"><span className="muted small">Classes</span><strong style={{ display: 'block', fontSize: 'var(--text-xl)' }}>{active.length}</strong></div>
-            <div className="card"><span className="muted small">Students</span><strong style={{ display: 'block', fontSize: 'var(--text-xl)' }}>{students}</strong></div>
-            <div className="card"><span className="muted small">In today</span><strong style={{ display: 'block', fontSize: 'var(--text-xl)' }}>{marked ? `${present} of ${marked}` : 'Not marked yet'}</strong></div>
+            <Stat label="In today" value={marked ? `${rate}%` : 'Not marked'} note={marked ? `${present} of ${marked} marked students` : 'No register taken yet today'} tone={marked && rate < 85 ? 'warn' : undefined} href="/saas/school/attendance" />
+            <Stat label="Registers to take" value={unmarked.length} note={unmarked.length ? `${plural(unmarked.length, 'class', 'classes')} not marked today` : 'Every class is marked'} tone={unmarked.length ? 'warn' : 'good'} />
+            <Stat label="Students" value={students} note={`in ${plural(active.length, 'class', 'classes')}`} />
           </div>
+
+          {unmarked.length > 0 && (
+            <section className={`card ${st.attention}`} aria-labelledby="school-attention">
+              <h2 id="school-attention">Needs attention</h2>
+              <ul>
+                {unmarked.slice(0, 5).map((c) => (
+                  <li key={c.id}>
+                    <span className={st.dot} aria-hidden="true" />
+                    <span>{className(c)} has no register yet today{c.teacher ? ` (${c.teacher})` : ''}</span>
+                    <Link className="button small" href={`/saas/school/attendance?class=${c.id}`}>Take register</Link>
+                  </li>
+                ))}
+              </ul>
+              {unmarked.length > 5 && <button type="button" className="small" onClick={() => setShow('unmarked')}>Show all {unmarked.length}</button>}
+            </section>
+          )}
+
+          {data.classes.length > 0 && (
+            <div className="report-filters">
+              <label>Search<input type="search" aria-label="Search classes" placeholder="Class, year or teacher" value={search} onChange={(e) => setSearch(e.target.value)} /></label>
+              <div className={st.filterField}>
+                <span className="stat-label">Show</span>
+                <Segmented label="Show classes" value={show} onChange={setShow} options={[
+                  { value: 'active', label: `Active ${active.length}` },
+                  { value: 'unmarked', label: `Not marked ${unmarked.length}`, disabled: !unmarked.length },
+                  { value: 'archived', label: `Archived ${archived.length}`, disabled: !archived.length }
+                ]} />
+              </div>
+            </div>
+          )}
 
           {data.classes.length === 0 ? (
             <div className="card">
               <EmptyState icon="docs" title="No classes yet" line="Add a class such as Grade 5, section A, then add its students."
                 action={data.can_admin ? { label: 'New class', onClick: () => open('class') } : undefined} />
             </div>
+          ) : visible.length === 0 ? (
+            <div className="card">
+              <EmptyState compact icon="search" title="No classes match" line="Try a different name, or clear the filters."
+                action={{ label: 'Clear filters', onClick: () => { setSearch(''); setShow('active'); } }} />
+            </div>
           ) : (
             <div className="card table-wrap">
               <table>
-                <thead><tr><th>Class</th><th>Year</th><th>Teacher</th><th>Students</th><th>Today</th><th /></tr></thead>
+                <thead><tr><th>Class</th><th className={st.wide}>Year</th><th className={st.wide}>Teacher</th><th className="num">Students</th><th>Today</th><th><span className="sr-only">Register</span></th></tr></thead>
                 <tbody>
-                  {data.classes.map((c) => (
+                  {visible.map((c) => (
                     <tr key={c.id}>
                       <td><Link href={`/saas/school/class/${c.id}`}><strong>{className(c)}</strong></Link>{!c.is_active && <span className="badge"> Archived</span>}</td>
-                      <td>{c.year_label || '—'}</td>
-                      <td>{c.teacher || '—'}</td>
-                      <td>{c.students}</td>
-                      <td>{Number(c.marked_today) ? `${c.present_today} in of ${c.marked_today}` : <span className="muted">Not marked</span>}</td>
-                      <td><Link href={`/saas/school/attendance?class=${c.id}`}>Take register</Link></td>
+                      <td className={st.wide}>{c.year_label || '—'}</td>
+                      <td className={st.wide}>{c.teacher || '—'}</td>
+                      <td className="num">{c.students}</td>
+                      <td>{Number(c.marked_today) ? `${c.present_today} in of ${c.marked_today}` : <span className="badge pending">Not marked</span>}</td>
+                      <td><Link className={st.rowLink} href={`/saas/school/attendance?class=${c.id}`} aria-label={`Take register for ${className(c)}`}>Take register</Link></td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+              <p className="muted small" aria-live="polite">{plural(visible.length, 'class', 'classes')} shown</p>
             </div>
           )}
 

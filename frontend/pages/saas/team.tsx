@@ -92,6 +92,8 @@ function TeamApp() {
   }
 
   const manager = ['owner', 'admin'].includes(team.role);
+  const soon = Date.now() + 3 * 86400000;
+  const expiring = team.invites.filter((item: any) => new Date(item.expires_at).getTime() < soon);
 
   return (
     <div className="stack">
@@ -105,7 +107,7 @@ function TeamApp() {
           <Link className="button ghost" href="/saas/security"><Icon name="settings" size={16} />Security</Link>
           <Link className="button ghost" href="/saas/import"><Icon name="import" size={16} />Move your data in</Link>
           {manager && (
-            <button type="button" className="primary" onClick={() => { const box = document.getElementById('invite-email') as HTMLInputElement | null; box?.scrollIntoView({ behavior: 'smooth', block: 'center' }); box?.focus({ preventScroll: true }); }}>
+            <button type="button" onClick={() => { const box = document.getElementById('invite-email') as HTMLInputElement | null; box?.scrollIntoView({ behavior: 'smooth', block: 'center' }); box?.focus({ preventScroll: true }); }}>
               <Icon name="plus" size={16} />Invite someone
             </button>
           )}
@@ -117,6 +119,9 @@ function TeamApp() {
         <div className="card"><span className="muted">Owners and admins</span><strong>{team.members.filter((m: any) => ['owner', 'admin'].includes(m.role)).length}</strong></div>
         <div className="card"><span className="muted">Invites waiting</span><strong>{team.invites.length}</strong></div>
       </div>
+      {manager && expiring.length > 0 && (
+        <p className="notice" role="status">{expiring.length === 1 ? `The invite for ${expiring[0].email} expires` : `${expiring.length} invites expire`} within 3 days. Remind them to sign up, or invite them again after it lapses.</p>
+      )}
 
       <ErrorNotice message={error} />
       {notice && <p className="notice" role="status">{notice}</p>}
@@ -163,7 +168,7 @@ function TeamApp() {
                 <span className={s.rowActions}>
                   <span className="badge pending">invited</span>
                   <span className={s.role}>{item.role}</span>
-                  {manager && <button className="ghost small danger" onClick={() => run(() => api.delete(`/api/team/invites/${item.id}`))}>Cancel invite</button>}
+                  {manager && <button className="ghost small danger" aria-label={`Cancel invite for ${item.email}`} disabled={busy} onClick={() => { if (window.confirm(`Cancel the invite for ${item.email}? They will not be offered your company.`)) run(() => api.delete(`/api/team/invites/${item.id}`)); }}>Cancel invite</button>}
                 </span>
               </li>
             ))}

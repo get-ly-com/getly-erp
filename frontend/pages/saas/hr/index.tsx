@@ -8,6 +8,7 @@ import { Avatar, Balances, EMPLOYMENT_TYPES, EmployeeForm, LeaveForm, PersonCell
 import HrNav from '@/components/HrNav';
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import { plural } from '@/lib/format';
@@ -40,7 +41,7 @@ function PeopleApp() {
   const [upcoming, setUpcoming] = useState<any[]>([]);
   const [search, setSearch] = useState('');
   const [department, setDepartment] = useState('');
-  const [showLeft, setShowLeft] = useState(false);
+  const [show, setShow] = useState<'current' | 'starting' | 'left' | 'all'>('current');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState<any>(null);
@@ -72,9 +73,18 @@ function PeopleApp() {
   const departments = Array.from(new Set(people.map((person) => person.department?.name).filter(Boolean))).sort() as string[];
   const current = people.filter((person) => status(person).key !== 'left');
   const visible = people
-    .filter((person) => showLeft || status(person).key !== 'left')
+    .filter((person) => show === 'all' || (show === 'current' ? status(person).key !== 'left' : status(person).key === show))
     .filter((person) => !department || person.department?.name === department)
     .filter((person) => `${fullName(person)} ${person.job_title || ''} ${person.department?.name || ''} ${person.email || ''}`.toLowerCase().includes(query));
+
+  const counts = { starting: people.filter((p) => status(p).key === 'starting').length, left: people.filter((p) => status(p).key === 'left').length };
+  const overdue = upcoming.filter((row: any) => row.on_date < today());
+  const attention = [
+    overview?.to_decide > 0 && { key: 'leave', tone: 'warn', text: `${plural(overview.to_decide, 'leave request')} waiting for a decision`, href: '/saas/hr/leave', cta: 'Decide' },
+    overdue.length > 0 && { key: 'late', tone: 'danger', text: `${plural(overdue.length, 'checklist step or date')} past due`, href: overdue[0] ? `/saas/hr/employee/${overdue[0].employee_id}` : '/saas/hr', cta: 'Open first' },
+    overview?.starting_soon > 0 && { key: 'new', tone: 'accent', text: `${plural(overview.starting_soon, 'person', 'people')} starting soon`, onClick: () => setShow('starting'), cta: 'Show them' }
+  ].filter(Boolean) as { key: string; tone: string; text: string; href?: string; onClick?: () => void; cta: string }[];
+  const clearFilters = () => { setSearch(''); setDepartment(''); setShow('current'); };
 
   const openRow = (event: KeyboardEvent<HTMLTableRowElement>, person: any) => {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -105,6 +115,26 @@ function PeopleApp() {
       </div>
 
       {error && <ErrorNotice message={error} onRetry={() => load()} />}
+
+      {!loading && (manager || payroll) && (
+        <section className={`card ${styles.attention}`} aria-labelledby="hr-attention">
+          <h2 id="hr-attention">Needs attention</h2>
+          {attention.length === 0 ? (
+            <p className={styles.allClear}><Icon name="check" size={16} /> Nothing waiting on you. Leave is decided and no dates are overdue.</p>
+          ) : (
+            <ul>
+              {attention.map((item) => (
+                <li key={item.key} data-tone={item.tone}>
+                  <span className={styles.dot} aria-hidden="true" />
+                  <span>{item.text}</span>
+                  {item.href ? <Link className="button small" href={item.href}>{item.cta}</Link>
+                    : <button type="button" className="small" onClick={item.onClick}>{item.cta}</button>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
 
       {!overview && loading ? <SkeletonStats count={4} /> : overview && (
         <div className="stats">
@@ -148,7 +178,7 @@ function PeopleApp() {
             <tbody>
               {upcoming.slice(0, 12).map((row: any, index: number) => (
                 <tr key={`${row.employee_id}-${row.kind}-${index}`}>
-                  <td className={row.on_date < today() ? 'late' : ''} style={{ width: 130 }}>{formatDate(row.on_date)}</td>
+                  <td className={row.on_date < today() ? 'late' : ''} style={{ width: 130 }}>{formatDate(row.on_date)}{row.on_date < today() && <span className="sr-only"> (overdue)</span>}</td>
                   <td className="wrap"><Link href={`/saas/hr/employee/${row.employee_id}`}><PersonCell name={row.name} size="small" /></Link></td>
                   <td><span className="chip">{UPCOMING[row.kind] || row.kind}</span></td>
                 </tr>
@@ -174,7 +204,15 @@ function PeopleApp() {
             </select>
           </label>
         )}
-        <label className="check"><input type="checkbox" checked={showLeft} onChange={(e) => setShowLeft(e.target.checked)} /> Show people who left</label>
+        <div className={styles.filterField}>
+          <span className="stat-label" id="hr-show">Show</span>
+          <Segmented label="Show people" value={show} onChange={setShow} options={[
+            { value: 'current', label: `Current ${current.length}` },
+            { value: 'starting', label: `Starting ${counts.starting}`, disabled: !counts.starting },
+            { value: 'left', label: `Left ${counts.left}`, disabled: !counts.left },
+            { value: 'all', label: `All ${people.length}` }
+          ]} />
+        </div>
       </div>
 
       {loading ? <SkeletonTable rows={6} columns={6} /> : people.length === 0 ? (
@@ -186,13 +224,13 @@ function PeopleApp() {
       ) : visible.length === 0 ? (
         <div className="card">
           <EmptyState compact icon="search" title="No one matches" line="Try a different name, or clear the filters."
-            action={{ label: 'Clear filters', onClick: () => { setSearch(''); setDepartment(''); } }} />
+            action={{ label: 'Clear filters', onClick: clearFilters }} />
         </div>
       ) : (
         <div className={`card table-wrap ${styles.directory}`}>
           <table>
             <thead>
-              <tr><th>Name</th><th>Role</th><th>Department</th><th>Manager</th><th>Started</th><th>Status</th>{payroll && <th className="num">Pay</th>}</tr>
+              <tr><th>Name</th><th>Role</th><th>Department</th><th className={styles.wide}>Manager</th><th className={styles.wide}>Started</th><th>Status</th>{payroll && <th className="num">Pay</th>}</tr>
             </thead>
             <tbody>
               {visible.map((person) => {
@@ -205,8 +243,8 @@ function PeopleApp() {
                       <span className="muted small">{EMPLOYMENT_TYPES[person.employment_type]}</span>
                     </td>
                     <td>{person.department ? <span className="chip">{person.department.name}</span> : <span className="muted">—</span>}</td>
-                    <td>{person.manager ? fullName(person.manager) : <span className="muted">—</span>}</td>
-                    <td>{formatDate(person.start_date)}</td>
+                    <td className={styles.wide}>{person.manager ? fullName(person.manager) : <span className="muted">—</span>}</td>
+                    <td className={styles.wide}>{formatDate(person.start_date)}</td>
                     <td><span className={`badge ${state.style}`}>{state.label}</span></td>
                     {payroll && <td className="num">{person.employment_type === 'contractor' ? '—' : payText(person.pay)}</td>}
                   </tr>

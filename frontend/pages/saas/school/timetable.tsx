@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -95,7 +96,7 @@ function TimetableApp() {
           </div>
         )}
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
       {!setup ? (error ? null : <SkeletonTable rows={6} columns={6} />) : setup.periods.length === 0 || setup.classes.length === 0 ? (
         <div className="card"><EmptyState icon="scheduler" title="Add periods and classes first" line="Add the school day’s periods (for example 08:00 to 08:45), your teachers and rooms. Classes are added on the Classes page."
           action={setup.can_admin ? { label: 'Add a period', onClick: () => { setAdding('period'); setForm({}); } } : { label: 'Go to classes', href: '/saas/school' }} /></div>

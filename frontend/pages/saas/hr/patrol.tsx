@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import AppShell from '@/components/AppShell';
@@ -30,7 +31,7 @@ function PatrolApp() {
     <div className="stack">
       <div className="page-head"><div><h1>Patrol check</h1><p className="muted">Scan the QR at each checkpoint as you pass it.</p></div></div>
       {result && <div className="card"><h2>Logged: {result.checkpoint}</h2><p>{result.site} · {when(result.scanned_at)}</p></div>}
-      {problem && <p className="error">{problem}</p>}
+      {problem && <ErrorNotice message={problem} onRetry={() => window.location.reload()} />}
       <form className="card form-grid" onSubmit={(e: FormEvent) => { e.preventDefault(); done.current = null; log(code); }}>
         <label>Checkpoint code<input value={code} onChange={(e) => setCode(e.target.value)} placeholder="CP..." /></label>
         <div className="form-actions"><button type="submit">Log</button><ScanWithCamera onCode={(c) => { done.current = null; log(c); }} label="Scan next" /></div>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Segmented from '@/components/ui/Segmented';
 import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -178,16 +179,16 @@ function ExpensesApp() {
       <div className="card table-wrap">
         <div className="page-head">
           <h2>{manager || role === 'accountant' ? 'All claims' : 'Your claims'}</h2>
-          <select aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="">Any status</option>
-            {Object.entries(STATUS_TEXT).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
+          <Segmented label="Filter claims by status" size="sm" value={status} onChange={setStatus} options={[
+            { value: '', label: `All ${all.length}` },
+            ...['submitted', 'approved', 'paid', 'rejected'].map((key) => ({ value: key, label: `${STATUS_TEXT[key]} ${all.filter((claim) => claim.status === key).length}` }))
+          ]} />
         </div>
         <p className="sr-only" role="status" aria-live="polite">{claims ? `${visible.length} ${visible.length === 1 ? 'claim' : 'claims'} shown` : ''}</p>
         {!claims ? <SkeletonTable rows={4} columns={6} /> : visible.length === 0 ? (
           <EmptyState compact icon="money" title={status ? `No ${STATUS_TEXT[status].toLowerCase()} claims` : 'No claims yet'}
             line={claimants.length ? 'Snap a receipt and we fill in the date and amount for you.' : 'Claims you can see show up here.'}
-            action={claimants.length ? { label: 'New claim', onClick: () => setCreating(true) } : undefined} />
+            action={status ? { label: 'Show all claims', onClick: () => setStatus('') } : claimants.length ? { label: 'New claim', onClick: () => setCreating(true) } : undefined} />
         ) : (
           <ClaimTable rows={visible} onReceipt={receipt} actions={(claim) => (
             <div className="row-actions">
