@@ -45,10 +45,13 @@ export default function RolesPage() {
     setLoading(true);
     try {
       const companyId = await currentTenantId();
+      console.log('Loading roles for company:', companyId, 'type:', typeof companyId);
       const list = await rpc<UserWithRole[]>('setup', 'list_user_roles', { p_company_id: companyId }, false);
+      console.log('Roles loaded:', list);
       setUsers(list);
       setError('');
     } catch (err: any) {
+      console.error('Error loading roles:', err);
       setError(err.message);
     } finally {
       setLoading(false);
