@@ -4,7 +4,9 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
-import ShopNav, { StatusBadge, amount } from '@/components/ShopNav';
+import ShopNav, { StatusBadge, UnpaidBadge, amount, money0 } from '@/components/ShopNav';
+import Stat from '@/components/ui/Stat';
+import { BarChart, ShareBar } from '@/components/ui/DataViz';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -45,7 +47,18 @@ function OverviewApp() {
   const cur = data.currency;
   const today = data.today || {};
   const week: any[] = data.week || [];
-  const peak = Math.max(1, ...week.map((d) => Number(d.online) + Number(d.store)));
+  const fmt = money0(cur);
+  const storeTotal = week.reduce((sum, d) => sum + Number(d.store), 0);
+  const onlineTotal = week.reduce((sum, d) => sum + Number(d.online), 0);
+  const best = week.reduce<any>((b, d) => (!b || Number(d.store) + Number(d.online) > Number(b.store) + Number(b.online) ? d : b), null);
+  const outCount = data.low_stock.filter((i: any) => Number(i.quantity) <= 0).length;
+  const attention = [
+    data.to_ship > 0 && { label: `${data.to_ship} ${data.to_ship === 1 ? 'order' : 'orders'} to ship`, href: '/saas/shop/orders?status=to_ship', cta: 'Ship', tone: 'warn' },
+    data.unpaid > 0 && { label: `${data.unpaid} unpaid ${data.unpaid === 1 ? 'order' : 'orders'}`, href: '/saas/shop/orders?status=unpaid', cta: 'Chase', tone: 'danger' },
+    outCount > 0 && { label: `${outCount} ${outCount === 1 ? 'product' : 'products'} out of stock`, href: '/saas/inventory/reorder', cta: 'Reorder', tone: 'danger' },
+    data.low_stock.length - outCount > 0 && { label: `${data.low_stock.length - outCount} running low`, href: '/saas/inventory/reorder', cta: 'Reorder', tone: 'warn' },
+    !data.shift && account?.canEdit && { label: 'Register is closed', href: '/saas/shop/shifts', cta: 'Open', tone: 'warn' }
+  ].filter(Boolean) as { label: string; href: string; cta: string; tone: string }[];
   const shopUrl = data.shop.slug ? `${typeof window === 'undefined' ? '' : window.location.origin}/shop/${data.shop.slug}` : '';
 
   return (
@@ -71,34 +84,47 @@ function OverviewApp() {
         </div>
       )}
 
+      <section className="card" aria-labelledby="attention-h">
+        <h2 id="attention-h" className={s.title}>Needs attention</h2>
+        {attention.length === 0
+          ? <EmptyState compact tone="done" icon="check" title="All caught up" line="Nothing to ship, nothing unpaid and no shelf is running low." />
+          : (
+            <ul className={s.attention}>
+              {attention.map((a) => (
+                <li key={a.label}><Link href={a.href}><span className={a.tone === 'danger' ? s.dangerDot : s.warnDot}>{a.label}</span><span className="muted small">{a.cta} &rarr;</span></Link></li>
+              ))}
+            </ul>
+          )}
+      </section>
+
       <div className="stats">
-        <div className="card"><div className="stat-label">Online today</div><div className="stat-value">{amount(today.online_sales, cur)}</div><span className="muted">{today.online_orders === 1 ? '1 order' : `${today.online_orders || 0} orders`}</span></div>
-        <div className="card"><div className="stat-label">In store today</div><div className="stat-value">{amount(today.store_sales, cur)}</div><span className="muted">{today.store_sales_count === 1 ? '1 sale' : `${today.store_sales_count || 0} sales`}{Number(data.refunds_today) > 0 ? `, ${amount(data.refunds_today, cur)} refunded` : ''}</span></div>
-        <Link href="/saas/shop/orders?status=to_ship" className="card stat-link"><div className="stat-label">Orders to ship</div><div className="stat-value">{data.to_ship}</div><span className="muted">{data.unpaid ? `${data.unpaid} not paid yet` : 'Everything is paid'}</span></Link>
-        <Link href="/saas/shop/shifts" className="card stat-link"><div className="stat-label">Register</div><div className="stat-value">{data.shift ? 'Open' : 'Closed'}</div><span className="muted">{data.shift ? `${amount(data.shift.expected_cash, cur)} expected in the drawer` : 'Open it with a float to take sales'}</span></Link>
+        <Stat label="Online today" value={amount(today.online_sales, cur)} note={today.online_orders === 1 ? '1 order' : `${today.online_orders || 0} orders`} />
+        <Stat label="In store today" value={amount(today.store_sales, cur)} note={`${today.store_sales_count === 1 ? '1 sale' : `${today.store_sales_count || 0} sales`}${Number(data.refunds_today) > 0 ? `, ${amount(data.refunds_today, cur)} refunded` : ''}`} />
+        <Stat href="/saas/shop/orders?status=to_ship" label="Orders to ship" value={data.to_ship} tone={data.to_ship > 0 ? 'warn' : 'good'} note={data.unpaid ? `${data.unpaid} not paid yet` : 'Everything is paid'} />
+        <Stat href="/saas/shop/shifts" label="Register" value={data.shift ? 'Open' : 'Closed'} note={data.shift ? `${amount(data.shift.expected_cash, cur)} expected in the drawer` : 'Open it with a float to take sales'} />
       </div>
 
       <div className={s.grid}>
-        <section className="card">
-          <h3 className={s.title}>Last 14 days <span className={s.legend}><span className={s.lStore}>In store</span><span className={s.lOnline}>Online</span></span></h3>
-          <p className="muted small" style={{ margin: '0 0 var(--s-2)' }}>
-            {amount(week.reduce((t, d) => t + Number(d.store), 0), cur)} in store and {amount(week.reduce((t, d) => t + Number(d.online), 0), cur)} online over 14 days.
-          </p>
-          <div className={s.bars} role="img" aria-label={week.map((d) => `${formatDate(d.day)}: ${amount(d.store, cur)} in store, ${amount(d.online, cur)} online`).join('; ')}>
-            {week.map((d) => (
-              <div key={d.day} className={s.bar} title={`${formatDate(d.day)}: ${amount(d.store, cur)} in store, ${amount(d.online, cur)} online`}>
-                <i className={s.store} style={{ height: `${(Number(d.store) / peak) * 100}%` }} />
-                <i className={s.online} style={{ height: `${(Number(d.online) / peak) * 100}%` }} />
-              </div>
-            ))}
-          </div>
-          <div className={s.barLabels} aria-hidden="true">
-            {week.map((d, i) => <span key={d.day}>{i % 2 === 1 ? new Date(`${d.day}T12:00:00`).getDate() : ''}</span>)}
-          </div>
+        <section className="card" aria-labelledby="week-h">
+          <h2 id="week-h" className={s.title}>Last 14 days <span className="muted small">{amount(storeTotal + onlineTotal, cur)} total</span></h2>
+          <BarChart label="Sales per day, last 14 days" fmt={fmt}
+            rows={week.map((d) => ({ key: d.day, label: new Date(`${d.day}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }), value: Number(d.store) + Number(d.online) }))}
+            summary={<>Best day <b>{best ? fmt(Number(best.store) + Number(best.online)) : fmt(0)}</b>{best ? ` on ${formatDate(best.day)}` : ''}</>} />
+          <ShareBar title="Where sales came from" total={storeTotal + onlineTotal} fmt={fmt}
+            parts={[{ label: 'In store', amount: storeTotal, tone: 'accent' }, { label: 'Online', amount: onlineTotal, tone: 'good' }]} />
+          <details className="small">
+            <summary>Show as table</summary>
+            <div className="table-wrap">
+              <table>
+                <thead><tr><th>Day</th><th className="num">In store</th><th className="num">Online</th></tr></thead>
+                <tbody>{week.map((d) => <tr key={d.day}><td>{formatDate(d.day)}</td><td className="num">{amount(d.store, cur)}</td><td className="num">{amount(d.online, cur)}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </details>
         </section>
 
         <section className="card">
-          <h3 className={s.title}>Top products <span className="muted small">Last 30 days, after returns</span></h3>
+          <h2 className={s.title}>Top products <span className="muted small">Last 30 days, after returns</span></h2>
           {data.top_products.length === 0
             ? <EmptyState compact icon="item" title="No sales yet" line="Your best sellers show here after the first few orders." />
             : (
@@ -111,7 +137,7 @@ function OverviewApp() {
         </section>
 
         <section className="card">
-          <h3 className={s.title}>Low stock <Link href="/saas/inventory/reorder" className="small">Reorder</Link></h3>
+          <h2 className={s.title}>Low stock <Link href="/saas/inventory/reorder" className="small">Reorder</Link></h2>
           {data.low_stock.length === 0
             ? <EmptyState compact tone="done" icon="inventory" title="Shelves look good" line="Nothing you sell is at or under its reorder level." />
             : (
@@ -119,7 +145,7 @@ function OverviewApp() {
                 {data.low_stock.map((i: any) => (
                   <li key={i.id}>
                     <span>{i.name}{i.online && <span className="muted small"> · online</span>}</span>
-                    <span className={`badge ${Number(i.quantity) <= 0 ? 'out' : 'low'}`}>{Number(i.quantity) <= 0 ? 'Out' : `${i.quantity} left`}</span>
+                    <span className={`badge ${Number(i.quantity) <= 0 ? 'out' : 'low'}`}>{Number(i.quantity) <= 0 ? 'Out of stock' : `${i.quantity} left`}</span>
                   </li>
                 ))}
               </ul>
@@ -128,20 +154,20 @@ function OverviewApp() {
       </div>
 
       <section className="card">
-        <h3 className={s.title}>Latest orders and sales <Link href="/saas/shop/orders" className="small">See all</Link></h3>
+        <h2 className={s.title}>Latest orders and sales <Link href="/saas/shop/orders" className="small">See all</Link></h2>
         {data.recent.length === 0
-          ? <EmptyState compact icon="invoice" title="No orders yet" line="Take a sale at the register, or share your shop link to get the first online order." />
+          ? <EmptyState compact icon="invoice" title="No orders yet" line="Take a sale at the register, or share your shop link to get the first online order." action={{ label: 'Open register', href: '/saas/shop/register' }} />
           : (
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Order</th><th>Customer</th><th>Where</th><th>Status</th><th className="num">Total</th></tr></thead>
+                <thead><tr><th>Order</th><th>Customer</th><th className={s.hidePhone}>Where</th><th>Status</th><th className="num">Total</th></tr></thead>
                 <tbody>
                   {data.recent.map((o: any) => (
                     <tr key={o.id}>
                       <td><Link href={`/saas/shop/orders?id=${o.id}`}>#{o.number}</Link><div className="muted small">{new Date(o.created_at).toLocaleString()}</div></td>
                       <td>{o.customer_name}</td>
-                      <td>{o.channel === 'pos' ? 'In store' : 'Online'}</td>
-                      <td><StatusBadge status={o.status} />{!o.paid_at && !['cancelled', 'refunded'].includes(o.status) && <span className="badge unpaid" style={{ marginLeft: 6 }}>Unpaid</span>}</td>
+                      <td className={s.hidePhone}>{o.channel === 'pos' ? 'In store' : 'Online'}</td>
+                      <td><StatusBadge status={o.status} /> <UnpaidBadge order={o} /></td>
                       <td className="num">{amount(o.total, cur)}</td>
                     </tr>
                   ))}

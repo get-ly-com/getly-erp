@@ -5,6 +5,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ShopNav, { amount } from '@/components/ShopNav';
+import Segmented from '@/components/ui/Segmented';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -21,7 +22,7 @@ function ProductsApp() {
   const [rows, setRows] = useState<any[] | null>(null);
   const [settings, setSettings] = useState<any>(null);
   const [error, setError] = useState('');
-  const [filter, setFilter] = useState<'all' | 'online' | 'offline'>('all');
+  const [filter, setFilter] = useState<'all' | 'online' | 'offline' | 'fix'>('all');
   const [search, setSearch] = useState('');
   const [season, setSeason] = useState('');
   const [editing, setEditing] = useState<any>(null);
@@ -43,13 +44,18 @@ function ProductsApp() {
   // Variants are their own Inventory items; here they show under their product, not as rows of their own
   const products = useMemo(() => (rows || []).filter((row) => !row.variant_of), [rows]);
   const seasons = useMemo(() => products.map((row) => row.season as string | null).filter((v, n, all): v is string => !!v && all.indexOf(v) === n).sort(), [products]);
+  // A product needs a fix when it has no price or nothing in stock: it cannot sell
+  const needsFix = (row: any) => (row.variant_count > 0 ? Number(row.variant_stock) <= 0 : Number(row.price) <= 0 || Number(row.quantity) <= 0);
   const shown = useMemo(() => products.filter((row) =>
-    (filter === 'all' || (filter === 'online') === !!row.online)
+    (filter === 'all' || (filter === 'fix' ? needsFix(row) : (filter === 'online') === !!row.online))
     && (!season || !seasons.includes(season) || row.season === season)
     && (!search.trim() || `${row.name} ${row.sku || ''} ${row.barcode || ''}`.toLowerCase().includes(search.trim().toLowerCase()))), [products, filter, season, seasons, search]);
 
   const cur = settings?.settings?.currency;
   const online = products.filter((row) => row.online).length;
+  const fixCount = products.filter(needsFix).length;
+  const filtered = filter !== 'all' || !!season || !!search.trim();
+  const clear = () => { setFilter('all'); setSeason(''); setSearch(''); };
 
   const toggle = (row: any) => run(async () => {
     try {
@@ -82,13 +88,15 @@ function ProductsApp() {
         <div className="card"><EmptyState icon="inventory" title="No items yet" line="Add the things you sell in Inventory, with a price, and they show up here." action={{ label: 'Go to Inventory', href: '/saas/inventory' }} /></div>
       ) : (
         <div className="card">
-          <div className="report-filters">
-            <div className="tabs" role="tablist">
-              {(['all', 'online', 'offline'] as const).map((key) => (
-                <button key={key} type="button" className={`always ${filter === key ? 'active' : ''}`} onClick={() => setFilter(key)}>
-                  {key === 'all' ? `All (${products.length})` : key === 'online' ? `Online (${online})` : `Register only (${products.length - online})`}
-                </button>
-              ))}
+          <div className={s.filterBar}>
+            <div className={s.segScroll}>
+              <Segmented label="Show" value={filter} onChange={setFilter}
+                options={[
+                  { value: 'all', label: `All (${products.length})` },
+                  { value: 'online', label: `Online (${online})` },
+                  { value: 'offline', label: `Register only (${products.length - online})` },
+                  { value: 'fix', label: `Needs a fix (${fixCount})` }
+                ]} />
             </div>
             {seasons.length > 0 && (
               <select value={seasons.includes(season) ? season : ''} onChange={(e) => setSeason(e.target.value)} aria-label="Season">
@@ -98,10 +106,18 @@ function ProductsApp() {
             )}
             <input type="search" placeholder="Search name, SKU or barcode" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search products" />
           </div>
-          {shown.length === 0 ? <p className="empty">No products match.</p> : (
+          {fixCount > 0 && filter !== 'fix' && (
+            <p className={s.resultLine} role="note">
+              <span><b className={s.num}>{fixCount}</b> {fixCount === 1 ? 'product can’t' : 'products can’t'} sell right now: no price or out of stock.</span>
+              <button type="button" className="small always" onClick={() => setFilter('fix')}>Show them</button>
+            </p>
+          )}
+          {shown.length === 0 ? (filter === 'fix' && !search.trim() && !season
+            ? <EmptyState compact tone="done" icon="check" title="Every product can sell" line="All have a price and stock." action={{ label: 'Show all', onClick: clear }} />
+            : <EmptyState compact icon="search" title="No products match" line="Try another search or clear the filters." action={{ label: 'Clear filters', onClick: clear }} />) : (
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Product</th><th className="num">Price</th><th className="num">In stock</th><th>Tax</th><th className="num">Sold, 30 days</th><th>Online</th>{canEdit && <th />}</tr></thead>
+                <thead><tr><th>Product</th><th className="num">Price</th><th className="num">In stock</th><th className={s.hidePhone}>Tax</th><th className={`num ${s.hidePhone}`}>Sold, 30 days</th><th>Online</th>{canEdit && <th />}</tr></thead>
                 <tbody>
                   {shown.map((row) => (
                     <tr key={row.item_id}>
@@ -110,16 +126,16 @@ function ProductsApp() {
                         ? (Number(row.variant_min_price) === Number(row.variant_max_price) ? amount(row.variant_min_price, cur) : `${amount(row.variant_min_price, cur)} to ${amount(row.variant_max_price, cur)}`)
                         : Number(row.price) > 0 ? amount(row.price, cur) : <span className="badge due">No price</span>}</td>
                       <td className="num">{row.variant_count > 0
-                        ? (Number(row.variant_stock) <= 0 ? <span className="badge out">Out</span> : `${row.variant_stock} ${row.unit || ''}`)
-                        : Number(row.quantity) <= 0 ? <span className="badge out">Out</span> : `${row.quantity} ${row.unit || ''}`}</td>
-                      <td>{row.tax_name ? `${row.tax_name}${Number(row.tax_rate) ? ` ${Number(row.tax_rate)}%` : ''}` : <span className="muted">No tax</span>}</td>
-                      <td className="num">{row.sold_30}</td>
+                        ? (Number(row.variant_stock) <= 0 ? <span className="badge out">Out of stock</span> : `${row.variant_stock} ${row.unit || ''}`)
+                        : Number(row.quantity) <= 0 ? <span className="badge out">Out of stock</span> : `${row.quantity} ${row.unit || ''}`}</td>
+                      <td className={s.hidePhone}>{row.tax_name ? `${row.tax_name}${Number(row.tax_rate) ? ` ${Number(row.tax_rate)}%` : ''}` : <span className="muted">No tax</span>}</td>
+                      <td className={`num ${s.hidePhone}`}>{row.sold_30}</td>
                       <td>
                         {canEdit
                           ? <label className={s.inlineCheck}><input type="checkbox" checked={row.online} disabled={busy || (!row.online && Number(row.price) <= 0 && !(row.variant_count > 0))} onChange={() => toggle(row)} aria-label={`Sell ${row.name} online`} /> {row.online ? 'Yes' : 'No'}</label>
                           : (row.online ? 'Yes' : 'No')}
                       </td>
-                      {canEdit && <td className="row-actions"><button className="small" onClick={() => setOptions(row)}>{row.variant_count > 0 ? 'Variants' : 'Add variants'}</button> <button className="small" onClick={() => setEditing(row)}>Edit</button></td>}
+                      {canEdit && <td className="row-actions"><button className="small" onClick={() => setOptions(row)} aria-label={`${row.variant_count > 0 ? 'Variants' : 'Add variants'} for ${row.name}`}>{row.variant_count > 0 ? 'Variants' : 'Add variants'}</button> <button className="small" onClick={() => setEditing(row)} aria-label={`Edit ${row.name}`}>Edit</button></td>}
                     </tr>
                   ))}
                 </tbody>

@@ -8,7 +8,8 @@ import Drawer from '@/components/Drawer';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
-import ShopNav, { PAY_METHOD, StatusBadge, TENDER, amount, cents, printReceipt } from '@/components/ShopNav';
+import ShopNav, { PAY_METHOD, StatusBadge, TENDER, UnpaidBadge, amount, cents, printReceipt } from '@/components/ShopNav';
+import Segmented from '@/components/ui/Segmented';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { isUuid } from '@/lib/api';
@@ -20,6 +21,7 @@ export default function ShopOrders() {
   return <AppShell><OrdersApp /></AppShell>;
 }
 
+const MAIN = ['', 'to_ship', 'unpaid', 'shipped'];
 const FILTERS: [string, string][] = [
   ['', 'All'], ['to_ship', 'To ship'], ['unpaid', 'Unpaid'], ['new', 'New'], ['paid', 'Paid'], ['packed', 'Packed'],
   ['shipped', 'Shipped'], ['cancelled', 'Cancelled'], ['refunded', 'Refunded']
@@ -38,6 +40,7 @@ function OrdersApp() {
     if (!router.isReady) return;
     const q = router.query;
     if (typeof q.status === 'string' && FILTERS.some(([key]) => key === q.status)) setStatus(q.status);
+    if (q.channel === 'online' || q.channel === 'pos') setChannel(q.channel);
     if (typeof q.id === 'string' && isUuid(q.id)) setOpenId(q.id);
   }, [router.isReady]);
 
@@ -53,6 +56,19 @@ function OrdersApp() {
     const timer = window.setTimeout(load, search ? 250 : 0);
     return () => window.clearTimeout(timer);
   }, [load]);
+
+  // Status and channel live in the URL so a filtered list can be shared or bookmarked
+  const setFilter = (key: 'status' | 'channel', value: string) => {
+    if (key === 'status') setStatus(value); else setChannel(value);
+    const query = { ...router.query };
+    if (value) query[key] = value; else delete query[key];
+    router.replace({ pathname: router.pathname, query }, undefined, { shallow: true });
+  };
+  const filtered = !!(status || channel || search.trim());
+  const clear = () => { setSearch(''); setStatus(''); setChannel(''); const query = { ...router.query }; delete query.status; delete query.channel; router.replace({ pathname: router.pathname, query }, undefined, { shallow: true }); };
+  const unpaidShown = rows ? rows.filter((o) => !o.paid_at && !['cancelled', 'refunded'].includes(o.status)).length : 0;
+  const shownTotal = rows ? rows.reduce((sum, o) => sum + Number(o.total || 0), 0) : 0;
+  const shownCur = rows?.[0]?.currency;
 
   const open = (id: string | null) => {
     setOpenId(id);
@@ -72,17 +88,25 @@ function OrdersApp() {
       </div>
 
       <div className="card">
-        <div className="report-filters">
-          <div className="tabs" role="tablist" aria-label="Status">
-            {FILTERS.map(([key, label]) => <button key={key || 'all'} type="button" className={`always ${status === key ? 'active' : ''}`} onClick={() => setStatus(key)}>{label}</button>)}
+        <div className={s.filterBar}>
+          <div className={s.segScroll}>
+            <Segmented label="Status" value={MAIN.includes(status) ? status : 'more'} onChange={(v) => v !== 'more' && setFilter('status', v)}
+              options={[...FILTERS.filter(([key]) => MAIN.includes(key)).map(([value, label]) => ({ value, label })), ...(MAIN.includes(status) ? [] : [{ value: 'more', label: FILTERS.find(([k]) => k === status)?.[1] || 'More' }])]} />
           </div>
-          <select value={channel} onChange={(e) => setChannel(e.target.value)} aria-label="Where">
-            <option value="">Online and in store</option>
-            <option value="online">Online</option>
-            <option value="pos">In store</option>
+          <select value={MAIN.includes(status) ? '' : status} onChange={(e) => setFilter('status', e.target.value)} aria-label="Other status">
+            <option value="">Other status…</option>
+            {FILTERS.filter(([key]) => !MAIN.includes(key)).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </select>
+          <Segmented label="Where" value={channel} onChange={(v) => setFilter('channel', v)}
+            options={[{ value: '', label: 'Everywhere' }, { value: 'online', label: 'Online' }, { value: 'pos', label: 'In store' }]} />
           <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, email or order number" aria-label="Search orders" />
         </div>
+        {rows && rows.length > 0 && (
+          <div className={s.resultLine}>
+            <span><b className={s.num}>{rows.length}</b> {rows.length === 1 ? 'order' : 'orders'} · <span className={s.num}>{amount(shownTotal, shownCur)}</span>{unpaidShown > 0 && status !== 'unpaid' && <> · <button type="button" className="link always" onClick={() => setFilter('status', 'unpaid')}>{unpaidShown} unpaid</button></>}</span>
+            {filtered && <button type="button" className="small ghost always" onClick={clear}>Clear filters</button>}
+          </div>
+        )}
 
         <p className="sr-only" role="status" aria-live="polite">{rows ? `${rows.length} ${rows.length === 1 ? 'order' : 'orders'} shown` : ''}</p>
         {error ? <ErrorNotice title="Orders didn’t load" message={error} onRetry={load} />
@@ -90,20 +114,22 @@ function OrdersApp() {
           : rows.length === 0 ? (
             status === 'to_ship'
               ? <EmptyState compact tone="done" icon="check" title="Nothing to ship" line="Every online order is on its way. Time is yours again." />
-              : <EmptyState compact icon="invoice" title={status || channel || search ? 'No orders match' : 'No orders yet'} line="Orders from your online shop and sales from the register show up here." action={{ label: 'Open register', href: '/saas/shop/register' }} />
+              : filtered
+                ? <EmptyState compact icon="search" title="No orders match" line="Try another status, or clear the filters to see every order." action={{ label: 'Clear filters', onClick: clear }} />
+                : <EmptyState compact icon="invoice" title="No orders yet" line="Orders from your online shop and sales from the register show up here." action={{ label: 'Open register', href: '/saas/shop/register' }} />
           ) : (
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Order</th><th>Customer</th><th>Where</th><th>Payment</th><th>Status</th><th className="num">Items</th><th className="num">Total</th></tr></thead>
+                <thead><tr><th>Order</th><th>Customer</th><th className={s.hidePhone}>Where</th><th className={s.hidePhone}>Payment</th><th>Status</th><th className={`num ${s.hidePhone}`}>Items</th><th className="num">Total</th></tr></thead>
                 <tbody>
                   {rows.map((o) => (
                     <tr key={o.id} onClick={() => open(o.id)} style={{ cursor: 'pointer' }}>
                       <td><button type="button" className="link always" onClick={(e) => { e.stopPropagation(); open(o.id); }}>#{o.number}</button><div className="muted small">{new Date(o.created_at).toLocaleString()}</div></td>
                       <td className="wrap">{o.customer_name}{o.city && <div className="muted small">{o.city}</div>}</td>
-                      <td>{o.channel === 'pos' ? 'In store' : 'Online'}</td>
-                      <td>{PAY_METHOD[o.payment_method] || o.payment_method}{!o.paid_at && !['cancelled', 'refunded'].includes(o.status) && <div><span className="badge unpaid">Unpaid</span></div>}</td>
-                      <td><StatusBadge status={o.status} /></td>
-                      <td className="num">{o.items}</td>
+                      <td className={s.hidePhone}>{o.channel === 'pos' ? 'In store' : 'Online'}</td>
+                      <td className={s.hidePhone}>{PAY_METHOD[o.payment_method] || o.payment_method}</td>
+                      <td><StatusBadge status={o.status} /> <UnpaidBadge order={o} /></td>
+                      <td className={`num ${s.hidePhone}`}>{o.items}</td>
                       <td className="num">{amount(o.total, o.currency)}{Number(o.refunded) > 0 && <div className="muted small">{amount(o.refunded, o.currency)} refunded</div>}</td>
                     </tr>
                   ))}

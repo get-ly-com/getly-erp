@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useEffect, useRef } from 'react';
+import s from '@/styles/shop.module.css';
 
 export const SECTIONS = [
   { name: 'Overview', path: '/saas/shop' },
@@ -30,8 +32,13 @@ export const SECTIONS = [
 
 export default function ShopNav() {
   const { pathname } = useRouter();
+  const nav = useRef<HTMLElement>(null);
+  // On a phone the sections scroll sideways in one row; keep the current one in view.
+  useEffect(() => {
+    nav.current?.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [pathname]);
   return (
-    <nav className="subnav" aria-label="Shop">
+    <nav ref={nav} className={`subnav ${s.shopNav}`} aria-label="Shop">
       {SECTIONS.map(({ name, path }) => (
         <Link key={path} href={path} className={pathname === path ? 'active' : ''} aria-current={pathname === path ? 'page' : undefined}>{name}</Link>
       ))}
@@ -61,6 +68,19 @@ export const TENDER: Record<string, string> = { cash: 'Cash', card: 'Card', bank
 export const StatusBadge = ({ status }: { status: string }) => {
   const [tone, label] = ORDER_STATUS[status] || ['', status];
   return <span className={`badge ${tone}`}>{label}</span>;
+};
+
+// Paid / unpaid as text, never colour alone
+export const UnpaidBadge = ({ order }: { order: { paid_at?: string | null; status: string } }) =>
+  !order.paid_at && !['cancelled', 'refunded'].includes(order.status) ? <span className="badge unpaid">Unpaid</span> : null;
+
+// Whole-number money for chart axes and readouts
+export const money0 = (currency?: string) => (n: number) => {
+  try {
+    return Number(n || 0).toLocaleString(undefined, { style: 'currency', currency: currency || 'USD', maximumFractionDigits: 0 });
+  } catch {
+    return String(Math.round(n || 0));
+  }
 };
 
 export const amount = (value: number | string | null | undefined, currency?: string) => {
