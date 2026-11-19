@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -110,7 +111,7 @@ function LabelsApp() {
       {count > 0 && <button type="button" className="primary" onClick={print}>Print {count} label{count === 1 ? '' : 's'}</button>}
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Items didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Items didn’t load" message={error} onRetry={load} /></div>;
   if (!items) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={6} columns={4} /></div>;
 
   const sample = chosen[0] || rows[0];

@@ -3,6 +3,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import ErrorNotice from '@/components/ErrorNotice';
 import ShopNav, { amount, cents, printReceipt } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -64,7 +65,7 @@ function FloorApp() {
       </div>
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="The floor plan didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="The floor plan didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={4} columns={4} /></div>;
 
   const current = data.areas.find((a: any) => a.id === area) || data.areas[0];

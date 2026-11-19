@@ -3,7 +3,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
-import ShopNav, { amount, cents } from '@/components/ShopNav';
+import ShopNav, { Attention, amount, cents } from '@/components/ShopNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -89,10 +89,17 @@ function ShiftsApp() {
   if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Shifts didn’t load" message={error} onRetry={load} /></div>;
   if (!shifts) return <div className="stack"><ShopNav />{head}<SkeletonStats count={4} /><SkeletonTable rows={5} columns={6} /></div>;
 
+  const closed = shifts.filter((row) => row.closed_at);
+  const offShifts = closed.slice(0, 10).filter((row) => Math.abs(Number(row.over_short || 0)) >= 0.01);
+  const openHours = current ? (Date.now() - new Date(current.opened_at).getTime()) / 36e5 : 0;
   return (
     <div className="stack">
       <ShopNav />
       {head}
+      <Attention clear="The last ten counts all matched the drawer." items={[
+        current && openHours > 14 && { label: `Shift ${current.number} has been open ${Math.floor(openHours)} hours. Count and close it.`, tone: 'warn' },
+        offShifts.length > 0 && { label: `${offShifts.length} of the last ${Math.min(10, closed.length)} shifts didn’t match the count (${offShifts.slice(0, 3).map((r) => `shift ${r.number}`).join(', ')})`, tone: 'danger', cta: 'See below' }
+      ]} />
 
       {current ? (
         <>

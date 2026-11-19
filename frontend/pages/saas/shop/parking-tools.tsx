@@ -2,6 +2,8 @@ import { useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { Tabs } from '@/components/FleetForms';
 import { useRpc } from '@/components/RetailKit';
+import ErrorNotice from '@/components/ErrorNotice';
+import { SkeletonTable } from '@/components/Skeleton';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { toast } from '@/components/Toast';
 import { call, ConfirmButton, FormButton, Table } from '@/components/ToolKit';
@@ -28,7 +30,8 @@ function ParkingToolsApp() {
       <ShopNav />
       <div className="page-head"><div><h1>Parking tools</h1><p className="muted">Time-of-day prices, overstay and lost-ticket charges, partner validation, pre-booking, and the link for cameras, barriers and pay machines.</p></div></div>
       <Tabs tabs={TABS} value={tab} onChange={setTab} />
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice title="This page didn’t load" message={error} onRetry={reload} />}
+      {!data && !error && <SkeletonTable rows={4} columns={3} />}
       {data && tab === 'rules' && <Rules data={data} reload={reload} />}
       {data && tab === 'desk' && <Desk data={data} reload={reload} />}
       {data && tab === 'partners' && <Partners data={data} reload={reload} />}

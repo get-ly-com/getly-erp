@@ -171,3 +171,6 @@ nav.shopNav { scrollbar-width: thin; }
   .hide2 :is(th, td):nth-child(2), .hide3 :is(th, td):nth-child(3), .hide4 :is(th, td):nth-child(4),
   .hide5 :is(th, td):nth-child(5), .hide6 :is(th, td):nth-child(6), .hide7 :is(th, td):nth-child(7) { display: none; }
 }
+.attnBtn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-2) var(--s-3); border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface); color: var(--text); min-height: 44px; font-weight: 400; text-align: left; }
+.attnBtn:hover { background: var(--hover); }
+p.goodDot::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: var(--good); }

@@ -4,6 +4,7 @@ import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import shopCss from '@/styles/shop.module.css';
 import Segmented from '@/components/ui/Segmented';
+import ErrorNotice from '@/components/ErrorNotice';
 import ShopNav, { amount, cents } from '@/components/ShopNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -52,7 +53,7 @@ function InstalmentsApp() {
       {data?.can_manage && data.open_invoices.length > 0 && <button type="button" onClick={() => setFromInvoice(true)}>Plan for an invoice</button>}
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Plans didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Plans didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><ShopNav />{head}<SkeletonStats count={3} /><SkeletonTable rows={5} columns={6} /></div>;
 
   const active = plans.filter((p: any) => p.status === 'active');

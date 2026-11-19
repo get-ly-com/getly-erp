@@ -2,6 +2,8 @@ import { useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { Tabs } from '@/components/FleetForms';
 import { useRpc } from '@/components/RetailKit';
+import ErrorNotice from '@/components/ErrorNotice';
+import { SkeletonTable } from '@/components/Skeleton';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { toast } from '@/components/Toast';
 import { call, ConfirmButton, FormButton, Table } from '@/components/ToolKit';
@@ -26,7 +28,8 @@ function CarWashToolsApp() {
       <ShopNav />
       <div className="page-head"><div><h1>Car wash tools</h1><p className="muted">Extras on each wash, memberships billed every month, a wait screen with a text when the car is ready, prepaid washes in the books, and the tunnel link.</p></div></div>
       <Tabs tabs={TABS} value={tab} onChange={setTab} />
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice title="This page didn’t load" message={error} onRetry={reload} />}
+      {!data && !error && <SkeletonTable rows={4} columns={3} />}
       {data && tab === 'extras' && <Extras data={data} reload={reload} />}
       {data && tab === 'members' && <Members data={data} reload={reload} />}
       {data && tab === 'screen' && <Screen data={data} reload={reload} />}

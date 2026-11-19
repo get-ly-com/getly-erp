@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import ShopNav from '@/components/ShopNav';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -68,7 +69,7 @@ function KitchenApp() {
             <button type="button" onClick={fullScreen}>Full screen</button>
           </div>
         </div>
-        {error && <div className="card"><EmptyState icon="error" title="The kitchen screen didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div>}
+        {error && <ErrorNotice title="The kitchen screen didn’t load" message={error} onRetry={load} />}
         {data && data.tickets.length === 0 && <div className="card"><EmptyState title="All caught up" line="New orders show up here as soon as they are sent from a table, takeaway or delivery." /></div>}
         <div className={s.tickets}>
           {(data?.tickets || []).map((t: any) => {

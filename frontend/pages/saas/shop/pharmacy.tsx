@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import ErrorNotice from '@/components/ErrorNotice';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -41,7 +42,7 @@ function PharmacyApp() {
       </div>
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Pharmacy didn’t load" line={error} action={{ label: 'Try again', onClick: loadCatalog }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Pharmacy didn’t load" message={error} onRetry={loadCatalog} /></div>;
   if (!catalog) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={5} columns={4} /></div>;
 
   const tabs: [Tab, string][] = [['rx', 'Prescriptions'], ['cd', 'Controlled drugs'], ['drugs', 'Medicines'], ...(level === 'manage' ? [['access', 'Access and log'] as [Tab, string]] : [])];

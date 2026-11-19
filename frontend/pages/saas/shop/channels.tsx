@@ -3,6 +3,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import shopCss from '@/styles/shop.module.css';
+import ErrorNotice from '@/components/ErrorNotice';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -60,7 +61,7 @@ function ChannelsApp() {
       {data?.is_admin && <button type="button" className="primary" onClick={() => setOpen({ kind: 'add' })}>Add a channel</button>}
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Channels didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Channels didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={4} columns={6} /></div>;
   const channels: Channel[] = data.channels;
   const byId = Object.fromEntries(channels.map((c) => [c.id, c]));

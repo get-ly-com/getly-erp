@@ -132,3 +132,28 @@ export function printReceipt(detail: any) {
   win.setTimeout(() => win.print(), 150);
   return true;
 }
+
+// "Needs attention" box: what to do next on this screen. Falsy items are dropped; an empty list shows a calm all-clear line.
+export type AttentionItem = { label: string; href?: string; onClick?: () => void; cta?: string; tone?: 'warn' | 'danger' } | false | null | undefined | 0 | '';
+export function Attention({ items, clear = 'Nothing needs you right now.' }: { items: AttentionItem[]; clear?: string }) {
+  const list = items.filter(Boolean) as Exclude<AttentionItem, false | null | undefined | 0 | ''>[];
+  return (
+    <section className="card" aria-label="Needs attention">
+      <h2 className={s.title}>Needs attention <span className="muted small">{list.length ? `${list.length} ${list.length === 1 ? 'thing' : 'things'}` : 'All clear'}</span></h2>
+      {list.length === 0 ? <p className={`${s.goodDot} muted`} style={{ margin: 0 }}>{clear}</p> : (
+        <ul className={s.attention}>
+          {list.map((a) => {
+            const body = <><span className={a.tone === 'danger' ? s.dangerDot : s.warnDot}>{a.label}</span>{a.cta && <span className="muted small">{a.cta} &rarr;</span>}</>;
+            return (
+              <li key={a.label}>
+                {a.href ? <Link href={a.href}>{body}</Link>
+                  : a.onClick ? <button type="button" className={`${s.attnBtn} always`} onClick={a.onClick}>{body}</button>
+                  : <span>{body}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}
