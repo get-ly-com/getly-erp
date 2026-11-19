@@ -38,5 +38,9 @@ a.stat:focus-visible { outline: none; box-shadow: var(--ring); }
 .seg button:focus-visible { box-shadow: var(--ring); }
 .seg button:disabled { opacity: 0.5; cursor: not-allowed; }
 .sm button { min-height: 24px; padding: 1px 9px; font-size: var(--text-xs); }
+/* Touch screens and phones: every option is a 44px target, small size included */
+@media (max-width: 760px), (pointer: coarse) {
+  .seg button, .sm button { min-height: 44px; padding: 6px 14px; font-size: var(--text-sm); }
+}
 
 @media (prefers-reduced-motion: reduce) { .stat { transition: none; } a.stat:hover { transform: none; } }

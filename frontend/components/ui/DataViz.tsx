@@ -35,16 +35,23 @@ export function ShareBar({ title, total, parts, fmt = usd, loading }: {
   );
 }
 
-/** Vertical bar chart with a value axis, gridlines, hover/focus readout and arrow-key navigation. */
+/** Vertical bar chart with a value axis, gridlines, hover/focus readout and arrow-key navigation.
+ *  Negative values hang below a zero line (in the danger tone). `detail` adds a second line to a bar's readout. */
 export function BarChart({ label, rows, fmt = usd, axisFmt, summary, toolbar }: {
   label: string;
-  rows: { key: string; label: string; value: number }[];
+  rows: { key: string; label: string; value: number; detail?: string }[];
   fmt?: Fmt; axisFmt?: Fmt;
   summary?: React.ReactNode;   // shown in the readout when nothing is hovered
   toolbar?: React.ReactNode;   // e.g. a <Segmented> period picker
 }) {
   const [focus, setFocus] = useState<number | null>(null);
-  const top = niceMax(Math.max(0, ...rows.map((r) => r.value)));
+  const hi = niceMax(Math.max(0, ...rows.map((r) => r.value)));
+  const lowest = Math.min(0, ...rows.map((r) => r.value));
+  const lo = lowest < 0 ? -niceMax(-lowest) : 0;
+  const span = hi - lo || 1;
+  const at = (v: number) => ((hi - v) / span) * 100;          // % from the top of the plot
+  const zero = at(0);
+  const ticks = lo < 0 ? [hi, 0, lo] : [hi, hi / 2, 0];
   const tick = axisFmt ?? ((n: number) => new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 }).format(n));
   const active = focus != null ? rows[focus] : null;
   const move = (i: number, e: KeyboardEvent<HTMLButtonElement>) => {
@@ -56,23 +63,30 @@ export function BarChart({ label, rows, fmt = usd, axisFmt, summary, toolbar }: 
   return (
     <div className={s.chart}>
       <div className={s.chartHead}>
-        <div className={s.readout} aria-live="polite">{active ? <><b>{fmt(active.value)}</b> in {active.label}</> : summary}</div>
+        <div className={s.readout} aria-live="polite">
+          {active ? <><b>{fmt(active.value)}</b> in {active.label}{active.detail && <span className={s.detail}>{active.detail}</span>}</> : summary}
+        </div>
         {toolbar}
       </div>
       {rows.length > 0 && (
         <div className={s.plot}>
-          <div className={s.axis} aria-hidden="true">{[1, 0.5, 0].map((f) => <span key={f}>{tick(top * f)}</span>)}</div>
+          <div className={s.axis} aria-hidden="true">{ticks.map((v) => <span key={v} style={{ top: `${at(v)}%` }}>{tick(v)}</span>)}</div>
           <div className={s.area}>
-            <div className={s.grid} aria-hidden="true">{[1, 0.5, 0].map((f) => <span key={f} />)}</div>
+            <div className={s.grid} aria-hidden="true">{ticks.map((v) => <span key={v} className={v === 0 ? s.zero : undefined} style={{ top: `${at(v)}%` }} />)}</div>
             <div className={s.cols} role="list" aria-label={`${label}. Use arrow keys to move between bars.`} onMouseLeave={() => setFocus(null)}>
-              {rows.map((r, i) => (
-                <button key={r.key} type="button" role="listitem" className={s.col} aria-label={`${r.label}: ${fmt(r.value)}`}
-                  tabIndex={i === (focus ?? 0) ? 0 : -1}
-                  onMouseEnter={() => setFocus(i)} onFocus={() => setFocus(i)} onKeyDown={(e) => move(i, e)}>
-                  <span className={s.colBar} style={{ height: `${top ? (Math.max(0, r.value) / top) * 100 : 0}%` }} />
-                  <span className={s.colLabel}>{r.label}</span>
-                </button>
-              ))}
+              {rows.map((r, i) => {
+                const neg = r.value < 0;
+                return (
+                  <button key={r.key} type="button" role="listitem" className={s.col}
+                    aria-label={`${r.label}: ${fmt(r.value)}${r.detail ? `. ${r.detail}` : ''}`}
+                    tabIndex={i === (focus ?? 0) ? 0 : -1}
+                    onMouseEnter={() => setFocus(i)} onFocus={() => setFocus(i)} onKeyDown={(e) => move(i, e)}>
+                    <span className={`${s.colBar} ${neg ? s.colNeg : ''}`}
+                      style={neg ? { top: `${zero}%`, height: `${at(r.value) - zero}%` } : { top: `${at(r.value)}%`, height: `${zero - at(r.value)}%` }} />
+                    <span className={s.colLabel}>{r.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

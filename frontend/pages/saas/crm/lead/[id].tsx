@@ -7,6 +7,7 @@ import CrmNav from '@/components/CrmNav';
 import { TagChips, useTags } from '@/components/Tags';
 import { useTeam } from '@/components/CrmForms';
 import { CustomValues } from '@/components/CustomFields';
+import { BarChart } from '@/components/ui/DataViz';
 import { Bars, CrmIcon, RecordHeader, RecordSkeleton } from '@/components/CrmRecord';
 import { toast } from '@/components/Toast';
 import { ConvertForm, DisqualifyForm, LeadForm, scoreBadge, scoreLabel, statusBadge, statusLabel } from '@/components/LeadForms';
@@ -164,17 +165,31 @@ function LeadApp() {
             </div>
             {lead.score_reasons.length === 0 && <p className="muted">No scoring rules match yet.</p>}
             {lead.score_reasons.length > 0 && (
-              <Bars
-                max={Math.max(...lead.score_reasons.map((reason: any) => Math.abs(Number(reason.points) || 0)))}
-                rows={lead.score_reasons.map((reason: any) => ({
-                  key: reason.label,
-                  label: reason.label,
-                  value: Math.abs(Number(reason.points) || 0),
-                  tone: Number(reason.points) < 0 ? 'danger' as const : undefined,
-                  text: `${reason.points > 0 ? '+' : ''}${reason.points}`,
-                  title: `${reason.label}: ${reason.points > 0 ? '+' : ''}${reason.points} points`
-                }))}
-              />
+              <>
+                <BarChart label="What makes up the lead score" fmt={(n) => `${n > 0 ? '+' : ''}${n} points`} axisFmt={(n) => `${n > 0 ? '+' : ''}${n}`}
+                  summary={<>Points added sit above the line, points taken off hang below it in red. Total <b>{lead.score}</b>.</>}
+                  rows={lead.score_reasons.map((reason: any, i: number) => ({
+                    key: `${reason.label}-${i}`,
+                    label: reason.label,
+                    value: Number(reason.points) || 0,
+                    detail: Number(reason.points) < 0 ? 'Takes points off' : 'Adds points'
+                  }))}
+                />
+                <details className="small">
+                  <summary>Show as list</summary>
+                <Bars
+                  max={Math.max(...lead.score_reasons.map((reason: any) => Math.abs(Number(reason.points) || 0)))}
+                  rows={lead.score_reasons.map((reason: any) => ({
+                    key: reason.label,
+                    label: reason.label,
+                    value: Math.abs(Number(reason.points) || 0),
+                    tone: Number(reason.points) < 0 ? 'danger' as const : undefined,
+                    text: `${reason.points > 0 ? '+' : ''}${reason.points}`,
+                    title: `${reason.label}: ${reason.points > 0 ? '+' : ''}${reason.points} points`
+                  }))}
+                />
+                </details>
+              </>
             )}
           </div>
 

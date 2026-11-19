@@ -4,6 +4,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import CrmNav from '@/components/CrmNav';
 import { DealForm } from '@/components/CrmForms';
+import { BarChart } from '@/components/ui/DataViz';
 import { ActivityChecklist, Bars, ChecklistSkeleton, RecordDrawer, StatTile, openInDrawer } from '@/components/CrmRecord';
 import EmptyState from '@/components/EmptyState';
 import { scoreBadge, scoreLabel } from '@/components/LeadForms';
@@ -201,17 +202,31 @@ function TodayApp() {
             {data.forecast.length === 0 ? (
               <EmptyState compact icon="calendar" title="No closes expected yet" line="Give open deals an expected close date and they show up here." />
             ) : (
-              <Bars
-                max={Math.max(...data.forecast.map((row: any) => Number(row.value || 0)))}
-                rows={data.forecast.map((row: any) => ({
-                  key: row.month,
-                  label: monthName(row.month),
-                  value: Number(row.weighted || 0),
-                  text: money(row.weighted),
-                  extra: `of ${money(row.value)} · ${plural(Number(row.deals), 'deal')}`,
-                  title: `${monthName(row.month)}: ${money(row.weighted)} weighted of ${money(row.value)} across ${plural(Number(row.deals), 'deal')}`
-                }))}
-              />
+              <>
+                <BarChart label="Weighted forecast by month" fmt={money}
+                  summary={<>Hover or use arrow keys for each month. <b>{money(data.forecast.reduce((sum: number, row: any) => sum + Number(row.weighted || 0), 0))}</b> weighted over three months.</>}
+                  rows={data.forecast.map((row: any) => ({
+                    key: row.month,
+                    label: monthName(row.month),
+                    value: Number(row.weighted || 0),
+                    detail: `weighted, of ${money(row.value)} across ${plural(Number(row.deals), 'deal')}`
+                  }))}
+                />
+                <details className="small">
+                  <summary>Show as list</summary>
+                <Bars
+                  max={Math.max(...data.forecast.map((row: any) => Number(row.value || 0)))}
+                  rows={data.forecast.map((row: any) => ({
+                    key: row.month,
+                    label: monthName(row.month),
+                    value: Number(row.weighted || 0),
+                    text: money(row.weighted),
+                    extra: `of ${money(row.value)} · ${plural(Number(row.deals), 'deal')}`,
+                    title: `${monthName(row.month)}: ${money(row.weighted)} weighted of ${money(row.value)} across ${plural(Number(row.deals), 'deal')}`
+                  }))}
+                />
+                </details>
+              </>
             )}
           </section>
 
@@ -225,17 +240,31 @@ function TodayApp() {
             {data.stages.length === 0 ? (
               <EmptyState compact icon="deal" title="No stages yet" action={{ label: 'Set up a pipeline', href: '/saas/crm/settings' }} />
             ) : (
-              <Bars
-                max={stageMax}
-                rows={data.stages.map((stage: any) => ({
-                  key: stage.name,
-                  label: stage.name,
-                  value: Number(stage.value || 0),
-                  text: money(stage.value),
-                  extra: plural(Number(stage.deals), 'deal'),
-                  title: `${stage.name}: ${money(stage.value)} across ${plural(Number(stage.deals), 'deal')}`
-                }))}
-              />
+              <>
+                <BarChart label="Open value by stage" fmt={money}
+                  summary={<>Hover or use arrow keys for each stage.</>}
+                  rows={data.stages.map((stage: any) => ({
+                    key: stage.name,
+                    label: stage.name,
+                    value: Number(stage.value || 0),
+                    detail: plural(Number(stage.deals), 'deal')
+                  }))}
+                />
+                <details className="small">
+                  <summary>Show as list</summary>
+                <Bars
+                  max={stageMax}
+                  rows={data.stages.map((stage: any) => ({
+                    key: stage.name,
+                    label: stage.name,
+                    value: Number(stage.value || 0),
+                    text: money(stage.value),
+                    extra: plural(Number(stage.deals), 'deal'),
+                    title: `${stage.name}: ${money(stage.value)} across ${plural(Number(stage.deals), 'deal')}`
+                  }))}
+                />
+                </details>
+              </>
             )}
           </section>
         </>
