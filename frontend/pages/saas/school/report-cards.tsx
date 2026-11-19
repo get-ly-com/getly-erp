@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import st from '@/styles/school.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -80,25 +81,28 @@ function ReportCardsApp() {
           </div>
           {!rows ? <SkeletonTable rows={5} columns={4} /> : rows.length === 0 ? <p className="muted">This class has no students yet.</p> : (
             <>
+              <p className="muted small" role="status" aria-live="polite">
+                {(() => { const left = rows.filter((r) => value(r).marks === '' || value(r).marks === null || value(r).marks === undefined).length; const unsaved = Object.keys(edits).length; return `${rows.length - left} of ${rows.length} have marks${left ? ` · ${left} still to enter` : ''}${unsaved ? ` · ${unsaved} unsaved` : ''}`; })()}
+              </p>
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>Roll</th><th>Student</th><th>Marks</th><th>Grade</th><th>Comment</th><th><span className="sr-only">Actions</span></th></tr></thead>
+                  <thead><tr><th className={st.wide}>Roll</th><th>Student</th><th>Marks</th><th>Grade</th><th className={st.wide}>Comment</th><th><span className="sr-only">Actions</span></th></tr></thead>
                   <tbody>
                     {rows.map((r) => (
                       <tr key={r.contact_id}>
-                        <td>{r.roll_no || '—'}</td>
+                        <td className={st.wide}>{r.roll_no || '—'}</td>
                         <td><strong>{r.name}</strong></td>
                         <td><input aria-label={`Marks for ${r.name}`} type="number" min="0" max={subject ? Number(subject.max_marks) : undefined} step="any" style={{ width: '6rem' }}
                           value={value(r).marks} onChange={(e) => edit(r, { marks: e.target.value })} /></td>
                         <td><input aria-label={`Grade for ${r.name}`} style={{ width: '4rem' }} placeholder="Auto" value={value(r).grade} onChange={(e) => edit(r, { grade: e.target.value })} /></td>
-                        <td><input aria-label={`Comment for ${r.name}`} value={value(r).comment} onChange={(e) => edit(r, { comment: e.target.value })} /></td>
-                        <td><Link href={`/saas/school/report-card/${r.contact_id}?term=${pick.term}`}>Report card</Link></td>
+                        <td className={st.wide}><input aria-label={`Comment for ${r.name}`} value={value(r).comment} onChange={(e) => edit(r, { comment: e.target.value })} /></td>
+                        <td><Link href={`/saas/school/report-card/${r.contact_id}?term=${pick.term}`} aria-label={`Report card for ${r.name}`}>Report card</Link></td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <div className="actions"><button className="primary" disabled={busy || !Object.keys(edits).length} onClick={save}>{busy ? 'Saving…' : 'Save marks'}</button></div>
+              <div className="actions"><button className="primary" disabled={busy || !Object.keys(edits).length} onClick={save}>{busy ? 'Saving…' : Object.keys(edits).length ? `Save ${Object.keys(edits).length} ${Object.keys(edits).length === 1 ? 'change' : 'changes'}` : 'Save marks'}</button></div>
             </>
           )}
         </div>
