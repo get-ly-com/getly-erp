@@ -7,7 +7,8 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
-import { Badge, Failed, Loading, PartnersPage, cash, useData } from '@/components/PartnersKit';
+import { Attention, Badge, Failed, FilterBar, Loading, PartnersPage, cash, daysSince, matches, useData, useQueryFilter } from '@/components/PartnersKit';
+import Segmented from '@/components/ui/Segmented';
 import { RegisterForm } from '@/components/PartnersForms';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
@@ -26,19 +27,23 @@ function RegistrationsApp() {
   const manager = !!account?.isManager;
   const { data, error, load } = useData<any[]>('market', 'registrations');
   const partners = useData<any>('market', 'partner_data');
-  const [tab, setTab] = useState<Tab>('pending');
+  const [tab, setTab] = useQueryFilter<Tab>('show', ['pending', 'approved', 'rejected', 'all'], 'pending');
+  const [search, setSearch] = useState('');
   const [approving, setApproving] = useState<any | null>(null);
   const [rejecting, setRejecting] = useState<any | null>(null);
   const [adding, setAdding] = useState(false);
   const [peek, setPeek] = useState<any>(null);
 
-  const rows = useMemo(() => (data || []).filter((r) => tab === 'all' || r.status === tab), [data, tab]);
+  const rows = useMemo(() => (data || []).filter((r) => (tab === 'all' || r.status === tab) && matches(search, r.company_name, r.partner, r.title, r.contact_name, r.contact_email)), [data, tab, search]);
   const counts = useMemo(() => {
     const c: Record<string, number> = { pending: 0, approved: 0, rejected: 0, all: (data || []).length };
     (data || []).forEach((r) => { c[r.status] = (c[r.status] || 0) + 1; });
     return c;
   }, [data]);
   const cur = partners.data?.currency;
+  const pendingRows = (data || []).filter((r) => r.status === 'pending');
+  const clashes = pendingRows.filter((r) => (r.conflicts || []).length > 0);
+  const stale = pendingRows.filter((r) => daysSince(r.created_at) > 7).sort((a, b) => daysSince(b.created_at) - daysSince(a.created_at));
   const active = (partners.data?.partners || []).filter((p: any) => p.status === 'active');
 
   const line = 'Deals partners say they brought you. Each is checked against your pipeline and other partners before you decide.';
@@ -49,26 +54,32 @@ function RegistrationsApp() {
 
   return (
     <PartnersPage title="Deal registrations" line={line} actions={add}>
-      <p className="sr-only" role="status" aria-live="polite">{rows.length} {rows.length === 1 ? 'registration' : 'registrations'} shown</p>
-      <div className="tabs" role="tablist">
-        {(['pending', 'approved', 'rejected', 'all'] as Tab[]).map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
-            {t === 'pending' ? 'To review' : t === 'all' ? 'All' : t[0].toUpperCase() + t.slice(1)} <span className="count-pill">{counts[t] || 0}</span>
-          </button>
-        ))}
-      </div>
+      <Attention clear="Every registration has a decision."
+        items={[
+          ...(clashes.length ? [{ key: 'clash', badge: 'May clash', tone: 'overdue', text: <>{clashes.length} waiting {clashes.length === 1 ? 'registration may be' : 'registrations may be'} a customer you already have. Check before approving.</>, action: 'Show them', onClick: () => { setTab('pending'); setSearch(''); } }] : []),
+          ...(stale.length ? [{ key: 'stale', badge: 'Waiting', tone: 'due', text: <>{stale.length} {stale.length === 1 ? 'partner has' : 'partners have'} waited over a week for a decision. Oldest: {stale[0].company_name}, {daysSince(stale[0].created_at)} days.</>, action: manager ? 'Decide now' : undefined, onClick: () => setPeek(stale[0]) }] : []),
+          ...(!clashes.length && !stale.length && counts.pending ? [{ key: 'pending', badge: 'To review', tone: 'pending', text: <>{counts.pending} {counts.pending === 1 ? 'registration is' : 'registrations are'} waiting for a decision.</> }] : [])
+        ]} />
+      <FilterBar search={search} onSearch={setSearch} placeholder="Customer, partner or contact" active={tab !== 'pending' || !!search}
+        onClear={() => { setTab('pending'); setSearch(''); }} shown={rows.length} noun={['registration', 'registrations']}>
+        <Segmented label="Status" value={tab} onChange={setTab}
+          options={(['pending', 'approved', 'rejected', 'all'] as Tab[]).map((t) => ({ value: t, label: `${t === 'pending' ? 'To review' : t === 'all' ? 'All' : t[0].toUpperCase() + t.slice(1)} · ${counts[t] || 0}` }))} />
+      </FilterBar>
 
       {rows.length === 0 ? (
         <div className="card">
-          {tab === 'pending' && data.length > 0
+          {search
+            ? <EmptyState icon="search" title="Nothing matches" line="Try another name, or clear the filters." action={{ label: 'Clear filters', onClick: () => { setTab('pending'); setSearch(''); } }} />
+            : tab === 'pending' && data.length > 0
             ? <EmptyState tone="done" icon="paid" title="Nothing to review" line="You’ve decided every registration. Time is yours again." />
             : <EmptyState icon="deal" title={tab === 'pending' ? 'No registrations yet' : `No ${tab === 'all' ? '' : tab + ' '}registrations`}
-                line="Partners register deals from their portal link. You can also add one for them." />}
+                line="Partners register deals from their portal link. You can also add one for them."
+                action={tab !== 'all' && data.length > 0 ? { label: 'Show all', onClick: () => setTab('all') } : undefined} />}
         </div>
       ) : (
-        <div className="card table-wrap">
+        <div className={`card table-wrap ${s.touch}`}>
           <table>
-            <thead><tr><th>Customer</th><th>Partner</th><th className="num">Value</th><th>Registered</th><th>Status</th><th /></tr></thead>
+            <thead><tr><th>Customer</th><th className={s.hideSm}>Partner</th><th className="num">Value</th><th className={s.hideSm}>Registered</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {rows.map((r) => {
                 const conflicts: any[] = r.conflicts || [];
@@ -93,11 +104,12 @@ function RegistrationsApp() {
                       )}
                       {r.status === 'rejected' && r.decision_note && <div className={s.sub}>Reason: {r.decision_note}</div>}
                     </td>
-                    <td>{r.partner}<div className={s.sub}>{r.source === 'portal' ? 'From their portal' : 'Added by your team'}</div></td>
+                    <td className={s.hideSm}>{r.partner}<div className={s.sub}>{r.source === 'portal' ? 'From their portal' : 'Added by your team'}</div></td>
                     <td className="num">{r.value !== null ? cash(r.value, cur) : '—'}</td>
-                    <td>{formatDate(r.created_at)}{r.expected_close && <div className={s.sub}>Close {formatDate(r.expected_close)}</div>}</td>
+                    <td className={s.hideSm}>{formatDate(r.created_at)}{r.expected_close && <div className={s.sub}>Close {formatDate(r.expected_close)}</div>}</td>
                     <td>
                       <Badge status={r.status} />
+                      {r.status === 'pending' && daysSince(r.created_at) > 7 && <div className={s.sub}><span className="badge due">Waiting {daysSince(r.created_at)} days</span></div>}
                       {r.status === 'approved' && (
                         <div className={s.sub}>
                           {r.deal_id ? <Link href={`/saas/crm/deal/${r.deal_id}`}>{r.deal_stage || 'Deal'}</Link> : 'Deal deleted'}
@@ -109,8 +121,8 @@ function RegistrationsApp() {
                     <td>
                       {r.status === 'pending' && manager && (
                         <div className="row-actions">
-                          <button className="small primary" onClick={() => setApproving(r)}>Approve</button>
-                          <button className="small" onClick={() => setRejecting(r)}>Reject</button>
+                          <button className="small" onClick={() => setApproving(r)} aria-label={`Approve ${r.company_name}`}>Approve</button>
+                          <button className="small ghost" onClick={() => setRejecting(r)} aria-label={`Reject ${r.company_name}`}>Reject</button>
                         </div>
                       )}
                     </td>
@@ -191,7 +203,7 @@ function ApproveForm({ reg, onClose, onSaved }: { reg: any; onClose: () => void;
         <label style={{ display: 'grid', gap: 6, marginTop: 12 }}>Note (optional)<input maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} /></label>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button className="primary" disabled={busy}>Approve</button>
+          <button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Approving…' : 'Approve'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
@@ -222,7 +234,7 @@ function RejectForm({ reg, onClose, onSaved }: { reg: any; onClose: () => void; 
         <label style={{ display: 'grid', gap: 6 }}>Reason the partner will see<textarea required rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} /></label>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button className="danger" disabled={busy}>Reject</button>
+          <button className="danger" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Rejecting…' : 'Reject'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

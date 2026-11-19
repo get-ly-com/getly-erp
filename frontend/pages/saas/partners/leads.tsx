@@ -3,7 +3,8 @@ import { useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
-import { Failed, Loading, PartnersPage, useData } from '@/components/PartnersKit';
+import { Attention, Failed, FilterBar, Loading, PartnersPage, Stat, matches, useData, useQueryFilter } from '@/components/PartnersKit';
+import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { OfferForm, SHARE_STATUS, ShareBadge, timeLeft } from '@/components/PartnerLeadShare';
@@ -20,14 +21,18 @@ type Tab = 'live' | 'closed' | 'all';
 function PartnerLeadsApp() {
   const account = useAccount();
   const { data, error, load } = useData<any>('market', 'lead_shares');
-  const [tab, setTab] = useState<Tab>('live');
+  const [tab, setTab] = useQueryFilter<Tab>('show', ['live', 'closed', 'all'], 'live');
+  const [search, setSearch] = useState('');
   const [offering, setOffering] = useState<any | null | undefined>(undefined);
   const [open, setOpen] = useState<string | null>(null);
   const { busy, run } = useSubmit();
 
   const shares: any[] = data?.shares || [];
   const live = (x: any) => x.status === 'offered' || x.status === 'accepted';
-  const rows = useMemo(() => shares.filter((x) => tab === 'all' || (tab === 'live' ? live(x) : !live(x))), [shares, tab]);
+  const rows = useMemo(() => shares.filter((x) => (tab === 'all' || (tab === 'live' ? live(x) : !live(x))) && matches(search, x.lead_name, x.company_name, x.email, x.partner)), [shares, tab, search]);
+  // Offers that run out within a day, and partners who said no: both need someone to act
+  const expiring = shares.filter((x) => x.status === 'offered' && x.respond_by && new Date(x.respond_by).getTime() - Date.now() < 86400000);
+  const declined = shares.filter((x) => x.status === 'declined' && x.lead_status !== 'converted' && x.lead_status !== 'disqualified');
   const counts = { live: shares.filter(live).length, closed: shares.filter((x) => !live(x)).length, all: shares.length };
   const partners: any[] = data?.partners || [];
   const leads: any[] = data?.leads || [];
@@ -50,32 +55,39 @@ function PartnerLeadsApp() {
 
   return (
     <PartnersPage title="Share leads" line={line} actions={add}>
+      {shares.length > 0 && (
+        <Attention clear="No offers about to run out and no declined leads waiting for a new home."
+          items={[
+            ...(expiring.length ? [{ key: 'exp', badge: 'Runs out soon', tone: 'due', text: <>{expiring.length} {expiring.length === 1 ? 'offer runs' : 'offers run'} out within a day without an answer: {expiring.map((x) => x.lead_name).slice(0, 3).join(', ')}.</> }] : []),
+            ...(declined.length ? [{ key: 'dec', badge: 'Declined', tone: 'rejected', text: <>{declined.length} {declined.length === 1 ? 'lead was' : 'leads were'} declined and {declined.length === 1 ? 'is' : 'are'} still open. Offer {declined.length === 1 ? 'it' : 'them'} to someone else.</>, action: 'Show closed', onClick: () => setTab('closed') }] : [])
+          ]} />
+      )}
       <div className="stats">
-        <div className="card"><span className="muted">Waiting for an answer</span><strong>{shares.filter((x) => x.status === 'offered').length}</strong></div>
-        <div className="card"><span className="muted">Partners working</span><strong>{shares.filter((x) => x.status === 'accepted').length}</strong></div>
-        <div className="card"><span className="muted">Won by partners</span><strong>{shares.filter((x) => x.status === 'won').length}</strong></div>
+        <Stat label="Waiting for an answer" value={shares.filter((x) => x.status === 'offered').length} tone={expiring.length ? 'warn' : undefined} note={expiring.length ? `${expiring.length} run out within a day` : 'None about to run out'} />
+        <Stat label="Partners working" value={shares.filter((x) => x.status === 'accepted').length} />
+        <Stat label="Won by partners" value={shares.filter((x) => x.status === 'won').length} tone="good" />
       </div>
 
-      <p className="sr-only" role="status" aria-live="polite">{rows.length} {rows.length === 1 ? 'lead' : 'leads'} shown</p>
-      <div className="tabs" role="tablist">
-        {(['live', 'closed', 'all'] as Tab[]).map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
-            {t === 'live' ? 'With partners' : t === 'closed' ? 'Closed' : 'All'} <span className="count-pill">{counts[t]}</span>
-          </button>
-        ))}
-      </div>
+      <FilterBar search={search} onSearch={setSearch} placeholder="Lead, company or partner" active={tab !== 'live' || !!search}
+        onClear={() => { setTab('live'); setSearch(''); }} shown={rows.length} noun={['lead', 'leads']}>
+        <Segmented label="Show" value={tab} onChange={setTab}
+          options={(['live', 'closed', 'all'] as Tab[]).map((t) => ({ value: t, label: `${t === 'live' ? 'With partners' : t === 'closed' ? 'Closed' : 'All'} · ${counts[t]}` }))} />
+      </FilterBar>
 
       {rows.length === 0 ? (
         <div className="card">
-          {partners.length === 0
+          {search
+            ? <EmptyState icon="search" title="Nothing matches" line="Try another name." action={{ label: 'Clear filters', onClick: () => { setTab('live'); setSearch(''); } }} />
+            : partners.length === 0
             ? <EmptyState icon="crm" title="No active partners yet" line="Add a partner and give them a portal link, then you can share leads with them." action={{ label: 'Add a partner', href: '/saas/partners/list' }} />
             : <EmptyState icon="deal" title={tab === 'live' ? 'No leads with partners right now' : 'Nothing here yet'}
-                line={leads.length ? 'Pick an open lead and offer it to a partner. They get a set time to answer.' : 'You have no open leads to share.'} />}
+                line={leads.length ? 'Pick an open lead and offer it to a partner. They get a set time to answer.' : 'You have no open leads to share.'}
+                action={account?.canEdit && leads.length ? { label: 'Share a lead', onClick: () => setOffering(null) } : { label: 'Open leads in CRM', href: '/saas/crm' }} />}
         </div>
       ) : (
-        <div className="card table-wrap">
+        <div className={`card table-wrap ${s.touch}`}>
           <table>
-            <thead><tr><th>Lead</th><th>Partner</th><th>Offered</th><th>Status</th><th>Latest from partner</th><th /></tr></thead>
+            <thead><tr><th>Lead</th><th>Partner</th><th className={s.hideSm}>Offered</th><th>Status</th><th className={s.hideSm}>Latest from partner</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {rows.map((x) => {
                 const fromPartner = (x.updates || []).filter((u: any) => u.by_partner);
@@ -84,13 +96,13 @@ function PartnerLeadsApp() {
                   <tr key={x.id}>
                     <td className="wrap"><Link href={`/saas/crm/lead/${x.lead_id}`}><strong>{x.lead_name}</strong></Link><div className={s.sub}>{x.company_name || x.email || ''}</div></td>
                     <td>{x.partner}</td>
-                    <td>{formatDate(x.offered_at)}{x.offered_by_name && <div className={s.sub}>by {x.offered_by_name}</div>}</td>
+                    <td className={s.hideSm}>{formatDate(x.offered_at)}{x.offered_by_name && <div className={s.sub}>by {x.offered_by_name}</div>}</td>
                     <td>
                       <ShareBadge status={x.status} />
                       {x.status === 'offered' && <div className={s.sub}>{timeLeft(x.respond_by)}</div>}
                       {x.status === 'declined' && x.decline_reason && <div className={s.sub}>{x.decline_reason}</div>}
                     </td>
-                    <td className="wrap">
+                    <td className={`wrap ${s.hideSm}`}>
                       {latest ? <><span>{latest.body || SHARE_STATUS[latest.status]?.[1]}</span><div className={s.sub}>{formatDate(latest.created_at)}</div></> : <span className="muted">Nothing yet</span>}
                       {(x.updates || []).length > 1 && (
                         <div><button className="ghost small" onClick={() => setOpen(open === x.id ? null : x.id)}>{open === x.id ? 'Hide history' : 'Show history'}</button></div>
@@ -105,10 +117,10 @@ function PartnerLeadsApp() {
                     </td>
                     <td>
                       {account?.canEdit && live(x) && (
-                        <div className="row-actions"><button disabled={busy} onClick={() => withdraw(x)}>Take back</button></div>
+                        <div className="row-actions"><button className="small" disabled={busy} aria-label={`Take back ${x.lead_name} from ${x.partner}`} onClick={() => window.confirm(`Take ${x.lead_name} back from ${x.partner}? They won’t see it any more.`) && withdraw(x)}>Take back</button></div>
                       )}
                       {account?.canEdit && !live(x) && x.lead_status !== 'converted' && x.lead_status !== 'disqualified' && (
-                        <div className="row-actions"><button onClick={() => setOffering({ id: x.lead_id, name: x.lead_name })}>Offer again</button></div>
+                        <div className="row-actions"><button className="small" aria-label={`Offer ${x.lead_name} again`} onClick={() => setOffering({ id: x.lead_id, name: x.lead_name })}>Offer again</button></div>
                       )}
                     </td>
                   </tr>

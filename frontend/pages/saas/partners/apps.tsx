@@ -5,7 +5,8 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
-import { Badge, Failed, Loading, PartnersPage, useData } from '@/components/PartnersKit';
+import { Attention, Badge, Failed, FilterBar, Loading, PartnersPage, matches, useData, useQueryFilter } from '@/components/PartnersKit';
+import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -29,11 +30,12 @@ function AppsApp() {
   const manager = !!account?.isManager;
   const canEdit = !!account?.canEdit;
   const { data, error, load } = useData<any[]>('market', 'app_catalogue');
-  const [filter, setFilter] = useState<Filter>('all');
+  const [filter, setFilter] = useQueryFilter<Filter>('show', ['all', 'on', 'available', 'needs_setup', 'coming_soon'], 'all');
+  const [search, setSearch] = useState('');
   const [noting, setNoting] = useState<any | null>(null);
   const { busy, run } = useSubmit();
 
-  const shown = useMemo(() => (data || []).filter((a) => filter === 'all' || (filter === 'on' ? a.state === 'installed' : a.status === filter)), [data, filter]);
+  const shown = useMemo(() => (data || []).filter((a) => (filter === 'all' || (filter === 'on' ? a.state === 'installed' : a.status === filter)) && matches(search, a.name, a.category, a.summary)), [data, filter, search]);
   const line = 'Add-ons and connections for your company. Switch on what you use, and see who set each one up.';
   if (error) return <PartnersPage title="Apps" line={line}><Failed what="Apps" error={error} retry={load} /></PartnersPage>;
   if (!data) return <PartnersPage title="Apps" line={line}><Loading stats={0} columns={3} /></PartnersPage>;
@@ -53,20 +55,20 @@ function AppsApp() {
     available: data.filter((a) => a.status === 'available').length, needs_setup: data.filter((a) => a.status === 'needs_setup').length,
     coming_soon: data.filter((a) => a.status === 'coming_soon').length
   };
+  const unfinished = data.filter((a) => a.state === 'installed' && a.status === 'needs_setup' && !a.note);
 
   return (
     <PartnersPage title="Apps" line={line}>
-      <div className={s.filters} role="group" aria-label="Show">
-        {([['all', 'All'], ['on', 'Switched on'], ['available', 'Available'], ['needs_setup', 'Needs setup'], ['coming_soon', 'Coming soon']] as [Filter, string][]).map(([key, label]) => (
-          <button key={key} type="button" className={`always ${filter === key ? s.on : ''}`} aria-pressed={filter === key} onClick={() => setFilter(key)}>
-            {label} <span className="count-pill">{counts[key]}</span>
-          </button>
-        ))}
-      </div>
+      <Attention clear="Every app you switched on is set up."
+        items={unfinished.length ? [{ key: 'setup', badge: 'Finish setup', tone: 'due', text: <>{unfinished.map((a) => a.name).slice(0, 3).join(', ')} {unfinished.length === 1 ? 'is' : 'are'} switched on but {unfinished.length === 1 ? 'needs' : 'need'} setting up.</>, action: 'Show them', onClick: () => { setFilter('on'); setSearch(''); } }] : []} />
+      <FilterBar search={search} onSearch={setSearch} placeholder="App name or category" active={filter !== 'all' || !!search}
+        onClear={() => { setFilter('all'); setSearch(''); }} shown={shown.length} noun={['app', 'apps']}>
+        <Segmented label="Show" value={filter} onChange={setFilter}
+          options={([['all', 'All'], ['on', 'Switched on'], ['available', 'Available'], ['needs_setup', 'Needs setup'], ['coming_soon', 'Coming soon']] as [Filter, string][]).map(([key, label]) => ({ value: key, label: `${label} · ${counts[key]}` }))} />
+      </FilterBar>
 
-      <p className="sr-only" role="status" aria-live="polite">{shown.length} apps shown</p>
       {shown.length === 0 ? (
-        <div className="card"><EmptyState icon="integrations" title="Nothing switched on yet" line="Pick an app below to get started." action={{ label: 'Show all apps', onClick: () => setFilter('all') }} /></div>
+        <div className="card"><EmptyState icon="integrations" title={search ? 'No apps match' : filter === 'on' ? 'Nothing switched on yet' : 'Nothing here'} line={search ? 'Try another word.' : 'Pick an app from the full list to get started.'} action={{ label: 'Clear filters', onClick: () => { setFilter('all'); setSearch(''); } }} /></div>
       ) : (
         <div className={s.apps}>
           {shown.map((a) => {
@@ -90,10 +92,10 @@ function AppsApp() {
                 {a.state === 'requested' && <p className={s.appMeta}>Asked for by {a.requested_by || 'someone'} on {formatDate(a.requested_at)}. We’ll tell you when it’s ready.</p>}
                 {a.note && <p className={s.callout}><span>{a.note}</span></p>}
                 <div className={s.appFoot}>
-                  {a.status !== 'coming_soon' && !on && manager && <button className="small primary" disabled={busy} onClick={() => act('install_app', a, `${a.name} is on`, a.setup_path ? 'Finish setting it up on the next screen' : undefined)}>Switch on</button>}
+                  {a.status !== 'coming_soon' && !on && manager && <button className="small" disabled={busy} aria-label={`Switch on ${a.name}`} onClick={() => act('install_app', a, `${a.name} is on`, a.setup_path ? 'Finish setting it up on the next screen' : undefined)}>Switch on</button>}
                   {a.setup_path && (on || a.status !== 'coming_soon') && <Link className="button small always" href={a.setup_path}>{a.setup_label || 'Open'}<Icon name="arrow-right" size={14} /></Link>}
                   {on && canEdit && <button className="small ghost" onClick={() => setNoting(a)}>{a.note ? 'Edit note' : 'Add setup note'}</button>}
-                  {on && manager && <button className="small ghost" disabled={busy} onClick={() => act('uninstall_app', a, `${a.name} is off`, 'Anything already set up keeps working until you change it on its own screen')}>Switch off</button>}
+                  {on && manager && <button className="small ghost" disabled={busy} aria-label={`Switch off ${a.name}`} onClick={() => window.confirm(`Switch off ${a.name}?`) && act('uninstall_app', a, `${a.name} is off`, 'Anything already set up keeps working until you change it on its own screen')}>Switch off</button>}
                   {a.status === 'coming_soon' && !a.state && canEdit && <button className="small" disabled={busy} onClick={() => act('request_app', a, 'Thanks, noted', `We’ll let you know when ${a.name} is ready`)}>Ask for it</button>}
                 </div>
               </div>
@@ -130,7 +132,7 @@ function NoteForm({ app, onClose, onSaved }: { app: any; onClose: () => void; on
         <label style={{ display: 'grid', gap: 6 }}>Note for your team<textarea rows={4} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Who looks after it, which account it uses, anything to remember. No passwords or keys." /></label>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button className="primary" disabled={busy}>Save note</button>
+          <button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Save note'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

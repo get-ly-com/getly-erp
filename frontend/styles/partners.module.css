@@ -93,3 +93,22 @@
 @media (max-width: 640px) { .portalSection { padding: 20px 16px; } }
 .tableScroll { overflow-x: auto; }
 .tableScroll table { width: 100%; }
+
+/* Needs-attention panel, filters, phone layout */
+.badValue { color: var(--danger); }
+.attention { border: 1px solid var(--border); border-left: 3px solid var(--warn); border-radius: var(--r-lg); background: var(--surface); padding: var(--s-4) var(--s-5); }
+.attention h2 { margin: 0 0 var(--s-2); font-size: var(--text-lg); }
+.attention ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); }
+.attention li { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; font-size: var(--text-md); }
+.attentionText { flex: 1 1 220px; min-width: 0; }
+.allClear { margin: 0; display: flex; gap: var(--s-2); align-items: center; color: var(--good); font-weight: 600; font-size: var(--text-md); }
+.filterBar { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: end; }
+.search { flex: 1 1 220px; max-width: 360px; }
+.chartCard { display: grid; gap: var(--s-3); }
+@media (max-width: 700px) {
+  .hideSm { display: none; }
+  .search { max-width: none; flex-basis: 100%; }
+  .filterBar [role="radio"] { min-height: 44px; }
+  .filters button { min-height: 44px; }
+  .touch button, .touch :global(.button), .appFoot :global(button), .appFoot :global(.button), .attention :global(.button), .attention :global(button) { min-height: 44px; }
+}

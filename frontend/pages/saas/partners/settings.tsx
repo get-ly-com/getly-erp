@@ -51,8 +51,12 @@ function SettingsApp() {
   };
 
   const accounts = data.expense_accounts;
+  const missing = [!form.commission_account_id && 'commission', !form.payout_account_id && 'seller payouts'].filter(Boolean) as string[];
   return (
     <PartnersPage title="Partners settings" line={line}>
+      {missing.length > 0
+        ? <p className="notice" role="status" style={{ margin: 0 }}>Choose an expense account for {missing.join(' and ')}, or bills made from {missing.length === 1 ? 'it' : 'them'} won’t know where to book the cost.</p>
+        : <p className="muted" style={{ margin: 0 }}>Deals are protected for <strong>{data.settings.protection_days} days</strong>, partners earn for <strong>{data.settings.attribution_months} months</strong>, and new sellers pay a <strong>{data.settings.default_fee_pct}%</strong> fee.</p>}
       <form className="card" onSubmit={submit}>
         <fieldset disabled={!manager} style={{ border: 0, padding: 0, margin: 0 }}>
           <div className="form-grid">
@@ -87,7 +91,7 @@ function SettingsApp() {
         {accounts.length === 0 && <p className="notice">There are no expense accounts yet. Add one in the <Link href="/saas/accounting/accounts">chart of accounts</Link>.</p>}
         <ErrorNotice message={problem} />
         <div className="form-actions">
-          {manager ? <button className="primary" disabled={busy}>Save settings</button> : <span className="muted small">Owners and admins change these settings.</span>}
+          {manager ? <button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Save settings'}</button> : <span className="muted small">Owners and admins change these settings.</span>}
         </div>
       </form>
       <div className={s.callout}>
