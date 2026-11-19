@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
-import { CONTROL_STATE, Card, GovPage, Loading, Meter, Pill, Tabs, confirmDelete, day, useRpc } from '@/components/GovKit';
+import Segmented from '@/components/ui/Segmented';
+import { CONTROL_STATE, Card, GovPage, Loading, Meter, Pill, confirmDelete, day, useRpc } from '@/components/GovKit';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -98,12 +99,12 @@ function ComplianceApp() {
               <p className="muted small" style={{ marginTop: 0 }}>{fw.about}</p>
               <span className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'requirement' : 'requirements'} shown</span>
               <div className="report-filters" style={{ justifyContent: 'space-between' }}>
-                <Tabs<Filter> value={filter} onChange={setFilter} options={[
-                  { id: 'all', label: `All (${items.length})` },
-                  { id: 'gaps', label: `No control (${items.filter((i) => statusOf(i) === 'gaps').length})` },
-                  { id: 'work', label: `Needs work (${items.filter((i) => statusOf(i) === 'work').length})` },
-                  { id: 'met', label: `Ready (${items.filter((i) => statusOf(i) === 'met').length})` },
-                  { id: 'na', label: `Not applicable (${items.filter((i) => statusOf(i) === 'na').length})` }
+                <Segmented<Filter> label="Show requirements" value={filter} onChange={setFilter} options={[
+                  { value: 'all', label: `All (${items.length})` },
+                  { value: 'gaps', label: `No control (${items.filter((i) => statusOf(i) === 'gaps').length})` },
+                  { value: 'work', label: `Needs work (${items.filter((i) => statusOf(i) === 'work').length})` },
+                  { value: 'met', label: `Ready (${items.filter((i) => statusOf(i) === 'met').length})` },
+                  { value: 'na', label: `Not applicable (${items.filter((i) => statusOf(i) === 'na').length})` }
                 ]} />
                 <span className={g.actions}>
                   {canEdit && <TargetDate fw={fw} onSaved={reload} />}
@@ -111,7 +112,7 @@ function ComplianceApp() {
                 </span>
               </div>
               {shown.length === 0
-                ? <EmptyState compact tone={filter === 'gaps' ? 'done' : 'plain'} icon="check" title={filter === 'gaps' ? 'Every item has a control' : 'Nothing here'} line="Try another filter." />
+                ? <EmptyState compact tone={filter === 'gaps' ? 'done' : 'plain'} icon="check" title={filter === 'gaps' ? 'Every item has a control' : 'Nothing here'} line="Try another filter." action={{ label: 'Show all', onClick: () => setFilter('all') }} />
                 : (
                   <div className="table-wrap">
                     <table>

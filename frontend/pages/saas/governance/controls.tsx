@@ -7,8 +7,9 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import { openFile } from '@/components/DocsUi';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
+import Segmented from '@/components/ui/Segmented';
 import EvidenceForm, { EvidencePayload } from '@/components/GovEvidence';
-import { CONTROL_STATE, FREQUENCY, GovPage, Loading, PersonSelect, Pill, SEVERITY, Stat, Tabs, confirmDelete, day, dueText, todayIso, useRpc } from '@/components/GovKit';
+import { CONTROL_STATE, FREQUENCY, GovPage, Loading, PersonSelect, Pill, SEVERITY, Stat, confirmDelete, day, dueText, todayIso, useRpc } from '@/components/GovKit';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -37,6 +38,7 @@ function ControlsApp() {
   const canEdit = account?.canEdit !== false;
   const { data, error, reload } = useRpc<ComplianceData>('compliance');
   const [filter, setFilter] = useState<Filter>('all');
+  const [q, setQ] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
   const [editing, setEditing] = useState<Control | 'new' | null>(null);
 
@@ -49,7 +51,17 @@ function ControlsApp() {
   if (!data) return <Loading title={TITLE} line={LINE} error={error} onRetry={reload} />;
 
   const active = data.controls.filter((c) => c.status === 'active');
-  const shown = data.controls.filter((c) => {
+  const term = q.trim().toLowerCase();
+  const inFilter = (c: (typeof data.controls)[number], f: Filter) => {
+    if (f === 'all') return true;
+    if (f === 'attention') return ATTENTION.includes(c.state);
+    if (f === 'failing') return c.state === 'failing';
+    if (f === 'working') return c.state === 'effective';
+    return !!c.auto_check;
+  };
+  const matches = data.controls.filter((c) => !term || c.title.toLowerCase().includes(term) || `c-${String(c.ref).padStart(2, '0')}`.includes(term));
+  const count = (f: Filter) => matches.filter((c) => inFilter(c, f)).length;
+  const shown = matches.filter((c) => {
     if (filter === 'all') return true;
     if (filter === 'attention') return ATTENTION.includes(c.state);
     if (filter === 'failing') return c.state === 'failing';
@@ -87,9 +99,10 @@ function ControlsApp() {
 
       <div className="card table-wrap">
         <div className="report-filters">
-          <Tabs<Filter> value={filter} onChange={setFilter} options={[
-            { id: 'all', label: `All (${data.controls.length})` }, { id: 'attention', label: 'Needs attention' }, { id: 'failing', label: 'Failing' },
-            { id: 'working', label: 'Working' }, { id: 'auto', label: 'Checked by Get-ly' }
+          <input type="search" aria-label="Search controls" placeholder="Search by name or C-number" value={q} onChange={(e) => setQ(e.target.value)} />
+          <Segmented<Filter> label="Show controls" value={filter} onChange={setFilter} options={[
+            { value: 'all', label: `All (${count('all')})` }, { value: 'attention', label: `Needs attention (${count('attention')})` }, { value: 'failing', label: `Failing (${count('failing')})` },
+            { value: 'working', label: `Working (${count('working')})` }, { value: 'auto', label: `Checked by Get-ly (${count('auto')})` }
           ]} />
           <span className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'control' : 'controls'} shown</span>
         </div>
@@ -97,7 +110,7 @@ function ControlsApp() {
           <EmptyState icon="check" title="No controls yet" line="Add a framework first and Get-ly sets up the controls it can check for you. Then add your own."
             action={{ label: 'Go to frameworks', href: '/saas/governance/compliance' }} />
         ) : shown.length === 0 ? (
-          <EmptyState compact tone="done" icon="check" title="Nothing here" line="No controls match this filter." />
+          <EmptyState compact icon="check" title="No controls match" line={term ? `Nothing matches “${q.trim()}” here.` : 'No controls match this filter.'} action={{ label: 'Clear filters', onClick: () => { setFilter('all'); setQ(''); } }} />
         ) : (
           <table>
             <thead><tr><th>Control</th><th>Owner</th><th>Tested</th><th>Evidence</th><th>Covers</th><th>Status</th></tr></thead>
