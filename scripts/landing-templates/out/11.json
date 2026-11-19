@@ -15,7 +15,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Guidance that leaves room for doubt",
      "text": "You need a straight answer on a reserve requirement, a settlement window or a reporting template, and the published guidance leaves room for doubt.\n\nGeneral inboxes are slow, and the wrong reading means a resubmission or a supervisory query you could have avoided."
     },
     {
@@ -120,7 +120,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Branch slots and days waiting for a card",
      "text": "Opening an account the old way means printing documents, booking a branch slot and waiting days for a card.\n\nThen fees appear that nobody mentioned, and spending alerts arrive a day late, if at all."
     },
     {
@@ -227,7 +227,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "A different person every time you call",
      "text": "You call the bank and reach a different person each time, explaining your business from scratch.\n\nCredit decisions drag on for weeks, and nobody tells you what is missing from the application."
     },
     {
@@ -328,11 +328,11 @@
      "type": "hero",
      "heading": "Cash management and credit lines built around your group structure",
      "text": "For finance directors and treasurers of mid-size and larger groups. Request a proposal covering accounts, liquidity and financing, prepared after a scoping call.",
-     "button": "Request a proposal"
+     "button": "Get my proposal"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Group cash visible only through spreadsheets",
      "text": "Your group has entities in several countries and visibility on cash depends on spreadsheets assembled every morning.\n\nFacilities sit with different lenders on different terms, and every renewal turns into a long negotiation."
     },
     {
@@ -403,7 +403,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "Requesting a proposal is a no-commitment step your treasury team can take today. A relationship manager replies [within 1 working day] and sets out pricing and terms in writing.",
-     "button": "Request a proposal"
+     "button": "Get my proposal"
     },
     {
      "type": "form",
@@ -415,7 +415,7 @@
       "company",
       "message"
      ],
-     "button": "Request a proposal",
+     "button": "Get my proposal",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -433,11 +433,11 @@
      "type": "hero",
      "heading": "Do all your banking online, and still reach a real person",
      "text": "For customers who want to bank from an app and browser without giving up support. Sign up here and we send your setup link.",
-     "button": "Get started"
+     "button": "Open my account"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Easy to join, impossible to reach",
      "text": "Some online banks are easy to join and impossible to talk to when something goes wrong.\n\nOthers have an app that cannot do half of what the branch can, so you end up going in anyway."
     },
     {
@@ -508,7 +508,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "Signing up costs nothing to start and you can stop at any point. You see the fees and account terms in the app before anything is opened.",
-     "button": "Get started"
+     "button": "Open my account"
     },
     {
      "type": "form",
@@ -517,7 +517,7 @@
       "name",
       "email"
      ],
-     "button": "Get started",
+     "button": "Open my account",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -535,11 +535,11 @@
      "type": "hero",
      "heading": "Raise capital or sell your company with advisers who know your sector",
      "text": "For founders, owners and boards considering a sale, acquisition or capital raise. Book a confidential first meeting at no charge.",
-     "button": "Book a confidential call"
+     "button": "Book my confidential call"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Buyers are calling and you do not know your worth",
      "text": "You have had calls from buyers or investors, but you do not know what your business is worth or whether the timing is right.\n\nLarge banks do not return calls for deals your size, and generalists do not know your buyers."
     },
     {
@@ -610,7 +610,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "A first call is confidential and creates no mandate. A senior banker replies [within 1 working day], and fees are only agreed in a signed engagement letter.",
-     "button": "Book a confidential call"
+     "button": "Book my confidential call"
     },
     {
      "type": "form",
@@ -622,7 +622,7 @@
       "company",
       "message"
      ],
-     "button": "Book a confidential call",
+     "button": "Book my confidential call",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -644,7 +644,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Islamic banking that is little more than a label",
      "text": "You want to bank in line with Islamic principles, but many banks offer little more than a label.\n\nIt is hard to know how profit is earned on your money and who has checked the structure."
     },
     {
@@ -748,7 +748,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Turned down for collateral you do not have",
      "text": "Banks ask for collateral and paperwork you do not have, so the answer is no before you start.\n\nMoneylenders say yes quickly, then the repayments take everything you earn."
     },
     {
@@ -856,7 +856,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Your wealth spread across banks that never talk",
      "text": "Your accounts, mortgages and investments are spread across institutions that do not talk to each other.\n\nWhen you need a decision quickly, such as financing a property, you are passed between departments."
     },
     {
@@ -960,7 +960,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Waiting in branch for someone who is not in",
      "text": "You turn up at the branch and wait, only to be told the person you need is not in today.\n\nPhone lines keep you on hold and still ask you to come in with documents."
     },
     {
@@ -1064,7 +1064,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Corporate paperwork with consumer-level service",
      "text": "Your bank treats you like a big corporate when it comes to paperwork and like a consumer when it comes to service.\n\nCard payments, invoices and supplier runs all sit in different places, so reconciling takes your evenings."
     },
     {
@@ -1173,7 +1173,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Manager pitches that all sound the same",
      "text": "Manager presentations all sound alike, and it is hard to see how decisions are really made or what you are paying in total.\n\nReporting arrives late and in a format your committee cannot use."
     },
     {
@@ -1274,11 +1274,11 @@
      "type": "hero",
      "heading": "Pricing and liquidity on the bonds your mandate actually holds",
      "text": "For treasurers, asset managers and insurers buying or selling government and corporate bonds. Get set up with our fixed income desk after a short onboarding.",
-     "button": "Contact the desk"
+     "button": "Get my bond quote"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Slow, wide quotes on less liquid issues",
      "text": "Quotes on smaller or less liquid issues are slow, wide or never come back.\n\nYour current counterparty focuses on its biggest clients, so your tickets wait in the queue."
     },
     {
@@ -1349,7 +1349,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "Contacting the desk commits your firm to nothing. We respond during [your market hours] and confirm any onboarding and pricing terms in writing first.",
-     "button": "Contact the desk"
+     "button": "Get my bond quote"
     },
     {
      "type": "form",
@@ -1361,7 +1361,7 @@
       "company",
       "message"
      ],
-     "button": "Contact the desk",
+     "button": "Get my bond quote",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1383,7 +1383,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Low dealing costs, then the hidden fees",
      "text": "Brokers advertise low dealing costs, then add custody, currency and inactivity fees later.\n\nWhen something goes wrong with a trade, support is a chatbot."
     },
     {
@@ -1482,11 +1482,11 @@
      "type": "hero",
      "heading": "Trade and hedge physical commodities on a regulated market",
      "text": "For producers, traders and processors who want transparent prices and clearing. Request membership and access details for [your contracts].",
-     "button": "Get membership details"
+     "button": "Send me membership details"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Exposed when a counterparty does not pay",
      "text": "Bilateral deals leave you exposed if a buyer does not pay or a seller does not deliver.\n\nPrices are hard to benchmark, so you never know if you got a fair deal."
     },
     {
@@ -1557,7 +1557,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "Requesting details creates no application and no commitment. Our membership team replies [within 2 working days] with fees and requirements set out in writing.",
-     "button": "Get membership details"
+     "button": "Send me membership details"
     },
     {
      "type": "form",
@@ -1569,7 +1569,7 @@
       "company",
       "message"
      ],
-     "button": "Get membership details",
+     "button": "Send me membership details",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1591,7 +1591,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Hedges too complex to explain to your board",
      "text": "Your bank offers complex structures that are hard to explain to your board.\n\nYou are not sure whether to hedge, how much, or what it will cost if things move the other way."
     },
     {
@@ -1692,11 +1692,11 @@
      "type": "hero",
      "heading": "One office to run your family's investments, entities and reporting",
      "text": "For families with significant wealth spread across advisers and jurisdictions. Arrange a confidential introductory meeting.",
-     "button": "Arrange a meeting"
+     "button": "Arrange my meeting"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Every adviser sees only one piece",
      "text": "Each adviser sees only one piece of the picture, so nobody owns the whole.\n\nThe next generation is not involved, and decisions depend on one person."
     },
     {
@@ -1767,7 +1767,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "An introductory meeting is confidential and carries no commitment. A senior adviser contacts you [within 2 working days], and any fees are agreed in writing.",
-     "button": "Arrange a meeting"
+     "button": "Arrange my meeting"
     },
     {
      "type": "form",
@@ -1778,7 +1778,7 @@
       "phone",
       "message"
      ],
-     "button": "Arrange a meeting",
+     "button": "Arrange my meeting",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -1800,7 +1800,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Hidden FX margins and transfers that take days",
      "text": "Your bank adds a margin you cannot see, and international transfers take days.\n\nWhen the currency moves, your margin on a deal can disappear overnight."
     },
     {
@@ -1901,11 +1901,11 @@
      "type": "hero",
      "heading": "Read how the strategy works before you commit capital",
      "text": "For professional and eligible investors assessing a new allocation. Request the investor pack and a call with the investment team. Capital at risk.",
-     "button": "Request the pack"
+     "button": "Send me the investor pack"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Hard to see what drives the returns",
      "text": "Fund marketing often hides how returns are generated and what drives losses.\n\nOperational due diligence questions go unanswered for weeks."
     },
     {
@@ -1976,7 +1976,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "Requesting the pack carries no obligation. We confirm eligibility and reply [within 2 working days]. Past performance is not a guide to future returns.",
-     "button": "Request the pack"
+     "button": "Send me the investor pack"
     },
     {
      "type": "form",
@@ -1988,7 +1988,7 @@
       "company",
       "message"
      ],
-     "button": "Request the pack",
+     "button": "Send me the investor pack",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2006,11 +2006,11 @@
      "type": "hero",
      "heading": "Growth capital and a partner who has built companies like yours",
      "text": "For owners of profitable companies planning growth, buyouts or succession. Start a confidential conversation with our deal team.",
-     "button": "Start the conversation"
+     "button": "Book my first conversation"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Growth plans banks will not fund",
      "text": "You want to grow or step back, but selling to a competitor feels wrong and banks will not fund the plan.\n\nInvestors ask for a deck, then disappear."
     },
     {
@@ -2081,7 +2081,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "Introducing your company commits you to nothing and is treated in confidence. We reply [within 5 working days] with a clear yes, no or next question.",
-     "button": "Start the conversation"
+     "button": "Book my first conversation"
     },
     {
      "type": "form",
@@ -2093,7 +2093,7 @@
       "company",
       "message"
      ],
-     "button": "Start the conversation",
+     "button": "Book my first conversation",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2111,11 +2111,11 @@
      "type": "hero",
      "heading": "Execution on your equity orders, with costs you can measure",
      "text": "For asset managers and trading desks. Talk to our execution team about algorithms, market access and transaction cost analysis.",
-     "button": "Talk to execution"
+     "button": "Book my execution call"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Not knowing if large orders got the best result",
      "text": "You do not know whether your broker is getting you the best result on large orders.\n\nAnalysis of execution quality arrives too late to change anything."
     },
     {
@@ -2186,7 +2186,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "Talking to execution commits your firm to nothing. We reply [within 1 working day] and set out commissions and onboarding steps in writing.",
-     "button": "Talk to execution"
+     "button": "Book my execution call"
     },
     {
      "type": "form",
@@ -2198,7 +2198,7 @@
       "company",
       "message"
      ],
-     "button": "Talk to execution",
+     "button": "Book my execution call",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2216,11 +2216,11 @@
      "type": "hero",
      "heading": "Take your company public on a market sized for growing firms",
      "text": "For founders and CFOs considering a listing. Request a listing guide and a meeting with our listings team.",
-     "button": "Explore a listing"
+     "button": "Explore my listing"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Listing advice that never agrees",
      "text": "Going public sounds expensive and slow, and advisers each tell a different story.\n\nYou are unsure which market segment fits your size."
     },
     {
@@ -2291,7 +2291,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "Exploring a listing creates no application and no fees. Our listings team replies [within 2 working days] with requirements and costs in writing.",
-     "button": "Explore a listing"
+     "button": "Explore my listing"
     },
     {
      "type": "form",
@@ -2303,7 +2303,7 @@
       "company",
       "message"
      ],
-     "button": "Explore a listing",
+     "button": "Explore my listing",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2325,7 +2325,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Weeks chasing investors who never reply",
      "text": "Most investors never reply, and you waste weeks chasing.\n\nWhen they do, they want traction you cannot show yet."
     },
     {
@@ -2430,7 +2430,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Finding out what you owe when it is too late",
      "text": "Your accountant only appears at year end, and you find out what you owe when it is too late to plan.\n\nBills arrive for every phone call, so you stop asking questions."
     },
     {
@@ -2531,11 +2531,11 @@
      "type": "hero",
      "heading": "An audit that keeps to the timetable your board agreed",
      "text": "For finance directors of companies and charities needing a statutory or voluntary audit. Request a proposal with team, timetable and fee.",
-     "button": "Request a proposal"
+     "button": "Get my audit proposal"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "An audit that overran and asked everything twice",
      "text": "Last year the audit overran, the team changed halfway, and the same questions were asked twice.\n\nFindings came too late to act on before signing."
     },
     {
@@ -2606,7 +2606,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "Requesting a proposal commits your company to nothing. After a scoping call, we send fees and the audit timetable in writing [within 5 working days].",
-     "button": "Request a proposal"
+     "button": "Get my audit proposal"
     },
     {
      "type": "form",
@@ -2618,7 +2618,7 @@
       "company",
       "message"
      ],
-     "button": "Request a proposal",
+     "button": "Get my audit proposal",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2640,7 +2640,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Receipts in a shoebox, bank lines unreconciled",
      "text": "Receipts pile up in a shoebox and bank lines go unreconciled for months.\n\nThen your accountant asks for everything at once, and the bill goes up."
     },
     {
@@ -2745,7 +2745,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "One shot at a sale and no idea of the value",
      "text": "You have one shot at selling the company, and you do not know how buyers will value it.\n\nWithout a prepared process, due diligence drags and the price slips."
     },
     {
@@ -2846,11 +2846,11 @@
      "type": "hero",
      "heading": "An independent rating that opens the door to investors and lenders",
      "text": "For issuers, banks and companies planning debt or seeking credit. Request information on our rating process and fees.",
-     "button": "Request information"
+     "button": "Get my rating information"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Financing costs more without an independent view",
      "text": "Investors want an independent view of your credit, and without it, financing is more expensive or unavailable.\n\nThe rating process seems opaque and slow."
     },
     {
@@ -2921,7 +2921,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "Requesting information creates no engagement. We reply [within 2 working days] with the process, timeline and fees in writing.",
-     "button": "Request information"
+     "button": "Get my rating information"
     },
     {
      "type": "form",
@@ -2933,7 +2933,7 @@
       "company",
       "message"
      ],
-     "button": "Request information",
+     "button": "Get my rating information",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -2955,7 +2955,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "The same unpaid invoice, month after month",
      "text": "You have chased the same invoice for months, and your own staff are tired of making the calls.\n\nAggressive agencies recover the money but damage relationships."
     },
     {
@@ -3060,7 +3060,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Scattered pensions and no idea if it is enough",
      "text": "Your pensions and savings are scattered, and you have no idea if they add up to enough.\n\nAdvisers seem keen to sell a product before understanding your plans."
     },
     {
@@ -3164,7 +3164,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Mornings spent gathering data, not thinking",
      "text": "You spend mornings collecting data instead of thinking about positions.\n\nCoverage of smaller companies is thin or out of date."
     },
     {
@@ -3265,11 +3265,11 @@
      "type": "hero",
      "heading": "A way through when cash is running out",
      "text": "For directors of companies under financial pressure. Book a confidential call with a restructuring adviser.",
-     "button": "Talk to us now"
+     "button": "Book my urgent call"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Creditors calling and your duties unclear",
      "text": "Creditors are calling, the bank is asking questions, and you are not sure what your duties as a director are.\n\nWaiting makes the options narrower."
     },
     {
@@ -3340,7 +3340,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "A first call is confidential and commits you to nothing. We call back [within 4 working hours] and set out options and fees in writing.",
-     "button": "Talk to us now"
+     "button": "Book my urgent call"
     },
     {
      "type": "form",
@@ -3351,7 +3351,7 @@
       "phone",
       "message"
      ],
-     "button": "Talk to us now",
+     "button": "Book my urgent call",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -3373,7 +3373,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Hearing about reliefs after the deadline",
      "text": "You find out about reliefs only after the deadline has passed.\n\nRules change every year and you are not sure what applies to you."
     },
     {
@@ -3478,7 +3478,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Five bank portals for one cash report",
      "text": "You log into five banking portals to build one cash report.\n\nSurplus cash sits idle while another entity uses an overdraft."
     },
     {
@@ -3583,7 +3583,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Unsure what you own, pay or need",
      "text": "You are not sure what you own, what you pay or whether it suits your goals.\n\nReports are long but tell you little."
     },
     {
@@ -3683,11 +3683,11 @@
      "type": "hero",
      "heading": "Let your customers split the bill, and you get paid in full",
      "text": "For online and in-store retailers with higher-value baskets. Add pay later to your checkout; we explain merchant fees on a short call.",
-     "button": "Talk to sales"
+     "button": "Book my merchant call"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Shoppers leaving when the total feels too big",
      "text": "Shoppers leave at checkout when the total feels too big to pay at once.\n\nOffering finance yourself means credit checks and chasing late payers."
     },
     {
@@ -3758,7 +3758,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "Talking to sales commits your store to nothing. We reply [within 1 working day] with merchant fees and integration steps in writing.",
-     "button": "Talk to sales"
+     "button": "Book my merchant call"
     },
     {
      "type": "form",
@@ -3770,7 +3770,7 @@
       "company",
       "message"
      ],
-     "button": "Talk to sales",
+     "button": "Book my merchant call",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -3792,7 +3792,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Campaigns that fail quietly in the first days",
      "text": "Most campaigns fail quietly because nobody saw them in the first days.\n\nPlatform rules and fees are hard to compare."
     },
     {
@@ -3896,7 +3896,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Every application marks your credit file",
      "text": "Applying to several lenders leaves marks on your credit file.\n\nThe headline rate is not what you are offered."
     },
     {
@@ -3999,7 +3999,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Too many cards and apps to pay people",
      "text": "You juggle several cards and apps to pay different people.\n\nSending money to family takes days and costs too much."
     },
     {
@@ -4101,7 +4101,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Users leave your platform to pay or borrow",
      "text": "Your users leave your platform to pay, borrow or get paid.\n\nBuilding financial features yourself means licences and long compliance work."
     },
     {
@@ -4202,11 +4202,11 @@
      "type": "hero",
      "heading": "Account, payment and identity data through one API",
      "text": "For developers building finance features. Request sandbox access and documentation.",
-     "button": "Get sandbox keys"
+     "button": "Get my sandbox keys"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "A different format and auth flow for every bank",
      "text": "Each bank or provider has its own format and auth flow.\n\nYou spend weeks on integration before writing product code."
     },
     {
@@ -4277,7 +4277,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "Sandbox access is free and carries no commitment. Keys arrive [within 1 working day], and live pricing is shared in writing when you are ready.",
-     "button": "Get sandbox keys"
+     "button": "Get my sandbox keys"
     },
     {
      "type": "form",
@@ -4289,7 +4289,7 @@
       "company",
       "message"
      ],
-     "button": "Get sandbox keys",
+     "button": "Get my sandbox keys",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -4307,11 +4307,11 @@
      "type": "hero",
      "heading": "Take card and phone payments with just your phone",
      "text": "For market stalls, tradespeople and pop-ups. Sign up to accept payments at [your transaction fee].",
-     "button": "Start accepting payments"
+     "button": "Start my card payments"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Losing sales without a card terminal",
      "text": "Customers ask to pay by card and you lose sales without a terminal.\n\nTraditional terminals mean contracts and monthly fees."
     },
     {
@@ -4382,7 +4382,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "Signing up costs nothing to start. You see every fee per transaction before you accept the terms, and approval usually takes [within 2 working days].",
-     "button": "Start accepting payments"
+     "button": "Start my card payments"
     },
     {
      "type": "form",
@@ -4393,7 +4393,7 @@
       "phone",
       "company"
      ],
-     "button": "Start accepting payments",
+     "button": "Start my card payments",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -4415,7 +4415,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Card fees and chargebacks eating your margin",
      "text": "Card fees eat your margin and chargebacks cost you time.\n\nManual income checks slow approvals."
     },
     {
@@ -4520,7 +4520,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Failed payments with no reason given",
      "text": "Payments fail and you do not know why.\n\nAdding a local payment method takes a new contract."
     },
     {
@@ -4625,7 +4625,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "A statement full of fees you cannot explain",
      "text": "Your statement lists dozens of fees you do not understand.\n\nRates crept up since you signed."
     },
     {
@@ -4730,7 +4730,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Days lost to manual screening and reports",
      "text": "Your team spends days on manual screening and reports.\n\nFalse positives bury the real risks."
     },
     {
@@ -4835,7 +4835,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Wanting to invest with no idea where to start",
      "text": "You know you should invest but do not know where to start.\n\nAdvice seems expensive for small amounts."
     },
     {
@@ -4937,7 +4937,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Needing equipment without an interest-based loan",
      "text": "You need equipment now but do not want an interest-based loan.\n\nIjara offers elsewhere are hard to compare."
     },
     {
@@ -5042,7 +5042,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Not sure an Islamic fund really screens",
      "text": "You are unsure whether a fund labelled Islamic really screens its holdings.\n\nPurification and fees are rarely explained."
     },
     {
@@ -5143,11 +5143,11 @@
      "type": "hero",
      "heading": "Invest in a Sharia-compliant fund with clear reporting",
      "text": "For individual and professional investors. Request the fund prospectus and latest report. Capital is at risk.",
-     "button": "Get fund documents"
+     "button": "Send me fund documents"
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Sharia-compliant funds without clear documents",
      "text": "You want ethical, Sharia-compliant investing but cannot find clear documents.\n\nReturns and charges are hard to compare."
     },
     {
@@ -5218,7 +5218,7 @@
      "type": "cta",
      "heading": "Asking costs you nothing",
      "text": "Requesting documents carries no obligation. They arrive [within 1 working day], with fees and Sharia oversight set out. Returns are not guaranteed.",
-     "button": "Get fund documents"
+     "button": "Send me fund documents"
     },
     {
      "type": "form",
@@ -5230,7 +5230,7 @@
       "company",
       "message"
      ],
-     "button": "Get fund documents",
+     "button": "Send me fund documents",
      "consent": "Email me news and offers. You can unsubscribe at any time."
     }
    ]
@@ -5252,7 +5252,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Small amounts, and no interest-based loans",
      "text": "Banks will not lend small amounts, and you avoid interest-based loans.\n\nInformal lenders are costly."
     },
     {
@@ -5356,7 +5356,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Financing a purchase without interest",
      "text": "You want to finance a purchase without interest.\n\nYou are unsure how the markup is set."
     },
     {
@@ -5461,7 +5461,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Wanting every account to follow Sharia",
      "text": "You want everything, from current accounts to finance, to follow Sharia principles.\n\nMany banks only offer one or two products."
     },
     {
@@ -5565,7 +5565,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "Sukuk structures that seem too complex",
      "text": "You want Sharia-compliant funding but sukuk structures seem complex.\n\nFinding investors takes time."
     },
     {
@@ -5670,7 +5670,7 @@
     },
     {
      "type": "text",
-     "heading": "Sound familiar?",
+     "heading": "When conventional insurance does not sit right",
      "text": "Conventional insurance does not sit right with you.\n\nTakaful terms can be hard to understand."
     },
     {
