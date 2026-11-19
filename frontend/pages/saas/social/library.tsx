@@ -9,6 +9,7 @@ import SocialNav from '@/components/SocialNav';
 import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import ss from '@/styles/social.module.css';
+import Segmented from '@/components/ui/Segmented';
 
 export default function SocialLibrary() {
   return <AppShell><Library /></AppShell>;
@@ -24,6 +25,9 @@ function Library() {
   const [canEdit, setCanEdit] = useState(false);
   const [editing, setEditing] = useState<Snippet | null>(null);
   const [error, setError] = useState('');
+  const [kind, setKind] = useState<'' | 'text' | 'hashtags'>('');
+  const [search, setSearch] = useState('');
+  const [removing, setRemoving] = useState('');
 
   const load = async () => {
     try {
@@ -43,16 +47,24 @@ function Library() {
 
   const remove = async (row: Snippet) => {
     if (!window.confirm(`Delete “${row.name}” from the library? Posts that already use it keep their text.`)) return;
+    setRemoving(row.id || '');
     try {
       await api.delete(`/api/social-media/snippets/${row.id}`);
-      load();
+      await load();
       toast.success('Removed from the library');
     } catch (err: any) {
       setError(err.message);
+    } finally {
+      setRemoving('');
     }
   };
 
   const full = (rows?.length || 0) >= 300;
+  const used = rows?.length || 0;
+  const needle = search.trim().toLowerCase();
+  const shown = (rows || []).filter((row) => (!kind || row.kind === kind) && (!needle || `${row.name} ${row.body}`.toLowerCase().includes(needle)));
+  const textCount = (rows || []).filter((row) => row.kind === 'text').length;
+  const clear = () => { setKind(''); setSearch(''); };
 
   return (
     <div className="stack">
@@ -70,9 +82,10 @@ function Library() {
         )}
       </div>
       {error && <ErrorNotice message={error} onRetry={() => load()} />}
+      {used >= 270 && <p className="notice" role="status" style={{ margin: 0 }}>{full ? 'The library is full at 300 items. Delete something you no longer use to add more.' : `${used} of 300 items used. Tidy up soon so there is room for new ones.`}</p>}
 
       {rows === null && (
-        <div className={ss.library} aria-busy="true">
+        <div className={ss.library} role="status" aria-busy="true" aria-label="Loading the library">
           {[0, 1, 2].map((n) => <div key={n} className={ss.snippet}><Skeleton width="50%" height={14} /><Skeleton height={48} /></div>)}
         </div>
       )}
@@ -85,8 +98,21 @@ function Library() {
         </div>
       )}
       {rows && rows.length > 0 && (
+        <div className={`card ${ss.filterRow}`} style={{ alignItems: 'end' }}>
+          <label style={{ flex: '1 1 220px' }}>Search<input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name or words" /></label>
+          <Segmented label="Kind" value={kind} onChange={setKind}
+            options={[{ value: '', label: `All · ${used}` }, { value: 'text', label: `Text · ${textCount}` }, { value: 'hashtags', label: `Hashtags · ${used - textCount}` }]} />
+          {(kind || needle) && <button type="button" className="small ghost" onClick={clear}>Clear filters</button>}
+          <span className="muted small" style={{ marginLeft: 'auto' }}>{used} of 300 used</span>
+        </div>
+      )}
+      {rows && rows.length > 0 && <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'item' : 'items'} shown</p>}
+      {rows && rows.length > 0 && shown.length === 0 && (
+        <div className="card"><EmptyState compact icon="search" title="Nothing matches" line="Try another word or kind." action={{ label: 'Clear filters', onClick: clear }} /></div>
+      )}
+      {shown.length > 0 && (
         <div className={ss.library}>
-          {rows.map((row) => (
+          {shown.map((row) => (
             <article key={row.id} className={ss.snippet}>
               <header>
                 <strong>{row.name}</strong>
@@ -94,9 +120,9 @@ function Library() {
               </header>
               <p>{row.body}</p>
               {canEdit && (
-                <footer>
-                  <button className="small" onClick={() => setEditing(row)}>Edit</button>
-                  <button className="small ghost danger" onClick={() => remove(row)}>Delete</button>
+                <footer className={ss.itemActions}>
+                  <button className="small" onClick={() => setEditing(row)} aria-label={`Edit ${row.name}`}>Edit</button>
+                  <button className="small ghost danger" onClick={() => remove(row)} disabled={removing === row.id} aria-busy={removing === row.id || undefined} aria-label={`Delete ${row.name}`}>{removing === row.id ? 'Deleting…' : 'Delete'}</button>
                 </footer>
               )}
             </article>

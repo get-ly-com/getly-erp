@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import ErrorNotice from '@/components/ErrorNotice';
 import { ReactNode, useCallback, useEffect, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
@@ -97,16 +98,83 @@ export function Failed({ what, error, retry }: { what: string; error: string; re
   return <ErrorNotice title={`${what} didn’t load`} message={error} onRetry={retry} />;
 }
 
-export function Stat({ label, value, note, href, tone }: { label: string; value: ReactNode; note?: ReactNode; href?: string; tone?: 'warn' | 'good' }) {
+export function Stat({ label, value, note, href, tone }: { label: string; value: ReactNode; note?: ReactNode; href?: string; tone?: 'warn' | 'good' | 'bad' }) {
   const body = (
     <>
       <span className="stat-label">{label}</span>
-      <span className={`stat-value ${tone === 'warn' ? s.warnValue : tone === 'good' ? s.goodValue : ''}`}>{value}</span>
+      <span className={`stat-value ${tone === 'warn' ? s.warnValue : tone === 'good' ? s.goodValue : tone === 'bad' ? s.badValue : ''}`}>{value}</span>
       {note && <span className={s.statNote}>{note}</span>}
     </>
   );
   return href ? <Link href={href} className="card stat-link">{body}</Link> : <div className="card">{body}</div>;
 }
+
+// What needs a person next, at the top of a page. Each item names the problem in words (never colour alone)
+// and offers the one action that fixes it. With nothing to do, a short all-clear line instead.
+export type AttentionItem = { key: string; badge: string; tone: string; text: ReactNode; href?: string; onClick?: () => void; action?: string };
+export function Attention({ items, clear }: { items: AttentionItem[]; clear: string }) {
+  if (!items.length) return <p className={s.allClear}><Icon name="check" size={16} /> {clear}</p>;
+  return (
+    <section className={s.attention} aria-label="Needs attention">
+      <h2>Needs attention</h2>
+      <ul>
+        {items.map((item) => (
+          <li key={item.key}>
+            <span className={`badge ${item.tone}`}>{item.badge}</span>
+            <span className={s.attentionText}>{item.text}</span>
+            {item.action && (item.href
+              ? <Link className="button small always" href={item.href}>{item.action}</Link>
+              : item.onClick && <button type="button" className="small always" onClick={item.onClick}>{item.action}</button>)}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// Search plus the one or two filters people use, a live count and a way back to everything
+export function FilterBar({ search, onSearch, placeholder, children, active, onClear, shown, noun }: {
+  search?: string; onSearch?: (value: string) => void; placeholder?: string; children?: ReactNode;
+  active: boolean; onClear: () => void; shown: number; noun: [string, string];
+}) {
+  return (
+    <div className={s.filterBar}>
+      {onSearch && (
+        <label className={s.search}>Search
+          <input type="search" value={search || ''} onChange={(e) => onSearch(e.target.value)} placeholder={placeholder} />
+        </label>
+      )}
+      {children}
+      {active && <button type="button" className="small ghost" onClick={onClear}>Clear filters</button>}
+      <p className="sr-only" role="status" aria-live="polite">{shown} {shown === 1 ? noun[0] : noun[1]} shown</p>
+    </div>
+  );
+}
+
+// A filter kept in the address bar, so a filtered view can be shared or bookmarked
+export function useQueryFilter<T extends string>(name: string, allowed: readonly T[], fallback: T): [T, (value: T) => void] {
+  const router = useRouter();
+  const [value, setValue] = useState<T>(fallback);
+  useEffect(() => {
+    if (!router.isReady) return;
+    const raw = router.query[name];
+    if (typeof raw === 'string' && (allowed as readonly string[]).includes(raw)) setValue(raw as T);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router.isReady]);
+  const set = (next: T) => {
+    setValue(next);
+    const query = { ...router.query };
+    if (next === fallback) delete query[name]; else query[name] = next;
+    router.replace({ pathname: router.pathname, query }, undefined, { shallow: true });
+  };
+  return [value, set];
+}
+
+export const matches = (needle: string, ...fields: unknown[]) =>
+  !needle.trim() || fields.some((field) => String(field ?? '').toLowerCase().includes(needle.trim().toLowerCase()));
+
+export const daysSince = (value: string | null | undefined) =>
+  value ? Math.floor((Date.now() - new Date(value).getTime()) / 86400000) : 0;
 
 // Shown wherever money moves in the seller marketplace
 export function StripeNote() {

@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import { SkeletonTable } from '@/components/Skeleton';
 import ShopNav from '@/components/ShopNav';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -51,6 +54,7 @@ function KitchenApp() {
   };
 
   const mins = (at: string) => Math.max(0, Math.floor((now - new Date(at).getTime()) / 60000));
+  const late = (data?.tickets || []).filter((t: any) => mins(t.sent_at) >= LATE_MINUTES).length;
 
   return (
     <div className="stack">
@@ -58,18 +62,18 @@ function KitchenApp() {
       <div className={s.kds} ref={box}>
         <div className={s.kdsBar}>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button type="button" className={station === '' ? 'primary' : ''} onClick={() => setStation('')}>All stations</button>
-            {(data?.stations || []).map((st: string) => (
-              <button key={st} type="button" className={station === st ? 'primary' : ''} onClick={() => setStation(st)}>{st}</button>
-            ))}
+            <Segmented label="Station" value={station} onChange={setStation}
+              options={[{ value: '', label: 'All stations' }, ...(data?.stations || []).map((st: string) => ({ value: st, label: st }))]} />
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <span className="muted">{data ? `${data.tickets.length} open ${data.tickets.length === 1 ? 'order' : 'orders'}` : 'Loading…'}</span>
+            <span className="muted" role="status" aria-live="polite">{data ? `${data.tickets.length} open ${data.tickets.length === 1 ? 'order' : 'orders'}` : 'Loading…'}</span>
+            {data && late > 0 && <span className="badge overdue">{late} late, over {LATE_MINUTES} min</span>}
             <button type="button" onClick={fullScreen}>Full screen</button>
           </div>
         </div>
-        {error && <div className="card"><EmptyState icon="error" title="The kitchen screen didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div>}
-        {data && data.tickets.length === 0 && <div className="card"><EmptyState title="All caught up" line="New orders show up here as soon as they are sent from a table, takeaway or delivery." /></div>}
+        {error && <ErrorNotice title="The kitchen screen didn’t load" message={error} onRetry={load} />}
+        {!data && !error && <SkeletonTable rows={3} columns={3} />}
+        {data && data.tickets.length === 0 && <div className="card"><EmptyState tone="done" title="All caught up" line="New orders show up here as soon as they are sent from a table, takeaway or delivery." /></div>}
         <div className={s.tickets}>
           {(data?.tickets || []).map((t: any) => {
             const age = mins(t.sent_at);

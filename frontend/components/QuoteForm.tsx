@@ -159,7 +159,7 @@ export default function QuoteForm({ initial, onClose, onSaved }: { initial?: any
                   <option value="">No tax</option>
                   {taxRates.filter((rate) => rate.is_active || rate.id === line.tax_rate_id).map((rate) => <option key={rate.id} value={rate.id}>{rate.name}</option>)}
                 </select>
-                <button type="button" aria-label="Remove line" disabled={form.line_items.length === 1} onClick={() => set('line_items', form.line_items.filter((_: any, i: number) => i !== index))}>×</button>
+                <button type="button" aria-label={`Remove line ${index + 1}`} disabled={form.line_items.length === 1} onClick={() => set('line_items', form.line_items.filter((_: any, i: number) => i !== index))}>×</button>
               </div>
               {ruleNotes[index] && <p className="muted small">{ruleNotes[index]}</p>}
               {short(line) && <p className="late">Only {short(line).quantity} in stock. The invoice can't be posted until stock is added.</p>}
@@ -178,11 +178,11 @@ export default function QuoteForm({ initial, onClose, onSaved }: { initial?: any
             </>
           )}
         </div>
-        <p>Subtotal {money(subtotal)} · Tax {money(tax)} · Total: <strong>{money(subtotal + tax)}</strong></p>
+        <p aria-live="polite" className="num">Subtotal {money(subtotal)} · Tax {money(tax)} · Total: <strong>{money(subtotal + tax)}</strong></p>
         <label>Notes for the customer<textarea rows={2} value={form.notes || ''} onChange={(e) => set('notes', e.target.value)} /></label>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="form-actions">
-          <button disabled={busy} className="primary">Save</button>
+          <button disabled={busy} aria-busy={busy || undefined} className="primary">{busy ? 'Saving…' : 'Save'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

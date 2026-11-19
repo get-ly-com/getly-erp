@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import CrmNav from '@/components/CrmNav';
 import { useTeam } from '@/components/CrmForms';
-import { Bars, StatTile } from '@/components/CrmRecord';
+import { StatTile } from '@/components/CrmRecord';
+import { BarChart, CompareBars } from '@/components/ui/DataViz';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import styles from '@/styles/crm.module.css';
 import { api, money } from '@/lib/api';
@@ -71,6 +72,13 @@ function ReportsApp() {
     Number(row.tasks_done || 0), Number(row.tasks_overdue || 0), Number(row.leads_new || 0), Number(row.leads_converted || 0)
   ];
 
+  // What to act on: the stage that loses the most deals, and the top reason deals are lost
+  const funnel: any[] = data?.funnel || [];
+  const drops = funnel.slice(1).map((row: any, i: number) => ({ name: row.name, from: funnel[i].name, kept: Number(funnel[i].deals) ? Number(row.deals) / Number(funnel[i].deals) : 1 }))
+    .filter((row) => row.kept < 1);
+  const worstDrop = drops.sort((a, b) => a.kept - b.kept)[0];
+  const topLoss = [...(data?.lost_reasons || [])].sort((a: any, b: any) => Number(b.deals) - Number(a.deals))[0];
+
   return (
     <div className="stack">
       <CrmNav />
@@ -111,6 +119,17 @@ function ReportsApp() {
             <StatTile label="Average won deal" icon="money" value={sum(people, 'won') ? money(sum(people, 'won_value') / sum(people, 'won')) : '—'} />
           </div>
 
+          {(worstDrop || topLoss) && (
+            <div className={styles.attention} role="note">
+              <span className="grow">
+                <strong>Where to look:</strong>{' '}
+                {worstDrop && <>only {Math.round(worstDrop.kept * 100)}% of deals move from {worstDrop.from} to {worstDrop.name}</>}
+                {worstDrop && topLoss && '; '}
+                {topLoss && <>the top reason for losing is “{topLoss.reason}” ({topLoss.deals} {Number(topLoss.deals) === 1 ? 'deal' : 'deals'}, {money(topLoss.value)})</>}.
+              </span>
+            </div>
+          )}
+
           <div className="card table-wrap">
             <div className="page-head">
               <h2>Results by person</h2>
@@ -120,7 +139,7 @@ function ReportsApp() {
               ])}>Download CSV</button>
             </div>
             <table>
-              <thead><tr><th>Person</th><th className="num">Deals added</th><th className="num">Won</th><th className="num">Won value</th><th className="num">Lost</th><th className="num">Win rate</th><th className="num">Average won deal</th><th className="num">Days to win</th><th className="num">Open pipeline</th></tr></thead>
+              <thead><tr><th>Person</th><th className="num">Deals added</th><th className="num">Won</th><th className="num">Won value</th><th className={`num ${styles.hideSm}`}>Lost</th><th className="num">Win rate</th><th className={`num ${styles.hideSm}`}>Average won deal</th><th className={`num ${styles.hideSm}`}>Days to win</th><th className={`num ${styles.hideSm}`}>Open pipeline</th></tr></thead>
               <tbody>
                 {people.length === 0 && <tr><td colSpan={9} className="empty">Nothing in these dates</td></tr>}
                 {people.map((row) => {
@@ -131,11 +150,11 @@ function ReportsApp() {
                       <td className="num">{added}</td>
                       <td className="num">{won}</td>
                       <td className="num">{money(wonValue)}</td>
-                      <td className="num">{lost}</td>
+                      <td className={`num ${styles.hideSm}`}>{lost}</td>
                       <td className="num">{rate}</td>
-                      <td className="num">{average === null ? '—' : money(average)}</td>
-                      <td className="num">{days ?? '—'}</td>
-                      <td className="num">{money(open)}</td>
+                      <td className={`num ${styles.hideSm}`}>{average === null ? '—' : money(average)}</td>
+                      <td className={`num ${styles.hideSm}`}>{days ?? '—'}</td>
+                      <td className={`num ${styles.hideSm}`}>{money(open)}</td>
                     </tr>
                   );
                 })}
@@ -194,17 +213,13 @@ function ReportsApp() {
             <p className="muted">Deals added in these dates and how far they got. A won deal counts as passing every stage. Days in stage are for deals that left it in these dates.</p>
             {data.funnel.length > 0 && (
               <div style={{ margin: '12px 0 16px' }}>
-                <Bars
-                  max={Number(data.funnel_total) || undefined}
+                <CompareBars
                   rows={data.funnel.map((row: any) => ({
-                    key: row.name + row.position,
-                    label: row.name,
-                    value: Number(row.deals),
-                    tone: row.kind === 'won' ? 'good' as const : undefined,
-                    text: row.deals,
-                    extra: percent(Number(row.deals), Number(data.funnel_total)),
-                    title: `${row.name}: ${row.deals} deals, ${percent(Number(row.deals), Number(data.funnel_total))} of deals added`
+                    label: `${row.name} · ${row.deals}`,
+                    pct: Number(data.funnel_total) ? (Number(row.deals) / Number(data.funnel_total)) * 100 : 0,
+                    tone: row.kind === 'won' ? 'good' as const : 'accent' as const
                   }))}
+                  note={`Share of the ${data.funnel_total} deals added that reached each stage. Exact numbers are in the table below.`}
                 />
               </div>
             )}
@@ -256,15 +271,13 @@ function ReportsApp() {
             <div className={styles.cardHead}><h2>Why deals were lost</h2></div>
             {data.lost_reasons.length > 0 && (
               <div style={{ marginBottom: 16 }}>
-                <Bars rows={data.lost_reasons.map((row: any) => ({
-                  key: row.reason,
-                  label: row.reason,
-                  value: Number(row.deals),
-                  tone: 'danger' as const,
-                  text: row.deals,
-                  extra: money(row.value),
-                  title: `${row.reason}: ${row.deals} deals, ${money(row.value)}`
-                }))} />
+                <BarChart
+                  label="Deals lost by reason"
+                  fmt={(n) => `${n} ${n === 1 ? 'deal' : 'deals'}`}
+                  axisFmt={(n) => String(Math.round(n))}
+                  summary={topLoss ? <>Most often: <b>{topLoss.reason}</b></> : undefined}
+                  rows={data.lost_reasons.map((row: any) => ({ key: row.reason, label: row.reason, value: Number(row.deals) }))}
+                />
               </div>
             )}
             <table>

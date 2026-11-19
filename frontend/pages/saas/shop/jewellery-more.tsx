@@ -4,7 +4,7 @@ import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import { CsvPicker, FeedLinks } from '@/components/IndFeeds';
 import Modal from '@/components/Modal';
-import ShopNav, { amount } from '@/components/ShopNav';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { LoadState, MethodSelect, QrCode, Tabs, grams, when } from '@/components/SectorKit';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
@@ -40,6 +40,12 @@ function JewelleryMoreApp() {
       </div>
       <LoadState error={error} data={data} reload={load} what="Jewellery">
         {data && <>
+          <Attention clear="No piece is waiting on hallmarking and no order is late." items={[
+            (() => { const n = data.items.filter((i: any) => i.hallmark_status === 'rejected').length; return n > 0 && { label: `${n} ${n === 1 ? 'piece was' : 'pieces were'} rejected at the hallmark centre`, onClick: () => setView('hallmark'), cta: 'Show', tone: 'danger' as const }; })(),
+            (() => { const n = data.items.filter((i: any) => i.hallmark_status === 'sent').length; return n > 0 && { label: `${n} ${n === 1 ? 'piece is' : 'pieces are'} still at the hallmark centre`, onClick: () => setView('hallmark'), cta: 'Receive', tone: 'warn' as const }; })(),
+            (() => { const n = data.orders.filter((o: any) => !['delivered', 'cancelled'].includes(o.status) && o.due_date && new Date(o.due_date).getTime() < Date.now()).length; return n > 0 && { label: `${n} repair or custom ${n === 1 ? 'order is' : 'orders are'} past the promised date`, onClick: () => setView('orders'), cta: 'Show', tone: 'danger' as const }; })(),
+            (() => { const n = data.orders.filter((o: any) => o.status === 'ready').length; return n > 0 && { label: `${n} ${n === 1 ? 'order is' : 'orders are'} ready for the customer to collect`, onClick: () => setView('orders'), cta: 'Show', tone: 'warn' as const }; })()
+          ]} />
           <Tabs panelId="jewellery-more-panel" label="Jewellery tools" value={view} onChange={setView} tabs={[['hallmark', 'Hallmark and tags'], ['schemes', 'Gold schemes'], ['orders', 'Repairs and orders'], ['tax', 'Tax'], ['rates', 'Rate feed'], ['purity', 'Purity tests']]} />
           <div role="tabpanel" id="jewellery-more-panel" aria-labelledby={`jewellery-more-panel-tab-${view}`}>
             {view === 'hallmark' && <Hallmark data={data} onDone={load} />}

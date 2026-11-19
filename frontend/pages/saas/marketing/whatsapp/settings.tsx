@@ -2,7 +2,6 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
-import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -61,8 +60,16 @@ function SettingsApp() {
   });
 
   const head = <PageHead title="WhatsApp connection" line="Your WhatsApp Business number from Meta, and what each message costs you." />;
-  if (error) return <div className="stack"><MarketingNav /><WhatsAppTabs />{head}<div className="card"><EmptyState icon="error" title="Settings didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
-  if (!data) return <div className="stack"><MarketingNav /><WhatsAppTabs />{head}<SkeletonTable rows={4} columns={2} /></div>;
+  if (error) return <div className="stack"><MarketingNav /><WhatsAppTabs />{head}<ErrorNotice title="Settings didn’t load" message={error} onRetry={load} /></div>;
+  if (!data) return <div className="stack" aria-busy="true"><MarketingNav /><WhatsAppTabs />{head}<SkeletonTable rows={4} columns={2} /></div>;
+  // What still stops real sending, in the order to fix it.
+  const missing = [
+    !data.phone_number_id ? 'Add the Phone Number ID from Meta' : '',
+    !data.has_token ? 'Save an access token' : '',
+    !data.has_app_secret ? 'Save the app secret so delivery and STOP replies are trusted' : '',
+    data.marketing_rate == null ? 'Add your per-message rates to see costs before sending' : '',
+    data.mode !== 'live' ? 'Switch Sending to Live when the above is done' : ''
+  ].filter(Boolean);
 
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://api.get-ly.com';
   const callback = `${origin}/api/whatsapp/webhook/${tenant}`;
@@ -73,9 +80,14 @@ function SettingsApp() {
       <MarketingNav />
       <WhatsAppTabs />
       {head}
+      <section className="card" aria-labelledby="ws-next">
+        <h2 id="ws-next" className={m.title}>{missing.length ? 'Needs your attention' : 'Connected and sending for real'}</h2>
+        {missing.length ? <ol className={m.attention}>{missing.map((x) => <li key={x}><span><span className="badge warn">To do</span> {x}</span></li>)}</ol>
+          : <p className="small muted" style={{ margin: 0 }}>Everything is in place. Send yourself a test campaign first.</p>}
+      </section>
       <div className={m.grid}>
         <section className="card">
-          <h3 className={m.title}>Connection</h3>
+          <h2 className={m.title}>Connection</h2>
           <form onSubmit={save}>
             <fieldset className={m.fields} disabled={!admin || busy}>
               <label>Sending
@@ -101,17 +113,17 @@ function SettingsApp() {
               <div className={m.row}>
                 <label className={m.grow}>Marketing rate per message<input value={form.marketing_rate} inputMode="decimal" placeholder="0.0500" onChange={set('marketing_rate')} /></label>
                 <label className={m.grow}>Utility rate per message<input value={form.utility_rate} inputMode="decimal" placeholder="0.0100" onChange={set('utility_rate')} /></label>
-                <label style={{ width: 90 }}>Currency<input value={form.currency} maxLength={3} onChange={(e) => setForm({ ...form, currency: e.target.value.toUpperCase() })} /></label>
+                <label style={{ flex: '0 1 90px' }}>Currency<input value={form.currency} maxLength={3} onChange={(e) => setForm({ ...form, currency: e.target.value.toUpperCase() })} /></label>
               </div>
               <span className={m.hint}>Copy them from Meta’s pricing for the country you send to. Used for the cost estimate before each campaign.</span>
             </fieldset>
-            {problem && <ErrorNotice message={problem} />}
-            {admin ? <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div> : <p className="muted small">Only an owner or admin can change the connection.</p>}
+            {problem && <div role="alert"><ErrorNotice message={problem} /></div>}
+            {admin ? <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Save'}</button></div> : <p className="muted small">Only an owner or admin can change the connection.</p>}
           </form>
         </section>
 
         <section className="card">
-          <h3 className={m.title}>Webhook for delivery, read and STOP replies</h3>
+          <h2 className={m.title}>Webhook for delivery, read and STOP replies</h2>
           <ol className="small" style={{ paddingLeft: 18, display: 'grid', gap: 8 }}>
             <li>In your Meta app, open WhatsApp, then Configuration.</li>
             <li>Callback URL: <code style={{ wordBreak: 'break-all' }}>{callback}</code></li>

@@ -2,6 +2,8 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
+import ErrorNotice from '@/components/ErrorNotice';
+import { Attention } from '@/components/ShopNav';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -43,7 +45,7 @@ function ScaleApp() {
       </div>
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Scale settings didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Scale settings didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={5} columns={4} /></div>;
 
   const read = parseScaleBarcode(test, data.scale as ScaleSettings);
@@ -56,6 +58,9 @@ function ScaleApp() {
     <div className="stack">
       <ShopNav />
       {head}
+      <Attention clear="Every item sold by weight has a scale code and a price per kg." items={[
+        (() => { const n = (data.items || []).filter((g: any) => g.by_weight && (!g.plu || !(Number(g.price_per_kg) > 0))).length; return n > 0 && { label: `${n} weighed ${n === 1 ? 'item is' : 'items are'} missing a scale code or price per kg`, tone: 'danger' as const, cta: 'Fix below' }; })()
+      ]} />
       <ScaleForm settings={data.scale} canManage={canManage} onSaved={load} />
 
       <section className="card">
@@ -73,7 +78,7 @@ function ScaleApp() {
           <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Find an item" aria-label="Find an item" style={{ maxWidth: 300 }} />
           <span className="muted small">Pack size is used for unit prices on shelf labels.</span>
         </div>
-        <div className="table-wrap"><table>
+        <div className={`table-wrap ${s.hide3} ${s.hide5} ${s.hide6}`}><table>
           <thead><tr><th>Item</th><th>Sold by weight</th><th>Scale code</th><th className="num">Price per kg</th><th>Stock counted in</th><th>Pack size</th><th /></tr></thead>
           <tbody>{rows.map((i) => {
             const x = info.get(i.id);

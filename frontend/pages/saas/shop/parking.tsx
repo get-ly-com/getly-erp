@@ -2,7 +2,10 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
-import ShopNav, { amount } from '@/components/ShopNav';
+import shopCss from '@/styles/shop.module.css';
+import Stat from '@/components/ui/Stat';
+import { CompareBars } from '@/components/ui/DataViz';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { ScanWithCamera } from '@/components/BarcodeScanner';
 import { toast } from '@/components/Toast';
 import { LoadState, MethodSelect, QrCode, Tabs, when } from '@/components/SectorKit';
@@ -29,9 +32,19 @@ function ParkingApp() {
       <div className="page-head"><div><h1>Parking</h1><p className="muted">Print a QR ticket at entry, scan it at exit and take the fee. Monthly pass holders park free. Takings post to your books.</p></div></div>
       <LoadState error={error} data={data} reload={load} what="Parking">
         {data && <>
+          {data.lots.length > 0 && <Attention clear="Every car park has space and no pass ends this week." items={[
+            ...data.lots.filter((l: any) => l.capacity > 0 && l.inside / l.capacity >= 0.9).map((l: any) => ({ label: `${l.name} is ${l.inside >= l.capacity ? 'full' : 'almost full'} (${l.inside} of ${l.capacity})`, tone: l.inside >= l.capacity ? 'danger' as const : 'warn' as const })),
+            (() => { const n = data.passes.filter((p: any) => p.active && p.valid_to && new Date(p.valid_to).getTime() - Date.now() < 7 * 864e5).length; return n > 0 && { label: `${n} monthly ${n === 1 ? 'pass ends' : 'passes end'} within 7 days`, onClick: () => setView('passes'), cta: 'Renew', tone: 'warn' as const }; })()
+          ]} />}
+          {data.lots.length > 0 && (
+            <section className="card" aria-label="How full each car park is">
+              <h2 className={shopCss.title}>How full <span className="muted small">Cars inside now</span></h2>
+              <CompareBars rows={data.lots.map((l: any) => ({ label: `${l.name} · ${l.inside}/${l.capacity}`, pct: l.capacity ? (100 * l.inside) / l.capacity : 0, tone: l.capacity && l.inside / l.capacity >= 0.9 ? 'danger' : 'accent' }))} />
+            </section>
+          )}
           <div className="stats">
             {data.lots.map((l: any) => (
-              <div className="card" key={l.id}><span className="muted small">{l.name}</span><strong>{l.inside} / {l.capacity}</strong><span className="muted small">{Math.round((100 * l.inside) / l.capacity)}% full · today {amount(l.today_takings, data.currency)} from {l.today_exits} exits</span></div>
+              <Stat key={l.id} label={`${l.name} today`} value={amount(l.today_takings, data.currency)} note={`${l.today_exits} exits`} />
             ))}
           </div>
           {data.lots.length === 0 && <div className="card"><EmptyState compact icon="inbox" title="Add your car park first" line="Set the spaces and the tariff." action={data.can_manage ? { label: 'Add a car park', onClick: () => setView('lots') } : undefined} /></div>}
@@ -126,7 +139,7 @@ function Gate({ data, onDone }: { data: any; onDone: () => void }) {
 function Inside({ data }: { data: any }) {
   if (data.inside.length === 0) return <section className="card"><EmptyState compact icon="inbox" title="No vehicles inside" /></section>;
   return (
-    <section className="card"><div className="table-wrap"><table>
+    <section className="card"><div className={`table-wrap ${shopCss.hide3}`}><table>
       <thead><tr><th>Ticket</th><th>Vehicle</th><th>Car park</th><th>In since</th></tr></thead>
       <tbody>{data.inside.map((t: any) => <tr key={t.id}><td>{t.code}</td><td>{t.plate || ''}</td><td>{t.lot}</td><td>{when(t.entered_at)}</td></tr>)}</tbody>
     </table></div></section>
@@ -167,7 +180,7 @@ function Passes({ data, onDone }: { data: any; onDone: () => void }) {
       </section>
       <section className="card">
         {data.passes.length === 0 ? <EmptyState compact icon="inbox" title="No passes yet" /> : (
-          <div className="table-wrap"><table>
+          <div className={`table-wrap ${shopCss.hide2} ${shopCss.hide3}`}><table>
             <thead><tr><th>Vehicle</th><th>Holder</th><th>Car park</th><th>Valid</th><th className="num">Price</th><th /></tr></thead>
             <tbody>{data.passes.map((p: any) => <tr key={p.id}><td>{p.plate}</td><td>{p.holder}<div className="muted small">{p.phone || ''}</div></td><td>{p.lot}</td><td>{p.valid_from} to {p.valid_to}</td><td className="num">{amount(p.price, data.currency)}</td><td>{p.active ? <span className="badge paid">Active</span> : <span className="badge">Ended</span>}</td></tr>)}</tbody>
           </table></div>
@@ -183,7 +196,7 @@ function Lots({ data, onDone }: { data: any; onDone: () => void }) {
     <section className="card">
       <div className="page-head"><h2>Car parks</h2>{data.can_manage && <button type="button" className="primary" onClick={() => setEdit({ name: '', capacity: '', hourly_rate: '', daily_max: '', grace_minutes: '10' })}>Add a car park</button>}</div>
       {data.lots.length === 0 ? <EmptyState compact icon="inbox" title="No car parks yet" /> : (
-        <div className="table-wrap"><table>
+        <div className={`table-wrap ${shopCss.hide4} ${shopCss.hide5}`}><table>
           <thead><tr><th>Name</th><th className="num">Spaces</th><th className="num">Per hour</th><th className="num">Day cap</th><th className="num">Free minutes</th><th /></tr></thead>
           <tbody>{data.lots.map((l: any) => <tr key={l.id}><td>{l.name}</td><td className="num">{l.capacity}</td><td className="num">{amount(l.hourly_rate, data.currency)}</td><td className="num">{l.daily_max == null ? 'None' : amount(l.daily_max, data.currency)}</td><td className="num">{l.grace_minutes}</td>
             <td>{data.can_manage && <button type="button" className="small" onClick={() => setEdit({ ...l, daily_max: l.daily_max ?? '' })}>Edit</button>}</td></tr>)}</tbody>

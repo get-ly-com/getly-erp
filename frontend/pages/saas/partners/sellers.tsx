@@ -6,7 +6,8 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
-import { Badge, Failed, Loading, PartnersPage, Stat, StripeNote, cash, pct, useData } from '@/components/PartnersKit';
+import { Attention, Badge, Failed, FilterBar, Loading, PartnersPage, Stat, StripeNote, cash, matches, pct, useData, useQueryFilter } from '@/components/PartnersKit';
+import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -37,6 +38,8 @@ function SellersApp() {
   const [listing, setListing] = useState<any | null>(null);
   const [kyc, setKyc] = useState<any | null>(null);
   const [peek, setPeek] = useState<any>(null);
+  const [status, setStatus] = useQueryFilter<'all' | 'active' | 'onboarding' | 'paused' | 'removed'>('status', ['all', 'active', 'onboarding', 'paused', 'removed'], 'all');
+  const [search, setSearch] = useState('');
 
   const line = 'The businesses selling through your marketplace: onboarding, fees, listings and what you owe them.';
   const add = <button className="primary" onClick={() => setSeller({})}><Icon name="plus" size={16} /> Add seller</button>;
@@ -45,9 +48,25 @@ function SellersApp() {
   const cur = data.currency;
   const sellers: any[] = data.sellers;
   const active = sellers.filter((x) => x.status === 'active');
+  const shown = sellers.filter((x) => (status === 'all' || x.status === status) && matches(search, x.name, x.contact_name, x.email));
+  const statusCount = (st: string) => sellers.filter((x) => st === 'all' || x.status === st).length;
+  const onboarding = sellers.filter((x) => x.status === 'onboarding');
+  const toReview = sellers.filter((x) => x.kyc_status === 'pending');
+  const heldBalance = sellers.filter((x) => x.kyc_status !== 'verified' && Number(x.balance) > 0);
+  const outOfStock = data.listings.filter((l: any) => l.status === 'live' && l.stock !== null && Number(l.stock) <= 0);
+  const clear = () => { setStatus('all'); setSearch(''); };
 
   return (
     <PartnersPage title="Sellers" line={line} actions={add}>
+      {sellers.length > 0 && (
+        <Attention clear="Every seller is onboarded and verified, and nothing live is out of stock."
+          items={[
+            ...(toReview.length ? [{ key: 'kyc', badge: 'Check documents', tone: 'pending', text: <>{toReview.map((x) => x.name).slice(0, 3).join(', ')} sent verification documents to review.</>, action: canEdit ? 'Review' : undefined, onClick: () => setKyc(toReview[0]) }] : []),
+            ...(heldBalance.length ? [{ key: 'held', badge: 'Payouts held', tone: 'due', text: <>{cash(heldBalance.reduce((sum, x) => sum + Number(x.balance), 0), cur)} can’t be paid out until {heldBalance.length === 1 ? `${heldBalance[0].name} is` : `${heldBalance.length} sellers are`} verified.</> }] : []),
+            ...(onboarding.length ? [{ key: 'onb', badge: 'Onboarding', tone: 'waiting', text: <>{onboarding.length} {onboarding.length === 1 ? 'seller is' : 'sellers are'} still onboarding and can’t list products.</>, action: 'Show them', onClick: () => setStatus('onboarding') }] : []),
+            ...(outOfStock.length ? [{ key: 'stock', badge: 'Out of stock', tone: 'overdue', text: <>{outOfStock.length} live {outOfStock.length === 1 ? 'listing is' : 'listings are'} out of stock: {outOfStock.map((l: any) => l.title).slice(0, 3).join(', ')}.</> }] : [])
+          ]} />
+      )}
       <div className="stats">
         <Stat label="Active sellers" value={count(active.length)} note={`${count(sellers.filter((x) => x.status === 'onboarding').length)} still onboarding`} />
         <Stat label="Live listings" value={count(data.listings.filter((l: any) => l.status === 'live').length)} note={`${count(data.listings.length)} in all`} />
@@ -62,11 +81,19 @@ function SellersApp() {
             action={canEdit ? { label: 'Add seller', onClick: () => setSeller({}) } : undefined} />
         </div>
       ) : (
-        <div className="card table-wrap">
+        <>
+        <FilterBar search={search} onSearch={setSearch} placeholder="Seller, contact or email" active={status !== 'all' || !!search} onClear={clear} shown={shown.length} noun={['seller', 'sellers']}>
+          <Segmented label="Status" value={status} onChange={setStatus}
+            options={(['all', 'active', 'onboarding', 'paused', 'removed'] as const).map((st) => ({ value: st, label: `${st === 'all' ? 'All' : st[0].toUpperCase() + st.slice(1)} · ${statusCount(st)}` }))} />
+        </FilterBar>
+        {shown.length === 0 ? (
+          <div className="card"><EmptyState compact icon="search" title="No sellers match" line="Try another name or status." action={{ label: 'Clear filters', onClick: clear }} /></div>
+        ) : (
+        <div className={`card table-wrap ${s.touch}`}>
           <table>
-            <thead><tr><th>Seller</th><th>Onboarding</th><th>Verification</th><th className="num">Fee</th><th className="num">Listings</th><th className="num">Sales</th><th className="num">Balance</th><th className="num">Paid out</th><th /></tr></thead>
+            <thead><tr><th>Seller</th><th>Onboarding</th><th className={s.hideSm}>Verification</th><th className={`num ${s.hideSm}`}>Fee</th><th className={`num ${s.hideSm}`}>Listings</th><th className={`num ${s.hideSm}`}>Sales</th><th className="num">Balance</th><th className={`num ${s.hideSm}`}>Paid out</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
-              {sellers.map((x) => {
+              {shown.map((x) => {
                 const steps = [x.details_done, x.agreement_signed, x.payout_ready];
                 return (
                   <tr key={x.id} {...rowOpener(() => setPeek(x))} tabIndex={0} aria-label={`Open ${x.name}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(x); } }}>
@@ -75,26 +102,26 @@ function SellersApp() {
                       <Badge status={x.status} />
                       {x.status === 'onboarding' && (
                         <div className={s.sub} title="Details checked, agreement signed, payout details on file">
-                          <span className={s.steps}>{steps.map((done, i) => <span key={i} className={`${s.step} ${done ? s.stepDone : ''}`} />)}</span> {steps.filter(Boolean).length} of 3 done
+                          <span className={s.steps} aria-hidden="true">{steps.map((done, i) => <span key={i} className={`${s.step} ${done ? s.stepDone : ''}`} />)}</span> {steps.filter(Boolean).length} of 3 done
                         </div>
                       )}
                       {x.status !== 'onboarding' && x.payout_method && <div className={s.sub}>{METHODS[x.payout_method]}{x.payout_note ? `: ${x.payout_note}` : ''}</div>}
                     </td>
-                    <td>
+                    <td className={s.hideSm}>
                       <Badge status={KYC[x.kyc_status]?.[0] || ''} label={KYC[x.kyc_status]?.[1] || 'Not verified'} />
                       <div className={s.sub}>{x.kyc_status === 'verified' ? 'Can be paid out' : 'Payouts held'}{Number(x.documents) ? ` · ${x.documents} ${Number(x.documents) === 1 ? 'document' : 'documents'}` : ''}</div>
                     </td>
-                    <td className="num">{pct(x.fee_pct)}</td>
-                    <td className="num">{x.live_listings} live<div className={s.sub}>{x.listings} in all</div></td>
-                    <td className="num">{cash(x.gmv, cur)}<div className={s.sub}>{cash(x.fees, cur)} fees</div></td>
+                    <td className={`num ${s.hideSm}`}>{pct(x.fee_pct)}</td>
+                    <td className={`num ${s.hideSm}`}>{x.live_listings} live<div className={s.sub}>{x.listings} in all</div></td>
+                    <td className={`num ${s.hideSm}`}>{cash(x.gmv, cur)}<div className={s.sub}>{cash(x.fees, cur)} fees</div></td>
                     <td className="num"><strong>{cash(x.balance, cur)}</strong></td>
-                    <td className="num">{cash(x.paid_out, cur)}</td>
+                    <td className={`num ${s.hideSm}`}>{cash(x.paid_out, cur)}</td>
                     <td>
                       {canEdit && (
                         <div className="row-actions">
-                          {x.status === 'active' && <button className="small" onClick={() => setListing({ seller_id: x.id })}>Add listing</button>}
-                          <button className="small" onClick={() => setKyc(x)}>Verify</button>
-                          <button className="small" onClick={() => setSeller(x)}>Edit</button>
+                          {x.status === 'active' && <button className="small" onClick={() => setListing({ seller_id: x.id })} aria-label={`Add a listing for ${x.name}`}>Add listing</button>}
+                          <button className="small" onClick={() => setKyc(x)} aria-label={`Verify ${x.name}`}>Verify</button>
+                          <button className="small" onClick={() => setSeller(x)} aria-label={`Edit ${x.name}`}>Edit</button>
                         </div>
                       )}
                     </td>
@@ -118,6 +145,8 @@ function SellersApp() {
             ]} />}
           </Drawer>
         </div>
+        )}
+        </>
       )}
 
       {sellers.length > 0 && (
@@ -126,16 +155,16 @@ function SellersApp() {
           {data.listings.length === 0 ? <EmptyState compact icon="item" title="No listings yet" line="Add what each active seller sells, with a price and how many are in stock." /> : (
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Listing</th><th>Seller</th><th className="num">Price</th><th className="num">In stock</th><th>Status</th><th /></tr></thead>
+                <thead><tr><th>Listing</th><th className={s.hideSm}>Seller</th><th className="num">Price</th><th className="num">In stock</th><th className={s.hideSm}>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>
                   {data.listings.map((l: any) => (
                     <tr key={l.id}>
                       <td><strong>{l.title}</strong>{l.sku && <div className={s.sub}>{l.sku}</div>}</td>
-                      <td>{l.seller}</td>
+                      <td className={s.hideSm}>{l.seller}</td>
                       <td className="num">{cash(l.price, cur)}</td>
-                      <td className="num">{l.stock === null ? 'No limit' : count(l.stock)}</td>
-                      <td><Badge status={l.status} /></td>
-                      <td>{canEdit && <button className="small" onClick={() => setListing(l)}>Edit</button>}</td>
+                      <td className="num">{l.stock === null ? 'No limit' : count(l.stock)}{l.stock !== null && Number(l.stock) <= 0 && l.status === 'live' && <div><span className="badge overdue">Out of stock</span></div>}</td>
+                      <td className={s.hideSm}><Badge status={l.status} /></td>
+                      <td>{canEdit && <button className="small" onClick={() => setListing(l)} aria-label={`Edit ${l.title}`}>Edit</button>}</td>
                     </tr>
                   ))}
                 </tbody>

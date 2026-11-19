@@ -10,6 +10,8 @@ import { toast } from '@/components/Toast';
 import { api, today } from '@/lib/api';
 import { usePrefill } from '@/lib/prefill';
 import { store } from '@/lib/ui';
+import styles from '@/styles/crm.module.css';
+import Stat from '@/components/ui/Stat';
 import ErrorNotice from '@/components/ErrorNotice';
 
 export default function Activities() {
@@ -121,9 +123,24 @@ function ActivitiesApp() {
         </label>
       </div>
 
-      <div className="tabs">
+      {tab !== 'calendar' && !loading && (
+        <div className="stats">
+          <Stat label="Overdue" value={counts.overdue} tone={counts.overdue ? 'bad' : 'good'} note={counts.overdue ? 'Do or reschedule these first' : 'Nothing late'} />
+          <Stat label="Due today" value={counts.today} tone={counts.today ? 'warn' : undefined} />
+          <Stat label="Coming up" value={counts.later} />
+        </div>
+      )}
+
+      {tab !== 'calendar' && counts.overdue > 0 && (
+        <div className={styles.attention} role="note">
+          <span className="grow"><strong>{counts.overdue} overdue.</strong> Clear these first, or move the date if the plan changed.</span>
+          {tab !== 'overdue' && <button type="button" onClick={() => setTab('overdue')}>Show overdue</button>}
+        </div>
+      )}
+
+      <div className="tabs" role="group" aria-label="Which activities">
         {TABS.map(({ id, name }) => (
-          <button type="button" key={id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
+          <button type="button" key={id} className={tab === id ? 'active' : ''} aria-pressed={tab === id} onClick={() => setTab(id)}>
             {name}{tab !== 'calendar' && id !== 'calendar' && counts[id] ? ` (${counts[id]})` : ''}
           </button>
         ))}

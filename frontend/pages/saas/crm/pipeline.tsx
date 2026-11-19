@@ -17,6 +17,7 @@ import { downloadCsv } from '@/lib/csv';
 import { plural } from '@/lib/format';
 import styles from '@/styles/crm.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
 
 export default function Pipeline() {
   return <AppShell><PipelineApp /></AppShell>;
@@ -92,21 +93,21 @@ function PipelineApp() {
   const stages = pipeline ? [...pipeline.stages].sort((a, b) => a.position - b.position) : [];
   const set = (name: string, value: string) => setFilters({ ...filters, [name]: value });
 
-  const matches = (deal: any) => {
+  const matches = (deal: any, focus = filters.focus) => {
     const text = filters.search.trim().toLowerCase();
     if (text && ![deal.title, deal.contact?.name, deal.company?.name].some((value) => (value || '').toLowerCase().includes(text))) return false;
     if (filters.owner === 'none' && deal.owner_id) return false;
     if (filters.owner && filters.owner !== 'none' && deal.owner_id !== filters.owner) return false;
     if (filters.tag && !(deal.tags || []).includes(filters.tag)) return false;
     const signal = signals[deal.id];
-    if (filters.focus === 'stale' && !signal?.stale) return false;
-    if (filters.focus === 'overdue' && !(signal?.next && dueState(signal.next) === 'overdue')) return false;
-    if (filters.focus === 'nothing' && (!signal || signal.next)) return false;
+    if (focus === 'stale' && !signal?.stale) return false;
+    if (focus === 'overdue' && !(signal?.next && dueState(signal.next) === 'overdue')) return false;
+    if (focus === 'nothing' && (!signal || signal.next)) return false;
     return true;
   };
 
   const inPipeline = deals.filter((deal) => stages.some(({ id }) => id === deal.stage_id));
-  const shown = inPipeline.filter(matches);
+  const shown = inPipeline.filter((deal) => matches(deal));
   const listed = shown.filter((deal) => filters.status === '' || deal.stage?.kind === filters.status);
   const selection = useSelection(view === 'list' ? listed.map(({ id }) => id) : []);
 
@@ -177,7 +178,14 @@ function PipelineApp() {
     ]);
   };
 
-  const staleCount = inPipeline.filter((deal) => signals[deal.id]?.stale).length;
+  const openDeals = inPipeline.filter((deal) => deal.stage?.kind === 'open');
+  const focusCount = (focus: string) => openDeals.filter((deal) => matches(deal, focus)).length;
+  const staleCount = focusCount('stale');
+  const overdueCount = focusCount('overdue');
+  const nothingCount = focusCount('nothing');
+  const flaggedCount = openDeals.filter((deal) => ['stale', 'overdue', 'nothing'].some((focus) => matches(deal, focus))).length;
+  const filtered = Boolean(filters.search || filters.owner || filters.tag || filters.focus || (view === 'list' && filters.status !== 'open'));
+  const clearFilters = () => setFilters({ search: '', owner: '', tag: '', focus: '', status: 'open' });
   const bulkStages = pipelines.flatMap((row) => [...row.stages].sort((a: any, b: any) => a.position - b.position)
     .map((stage: any) => ({ ...stage, pipeline: pipelines.length > 1 ? row.name : '' })));
 
@@ -194,10 +202,7 @@ function PipelineApp() {
           )}
         </div>
         <div className="row-actions">
-          <div className="tabs" role="group" aria-label="Show as">
-            <button type="button" className={view === 'board' ? 'active' : ''} onClick={() => changeView('board')}>Board</button>
-            <button type="button" className={view === 'list' ? 'active' : ''} onClick={() => changeView('list')}>List</button>
-          </div>
+          <Segmented label="Show as" value={view} onChange={changeView} options={[{ value: 'board', label: 'Board' }, { value: 'list', label: 'List' }]} />
           {view === 'list' && <button disabled={!listed.length} onClick={exportCsv}>{selection.selected.length ? 'Export selected' : 'Export CSV'}</button>}
           <button className="primary" onClick={() => setAdding(true)}>New deal</button>
         </div>
@@ -211,7 +216,7 @@ function PipelineApp() {
             </select>
           </label>
         )}
-        <label>Search<input placeholder="Deal, contact or company" value={filters.search} onChange={(e) => set('search', e.target.value)} /></label>
+        <label>Search<input type="search" placeholder="Deal, contact or company" value={filters.search} onChange={(e) => set('search', e.target.value)} /></label>
         <label>Owner
           <select value={filters.owner} onChange={(e) => set('owner', e.target.value)}>
             <option value="">Anyone</option>
@@ -220,14 +225,6 @@ function PipelineApp() {
           </select>
         </label>
         <TagFilter value={filters.tag} onChange={(tag) => set('tag', tag)} tags={tags} />
-        <label>Show
-          <select value={filters.focus} onChange={(e) => set('focus', e.target.value)}>
-            <option value="">All deals</option>
-            <option value="stale">Going stale{staleCount ? ` (${staleCount})` : ''}</option>
-            <option value="overdue">Next step overdue</option>
-            <option value="nothing">Nothing planned</option>
-          </select>
-        </label>
         {view === 'list' && (
           <label>Status
             <select value={filters.status} onChange={(e) => set('status', e.target.value)}>
@@ -239,6 +236,21 @@ function PipelineApp() {
           </label>
         )}
       </div>
+
+      {!loading && pipeline && (
+        <div className={styles.listTools}>
+          <Segmented label="Focus on" value={filters.focus} onChange={(focus) => set('focus', focus)} options={[
+            { value: '', label: 'All deals' },
+            { value: 'stale', label: `Going stale ${staleCount}` },
+            { value: 'overdue', label: `Step overdue ${overdueCount}` },
+            { value: 'nothing', label: `Nothing planned ${nothingCount}` }
+          ]} />
+          <span className={styles.resultCount} aria-live="polite">
+            {flaggedCount === 0 ? 'Every open deal has a next step on time.' : `${plural(flaggedCount, 'open deal')} need${flaggedCount === 1 ? 's' : ''} attention.`}
+            {filtered && <> · <button type="button" className="link" onClick={clearFilters}>Clear filters</button></>}
+          </span>
+        </div>
+      )}
 
       <ErrorNotice message={error} onRetry={load} />
 
@@ -351,14 +363,14 @@ function PipelineApp() {
               <thead>
                 <tr>
                   <th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th>
-                  <th>Deal</th><th>Stage</th><th className="num">Value</th><th>Contact</th><th>Owner</th><th>Close</th><th>Next activity</th><th>Tags</th>
+                  <th>Deal</th><th>Stage</th><th className="num">Value</th><th className={styles.hideSm}>Contact</th><th className={styles.hideSm}>Owner</th><th className={styles.hideSm}>Close</th><th className={styles.hideSm}>Next activity</th><th className={styles.hideSm}>Tags</th>
                 </tr>
               </thead>
               <tbody>
                 {listed.length === 0 && (
                   <tr><td colSpan={9}>
                     {inPipeline.length
-                      ? <EmptyState compact icon="search" title="No deals match" line="Try a different search or clear a filter." />
+                      ? <EmptyState compact icon="search" title="No deals match" line="Try a different search, or clear the filters to see every deal." action={{ label: 'Clear filters', onClick: clearFilters }} />
                       : <EmptyState compact icon="deal" title="No deals yet" line="Add your first deal to start your pipeline." action={{ label: 'New deal', onClick: () => setAdding(true) }} />}
                   </td></tr>
                 )}
@@ -373,15 +385,15 @@ function PipelineApp() {
                       </td>
                       <td>{deal.stage?.name}{deal.stage?.kind === 'lost' && deal.lost_reason ? <div className="muted">{deal.lost_reason}</div> : null}</td>
                       <td className="num">{money(deal.value)}</td>
-                      <td className="wrap">{deal.contact ? <Link href={`/saas/crm/contact/${deal.contact.id}`}>{deal.contact.name}</Link> : '—'}</td>
-                      <td>{ownerName(deal.owner_id)}</td>
-                      <td><span className={deal.expected_close && deal.expected_close < today() && deal.stage?.kind === 'open' ? 'late' : ''}>{formatDate(deal.expected_close)}</span></td>
-                      <td className="wrap">
+                      <td className={`wrap ${styles.hideSm}`}>{deal.contact ? <Link href={`/saas/crm/contact/${deal.contact.id}`}>{deal.contact.name}</Link> : '—'}</td>
+                      <td className={styles.hideSm}>{ownerName(deal.owner_id)}</td>
+                      <td className={styles.hideSm}><span className={deal.expected_close && deal.expected_close < today() && deal.stage?.kind === 'open' ? 'late' : ''}>{formatDate(deal.expected_close)}</span></td>
+                      <td className={`wrap ${styles.hideSm}`}>
                         {deal.stage?.kind !== 'open' ? '—' : signal?.next
                           ? <NextActivity activity={signal.next} />
                           : <button type="button" className="link" onClick={() => setPlanning(deal)}>Plan an activity</button>}
                       </td>
-                      <td className="wrap"><TagChips ids={deal.tags} tags={tags} /></td>
+                      <td className={`wrap ${styles.hideSm}`}><TagChips ids={deal.tags} tags={tags} /></td>
                     </tr>
                   );
                 })}

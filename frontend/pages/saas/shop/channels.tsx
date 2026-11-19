@@ -2,7 +2,9 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
-import ShopNav, { amount } from '@/components/ShopNav';
+import shopCss from '@/styles/shop.module.css';
+import ErrorNotice from '@/components/ErrorNotice';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { downloadCsv, parseCsv } from '@/lib/csv';
@@ -59,7 +61,7 @@ function ChannelsApp() {
       {data?.is_admin && <button type="button" className="primary" onClick={() => setOpen({ kind: 'add' })}>Add a channel</button>}
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Channels didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Channels didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={4} columns={6} /></div>;
   const channels: Channel[] = data.channels;
   const byId = Object.fromEntries(channels.map((c) => [c.id, c]));
@@ -69,12 +71,17 @@ function ChannelsApp() {
     <div className="stack">
       <ShopNav />
       {head}
+      <Attention clear="Every channel order came in and stock is up to date everywhere." items={[
+        ...channels.filter((c) => c.failed > 0).map((c) => ({ label: `${c.failed} ${c.name} ${c.failed === 1 ? 'order' : 'orders'} failed to come in`, tone: 'danger' as const, cta: 'Retry below' })),
+        ...channels.filter((c) => c.pending_push > 0).map((c) => ({ label: `${c.pending_push} stock ${c.pending_push === 1 ? 'change' : 'changes'} not pushed to ${c.name} yet`, tone: 'warn' as const })),
+        ...channels.filter((c) => Number(c.owed) > 0).map((c) => ({ label: `${c.name} owes you ${amount(c.owed, cur)}`, tone: 'warn' as const }))
+      ]} />
       <section className="card">
         {channels.length === 0
           ? <EmptyState compact title="No channels yet" line={data.is_admin ? 'Add the marketplaces and delivery apps you sell on.' : 'Ask an owner or admin to add the platforms you sell on.'}
               action={data.is_admin ? { label: 'Add a channel', onClick: () => setOpen({ kind: 'add' }) } : undefined} />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${shopCss.hide2} ${shopCss.hide3} ${shopCss.hide6}`}>
               <table>
                 <thead><tr><th>Channel</th><th>Connection</th><th className="num">Commission</th><th className="num">Orders</th><th className="num">They owe you</th><th>Stock push</th><th /></tr></thead>
                 <tbody>
@@ -107,7 +114,7 @@ function ChannelsApp() {
         {data.orders.length === 0
           ? <EmptyState compact title="No channel orders yet" line="Import a file or send orders to the channel’s webhook." />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide4} ${shopCss.hide6}`}>
               <table>
                 <thead><tr><th>Received</th><th>Channel</th><th>Platform order</th><th>Came in by</th><th className="num">Total</th><th className="num">Commission</th><th>Result</th><th /></tr></thead>
                 <tbody>

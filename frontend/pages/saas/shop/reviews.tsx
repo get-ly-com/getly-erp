@@ -3,7 +3,10 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
-import ShopNav from '@/components/ShopNav';
+import shopCss from '@/styles/shop.module.css';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import ShopNav, { Attention } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -97,28 +100,27 @@ function ReviewsApp() {
     <div className="stack">
       <ShopNav />
       {head}
+      <Attention clear="No review is waiting for you." items={[
+        data.counts.pending > 0 && { label: `${data.counts.pending} ${data.counts.pending === 1 ? 'review waits' : 'reviews wait'} for approval`, onClick: () => setFilter('pending'), cta: 'Review', tone: 'warn' }
+      ]} />
       <div className="stats">
         <div className="card"><span className="muted small">Average rating</span><strong>{data.counts.average ?? '-'}</strong>{data.counts.average != null && <Stars value={data.counts.average} />}</div>
-        <div className="card"><span className="muted small">Waiting for approval</span><strong>{data.counts.pending}</strong></div>
-        <div className="card"><span className="muted small">On the shop</span><strong>{data.counts.published}</strong></div>
+        <Stat label="Waiting for approval" value={data.counts.pending} tone={data.counts.pending > 0 ? 'warn' : 'good'} note={data.counts.pending > 0 ? 'Approve or hide them below' : 'Nothing to approve'} />
+        <Stat label="On the shop" value={data.counts.published} />
         <div className="card"><span className="muted small">Requests sent</span><strong>{data.requests.sent}</strong><span className="muted small">{data.requests.answered} answered, {data.requests.waiting} waiting</span></div>
       </div>
 
       <section className="card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <h2 style={{ margin: 0, fontSize: 18 }}>Reviews</h2>
-          <select value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Show">
-            <option value="pending">Waiting for approval</option>
-            <option value="published">On the shop</option>
-            <option value="hidden">Hidden</option>
-            <option value="">All</option>
-          </select>
+          <Segmented label="Show" value={filter} onChange={setFilter}
+            options={[{ value: 'pending', label: `Waiting (${data.counts.pending})` }, { value: 'published', label: `On the shop (${data.counts.published})` }, { value: 'hidden', label: 'Hidden' }, { value: '', label: 'All' }]} />
         </div>
         {data.reviews.length === 0 ? (
           <EmptyState icon="inbox" compact title={filter === 'pending' ? 'Nothing waiting for approval' : 'No reviews here'}
             line="Review requests go out automatically after online orders. You can also ask a buyer now, or type in a review you got another way." />
         ) : (
-          <div className="table-wrap">
+          <div className={`table-wrap ${shopCss.hide3}`}>
             <table>
               <thead><tr><th>Product</th><th>Review</th><th>From</th><th>Status</th>{canEdit && <th />}</tr></thead>
               <tbody>

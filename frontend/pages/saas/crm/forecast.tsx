@@ -13,6 +13,7 @@ import { api, formatDate, money } from '@/lib/api';
 import { downloadCsv } from '@/lib/csv';
 import { CATEGORIES, addMonths, automaticCategory, categoryName, monthName, monthOf } from '@/lib/forecast';
 import ErrorNotice from '@/components/ErrorNotice';
+import { BarChart, CompareBars } from '@/components/ui/DataViz';
 
 const PERIODS = [
   { id: 'month', name: 'This month' },
@@ -161,8 +162,30 @@ function ForecastApp() {
 
           <ForecastBar won={Number(totals.won)} commit={Number(totals.commit)} bestCase={Number(totals.best_case)} target={target} />
 
-          {(Number(data.late.deals) > 0 || Number(data.undated.deals) > 0) && (
+          {target !== null && target > 0 && (
+            <div className={`${styles.attention} ${likely >= target ? styles.attentionGood : ''}`} role="note">
+              <span className="grow">
+                {likely >= target
+                  ? <><strong>On track.</strong> Won and commit already cover the target by {money(likely - target)}.</>
+                  : best >= target
+                    ? <><strong>{money(target - likely)} short.</strong> Best-case deals could close the gap: move the strongest ones to Commit or close them.</>
+                    : <><strong>{money(target - likely)} short, even in the best case.</strong> You need new deals or bigger ones in this period.</>}
+              </span>
+            </div>
+          )}
+
+          {target !== null && target > 0 && (
             <div className="card">
+              <CompareBars rows={[
+                { label: 'Won', pct: (Number(totals.won) / target) * 100, tone: 'good' },
+                { label: 'Won and commit', pct: (likely / target) * 100, tone: likely >= target ? 'good' : 'warn' },
+                { label: 'Best case', pct: (best / target) * 100, tone: best >= target ? 'accent' : 'danger' }
+              ]} note={`Share of the ${money(target)} target. Bars stop at 100%; the exact amounts are in the tiles above.`} />
+            </div>
+          )}
+
+          {(Number(data.late.deals) > 0 || Number(data.undated.deals) > 0) && (
+            <div className={styles.attention} role="note" style={{ display: 'grid' }}>
               {Number(data.late.deals) > 0 && <p>{data.late.deals} open {Number(data.late.deals) === 1 ? 'deal is' : 'deals are'} past an expected close before this period ({money(data.late.value)}), so not counted here. Give {Number(data.late.deals) === 1 ? 'it' : 'them'} a new date.</p>}
               {Number(data.undated.deals) > 0 && <p>{data.undated.deals} open {Number(data.undated.deals) === 1 ? 'deal has' : 'deals have'} no expected close ({money(data.undated.value)}), so {Number(data.undated.deals) === 1 ? "it isn't" : "they aren't"} in any month.</p>}
             </div>
@@ -199,8 +222,16 @@ function ForecastApp() {
 
           <div className="card table-wrap">
             <h2>By month</h2>
+            {data.months.length > 1 && (
+              <BarChart
+                label="Won and commit by month"
+                fmt={money}
+                summary={<>Won and commit by month. Hover or use arrow keys for each month.</>}
+                rows={data.months.map((row: any) => ({ key: row.month, label: monthName(row.month), value: Number(row.won) + Number(row.commit) }))}
+              />
+            )}
             <table>
-              <thead><tr><th>Month</th><th className="num">Target</th><th className="num">Won</th><th className="num">Commit</th><th className="num">Best case</th><th className="num">Pipeline</th><th className="num">Won and commit, of target</th></tr></thead>
+              <thead><tr><th>Month</th><th className="num">Target</th><th className="num">Won</th><th className="num">Commit</th><th className={`num ${styles.hideSm}`}>Best case</th><th className={`num ${styles.hideSm}`}>Pipeline</th><th className="num">Won and commit, of target</th></tr></thead>
               <tbody>
                 {data.months.map((row: any) => (
                   <tr key={row.month}>
@@ -208,8 +239,8 @@ function ForecastApp() {
                     <td className="num">{row.target === null ? '—' : money(row.target)}</td>
                     <td className="num">{money(row.won)}</td>
                     <td className="num">{money(row.commit)}</td>
-                    <td className="num">{money(row.best_case)}</td>
-                    <td className="num">{money(row.pipeline)}</td>
+                    <td className={`num ${styles.hideSm}`}>{money(row.best_case)}</td>
+                    <td className={`num ${styles.hideSm}`}>{money(row.pipeline)}</td>
                     <td className="num">{row.target === null ? '—' : percent(Number(row.won) + Number(row.commit), Number(row.target))}</td>
                   </tr>
                 ))}

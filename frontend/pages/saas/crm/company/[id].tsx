@@ -87,11 +87,32 @@ function CompanyApp() {
               <>
                 <button onClick={() => setForm('contact')}>New contact</button>
                 <button onClick={() => setForm('edit')}>Edit</button>
-                <button disabled={busy} className="danger ghost" onClick={remove}>Delete</button>
+                <button disabled={busy} className="danger ghost" aria-label={`Delete ${company.name}`} onClick={remove}>Delete</button>
                 <button className="primary" onClick={() => setForm('deal')}>New deal</button>
               </>
             )}
           />
+
+          {(() => {
+            const openDeals = deals.filter((deal) => deal.stage?.kind === 'open');
+            const lateDeal = openDeals.find((deal) => deal.expected_close && deal.expected_close < new Date().toISOString().slice(0, 10));
+            const line = contacts.length === 0
+              ? <><strong>No people linked yet.</strong> Add a contact so there is someone to talk to.</>
+              : lateDeal
+                ? <><strong>{lateDeal.title} is past its expected close.</strong> Update the stage or give it a new date.</>
+                : openDeals.length === 0
+                  ? <><strong>No open deals.</strong> {deals.some((deal) => deal.stage?.kind === 'won') ? 'A past customer: a good time to look for the next sale.' : 'Start one when there is something to sell.'}</>
+                  : null;
+            if (!line) return null;
+            return (
+              <div className={styles.attention} role="note">
+                <span className="grow">{line}</span>
+                {contacts.length === 0 ? <button type="button" onClick={() => setForm('contact')}>Add a contact</button>
+                  : lateDeal ? <Link className="button" href={`/saas/crm/deal/${lateDeal.id}`}>Open the deal</Link>
+                    : <button type="button" onClick={() => setForm('deal')}>Start a deal</button>}
+              </div>
+            );
+          })()}
           <div className="stats">
             <StatTile label="Open deals" icon="deal" value={money(openValue)} note={`${deals.filter((deal) => deal.stage?.kind === 'open').length} in progress`} />
             <StatTile label="Won so far" icon="paid" tone="good" value={money(wonValue)} note={`${deals.filter((deal) => deal.stage?.kind === 'won').length} won`} />

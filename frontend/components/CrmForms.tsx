@@ -53,9 +53,9 @@ export function useForm(initial: any, save: (form: any) => Promise<unknown>, onC
 
 export const Actions = ({ error, onClose, busy = false }: { error: string; onClose: () => void; busy?: boolean }) => (
   <>
-    {error && <p className="error">{error}</p>}
+    {error && <p className="error" role="alert">{error}</p>}
     <div className="form-actions">
-      <button className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
+      <button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Save'}</button>
       <button type="button" onClick={onClose}>Cancel</button>
     </div>
   </>

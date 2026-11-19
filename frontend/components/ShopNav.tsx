@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useEffect, useRef } from 'react';
+import s from '@/styles/shop.module.css';
 
 export const SECTIONS = [
   { name: 'Overview', path: '/saas/shop' },
@@ -30,8 +32,13 @@ export const SECTIONS = [
 
 export default function ShopNav() {
   const { pathname } = useRouter();
+  const nav = useRef<HTMLElement>(null);
+  // On a phone the sections scroll sideways in one row; keep the current one in view.
+  useEffect(() => {
+    nav.current?.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [pathname]);
   return (
-    <nav className="subnav" aria-label="Shop">
+    <nav ref={nav} className={`subnav ${s.shopNav}`} aria-label="Shop">
       {SECTIONS.map(({ name, path }) => (
         <Link key={path} href={path} className={pathname === path ? 'active' : ''} aria-current={pathname === path ? 'page' : undefined}>{name}</Link>
       ))}
@@ -61,6 +68,19 @@ export const TENDER: Record<string, string> = { cash: 'Cash', card: 'Card', bank
 export const StatusBadge = ({ status }: { status: string }) => {
   const [tone, label] = ORDER_STATUS[status] || ['', status];
   return <span className={`badge ${tone}`}>{label}</span>;
+};
+
+// Paid / unpaid as text, never colour alone
+export const UnpaidBadge = ({ order }: { order: { paid_at?: string | null; status: string } }) =>
+  !order.paid_at && !['cancelled', 'refunded'].includes(order.status) ? <span className="badge unpaid">Unpaid</span> : null;
+
+// Whole-number money for chart axes and readouts
+export const money0 = (currency?: string) => (n: number) => {
+  try {
+    return Number(n || 0).toLocaleString(undefined, { style: 'currency', currency: currency || 'USD', maximumFractionDigits: 0 });
+  } catch {
+    return String(Math.round(n || 0));
+  }
 };
 
 export const amount = (value: number | string | null | undefined, currency?: string) => {
@@ -111,4 +131,29 @@ export function printReceipt(detail: any) {
   win.focus();
   win.setTimeout(() => win.print(), 150);
   return true;
+}
+
+// "Needs attention" box: what to do next on this screen. Falsy items are dropped; an empty list shows a calm all-clear line.
+export type AttentionItem = { label: string; href?: string; onClick?: () => void; cta?: string; tone?: 'warn' | 'danger' } | false | null | undefined | 0 | '';
+export function Attention({ items, clear = 'Nothing needs you right now.' }: { items: AttentionItem[]; clear?: string }) {
+  const list = items.filter(Boolean) as Exclude<AttentionItem, false | null | undefined | 0 | ''>[];
+  return (
+    <section className="card" aria-label="Needs attention">
+      <h2 className={s.title}>Needs attention <span className="muted small">{list.length ? `${list.length} ${list.length === 1 ? 'thing' : 'things'}` : 'All clear'}</span></h2>
+      {list.length === 0 ? <p className={`${s.goodDot} muted`} style={{ margin: 0 }}>{clear}</p> : (
+        <ul className={s.attention}>
+          {list.map((a) => {
+            const body = <><span className={a.tone === 'danger' ? s.dangerDot : s.warnDot}>{a.label}</span>{a.cta && <span className="muted small">{a.cta} &rarr;</span>}</>;
+            return (
+              <li key={a.label}>
+                {a.href ? <Link href={a.href}>{body}</Link>
+                  : a.onClick ? <button type="button" className={`${s.attnBtn} always`} onClick={a.onClick}>{body}</button>
+                  : <span>{body}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
 }

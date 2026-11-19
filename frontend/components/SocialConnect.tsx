@@ -6,6 +6,9 @@ import { rpc } from '@/lib/db';
 import { socialApi } from '@/lib/socialApi';
 import { Network, REDIRECT_PATH, SCOPES, VERIFIED } from '@/lib/socialNetworks';
 import useSubmit from '@/lib/useSubmit';
+import ErrorNotice from '@/components/ErrorNotice';
+import Skeleton from '@/components/Skeleton';
+import ss from '@/styles/social.module.css';
 
 // "Connect Facebook / Instagram / LinkedIn / X" on the social Accounts page. Each network needs a
 // developer app (the company's own, or Get-ly's shared one). The client ID is kept in the
@@ -88,8 +91,10 @@ export default function SocialConnect({ onChange }: { onChange?: () => void }) {
     catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
   });
 
-  if (error) return <p className="error">{error}</p>;
-  if (!data) return null;
+  if (error) return <ErrorNotice title="Connected accounts didn’t load" message={error} onRetry={load} />;
+  if (!data) return <div className="card" role="status" aria-label="Loading connected accounts"><Skeleton width="35%" height={18} /><Skeleton height={64} style={{ marginTop: 12 }} /></div>;
+  const needsReconnect = (data.connections || []).filter((c: any) => c.status === 'reconnect');
+  const failed = data.failed_posts || [];
   const app = (n: Network) => (data.networks || []).find((x: any) => x.network === n) || {};
   const conns = (n: Network) => (data.connections || []).filter((c: any) => c.network === n);
 
@@ -101,6 +106,15 @@ export default function SocialConnect({ onChange }: { onChange?: () => void }) {
           Connect an account and its scheduled posts go out on their own at their time, comments arrive in the inbox every 15 minutes, and you can reply from Get-ly.
         </p>
       </div>
+      {(needsReconnect.length > 0 || failed.length > 0) && (
+        <div className={ss.attention} role="status">
+          <h3 style={{ margin: '0 0 6px' }}>Needs attention</h3>
+          <ul>
+            {needsReconnect.length > 0 && <li><span className="badge due">Reconnect</span>{needsReconnect.length} {needsReconnect.length === 1 ? 'account needs' : 'accounts need'} signing in again before posts can go out: {needsReconnect.map((c: any) => c.handle).join(', ')}</li>}
+            {failed.length > 0 && <li><span className="badge failed">Didn’t post</span>{failed.length} {failed.length === 1 ? 'post' : 'posts'} didn’t go out. Try again below.</li>}
+          </ul>
+        </div>
+      )}
       {data.demo && <p className="notice" style={{ margin: 0 }}>The demo company never connects to real networks. Sign up for your own account to try this.</p>}
       {!data.demo && !data.server_ready && <p className="notice" style={{ margin: 0 }}>Automatic posting isn’t switched on for this server yet, so connected posts will wait.</p>}
 
@@ -117,8 +131,9 @@ export default function SocialConnect({ onChange }: { onChange?: () => void }) {
               <span style={{ flex: 1 }} />
               {data.can_manage && !data.demo && (
                 <>
-                  <button className="small" onClick={() => setSetup(n.id)}>{a.company_app ? 'App settings' : 'Set up app'}</button>
-                  <button className="small primary" disabled={busy || !ready} title={ready ? '' : 'Set up the app first'} onClick={() => connect(n.id)}>{n.button}</button>
+                  <button className="small" onClick={() => setSetup(n.id)} aria-label={`${a.company_app ? 'App settings' : 'Set up app'} for ${n.name}`}>{a.company_app ? 'App settings' : 'Set up app'}</button>
+                  <button className="small" disabled={busy || !ready} aria-busy={busy || undefined} title={ready ? '' : 'Set up the app first'} onClick={() => connect(n.id)}>{n.button}</button>
+                  {!ready && <span className="muted small">Set up the app first</span>}
                 </>
               )}
             </div>
@@ -129,18 +144,19 @@ export default function SocialConnect({ onChange }: { onChange?: () => void }) {
             {list.length > 0 && (
               <div className="table-wrap">
                 <table>
+                  <caption className="sr-only">{n.name} accounts connected</caption>
                   <tbody>
                     {list.map((c: any) => (
                       <tr key={c.account_id}>
                         <td><PlatformMark platform={c.platform} /> <strong>{c.handle}</strong></td>
                         <td><span className={`badge ${STATUS[c.status]?.cls || ''}`}>{STATUS[c.status]?.label || c.status}</span>
                           {c.last_error && <div className="muted small">{c.last_error}</div>}</td>
-                        <td className="muted small">{c.last_sync_at ? `Comments checked ${new Date(c.last_sync_at).toLocaleString()}` : 'Comments not checked yet'}</td>
+                        <td className={`muted small ${ss.hideSm}`}>{c.last_sync_at ? `Comments checked ${new Date(c.last_sync_at).toLocaleString()}` : 'Comments not checked yet'}</td>
                         <td>
                           {data.can_manage && !data.demo && (
-                            <div className="row-actions">
-                              {c.status !== 'connected' && <button className="small primary" disabled={busy} onClick={() => connect(n.id)}>Reconnect</button>}
-                              {c.status !== 'disconnected' && <button className="small" disabled={busy} onClick={() => disconnect(c)}>Disconnect</button>}
+                            <div className={`row-actions ${ss.itemActions}`}>
+                              {c.status !== 'connected' && <button className="small" disabled={busy} onClick={() => connect(n.id)} aria-label={`Reconnect ${c.handle}`}>Reconnect</button>}
+                              {c.status !== 'disconnected' && <button className="small ghost danger" disabled={busy} onClick={() => disconnect(c)} aria-label={`Disconnect ${c.handle}`}>Disconnect</button>}
                             </div>
                           )}
                         </td>
@@ -161,7 +177,7 @@ export default function SocialConnect({ onChange }: { onChange?: () => void }) {
             {data.failed_posts.map((t: any) => (
               <li key={t.target} style={{ marginBottom: 6 }}>
                 <PlatformMark platform={t.platform} /> <strong>{t.title}</strong> <span className="muted small">{t.error}</span>{' '}
-                <button className="small" disabled={busy} onClick={() => retry(t)}>Try again</button>
+                <button className="small" disabled={busy} onClick={() => retry(t)} aria-label={`Try posting ${t.title} again`}>Try again</button>
               </li>
             ))}
           </ul>

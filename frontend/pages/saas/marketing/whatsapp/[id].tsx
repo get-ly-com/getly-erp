@@ -3,8 +3,11 @@ import { useRouter } from 'next/router';
 import { useCallback, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
-import EmptyState from '@/components/EmptyState';
+import Stat from '@/components/ui/Stat';
+import ErrorNotice from '@/components/ErrorNotice';
 import MarketingNav from '@/components/MarketingNav';
+import EmptyState from '@/components/EmptyState';
+import Segmented from '@/components/ui/Segmented';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { CAMPAIGN_STATUS, MESSAGE_STATUS, WhatsAppTabs, money, sendBatch, useSendWhileOpen, whenText } from '@/components/WhatsAppParts';
@@ -27,12 +30,19 @@ type Data = {
   counts: Counts; revenue: { currency: string; amount: number; sales: number }[]; sales: Sale[]; messages: Message[];
 };
 
+type MsgView = 'all' | 'read' | 'waiting' | 'failed';
+const MSG_VIEWS: MsgView[] = ['all', 'read', 'waiting', 'failed'];
+const MSG_NAMES: Record<MsgView, string> = { all: 'All', read: 'Read', waiting: 'Waiting', failed: 'Failed' };
+const msgIn = (x: { status: string }, v: MsgView) => v === 'all' || (v === 'read' ? x.status === 'read' : v === 'waiting' ? ['queued', 'sending'].includes(x.status) : ['failed', 'skipped'].includes(x.status));
+
 function CampaignApp() {
   const router = useRouter();
   const id = String(router.query.id || '');
   const account = useAccount();
   const canEdit = account?.canEdit !== false;
   const [data, setData] = useState<Data | null>(null);
+  const [msgQ, setMsgQ] = useState('');
+  const [msgView, setMsgView] = useState<MsgView>('all');
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
 
@@ -61,10 +71,13 @@ function CampaignApp() {
   });
 
   const back = <Link href="/saas/marketing/whatsapp" className="muted small">All WhatsApp campaigns</Link>;
-  if (error) return <div className="stack"><MarketingNav /><WhatsAppTabs />{back}<div className="card"><EmptyState icon="error" title="This campaign didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
-  if (!data) return <div className="stack"><MarketingNav /><WhatsAppTabs />{back}<SkeletonStats count={4} /><SkeletonTable rows={5} columns={5} /></div>;
+  if (error) return <div className="stack"><MarketingNav /><WhatsAppTabs />{back}<ErrorNotice title="This campaign didn’t load" message={error} onRetry={load} /></div>;
+  if (!data) return <div className="stack" aria-busy="true"><MarketingNav /><WhatsAppTabs />{back}<SkeletonStats count={4} /><SkeletonTable rows={5} columns={5} /></div>;
 
   const c = data.counts;
+  const msgTerm = msgQ.trim().toLowerCase();
+  const msgMatches = data.messages.filter((x) => !msgTerm || `${x.name || ''} ${x.phone}`.toLowerCase().includes(msgTerm));
+  const msgShown = msgMatches.filter((x) => msgIn(x, msgView));
   const st = CAMPAIGN_STATUS[data.campaign.status] || CAMPAIGN_STATUS.draft;
   const draft = data.campaign.status === 'draft';
   const preview = data.template.body.replace(/\{\{(\d+)\}\}/g, (match, n) => {
@@ -104,10 +117,10 @@ function CampaignApp() {
       ) : (
         <>
           <div className="stats">
-            <div className="card"><div className="stat-label">Sent</div><div className="stat-value">{c.sent}</div><span className="muted">{c.queued ? `${c.queued} still waiting` : `Finished ${whenText(data.campaign.finished_at)}`}</span></div>
-            <div className="card"><div className="stat-label">Delivered</div><div className="stat-value">{c.delivered}</div><span className="muted">{c.sent ? Math.round((c.delivered / c.sent) * 100) : 0}% of sent</span></div>
-            <div className="card"><div className="stat-label">Read</div><div className="stat-value">{c.read}</div><span className="muted">{c.delivered ? Math.round((c.read / c.delivered) * 100) : 0}% of delivered</span></div>
-            <div className="card"><div className="stat-label">Not sent</div><div className="stat-value">{c.failed + c.skipped}</div><span className="muted">{c.skipped} opted out before sending</span></div>
+            <Stat label="Sent" value={c.sent} note={<>{c.queued ? `${c.queued} still waiting` : `Finished ${whenText(data.campaign.finished_at)}`}</>} />
+            <Stat label="Delivered" value={c.delivered} note={<>{c.sent ? Math.round((c.delivered / c.sent) * 100) : 0}% of sent</>} />
+            <Stat label="Read" value={c.read} note={<>{c.delivered ? Math.round((c.read / c.delivered) * 100) : 0}% of delivered</>} />
+            <Stat label="Not sent" value={c.failed + c.skipped} note={<>{c.skipped} opted out before sending</>} />
           </div>
 
           <section className="card">
@@ -120,27 +133,48 @@ function CampaignApp() {
             )}
             {data.sales.length > 0 && (
               <div className="table-wrap"><table>
-                <thead><tr><th>Sale</th><th>Phone</th><th>When</th><th className="num">Amount</th></tr></thead>
+                <thead><tr><th scope="col">Sale</th><th scope="col" className={m.hideSm}>Phone</th><th scope="col" className={m.hideSm}>When</th><th scope="col" className="num">Amount</th></tr></thead>
                 <tbody>{data.sales.map((s) => (
-                  <tr key={s.kind + s.ref_id}><td>{s.kind === 'invoice' ? <Link href={`/saas/accounting/invoice/${s.ref_id}`}>{s.label}</Link> : s.label}</td><td>{s.phone}</td><td>{whenText(s.occurred_at)}</td><td className="num">{money(s.amount, s.currency)}</td></tr>
+                  <tr key={s.kind + s.ref_id}><td>{s.kind === 'invoice' ? <Link href={`/saas/accounting/invoice/${s.ref_id}`}>{s.label}</Link> : s.label}</td><td className={m.hideSm}>{s.phone}</td><td className={m.hideSm}>{whenText(s.occurred_at)}</td><td className="num">{money(s.amount, s.currency)}</td></tr>
                 ))}</tbody>
               </table></div>
             )}
           </section>
 
+          {(() => {
+            const failed = data.messages.filter((x) => x.status === 'failed');
+            if (!failed.length) return null;
+            const why = Object.entries(failed.reduce((a: Record<string, number>, x) => { const k = x.error || 'No reason given'; a[k] = (a[k] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 3);
+            return (
+              <section className="card" aria-labelledby="wd-next">
+                <h2 id="wd-next" className={m.title}>Needs your attention</h2>
+                <ul className={m.attention}>
+                  {why.map(([reason, n]) => <li key={reason}><span><span className="badge warn">Failed</span> {n} {n === 1 ? 'message' : 'messages'}: {reason}</span></li>)}
+                  <li><span>Filter the list below by Failed to see each number.</span><button type="button" className="ghost" onClick={() => setMsgView('failed')}>Show failed</button></li>
+                </ul>
+              </section>
+            );
+          })()}
+          <div className={m.toolbar}>
+            <input type="search" value={msgQ} onChange={(e) => setMsgQ(e.target.value)} placeholder="Search by name or phone" aria-label="Search messages" />
+            <Segmented label="Filter messages by status" value={msgView} onChange={setMsgView} options={MSG_VIEWS.map((v) => ({ value: v, label: `${MSG_NAMES[v]} ${msgMatches.filter((x) => msgIn(x, v)).length}` }))} />
+          </div>
+          <p className="sr-only" role="status" aria-live="polite">{msgShown.length} shown</p>
+          {msgShown.length === 0 ? <div className="card"><EmptyState compact icon="social" title="Nobody matches" action={{ label: 'Clear filters', onClick: () => { setMsgQ(''); setMsgView('all'); } }} /></div> : (
           <div className="card table-wrap">
             <table>
-              <thead><tr><th>Person</th><th>Status</th><th>Sent</th><th>Delivered</th><th>Read</th><th>Note</th></tr></thead>
+              <caption className="sr-only">Messages in this campaign</caption>
+              <thead><tr><th scope="col">Person</th><th scope="col">Status</th><th scope="col" className={m.hideSm}>Sent</th><th scope="col" className={m.hideSm}>Delivered</th><th scope="col" className={m.hideSm}>Read</th><th scope="col">Note</th></tr></thead>
               <tbody>
-                {data.messages.map((msg) => {
+                {msgShown.map((msg) => {
                   const ms = MESSAGE_STATUS[msg.status] || MESSAGE_STATUS.queued;
                   return (
                     <tr key={msg.id}>
                       <td>{msg.name || '-'}<div className="muted small">{msg.phone}</div></td>
                       <td><span className={`badge ${ms.badge}`}>{ms.label}</span></td>
-                      <td>{whenText(msg.sent_at)}</td>
-                      <td>{whenText(msg.delivered_at)}</td>
-                      <td>{whenText(msg.read_at)}</td>
+                      <td className={m.hideSm}>{whenText(msg.sent_at)}</td>
+                      <td className={m.hideSm}>{whenText(msg.delivered_at)}</td>
+                      <td className={m.hideSm}>{whenText(msg.read_at)}</td>
                       <td className="wrap small">{msg.error || (msg.status === 'queued' && msg.attempts > 0 ? `Retrying (attempt ${msg.attempts + 1} of 3)` : msg.simulated ? 'Simulated' : '')}</td>
                     </tr>
                   );
@@ -149,6 +183,7 @@ function CampaignApp() {
             </table>
             {data.messages.length >= 300 && <p className="muted small">Showing the first 300 people.</p>}
           </div>
+          )}
         </>
       )}
     </div>

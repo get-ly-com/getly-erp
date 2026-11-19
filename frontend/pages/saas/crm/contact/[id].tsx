@@ -92,13 +92,33 @@ function ContactApp() {
                   <a className="button" href={whatsappLink(contact.phone)} target="_blank" rel="noopener noreferrer"
                     title="Opens a WhatsApp chat with this number"><CrmIcon name="whatsapp" />Send on WhatsApp</a>
                 )}
-                <button onClick={() => setSequencing(true)}>Add to sequence</button>
+                <button aria-label={`Add ${contact.name} to a sequence`} onClick={() => setSequencing(true)}>Add to sequence</button>
                 <button onClick={() => setEditing(true)}>Edit</button>
-                <button disabled={busy} className="danger ghost" onClick={remove}>Delete</button>
+                <button disabled={busy} className="danger ghost" aria-label={`Delete ${contact.name}`} onClick={remove}>Delete</button>
                 <button className="primary" onClick={() => setAdding(true)}>New deal</button>
               </>
             )}
           />
+
+          {(() => {
+            const openDeals = deals.filter((deal) => deal.stage?.kind === 'open');
+            const lateDeal = openDeals.find((deal) => deal.expected_close && deal.expected_close < new Date().toISOString().slice(0, 10));
+            const line = !contact.email && !contact.phone
+              ? <><strong>No email or phone on file.</strong> Add one so you can reach {contact.name.split(' ')[0]}.</>
+              : lateDeal
+                ? <><strong>{lateDeal.title} is past its expected close.</strong> Update the stage or give it a new date.</>
+                : !contact.company
+                  ? <><strong>Not linked to a company.</strong> Link one so deals roll up to the account.</>
+                  : null;
+            if (!line) return null;
+            return (
+              <div className={styles.attention} role="note">
+                <span className="grow">{line}</span>
+                {lateDeal ? <Link className="button" href={`/saas/crm/deal/${lateDeal.id}`}>Open the deal</Link>
+                  : <button type="button" onClick={() => setEditing(true)}>{!contact.email && !contact.phone ? 'Add details' : 'Link a company'}</button>}
+              </div>
+            );
+          })()}
           <NextActions kind="contact" id={contact.id} />
           {contact.notes && <div className="card wrap">{contact.notes}</div>}
           <CustomValues entity="contact" values={contact.custom} />

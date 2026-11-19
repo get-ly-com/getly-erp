@@ -2,7 +2,10 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
-import ShopNav, { amount } from '@/components/ShopNav';
+import shopCss from '@/styles/shop.module.css';
+import ErrorNotice from '@/components/ErrorNotice';
+import { BarChart } from '@/components/ui/DataViz';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { downloadCsv, parseCsv } from '@/lib/csv';
@@ -105,15 +108,33 @@ function ShippingApp() {
       </div>}
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Shipping didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Shipping didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={5} columns={6} /></div>;
   const cur = data.currency;
   const live = data.shipments.filter((s: any) => s.status === 'booked' || s.status === 'delivered');
 
+  const byStatus = data.shipments.reduce((m: Record<string, number>, sh: any) => { m[sh.status] = (m[sh.status] || 0) + 1; return m; }, {});
+  const toCheck = data.remittances.reduce((n: number, r: any) => n + Number(r.problems || 0), 0);
+  const drafts = data.remittances.filter((r: any) => r.status !== 'posted').length;
   return (
     <div className="stack">
       <ShopNav />
       {head}
+      <Attention clear="Nothing waiting to ship and every remittance is posted." items={[
+        data.couriers.length === 0 && { label: 'No courier added yet, so labels can’t be booked', tone: 'danger' },
+        data.to_ship.length > 0 && { label: `${data.to_ship.length} ${data.to_ship.length === 1 ? 'order' : 'orders'} ready to ship`, tone: 'warn', cta: 'Book below' },
+        toCheck > 0 && { label: `${toCheck} remittance ${toCheck === 1 ? 'line' : 'lines'} don’t match what was expected`, tone: 'danger', cta: 'Review below' },
+        drafts > 0 && { label: `${drafts} ${drafts === 1 ? 'remittance' : 'remittances'} not posted to the books yet`, tone: 'warn' },
+        Number(data.cod_outstanding) > 0 && { label: `${amount(data.cod_outstanding, cur)} cash on delivery still owed by couriers`, tone: 'warn' }
+      ]} />
+      {data.shipments.length > 0 && (
+        <section className="card" aria-label="Shipments by status">
+          <h2 className={shopCss.title}>Shipments by status <span className="muted small">{data.shipments.length} in all</span></h2>
+          <BarChart label="Number of shipments in each status" fmt={(n) => `${n} ${n === 1 ? 'parcel' : 'parcels'}`} axisFmt={(n) => String(Math.round(n))}
+            rows={Object.entries(byStatus).map(([k, v]) => ({ key: k, label: k.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()), value: Number(v) }))}
+            summary={<><b>{byStatus.booked || 0}</b> with couriers now</>} />
+        </section>
+      )}
       <div className="stats">
         <div className="card"><div className="muted small">Ready to ship</div><strong>{data.to_ship.length}</strong></div>
         <div className="card"><div className="muted small">With couriers</div><strong>{data.shipments.filter((s: any) => s.status === 'booked').length}</strong></div>
@@ -126,7 +147,7 @@ function ShippingApp() {
         {data.to_ship.length === 0
           ? <EmptyState compact title="Nothing waiting to ship" line="Online and channel orders show here until they have a label." />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${shopCss.hide3}`}>
               <table>
                 <thead><tr><th>Order</th><th>Customer</th><th>Payment</th><th className="num">Cash to collect</th><th /></tr></thead>
                 <tbody>
@@ -191,13 +212,13 @@ function ShippingApp() {
         {data.remittances.length === 0
           ? <EmptyState compact title="No remittances yet" line="When a courier pays you for cash-on-delivery parcels, import their file to match it." />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide4}`}>
               <table>
                 <thead><tr><th>Date</th><th>Courier</th><th>Reference</th><th className="num">Lines</th><th className="num">Paid</th><th>Status</th><th /></tr></thead>
                 <tbody>
                   {data.remittances.map((r: any) => (
                     <tr key={r.id}>
-                      <td>{r.remit_date}</td><td>{r.courier}</td><td>{r.reference}</td><td className="num">{r.lines}{r.problems > 0 && <div className="small" style={{ color: 'var(--danger, #b42318)' }}>{r.problems} to check</div>}</td>
+                      <td>{r.remit_date}</td><td>{r.courier}</td><td>{r.reference}</td><td className="num">{r.lines}{r.problems > 0 && <div className="small" style={{ color: 'var(--danger)' }}>{r.problems} to check</div>}</td>
                       <td className="num">{amount(r.paid, cur)}</td>
                       <td><span className={`badge ${r.status === 'posted' ? 'paid' : 'pending'}`}>{r.status === 'posted' ? 'Posted' : 'Draft'}</span></td>
                       <td><button type="button" className="small" onClick={() => setOpen({ kind: 'review', id: r.id })}>{r.status === 'posted' ? 'View' : 'Review'}</button></td>
@@ -352,7 +373,7 @@ function Review({ id, currency, onClose, onDone }: { id: string; currency: strin
   return (
     <Modal title={`${data.courier} remittance ${r.reference}`} onClose={onClose}>
       <div className="stack">
-        <div className="table-wrap" style={{ maxHeight: 340, overflowY: 'auto' }}>
+        <div className={`table-wrap ${shopCss.hide5}`} style={{ maxHeight: 340, overflowY: 'auto' }}>
           <table>
             <thead><tr><th>AWB</th><th>Order</th><th className="num">Expected</th><th className="num">Paid</th><th className="num">Fee</th><th>Check</th></tr></thead>
             <tbody>

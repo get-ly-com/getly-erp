@@ -7,6 +7,7 @@ import CrmNav from '@/components/CrmNav';
 import { TagChips, useTags } from '@/components/Tags';
 import { useTeam } from '@/components/CrmForms';
 import { CustomValues } from '@/components/CustomFields';
+import { BarChart } from '@/components/ui/DataViz';
 import { Bars, CrmIcon, RecordHeader, RecordSkeleton } from '@/components/CrmRecord';
 import { toast } from '@/components/Toast';
 import { ConvertForm, DisqualifyForm, LeadForm, scoreBadge, scoreLabel, statusBadge, statusLabel } from '@/components/LeadForms';
@@ -112,11 +113,37 @@ function LeadApp() {
                 {open && <button onClick={() => setForm('disqualify')}>Disqualify</button>}
                 {lead.status === 'disqualified' && <button disabled={busy} onClick={() => setStatus('working')}>Reopen</button>}
                 {lead.status !== 'converted' && <button onClick={() => setForm('edit')}>Edit</button>}
-                <button disabled={busy} className="danger ghost" onClick={remove}>Delete</button>
+                <button disabled={busy} className="danger ghost" aria-label={`Delete ${lead.name}`} onClick={remove}>Delete</button>
                 {open && <button className="primary" onClick={() => setForm('convert')}>Convert</button>}
               </>
             )}
           />
+
+          {open && (() => {
+            const waitedDays = Math.floor((Date.now() - new Date(lead.created_at).getTime()) / 86400000);
+            const dupes = matches.contacts.length + matches.leads.length;
+            const hot = scoreLabel(lead.score) === 'Hot';
+            const line = lead.status === 'new' && waitedDays >= 2
+              ? <><strong>New for {waitedDays} days with no work started.</strong> Reach out, then mark it as working.</>
+              : dupes > 0
+                ? <><strong>{dupes} possible {dupes === 1 ? 'duplicate' : 'duplicates'} below.</strong> Merge before converting so the history stays in one place.</>
+                : hot
+                  ? <><strong>Hot lead.</strong> The score says it is ready: convert it to a contact and deal.</>
+                  : !lead.owner_id
+                    ? <><strong>Nobody owns this lead.</strong> Assign it so someone follows up.</>
+                    : null;
+            if (!line) return null;
+            return (
+              <div className={styles.attention} role="note">
+                <span className="grow">{line}</span>
+                {lead.status === 'new' && waitedDays >= 2
+                  ? <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={() => setStatus('working')}>Start working</button>
+                  : dupes > 0 ? <a className="button" href="#dupes-title">See duplicates</a>
+                    : hot ? <button type="button" onClick={() => setForm('convert')}>Convert now</button>
+                      : <button type="button" onClick={() => setForm('edit')}>Assign an owner</button>}
+              </div>
+            );
+          })()}
 
           {lead.status === 'converted' && (
             <div className="card">
@@ -138,17 +165,31 @@ function LeadApp() {
             </div>
             {lead.score_reasons.length === 0 && <p className="muted">No scoring rules match yet.</p>}
             {lead.score_reasons.length > 0 && (
-              <Bars
-                max={Math.max(...lead.score_reasons.map((reason: any) => Math.abs(Number(reason.points) || 0)))}
-                rows={lead.score_reasons.map((reason: any) => ({
-                  key: reason.label,
-                  label: reason.label,
-                  value: Math.abs(Number(reason.points) || 0),
-                  tone: Number(reason.points) < 0 ? 'danger' as const : undefined,
-                  text: `${reason.points > 0 ? '+' : ''}${reason.points}`,
-                  title: `${reason.label}: ${reason.points > 0 ? '+' : ''}${reason.points} points`
-                }))}
-              />
+              <>
+                <BarChart label="What makes up the lead score" fmt={(n) => `${n > 0 ? '+' : ''}${n} points`} axisFmt={(n) => `${n > 0 ? '+' : ''}${n}`}
+                  summary={<>Points added sit above the line, points taken off hang below it in red. Total <b>{lead.score}</b>.</>}
+                  rows={lead.score_reasons.map((reason: any, i: number) => ({
+                    key: `${reason.label}-${i}`,
+                    label: reason.label,
+                    value: Number(reason.points) || 0,
+                    detail: Number(reason.points) < 0 ? 'Takes points off' : 'Adds points'
+                  }))}
+                />
+                <details className="small">
+                  <summary>Show as list</summary>
+                <Bars
+                  max={Math.max(...lead.score_reasons.map((reason: any) => Math.abs(Number(reason.points) || 0)))}
+                  rows={lead.score_reasons.map((reason: any) => ({
+                    key: reason.label,
+                    label: reason.label,
+                    value: Math.abs(Number(reason.points) || 0),
+                    tone: Number(reason.points) < 0 ? 'danger' as const : undefined,
+                    text: `${reason.points > 0 ? '+' : ''}${reason.points}`,
+                    title: `${reason.label}: ${reason.points > 0 ? '+' : ''}${reason.points} points`
+                  }))}
+                />
+                </details>
+              </>
             )}
           </div>
 
@@ -156,7 +197,7 @@ function LeadApp() {
 
           {open && matches.contacts.length + matches.leads.length > 0 && (
             <div className="card table-wrap">
-              <h2>Possible duplicates</h2>
+              <h2 id="dupes-title">Possible duplicates</h2>
               <table>
                 <tbody>
                   {matches.contacts.map((contact: any) => (
@@ -172,7 +213,7 @@ function LeadApp() {
                       <td className="wrap"><Link href={`/saas/crm/lead/${other.id}`}>{other.name}</Link></td>
                       <td>{other.email || other.phone || '—'}</td>
                       <td>Lead</td>
-                      <td><div className="row-actions"><button onClick={() => merge(other)}>Merge in</button></div></td>
+                      <td><div className="row-actions"><button disabled={busy} aria-label={`Merge ${other.name} into ${lead.name}`} onClick={() => merge(other)}>Merge in</button></div></td>
                     </tr>
                   ))}
                 </tbody>

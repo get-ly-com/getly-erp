@@ -2,7 +2,10 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
-import ShopNav, { amount } from '@/components/ShopNav';
+import shopCss from '@/styles/shop.module.css';
+import ErrorNotice from '@/components/ErrorNotice';
+import Segmented from '@/components/ui/Segmented';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -20,6 +23,7 @@ function DeliveryApp() {
   const canEdit = !!account?.canEdit;
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
+  const [view, setView] = useState('');
   const [adding, setAdding] = useState<'form' | 'import' | null>(null);
   const { busy, run } = useSubmit();
 
@@ -42,22 +46,37 @@ function DeliveryApp() {
       {canEdit && <div style={{ display: 'flex', gap: 8 }}><button type="button" onClick={() => setAdding('import')}>Import</button><button type="button" className="primary" onClick={() => setAdding('form')}>Add an order</button></div>}
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Delivery orders didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Delivery orders didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={5} columns={6} /></div>;
 
+  const counts = (k: string) => data.orders.filter((o: any) => !k || o.status === k).length;
+  const shown = data.orders.filter((o: any) => !view || o.status === view);
+  const waiting = counts('received');
+  const unmatchedOrders = data.orders.filter((o: any) => o.status !== 'cancelled' && o.status !== 'done' && (o.items || []).some((i: any) => !i.item_id)).length;
   return (
     <div className="stack">
       <ShopNav />
       {head}
+      <Attention clear="Every delivery order is in the kitchen or done." items={[
+        waiting > 0 && { label: `${waiting} ${waiting === 1 ? 'order' : 'orders'} not sent to the kitchen yet`, onClick: () => setView('received'), cta: 'Show', tone: 'danger' },
+        unmatchedOrders > 0 && { label: `${unmatchedOrders} open ${unmatchedOrders === 1 ? 'order has' : 'orders have'} items not on your menu`, tone: 'warn' }
+      ]} />
       <section className="card">
+        {data.orders.length > 0 && (
+          <div className={shopCss.filterBar}>
+            <Segmented label="Status" value={view} onChange={setView}
+              options={[{ value: '', label: `All (${counts('')})` }, ...Object.entries(STATUS).map(([value, [, label]]) => ({ value, label: `${label} (${counts(value)})` }))]} />
+          </div>
+        )}
+        {data.orders.length > 0 && shown.length === 0 && <EmptyState compact icon="search" title="No orders with this status" action={{ label: 'Show all', onClick: () => setView('') }} />}
         {data.orders.length === 0
           ? <EmptyState compact title="No delivery orders yet" line="Add one by hand or import a file from the platform." action={canEdit ? { label: 'Add an order', onClick: () => setAdding('form') } : undefined} />
-          : (
-            <div className="table-wrap">
+          : shown.length > 0 && (
+            <div className={`table-wrap ${shopCss.hide2} ${shopCss.hide4}`}>
               <table>
                 <thead><tr><th>Received</th><th>Platform</th><th>Order</th><th>Items</th><th className="num">Total</th><th>Status</th><th /></tr></thead>
                 <tbody>
-                  {data.orders.map((o: any) => {
+                  {shown.map((o: any) => {
                     const [tone, label] = STATUS[o.status] || ['', o.status];
                     const unmatched = (o.items || []).filter((i: any) => !i.item_id).length;
                     return (

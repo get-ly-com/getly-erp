@@ -4,6 +4,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import MarketingNav from '@/components/MarketingNav';
+import Segmented from '@/components/ui/Segmented';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -19,12 +20,12 @@ type Block = { id: string; type: 'hero' | 'heading' | 'text' | 'button' | 'image
 type Template = { id: string; name: string; subject: string; blocks: Block[]; updated_at: string };
 
 const BLOCK_TYPES = [
-  { type: 'hero' as const, label: 'Hero image', icon: '🖼️' },
-  { type: 'heading' as const, label: 'Heading', icon: '📝' },
-  { type: 'text' as const, label: 'Text', icon: '📄' },
-  { type: 'button' as const, label: 'Button', icon: '🔗' },
-  { type: 'image' as const, label: 'Image', icon: '📸' },
-  { type: 'divider' as const, label: 'Divider', icon: '➖' }
+  { type: 'hero' as const, label: 'Hero image' },
+  { type: 'heading' as const, label: 'Heading' },
+  { type: 'text' as const, label: 'Text' },
+  { type: 'button' as const, label: 'Button' },
+  { type: 'image' as const, label: 'Image' },
+  { type: 'divider' as const, label: 'Divider' }
 ];
 
 const BLOCK_FIELDS: Record<Block['type'], { key: string; label: string; long?: boolean; type?: string }[]> = {
@@ -42,6 +43,8 @@ function EmailBuilderApp() {
   const [templates, setTemplates] = useState<Template[] | null>(null);
   const [editing, setEditing] = useState<Template | null>(null);
   const [error, setError] = useState('');
+  const [q, setQ] = useState('');
+  const [view, setView] = useState<'all' | 'ready' | 'unfinished'>('all');
 
   const load = useCallback(async () => {
     try { setTemplates(await rpc<Template[]>('marketing', 'email_templates_list', { p_search: '' })); setError(''); }
@@ -50,26 +53,56 @@ function EmailBuilderApp() {
 
   useEffect(() => { load(); }, [load]);
 
+  // A template with no subject or no blocks can't be used in a campaign yet.
+  const unfinished = (t: Template) => !t.subject || t.blocks.length === 0;
+  const term = q.trim().toLowerCase();
+  const matches = (templates || []).filter((t) => !term || `${t.name} ${t.subject}`.toLowerCase().includes(term));
+  const inView = (t: Template, v: typeof view) => v === 'all' || (v === 'unfinished' ? unfinished(t) : !unfinished(t));
+  const shown = matches.filter((t) => inView(t, view));
+  const todo = (templates || []).filter(unfinished);
+
   return (
     <div className="stack">
       <MarketingNav />
       <PageHead title="Email Builder" line="Drag-and-drop templates with personalization.">
         {canEdit && <button className="primary" onClick={() => setEditing({ id: '', name: '', subject: '', blocks: [], updated_at: '' })}>New template</button>}
       </PageHead>
-      {error ? <div className="card"><EmptyState icon="error" title="Couldn't load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
-        : !templates ? <SkeletonTable rows={4} columns={2} />
+      {error ? <ErrorNotice title="Couldn't load" message={error} onRetry={load} />
+        : !templates ? <div aria-busy="true"><SkeletonTable rows={4} columns={2} /></div>
         : templates.length === 0 ? <div className="card"><EmptyState icon="envelope" title="No templates yet" line="Create an email template and customize it for campaigns and journeys." action={canEdit ? { label: 'Create template', onClick: () => setEditing({ id: '', name: '', subject: '', blocks: [], updated_at: '' }) } : undefined} /></div>
-        : (
-          <div className={m.grid}>{templates.map((t) => (
-            <div key={t.id} className="card" {...rowOpener(() => canEdit && setEditing(t))} tabIndex={0} style={{ cursor: canEdit ? 'pointer' : undefined }}>
+        : (<>
+          {todo.length > 0 && (
+            <section className="card" aria-labelledby="eb-next">
+              <h2 id="eb-next" className={m.title}>Needs your attention</h2>
+              <ul className={m.attention}>
+                {todo.slice(0, 5).map((t) => (
+                  <li key={t.id}><span><span className="badge warn">Unfinished</span> <strong>{t.name || 'Untitled'}</strong>: {!t.subject ? 'no subject line' : 'no content blocks'} yet.</span>
+                    {canEdit && <button type="button" className="ghost" onClick={() => setEditing(t)}>Finish it<span className="sr-only">: {t.name}</span></button>}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <div className={m.toolbar}>
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or subject" aria-label="Search templates" />
+            <Segmented label="Filter templates" value={view} onChange={setView} options={[
+              { value: 'all', label: `All ${matches.length}` },
+              { value: 'ready', label: `Ready ${matches.filter((t) => inView(t, 'ready')).length}` },
+              { value: 'unfinished', label: `Unfinished ${matches.filter((t) => inView(t, 'unfinished')).length}` }
+            ]} />
+          </div>
+          <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'template' : 'templates'} shown</p>
+          {shown.length === 0 ? <div className="card"><EmptyState compact icon="envelope" title="No templates match" action={{ label: 'Clear filters', onClick: () => { setQ(''); setView('all'); } }} /></div> : (
+          <div className={m.grid}>{shown.map((t) => (
+            <div key={t.id} className="card" {...rowOpener(() => canEdit && setEditing(t))} tabIndex={0} aria-label={`${canEdit ? 'Edit' : 'View'} ${t.name}`} style={{ cursor: canEdit ? 'pointer' : undefined }}>
               <div className={m.fields}>
-                <div className={m.blockHead}><strong>{t.name}</strong></div>
-                <span className="small muted">{t.subject}</span>
+                <div className={m.blockHead}><strong>{t.name}</strong>{unfinished(t) && <span className="badge warn">Unfinished</span>}</div>
+                <span className="small muted">{t.subject || 'No subject yet'}</span>
                 <span className="small muted">{t.blocks.length} blocks · Updated {new Date(t.updated_at).toLocaleDateString()}</span>
               </div>
             </div>
           ))}</div>
-        )}
+          )}
+        </>)}
       {editing && <TemplateEditor template={editing} onClose={() => setEditing(null)} onDone={() => { setEditing(null); load(); }} />}
     </div>
   );
@@ -101,19 +134,19 @@ function TemplateEditor({ template, onClose, onDone }: { template: Template; onC
         <label>Subject<input value={subject} onChange={(e) => setSubject(e.target.value)} required maxLength={200} /></label>
 
         <div className={m.blockHead}><strong>Canvas</strong></div>
-        <div style={{ minHeight: 400, border: '1px solid #ddd', borderRadius: 8, padding: 16, backgroundColor: '#fafafa', marginBottom: 16 }}>
-          {blocks.length === 0 ? <div style={{ color: '#999', textAlign: 'center', padding: 32 }}>Drag or add blocks below</div> : null}
+        <div className={m.canvas}>
+          {blocks.length === 0 ? <p className="muted" style={{ textAlign: 'center', padding: 32, margin: 0 }}>Add blocks below to build the email</p> : null}
           {blocks.map((b, i) => (
-            <div key={b.id} style={{ marginBottom: 12, padding: 12, border: '1px solid #e0e0e0', borderRadius: 4, backgroundColor: 'white' }}>
+            <div key={b.id} className={m.block}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <strong>{BLOCK_TYPES.find(bt => bt.type === b.type)?.label}</strong>
                 <div style={{ display: 'flex', gap: 8 }}>
-                  <button type="button" className="small ghost" onClick={() => setEditingBlock(editingBlock === i ? null : i)}>Edit</button>
-                  <button type="button" className="small ghost" onClick={() => removeBlock(i)}>Remove</button>
+                  <button type="button" className="small ghost" aria-expanded={editingBlock === i} onClick={() => setEditingBlock(editingBlock === i ? null : i)} aria-label={`Edit block ${i + 1}`}>Edit</button>
+                  <button type="button" className="small ghost" onClick={() => { if (window.confirm('Remove this block?')) removeBlock(i); }} aria-label={`Remove block ${i + 1}`}>Remove</button>
                 </div>
               </div>
               {editingBlock === i && (
-                <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #e0e0e0' }}>
+                <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--border)' }}>
                   {BLOCK_FIELDS[b.type].map((f) => (
                     <label key={f.key} style={{ display: 'block', marginBottom: 8 }}>
                       {f.label}
@@ -134,14 +167,14 @@ function TemplateEditor({ template, onClose, onDone }: { template: Template; onC
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))', gap: 8, marginBottom: 16 }}>
           {BLOCK_TYPES.map((bt) => (
             <button key={bt.type} type="button" className="small" onClick={() => addBlock(bt.type)} style={{ padding: '8px 12px' }}>
-              {bt.icon} {bt.label}
+              + {bt.label}
             </button>
           ))}
         </div>
 
-        {error && <ErrorNotice message={error} />}
+        {error && <div role="alert"><ErrorNotice message={error} /></div>}
         <div className="form-actions">
-          <button className="primary" disabled={busy || !name || !subject} onClick={submit}>Save</button>
+          <button className="primary" disabled={busy || !name || !subject} onClick={submit} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Save'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </div>

@@ -6,6 +6,7 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import MarketingNav from '@/components/MarketingNav';
+import Segmented from '@/components/ui/Segmented';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -33,6 +34,8 @@ function PortalApp() {
   const [inviting, setInviting] = useState(false);
   const [peek, setPeek] = useState<any>(null);
   const [welcome, setWelcome] = useState('');
+  const [q, setQ] = useState('');
+  const [who, setWho] = useState<'all' | 'customer' | 'supplier' | 'never'>('all');
   const { busy, run } = useSubmit();
 
   const load = useCallback(async () => {
@@ -108,8 +111,14 @@ function PortalApp() {
     </PageHead>
   );
 
-  if (error) return <div className="stack"><MarketingNav />{head}<div className="card"><EmptyState icon="error" title="The portal didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
-  if (!data) return <div className="stack"><MarketingNav />{head}<SkeletonTable rows={4} columns={5} /></div>;
+  if (error) return <div className="stack"><MarketingNav />{head}<ErrorNotice title="The portal didn’t load" message={error} onRetry={load} /></div>;
+  if (!data) return <div className="stack" aria-busy="true"><MarketingNav />{head}<SkeletonTable rows={4} columns={5} /></div>;
+
+  const term = q.trim().toLowerCase();
+  const matches = data.users.filter((u) => !term || `${u.name} ${u.email} ${u.customer || ''} ${u.contact || ''} ${u.vendor || ''}`.toLowerCase().includes(term));
+  const inView = (u: User, v: typeof who) => v === 'all' || (v === 'never' ? !u.last_login_at && u.status === 'active' : u.kind === v);
+  const shown = matches.filter((u) => inView(u, who));
+  const never = data.users.filter((u) => u.status === 'active' && !u.last_login_at);
 
   return (
     <div className="stack">
@@ -127,35 +136,60 @@ function PortalApp() {
         <section className="card">
           <h3 className={m.title}>Welcome note</h3>
           <fieldset disabled={!account?.isManager || busy} className={m.fields}>
-            <textarea rows={3} maxLength={500} value={welcome} onChange={(e) => setWelcome(e.target.value)} placeholder="See your invoices and statements, pay online, and ask us anything." />
+            <textarea rows={3} maxLength={500} aria-label="Welcome note" value={welcome} onChange={(e) => setWelcome(e.target.value)} placeholder="See your invoices and statements, pay online, and ask us anything." />
           </fieldset>
           {account?.isManager && (
             <div className="form-actions">
               <button className="primary" onClick={() => saveSettings(true)} disabled={busy}>Save</button>
-              <button onClick={() => saveSettings(!data.settings.enabled)} disabled={busy}>{data.settings.enabled ? 'Turn portal off' : 'Turn portal on'}</button>
+              <button onClick={() => { if (!data.settings.enabled || window.confirm('Turn the portal off? Everyone is signed out.')) saveSettings(!data.settings.enabled); }} disabled={busy}>{data.settings.enabled ? 'Turn portal off' : 'Turn portal on'}</button>
             </div>
           )}
         </section>
       </div>
 
-      {data.users.length === 0 ? (
+      {!data.settings.enabled && data.users.length > 0 && (
+        <p className="notice" role="status">The portal is off, so none of the {data.users.length} people below can sign in.</p>
+      )}
+      {never.length > 0 && (
+        <section className="card" aria-labelledby="pt-next">
+          <h2 id="pt-next" className={m.title}>Needs your attention</h2>
+          <ul className={m.attention}>
+            <li><span><span className="badge warn">Never signed in</span> {never.length} {never.length === 1 ? 'person has' : 'people have'} access but haven’t used it. Send the invitation again or check the address.</span>
+              <button type="button" className="ghost" onClick={() => setWho('never')}>Show them</button></li>
+          </ul>
+        </section>
+      )}
+      {data.users.length > 0 && (
+        <div className={m.toolbar}>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name, email or account" aria-label="Search portal users" />
+          <Segmented label="Filter portal users" value={who} onChange={setWho} options={[
+            { value: 'all', label: `All ${matches.length}` }, { value: 'customer', label: `Customers ${matches.filter((u) => inView(u, 'customer')).length}` },
+            { value: 'supplier', label: `Suppliers ${matches.filter((u) => inView(u, 'supplier')).length}` }, { value: 'never', label: `Never signed in ${matches.filter((u) => inView(u, 'never')).length}` }
+          ]} />
+        </div>
+      )}
+      {data.users.length > 0 && <p className="sr-only" role="status" aria-live="polite">{shown.length} shown</p>}
+      {data.users.length > 0 && shown.length === 0 ? (
+        <div className="card"><EmptyState compact icon="contact" title="Nobody matches" action={{ label: 'Clear filters', onClick: () => { setQ(''); setWho('all'); } }} /></div>
+      ) : data.users.length === 0 ? (
         <div className="card"><EmptyState icon="contact" title="Nobody has portal access yet" line="Add a customer or supplier. They get an email telling them how to sign in."
           action={canEdit ? { label: 'New portal user', onClick: () => setInviting(true) } : undefined} /></div>
       ) : (
         <><div className="card table-wrap"><table>
-          <thead><tr><th>Person</th><th>Account</th><th>Status</th><th>Last signed in</th><th /></tr></thead>
-          <tbody>{data.users.map((u) => (
+          <caption className="sr-only">Portal users</caption>
+          <thead><tr><th scope="col">Person</th><th scope="col" className={m.hideSm}>Account</th><th scope="col">Status</th><th scope="col" className={m.hideSm}>Last signed in</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
+          <tbody>{shown.map((u) => (
             <tr key={u.id} {...rowOpener(() => setPeek(u))} tabIndex={0} aria-label={`Open ${u.name}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(u); } }}>
               <td><div className={m.who}><strong>{u.name}</strong><span>{u.email}</span></div></td>
-              <td>{u.kind === 'supplier' ? <>Supplier · {u.vendor}</> : <>Customer · {u.customer || u.contact}</>}</td>
+              <td className={m.hideSm}>{u.kind === 'supplier' ? <>Supplier · {u.vendor}</> : <>Customer · {u.customer || u.contact}</>}</td>
               <td><span className={`badge ${u.status === 'active' ? 'active' : 'inactive'}`}>{u.status === 'active' ? 'Can sign in' : 'Turned off'}</span>
                 <div className="muted small">{u.invite_sent_at ? `Invited ${dateTimeText(u.invite_sent_at)}` : `Added ${dateTimeText(u.invited_at)}`}</div></td>
-              <td>{u.last_login_at ? dateTimeText(u.last_login_at) : <span className="muted">Not yet</span>}</td>
+              <td className={m.hideSm}>{u.last_login_at ? dateTimeText(u.last_login_at) : <span className="muted">Not yet</span>}</td>
               <td className="row-actions">
-                <button className="small always" onClick={() => preview(u)} disabled={busy} title="A read-only look, without signing in as them">View as</button>
-                {canEdit && u.status === 'active' && !data.is_demo && data.email_connected && <button className="small ghost" onClick={() => resend(u)} disabled={busy}>Invite again</button>}
+                <button className="small always" onClick={() => preview(u)} disabled={busy} aria-label={`View the portal as ${u.name}`} title="A read-only look, without signing in as them">View as</button>
+                {canEdit && u.status === 'active' && !data.is_demo && data.email_connected && <button className="small ghost" onClick={() => resend(u)} disabled={busy} aria-label={`Invite ${u.name} again`}>Invite again</button>}
                 {canEdit && <button className="small ghost" onClick={() => setStatus(u, u.status === 'active' ? 'disabled' : 'active')} disabled={busy}>{u.status === 'active' ? 'Turn off' : 'Turn on'}</button>}
-                {canEdit && <button className="small ghost" aria-label="Remove" onClick={() => remove(u)} disabled={busy}><Icon name="x" size={14} /></button>}
+                {canEdit && <button className="small ghost" aria-label={`Remove portal access for ${u.name}`} onClick={() => remove(u)} disabled={busy}><Icon name="x" size={14} /></button>}
               </td>
             </tr>
           ))}</tbody>

@@ -2,7 +2,9 @@ import { useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { Tabs } from '@/components/FleetForms';
 import { useRpc } from '@/components/RetailKit';
-import ShopNav, { amount } from '@/components/ShopNav';
+import ErrorNotice from '@/components/ErrorNotice';
+import { SkeletonTable } from '@/components/Skeleton';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { toast } from '@/components/Toast';
 import { call, ConfirmButton, FormButton, Table } from '@/components/ToolKit';
 
@@ -25,8 +27,13 @@ function CarWashToolsApp() {
     <div className="stack">
       <ShopNav />
       <div className="page-head"><div><h1>Car wash tools</h1><p className="muted">Extras on each wash, memberships billed every month, a wait screen with a text when the car is ready, prepaid washes in the books, and the tunnel link.</p></div></div>
+      {data && <Attention clear="Memberships are billing and the wait screen is live." items={[
+        (() => { const n = (data.memberships || []).filter((m: any) => m.subscription_status && !['active', 'trial', 'canceled', 'cancelled', 'ended', 'paused'].includes(m.subscription_status)).length; return n > 0 && { label: `${n} ${n === 1 ? 'membership has' : 'memberships have'} a billing problem`, onClick: () => setTab('members'), cta: 'Show', tone: 'danger' as const }; })(),
+        !data.sms_live && { label: 'Texts aren’t live, so customers won’t hear their car is ready', onClick: () => setTab('screen'), cta: 'Set up', tone: 'warn' }
+      ]} />}
       <Tabs tabs={TABS} value={tab} onChange={setTab} />
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorNotice title="This page didn’t load" message={error} onRetry={reload} />}
+      {!data && !error && <SkeletonTable rows={4} columns={3} />}
       {data && tab === 'extras' && <Extras data={data} reload={reload} />}
       {data && tab === 'members' && <Members data={data} reload={reload} />}
       {data && tab === 'screen' && <Screen data={data} reload={reload} />}

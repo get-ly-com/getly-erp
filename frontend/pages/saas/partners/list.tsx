@@ -6,7 +6,8 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
-import { Badge, Failed, KIND_LABEL, Loading, PartnersPage, cash, pct, portalUrl, useData } from '@/components/PartnersKit';
+import { Attention, Badge, Failed, FilterBar, KIND_LABEL, Loading, PartnersPage, cash, matches, pct, portalUrl, useData, useQueryFilter } from '@/components/PartnersKit';
+import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
 import { RegisterForm } from '@/components/PartnersForms';
 import { rpc } from '@/lib/db';
@@ -30,12 +31,21 @@ function PartnersApp() {
   const [sharing, setSharing] = useState<any | null>(null);
   const [peek, setPeek] = useState<any>(null);
   const { run } = useSubmit();
+  const [status, setStatus] = useQueryFilter<'all' | 'active' | 'paused' | 'ended'>('status', ['all', 'active', 'paused', 'ended'], 'all');
+  const [search, setSearch] = useState('');
 
   const line = 'Resellers, referral partners and agencies, their tiers and what they earn.';
   const add = <button className="primary" onClick={() => setEditing({})}><Icon name="plus" size={16} /> Add partner</button>;
   if (error) return <PartnersPage title="Partners" line={line}><Failed what="Partners" error={error} retry={load} /></PartnersPage>;
   if (!data) return <PartnersPage title="Partners" line={line} actions={add}><Loading stats={0} columns={7} /></PartnersPage>;
   const cur = data.currency;
+  const all: any[] = data.partners;
+  const statusCount = (st: string) => all.filter((p) => st === 'all' || p.status === st).length;
+  const shown = all.filter((p) => (status === 'all' || p.status === status) && matches(search, p.name, p.contact_name, p.tier, KIND_LABEL[p.kind]));
+  const withPending = all.filter((p) => Number(p.pending) > 0);
+  const due = all.reduce((sum, p) => sum + Number(p.due || 0), 0);
+  const portalOff = all.filter((p) => p.status === 'active' && !p.portal_enabled);
+  const clear = () => { setStatus('all'); setSearch(''); };
 
   const removeTier = (row: any) => run(async () => {
     if (!window.confirm(`Delete the ${row.name} tier?`)) return;
@@ -65,31 +75,48 @@ function PartnersApp() {
             action={canEdit ? (data.tiers.length ? { label: 'Add partner', onClick: () => setEditing({}) } : { label: 'Add a tier', onClick: () => setTier({}) }) : undefined} />
         </div>
       ) : (
-        <div className="card table-wrap">
+        <>
+        <Attention clear="No deals waiting, no commission due and every active partner can reach their portal."
+          items={[
+            ...(withPending.length ? [{ key: 'pending', badge: 'To review', tone: 'pending', href: '/saas/partners/registrations', action: 'Review deals',
+              text: <>{withPending.reduce((n, p) => n + Number(p.pending), 0)} deals from {withPending.length} {withPending.length === 1 ? 'partner' : 'partners'} are waiting for a decision.</> }] : []),
+            ...(due > 0 ? [{ key: 'due', badge: 'Commission due', tone: 'due', href: '/saas/partners/commissions', action: 'Open commissions',
+              text: <>{cash(due, cur)} of commission is due to partners.</> }] : []),
+            ...(portalOff.length ? [{ key: 'portal', badge: 'Portal off', tone: 'inactive',
+              text: <>{portalOff.map((p) => p.name).slice(0, 3).join(', ')}{portalOff.length > 3 ? ` and ${portalOff.length - 3} more` : ''} can’t register deals because their portal is off.</> }] : [])
+          ]} />
+        <FilterBar search={search} onSearch={setSearch} placeholder="Name, contact or tier" active={status !== 'all' || !!search} onClear={clear} shown={shown.length} noun={['partner', 'partners']}>
+          <Segmented label="Status" value={status} onChange={setStatus}
+            options={(['all', 'active', 'paused', 'ended'] as const).map((st) => ({ value: st, label: `${st === 'all' ? 'All' : st[0].toUpperCase() + st.slice(1)} · ${statusCount(st)}` }))} />
+        </FilterBar>
+        {shown.length === 0 ? (
+          <div className="card"><EmptyState compact icon="search" title="No partners match" line="Try another name or status." action={{ label: 'Clear filters', onClick: clear }} /></div>
+        ) : (
+        <div className={`card table-wrap ${s.touch}`}>
           <table>
             <thead>
-              <tr><th>Partner</th><th>Tier and rate</th><th>Status</th><th className="num">Deals</th><th className="num">Revenue</th><th className="num">Commission due</th><th /></tr>
+              <tr><th>Partner</th><th className={s.hideSm}>Tier and rate</th><th>Status</th><th className={`num ${s.hideSm}`}>Deals</th><th className={`num ${s.hideSm}`}>Revenue</th><th className="num">Commission due</th><th><span className="sr-only">Actions</span></th></tr>
             </thead>
             <tbody>
-              {data.partners.map((p: any) => (
+              {shown.map((p: any) => (
                 <tr key={p.id} {...rowOpener(() => setPeek(p))} tabIndex={0} aria-label={`Open ${p.name}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(p); } }}>
                   <td>
                     <strong>{p.name}</strong>
                     <div className={s.sub}>{KIND_LABEL[p.kind]}{p.contact_name ? ` · ${p.contact_name}` : ''}</div>
                   </td>
-                  <td>
+                  <td className={s.hideSm}>
                     {p.tier || 'No tier'} · {pct(p.effective_pct)}
                     <div className={s.sub}>{p.commission_basis === 'deal' ? 'On the won deal value' : `On paid invoices${p.attribution_months ? ` for ${p.attribution_months} months` : ''}`}</div>
                   </td>
                   <td><Badge status={p.status} />{!p.portal_enabled && <div className={s.sub}>Portal off</div>}</td>
-                  <td className="num">{p.approved}{Number(p.pending) > 0 && <div className={s.sub}>{p.pending} pending</div>}</td>
-                  <td className="num">{cash(p.revenue, cur)}</td>
+                  <td className={`num ${s.hideSm}`}>{p.approved}{Number(p.pending) > 0 && <div className={s.sub}><span className="badge pending">{p.pending} pending</span></div>}</td>
+                  <td className={`num ${s.hideSm}`}>{cash(p.revenue, cur)}</td>
                   <td className="num">{cash(p.due, cur)}<div className={s.sub}>{cash(p.earned, cur)} earned</div></td>
                   <td>
                     <div className="row-actions">
-                      <button className="small always" onClick={() => setSharing(p)}>Portal link</button>
-                      {canEdit && p.status === 'active' && <button className="small" onClick={() => setRegisterFor(p)}>Register deal</button>}
-                      {canEdit && <button className="small" onClick={() => setEditing(p)}>Edit</button>}
+                      <button className="small always" onClick={() => setSharing(p)} aria-label={`Portal link for ${p.name}`}>Portal link</button>
+                      {canEdit && p.status === 'active' && <button className="small" onClick={() => setRegisterFor(p)} aria-label={`Register a deal for ${p.name}`}>Register deal</button>}
+                      {canEdit && <button className="small" onClick={() => setEditing(p)} aria-label={`Edit ${p.name}`}>Edit</button>}
                     </div>
                   </td>
                 </tr>
@@ -114,6 +141,8 @@ function PartnersApp() {
             ]} />}
           </Drawer>
         </div>
+        )}
+        </>
       )}
 
       <div className={s.grid2}>
@@ -127,7 +156,7 @@ function PartnersApp() {
                   <div className={s.actions}>
                     <span className={s.num}>{pct(t.commission_pct)}</span>
                     {canEdit && <button className="small ghost" onClick={() => setTier(t)}>Edit</button>}
-                    {canEdit && Number(t.partners) === 0 && <button className="small ghost" onClick={() => removeTier(t)}>Delete</button>}
+                    {canEdit && Number(t.partners) === 0 && <button className="small ghost danger" onClick={() => removeTier(t)} aria-label={`Delete the ${t.name} tier`}>Delete</button>}
                   </div>
                 </div>
               ))}
@@ -143,7 +172,7 @@ function PartnersApp() {
                   <div className={s.rowMain}><strong>{r.item}</strong><span className={s.sub}>{r.who}</span></div>
                   <div className={s.actions}>
                     <span className={s.num}>{pct(r.commission_pct)}</span>
-                    {canEdit && <button className="small ghost" onClick={() => removeRate(r)}>Remove</button>}
+                    {canEdit && <button className="small ghost" onClick={() => window.confirm(`Remove the ${pct(r.commission_pct)} rate on ${r.item} for ${r.who}?`) && removeRate(r)} aria-label={`Remove the rate on ${r.item} for ${r.who}`}>Remove</button>}
                   </div>
                 </div>
               ))}

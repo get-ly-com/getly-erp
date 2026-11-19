@@ -207,3 +207,38 @@ a.fieldChip:hover { border-color: var(--border-strong); color: var(--text); }
   .dealCard:hover { transform: none; }
   .dealCard.justLanded, .feedItem { animation: none; }
 }
+
+/* ---------- Section nav and global search ---------- */
+
+.crmSearch { position: relative; }
+.searchList { list-style: none; margin: 0; padding: 0; display: grid; }
+.searchList a { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 36px; }
+.searchActive { background: var(--hover); box-shadow: inset 2px 0 0 var(--accent); }
+.searchLabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.searchKind { flex: none; color: var(--muted); font-size: var(--text-xs); }
+
+/* ---------- List pages: headline, filters, attention ---------- */
+
+.listTools { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; justify-content: space-between; }
+.resultCount { color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.attention {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 10px 14px; border-radius: var(--r-md);
+  background: var(--warn-soft); color: var(--text); border: 1px solid var(--border);
+}
+.attention strong { font-weight: 650; }
+.attention .grow { flex: 1 1 220px; min-width: 0; }
+.attentionGood { background: var(--good-soft); }
+.num { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 640px) {
+  .crmSubnav { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .crmSubnav a { flex: none; min-height: 44px; display: inline-flex; align-items: center; scroll-snap-align: start; }
+  .crmSearch { flex: 1 1 100%; }
+  .crmSearch input { min-height: 44px; width: 100%; }
+  .searchList a { min-height: 44px; }
+  .hideSm { display: none; }
+  .listTools > * { flex: 1 1 100%; }
+}
+
+.inlineSearch { flex: 0 1 260px; min-width: 0; }
+.inlineSearch input { width: 100%; }

@@ -13,9 +13,9 @@ export const SECTIONS = [
 export default function SocialNav() {
   const { pathname } = useRouter();
   return (
-    <nav className="subnav">
+    <nav className="subnav" aria-label="Social sections">
       {SECTIONS.map(({ name, path }) => (
-        <Link key={path} href={path} className={pathname === path ? 'active' : ''}>{name}</Link>
+        <Link key={path} href={path} className={pathname === path ? 'active' : ''} aria-current={pathname === path ? 'page' : undefined}>{name}</Link>
       ))}
     </nav>
   );

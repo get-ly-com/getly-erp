@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import { PageHead, FilterPills } from '@/components/AccountingKit';
+import { PageHead, rowOpener } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import MarketingNav from '@/components/MarketingNav';
+import Segmented from '@/components/ui/Segmented';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -46,6 +47,8 @@ function ReportsBuilderApp() {
   const [reports, setReports] = useState<Report[] | null>(null);
   const [editing, setEditing] = useState<Report | null>(null);
   const [error, setError] = useState('');
+  const [q, setQ] = useState('');
+  const [viz, setViz] = useState<string>('all');
 
   const load = useCallback(async () => {
     try { setReports(await rpc<Report[]>('marketing', 'custom_reports_list', {})); setError(''); }
@@ -54,25 +57,49 @@ function ReportsBuilderApp() {
 
   useEffect(() => { load(); }, [load]);
 
+  const term = q.trim().toLowerCase();
+  const matches = (reports || []).filter((r) => !term || r.name.toLowerCase().includes(term));
+  const shown = matches.filter((r) => viz === 'all' || r.visualization_type === viz);
+  const empty = (reports || []).filter((r) => !r.dimensions?.length);
+
   return (
     <div className="stack">
       <MarketingNav />
       <PageHead title="Custom Reports" line="Build reports with any dimensions and metrics.">
         {canEdit && <button className="primary" onClick={() => setEditing({ id: '', name: '', dimensions: [], visualization_type: 'table', updated_at: '' })}>New report</button>}
       </PageHead>
-      {error ? <div className="card"><EmptyState icon="error" title="Couldn't load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
-        : !reports ? <SkeletonTable rows={4} columns={2} />
+      {error ? <ErrorNotice title="Couldn't load" message={error} onRetry={load} />
+        : !reports ? <div aria-busy="true"><SkeletonTable rows={4} columns={2} /></div>
         : reports.length === 0 ? <div className="card"><EmptyState icon="chart" title="No custom reports" line="Create a report to visualize any combination of dimensions and metrics." action={canEdit ? { label: 'Create report', onClick: () => setEditing({ id: '', name: '', dimensions: [], visualization_type: 'table', updated_at: '' }) } : undefined} /></div>
-        : (
-          <div className={m.grid}>{reports.map((r) => (
-            <div key={r.id} className="card" style={{ cursor: canEdit ? 'pointer' : undefined }} onClick={() => canEdit && setEditing(r)} tabIndex={0}>
+        : (<>
+          {empty.length > 0 && (
+            <section className="card" aria-labelledby="rb-next">
+              <h2 id="rb-next" className={m.title}>Needs your attention</h2>
+              <ul className={m.attention}>
+                {empty.map((r) => (
+                  <li key={r.id}><span><span className="badge warn">No rows</span> <strong>{r.name}</strong> has no dimensions, so it shows nothing.</span>
+                    {canEdit && <button type="button" className="ghost" onClick={() => setEditing(r)}>Fix it<span className="sr-only">: {r.name}</span></button>}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <div className={m.toolbar}>
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search reports" aria-label="Search reports" />
+            <Segmented label="Filter by visualization" value={viz} onChange={setViz} options={[{ value: 'all', label: `All ${matches.length}` },
+              ...VISUALIZATIONS.map((v) => ({ value: v.id, label: `${v.label.replace(' chart', '')} ${matches.filter((r) => r.visualization_type === v.id).length}` }))]} />
+          </div>
+          <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'report' : 'reports'} shown</p>
+          {shown.length === 0 ? <div className="card"><EmptyState compact icon="chart" title="No reports match" action={{ label: 'Clear filters', onClick: () => { setQ(''); setViz('all'); } }} /></div> : (
+          <div className={m.grid}>{shown.map((r) => (
+            <div key={r.id} className="card" style={{ cursor: canEdit ? 'pointer' : undefined }} {...rowOpener(() => canEdit && setEditing(r))} tabIndex={0} aria-label={`${canEdit ? 'Edit' : 'View'} ${r.name}`}>
               <div className={m.fields}>
                 <div className={m.blockHead}><strong>{r.name}</strong><span className="badge draft">{VISUALIZATIONS.find(v => v.id === r.visualization_type)?.label}</span></div>
                 <span className="small muted">{r.dimensions.length} dimensions · Updated {new Date(r.updated_at).toLocaleDateString()}</span>
               </div>
             </div>
           ))}</div>
-        )}
+          )}
+        </>)}
       {editing && <ReportEditor report={editing} onClose={() => setEditing(null)} onDone={() => { setEditing(null); load(); }} />}
     </div>
   );
@@ -114,8 +141,8 @@ function ReportEditor({ report, onClose, onDone }: { report: Report; onClose: ()
           {VISUALIZATIONS.map((v) => <option key={v.id} value={v.id}>{v.label}</option>)}
         </select></label>
 
-        <div className={m.blockHead}><strong>Dimensions (rows)</strong></div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))', gap: 8 }}>
+        <fieldset className={m.fields}><legend className={m.title}>Dimensions (rows)</legend>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 8 }}>
           {DIMENSIONS.map((d) => (
             <label key={d.id} className={m.check}>
               <input type="checkbox" checked={selectedDims.includes(d.id)} onChange={() => toggleDim(d.id)} />
@@ -124,8 +151,9 @@ function ReportEditor({ report, onClose, onDone }: { report: Report; onClose: ()
           ))}
         </div>
 
-        <div className={m.blockHead}><strong>Metrics (values)</strong></div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))', gap: 8 }}>
+        </fieldset>
+        <fieldset className={m.fields}><legend className={m.title}>Metrics (values)</legend>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 8 }}>
           {METRICS.map((metric) => (
             <label key={metric.id} className={m.check}>
               <input type="checkbox" checked={selectedMetrics.includes(metric.id)} onChange={() => toggleMetric(metric.id)} />
@@ -134,9 +162,10 @@ function ReportEditor({ report, onClose, onDone }: { report: Report; onClose: ()
           ))}
         </div>
 
-        {error && <ErrorNotice message={error} />}
+        </fieldset>
+        {error && <div role="alert"><ErrorNotice message={error} /></div>}
         <div className="form-actions">
-          <button className="primary" disabled={busy || !name} onClick={submit}>Save</button>
+          <button className="primary" disabled={busy || !name} onClick={submit} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Save'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </div>

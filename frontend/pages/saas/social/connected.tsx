@@ -37,14 +37,14 @@ function Connected() {
   return (
     <div className="stack">
       <SocialNav />
-      <div className="card">
-        {!state && <div style={{ display: 'grid', gap: 10, padding: 24 }}><Skeleton width="40%" height={18} /><Skeleton width="70%" height={12} /></div>}
+      <div className="card" role="status" aria-live="polite" aria-busy={!state || undefined}>
+        {!state && <div style={{ display: 'grid', gap: 10, padding: 24 }} aria-label="Finishing the sign-in"><Skeleton width="40%" height={18} /><Skeleton width="70%" height={12} /></div>}
         {state?.ok && (
           <EmptyState tone="done" icon="check" title={`${NAMES[state.network!]} connected`}
             line={`Connected ${names}. Scheduled posts for ${state.accounts!.length === 1 ? 'it' : 'them'} now go out on their own, and new comments come into the inbox.`}
             action={{ label: 'Back to accounts', href: '/saas/social/accounts' }} />
         )}
-        {state?.error && <EmptyState icon="error" title="Not connected" line={state.error} action={{ label: 'Back to accounts', href: '/saas/social/accounts' }} />}
+        {state?.error && <EmptyState icon="error" title="Not connected" line={`${state.error} Go back to Accounts and press Connect to try again.`} action={{ label: 'Back to accounts', href: '/saas/social/accounts' }} />}
       </div>
       {state?.ok && <p className="muted small">Sign-ins are kept encrypted in Supabase Vault. You can disconnect at any time on the Accounts page.</p>}
     </div>

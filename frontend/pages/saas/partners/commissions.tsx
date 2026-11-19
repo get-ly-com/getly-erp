@@ -7,7 +7,9 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
-import { Badge, Failed, Loading, PartnersPage, Stat, cash, pct, useData } from '@/components/PartnersKit';
+import { Attention, Badge, Failed, FilterBar, Loading, PartnersPage, Stat, cash, pct, useData, useQueryFilter } from '@/components/PartnersKit';
+import { ShareBar } from '@/components/ui/DataViz';
+import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -26,6 +28,7 @@ function CommissionsApp() {
   const { data, error, load } = useData<any>('market', 'commission_data');
   const partners = useData<any>('market', 'partner_data');
   const [partner, setPartner] = useState('');
+  const [stState, setStState] = useQueryFilter<'all' | 'open' | 'billed' | 'void'>('statements', ['all', 'open', 'billed', 'void'], 'all');
   const [open, setOpen] = useState<string | null>(null);
   const [making, setMaking] = useState(false);
   const [peek, setPeek] = useState<any>(null);
@@ -47,7 +50,8 @@ function CommissionsApp() {
   useEffect(() => { if (canEdit) recalc(true); }, [canEdit]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const lines = useMemo(() => (data?.lines || []).filter((l: any) => !partner || l.partner_id === partner), [data, partner]);
-  const statements = useMemo(() => (data?.statements || []).filter((x: any) => !partner || x.partner_id === partner), [data, partner]);
+  const allStatements = useMemo(() => (data?.statements || []).filter((x: any) => !partner || x.partner_id === partner), [data, partner]);
+  const statements = allStatements.filter((x: any) => stState === 'all' || x.status === stState);
 
   const line = 'Worked out from paid invoices on approved partner deals. Statements gather it by period and become bills in Accounting.';
   const actions = (
@@ -61,8 +65,8 @@ function CommissionsApp() {
   const cur = data.currency;
 
   const unstated = lines.filter((l: any) => !l.statement_id).reduce((sum: number, l: any) => sum + Number(l.amount), 0);
-  const openTotal = statements.filter((x: any) => x.status === 'open').reduce((sum: number, x: any) => sum + Number(x.total), 0);
-  const billedUnpaid = statements.filter((x: any) => x.status === 'billed' && x.bill_status !== 'paid').reduce((sum: number, x: any) => sum + Number(x.total), 0);
+  const openTotal = allStatements.filter((x: any) => x.status === 'open').reduce((sum: number, x: any) => sum + Number(x.total), 0);
+  const billedUnpaid = allStatements.filter((x: any) => x.status === 'billed' && x.bill_status !== 'paid').reduce((sum: number, x: any) => sum + Number(x.total), 0);
 
   const bill = (x: any) => run(async () => {
     try {
@@ -86,36 +90,51 @@ function CommissionsApp() {
 
   return (
     <PartnersPage title="Commissions" line={line} actions={actions}>
+      <Attention clear="All commission is on statements and every statement has been billed."
+        items={[
+          ...(unstated > 0 ? [{ key: 'unstated', badge: 'Not on a statement', tone: 'due', text: <>{cash(unstated, cur)} earned but not on a statement, so it can’t be paid yet.</>, action: canEdit ? 'New statement' : undefined, onClick: () => setMaking(true) }] : []),
+          ...(openTotal > 0 ? [{ key: 'open', badge: 'To bill', tone: 'pending', text: <>{allStatements.filter((x: any) => x.status === 'open').length} open {allStatements.filter((x: any) => x.status === 'open').length === 1 ? 'statement' : 'statements'} for {cash(openTotal, cur)} {manager ? 'need' : 'are waiting for'} a bill.</>, action: 'Show open', onClick: () => setStState('open') }] : []),
+          ...(billedUnpaid > 0 ? [{ key: 'unpaid', badge: 'Unpaid', tone: 'unpaid', text: <>{cash(billedUnpaid, cur)} billed to partners and not paid yet.</>, action: 'Open bills', href: '/saas/accounting/bills' }] : [])
+        ]} />
+      {unstated + openTotal + billedUnpaid > 0 && (
+        <div className="card">
+          <ShareBar title="Commission still to pay" total={unstated + openTotal + billedUnpaid} fmt={(n) => cash(n, cur)}
+            parts={[{ label: 'Not on a statement', amount: unstated, tone: 'warn' }, { label: 'Open statements', amount: openTotal, tone: 'accent' }, { label: 'Billed, not paid', amount: billedUnpaid, tone: 'neutral' }]} />
+        </div>
+      )}
       <div className="stats">
         <Stat label="Not on a statement" value={cash(unstated, cur)} note="Earned, waiting for the next statement" />
         <Stat label="Open statements" value={cash(openTotal, cur)} note="Ready to turn into bills" tone={openTotal ? 'warn' : undefined} />
         <Stat label="Billed, not paid yet" value={cash(billedUnpaid, cur)} note="Approve and pay these in Bills" href="/saas/accounting/bills" />
       </div>
 
-      {(partners.data?.partners || []).length > 1 && (
-        <div className="report-filters">
+      <FilterBar active={!!partner || stState !== 'all'} onClear={() => { setPartner(''); setStState('all'); }} shown={statements.length} noun={['statement', 'statements']}>
+        {(partners.data?.partners || []).length > 1 && (
           <label>Partner
             <select value={partner} onChange={(e) => setPartner(e.target.value)}>
               <option value="">Everyone</option>
               {partners.data.partners.map((p: any) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
           </label>
-        </div>
-      )}
+        )}
+        <Segmented label="Statements" value={stState} onChange={setStState}
+          options={(['all', 'open', 'billed', 'void'] as const).map((st) => ({ value: st, label: `${st === 'all' ? 'All' : st[0].toUpperCase() + st.slice(1)} · ${allStatements.filter((x: any) => st === 'all' || x.status === st).length}` }))} />
+      </FilterBar>
 
       <div className="card">
         <div className={s.cardHead}><h2>Statements</h2></div>
-        {statements.length === 0 ? <EmptyState compact icon="invoice" title="No statements yet" line="Make one per partner for a month or quarter. It lists their commission and becomes a bill to pay." action={canEdit ? { label: 'New statement', onClick: () => setMaking(true) } : undefined} /> : (
-          <div className="table-wrap">
+        {statements.length === 0 && allStatements.length > 0 ? <EmptyState compact icon="search" title={`No ${stState} statements`} action={{ label: 'Clear filters', onClick: () => { setPartner(''); setStState('all'); } }} />
+          : statements.length === 0 ? <EmptyState compact icon="invoice" title="No statements yet" line="Make one per partner for a month or quarter. It lists their commission and becomes a bill to pay." action={canEdit ? { label: 'New statement', onClick: () => setMaking(true) } : undefined} /> : (
+          <div className={`table-wrap ${s.touch}`}>
             <table>
-              <thead><tr><th>Statement</th><th>Partner</th><th>Period</th><th className="num">Lines</th><th className="num">Total</th><th>Status</th><th /></tr></thead>
+              <thead><tr><th>Statement</th><th>Partner</th><th className={s.hideSm}>Period</th><th className={`num ${s.hideSm}`}>Lines</th><th className="num">Total</th><th>Status</th><th /></tr></thead>
               <tbody>
                 {statements.map((x: any) => (
                   <tr key={x.id} {...rowOpener(() => setPeek(x))} tabIndex={0} aria-label={`Open ${x.number}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(x); } }}>
                     <td><strong>{x.number}</strong></td>
                     <td>{x.partner}</td>
-                    <td>{formatDate(x.period_start)} to {formatDate(x.period_end)}</td>
-                    <td className="num">{x.lines}</td>
+                    <td className={s.hideSm}>{formatDate(x.period_start)} to {formatDate(x.period_end)}</td>
+                    <td className={`num ${s.hideSm}`}>{x.lines}</td>
                     <td className="num">{cash(x.total, x.currency)}</td>
                     <td>
                       <Badge status={x.status === 'billed' && x.bill_status === 'paid' ? 'paid' : x.status} />
@@ -123,8 +142,8 @@ function CommissionsApp() {
                     </td>
                     <td>
                       <div className="row-actions">
-                        {manager && x.status === 'open' && <button className="small primary" onClick={() => bill(x)} disabled={busy}>Create bill</button>}
-                        {manager && x.status !== 'void' && (x.status === 'open' || ['draft', 'void'].includes(x.bill_status)) && <button className="small ghost" onClick={() => voidIt(x)} disabled={busy}>Void</button>}
+                        {manager && x.status === 'open' && <button className="small" onClick={() => bill(x)} disabled={busy} aria-label={`Create a bill for ${x.number}`}>Create bill</button>}
+                        {manager && x.status !== 'void' && (x.status === 'open' || ['draft', 'void'].includes(x.bill_status)) && <button className="small ghost danger" onClick={() => voidIt(x)} disabled={busy} aria-label={`Void ${x.number}`}>Void</button>}
                       </div>
                     </td>
                   </tr>
@@ -153,24 +172,24 @@ function CommissionsApp() {
         {lines.length === 0 ? <EmptyState compact icon="money" title="No commission yet" line="It appears here when an invoice for a customer on an approved partner deal is paid, or a deal paid on its value is won." /> : (
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Earned</th><th>Partner</th><th>Customer</th><th>From</th><th className="num">Sales</th><th className="num">Rate</th><th className="num">Commission</th><th>Statement</th></tr></thead>
+              <thead><tr><th>Earned</th><th>Partner</th><th className={s.hideSm}>Customer</th><th className={s.hideSm}>From</th><th className={`num ${s.hideSm}`}>Sales</th><th className={`num ${s.hideSm}`}>Rate</th><th className="num">Commission</th><th>Statement</th></tr></thead>
               <tbody>
                 {lines.map((l: any) => (
                   <Fragment key={l.id}>
                     <tr>
                       <td>{formatDate(l.earned_on)}</td>
                       <td>{l.partner}</td>
-                      <td>{l.company_name}</td>
-                      <td>
+                      <td className={s.hideSm}>{l.company_name}</td>
+                      <td className={s.hideSm}>
                         {l.basis === 'invoice'
                           ? <Link href={`/saas/accounting/invoice/${l.invoice_id}`}>{l.invoice_number}</Link>
                           : <>Won deal{l.deal_id && <> <Link href={`/saas/crm/deal/${l.deal_id}`}>{l.deal_title}</Link></>}</>}
                         {l.detail?.length > 1 && <> · <button type="button" className="link small" onClick={() => setOpen(open === l.id ? null : l.id)}>{open === l.id ? 'Hide lines' : `${l.detail.length} lines`}</button></>}
                       </td>
-                      <td className="num">{cash(l.base_amount, l.currency)}</td>
-                      <td className="num">{pct(l.commission_pct)}</td>
+                      <td className={`num ${s.hideSm}`}>{cash(l.base_amount, l.currency)}</td>
+                      <td className={`num ${s.hideSm}`}>{pct(l.commission_pct)}</td>
                       <td className="num"><strong>{cash(l.amount, l.currency)}</strong></td>
-                      <td>{l.statement_number || <span className="muted">Not yet</span>}</td>
+                      <td>{l.statement_number || <span className="badge due">Not yet</span>}</td>
                     </tr>
                     {open === l.id && (
                       <tr>
@@ -234,7 +253,7 @@ function StatementForm({ partners, lines, onClose, onSaved }: { partners: any[];
         <p className="muted small">{included.length ? `${included.length} ${included.length === 1 ? 'line' : 'lines'}, ${cash(total)}, earned in these dates and not on a statement yet.` : 'No commission waiting for these dates yet. Paid invoices are counted when you make it.'}</p>
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button className="primary" disabled={busy || !form.partner}>Make statement</button>
+          <button className="primary" disabled={busy || !form.partner} aria-busy={busy || undefined}>{busy ? 'Making…' : 'Make statement'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

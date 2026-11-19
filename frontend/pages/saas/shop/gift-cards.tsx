@@ -3,7 +3,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
-import ShopNav, { amount } from '@/components/ShopNav';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -75,10 +75,15 @@ function GiftCardsApp() {
   if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Gift cards didn’t load" message={error} onRetry={() => load(search)} /></div>;
   if (!data) return <div className="stack"><ShopNav />{head}<SkeletonStats count={3} /><SkeletonTable rows={5} columns={6} /></div>;
 
+  const soon = data.cards.filter((c: any) => c.status === 'active' && c.expires_on && Number(c.current_balance) > 0
+    && new Date(c.expires_on).getTime() - Date.now() < 30 * 864e5 && new Date(c.expires_on).getTime() > Date.now());
   return (
     <div className="stack">
       <ShopNav />
       {head}
+      <Attention clear="No card with money left expires in the next 30 days." items={[
+        soon.length > 0 && { label: `${soon.length} ${soon.length === 1 ? 'card expires' : 'cards expire'} within 30 days with ${amount(soon.reduce((n: number, c: any) => n + Number(c.current_balance), 0), cur)} unspent`, tone: 'warn' }
+      ]} />
 
       <div className="stats">
         <div className="card"><div className="stat-label">Still to be spent</div><div className="stat-value">{amount(data.outstanding, cur)}</div><span className="muted">Owed to card holders</span></div>
@@ -111,7 +116,7 @@ function GiftCardsApp() {
           ? <EmptyState compact title={search ? 'No gift cards match' : 'No gift cards yet'} line={search ? 'Try another code or name.' : 'Sell your first gift card and it shows up here.'}
               action={canEdit && !search ? { label: 'Sell a gift card', onClick: () => setIssuing(true) } : undefined} />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${s.hide2} ${s.hide3} ${s.hide6}`}>
               <table>
                 <thead><tr><th>Code</th><th>Customer</th><th>Sold</th><th className="num">Value</th><th className="num">Left</th><th>Expires</th><th>Status</th></tr></thead>
                 <tbody>

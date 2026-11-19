@@ -5,6 +5,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
+import Segmented from '@/components/ui/Segmented';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -29,6 +30,8 @@ function TemplatesApp() {
   const [editing, setEditing] = useState<Partial<Template> | null>(null);
   const [peek, setPeek] = useState<any>(null);
   const { busy, run } = useSubmit();
+  const [q, setQ] = useState('');
+  const [kind, setKind] = useState<'all' | 'marketing' | 'utility' | 'risk'>('all');
 
   const load = useCallback(async () => {
     try { setRows((await rpc<Overview>('marketing', 'wa_overview')).templates as Template[]); setError(''); } catch (err: any) { setError(err.message); }
@@ -46,8 +49,13 @@ function TemplatesApp() {
     </PageHead>
   );
   const top = <><MarketingNav /><WhatsAppTabs />{head}</>;
-  if (error) return <div className="stack">{top}<div className="card"><EmptyState icon="error" title="Templates didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
-  if (!rows) return <div className="stack">{top}<SkeletonTable rows={3} columns={4} /></div>;
+  if (error) return <div className="stack">{top}<ErrorNotice title="Templates didn’t load" message={error} onRetry={load} /></div>;
+  if (!rows) return <div className="stack" aria-busy="true">{top}<SkeletonTable rows={3} columns={4} /></div>;
+  const term = q.trim().toLowerCase();
+  const matches = rows.filter((t) => !term || `${t.name} ${t.body} ${t.language}`.toLowerCase().includes(term));
+  const inView = (t: Template, v: typeof kind) => v === 'all' || (v === 'risk' ? t.risks.length > 0 : t.category === v);
+  const shown = matches.filter((t) => inView(t, kind));
+  const risky = rows.filter((t) => t.category === 'utility' && t.risks.length > 0);
 
   return (
     <div className="stack">
@@ -55,21 +63,39 @@ function TemplatesApp() {
       {rows.length === 0 ? (
         <div className="card"><EmptyState icon="social" title="No templates yet" line="Meta’s sample template is hello_world, language en_US, with the text “Hello World”."
           action={canEdit ? { label: 'Add template', onClick: () => setEditing({ category: 'marketing', language: 'en_US', name: 'hello_world', body: 'Hello World' }) } : undefined} /></div>
-      ) : (
+      ) : (<>
+        {risky.length > 0 && (
+          <section className="card" aria-labelledby="wt-next">
+            <h2 id="wt-next" className={m.title}>Needs your attention</h2>
+            <ul className={m.attention}>
+              {risky.map((t) => <li key={t.id}><span><span className="badge warn">May cost more</span> <strong>{t.name}</strong> is a utility template but reads as promotional (“{t.risks.join('”, “')}”), so Meta may bill it as marketing.</span>
+                {canEdit && <button type="button" className="ghost" onClick={() => setEditing(t)}>Edit<span className="sr-only"> {t.name}</span></button>}</li>)}
+            </ul>
+          </section>
+        )}
+        <div className={m.toolbar}>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or text" aria-label="Search templates" />
+          <Segmented label="Filter templates" value={kind} onChange={setKind} options={[
+            { value: 'all', label: `All ${matches.length}` }, { value: 'marketing', label: `Marketing ${matches.filter((t) => inView(t, 'marketing')).length}` },
+            { value: 'utility', label: `Utility ${matches.filter((t) => inView(t, 'utility')).length}` }, { value: 'risk', label: `May cost more ${matches.filter((t) => inView(t, 'risk')).length}` }]} />
+        </div>
+        <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'template' : 'templates'} shown</p>
+        {shown.length === 0 ? <div className="card"><EmptyState compact icon="social" title="No templates match" action={{ label: 'Clear filters', onClick: () => { setQ(''); setKind('all'); } }} /></div> : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Name</th><th>Language</th><th>Kind</th><th>Text</th><th /></tr></thead>
+            <caption className="sr-only">WhatsApp templates</caption>
+            <thead><tr><th scope="col">Name</th><th scope="col" className={m.hideSm}>Language</th><th scope="col">Kind</th><th scope="col" className={m.hideSm}>Text</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
-              {rows.map((t) => (
+              {shown.map((t) => (
                 <tr key={t.id} {...rowOpener(() => setPeek(t))} tabIndex={0} aria-label={`Open ${t.name}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(t); } }}>
                   <td><strong>{t.name}</strong></td>
-                  <td>{t.language}</td>
+                  <td className={m.hideSm}>{t.language}</td>
                   <td>{t.category === 'utility' ? 'Utility' : 'Marketing'}
-                    {t.risks.length > 0 && <div className="small" style={{ color: 'var(--warn)' }}>May be billed as marketing</div>}</td>
-                  <td className="wrap small">{t.body}</td>
+                    {t.risks.length > 0 && <div className="small" style={{ color: 'var(--warn)' }}><strong>!</strong> May be billed as marketing</div>}</td>
+                  <td className={`wrap small ${m.hideSm}`}>{t.body}</td>
                   <td className="num">{canEdit && <>
-                    <button className="small" onClick={() => setEditing(t)} disabled={busy}>Edit</button>{' '}
-                    {!t.in_use && <button className="small" onClick={() => remove(t)} disabled={busy}>Remove</button>}
+                    <button className="small" onClick={(e) => { e.stopPropagation(); setEditing(t); }} disabled={busy} aria-label={`Edit ${t.name}`}>Edit</button>{' '}
+                    {!t.in_use && <button className="small" onClick={(e) => { e.stopPropagation(); remove(t); }} disabled={busy} aria-label={`Remove ${t.name}`}>Remove</button>}
                   </>}</td>
                 </tr>
               ))}
@@ -88,7 +114,8 @@ function TemplatesApp() {
             </>}
           </Drawer>
         </div>
-      )}
+        )}
+      </>)}
       {editing && <TemplateForm start={editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); load(); }} />}
     </div>
   );
@@ -140,10 +167,10 @@ function TemplateForm({ start, onClose, onSaved }: { start: Partial<Template>; o
             <p className="notice small">Utility templates are cheaper, but Meta can reclassify one as marketing (and bill it that way) when it reads as promotional. These words might trigger that: {check.risks.join(', ')}.</p>
           )}
         </fieldset>
-        {problem && <ErrorNotice message={problem} />}
+        {problem && <div role="alert"><ErrorNotice message={problem} /></div>}
         <div className="form-actions">
           <button type="button" onClick={onClose}>Cancel</button>
-          <button className="primary" disabled={busy || !!check?.errors.length}>Save</button>
+          <button className="primary" disabled={busy || !!check?.errors.length} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Save'}</button>
         </div>
       </form>
     </Modal>

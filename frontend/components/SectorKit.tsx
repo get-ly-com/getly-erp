@@ -1,6 +1,6 @@
+import ErrorNotice from '@/components/ErrorNotice';
 import { ReactNode } from 'react';
 import { tabKeyDown, tabProps } from '@/components/tabKeys';
-import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { qrSvgPath } from '@/lib/qr';
 
@@ -38,7 +38,7 @@ export function Tabs<T extends string>({ value, onChange, tabs, label, panelId }
 }
 
 export function LoadState({ error, data, reload, what, children }: { error: string; data: any; reload: () => void; what: string; children: ReactNode }) {
-  if (error) return <div className="card"><EmptyState icon="error" title={`${what} didn’t load`} line={error} action={{ label: 'Try again', onClick: reload }} /></div>;
+  if (error) return <ErrorNotice title={`${what} didn’t load`} message={error} onRetry={reload} />;
   if (!data) return <SkeletonTable rows={5} columns={5} />;
   return <>{children}</>;
 }

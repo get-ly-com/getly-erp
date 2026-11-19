@@ -5,6 +5,8 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import MarketingNav from '@/components/MarketingNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -105,6 +107,8 @@ function JourneysApp() {
   const [editing, setEditing] = useState<Partial<Journey> | null>(null);
   const [peek, setPeek] = useState<Journey | null>(null);
   const { busy, run } = useSubmit();
+  const [q, setQ] = useState('');
+  const [view, setView] = useState<'all' | 'active' | 'paused' | 'draft'>('all');
 
   const load = useCallback(async () => {
     try { setList(await rpc<Journey[]>('marketing', 'journey_list')); setError(''); } catch (err: any) { setError(err.message); }
@@ -119,14 +123,24 @@ function JourneysApp() {
     } catch (err: any) { toast.error('Couldn’t change it', { detail: err.message }); }
   });
 
+  const all = list || [];
+  const kind = (j: Journey) => (j.status === 'active' ? 'active' : j.status === 'paused' ? 'paused' : 'draft');
+  const term = q.trim().toLowerCase();
+  const matches = all.filter((j) => !term || j.name.toLowerCase().includes(term));
+  const shown = matches.filter((j) => view === 'all' || kind(j) === view);
+  const countOf = (v: typeof view) => matches.filter((j) => v === 'all' || kind(j) === v).length;
+  const inNow = all.reduce((n, j) => n + (j.active || 0), 0);
+  // People sitting in a paused journey go nowhere until someone starts it again.
+  const stuck = all.filter((j) => j.status === 'paused' && j.active > 0);
+
   return (
     <div className="stack">
       <MarketingNav />
       <PageHead title="Journeys" line="Automatic, multi-step messages across email, SMS, WhatsApp and in-app. Something starts it, then waits, branches and messages run on their own.">
         {canEdit && <button className="primary" onClick={() => setEditing({ name: '', trigger: { type: 'form' }, steps: [] })}>New journey</button>}
       </PageHead>
-      {error ? <div className="card"><EmptyState icon="error" title="Journeys didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div>
-        : !list ? <SkeletonTable rows={3} columns={5} />
+      {error ? <ErrorNotice title="Journeys didn’t load" message={error} onRetry={load} />
+        : !list ? <div aria-busy="true"><SkeletonTable rows={3} columns={5} /></div>
         : list.length === 0 ? (
           <div className="stack">
             <div className="card"><EmptyState icon="inbox" title="No journeys yet" line="Start from one of these or build your own." /></div>
@@ -138,26 +152,57 @@ function JourneysApp() {
               </div></div>
             ))}</div>
           </div>
-        ) : (
+        ) : (<>
+          <div className="stats">
+            <Stat label="People in a journey now" value={inNow.toLocaleString()} note={`Across ${all.filter((j) => j.status === 'active').length} running journeys`} />
+            <Stat label="Paused with people waiting" value={stuck.length.toLocaleString()} tone={stuck.length ? 'warn' : 'good'}
+              note={stuck.length ? 'They don’t move until you start it again' : 'Nobody is stuck'} />
+            <Stat label="Finished" value={all.reduce((n, j) => n + (j.finished || 0), 0).toLocaleString()} note="Went through every step" />
+          </div>
+          {stuck.length > 0 && (
+            <section className="card" aria-labelledby="jr-next">
+              <h2 id="jr-next" className={m.title}>Needs your attention</h2>
+              <ul className={m.attention}>
+                {stuck.map((j) => (
+                  <li key={j.id}><span><span className="badge warn">Paused</span> <strong>{j.name}</strong>: {j.active.toLocaleString()} people are waiting in it.</span>
+                    {canEdit && <button type="button" className="ghost" disabled={busy} onClick={() => setStatus(j, 'active')}>Start again<span className="sr-only">: {j.name}</span></button>}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <div className={m.toolbar}>
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search journeys" aria-label="Search journeys" />
+            <Segmented label="Filter journeys by status" value={view} onChange={setView} options={[
+              { value: 'all', label: `All ${countOf('all')}` }, { value: 'active', label: `Running ${countOf('active')}` },
+              { value: 'paused', label: `Paused ${countOf('paused')}` }, { value: 'draft', label: `Drafts ${countOf('draft')}` }
+            ]} />
+          </div>
+          <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'journey' : 'journeys'} shown</p>
+          {shown.length === 0 ? (
+            <div className="card"><EmptyState compact icon="inbox" title="No journeys match" line="Nothing fits this search and status."
+              action={{ label: 'Clear filters', onClick: () => { setQ(''); setView('all'); } }} /></div>
+          ) : (
           <div className="card table-wrap"><table>
-            <thead><tr><th>Journey</th><th>Starts when</th><th>In it now</th><th>Finished</th><th>Email opens</th><th /></tr></thead>
-            <tbody>{list.map((j) => (
-              <tr key={j.id} {...rowOpener(() => setPeek(j))} tabIndex={0}>
+            <caption className="sr-only">Journeys</caption>
+            <thead><tr><th scope="col">Journey</th><th scope="col" className={m.hideSm}>Starts when</th><th scope="col">In it now</th><th scope="col" className={m.hideSm}>Finished</th><th scope="col" className={m.hideSm}>Email opens</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
+            <tbody>{shown.map((j) => (
+              <tr key={j.id} {...rowOpener(() => setPeek(j))} tabIndex={0} aria-label={`Open ${j.name}`}>
                 <td><strong>{j.name}</strong><div className="muted small"><span className={`badge ${j.status === 'active' ? 'paid' : j.status === 'paused' ? 'cancelled' : 'draft'}`}>{j.status === 'active' ? 'Running' : j.status === 'paused' ? 'Paused' : 'Draft'}</span> · {j.steps.length} steps</div></td>
-                <td className="small">{triggerText(j.trigger)}</td>
-                <td>{j.active}<div className="muted small">{j.entered} entered</div></td>
-                <td>{j.finished}<div className="muted small">{j.exited} left early</div></td>
-                <td>{j.email?.sent ? pctText(j.email.opened, j.email.sent) : '-'}<div className="muted small">{j.email?.sent || 0} sent</div></td>
+                <td className={`small ${m.hideSm}`}>{triggerText(j.trigger)}</td>
+                <td className="num">{j.active.toLocaleString()}<div className="muted small">{j.entered.toLocaleString()} entered</div></td>
+                <td className={m.hideSm}>{j.finished.toLocaleString()}<div className="muted small">{j.exited} left early</div></td>
+                <td className={m.hideSm}>{j.email?.sent ? pctText(j.email.opened, j.email.sent) : '-'}<div className="muted small">{j.email?.sent || 0} sent</div></td>
                 <td className="row-actions" onClick={(e) => e.stopPropagation()}>
                   {canEdit && (j.status === 'active'
                     ? <button className="small ghost" disabled={busy} onClick={() => setStatus(j, 'paused')}>Pause</button>
                     : <button className="small" disabled={busy} onClick={() => setStatus(j, 'active')}>Start</button>)}
-                  {canEdit && <button className="small ghost" onClick={() => setEditing(j)}>Edit</button>}
+                  {canEdit && <button className="small ghost" onClick={() => setEditing(j)} aria-label={`Edit ${j.name}`}>Edit</button>}
                 </td>
               </tr>
             ))}</tbody>
           </table></div>
-        )}
+          )}
+        </>)}
       <p className={m.hint}>Emails use {'{{first_name}}'}, {'{{company}}'} and the Personalize tokens ({'{{offer_headline}}'} …). Texts only go to numbers that opted in to SMS. Starting a journey never pulls in people from before it started.</p>
       {editing && <Editor journey={editing} onClose={() => setEditing(null)} onDone={() => { setEditing(null); load(); }} />}
       {peek && <JourneyDrawer journey={peek} onClose={() => setPeek(null)} onChanged={load} />}

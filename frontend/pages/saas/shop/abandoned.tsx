@@ -3,7 +3,9 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
-import ShopNav, { amount } from '@/components/ShopNav';
+import shopCss from '@/styles/shop.module.css';
+import Stat from '@/components/ui/Stat';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -88,11 +90,15 @@ function AbandonedApp() {
       {data.is_demo && <p className="notice">This is the demo shop, so reminders are never sent.</p>}
       {!data.is_demo && !data.email_connected && <p className="notice">Email sending isn’t connected yet, so reminders wait until it is. <Link href="/saas/marketing/settings">See what’s needed</Link></p>}
 
+      <Attention clear="No cart is waiting for a reminder." items={[
+        !data.is_demo && !data.email_connected && s.open > 0 && { label: `${s.open} ${s.open === 1 ? 'cart is' : 'carts are'} waiting because email isn’t connected`, href: '/saas/marketing/settings', cta: 'Connect', tone: 'danger' },
+        (data.is_demo || data.email_connected) && s.open > 0 && { label: `${s.open} ${s.open === 1 ? 'cart' : 'carts'} worth ${amount(s.abandoned_value, cur)} will get a reminder`, onClick: () => setFilter('open'), cta: 'Show', tone: 'warn' }
+      ]} />
       <div className="stats">
-        <div className="card"><span className="muted small">Recovered revenue</span><strong>{amount(s.recovered_revenue, cur)}</strong><span className="muted small">{s.recovered} {s.recovered === 1 ? 'order' : 'orders'} after a reminder, last 90 days</span></div>
-        <div className="card"><span className="muted small">Recovery rate</span><strong>{s.emailed ? `${rate}%` : '-'}</strong><span className="muted small">of {s.emailed} reminders sent</span></div>
-        <div className="card"><span className="muted small">Clicked the link</span><strong>{s.clicked}</strong></div>
-        <div className="card"><span className="muted small">Left in carts</span><strong>{amount(s.abandoned_value, cur)}</strong><span className="muted small">{s.open} waiting for a reminder</span></div>
+        <Stat label="Recovered revenue" value={amount(s.recovered_revenue, cur)} tone={s.recovered > 0 ? 'good' : undefined} note={`${s.recovered} ${s.recovered === 1 ? 'order' : 'orders'} after a reminder, last 90 days`} />
+        <Stat label="Recovery rate" value={s.emailed ? `${rate}%` : '-'} note={`of ${s.emailed} reminders sent`} />
+        <Stat label="Clicked the link" value={s.clicked} />
+        <Stat label="Left in carts" value={amount(s.abandoned_value, cur)} tone={s.open > 0 ? 'warn' : undefined} note={`${s.open} waiting for a reminder`} />
       </div>
 
       <section className="card">
@@ -111,7 +117,7 @@ function AbandonedApp() {
           <EmptyState icon="cart" title="No saved carts yet" compact
             line="A cart is saved when a shopper types their email at checkout and ticks “Email me a link to my cart”." />
         ) : (
-          <div className="table-wrap">
+          <div className={`table-wrap ${shopCss.hide2} ${shopCss.hide5} ${shopCss.hide6}`}>
             <table>
               <thead><tr><th>Shopper</th><th>Cart</th><th className="num">Value</th><th>Status</th><th>Reminder</th><th>Last seen</th></tr></thead>
               <tbody>

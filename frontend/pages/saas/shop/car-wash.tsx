@@ -2,7 +2,9 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
-import ShopNav, { amount } from '@/components/ShopNav';
+import shopCss from '@/styles/shop.module.css';
+import Stat from '@/components/ui/Stat';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { toast } from '@/components/Toast';
 import { LoadState, MethodSelect, Tabs } from '@/components/SectorKit';
 import { rpc } from '@/lib/db';
@@ -29,10 +31,15 @@ function CarWashApp() {
       <div className="page-head"><div><h1>Car wash</h1><p className="muted">Add each car to the queue, move it through the bays, then take payment or use the customer&rsquo;s punch card or membership. Payments go to the same accounts as the register.</p></div></div>
       <LoadState error={error} data={data} reload={load} what="Car wash">
         {data && <>
+          <Attention clear="No car is waiting to be picked up." items={[
+            data.queue.filter((q: any) => q.status === 'ready').length > 0 && { label: `${data.queue.filter((q: any) => q.status === 'ready').length} ready for pickup, take payment`, onClick: () => setView('queue'), cta: 'Queue', tone: 'warn' },
+            data.queue.filter((q: any) => q.status === 'waiting').length > 3 && { label: `${data.queue.filter((q: any) => q.status === 'waiting').length} cars waiting for a bay`, onClick: () => setView('queue'), cta: 'Queue', tone: 'danger' },
+            data.packages.length === 0 && { label: 'No wash packages yet, so cars can’t be added', onClick: () => setView('setup'), cta: 'Add one', tone: 'danger' }
+          ]} />
           <div className="stats">
-            <div className="card"><span className="muted small">In the queue</span><strong>{data.queue.filter((q: any) => q.status !== 'paid').length}</strong></div>
-            <div className="card"><span className="muted small">Cars done today</span><strong>{data.today_cars}</strong></div>
-            <div className="card"><span className="muted small">Taken today (not on cards)</span><strong>{amount(data.today_takings, data.currency)}</strong></div>
+            <Stat label="In the queue" value={data.queue.filter((q: any) => q.status !== 'paid').length} />
+            <Stat label="Cars done today" value={data.today_cars} />
+            <Stat label="Taken today" value={amount(data.today_takings, data.currency)} note="Not counting cards and memberships" />
           </div>
           <Tabs panelId="car-wash-panel" label="Car wash" value={view} onChange={setView} tabs={[['queue', 'Queue board'], ['cards', 'Cards and memberships'], ['setup', 'Packages and plans']]} />
           <div role="tabpanel" id="car-wash-panel" aria-labelledby={`car-wash-panel-tab-${view}`}>
@@ -170,7 +177,7 @@ function Cards({ data, onDone }: { data: any; onDone: () => void }) {
       </section>
       <section className="card">
         {data.cards.length === 0 ? <EmptyState compact icon="inbox" title="No cards yet" /> : (
-          <div className="table-wrap"><table>
+          <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide4} ${shopCss.hide6}`}><table>
             <thead><tr><th>Code</th><th>Customer</th><th>Plan</th><th>Vehicle</th><th className="num">Washes left</th><th>Valid to</th><th /></tr></thead>
             <tbody>{data.cards.map((c: any) => <tr key={c.id}><td>{c.code}</td><td>{c.customer}<div className="muted small">{c.phone || ''}</div></td><td>{c.plan}</td><td>{c.plate || 'Any'}</td><td className="num">{c.kind === 'unlimited' ? 'Unlimited' : c.washes_left}</td><td>{c.valid_to}</td><td>{c.usable ? <span className="badge paid">Usable</span> : <span className="badge">Used up</span>}</td></tr>)}</tbody>
           </table></div>

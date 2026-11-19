@@ -7,6 +7,8 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import LandingView from '@/components/LandingView';
 import MarketingNav from '@/components/MarketingNav';
+import { BarChart } from '@/components/ui/DataViz';
+import ErrorNotice from '@/components/ErrorNotice';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { isUuid } from '@/lib/api';
@@ -154,8 +156,8 @@ function EditorApp() {
     } catch (err: any) { toast.error('Couldn’t delete it', { detail: err.message }); }
   });
 
-  if (error) return <div className="stack"><MarketingNav /><div className="card"><EmptyState icon="error" title="This page didn’t load" line={error} action={{ label: 'All landing pages', href: '/saas/marketing/pages' }} /></div></div>;
-  if (!detail || !form) return <div className="stack"><MarketingNav /><Skeleton height={36} width="40%" /><div className={m.editor}><Skeleton height={420} radius={12} /><Skeleton height={420} radius={12} /></div></div>;
+  if (error) return <div className="stack"><MarketingNav /><ErrorNotice title="This page didn’t load" message={error} onRetry={load} /><p className="small"><Link href="/saas/marketing/pages">All landing pages</Link></p></div>;
+  if (!detail || !form) return <div className="stack" aria-busy="true"><MarketingNav /><Skeleton height={36} width="40%" /><div className={m.editor}><Skeleton height={420} radius={12} /><Skeleton height={420} radius={12} /></div></div>;
 
   const live = detail.page.status === 'published';
   const blocks = form.blocks;
@@ -258,23 +260,42 @@ function EditorApp() {
             </div>
           </section>
 
+          {(() => {
+            // A source sending plenty of visitors and no sign-ups is worth a look.
+            const cold = detail.sources.filter((x) => x.visits >= 20 && x.leads === 0);
+            if (!cold.length && hasForm) return null;
+            return (
+              <section className="card" aria-labelledby="pd-next">
+                <h2 id="pd-next" className={m.title}>Needs your attention</h2>
+                <ul className={m.attention}>
+                  {!hasForm && <li><span><span className="badge warn">No form</span> This page has no sign-up form, so visitors can’t become leads.</span></li>}
+                  {cold.map((x) => <li key={x.source}><span><span className="badge warn">No sign-ups</span> {x.visits.toLocaleString()} visits from <strong>{x.source}</strong>, nobody signed up.</span></li>)}
+                </ul>
+              </section>
+            );
+          })()}
           <section className="card">
-            <h3 className={m.title}>Recent sign-ups</h3>
+            <h2 className={m.title}>Recent sign-ups</h2>
             {detail.leads.length === 0 ? <p className="muted" style={{ margin: 0 }}>No sign-ups yet. Share the page to get the first one.</p> : (
               <div className="table-wrap"><table>
-                <thead><tr><th>Lead</th><th>From</th><th>When</th></tr></thead>
+                <caption className="sr-only">Recent sign-ups</caption>
+                <thead><tr><th scope="col">Lead</th><th scope="col" className={m.hideSm}>From</th><th scope="col">When</th></tr></thead>
                 <tbody>{detail.leads.map((l) => (
                   <tr key={`${l.id}-${l.at}`}><td><Link href={`/saas/crm/lead/${l.id}`}><strong>{l.name}</strong></Link><div className="muted small">{l.email}</div></td>
-                    <td>{l.utm_source || 'direct'}{l.utm_campaign ? <div className="muted small">{l.utm_campaign}</div> : null}</td><td>{dateTimeText(l.at)}</td></tr>
+                    <td className={m.hideSm}>{l.utm_source || 'direct'}{l.utm_campaign ? <div className="muted small">{l.utm_campaign}</div> : null}</td><td>{dateTimeText(l.at)}</td></tr>
                 ))}</tbody>
               </table></div>
             )}
             {detail.sources.length > 0 && (
               <div style={{ marginTop: 'var(--s-3)' }}>
-                <h4 className="small muted" style={{ margin: '0 0 6px' }}>Where visitors came from</h4>
+                <h3 className="small muted" style={{ margin: '0 0 6px' }}>Where visitors came from</h3>
+                {detail.sources.length > 1 && <BarChart label="Visits by source" fmt={(n) => `${Math.round(n).toLocaleString()} visits`} axisFmt={(n) => Math.round(n).toLocaleString()}
+                  rows={detail.sources.slice(0, 8).map((x) => ({ key: x.source, label: x.source, value: x.visits }))}
+                  summary={<>Visits by source. Hover or use arrow keys; the table has sign-ups too.</>} />}
                 <div className="table-wrap"><table>
-                  <thead><tr><th>Source</th><th className="num">Visits</th><th className="num">Sign-ups</th></tr></thead>
-                  <tbody>{detail.sources.map((s) => <tr key={s.source}><td>{s.source}</td><td className="num">{s.visits}</td><td className="num">{s.leads}</td></tr>)}</tbody>
+                  <caption className="sr-only">Visits and sign-ups by source</caption>
+                  <thead><tr><th scope="col">Source</th><th scope="col" className="num">Visits</th><th scope="col" className="num">Sign-ups</th></tr></thead>
+                  <tbody>{detail.sources.map((s) => <tr key={s.source}><td>{s.source}</td><td className="num">{s.visits.toLocaleString()}</td><td className="num">{s.leads.toLocaleString()}</td></tr>)}</tbody>
                 </table></div>
               </div>
             )}

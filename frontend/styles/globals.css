@@ -508,6 +508,8 @@ a.card:active { transform: scale(0.995); }
 .subnav.groups { border-bottom: 0; padding-bottom: 4px; }
 .subnav.groups a { color: var(--text-2); font-weight: 500; }
 .subnav.groups a.active { background: var(--accent-soft); color: var(--link); font-weight: 600; box-shadow: none; }
+/* Keep the focus ring on the current link too (its own shadow would otherwise hide it) */
+.subnav a:focus-visible, .subnav a.active:focus-visible, .subnav.groups a.active:focus-visible { outline: none; box-shadow: var(--ring); }
 
 /* Tables: quiet header that sticks, soft row hover, room to breathe */
 .table-wrap { overflow-x: auto; }
@@ -709,8 +711,6 @@ th.num { text-align: right; }
 .social-image-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .social-thumb { max-width: 160px; max-height: 120px; border-radius: var(--r-md); border: 1px solid var(--border); object-fit: cover; }
 .social-actions { flex-wrap: wrap; }
-.social-meter { height: 8px; background: var(--sunken); border-radius: var(--r-full); overflow: hidden; }
-.social-meter span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
 @media (max-width: 640px) {
   .social-calendar { grid-template-columns: 1fr; }
   .social-weekday, .social-day.other { display: none; }

@@ -3,7 +3,9 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
-import ShopNav, { amount } from '@/components/ShopNav';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -34,6 +36,8 @@ function DiscountsApp() {
   const [products, setProducts] = useState<any[]>([]);
   const [currency, setCurrency] = useState<string | undefined>();
   const [error, setError] = useState('');
+  const [view, setView] = useState('');
+  const [find, setFindCode] = useState('');
   const [editing, setEditing] = useState<any>(null);
   const { busy, run } = useSubmit();
 
@@ -78,10 +82,19 @@ function DiscountsApp() {
   const used = rows.reduce((n, r) => n + Number(r.used || 0), 0);
   const saved = rows.reduce((n, r) => n + Number(r.saved || 0), 0);
 
+  const count = (k: string) => rows.filter((r) => !k || r.status === k).length;
+  const list = rows.filter((r) => (!view || r.status === view) && (!find.trim() || `${r.code} ${r.note || ''}`.toLowerCase().includes(find.trim().toLowerCase())));
+  const endingSoon = rows.filter((r) => r.status === 'live' && r.ends_at && new Date(r.ends_at).getTime() - Date.now() < 7 * 864e5);
+  const nearlyUsed = rows.filter((r) => r.status === 'live' && Number(r.usage_limit) > 0 && Number(r.used) / Number(r.usage_limit) >= 0.8);
   return (
     <div className="stack">
       <ShopNav />
       {head}
+      {rows.length > 0 && <Attention clear="No live code ends this week or is close to its limit." items={[
+        endingSoon.length > 0 && { label: `${endingSoon.length} live ${endingSoon.length === 1 ? 'code ends' : 'codes end'} within 7 days: ${endingSoon.slice(0, 3).map((r) => r.code).join(', ')}`, tone: 'warn' },
+        nearlyUsed.length > 0 && { label: `${nearlyUsed.length} ${nearlyUsed.length === 1 ? 'code is' : 'codes are'} at 80% or more of the usage limit`, tone: 'warn' },
+        rows.length > 0 && count('live') === 0 && { label: 'No code is live right now', tone: 'warn', onClick: canEdit ? () => setEditing({}) : undefined, cta: canEdit ? 'New code' : undefined }
+      ]} />}
       {rows.length === 0 ? (
         <div className="card">
           <EmptyState icon="paid" title="No discount codes yet" line="Make a code like SUMMER10 for 10% off, a fixed amount off, or free shipping."
@@ -90,16 +103,24 @@ function DiscountsApp() {
       ) : (
         <>
           <div className="stats">
-            <div className="card"><span className="muted small">Live codes</span><strong>{live}</strong></div>
-            <div className="card"><span className="muted small">Times used</span><strong>{used}</strong></div>
-            <div className="card"><span className="muted small">Shoppers saved</span><strong>{amount(saved, currency)}</strong></div>
+            <Stat label="Live codes" value={live} />
+            <Stat label="Times used" value={used} />
+            <Stat label="Shoppers saved" value={amount(saved, currency)} />
           </div>
           <div className="card">
-            <div className="table-wrap">
+            <div className={s.filterBar}>
+              <div className={s.segScroll}>
+                <Segmented label="Status" value={view} onChange={setView}
+                  options={[{ value: '', label: `All (${count('')})` }, ...Object.entries(STATUS).filter(([k]) => count(k) > 0).map(([value, [, label]]) => ({ value, label: `${label} (${count(value)})` }))]} />
+              </div>
+              <input type="search" value={find} onChange={(e) => setFindCode(e.target.value)} placeholder="Find a code" aria-label="Find a code" />
+            </div>
+            {list.length === 0 && <EmptyState compact icon="search" title="No codes match" action={{ label: 'Clear filters', onClick: () => { setView(''); setFindCode(''); } }} />}
+            <div className={`table-wrap ${s.hide3} ${s.hide4} ${s.hide5}`} hidden={list.length === 0}>
               <table>
                 <thead><tr><th>Code</th><th>Gives</th><th>Rules</th><th>Dates</th><th className="num">Used</th><th>Status</th>{canEdit && <th />}</tr></thead>
                 <tbody>
-                  {rows.map((row) => {
+                  {list.map((row) => {
                     const [tone, label] = STATUS[row.status] || ['', row.status];
                     const rules = [
                       row.min_subtotal ? `Orders of ${amount(row.min_subtotal, currency)} or more` : '',

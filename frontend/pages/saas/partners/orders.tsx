@@ -7,7 +7,9 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
-import { Badge, Failed, Loading, PartnersPage, Stat, StripeNote, cash, useData } from '@/components/PartnersKit';
+import { Attention, Badge, Failed, FilterBar, Loading, PartnersPage, Stat, StripeNote, cash, matches, useData, useQueryFilter } from '@/components/PartnersKit';
+import { BarChart } from '@/components/ui/DataViz';
+import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
 import { formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -28,6 +30,8 @@ function OrdersApp() {
   const [open, setOpen] = useState<string | null>(null);
   const [peek, setPeek] = useState<any>(null);
   const { busy, run } = useSubmit();
+  const [status, setStatus] = useQueryFilter<'all' | 'paid' | 'refunded'>('status', ['all', 'paid', 'refunded'], 'all');
+  const [search, setSearch] = useState('');
 
   const line = 'Orders from buyers, split per seller, with your fee and what each seller is owed.';
   if (error) return <PartnersPage title="Marketplace orders" line={line}><Failed what="Orders" error={error} retry={load} /></PartnersPage>;
@@ -36,6 +40,13 @@ function OrdersApp() {
   const live = data.listings.filter((l: any) => l.status === 'live' && l.seller_status === 'active');
   const paid = data.orders.filter((o: any) => o.status === 'paid');
   const owed = data.sellers.reduce((sum: number, x: any) => sum + Number(x.balance), 0);
+  const orders: any[] = data.orders.filter((o: any) => (status === 'all' || o.status === status) && matches(search, o.number, o.buyer_name, o.buyer_email, ...(o.split || []).map((g: any) => g.seller)));
+  const clear = () => { setStatus('all'); setSearch(''); };
+  const owedTo = data.sellers.filter((x: any) => Number(x.balance) > 0);
+  const draftPayouts = data.payouts.filter((p: any) => p.status === 'billed' && p.bill_status && p.bill_status !== 'paid');
+  // Sales by seller, so the biggest earners (and the biggest payouts coming) are plain to see
+  const bySeller = data.sellers.map((x: any) => ({ key: x.id, label: x.name, value: Number(x.gmv) || 0 })).filter((r: any) => r.value > 0)
+    .sort((a: any, b: any) => b.value - a.value).slice(0, 8);
 
   const actions = (
     <>
@@ -67,6 +78,11 @@ function OrdersApp() {
 
   return (
     <PartnersPage title="Marketplace orders" line={line} actions={actions}>
+      <Attention clear="Every seller is paid up and every payout bill is paid."
+        items={[
+          ...(owed > 0 ? [{ key: 'owed', badge: 'Payout due', tone: 'due', text: <>{cash(owed, cur)} is owed to {owedTo.length} {owedTo.length === 1 ? 'seller' : 'sellers'} and isn’t on a payout yet.</>, action: manager ? 'Run payouts' : undefined, onClick: () => setPaying(true) }] : []),
+          ...(draftPayouts.length ? [{ key: 'bills', badge: 'Bill unpaid', tone: 'unpaid', text: <>{draftPayouts.length} payout {draftPayouts.length === 1 ? 'bill is' : 'bills are'} waiting to be paid in Accounting.</>, action: 'Open bills', href: '/saas/accounting/bills' }] : [])
+        ]} />
       <div className="stats">
         <Stat label="Sales (GMV)" value={cash(paid.reduce((sum: number, o: any) => sum + Number(o.total), 0), cur)} note={`${paid.length} paid ${paid.length === 1 ? 'order' : 'orders'}`} />
         <Stat label="Your fees" value={cash(paid.reduce((sum: number, o: any) => sum + Number(o.fees), 0), cur)} note="Kept from each sale" tone="good" />
@@ -76,29 +92,47 @@ function OrdersApp() {
 
       <StripeNote />
 
+      {bySeller.length > 1 && (
+        <div className={`card ${s.chartCard}`}>
+          <div className={s.cardHead} style={{ margin: 0 }}><h2>Sales by seller</h2></div>
+          <BarChart label="Sales by seller" rows={bySeller} fmt={(n) => cash(n, cur)}
+            summary={<>Biggest seller: <b>{bySeller[0].label}</b>, {cash(bySeller[0].value, cur)}. The Sellers page lists every seller’s sales.</>} />
+        </div>
+      )}
+
       <div className="card">
         <div className={s.cardHead}><h2>Orders</h2></div>
+        {data.orders.length > 0 && (
+          <div style={{ marginBottom: 'var(--s-3)' }}>
+            <FilterBar search={search} onSearch={setSearch} placeholder="Order, buyer or seller" active={status !== 'all' || !!search} onClear={clear} shown={orders.length} noun={['order', 'orders']}>
+              <Segmented label="Status" value={status} onChange={setStatus}
+                options={(['all', 'paid', 'refunded'] as const).map((st) => ({ value: st, label: `${st === 'all' ? 'All' : st[0].toUpperCase() + st.slice(1)} · ${data.orders.filter((o: any) => st === 'all' || o.status === st).length}` }))} />
+            </FilterBar>
+          </div>
+        )}
         {data.orders.length === 0 ? (
           <EmptyState compact icon="invoice" title="No orders yet" line={live.length ? 'Record an order when a buyer pays. It is split between the sellers on it.' : 'Add an active seller with a live listing first, on Sellers.'}
             action={canEdit && live.length ? { label: 'Record order', onClick: () => setAdding(true) } : { label: 'Go to sellers', href: '/saas/partners/sellers' }} />
+        ) : orders.length === 0 ? (
+          <EmptyState compact icon="search" title="No orders match" line="Try another buyer, seller or status." action={{ label: 'Clear filters', onClick: clear }} />
         ) : (
-          <div className="table-wrap">
+          <div className={`table-wrap ${s.touch}`}>
             <table>
-              <thead><tr><th>Order</th><th>Buyer</th><th>Sellers</th><th className="num">Total</th><th className="num">Fees</th><th>Status</th><th /></tr></thead>
+              <thead><tr><th>Order</th><th>Buyer</th><th className={s.hideSm}>Sellers</th><th className="num">Total</th><th className={`num ${s.hideSm}`}>Fees</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
-                {data.orders.map((o: any) => (
+                {orders.map((o: any) => (
                   <Fragment key={o.id}>
                     <tr>
                       <td><strong>{o.number}</strong><div className={s.sub}>{formatDate(o.order_date)}</div></td>
                       <td>{o.buyer_name}{o.buyer_email && <div className={s.sub}>{o.buyer_email}</div>}</td>
-                      <td>
+                      <td className={s.hideSm}>
                         {(o.split || []).map((g: any) => g.seller).join(', ')}
-                        <div><button type="button" className="link small" onClick={() => setOpen(open === o.id ? null : o.id)}>{open === o.id ? 'Hide split' : 'See split'}</button></div>
+                        <div><button type="button" className="link small" aria-expanded={open === o.id} onClick={() => setOpen(open === o.id ? null : o.id)}>{open === o.id ? 'Hide split' : 'See split'}</button></div>
                       </td>
                       <td className="num">{cash(o.total, o.currency)}</td>
-                      <td className="num">{cash(o.fees, o.currency)}</td>
+                      <td className={`num ${s.hideSm}`}>{cash(o.fees, o.currency)}</td>
                       <td><Badge status={o.status} />{o.paid_out && <div className={s.sub}>Paid out</div>}</td>
-                      <td>{canEdit && o.status === 'paid' && !o.paid_out && <button className="small ghost" onClick={() => refund(o)} disabled={busy}>Refund</button>}</td>
+                      <td>{canEdit && o.status === 'paid' && !o.paid_out && <button className="small ghost danger" onClick={() => refund(o)} disabled={busy} aria-label={`Refund ${o.number}`}>Refund</button>}</td>
                     </tr>
                     {open === o.id && (
                       <tr>

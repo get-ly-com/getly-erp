@@ -127,8 +127,8 @@ export function Bars({ rows, max }: { rows: Bar[]; max?: number }) {
         const width = part > 0 ? Math.max(part * 100, 1.5) : 0;
         return (
           <li key={row.key} className={styles.barRow}>
-            <span className={styles.barLabel} title={row.title}>{row.label}</span>
-            <svg className={styles.barSvg} role="img" aria-label={row.title || String(row.key)}>
+            <span className={styles.barLabel} title={row.title}>{row.label}{row.title && <span className="sr-only">: {row.title}</span>}</span>
+            <svg className={styles.barSvg} aria-hidden="true">
               <title>{row.title}</title>
               <rect className={styles.barTrack} x="0" y="2" width="100%" height="8" rx="4" />
               {width > 0 && <rect className={`${styles.barFill} ${row.tone ? styles[row.tone] : ''}`} x="0" y="2" width={`${width}%`} height="8" rx="4" />}
@@ -431,7 +431,7 @@ export function RecordDrawer({ kind, record, onClose, onChanged, ownerName, tags
                     <strong>{next.subject}</strong>
                     <span className={dueState(next) === 'overdue' ? 'late small' : 'muted small'}>{kindName(next.kind)} · {dueLabel(next)}</span>
                   </div>
-                  <button type="button" className="small" disabled={busy === next.id} onClick={() => tick(next)}>
+                  <button type="button" className="small" disabled={busy === next.id} aria-busy={busy === next.id || undefined} aria-label={`Mark "${next.subject}" as done`} onClick={() => tick(next)}>
                     <Icon name="check" size={14} />Done
                   </button>
                 </div>

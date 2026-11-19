@@ -9,6 +9,8 @@ import MarketingNav from '@/components/MarketingNav';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import Segmented from '@/components/ui/Segmented';
+import Stat from '@/components/ui/Stat';
 import { CAMPAIGN_STATUS, WhatsAppTabs, money, useSendWhileOpen, whenText } from '@/components/WhatsAppParts';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -30,6 +32,11 @@ export type Overview = {
 };
 type Audience = { with_phone: number; opted_in: number; not_opted_in: number; rate: number | null; currency: string; estimate: number | null };
 
+type View = 'all' | 'draft' | 'sending' | 'done';
+const VIEWS: View[] = ['all', 'draft', 'sending', 'done'];
+const VIEW_NAMES: Record<View, string> = { all: 'All', draft: 'Drafts', sending: 'Sending', done: 'Sent' };
+const inView = (c: Campaign, v: View) => v === 'all' || (v === 'draft' ? c.status === 'draft' : v === 'sending' ? c.queued > 0 : c.status !== 'draft' && c.queued === 0);
+
 function CampaignsApp() {
   const router = useRouter();
   const account = useAccount();
@@ -37,6 +44,9 @@ function CampaignsApp() {
   const [data, setData] = useState<Overview | null>(null);
   const [error, setError] = useState('');
   const [open, setOpen] = useState(false);
+  const [q, setQ] = useState('');
+  const view: View = VIEWS.includes(router.query.status as View) ? (router.query.status as View) : 'all';
+  const setView = (v: View) => router.replace({ pathname: router.pathname, query: v === 'all' ? {} : { status: v } }, undefined, { shallow: true, scroll: false });
 
   const load = useCallback(async () => {
     try { setData(await rpc<Overview>('marketing', 'wa_overview')); setError(''); } catch (err: any) { setError(err.message); }
@@ -50,11 +60,18 @@ function CampaignsApp() {
     </PageHead>
   );
   const top = <><MarketingNav /><WhatsAppTabs />{head}</>;
-  if (error) return <div className="stack">{top}<div className="card"><EmptyState icon="error" title="WhatsApp campaigns didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
-  if (!data) return <div className="stack">{top}<SkeletonStats count={4} /><SkeletonTable rows={4} columns={6} /></div>;
+  if (error) return <div className="stack">{top}<ErrorNotice title="WhatsApp campaigns didn’t load" message={error} onRetry={load} /></div>;
+  if (!data) return <div className="stack" aria-busy="true">{top}<SkeletonStats count={4} /><SkeletonTable rows={4} columns={6} /></div>;
 
   const totals = data.campaigns.reduce((a, c) => ({ sent: a.sent + c.sent, delivered: a.delivered + c.delivered, read: a.read + c.read }), { sent: 0, delivered: 0, read: 0 });
   const live = data.connection.mode === 'live';
+  const term = q.trim().toLowerCase();
+  const matches = data.campaigns.filter((c) => !term || `${c.name} ${c.template}`.toLowerCase().includes(term));
+  const shown = matches.filter((c) => inView(c, view));
+  const clear = () => { setQ(''); setView('all'); };
+  // Campaigns where a noticeable share didn't go out are the ones to look at first.
+  const failing = data.campaigns.filter((c) => c.total > 0 && (c.failed + c.skipped) / c.total >= 0.1);
+  const pctOf = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
 
   return (
     <div className="stack">
@@ -63,11 +80,28 @@ function CampaignsApp() {
         <p className="notice">Test mode: campaigns are simulated and nobody gets a message. <Link href="/saas/marketing/whatsapp/settings">Connect WhatsApp</Link> to send for real.</p>
       )}
       <div className="stats">
-        <Link href="/saas/marketing/whatsapp/consent" className="card stat-link"><div className="stat-label">Opted in</div><div className="stat-value">{data.consent.opted_in}</div><span className="muted">{data.consent.opted_out} opted out</span></Link>
-        <div className="card"><div className="stat-label">Sent</div><div className="stat-value">{totals.sent}</div><span className="muted">All campaigns</span></div>
-        <div className="card"><div className="stat-label">Delivered</div><div className="stat-value">{totals.delivered}</div><span className="muted">{totals.sent ? Math.round((totals.delivered / totals.sent) * 100) : 0}% of sent</span></div>
-        <div className="card"><div className="stat-label">Read</div><div className="stat-value">{totals.read}</div><span className="muted">{totals.delivered ? Math.round((totals.read / totals.delivered) * 100) : 0}% of delivered</span></div>
+        <Stat label="Read" value={`${pctOf(totals.read, totals.delivered)}%`} note={`${totals.read.toLocaleString()} of ${totals.delivered.toLocaleString()} delivered`} />
+        <Stat label="Delivered" value={`${pctOf(totals.delivered, totals.sent)}%`} note={`${totals.delivered.toLocaleString()} of ${totals.sent.toLocaleString()} sent`}
+          tone={totals.sent ? (totals.delivered / totals.sent < 0.9 ? 'warn' : 'good') : undefined} />
+        <Stat label="Sent" value={totals.sent.toLocaleString()} note="All campaigns" />
+        <Stat label="Opted in" value={data.consent.opted_in.toLocaleString()} note={`${data.consent.opted_out.toLocaleString()} opted out`} href="/saas/marketing/whatsapp/consent" />
       </div>
+
+      {(failing.length > 0 || (data.consent.unknown > 0 && canEdit)) && (
+        <section className="card" aria-labelledby="wa-next">
+          <h2 id="wa-next" className={m.title}>Needs your attention</h2>
+          <ul className={m.attention}>
+            {failing.map((c) => (
+              <li key={c.id}><span><span className="badge warn">Not delivered</span> <strong>{c.name}</strong>: {(c.failed + c.skipped).toLocaleString()} of {c.total.toLocaleString()} didn’t go out.</span>
+                <Link className="button ghost" href={`/saas/marketing/whatsapp/${c.id}`}>See why<span className="sr-only">: {c.name}</span></Link></li>
+            ))}
+            {data.consent.unknown > 0 && canEdit && (
+              <li><span>{data.consent.unknown.toLocaleString()} numbers haven’t said yes or no yet, so they can’t get marketing messages.</span>
+                <Link className="button ghost" href="/saas/marketing/whatsapp/consent">Review consent</Link></li>
+            )}
+          </ul>
+        </section>
+      )}
 
       {data.campaigns.length === 0 ? (
         <div className="card">
@@ -75,30 +109,41 @@ function CampaignsApp() {
             line={data.templates.length ? 'Pick a template and a CRM tag or list, check the cost, and send.' : 'Start by adding the template you created in WhatsApp Manager.'}
             action={canEdit ? (data.templates.length ? { label: 'New campaign', onClick: () => setOpen(true) } : { label: 'Add a template', onClick: () => router.push('/saas/marketing/whatsapp/templates') }) : undefined} />
         </div>
-      ) : (
+      ) : (<>
+        <div className={m.toolbar}>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or template" aria-label="Search WhatsApp campaigns" />
+          <Segmented label="Filter campaigns by status" value={view} onChange={setView}
+            options={VIEWS.map((v) => ({ value: v, label: `${VIEW_NAMES[v]} ${matches.filter((c) => inView(c, v)).length}` }))} />
+        </div>
+        <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'campaign' : 'campaigns'} shown</p>
+        {shown.length === 0 ? (
+          <div className="card"><EmptyState compact icon="social" title="No campaigns match" line="Nothing fits this search and status." action={{ label: 'Clear filters', onClick: clear }} /></div>
+        ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Campaign</th><th>Status</th><th>Launched</th><th className="num">People</th><th className="num">Delivered</th><th className="num">Read</th><th className="num">Failed</th></tr></thead>
+            <caption className="sr-only">WhatsApp campaigns</caption>
+            <thead><tr><th scope="col">Campaign</th><th scope="col">Status</th><th scope="col" className={m.hideSm}>Launched</th><th scope="col" className={`num ${m.hideSm}`}>People</th><th scope="col" className={`num ${m.hideSm}`}>Delivered</th><th scope="col" className="num">Read</th><th scope="col" className="num">Failed</th></tr></thead>
             <tbody>
-              {data.campaigns.map((c) => {
+              {shown.map((c) => {
                 const st = CAMPAIGN_STATUS[c.status] || CAMPAIGN_STATUS.draft;
                 return (
-                  <tr key={c.id} onClick={() => router.push(`/saas/marketing/whatsapp/${c.id}`)} style={{ cursor: 'pointer' }}>
+                  <tr key={c.id} onClick={() => router.push(`/saas/marketing/whatsapp/${c.id}`)} className={m.rowLink}>
                     <td className="wrap"><Link href={`/saas/marketing/whatsapp/${c.id}`} onClick={(e) => e.stopPropagation()}><strong>{c.name}</strong></Link>
                       <div className="muted small">{c.template}{c.mode === 'test' ? ' · simulated' : ''}</div></td>
                     <td><span className={`badge ${st.badge}`}>{st.label}</span>{c.queued > 0 && <div className="muted small">{c.queued} waiting</div>}</td>
-                    <td>{whenText(c.launched_at)}</td>
-                    <td className="num">{c.total || '-'}</td>
-                    <td className="num">{c.delivered}</td>
+                    <td className={m.hideSm}>{whenText(c.launched_at)}</td>
+                    <td className={`num ${m.hideSm}`}>{c.total ? c.total.toLocaleString() : '-'}</td>
+                    <td className={`num ${m.hideSm}`}>{c.delivered.toLocaleString()}</td>
                     <td className="num">{c.read}</td>
-                    <td className="num">{c.failed + c.skipped || '-'}</td>
+                    <td className="num">{c.failed + c.skipped ? <span style={{ color: 'var(--warn)' }}><strong>{(c.failed + c.skipped).toLocaleString()}</strong></span> : '-'}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </div>
-      )}
+        )}
+      </>)}
       {open && <NewCampaign data={data} onClose={() => setOpen(false)} onCreated={(id) => router.push(`/saas/marketing/whatsapp/${id}`)} />}
     </div>
   );
@@ -183,10 +228,10 @@ function NewCampaign({ data, onClose, onCreated }: { data: Overview; onClose: ()
             </div>
           )}
         </fieldset>
-        {problem && <ErrorNotice message={problem} />}
+        {problem && <div role="alert"><ErrorNotice message={problem} /></div>}
         <div className="form-actions">
           <button type="button" onClick={onClose}>Cancel</button>
-          <button className="primary" disabled={busy || !audience || !templateId}>Save draft</button>
+          <button className="primary" disabled={busy || !audience || !templateId} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Save draft'}</button>
         </div>
       </form>
     </Modal>

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import { Attention } from '@/components/ShopNav';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -110,7 +112,7 @@ function LabelsApp() {
       {count > 0 && <button type="button" className="primary" onClick={print}>Print {count} label{count === 1 ? '' : 's'}</button>}
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Items didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Items didn’t load" message={error} onRetry={load} /></div>;
   if (!items) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={6} columns={4} /></div>;
 
   const sample = chosen[0] || rows[0];
@@ -119,6 +121,10 @@ function LabelsApp() {
     <div className="stack">
       <ShopNav />
       {head}
+      <Attention clear="Every item has a price and a barcode." items={[
+        (() => { const n = (items || []).filter((i) => !(Number(i.price) > 0)).length; return n > 0 && { label: `${n} ${n === 1 ? 'item has' : 'items have'} no price, so the label would be blank`, href: '/saas/shop/products', cta: 'Fix', tone: 'danger' as const }; })(),
+        (() => { const n = (items || []).filter((i) => !i.barcode).length; return n > 0 && { label: `${n} ${n === 1 ? 'item has' : 'items have'} no barcode, so the register can’t scan it`, href: '/saas/inventory', cta: 'Add', tone: 'warn' as const }; })()
+      ]} />
       <section className="card">
         <div className={s.title}>
           <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Find items" aria-label="Find items" style={{ maxWidth: 280 }} />
@@ -129,7 +135,7 @@ function LabelsApp() {
           </span>
         </div>
         {sample && sl && (
-          <div aria-label="Label preview" style={{ border: '1px dashed var(--border-strong)', borderRadius: 6, padding: 10, maxWidth: 300, margin: '0 0 12px', background: '#fff', color: '#000' }}>
+          <div aria-label="Label preview" style={{ border: '1px dashed var(--border-strong)', borderRadius: 6, padding: 10, maxWidth: 300, margin: '0 0 12px', background: 'var(--surface)', color: 'var(--text)' }}>
             <div style={{ fontWeight: 600 }}>{sample.name}</div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 8 }}>
               <div style={{ fontSize: 24, fontWeight: 800, lineHeight: 1 }}>{sl.price}<div style={{ fontSize: 11, fontWeight: 400 }}>{sl.per}</div></div>
@@ -138,7 +144,7 @@ function LabelsApp() {
             {sl.unit && <div style={{ fontSize: 11 }}>{sl.unit}</div>}
           </div>
         )}
-        <div className="table-wrap"><table>
+        <div className={`table-wrap ${s.hide2} ${s.hide4}`}><table>
           <thead><tr><th>Item</th><th>Barcode</th><th className="num">Price</th><th>Unit price</th><th className="num">Labels</th></tr></thead>
           <tbody>{rows.map((i) => {
             const l = labelFor(i);

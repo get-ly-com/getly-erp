@@ -3,7 +3,10 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
-import ShopNav, { amount } from '@/components/ShopNav';
+import shopCss from '@/styles/shop.module.css';
+import ErrorNotice from '@/components/ErrorNotice';
+import { BarChart } from '@/components/ui/DataViz';
+import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -43,16 +46,32 @@ function FoodCostApp() {
       {canEdit && data && <button type="button" className="primary" onClick={() => setEditing({})}>Set up a dish</button>}
     </div>
   );
-  if (error) return <div className="stack"><ShopNav />{head}<div className="card"><EmptyState icon="error" title="Food cost didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
+  if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Food cost didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><ShopNav />{head}<SkeletonStats count={3} /><SkeletonTable rows={5} columns={6} /></div>;
 
   const costed = data.items.filter((i: any) => i.food_cost_pct != null && i.has_recipe);
   const avg = costed.length ? costed.reduce((sum: number, i: any) => sum + Number(i.food_cost_pct), 0) / costed.length : null;
 
+  const high = costed.filter((i: any) => Number(i.food_cost_pct) > 35);
+  const noRecipe = data.items.filter((i: any) => !i.has_recipe).length;
+  const ranked = [...costed].sort((a: any, b: any) => Number(b.food_cost_pct) - Number(a.food_cost_pct)).slice(0, 12);
+  const pct = (n: number) => `${n.toFixed(1)}%`;
   return (
     <div className="stack">
       <ShopNav />
       {head}
+      <Attention clear="Every dish with a recipe is at or under 35% food cost." items={[
+        high.length > 0 && { label: `${high.length} ${high.length === 1 ? 'dish costs' : 'dishes cost'} over 35% of its price: ${high.slice(0, 3).map((i: any) => i.name).join(', ')}${high.length > 3 ? '…' : ''}`, tone: 'danger', cta: canEdit ? 'Reprice' : undefined, onClick: canEdit ? () => setEditing(high[0]) : undefined },
+        noRecipe > 0 && { label: `${noRecipe} ${noRecipe === 1 ? 'dish has' : 'dishes have'} no recipe, so the cost is unknown`, href: '/saas/manufacturing', cta: 'Add recipes', tone: 'warn' }
+      ]} />
+      {ranked.length > 0 && (
+        <section className="card" aria-label="Food cost by dish">
+          <h2 className={shopCss.title}>Food cost by dish <span className="muted small">Highest first, 35% is the usual ceiling</span></h2>
+          <BarChart label="Food cost as a percent of price, by dish" fmt={pct} axisFmt={(n) => `${Math.round(n)}%`}
+            rows={ranked.map((i: any) => ({ key: i.id, label: i.name, value: Number(i.food_cost_pct) }))}
+            summary={<>Average <b>{avg == null ? '—' : pct(avg)}</b> across {costed.length} {costed.length === 1 ? 'dish' : 'dishes'}</>} />
+        </section>
+      )}
       <div className="stats">
         <div className="card"><div className="stat-label">Average food cost</div><div className="stat-value">{avg == null ? '—' : `${avg.toFixed(1)}%`}</div><span className="muted">Of the menu price, dishes with a recipe</span></div>
         <div className="card"><div className="stat-label">Tips, last 30 days</div><div className="stat-value">{amount(Number(tips?.cash || 0) + Number(tips?.card || 0), cur)}</div><span className="muted">{amount(tips?.cash, cur)} cash · {amount(tips?.card, cur)} card · not sales</span></div>
@@ -64,7 +83,7 @@ function FoodCostApp() {
         {data.items.length === 0
           ? <EmptyState compact title="No dishes set up yet" line="Set up a dish to pick its kitchen station and whether it is cooked to order. Add its recipe in Manufacturing as a bill of materials." action={canEdit ? { label: 'Set up a dish', onClick: () => setEditing({}) } : undefined} />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${shopCss.hide2} ${shopCss.hide3} ${shopCss.hide5}`}>
               <table>
                 <thead><tr><th>Dish</th><th>Station</th><th>Cooked to order</th><th className="num">Price</th><th className="num">Food cost</th><th className="num">Food cost %</th><th className="num">Sold, 30 days</th></tr></thead>
                 <tbody>
@@ -90,7 +109,7 @@ function FoodCostApp() {
         {data.usage.length === 0
           ? <EmptyState compact title="No ingredients used yet" line="Each sale of a dish cooked to order shows here with what came out of stock." />
           : (
-            <div className="table-wrap">
+            <div className={`table-wrap ${shopCss.hide2} ${shopCss.hide4} ${shopCss.hide6}`}>
               <table>
                 <thead><tr><th>When</th><th>Sale</th><th>Dish</th><th>Ingredient</th><th className="num">Used</th><th className="num">Taken from stock</th><th className="num">Cost</th></tr></thead>
                 <tbody>
@@ -115,7 +134,7 @@ function FoodCostApp() {
       <section className="card">
         <h3 style={{ marginTop: 0 }}>Tips, last 30 days</h3>
         {!tips?.tips?.length ? <EmptyState compact title="No tips yet" line="Tips added when a bill is paid show here, apart from sales." /> : (
-          <div className="table-wrap">
+          <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide4}`}>
             <table>
               <thead><tr><th>When</th><th>Bill</th><th>Sale</th><th>Paid by</th><th className="num">Tip</th></tr></thead>
               <tbody>

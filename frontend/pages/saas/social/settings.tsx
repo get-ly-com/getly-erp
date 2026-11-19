@@ -7,6 +7,7 @@ import { toast } from '@/components/Toast';
 import { fileSize } from '@/components/SocialForms';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { CompareBars } from '@/components/ui/DataViz';
 
 export default function SocialSettings() {
   return <AppShell><Settings /></AppShell>;
@@ -65,16 +66,22 @@ function Settings() {
     });
   };
 
-  if (!overview) return <div className="stack"><SocialNav />{error ? <ErrorNotice message={error} onRetry={() => load()} /> : <div className="stack" aria-busy="true"><Skeleton width={200} height={28} /><div className="card"><Skeleton width="40%" height={18} /><Skeleton height={80} style={{ marginTop: 12 }} /></div></div>}</div>;
+  if (!overview) return <div className="stack"><SocialNav />{error ? <ErrorNotice message={error} onRetry={() => load()} /> : <div className="stack" role="status" aria-busy="true" aria-label="Loading settings"><Skeleton width={200} height={28} /><div className="card"><Skeleton width="40%" height={18} /><Skeleton height={80} style={{ marginTop: 12 }} /></div></div>}</div>;
 
   const list = zones();
   const used = Number(overview.space_used || 0);
   const limit = Number(overview.space_limit || 1);
+  const pct = Math.min(100, (used / limit) * 100);
+  const changed = form.require_approval !== overview.require_approval || form.timezone !== overview.timezone;
 
   return (
     <div className="stack">
       <SocialNav />
       <div className="page-head"><div><h1>Social settings</h1><p className="muted">How posts get approved, and how much image space you have.</p></div></div>
+      <p style={{ margin: 0, fontSize: 'var(--text-lg)' }}>
+        Approval is <strong>{overview.require_approval ? 'on' : 'off'}</strong>, alerts use <strong>{overview.timezone}</strong> time, and image space is <strong>{Math.round(pct)}% used</strong>.
+        {pct >= 80 && ' Free some space soon: delete images from old posts.'}
+      </p>
 
       <form className="card" onSubmit={submit}>
         <h2>Approval and time zone</h2>
@@ -97,7 +104,7 @@ function Settings() {
         {error && <ErrorNotice message={error} />}
         {notice && <p className="notice">{notice}</p>}
         {overview.is_manager ? (
-          <div className="form-actions"><button disabled={busy} className="primary" type="submit">Save</button></div>
+          <div className="form-actions"><button disabled={busy || !changed} aria-busy={busy || undefined} className="primary" type="submit">{busy ? 'Saving…' : changed ? 'Save' : 'Saved'}</button></div>
         ) : (
           <p className="muted">Only owners and admins can change these settings.</p>
         )}
@@ -106,7 +113,8 @@ function Settings() {
       <div className="card">
         <h2>Image space</h2>
         <p>{fileSize(used)} of {fileSize(limit)} used ({Math.min(100, Math.round((used / limit) * 100))}%).</p>
-        <div className="social-meter"><span style={{ width: `${Math.min(100, (used / limit) * 100)}%` }} /></div>
+        <CompareBars rows={[{ label: 'Image space used', pct, tone: pct >= 90 ? 'danger' : pct >= 80 ? 'warn' : 'good' }]}
+          note={pct >= 80 ? 'Running low. Remove images from posts that already went out to free space.' : undefined} />
         <p className="muted">Each company has 100 MB for post images. Removing an image from a post, or deleting the post, frees its space.</p>
       </div>
 
