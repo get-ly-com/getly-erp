@@ -10,6 +10,7 @@ import SubscriptionsNav from '@/components/SubscriptionsNav';
 import { money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import s from '@/styles/subscriptions.module.css';
+import Segmented from '@/components/ui/Segmented';
 
 export default function Rentals() {
   return <AppShell><RentalsApp /></AppShell>;
@@ -34,6 +35,7 @@ function RentalsApp() {
   const [from, setFrom] = useState(today());
   const [view, setView] = useState<'board' | 'list'>('board');
   const [show, setShow] = useState('open');
+  const [q, setQ] = useState('');
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -73,7 +75,7 @@ function RentalsApp() {
     if (show === 'out') return ['picked_up', 'late'].includes(row.status);
     if (show === 'all') return true;
     return row.status === show;
-  }).sort((a, b) => (OPEN.includes(a.status) ? a.pickup_at.localeCompare(b.pickup_at) : b.pickup_at.localeCompare(a.pickup_at))), [orders, show]);
+  }).filter((row) => !q.trim() || `${row.number} ${row.customer_name} ${(row.lines || []).map((line: any) => line.name).join(' ')}`.toLowerCase().includes(q.trim().toLowerCase())).sort((a, b) => (OPEN.includes(a.status) ? a.pickup_at.localeCompare(b.pickup_at) : b.pickup_at.localeCompare(a.pickup_at))), [orders, show, q]);
 
   const out = (orders || []).filter((row) => ['picked_up', 'late'].includes(row.status));
   const late = out.filter((row) => row.status === 'late');
@@ -122,10 +124,7 @@ function RentalsApp() {
       )}
 
       <div className={s.toolbar}>
-        <div className={s.segmented} role="group" aria-label="View">
-          <button type="button" aria-pressed={view === 'board'} onClick={() => setView('board')}><Icon name="scheduler" size={14} /> Availability</button>
-          <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}><Icon name="menu" size={14} /> Bookings</button>
-        </div>
+        <Segmented label="View" size="sm" value={view} onChange={setView} options={[{ value: 'board', label: 'Availability' }, { value: 'list', label: 'Bookings' }]} />
         {view === 'board' ? (
           <div className={s.heroActions} style={{ marginLeft: 'auto' }}>
             <button type="button" className="small" aria-label="Previous two weeks" onClick={() => setFrom(addDays(from, -DAYS))}><Icon name="chevron-left" size={14} /></button>
@@ -133,9 +132,10 @@ function RentalsApp() {
             <button type="button" className="small" aria-label="Next two weeks" onClick={() => setFrom(addDays(from, DAYS))}><Icon name="chevron-right" size={14} /></button>
           </div>
         ) : (
-          <div className={s.segmented} role="group" aria-label="Show">
-            {FILTERS.map((item) => <button key={item.key} type="button" aria-pressed={show === item.key} onClick={() => setShow(item.key)}>{item.label}</button>)}
-          </div>
+          <>
+            <input type="search" aria-label="Search rentals" placeholder="Search customer, number or item" value={q} onChange={(e) => setQ(e.target.value)} style={{ minHeight: 44 }} />
+            <Segmented label="Show rentals" size="sm" value={show} onChange={setShow} options={FILTERS.map((item) => ({ value: item.key, label: item.label }))} />
+          </>
         )}
       </div>
 
@@ -197,12 +197,12 @@ function RentalsApp() {
         <div className="card">
           <EmptyState compact icon="scheduler" title={orders.length ? 'Nothing here' : 'No rentals yet'}
             line={orders.length ? 'Try another filter.' : 'Book an item out to a customer. You can save it as a quote first.'}
-            action={orders.length ? { label: 'Show all', onClick: () => setShow('all') } : canEdit ? { label: 'New rental', onClick: () => setAdding(true) } : undefined} />
+            action={orders.length ? { label: 'Clear filters', onClick: () => { setShow('all'); setQ(''); } } : canEdit ? { label: 'New rental', onClick: () => setAdding(true) } : undefined} />
         </div>
       ) : (
         <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Rental</th><th>Items</th><th>Status</th><th>Pickup</th><th>Return</th><th className="num">Total</th></tr></thead>
+          <table className={s.collapse}>
+            <thead><tr><th>Rental</th><th className={s.lo}>Items</th><th>Status</th><th className={s.lo}>Pickup</th><th>Return</th><th className="num">Total</th></tr></thead>
             <tbody>
               {shown.map((row) => (
                 <tr key={row.id} onClick={() => setOpenId(row.id)} style={{ cursor: 'pointer' }}>
@@ -212,9 +212,9 @@ function RentalsApp() {
                       <span className={s.sub}>{row.number}</span>
                     </div>
                   </td>
-                  <td className="wrap">{(row.lines || []).map((line: any) => <div key={line.rental_item_id}>{line.quantity > 1 ? `${line.quantity} × ` : ''}{line.name}</div>)}</td>
+                  <td className={`wrap ${s.lo}`}>{(row.lines || []).map((line: any) => <div key={line.rental_item_id}>{line.quantity > 1 ? `${line.quantity} × ` : ''}{line.name}</div>)}</td>
                   <td><RentalStatus status={row.status} />{row.invoice && <div className={s.sub}>Invoiced</div>}</td>
-                  <td>{when(row.pickup_at)}</td>
+                  <td className={s.lo}>{when(row.pickup_at)}</td>
                   <td><span className={row.status === 'late' ? s.late : ''}>{when(row.return_at)}</span></td>
                   <td className="num">{money(row.rental_total)}{Number(row.deposit_total) > 0 && <div className={s.sub}>+ {money(row.deposit_total)} deposit</div>}</td>
                 </tr>

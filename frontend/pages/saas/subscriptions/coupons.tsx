@@ -11,6 +11,8 @@ import { toast } from '@/components/Toast';
 import { formatDate, getBaseCurrency, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import Segmented from '@/components/ui/Segmented';
+import s from '@/styles/subscriptions.module.css';
 
 export default function Coupons() {
   return <AppShell><CouponsApp /></AppShell>;
@@ -28,6 +30,8 @@ function CouponsApp() {
   const [error, setError] = useState('');
   const [creating, setCreating] = useState(false);
   const [viewing, setViewing] = useState<any>(null);
+  const [q, setQ] = useState('');
+  const [show, setShow] = useState<'on' | 'off' | 'all'>('all');
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -57,6 +61,10 @@ function CouponsApp() {
   });
 
   const list = coupons || [];
+  const shown = list.filter((c) => (show === 'all' || (show === 'on') === !!c.is_active) && `${c.code} ${c.name}`.toLowerCase().includes(q.trim().toLowerCase()));
+  const soon = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
+  const expiring = list.filter((c) => c.is_active && c.valid_until && c.valid_until <= soon);
+  const maxed = list.filter((c) => c.is_active && c.max_redemptions && Number(c.redemptions) >= 0.9 * Number(c.max_redemptions));
   const live = list.reduce((sum, c) => sum + Number(c.live || 0), 0);
 
   return (
@@ -85,25 +93,42 @@ function CouponsApp() {
             <div className="card"><span className="muted small">Times used</span><strong style={{ display: 'block', fontSize: 'var(--text-xl)' }}>{list.reduce((sum, c) => sum + Number(c.redemptions || 0), 0)}</strong></div>
             <div className="card"><span className="muted small">Discounting now</span><strong style={{ display: 'block', fontSize: 'var(--text-xl)' }}>{live} subscription{live === 1 ? '' : 's'}</strong></div>
           </div>
+          {(expiring.length > 0 || maxed.length > 0) && (
+            <div className={`card ${s.attention}`} role="note" aria-label="Needs attention">
+              <strong>Needs attention</strong>
+              <ul>
+                {expiring.length > 0 && <li>{expiring.map((c) => c.code).join(', ')} {expiring.length === 1 ? 'stops' : 'stop'} working within 14 days.</li>}
+                {maxed.length > 0 && <li>{maxed.map((c) => c.code).join(', ')} {maxed.length === 1 ? 'is' : 'are'} at 90% or more of {maxed.length === 1 ? 'its' : 'their'} use limit.</li>}
+              </ul>
+            </div>
+          )}
           <div className="card table-wrap">
-            <table>
-              <thead><tr><th>Code</th><th>Discount</th><th>Lasts</th><th className="num">Used</th><th>Good until</th><th>Status</th><th /></tr></thead>
+            <div className={s.listBar}>
+              <label className={s.search}><span className="sr-only">Search coupons</span>
+                <input type="search" placeholder="Search code or name" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+              <Segmented label="Show coupons" size="sm" value={show} onChange={setShow} options={[
+                { value: 'all', label: `All ${list.length}` }, { value: 'on', label: `On ${list.filter((c) => c.is_active).length}` }, { value: 'off', label: `Off ${list.filter((c) => !c.is_active).length}` }]} />
+            </div>
+            {shown.length === 0 ? <EmptyState compact icon="search" title="No coupons match" line="Try another search or show all." action={{ label: 'Clear filters', onClick: () => { setQ(''); setShow('all'); } }} /> : (
+            <table className={s.collapse}>
+              <thead><tr><th>Code</th><th>Discount</th><th className={s.lo}>Lasts</th><th className="num">Used</th><th className={s.lo}>Good until</th><th>Status</th><th /></tr></thead>
               <tbody>
-                {list.map((c) => (
+                {shown.map((c) => (
                   <tr key={c.id} tabIndex={0} aria-label={`Open coupon ${c.code}`} style={{ cursor: 'pointer' }}
                     onClick={(e) => { if (!(e.target as HTMLElement).closest('button, a')) setViewing(c); }}
                     onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); setViewing(c); } }}>
                     <td className="wrap"><strong>{c.code}</strong><div className="muted small">{c.name}</div></td>
                     <td>{couponLabel(c)}</td>
-                    <td>{couponDuration(c)}</td>
+                    <td className={s.lo}>{couponDuration(c)}</td>
                     <td className="num">{c.redemptions}{c.max_redemptions ? ` of ${c.max_redemptions}` : ''}{Number(c.live) > 0 && <div className="muted small">{c.live} running</div>}</td>
-                    <td>{c.valid_until ? formatDate(c.valid_until) : <span className="muted">No end</span>}</td>
+                    <td className={s.lo}>{c.valid_until ? formatDate(c.valid_until) : <span className="muted">No end</span>}</td>
                     <td>{c.is_active ? <span className="badge active">On</span> : <span className="badge archived">Off</span>}</td>
                     <td>{canEdit && <div className="row-actions"><button type="button" className="small ghost" disabled={busy} onClick={() => setActive(c, !c.is_active)}>{c.is_active ? 'Switch off' : 'Switch on'}</button></div>}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            )}
           </div>
         </>
       )}

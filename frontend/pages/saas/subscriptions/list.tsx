@@ -12,10 +12,13 @@ import SubscriptionsNav from '@/components/SubscriptionsNav';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import s from '@/styles/subscriptions.module.css';
+import Segmented from '@/components/ui/Segmented';
 
 export default function SubscriptionList() {
   return <AppShell><ListApp /></AppShell>;
 }
+
+const addDaysIso = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 
 const FILTERS = [
   { key: 'running', label: 'Running' },
@@ -94,6 +97,20 @@ function ListApp() {
 
       <ErrorNotice title="Could not load subscriptions" message={error} onRetry={load} />
 
+      {subs && (() => {
+        const week = addDaysIso(7);
+        const trials = subs.filter((row) => row.status === 'trial' && row.trial_end && row.trial_end <= week);
+        return (trials.length > 0 || (counts.past_due || 0) > 0) && (
+          <div className={`card ${s.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul>
+              {(counts.past_due || 0) > 0 && <li><b>{counts.past_due}</b> past due. Send a pay link before they churn. <button type="button" className="link" onClick={() => setShow('past_due')}>Show them</button></li>}
+              {trials.length > 0 && <li><b>{trials.length}</b> {trials.length === 1 ? 'trial ends' : 'trials end'} within 7 days. A check-in now lifts conversion. <button type="button" className="link" onClick={() => setShow('trial')}>Show trials</button></li>}
+            </ul>
+          </div>
+        );
+      })()}
+
       {subs && total > 0 && (
         <div className="stats">
           <div className="card"><div className="stat-label">MRR from running</div><div className="stat-value">{money(mrr)}</div></div>
@@ -103,16 +120,10 @@ function ListApp() {
         </div>
       )}
 
-      <div className="tabs" role="tablist" aria-label="Filter by status">
-        {FILTERS.map((item) => (
-          <button key={item.key} type="button" role="tab" aria-selected={show === item.key} className={show === item.key ? 'active' : ''} onClick={() => setShow(item.key)}>
-            {item.label}{counts[item.key] ? <span className="muted"> {counts[item.key]}</span> : null}
-          </button>
-        ))}
-      </div>
-
       <div className={s.toolbar}>
-        <input type="search" aria-label="Search subscriptions" placeholder="Search by customer, number or plan" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <input type="search" aria-label="Search subscriptions" placeholder="Search by customer, number or plan" value={search} onChange={(e) => setSearch(e.target.value)} style={{ minHeight: 44 }} />
+        <Segmented label="Filter by status" size="sm" value={show} onChange={setShow}
+          options={FILTERS.map((item) => ({ value: item.key, label: `${item.label} ${counts[item.key] || 0}` }))} />
         {subs && <span className={s.toolbarEnd} aria-live="polite">{shown.length} of {total}</span>}
       </div>
 
@@ -126,9 +137,9 @@ function ListApp() {
         <div className="card"><EmptyState compact icon="search" title="Nothing matches" line="Try another word or show all subscriptions." action={{ label: 'Show all', onClick: () => { setShow('all'); setSearch(''); } }} /></div>
       ) : (
         <div className="card table-wrap">
-          <table>
+          <table className={s.collapse}>
             <thead>
-              <tr><th>Customer</th><th>Plans</th><th>Status</th><th className="num">Each period</th><th className="num">MRR</th><th>Next bill</th></tr>
+              <tr><th>Customer</th><th className={s.lo}>Plans</th><th>Status</th><th className={`num ${s.lo}`}>Each period</th><th className="num">MRR</th><th>Next bill</th></tr>
             </thead>
             <tbody>
               {shown.map((row) => {
@@ -141,11 +152,11 @@ function ListApp() {
                         <span className={s.sub}>{row.number} · since {formatDate(row.start_date)}</span>
                       </div>
                     </td>
-                    <td className="wrap">
+                    <td className={`wrap ${s.lo}`}>
                       {(row.lines || []).map((line: any) => <div key={line.id}>{line.quantity > 1 ? `${line.quantity} × ` : ''}{line.name}</div>)}
                     </td>
                     <td><SubscriptionStatus sub={row} /></td>
-                    <td className="num">{money(row.period_amount, row.currency)}<div className={s.sub}>per {every(row.interval_unit, row.interval_count)}</div></td>
+                    <td className={`num ${s.lo}`}>{money(row.period_amount, row.currency)}<div className={s.sub}>per {every(row.interval_unit, row.interval_count)}</div></td>
                     <td className="num">{Number(row.mrr) ? money(row.mrr) : <span className="muted">—</span>}</td>
                     <td>
                       {['cancelled', 'expired'].includes(row.status) ? <span className="muted">Ended {formatDate(row.ended_at)}</span>

@@ -176,6 +176,14 @@ function SubscriptionApp() {
             <p><Icon name="warn" size={18} /><span>Ends on <strong>{formatDate(sub.next_billing_date)}</strong>{sub.churn_reason ? ` · ${REASONS[sub.churn_reason] || sub.churn_reason}` : ''}. No more invoices after that.</span></p>
           </div>
         )}
+        {(() => {
+          const late = (invoices || []).filter((row) => Number(row.balance) > 0 && row.due_date && row.due_date < today());
+          return late.length > 0 && (
+            <div className={`${s.banner} ${s.bannerWarn}`} role="note">
+              <p><Icon name="warn" size={18} /><span><strong>{money(late.reduce((sum, row) => sum + Number(row.balance), 0), sub.currency)} is overdue</strong> on {late.length} {late.length === 1 ? 'invoice' : 'invoices'}. Send a reminder or a pay link from the invoice.</span></p>
+            </div>
+          );
+        })()}
         {ended && (
           <div className={s.banner}>
             <p><Icon name="info" size={18} /><span>{sub.status === 'expired' ? 'Reached its end date' : 'Cancelled'} on <strong>{formatDate(sub.ended_at)}</strong>{sub.churn_reason ? ` · ${REASONS[sub.churn_reason] || sub.churn_reason}` : ''}{sub.churn_note ? `: “${sub.churn_note}”` : ''}</span></p>
@@ -288,13 +296,13 @@ function SubscriptionApp() {
                 action={isDue && canEdit ? { label: 'Go to billing', href: '/saas/subscriptions/list' } : undefined} />
             ) : (
               <div className="table-wrap">
-                <table>
-                  <thead><tr><th>Invoice</th><th>Period</th><th>Status</th><th className="num">Amount</th><th className="num">Owed</th><th /></tr></thead>
+                <table className={s.collapse}>
+                  <thead><tr><th>Invoice</th><th className={s.lo}>Period</th><th>Status</th><th className="num">Amount</th><th className="num">Owed</th><th /></tr></thead>
                   <tbody>
                     {invoices.map((row) => (
                       <tr key={row.id}>
                         <td>{row.invoice_number}<div className={s.sub}>{formatDate(row.invoice_date)}{row.kind === 'proration' ? ' · plan change' : ''}</div></td>
-                        <td className="wrap">{row.period_start ? `${formatDate(row.period_start)} → ${formatDate(row.period_end)}` : '—'}</td>
+                        <td className={`wrap ${s.lo}`}>{row.period_start ? `${formatDate(row.period_start)} → ${formatDate(row.period_end)}` : '—'}</td>
                         <td><InvoiceStatus status={row.status} due={row.due_date} /></td>
                         <td className="num">{money(row.amount, row.currency)}</td>
                         <td className="num">{Number(row.balance) > 0 ? money(row.balance, row.currency) : <span className="muted">—</span>}</td>
