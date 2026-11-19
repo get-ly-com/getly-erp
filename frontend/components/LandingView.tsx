@@ -153,7 +153,7 @@ function SignupForm({ block, thanks, onSubmit }: { block: Extract<PageBlock, { t
               <label key={f.key}>{f.label}{f.key === 'email' ? '' : ' (optional)'}
                 {f.key === 'message'
                   ? <textarea rows={3} maxLength={4000} value={String(values[f.key] || '')} onChange={(e) => setValues({ ...values, [f.key]: e.target.value })} />
-                  : <input type={TYPES[f.key]} autoComplete={AUTO[f.key]} required={f.key === 'email'} maxLength={f.key === 'email' ? 254 : 200}
+                  : <input type={TYPES[f.key]} autoComplete={AUTO[f.key]} required={f.key === 'email'} aria-required={f.key === 'email' || undefined} maxLength={f.key === 'email' ? 254 : 200}
                       value={String(values[f.key] || '')} onChange={(e) => setValues({ ...values, [f.key]: e.target.value })} />}
               </label>
             ))}
@@ -163,8 +163,8 @@ function SignupForm({ block, thanks, onSubmit }: { block: Extract<PageBlock, { t
                 <span>{block.consent}</span>
               </label>
             )}
-            {error && <p className="error">{error}</p>}
-            <button className={p.cta} disabled={busy || !onSubmit} title={onSubmit ? undefined : 'This is a preview'}>{busy ? 'Sending…' : block.button || 'Send'}</button>
+            {error && <p className="error" role="alert">{error}</p>}
+            <button className={p.cta} disabled={busy || !onSubmit} aria-busy={busy || undefined} title={onSubmit ? undefined : 'This is a preview'}>{busy ? 'Sending…' : block.button || 'Send'}</button>
           </form>
         )}
       </div>
