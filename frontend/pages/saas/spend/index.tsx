@@ -12,6 +12,7 @@ import { rpc } from '@/lib/db';
 import { partnerPost } from '@/lib/partnerApi';
 import { Card, useSpend } from '@/lib/spend';
 import useSubmit from '@/lib/useSubmit';
+import k from '@/styles/spend.module.css';
 
 export default function Spend() {
   return <AppShell><Cards /></AppShell>;
@@ -122,6 +123,20 @@ function Cards() {
         </div>
       )}
 
+      {(() => {
+        const near = data.cards.filter((c) => c.is_active && c.card_limit && (c.posted - c.paid) >= 0.9 * Number(c.card_limit));
+        const review = data.cards.reduce((sum, c) => sum + Number(c.to_review || 0), 0);
+        return (near.length > 0 || review > 0) && (
+          <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul>
+              {review > 0 && <li><b>{review}</b> {review === 1 ? 'charge needs' : 'charges need'} a category. <a href="/saas/spend/transactions">Review charges</a></li>}
+              {near.length > 0 && <li>{near.map((c) => c.name).join(', ')} {near.length === 1 ? 'is' : 'are'} at 90% or more of the card limit. Pay the balance to keep {near.length === 1 ? 'it' : 'them'} working.</li>}
+            </ul>
+          </div>
+        );
+      })()}
+
       {form && (
         <form className="card" onSubmit={save}>
           <h2>{form.id ? 'Edit card' : 'Add a card'}</h2>
@@ -180,23 +195,23 @@ function Cards() {
         {data.cards.length === 0 ? (
           <EmptyState compact icon="money" title="No company cards yet" line="Add a card, then import its statement on Transactions." />
         ) : (
-          <table>
-            <thead><tr><th>Card</th><th>Holder</th><th className="num">To review</th><th className="num">Balance owed</th><th className="num">Limit</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Card</th><th className={k.lo}>Holder</th><th className="num">To review</th><th className="num">Balance owed</th><th className={`num ${k.lo}`}>Limit</th><th /></tr></thead>
             <tbody>
               {data.cards.map((c) => (
                 <tr key={c.id} className={c.is_active ? '' : 'muted'}>
                   <td><button type="button" className="link" onClick={() => setViewId(c.id)} aria-label={`Open ${c.name} details`}>{c.name}</button> <span className="muted">{c.network} ••{c.last4}</span>{!c.is_active && !issued[c.id] && <> <span className="badge inactive">Off</span></>}
                     {issued[c.id] && <IssuedLine card={issued[c.id]} />}</td>
-                  <td>{c.holder}</td>
+                  <td className={k.lo}>{c.holder}</td>
                   <td className="num">{c.to_review}</td>
                   <td className="num">{money(c.posted - c.paid)}</td>
-                  <td className="num">{c.card_limit ? money(c.card_limit) : '—'}</td>
+                  <td className={`num ${k.lo}`}>{c.card_limit ? money(c.card_limit) : '—'}</td>
                   <td className="num">
                     <button type="button" className="ghost small" onClick={() => { setPaying(c); setPay({ amount: String(Math.max(c.posted - c.paid, 0) || ''), date: today(), from: data.cash_accounts[0]?.id || '', note: '' }); }}>Pay</button>
                     {issued[c.id] && issued[c.id].provider_status !== 'canceled' && <>
                       <button type="button" className="ghost small" disabled={busy} onClick={() => setIssuedStatus(c, issued[c.id].provider_status === 'active' ? 'inactive' : 'active')}>{issued[c.id].provider_status === 'active' ? 'Freeze' : 'Unfreeze'}</button>
                       <button type="button" className="ghost small" disabled title="Showing the full number needs Stripe’s secure card display, which isn’t built yet">Reveal (not built yet)</button>
-                      <button type="button" className="ghost small" disabled={busy} onClick={() => setIssuedStatus(c, 'canceled')}>Cancel card</button>
+                      <button type="button" className="ghost small" disabled={busy} onClick={() => { if (window.confirm(`Cancel ${c.name} ••${c.last4} for good? It can't be turned back on.`)) setIssuedStatus(c, 'canceled'); }}>Cancel card</button>
                     </>}
                     {!issued[c.id] && <>
                     <button type="button" className="ghost small" onClick={() => setForm({ id: c.id, employee_id: c.employee_id, name: c.name, last4: c.last4, network: c.network, card_limit: c.card_limit ? String(c.card_limit) : '' })}>Edit</button>

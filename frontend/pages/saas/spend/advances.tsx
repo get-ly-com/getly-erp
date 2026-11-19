@@ -10,6 +10,7 @@ import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { Advance, useSpend } from '@/lib/spend';
 import useSubmit from '@/lib/useSubmit';
+import k from '@/styles/spend.module.css';
 
 export default function SpendAdvances() {
   return <AppShell><Advances /></AppShell>;
@@ -101,6 +102,17 @@ function Advances() {
         </div>
       )}
 
+      {(() => {
+        const cutoff = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+        const stale = data.advances.filter((a) => a.status === 'open' && a.issued_on < cutoff);
+        return stale.length > 0 && (
+          <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
+            <strong>Needs attention</strong>
+            <ul><li><b>{stale.length}</b> {stale.length === 1 ? 'advance has' : 'advances have'} been open over 30 days ({money(stale.reduce((s, a) => s + Number(a.outstanding), 0))} with {Array.from(new Set(stale.map((a) => a.person))).join(', ')}). Ask for receipts or the cash back.</li></ul>
+          </div>
+        );
+      })()}
+
       {issuing && (
         <form className="card" onSubmit={issue}>
           <h2>Issue an advance</h2>
@@ -152,14 +164,14 @@ function Advances() {
         {data.advances.length === 0 ? (
           <EmptyState compact icon="money" title="No advances yet" line="Issue one when staff need cash before a trip or purchase." action={data.employees.length ? { label: 'Issue advance', onClick: () => setIssuing({ employee: data.employees[0]?.id || '', amount: '', date: today(), from: firstCash, note: '' }) } : undefined} />
         ) : (
-          <table>
-            <thead><tr><th>Date</th><th>Employee</th><th>Note</th><th className="num">Amount</th><th className="num">Outstanding</th><th>Status</th><th /></tr></thead>
+          <table className={k.collapse}>
+            <thead><tr><th>Date</th><th>Employee</th><th className={k.lo}>Note</th><th className="num">Amount</th><th className="num">Outstanding</th><th>Status</th><th /></tr></thead>
             <tbody>
               {data.advances.map((a) => (
                 <tr key={a.id}>
                   <td>{formatDate(a.issued_on)}</td>
                   <td><button type="button" className="link" onClick={() => setViewId(a.id)} aria-label={`Open advance to ${a.person}`}>{a.person}</button></td>
-                  <td className="muted wrap">{a.note || '—'}</td>
+                  <td className={`muted wrap ${k.lo}`}>{a.note || '—'}</td>
                   <td className="num">{money(a.amount)}</td>
                   <td className="num">{money(a.outstanding)}</td>
                   <td><span className={`badge ${BADGE[a.status] || ''}`}>{STATUS[a.status] || a.status}</span></td>

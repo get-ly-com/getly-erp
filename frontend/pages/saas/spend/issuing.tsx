@@ -1,4 +1,5 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { FormEvent, ReactNode, useCallback, useEffect, useState } from 'react';
+import k from '@/styles/spend.module.css';
 import AppShell from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -78,6 +79,20 @@ function IssuingApp() {
     <div className="stack">
       <SpendNav />
       {head}
+      {(() => {
+        const declined = data.recent.filter((d) => !d.approved).length;
+        const issues: ReactNode[] = [];
+        if (!c) issues.push(<li key="c">Issuing isn’t connected. Add your Stripe secret key below to start giving out cards.</li>);
+        else if (!c.has_webhook_secret) issues.push(<li key="w">No webhook signing secret is saved, so Get-ly can’t check purchases and Stripe uses its default decision. Add it below.</li>);
+        if (declined) issues.push(<li key="d"><b>{declined}</b> of the last {data.recent.length} purchases {declined === 1 ? 'was' : 'were'} declined. Check the reasons in Recent decisions.</li>);
+        return <>
+          <div className="stats">
+            <div className="card"><span className="stat-label">Connection</span><span className="stat-value">{!c ? 'Not connected' : c.mode === 'live' ? 'Live' : 'Test mode'}</span></div>
+            <div className="card"><span className="stat-label">Approved recently</span><span className="stat-value">{data.recent.length ? `${Math.round(((data.recent.length - declined) / data.recent.length) * 100)}%` : '—'}</span><span className="muted">of {data.recent.length} purchases</span></div>
+          </div>
+          {issues.length > 0 && <div className={`card ${k.attention}`} role="note" aria-label="Needs attention"><strong>Needs attention</strong><ul>{issues}</ul></div>}
+        </>;
+      })()}
       <form className="card" onSubmit={save}>
         <h2>Stripe account {c && <span className={`badge ${c.mode === 'live' ? 'approved' : 'pending'}`}>{c.mode === 'live' ? 'Live' : 'Test mode'}</span>}</h2>
         <p className="muted small">Turn on Issuing in your Stripe dashboard first. Keys are stored encrypted and only our server reads them. Leave a key box empty to keep the saved one.</p>
@@ -126,7 +141,7 @@ function IssuingApp() {
                 <tr key={d.id} tabIndex={0} style={{ cursor: 'pointer' }} aria-label={`Open decision for ${d.merchant || 'unknown merchant'}`} onClick={(e) => { if (!(e.target as HTMLElement).closest('button, a, input, select')) { setOpenId(d.id); } }} onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); setOpenId(d.id); } }}>
                   <td>{new Date(d.created_at).toLocaleString()}</td>
                   <td>{d.merchant || 'Unknown'} <span className="muted small">{d.merchant_category?.replace(/_/g, ' ')}</span></td>
-                  <td className="num">{Number(d.amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {d.currency.toUpperCase()}</td>
+                  <td className="num">{new Intl.NumberFormat(undefined, { style: 'currency', currency: d.currency.toUpperCase() }).format(Number(d.amount))}</td>
                   <td><span className={`badge ${d.approved ? 'approved' : 'rejected'}`}>{d.approved ? 'Approved' : 'Declined'}</span> {d.reason && <span className="muted small">{d.reason}</span>}</td>
                 </tr>
               ))}
@@ -142,7 +157,7 @@ function IssuingApp() {
             footer={<a className="button" href="/saas/spend/transactions">See transactions</a>}>
             {open && (
               <dl className="stack">
-                <div><dt className="stat-label">Amount</dt><dd className="stat-value">{Number(open.amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {open.currency.toUpperCase()}</dd></div>
+                <div><dt className="stat-label">Amount</dt><dd className="stat-value">{new Intl.NumberFormat(undefined, { style: 'currency', currency: open.currency.toUpperCase() }).format(Number(open.amount))}</dd></div>
                 <div><dt className="stat-label">Decision</dt><dd><span className={`badge ${open.approved ? 'approved' : 'rejected'}`}>{open.approved ? 'Approved' : 'Declined'}</span></dd></div>
                 {open.reason && <div><dt className="stat-label">Reason</dt><dd>{open.reason}</dd></div>}
                 <div><dt className="stat-label">Shop category</dt><dd>{open.merchant_category?.replace(/_/g, ' ') || '—'}</dd></div>
