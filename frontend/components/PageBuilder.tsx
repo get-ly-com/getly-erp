@@ -27,15 +27,16 @@ interface PageBuilderProps {
   editable?: boolean;
 }
 
+// Short text marks instead of emoji, so they read the same on every platform and to screen readers.
 const SECTION_TYPES = [
-  { id: 'hero', label: 'Hero', icon: '🎯' },
-  { id: 'features', label: 'Features', icon: '✨' },
-  { id: 'testimonials', label: 'Testimonials', icon: '⭐' },
-  { id: 'cta', label: 'CTA', icon: '🎬' },
-  { id: 'form', label: 'Form', icon: '📝' },
-  { id: 'gallery', label: 'Gallery', icon: '🖼️' },
-  { id: 'text', label: 'Text', icon: '📄' },
-  { id: 'divider', label: 'Divider', icon: '─' },
+  { id: 'hero', label: 'Hero', icon: 'H' },
+  { id: 'features', label: 'Features', icon: 'F' },
+  { id: 'testimonials', label: 'Testimonials', icon: 'Q' },
+  { id: 'cta', label: 'Call to action', icon: 'C' },
+  { id: 'form', label: 'Form', icon: 'Fm' },
+  { id: 'gallery', label: 'Gallery', icon: 'G' },
+  { id: 'text', label: 'Text', icon: 'T' },
+  { id: 'divider', label: 'Divider', icon: '—' },
 ];
 
 const SectionNode = ({ data }: any) => {
@@ -45,7 +46,7 @@ const SectionNode = ({ data }: any) => {
   return (
     <div className="page-builder-node">
       <div className="node-header">
-        <span className="node-icon">{data.icon}</span>
+        <span className="node-icon" aria-hidden="true">{data.icon}</span>
         <span className="node-label">{data.label}</span>
       </div>
       {isEditing ? (
@@ -57,17 +58,22 @@ const SectionNode = ({ data }: any) => {
             setIsEditing(false);
             data.onUpdate?.(data.id, { title });
           }}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === 'Escape') (e.target as HTMLInputElement).blur(); }}
+          aria-label={`${data.label} section title`}
           autoFocus
         />
       ) : (
-        <div
+        <button
+          type="button"
           className="node-title"
           onDoubleClick={() => setIsEditing(true)}
+          onClick={() => setIsEditing(true)}
+          aria-label={`Rename ${data.label} section: ${title}`}
         >
           {title}
-        </div>
+        </button>
       )}
-      <div className="node-handle">↕️</div>
+      <div className="node-handle" aria-hidden="true">Drag to move</div>
     </div>
   );
 };
@@ -87,7 +93,7 @@ export const PageBuilder: React.FC<PageBuilderProps> = ({
         id: section.id,
         data: {
           label: section.type,
-          icon: SECTION_TYPES.find(t => t.id === section.type)?.icon || '📦',
+          icon: SECTION_TYPES.find(t => t.id === section.type)?.icon || '•',
           title: section.title,
         },
         position: { x: 0, y: index * 150 },
@@ -130,7 +136,7 @@ export const PageBuilder: React.FC<PageBuilderProps> = ({
         id: newId,
         data: {
           label: type,
-          icon: sectionType?.icon || '📦',
+          icon: sectionType?.icon || '•',
           title: sectionType?.label || 'New Section',
         },
         position: {
@@ -153,26 +159,50 @@ export const PageBuilder: React.FC<PageBuilderProps> = ({
     [setNodes, setEdges]
   );
 
+  const [said, setSaid] = useState('');
+  const add = (type: string) => { handleAddSection(type); setSaid(`${SECTION_TYPES.find((t) => t.id === type)?.label || 'Section'} added`); };
+  const remove = (id: string, label: string) => {
+    if (!window.confirm(`Remove the ${label} section?`)) return;
+    handleRemoveSection(id); setSaid(`${label} removed`);
+  };
+  const hasForm = nodes.some((n) => n.data?.label === 'form');
+
   return (
     <div className="page-builder">
       <div className="builder-toolbar">
-        <h3>Add Sections</h3>
-        <div className="section-palette">
+        <h3 id="pb-add">Add sections</h3>
+        <div className="section-palette" role="group" aria-labelledby="pb-add">
           {SECTION_TYPES.map((sectionType) => (
             <button
               key={sectionType.id}
+              type="button"
               className="palette-button"
-              onClick={() => handleAddSection(sectionType.id)}
-              title={sectionType.label}
+              onClick={() => add(sectionType.id)}
+              disabled={!editable}
             >
-              <span className="button-icon">{sectionType.icon}</span>
+              <span className="button-icon" aria-hidden="true">{sectionType.icon}</span>
               <span className="button-label">{sectionType.label}</span>
             </button>
           ))}
         </div>
+        {nodes.length > 0 && !hasForm && (
+          <p className="builder-note" role="note"><strong>Needs attention:</strong> no Form section yet, so visitors can’t sign up.</p>
+        )}
+        <h3 id="pb-list" style={{ marginTop: '1rem' }}>On this page ({nodes.length})</h3>
+        {nodes.length === 0 ? <p className="builder-empty">Nothing yet. Add a Hero to start.</p> : (
+          <ol className="section-list" aria-labelledby="pb-list">
+            {nodes.map((n) => (
+              <li key={n.id}>
+                <span>{String(n.data?.title || n.data?.label)}</span>
+                {editable && <button type="button" className="list-remove" onClick={() => remove(n.id, String(n.data?.title || n.data?.label))} aria-label={`Remove ${String(n.data?.title || n.data?.label)}`}>Remove</button>}
+              </li>
+            ))}
+          </ol>
+        )}
+        <p className="sr-only" role="status" aria-live="polite">{said}</p>
       </div>
 
-      <div className="builder-canvas">
+      <div className="builder-canvas" role="region" aria-label="Page layout canvas. The list on the left has the same sections.">
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -192,15 +222,15 @@ export const PageBuilder: React.FC<PageBuilderProps> = ({
           display: flex;
           height: 600px;
           gap: 1rem;
-          background: #f5f5f5;
+          background: var(--sunken);
           border-radius: 8px;
           overflow: hidden;
         }
 
         .builder-toolbar {
           width: 200px;
-          background: white;
-          border-right: 1px solid #e0e0e0;
+          background: var(--surface);
+          border-right: 1px solid var(--border);
           padding: 1rem;
           overflow-y: auto;
         }
@@ -209,7 +239,7 @@ export const PageBuilder: React.FC<PageBuilderProps> = ({
           margin: 0 0 1rem 0;
           font-size: 0.875rem;
           font-weight: 600;
-          color: #333;
+          color: var(--text);
         }
 
         .section-palette {
@@ -223,8 +253,10 @@ export const PageBuilder: React.FC<PageBuilderProps> = ({
           align-items: center;
           gap: 0.5rem;
           padding: 0.75rem;
-          background: #f0f0f0;
-          border: 1px solid #ddd;
+          background: var(--surface-2);
+          border: 1px solid var(--border);
+          color: var(--text);
+          min-height: 44px;
           border-radius: 4px;
           cursor: pointer;
           transition: all 0.2s;
@@ -232,8 +264,8 @@ export const PageBuilder: React.FC<PageBuilderProps> = ({
         }
 
         .palette-button:hover {
-          background: #e0e0e0;
-          border-color: #999;
+          background: var(--hover);
+          border-color: var(--border-strong);
         }
 
         .button-icon {
@@ -247,66 +279,89 @@ export const PageBuilder: React.FC<PageBuilderProps> = ({
 
         .builder-canvas {
           flex: 1;
-          background: white;
+          min-height: 360px;
+          background: var(--surface);
           border-radius: 0 8px 8px 0;
         }
 
-        .page-builder-node {
-          background: white;
-          border: 2px solid #007bff;
+        .palette-button:focus-visible, .list-remove:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .palette-button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .builder-note { margin: 0.75rem 0 0; font-size: 0.8rem; color: var(--text); padding: 0.5rem; border-radius: var(--r-md); background: var(--sunken); border-left: 3px solid var(--warn); }
+        .builder-empty { margin: 0; font-size: 0.8rem; color: var(--muted); }
+        .section-list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; font-size: 0.85rem; color: var(--text); }
+        .section-list li > * { vertical-align: middle; }
+        .list-remove { margin-left: 0.5rem; min-height: 32px; padding: 0 8px; font-size: 0.75rem; }
+        @media (max-width: 640px) {
+          .page-builder { flex-direction: column; height: auto; }
+          .builder-toolbar { width: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+          .section-palette { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .builder-canvas { border-radius: 0 0 8px 8px; }
+          .list-remove { min-height: 44px; }
+        }
+
+        :global(.page-builder-node) {
+          border: 2px solid var(--accent);
           border-radius: 8px;
           padding: 1rem;
           min-width: 180px;
-          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+          box-shadow: var(--shadow-sm);
+          background: var(--surface);
+          color: var(--text);
         }
 
-        .node-header {
+        :global(.node-header) {
           display: flex;
           align-items: center;
           gap: 0.5rem;
           margin-bottom: 0.5rem;
           font-size: 0.875rem;
           font-weight: 600;
-          color: #666;
+          color: var(--muted);
         }
 
-        .node-icon {
+        :global(.node-icon) {
           font-size: 1.2rem;
         }
 
-        .node-label {
+        :global(.node-label) {
           text-transform: uppercase;
         }
 
-        .node-title {
+        :global(.node-title) {
           font-size: 0.95rem;
           font-weight: 500;
-          color: #333;
+          color: var(--text);
           padding: 0.5rem;
-          background: #f9f9f9;
+          width: 100%;
+          text-align: left;
+          border: 1px solid transparent;
+          min-height: 36px;
+          background: var(--sunken);
           border-radius: 4px;
           cursor: pointer;
           user-select: none;
         }
 
-        .node-title:hover {
-          background: #f0f0f0;
+        :global(.node-title):hover {
+          background: var(--hover);
         }
 
-        .node-input {
+        :global(.node-input) {
           width: 100%;
           padding: 0.5rem;
           font-size: 0.95rem;
-          border: 1px solid #007bff;
+          border: 1px solid var(--accent);
+          background: var(--surface);
+          color: var(--text);
           border-radius: 4px;
           font-weight: 500;
         }
 
-        .node-handle {
+        :global(.node-handle) {
           margin-top: 0.5rem;
           text-align: center;
           font-size: 0.875rem;
-          color: #999;
+          color: var(--muted);
           cursor: grab;
         }
       `}</style>

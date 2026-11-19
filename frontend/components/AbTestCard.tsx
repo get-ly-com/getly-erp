@@ -1,8 +1,11 @@
 import { ReactNode, useCallback, useEffect, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { EmailBlock, dateTimeText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
+import { CompareBars } from '@/components/ui/DataViz';
+import Stat from '@/components/ui/Stat';
 import m from '@/styles/marketing.module.css';
 
 // A/B test for one email campaign: version B (subject and/or content), a test group, and how the
@@ -57,7 +60,7 @@ export default function AbTestCard({ campaignId, subjectA, blocksA, canEdit, edi
     return () => clearInterval(timer);
   }, [test?.stage, load]);
 
-  if (error) return <section className="card"><h3 className={m.title}>A/B test</h3><p className="error">{error}</p></section>;
+  if (error) return <section className="card"><h2 className={m.title}>A/B test</h2><ErrorNotice message={error} onRetry={load} /></section>;
   if (!test) return null;
 
   const set = (patch: Partial<typeof form>) => { setForm((f) => ({ ...f, ...patch })); setDirty(true); };
@@ -95,23 +98,28 @@ export default function AbTestCard({ campaignId, subjectA, blocksA, canEdit, edi
 
   return (
     <section className="card">
-      <h3 className={m.title}>A/B test <span className="muted small">Try two versions on a small group, then send the better one to the rest</span></h3>
-      {test.problem && <p className="notice">{test.problem}</p>}
+      <h2 className={m.title}>A/B test <span className="muted small">Try two versions on a small group, then send the better one to the rest</span></h2>
+      {test.problem && <p className="notice" role="alert">{test.problem}</p>}
       {stageLine && <p className="small" style={{ marginTop: 0 }}><strong>{stageLine}</strong></p>}
 
       {(test.stage === 'testing' || test.stage === 'done') && (a || b) && (
+        <>
         <div className="stats" style={{ marginBottom: 12 }}>
           {(['a', 'b'] as const).map((v) => {
             const s = test.stats?.[v];
             return (
-              <div key={v} className="card">
-                <div className="stat-label">Version {v.toUpperCase()}{test.winner === v ? ' (winner)' : ''}</div>
-                <div className="stat-value">{rate(s)}%</div>
-                <span className="muted">{test.metric === 'click' ? 'clicked' : 'opened'} · {s?.sent || 0} sent, {s?.opened || 0} opened, {s?.clicked || 0} clicked</span>
-              </div>
+              <Stat key={v} label={`Version ${v.toUpperCase()}${test.winner === v ? ' (winner)' : ''}`} value={`${rate(s)}%`} tone={test.winner === v ? 'good' : undefined}
+                note={`${test.metric === 'click' ? 'clicked' : 'opened'} · ${s?.sent || 0} sent, ${s?.opened || 0} opened, ${s?.clicked || 0} clicked`} />
             );
           })}
         </div>
+        <CompareBars rows={(['a', 'b'] as const).map((v) => ({ label: `Version ${v.toUpperCase()}`, pct: Number(rate(test.stats?.[v])) || 0, tone: test.winner === v ? 'good' : 'accent' }))}
+          note={test.stage === 'testing'
+            ? ((a?.sent || 0) + (b?.sent || 0) < 100
+              ? 'Fewer than 100 people so far, so the lead can still change. Wait for the timer rather than picking now.'
+              : rate(a) === rate(b) ? 'Level so far. A tie keeps version A.' : `Version ${rate(a) > rate(b) ? 'A' : 'B'} is ahead on ${test.metric === 'click' ? 'clicks' : 'opens'}.`)
+            : undefined} />
+        </>
       )}
 
       <fieldset disabled={!editable || busy} className={m.fields}>
@@ -129,11 +137,11 @@ export default function AbTestCard({ campaignId, subjectA, blocksA, canEdit, edi
           {form.own_content && editor(form.blocks_b, (blocks_b) => set({ blocks_b }))}
           <div className={m.row}>
             <label className={m.grow}>Test group (% of the audience)
-              <input type="number" min={2} max={100} step={1} value={form.test_percent} onChange={(e) => set({ test_percent: e.target.value })} />
+              <input type="number" inputMode="numeric" min={2} max={100} step={1} value={form.test_percent} onChange={(e) => set({ test_percent: e.target.value })} />
               <span className={m.hint}>Split half A, half B. 100% sends both versions to everyone, with no winner step.</span>
             </label>
             <label className={m.grow}>Pick the winner after (hours)
-              <input type="number" min={1} max={72} step={1} value={form.wait_hours} onChange={(e) => set({ wait_hours: e.target.value })} />
+              <input type="number" inputMode="numeric" min={1} max={72} step={1} value={form.wait_hours} onChange={(e) => set({ wait_hours: e.target.value })} />
             </label>
             <label className={m.grow}>Winner is the one with more
               <select value={form.metric} onChange={(e) => set({ metric: e.target.value })}>
@@ -147,7 +155,7 @@ export default function AbTestCard({ campaignId, subjectA, blocksA, canEdit, edi
       </fieldset>
       {editable && (dirty || test.stage === 'waiting') && (
         <div className="form-actions">
-          {dirty && <button className="primary" onClick={save} disabled={busy}>Save test</button>}
+          {dirty && <button className="primary" onClick={save} disabled={busy} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Save test'}</button>}
           {test.stage === 'waiting' && <button onClick={() => action('unschedule')} disabled={busy}>Take back the test</button>}
         </div>
       )}
