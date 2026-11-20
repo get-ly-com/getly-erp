@@ -58,7 +58,7 @@ Same rules. Assigned numbers 820-824 (check free first; else use the next free n
 - 824 safety risk assessments: /saas/governance/safety (Governance nav, group Risk and ethics).
 
 ## Round 5 (2026-11-20): ten more (queued after round 4)
-Same rules. Assigned numbers 825-834 (check free first; else the next free above 850 and say so). Before building,
+Same rules. Assigned numbers 840-849 in the order below (check free first; else the next free above 860 and say so). Before building,
 confirm the feature is not already partly built somewhere (search pages, components and DB); if it is, extend that
 instead and report it.
 - 825 proforma invoices (convert to invoice): accounting, page /saas/accounting/proforma.
@@ -72,3 +72,17 @@ instead and report it.
 - 832 blanket purchase orders and call-offs: /saas/inventory/blanket-orders.
 - 833 drop shipping (sale order -> supplier PO, ship direct, no stock movement): /saas/inventory/drop-ship.
 - 834 zakat calculation (Saudi ZATCA / Pakistan): /saas/accounting/zakat; conservative, "check with your adviser" note.
+
+## Round 6 (2026-11-20): ten more (queued after round 5)
+Same rules. Assigned numbers 850-859 in the order below (check free first; else the next free above 870 and say so).
+Before building, confirm the feature is not already partly built (search pages, components and DB); extend instead.
+- 850 customer health score + NPS (usage, tickets, late payments, NPS survey): /saas/crm/health.
+- 851 events and webinars (pages, registrations, tickets, reminders, check-in, follow-up): /saas/marketing/events.
+- 852 route planning for field jobs and deliveries (order by area and time window per driver/tech): /saas/field/routes.
+- 853 customer onboarding plans (post-sale handover checklist, owners, go-live, customer-visible progress): /saas/crm/onboarding.
+- 854 rebates (supplier volume rebates + customer rebate deals, tiers, monthly accrual, claims): /saas/accounting/rebates.
+- 855 click and collect (order online, pick up in store, ready message, pickup code, uncollected alerts): /saas/shop/click-collect.
+- 856 sales territories (areas/account lists per rep, lead routing, targets by territory): /saas/crm/territories.
+- 857 key account plans (goals, decision makers, opportunities, quarterly review): /saas/crm/account-plans.
+- 858 warehouse put-away suggestions (bin by product, size, velocity): /saas/inventory/putaway.
+- 859 ABC stock classification (by value/velocity, drives count frequency and reorder): /saas/inventory/abc.

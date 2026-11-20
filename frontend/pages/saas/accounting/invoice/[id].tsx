@@ -11,6 +11,7 @@ import TraceChain from '@/components/TraceChain';
 import { toast } from '@/components/Toast';
 import WriteOffForm from '@/components/WriteOffForm';
 import { api, formatDate, money, today, queryId } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 
 export default function Invoice() {
@@ -26,6 +27,7 @@ function InvoiceDocument() {
   const [refunding, setRefunding] = useState(false);
   const [writingOff, setWritingOff] = useState(false);
   const [linking, setLinking] = useState(false);
+  const [dispute, setDispute] = useState<{ id: string; reference: string; status_label: string } | null>(null);
 
   const load = async () => {
     try {
@@ -40,6 +42,8 @@ function InvoiceDocument() {
     if (!id) return;
     load();
     api.get('/api/me').then((me) => setCompany(me.tenant.name)).catch((err) => setError(err.message));
+    rpc<{ live: { id: string; reference: string; status_label: string } | null }>('accounting', 'invoice_dispute_badge', { p_invoice: id })
+      .then((res) => setDispute(res?.live || null)).catch(() => undefined);
   }, [id]);
 
   // Every unpaid invoice carries a pay-now link (page and PDF) once card payments are set up
@@ -99,6 +103,7 @@ function InvoiceDocument() {
         <div className="row-actions">
           <Link href="/saas/accounting">← Invoices</Link>
           <StatusPill status={shownStatus(invoice)} />
+          {dispute && <Link href={`/saas/accounting/disputes?id=${dispute.id}`} className="badge pending" title={`${dispute.reference}, ${dispute.status_label}. Reminders are paused.`}>Disputed</Link>}
         </div>
         <div className="row-actions">
           {invoice.customer_id && <Link href={`/saas/accounting/statements?customer=${invoice.customer_id}`}>Customer statement</Link>}

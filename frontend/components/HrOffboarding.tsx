@@ -20,6 +20,7 @@ export default function EmployeeOffboarding({ employee, onChanged }: { employee:
   const [error, setError] = useState('');
   const [starting, setStarting] = useState(false);
   const [kit, setKit] = useState<number | null>(null);
+  const [exit, setExit] = useState<any>(null);
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -28,6 +29,8 @@ export default function EmployeeOffboarding({ employee, onChanged }: { employee:
       setError('');
       // Equipment still to return; optional, so a failure here never blocks offboarding
       rpc('hr', 'equipment_outstanding', { p_employee: employee.id }).then((r: any) => setKit(Number(r?.count) || 0), () => setKit(null));
+      // Exit interview for this leaver; HR managers only, and optional like the equipment count
+      rpc('hr', 'exit_interview_for_employee', { p_employee: employee.id }).then(setExit, () => setExit(null));
     } catch (err: any) {
       setError(err.message);
     }
@@ -86,6 +89,14 @@ export default function EmployeeOffboarding({ employee, onChanged }: { employee:
         </div>
         {!ended && <p className="muted small">On the last day they are marked as left automatically.</p>}
         {kit ? <p className="muted small"><Link href="/saas/hr/equipment">{kit} {kit === 1 ? 'item' : 'items'} still to return</Link></p> : null}
+        {exit?.can && (exit.interview ? (
+          <p className="muted small"><Link href="/saas/hr/exit-interviews">Exit interview: {({ sent: 'survey sent, waiting for reply', completed: 'completed', declined: 'declined' } as Record<string, string>)[exit.interview.status]}</Link></p>
+        ) : (
+          <p className="muted small">
+            {exit.has_login && <button className="small" disabled={busy} onClick={() => act(() => rpc('hr', 'exit_interview_send', { p_employee: employee.id }), 'Exit survey sent')}>Send exit survey</button>}{' '}
+            <Link href="/saas/hr/exit-interviews">{exit.has_login ? 'or record one in person' : 'Record an exit interview'}</Link>
+          </p>
+        ))}
         {error && <p className="error">{error}</p>}
       </div>
 

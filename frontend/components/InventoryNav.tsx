@@ -25,6 +25,8 @@ export const GROUPS = [
     name: 'Buying',
     sections: [
       { name: 'Purchase requests', path: '/saas/inventory/requests' },
+      { name: 'Blanket orders', path: '/saas/inventory/blanket-orders' },
+      { name: 'Drop shipping', path: '/saas/inventory/drop-ship' },
       { name: 'Quotes', path: '/saas/inventory/quotes' },
       { name: 'Goods in', path: '/saas/inventory/receiving' },
       { name: 'Three-way match', path: '/saas/inventory/matching' },

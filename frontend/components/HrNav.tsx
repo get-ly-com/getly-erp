@@ -6,6 +6,7 @@ export const SECTIONS = [
   { name: 'People', path: '/saas/hr' },
   { name: 'Org chart', path: '/saas/hr/org-chart' },
   { name: 'Leave', path: '/saas/hr/leave' },
+  { name: 'Team calendar', path: '/saas/hr/calendar' },
   { name: 'Attendance', path: '/saas/hr/attendance' },
   { name: 'Overtime', path: '/saas/hr/overtime' },
   { name: 'Rota', path: '/saas/hr/rota' },
@@ -19,6 +20,7 @@ export const SECTIONS = [
   { name: 'Expenses', path: '/saas/hr/expenses' },
   { name: 'Payroll', path: '/saas/hr/payroll' },
   { name: 'Payroll rules', path: '/saas/hr/payroll-rules' },
+  { name: 'Staff loans', path: '/saas/hr/loans' },
   { name: 'Commissions', path: '/saas/hr/commissions' },
   { name: 'Recruitment', path: '/saas/hr/recruitment' },
   { name: 'Learning', path: '/saas/hr/learning' },
@@ -26,8 +28,11 @@ export const SECTIONS = [
   { name: 'Training matrix', path: '/saas/hr/learning/matrix' },
   { name: 'Goals', path: '/saas/hr/goals' },
   { name: 'Appraisals', path: '/saas/hr/appraisals' },
+  { name: '1:1 check-ins', path: '/saas/hr/one-to-ones' },
   { name: 'Cases', path: '/saas/hr/cases' },
   { name: 'Succession', path: '/saas/hr/succession' },
+  { name: 'Roles and job descriptions', path: '/saas/hr/roles' },
+  { name: 'Exit interviews', path: '/saas/hr/exit-interviews' },
   { name: 'Announcements', path: '/saas/hr/announcements' },
   { name: 'Settings', path: '/saas/hr/settings' }
 ];
