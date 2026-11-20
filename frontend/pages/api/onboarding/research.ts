@@ -81,6 +81,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     const site = domainOf(String(req.body?.website || ''));
     if (!site || !site.includes('.')) throw new RouteError('Enter your website, like acme.com', 400);
+    // Get-ly's own sites are only for Get-ly's own companies (platform admins); the database refuses them too (migration 834)
+    if (/(^|\.)get-?ly\.(com|ai|app|io|co|net|org)$/.test(site)) {
+      const { data: isAdmin } = await userClient(token).rpc('am_platform_admin');
+      if (isAdmin !== true) throw new RouteError('That is Get-ly’s own website. Enter your company’s website instead, like yourcompany.com', 400);
+    }
     const known = list(req.body?.competitors, 6, 120);
     const model = MODEL();
     const b = basic(model);
