@@ -214,7 +214,7 @@ function ProjectApp() {
       )}
 
       {editing && <ProjectForm project={project} onClose={() => setEditing(false)} onSaved={load} />}
-      <TaskDrawer taskId={openTask} stages={sortedStages} people={people} editable={!!editable} onClose={() => setOpenTask(null)} onChanged={load} />
+      <TaskDrawer taskId={openTask} stages={sortedStages} tasks={tasks} people={people} editable={!!editable} onClose={() => setOpenTask(null)} onChanged={load} />
     </div>
   );
 }
@@ -346,8 +346,8 @@ function Board({ stages, tasks, projectId, editable, names, list, onChanged, onO
   );
 }
 
-function TaskDrawer({ taskId, stages, people, editable, onClose, onChanged }: {
-  taskId: string | null; stages: any[]; people: any[]; editable: boolean; onClose: () => void; onChanged: () => Promise<void>;
+function TaskDrawer({ taskId, stages, tasks, people, editable, onClose, onChanged }: {
+  taskId: string | null; stages: any[]; tasks: any[]; people: any[]; editable: boolean; onClose: () => void; onChanged: () => Promise<void>;
 }) {
   const [task, setTask] = useState<any>(null);
   const [form, setForm] = useState<any>(null);
@@ -366,7 +366,9 @@ function TaskDrawer({ taskId, stages, people, editable, onClose, onChanged }: {
         description: row.description || '',
         stage_id: row.stage_id,
         priority: row.priority || 'normal',
+        start_date: row.start_date || '',
         due_date: row.due_date || '',
+        blocked_by: row.blocked_by || [],
         estimated_hours: row.estimated_hours ?? '',
         assignees: row.assignees || [],
         checklist: row.checklist || []
@@ -397,6 +399,7 @@ function TaskDrawer({ taskId, stages, people, editable, onClose, onChanged }: {
       try {
         await api.put(`/api/projects/tasks/${task.id}`, {
           ...form,
+          start_date: form.start_date || null,
           due_date: form.due_date || null,
           estimated_hours: form.estimated_hours === '' ? null : Number(form.estimated_hours)
         });
@@ -467,10 +470,27 @@ function TaskDrawer({ taskId, stages, people, editable, onClose, onChanged }: {
                     {Object.entries(PRIORITY_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                   </select>
                 </label>
+                <label>Start<input type="date" value={form.start_date} onChange={(e) => set('start_date', e.target.value)} /></label>
                 <label>Due<input type="date" value={form.due_date} onChange={(e) => set('due_date', e.target.value)} /></label>
                 <label>Estimate (hours)<input type="number" min="0" step="0.25" value={form.estimated_hours} onChange={(e) => set('estimated_hours', e.target.value)} /></label>
                 <label style={{ gridColumn: '1 / -1' }}>Description<textarea rows={3} maxLength={10000} value={form.description} onChange={(e) => set('description', e.target.value)} /></label>
               </div>
+              {tasks.some((row) => row.id !== task.id) && (
+                <div style={{ display: 'grid', gap: 6, marginTop: 14 }}>
+                  <span className="stat-label">Waits on{form.blocked_by.length > 0 && ` · ${form.blocked_by.length}`}</span>
+                  {tasks.some((row) => form.blocked_by.includes(row.id) && !row.is_done) && (
+                    <p className="notice" role="status">Blocked: {tasks.filter((row) => form.blocked_by.includes(row.id) && !row.is_done).map((row) => row.title).join(', ')} must be done first.</p>
+                  )}
+                  <div className={s.people} role="group" aria-label="Tasks this one waits on">
+                    {tasks.filter((row) => row.id !== task.id).map((row) => (
+                      <button key={row.id} type="button" className={s.personChip} aria-pressed={form.blocked_by.includes(row.id)}
+                        onClick={() => set('blocked_by', form.blocked_by.includes(row.id) ? form.blocked_by.filter((b: string) => b !== row.id) : [...form.blocked_by, row.id])}>
+                        {row.title}{row.is_done ? ' (done)' : ''}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               {people.length > 0 && (
                 <div style={{ display: 'grid', gap: 6, marginTop: 14 }}>
                   <span className="stat-label">Who is doing it</span>

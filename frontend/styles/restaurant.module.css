@@ -41,6 +41,7 @@
 .ticketItems li { border-top: 1px solid var(--border); }
 .item { width: 100%; display: grid; gap: 2px; text-align: left; white-space: normal; padding: 14px; min-height: 64px; font-size: 18px; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
 .item small { font-size: 14px; color: var(--muted); }
+.item small.mods { color: var(--text); font-weight: 600; white-space: pre-wrap; }
 .s_new { }
 .s_cooking { background: color-mix(in srgb, var(--warning, #b7791f) 16%, var(--surface)); }
 .s_ready { background: color-mix(in srgb, var(--success, #2f855a) 18%, var(--surface)); }

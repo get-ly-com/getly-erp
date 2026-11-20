@@ -166,6 +166,10 @@ export default function BookingPage() {
                     <div><dt>Video link</dt><dd><a href={done.room_url} target="_blank" rel="noopener noreferrer">{done.room_url}</a><br />
                       <span className="muted">Calls run on Jitsi Meet, a free video service. Open the link at the time of your booking.</span></dd></div>
                   )}
+                  {done.deposit && (
+                    <div><dt>Deposit</dt><dd>{money(done.deposit, info?.currency || 'USD')}
+                      {done.deposit_pay_token ? <><br /><a href={`/pay/${done.deposit_pay_token}`}>Pay the deposit now</a></> : <><br /><span className="muted">An invoice for the deposit is on its way, or pay at your visit.</span></>}</dd></div>
+                  )}
                 </dl>
                 <AddToCalendar booking={done} token={done.token} />
                 <div className={p.keep}>
@@ -194,6 +198,8 @@ export default function BookingPage() {
                     <li><Icon name={LOCATION_ICONS[service.location_type] || 'company'} size={16} /><span>{LOCATIONS[service.location_type]}</span></li>
                     {service.capacity > 1 && <li><Icon name="team" size={16} /><span>Group session</span></li>}
                     {priceOf(service) && <li><Icon name="money" size={16} /><span>{priceOf(service)}</span></li>}
+                    {service.deposit && <li><Icon name="paid" size={16} /><span>{money(service.deposit, info.currency || 'USD')} deposit when you book</span></li>}
+                    {service.late_cancel_fee && <li><Icon name="warn" size={16} /><span>Cancel at least {service.late_cancel_hours} hours ahead, or a {money(service.late_cancel_fee, info.currency || 'USD')} fee applies</span></li>}
                     {slot && <li><Icon name="scheduler" size={16} /><span><strong>{dayLabel(slot.date, true)}</strong><br />{slot.time}</span></li>}
                     <li><Icon name="monitor" size={16} /><span>Times in {info.time_zone}</span></li>
                   </ul>

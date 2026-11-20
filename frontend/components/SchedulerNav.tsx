@@ -5,7 +5,9 @@ import s from '@/styles/scheduler.module.css';
 export const SECTIONS = [
   { name: 'Bookings', path: '/saas/scheduler' },
   { name: 'Services', path: '/saas/scheduler/services' },
+  { name: 'Studio', path: '/saas/scheduler/studio' },
   { name: 'Hotel', path: '/saas/scheduler/hotel' },
+  { name: 'Housekeeping', path: '/saas/scheduler/housekeeping' },
   { name: 'Hotel chain', path: '/saas/scheduler/chain' },
   { name: 'Patients', path: '/saas/scheduler/patients' },
   { name: 'Wards', path: '/saas/scheduler/wards' },
@@ -15,6 +17,7 @@ export const SECTIONS = [
   { name: 'Reports', path: '/saas/scheduler/reports' },
   { name: 'Hours', path: '/saas/scheduler/hours' },
   { name: 'Clinical', path: '/saas/scheduler/clinical' },
+  { name: 'Insurance', path: '/saas/scheduler/insurance' },
   { name: 'Funeral cases', path: '/saas/scheduler/funeral' },
   { name: 'Settings', path: '/saas/scheduler/settings' }
 ];

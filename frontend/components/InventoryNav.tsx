@@ -28,6 +28,7 @@ export const GROUPS = [
       { name: 'Quotes', path: '/saas/inventory/quotes' },
       { name: 'Goods in', path: '/saas/inventory/receiving' },
       { name: 'Three-way match', path: '/saas/inventory/matching' },
+      { name: 'Returns to supplier', path: '/saas/inventory/supplier-returns' },
       { name: 'Landed costs', path: '/saas/inventory/landed-costs' },
       { name: 'Letters of credit', path: '/saas/inventory/letters-of-credit' },
       { name: 'HS customs codes', path: '/saas/inventory/hs-codes' },

@@ -28,12 +28,14 @@ export default function ShopRegister() {
 
 type Item = { id: string; name: string; sku?: string; barcode?: string; price: number; quantity: number; unit?: string; tax_rate: number };
 // A weighed line comes from a scale label: quantity is in weigh steps and the discount makes it the label price
-type Line = { item: Item; quantity: number; discount: string; weighed?: { amount: number; grams: number; code: string } };
+type Line = { item: Item; quantity: number; discount: string; weighed?: { amount: number; grams: number; code: string }; mods?: Mods };
+// Menu options chosen for a line: option ids, what they add to the unit price, and the text for the ticket
+type Mods = { ids: string[]; add: number; label: string };
 type Mode = 'cash' | 'card' | 'split';
 
 // Same rounding as the invoice: tax per line, the discount's tax rounded on its own
 const lineMaths = (line: Line) => {
-  const gross = cents(line.quantity * Number(line.item.price));
+  const gross = cents(line.quantity * (Number(line.item.price) + (line.mods?.add || 0)));
   const discount = Math.min(Math.max(cents(Number(line.discount) || 0), 0), gross);
   const rate = Number(line.item.tax_rate) || 0;
   const tax = cents(gross * rate / 100) - cents(discount * rate / 100);
@@ -60,6 +62,8 @@ function RegisterApp() {
   const [pharmacy, setPharmacy] = useState<any>(null);
   const [rxId, setRxId] = useState('');
   const [instalments, setInstalments] = useState(false);
+  const [menuGroups, setMenuGroups] = useState<any[]>([]);
+  const [choosing, setChoosing] = useState<Item | null>(null);
   const searchBox = useRef<HTMLInputElement>(null);
   const { busy, run } = useSubmit();
 
@@ -85,6 +89,7 @@ function RegisterApp() {
       // Scale labels and pharmacy flags: optional, the till works without them
       rpc('commerce', 'grocery_data').then(setGrocery).catch(() => null);
       rpc('commerce', 'pharmacy_catalog').then(setPharmacy).catch(() => null);
+      rpc('commerce', 'menu_modifiers_list').then((g: any) => setMenuGroups(Array.isArray(g) ? g : [])).catch(() => null);
       setOffline(false);
       setError('');
     } catch (err: any) {
@@ -157,16 +162,20 @@ function RegisterApp() {
     return true;
   };
 
-  const add = (item: Item) => {
+  const groupsFor = (id: string) => menuGroups.filter((g) => g.item_id === id);
+  const add = (item: Item, mods?: Mods) => {
+    // A menu item with option groups (size, extras, combo choices) asks for them first
+    if (!mods && groupsFor(item.id).length) { setChoosing(item); return; }
     setProblem('');
     if (inCart(item.id) + 1 > Number(item.quantity)) {
       toast.error('Not enough stock', { detail: `Only ${item.quantity} of ${item.name} in stock` });
       return;
     }
     setCart((current) => {
-      const at = current.findIndex((l) => l.item.id === item.id);
+      const key = mods ? mods.ids.slice().sort().join(',') : '';
+      const at = current.findIndex((l) => l.item.id === item.id && (l.mods ? l.mods.ids.slice().sort().join(',') : '') === key);
       if (at >= 0 && !current[at].weighed) return current.map((l, i) => (i === at ? { ...l, quantity: l.quantity + 1 } : l));
-      return [...current, { item, quantity: 1, discount: '' }];
+      return [...current, { item, quantity: 1, discount: '', mods }];
     });
   };
 
@@ -277,7 +286,7 @@ function RegisterApp() {
     if (cardAmount > 0) payments.push({ method: 'card', amount: cardAmount });
     if (cashNeeded > 0) payments.push({ method: 'cash', tendered: cashTaken });
     const saleData = {
-      lines: cart.map((l) => ({ item_id: l.item.id, quantity: l.quantity, discount: lineMaths(l).discount })),
+      lines: cart.map((l) => ({ item_id: l.item.id, quantity: l.quantity, discount: lineMaths(l).discount, ...(l.mods ? { modifiers: l.mods.ids } : {}) })),
       customer_id: customer?.id || null, redeem_points: redeemPoints, payments
     };
     const id = newSaleId();
@@ -395,8 +404,8 @@ function RegisterApp() {
               {cart.map((line, index) => {
                 const m = maths[index];
                 return (
-                  <li key={line.weighed?.code || line.item.id} className={s.cartLine}>
-                    <strong>{line.item.name}{line.weighed && <span className="muted small"> · {line.weighed.grams} g</span>}</strong>
+                  <li key={line.weighed?.code || `${line.item.id}:${line.mods?.ids.join(',') || ''}`} className={s.cartLine}>
+                    <strong>{line.item.name}{line.weighed && <span className="muted small"> · {line.weighed.grams} g</span>}{line.mods?.label && <span className="muted small"> · {line.mods.label}</span>}</strong>
                     <span className={s.num}>{amount(m.net, cur)}</span>
                     <div className={s.lineTools}>
                       {line.weighed ? <span className="muted small">Scale label {amount(line.weighed.amount, cur)}</span> : <span className={s.qty}>
@@ -498,10 +507,12 @@ function RegisterApp() {
         onFinish={(ok) => { const finish = paying.resolve; const pid = paying.id; setPaying(null); finish(ok ? { id: pid } : null); }} />}
       {instalments && (
         <InstalmentSale customer={customer} total={total} currency={cur}
-          lines={cart.map((l) => ({ item_id: l.item.id, quantity: l.quantity, discount: lineMaths(l).discount }))}
+          lines={cart.map((l) => ({ item_id: l.item.id, quantity: l.quantity, discount: lineMaths(l).discount, ...(l.mods ? { modifiers: l.mods.ids } : {}) }))}
           onClose={() => setInstalments(false)}
           onDone={(r) => { setInstalments(false); reset(); load(); toast.success(`Sale #${r.number} on instalments`, { detail: `${r.invoice_number} is in Receivables. Track payments under Shop, Instalments.` }); }} />
       )}
+      {choosing && <ModifierPicker item={choosing} groups={groupsFor(choosing.id)} currency={cur} onClose={() => setChoosing(null)}
+        onPick={(mods) => { const it = choosing; setChoosing(null); add(it, mods); searchBox.current?.focus(); }} />}
       {done && <SaleDone sale={done} currency={cur} onClose={() => { setDone(null); searchBox.current?.focus(); }} />}
     </div>
   );
@@ -818,6 +829,52 @@ function InstalmentSale({ customer, total, currency, lines, onClose, onDone }: {
           <div className="form-actions"><button className="primary" disabled={busy}>Start plan and complete sale</button><button type="button" onClick={onClose}>Cancel</button></div>
         </form>
       )}
+    </Modal>
+  );
+}
+
+// Choose a menu item's options: required groups must be picked, add-ons raise the price, combo choices fill the meal
+function ModifierPicker({ item, groups, currency, onClose, onPick }: { item: Item; groups: any[]; currency: string; onClose: () => void; onPick: (mods: Mods) => void }) {
+  const [chosen, setChosen] = useState<string[]>(() => groups.flatMap((g) => (g.options || []).filter((o: any) => o.active && o.is_default).slice(0, g.max_choices).map((o: any) => o.id)));
+  const options = groups.flatMap((g) => (g.options || []).map((o: any) => ({ ...o, group_id: g.id })));
+  const inGroup = (g: any) => chosen.filter((id) => (g.options || []).some((o: any) => o.id === id));
+  const missing = groups.filter((g) => inGroup(g).length < g.min_choices);
+  const add = cents(chosen.reduce((sum, id) => sum + Number(options.find((o) => o.id === id)?.price_add || 0), 0));
+  const toggle = (g: any, id: string) => setChosen((now) => {
+    if (now.includes(id)) return now.filter((x) => x !== id);
+    // A pick-one group swaps the choice; a pick-many group stops at its limit
+    if (g.max_choices === 1) return [...now.filter((x) => !(g.options || []).some((o: any) => o.id === x)), id];
+    return inGroup(g).length >= g.max_choices ? now : [...now, id];
+  });
+  const confirm = (e: FormEvent) => {
+    e.preventDefault();
+    if (missing.length) return;
+    const ordered = options.filter((o) => chosen.includes(o.id));
+    onPick({ ids: ordered.map((o) => o.id), add, label: ordered.map((o) => o.name).join(', ') });
+  };
+  return (
+    <Modal title={item.name} onClose={onClose}>
+      <form className="stack" onSubmit={confirm}>
+        {groups.map((g) => (
+          <fieldset key={g.id} className="stack" style={{ border: 0, padding: 0, margin: 0 }}>
+            <legend><strong>{g.name}</strong> <span className="muted small">{g.min_choices > 0 ? (g.max_choices === 1 ? 'Required, pick one' : `Required, pick ${g.min_choices} to ${g.max_choices}`) : `Optional, up to ${g.max_choices}`}{g.kind === 'combo' ? ' · combo' : ''}</span></legend>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {(g.options || []).filter((o: any) => o.active).map((o: any) => (
+                <label key={o.id} style={{ display: 'flex', alignItems: 'center', gap: 6, minHeight: 44, padding: '0 10px', border: '1px solid var(--border)', borderRadius: 8 }}>
+                  <input type={g.max_choices === 1 ? 'radio' : 'checkbox'} name={`g-${g.id}`} checked={chosen.includes(o.id)} onChange={() => toggle(g, o.id)} />
+                  {o.name}{Number(o.price_add) > 0 && <span className="muted"> +{amount(Number(o.price_add), currency)}</span>}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        {missing.length > 0 && <p className="muted" role="status">Still to choose: {missing.map((g) => g.name).join(', ')}</p>}
+        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', alignItems: 'center' }}>
+          <span className={s.num} style={{ marginRight: 'auto' }}>{amount(cents(Number(item.price) + add), currency)} each</span>
+          <button type="button" onClick={onClose}>Cancel</button>
+          <button className="primary" disabled={missing.length > 0}>Add to sale</button>
+        </div>
+      </form>
     </Modal>
   );
 }

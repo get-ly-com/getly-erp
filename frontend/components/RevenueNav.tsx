@@ -5,6 +5,8 @@ export const SECTIONS = [
   { name: 'Contracts', path: '/saas/revenue' },
   { name: 'Waterfall', path: '/saas/revenue/waterfall' },
   { name: 'Orders', path: '/saas/revenue/orders' },
+  { name: 'Fulfilment', path: '/saas/revenue/fulfilment' },
+  { name: 'Returns', path: '/saas/revenue/returns' },
   { name: 'Selling prices', path: '/saas/revenue/selling-prices' },
   { name: 'Usage', path: '/saas/revenue/usage' }
 ];

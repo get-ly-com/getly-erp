@@ -22,6 +22,10 @@ const toDay = (value?: string | null) => {
 };
 const fromDay = (day: number) => new Date(day * DAY).toISOString().slice(0, 10);
 
+const CRITICAL = 'var(--warning, #d97706)';
+const CRITICAL_BAR = { boxShadow: `inset 0 0 0 2px ${CRITICAL}` };
+const BLOCKED_BAR = { backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 6px, rgba(0,0,0,.14) 6px 10px)' };
+
 type Row =
   | { kind: 'stage'; key: string; name: string; count: number }
   | { kind: 'task'; key: string; task: any; start: number; end: number; marker: boolean; late: boolean };
@@ -78,6 +82,39 @@ export default function ProjectTimeline({ stages, tasks, milestones, editable, n
   }, [stages, tasks, milestones, now, zoom]);
 
   const lateCount = rows.filter((row) => row.kind === 'task' && row.late).length;
+
+  // Blocked: an open task waiting on a task that is not done yet.
+  // Critical path: the longest chain of dependent scheduled tasks; any slip on it moves the finish date.
+  const { blocked, critical, criticalDays } = useMemo(() => {
+    const byId = new Map(tasks.map((t) => [t.id, t]));
+    const stuck = new Set<string>();
+    for (const t of tasks) {
+      if (!t.is_done && (t.blocked_by || []).some((b: string) => byId.has(b) && !byId.get(b).is_done)) stuck.add(t.id);
+    }
+    const finish = new Map<string, { days: number; via: string | null }>();
+    const walk = (id: string, seen: Set<string>): number => {
+      const known = finish.get(id);
+      if (known) return known.days;
+      const at = positions.get(id);
+      if (!at || seen.has(id)) return 0;
+      seen.add(id);
+      let best = 0, via: string | null = null;
+      for (const b of byId.get(id)?.blocked_by || []) {
+        const d = walk(b, seen);
+        if (d > best) { best = d; via = b; }
+      }
+      seen.delete(id);
+      const days = best + (at.end - at.start + 1);
+      finish.set(id, { days, via });
+      return days;
+    };
+    let end: string | null = null, longest = 0;
+    for (const id of Array.from(positions.keys())) { const d = walk(id, new Set()); if (d > longest) { longest = d; end = id; } }
+    const path = new Set<string>();
+    for (let id = end; id; id = finish.get(id)?.via || null) path.add(id);
+    // A lone task is not a chain; only show a path that links two or more tasks.
+    return { blocked: stuck, critical: path.size > 1 ? path : new Set<string>(), criticalDays: path.size > 1 ? longest : 0 };
+  }, [tasks, positions]);
   const days = last - first + 1;
   const width = days * dw;
   const height = HEAD + rows.length * ROW;
@@ -109,7 +146,7 @@ export default function ProjectTimeline({ stages, tasks, milestones, editable, n
   }, [first, last, zoom, dw]);
 
   const arrows = useMemo(() => {
-    const list: { key: string; d: string; late: boolean }[] = [];
+    const list: { key: string; d: string; late: boolean; critical: boolean }[] = [];
     for (const task of tasks) {
       const to = positions.get(task.id);
       if (!to) continue;
@@ -121,11 +158,11 @@ export default function ProjectTimeline({ stages, tasks, milestones, editable, n
         const d = x2 >= x1 + 16
           ? `M${x1},${from.y} H${mid} V${to.y} H${x2 - 2}`
           : `M${x1},${from.y} H${x1 + 8} V${(from.y + to.y) / 2} H${x2 - 10} V${to.y} H${x2 - 2}`;
-        list.push({ key: `${blocker}-${task.id}`, d, late: from.end >= to.start });
+        list.push({ key: `${blocker}-${task.id}`, d, late: from.end >= to.start, critical: critical.has(blocker) && critical.has(task.id) });
       }
     }
     return list;
-  }, [tasks, positions, first, dw]);
+  }, [tasks, positions, first, dw, critical]);
 
   const jumpToToday = () => {
     const el = scroller.current;
@@ -188,6 +225,8 @@ export default function ProjectTimeline({ stages, tasks, milestones, editable, n
           <span><i className={s.keyBar} /> Task</span>
           <span><i className={`${s.keyBar} ${s.keyLate}`} /> Late</span>
           <span><i className={s.keyDiamond} /> Milestone</span>
+          {critical.size > 0 && <span><i className={s.keyBar} style={CRITICAL_BAR} /> Critical path</span>}
+          {blocked.size > 0 && <span><i className={s.keyBar} style={BLOCKED_BAR} /> Blocked</span>}
           {editable && view === 'chart' && <span className={s.hint}>Drag a bar, or focus it and press Alt + ← / →, to move its dates</span>}
         </span>
       </div>
@@ -196,11 +235,22 @@ export default function ProjectTimeline({ stages, tasks, milestones, editable, n
         <p className={ps.callout} role="status"><b>{lateCount} task{lateCount === 1 ? ' is' : 's are'} past due.</b> Late bars are marked “late” and outlined in red.</p>
       )}
 
+      {critical.size > 0 && (
+        <p className="muted small" role="status">
+          <b>Critical path: {critical.size} tasks, {criticalDays} day{criticalDays === 1 ? '' : 's'} end to end.</b>{' '}
+          {tasks.filter((t) => critical.has(t.id)).sort((a, b) => (positions.get(a.id)?.start || 0) - (positions.get(b.id)?.start || 0)).map((t) => t.title).join(' → ')}.
+          {' '}A slip on any of these moves the finish date.
+        </p>
+      )}
+      {blocked.size > 0 && (
+        <p className="muted small" role="status"><b>{blocked.size} task{blocked.size === 1 ? ' is' : 's are'} blocked</b> waiting on work that is not done yet.</p>
+      )}
+
       {rows.length > 0 && view === 'list' ? (
         <div className="card table-wrap">
           <table>
             <caption className="sr-only">Scheduled tasks by stage</caption>
-            <thead><tr><th scope="col">Task</th><th scope="col" className={ps.hideSm}>Stage</th><th scope="col">Start</th><th scope="col">Due</th><th scope="col">State</th></tr></thead>
+            <thead><tr><th scope="col">Task</th><th scope="col" className={ps.hideSm}>Stage</th><th scope="col">Start</th><th scope="col">Due</th><th scope="col">Waits on</th><th scope="col">State</th></tr></thead>
             <tbody>
               {rows.filter((row) => row.kind === 'task').map((row: any) => (
                 <tr key={row.key}>
@@ -208,7 +258,8 @@ export default function ProjectTimeline({ stages, tasks, milestones, editable, n
                   <td className={ps.hideSm}>{stages.find((st) => st.id === row.task.stage_id)?.name || 'Other'}</td>
                   <td>{row.task.start_date ? formatDate(row.task.start_date) : <span className="muted">—</span>}</td>
                   <td>{row.task.due_date ? formatDate(row.task.due_date) : <span className="muted">—</span>}</td>
-                  <td>{row.task.is_done ? <span className="badge done">Done</span> : row.late ? <span className="badge overdue">Late</span> : <span className="badge">Open</span>}</td>
+                  <td className="wrap">{(row.task.blocked_by || []).map((b: string) => tasks.find((t) => t.id === b)?.title).filter(Boolean).join(', ') || <span className="muted">—</span>}</td>
+                  <td>{critical.has(row.task.id) && <span className="badge overdue" style={{ marginRight: 4 }}>Critical</span>}{blocked.has(row.task.id) && <span className="badge" style={{ marginRight: 4 }}>Blocked</span>}{row.task.is_done ? <span className="badge done">Done</span> : row.late ? <span className="badge overdue">Late</span> : <span className="badge">Open</span>}</td>
                 </tr>
               ))}
             </tbody>
@@ -251,7 +302,7 @@ export default function ProjectTimeline({ stages, tasks, milestones, editable, n
                       <path d="M0,0 L8,4 L0,8 z" fill="currentColor" />
                     </marker>
                   </defs>
-                  {arrows.map((a) => <path key={a.key} d={a.d} className={a.late ? s.arrowLate : s.arrow} markerEnd="url(#tl-arrow)" />)}
+                  {arrows.map((a) => <path key={a.key} d={a.d} className={a.late ? s.arrowLate : s.arrow} style={a.critical && !a.late ? { stroke: CRITICAL, strokeWidth: 2 } : undefined} markerEnd="url(#tl-arrow)" />)}
                 </svg>
 
                 {rows.map((row, i) => {
@@ -261,11 +312,14 @@ export default function ProjectTimeline({ stages, tasks, milestones, editable, n
                   const left = x(row.start + delta);
                   const barWidth = (row.end - row.start + 1) * dw;
                   const who = (task.assignees || []).map((id: string) => names.get(id)).filter(Boolean).join(', ');
-                  const label = `${task.title}. ${row.marker ? `Due ${formatDate(task.due_date || task.start_date)}` : `${formatDate(task.start_date)} to ${formatDate(task.due_date)}`}${row.late ? ', late' : ''}${task.is_done ? ', done' : ''}${who ? `. ${who}` : ''}`;
+                  const isCritical = critical.has(task.id);
+                  const isBlocked = blocked.has(task.id);
+                  const label = `${task.title}${isCritical ? ', on the critical path' : ''}${isBlocked ? ', blocked' : ''}. ${row.marker ? `Due ${formatDate(task.due_date || task.start_date)}` : `${formatDate(task.start_date)} to ${formatDate(task.due_date)}`}${row.late ? ', late' : ''}${task.is_done ? ', done' : ''}${who ? `. ${who}` : ''}`;
                   return (
                     <button key={row.key} type="button" title={label} aria-label={label}
                       className={`${s.taskBar} ${row.marker ? s.marker : ''} ${row.late ? s.lateBar : ''} ${task.is_done ? s.doneBar : ''} ${editable ? s.draggable : ''} ${saving === task.id ? s.saving : ''}`}
-                      style={{ top: HEAD + i * ROW + 7, left, width: row.marker ? Math.max(dw, 12) : barWidth, height: ROW - 14 }}
+                      style={{ top: HEAD + i * ROW + 7, left, width: row.marker ? Math.max(dw, 12) : barWidth, height: ROW - 14,
+                        ...(isCritical && !row.late ? CRITICAL_BAR : null), ...(isBlocked ? BLOCKED_BAR : null) }}
                       onPointerDown={(e) => onDown(e, task)} onPointerMove={onMove} onPointerUp={() => onUp(task)}
                       onPointerCancel={() => setDrag(null)}
                       aria-keyshortcuts={editable ? 'Alt+ArrowLeft Alt+ArrowRight' : undefined}

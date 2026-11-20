@@ -18,6 +18,20 @@ const LABEL: Record<string, string> = { new: 'New', cooking: 'Cooking', ready: '
 const ACTION: Record<string, string> = { new: 'Start cooking', cooking: 'Mark ready', ready: 'Served' };
 const LATE_MINUTES = 15;
 
+const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+// A kitchen ticket for an 80 mm printer: each dish, then its options and combo choices indented under it
+function printTicket(t: any) {
+  const w = window.open('', '_blank', 'width=360,height=600');
+  if (!w) { toast.error('Allow pop-ups to print tickets'); return; }
+  const rows = (t.items || []).map((i: any) => {
+    const mods = (i.modifiers || []).map((m: any) => `<div class="m">${m.kind === 'combo' ? '+ ' : '- '}${esc(m.name)}</div>`).join('');
+    const note = !(i.modifiers || []).length && i.note ? `<div class="m">${esc(i.note)}</div>` : '';
+    return `<div class="i"><strong>${esc(i.quantity)} x ${esc(i.name)}</strong> <small>${esc(i.station)}</small>${mods}${note}</div>`;
+  }).join('');
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(t.label)}</title><style>body{font:14px monospace;margin:8px;width:72mm}h1{font-size:18px;margin:0 0 4px}.i{border-top:1px dashed #000;padding:6px 0}.m{padding-left:14px}small{float:right}</style></head><body><h1>${esc(t.label)}</h1><div>${esc(new Date(t.sent_at).toLocaleTimeString())}</div>${rows}<script>window.onload=function(){window.print();setTimeout(function(){window.close()},300)}<\/script></body></html>`);
+  w.document.close();
+}
+
 function KitchenApp() {
   const account = useAccount();
   const canEdit = !!account?.canEdit;
@@ -81,13 +95,16 @@ function KitchenApp() {
             const lowest = items.some((i: any) => i.status === 'new') ? 'new' : items.some((i: any) => i.status === 'cooking') ? 'cooking' : 'ready';
             return (
               <article key={t.tab_id} className={`${s.ticket} ${age >= LATE_MINUTES ? s.late : ''}`}>
-                <div className={s.ticketHead}><span>{t.label}</span><span className={s.num}>{age} min</span></div>
+                <div className={s.ticketHead}><span>{t.label}</span><span className={s.num}>{age} min</span>
+                  <button type="button" className="ghost small" onClick={() => printTicket(t)} aria-label={`Print ticket for ${t.label}`}>Print</button></div>
                 <ul className={s.ticketItems}>
                   {items.map((i: any) => (
                     <li key={i.id}>
                       <button type="button" className={`${s.item} ${s['s_' + i.status]}`} disabled={!canEdit} onClick={() => bump([i.id], NEXT[i.status])} aria-label={`${i.quantity} ${i.name}, ${LABEL[i.status]}. Tap to ${ACTION[i.status].toLowerCase()}`}>
                         <span><strong>{i.quantity} ×</strong> {i.name}</span>
-                        {i.note && <small>{i.note}</small>}
+                        {(i.modifiers || []).length > 0
+                          ? <small className={s.mods}>{(i.modifiers || []).map((m: any) => (m.kind === 'combo' ? `+ ${m.name}` : `• ${m.name}`)).join('  ')}</small>
+                          : i.note && <small>{i.note}</small>}
                         <small>{LABEL[i.status]} · {i.station}</small>
                       </button>
                     </li>

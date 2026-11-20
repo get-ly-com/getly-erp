@@ -112,6 +112,7 @@ function ClassApp() {
             </div>
             <div className="actions">
               <Link className="button" href={`/saas/school/attendance?class=${klass.id}`}>Take register</Link>
+              <Link className="button" href={`/saas/school/homework?class=${klass.id}`}>Homework and grades</Link>
               {klass.can_admin && <button className="primary" onClick={() => setAdding(true)}>Add student</button>}
             </div>
           </div>

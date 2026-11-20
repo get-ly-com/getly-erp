@@ -16,6 +16,7 @@ export const SECTIONS = [
   { name: 'Learning', path: '/saas/hr/learning' },
   { name: 'Learning paths', path: '/saas/hr/learning/paths' },
   { name: 'Goals', path: '/saas/hr/goals' },
+  { name: 'Appraisals', path: '/saas/hr/appraisals' },
   { name: 'Announcements', path: '/saas/hr/announcements' },
   { name: 'Settings', path: '/saas/hr/settings' }
 ];

@@ -10,6 +10,8 @@ export const SECTIONS = [
   { name: 'Exams', path: '/saas/school/exams' },
   { name: 'Seating', path: '/saas/school/seating' },
   { name: 'Report cards', path: '/saas/school/report-cards' },
+  { name: 'Homework', path: '/saas/school/homework' },
+  { name: 'Fees', path: '/saas/school/fees' },
   { name: 'Transport', path: '/saas/school/transport' },
   { name: 'Parents', path: '/saas/school/parents' },
   { name: 'Admissions', path: '/saas/school/admissions' },

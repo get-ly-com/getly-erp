@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -38,6 +39,7 @@ function FarmApp() {
           <h1>Farm</h1>
           <p className="muted">Each crop from planting to harvest with what it cost, and every animal from birth to sale.</p>
         </div>
+        <div className="actions"><Link href="/saas/projects/farm-season" className="button">Season plan and field log</Link></div>
       </div>
       <Segmented label="Farm section" value={tab} onChange={setTab}
         options={[{ value: 'crops', label: 'Crop cycles' }, { value: 'livestock', label: 'Livestock' }]} />

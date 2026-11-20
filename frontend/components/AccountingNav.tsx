@@ -58,6 +58,7 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Allocations', path: '/saas/accounting/allocations' },
       { name: 'Cost centers', path: '/saas/accounting/cost-centers' },
       { name: 'Funds', path: '/saas/accounting/funds' },
+      { name: 'Donors', path: '/saas/accounting/donors' },
       { name: 'Grants', path: '/saas/accounting/grants' },
       { name: 'Appropriations', path: '/saas/accounting/appropriations' },
       { name: 'Permits and licences', path: '/saas/accounting/permits' },
@@ -116,8 +117,10 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Claims', path: '/saas/accounting/claims' },
       { name: 'Credit risk and capital', path: '/saas/accounting/bank-risk' },
       { name: 'Cheque clearing', path: '/saas/accounting/cheques' },
+      { name: 'Petty cash', path: '/saas/accounting/petty-cash' },
       { name: 'Compliance and payments', path: '/saas/accounting/bank-compliance' },
       { name: 'Rating and quotes', path: '/saas/accounting/insurance-quotes' },
+      { name: 'Policy changes and renewals', path: '/saas/accounting/insurance-policies' },
       { name: 'IFRS 17 and solvency', path: '/saas/accounting/ifrs17' },
       { name: 'Reinsurance and commissions', path: '/saas/accounting/reinsurance' }
     ]

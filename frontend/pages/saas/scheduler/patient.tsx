@@ -566,7 +566,7 @@ function ClaimsTab({ data, canWrite, act, saving, patientId }: Ctx) {
   data.plans.forEach((pl: any) => pl.steps.forEach((s: any) => { if (s.invoice_id && !invoices.some((i) => i.id === s.invoice_id)) invoices.push({ id: s.invoice_id, number: s.invoice_number }); }));
   return (
     <div className="stack">
-      {canWrite && <div><button className="primary" onClick={() => setEditing({ ...blankClaim })}><Icon name="plus" size={16} />New claim</button></div>}
+      {canWrite && <div><button className="primary" onClick={() => setEditing({ ...blankClaim })}><Icon name="plus" size={16} />New claim</button> <Link href="/saas/scheduler/insurance">Policies, eligibility and coded claims</Link></div>}
       <div className="card table-wrap">
         <table>
           <thead><tr><th>Insurer</th><th className={hidePhone}>Policy</th><th className={hidePhone}>Reference</th><th className="num">Claimed</th><th className={`num ${hidePhone}`}>Approved</th><th className={hidePhone}>Invoice</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
