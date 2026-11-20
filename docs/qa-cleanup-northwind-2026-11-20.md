@@ -46,3 +46,12 @@ the title "QA Audit job 960", a test email and a test pay note. Now: Operations 
 Rivera, started 2025-06-02, no leaving date, $58,000 a year, amelia.hart@northwind.example, note cleared.
 November pay (checked in a rolled-back draft run): gross $4,833.33, Family benefit $240.00 taken off,
 company benefit $690.00, net $4,593.33. Still linked to the demo@get-ly.com login.
+
+## "AI-native ERP" item fixed 2026-11-20
+
+Source: the AI Setup Assistant (accounting.ai_install, migration 189) ran twice for Northwind on 2026-11-12
+using Get-ly's own website, so it installed Get-ly's features as Northwind "products" and Get-ly's
+competitors as Northwind CRM companies. Removed item AI-516957 through accounting.undo_install_change, after
+deleting its only reference: an empty line in the cancelled test stock count. Still installed, waiting on
+the owner: 9 items (AI-DEFA77, AI-32E574, AI-B1759F, AI-FA232A, AI-FCA458, AI-CF6660, AI-437602, AI-6B4A88,
+AI-E412BE) and 4 competitor companies (ERPClaw, Campfire, Odoo, Zoho One). All 9 items have zero stock.
