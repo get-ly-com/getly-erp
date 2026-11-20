@@ -7,6 +7,15 @@ export const aiConnected = () => Boolean(process.env.ANTHROPIC_API_KEY);
 
 const FALLBACK_MODELS = /^claude-(sonnet-5-5|opus-5-5|opus-5|fable-5-1)$/;
 
+// Anthropic answers 400 "You have reached your specified API usage limits. You will regain access on
+// 2026-12-01 at 00:00 UTC." when the account's monthly spend limit is used up. Returns a clear sentence, or null.
+export function usageLimitMessage(status: number, json: any): string | null {
+  const msg = String(json?.error?.message || '');
+  if (status !== 400 || !/usage limits/i.test(msg)) return null;
+  const when = msg.match(/regain access on ([^.]+?)(?:\.|$)/i)?.[1]?.trim();
+  return `Claude’s monthly usage limit for this server is used up.${when ? ` It resets on ${when}.` : ' It resets at the start of next month.'}`;
+}
+
 export type Block = { type: string; text?: string; name?: string; input?: any; id?: string };
 
 export async function claude(body: Record<string, any>, plain = false): Promise<{ content: Block[]; stop_reason: string }> {
@@ -37,6 +46,8 @@ export async function claude(body: Record<string, any>, plain = false): Promise<
   const json = await response.json().catch(() => null);
   if (!response.ok) {
     console.error('Ask model error:', response.status, json?.error?.type || '', String(json?.error?.message || '').slice(0, 200));
+    const limited = usageLimitMessage(response.status, json);
+    if (limited) throw new Error(limited);
     if (response.status === 400 && !plain) return claude(body, true);
     throw new Error(`model ${response.status}`);
   }

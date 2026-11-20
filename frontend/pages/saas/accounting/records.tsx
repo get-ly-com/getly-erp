@@ -13,7 +13,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { parseCsv } from '@/lib/csv';
 import { currentTenantId, rpc } from '@/lib/db';
-import { NestingPanel, SharePanel } from '@/components/RecordsExtras';
+import { DoorPanel, FamilyPanel, NestingPanel, SharePanel } from '@/components/RecordsExtras';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 
@@ -25,7 +25,7 @@ export default function Records() {
 }
 
 type Field = { key: string; label: string; type: 'text' | 'longtext' | 'number' | 'date' | 'datetime' | 'check' | 'select'; options?: string[]; required?: boolean };
-type RecType = { code: string; name: string; link: 'customer' | 'item' | 'none'; sign: boolean; photos: boolean; fields: Field[];
+type RecType = { code: string; name: string; link: 'customer' | 'item' | 'none'; sign: boolean; photos: boolean; family?: boolean; fields: Field[];
   balance?: { in?: string; out: string; label: string }; delta?: { field: string; label: string }; pack_name: string };
 type Status = 'all' | 'late' | 'open' | 'done' | 'failed' | 'cancelled';
 const STATUS: Record<string, string> = { open: 'Open', done: 'Done', failed: 'Failed', cancelled: 'Cancelled' };
@@ -382,6 +382,10 @@ function RecordDrawer({ record, rt, canEdit, busy, onClose, onChanged, onEdit, o
           {rt.code === 'cutting_list' && <NestingPanel record={record} />}
 
           {rt.photos && canEdit && <SharePanel record={record} onChanged={onChanged} />}
+
+          {rt.family && canEdit && record.customer_id && <FamilyPanel customerId={record.customer_id} />}
+
+          {rt.code === 'door_access' && <DoorPanel canManage={canEdit} />}
 
           {record.billed_invoice_id && <p className="muted small">Billed on an invoice. <a href={`/saas/accounting/invoice/${record.billed_invoice_id}`}>Open invoice</a></p>}
 

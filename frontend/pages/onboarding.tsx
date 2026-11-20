@@ -153,7 +153,8 @@ export default function Onboarding() {
       .map((x) => (x || '').trim()).filter((x) => x.length > 2))).slice(0, 5);
   }, [found, hints]);
   useEffect(() => {
-    if (step !== 4 || !clues.length || matches.length) return;
+    // Quick Start skips the Industry screen, so the match also runs on the Cash plan
+    if ((step !== 4 && !(fast && step === 8)) || !clues.length || matches.length) return;
     let live = true;
     setMatching(true);
     Promise.all(clues.map((q) => rpc<IndustryHit[]>('core', 'find_industry', { p_text: q.slice(0, 120) }).catch(() => [] as IndustryHit[])))

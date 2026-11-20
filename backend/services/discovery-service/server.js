@@ -104,9 +104,13 @@ Skip these companies, already found: ${(ctx.known || []).join('; ') || 'none'}.
 
 Finish with ONLY a JSON array, no prose, each item:
 {"company":string,"website":string,"name":string,"job_title":string,"email":string,"phone":string,"country":string,"icp_score":number 0-100,"reason":string (one sentence on fit),"source_url":string}`);
-  const match = text.match(/\[[\s\S]*\]/);
-  if (!match) throw new Error('No prospect list in Claude’s answer');
-  const list = JSON.parse(match[0]);
+  // Prose before the JSON can hold brackets (citations, "[ity]"), so try each '[' until an array parses
+  const end = text.lastIndexOf(']');
+  let list = null;
+  for (let i = text.indexOf('['); i !== -1 && i < end && list === null; i = text.indexOf('[', i + 1)) {
+    try { const parsed = JSON.parse(text.slice(i, end + 1)); if (Array.isArray(parsed)) list = parsed; } catch { /* next '[' */ }
+  }
+  if (!list) throw new Error('No prospect list in Claude’s answer');
   return (Array.isArray(list) ? list : [])
     .filter((p) => p && typeof p.company === 'string' && p.company.trim() && typeof p.icp_score === 'number')
     .map((p) => ({

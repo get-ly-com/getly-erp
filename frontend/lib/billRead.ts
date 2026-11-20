@@ -3,6 +3,7 @@
 // structured output, and saved to the bill inbox review queue (migrations 107 + 210).
 // Same schema and clean-up as backend/services/accounting-service/bill-capture.js, so both paths agree.
 // Env: SUPABASE_SERVICE_ROLE_KEY, ANTHROPIC_API_KEY, BILL_CAPTURE_MODEL (default claude-sonnet-5-5).
+import { usageLimitMessage } from '@/lib/claude';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { randomUUID } from 'crypto';
 
@@ -133,6 +134,8 @@ export async function readDocument(bytes: Buffer, type: string): Promise<{ read:
         signal: AbortSignal.timeout(90000)
       });
       const json: any = await r.json().catch(() => null);
+      const limited = usageLimitMessage(r.status, json);
+      if (limited) { console.error('Bill read API error: usage limit'); return { read: null, error: limited }; }
       if (r.status === 400 && !plain) continue;
       if (!r.ok) { console.error('Bill read API error:', r.status, json?.error?.type || ''); return { read: null, error: 'The AI reader couldn’t read this document' }; }
       if (json?.stop_reason === 'refusal') return { read: null, error: 'Nothing could be read from this document' };

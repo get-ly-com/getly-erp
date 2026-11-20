@@ -207,20 +207,18 @@ const runCharges = async () => {
   if (!ready() || running) return;
   running = true;
   try {
-    const { data: config } = await serviceDb().from('api_billing_config').select('card_required, billing_live').maybeSingle();
-    // Free mode: nobody is charged
-    if (!config?.billing_live) return;
+    // Free mode is enforced in the database: api_charges_due() returns nothing until billing_live
+    // stamps live_since. (The service role has no SELECT on api_billing_config, so reading it here
+    // always came back empty and silently skipped every charge.)
     const due = (await rpc('api_charges_due', {})) || [];
     for (const bill of due) {
       const month = String(bill.month).slice(0, 10);
       const tag = `${bill.tenant_id}-${month}`;
       const base = { p_tenant: bill.tenant_id, p_month: month, p_reads: bill.reads, p_writes: bill.writes, p_amount: bill.amount_cents };
-      if (!bill.customer || !bill.card_last4) {
-        if (config?.card_required) {
-          await rpc('api_charge_record', { ...base, p_status: 'failed', p_invoice: null, p_url: null, p_error: 'No card on file' });
-        }
-        continue;
-      }
+      // No card yet: leave the month unbilled so it is charged as soon as a card is saved. Recording
+      // it as 'failed' would drop it from api_charges_due() forever and api_allowed() would then
+      // block the company permanently, even after it adds a card.
+      if (!bill.customer || !bill.card_last4) continue;
       // Stripe won't charge less than 50 cents; tiny bills are waived
       if (bill.amount_cents < 50) {
         await rpc('api_charge_record', { ...base, p_status: 'waived', p_invoice: null, p_url: null, p_error: null });

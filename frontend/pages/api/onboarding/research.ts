@@ -1,3 +1,4 @@
+import { usageLimitMessage } from '@/lib/claude';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { RouteError, limit, sendError, subOf, tokenOf, userClient } from '@/lib/serverDb';
 
@@ -60,6 +61,8 @@ async function ask(body: Record<string, any>, model: string) {
       const kind = key.startsWith('sk-ant-api') ? 'api-key' : key.startsWith('sk-ant-') ? `sk-ant-${key.slice(7, 10)}` : 'not-anthropic';
       console.error(`Onboarding research key check: kind=${kind} length=${key.length} trimmed=${key === key.trim()}`);
     }
+    const limited = usageLimitMessage(r.status, json);
+    if (limited) throw new RouteError(`${limited} Skip this step for now.`, 503);
     if (r.status === 401 || r.status === 403) throw new RouteError('Research can’t sign in to Claude: the API key on this server needs replacing. Skip this step for now.', 503);
     throw new RouteError(r.status === 429 ? 'Claude is busy right now. Try again in a minute.' : 'Research didn’t get an answer. Try again.', 502);
   }

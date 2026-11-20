@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import { aiConnected } from '@/lib/claude';
+import { aiConnected, usageLimitMessage } from '@/lib/claude';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { dcall } from '@/lib/discoveryServer';
 import { sameSecret, serverKey } from '@/lib/waServer';
@@ -138,6 +138,8 @@ async function ask(model: string, body: Record<string, any>, beta: string[]) {
   if (!response.ok) {
     console.error('Discovery research model error:', response.status, json?.error?.type || '', String(json?.error?.message || '').slice(0, 300));
     if (response.status === 401 || response.status === 403) throw new RouteError('Research can’t sign in to Claude: the API key on this server needs replacing', 503);
+    const limited = usageLimitMessage(response.status, json);
+    if (limited) throw new RouteError(limited, 503);
     if (response.status === 429) throw new RouteError('Claude is busy right now. Try again in a minute.', 503);
     throw new RouteError('Research didn’t get an answer. Try again in a minute.', 502);
   }

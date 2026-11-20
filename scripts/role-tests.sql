@@ -11,8 +11,16 @@
 --   Customer    sees and answers only their own quotes, once; can't use supplier views
 --   Supplier    confirms only their own approved orders, no past dates; can't read customer quotes
 --   Records     industry screens follow per-screen rules (rec_<code>.<action>) and the records module
+--   Added in migration 488:
+--   Demo portal platform admin button needs two-factor; owners and anon refused (482)
+--   Support     only platform admins start a support view, and it cannot give itself a role (483)
+--   School bus  viewers cannot change bus text alerts (436)
+--   Car park    paying online needs the booking secret, never the code alone (437, 474)
+--   Payslip     My Work shows a payslip only to its own employee (484)
+--   Portal      customers open orders/bookings, suppliers RFQs; neither can use the other side's
+--               actions; a supplier cannot bill another supplier's order (481, 485)
 
--- The suite now lives in the database (migration 486, sysadmin.role_tests_body) so it runs before every
+-- The suite now lives in the database (migration 486, redefined in 488: sysadmin.role_tests_body) so it runs before every
 -- deploy (node scripts/deploy.mjs) and every hour. Run it now and see the result:
 SELECT sysadmin.run_role_tests('manual');
 -- Recent runs:
