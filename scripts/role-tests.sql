@@ -22,6 +22,12 @@
 --   Added in migration 610:
 --   Roles page  Setup > Roles (roles_page) lists the company's members for its owner; owner can
 --               assign and remove an Access Brain role (roles_page_assign); a viewer can do neither
+--   Added in migration 821 (sysadmin.role_tests_new_screens):
+--   New screens a viewer cannot log CRM calls, change the email inbox or its token, add custom fields,
+--               open succession or benefits enrolment admin, export company data or change the shop's
+--               look; someone outside the company cannot read calls, the inbox, custom fields or export
+--               rows; the owner can open export, succession and enrolment admin; anon cannot execute
+--               any private function from these screens (820 removed PUBLIC execute)
 
 -- The suite now lives in the database (migration 486, redefined in 488, extended in 610: sysadmin.role_tests_body) so it runs before every
 -- deploy (node scripts/deploy.mjs) and every hour. Run it now and see the result:
