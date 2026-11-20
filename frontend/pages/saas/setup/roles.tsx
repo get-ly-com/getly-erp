@@ -75,7 +75,7 @@ export default function RolesPage() {
   const assignRole = async (userId: string, roleSlug: RoleSlug, teamId?: number, regionCode?: string, expiresAt?: string) => {
     try {
       const companyId = await currentCompanyId();
-      await rpc('public', 'assign_user_role', {
+      const assigned = await rpc<any[]>('public', 'assign_user_role', {
         p_user_id: userId,
         p_company_id: companyId,
         p_role_slug: roleSlug,
@@ -83,6 +83,8 @@ export default function RolesPage() {
         p_region_code: regionCode,
         p_expires_at: expiresAt,
       }, false);
+      const result = Array.isArray(assigned) ? assigned[0] : assigned;
+      if (result && result.success === false) throw new Error(result.message || 'Could not assign role');
       toast.success(`Role assigned: ${ROLE_DISPLAY_NAMES[roleSlug]}`);
       await load();
       setEditing(null);
@@ -95,10 +97,12 @@ export default function RolesPage() {
     if (!confirm('Remove this role assignment?')) return;
     try {
       const companyId = await currentCompanyId();
-      await rpc('public', 'revoke_user_role', {
+      const revoked = await rpc<any[]>('public', 'revoke_user_role', {
         p_user_role_id: userRoleId,
         p_company_id: companyId,
       }, false);
+      const result = Array.isArray(revoked) ? revoked[0] : revoked;
+      if (result && result.success === false) throw new Error(result.message || 'Could not remove role');
       toast.success('Role removed');
       await load();
     } catch (err: any) {
