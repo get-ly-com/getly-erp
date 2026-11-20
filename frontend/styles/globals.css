@@ -554,7 +554,7 @@ th.num { text-align: right; }
 /* Modal: rises and fades in, the page behind dims and softens */
 .modal-back {
   position: fixed; inset: 0; background: var(--scrim); display: flex; align-items: flex-start; justify-content: center;
-  padding: 8vh 16px 40px; overflow-y: auto; z-index: 60;
+  padding: 8vh 16px 40px; overflow-y: auto; z-index: 68; /* above .drawer-layer (65) so forms opened from a drawer show on top */
   -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
   animation: fade-in var(--dur-2) var(--ease-out);
 }

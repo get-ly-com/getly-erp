@@ -360,7 +360,7 @@ function ReportCard({ r, onSend }: { r: Mine; onSend: (body: string) => Promise<
     <section className="card">
       <div className={g.section}>
         <h4>{r.reference} · {CATEGORY[r.category]}<Pill tone={STATUS[r.status].tone}>{STATUS[r.status].label}</Pill></h4>
-        <span className="muted small">Sent {day(r.received_on)}{r.acknowledged_on ? ` · acknowledged ${day(r.acknowledged_on)}` : ''}{r.closed_on ? ` · closed ${day(r.closed_on)}` : ''}. {MINE_STATUS[r.status]}</span>
+        <span className="muted small">Sent {day(r.received_on)}{r.acknowledged_on ? ` · acknowledged ${day(r.acknowledged_on)}` : ''}{r.closed_on ? ` · closed ${day(r.closed_on)}` : ''}. {r.status === 'received' && r.acknowledged_on ? 'A case handler will look into it and update you within 3 months.' : MINE_STATUS[r.status]}</span>
         <p className="small" style={{ whiteSpace: 'pre-wrap' }}>{r.what_happened}</p>
       </div>
       <div className={g.section}>
