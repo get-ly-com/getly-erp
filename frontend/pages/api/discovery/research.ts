@@ -136,7 +136,7 @@ async function ask(model: string, body: Record<string, any>, beta: string[]) {
   });
   const json: any = await response.json().catch(() => null);
   if (!response.ok) {
-    console.error('Discovery research model error:', response.status, json?.error?.type || '');
+    console.error('Discovery research model error:', response.status, json?.error?.type || '', String(json?.error?.message || '').slice(0, 300));
     if (response.status === 401 || response.status === 403) throw new RouteError('Research can’t sign in to Claude: the API key on this server needs replacing', 503);
     if (response.status === 429) throw new RouteError('Claude is busy right now. Try again in a minute.', 503);
     throw new RouteError('Research didn’t get an answer. Try again in a minute.', 502);
