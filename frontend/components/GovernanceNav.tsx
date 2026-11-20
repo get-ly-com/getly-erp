@@ -18,6 +18,15 @@ export const GROUPS = [
     ]
   },
   {
+    name: 'Risk and ethics',
+    sections: [
+      { name: 'Speak-up reports', path: '/saas/governance/speak-up' },
+      { name: 'Conflicts and gifts', path: '/saas/governance/conflicts' },
+      { name: 'Sanctions screening', path: '/saas/governance/screening' },
+      { name: 'Business continuity', path: '/saas/governance/continuity' }
+    ]
+  },
+  {
     name: 'Audit',
     sections: [{ name: 'Audits', path: '/saas/governance/audits' }]
   },

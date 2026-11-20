@@ -7,6 +7,7 @@ export const SECTIONS = [
   { name: 'Org chart', path: '/saas/hr/org-chart' },
   { name: 'Leave', path: '/saas/hr/leave' },
   { name: 'Attendance', path: '/saas/hr/attendance' },
+  { name: 'Rota', path: '/saas/hr/rota' },
   { name: 'Guarding', path: '/saas/hr/security' },
   { name: 'Expenses', path: '/saas/hr/expenses' },
   { name: 'Payroll', path: '/saas/hr/payroll' },
