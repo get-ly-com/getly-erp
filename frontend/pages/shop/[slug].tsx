@@ -278,7 +278,7 @@ export default function Storefront() {
                 <p className="muted small" style={{ margin: 0 }}>We send your order once the money arrives.</p>
               </>
             )}
-            {done.payment_method === 'pay_on_delivery' && <p style={{ margin: 0 }}>You pay {amount(done.total, done.currency)} when it arrives.</p>}
+            {done.payment_method === 'pay_on_delivery' && <p style={{ margin: 0 }}>You pay {amount(done.total, done.currency)} {pickup ? 'when you collect it' : 'when it arrives'}.</p>}
             <button type="button" className="primary" onClick={() => { setDone(null); setStep('shop'); }}>Back to the shop</button>
           </div>
         ) : step === 'checkout' ? (
@@ -326,7 +326,7 @@ export default function Storefront() {
                   {(['card_online', 'bank_transfer', 'pay_on_delivery'] as const).filter((m) => (m === 'card_online' ? shop.payment.card : shop.payment[m])).map((m) => (
                     <label key={m} className={s.payChoice}>
                       <input type="radio" name="pay" value={m} checked={form.payment_method === m} onChange={() => set('payment_method', m)} />
-                      <span><strong>{PAY_LABEL[m][0]}</strong><small>{PAY_LABEL[m][1]}</small></span>
+                      <span><strong>{pickup && m === 'pay_on_delivery' ? 'Pay when you collect' : PAY_LABEL[m][0]}</strong><small>{pickup && m === 'pay_on_delivery' ? 'Pay at the shop when you pick up your order' : PAY_LABEL[m][1]}</small></span>
                     </label>
                   ))}
                   {!shop.payment.card && !shop.payment.bank_transfer && !shop.payment.pay_on_delivery && <p className="error">This shop isn’t taking payments right now.</p>}

@@ -190,7 +190,7 @@ BEGIN
   IF NOT FOUND THEN RAISE EXCEPTION 'Choose a coverage level this plan offers'; END IF;
   IF p_tier = 'employee' AND v_n > 0 THEN RAISE EXCEPTION 'Employee-only cover does not include dependants'; END IF;
   IF p_tier <> 'employee' AND v_n = 0 THEN RAISE EXCEPTION 'Choose who is covered with you'; END IF;
-  IF coalesce(b.max_dependants, 20) < v_n THEN RAISE EXCEPTION 'This plan covers at most % dependants', b.max_dependants; END IF;
+  IF coalesce(nullif(b.max_dependants, 0), 20) < v_n THEN RAISE EXCEPTION 'This plan covers at most % dependants', coalesce(nullif(b.max_dependants, 0), 20); END IF;
   IF v_n > 0 AND (SELECT count(*) FROM comp.dependants WHERE id = ANY (p_dependants) AND employee_id = emp.id) <> v_n THEN
     RAISE EXCEPTION 'That dependant is not on your record';
   END IF;
