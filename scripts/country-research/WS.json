@@ -32,9 +32,9 @@
   "end_of_service": null,
   "social_security": [
    {
-    "name": "SNPF",
-    "employee_pct": 7,
-    "employer_pct": 7
+    "name": "SNPF (minimum 10% member + 10% employer since NPF Amendment Act 2019; effective 2021-07-01, enforced 2022-07-01)",
+    "employee_pct": 10,
+    "employer_pct": 10
    }
   ]
  },
@@ -49,13 +49,14 @@
  "fiscal_year_start": "07-01",
  "sources": [
   "https://tradingeconomics.com/samoa/sales-tax-rate (VAGST 15%, snippet)",
-  "https://www.rivermate.com/guides/samoa/taxes (SNPF 7%+7%, snippet)",
   "https://paclii.org/ws/legis/consol_act_2017/vagasta2015295 (VAGST Act; returned 403, threshold WST 130,000 via search snippets; checked 2026-11-18)",
   "https://revenue.gov.ws/inland-revenue-services/ (VAGST 15%, threshold SAT$130,000, opened; checked 2026-11-18)",
   "https://revenue.gov.ws/wp-content/uploads/2025/11/IR4-2025-2.pdf (CIT 27%, opened; checked 2026-11-18)",
   "https://revenue.gov.ws/wp-content/uploads/2022/09/IR58.pdf (PAYE bands, opened; checked 2026-11-18)",
-  "WebSearch 2026-11-18: SNPF possibly raised to 10%+10% via NPF Amendment 2019 phase-in (secondary only, unconfirmed)"
+  "https://palemene.ws/PDFfiles/NPF Amendment Bill 2019 - Eng_English.pdf (NPF Amendment 2019 raising minimum contributions; search result, checked 2026-11-20)",
+  "https://eyespyradio.com/eye-on-samoa-news/txm5gfo6a0d9h3ua6qqm9jgfad1nrs (SNPF notice: 10% minimum member and employer, effective 2021-07-01, enforced 2022-07-01; opened 2026-11-20)",
+  "https://www.usemultiplier.com/samoa (NPF 10% employer / 10% employee, search snippet 2026-11-20)"
  ],
- "verify_notes": "Third pass 2026-11-18: VAGST 15% and WST 130,000 threshold, CIT 27% and PAYE bands confirmed from opened Ministry for Revenue pages/forms. SNPF rate NOT confirmed: file keeps 7%+7%, but secondary sources say a 2019 amendment phased it up to 10%+10%; npf.ws had no readable rates. ACC levy not checked. Stays medium until SNPF is confirmed.",
- "confidence": "medium"
+ "verify_notes": "Fourth pass 2026-11-20: SNPF 10%+10% confirmed (SNPF notice opened + 2019 Amendment + current secondary agree). VAGST 15%, WST 130,000 threshold, CIT 27%, PAYE bands from opened Ministry for Revenue pages/forms (VAGST 15% also Trading Economics). ACC levy not stored. WHT left empty (not confirmed).",
+ "confidence": "high"
 }

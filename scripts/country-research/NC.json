@@ -42,9 +42,39 @@
   "end_of_service": null,
   "social_security": [
    {
-    "name": "CAFAT contributions, rates 0.2%-11.67% by scheme and monthly ceilings (employer/employee split not confirmed)",
-    "employee_pct": null,
-    "employer_pct": null
+    "name": "CAFAT RUAMM maladie tranche 1 (to XPF 548,600/month; 3.75%/1.25% above)",
+    "employee_pct": 2.85,
+    "employer_pct": 11.67
+   },
+   {
+    "name": "CAFAT retraite (to XPF 548,600/month)",
+    "employee_pct": 4.2,
+    "employer_pct": 9.8
+   },
+   {
+    "name": "CAFAT prestations familiales (to XPF 390,900)",
+    "employee_pct": 0,
+    "employer_pct": 5.63
+   },
+   {
+    "name": "CAFAT chomage (to XPF 390,900)",
+    "employee_pct": 0.34,
+    "employer_pct": 1.72
+   },
+   {
+    "name": "CAFAT accidents du travail (0.72-6.48% by risk; minimum shown)",
+    "employee_pct": 0,
+    "employer_pct": 0.72
+   },
+   {
+    "name": "FSH 2% (to 329,700), formation 0.25%, FIAF 0.2%, FDS 0.75% (employer)",
+    "employee_pct": 0,
+    "employer_pct": 3.2
+   },
+   {
+    "name": "Contribution calédonienne de solidarité (CCS, whole salary)",
+    "employee_pct": 3,
+    "employer_pct": 0
    }
   ]
  },
@@ -88,8 +118,11 @@
   "https://taxsummaries.pwc.com/new-caledonia/corporate/taxes-on-corporate-income (opened, reviewed 2026-09-09, checked 2026-11-18)",
   "https://taxsummaries.pwc.com/new-caledonia/corporate/other-taxes (opened: TGC 3/6/11/22, CAFAT range, checked 2026-11-18)",
   "https://taxsummaries.pwc.com/new-caledonia/individual/taxes-on-personal-income (opened, checked 2026-11-18)",
-  "https://taxsummaries.pwc.com/new-caledonia/corporate/withholding-taxes (opened, checked 2026-11-18)"
+  "https://taxsummaries.pwc.com/new-caledonia/corporate/withholding-taxes (opened, checked 2026-11-18)",
+  "https://www.cleiss.fr/docs/cotisations/nc.html (CAFAT 2026 rates employer/employee, table from 2026-01-01, opened 2026-11-20)",
+  "https://dsf.gouv.nc/sites/default/files/telechargements/_Brochure%20public%20A4%20version%20imprimable%20V%2007.2025.pdf (TGC 3/6/11/22, official DSF brochure Jul 2025, search snippet 2026-11-20)",
+  "https://douane.gouv.nc/sites/default/files/atoms/files/droits_et_taxes_percus_par_la_drdnc_v190526.pdf (TGC 3/11/22 on imports, opened 2026-11-20)"
  ],
- "verify_notes": "PwC pages (reviewed Sept 2026) opened: TGC rates, IS 30/35/15, IRPP brackets, WHT confirmed. CAFAT employer/employee split, TGC threshold and filing frequency not confirmed.",
+ "verify_notes": "4th pass 2026-11-20: CAFAT 2026 split confirmed (CLEISS); TGC 3/6/11/22 now two sources (PwC + DSF brochure, customs table). Still blocking: IS 30% conflicts with a press report of a cut to 23% (date unknown, CESE avis 15/2026 on IS reform); IRPP brackets and WHT only from PwC; TGC threshold and filing frequency not confirmed.",
  "confidence": "medium"
 }
