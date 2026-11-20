@@ -48,6 +48,8 @@ function ExamCardApp() {
         <button className="primary" onClick={() => window.print()}>Print</button>
       </div>
       {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
+      {router.isReady && !term && <ErrorNotice title="Pick a term first" message={"This link has no term in it. Open the card from Exams and choose the term there."} />}
+      {router.isReady && !term && <p><Link href="/saas/school/exams">Go to exams</Link></p>}
       {!card ? (error ? null : <SkeletonTable rows={6} columns={5} />) : (
         <article className="card stack">
           <header>
