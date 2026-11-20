@@ -170,7 +170,62 @@ function SettingsApp() {
         <ErrorNotice message={problem} />
         {canEdit && <div className="form-actions"><button className="primary" disabled={busy}>Save settings</button></div>}
       </form>
+      <StoreLook canEdit={canEdit} />
       <CardConnector canManage={!!account?.isManager} />
     </div>
+  );
+}
+
+// Logo, colour and delivery or pickup for the online shop (migration 806)
+function StoreLook({ canEdit }: { canEdit: boolean }) {
+  const [form, setForm] = useState<any>(null);
+  const [problem, setProblem] = useState('');
+  const { busy, run } = useSubmit();
+  useEffect(() => {
+    rpc('commerce', 'storefront_brand').then((d) => setForm({ ...d, logo_url: d.logo_url || '', brand_color: d.brand_color || '', pickup_note: d.pickup_note || '' }))
+      .catch((err: any) => setProblem(err.message));
+  }, []);
+  if (!form) return problem ? <ErrorNotice message={problem} /> : null;
+  const set = (key: string, value: any) => setForm((current: any) => ({ ...current, [key]: value }));
+  const save = (event: FormEvent) => {
+    event.preventDefault();
+    return run(async () => {
+      setProblem('');
+      try {
+        const d = await rpc('commerce', 'save_storefront_brand', { p_data: form });
+        setForm({ ...d, logo_url: d.logo_url || '', brand_color: d.brand_color || '', pickup_note: d.pickup_note || '' });
+        toast.success('Shop look and pickup saved');
+      } catch (err: any) { setProblem(err.message); }
+    });
+  };
+  return (
+    <form onSubmit={save} className="stack">
+      <fieldset disabled={!canEdit || !form.saved} style={{ border: 0, padding: 0, margin: 0 }}>
+        <section className="card">
+          <h3 className={s.title}>Look and pickup</h3>
+          {!form.saved && <p className="muted small">Save your shop name and web address above first.</p>}
+          <div className="form-grid">
+            <label>Logo link<input type="url" maxLength={500} placeholder="https://..." value={form.logo_url} onChange={(e) => set('logo_url', e.target.value)} />
+              <span className="muted small">A web link to a square image. Leave empty to show your first letter.</span>
+            </label>
+            <label>Brand colour
+              <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <input type="color" value={form.brand_color || '#1f6feb'} onChange={(e) => set('brand_color', e.target.value)} style={{ width: 48, padding: 2 }} aria-label="Pick brand colour" />
+                <input maxLength={7} placeholder="#1f6feb" value={form.brand_color} onChange={(e) => set('brand_color', e.target.value)} />
+              </span>
+              <span className="muted small">Used for the buttons and logo on your shop page.</span>
+            </label>
+            <label className={s.inlineCheck}><input type="checkbox" checked={form.delivery_enabled} onChange={(e) => set('delivery_enabled', e.target.checked)} /> Deliver to the shopper&rsquo;s address</label>
+            <label className={s.inlineCheck}><input type="checkbox" checked={form.pickup_enabled} onChange={(e) => set('pickup_enabled', e.target.checked)} /> Let shoppers collect from the shop (no delivery charge)</label>
+            {form.pickup_enabled && (
+              <label style={{ gridColumn: '1 / -1' }}>Pickup details<textarea rows={2} maxLength={300} placeholder="e.g. 12 Market Road, open 9am to 6pm" value={form.pickup_note} onChange={(e) => set('pickup_note', e.target.value)} /></label>
+            )}
+            <p className="muted small" style={{ gridColumn: '1 / -1', margin: 0 }}>Pickup orders show in Orders with &ldquo;PICKUP&rdquo; at the start of the note. Delivery fees are set under Shipping.</p>
+          </div>
+        </section>
+      </fieldset>
+      <ErrorNotice message={problem} />
+      {canEdit && form.saved && <div className="form-actions"><button className="primary" disabled={busy}>Save look and pickup</button></div>}
+    </form>
   );
 }

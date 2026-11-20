@@ -1,5 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import Modal from '@/components/Modal';
+import { RecordFieldInputs, useRecordFields } from '@/components/RecordCustomFields';
+import { toast } from '@/components/Toast';
 import PreparedNote from '@/components/PreparedNote';
 import { api, money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
@@ -109,6 +111,7 @@ export function EmployeeForm({ initial, people, onClose, onSaved }: {
   const [members, setMembers] = useState<any[]>([]);
   const [error, setError] = useState('');
   const set = (field: string, value: string) => setForm({ ...form, [field]: value });
+  const custom = useRecordFields('employee', initial.id);
 
   useEffect(() => {
     api.get('/api/hr/departments').then(setDepartments).catch(() => setDepartments([]));
@@ -123,6 +126,7 @@ export function EmployeeForm({ initial, people, onClose, onSaved }: {
       const { id, ...body } = form;
       try {
         const saved = id ? await api.put(`/api/hr/employees/${id}`, body) : await api.post('/api/hr/employees', body);
+        await custom.save(id || saved?.id).catch((err: any) => toast.error('Custom fields not saved', { detail: err.message }));
         await onSaved(saved);
         onClose();
       } catch (err: any) {
@@ -202,6 +206,7 @@ export function EmployeeForm({ initial, people, onClose, onSaved }: {
 
         <label style={{ marginTop: 12 }}>Private notes<textarea rows={3} maxLength={5000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         <p className="muted">Only owners and admins can see these notes.</p>
+        <RecordFieldInputs custom={custom} />
 
         {error && <p className="error">{error}</p>}
         <div className="form-actions">

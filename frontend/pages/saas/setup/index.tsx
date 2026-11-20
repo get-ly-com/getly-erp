@@ -114,6 +114,8 @@ function Wizard() {
           {hasSample && <button type="button" className="ghost" disabled={busy} onClick={removeSample}>Remove sample data</button>}
           <Link href="/saas/setup/quick" className="button ghost">Quick start</Link>
           <Link href="/saas/setup/packs" className="button ghost">Browse packs</Link>
+          <Link href="/saas/setup/fields" className="button ghost">Custom fields</Link>
+          <Link href="/saas/setup/export" className="button ghost">Download all data</Link>
         </div>
       </div>
 

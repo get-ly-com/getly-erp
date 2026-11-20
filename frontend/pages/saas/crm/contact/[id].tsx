@@ -93,6 +93,7 @@ function ContactApp() {
                     title="Opens a WhatsApp chat with this number"><CrmIcon name="whatsapp" />Send on WhatsApp</a>
                 )}
                 <button aria-label={`Add ${contact.name} to a sequence`} onClick={() => setSequencing(true)}>Add to sequence</button>
+                <Link className="button" href={`/saas/crm/calls?contact=${contact.id}`}>Log a call</Link>
                 <button onClick={() => setEditing(true)}>Edit</button>
                 <button disabled={busy} className="danger ghost" aria-label={`Delete ${contact.name}`} onClick={remove}>Delete</button>
                 <button className="primary" onClick={() => setAdding(true)}>New deal</button>

@@ -140,7 +140,7 @@ function ContactsApp() {
                   <td className={`wrap ${styles.hideSm}`}>{contact.job_title || '—'}</td>
                   <td className="wrap">{contact.company ? <Link href={`/saas/crm/company/${contact.company.id}`}>{contact.company.name}</Link> : '—'}</td>
                   <td className={styles.hideSm}>{contact.email || '—'}</td>
-                  <td className={styles.hideSm}>{contact.phone || '—'}</td>
+                  <td className={styles.hideSm}>{contact.phone ? <a href={`tel:${contact.phone}`} title="Call">{contact.phone}</a> : '—'}</td>
                   <td className={`wrap ${styles.hideSm}`}><TagChips ids={contact.tags} tags={tags} /></td>
                 </tr>
               ))}

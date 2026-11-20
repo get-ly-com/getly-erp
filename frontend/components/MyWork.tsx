@@ -36,6 +36,7 @@ export default function MyWork({ tenant }: { tenant: string }) {
     { href: '/saas/hr/leave', icon: 'leave', title: 'My leave', note: leave, action: 'Request leave' },
     { href: '/saas/hr/expenses', icon: 'money', title: 'My expenses', note: claims, action: 'Claim an expense' },
     { href: '/saas/hr/attendance', icon: 'clock', title: 'My time', note: 'Clock in and out, see your hours', action: 'Open' },
+    { href: '/saas/hr/my-benefits', icon: 'team', title: 'My benefits', note: 'Join or change plans, add dependants, see your monthly cost', action: 'Open' },
     ...(work.last_payslip ? [{
       href: `/saas/hr/payslip/${work.last_payslip.id}`, icon: 'paid', title: 'My payslip',
       note: `${work.last_payslip.period} · ${money(work.last_payslip.net)} net${work.last_payslip.pay_date ? ` · paid ${formatDate(work.last_payslip.pay_date)}` : ''}`,

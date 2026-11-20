@@ -44,7 +44,8 @@ export default function Storefront() {
   const [missing, setMissing] = useState('');
   const [cart, setCart] = useState<CartLine[]>([]);
   const [step, setStep] = useState<Step>('shop');
-  const [form, setForm] = useState({ name: '', email: '', phone: '', address_line1: '', address_line2: '', city: '', postcode: '', country: '', note: '', website: '', payment_method: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', address_line1: '', address_line2: '', city: '', postcode: '', country: '', note: '', website: '', payment_method: '', fulfilment: 'delivery' });
+  const [brand, setBrand] = useState<{ logo_url: string | null; brand_color: string | null; delivery_enabled: boolean; pickup_enabled: boolean; pickup_note: string | null } | null>(null);
   const [error, setError] = useState('');
   const [done, setDone] = useState<any>(null);
   const { busy, run } = useSubmit();
@@ -67,6 +68,12 @@ export default function Storefront() {
       setMissing('');
       const methods = ['card_online', 'bank_transfer', 'pay_on_delivery'].filter((m) => (m === 'card_online' ? info.payment.card : info.payment[m]));
       setForm((current) => ({ ...current, payment_method: methods.includes(current.payment_method) ? current.payment_method : methods[0] || '' }));
+      // Logo, colour and pickup come from Shop > Settings > Look and pickup
+      call('shop_brand', { p_slug: slug }).then((b) => {
+        if (!b) return;
+        setBrand(b);
+        setForm((current) => ({ ...current, fulfilment: b.delivery_enabled === false ? 'pickup' : (current.fulfilment === 'pickup' && !b.pickup_enabled ? 'delivery' : current.fulfilment) }));
+      }).catch(() => undefined);
       return info;
     } catch (err: any) {
       setMissing(err.message || 'This shop is not open right now');
@@ -127,9 +134,12 @@ export default function Storefront() {
 
   const subtotal = cents(lines.reduce((sum, l) => sum + cents(l.quantity * Number(l.product.price)), 0));
   const tax = cents(lines.reduce((sum, l) => sum + cents(cents(l.quantity * Number(l.product.price)) * Number(l.product.tax_rate) / 100), 0));
-  const shipping = !lines.length ? 0 : shop?.free_shipping_over && subtotal >= Number(shop.free_shipping_over) ? 0 : Number(shop?.shipping_fee || 0);
+  const pickup = form.fulfilment === 'pickup';
+  const shipping = !lines.length || pickup ? 0 : shop?.free_shipping_over && subtotal >= Number(shop.free_shipping_over) ? 0 : Number(shop?.shipping_fee || 0);
   const plainTotal = cents(subtotal + tax + shipping);
-  const total = applied ? Number(applied.total) : plainTotal;
+  const total = applied ? cents(Number(applied.total) - (pickup ? Number(applied.shipping) : 0)) : plainTotal;
+  const accent = brand?.brand_color && /^#[0-9a-f]{6}$/i.test(brand.brand_color) ? brand.brand_color : null;
+  const accentStyle = accent ? { background: accent, borderColor: accent, color: '#fff' } : undefined;
   const count = lines.reduce((sum, l) => sum + l.quantity, 0);
   const cur = shop?.currency;
 
@@ -237,11 +247,13 @@ export default function Storefront() {
       <header className={s.storeHead}>
         <div className={s.storeHeadIn}>
           <button type="button" className={`ghost ${s.storeName}`} onClick={() => setStep('shop')} style={{ all: 'unset', cursor: 'pointer' }}>
-            <span className={s.logo}>{(shop?.name || 'S').trim().charAt(0).toUpperCase()}</span>
+            {brand?.logo_url
+              ? <img src={brand.logo_url} alt="" className={s.logo} style={{ objectFit: 'cover', padding: 0 }} />
+              : <span className={s.logo} style={accent ? { background: accent, color: '#fff' } : undefined}>{(shop?.name || 'S').trim().charAt(0).toUpperCase()}</span>}
             <span>{shop?.name || <Skeleton width={140} />}</span>
           </button>
           {step === 'shop' && shop && (
-            <button type="button" className="primary" disabled={!count} onClick={() => { setStep('checkout'); window.scrollTo({ top: 0 }); }}>
+            <button type="button" className="primary" style={accentStyle} disabled={!count} onClick={() => { setStep('checkout'); window.scrollTo({ top: 0 }); }}>
               {count ? `Checkout · ${count} ${count === 1 ? 'item' : 'items'} · ${amount(total, cur)}` : 'Your cart is empty'}
             </button>
           )}
@@ -273,7 +285,21 @@ export default function Storefront() {
           <form className={s.checkoutGrid} onSubmit={submit}>
             <div className="stack">
               <section className="card">
-                <h2 className={s.title}>Where should we send it?</h2>
+                <h2 className={s.title}>{pickup ? 'Your details' : 'Where should we send it?'}</h2>
+                {brand?.pickup_enabled && (
+                  <div className={s.payChoices} style={{ marginBottom: 12 }}>
+                    {brand.delivery_enabled !== false && (
+                      <label className={s.payChoice}>
+                        <input type="radio" name="fulfilment" value="delivery" checked={!pickup} onChange={() => set('fulfilment', 'delivery')} />
+                        <span><strong>Delivery</strong><small>We send it to your address</small></span>
+                      </label>
+                    )}
+                    <label className={s.payChoice}>
+                      <input type="radio" name="fulfilment" value="pickup" checked={pickup} onChange={() => set('fulfilment', 'pickup')} />
+                      <span><strong>Pickup</strong><small>{brand.pickup_note || 'Collect it from the shop. No delivery charge.'}</small></span>
+                    </label>
+                  </div>
+                )}
                 <div className="form-grid">
                   <label>Full name<input required maxLength={120} autoComplete="name" value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
                   <label>Email<input required type="email" maxLength={254} autoComplete="email" value={form.email} onChange={(e) => set('email', e.target.value)} />
@@ -283,11 +309,13 @@ export default function Storefront() {
                     </span>
                   </label>
                   <label>Phone<input type="tel" maxLength={40} autoComplete="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="Optional" /></label>
+                  {!pickup && (<>
                   <label style={{ gridColumn: '1 / -1' }}>Street address<input required maxLength={200} autoComplete="address-line1" value={form.address_line1} onChange={(e) => set('address_line1', e.target.value)} /></label>
                   <label style={{ gridColumn: '1 / -1' }}>Apartment, suite or floor<input maxLength={200} autoComplete="address-line2" value={form.address_line2} onChange={(e) => set('address_line2', e.target.value)} placeholder="Optional" /></label>
                   <label>Town or city<input required maxLength={100} autoComplete="address-level2" value={form.city} onChange={(e) => set('city', e.target.value)} /></label>
                   <label>Postcode<input maxLength={20} autoComplete="postal-code" value={form.postcode} onChange={(e) => set('postcode', e.target.value)} /></label>
                   <label>Country<input maxLength={60} autoComplete="country-name" value={form.country} onChange={(e) => set('country', e.target.value)} /></label>
+                  </>)}
                   <label style={{ gridColumn: '1 / -1' }}>Note for the shop<textarea rows={2} maxLength={500} value={form.note} onChange={(e) => set('note', e.target.value)} placeholder="Optional" /></label>
                   <label className={s.hp} aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => set('website', e.target.value)} /></label>
                 </div>
@@ -338,13 +366,13 @@ export default function Storefront() {
               <div className={s.totals} style={{ marginTop: 12 }}>
                 <div><span>Subtotal</span><span>{amount(subtotal, cur)}</span></div>
                 {applied && Number(applied.discount) > 0 && <div><span>Discount ({applied.code})</span><span>-{amount(applied.discount, cur)}</span></div>}
-                <div><span>Shipping</span><span>{(applied ? Number(applied.shipping) : shipping) ? amount(applied ? applied.shipping : shipping, cur) : 'Free'}</span></div>
+                <div><span>{pickup ? 'Pickup' : 'Shipping'}</span><span>{pickup ? 'No charge' : (applied ? Number(applied.shipping) : shipping) ? amount(applied ? applied.shipping : shipping, cur) : 'Free'}</span></div>
                 <div><span>Tax</span><span>{amount(applied ? applied.tax : tax, cur)}</span></div>
                 <div className={s.grand}><span>Total</span><span>{amount(total, cur)}</span></div>
               </div>
               {error && <p className="error">{error}</p>}
               <div className="form-actions">
-                <button className="primary" disabled={busy || !lines.length || !form.payment_method}>
+                <button className="primary" style={accentStyle} disabled={busy || !lines.length || !form.payment_method}>
                   {form.payment_method === 'card_online' ? `Continue to pay ${amount(total, cur)}` : `Place order for ${amount(total, cur)}`}
                 </button>
               </div>

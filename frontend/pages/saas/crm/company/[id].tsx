@@ -86,6 +86,7 @@ function CompanyApp() {
             actions={(
               <>
                 <button onClick={() => setForm('contact')}>New contact</button>
+                <Link className="button" href={`/saas/crm/calls?company=${company.id}`}>Log a call</Link>
                 <button onClick={() => setForm('edit')}>Edit</button>
                 <button disabled={busy} className="danger ghost" aria-label={`Delete ${company.name}`} onClick={remove}>Delete</button>
                 <button className="primary" onClick={() => setForm('deal')}>New deal</button>

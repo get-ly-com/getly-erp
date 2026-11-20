@@ -124,7 +124,7 @@ function CompaniesApp() {
                   <td className="pick"><input type="checkbox" aria-label={`Select ${company.name}`} checked={selection.has(company.id)} onChange={() => selection.toggle(company.id)} /></td>
                   <td className="wrap"><Link href={`/saas/crm/company/${company.id}`}>{company.name}</Link></td>
                   <td className={`wrap ${styles.hideSm}`}>{company.industry || '—'}</td>
-                  <td className={styles.hideSm}>{company.phone || '—'}</td>
+                  <td className={styles.hideSm}>{company.phone ? <a href={`tel:${company.phone}`} title="Call">{company.phone}</a> : '—'}</td>
                   <td className={`wrap ${styles.hideSm}`}><TagChips ids={company.tags} tags={tags} /></td>
                   <td className="num">{people(company) === 0 ? <span className="badge waiting">None</span> : people(company)}</td>
                   <td className="num">{company.deals?.[0]?.count ?? 0}</td>

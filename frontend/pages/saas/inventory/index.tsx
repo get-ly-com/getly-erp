@@ -13,6 +13,7 @@ import Stat from '@/components/ui/Stat';
 import { ShareBar } from '@/components/ui/DataViz';
 import Skeleton, { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import { RecordFieldInputs, useRecordFields } from '@/components/RecordCustomFields';
 import { api, formatDate, money } from '@/lib/api';
 import { count } from '@/lib/format';
 import useSubmit from '@/lib/useSubmit';
@@ -408,6 +409,8 @@ function ItemForm({ initial, categories, suppliers, places, onClose, onSaved }: 
   const [error, setError] = useState('');
   const set = (field: string, value: string) => setForm({ ...form, [field]: value });
 
+  const custom = useRecordFields('item', initial.id);
+
   const { busy, run } = useSubmit();
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -415,8 +418,8 @@ function ItemForm({ initial, categories, suppliers, places, onClose, onSaved }: 
       const { sku, name, barcode, unit, category_id, vendor_id, quantity, unit_cost, location_id, price, reorder_level, reorder_to } = form;
       const details = { sku, name, barcode, unit, category_id, vendor_id, price, reorder_level, reorder_to };
       try {
-        if (form.id) await api.put(`/api/inventory/items/${form.id}`, details);
-        else await api.post('/api/inventory/items', { ...details, quantity, unit_cost, location_id });
+        const saved = form.id ? await api.put(`/api/inventory/items/${form.id}`, details) : await api.post('/api/inventory/items', { ...details, quantity, unit_cost, location_id });
+        await custom.save(form.id || saved?.id || saved?.item?.id).catch((err: any) => toast.error('Custom fields not saved', { detail: err.message }));
         await onSaved();
         onClose();
       } catch (err: any) {
@@ -466,6 +469,7 @@ function ItemForm({ initial, categories, suppliers, places, onClose, onSaved }: 
           <label>Reorder level<input type="number" min="0" step="1" value={form.reorder_level} onChange={(e) => set('reorder_level', e.target.value)} /></label>
           <label>Order up to<input type="number" min="0" step="1" value={form.reorder_to} onChange={(e) => set('reorder_to', e.target.value)} /></label>
         </div>
+        <RecordFieldInputs custom={custom} />
         <p className="muted">
           When stock (plus what's already on order) falls to the reorder level, Reorder suggests enough to get back to "order up to".
         </p>

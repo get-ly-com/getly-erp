@@ -6,6 +6,7 @@ export const SECTIONS = [
   { name: 'Review cycles', path: '/saas/compensation/reviews' },
   { name: 'Equity', path: '/saas/compensation/equity' },
   { name: 'Benefits', path: '/saas/compensation/benefits' },
+  { name: 'Enrolment', path: '/saas/compensation/enrolment' },
   { name: 'Total rewards', path: '/saas/compensation/total-rewards' }
 ];
 

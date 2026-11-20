@@ -10,6 +10,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { RecordFieldInputs, useRecordFields } from '@/components/RecordCustomFields';
 import useSubmit from '@/lib/useSubmit';
 
 const blank = { name: '', email: '', phone: '', address: '', tax_number: '', credit_limit: '' };
@@ -171,6 +172,8 @@ function PartyForm({ initial, noun, path, onClose, onSaved }: { initial: any; no
   const [error, setError] = useState('');
   const set = (field: string, value: string) => setForm({ ...form, [field]: value });
 
+  const custom = useRecordFields(noun === 'customer' ? 'customer' : 'vendor', initial.id);
+
   const { busy, run } = useSubmit();
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -181,6 +184,7 @@ function PartyForm({ initial, noun, path, onClose, onSaved }: { initial: any; no
         const id = form.id ? (await api.put(`${path}/${form.id}`, body), form.id) : (await api.post(path, body))?.id;
         const limitChanged = String(credit_limit ?? '') !== String(initial.credit_limit ?? '');
         if (noun === 'customer' && id && limitChanged) await saveCreditLimit(id, credit_limit);
+        await custom.save(id).catch((err: any) => toast.error('Custom fields not saved', { detail: err.message }));
         toast.success(form.id ? 'Changes saved' : `${name} added`, { detail: form.id ? `${name} is up to date.` : `You can now pick them on ${noun === 'customer' ? 'invoices' : 'bills'}.` });
         await onSaved();
         onClose();
@@ -203,6 +207,7 @@ function PartyForm({ initial, noun, path, onClose, onSaved }: { initial: any; no
           )}
         </div>
         <label style={{ marginTop: 12 }}>Address<textarea rows={2} value={form.address} onChange={(e) => set('address', e.target.value)} /></label>
+        <RecordFieldInputs custom={custom} />
         {error && <p className="error">{error}</p>}
         <div className="form-actions">
           <button disabled={busy} className="primary">Save</button>
