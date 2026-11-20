@@ -25,7 +25,9 @@ On 2026-11-20, seven migrations applied one after another (17:10–17:14 UTC) ca
    to `authenticated` (or the intended role). `sysadmin.role_tests_new_screens` (migration 821) checks the
    2026-11-20 functions; add new private functions to its list.
 
-## Lasting fix (needs the owner's go-ahead)
+## Lasting fix (applied 2026-11-20 19:51 UTC)
+
+Applied with the owner's go-ahead. Proof: the next reload logged "Schema cache queried in 8327.7 milliseconds" (over the old 8s limit) and loaded fine with zero 503s.
 
 Give only the schema-cache login more time; API requests keep their own limits, because PostgREST applies
 the `authenticated` (8s) and `anon` (3s) role settings per request:
