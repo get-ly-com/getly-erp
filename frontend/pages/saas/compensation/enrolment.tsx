@@ -83,7 +83,7 @@ function Enrolment() {
         <div className="card"><div className="stat-label">Approved enrolments</div><div className="stat-value">{data.enrolments.filter((e) => e.status === 'approved').length}</div></div>
       </div>
 
-      <div className="card" role="note"><strong>Payroll</strong><p className="muted small" style={{ margin: 0 }}>Approved employee costs are not taken off pay runs automatically yet. Add them as a deduction on the pay run until payroll reads enrolments.</p></div>
+      <div className="card" role="note"><strong>Payroll</strong><p className="muted small" style={{ margin: 0 }}>Approved choices flow into every draft pay run: the employee's share is taken off their pay and the company's share is added to employer costs, each shown as its own line on the payslip.</p></div>
 
       {data.windows.length === 0 ? (
         <div className="card"><EmptyState icon="team" title="No enrolment windows yet" line={data.plans.length ? 'Open enrolment for a plan to let employees sign up.' : 'Add a benefit plan first, then open enrolment for it.'} /></div>
