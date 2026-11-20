@@ -38,3 +38,11 @@ Deleted 117 rows: 116 rows across 113 tables in one transaction with no failures
 "Van: QA Audit eg 1029". Kept on purpose: accounting.audit_log (now 21 rows, including these deletions),
 Amelia Hart's compensation row and job title (group C), and 2 "QA audits" industry records that came from
 another session's industry-screen tests. Groups B and C are untouched.
+
+## Amelia Hart fixed 2026-11-20
+
+The audit script had set her start and leaving dates to the same day (2026-11-27), an annual salary of $1,250,
+the title "QA Audit job 960", a test email and a test pay note. Now: Operations Coordinator reporting to Alex
+Rivera, started 2025-06-02, no leaving date, $58,000 a year, amelia.hart@northwind.example, note cleared.
+November pay (checked in a rolled-back draft run): gross $4,833.33, Family benefit $240.00 taken off,
+company benefit $690.00, net $4,593.33. Still linked to the demo@get-ly.com login.
