@@ -38,21 +38,24 @@ export const currentCompanyId = async (): Promise<number> => {
 
   // Query user_roles if not in localStorage
   if (!companyId) {
-    companyId = getSupabase()
-      .from('user_roles')
-      .select('company_id')
-      .eq('is_active', true)
-      .limit(1)
-      .then((res) => {
-        if (res.data?.[0]?.company_id) {
-          return res.data[0].company_id;
+    companyId = (async () => {
+      try {
+        const { data, error } = await getSupabase()
+          .from('user_roles')
+          .select('company_id')
+          .eq('is_active', true)
+          .limit(1);
+
+        if (error) throw error;
+        if (data?.[0]?.company_id) {
+          return data[0].company_id;
         }
         throw new Error('No active company found for user');
-      })
-      .catch((err) => {
+      } catch (err) {
         companyId = null;
         throw err;
-      });
+      }
+    })();
   }
   return await companyId;
 };
