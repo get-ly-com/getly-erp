@@ -174,7 +174,7 @@ type View = 'active' | 'draft' | 'closed' | 'all';
 
 function ManageList({ data, onNew, onOpen }: { data: Overview; onNew: () => void; onOpen: (r: SurveyRow) => void }) {
   const [q, setQ] = useState('');
-  const [view, setView] = useState<View>('active');
+  const [view, setView] = useState<View>('all');
   const rows = data.surveys;
   const inView = (r: SurveyRow, v: View) => v === 'all' || (v === 'active' ? r.state === 'open' || r.state === 'scheduled' : v === 'draft' ? r.state === 'draft' : r.state === 'closed');
   const matching = rows.filter((r) => hasText(q, r.title, r.audience_label));
