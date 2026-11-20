@@ -24,12 +24,11 @@ On 421 pages, a script clicked the first Add/New/Create button, filled every vis
 - **19 did not save:**
   - **Correct validation (not bugs):** dealer VIN decode (fake VIN), report-card marks above 100, timetable period with the same start and end time.
   - **School fees and clinic insurance policy** showed "Not found" with the script's values. Both were re-tested by hand with realistic values (Tuition Grade 5, $1,800; a Bupa Select Silver policy) and **saved fine**. Not bugs.
-  - **13 forms stayed open with no message.** These are: new invoice, add a car, add a vehicle, workshop vehicle, fixed-income holding, commission rule, new course, supplier return, IoT area, log reading, add partner, trust bank account, record usage and add a service. Most likely a required picker the script can't fill, which the browser blocks before saving. **Still to confirm by hand.**
+  - **13 forms stayed open with no message** (all 14 listed below re-tested by hand on 2026-11-20 with realistic values, and **all saved**; the script had broken them, not the app: wrong option picks, latitude 1250, a downtime reason that appears only when downtime is entered, add-ons that load after a subscription is chosen). These are: new invoice, add a car, add a vehicle, workshop vehicle, fixed-income holding, commission rule, new course, supplier return, IoT area, log reading, add partner, trust bank account, record usage and add a service. Most likely a required picker the script can't fill, which the browser blocks before saving. **Still to confirm by hand.**
 
 Test records stay in Northwind with names starting "QA Audit" or "Northwind QA audit entry". Some settings-style pages may also have had empty fields filled in.
 
 ## Not covered yet
 
-- Confirming the 13 forms that stayed open.
 - Record-detail pages (`[id]` routes).
 - Role-based views (accountant, employee).
