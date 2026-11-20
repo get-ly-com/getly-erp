@@ -14,7 +14,8 @@ export const GROUPS = [
       { name: 'Frameworks', path: '/saas/governance/compliance' },
       { name: 'Controls and evidence', path: '/saas/governance/controls' },
       { name: 'Policies', path: '/saas/governance/policies' },
-      { name: 'Privacy requests', path: '/saas/governance/privacy' }
+      { name: 'Privacy requests', path: '/saas/governance/privacy' },
+      { name: 'Records retention', path: '/saas/governance/retention' }
     ]
   },
   {

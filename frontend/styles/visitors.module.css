@@ -1,0 +1,55 @@
+/* Visitor sign-in (/saas/hr/visitors) */
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); align-items: start; }
+.columns > .card { min-width: 0; }
+.colHead { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: space-between; margin-bottom: var(--s-3); }
+.colHead h2 { margin: 0; font-size: var(--text-md); }
+
+.list { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.item { display: flex; flex-wrap: wrap; gap: var(--s-2); justify-content: space-between; align-items: center;
+  padding: var(--s-2) var(--s-3); border: 1px solid var(--border); border-left: 4px solid var(--border); border-radius: var(--r-md); }
+.item.onSite { border-left-color: var(--good); }
+.item.late { border-left-color: var(--warn); }
+.item.expected { border-left-color: var(--accent); }
+.itemText { display: grid; gap: 2px; min-width: 0; flex: 1 1 220px; }
+.itemText strong { overflow-wrap: anywhere; }
+.itemText button { justify-self: start; }
+.big { min-height: 44px; min-width: 104px; font-size: var(--text-md); font-weight: 600; }
+.warnLine { color: var(--warn); display: flex; gap: 4px; align-items: center; font-size: var(--text-sm); }
+.hint { font-size: var(--text-sm); color: var(--muted); margin: 4px 0 0; }
+.checks { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); }
+.checks label { display: inline-flex; gap: 6px; align-items: center; font-weight: 400; }
+.checks input { width: auto; }
+.agreement { white-space: pre-wrap; font-size: var(--text-sm); background: var(--sunken); border-radius: var(--r-md); padding: var(--s-2) var(--s-3); margin: 0; max-height: 180px; overflow: auto; }
+
+.filters { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: end; margin-bottom: var(--s-3); }
+.filters label { display: grid; gap: 4px; font-size: var(--text-sm); }
+.filters .search { flex: 1 1 220px; }
+.filters input[type="date"], .filters select { width: auto; }
+.table { width: 100%; }
+.table td, .table th { vertical-align: top; }
+.muted td { color: var(--muted); }
+
+/* Fire roll call */
+.roll { display: grid; gap: var(--s-3); }
+.rollHead { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; justify-content: space-between; }
+.rollCount { font-size: 56px; line-height: 1; font-weight: 750; font-variant-numeric: tabular-nums; }
+.rollTitle { margin: 0; font-size: var(--text-xl, 24px); }
+.rollTable { width: 100%; font-size: var(--text-md); }
+.rollTable td, .rollTable th { padding: 10px 8px; vertical-align: top; }
+.rollTable td strong { font-size: var(--text-lg, 18px); }
+.tick { display: inline-block; width: 22px; height: 22px; border: 2px solid var(--border-strong); border-radius: 4px; }
+.printOnly { display: none; }
+
+@media (max-width: 760px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .rollCount { font-size: 44px; }
+}
+
+@media print {
+  .roll { gap: 8px; }
+  .rollTable { font-size: 12pt; }
+  .rollTable th, .rollTable td { border-bottom: 1px solid #999; padding: 6px 4px; }
+  .rollTable tr { break-inside: avoid; }
+  .printOnly { display: block; }
+  .rollCount { font-size: 36pt; }
+}

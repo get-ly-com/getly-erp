@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -18,12 +19,15 @@ export default function EmployeeOffboarding({ employee, onChanged }: { employee:
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
   const [starting, setStarting] = useState(false);
+  const [kit, setKit] = useState<number | null>(null);
   const { busy, run } = useSubmit();
 
   const load = async () => {
     try {
       setData(await rpc('hr', 'offboarding_get', { p_employee: employee.id }));
       setError('');
+      // Equipment still to return; optional, so a failure here never blocks offboarding
+      rpc('hr', 'equipment_outstanding', { p_employee: employee.id }).then((r: any) => setKit(Number(r?.count) || 0), () => setKit(null));
     } catch (err: any) {
       setError(err.message);
     }
@@ -81,6 +85,7 @@ export default function EmployeeOffboarding({ employee, onChanged }: { employee:
           )}
         </div>
         {!ended && <p className="muted small">On the last day they are marked as left automatically.</p>}
+        {kit ? <p className="muted small"><Link href="/saas/hr/equipment">{kit} {kit === 1 ? 'item' : 'items'} still to return</Link></p> : null}
         {error && <p className="error">{error}</p>}
       </div>
 

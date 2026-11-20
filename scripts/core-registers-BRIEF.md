@@ -38,3 +38,37 @@ run `ls supabase-migration-<n>-*` to make sure it is still free; if it is taken,
   case; the employee sees only their own grievances. Page: /saas/hr/cases.
 - 814 room and desk booking: new tables (rooms/desks, bookings with no double booking via an exclusion constraint or a
   check in the save RPC). Every member can book; managers set up spaces. Page: /saas/hr/spaces (HR nav, "Rooms and desks").
+
+## Round 3 (2026-11-20): five workplace screens
+Same rules as above. Assigned numbers 815-819; check `ls supabase-migration-<n>-*` first; if taken use the next free number
+above 829 and say so. Each builder creates only its own files (its own CSS module if it needs one). Clean up every test row.
+- 815 visitor sign-in: /saas/hr/visitors (HR nav "Visitors").
+- 816 equipment issued to staff: /saas/hr/equipment (HR nav "Equipment").
+- 817 internal IT and facilities requests: /saas/hr/requests (HR nav "Staff requests").
+- 818 training matrix: /saas/hr/learning/matrix (HR nav "Training matrix"); reuse the existing learning tables.
+- 819 records retention schedule: /saas/governance/retention (Governance nav, group with Privacy requests).
+
+## Round 4 (2026-11-20): five more
+Same rules. Assigned numbers 820-824 (check free first; else use the next free number above 834 and say so).
+- 820 processing register + DPIAs: /saas/governance/processing (Governance nav, next to Privacy requests).
+- 821 staff documents + right to work: /saas/hr/documents (HR nav "Staff documents").
+- 822 staff surveys: /saas/hr/surveys (HR nav "Staff surveys"); look at marketing.surveys first and reuse if it fits.
+- 823 overtime requests: /saas/hr/overtime (HR nav "Overtime"); do NOT edit attendance.tsx or payroll pages, report how
+  approved hours should reach payroll and expose an RPC payroll can call.
+- 824 safety risk assessments: /saas/governance/safety (Governance nav, group Risk and ethics).
+
+## Round 5 (2026-11-20): ten more (queued after round 4)
+Same rules. Assigned numbers 825-834 (check free first; else the next free above 850 and say so). Before building,
+confirm the feature is not already partly built somewhere (search pages, components and DB); if it is, extend that
+instead and report it.
+- 825 proforma invoices (convert to invoice): accounting, page /saas/accounting/proforma.
+- 826 customer invoice disputes (pause reminders, reason, resolution): /saas/accounting/disputes.
+- 827 team calendar (leave, public holidays, birthdays, company events): /saas/hr/calendar.
+- 828 staff loans register (instalments via payroll, balance): /saas/hr/loans; expose an RPC payroll can call, do not
+  edit payroll pages.
+- 829 job descriptions and role profiles: /saas/hr/roles.
+- 830 1:1 check-ins: /saas/hr/one-to-ones.
+- 831 exit interviews: /saas/hr/exit-interviews.
+- 832 blanket purchase orders and call-offs: /saas/inventory/blanket-orders.
+- 833 drop shipping (sale order -> supplier PO, ship direct, no stock movement): /saas/inventory/drop-ship.
+- 834 zakat calculation (Saudi ZATCA / Pakistan): /saas/accounting/zakat; conservative, "check with your adviser" note.
