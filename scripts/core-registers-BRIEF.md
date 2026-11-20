@@ -86,3 +86,8 @@ Before building, confirm the feature is not already partly built (search pages, 
 - 857 key account plans (goals, decision makers, opportunities, quarterly review): /saas/crm/account-plans.
 - 858 warehouse put-away suggestions (bin by product, size, velocity): /saas/inventory/putaway.
 - 859 ABC stock classification (by value/velocity, drives count frequency and reorder): /saas/inventory/abc.
+
+## Gotcha (2026-11-20)
+The live API runs with pg_safeupdate: any DELETE (even on a temp table) or UPDATE without a WHERE clause fails with
+"DELETE requires a WHERE clause" when called from the app, but passes in execute_sql tests. Always write WHERE (use
+WHERE true for temp tables). Zakat hit this (fixed in 849d).

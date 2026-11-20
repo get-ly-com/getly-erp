@@ -315,7 +315,7 @@ BEGIN
 
   CREATE TEMP TABLE IF NOT EXISTS zakat_src (line_key TEXT, account_id UUID, code TEXT, name TEXT, type TEXT,
     treatment TEXT, amount NUMERIC, signed NUMERIC, is_saved BOOLEAN) ON COMMIT DROP;
-  DELETE FROM pg_temp.zakat_src;
+  DELETE FROM pg_temp.zakat_src WHERE true;  -- WHERE needed: the API blocks DELETE without WHERE (849d)
 
   -- Natural balances: assets and expenses debit minus credit, the rest credit minus debit.
   -- Balance sheet accounts at the period end; revenue and expenses as the movement within the period.
