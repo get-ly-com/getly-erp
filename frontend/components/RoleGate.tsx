@@ -23,7 +23,7 @@ export default function RoleGate({ resource, action, children, fallback }: RoleG
           return;
         }
         const result = await rpc<{ can_perform: boolean; approval_gate_level?: number; geo_required?: boolean }>(
-          'setup',
+          'public',
           'can_user_perform',
           { p_user_id: userId, p_company_id: companyId, p_resource: resource, p_action: action },
           false

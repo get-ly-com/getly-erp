@@ -33,7 +33,7 @@ export default function ApprovalGate({
           can_perform: boolean;
           approval_gate_level?: number
         }>(
-          'setup',
+          'public',
           'can_user_perform',
           { p_user_id: userId, p_company_id: companyId, p_resource: resource, p_action: action },
           false
