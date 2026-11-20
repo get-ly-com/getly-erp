@@ -29,6 +29,7 @@ export const GROUPS = [
       { name: 'Drop shipping', path: '/saas/inventory/drop-ship' },
       { name: 'Quotes', path: '/saas/inventory/quotes' },
       { name: 'Goods in', path: '/saas/inventory/receiving' },
+      { name: 'Put-away', path: '/saas/inventory/putaway' },
       { name: 'Three-way match', path: '/saas/inventory/matching' },
       { name: 'Returns to supplier', path: '/saas/inventory/supplier-returns' },
       { name: 'Landed costs', path: '/saas/inventory/landed-costs' },
@@ -49,6 +50,7 @@ export const GROUPS = [
     sections: [
       { name: 'Demand forecast', path: '/saas/inventory/forecast' },
       { name: 'Replenishment plan', path: '/saas/inventory/replenishment' },
+      { name: 'ABC classification', path: '/saas/inventory/abc' },
       { name: 'Reorder', path: '/saas/inventory/reorder' }
     ]
   }

@@ -28,6 +28,7 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Bill approvals', path: '/saas/accounting/bill-approvals' },
       { name: 'Payment runs', path: '/saas/accounting/payment-runs' },
       { name: 'Purchase orders', path: '/saas/accounting/purchase-orders' },
+      { name: 'Rebates', path: '/saas/accounting/rebates' },
       { name: 'Vendors', path: '/saas/accounting/vendors' }
     ]
   },

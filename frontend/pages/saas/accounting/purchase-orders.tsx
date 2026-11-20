@@ -154,7 +154,8 @@ function OrdersApp() {
               <input type="search" placeholder="Search order number or vendor" value={q} onChange={(e) => setQ(e.target.value)} /></label>
             <Segmented label="Show orders" size="sm" value={status} onChange={setStatus} options={[
               { value: 'all', label: `All ${sc('all')}` }, { value: 'draft', label: `Draft ${sc('draft')}` }, { value: 'pending', label: `Waiting ${sc('pending')}` },
-              { value: 'approved', label: `Approved ${sc('approved')}` }, { value: 'billed', label: `Billed ${sc('billed')}` }, { value: 'rejected', label: `Rejected ${sc('rejected')}` }]} />
+              { value: 'approved', label: `Approved ${sc('approved')}` }, { value: 'billed', label: `Billed ${sc('billed')}` }, { value: 'rejected', label: `Rejected ${sc('rejected')}` },
+              ...(sc('cancelled') ? [{ value: 'cancelled', label: `Cancelled ${sc('cancelled')}` }] : [])]} />
           </div>
           {shown.length === 0 ? <EmptyState compact icon="search" title="No orders match" line="Try another search or status." action={{ label: 'Clear filters', onClick: () => { setQ(''); setStatus('all'); } }} /> : (
           <table className={k.collapse}>

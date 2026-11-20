@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
+import OnboardingCustomerView, { CustomerOnboarding } from '@/components/OnboardingCustomerView';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { dayText, moneyText } from '@/lib/marketing';
@@ -47,6 +48,7 @@ export default function PortalHome() {
   const [signedOut, setSignedOut] = useState(false);
   const [error, setError] = useState('');
   const [tab, setTab] = useState<string>('Overview');
+  const [onboarding, setOnboarding] = useState<CustomerOnboarding[]>([]);
 
   const load = useCallback(async () => {
     try {
@@ -58,6 +60,8 @@ export default function PortalHome() {
     } catch (err: any) { setError(err.message); }
   }, []);
   useEffect(() => { load(); }, [load]);
+  // The Onboarding tab only shows while the customer has an onboarding plan
+  useEffect(() => { if (me?.kind === 'customer') get<CustomerOnboarding[]>('onboarding').then(setOnboarding, () => setOnboarding([])); }, [me?.kind]);
 
   const onError = (err: any) => {
     if (err instanceof SignedOut) setSignedOut(true);
@@ -83,7 +87,7 @@ export default function PortalHome() {
 
   if (error) return <div className={p.shell}><div className={p.body}><div className="card"><EmptyState icon="error" title="The portal didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div></div>;
 
-  const tabs: readonly string[] = me?.kind === 'supplier' ? SUPPLIER_TABS : CUSTOMER_TABS;
+  const tabs: readonly string[] = me?.kind === 'supplier' ? SUPPLIER_TABS : onboarding.length ? ['Overview', 'Onboarding', ...CUSTOMER_TABS.slice(1)] : CUSTOMER_TABS;
 
   return (
     <div className={p.shell}>
@@ -109,7 +113,9 @@ export default function PortalHome() {
             <div className={p.tabs} role="tablist">
               {tabs.map((t) => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}</button>)}
             </div>
-            {me.kind === 'customer' ? <Customer me={me} tab={tab} setTab={setTab} onError={onError} /> : <Supplier me={me} tab={tab} onError={onError} />}
+            {me.kind === 'customer' && tab === 'Onboarding'
+              ? <div className="stack">{onboarding.map((plan, i) => <OnboardingCustomerView key={i} plan={plan} />)}</div>
+              : me.kind === 'customer' ? <Customer me={me} tab={tab} setTab={setTab} onError={onError} /> : <Supplier me={me} tab={tab} onError={onError} />}
           </>
         )}
       </main>

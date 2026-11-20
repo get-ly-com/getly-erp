@@ -11,6 +11,7 @@ export const SECTIONS = [
   { name: 'Kitchen', path: '/saas/shop/kitchen' },
   { name: 'Menu options', path: '/saas/shop/modifiers' },
   { name: 'Delivery', path: '/saas/shop/delivery' },
+  { name: 'Click and collect', path: '/saas/shop/click-collect' },
   { name: 'Channels', path: '/saas/shop/channels' },
   { name: 'Shipping', path: '/saas/shop/shipping' },
   { name: 'Food cost', path: '/saas/shop/food-cost' },

@@ -27,6 +27,7 @@ function ProformaDocument() {
   const [error, setError] = useState('');
   const [advance, setAdvance] = useState<any>(null);
   const [convert, setConvert] = useState<any>(null);
+  const [deleting, setDeleting] = useState(false);
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -96,10 +97,11 @@ function ProformaDocument() {
     } catch (err: any) { setError(err.message); }
   });
 
+  // Asked in a dialog on the page: browsers can block window.confirm, and then Delete did nothing
   const remove = () => run(async () => {
-    if (!window.confirm(`Delete ${pf.number}? This cannot be undone.`)) return;
     try {
       await rpc('accounting', 'delete_proforma', { p_id: pf.id });
+      setDeleting(false);
       toast.success(`${pf.number} deleted`);
       router.push('/saas/accounting/proforma');
     } catch (err: any) { setError(err.message); }
@@ -166,7 +168,7 @@ function ProformaDocument() {
             <button className="danger" disabled={busy} onClick={cancel}>Cancel proforma</button>
           )}
           {options?.can_edit && (['draft', 'expired'].includes(pf.status) || (pf.status === 'cancelled' && options.can_manage)) && live.length === 0 && (
-            <button className="danger" disabled={busy} onClick={remove}>Delete</button>
+            <button className="danger" disabled={busy} onClick={() => { setError(''); setDeleting(true); }}>Delete</button>
           )}
           <button className="primary always" onClick={() => window.print()}>Print or save as PDF</button>
         </div>
@@ -317,6 +319,17 @@ function ProformaDocument() {
               <button type="button" onClick={() => setAdvance(null)}>Cancel</button>
             </div>
           </form>
+        </Modal>
+      )}
+
+      {deleting && (
+        <Modal title={`Delete ${pf.number}?`} onClose={() => setDeleting(false)}>
+          <p>This removes the proforma for good. It can't be undone.</p>
+          <ErrorNotice message={error} />
+          <div className="form-actions">
+            <button className="danger" disabled={busy} onClick={remove}>Delete</button>
+            <button type="button" onClick={() => setDeleting(false)}>Keep it</button>
+          </div>
         </Modal>
       )}
 

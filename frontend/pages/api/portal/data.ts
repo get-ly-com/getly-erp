@@ -31,6 +31,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   else if (what === 'rfqs') result = await serverRpc('portal_rfqs', { p_session: session });
   else if (what === 'quotes') result = await serverRpc('portal_quotes', { p_session: session });
   else if (what === 'supplier') result = await serverRpc('portal_supplier', { p_session: session });
+  else if (what === 'onboarding') result = await serverRpc('portal_onboarding', { p_session: session });
   else return res.status(404).json({ error: 'Not found' });
 
   if (!result.ok) {

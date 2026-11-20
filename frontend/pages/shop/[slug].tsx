@@ -4,6 +4,7 @@ import { FormEvent, ReactNode, useCallback, useEffect, useMemo, useState } from 
 import { celebrate } from '@/components/Celebrate';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
+import ClickCollectPicker, { CollectOptions, slotLabel } from '@/components/ClickCollectPicker';
 import { amount, cents } from '@/components/ShopNav';
 import { getSupabase } from '@/lib/supabase';
 import { store } from '@/lib/ui';
@@ -44,7 +45,8 @@ export default function Storefront() {
   const [missing, setMissing] = useState('');
   const [cart, setCart] = useState<CartLine[]>([]);
   const [step, setStep] = useState<Step>('shop');
-  const [form, setForm] = useState({ name: '', email: '', phone: '', address_line1: '', address_line2: '', city: '', postcode: '', country: '', note: '', website: '', payment_method: '', fulfilment: 'delivery' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', address_line1: '', address_line2: '', city: '', postcode: '', country: '', note: '', website: '', payment_method: '', fulfilment: 'delivery', collect_store: '', collect_slot: '' });
+  const [collect, setCollect] = useState<CollectOptions | null>(null);
   const [brand, setBrand] = useState<{ logo_url: string | null; brand_color: string | null; delivery_enabled: boolean; pickup_enabled: boolean; pickup_note: string | null } | null>(null);
   const [error, setError] = useState('');
   const [done, setDone] = useState<any>(null);
@@ -74,6 +76,8 @@ export default function Storefront() {
         setBrand(b);
         setForm((current) => ({ ...current, fulfilment: b.delivery_enabled === false ? 'pickup' : (current.fulfilment === 'pickup' && !b.pickup_enabled ? 'delivery' : current.fulfilment) }));
       }).catch(() => undefined);
+      // Click and collect: the stores and collection times (Shop > Click and collect)
+      call('shop_collect_options', { p_slug: slug }).then((c) => setCollect(c?.enabled ? c : null)).catch(() => setCollect(null));
       return info;
     } catch (err: any) {
       setMissing(err.message || 'This shop is not open right now');
@@ -279,6 +283,13 @@ export default function Storefront() {
               </>
             )}
             {done.payment_method === 'pay_on_delivery' && <p style={{ margin: 0 }}>You pay {amount(done.total, done.currency)} {pickup ? 'when you collect it' : 'when it arrives'}.</p>}
+            {done.collect && (
+              <p style={{ margin: 0 }}>
+                {done.collect.store ? <>Collect from <strong>{done.collect.store}</strong>{done.collect.address ? `, ${done.collect.address}` : ''}</> : 'Collect from the shop'}
+                {done.collect.slot_start ? ` on ${slotLabel(done.collect.slot_start, done.collect.slot_end)}` : ''}. We send you a pickup code when it is ready.{' '}
+                <a href={`/shop/collect/${done.collect.token}`}>Check your order</a>
+              </p>
+            )}
             <button type="button" className="primary" onClick={() => { setDone(null); setStep('shop'); }}>Back to the shop</button>
           </div>
         ) : step === 'checkout' ? (
@@ -296,9 +307,13 @@ export default function Storefront() {
                     )}
                     <label className={s.payChoice}>
                       <input type="radio" name="fulfilment" value="pickup" checked={pickup} onChange={() => set('fulfilment', 'pickup')} />
-                      <span><strong>Pickup</strong><small>{brand.pickup_note || 'Collect it from the shop. No delivery charge.'}</small></span>
+                      <span><strong>{collect ? 'Collect in store' : 'Pickup'}</strong><small>{brand.pickup_note || 'Collect it from the shop. No delivery charge.'}</small></span>
                     </label>
                   </div>
+                )}
+                {pickup && collect && (
+                  <ClickCollectPicker options={collect} store={form.collect_store} slot={form.collect_slot}
+                    onChange={(store, slot) => setForm((current) => ({ ...current, collect_store: store, collect_slot: slot }))} />
                 )}
                 <div className="form-grid">
                   <label>Full name<input required maxLength={120} autoComplete="name" value={form.name} onChange={(e) => set('name', e.target.value)} /></label>

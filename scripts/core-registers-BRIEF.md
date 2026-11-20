@@ -91,3 +91,59 @@ Before building, confirm the feature is not already partly built (search pages, 
 The live API runs with pg_safeupdate: any DELETE (even on a temp table) or UPDATE without a WHERE clause fails with
 "DELETE requires a WHERE clause" when called from the app, but passes in execute_sql tests. Always write WHERE (use
 WHERE true for temp tables). Zakat hit this (fixed in 849d).
+
+## Round 7 (2026-11-20): connections, not new screens
+Same rules (WHERE on every DELETE/UPDATE; migration numbers 860-869, check free first).
+- 860 payroll hand-off: wire hr.overtime_for_payroll / overtime_mark_paid / overtime_release_run (migration 823) and
+  hr.loans_for_payroll / loans_mark_deducted / loans_release_run (migration 843) into create_pay_run,
+  recalculate_pay_run, void_pay_run and remove_pay_line, following the wiring plans written in those migrations' headers
+  or reports. Payslip shows "Overtime" and "Staff loan repayment" lines. Watch the guarding double-pay risk.
+- 861 small links and fixes: blanket order suggestion on frontend/pages/saas/inventory/requests.tsx (procure.blanket_for_items);
+  accounting.followup_list excludes invoices on hold (accounting.invoice_on_hold); proforma Delete button on
+  /saas/accounting/proforma/[id] (check confirm flow works); drop-ship cancel after PO approval (give POs a cancelled
+  status or close them safely).
+
+## Rounds 8-9 (2026-11-20): from the gap audits, built in parallel
+Same rules (WHERE on every DELETE/UPDATE; check your migration number is free; never rebuild shared check constraints
+from a fixed list, append only). Each builder owns ONLY the files named in its task; if it needs to change a file
+another builder owns, report the change as a follow-up instead. Shared hot files: accounting/invoice/[id].tsx belongs
+to builder 870 only; shop checkout/storefront belong to 873 only (click-and-collect 855 also changed checkout: read
+its migration first and keep its behaviour); CommandPalette belongs to 889 only; AppShell belongs to 892 only.
+- 870 branded document templates + real PDFs (invoice, quote, PO, receipt, payslip): logo, seller address, tax number,
+  bank details, terms. Owns accounting/invoice/[id].tsx.
+- 871 AR: one payment across many invoices, overpayments, credit on account, applying credit; late fees/interest on
+  overdue invoices (874 merged here). Page /saas/accounting/receive-payment.
+- 872 CRM email open/click/reply tracking, sequences stop on reply, inbox sync if the connectors allow.
+- 873 storefront categories, search, product pages, customer order status + product bundles/kits (875 merged).
+- 876 refer-a-friend for customers + affiliate links/clicks/conversions/payouts for partners.
+- 877 store credit as a refund method; 878 retention offer in subscription cancel; 879 spend requests with approval.
+- 880 blog/content publishing for SEO; 881 social listening (keyword/brand monitor).
+- 882 HR personal profile (emergency contacts, DOB, address, nationality, gender optional) + self-service change
+  requests; 886 people reports (headcount, joiners/leavers, turnover, absence, Bradford, tenure, pay gap with k>=5);
+  891 kudos/recognition.
+- 883 file attachments on core records (customers, suppliers, deals, quotes, POs, items, bills) via one shared component
+  and a private bucket; NOT the invoice page (report as follow-up for 870).
+- 885 company-wide audit trail (hr, crm, inventory, procure) + a viewer page /saas/setup/audit.
+- 887 notification preferences (per type, channel, digest); 888 approvals inbox adds overtime, staff loans, quote
+  approvals, contract approvals, access requests, rota claims; 889 global search covers employees, suppliers, bills,
+  POs, projects, documents (owns CommandPalette).
+- 890 supplier security reviews (questionnaires, SOC2/ISO reports, expiry, risk rating) in governance.
+- 892 in-app product help for Get-ly users + public status page (owns AppShell help menu).
+Migration numbers: each builder uses its own number above (870..892). Multi-language (Arabic/Urdu) is held for a final
+round on its own because it touches every page.
+
+## Round 10 (2026-11-20): operations audit gaps
+Same rules. Numbers 893-900 (check free first; else the next free above 905 and say so).
+- 893 inventory units of measure (buy by case, stock/sell by unit, conversions on PO/receipt/sale) + committed vs
+  available stock (reserve on sales orders). Read migrations 855 (click and collect reservations) and 873 (bundles)
+  and keep their behaviour; coordinate through the live function definitions.
+- 894 project templates (start/copy a project) + recurring tasks.
+- 895 field price book (flat-rate services and materials picked into estimates/jobs) + customer equipment at site with
+  service history.
+- 896 school: messages to parents (announcements, same-day absence alerts via existing SMS/email), end-of-year
+  promotion/rollover, behaviour log, student health record (allergies, medication, nurse visits; private).
+- 897 courier connection framework (rates, labels, tracking) with one provider in TEST mode only; manual fallback.
+- 898 signed waivers/intake forms for studio and service bookings (reuse e-sign and clinic consent patterns).
+- 899 construction submittals and drawings register (projects).
+- 900 analytics threshold alerts ("tell me when margin < 30%") via bell/email.
+Final round after everything: multi-language UI (Arabic/Urdu, RTL) on its own.

@@ -200,7 +200,29 @@ function RequestDrawer({ row, vendors, canApprove, onClose, onEdit, onChanged }:
   const [ordering, setOrdering] = useState(false);
   const [quoting, setQuoting] = useState(false);
   const [error, setError] = useState('');
+  const [blankets, setBlankets] = useState<any[]>([]);
   const { busy, run } = useSubmit();
+
+  // Agreements in force that cover this request's stock items, so it can be called off instead of ordered
+  useEffect(() => {
+    setBlankets([]);
+    if (!row || row.status !== 'approved' || row.po_id || row.rfq) return;
+    const ids = Array.from(new Set(row.lines.map((line: any) => line.item_id).filter(Boolean)));
+    if (!ids.length) return;
+    call<any[]>('blanket_for_items', { p_items: ids }).then((found) => {
+      const byOrder = new Map<string, any>();
+      (found || []).forEach((hit: any) => {
+        const order = byOrder.get(hit.order_id) || { id: hit.order_id, number: hit.number, hits: [] as any[] };
+        if (!order.hits.some((h: any) => h.item_id === hit.item_id)) order.hits.push(hit);
+        byOrder.set(hit.order_id, order);
+      });
+      setBlankets(Array.from(byOrder.values()).map((order) => {
+        const lines = row.lines.map((line: any) => ({ line, hit: order.hits.find((h: any) => h.item_id === line.item_id) }));
+        const all = lines.every((x: any) => x.hit && (x.hit.remaining_qty === null || Number(x.hit.remaining_qty) >= Number(x.line.quantity)));
+        return { ...order, all, price: order.hits[0].agreed_price, calloff: all ? lines.map((x: any) => ({ line_id: x.hit.line_id, quantity: x.line.quantity })) : null };
+      }));
+    }).catch(() => setBlankets([]));
+  }, [row?.id, row?.status, row?.po_id]);
 
   useEffect(() => {
     setError('');
@@ -272,6 +294,14 @@ function RequestDrawer({ row, vendors, canApprove, onClose, onEdit, onChanged }:
             {row.source === 'replenishment' && <span className="badge new">From the plan</span>}
           </div>
           <ErrorNotice message={error} />
+          {blankets.map((b) => (
+            <p key={b.id} className="muted small" style={{ marginBottom: 'var(--s-3)' }}>
+              {b.hits.length === 1 ? `Covered by ${b.number} at ${Number(b.price).toFixed(2)}` : `${b.hits.length} items covered by ${b.number}`},{' '}
+              {b.all
+                ? <button type="button" className="link" disabled={busy} onClick={() => act(() => call('create_calloff', { p_id: b.id, p_data: { request_id: row.id, lines: b.calloff } }), 'Called off', `${row.number} is on ${b.number} now`)}>call it off</button>
+                : <Link href={`/saas/inventory/blanket-orders?open=${b.id}`}>call it off</Link>}
+            </p>
+          ))}
           <Facts items={[
             ['Total', <strong key="t">{money(row.total)}</strong>],
             ['Needed by', row.needed_by ? formatDate(row.needed_by) : 'Any time'],
