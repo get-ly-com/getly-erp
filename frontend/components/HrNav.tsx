@@ -7,11 +7,14 @@ export const SECTIONS = [
   { name: 'Org chart', path: '/saas/hr/org-chart' },
   { name: 'Leave', path: '/saas/hr/leave' },
   { name: 'Attendance', path: '/saas/hr/attendance' },
+  { name: 'Overtime', path: '/saas/hr/overtime' },
   { name: 'Rota', path: '/saas/hr/rota' },
   { name: 'Rooms and desks', path: '/saas/hr/spaces' },
   { name: 'Visitors', path: '/saas/hr/visitors' },
   { name: 'Equipment', path: '/saas/hr/equipment' },
   { name: 'Staff requests', path: '/saas/hr/requests' },
+  { name: 'Staff documents', path: '/saas/hr/documents' },
+  { name: 'Staff surveys', path: '/saas/hr/surveys' },
   { name: 'Guarding', path: '/saas/hr/security' },
   { name: 'Expenses', path: '/saas/hr/expenses' },
   { name: 'Payroll', path: '/saas/hr/payroll' },
@@ -33,7 +36,7 @@ export const SECTIONS = [
 const sectionOf = (pathname: string) => {
   if (pathname === '/saas/hr/patrol') return '/saas/hr/security';
   if (pathname.startsWith('/saas/hr/recruitment')) return '/saas/hr/recruitment';
-  if (pathname === '/saas/hr/learning/paths') return pathname;
+  if (pathname === '/saas/hr/learning/paths' || pathname === '/saas/hr/learning/matrix') return pathname;
   if (pathname.startsWith('/saas/hr/learning')) return '/saas/hr/learning';
   if (pathname.startsWith('/saas/hr/payroll/') || pathname.startsWith('/saas/hr/payslip')) return '/saas/hr/payroll';
   return pathname;

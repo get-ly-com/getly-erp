@@ -15,7 +15,8 @@ export const GROUPS = [
       { name: 'Controls and evidence', path: '/saas/governance/controls' },
       { name: 'Policies', path: '/saas/governance/policies' },
       { name: 'Privacy requests', path: '/saas/governance/privacy' },
-      { name: 'Records retention', path: '/saas/governance/retention' }
+      { name: 'Records retention', path: '/saas/governance/retention' },
+      { name: 'Processing register', path: '/saas/governance/processing' }
     ]
   },
   {
@@ -23,6 +24,7 @@ export const GROUPS = [
     sections: [
       { name: 'Risk register', path: '/saas/governance/risks' },
       { name: 'Incident log', path: '/saas/governance/incidents' },
+      { name: 'Safety risk assessments', path: '/saas/governance/safety' },
       { name: 'Speak-up reports', path: '/saas/governance/speak-up' },
       { name: 'Conflicts and gifts', path: '/saas/governance/conflicts' },
       { name: 'Sanctions screening', path: '/saas/governance/screening' },
