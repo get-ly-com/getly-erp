@@ -16,7 +16,9 @@ module.exports = function projectsRouter({ sendError }) {
   };
   const optionalId = (value, label) => (value === '' || value === null || value === undefined ? null : id(value, label));
   const date = (value, message) => {
-    if (typeof value !== 'string' || !DATE.test(value)) throw new Error(message);
+    // A real calendar day, so 2026-02-31 gets the field's own message
+    if (typeof value !== 'string' || !DATE.test(value)
+      || String(new Date(`${value}T00:00:00Z`).toJSON()).slice(0, 10) !== value) throw new Error(message);
     return value;
   };
   const optionalDate = (value, message) => (value === '' || value === null || value === undefined ? null : date(value, message));

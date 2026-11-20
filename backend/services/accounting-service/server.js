@@ -96,6 +96,7 @@ const parseLineItems = (lineItems) => {
   }
 
   return lineItems.map(({ description, quantity, unit_price, tax_rate_id, item_id }) => {
+    if (typeof description !== 'string' || !description.trim()) throw new Error('Each line needs a description, quantity and price');
     const qty = toNumber(quantity);
     const price = toNumber(unit_price);
     if (!description || !(qty > 0) || !(price >= 0)) {
@@ -902,7 +903,7 @@ app.post('/journal', async (req, res) => {
       p_tenant: req.tenantId,
       p_date: entry_date,
       p_memo: memo,
-      p_lines: lines
+      p_lines: parseLines(lines, 'Add at least two lines')
     });
 
     if (error) throw error;
@@ -953,9 +954,27 @@ app.get('/trial-balance', async (req, res) => {
   }
 });
 
+// A real calendar day, so 2026-02-30 gets a clear message instead of a database error
+const isRealDate = (value) => DATE.test(value || '') && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
+
 const parseDate = (value, label) => {
-  if (!DATE.test(value || '')) throw new Error(`Choose ${label}`);
+  if (!isRealDate(value)) throw new Error(`Choose ${label}`);
   return value;
+};
+
+// Report periods: both ends, start on or before end
+const parseRange = (query) => {
+  const from = parseDate(query.from, 'a start date');
+  const to = parseDate(query.to, 'an end date');
+  if (from > to) throw new Error('The start date must be on or before the end date');
+  return { p_from: from, p_to: to };
+};
+
+const parseLines = (lines, message) => {
+  if (!Array.isArray(lines) || lines.length === 0 || lines.some((line) => !line || typeof line !== 'object' || Array.isArray(line))) {
+    throw new Error(message);
+  }
+  return lines;
 };
 
 app.get('/reports/profit-and-loss', async (req, res) => {
@@ -963,8 +982,7 @@ app.get('/reports/profit-and-loss', async (req, res) => {
     // Cash basis counts sales and bills when they are paid
     const { data, error } = await ledger(req).rpc(req.query.basis === 'cash' ? 'profit_and_loss_cash' : 'profit_and_loss', {
       p_tenant: req.tenantId,
-      p_from: parseDate(req.query.from, 'a start date'),
-      p_to: parseDate(req.query.to, 'an end date')
+      ...parseRange(req.query)
     });
 
     if (error) throw error;
@@ -992,8 +1010,7 @@ app.get('/reports/cash-flow', async (req, res) => {
   try {
     const { data, error } = await ledger(req).rpc('cash_flow', {
       p_tenant: req.tenantId,
-      p_from: parseDate(req.query.from, 'a start date'),
-      p_to: parseDate(req.query.to, 'an end date')
+      ...parseRange(req.query)
     });
 
     if (error) throw error;
@@ -1023,8 +1040,7 @@ app.get('/reports/tax', async (req, res) => {
   try {
     const { data, error } = await ledger(req).rpc('tax_summary', {
       p_tenant: req.tenantId,
-      p_from: parseDate(req.query.from, 'a start date'),
-      p_to: parseDate(req.query.to, 'an end date')
+      ...parseRange(req.query)
     });
 
     if (error) throw error;
@@ -1104,7 +1120,7 @@ app.post('/bank/import', async (req, res) => {
     const { data, error } = await ledger(req).rpc('import_bank_lines', {
       p_tenant: req.tenantId,
       p_account: account_id,
-      p_lines: lines
+      p_lines: parseLines(lines, 'There are no bank lines to import')
     });
 
     if (error) throw error;
@@ -1440,8 +1456,7 @@ app.get('/reports/cost-centers', async (req, res) => {
   try {
     const { data, error } = await ledger(req).rpc('pl_by_cost_center', {
       p_tenant: req.tenantId,
-      p_from: parseDate(req.query.from, 'a start date'),
-      p_to: parseDate(req.query.to, 'an end date')
+      ...parseRange(req.query)
     });
 
     if (error) throw error;
@@ -1737,8 +1752,7 @@ app.post('/group/intercompany/:id/void', (req, res) => callLedger(req, res, 'voi
 })));
 
 app.get('/group/profit-and-loss', (req, res) => callLedger(req, res, 'consolidated_pl', () => ({
-  p_from: parseDate(req.query.from, 'a start date'),
-  p_to: parseDate(req.query.to, 'an end date')
+  ...parseRange(req.query)
 })));
 
 app.get('/group/balance-sheet', (req, res) => callLedger(req, res, 'consolidated_bs', () => ({
@@ -1830,8 +1844,7 @@ const requireId = (value, label) => {
 // Customer statements
 app.get('/customers/:id/statement', (req, res) => callLedger(req, res, 'customer_statement', () => ({
   p_customer: requireId(req.params.id, 'a customer'),
-  p_from: parseDate(req.query.from, 'a start date'),
-  p_to: parseDate(req.query.to, 'an end date')
+  ...parseRange(req.query)
 })));
 
 // Writing off what a customer will never pay

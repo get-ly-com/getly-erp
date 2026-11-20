@@ -104,7 +104,7 @@ const answerFields = (body) => {
   if (answer.length > 4000) throw new Error('Answers can be up to 4000 characters');
   const keywords = text(body.keywords, 501).split(',').map((word) => word.trim()).filter(Boolean).join(', ');
   if (keywords.length > 500) throw new Error('Keywords can be up to 500 characters');
-  const data = { question, answer, keywords, is_active: body.is_active === undefined ? true : Boolean(body.is_active) };
+  const data = { question, answer, keywords, is_active: body.is_active === undefined ? true : (body.is_active !== 'false' && Boolean(body.is_active)) };
   if (body.unanswered_id && UUID.test(body.unanswered_id)) data.unanswered_id = body.unanswered_id;
   return data;
 };

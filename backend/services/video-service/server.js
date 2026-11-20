@@ -51,7 +51,7 @@ const contactIds = (value) => {
 };
 
 const duration = (value) => {
-  const minutes = Number(value ?? 30);
+  const minutes = Number(value === undefined || value === null || value === '' ? 30 : value);
   if (!Number.isInteger(minutes) || minutes < 5 || minutes > 720) throw new Error('Length must be between 5 and 720 minutes');
   return String(minutes);
 };

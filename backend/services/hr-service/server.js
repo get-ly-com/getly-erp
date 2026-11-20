@@ -47,8 +47,12 @@ const id = (value, label) => {
 
 const optionalId = (value, label) => (value === '' || value === null || value === undefined ? null : id(value, label));
 
+// A real calendar day, so 2026-02-31 or 2026-13-45 get the field's own message
+const realDay = (value) => typeof value === 'string' && DATE.test(value)
+  && String(new Date(`${value}T00:00:00Z`).toJSON()).slice(0, 10) === value;
+
 const date = (value, message) => {
-  if (typeof value !== 'string' || !DATE.test(value)) throw new Error(message);
+  if (!realDay(value)) throw new Error(message);
   return value;
 };
 
@@ -63,7 +67,8 @@ const amount = (value, label, max = 1e10) => {
 };
 
 const text = (value, max) => {
-  if (value === null || value === undefined) return '';
+  // Objects and lists are not text; they would otherwise be saved as "[object Object]"
+  if (value === null || value === undefined || typeof value === 'object') return '';
   return String(value).slice(0, max);
 };
 
@@ -302,9 +307,13 @@ app.put('/settings/payroll-access', callHr('set_accountant_payroll', (req) => ({
 })));
 
 // Leave. Each person sees their own requests, managers their team's, owners and admins everyone's.
+const LEAVE_STATUSES = ['pending', 'approved', 'rejected', 'cancelled'];
 app.get('/leave', handle((req) => {
   let query = hr(req).from('leave_requests').select(LEAVE_FIELDS).eq('tenant_id', req.tenantId);
-  if (req.query.status) query = query.eq('status', req.query.status);
+  if (req.query.status) {
+    if (!LEAVE_STATUSES.includes(req.query.status)) throw new Error('Choose a status');
+    query = query.eq('status', req.query.status);
+  }
   if (req.query.employee_id) query = query.eq('employee_id', id(req.query.employee_id, 'Employee'));
   return rows(query.order('start_date', { ascending: false }).limit(200));
 }));

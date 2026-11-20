@@ -82,7 +82,17 @@ const parseText = (value, label, max) => {
   return text || null;
 };
 
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const DATE_SHAPE = /^\d{4}-\d{2}-\d{2}$/;
+// A real calendar day, so 2026-02-31 gets a clear message instead of a database error
+const DATE = { test: (value) => typeof value === 'string' && DATE_SHAPE.test(value)
+  && String(new Date(`${value}T00:00:00Z`).toJSON()).slice(0, 10) === value };
+
+// Every line on a transfer, count or order is for an item
+const requireItem = (value) => {
+  const item = parseId(value, 'item');
+  if (!item) throw new Error('Choose an item on every line');
+  return item;
+};
 
 const adjustStock = async (req, itemId, change, reason, unitCost = null, opening = false, location = null) => {
   const { data, error } = await db(req).rpc('adjust_stock', {
@@ -436,7 +446,7 @@ const parseLines = (lines, max = 500) => {
   if (!Array.isArray(lines) || lines.length === 0) throw new Error('Add at least one item');
   if (lines.length > max) throw new Error(`Add up to ${max} lines at a time`);
   return lines.map((line) => ({
-    item_id: parseId(line?.item_id, 'item'),
+    item_id: requireItem(line?.item_id),
     quantity: (() => {
       const quantity = parseWhole(line?.quantity, 'Quantity');
       if (quantity === 0) throw new Error('Quantities must be more than zero');
@@ -534,7 +544,7 @@ app.put('/counts/:id', async (req, res) => {
     await rpc(req, 'save_count', {
       p_count: req.params.id,
       p_lines: lines.map((line) => ({
-        item_id: parseId(line?.item_id, 'item'),
+        item_id: requireItem(line?.item_id),
         counted: line?.counted === '' || line?.counted === null || line?.counted === undefined
           ? null : parseWhole(line.counted, 'Counts')
       }))
@@ -606,7 +616,7 @@ app.post('/reorder', async (req, res) => {
       if (quantity === 0) throw new Error('Quantities must be more than zero');
       const price = parseCost(line?.unit_price);
       return {
-        item_id: parseId(line?.item_id, 'item'),
+        item_id: requireItem(line?.item_id),
         quantity,
         unit_price: String(Math.round((price || 0) * 10000) / 10000),
         vendor_id: vendor
