@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from '@/components/Toast';
+import Modal from '@/components/Modal';
+import { parseCsv } from '@/lib/csv';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { nest, parsePieces } from '@/lib/nesting';
@@ -168,5 +170,109 @@ export function DoorPanel({ canManage }: { canManage: boolean }) {
         </details>
       )}
     </div>
+  );
+}
+
+// Supplier feed for travel agencies: upload flight fares or hotel rates, preview row errors, then import.
+// Re-importing the same supplier + route/property + class/room + dates updates the rate instead of adding a copy.
+const FEED_COLUMNS = ['supplier', 'type', 'route_or_property', 'valid_from', 'valid_to', 'class_or_room', 'currency', 'net_cost', 'sell_price', 'availability'];
+const FEED_SAMPLE = [
+  'Emirates,flight,DXB-LHR,2026-12-01,2027-03-31,Economy Saver,USD,612,689,40',
+  'Marriott,hotel,JW Marriott Marquis Dubai,2026-12-15,2027-01-15,Deluxe King,AED,820,960,15'
+];
+
+export function SupplierFeed({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
+  const { busy, run } = useSubmit();
+  const [rows, setRows] = useState<Record<string, string>[] | null>(null);
+  const [fileName, setFileName] = useState('');
+  const [readError, setReadError] = useState('');
+  const [preview, setPreview] = useState<any | null>(null);
+  const [done, setDone] = useState<any | null>(null);
+
+  const template = () => {
+    const blob = new Blob([`${FEED_COLUMNS.join(',')}\n${FEED_SAMPLE.join('\n')}\n`], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'supplier-feed-template.csv'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+
+  const read = async (file?: File) => {
+    if (!file) return;
+    setFileName(file.name); setReadError(''); setRows(null); setPreview(null); setDone(null);
+    const table = parseCsv(await file.text()).filter((r) => r.some((c) => c.trim()));
+    if (table.length < 2) { setReadError('The file needs a header row and at least one rate.'); return; }
+    if (table.length > 2001) { setReadError(`The file has ${(table.length - 1).toLocaleString()} rows. Import up to 2,000 at a time.`); return; }
+    const head = table[0].map((c) => c.trim().toLowerCase().replace(/\s+/g, '_'));
+    const missing = FEED_COLUMNS.filter((c) => c !== 'valid_to' && c !== 'availability' && !head.includes(c));
+    if (missing.length) { setReadError(`Missing ${missing.length === 1 ? 'column' : 'columns'}: ${missing.join(', ')}. Download the template to see the layout.`); return; }
+    const parsed = table.slice(1).map((r) => Object.fromEntries(head.map((c, n) => [c, (r[n] ?? '').trim()])));
+    setRows(parsed);
+    run(async () => {
+      try { setPreview(await rpc('commerce', 'tr_feed_import', { p_rows: parsed, p_commit: false })); }
+      catch (err: any) { setReadError(err.message); }
+    });
+  };
+
+  const commit = () => run(async () => {
+    try {
+      const r: any = await rpc('commerce', 'tr_feed_import', { p_rows: rows, p_commit: true });
+      setDone(r); toast.success(`${r.inserted} added, ${r.updated} updated`); onDone();
+    } catch (err: any) { toast.error('Import failed', { detail: err.message }); }
+  });
+
+  const shown = done || preview;
+  const errors = (shown?.lines || []).filter((l: any) => l.action === 'error');
+  const good = (shown?.lines || []).filter((l: any) => l.action !== 'error');
+
+  return (
+    <Modal title="Supplier feed" onClose={onClose}>
+      <div className="stack">
+        <p className="muted small">Upload flight fares or hotel rates from a supplier as CSV. A rate with the same supplier, route or property, class or room and dates as one you already have is updated, not duplicated. Live GDS feeds are not included.</p>
+        {!done && (
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+            <button type="button" onClick={template}>Download template</button>
+            <label className="button">{fileName ? 'Choose another file' : 'Choose CSV file'}
+              <input type="file" className="sr-only" accept=".csv,text/csv" onChange={(e) => { read(e.target.files?.[0]); e.target.value = ''; }} />
+            </label>
+            {fileName && <span className="muted small">{fileName}</span>}
+          </div>
+        )}
+        <div role="status" aria-live="polite">
+          {readError && <p className="small" style={{ color: 'var(--danger, #b42318)' }}>{readError}</p>}
+          {busy && !shown && <p className="muted small">Checking {rows?.length.toLocaleString()} rows…</p>}
+          {shown && (
+            <p><strong>{shown.inserted}</strong> new, <strong>{shown.updated}</strong> {shown.updated === 1 ? 'update' : 'updates'}{errors.length ? <>, <strong>{errors.length}</strong> with errors{done ? ' (not saved)' : ' (will be skipped)'}</> : ''}.{done ? ' Saved.' : ''}</p>
+          )}
+        </div>
+        {errors.length > 0 && (
+          <div className="table-wrap">
+            <table>
+              <caption className="sr-only">Rows with errors</caption>
+              <thead><tr><th scope="col" className="num">Row</th><th scope="col">Problem</th></tr></thead>
+              <tbody>{errors.slice(0, 50).map((l: any) => <tr key={l.row}><td className="num">{l.row + 1}</td><td className="wrap">{l.errors.join('; ')}</td></tr>)}</tbody>
+            </table>
+            <p className="muted small">Row numbers match the spreadsheet (the header is row 1).{errors.length > 50 ? ` Showing the first 50 of ${errors.length}.` : ''}</p>
+          </div>
+        )}
+        {good.length > 0 && (
+          <div className="table-wrap">
+            <table>
+              <caption className="sr-only">Rates to import</caption>
+              <thead><tr><th scope="col">Action</th><th scope="col">Supplier</th><th scope="col">Route or property</th><th scope="col">Class or room</th><th scope="col" className="num">Net</th><th scope="col" className="num">Sell</th></tr></thead>
+              <tbody>{good.slice(0, 20).map((l: any) => (
+                <tr key={l.row}><td><span className={`badge ${l.action === 'insert' ? 'success' : ''}`}>{l.action === 'insert' ? 'New' : 'Update'}</span></td>
+                  <td>{l.supplier}</td><td className="wrap">{l.route_or_property}</td><td className="wrap">{l.class_or_room}</td>
+                  <td className="num">{l.currency} {Number(l.net_cost).toLocaleString()}</td><td className="num">{l.currency} {Number(l.sell_price).toLocaleString()}</td></tr>))}
+              </tbody>
+            </table>
+            {good.length > 20 && <p className="muted small">Showing the first 20 of {good.length.toLocaleString()}.</p>}
+          </div>
+        )}
+        <div className="actions">
+          <button type="button" onClick={onClose}>{done ? 'Close' : 'Cancel'}</button>
+          {!done && <button className="primary" disabled={busy || !preview || good.length === 0} onClick={commit}>{busy && preview ? 'Importing…' : `Import ${good.length || ''} ${good.length === 1 ? 'rate' : 'rates'}`}</button>}
+        </div>
+      </div>
+    </Modal>
   );
 }

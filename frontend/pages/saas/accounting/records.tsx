@@ -13,7 +13,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { parseCsv } from '@/lib/csv';
 import { currentTenantId, rpc } from '@/lib/db';
-import { DoorPanel, FamilyPanel, NestingPanel, SharePanel } from '@/components/RecordsExtras';
+import { DoorPanel, FamilyPanel, NestingPanel, SharePanel, SupplierFeed } from '@/components/RecordsExtras';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 
@@ -50,6 +50,7 @@ function RecordsApp() {
   const [editing, setEditing] = useState<any | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const [importing, setImporting] = useState(false);
+  const [feeding, setFeeding] = useState(false);
   const { busy, run } = useSubmit();
 
   const boot = () => {
@@ -128,6 +129,8 @@ function RecordsApp() {
     <div className="stack">
       <AccountingNav />
       <PageHead title={rt?.name || 'Industry records'} line={rt ? `${rt.pack_name}. ${rt.sign ? 'Signing a record locks it; every change is kept in its history.' : 'Every change is kept in its history.'}` : 'Checklists, logs and signed records for your industry.'}>
+        {canEdit && rt?.code === 'supplier_rate' && <button onClick={() => setFeeding(true)}>Supplier feed</button>}
+        {canEdit && rt?.code === 'supplier_rate' && <button onClick={() => setFeeding(true)}>Supplier feed</button>}
         {canEdit && rt && <button onClick={() => setImporting(true)}>Import CSV</button>}
         {canEdit && rt && <button className="primary" onClick={() => setEditing({ status: 'open', data: {} })}>New {rt.name.toLowerCase()}</button>}
       </PageHead>
@@ -241,6 +244,7 @@ function RecordsApp() {
         </Modal>
       )}
 
+      {feeding && <SupplierFeed onClose={() => setFeeding(false)} onDone={load} />}
       {importing && rt && <ImportCsv rt={rt} onClose={() => setImporting(false)} onDone={() => { setImporting(false); load(); }} />}
 
       <RecordDrawer record={open} rt={rt} canEdit={canEdit} busy={busy} onClose={() => setOpenId(null)} onChanged={load}

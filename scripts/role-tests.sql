@@ -19,8 +19,11 @@
 --   Payslip     My Work shows a payslip only to its own employee (484)
 --   Portal      customers open orders/bookings, suppliers RFQs; neither can use the other side's
 --               actions; a supplier cannot bill another supplier's order (481, 485)
+--   Added in migration 610:
+--   Roles page  Setup > Roles (roles_page) lists the company's members for its owner; owner can
+--               assign and remove an Access Brain role (roles_page_assign); a viewer can do neither
 
--- The suite now lives in the database (migration 486, redefined in 488: sysadmin.role_tests_body) so it runs before every
+-- The suite now lives in the database (migration 486, redefined in 488, extended in 610: sysadmin.role_tests_body) so it runs before every
 -- deploy (node scripts/deploy.mjs) and every hour. Run it now and see the result:
 SELECT sysadmin.run_role_tests('manual');
 -- Recent runs:

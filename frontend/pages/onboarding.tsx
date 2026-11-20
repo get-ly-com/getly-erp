@@ -8,6 +8,7 @@ import { FormEvent, useEffect, useMemo, useState } from 'react';
 import Icon from '@/components/Icon';
 import { api, openCompany, rememberCompany } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { parseAmount } from '@/lib/parseAmount';
 import { NAV_GROUPS, type NavProduct } from '@/lib/nav';
 import { EMPTY_DNA, QUESTIONS, TIER_LABEL, applyAnswer, recommend, type Dna, type Tier } from '@/lib/modules';
 import type { Overview } from '@/lib/packs';
@@ -356,7 +357,7 @@ export default function Onboarding() {
   const saveSetup = (list: string[]) => rpc('accounting', 'save_company_profile', { p_tenant: tenantId, p_data: {
     website: found?.website || website.trim(),
     profile: { ...(found?.profile || { name }), priority: pain || null, plan_30_60_90: painInfo?.plan || null,
-      opening_cash: cash.trim() ? Number(cash.replace(/[^\d.-]/g, '')) || null : null, industry_type: template?.code || null },
+      opening_cash: parseAmount(cash) || null, industry_type: template?.code || null },
     competitors: found?.competitors || [], edge: found?.edge || {}, sources: found?.sources || [], modules: list, team_size: size
   } });
 

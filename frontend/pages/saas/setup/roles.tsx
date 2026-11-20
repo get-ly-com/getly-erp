@@ -1,360 +1,269 @@
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { formatDate } from '@/lib/api';
-import { rpc, currentCompanyId } from '@/lib/db';
+import { rpc } from '@/lib/db';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import Modal from '@/components/Modal';
 import s from '@/styles/setup.module.css';
-import { ROLE_DISPLAY_NAMES, type RoleSlug } from '@/lib/types/roles';
 
-interface UserWithRole {
-  id: number;
+// Setup > Roles: give team members Access Brain roles for the open company (tenant).
+// Data comes from public.roles_page / roles_page_assign / roles_page_log (migration 610).
+// Only owners and admins can open it; only owners can change an owner or give admin roles.
+
+interface Role { id: string; name: string; tier: string; description?: string }
+interface MemberRole { id: string; name: string; tier: string; valid_until?: string | null; granted_at: string }
+interface Member {
   user_id: string;
-  company_id: number;
-  role_id: number;
-  assigned_by: string;
-  assigned_at: string;
-  expires_at?: string;
-  team_id?: number;
-  region_code?: string;
-  is_active: boolean;
-  created_at: string;
-  updated_at: string;
-  user_email?: string;
-  user_name?: string;
-  role?: {
-    id: number;
-    slug: RoleSlug;
-    name: string;
-    role_type: string;
-    priority: number;
-  };
+  email?: string;
+  name?: string;
+  base_role: string;
+  is_me: boolean;
+  joined_at?: string;
+  roles: MemberRole[];
 }
+interface PageData { my_role: string; is_owner: boolean; roles: Role[]; templates: string[]; members: Member[] }
+
+const OWNER_ONLY_TIERS = ['admin', 'super_admin'];
 
 export default function RolesPage() {
-  const [users, setUsers] = useState<UserWithRole[] | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState<PageData | null>(null);
   const [error, setError] = useState('');
-  const [editing, setEditing] = useState<UserWithRole | null>(null);
+  const [editing, setEditing] = useState<Member | null>(null);
   const [auditLog, setAuditLog] = useState<any[] | null>(null);
-  const [showAudit, setShowAudit] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   const load = async () => {
-    setLoading(true);
     try {
-      const companyId = await currentCompanyId();
-      console.log('Loading roles for company:', companyId, 'type:', typeof companyId);
-      const list = await rpc<UserWithRole[]>('public', 'list_user_roles', { p_company_id: companyId }, false);
-      console.log('Roles loaded:', list);
-      setUsers(list);
+      setData(await rpc<PageData>('public', 'roles_page'));
       setError('');
     } catch (err: any) {
-      console.error('Error loading roles:', err);
       setError(err.message);
-    } finally {
-      setLoading(false);
     }
   };
+
+  useEffect(() => { load(); }, []);
 
   const loadAuditLog = async () => {
     try {
-      const companyId = await currentCompanyId();
-      const log = await rpc<any[]>('public', 'get_role_audit_log', { p_company_id: companyId, p_limit: 100 }, false);
-      setAuditLog(log);
+      setAuditLog(await rpc<any[]>('public', 'roles_page_log', { p_limit: 100 }));
     } catch (err: any) {
-      toast.error('Failed to load audit log');
+      toast.error(err.message || 'Failed to load audit log');
     }
   };
 
-  useEffect(() => {
-    load();
-  }, []);
-
-  const assignRole = async (userId: string, roleSlug: RoleSlug, teamId?: number, regionCode?: string, expiresAt?: string) => {
+  const change = async (userId: string, roleId: string, until: string | null, remove: boolean) => {
+    setBusy(true);
     try {
-      const companyId = await currentCompanyId();
-      const assigned = await rpc<any[]>('public', 'assign_user_role', {
-        p_user_id: userId,
-        p_company_id: companyId,
-        p_role_slug: roleSlug,
-        p_team_id: teamId,
-        p_region_code: regionCode,
-        p_expires_at: expiresAt,
-      }, false);
-      const result = Array.isArray(assigned) ? assigned[0] : assigned;
-      if (result && result.success === false) throw new Error(result.message || 'Could not assign role');
-      toast.success(`Role assigned: ${ROLE_DISPLAY_NAMES[roleSlug]}`);
+      await rpc('public', 'roles_page_assign', { p_user: userId, p_role: roleId, p_until: until, p_remove: remove });
+      toast.success(remove ? 'Role removed' : 'Role assigned');
       await load();
-      setEditing(null);
+      return true;
     } catch (err: any) {
       toast.error(err.message);
+      return false;
+    } finally {
+      setBusy(false);
     }
   };
 
-  const removeRole = async (userRoleId: number) => {
-    if (!confirm('Remove this role assignment?')) return;
+  const installTemplate = async (industry: string) => {
+    setBusy(true);
     try {
-      const companyId = await currentCompanyId();
-      const revoked = await rpc<any[]>('public', 'revoke_user_role', {
-        p_user_role_id: userRoleId,
-        p_company_id: companyId,
-      }, false);
-      const result = Array.isArray(revoked) ? revoked[0] : revoked;
-      if (result && result.success === false) throw new Error(result.message || 'Could not remove role');
-      toast.success('Role removed');
+      const n = await rpc<number>('public', 'access_install_template', { p_industry: industry });
+      toast.success(n ? `Added ${n} roles` : 'Those roles are already here');
       await load();
     } catch (err: any) {
       toast.error(err.message);
+    } finally {
+      setBusy(false);
     }
   };
+
+  const canChange = (m: Member) => !!data && (data.is_owner || m.base_role !== 'owner');
 
   return (
     <div className="stack">
-
       <div className={s.head}>
         <div>
           <h1>Role Management</h1>
-          <p>Assign roles and permissions to team members</p>
+          <p>Give team members roles. Roles and their permissions are set up in <Link href="/saas/access">Access</Link>.</p>
         </div>
-        <button className="primary" onClick={() => setEditing({} as any)}>
-          Assign Role
-        </button>
+        {data && data.members.length > 0 && (
+          <button onClick={() => { loadAuditLog(); }}>View Audit Log</button>
+        )}
       </div>
 
-      {error && <ErrorNotice title="Failed to load users" message={error} onRetry={load} />}
+      {error && <ErrorNotice title="Failed to load roles" message={error} onRetry={load} />}
 
-      {!users || loading ? (
-        <SkeletonTable rows={5} columns={5} />
-      ) : users.length === 0 ? (
-        <div className="card">
-          <EmptyState
-            icon="people"
-            title="No team members yet"
-            line="Invite users to your company first"
-            action={{ label: 'Manage Users', onClick: () => {} }}
-          />
-        </div>
-      ) : (
+      {!data && !error ? (
+        <SkeletonTable rows={5} columns={4} />
+      ) : data && (
         <>
-          <div className="card table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>User</th>
-                  <th>Role</th>
-                  <th>Team</th>
-                  <th>Region</th>
-                  <th>Expires</th>
-                  <th>Assigned</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {users.map((u) => (
-                  <tr key={u.id}>
-                    <td>
-                      <strong>{u.user_email}</strong>
-                      {u.user_name && <div className="small muted">{u.user_name}</div>}
-                    </td>
-                    <td>{u.role?.name || '—'}</td>
-                    <td>{u.team_id ? `Team ${u.team_id}` : '—'}</td>
-                    <td>{u.region_code || '—'}</td>
-                    <td>
-                      {u.expires_at ? (
-                        <>
-                          <span className={new Date(u.expires_at) < new Date() ? 'danger' : ''}>
-                            {formatDate(u.expires_at)}
-                          </span>
-                          {new Date(u.expires_at) < new Date() && <span className="badge danger">Expired</span>}
-                        </>
-                      ) : (
-                        '—'
-                      )}
-                    </td>
-                    <td className="small">{formatDate(u.assigned_at)}</td>
-                    <td>
-                      <button className="link" onClick={() => setEditing(u)}>
-                        Edit
-                      </button>
-                      <button
-                        className="link danger"
-                        onClick={() => removeRole(u.id)}
-                        style={{ marginLeft: 8 }}
-                      >
-                        Remove
-                      </button>
-                    </td>
-                  </tr>
+          {data.roles.length === 0 && (
+            <div className="card stack">
+              <strong>This company has no roles yet</strong>
+              <p className="muted">Start from a ready-made set, or build your own in <Link href="/saas/access">Access</Link>.</p>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                {data.templates.map((t) => (
+                  <button key={t} disabled={busy} onClick={() => installTemplate(t)}>
+                    Add {t} roles
+                  </button>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </div>
+            </div>
+          )}
 
-          <div className="card">
-            <button className="link" onClick={() => { loadAuditLog(); setShowAudit(true); }}>
-              View Audit Log
-            </button>
-          </div>
+          {data.members.length === 0 ? (
+            <div className="card">
+              <EmptyState icon="people" title="No team members yet" line="Invite people from the Team page first"
+                action={{ label: 'Open Team', onClick: () => { window.location.href = '/saas/team'; } }} />
+            </div>
+          ) : (
+            <div className="card table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Membership</th>
+                    <th>Roles</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.members.map((m) => (
+                    <tr key={m.user_id}>
+                      <td>
+                        <strong>{m.email || m.user_id}</strong>
+                        {m.is_me && <span className="badge" style={{ marginLeft: 6 }}>You</span>}
+                        {m.name && <div className="small muted">{m.name}</div>}
+                      </td>
+                      <td>{m.base_role}</td>
+                      <td>
+                        {m.roles.length === 0 ? '—' : m.roles.map((r) => {
+                          const expired = r.valid_until && new Date(r.valid_until) < new Date();
+                          return (
+                            <div key={r.id} className="small">
+                              {r.name}
+                              {r.valid_until && (
+                                <span className={expired ? 'danger' : 'muted'}> · until {formatDate(r.valid_until)}</span>
+                              )}
+                              {expired && <span className="badge danger" style={{ marginLeft: 4 }}>Expired</span>}
+                              {canChange(m) && (data.is_owner || !OWNER_ONLY_TIERS.includes(r.tier)) && (
+                                <button className="link danger" style={{ marginLeft: 8 }} disabled={busy}
+                                  onClick={() => { if (confirm(`Remove ${r.name} from ${m.email || 'this person'}?`)) change(m.user_id, r.id, null, true); }}>
+                                  Remove
+                                </button>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </td>
+                      <td className="small">{m.joined_at ? formatDate(m.joined_at) : '—'}</td>
+                      <td>
+                        {canChange(m) && data.roles.length > 0 ? (
+                          <button className="link" onClick={() => setEditing(m)}>Assign role</button>
+                        ) : <span className="small muted">{m.base_role === 'owner' ? 'Owner only' : '—'}</span>}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </>
       )}
 
-      {editing && (
+      {editing && data && (
         <RoleAssignmentModal
-          user={editing}
-          onAssign={assignRole}
+          member={editing}
+          roles={data.roles.filter((r) => data.is_owner || !OWNER_ONLY_TIERS.includes(r.tier))}
+          busy={busy}
+          onAssign={async (roleId, until) => { if (await change(editing.user_id, roleId, until, false)) setEditing(null); }}
           onClose={() => setEditing(null)}
         />
       )}
 
-      {showAudit && auditLog && (
-        <AuditLogModal log={auditLog} onClose={() => setShowAudit(false)} />
-      )}
+      {auditLog && <AuditLogModal log={auditLog} onClose={() => setAuditLog(null)} />}
     </div>
   );
 }
 
 interface RoleAssignmentModalProps {
-  user: UserWithRole;
-  onAssign: (userId: string, role: RoleSlug, teamId?: number, region?: string, expires?: string) => Promise<void>;
+  member: Member;
+  roles: Role[];
+  busy: boolean;
+  onAssign: (roleId: string, until: string | null) => Promise<void>;
   onClose: () => void;
 }
 
-function RoleAssignmentModal({ user, onAssign, onClose }: RoleAssignmentModalProps) {
-  const [role, setRole] = useState<RoleSlug>(user.role?.slug || 'employee');
-  const [teamId, setTeamId] = useState<number | undefined>(user.team_id);
-  const [region, setRegion] = useState(user.region_code || '');
-  const [expiryType, setExpiryType] = useState<'none' | 'days' | 'date'>(user.expires_at ? 'date' : 'none');
+function RoleAssignmentModal({ member, roles, busy, onAssign, onClose }: RoleAssignmentModalProps) {
+  const [roleId, setRoleId] = useState('');
+  const [expiryType, setExpiryType] = useState<'none' | 'days' | 'date'>('none');
   const [expiryDays, setExpiryDays] = useState(30);
-  const [expiryDate, setExpiryDate] = useState(user.expires_at || '');
-  const [loading, setLoading] = useState(false);
+  const [expiryDate, setExpiryDate] = useState('');
+  const role = roles.find((r) => r.id === roleId);
 
-  const handleAssign = async () => {
-    setLoading(true);
-    try {
-      let expiresAt: string | undefined;
-      if (expiryType === 'days') {
-        const d = new Date();
-        d.setDate(d.getDate() + expiryDays);
-        expiresAt = d.toISOString();
-      } else if (expiryType === 'date' && expiryDate) {
-        expiresAt = expiryDate;
-      }
-
-      await onAssign(
-        user.user_id,
-        role,
-        role === 'field_supervisor' ? (teamId || undefined) : undefined,
-        role === 'field_supervisor' ? region : undefined,
-        expiresAt
-      );
-    } finally {
-      setLoading(false);
+  const submit = () => {
+    let until: string | null = null;
+    if (expiryType === 'days') {
+      const d = new Date();
+      d.setDate(d.getDate() + expiryDays);
+      until = d.toISOString();
+    } else if (expiryType === 'date' && expiryDate) {
+      until = new Date(`${expiryDate}T23:59:59`).toISOString();
     }
+    onAssign(roleId, until);
   };
 
-  const availableRoles: RoleSlug[] = [
-    'employee',
-    'manager_approver',
-    'compliance_officer',
-    'field_supervisor',
-    'quality_inspector',
-    'contractor_temp',
-  ];
-
   return (
-    <Modal title={`Assign Role${user.user_email ? ` - ${user.user_email}` : ''}`} onClose={onClose}>
-      <form
-        className="stack"
-        onSubmit={(e) => {
-          e.preventDefault();
-          handleAssign();
-        }}
-      >
+    <Modal title={`Assign Role${member.email ? ` - ${member.email}` : ''}`} onClose={onClose}>
+      <form className="stack" onSubmit={(e) => { e.preventDefault(); if (roleId) submit(); }}>
         <label className="field">
           Role
-          <select value={role} onChange={(e) => setRole(e.target.value as RoleSlug)} required>
+          <select value={roleId} onChange={(e) => setRoleId(e.target.value)} required>
             <option value="">Select a role</option>
-            {availableRoles.map((r) => (
-              <option key={r} value={r}>
-                {ROLE_DISPLAY_NAMES[r]}
+            {roles.map((r) => (
+              <option key={r.id} value={r.id} disabled={member.roles.some((x) => x.id === r.id)}>
+                {r.name} ({r.tier}){member.roles.some((x) => x.id === r.id) ? ' - already has it' : ''}
               </option>
             ))}
           </select>
-          <span className="helper">{getRoleDescription(role)}</span>
+          {role?.description && <span className="helper">{role.description}</span>}
         </label>
 
-        {role === 'field_supervisor' && (
-          <>
-            <label className="field">
-              Team ID
-              <input
-                type="number"
-                value={teamId || ''}
-                onChange={(e) => setTeamId(e.target.value ? parseInt(e.target.value) : undefined)}
-                placeholder="e.g. 1, 2, 3"
-              />
-              <span className="helper">Team this supervisor manages</span>
-            </label>
+        <label className="field">
+          Access Duration
+          <select value={expiryType} onChange={(e) => setExpiryType(e.target.value as any)}>
+            <option value="none">No expiry</option>
+            <option value="days">Days from now</option>
+            <option value="date">Specific date</option>
+          </select>
+        </label>
 
-            <label className="field">
-              Region Code
-              <input
-                type="text"
-                value={region}
-                onChange={(e) => setRegion(e.target.value)}
-                placeholder="e.g. WEST, NORTH"
-              />
-              <span className="helper">Geographic region for geolocation verification</span>
-            </label>
-          </>
+        {expiryType === 'days' && (
+          <label className="field">
+            Days
+            <input type="number" value={expiryDays} min="1" max="365"
+              onChange={(e) => setExpiryDays(parseInt(e.target.value) || 30)} />
+          </label>
         )}
 
-        {role === 'contractor_temp' && (
-          <>
-            <label className="field">
-              Access Duration
-              <select value={expiryType} onChange={(e) => setExpiryType(e.target.value as any)}>
-                <option value="none">No expiry</option>
-                <option value="days">Days from now</option>
-                <option value="date">Specific date</option>
-              </select>
-            </label>
-
-            {expiryType === 'days' && (
-              <label className="field">
-                Days
-                <input
-                  type="number"
-                  value={expiryDays}
-                  onChange={(e) => setExpiryDays(parseInt(e.target.value) || 30)}
-                  min="1"
-                  max="365"
-                />
-              </label>
-            )}
-
-            {expiryType === 'date' && (
-              <label className="field">
-                Expiry Date
-                <input
-                  type="date"
-                  value={expiryDate}
-                  onChange={(e) => setExpiryDate(e.target.value)}
-                  defaultValue={user.expires_at ? user.expires_at.split('T')[0] : ''}
-                />
-              </label>
-            )}
-          </>
+        {expiryType === 'date' && (
+          <label className="field">
+            Expiry Date
+            <input type="date" value={expiryDate} min={new Date().toISOString().split('T')[0]}
+              onChange={(e) => setExpiryDate(e.target.value)} required />
+          </label>
         )}
 
         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-          <button type="button" onClick={onClose}>
-            Cancel
-          </button>
-          <button type="submit" className="primary" disabled={loading}>
-            {loading ? 'Assigning...' : 'Assign Role'}
+          <button type="button" onClick={onClose}>Cancel</button>
+          <button type="submit" className="primary" disabled={busy || !roleId}>
+            {busy ? 'Assigning...' : 'Assign Role'}
           </button>
         </div>
       </form>
@@ -362,74 +271,30 @@ function RoleAssignmentModal({ user, onAssign, onClose }: RoleAssignmentModalPro
   );
 }
 
-interface AuditLogModalProps {
-  log: any[];
-  onClose: () => void;
-}
-
-function AuditLogModal({ log, onClose }: AuditLogModalProps) {
+function AuditLogModal({ log, onClose }: { log: any[]; onClose: () => void }) {
   return (
     <Modal title="Role Audit Log" onClose={onClose}>
-      <div className="table-wrap" style={{ maxHeight: '70vh', overflowY: 'auto' }}>
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>User</th>
-              <th>Action</th>
-              <th>Resource</th>
-              <th>Amount</th>
-              <th>Details</th>
-            </tr>
-          </thead>
-          <tbody>
-            {log.map((entry, i) => (
-              <tr key={i}>
-                <td className="small">{formatDate(entry.created_at)}</td>
-                <td className="small">{entry.user_id}</td>
-                <td>
-                  <span
-                    className={`badge ${
-                      entry.action === 'approved' || entry.action === 'signed'
-                        ? 'success'
-                        : entry.action === 'rejected'
-                          ? 'danger'
-                          : ''
-                    }`}
-                  >
-                    {entry.action}
-                  </span>
-                </td>
-                <td className="small">{entry.resource_type}</td>
-                <td className="small">
-                  {entry.approval_gate_amount ? `$${entry.approval_gate_amount.toLocaleString()}` : '—'}
-                </td>
-                <td className="small muted">
-                  {entry.ip_address && `IP: ${entry.ip_address}`}
-                  {entry.device_info && ` | Device: ${entry.device_info.type}`}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {log.length === 0 ? <p className="muted">No role changes yet.</p> : (
+        <div className="table-wrap" style={{ maxHeight: '70vh', overflowY: 'auto' }}>
+          <table>
+            <thead>
+              <tr><th>Date</th><th>By</th><th>Action</th><th>Person</th><th>Role</th><th>Until</th></tr>
+            </thead>
+            <tbody>
+              {log.map((e, i) => (
+                <tr key={i}>
+                  <td className="small">{formatDate(e.at)}</td>
+                  <td className="small">{e.by || '—'}</td>
+                  <td><span className={`badge ${e.kind === 'role_removed' ? 'danger' : 'success'}`}>{e.kind === 'role_removed' ? 'removed' : 'assigned'}</span></td>
+                  <td className="small">{e.target || '—'}</td>
+                  <td className="small">{e.role || '(deleted role)'}</td>
+                  <td className="small">{e.until ? formatDate(e.until) : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </Modal>
   );
-}
-
-function getRoleDescription(role: RoleSlug): string {
-  const descriptions: Record<RoleSlug, string> = {
-    employee: 'Day-to-day work, record creation and viewing',
-    manager_approver: 'Operational lead, can approve transactions up to $10k',
-    compliance_officer: 'View-only audit access, can certify records',
-    field_supervisor: 'Manage field teams with geolocation tracking',
-    quality_inspector: 'Approve batches, sign quality records',
-    contractor_temp: 'Limited time access to specific projects',
-    super_admin: 'Full platform control',
-    company_owner: 'P&L owner, budget authority',
-    vendor_portal: 'External vendor access',
-    customer_portal: 'External customer access',
-    external_api: 'API integrations',
-  };
-  return descriptions[role] || '';
 }
