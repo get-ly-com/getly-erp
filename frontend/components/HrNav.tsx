@@ -8,6 +8,7 @@ export const SECTIONS = [
   { name: 'Leave', path: '/saas/hr/leave' },
   { name: 'Attendance', path: '/saas/hr/attendance' },
   { name: 'Rota', path: '/saas/hr/rota' },
+  { name: 'Rooms and desks', path: '/saas/hr/spaces' },
   { name: 'Guarding', path: '/saas/hr/security' },
   { name: 'Expenses', path: '/saas/hr/expenses' },
   { name: 'Payroll', path: '/saas/hr/payroll' },
@@ -18,6 +19,7 @@ export const SECTIONS = [
   { name: 'Learning paths', path: '/saas/hr/learning/paths' },
   { name: 'Goals', path: '/saas/hr/goals' },
   { name: 'Appraisals', path: '/saas/hr/appraisals' },
+  { name: 'Cases', path: '/saas/hr/cases' },
   { name: 'Succession', path: '/saas/hr/succession' },
   { name: 'Announcements', path: '/saas/hr/announcements' },
   { name: 'Settings', path: '/saas/hr/settings' }

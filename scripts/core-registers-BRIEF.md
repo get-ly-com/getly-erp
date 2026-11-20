@@ -25,3 +25,16 @@ Each builder:
 5. Type-checks only its own files: `cd frontend && npx tsc --noEmit -p . 2>&1 | grep -E "<your file names>"` and fixes
    every error in them. Do not run next build, do not commit, do not deploy.
 Report: migration file, tables, RPCs, test results, page paths, nav entries.
+
+## Round 2 (2026-11-20): four more screens
+Migration numbers: other sessions also use the 80x range, so use ONLY your assigned number (811-814). Before writing,
+run `ls supabase-migration-<n>-*` to make sure it is still free; if it is taken, use the next free number above 814 and say so.
+- 811 risk register: grc.risks, grc.risk_controls and grc.risk_actions ALREADY EXIST (no RPCs, no page). Inspect them
+  (columns, constraints, existing rows) and extend them with ALTER TABLE only; keep every existing column, because
+  migration 203 (agents) reads grc.risks (status, owner_id, next_review_on). Page: /saas/governance/risks.
+- 812 incident log: grc.incidents and grc.incident_events ALREADY EXIST (incidents.risk_id links to grc.risks). Same rule.
+  Page: /saas/governance/incidents. Do not touch hr.sg_incidents (guarding).
+- 813 grievance and disciplinary cases: new hr tables. Private: only HR managers/admins and the case's investigator see a
+  case; the employee sees only their own grievances. Page: /saas/hr/cases.
+- 814 room and desk booking: new tables (rooms/desks, bookings with no double booking via an exclusion constraint or a
+  check in the save RPC). Every member can book; managers set up spaces. Page: /saas/hr/spaces (HR nav, "Rooms and desks").
