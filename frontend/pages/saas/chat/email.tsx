@@ -7,6 +7,7 @@ import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
+import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 
 // Shared email inbox: email sent to a company address (support@) lands here, the team assigns it,
@@ -193,6 +194,7 @@ function ThreadView({ id, team, level, connected, onClose, onChanged }: {
                 </span>
               </div>
               <div className="wrap" style={{ whiteSpace: 'pre-wrap', marginTop: 8 }}>{m.body}</div>
+              <Attachments files={m.attachments} />
               {m.status === 'failed' && (
                 <p className="error">{m.error || 'The email service did not accept it.'} {canWrite && <button type="button" disabled={busy} onClick={() => retry(m.id)}>Try again</button>}</p>
               )}
@@ -287,5 +289,38 @@ function InboxSettings({ data, onClose, onSaved }: { data: any; onClose: () => v
         </div>
       </div>
     </Modal>
+  );
+}
+
+const sizeText = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+
+// Opens the tab first (so the browser doesn't block it), then a 60-second signed link. Storage only signs it for members of this company.
+const openAttachment = async (path: string, name: string) => {
+  const tab = window.open('', '_blank');
+  if (tab) tab.opener = null;
+  try {
+    const { data, error } = await getSupabase().storage.from('email-attachments').createSignedUrl(path, 60, { download: name });
+    if (error || !data?.signedUrl) throw new Error('That file couldn’t be opened. Please try again.');
+    if (tab) tab.location.href = data.signedUrl; else window.open(data.signedUrl, '_blank', 'noopener');
+  } catch (err: any) {
+    tab?.close();
+    toast.error('Could not open the file', { detail: err.message });
+  }
+};
+
+function Attachments({ files }: { files?: any[] }) {
+  if (!files?.length) return null;
+  return (
+    <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: '8px 0 0', gap: 4 }} aria-label="Attachments">
+      {files.map((f) => (
+        <li key={f.id}>
+          {f.stored ? (
+            <button type="button" className="link" onClick={() => openAttachment(f.path, f.name)}>{f.name}</button>
+          ) : <span>{f.name}</span>}
+          <span className="muted"> {f.size ? sizeText(Number(f.size)) : ''}
+            {f.skipped ? ` · Not saved: ${f.skipped}` : !f.stored ? ' · The file didn’t arrive' : ''}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

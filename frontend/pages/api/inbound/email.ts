@@ -7,7 +7,33 @@ import { createClient } from '@supabase/supabase-js';
 // The per-company token is the authentication; chat.email_receive checks it and files the email,
 // threading it by Message-ID / In-Reply-To / References, then by subject and sender.
 
-export const config = { api: { bodyParser: { sizeLimit: '10mb' } } };
+// 25 MB of attachments is about 34 MB once base64-encoded. (Hosting may cap request bodies lower.)
+export const config = { api: { bodyParser: { sizeLimit: '36mb' } } };
+
+const BUCKET = 'email-attachments';
+const MAX_FILES = 10;
+const MAX_FILE = 10 * 1024 * 1024;
+const MAX_TOTAL = 25 * 1024 * 1024;
+
+export type InboundFile = { name: string; type: string; bytes: Buffer | null; size: number };
+
+// Postmark: Attachments[].Name/Content/ContentType/ContentLength. Resend and generic JSON: attachments[].filename/content/contentType.
+// Content is base64. A file without content (e.g. a provider that only sends a link) is recorded as skipped.
+export function parseAttachments(body: any): InboundFile[] {
+  const raw: any[] = (body?.type === 'email.received' ? body?.data?.attachments : body?.Attachments ?? body?.attachments) || [];
+  if (!Array.isArray(raw)) return [];
+  return raw.slice(0, 50).map((a: any) => {
+    const name = String(a?.Name ?? a?.filename ?? a?.name ?? 'attachment');
+    const type = String(a?.ContentType ?? a?.contentType ?? a?.content_type ?? a?.type ?? '');
+    const content = a?.Content ?? a?.content;
+    const declared = Number(a?.ContentLength ?? a?.size ?? 0) || 0;
+    if (typeof content !== 'string' || !content) return { name, type, bytes: null, size: declared };
+    // Don't decode something that is clearly too big
+    if (content.length > Math.ceil(MAX_FILE / 3) * 4 + 4096) return { name, type, bytes: null, size: Math.floor(content.length * 0.75) };
+    const bytes = Buffer.from(content.replace(/^data:[^,]*,/, ''), 'base64');
+    return { name, type, bytes, size: bytes.length };
+  });
+}
 
 type Mail = { from: string; from_name: string; to: string; subject: string; text: string; html: string; message_id: string; in_reply_to: string; references: string };
 
@@ -80,5 +106,28 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const { data, error } = await db.schema('chat').rpc('email_receive', { p_token: token, p_mail: mail });
   if (error) return res.status(502).json({ error: 'Try again' });
   if (data?.error === 'unknown inbox') return res.status(401).json({ error: 'Unknown inbox' });
-  return res.status(200).json(data);
+
+  // Attachments: the database checks the limits and gives a path under this inbox's company for each file it keeps.
+  // With the anon key, storage only accepts an object at exactly one of those paths, once.
+  const files = parseAttachments(body || {});
+  let attachments: any = undefined;
+  if (files.length && data?.filed && data?.message) {
+    const { data: slots, error: slotError } = await db.schema('chat').rpc('email_attachments_add', {
+      p_token: token, p_message: data.message,
+      // A file sent without content counts as empty, so it is recorded as skipped
+      p_files: files.map((f) => ({ name: f.name, type: f.type, size: f.bytes ? f.size : (f.size > MAX_FILE ? f.size : 0) }))
+    });
+    if (slotError || !slots?.ok) attachments = { saved: 0, error: 'Attachments were not saved' };
+    else {
+      let saved = 0; let total = 0; const failed: string[] = [];
+      for (const slot of slots.files as any[]) {
+        const f = files[slot.index];
+        if (!slot.path || !f?.bytes || saved >= MAX_FILES || f.size > MAX_FILE || total + f.size > MAX_TOTAL) continue;
+        const { error: upError } = await db.storage.from(BUCKET).upload(slot.path, f.bytes, { contentType: f.type || 'application/octet-stream', upsert: false });
+        if (upError) failed.push(f.name); else { saved += 1; total += f.size; }
+      }
+      attachments = { saved, skipped: (slots.files as any[]).filter((x) => x.skipped).length, failed: failed.length };
+    }
+  }
+  return res.status(200).json(attachments ? { ...data, attachments } : data);
 }

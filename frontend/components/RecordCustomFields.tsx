@@ -91,3 +91,38 @@ export function RecordFieldInputs({ custom }: { custom: RecordFieldsState }) {
     </div>
   );
 }
+
+// Custom fields marked "Show in list" in Setup > Custom fields, as extra list columns. One call per list:
+//   const listFields = useListFields('customer', rows.map((r) => r.id));
+//   <ListFieldHeads list={listFields} />            inside the header row
+//   <ListFieldCells list={listFields} id={row.id} /> inside each row
+export type ListFieldsState = { fields: { id: string; label: string; kind: RecordField['kind'] }[]; values: Record<string, Record<string, string>> };
+
+export function useListFields(entity: RecordEntity, ids: (string | number)[]): ListFieldsState {
+  const [state, setState] = useState<ListFieldsState>({ fields: [], values: {} });
+  const key = ids.map(String).join(',');
+  useEffect(() => {
+    let live = true;
+    rpc('core', 'record_field_list_values', { p_entity: entity, p_records: key ? key.split(',') : [] })
+      .then((d: any) => { if (live) setState({ fields: d?.fields || [], values: d?.values || {} }); })
+      .catch(() => { if (live) setState({ fields: [], values: {} }); });
+    return () => { live = false; };
+  }, [entity, key]);
+  return state;
+}
+
+const listValue = (kind: RecordField['kind'], v: string | undefined) => {
+  if (v === undefined || v === '') return <span className="muted">—</span>;
+  if (kind === 'yes_no') return v === 'true' ? 'Yes' : 'No';
+  if (kind === 'date') { const d = new Date(`${v}T00:00:00`); return Number.isNaN(d.getTime()) ? v : d.toLocaleDateString(); }
+  return v;
+};
+
+export function ListFieldHeads({ list }: { list: ListFieldsState }) {
+  return <>{list.fields.map((f) => <th key={f.id} className={f.kind === 'number' ? 'num' : undefined}>{f.label}</th>)}</>;
+}
+
+export function ListFieldCells({ list, id }: { list: ListFieldsState; id: string | number }) {
+  const row = list.values[String(id)] || {};
+  return <>{list.fields.map((f) => <td key={f.id} className={f.kind === 'number' ? 'num' : 'wrap'}>{listValue(f.kind, row[f.id])}</td>)}</>;
+}

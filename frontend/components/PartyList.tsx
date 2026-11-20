@@ -10,7 +10,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import { rpc } from '@/lib/db';
-import { RecordFieldInputs, useRecordFields } from '@/components/RecordCustomFields';
+import { ListFieldCells, ListFieldHeads, RecordFieldInputs, useListFields, useRecordFields } from '@/components/RecordCustomFields';
 import useSubmit from '@/lib/useSubmit';
 
 const blank = { name: '', email: '', phone: '', address: '', tax_number: '', credit_limit: '' };
@@ -31,6 +31,7 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
   const account = useAccount();
   const canEdit = account?.canEdit !== false;
   const [rows, setRows] = useState<any[]>([]);
+  const listFields = useListFields(noun === 'customer' ? 'customer' : 'vendor', rows.map((r) => r.id));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [form, setForm] = useState<any>(null);
@@ -102,7 +103,7 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
         <div className="card table-wrap">
           <table>
             <thead>
-              <tr><th>Name</th><th>Email</th><th>Phone</th>{isCustomer && <th className="num">Credit limit</th>}<th className="num">{balanceLabel}</th></tr>
+              <tr><th>Name</th><th>Email</th><th>Phone</th>{isCustomer && <th className="num">Credit limit</th>}<ListFieldHeads list={listFields} /><th className="num">{balanceLabel}</th></tr>
             </thead>
             <tbody>
               {rows.map((row) => (
@@ -115,11 +116,12 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
                   <td>{row.email || <span className="muted">None</span>}</td>
                   <td>{row.phone || <span className="muted">None</span>}</td>
                   {isCustomer && <td className="num">{row.credit_limit != null ? <Amount value={row.credit_limit} /> : <span className="muted">No limit</span>}</td>}
+                  <ListFieldCells list={listFields} id={row.id} />
                   <td className="num"><Amount value={row.balance} dim={settled(row.balance)} /></td>
                 </tr>
               ))}
               <tr className={styles.totalRow}>
-                <td colSpan={isCustomer ? 4 : 3}>Total</td>
+                <td colSpan={(isCustomer ? 4 : 3) + listFields.fields.length}>Total</td>
                 <td className="num"><Amount value={total} strong /></td>
               </tr>
             </tbody>

@@ -13,7 +13,7 @@ import Stat from '@/components/ui/Stat';
 import { ShareBar } from '@/components/ui/DataViz';
 import Skeleton, { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import { RecordFieldInputs, useRecordFields } from '@/components/RecordCustomFields';
+import { ListFieldCells, ListFieldHeads, RecordFieldInputs, useListFields, useRecordFields } from '@/components/RecordCustomFields';
 import { api, formatDate, money } from '@/lib/api';
 import { count } from '@/lib/format';
 import useSubmit from '@/lib/useSubmit';
@@ -43,6 +43,7 @@ export default function Inventory() {
 
 function InventoryApp() {
   const [items, setItems] = useState<any[]>([]);
+  const listFields = useListFields('item', items.map((item) => item.id));
   const [places, setPlaces] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
   const [suppliers, setSuppliers] = useState<any[]>([]);
@@ -255,7 +256,7 @@ function InventoryApp() {
               <tr>
                 <th>Item</th><th className={styles.hideSm}>SKU</th>
                 <th>{placeName ? `At ${placeName}` : 'Stock'}</th>
-                <th className={`num ${styles.hideSm}`}>Average cost</th><th className="num">Value</th><th className={`num ${styles.hideMd}`}>Price</th><th className={`num ${styles.hideMd}`}>Margin</th><th><span className="sr-only">Actions</span></th>
+                <th className={`num ${styles.hideSm}`}>Average cost</th><th className="num">Value</th><th className={`num ${styles.hideMd}`}>Price</th><th className={`num ${styles.hideMd}`}>Margin</th><ListFieldHeads list={listFields} /><th><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody>
@@ -274,6 +275,7 @@ function InventoryApp() {
                   <td className="num">{money(item.stock_value)}</td>
                   <td className={`num ${styles.hideMd}`}>{item.price === null ? '—' : money(item.price)}</td>
                   <td className={`num ${styles.hideMd}`}>{margin(item)}</td>
+                  <ListFieldCells list={listFields} id={item.id} />
                   <td>
                     <div className="row-actions">
                       <button type="button" className="small" aria-label={`Adjust stock of ${item.name}`} onClick={(e: MouseEvent) => { e.stopPropagation(); setAdjusting(item); }} onKeyDown={(e) => e.stopPropagation()}>Adjust</button>

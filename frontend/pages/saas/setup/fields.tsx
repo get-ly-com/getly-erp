@@ -24,7 +24,7 @@ const ENTITIES: [string, string, string][] = [
   ['crm', 'CRM contacts, leads, companies and deals', '/saas/crm']
 ];
 const KINDS: Record<string, string> = { text: 'Text', number: 'Number', date: 'Date', yes_no: 'Yes or no', choice: 'Choice list' };
-const blank = (entity: string) => ({ entity, label: '', kind: 'text', choices: '', required: false, help: '' });
+const blank = (entity: string) => ({ entity, label: '', kind: 'text', choices: '', required: false, help: '', show_in_list: false });
 
 function FieldsApp() {
   const [tab, setTab] = useState('customer');
@@ -45,7 +45,11 @@ function FieldsApp() {
   const save = () => run(async () => {
     try {
       const choices = editing.kind === 'choice' ? String(editing.choices).split(/[\n,]/).map((c) => c.trim()).filter(Boolean) : [];
-      await rpc('core', 'record_field_save', { p_field: { ...editing, choices } });
+      const id = await rpc<string>('core', 'record_field_save', { p_field: { ...editing, choices } });
+      const before = (data?.fields || []).find((f: any) => f.id === editing.id);
+      if (Boolean(editing.show_in_list) !== Boolean(before?.show_in_list)) {
+        await rpc('core', 'record_field_show_in_list', { p_field: id || editing.id, p_show: Boolean(editing.show_in_list) });
+      }
       toast.success(editing.id ? 'Field saved' : 'Field added', { detail: `It now shows on ${current[1].toLowerCase()} forms.` });
       setEditing(null);
       await load();
@@ -56,6 +60,14 @@ function FieldsApp() {
     if (archived && !window.confirm(`Hide ${f.label} from forms? What people already entered is kept, and you can bring it back.`)) return;
     try { await rpc('core', 'record_field_archive', { p_field: f.id, p_archived: archived }); toast.success(archived ? 'Field hidden' : 'Field back on forms'); await load(); }
     catch (err: any) { toast.error('Could not change it', { detail: err.message }); }
+  });
+
+  const toggleList = (f: any) => run(async () => {
+    try {
+      await rpc('core', 'record_field_show_in_list', { p_field: f.id, p_show: !f.show_in_list });
+      toast.success(f.show_in_list ? `${f.label} removed from the list` : `${f.label} now shows in the list`);
+      await load();
+    } catch (err: any) { toast.error('Could not change it', { detail: err.message }); }
   });
 
   const move = (f: any, by: number) => run(async () => {
@@ -109,13 +121,18 @@ function FieldsApp() {
               ) : (
                 <div className="card table-wrap">
                   <table>
-                    <thead><tr><th>Name</th><th>Type</th><th>Required</th><th className="num">Records with a value</th><th><span className="sr-only">Actions</span></th></tr></thead>
+                    <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Show in list</th><th className="num">Records with a value</th><th><span className="sr-only">Actions</span></th></tr></thead>
                     <tbody>
                       {fields.map((f, i) => (
                         <tr key={f.id}>
                           <td>{f.label}{f.archived && <span className="badge"> Hidden</span>}{f.help && <div className="muted">{f.help}</div>}</td>
                           <td>{KINDS[f.kind]}{f.kind === 'choice' && <div className="muted">{(f.choices || []).join(', ')}</div>}</td>
                           <td>{f.required ? 'Yes' : 'No'}</td>
+                          <td>
+                            {manage && !f.archived
+                              ? <label className="check"><input type="checkbox" disabled={busy} checked={Boolean(f.show_in_list)} onChange={() => toggleList(f)} aria-label={`Show ${f.label} as a column in the ${current[1].toLowerCase()} list`} />{f.show_in_list ? 'Yes' : 'No'}</label>
+                              : (f.show_in_list ? 'Yes' : 'No')}
+                          </td>
                           <td className="num">{f.used}</td>
                           <td>
                             {manage && (
@@ -157,6 +174,7 @@ function FieldsApp() {
             {editing.kind !== 'yes_no' && (
               <label className="check"><input type="checkbox" checked={Boolean(editing.required)} onChange={(e) => setEditing({ ...editing, required: e.target.checked })} />Required: the form can’t be saved without it</label>
             )}
+            <label className="check"><input type="checkbox" checked={Boolean(editing.show_in_list)} onChange={(e) => setEditing({ ...editing, show_in_list: e.target.checked })} />Show in list: add it as a column in the {current[1].toLowerCase()} list</label>
             <div className="form-actions">
               <button className="primary" disabled={busy}>Save</button>
               <button type="button" onClick={() => setEditing(null)}>Cancel</button>

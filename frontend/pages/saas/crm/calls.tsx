@@ -30,8 +30,9 @@ const length = (secs: number) => {
 
 const localNow = () => {
   const now = new Date();
-  return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  return toLocal(new Date());
 };
+const toLocal = (date: Date) => new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
 type Data = { can_write: boolean; calls: any[]; contacts: any[]; companies: any[] };
 
@@ -41,6 +42,25 @@ function Calls() {
   const [error, setError] = useState('');
   const [filters, setFilters] = useState({ direction: '', outcome: '', from: '', to: '', q: '' });
   const [logging, setLogging] = useState<any>(null);
+
+  const [deleting, setDeleting] = useState('');
+
+  const remove = async (call: any) => {
+    const name = call.contact || call.company || 'this contact';
+    const task = call.task_id && !call.task_done ? ' Its open follow-up task is removed too.' : call.task_id ? ' Its finished follow-up task stays.' : '';
+    if (!window.confirm(`Delete this call with ${name}? It is also taken off their timeline.${task} This can't be undone.`)) return;
+    setDeleting(call.id);
+    try {
+      await rpc('crm', 'delete_call', { p_id: call.id });
+      toast.success('Call deleted');
+      window.dispatchEvent(new Event(CRM_SAVED));
+      await load();
+    } catch (err: any) {
+      toast.error('Could not delete the call', { detail: err.message });
+    } finally {
+      setDeleting('');
+    }
+  };
 
   const load = async () => {
     try {
@@ -119,10 +139,10 @@ function Calls() {
       {!data && !error ? <SkeletonTable rows={6} columns={6} /> : data && (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>When</th><th>With</th><th>Direction</th><th>How it went</th><th className="num">Length</th><th>Notes</th><th>Follow-up</th></tr></thead>
+            <thead><tr><th>When</th><th>With</th><th>Direction</th><th>How it went</th><th className="num">Length</th><th>Notes</th><th>Follow-up</th>{data.can_write && <th />}</tr></thead>
             <tbody>
               {calls.length === 0 && (
-                <tr><td colSpan={7}>
+                <tr><td colSpan={data.can_write ? 8 : 7}>
                   {filtered
                     ? <EmptyState compact icon="search" title="No calls match" line="Try different filters, or clear them to see every call." />
                     : <EmptyState compact icon="phone" title="No calls logged yet" line="Log a call after you hang up so the whole team knows what was said."
@@ -143,6 +163,12 @@ function Calls() {
                   <td className="num">{length(call.duration_seconds)}</td>
                   <td className="wrap">{call.notes || '—'}</td>
                   <td>{call.follow_up_on ? <>{formatDate(call.follow_up_on)}{call.task_done && <span className="badge paid"> Done</span>}</> : '—'}</td>
+                  {data.can_write && (
+                    <td className="num">
+                      <button type="button" className="ghost small" onClick={() => setLogging({ ...call, editing: true })}>Edit</button>
+                      <button type="button" className="ghost small" disabled={deleting === call.id} onClick={() => remove(call)}>{deleting === call.id ? 'Deleting…' : 'Delete'}</button>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -158,7 +184,15 @@ function Calls() {
 function CallForm({ initial, data, onClose, onSaved }: { initial: any; data: Data; onClose: () => void; onSaved: () => Promise<void> }) {
   const startContact = data.contacts.find((c) => c.id === initial.contact_id);
   const startCompany = data.companies.find((c) => c.id === (initial.company_id || startContact?.company_id));
-  const [form, setForm] = useState({
+  const editing = !!initial.editing;
+  const secs = Number(initial.duration_seconds) || 0;
+  const [form, setForm] = useState(editing ? {
+    contact_id: initial.contact_id || '', company_id: initial.company_id || '', phone: initial.phone || '',
+    direction: initial.direction || 'outgoing', outcome: initial.outcome || 'connected',
+    called_at: initial.called_at ? toLocal(new Date(initial.called_at)) : localNow(),
+    minutes: secs ? String(Math.floor(secs / 60)) : '', seconds: secs % 60 ? String(secs % 60) : '',
+    notes: initial.notes || '', follow_up_on: initial.follow_up_on || ''
+  } : {
     contact_id: startContact?.id || '', company_id: startCompany?.id || '',
     phone: startContact?.phone || startCompany?.phone || '',
     direction: 'outgoing', outcome: 'connected', called_at: localNow(), minutes: '', seconds: '', notes: '', follow_up_on: ''
@@ -182,11 +216,17 @@ function CallForm({ initial, data, onClose, onSaved }: { initial: any; data: Dat
       if (!form.contact_id && !form.company_id) { setError('Choose who the call was with'); return; }
       const secs = (Number(form.minutes) || 0) * 60 + (Number(form.seconds) || 0);
       try {
-        await rpc('crm', 'log_call', { p_call: {
+        const call = {
           contact_id: form.contact_id, company_id: form.company_id, phone: form.phone, direction: form.direction, outcome: form.outcome,
           called_at: form.called_at ? new Date(form.called_at).toISOString() : '', duration_seconds: secs, notes: form.notes, follow_up_on: form.follow_up_on
-        } });
-        toast.success('Call logged', { detail: form.follow_up_on ? `Follow-up added to Activities for ${formatDate(form.follow_up_on)}` : undefined });
+        };
+        if (editing) {
+          await rpc('crm', 'update_call', { p_id: initial.id, p_call: call });
+          toast.success('Call updated', { detail: 'The timeline entry was updated too' });
+        } else {
+          await rpc('crm', 'log_call', { p_call: call });
+          toast.success('Call logged', { detail: form.follow_up_on ? `Follow-up added to Activities for ${formatDate(form.follow_up_on)}` : undefined });
+        }
         window.dispatchEvent(new Event(CRM_SAVED));
         onClose();
         await onSaved();
@@ -197,7 +237,7 @@ function CallForm({ initial, data, onClose, onSaved }: { initial: any; data: Dat
   };
 
   return (
-    <Modal title="Log a call" onClose={onClose}>
+    <Modal title={editing ? 'Edit call' : 'Log a call'} onClose={onClose}>
       <form className="stack" onSubmit={save}>
         <ErrorNotice message={error} />
         <div className="form-grid">
@@ -227,13 +267,14 @@ function CallForm({ initial, data, onClose, onSaved }: { initial: any; data: Dat
           <label>When<input type="datetime-local" value={form.called_at} onChange={(e) => set('called_at', e.target.value)} /></label>
           <label>Minutes<input type="number" min="0" max="1440" inputMode="numeric" value={form.minutes} onChange={(e) => set('minutes', e.target.value)} /></label>
           <label>Seconds<input type="number" min="0" max="59" inputMode="numeric" value={form.seconds} onChange={(e) => set('seconds', e.target.value)} /></label>
-          <label>Follow up on<input type="date" min={today()} value={form.follow_up_on} onChange={(e) => set('follow_up_on', e.target.value)} /></label>
+          <label>Follow up on<input type="date" min={editing ? undefined : today()} value={form.follow_up_on} onChange={(e) => set('follow_up_on', e.target.value)} /></label>
         </div>
         <label>Notes<textarea rows={4} placeholder="What was said, what was agreed" value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
-        {form.phone && <p className="muted">Not called yet? <a href={`tel:${form.phone}`}>Call {form.phone}</a></p>}
+        {editing && initial.task_id && initial.task_done && <p className="muted small">The follow-up task for this call is already done, so it stays as it is. A new follow-up date adds a new task.</p>}
+        {form.phone && !editing && <p className="muted">Not called yet? <a href={`tel:${form.phone}`}>Call {form.phone}</a></p>}
         <div className="row-actions">
           <button type="button" onClick={onClose}>Cancel</button>
-          <button className="primary" disabled={busy}>{busy ? 'Saving…' : 'Log call'}</button>
+          <button className="primary" disabled={busy}>{busy ? 'Saving…' : editing ? 'Save changes' : 'Log call'}</button>
         </div>
       </form>
     </Modal>

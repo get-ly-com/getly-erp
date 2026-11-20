@@ -82,7 +82,8 @@ function ScormApp() {
     (async () => {
       try {
         const launch = await rpc('learning', 'scorm_launch', { p_id: id });
-        if (!launch) { router.replace(`/saas/hr/learning/take/${id}`); return; }
+        // rpc() turns a null answer into { success: true }, so check for the course itself: no SCORM package means the normal player
+        if (!launch || !launch.course) { router.replace(`/saas/hr/learning/take/${id}`); return; }
         await openSession();
         if (cancelled) return;
         setData(launch);

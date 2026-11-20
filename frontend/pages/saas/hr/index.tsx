@@ -6,6 +6,7 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import { Avatar, Balances, EMPLOYMENT_TYPES, EmployeeForm, LeaveForm, PersonCell, blankEmployee, fullName } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
+import { ListFieldCells, ListFieldHeads, useListFields } from '@/components/RecordCustomFields';
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import Segmented from '@/components/ui/Segmented';
@@ -38,6 +39,7 @@ function PeopleApp() {
   const [overview, setOverview] = useState<any>(null);
   const [me, setMe] = useState<any>(null);
   const [people, setPeople] = useState<any[]>([]);
+  const listFields = useListFields('employee', people.map((person) => person.id));
   const [upcoming, setUpcoming] = useState<any[]>([]);
   const [search, setSearch] = useState('');
   const [department, setDepartment] = useState('');
@@ -230,7 +232,7 @@ function PeopleApp() {
         <div className={`card table-wrap ${styles.directory}`}>
           <table>
             <thead>
-              <tr><th>Name</th><th>Role</th><th>Department</th><th className={styles.wide}>Manager</th><th className={styles.wide}>Started</th><th>Status</th>{payroll && <th className="num">Pay</th>}</tr>
+              <tr><th>Name</th><th>Role</th><th>Department</th><th className={styles.wide}>Manager</th><th className={styles.wide}>Started</th><th>Status</th><ListFieldHeads list={listFields} />{payroll && <th className="num">Pay</th>}</tr>
             </thead>
             <tbody>
               {visible.map((person) => {
@@ -246,6 +248,7 @@ function PeopleApp() {
                     <td className={styles.wide}>{person.manager ? fullName(person.manager) : <span className="muted">—</span>}</td>
                     <td className={styles.wide}>{formatDate(person.start_date)}</td>
                     <td><span className={`badge ${state.style}`}>{state.label}</span></td>
+                    <ListFieldCells list={listFields} id={person.id} />
                     {payroll && <td className="num">{person.employment_type === 'contractor' ? '—' : payText(person.pay)}</td>}
                   </tr>
                 );
