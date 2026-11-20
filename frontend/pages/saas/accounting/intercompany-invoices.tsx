@@ -29,6 +29,7 @@ function IntercompanyApp() {
   const [options, setOptions] = useState<Options | null>(null);
   const [items, setItems] = useState<Item[] | null>(null);
   const [error, setError] = useState('');
+  const [noGroup, setNoGroup] = useState(false);
   const [q, setQ] = useState('');
   const [form, setForm] = useState({ to: '', date: today(), due: '', rate: '', memo: '' });
   const [lines, setLines] = useState<Line[]>([blankLine()]);
@@ -44,6 +45,7 @@ function IntercompanyApp() {
       setItems(l);
       setError('');
     } catch (e: any) {
+      if (/not in a group/i.test(e?.message || '')) { setNoGroup(true); setError(''); return; }
       setError(e.message || 'Could not load intercompany invoices');
     }
   };
@@ -74,8 +76,9 @@ function IntercompanyApp() {
       <AccountingNav />
       <PageHead title="Intercompany invoices"
         line="Invoice another company in your group. Get-ly books the matching bill in their books and removes both from the consolidated accounts." />
+      {noGroup && <EmptyState icon="invoice" title="This company isn’t in a group yet" line="Intercompany invoices work between companies in the same group. Set up a group first, then invoice the other companies from here." action={{ label: 'Set up a group', href: '/saas/accounting/group' }} />}
       {error && <ErrorNotice title={!options || !items ? 'Intercompany invoices didn’t load' : undefined} message={error} onRetry={load} />}
-      {!options || !items ? (error ? null : <SkeletonTable />) : (
+      {noGroup ? null : !options || !items ? (error ? null : <SkeletonTable />) : (
         <>
           {options.can_create && options.companies.length > 0 && (
             <section className="card">

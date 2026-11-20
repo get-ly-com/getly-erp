@@ -13,7 +13,12 @@ const nextConfig = {
   // routes (including dynamic ones like /api/m/[token]) answer first and everything else still
   // goes to the gateway.
   async redirects() {
-    return [{ source: '/saas', destination: '/saas/today', permanent: false }];
+    // Engagement (migrations 420/421) stays switched off as a duplicate of Marketing: send its pages to Marketing.
+    const eng = [['/saas/engagement/landing-pages/:p*', '/saas/marketing/pages'], ['/saas/engagement/contacts', '/saas/marketing/audience'],
+      ['/saas/engagement/templates', '/saas/marketing/whatsapp/templates'], ['/saas/engagement/messages', '/saas/marketing/whatsapp'],
+      ['/saas/engagement/settings', '/saas/marketing/settings'], ['/saas/engagement/:p*', '/saas/marketing'], ['/saas/engagement', '/saas/marketing']]
+      .map(([source, destination]) => ({ source, destination, permanent: false }));
+    return [{ source: '/saas', destination: '/saas/today', permanent: false }, ...eng];
   },
   async rewrites() {
     const gateway = (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');
