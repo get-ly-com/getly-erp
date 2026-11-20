@@ -55,3 +55,4 @@ competitors as Northwind CRM companies. Removed item AI-516957 through accountin
 deleting its only reference: an empty line in the cancelled test stock count. Still installed, waiting on
 the owner: 9 items (AI-DEFA77, AI-32E574, AI-B1759F, AI-FA232A, AI-FCA458, AI-CF6660, AI-437602, AI-6B4A88,
 AI-E412BE) and 4 competitor companies (ERPClaw, Campfire, Odoo, Zoho One). All 9 items have zero stock.
+Owner approved; all 13 undone the same way on 2026-11-20 (9 items, 4 competitor companies). No AI-install records left open in Northwind.
