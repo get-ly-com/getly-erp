@@ -69,7 +69,7 @@ for f in sorted(glob.glob(os.path.join(OUT, '*.json'))):
                         'sign': True, 'photos': True, 'fields': fields, 'balance': b})
         if len(out) < 3:
             problems.append(f'{name}: {code} has {len(out)} valid screens (need 3+)')
-        got[code] = out[:15]
+        got[code] = out[:20]
 
 missing = [c for c in want if c not in got]
 total = sum(len(v) for v in got.values())
