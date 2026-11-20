@@ -9,7 +9,7 @@ import Icon from '@/components/Icon';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, queryId } from '@/lib/api';
-import { rpc } from '@/lib/db';
+import { rpc, rpcMaybe } from '@/lib/db';
 import { TRAINING_STATES, embedUrl } from '@/lib/people';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/people.module.css';
@@ -33,7 +33,7 @@ function TakeApp() {
       const next = await rpc('learning', 'take', { p_assignment: id });
       // SCORM courses have no lessons here; they play on their own page
       if (!next.lessons.length && !keepStep) {
-        const scorm = await rpc('learning', 'scorm_launch', { p_id: id }).catch(() => null);
+        const scorm = await rpcMaybe('learning', 'scorm_launch', { p_id: id }).catch(() => null);
         if (scorm) { router.replace(`/saas/hr/learning/scorm/${id}`); return; }
       }
       setData(next);

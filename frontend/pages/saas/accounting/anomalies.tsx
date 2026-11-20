@@ -8,7 +8,7 @@ import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
-import { rpc } from '@/lib/db';
+import { rpc, rpcMaybe } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 
 export default function Anomalies() {
@@ -137,7 +137,7 @@ function Detector() {
     if (!data) return;
     if (chartKey === 'overall') { setChart(data.benford?.overall || null); return; }
     const [kind, id] = chartKey.split(':');
-    rpc<Benford>('accounting', 'anomaly_benford', { p_from: data.last_run?.from || null, p_to: data.last_run?.to || null, p_kind: kind, p_id: id })
+    rpcMaybe<Benford>('accounting', 'anomaly_benford', { p_from: data.last_run?.from || null, p_to: data.last_run?.to || null, p_kind: kind, p_id: id })
       .then(setChart).catch((err) => setError(err.message));
   }, [chartKey, data]);
 

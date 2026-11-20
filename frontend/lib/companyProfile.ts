@@ -2,7 +2,7 @@
 // where-you-can-win moves and the modules the company chose to start with. Read by the sidebar,
 // Today and Setup > Company profile. Cached per company for the page's life.
 import { useEffect, useState } from 'react';
-import { rpc } from '@/lib/db';
+import { rpc, rpcMaybe } from '@/lib/db';
 import { store } from '@/lib/ui';
 
 export type Competitor = { name: string; domain: string; why: string; strength: string; weakness: string };
@@ -23,7 +23,7 @@ const listeners = new Set<() => void>();
 
 export const loadProfile = (tenant: string, fresh = false) => {
   if (fresh || !cache.has(tenant)) {
-    cache.set(tenant, rpc<CompanyProfile | null>('accounting', 'company_profile', { p_tenant: tenant }).catch(() => null));
+    cache.set(tenant, rpcMaybe<CompanyProfile>('accounting', 'company_profile', { p_tenant: tenant }).catch(() => null));
   }
   return cache.get(tenant)!;
 };

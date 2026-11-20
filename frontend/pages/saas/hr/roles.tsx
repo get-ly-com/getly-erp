@@ -10,7 +10,7 @@ import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
-import { rpc } from '@/lib/db';
+import { rpc, rpcMaybe } from '@/lib/db';
 import { WORK_MODES, WORK_TYPES } from '@/lib/people';
 import useSubmit from '@/lib/useSubmit';
 
@@ -256,7 +256,9 @@ function RoleView({ id, data, manager, busy, act, onBack, onEdit, onDeleted }: {
 
   const load = async () => {
     try {
-      setRole(await rpc('hr', 'role_get', { p_id: id }));
+      const found = await rpcMaybe('hr', 'role_get', { p_id: id });
+      if (!found) { setError('This role was not found. It may have been deleted.'); return; }
+      setRole(found);
       setError('');
     } catch (err: any) {
       setError(err.message);

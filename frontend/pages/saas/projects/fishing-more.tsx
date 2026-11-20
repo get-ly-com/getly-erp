@@ -12,7 +12,7 @@ import ProjectsNav from '@/components/ProjectsNav';
 import { LoadState, when } from '@/components/SectorKit';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
-import { rpc } from '@/lib/db';
+import { rpc, rpcMaybe } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 
 // Fishing, the rest: quotas by species, catch certificates and lot tracing, fish market sale sheets,
@@ -165,7 +165,7 @@ function Trace({ data, onDone }: { data: any; onDone: () => void }) {
     e.preventDefault();
     try { setFound(await rpc('projects', 'fish_trace', { p_lot: lot })); } catch (err: any) { setFound(null); toast.error(err.message); }
   };
-  const openCert = async (id: string) => { try { setCert(await rpc('projects', 'fish_certificate_get', { p_id: id })); } catch (err: any) { toast.error(err.message); } };
+  const openCert = async (id: string) => { try { setCert(await rpcMaybe('projects', 'fish_certificate_get', { p_id: id })); } catch (err: any) { toast.error(err.message); } };
   return (
     <div className="stack">
       <form className="card" style={{ display: 'flex', gap: 8, alignItems: 'flex-end', flexWrap: 'wrap' }} onSubmit={lookUp}>

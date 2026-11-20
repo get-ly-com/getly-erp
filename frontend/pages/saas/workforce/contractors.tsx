@@ -15,7 +15,7 @@ import {
 } from '@/components/WorkforceKit';
 import WorkforceNav from '@/components/WorkforceNav';
 import { formatDate, isUuid } from '@/lib/api';
-import { rows, rpc } from '@/lib/db';
+import { rows, rpc, rpcMaybe } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import ErrorNotice from '@/components/ErrorNotice';
 import s from '@/styles/workforce.module.css';
@@ -377,7 +377,7 @@ function RiskCheck({ contractor, row, onChanged }: { contractor: any; row: any; 
   const { busy, run } = useSubmit();
 
   useEffect(() => {
-    if (!questions) questions = rpc<any[]>('workforce', 'risk_questions', {}, false).catch(() => { questions = null; return []; });
+    if (!questions) questions = rpcMaybe<any[]>('workforce', 'risk_questions', {}, false).then((q) => q || []).catch(() => { questions = null; return []; });
     questions.then(setList);
   }, []);
 

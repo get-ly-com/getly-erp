@@ -12,7 +12,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { parseCsv } from '@/lib/csv';
-import { currentTenantId, rpc } from '@/lib/db';
+import { currentTenantId, rpc, rpcMaybe } from '@/lib/db';
 import { DoorPanel, FamilyPanel, NestingPanel, SharePanel, SupplierFeed } from '@/components/RecordsExtras';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
@@ -536,7 +536,7 @@ function TariffPanel({ rt, canEdit, onBilled }: { rt: RecType; canEdit: boolean;
   const [example, setExample] = useState('25');
   const { busy, run } = useSubmit();
 
-  const load = () => { setLoadError(''); rpc('commerce', 'ir_tariff_get', { p_type: rt.code }).then(setTariff).catch((err) => { setTariff(null); setLoadError(err.message); }); };
+  const load = () => { setLoadError(''); rpcMaybe('commerce', 'ir_tariff_get', { p_type: rt.code }).then(setTariff).catch((err) => { setTariff(null); setLoadError(err.message); }); };
   useEffect(() => { setPreview(null); load(); }, [rt.code]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Each band must end above the one before it; the last band has no end.

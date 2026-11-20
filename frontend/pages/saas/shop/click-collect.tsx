@@ -9,7 +9,7 @@ import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
-import { rpc } from '@/lib/db';
+import { rpc, rpcMaybe } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import shopCss from '@/styles/shop.module.css';
 
@@ -220,7 +220,7 @@ function Counter({ data, store, setStore, canEdit, onHandOver }: { data: Data; s
     return run(async () => {
       setProblem('');
       if (code.length !== 6) { setProblem('A pickup code is 6 digits'); return; }
-      try { setFound(await rpc('commerce', 'cc_find_code', { p_code: code })); } catch (err: any) { setProblem(err.message); }
+      try { setFound(await rpcMaybe('commerce', 'cc_find_code', { p_code: code })); } catch (err: any) { setProblem(err.message); }
     });
   };
   return (

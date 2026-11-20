@@ -4,7 +4,7 @@ import { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import WorkforceNav from '@/components/WorkforceNav';
 import { api } from '@/lib/api';
-import { rows, rpc } from '@/lib/db';
+import { rows, rpc, rpcMaybe } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import ErrorNotice from '@/components/ErrorNotice';
 import s from '@/styles/workforce.module.css';
@@ -38,7 +38,7 @@ function SettingsApp() {
       })
       .catch((err) => setError(err.message));
     api.get('/api/accounting/accounts').then((list: any) => setAccounts((Array.isArray(list) ? list : []).filter(usable))).catch(() => setAccounts([]));
-    rpc<any[]>('workforce', 'risk_questions', {}, false).then(setQuestions).catch(() => setQuestions([]));
+    rpcMaybe<any[]>('workforce', 'risk_questions', {}, false).then((q) => setQuestions(q || [])).catch(() => setQuestions([]));
   };
 
   useEffect(() => {

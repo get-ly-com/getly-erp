@@ -82,6 +82,18 @@ const friendly = (error: any) => {
   return new ApiError(error?.message || 'That didn’t work. Please try again.', 400);
 };
 
+// Like rpc(), but a function that returns nothing gives null instead of { success: true }.
+// Use it for lookups where "nothing found" is a normal answer (rpc() keeps the placeholder because some
+// screens treat a truthy result from a void function as "it worked").
+export async function rpcMaybe<T = any>(schema: string, name: string, params: Record<string, unknown> = {}, withTenant = true): Promise<T | null> {
+  const tenantId = withTenant ? await currentTenantId() : '';
+  const args = withTenant ? { p_tenant: tenantId, ...params } : params;
+  const { data, error } = await getSupabase().schema(schema).rpc(name, args);
+  if (error) throw friendly(error);
+  if (data === null || data === undefined) return null;
+  return (await applyFieldRules(schema, tenantId, data)) as T;
+}
+
 // withTenant false is for the few functions that take no p_tenant
 export async function rpc<T = any>(schema: string, name: string, params: Record<string, unknown> = {}, withTenant = true): Promise<T> {
   const tenantId = withTenant ? await currentTenantId() : '';

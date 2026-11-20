@@ -9,7 +9,7 @@ import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { queryId } from '@/lib/api';
-import { rpc } from '@/lib/db';
+import { rpc, rpcMaybe } from '@/lib/db';
 import { TRAINING_STATES } from '@/lib/people';
 import { getSupabase } from '@/lib/supabase';
 
@@ -81,7 +81,7 @@ function ScormApp() {
     let cancelled = false;
     (async () => {
       try {
-        const launch = await rpc('learning', 'scorm_launch', { p_id: id });
+        const launch = await rpcMaybe<any>('learning', 'scorm_launch', { p_id: id });
         // rpc() turns a null answer into { success: true }, so check for the course itself: no SCORM package means the normal player
         if (!launch || !launch.course) { router.replace(`/saas/hr/learning/take/${id}`); return; }
         await openSession();

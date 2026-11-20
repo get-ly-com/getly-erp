@@ -3,7 +3,7 @@ import { toast } from '@/components/Toast';
 import Modal from '@/components/Modal';
 import { parseCsv } from '@/lib/csv';
 import { formatDate } from '@/lib/api';
-import { rpc } from '@/lib/db';
+import { rpc, rpcMaybe } from '@/lib/db';
 import { nest, parsePieces } from '@/lib/nesting';
 import useSubmit from '@/lib/useSubmit';
 
@@ -88,7 +88,7 @@ export function SharePanel({ record, onChanged }: { record: any; onChanged: () =
 export function FamilyPanel({ customerId }: { customerId: string }) {
   const { busy, run } = useSubmit();
   const [link, setLink] = useState<{ token: string; expires: string } | null>(null);
-  const load = () => rpc('commerce', 'ir_family_get', { p_customer: customerId }).then((d: any) => setLink(d || null)).catch(() => setLink(null));
+  const load = () => rpcMaybe('commerce', 'ir_family_get', { p_customer: customerId }).then((d: any) => setLink(d || null)).catch(() => setLink(null));
   useEffect(() => { load(); }, [customerId]); // eslint-disable-line react-hooks/exhaustive-deps
   const url = link && typeof window !== 'undefined' ? `${window.location.origin}/family/${link.token}` : '';
   const share = (days: number | null) => run(async () => {
