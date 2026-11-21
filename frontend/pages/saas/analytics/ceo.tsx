@@ -529,26 +529,36 @@ function Benchmarks({ base }: { base: string }) {
   if (!b) return null;
   const rows = b.metrics.filter((x) => x.n || x.reference);
   const anyPeers = rows.some((x) => x.n);
-  const groupName = (x: Bench['metrics'][number]) => x.group === 'industry' ? 'your industry' : x.group === 'sector' ? `${x.group_key}` : 'all Get-ly companies';
+  const groupName = (x: Bench['metrics'][number]) => x.group === 'industry' ? 'your industry' : x.group === 'sector' ? `${x.group_key}` : 'real Get-ly companies';
   const lineText = (x: Bench['metrics'][number]) => {
     const r = x.reference!;
     const sym = x.higher_is_better ? 'at least' : 'at most';
     return `${sym} ${benchValue(x.metric, r.good, base)}`;
   };
   const peers = b.peers;
-  const short = peers && b.industry ? Math.max(0, peers.needed - peers.industry) : 0;
+  // real companies only (demo, test and internal companies never count); the 5-company floor protects privacy
+  const have = peers ? (b.industry ? peers.industry : peers.all) : 0;
+  const need = peers?.needed ?? 5;
   return (
-    <Card title="How you compare" aside={<span className="muted small">Other Get-ly companies, never named, and common rule-of-thumb lines</span>}>
+    <Card title="How you compare" aside={<span className="muted small">{anyPeers ? 'Real Get-ly companies, never named, and common rule-of-thumb lines' : 'Common rule-of-thumb lines'}</span>}>
+      {!anyPeers && (
+        <p className="small" style={{ marginBottom: 8 }}>
+          <b>Not enough real companies yet ({Math.min(have, need)} of {need}{b.industry ? ' in your industry' : ''}).</b>{' '}
+          Until then you are measured against published rules of thumb only. Demo, test and internal companies never count as peers.
+        </p>
+      )}
       {rows.length === 0 ? <p className="muted">Nothing to compare yet.</p> : (
         <div className={`table-wrap ${c.tableBox}`}><table>
-          <thead><tr><th>Measure</th><th className="num">You</th><th className="num">Peers, middle</th><th>Among peers</th><th>Rule of thumb</th><th>Against it</th></tr></thead>
+          <thead><tr><th>Measure</th><th className="num">You</th>{anyPeers && <><th className="num">Peers, middle</th><th>Among peers</th></>}<th>Rule of thumb</th><th>Against it</th></tr></thead>
           <tbody>
             {rows.map((x) => (
               <tr key={x.metric}>
                 <td>{BENCH_LABEL[x.metric] || x.metric}</td>
                 <td className="num">{benchValue(x.metric, x.you, base)}</td>
-                <td className="num">{x.n ? <>{benchValue(x.metric, x.p50, base)} <span className="muted small">({groupName(x)}, {x.n})</span></> : '—'}</td>
-                <td>{x.quartile ? <span className={`badge ${QUARTILE[x.quartile].cls}`}>{QUARTILE[x.quartile].text}</span> : '—'}</td>
+                {anyPeers && <>
+                  <td className="num">{x.n ? <>{benchValue(x.metric, x.p50, base)} <span className="muted small">({groupName(x)}, {x.n})</span></> : '—'}</td>
+                  <td>{x.quartile ? <span className={`badge ${QUARTILE[x.quartile].cls}`}>{QUARTILE[x.quartile].text}</span> : '—'}</td>
+                </>}
                 <td className="small">{x.reference ? <span title={x.reference.basis}>{lineText(x)}<br /><span className="muted">{x.reference.basis}</span></span> : '—'}</td>
                 <td>{x.reference?.verdict ? <span className={`badge ${VERDICT[x.reference.verdict].cls}`}>{VERDICT[x.reference.verdict].text}</span> : '—'}</td>
               </tr>
@@ -557,12 +567,7 @@ function Benchmarks({ base }: { base: string }) {
         </table></div>
       )}
       <p className="muted small" style={{ marginTop: 8 }}>
-        {peers && b.industry
-          ? short > 0
-            ? `${peers.industry} active compan${peers.industry === 1 ? 'y shares' : 'ies share'} your industry on Get-ly; ${short} more needed before you are compared with your own industry. `
-            : 'Compared with your own industry. '
-          : ''}
-        {!anyPeers ? 'Peer columns fill in once 5 similar active companies exist. ' : 'Peers are companies with sales in the last 90 days, updated nightly. '}
+        {anyPeers ? 'Peers are real companies with sales in the last 90 days, in groups of 5 or more, updated nightly. ' : ''}
         Rule-of-thumb lines are general guides, not your market.
       </p>
     </Card>
