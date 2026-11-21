@@ -315,7 +315,7 @@ function AddPack({ onClose, onSaved }: { onClose: () => void; onSaved: (pack: an
                   {builtIn.map((c) => <option key={c.country} value={c.country}>{COUNTRIES[c.country] || c.name}</option>)}
                 </optgroup>
                 <optgroup label="Social insurance from country packs">
-                  {fromPacks.map((c) => <option key={c.country} value={c.country}>{c.name}{c.status === 'verified' ? '' : ' (unverified)'}</option>)}
+                  {fromPacks.map((c) => <option key={c.country} value={c.country}>{c.name}{c.income_tax ? ' (with income tax)' : ''}{c.status === 'verified' ? '' : ' (unverified)'}</option>)}
                 </optgroup>
               </>
             )}
@@ -323,8 +323,9 @@ function AddPack({ onClose, onSaved }: { onClose: () => void; onSaved: (pack: an
         </label>
         <p className="muted">You get your own copy of the current rules, which you can change. You can add more than one, for example for next tax year.</p>
         {chosen && !chosen.built_in && (
-          <p className="notice">{chosen.name} starts with the social insurance rates from Get-ly&apos;s country pack. Income tax is not worked out
-            until you add its brackets. Check every line against the official source before you pay anyone.</p>
+          <p className="notice">{chosen.name} starts with the social insurance rates from Get-ly&apos;s country pack.{' '}
+            {chosen.income_tax ? 'Income tax comes worked out from current tables.' : 'Income tax is not worked out until you add its brackets.'}{' '}
+            Check every line against the official source before you pay anyone.</p>
         )}
         {error && <ErrorNotice message={error} />}
         <div className="form-actions">
@@ -498,6 +499,7 @@ function GenericRules({ params, currency, list, setList, setParams }: {
   const edit = (path: string, i: number, patch: any) => setList(path, list(path).map((row, j) => (j === i ? { ...row, ...patch } : row)));
   const num = (value: string) => (value === '' ? null : Number(value));
   const parts: string[] = Array.isArray(params.wage_parts) ? params.wage_parts : ['basic'];
+  const setTax = (patch: any) => setParams({ ...params, income_tax: { ...(params.income_tax || {}), ...patch } });
   return (
     <>
       <div className={s.section}>
@@ -546,8 +548,17 @@ function GenericRules({ params, currency, list, setList, setParams }: {
       </div>
 
       <div className={s.section}>
-        <h3>Income tax</h3>
-        {params.income_tax?.note && <p className="muted small" style={{ margin: 0 }}>From the country pack: {params.income_tax.note}</p>}
+        <h3>Income tax{params.income_tax?.tax_year ? `, ${params.income_tax.tax_year}` : ''}</h3>
+        {params.income_tax?.basis && <p className="muted small" style={{ margin: 0 }}>{params.income_tax.basis}</p>}
+        {Array.isArray(params.income_tax?.sources) && params.income_tax.sources.length > 0 && (
+          <p className="muted small" style={{ margin: 0 }}>
+            Starting figures checked{params.income_tax.checked_on ? ` on ${formatDate(params.income_tax.checked_on)}` : ''} against{' '}
+            {params.income_tax.sources.map((url: string, i: number) => (
+              <span key={url}>{i > 0 ? ', ' : ''}<a href={url} target="_blank" rel="noreferrer">{new URL(url).hostname.replace(/^www\./, '')}</a></span>
+            ))}.
+          </p>
+        )}
+        {params.income_tax?.note && !params.income_tax?.sources && <p className="muted small" style={{ margin: 0 }}>From the country pack: {params.income_tax.note}</p>}
         <p className="muted small" style={{ margin: 0 }}>Yearly brackets on gross pay after the tax-free allowance, worked out a month at a time. Leave empty to not work out income tax.</p>
         <div className={s.fields}>
           <label>Tax-free allowance a year ({currency})
@@ -571,6 +582,52 @@ function GenericRules({ params, currency, list, setList, setParams }: {
           const rows = list('income_tax.brackets');
           setList('income_tax.brackets', [...rows, { from: rows.length ? Number(rows[rows.length - 1].from) + 10000 : 0, rate: rows.length ? Number(rows[rows.length - 1].rate) : 0 }]);
         }}>Add a bracket</button></div>
+
+        <h4 style={{ margin: '12px 0 0' }}>Rebate, surcharge and cess</h4>
+        <label className={s.check}>
+          <input type="checkbox" checked={Boolean(params.income_tax?.rebate)}
+            onChange={(e) => setTax({ rebate: e.target.checked ? { max_income: 0, max_amount: null, marginal_relief: false } : null })} /> Tax rebate for lower incomes
+        </label>
+        {params.income_tax?.rebate && (
+          <div className={s.fields}>
+            <label>No tax when taxable income is up to ({currency})
+              <input type="number" step="any" min="0" required value={params.income_tax.rebate.max_income ?? 0}
+                onChange={(e) => setTax({ rebate: { ...params.income_tax.rebate, max_income: num(e.target.value) ?? 0 } })} />
+            </label>
+            <label>Largest rebate ({currency}, blank for no limit)
+              <input type="number" step="any" min="0" value={params.income_tax.rebate.max_amount ?? ''}
+                onChange={(e) => setTax({ rebate: { ...params.income_tax.rebate, max_amount: num(e.target.value) } })} />
+            </label>
+            <label className={s.check}>
+              <input type="checkbox" checked={Boolean(params.income_tax.rebate.marginal_relief)}
+                onChange={(e) => setTax({ rebate: { ...params.income_tax.rebate, marginal_relief: e.target.checked } })} />
+              Marginal relief: just above the limit, tax is no more than the income over it
+            </label>
+          </div>
+        )}
+        <div className={s.fields}>
+          <label>Cess on the tax (%)
+            <input type="number" step="any" min="0" max="20" value={params.income_tax?.cess_pct ?? 0}
+              onChange={(e) => setTax({ cess_pct: num(e.target.value) ?? 0 })} />
+          </label>
+          <label>Cess name
+            <input maxLength={60} value={params.income_tax?.cess_label ?? ''} placeholder="Cess"
+              onChange={(e) => setTax({ cess_label: e.target.value || null })} />
+          </label>
+        </div>
+        <table className={s.rowsTable}>
+          <thead><tr><th>Surcharge when taxable income a year is over ({currency})</th><th>Surcharge on the tax (%)</th><th><span className="sr-only">Actions</span></th></tr></thead>
+          <tbody>
+            {list('income_tax.surcharge').map((row, i) => (
+              <tr key={i}>
+                <td><input type="number" step="any" min="0" required value={row.over} onChange={(e) => edit('income_tax.surcharge', i, { over: Number(e.target.value) })} /></td>
+                <td><input type="number" step="any" min="0" max="100" required value={row.rate} onChange={(e) => edit('income_tax.surcharge', i, { rate: Number(e.target.value) })} /></td>
+                <td><button type="button" className="small ghost" onClick={() => setList('income_tax.surcharge', list('income_tax.surcharge').filter((_, j) => j !== i))}>Remove</button></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div><button type="button" className="small" onClick={() => setList('income_tax.surcharge', [...list('income_tax.surcharge'), { over: 0, rate: 0 }])}>Add a surcharge tier</button></div>
       </div>
 
       {params.end_of_service_note && (
