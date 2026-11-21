@@ -121,7 +121,6 @@ function CeoApp() {
   const base = data.base || 'USD';
   const red = data.alerts.filter((x) => x.level === 'RED' && x.status === 'active').length;
   const risk = data.alerts.filter((x) => x.status === 'active').reduce((s, x) => s + Number(x.impact || 0), 0);
-  const cashNext = data.forecast.cash_balance?.next;
 
   const items: AttentionItem[] = data.alerts.map((x) => ({
     key: x.id,
@@ -170,7 +169,7 @@ function CeoApp() {
         <Stat label="Net margin" value={pct(m.net_margin_pct)} tone={m.net_margin_pct === undefined ? undefined : m.net_margin_pct < 0 ? 'bad' : m.net_margin_pct < 5 ? 'warn' : 'good'}
           note={`Costs ${money(m.expenses_30d, base)}`} />
         <Stat label="Cash" value={money(m.cash_balance, base)}
-          note={cashNext !== undefined && cashNext !== null ? `Heading to about ${money(cashNext, base)} next month` : `Spending about ${money(m.monthly_burn, base)} a month`} />
+          note={<><Delta now={m.cash_balance || 0} before={b.cash_balance || 0} /> since last month end</>} />
         <Stat label="Cash runway" value={m.cash_runway_months === undefined ? '—' : m.cash_runway_months < 0 ? 'Overdrawn' : `${m.cash_runway_months} months`}
           tone={m.cash_runway_months === undefined ? undefined : m.cash_runway_months < 3 ? 'bad' : m.cash_runway_months < 6 ? 'warn' : 'good'}
           note={`At ${money(m.monthly_burn, base)} a month`} />
@@ -196,6 +195,11 @@ function CeoApp() {
             { key: 'expenses', label: 'Costs', className: p.linePipe, values: data.trend.map((t) => Number(t.expenses)) },
             { key: 'cash', label: 'Cash', className: p.lineBlend, values: data.trend.map((t) => Number(t.cash)) }
           ]} />
+        <div className={p.chartLegend}>
+          <span className={p.legendActual}><i />Sales</span>
+          <span className={p.legendPipe}><i />Costs</span>
+          <span className={p.legendBlend}><i />Cash</span>
+        </div>
       </Card>
 
       {data.resolved.length > 0 && (
