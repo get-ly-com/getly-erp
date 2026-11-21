@@ -338,14 +338,15 @@ function Matrix({ fw, onEdit }: { fw: Framework; onEdit: (i: Item) => void }) {
           {sx.map((v) => <div key={`x${v}`} className={f.split} style={{ left: px(v), top: 0, bottom: 0, width: 1 }} />)}
           {sy.map((v) => <div key={`y${v}`} className={f.split} style={{ bottom: py(v), left: 0, right: 0, height: 1 }} />)}
           {pts.map((p) => (
-            <button key={p.id} type="button" className={f.dot} style={{ left: px(Number(p.score)), bottom: py(Number(p.score2)) }}
-              title={`${p.title}: ${fmt(p.score)} / ${fmt(p.score2)}`} onClick={() => fw.can_edit && onEdit(p)}>
+            <button key={p.id} type="button" className={`${f.dot} ${p.extra?.new ? f.ghost : ''}`} style={{ left: px(Number(p.score)), bottom: py(Number(p.score2)) }}
+              title={`${p.title}: ${fmt(p.score)} / ${fmt(p.score2)}${p.extra?.new ? ' (new, too early to measure growth)' : ''}`} onClick={() => fw.can_edit && onEdit(p)}>
               <i /><span>{p.title}</span>
             </button>
           ))}
         </div>
         <span className={f.xLabel}>{fw.x_label}</span>
       </div>
+      {pts.some((p) => p.extra?.new) && <p className="muted small">Dashed dots are new lines with no earlier sales to compare, so they sit on the middle line until there is a year of history.</p>}
       {fw.items.length === 0 ? <p className="muted small">Nothing placed yet. Add the suggestions below or your own items.</p> : (
         <div className="table-wrap"><table>
           <thead><tr><th>Item</th><th className="num">{fw.x_label}</th><th className="num">{fw.y_label}</th><th>Note</th></tr></thead>
